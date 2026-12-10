@@ -1,0 +1,204 @@
+{
+ "run": "48545354818",
+ "index": "kb/course_outline_index/index_48544664327.json",
+ "host": "https://clovis.curriqunet.com/",
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "slugs": "clovis_community",
+ "part": 1,
+ "of": 1,
+ "wanted": 428,
+ "slice": 5,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "2629a09aeac9be1183829d0cea92009f",
+ "not_read": [],
+ "at": "2026-12-10T12:32:16Z",
+ "complete": true,
+ "summary": {
+  "read": 5,
+  "shapes": {
+   "paragraph": 1,
+   "list": 4
+  },
+  "status_not_200": 0,
+  "outcomes": 22
+ },
+ "rows": [
+  {
+   "code": "ACCTG 19",
+   "title": "Work Experience Education, Accounting",
+   "course_id": 1357,
+   "report": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1357?entityType=Course&reportId=362",
+   "named_by": [
+    "clovis_community"
+   ],
+   "status": 200,
+   "final_url": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1357?entityType=Course&reportId=362",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4251,
+   "text_cut": false,
+   "html_chars": 651080,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon completion of this course, students will be able to:",
+   "outcomes": [
+    "Use skills and responsibilities gained in work experience that leads to a career goal in Accounting."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "7afa65d8eccc4a69db8b360b2453cfe7",
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "COMM 10",
+   "title": "Intercultural Communication",
+   "course_id": 875,
+   "report": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/875?entityType=Course&reportId=362",
+   "named_by": [
+    "clovis_community"
+   ],
+   "status": 200,
+   "final_url": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/875?entityType=Course&reportId=362",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7040,
+   "text_cut": false,
+   "html_chars": 654795,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon completion of this course, students will be able to:",
+   "outcomes": [
+    "Compare and contrast perspectives between cultures.",
+    "Identify differences in verbal and nonverbal communication as they pertain to intercultural communication messages.",
+    "Apply intercultural communication skills in various cultural contexts."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "6a7a458d20c5ad42620e51fd0f2661b6",
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "ETHNST 32",
+   "title": "A History of Mexican American People",
+   "course_id": 1399,
+   "report": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1399?entityType=Course&reportId=362",
+   "named_by": [
+    "clovis_community"
+   ],
+   "status": 200,
+   "final_url": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1399?entityType=Course&reportId=362",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 17383,
+   "text_cut": false,
+   "html_chars": 667877,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon completion of this course, students will be able to:",
+   "outcomes": [
+    "Analyze, define, and critically evaluate history and explain its relationship to the human condition throughout time and geography.",
+    "Analyze and critically evaluate race, class, gender, and sexuality as they intersect with each other and with the lived historical experiences ofpeople of Mexican descent in the U.S.",
+    "Describe how resistance, social justice, and liberation as experienced by Chicanas and Chicanos are relevant to current issues (familial,communal, national, and international).",
+    "Apply theory to describe critical events in the histories, cultures, and intellectual traditions of Mexican Americans/Chicanos with an emphasis on agency and group-affirmation in their contributions to the development of U.S. society.",
+    "Critically examine and describe the various ways Anglo American mainstream society has traditionally perceived and created the imaginedMexican.",
+    "Articulate the legal, social, cultural and racial complexities of Mexican immigration.",
+    "Describe the historical, often unbalanced power dynamics between the United States and Mexico.",
+    "Complicate the traditional English foundational narrative, with an understanding that the US began on two coasts, the Western Spanish/Mexican and Eastern British.",
+    "Articulate US phenomena such as Manifest Destiny, nativism, and Anglo Americanism in relation to the Mexican American experience."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "8bac629cf81aa4af588eb4ffd8a8a971",
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "HOSP 20",
+   "title": "Hospitality Cost Control",
+   "course_id": 1268,
+   "report": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1268?entityType=Course&reportId=362",
+   "named_by": [
+    "clovis_community"
+   ],
+   "status": 200,
+   "final_url": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1268?entityType=Course&reportId=362",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 5875,
+   "text_cut": false,
+   "html_chars": 666472,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon completion of this course, students will be able to:",
+   "outcomes": [
+    "Interpret key principles and concepts of cost control in the hospitality industry.",
+    "Apply cost control strategies to decision-making in food and beverage establishments.",
+    "Assess the profitability of a food establishment and identify areas for improved cost management.",
+    "Prepare and analyze an income statement to evaluate financial performance."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "6f198b941df5b446747cfe9cf0d80942",
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "OTA 1",
+   "title": "Structural Foundations and Theory of Occupational Therapy",
+   "course_id": 950,
+   "report": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/950?entityType=Course&reportId=362",
+   "named_by": [
+    "clovis_community"
+   ],
+   "status": 200,
+   "final_url": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/950?entityType=Course&reportId=362",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 9179,
+   "text_cut": false,
+   "html_chars": 656862,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon completion of this course, students will be able to:",
+   "outcomes": [
+    "Complete an activity analysis for evaluation, intervention, planning, and outcomes.",
+    "Summarize features of the occupational therapist and occupational therapy assistant partnership, including supervisory roles and responsibilities, as well as various capacities in which the occupational therapy assistant may practice.",
+    "Identify features of the areas of occupation, performance skills, activity demands, contexts, and client factors.",
+    "Demonstrate understanding of theory, practice models, and frames of reference for occupational therapy practice.",
+    "Demonstrate understanding of the history of occupational therapy, philosophical base, and core concepts related to various practice areas."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "f6880551b12b6f7919d56a02a451f3a6",
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  }
+ ]
+}

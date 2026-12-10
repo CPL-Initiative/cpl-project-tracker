@@ -1,0 +1,213 @@
+Course Outline
+HOSP 20 - Hospitality Cost Control
+Course was formerly
+Semester Effective: Fall 2025
+Semester Effective Date:
+08/11/2025
+Course Control Number (CB00) CCC000661036
+Top Code (CB03) 1307.00 - Hospitality*
+Credit Status (CB04) D - Credit - Degree Applicable
+Transfer Status (CB05) B - Transferable to CSU only.
+Basic Skill Status (CB08) N - Not Basic Skills
+Sam Code (CB09) D - Possibly Occupational
+Work Experience (CB10) N - Is not part of a cooperative work experience education program.
+Course Classification Code (CB11) Y - Credit Course
+Course Special Class Status (CB13) N - Course is not a special class.
+Course Prior to Transfer Level (CB21) Y - Not applicable
+Course Noncredit Category (CB22) Y - Not Applicable, Credit course
+Funding Agency Category (CB23) Y - Not Applicable (funding not used to develop course)
+Course Program Status (CB24) 1 - Program Applicable
+Discipline(s):
+Business
+Curriculum Committee Approval Date:03/10/2025
+Board of Trustees Approval Date:04/01/2025
+
+SCCCD Course Numbering
+
+1-99 Associate degree applicable, transferable
+100-199 Associate degree applicable, non-transferable
+200-299 Non-degree, non-transferable
+300-399 Noncredit
+
+Units & Hours
+Units:3.00
+Number of Weeks: 18
+Lecture Hours Per Week:3.00
+Lab Hours Per Week:0.00
+Activity Hours Per Week:0.00
+Total In-Class Contact Hours:54.00
+Total Out-of-Class Contact Hours:108.00
+Total Student Learning Hours (Contact Hours):162.00
+Is Repeatable No
+Number of Repeats for Credit
+Grading Method(s) Letter grade (Only)
+Open Entry/Open Exit No
+Requisites
+Course Description
+This course actively explores how to analyze and manage food, beverage, labor, and other costs within a hospitality operation. Students will apply cost control techniques and problem-solving strategies to maximize profits while effectively managing expenses. Key topics include setting standards, conducting cost-volume-profit analysis, forecasting, implementing purchasing and storage controls, calculating menu costs and pricing, preventing theft, and optimizing labor management.
+Transfer/General Education:
+
+
+C-ID: HOSP 120
+Objectives & Outcomes:
+Objectives: In the process of completing this course, students will:
+Apply control systems to effectively oversee purchasing, ordering, receiving, storing, issuing, and production processes.
+Develop the knowledge and skills necessary to manage costs and make informed business decisions within a hospitality organization.
+Analyze food and beverage sales strategies to optimize profitability and cost efficiency.
+Evaluate staffing needs in food and beverage operations to balance labor costs with service quality.
+
+Student Learning Outcomes: Upon completion of this course, students will be able to:
+Interpret key principles and concepts of cost control in the hospitality industry.
+Apply cost control strategies to decision-making in food and beverage establishments.
+Assess the profitability of a food establishment and identify areas for improved cost management.
+Prepare and analyze an income statement to evaluate financial performance.
+Methods of Instruction:
+
+Methods of Instruction may include but are not limited to:
+
+Lecture/Discussion
+Demonstrations
+Discussion
+Guided Research
+Media/Audiovisual
+Sample Homework & Out-of-Class Assignments:
+Reading Assignments
+Writing Assignments
+Projects
+Research
+Methods of Evaluation/Grading
+Case Studies
+20 - 40%
+Exams
+30 - 50%
+Projects
+20 - 40%
+Quizzes
+10 - 30%
+Course Content
+Lecture Content:
+
+I. Managing Revenue and Expenses
+
+A. Professional food service manager
+
+B. Getting started
+
+C. Understanding the income statement
+
+D. Understanding the budget
+
+II. Creating Sales Forecasts
+
+A. Forecasting sales
+
+1. Forecasting food sales
+
+2. Forecasting beverage sales
+
+B. Sales history
+
+1. Sales variances
+
+2. Predicting future sales
+
+III. Purchasing and Receiving
+
+A. Purchasing food
+
+B. Purchasing beverages
+
+1. Purchase orders
+
+C. Standardized recipes
+
+D. Managing inventory and production
+
+E. Inventory control
+
+1. Product storage
+
+2. Product issuing and restocking
+
+F. Managing food production
+
+G. Managing beverage production
+
+IV. Monitoring Food and Beverage Product Costs
+
+A. Cost of sales
+
+1. Cost of food sold
+
+2. Cost of beverages sold
+
+3. Cost of sales formula
+
+B. Managing food and beverage pricing
+
+1. Menu format
+
+2. Menu specials
+
+3. Menu pricing factors
+
+V. Managing the Cost of Labor
+
+A. Labor expense in the hospitality industry
+
+1. Evaluating labor productivity
+
+2. Maintaining a productive workforce
+
+3. Managing payroll costs
+
+4. Reducing labor related costs
+
+VI. Controlling other expenses
+
+A. Other expenses
+
+1. Controllable expenses
+
+2. Non-controllable expenses
+
+a. fixed expenses
+
+b. variable expenses
+
+B. Managing other expenses
+
+VII. Analyzing the Results Using the Income Statement
+
+A. Introduction to financial analysis
+
+1. Analysis of sales/volume
+
+2. Analysis of food expense
+
+3. Analysis of labor expense
+
+4. Analysis of profits
+
+VIII. Planning for Profit
+
+A. Financial analysis and profit planning
+
+1. Menu analysis
+
+2. Cost/volume/profit analysis
+
+3. The budget
+
+4. Development and monitoring of the budget
+
+Lab Content:
+Texts & Course Reading Materials
+This course requires textbooks beyond the 12th grade reading level and at the appropriate college level. Yes
+Textbooks
+Lea R. Dopson, Food and Beverage Cost Control, 7th, Wiley Inc., 2019
+Texts and/or readings are classics or the most recent edition is over five years old.
+DEIA/UDL Reflection
+Describe specific ways this course may accommodate and engage diverse student bodies, advance equitable student outcomes, and promote the inclusion of all students.
+Describe specific ways this course may support learner variability by providing multiple means of connecting with and accessing the course content, and by giving students multiple ways of demonstrating what they've learned.
+Special Equipment, Facilities, etc.
