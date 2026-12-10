@@ -160,6 +160,9 @@ STALE_CAUSE = {
                           "of %s, and the reader fix that read needs is COBI's",
     "outline_verdict": "outcome not recorded: a recorded verdict holds the row and nothing reopens it on a schedule; the "
                        "verdict was recorded on %s",
+    # A found, unloaded source waits on its load PR, which no schedule opens (COBIx on #4472): the row says so.
+    "outline_source_found": "outcome not recorded: a source was found (as of %s) and is not loaded; nothing opens its "
+                            "load on a schedule, so COBI's load PR under issue #4455 moves it",
 }
 
 
@@ -418,6 +421,8 @@ def build(root=ROOT):
                         "source": "Course outlines, %s" % (f.get("found") or "a source found"),
                         "reason": "a source was found (%s) and is not loaded yet" % (f.get("method") or "a route").replace("_", " "),
                         "found_on": f.get("found_on") or cdates.get(name), "evidence": f.get("evidence"),
+                        # The registry dates few finds; the census date stands in, and the row says which it is.
+                        "found_on_basis": "found" if f.get("found_on") else "census",
                         "frees": {"n": r.get("courses") or 0, "what": "courses"},
                         "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)"})
         elif state == "skip":
@@ -478,8 +483,9 @@ def build(root=ROOT):
             host.setdefault("also", []).append({k: sd.get(k) for k in ("key", "source", "reason", "owner", "recheck_on")})
             # An earlier seed date never pulls a row back to the recheck it already marked as passed (recheck_was):
             # Foothill's 404 seed (2026-12-04) undid its read fault's floor and left recheck_on == recheck_was (S769).
+            # A found source's row is driven by its load PR (COBIx on #4472): a seed keeps its own date in "also".
             if sd["recheck_on"] and (not host.get("recheck_on") or sd["recheck_on"] < host["recheck_on"]) \
-                    and sd["recheck_on"] > host.get("recheck_was", ""):
+                    and sd["recheck_on"] > host.get("recheck_was", "") and host["kind"] != "outline_source_found":
                 host["recheck_on"] = sd["recheck_on"]
             continue
         out.append(sd)
