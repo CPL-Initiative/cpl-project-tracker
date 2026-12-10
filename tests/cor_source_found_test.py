@@ -67,6 +67,20 @@ with tempfile.TemporaryDirectory() as t:
           [(e["college"], e["data_type"], e["evidence"], e["confidence"]) for e in d["entries"]]
           == [("B College", "course objectives", ["https://example.org/b2"], 80)])
     check("a loaded college has no entry", "C College" not in [e["college"] for e in d["entries"]])
+    check("a record's own evidence lines travel verbatim, with basis record (COBIx on #4472)",
+          d["entries"][0]["evidence_basis"] == "record" and d["entries"][0]["evidence_text"] == ["https://example.org/b2 (comment)"])
+    os.makedirs(os.path.join(t, SF.NOTES))
+    open(os.path.join(t, SF.NOTES, "n.md"), "w").write("A College: found the outline route.")
+    d2 = SF.build(t)
+    a = [e for e in d2["entries"] if e["college"] == "A College"]
+    check("a note that stands in keeps the record's own evidence beside it, with basis note",
+          len(a) == 1 and a[0]["evidence_basis"] == "note" and a[0]["evidence"] == [SF.NOTES + "/n.md"]
+          and a[0]["evidence_text"] == ["/workspace/elsewhere/note.md"], a)
+
+# 5b. The committed file: every entry carries its basis, and every note-based entry its record's words.
+check("every committed entry has a basis, and every note-based one its record's evidence text",
+      all(e.get("evidence_basis") in ("record", "note") for e in E)
+      and all(e.get("evidence_text") for e in E if e.get("evidence_basis") == "note"))
 
 # 6. Both readers read it: the COR still needed group M and the outline_source_found hunt kind.
 csn = open(os.path.join(ROOT, "kb", "_cor_still_needed.py"), encoding="utf-8").read()
