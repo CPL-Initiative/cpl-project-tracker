@@ -1,0 +1,78 @@
+{
+  "before_1440": {
+    "faq": 46,
+    "blank": [],
+    "order": [
+      "contents",
+      "institutions",
+      "qualify",
+      "lede",
+      "outcomes",
+      "timeline",
+      "allocation",
+      "earning",
+      "choices",
+      "questions"
+    ],
+    "links": 28,
+    "review": false,
+    "scrollX": false
+  },
+  "after_1440": {
+    "faq": 48,
+    "blank": [],
+    "order": [
+      "contents",
+      "institutions",
+      "qualify",
+      "lede",
+      "outcomes",
+      "timeline",
+      "allocation",
+      "earning",
+      "choices",
+      "questions"
+    ],
+    "links": 28,
+    "review": false,
+    "scrollX": false
+  },
+  "before_390": {
+    "faq": 46,
+    "blank": [],
+    "order": [
+      "contents",
+      "institutions",
+      "qualify",
+      "lede",
+      "outcomes",
+      "timeline",
+      "allocation",
+      "earning",
+      "choices",
+      "questions"
+    ],
+    "links": 28,
+    "review": false,
+    "scrollX": false
+  },
+  "after_390": {
+    "faq": 48,
+    "blank": [],
+    "order": [
+      "contents",
+      "institutions",
+      "qualify",
+      "lede",
+      "outcomes",
+      "timeline",
+      "allocation",
+      "earning",
+      "choices",
+      "questions"
+    ],
+    "links": 28,
+    "review": false,
+    "scrollX": false
+  }
+}

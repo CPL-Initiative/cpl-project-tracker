@@ -3328,6 +3328,7 @@ jobs:
         run: |
           source scripts/test_group.sh
           python3 tests/funding_config_edit_apply_test.py
+          python3 tests/funding_one_text_update_rollback_test.py
           python3 tests/funding_consolidated_measures_test.py
           python3 tests/funding_cpl_types_test.py
           python3 tests/funding_cr_backlog_test.py

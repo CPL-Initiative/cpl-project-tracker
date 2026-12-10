@@ -243,6 +243,7 @@
     "first_light_tab.test.js": 59,
     "funding_explainer_defaults.test.js": 18,
     "funding_model_page.test.js": 86,
+    "funding_one_text_update_plan.test.js": 35,
     "governance.test.js": 91,
     "governance_docs_panel.test.js": 39,
     "gr_deep_analysis.test.js": 77,
