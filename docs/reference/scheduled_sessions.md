@@ -103,7 +103,7 @@ younger than 90 minutes): post nothing, change nothing, and end with the line it
 release, since the lock is not its own. A lock older than 90
 minutes is stale; the script takes it over and prints so, and the run says so in its first message. A run that took
 the lock ends, on every path (an early end or a failure included), with `python3 scripts/queue_lock.py release "<lock name>"`,
-the same string it acquired with; release frees only a lock that name holds. A run that got exit 3 never runs release.
+the same string it acquired with; release frees only a lock that name holds. A run that got exit 3 never runs release. Exit 2 means the command was malformed (a word other than acquire or release, or no lock name): nothing was taken, so the run fixes the command and runs it again rather than carrying on without the lock (S789, #4498).
 **A run never waits on an approval prompt:** a step that needs Sam's approval (a SQL query, for one) is skipped, its
 exact command goes in the handoff for Sam's morning, and the run files or updates a hunt row in
 `kb/reference/area_hunt_seeds.json` with that exact command, owner Sam and a recheck date of the next day; then it
