@@ -1,10 +1,9 @@
-{"schema":1,"college":"Lassen College","slug":"lassen","basis":"live","census_at":"2026-12-10 15:47Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Lassen College","slug":"lassen","basis":"live","census_at":"2026-12-10 23:57Z","correction_rules":true,"programs":[
 {"cn":"35223","title":"Career Pathway Entry","award":null,"cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"07168","title":"Drug & Alcohol Paraprofessional","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"35216","title":"High School Equivalency","award":null,"cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"18331","title":"IGETC","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"21605","title":"Drug & Alcohol Paraprofessional","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
-{"cn":"09319","title":"Human Services","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},
 {"cn":"19376","title":"Human Services","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"40583","title":"IT Support Professional","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]}
 ]}

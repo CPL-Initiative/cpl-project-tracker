@@ -1,4 +1,4 @@
-{"schema":1,"college":"Ohlone College","slug":"ohlone","basis":"live","census_at":"2026-12-10 15:47Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Ohlone College","slug":"ohlone","basis":"live","census_at":"2026-12-10 23:57Z","correction_rules":true,"programs":[
 {"cn":"01244","title":"Accounting","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"01249","title":"Administrative Assistant","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"18803","title":"Biotechnology: Cell Production/Fermentation","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -30,16 +30,12 @@
 {"cn":"22193","title":"Business Supervision/Management","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]},
 {"cn":"38496","title":"Business Support Specialist I","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"38834","title":"Business Support Specialist II","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
-{"cn":"42776","title":"Community Mental Health Preparation","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"A","bar":10,"flags":["likely_discontinued"],"college_can_correct":true},
 {"cn":"38975","title":"Computer Aided Design Skills: AutoCAD and SolidWorks","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"37490","title":"Computer Fundamentals","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"01254","title":"Computer Studies","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"22198","title":"Computer Studies","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"37259","title":"Customer Service Academy","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]},
 {"cn":"37261","title":"Customer Service: Communication and Writing","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
-{"cn":"37260","title":"Customer Service: Team Building","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"A","bar":10,"flags":["likely_discontinued"],"college_can_correct":true},
-{"cn":"40371","title":"DRE Exam Preparation","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"A","bar":10,"flags":["likely_discontinued"],"college_can_correct":true},
-{"cn":"38660","title":"Effective Job Search Skills","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"A","bar":10,"flags":["likely_discontinued"],"college_can_correct":true},
 {"cn":"40405","title":"Entrepreneurial Business Advanced Food Services (EBB)","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"38226","title":"Entrepreneurial Business Basics","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"42090","title":"Entrepreneurship","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},

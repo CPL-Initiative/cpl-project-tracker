@@ -1,4 +1,4 @@
-{"schema":1,"college":"San Diego College of Continuing Education","slug":"san_diego_of_continuing_education","basis":"live","census_at":"2026-12-10 15:47Z","correction_rules":true,"programs":[
+{"schema":1,"college":"San Diego College of Continuing Education","slug":"san_diego_of_continuing_education","basis":"live","census_at":"2026-12-10 23:57Z","correction_rules":true,"programs":[
 {"cn":"24309","title":"Account Clerk Program","award":null,"cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"24278","title":"Administrative Assistant Program","award":null,"cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"30382","title":"Air Conditioning and Heating Program","award":null,"cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -24,20 +24,10 @@
 {"cn":"24308","title":"Web Server Program","award":null,"cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"35141","title":"Web Server Technologies and Applications Program","award":null,"cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"24240","title":"Appliance/Refrigeration/Air Conditioning Repair Program","award":null,"cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
-{"cn":"33871","title":"Culinary Arts and Sciences Program","award":null,"cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"A","bar":10,"flags":["likely_discontinued"],"college_can_correct":true},
-{"cn":"24124","title":"Data Entry Specialist Program","award":null,"cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"A","bar":10,"flags":["likely_discontinued"],"college_can_correct":true},
 {"cn":"24204","title":"Food Preparation for Health Care Professionals Program","award":null,"cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
-{"cn":"24313","title":"Front Desk/Office Assistant Program","award":null,"cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"A","bar":10,"flags":["likely_discontinued"],"college_can_correct":true},
 {"cn":"24206","title":"General Educational Development Program","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"24067","title":"Medical Office Assistant Program","award":null,"cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
-{"cn":"39774","title":"Motion and Video Production","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},
-{"cn":"24086","title":"Multimedia Specialist Program","award":null,"cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"A","bar":10,"flags":["likely_discontinued"],"college_can_correct":true},
 {"cn":"24101","title":"Network Security Specialist Certificate Program","award":null,"cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
-{"cn":"35838","title":"Office Assistant II","award":null,"cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"A","bar":10,"flags":["likely_discontinued"],"college_can_correct":true},
 {"cn":"24337","title":"Pre-Vocational English as a Second Language (VESL) Program","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
-{"cn":"24336","title":"Professional Bakeshop Skills Program","award":null,"cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
-{"cn":"33750","title":"Server Essentials Program","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"A","bar":10,"flags":["likely_discontinued"],"college_can_correct":true},
-{"cn":"35965","title":"Virtual Datacenter","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"A","bar":10,"flags":["likely_discontinued"],"college_can_correct":true},
-{"cn":"24141","title":"Web Specialist Program","award":null,"cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"A","bar":10,"flags":["likely_discontinued"],"college_can_correct":true},
-{"cn":"35140","title":"Windows System Administration","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]}
+{"cn":"24336","title":"Professional Bakeshop Skills Program","award":null,"cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]}
 ]}

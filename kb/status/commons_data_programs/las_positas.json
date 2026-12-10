@@ -1,4 +1,4 @@
-{"schema":1,"college":"Las Positas College","slug":"las_positas","basis":"live","census_at":"2026-12-10 15:47Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Las Positas College","slug":"las_positas","basis":"live","census_at":"2026-12-10 23:57Z","correction_rules":true,"programs":[
 {"cn":"45080","title":"Achievement in Community College for ESL Students","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]},
 {"cn":"09219","title":"Automotive Chassis","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"30408","title":"Biology: Allied Health","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},

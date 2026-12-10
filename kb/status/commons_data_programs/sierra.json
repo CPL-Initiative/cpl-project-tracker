@@ -1,4 +1,4 @@
-{"schema":1,"college":"Sierra College","slug":"sierra","basis":"live","census_at":"2026-12-10 15:47Z","correction_rules":false,"programs":[
+{"schema":1,"college":"Sierra College","slug":"sierra","basis":"live","census_at":"2026-12-10 23:57Z","correction_rules":false,"programs":[
 {"cn":"10794","title":"Accounting","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"04306","title":"Administration of Justice - Corrections","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"10795","title":"Administration of Justice - Corrections","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -64,7 +64,6 @@
 {"cn":"04288","title":"Welding Technology","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"10897","title":"Welding Technology","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"13939","title":"Women's Studies","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"21523","title":"Accounting","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"A","bar":10,"flags":["likely_discontinued"],"college_can_correct":true},
 {"cn":"21533","title":"Applied Art and Design: Digital Media","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"21568","title":"Computer Science - Embedded Systems","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"07964","title":"Computer Science: Management Information Systems","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
@@ -78,7 +77,6 @@
 {"cn":"21537","title":"IT: Business Information Worker","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"31226","title":"Mathematics","award":"A.S. T Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"32010","title":"Physics","award":"A.S. T Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"37688","title":"Taxation","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"A","bar":10,"flags":["likely_discontinued"],"college_can_correct":true},
 {"cn":"39208","title":"UCTP: Physics","award":"A.S. T Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"14578","title":"Watershed Ecology","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"21521","title":"Watershed Ecology","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},

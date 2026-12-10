@@ -1,7 +1,5 @@
-{"schema":1,"college":"Rio Hondo College","slug":"rio_hondo","basis":"live","census_at":"2026-12-10 15:47Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Rio Hondo College","slug":"rio_hondo","basis":"live","census_at":"2026-12-10 23:57Z","correction_rules":true,"programs":[
 {"cn":"37723","title":"American Sign Language","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"24090","title":"California Conditional Real Estate License Certificate of Completion","award":null,"cause":"no_closed_list","lever":"program_course_file_refresh","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},
-{"cn":"03200","title":"Carpenter Apprenticeship Program","award":null,"cause":"no_closed_list","lever":"program_course_file_refresh","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},
 {"cn":"09144","title":"Computer Information Technology: Microcomputer Specialist","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"35820","title":"Heavy Equipment Diesel Engines Technician","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"35824","title":"Heavy Equipment Electronics Technician","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -9,7 +7,6 @@
 {"cn":"35821","title":"Heavy Equipment Powertrains Technician","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"30039","title":"Heavy Equipment Service Technician","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"30038","title":"Heavy Equipment Technology","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"03197","title":"Operating Engineers Apprenticeship","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},
 {"cn":"24350","title":"Welding Technology","award":null,"cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"34004","title":"Automotive Technology","award":"Baccalaureate of Science (B.S.) Degree.","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"17757","title":"Civil Design Technology","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},

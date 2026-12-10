@@ -1,10 +1,9 @@
-{"schema":1,"college":"Pasadena City College","slug":"pasadena_city","basis":"live","census_at":"2026-12-10 15:47Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Pasadena City College","slug":"pasadena_city","basis":"live","census_at":"2026-12-10 23:57Z","correction_rules":true,"programs":[
 {"cn":"03104","title":"ACCOUNTING - CERTIFIED BOOKKEEPER","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"22579","title":"ACCOUNTING - CERTIFIED BOOKKEEPER","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"10335","title":"Applied Arts Divisional Major","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"32020","title":"ARCHITECTURE","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"14689","title":"AUTOMOTIVE TECHNOLOGY - POWERTRAIN TECHNICIAN","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"33406","title":"BASIC WORKFORCE READINESS FOR DEVELOPMENTALLY DISABLED ADULTS","award":null,"cause":"no_closed_list","lever":"program_course_file_refresh","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},
 {"cn":"24043","title":"Business Office Systems Program","award":null,"cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"32764","title":"Certificate of Completion in Secondary Education","award":null,"cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"11544","title":"CHDV: Preschool Music Education","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -44,8 +43,6 @@
 {"cn":"03123","title":"CAD DESIGNER - MECHANICAL DESIGN & FABRICATION - LEVEL 2","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"43088","title":"CAD/BIM DESIGNER - BUILDING DESIGN & ENVIRONMENT - LEVEL 2","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"09352","title":"Construction Inspection","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"16745","title":"Cosmetology - Instructional Techniques in Cosmetology","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"A","bar":10,"flags":["likely_discontinued"],"college_can_correct":true},
-{"cn":"42972","title":"Digitization Skills for Libraries and Cultural Heritage Institutions","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"A","bar":10,"flags":["likely_discontinued"],"college_can_correct":true},
 {"cn":"42197","title":"ESLN Beginning - Intermediate Condensed (Levels 1-3)","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"03163","title":"Fire Technology","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"22652","title":"Fire Technology","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"page_not_found","lever":"reader_page_search","url":null},
@@ -53,7 +50,6 @@
 {"cn":"36463","title":"Manufacturing Engineering Technician","award":"Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"22633","title":"MEDICAL ASSISTING - MEDICAL OFFICE ADMINISTRATION","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"33423","title":"PRE-APPRENTICESHIP IN BUILDING TRADES AND CONSTRUCTION INDUSTRY","award":null,"cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
-{"cn":"39026","title":"Special Education Assistant - Level 1","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},
 {"cn":"41034","title":"Yoga Instructor Training","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"36784","title":"Yoga Teacher Training","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null}
 ]}

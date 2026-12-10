@@ -1,4 +1,4 @@
-{"schema":1,"college":"Clovis Community College","slug":"clovis_community","basis":"live","census_at":"2026-12-10 15:47Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Clovis Community College","slug":"clovis_community","basis":"live","census_at":"2026-12-10 23:57Z","correction_rules":true,"programs":[
 {"cn":"33471","title":"Criminal Justice: Law Enforcement","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"33930","title":"Criminology-Corrections","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"33474","title":"English","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -9,7 +9,6 @@
 {"cn":"33460","title":"Business Administration: Accounting","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"33461","title":"Business Administration: Information Systems Management","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"37081","title":"Cyber Security","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"35845","title":"Food Safety and Quality Technician","award":"Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"A","bar":10,"flags":["likely_discontinued"],"college_can_correct":true},
 {"cn":"33484","title":"Liberal Arts & Sciences: Arts & Humanities","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"33485","title":"Liberal Arts & Sciences: Natural Sciences","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"44163","title":"Preparation for Career","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},

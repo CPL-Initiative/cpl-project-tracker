@@ -1,4 +1,4 @@
-{"schema":1,"college":"Shasta College","slug":"shasta","basis":"live","census_at":"2026-12-10 15:47Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Shasta College","slug":"shasta","basis":"live","census_at":"2026-12-10 23:57Z","correction_rules":true,"programs":[
 {"cn":"09498","title":"Agriculture","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"06429","title":"Computer Aided Drafting Technology","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"19646","title":"Computer Aided Drafting Technology","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -12,19 +12,6 @@
 {"cn":"41937","title":"PLC Automation","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"06435","title":"Theatre Arts","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"30486","title":"Agriculture Business","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"19643","title":"Computer and Information Systems - Network Administration","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},
-{"cn":"18150","title":"General Studies - Fire - Wildland Fire Behavior","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},
-{"cn":"18157","title":"General Studies - Language Arts","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},
-{"cn":"18158","title":"General Studies - Natural Sciences","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},
-{"cn":"18160","title":"General Studies - Social Sciences","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},
-{"cn":"18624","title":"General Studies: Climatological & Meteorological Studies","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},
 {"cn":"32486","title":"Physics","award":"A.S. T Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"18083","title":"University Studies - Biological Sciences","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},
-{"cn":"18088","title":"University Studies - Humanities","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},
-{"cn":"18089","title":"University Studies - Language Arts","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},
-{"cn":"18092","title":"University Studies - Multicultural Studies","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},
-{"cn":"18096","title":"University Studies - Quantitative Reasoning","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},
-{"cn":"18097","title":"University Studies - Social Sciences","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},
-{"cn":"18657","title":"University Studies: Meteorology/Climatology","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},
 {"cn":"06441","title":"Vocational Nursing","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null}
 ]}

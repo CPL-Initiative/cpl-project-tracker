@@ -1,9 +1,6 @@
-{"schema":1,"college":"Orange Coast College","slug":"orange_coast","basis":"live","census_at":"2026-12-10 15:47Z","correction_rules":true,"programs":[
-{"cn":"37914","title":"Associate Preschool Teacher","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},
+{"schema":1,"college":"Orange Coast College","slug":"orange_coast","basis":"live","census_at":"2026-12-10 23:57Z","correction_rules":true,"programs":[
 {"cn":"22396","title":"Construction Technology: Master Construction Specialist","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"22425","title":"Early Childhood Education: Infant & Toddler","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},
 {"cn":"11641","title":"Early Childhood Education: Preschool Teacher","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"22423","title":"Early Childhood Education: Preschool Teacher","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},
 {"cn":"08662","title":"Food and Nutrition","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"22433","title":"Hotel Management: Room Operations Specialist","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"08634","title":"Manufacturing Technology: CNC Machine Operator","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},

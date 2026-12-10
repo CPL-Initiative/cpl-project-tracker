@@ -1,4 +1,4 @@
-{"schema":1,"college":"Southwestern College","slug":"southwestern","basis":"live","census_at":"2026-12-10 15:47Z","correction_rules":false,"programs":[
+{"schema":1,"college":"Southwestern College","slug":"southwestern","basis":"live","census_at":"2026-12-10 23:57Z","correction_rules":false,"programs":[
 {"cn":"05374","title":"Accounting","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"20615","title":"Architecture Technology","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"35846","title":"Associate in Arts in Economics for Transfer","award":"A.A- T Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -27,7 +27,6 @@
 {"cn":"31826","title":"English","award":"A.A- T Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"05427","title":"Environmental Health and Safety Studies","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]},
 {"cn":"20616","title":"Environmental Management","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]},
-{"cn":"39701","title":"Family Child Care Business Provider","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"A","bar":10,"flags":["likely_discontinued"],"college_can_correct":true},
 {"cn":"08151","title":"Floral Design","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"17889","title":"Hospitality: Culinary Arts-Food Services Management-Basic","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"38051","title":"International Business","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
