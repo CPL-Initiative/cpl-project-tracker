@@ -31,6 +31,10 @@ What this pins, in order of how expensive each would be to get wrong:
      read 9 against 47 in MAP while the count leaned on titles alone. It counts
      once beside another channel, and an absent or false nc_mode counts nothing.
      The count runs after the nightly refresh of the table it reads.
+ 10. ONLY A QUALIFYING TYPE COUNTS BY MODE OF LEARNING (Sam, 2026-12-10, #4510 PR 1): Credit By Exam,
+     Industry Certification and Portfolio Review. Standardized Assessment and Other count only through a
+     mirrored channel or a confirmed crosswalk row; a payload with no cpl_type keeps the earlier count; the
+     run prints a receipt of IDs and counts.
   8. A COLD RPC GETS A SECOND TRY. PostgREST cancels at the authenticator's 8 s and
      answers 500 (2026-10-25 11:40Z); the retry answers warm. A 4xx is not retried.
 
@@ -277,6 +281,77 @@ def main():
           and "5 days ago" in (bfp.exhibits_stale_warning({"exhibits_synced_at": "2026-11-07T06:20:00+00:00"}, d0) or "")
           and bfp.exhibits_stale_warning({"exhibits_synced_at": "2026-11-12T06:20:00+00:00"}, d0) is None
           and bfp.exhibits_stale_warning({}, d0) is None)
+
+    # ── 10. only a qualifying type counts by mode of learning (Sam, 2026-12-10, #4510 PR 1) ──
+    # Channel 5 counts Credit By Exam, Industry Certification and Portfolio Review alone; a mirrored match (title,
+    # CDCP twin, attested list) and a confirmed crosswalk row keep counting whatever the type; a payload with no
+    # cpl_type keeps the earlier count.
+    fx10 = json.loads(json.dumps(FIXTURE))
+    fx10["exhibits"] += [
+        dict(ex("Cabrillo College", "C-30", "AP English Language", "ap english language", []),
+             nc_mode=True, cpl_type="Standardized Assessment"),                               # mode only: dropped
+        dict(ex("Cabrillo College", "C-31", "AP Drafting", "ap drafting", ["blueprint reading"]),
+             nc_mode=True, cpl_type="Standardized Assessment"),                               # CDCP twin: kept
+        dict(ex("Cabrillo College", "C-32", "Noncredit Welding", "noncredit welding", []),
+             nc_mode=True, cpl_type="Other"),                                                 # mode only: dropped
+        dict(ex("Cabrillo College", "C-33", "Shop Safety", "shop safety", []),
+             nc_mode=False, cpl_type="Other"),                                                # crosswalk: kept
+        dict(ex("Cabrillo College", "C-34", "ESL Final Exam", "esl final exam", []),
+             nc_mode=True, cpl_type="Credit By Exam"),                                        # qualifying: kept
+        dict(ex("Cabrillo College", "C-35", "OSHA 10", "osha 10", []),
+             nc_mode=True, cpl_type="Industry Certification"),                                # qualifying: kept
+        dict(ex("Cabrillo College", "C-36", "Garden Portfolio", "garden portfolio", []),
+             nc_mode=True, cpl_type="Portfolio Review"),                                      # qualifying: kept
+    ]
+    xw10 = {"rows": [{"college": "Cabrillo College", "exhibit": "C-33", "status": "confirmed", "confirmed_by": "test",
+                      "courses": [{"code": "BP 400", "title_norm": "blueprint reading"}]}]}
+    p10, log10 = run_builder(fx10, xw10)
+    cab10 = p10["colleges"].get("Cabrillo", {}).get("nc_exh")
+    base = cab.get("nc_exh")
+    check("10a: a Standardized Assessment exhibit matched by mode of learning alone does not count; the three "
+          "qualifying types do (5 + C-31 + C-33 + C-34 + C-35 + C-36 = 10)",
+          cab10 == base + 5, f"got {cab10} against {base}")
+    fx10b = json.loads(json.dumps(fx10))
+    fx10b["exhibits"] = [e for e in fx10b["exhibits"] if e["xid"] != "C-31"]
+    p10b, _ = run_builder(fx10b, xw10)
+    check("10b: the same Standardized Assessment exhibit with a CDCP twin counts (the mirrored exemption): "
+          "taking C-31 away moves the count by one",
+          p10b["colleges"].get("Cabrillo", {}).get("nc_exh") == cab10 - 1)
+    fx10c = json.loads(json.dumps(fx10))
+    fx10c["exhibits"] = [e for e in fx10c["exhibits"] if e["xid"] != "C-32"]
+    p10c, _ = run_builder(fx10c, xw10)
+    check("10c: an Other exhibit matched by mode of learning alone does not count: taking C-32 away moves nothing",
+          p10c["colleges"].get("Cabrillo", {}).get("nc_exh") == cab10)
+    p10d, _ = run_builder(fx10, {"rows": []})
+    check("10d: a confirmed crosswalk row keeps an Other exhibit counted: without the row C-33 drops",
+          p10d["colleges"].get("Cabrillo", {}).get("nc_exh") == cab10 - 1)
+    fx10e = json.loads(json.dumps(fx10))
+    for e in fx10e["exhibits"]:
+        e.pop("cpl_type", None)
+    p10e, log10e = run_builder(fx10e, xw10)
+    check("10e: a payload without cpl_type keeps the earlier count: every Noncredit-mode exhibit counts (5 + 7 = 12)",
+          p10e["colleges"].get("Cabrillo", {}).get("nc_exh") == base + 7,
+          f"got {p10e['colleges'].get('Cabrillo', {}).get('nc_exh')}")
+    check("10f: the receipt counts by channel, names the dropped types, and lists each kept non-qualifying exhibit "
+          "with its type and channel; an untyped payload says so",
+          "nc receipt: counted by channel" in log10 and "Other=1, Standardized Assessment=1" in log10 and
+          "Cabrillo | C-31 | Standardized Assessment | cdcp_twin" in log10 and
+          "Cabrillo | C-33 | Other | crosswalk" in log10 and "C-30" not in log10 and
+          "carries no cpl_type" in log10e)
+    check("10g: the receipt carries exhibit IDs and counts, never a title",
+          "AP English" not in log10 and "AP Drafting" not in log10 and "Shop Safety" not in log10)
+    check("10h: the SQL returns cpl_type per exhibit", "min(cpl_type) as cpl_type" in sql and "'cpl_type', cpl_type" in sql)
+    trig = dict(ln.split("=", 1) for ln in open(os.path.join(ROOT, "kb", "migrations", ".apply"), encoding="utf-8")
+                .read().splitlines() if "=" in ln and not ln.startswith("#"))
+    mig = os.path.join(ROOT, "kb", "migrations", "2026-12-10_s791_cpl_funding_nc_counts_cpl_type.sql")
+    rb = mig.replace(".sql", "_rollback.sql")
+    if trig.get("file", "").endswith("s791_cpl_funding_nc_counts_cpl_type.sql"):
+        ms, rs = open(mig, encoding="utf-8").read(), open(rb, encoding="utf-8").read()
+        check("10i: the migration and its rollback each close the function (Rule 10 b2); only the migration "
+              "returns cpl_type",
+              all("revoke all on function public.cpl_funding_nc_counts() from public, anon, authenticated;" in t and
+                  "grant execute on function public.cpl_funding_nc_counts() to service_role;" in t for t in (ms, rs))
+              and "'cpl_type', cpl_type" in ms and "'cpl_type'" not in rs)
 
     print(f"\n{checks[0] - len(failures)}/{checks[0]} passed")
     sys.exit(1 if failures else 0)
