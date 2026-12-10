@@ -10,15 +10,20 @@
 -- once a live read confirms pg_cron is enabled and the migration role may create the runner's backup table in the cron
 -- schema: cron.schedule inserts into cron.job, which the runner's safety nets count, so the header declares those two
 -- rows for the first apply. A re-apply unschedules and reschedules (four rows) and needs the header changed.
--- Without pg_cron it raises, so the runner rolls back and nothing half-applies.
+-- S789 (2026-12-10): the live read found pg_cron not installed (1.6.4 available), so this file enables it first, in the
+-- same transaction: if the runner cannot back up cron.job or schedule, the whole file rolls back, the extension with it.
+-- The runner backs up cron.job BEFORE this file runs, so pg_cron must already be installed: step 1 is
+-- 2026-12-10_s789_enable_pg_cron.sql, applied on its own first; the create extension below is then a no-op.
+-- At that read 3,324 chat_interactions rows were older than 90 days; the first nightly run deletes them.
 --
 -- Backup per docs/reference/branch_policy.md: this is a standing delete, not a one-off, so the safety net is the window
 -- itself and the undo line below; no copy of the deleted text is kept (a copy would keep the personal details the
 -- delete exists to drop).
+create extension if not exists pg_cron with schema pg_catalog;
 do $$
 begin
   if not exists (select 1 from pg_extension where extname = 'pg_cron') then
-    raise exception 'pg_cron is not enabled: enable it in Database > Extensions, then apply this file.';
+    raise exception 'pg_cron did not install: enable it in Database > Extensions, then apply this file.';
   end if;
   perform cron.unschedule(jobid) from cron.job where jobname = 'sierra-chat-retention';
   perform cron.schedule('sierra-chat-retention', '17 3 * * *',
@@ -28,3 +33,4 @@ begin
     $job$delete from public.chat_quota where day < current_date - 7$job$);
 end $$;
 -- Undo: select cron.unschedule(jobid) from cron.job where jobname in ('sierra-chat-retention', 'sierra-chat-quota-sweep');
+-- (and, if no other job uses it: drop extension pg_cron;)

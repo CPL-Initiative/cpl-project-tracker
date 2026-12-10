@@ -16,7 +16,7 @@ against stubs of the Supabase roles and gates, and proves:
     feedback row's question still equals its chat_interactions twin (the Training tab's join);
   * the dry run returns counts only and writes nothing;
   * the rollback drops the triggers and functions and keeps the rows and chat_quota; the forward file re-applies;
-  * the retention file refuses without pg_cron and changes nothing;
+  * the retention file enables pg_cron itself, and where it cannot, refuses and changes nothing;
   * the reference doc names the deployed model and limit and drops the retired limitations (no Postgres needed).
 
 It needs Postgres binaries (see tests/library_publishing_sql_proof.py, whose Cluster it uses); with none it prints SKIP
@@ -231,10 +231,11 @@ def main():
                             "set role anon; set test.team_pass = 'on';")
         check("the triage status write still works", ok, err)
 
-        # ── retention without pg_cron ──
+        # ── retention where pg_cron cannot be installed (S789: the file now enables it itself) ──
         n = c.psql("select count(*) from public.chat_interactions;")[1]
         ok, _, err = c.psql(open(RETENTION).read())
-        check("the retention file refuses without pg_cron", not ok and "pg_cron is not enabled" in err, err)
+        check("the retention file enables pg_cron in the file, and refuses where it cannot",
+              "create extension if not exists pg_cron" in open(RETENTION).read() and not ok and "pg_cron" in err, err)
         check("and changes nothing", c.psql("select count(*) from public.chat_interactions;")[1] == n)
 
         # ── rollback ──
