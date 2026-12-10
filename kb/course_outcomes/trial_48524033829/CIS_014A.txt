@@ -1,0 +1,138 @@
+Course Outline of Record
+CIS 014A Internet Principles and Protocols
+Revision Date:
+11/16/2022
+Effective Term:
+2023 Fall Semester
+Course Credit Status
+D - Credit – Degree Applicable
+Units:
+3.000
+Catalog Description:
+Students will study the principles and protocols of the Internet. Students learn methods used to move data from one location to another over the Internet including TCP/IP, Internet security, routing, DHCP, DNS, and VPN.
+Instruction Methodology:
+Laboratory/Studio/Activity
+Lecture And/Or Discussion
+Weekly Lecture Contact Hours
+2.500
+Weekly Lab/Activity/Studio Contact Hours
+1.500
+Total Contact Hours:
+72.000
+Homework Hours:
+5.000
+Grading:
+Letter Grade Only
+Course Prerequisite:
+None
+Course Corequisite:
+None
+Recommended Preparation:
+CIS 041
+Advisory Reading and Writing Levels:
+RW 3 = One level below ENGL C1000 Academic Reading and Writing
+Advisory Math Levels:
+3 = completion of Intermediate Algebra or equivalent
+Repeatability:
+Status: A - Non-active participatory; may not be repeated
+Times Repeatable: 0
+Student Learning Outcomes:
+Describe the difference between straight through and crossover RJ-45 cables.
+Compare and contrast various interconnection hardware, such as hubs, bridges, switches, and routers.
+
+Distinguish between IPv4 and IPv6 addresses and subnet masks.
+
+Differentiate between static and dynamic routes.
+Evaluate one or more selected network security methods.
+
+Course Lecture Content:
+Network Topologies
+The Open Systems Interconnect (OSI) Model
+Physical Layer-Twisted-Pair Cables
+Unshielded twisted-pair
+Terminating cables
+Crossover patch cables
+Physical Layer-Fiber Optics
+Fiber attenuation and dispersion
+Optical components and networking
+Safety
+Wireless Networking
+The IEEE 802.11 Standard
+Bluetooth, WiMAX, and RFID
+Point-to-point and point-to-multipoint
+Interconnecting The LANs
+Network hub
+Network bridge
+Network switch
+Routers
+Transmission Control Protocol / Internet Protocol (TCP/IP)
+Application Layer
+Transport Layer
+Internet Layer
+Network Interface Layer
+Number conversions
+IPv4 addressing
+Subnet masks
+CIDR blocks
+IPv6 addressing
+Router Fundamentals
+EXEC mode
+Privileged EXEC mode
+Virtual LANs
+Spanning Tree Protocol
+Network management
+Routing Protocols
+Static routing
+Dynamic routing protocols
+Link-state protocols
+Hybrid protocols
+Routing Information Protocol (RIP)
+Connecting the Internet
+Modems-Analog, Cable, DSL
+Ethernet
+Dynamic Host Control Protocol (DHCP)
+Domain Name Servers (DNS)
+Analyzing Computer Networks
+Inspecting data packets
+Troubleshooting interfaces
+Network Security
+Password cracking
+Packet sniffing
+Viruses and worms
+Denial of Service (DOS) attacks
+Antivirus software
+Firewalls
+Virtual Private Network (VPN)
+VPN Tunneling Protocols
+Configuring remote access VPN server
+Configuring a remote client VPN
+Course Lab Content:
+Creating an office local area network (LAN)
+Building and testing RJ-45 patch and cross-over cables
+Writing a proposal for a wireless network solution
+Analyzing subnet addresses
+Configuring a ROUTER using the Command Line Interface (CLI)
+Configuring a SWITCH using the Command Line Interface (CLI)
+Configuring static routes
+Configuring RIPv2 routing
+Configuring Static and RIP routing
+Configuring a static VLAN
+Configuring a Windows Firewall
+Build a routing table
+Methods of Evaluation:
+Class Work, Exams/Tests, Homework, Lab Activities, Other, Problem Solving, Projects, Quizzes, Skills Demonstration,
+Critical Thinking Example #1
+Establish connectivity to various networks using different Internet protocols in
+the lab or using home computers.
+
+Representative Textbooks
+Pyles, Jeffrey L. Carrell, Ed Tittel. 2017 Guide to TCP/IP: IPv6 and IPv4. Cengage
+Instructor provided resources and materials.
+Homework and Other Out-of-Class Assignments
+1. Reading textbook
+2. Problem solving exercises
+3. Reading-based writing assignments
+4. Preparing for quizzes and exams
+
+Critical thinking example(s):
+Create a written strategy for converting a network from IPV4 to IPV6.

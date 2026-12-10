@@ -1,4 +1,4 @@
-index=kb/course_outline_index/index_48525017120.json
-slugs=santa_barbara_city
-parts=2
-run=2026-12-10T10:30Z S788n Santa Barbara City College full read (hunt-courses-sbcc-curriqunet): report 316 for each of the 1,358 courses the program records name, one page every 3 seconds or slower in two parts. Trial 48523964837 read five pages, SLOs and objectives on all five, counted by eye from the filed pages
+index=kb/course_outline_index/index_48523095129.json
+slugs=san_jose_city
+parts=1
+run=2026-12-10T10:33Z S788n San Jose City College full read (#4474 ask 4, hunt-courses-sjcc-clovis-outline-leads): report 352 for each of the 603 courses the program records name, one page every 3 seconds or slower in one part. Trial 48525417151 read five pages with the SLO cut: 4, 5, 3, 5 and 4 outcomes, each count read by eye off the filed page; the report prints no objectives

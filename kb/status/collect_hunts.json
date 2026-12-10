@@ -2,15 +2,15 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 292,
-  "frees": 41503,
+  "rows": 293,
+  "frees": 41182,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 6,
-   "courses": 41503,
+   "courses": 41182,
    "credentials": 881,
-   "other": 4682,
+   "other": 4707,
    "programs": 2197
   },
   "kinds": {
@@ -19,20 +19,20 @@
     "frees": 31055
    },
    "reader_fix": {
-    "rows": 6,
-    "frees": 1776
+    "rows": 7,
+    "frees": 1801
    },
    "outline_source_found": {
     "rows": 18,
     "frees": 15632
    },
    "outline_source": {
-    "rows": 23,
-    "frees": 16520
+    "rows": 22,
+    "frees": 15872
    },
    "outline_reread": {
-    "rows": 42,
-    "frees": 6448
+    "rows": 43,
+    "frees": 6775
    },
    "programs_source_stale": {
     "rows": 1,
@@ -1265,33 +1265,6 @@
    "key": "outline_source_found|Oxnard College"
   },
   {
-   "kind": "outline_source",
-   "college": "San Jose City College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census recorded unreached at sjcc.curricunet.com",
-   "found_on": "2026-12-06",
-   "frees": {
-    "n": 648,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "ACCTG 020",
-    "ACCTG 021",
-    "ACCTG 030"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_source|San Jose City College"
-  },
-  {
    "kind": "outline_source_found",
    "college": "Folsom Lake College",
    "source": "Course outlines, flc.losrios.edu program pages, e.g. https://scc.losrios.edu/<slug>?tab=2 (index /academics/programs-majors)",
@@ -1853,6 +1826,33 @@
     "No source"
    ],
    "key": "outline_reread|San Diego City College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "San Jose City College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census recorded unreached at sjcc.curricunet.com",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 327,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-13",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCTG 020",
+    "ACCTG 021",
+    "ACCTG 030"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|San Jose City College"
   },
   {
    "area": "programs",
@@ -4081,6 +4081,34 @@
    ],
    "pillar": "Collect",
    "from": "S776n night run, the 10:12Z firing of 2026-12-07 (docs/session_777_handoff.md)"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-load-drops-read-load-flag",
+   "key": "hunt-courses-load-drops-read-load-flag",
+   "kind": "reader_fix",
+   "college": "Statewide",
+   "source": "kb/_course_outcomes_load.py (the loader reads no row's load_flag); kb/course_outcomes/cos/read_48490909051_p1of1.json (25 rows with load_flag objectives_only_slo_link); the live SELECT on kb/receipts/course_outcomes_cos_48515232472.json; COBIx's note 1 on #4488 at e95aaacf",
+   "reason": "A read file's load_flag does not reach the loaded rows. College of the Sequoias's read flags 25 rows objectives_only_slo_link, and the load (run 48515232472) put that flag on 0 live rows: their objective rows carry pdf_outline_read only, so one filter on the flag finds nothing. Today cos is the only host folder whose read files set load_flag (25 rows). The fix: the loader carries a row's load_flag onto the rows it files for that course, with a test, and the 25 live rows gain the flag by a guarded update with a receipt that holds the before-values. This row stays until both are live, whatever happens to the 26 outlines on hunt-courses-sequoias-older-outlines-no-slos.",
+   "examples": [
+    "PEAC 002: load_flag objectives_only_slo_link in the read, pdf_outline_read only on the live objective row",
+    "BUS 295: the same",
+    "SPAN 280: the same"
+   ],
+   "found_on": "2026-12-10",
+   "recheck_on": "2026-12-12",
+   "owner": "COBI",
+   "frees": {
+    "n": 25,
+    "what": "rows"
+   },
+   "actions": [
+    "Carry load_flag in the loader",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S788n night run (the 08:12Z firing of 2026-12-10); COBIx's note 1 on #4488",
+   "leaves_when": "the loader carries a read row's load_flag, a test pins it, and a live SELECT finds objectives_only_slo_link on the 25 rows"
   },
   {
    "area": "exhibits",

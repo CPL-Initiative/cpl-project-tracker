@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-10T10:02:16Z",
+ "written_at": "2026-12-10T12:07:49Z",
  "rows": [
   {
    "key": "requirements",
@@ -355,7 +355,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-09T09:33:50Z",
+    "at": "2026-12-09T09:56:39Z",
     "every_hours": null
    },
    "facts": {
@@ -556,9 +556,9 @@
    ],
    "pair": [
     {
-     "n": 110502,
+     "n": 113198,
      "of": null,
-     "words": "outcomes read from 58,848 courses at 72 colleges",
+     "words": "outcomes read from 59,451 courses at 73 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -566,8 +566,8 @@
     "read from the public outline"
    ],
    "facts": {
-    "outcomes": 110502,
-    "courses": 58848,
+    "outcomes": 113198,
+    "courses": 59451,
     "colleges": [
      "allan_hancock",
      "antelope_valley",
@@ -634,6 +634,7 @@
      "san_diego_miramar",
      "san_diego_of_continuing_education",
      "san_joaquin_delta",
+     "san_jose_city",
      "santa_ana",
      "santa_barbara_city",
      "santiago_canyon",
@@ -642,11 +643,11 @@
      "west_los_angeles",
      "west_valley"
     ],
-    "reads": 138
+    "reads": 139
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-12-10T07:37:00Z",
+    "at": "2026-12-10T11:16:52Z",
     "every_hours": null
    },
    "sources": [

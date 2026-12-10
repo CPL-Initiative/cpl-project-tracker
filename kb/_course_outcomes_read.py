@@ -1505,6 +1505,34 @@ def host_objectives_end(row: dict) -> dict:
 OBJ_END_PARTS = ("host_objectives_end",)
 
 
+# The same for a host's SLOs (S788n). San Jose City College's Course Outline of Record (report 352 on
+# sjcc.curriqunet.com) prints "Student Learning Outcomes:" and goes straight on to "Course Lecture Content:", which the
+# base stop list does not name ("course content" and "lecture content" are there, the three words together are not), so
+# trial 48524033829 filed the lecture content, lab content and everything after as outcomes (IRON 100: 41 filed, 5
+# printed; PHOTO 009: 171 filed, 4 printed). Like the objectives cut, it runs on the parsed row, after read_one and in
+# reparse, never inside the base parse, and joins this host's fingerprint alone.
+SLO_END_BY_HOST = {"sjcc.curriqunet.com": re.compile(r"^course lecture content:?$", re.I)}
+
+
+def host_outcomes_end(row: dict) -> dict:
+    """The row with its outcomes cut at its host's own end heading (SLO_END_BY_HOST), the heading and every line after
+    it dropped, and the shape and fingerprint taken again; a row from any other host, or one whose outcomes never
+    reach that heading, comes back as it was."""
+    stop = SLO_END_BY_HOST.get(urllib.parse.urlparse(row.get("report") or "").netloc.lower())
+    items = row.get("outcomes") or []
+    if not stop:
+        return row
+    end = next((i for i, x in enumerate(items) if stop.match(x.strip())), None)
+    if end is None:
+        return row
+    kept = items[:end]
+    shape = "list" if len(kept) > 1 else ("paragraph" if kept else "none")
+    return {**row, "outcomes": kept, "shape": shape, "fingerprint": fingerprint(kept) if kept else None}
+
+
+SLO_END_PARTS = ("host_outcomes_end",)
+
+
 # College of the Sequoias' outline PDFs (S788n, COBIx's note on #4474). The Curriculum Committee page links each
 # outline under .../Curriculum-Committee/Outlines/; the PDF prints its objectives under "COS Course Objectives:" and
 # its SLOs under "Course Outcomes:", in mixed case, so Gavilan's caps headings (PDF_HEAD) never match them. An outline
@@ -1730,6 +1758,12 @@ def parser_fingerprint(host: str | None = None) -> str:
     if netloc in OBJ_END_BY_HOST:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in OBJ_END_PARTS]
         parts.append("OBJ_END=%r/%d" % (OBJ_END_BY_HOST[netloc].pattern, OBJ_END_BY_HOST[netloc].flags))
+    own = sorted(k for k in _OBJ_RECORD.REPORTS_WITHOUT_OBJECTIVES_BY_HOST if k.split("/")[0] == netloc)
+    if own:
+        parts.append("REPORTS_WITHOUT_OBJECTIVES_BY_HOST=%s" % json.dumps(own))
+    if netloc in SLO_END_BY_HOST:
+        parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in SLO_END_PARTS]
+        parts.append("SLO_END=%r/%d" % (SLO_END_BY_HOST[netloc].pattern, SLO_END_BY_HOST[netloc].flags))
     if netloc in SECTION_HOSTS:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in SECTION_PARTS]
         parts += ["%s=%r/%d" % (n, g[n].pattern, g[n].flags) for n in SECTION_PATTERNS]
@@ -1868,7 +1902,7 @@ def settle_row(rows: list[dict], row: dict) -> str:
     from the handed row, never the filed one: the second reader on #4307 found a trial's PDF page file written empty
     because rows[-1] had lost _text. Apart from the parser parts, so no fingerprint moves."""
     text = row.get("_text") or ""
-    rows[-1] = host_pdf_parse(host_objectives_end(rows[-1]), text)
+    rows[-1] = host_pdf_parse(host_outcomes_end(host_objectives_end(rows[-1])), text)
     return text
 
 
@@ -1909,7 +1943,7 @@ def reparse(folder: str) -> int:
         row.pop("groups", None)
         row.update(parse_page(page_html, text, page_system(row.get("report") or ""), row.get("report")),
                    offered_at=offered_at(text))
-        d["rows"][i] = host_objectives_end(apply_sections(row, page_html))
+        d["rows"][i] = host_outcomes_end(host_objectives_end(apply_sections(row, page_html)))
     d["summary"] = summarize(d["rows"])
     d["reparsed_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     d["reparsed_note"] = ("The filed pages parsed again by parse_page, the read's own parser at the time of the "
