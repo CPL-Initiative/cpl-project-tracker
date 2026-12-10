@@ -71,6 +71,14 @@ check("the cut joins San Jose City's fingerprint alone: every other host keeps t
       R.parser_fingerprint("https://sjcc.curriqunet.com/") != base_fp
       and all(R.parser_fingerprint(h) == base_fp for h in ("https://butte.curriqunet.com/", "https://sbcc.curriqunet.com/",
                                                            "https://sdccd.curriqunet.com/", None)))
+check("report 352 is recorded as printing no objectives, in the host's own record: the shared record, which every "
+      "host's fingerprint holds, is as it was",
+      not R.prints_objectives(REPORT) and R.prints_objectives(REPORT.replace("sjcc.", "butte."))
+      and "sjcc.curriqunet.com/352" in R._OBJ_RECORD.REPORTS_WITHOUT_OBJECTIVES_BY_HOST
+      and sorted(R._OBJ_RECORD.REPORTS_WITHOUT_OBJECTIVES) == ["ccsf.curricunet.com/28", "frc.curriqunet.com/485"])
+check("no trial page's text holds the word objective, so the record matches the pages",
+      not [c for c in EYE if "objective" in open(os.path.join(TRIAL, c.replace(" ", "_") + ".txt"),
+                                                 encoding="utf-8").read().lower()])
 src = open(os.path.join(ROOT, "kb", "_course_outcomes_read.py"), encoding="utf-8").read()
 check("the full read and the reparse both apply the cut, outside the base parser's parts",
       src.count("host_outcomes_end(host_objectives_end(") == 2 and "host_outcomes_end" not in R.PARSER_PARTS)

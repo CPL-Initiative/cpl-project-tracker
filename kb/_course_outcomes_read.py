@@ -1758,6 +1758,9 @@ def parser_fingerprint(host: str | None = None) -> str:
     if netloc in OBJ_END_BY_HOST:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in OBJ_END_PARTS]
         parts.append("OBJ_END=%r/%d" % (OBJ_END_BY_HOST[netloc].pattern, OBJ_END_BY_HOST[netloc].flags))
+    own = sorted(k for k in _OBJ_RECORD.REPORTS_WITHOUT_OBJECTIVES_BY_HOST if k.split("/")[0] == netloc)
+    if own:
+        parts.append("REPORTS_WITHOUT_OBJECTIVES_BY_HOST=%s" % json.dumps(own))
     if netloc in SLO_END_BY_HOST:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in SLO_END_PARTS]
         parts.append("SLO_END=%r/%d" % (SLO_END_BY_HOST[netloc].pattern, SLO_END_BY_HOST[netloc].flags))
