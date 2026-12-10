@@ -589,3 +589,13 @@ Deploying, Live (only once the page's own address answers), or Failed with the f
 ## Moved from docs/INDEX.md update history (S788 checkpoint)
 
 - 2026-12-08 (S780 SkyMarten, Sam's session, full checkpoint): #4332 (Innovation Showcase pages), #4333 (dash and fact sheet), #4334 (follow-ups, the programs-with-CPL count back in), #4336 (Commons panels beside the view), #4337 (Library records applied, run 47968337220) merged; #4339 (migration header lint) open. Lanes `library`, `commons`; handoff 781.
+
+## Moved from lanes/sierra-retrieval-corpus.md (S789 checkpoint)
+
+**Sierra hardening, live with the salt (#4451; issue #4439; S786 to S788):** an origin allowlist, public-only caps of 150 per IP hash and 600 a day, redaction triggers, 90-day retention. Sam saved `CPL_CHAT_QUOTA_SALT` and deployed at 22:25Z 2026-12-09 (`cpl-chat-deploy.yml` run 48420038760), which also put #4464 live. **Smoke 7t is data-driven (S788, #4468 merged):** it failed on that deploy because `chatbox/smoke_test.sh` held S327's typed-in 31.5 for Cerritos 42158 (Field Ironworkers A.S.) while the page and live display say up to 38.0 (S746); the data was right, and S787's "display build not applied" row is corrected by `f-smoke-7t-stale-literal-s788`. 7t now reads its figure from `cpl_pathways_roep_data.js`. **#4479** (draft, head d552cff4): the answer regex requires the figure to stand alone (COBIx's note on #4468). **NEXT:** #4479; #4466's hunt rows (area `sierra`, recheck 2026-12-10): the scrub and backup delete, the retention `.apply`, `x-forwarded-for`, smoke 7v (the inside term *COCI* in a follow-up). The S786-S787 paragraph as it stood: [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/sierra-retrieval-corpus.md (S788 checkpoint)*.
+
+**Every institution's JST standing (S543, live).** A JST question that names no single college reads the funding note's section *Veteran JSTs: which institutions have met the 75 percent condition* by heading (every institution not yet met with its counts, then the met), and her live metrics name `MilitaryStudents` the statewide JST count. Deployed on Sam's Sheet 154 *deploy* (#2666). Story: `cpl_assistant_lessons.md`, S543.
+
+## Moved from docs/INDEX.md Update history (S789 checkpoint)
+
+- 2026-12-08 (S781 SkyPipit, Sam's session, full checkpoint): #4343 (hunt rows), #4345 (WEXP A2 applied, run 48009079867), #4346 (fixes-main, the ruled white background), #4347 (59 nosubj picks), #4348 (showcase rebuild in the daily build) merged; #4350 and #4351 cleared. Lane `common-subjects-reference`; Pipeline re-mint card; handoff 782.

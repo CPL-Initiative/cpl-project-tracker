@@ -1070,3 +1070,23 @@ alone; renamed, they would work, which is worth passing to Pedro. Cerritos's lan
 - **#4457 (cleared, open):** the ELL Healthcare Pathways v2 draft; its receipt
   `kb/receipts/library_ell_hp_v2_draft_2026-12-09.sql` runs after the merge. CPLBrain #951: the ELL `make_brief.py`
   reads the adult-ed page's `caep_core.json`.
+
+## S789 (SkyKestrel, Sam's session, 2026-12-10): upload only, Supabase Storage, and #4456
+
+- **Sam decided the Library takes uploaded files only** (*"i'm thinking about eliminating using links because of not
+  knowing until you try to draft a doc that the link is not usable"*; on Storage: *"sounds good and supabase is a good
+  call!"*, *"this will make the ui simpler as well"*). Files go to a private bucket `cpl-library` with Download on every
+  record; the SharePoint home of Oct 8 is superseded (moved verbatim to `library_lessons_archive_3`, *Moved from the
+  lane (S789 checkpoint)*). #4504 recorded it; COBIx's note on #4504: step (4) keeps the one link kind left, a page
+  the Library itself hosts.
+- **Made for offers Student/Community** (#4502, migrate run 48569641857; live constraint verified).
+- **#4507 merged** (`d2f0f1bc`) builds #4456: *Make the draft* works for suffixed slugs through a pure
+  `page_url.mjs`, a failed draft never goes to a session, one primary button per step, titles open the piece, *Open*
+  reads *Details*, Replace wording. `library-revise-draft` needs a `cpl-chat-deploy.yml` dispatch before it is live.
+- **The redesign's build order** (agreed with Sam): #4456, the wash and buttons, full-width bottom sections,
+  upload-only storage, the hero (after COBIx commits its framing table, fill images and mock boards; asked on #4501),
+  topic chips (a new shared table, governance entry first).
+- **a11y on #4507's head:** every Library view passes; two failures outside the diff stand: the dashboard's dark
+  `p.kpi-trends-fn` at 2.21:1 and the public Fact Sheet.
+- Lesson: a link that fails only when a draft tries to read it is a late failure; taking the file at the drop moves
+  the check to the moment a person can fix it.
