@@ -1,4 +1,4 @@
 index=kb/course_outline_index/index_48544664327.json
 slugs=clovis_community
-trial=5
-run=2026-12-10T12:26Z S788n Clovis Community College trial: five outline pages (report 362), one every 3 seconds or slower, stopping at the first 401, 403 or 429 (hunt-courses-sjcc-clovis-outline-leads, #4474 ask 4)
+parts=2
+run=2026-12-10T12:40Z S788n Clovis Community College full read (hunt-courses-sjcc-clovis-outline-leads, #4474 ask 4): report 362 for each of the 428 courses the program records name, one page every 3 seconds or slower in two parts. Trial 48545354818 read five pages: 1, 3, 9, 4 and 5 SLOs, each count read by eye off the filed page; the page prints its objectives under "Objectives: In the process of completing this course, students will:", which the reader does not take yet, so this read is loaded with kind=slo and the objectives wait on the reader fix
