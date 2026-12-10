@@ -88,6 +88,9 @@ function load(rows, onDraft) {
   check("A: ⭐ the assembled <main> passes the same allowlist as a one-answer page", N.mainProblems(main).length === 0, N.mainProblems(main).join("; "));
   const long = N.assembleMain(p.plan, PLAN.sections.map((s) => part(s, "<p>" + "Words of the guide. ".repeat(4000) + "</p>")));
   check("A: ⭐ a page longer than the old 60,000-character cap passes", long.length > 200000 && N.mainProblems(long).length === 0, String(long.length));
+  check("A: the allowlist reads the hero too, past checkPlan's outer <div class=\"hero\"> (COBIx on #4523)",
+    N.mainProblems(N.assembleMain(Object.assign({}, p.plan, { hero: '<div class="hero"><img src="x" onerror="y"></div>' }), [part(s0)])).length > 0 &&
+    !N.checkPlan(Object.assign({}, PLAN, { hero: '<div class="hero"><img src="x" onerror="y"></div>' })).error);
   check("A: a part smuggling a tag outside the list fails at assembly",
     N.mainProblems(N.assembleMain(p.plan, [part(s0, '<img src="x" onerror="y">')])).length > 0);
 
@@ -107,6 +110,16 @@ function load(rows, onDraft) {
   check("B: the shared part of each call (starter, brief, documents, pictures) is cached",
     /cache_control: \{ type: "ephemeral" \}/.test(FN) && /stepContent\(ctx\.ask, ctx\.pictures,/.test(FN));
   check("B: the draft record says it was drafted in parts", /drafted_in_parts: stepped\.parts/.test(FN));
+  // COBIx on #4523 (ac34dd78): an edit meant for storeNew's reply landed on the revision path's reply inside Deno.serve,
+  // naming usage and stepped where neither exists; the Node tests never compile index.ts, so the scope is checked here.
+  {
+    const a0 = FN.indexOf("Deno.serve(async (req) => {"), a1 = FN.indexOf("\n});\n", a0);
+    const handler = a0 >= 0 && a1 > a0 ? FN.slice(a0, a1) : "";
+    check("B: ⭐ the request handler names no storeNew or askModel local (stepped, or usage as a bare name)",
+      !!handler && !/\bstepped\b/.test(handler) && !/[{,]\s*usage\s*[,}]/.test(handler) && /usage: out\?\.usage \|\| null \}\);/.test(handler), handler.slice(-300));
+    const sn = FN.slice(FN.indexOf("async function storeNew("));
+    check("B: storeNew's reply carries its own usage and the part count", /model: MODEL, usage, parts: stepped \? stepped\.parts : undefined \}\);/.test(sn));
+  }
 
   // ── C. the card ───────────────────────────────────────────────────────────
   {

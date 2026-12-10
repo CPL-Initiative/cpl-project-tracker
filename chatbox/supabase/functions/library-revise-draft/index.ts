@@ -204,7 +204,7 @@ Deno.serve(async (req) => {
   const regen = { ...g, ...(isNew ? { new_piece: true } : {}), ready_at: new Date().toISOString(), draft_id: draft.id, draft_url: null, drafted_by: by, drafted_with: "library-revise-draft" };
   const up = await rest(`cpl_library?id=eq.${id}`, cred, { method: "PATCH", body: JSON.stringify({ regen, updated_by: by }) });
   if (!up.ok) return reply(502, { error: "The draft is stored, but the card could not be updated (" + up.status + ")." });
-  return reply(200, { draft_id: draft.id, summary: ans.summary, edits: done.applied, replaces_now: g.publish === "replace", new_piece: isNew || undefined, pictures: pics.placed.length, sierra, model: MODEL, usage, parts: stepped ? stepped.parts : undefined });
+  return reply(200, { draft_id: draft.id, summary: ans.summary, edits: done.applied, replaces_now: g.publish === "replace", new_piece: isNew || undefined, pictures: pics.placed.length, sierra, model: MODEL, usage: out?.usage || null });
 });
 
 // ── The model call, with read access to COBI's data (Sam, 2026-11-18: "Full read access") ──────────────────
@@ -336,6 +336,9 @@ Rules for "main":
 // The card sends step "plan", then "part" once per section (index), then "assemble" with the plan and the parts; each
 // call answers well inside the edge window, and the page has no length but its own. A request with no step is the
 // one-answer path above, kept for a caller that has not moved.
+// Each step rereads what draftNew reads (the starter, the Google exports, the reference block, the pictures), so a
+// document edited mid-run can give parts written from different text; a run takes minutes, so that stays rare
+// (COBIx on #4523). The assembled page passes storeNew's checks whatever the card sends back.
 const SHARED_RULES = NEW_INSTRUCTIONS.slice(NEW_INSTRUCTIONS.indexOf("- Use only these tags"));
 const PLAN_INSTRUCTIONS = `You plan a new public page for the CPL Library, the California Community Colleges Chancellor's Office's collection of visuals about Credit for Prior Learning (CPL). You are given a starter page for the library's look and pattern, the brief for the new piece, and the documents to work from. The page is written a section at a time after you answer, so plan every section the page needs, however long: a long guide gets a section for each module or part, up to ${MAX_SECTIONS}.
 
