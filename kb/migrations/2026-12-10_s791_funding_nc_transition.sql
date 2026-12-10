@@ -28,7 +28,7 @@
 --   title, never a staff name.
 --     * Readable by anon and authenticated (column grants): id, college, kind, status, requested_at, reviewed_at.
 --     * Published through cpl_funding_nc_transition_pub: college, kind and status alone, removed rows left out.
---     * Never readable outside the review RPC: the attestor's name, title and email, the course control number
+--     * Never readable outside the review RPC (a signed-in funding reviewer or the team phrase): the attestor's name, title and email, the course control number
 --       and title, the exhibit ID, the role and position title, the D text, the dates, the reviewer and the note.
 --   Every privilege is revoked first (Supabase's default privileges grant anon and authenticated everything on a
 --   new public table and view), then granted back column by column. anon can WRITE a commitment it cannot read
@@ -217,7 +217,10 @@ create or replace view public.cpl_funding_nc_transition_pub
 revoke all on public.cpl_funding_nc_transition_pub from public, anon, authenticated;
 grant select on public.cpl_funding_nc_transition_pub to anon, authenticated, service_role;
 
--- 7. the CO's read: every field, to a signed-in funding reviewer alone -------------------------------------------
+-- 7. the CO's read: every field, to a signed-in funding reviewer or the team phrase ----------------------------
+-- The gate and the grants are cpl_funding_nc_attestation_review()'s (Sam, S791, 2026-12-10: "phrase whould open it
+-- too"): is_funding_reviewer() or team_pass_ok(). The phrase reaches it through the anon key, so anon holds EXECUTE
+-- and the body answers everyone else with zero rows. The table's column grants do not widen.
 drop function if exists public.cpl_funding_nc_transition_review();
 create or replace function public.cpl_funding_nc_transition_review()
 returns table (
@@ -230,8 +233,8 @@ returns table (
 language plpgsql stable security definer set search_path = ''
 as $$
 begin
-  -- Anyone else gets zero rows, never a name, an email or a course detail. No team phrase opens it.
-  if not public.is_funding_reviewer() then
+  -- Anyone else gets zero rows, never a name, an email or a course detail.
+  if not (public.is_funding_reviewer() or public.team_pass_ok()) then
     return;
   end if;
   return query
@@ -246,4 +249,4 @@ begin
 end;
 $$;
 revoke all on function public.cpl_funding_nc_transition_review() from public, anon, authenticated;
-grant execute on function public.cpl_funding_nc_transition_review() to authenticated, service_role;
+grant execute on function public.cpl_funding_nc_transition_review() to anon, authenticated, service_role;

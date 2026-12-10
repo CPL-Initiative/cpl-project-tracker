@@ -15,7 +15,8 @@ and proves:
     field, and a kind carrying another kind's fields are each refused; the period's two end dates are accepted;
   * the database stamps requested_at (no back-dating) and the reviewer's address on a review;
   * the anon view has exactly college, kind and status, leaves removed rows out, and grants SELECT alone;
-  * the review RPC is closed to anon, returns nothing to a non-reviewer and every field to a reviewer;
+  * the review RPC returns every field to a reviewer or the team phrase (Sam, S791: "phrase whould open it too"),
+    and nothing to anon with no phrase or a wrong one, or to a signed-in non-reviewer;
   * a reviewer confirms, rejects, removes and deletes;
   * the rollback closes the surface and keeps the rows; the forward file restores it.
 
@@ -81,6 +82,15 @@ create function public.cpl_funding_email_domain_ok(p_key text, p_email text) ret
   language sql stable security definer set search_path = '' as
   $$ select not exists (select 1 from public.domains d where d.college = p_key)
          or lower(split_part(btrim(coalesce(p_email, '')), '@', 2)) in (select d.domain from public.domains d where d.college = p_key) $$;
+create table public.team_access (id text primary key, secret text);
+insert into public.team_access values ('fin', 'right-phrase');
+create function public.team_pass_ok() returns boolean language plpgsql stable security definer set search_path = 'public' as
+  $$ declare hdr text; begin
+       hdr := nullif(coalesce(nullif(current_setting('request.headers', true), ''), '{}')::json ->> 'x-team-pass', '');
+       if hdr is null then return false; end if;
+       return exists (select 1 from public.team_access where id = 'fin' and secret = hdr);
+     end $$;
+grant execute on function public.team_pass_ok() to anon, authenticated, service_role;
 grant execute on function public.is_allowed_reviewer(), public.is_funding_reviewer(),
   public.cpl_funding_email_domain_ok(text, text) to anon, authenticated, service_role;
 alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
@@ -91,6 +101,8 @@ ANON = "set role anon; set request.jwt.claims = '{}';"
 VISITOR = "set role authenticated; set request.jwt.claims = '{\"email\":\"visitor@example.org\"}';"
 REVIEWER = "set role authenticated; set request.jwt.claims = '{\"email\":\"Reviewer@Example.org\"}';"
 DOOR = "set role authenticated; set request.jwt.claims = '{\"email\":\"door@example.org\"}';"
+PHRASE = ANON + " set request.headers = '{\"x-team-pass\":\"right-phrase\"}';"
+WRONG = ANON + " set request.headers = '{\"x-team-pass\":\"wrong-phrase\"}';"
 
 results = []
 
@@ -152,9 +164,11 @@ def static_checks():
     check("the funding period is written once, in the window function",
           fwd.count("2026-12-01") == 1 and fwd.count("2028-06-30") == 1
           and "daterange(date '2026-12-01', date '2028-06-30', '[]')" in fwd)
-    check("the review RPC is closed per Rule 10 (b2) and open to authenticated and service_role",
-          "revoke all on function public.cpl_funding_nc_transition_review() from public, anon, authenticated;" in fwd
-          and "grant execute on function public.cpl_funding_nc_transition_review() to authenticated, service_role;" in fwd)
+    check("the review RPC is revoked from public first, then granted as the attestation RPC is",
+          fwd.index("revoke all on function public.cpl_funding_nc_transition_review() from public, anon, authenticated;")
+          < fwd.index("grant execute on function public.cpl_funding_nc_transition_review() to anon, authenticated, service_role;"))
+    check("the review RPC's gate is the attestation RPC's: a funding reviewer or the team phrase",
+          "if not (public.is_funding_reviewer() or public.team_pass_ok()) then\n    return;" in fwd)
     gov = json.load(open(os.path.join(ROOT, "kb", "governance_surface_map.json"), encoding="utf-8"))["mapped"]
     check("kb/governance_surface_map.json maps the table, the view and the RPC to DR-09",
           all(gov.get(k) == "DR-09" for k in ("table:cpl_funding_nc_transition", "table:cpl_funding_nc_transition_pub",
@@ -242,8 +256,14 @@ def db_checks(c):
     check("anon cannot write through the view", not ok and ("permission denied" in err or "cannot insert" in err), err)
 
     # ── the review RPC ──
-    ok, _, err = c.psql("select count(*) from public.cpl_funding_nc_transition_review();", ANON)
-    check("anon cannot execute the review RPC", not ok and "permission denied" in err, err)
+    for who, label in ((ANON, "anon with no phrase"), (WRONG, "anon with a wrong phrase")):
+        ok, out, err = c.psql("select count(*) from public.cpl_funding_nc_transition_review();", who)
+        check("%s gets zero rows from the review RPC" % label, ok and out == "0", out + err)
+    ok, out, err = c.psql("select count(*) || '|' || count(attestor_email) || '|' || count(position_title) "
+                          "from public.cpl_funding_nc_transition_review();", PHRASE)
+    check("the team phrase opens the review RPC: every row and field", ok and out == "5|5|1", out + err)
+    ok, _, err = c.psql("select attestor_email from %s limit 1;" % T, PHRASE)
+    check("the team phrase still cannot select attestor_email from the table", not ok and "permission denied" in err, err)
     ok, out, err = c.psql("select count(*) from public.cpl_funding_nc_transition_review();", VISITOR)
     check("a signed-in non-reviewer gets zero rows from the review RPC", ok and out == "0", out + err)
     for who, label in ((REVIEWER, "a listed reviewer"), (DOOR, "a funding-door reviewer")):
@@ -274,8 +294,8 @@ def db_checks(c):
                           "has_function_privilege('authenticated', 'public.cpl_funding_nc_transition_review()', 'execute'), "
                           "has_function_privilege('service_role', 'public.cpl_funding_nc_transition_review()', 'execute'), "
                           "has_function_privilege('anon', 'public.cpl_funding_nc_transition_stamp()', 'execute');")
-    check("the RPC: anon closed, authenticated and service_role open; the trigger function closed",
-          ok and out == "f|t|t|f", out + err)
+    check("the RPC: anon, authenticated and service_role hold EXECUTE (the body gates); the trigger function closed",
+          ok and out == "t|t|t|f", out + err)
 
     # ── rollback and re-apply ──
     ok, _, err = run_file(c, ROLLBACK, ROLLBACK_REL, "20261210200200")
