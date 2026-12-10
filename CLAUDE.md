@@ -480,8 +480,9 @@ against, and the toggle history are in
   cron; never race it with a session merge. A session posts "Ready for COBIx review on <head SHA>" once `test` passes on its head, and names
   to Sam any cleared PR the workflow holds (funding figures for colleges, `hold`); a migration PR merges on COBIx's No blockers (Sam, 12:59 PM PT).
 - **COBIx reviews only high-risk PRs (Sam, 2026-12-10).** High-risk: migrations and any `*.sql`, the funding figures
-  and text colleges see, a data-write apply path, security (auth, RLS, sign-in, reviewer lists, Sierra's Edge
-  Functions), the workflows and the gate, or the `cobix-review` label (the one list: `HIGH_RISK_PATHS` in
+  and text colleges see, a data-write apply path, anything a database-secret workflow triggers on or runs (derived;
+  add-only loads excepted), security (auth, RLS, sign-in, reviewer lists, Sierra's Edge Functions), the workflows and
+  the gate, or the `cobix-review` label (the one list: `HIGH_RISK_PATHS` in
   `scripts/cobix_merge.py`). Every other PR merges on green `test` and the Ready line;
   COBIx reviews it after the merge, and a finding becomes a follow-up PR or a `git revert`, never a hold. COBIx hands
   work over as a pushed `cobix/<topic>` branch or a patch comment with its sha256, never a path on its machine. Speed:

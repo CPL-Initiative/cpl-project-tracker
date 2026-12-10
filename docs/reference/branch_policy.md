@@ -295,12 +295,24 @@ this page or the script's docstring drops one of its patterns.
     `cpl_session.js`, `reviewer_signin.js` and `team_phrase*.js`; the Worker, `cloudflare-worker-proxy.js`; and any RLS
     policy or `is_allowed_reviewer`/`team_pass` function, which lives in a `*.sql` file;
   - the gate itself: `.github/workflows/**` or `scripts/cobix_merge.py`;
+  - anything a database-writing workflow triggers on or runs, **derived, never hand-listed** (COBIx's blocker on
+    #4549, from Sam's 2:41 PM PT ruling that "anything touching the database or migrations" stays under COBIx). In
+    every workflow on main that names a database secret (`SUPABASE_SERVICE*`, `SUPABASE_DB*`, `DATABASE_URL`,
+    `service_role`), each `paths:` entry and each script a `run:` step calls is high-risk: for example
+    `chatbox/sync_program_courses.py` (it prunes rows) and the COCI files `coci-offerings-sync.yml` triggers on,
+    `kb/course_outline_census/.run`, the harvest records `harvest-gap-census.yml` triggers on, and every dispatch
+    apply's script. The sweep checks out main's `.github/workflows` to derive the set. The one exception is
+    `ADD_ONLY` in the script, the add-only loads, each with a comment naming its undo: `kb/course_outcomes/.load`
+    (INSERT-only; the receipt's rollback deletes the inserted ids) and `kb/reference/area_hunt_seeds.json` (hunt
+    rows, no write of their own). `tests/cobix_merge_test.py` reads every database-secret workflow on its own and
+    fails when a trigger path or called script is neither high-risk nor on `ADD_ONLY`, so a new loader cannot slip in;
   - or it carries the label `cobix-review`, which lets anyone opt a PR in.
 - **Low-risk** is every other PR. It merges once `test` succeeded on its current head and the session posted its Ready
   line: one anchored line `Ready for COBIx review on <40-hex>` (or `Ready to merge on <40-hex>`) in a samueltlee
   comment, never edited, outside a code fence, naming the head or a commit the head only merged main into. It needs
-  no COBIx comment. A COBIx `Verdict: Blockers` posted after the newest Ready line still holds it (the session fixes
-  and posts a new Ready line).
+  no COBIx comment. While COBIx's newest verdict is `Verdict: Blockers` on the head (or on a commit the head carries
+  over from, or naming no SHA), the PR holds, whatever its order with the Ready line: a new Ready line never clears
+  it. A fix that moves the PR's own change past the named SHA, or COBIx's new verdict, does (COBIx on #4549).
 - **Every hold stays, for both tiers:** the `hold` label, a red main (only a `fixes-main` PR with a full-mode `test`
   merges), a review requesting changes, funding figures for colleges (the `funding-to-colleges` label or the public
   funding pages), a draft, and `dirty` or `blocked`.

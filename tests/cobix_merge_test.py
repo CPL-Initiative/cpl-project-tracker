@@ -247,9 +247,17 @@ check("tier: a Ready line from another login, a Bot, an edited one, a fenced one
           C("```\nReady for COBIx review on %s\n```" % H, who="samueltlee"),
           C("Ready for COBIx review on %s" % H[:8], who="samueltlee"),
           C("Not Ready for COBIx review on %s" % H, who="samueltlee"))))
-check("tier: COBIx's Verdict: Blockers after the newest Ready line holds a low-risk PR; one before it does not",
-      not d(files=LOW, comments=[R(H), C("<!-- cobix -->\nOne blocker.\nVerdict: Blockers\n")])[0]
-      and d(files=LOW, comments=[C("<!-- cobix -->\nOne blocker.\nVerdict: Blockers\n"), R(H)])[0])
+# COBIx on #4549 (item 2): a fresh Ready line never clears COBIx's Blockers on the same head, whatever the order.
+BLK = lambda sha=None: C("<!-- cobix -->\n%s1. Blocker.\n\nVerdict: Blockers\n"  # noqa: E731
+                         % ("Reviewed on head %s.\n" % sha if sha else ""))
+check("tier: COBIx's Blockers on the head holds a low-risk PR whether the Ready line comes before or after it",
+      not d(files=LOW, comments=[R(H), BLK(H)])[0] and not d(files=LOW, comments=[BLK(H), R(H)])[0]
+      and "Blockers" in d(files=LOW, comments=[BLK(H), R(H)])[1])
+check("tier: a Blockers naming no SHA holds; one on a commit the head carries over from holds",
+      not d(files=LOW, comments=[BLK(), R(H)])[0]
+      and not d(files=LOW, comments=[BLK(OLD), R(H)], carried=lambda s: s == OLD)[0])
+check("tier: a Blockers on an older head the PR's own change moved past no longer holds; a newer No blockers clears",
+      d(files=LOW, comments=[BLK(OLD), R(H)])[0] and d(files=LOW, comments=[BLK(H), R(H), C(V(H))])[0])
 # Each high-risk class waits for COBIx with green `test` and a Ready line, and merges once COBIx clears the head.
 HIGH = {
     "a migration": "kb/migrations/2026_12_10_x.sql",
@@ -278,6 +286,58 @@ for label, name in HIGH.items():
           M.tier(PR(), fs)[0] and not waits[0] and ("COBIx" in waits[1] or "wait for Sam" in waits[1]), waits)
     if not name.startswith("funding-model/"):        # funding-model/ also waits for Sam (funding figures for colleges)
         check("tier: %s merges once COBIx posts No blockers on its head" % label, d(files=fs, comments=[R(H), C(V(H))])[0])
+# COBIx's blocker on #4549: the files a database-writing workflow triggers on or runs are derived, never hand-listed.
+for name, wf in (("chatbox/sync_program_courses.py", "coci-offerings-sync.yml"),
+                 ("tmc/source_data/coci_program_export_2026.csv", "coci-offerings-sync.yml"),
+                 ("chatbox/scrape_landing_pages.py", "cpl-landing-pages.yml"),
+                 ("kb/_program_requirements_extract.py", "program-requirements-extract.yml"),
+                 ("kb/course_outline_census/.run", "course-outline-census.yml"),
+                 ("kb/_chatbox_ghost_delete.py", "chatbox-ghost-delete.yml")):
+    got = M.tier(PR(), [name])
+    check("tier: %s is high-risk, derived from %s" % (name, wf), got[0] and got[1].endswith(" in " + wf), got)
+    check("tier: %s waits for COBIx despite a Ready line" % name, not d(files=[name], comments=[R(H)])[0])
+check("tier: the add-only allow list stays low-risk, each entry naming its undo",
+      not M.tier(PR(), ["kb/course_outcomes/.load"])[0] and not M.tier(PR(), ["kb/reference/area_hunt_seeds.json"])[0]
+      and all(len(v) > 8 for v in M.ADD_ONLY.values()))
+import tempfile as _tf  # noqa: E402
+with _tf.TemporaryDirectory() as _wd:
+    open(os.path.join(_wd, "load.yml"), "w").write(
+        "on:\n  push:\n    branches: [main]\n    paths:\n      - 'kb/new_loader/**'\n      - '!kb/new_loader/x'\n"
+        "  workflow_dispatch:\njobs:\n  go:\n    env:\n      K: ${{ secrets.SUPABASE_SERVICE_KEY }}\n"
+        "    steps:\n      - run: |\n          python3 -u kb/_new_loader.py --apply && bash scripts/after.sh\n"
+        "      - run: node \"$TOOLS/tools/x.mjs\"\n")
+    open(os.path.join(_wd, "plain.yml"), "w").write("on:\n  push:\n    paths: ['kb/plain/**']\njobs:\n  go:\n"
+                                                     "    steps:\n      - run: python3 kb/_plain.py\n")
+    _got = {w for _, w, _ in M.db_write_paths(_wd)}
+check("db_write_paths: a DB-secret workflow's paths and called scripts, never a negation or a workflow with no DB secret",
+      _got == {"kb/new_loader/**", "kb/_new_loader.py", "scripts/after.sh", "tools/x.mjs"}, _got)
+# The guard COBIx asked for: an independent read (PyYAML) of every DB-secret workflow on this tree. Each trigger path
+# and each script a run: step calls must be high-risk or on ADD_ONLY, so a new loader cannot slip in later.
+import yaml  # noqa: E402
+_wfdir = os.path.join(HERE, "..", ".github", "workflows")
+_miss, _seen = [], 0
+for _n in sorted(os.listdir(_wfdir)):
+    _txt = open(os.path.join(_wfdir, _n), encoding="utf-8").read()
+    _code = "\n".join(l for l in _txt.splitlines() if not l.lstrip().startswith("#"))
+    if not re.search(r"SUPABASE_SERVICE\w*|SUPABASE_DB\w*|DATABASE_URL|service_role", _code):
+        continue
+    _seen += 1
+    _y = yaml.safe_load(_txt) or {}
+    _on = _y.get("on", _y.get(True)) or {}
+    _paths = []
+    for _ev in (_on.values() if isinstance(_on, dict) else []):
+        if isinstance(_ev, dict):
+            _paths += [p for p in _ev.get("paths") or [] if not p.startswith("!")]
+    _runs = "\n".join(str(st.get("run", "")) for j in (_y.get("jobs") or {}).values()
+                      for st in (j.get("steps") or []) if isinstance(st, dict))
+    _scripts = set(re.findall(r"\b(?:python3?|node|bash|sh)\s+(?:-\S+\s+)*[\"']?(?:\$\{?\w+\}?/)?(?:\./)?"
+                              r"((?:[\w.-]+/)*[\w.-]+\.(?:py|mjs|cjs|js|sh|ts))\b", _runs))
+    for _p in _paths + sorted(_scripts):
+        _sample = _p.replace("**", "a/b").replace("*", "x").replace("?", "q")
+        if _sample not in M.ADD_ONLY and not M.tier(PR(), [_sample])[0]:
+            _miss.append("%s: %s" % (_n, _p))
+check("guard: every DB-secret workflow's trigger path and called script is high-risk or on ADD_ONLY (%d workflows)"
+      % _seen, _seen >= 10 and not _miss, _miss[:10])
 check("tier: a file renamed out of a high-risk path is high-risk",
       M.tier(PR(), [{"filename": "kb/x.txt", "previous_filename": "kb/funding_config_edits_out/a.json"}])[0])
 check("tier: the `cobix-review` label opts a low-risk PR in: it waits for COBIx, then merges",

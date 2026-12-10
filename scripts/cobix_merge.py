@@ -12,13 +12,19 @@ path on every line.
     RLS, sign-in and reviewer-list checks; COBIx relaying Sam's 2:41 PM PT review-by-risk ruling), the Edge Functions
     with Sierra's and their auth helpers, chatbox/supabase/functions/**, the sign-in and session code, cpl_session.js,
     reviewer_signin.js and team_phrase*.js, and the Worker, cloudflare-worker-proxy.js (an RLS policy is *.sql); the
-    gate itself, .github/workflows/** and scripts/cobix_merge.py. Or when the PR carries the `cobix-review` label. It needs COBIx's
+    gate itself, .github/workflows/** and scripts/cobix_merge.py. Or when the PR carries the `cobix-review` label.
+    Or, derived and never hand-listed (COBIx's blocker on #4549): a file a database-writing workflow triggers on or
+    runs. In every workflow on main that names a database secret (DB_SECRET: SUPABASE_SERVICE*, SUPABASE_DB*,
+    DATABASE_URL, service_role), each `paths:` entry and each script a `run:` step calls is high-risk, unless it is on
+    ADD_ONLY, the add-only loads, each listed with its undo (db_write_paths()). It needs COBIx's
     anchored verdict, exactly as before (below).
   - LOW-RISK, everything else. In place of COBIx's verdict it needs a session's Ready line: one anchored line
     `Ready for COBIx review on <40-hex>` (or `Ready to merge on <40-hex>`) in a samueltlee comment (a User, never
     edited, outside a code fence) naming the head, or one of the PR's commits the head only merged main into (the same
-    carry-over). A COBIx `Verdict: Blockers` posted after the newest Ready line holds it. Otherwise COBIx reviews a
-    low-risk PR after the merge, and a finding then becomes a follow-up PR or a `git revert`, never a hold.
+    carry-over). While COBIx's newest verdict is `Verdict: Blockers` on the head or a commit it carries over to (a
+    Blockers comment that names no SHA counts as the head's), the PR holds, whatever its order with the Ready line.
+    Otherwise COBIx reviews a low-risk PR after the merge, and a finding then becomes a follow-up PR or a revert,
+    never a hold.
 Every other rule below holds for both tiers.
 
 The ask, in session 2026-12-01: "When a PR has green required checks and a cobi-cto 'No blockers' comment on its
@@ -112,6 +118,24 @@ HIGH_RISK_PATHS = (
     ("scripts/cobix_merge.py", r"scripts/cobix_merge\.py"),
 )
 REVIEW_LABEL = "cobix-review"
+# Derived high-risk paths (COBIx's blocker on #4549, from Sam's 2:41 PM PT ruling: "anything touching the database or
+# migrations" stays under COBIx). A workflow on main that names one of these secrets writes the database; every
+# `paths:` entry it triggers on and every script its `run:` steps call is high-risk.
+DB_SECRET = re.compile(r"SUPABASE_SERVICE\w*|SUPABASE_DB\w*|DATABASE_URL|service_role")
+# A script a `run:` step calls: after an interpreter, or at the head of a shell command.
+CALL = re.compile(r"(?:\b(?:python3?|node|bash|sh|deno(?:[ \t]+run)?|tsx)(?:[ \t]+-[-\w=]+)*[ \t]+"
+                  r"|(?:^[ \t]*(?:-[ \t]+)?(?:run:[ \t]*)?|&&|\|\||;|\$\(|\bthen\b|\bdo\b)[ \t]*)"
+                  r"['\"]?(?:\$\{?\w+\}?/)?(?:\./)?((?:[\w.-]+/)*[\w.-]+\.(?:py|mjs|cjs|js|sh|ts))\b", re.M)
+# The add-only loads that stay low-risk although a database workflow triggers on them. Each names its undo.
+ADD_ONLY = {
+    # course-outcomes-load.yml: INSERT-only rows into course_outcomes; undo is the receipt's `rollback` line (a delete
+    # by the ids the load inserted, kb/_course_outcomes_load.py).
+    "kb/course_outcomes/.load": "the receipt's rollback delete by inserted id",
+    # Add-only hunt rows read by kb/_collect_hunts.py (course-outline-census.yml); no database write of their own.
+    # Undo: revert the row.
+    "kb/reference/area_hunt_seeds.json": "revert the hunt row",
+}
+WORKFLOWS = os.path.join(HERE, "..", ".github", "workflows")
 # A session's Ready line (cobix-merge.yml starts a sweep on it): one anchored line naming a full 40-hex SHA.
 READY_LOGINS = ("samueltlee",)
 READY = re.compile(r"^Ready (?:for COBIx review|to merge) on ([0-9a-f]{40})\.?[ \t]*$", re.M)
@@ -169,12 +193,91 @@ def high_risk_path(files: list[dict]) -> tuple[str, str] | None:
     return None
 
 
+def _glob(pattern: str) -> str:
+    """A GitHub `paths:` glob as a regex: `**` any run of characters, `*` any but `/`, `?` one but `/`."""
+    out, i = "", 0
+    while i < len(pattern):
+        if pattern.startswith("**", i):
+            out, i = out + ".*", i + 2
+        elif pattern[i] == "*":
+            out, i = out + "[^/]*", i + 1
+        elif pattern[i] == "?":
+            out, i = out + "[^/]", i + 1
+        else:
+            out, i = out + re.escape(pattern[i]), i + 1
+    return out
+
+
+def _trigger_paths(on: str) -> list[str]:
+    """The `paths:` entries (never `paths-ignore:`, never a `!` negation) in a workflow's `on:` block."""
+    out, indent = [], None
+    for line in on.splitlines():
+        m = re.match(r"^(\s*)paths:\s*(\[.*\])?\s*$", line)
+        if m:
+            indent = len(m.group(1))
+            if m.group(2):
+                out += [p.strip().strip("'\"") for p in m.group(2)[1:-1].split(",") if p.strip()]
+                indent = None
+            continue
+        if indent is not None:
+            m = re.match(r"^(\s*)-\s*(.+?)\s*$", line)
+            if m and len(m.group(1)) >= indent:
+                out.append(m.group(2).strip("'\""))
+            elif line.strip():
+                indent = None
+    return [p for p in out if p and not p.startswith("!")]
+
+
+_DB_PATHS = None
+
+
+def db_write_paths(folder: str = None) -> list[tuple[str, str, str]]:
+    """(regex, the path or script as written, its workflow) for every database-writing workflow in `folder` (main's
+    .github/workflows). Raises when the folder is missing, so a sweep without it decides nothing."""
+    global _DB_PATHS
+    if folder is None and _DB_PATHS is not None:
+        return _DB_PATHS
+    names = sorted(n for n in os.listdir(folder or WORKFLOWS) if n.endswith((".yml", ".yaml")))
+    if not names:
+        raise RuntimeError("no workflows to derive the database-writing paths from")
+    out = []
+    for n in names:
+        text = "\n".join(l for l in open(os.path.join(folder or WORKFLOWS, n), encoding="utf-8").read().splitlines()
+                         if not l.lstrip().startswith("#"))
+        if not DB_SECRET.search(text):
+            continue
+        cut = text.find("\njobs:")
+        on, jobs = (text[:cut], text[cut:]) if cut >= 0 else (text, "")
+        for p in _trigger_paths(on):
+            out.append((_glob(p), p, n))
+        for s in sorted(set(CALL.findall(jobs))):
+            out.append((re.escape(s), s, n))
+    if folder is None:
+        _DB_PATHS = out
+    return out
+
+
+def db_write_path(files: list[dict]) -> tuple[str, str] | None:
+    """(the changed file, `<pattern> in <workflow>`) for the first file a database-writing workflow triggers on or
+    runs, skipping ADD_ONLY; or None."""
+    rules = db_write_paths()
+    for f in files:
+        for name in (f.get("filename") or "", f.get("previous_filename") or ""):
+            if not name or name in ADD_ONLY:
+                continue
+            for rx, written, wf in rules:
+                if re.fullmatch(rx, name):
+                    return name, "%s in %s" % (written, wf)
+    return None
+
+
 def tier(pr: dict, files: list) -> tuple[bool, str]:
-    """(high-risk?, why): the `cobix-review` label, or a changed file on HIGH_RISK_PATHS; anything else is low-risk."""
+    """(high-risk?, why): the `cobix-review` label, a changed file on HIGH_RISK_PATHS, or one a database-writing
+    workflow triggers on or runs (db_write_paths); anything else is low-risk."""
     files = [f if isinstance(f, dict) else {"filename": f} for f in files]
     if REVIEW_LABEL in {l.get("name") for l in pr.get("labels") or []}:
         return True, "tier high-risk: labeled %s" % REVIEW_LABEL
-    hit = high_risk_path(files)
+    hit = high_risk_path(files) or db_write_path(files)
     if hit:
         return True, "tier high-risk: %s matches %s" % hit
     return False, "tier low-risk: no changed file on the high-risk list"
@@ -199,13 +302,24 @@ def ready_line(comments: list[dict]) -> tuple[str | None, int, str]:
     return None, -1, "no session Ready line naming a SHA"
 
 
-def blockers_after(comments: list[dict], after: int) -> bool:
-    """COBIx's newest marked comment with a verdict line, posted after index `after`, says Blockers."""
-    for c in reversed(comments[after + 1:]):
-        if (c.get("user") or {}).get("login") == COBIX and MARK in (c.get("body") or ""):
-            found = VERDICT.findall(FENCE.sub("", c.get("body") or ""))
-            if found:
-                return any(not sha for _, sha in found)
+SHA = re.compile(r"\b[0-9a-f]{40}\b")
+
+
+def blockers_standing(comments: list[dict], head: str, commits, carried) -> bool:
+    """COBIx's newest marked comment with a verdict line says Blockers, and it is about the head: it names the head,
+    or a PR commit the head only carried over from, or no SHA at all. A Ready line never clears it; a new COBIx
+    verdict, or a fix that moves the PR's own change past the named SHA, does (COBIx on #4549)."""
+    for c in reversed(comments):
+        if (c.get("user") or {}).get("login") != COBIX or MARK not in (c.get("body") or ""):
+            continue
+        body = FENCE.sub("", c.get("body") or "")
+        found = VERDICT.findall(body)
+        if not found:
+            continue
+        if all(sha for _, sha in found):
+            return False
+        named = set(SHA.findall(body))
+        return not named or head in named or any(s in set(commits) and carried(s) for s in named)
     return False
 
 
@@ -266,8 +380,8 @@ def decide(pr: dict, test_ok: bool, comments: list[dict], files: list, main_red:
         sha, why = cobix_verdict(comments)
     else:
         sha, at, why = ready_line(comments)
-        if sha and blockers_after(comments, at):
-            return False, "COBIx posted Verdict: Blockers after the newest Ready line"
+        if sha and blockers_standing(comments, (pr.get("head") or {}).get("sha"), commits, carried):
+            return False, "COBIx's newest verdict on this head is Blockers"
     if not sha:
         return False, why
     head = (pr.get("head") or {}).get("sha")

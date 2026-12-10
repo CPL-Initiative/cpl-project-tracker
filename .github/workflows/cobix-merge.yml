@@ -72,7 +72,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          sparse-checkout: scripts
+          sparse-checkout: |
+            scripts
+            .github/workflows
       - name: Sweep every open PR on main, decide, and merge
         env:
           GH_TOKEN: ${{ secrets.MERGE_BOT_TOKEN || github.token }}
