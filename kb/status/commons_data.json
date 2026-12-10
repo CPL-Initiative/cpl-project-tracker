@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-10T15:50:13Z",
+ "written_at": "2026-12-10T19:17:37Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -158,7 +158,7 @@
   "coe": "The regional labor market crosswalk is committed but not yet read per college here.",
   "loaded": "The load time is a column of the live program requirements table, which this file does not carry.",
   "owners": "The gap census names the change that would move each program, not who makes it; an owner joins each ask when the asks are filed with one.",
-  "slo": "Course SLO reads are committed for 55 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
+  "slo": "Course SLO reads are committed for 61 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
   "objectives": "Course objectives are committed for 47 hosts (butte, ccc, cccd, cerritos_simplesyllabus, chabot, citruscollege, cos, craftonhills, cuesta, elumen_avc, elumen_bakersfield, elumen_deanza, elumen_marin, elumen_porterville, elumen_sccollege, elumen_solano, elumen_westhillslemoore, elumen_westvalley, foothill, fresnocitycollege_simplesyllabus, gavilan, grok_cerro_coso_community, grok_college_of_the_desert, grok_evergreen_valley, grok_foothill, grok_lassen, grok_mt_san_jacinto, hancockcollege, laccd, lan, laspositas, lbcc_public, monterey_peninsula_handover, msjc_crosslist, mtsac_webcms, palomar, rccd, redwoods, reedley, riohondo, sac, saddleback, sbcc, sdccd, shasta, siskiyous, sjcc) under kb/course_outcomes/<host>/, not yet read per college here."
  },
  "statewide": {
@@ -3561,7 +3561,9 @@
    },
    "programs_file": "kb/status/commons_data_programs/american_river.json",
    "outcomes_file": "kb/status/commons_data_programs/american_river.outcomes.json",
-   "outline_system": null,
+   "outline_system": [
+    "program_page"
+   ],
    "objectives_printed": null,
    "read_at": "2026-11-27T08:48:49Z",
    "read_kind": "capture",
@@ -3616,7 +3618,13 @@
      "cost_usd": 29.45,
      "platform": "pdf"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "20261210185101",
+     "at": "2026-12-10T18:51:54Z",
+     "system": "program_page",
+     "source_kind": "course_outline",
+     "file": "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json"
+    },
     "plo_programs": 349,
     "ppm_member": null,
     "maps": {
@@ -6515,7 +6523,9 @@
    },
    "programs_file": "kb/status/commons_data_programs/cosumnes_river.json",
    "outcomes_file": "kb/status/commons_data_programs/cosumnes_river.outcomes.json",
-   "outline_system": null,
+   "outline_system": [
+    "program_page"
+   ],
    "objectives_printed": null,
    "read_at": "2026-11-27T09:17:16Z",
    "read_kind": "capture",
@@ -6570,7 +6580,13 @@
      "cost_usd": 19.08,
      "platform": "pdf"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "20261210185101",
+     "at": "2026-12-10T18:51:54Z",
+     "system": "program_page",
+     "source_kind": "course_outline",
+     "file": "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json"
+    },
     "plo_programs": 192,
     "ppm_member": null,
     "maps": {
@@ -7608,7 +7624,9 @@
    },
    "programs_file": "kb/status/commons_data_programs/folsom_lake.json",
    "outcomes_file": "kb/status/commons_data_programs/folsom_lake.outcomes.json",
-   "outline_system": null,
+   "outline_system": [
+    "program_page"
+   ],
    "objectives_printed": null,
    "read_at": "2026-11-26T06:32:14Z",
    "read_kind": "capture",
@@ -7654,7 +7672,13 @@
      "cost_usd": 9.37,
      "platform": "pdf"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "20261210185101",
+     "at": "2026-12-10T18:51:54Z",
+     "system": "program_page",
+     "source_kind": "course_outline",
+     "file": "kb/course_outcomes/grok_folsom_lake/read_20261210185101_p1of1.json"
+    },
     "plo_programs": 101,
     "ppm_member": null,
     "maps": {
@@ -12547,7 +12571,9 @@
    },
    "programs_file": "kb/status/commons_data_programs/sacramento_city.json",
    "outcomes_file": "kb/status/commons_data_programs/sacramento_city.outcomes.json",
-   "outline_system": null,
+   "outline_system": [
+    "program_page"
+   ],
    "objectives_printed": null,
    "read_at": "2026-11-26T06:59:07Z",
    "read_kind": "capture",
@@ -12594,7 +12620,13 @@
      "cost_usd": 18.53,
      "platform": "pdf"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "20261210185101",
+     "at": "2026-12-10T18:51:54Z",
+     "system": "program_page",
+     "source_kind": "course_outline",
+     "file": "kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json"
+    },
     "plo_programs": 197,
     "ppm_member": null,
     "maps": {
@@ -12741,7 +12773,9 @@
    },
    "programs_file": "kb/status/commons_data_programs/san_bernardino_valley.json",
    "outcomes_file": "kb/status/commons_data_programs/san_bernardino_valley.outcomes.json",
-   "outline_system": null,
+   "outline_system": [
+    "slo_spreadsheet_pdf"
+   ],
    "objectives_printed": null,
    "read_at": "2026-11-27T12:43:20Z",
    "read_kind": "capture",
@@ -12799,7 +12833,13 @@
      "cost_usd": 15.3,
      "platform": "courseleaf"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "20261210185101",
+     "at": "2026-12-10T18:51:54Z",
+     "system": "slo_spreadsheet_pdf",
+     "source_kind": "course_outline",
+     "file": "kb/course_outcomes/grok_san_bernardino_valley/read_20261210185101_p1of1.json"
+    },
     "plo_programs": 222,
     "ppm_member": null,
     "maps": {
@@ -14388,7 +14428,9 @@
    },
    "programs_file": "kb/status/commons_data_programs/southwestern.json",
    "outcomes_file": "kb/status/commons_data_programs/southwestern.outcomes.json",
-   "outline_system": null,
+   "outline_system": [
+    "oats_xlsx"
+   ],
    "objectives_printed": null,
    "read_at": "2026-11-30T06:28:32Z",
    "read_kind": "capture",
@@ -14443,7 +14485,13 @@
      "cost_usd": 14.08,
      "platform": "courseleaf"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "20261210185101",
+     "at": "2026-12-10T18:51:54Z",
+     "system": "oats_xlsx",
+     "source_kind": "course_outline",
+     "file": "kb/course_outcomes/grok_southwestern/read_20261210185101_p1of1.json"
+    },
     "plo_programs": 182,
     "ppm_member": null,
     "maps": {

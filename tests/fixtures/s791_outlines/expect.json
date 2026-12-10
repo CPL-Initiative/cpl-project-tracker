@@ -45,5 +45,18 @@
                "effective_term": "Fall 2024", "before_2019": false,
                "why_differs": "the log printed pages 1 and 5 of 5: the objectives run past objective 6 onto page 2, which the log does not hold, so only the first six are asserted and the text after them is filed as unclosed",
                "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/hist/HIST201COR10-26-23.pdf"}
+ },
+ "trial_gaps": {
+  "_readme": "S791 trials 48627014345 (Sierra) and 48627858195 (San Mateo): pages whose printed objectives the first readers filed as 0, counted by eye from the filed page text; form is how the page prints them, before the count the trial filed.",
+  "sierra_AAD_0012": {"code": "AAD 0012", "slo": 4, "objective": 16, "form": "lines", "before": 0,
+                      "report": "https://catalog.sierracollege.edu/course-outlines/aad-0012/"},
+  "sierra_ASTR_0002": {"code": "ASTR 0002", "slo": 4, "objective": 12, "form": "roman", "before": 0,
+                       "report": "https://catalog.sierracollege.edu/course-outlines/astr-0002/"},
+  "sierra_ESS_0001": {"code": "ESS 0001", "slo": 4, "objective": 82, "form": "lettered", "before": 0,
+                      "why": "82 lettered objectives under 12 Roman topic headings; Q wraps onto a second line",
+                      "report": "https://catalog.sierracollege.edu/course-outlines/ess-0001/"},
+  "san_mateo_NURS_211": {"code": "NURS 211", "slo": 1, "objective": 94, "groups": 10, "before": 0,
+                         "why": "THEORY I to V: 17, 7, 2, 4, 10; CLINICAL I to V: 26 (sub-lists 5, 6, 2, 2, 8, 3), 9 (4, 5), 5, 5, 9 (4, 3, 2). The repeated 'List three examples ... 7.' after a stray 5., and the unnumbered lines that end CLINICAL I and V, are unclosed text, never counted",
+                         "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/nurs/NURS211.pdf"}
  }
 }
