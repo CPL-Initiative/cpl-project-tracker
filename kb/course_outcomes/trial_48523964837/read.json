@@ -1,0 +1,238 @@
+{
+ "run": "48523964837",
+ "index": "kb/course_outline_index/index_48523088692.json",
+ "host": "https://sbcc.curriqunet.com/",
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "slugs": "santa_barbara_city",
+ "part": 1,
+ "of": 1,
+ "wanted": 1243,
+ "slice": 5,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "2629a09aeac9be1183829d0cea92009f",
+ "not_read": [],
+ "at": "2026-12-10T10:24:04Z",
+ "complete": true,
+ "summary": {
+  "read": 5,
+  "shapes": {
+   "list": 5
+  },
+  "status_not_200": 0,
+  "outcomes": 19
+ },
+ "rows": [
+  {
+   "code": "ACCT 110",
+   "title": "Introduction to Accounting",
+   "course_id": 11122,
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11122?entityType=Course&reportId=316",
+   "named_by": [
+    "santa_barbara_city"
+   ],
+   "status": 200,
+   "final_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11122?entityType=Course&reportId=316",
+   "access": "public",
+   "title_printed": "Santa Barbara City College Course Outline",
+   "chars": 3635,
+   "text_cut": false,
+   "html_chars": 648772,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "ACCT110 SLO3 - Prepare basic financial statements for a sole proprietorship using reconciled and adjusted accounting records for service and merchandise companies.",
+    "ACCT110 SLO2 - Apply accounting principles to manage cash and payroll transactions by reconciling bank accounts, maintaining cash funds, and recording payroll entries for employees and employers.",
+    "ACCT110 SLO1 - Analyze, journalize, and post routine business transactions for a sole proprietorship, including adjusting and closing entries, in accordance with the accounting cycle for service and merchandise companies."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "73bb32f04469db938ec83011a7cf1b9e",
+   "objectives": [
+    "Complete the accounting cycle for a service type business. a. journalize business transactions b. post to ledger c. prepare a trial balance d. compile adjusting entries and record entries on the worksheet e. complete worksheet f. complete all financial statements g. journalize and post adjusting and closing entries h. prepare post-closing trial balance",
+    "Record transactions in bank accounts and cash funds. Reconcile book balance and journalize related entries.",
+    "Record journal entries related to payroll that affect both employee and employer.",
+    "Complete the accounting cycle for a merchandising business.",
+    "Enter journal entries and create reports using computer with accounting software designed for a small business."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "d6e045386174d0d4309d64ab8be01ef4"
+  },
+  {
+   "code": "CA 111",
+   "title": "Hospitality Controls",
+   "course_id": 10015,
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10015?entityType=Course&reportId=316",
+   "named_by": [
+    "santa_barbara_city"
+   ],
+   "status": 200,
+   "final_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10015?entityType=Course&reportId=316",
+   "access": "public",
+   "title_printed": "Santa Barbara City College Course Outline",
+   "chars": 3513,
+   "text_cut": false,
+   "html_chars": 649881,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "CA111 SLO1 - Math Formulas - Incorporate culinary formulas into practical kitchen use. (synthesis)",
+    "CA111 SLO2 - Menu Development -  Develop, cost and price a menu incorporating significant cultural, emotional or historical foods as well as methods of control (safety and sanitation, purveyors, kitchen equipment, processes and procedures, cash control. (critical thinking)",
+    "CA111 SLO3 - Presentation – Develop marketing approach for proposed menu, taking into account requirements of evaluator, time, accepted professional processes and standards (critical thinking, communication)"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "27199686aab2f55b07667c30232ac5c4",
+   "objectives": [
+    "Analyze techniques used in methods of control",
+    "Evaluate the advantages and disadvantages of various methods of control in the areas of",
+    "Describe methods for cash control",
+    "Describe various methods of inventory control",
+    "Describe various control points",
+    "Calculate the value of time in resource allocation decisions",
+    "Compare and contrast the perspectives of management, employees and purveyors in the decision-making process related to control functions"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "7989d0eaaec45d81c0bad964c1e8f0fb"
+  },
+  {
+   "code": "EMT 110",
+   "title": "Emergency Medical Technician-Basic",
+   "course_id": 11163,
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11163?entityType=Course&reportId=316",
+   "named_by": [
+    "santa_barbara_city"
+   ],
+   "status": 200,
+   "final_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11163?entityType=Course&reportId=316",
+   "access": "public",
+   "title_printed": "Santa Barbara City College Course Outline",
+   "chars": 6969,
+   "text_cut": false,
+   "html_chars": 652299,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "EMT110 SLO1 -  Describe three critical elements in the initial management of shock.",
+    "EMT110 SLO3 - Perform correct CPR technique in a simulated cardiac arrest.",
+    "EMT110 SLO4 - Identify the correct order of airway techniques for the EMT-B.",
+    "EMT110 SLO - Perform all patient care and skills in a safe and competent manner."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "c1532ba59be5af32bb62f31fe048b464",
+   "objectives": [
+    "Identify all body systems.",
+    "Assess body systems of patient in simulated emergency environment.",
+    "Verbalize specific knowledge of emergency care for each system.",
+    "Perform appropriate emergency care on patient with a simulated acute injury or illness."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "c254b532bf7b2f380de08cd91f2bc0b6"
+  },
+  {
+   "code": "HE 101",
+   "title": "Personal Health Awareness",
+   "course_id": 3121,
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3121?entityType=Course&reportId=316",
+   "named_by": [
+    "santa_barbara_city"
+   ],
+   "status": 200,
+   "final_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3121?entityType=Course&reportId=316",
+   "access": "public",
+   "title_printed": "Santa Barbara City College Course Outline",
+   "chars": 5116,
+   "text_cut": false,
+   "html_chars": 653726,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Research and communicate accurate information relating to a variety of current health issues.",
+    "Define and assess personal fitness and nutrition behaviors and develop a personal health plan.",
+    "Evaluate and analyze emotional and mental health in relation to personal and family functionality.",
+    "Describe basic communication skills and the role that they play in interpersonal relationships that involve emotional and sexual intimacy.",
+    "Evaluate the impact of your lifestyle in relationship to cancer, cardiovascular disease, sexually transmitted infections, eating disorders and family/sexual violence."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "1315b05004d13c9a7240824ef8184576",
+   "objectives": [
+    "Compare and contrast behavior patterns, lifestyles and value systems.",
+    "Identify emotional needs and maturity, and apply the positive mental attitude theses through the use of visualizations, affirmations and goal setting.",
+    "Describe the effects of drug and alcohol abuse on the individual as well as the family.",
+    "Outline the major components of cardiovascular fitness and risk factors which may cause heart disease.",
+    "Summarize the components of good nutrition.",
+    "Identify the causes and effects of the three major eating disorders.",
+    "Demonstrate positive methods for interpersonal communication skills.",
+    "Compare and contrast the various cultural influences on our sexual behavior.",
+    "Identify the various birth control methods and evaluate effectiveness and side effects of the methods.",
+    "Identify the most common sexually transmitted diseases and describe symptoms, diagnoses and treatment.",
+    "Evaluate various methods of parenting and identify and choose those methods most appropriate and successful.",
+    "Identify the most common causes of cancer, develop a lifestyle plan which will help prevent cancer.",
+    "Describe the various theories on aging and death."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "40e440ac9a407850f46985ecb5a41277"
+  },
+  {
+   "code": "NC 000",
+   "title": "Introduction to ESL",
+   "course_id": 6771,
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6771?entityType=Course&reportId=316",
+   "named_by": [
+    "santa_barbara_city"
+   ],
+   "status": 200,
+   "final_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6771?entityType=Course&reportId=316",
+   "access": "public",
+   "title_printed": "Santa Barbara City College Course Outline",
+   "chars": 3692,
+   "text_cut": false,
+   "html_chars": 647249,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Organize personal information in the English convention (First name, middle name, last name; street number first, then street name; City, State, Zip; telephone: area code, three, four) orally and in writing",
+    "Spell personal information items such as name and address orally and in writing",
+    "Identify and correctly use symbols and numbers as used in the English conventions e.g. Calendars, schedules, time, clocks, and money",
+    "Demonstrate the study skill of bringing paper and pencil"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "f8db8463dea11d2b54e8ee0b010ee072",
+   "objectives": [
+    "Listening: • Identify simple words of common objects • Differentiate between a question and an answer",
+    "Speaking: • Respond to a command • Demonstrate ability to repeat words and phrases",
+    "Reading: • Recognize letters and numbers • Match real objects with words • Recognize elements of calendars and schedules",
+    "Writing: • Copy the letters of the alphabet and numerals • Write name, address and phone number"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "59b6d322e5929b7e8420979648f968ba"
+  }
+ ]
+}

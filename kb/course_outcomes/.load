@@ -1,3 +1,2 @@
-host=sjcc
-kind=slo
-run=2026-12-10T11:19Z S788n San Jose City College, first outline load (#4474 ask 4; read 48526216401, 1 part, 603 of 603 courses answered 200; report 352 with the SLO cut at Course Lecture Content; dry run 603 SLO rows, 2,696 items, 0 skipped; kind=slo: the 77 objective rows the read filed are held back, their heading not yet seen on a page; insert-only; 0 live rows for the college at 10:45Z)
+host=sbcc
+run=2026-12-10T12:30Z S788n Santa Barbara City College, first outline load (hunt-courses-sbcc-curriqunet; read 48525689418, 2 parts, 1,358 of 1,358 courses answered 200; report 316, SLOs and objectives; dry run 2,713 rows: 1,356 SLO and 1,357 objective, 15,064 items; skipped NATA 104 (no SLO parsed, its 10 objectives load) and DRFT 126 (neither parsed); standing test 28 of 28; insert-only; 0 live rows for the college at 12:17Z)
