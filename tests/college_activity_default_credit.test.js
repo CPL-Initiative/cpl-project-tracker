@@ -1,12 +1,27 @@
-// college_activity.js — the "No default credit set up" chip (dash source fix 2, Sam 2026-12-06).
+// college_activity.js — the "Default military credit" column and the
+// "No default credit set up: N colleges" filter chip above the College Activity
+// table (dash source fix 2, Sam 2026-12-06; column and filter chip, Sam 2026-12-10).
+// The inline chip that used to sit in the college cell moved into the column.
 //
-// Guards: the chip draws only on a row whose no_default_credit is true AND whose
-// default_credit_units is a number (the stale-row guard, still on after the KPI hold lifted 2026-12-07: the generator leaves both fields
-// off a stale or missing map_dash_student_totals_daily row, and a row carrying the
-// flag without the units must not show it either). A set-up college already
-// carrying applied default credit (El Camino) arrives with no_default_credit false
-// and shows nothing; an unknown-status college arrives false too. The chip is a
-// word, never a glyph, and sits in the college cell, so the row keeps its cells.
+// Guards (#4524, Sam approved 2026-12-10, dash only):
+// - the column reads "Not set up yet" only on a row whose no_default_credit is true
+//   AND whose default_credit_units is a number (the stale-row guard: the generator
+//   leaves the fields off a stale or missing map_dash_student_totals_daily row, and a
+//   flag without units must not draw); "Set up" only for default_credit_status set_up
+//   and not flagged; a dash, with "Not known" for a screen reader, otherwise;
+// - the inline chip in the college cell is gone, and every row keeps its cell count;
+// - the totals row counts the "Not set up yet" colleges in the new column;
+// - the filter chip is a button with aria-pressed whose words carry the count; the
+//   first click narrows the table to those colleges, the second shows all again, and
+//   it combines with the search box;
+// - the first click on the column header sorts "Not set up yet" first;
+// - the CSV export carries the column in words;
+// - every visible column gets a resize grip, and a hidden Vets / JST header gets no
+//   col, so the cols after it stay aligned;
+// - the template wires the chip, the header (scope="col") and a footnote that names
+//   no college, and the generator's algo-panel marker still matches.
+// jsdom has no layout, so contrast, the no-jump scroll and the column widths are
+// for `npm run a11y` and the browser.
 //
 // Run from repo root: `npm test` (or `node tests/college_activity_default_credit.test.js`).
 const fs = require("fs");
@@ -38,9 +53,13 @@ const DATA = [
 const HTML = `<!DOCTYPE html><html><body>
   <table id="collegeActivityTable">
     <thead><tr>
-      <th data-sort="tier">Tier</th><th data-sort="vstar">Star</th><th data-sort="college">College</th>
-      <th data-sort="district">District</th><th data-sort="students">Students</th>
-      <th id="caVetsJstHeader" data-sort="jst_rate">Vets / JST</th>
+      <th data-sort="tier">Tier <span class="sort-indicator"></span></th>
+      <th data-sort="vstar">Star <span class="sort-indicator"></span></th>
+      <th data-sort="college">College <span class="sort-indicator"></span></th>
+      <th data-sort="district">District <span class="sort-indicator"></span></th>
+      <th data-sort="students">Students <span class="sort-indicator"></span></th>
+      <th id="caVetsJstHeader" data-sort="jst_rate">Vets / JST <span class="sort-indicator"></span></th>
+      <th data-sort="default_credit">Default military credit <span class="sort-indicator"></span></th>
     </tr></thead>
     <tbody id="collegeTableBody"></tbody>
     <tfoot><tr id="collegeTotalsRow"></tr></tfoot>
@@ -50,6 +69,7 @@ const HTML = `<!DOCTYPE html><html><body>
   <select id="tierFilter"><option value="">all</option></select>
   <select id="caDistrictFilter"><option value="">all</option></select>
   <select id="caDisciplineFilter"><option value="">all</option></select>
+  <button type="button" id="caNoDefaultChip" aria-pressed="false"></button>
   <button id="exportExcelBtn"></button><button id="exportCSVBtn"></button>
   <button id="exportJSONBtn"></button><button id="caCustomReportBtn"></button>
 </body></html>`;
@@ -65,23 +85,116 @@ check("init does not throw", !threw);
 
 const rows = Array.from(window.document.querySelectorAll("#collegeTableBody tr"));
 const rowOf = name => rows.find(tr => tr.textContent.includes(name));
-const chipOf = name => { const r = rowOf(name); return r && r.querySelector(".ca-no-default-credit"); };
+const cellOf = name => { const r = rowOf(name); return r && r.querySelector(".ca-default-credit-cell"); };
+// What a sighted reader sees: the cell's text minus the screen-reader-only words.
+const dcOf = name => {
+  const c = cellOf(name); if (!c) return null;
+  const k = c.cloneNode(true); k.querySelectorAll(".ca-dc-sr").forEach(n => n.remove());
+  return k.textContent.trim();
+};
+const bodyNames = () => Array.from(window.document.querySelectorAll("#collegeTableBody tr"))
+  .map(tr => tr.children[2].textContent.trim());
+const filterChip = window.document.getElementById("caNoDefaultChip");
 
-check("not set up with JST: chip shows", chipOf("Grossmont College"));
-check("set up, BMS rows at 0 units: chip shows", chipOf("Los Angeles City College"));
-check("set up with applied default credit (El Camino): no chip", rowOf("El Camino College") && !chipOf("El Camino College"));
-check("unknown setup: no chip", rowOf("Unknown College") && !chipOf("Unknown College"));
-check("KPI hold: flag without default_credit_units draws no chip", rowOf("Held College") && !chipOf("Held College"));
-check("KPI hold: no default-credit fields draws no chip", rowOf("Stale College") && !chipOf("Stale College"));
-check("the chip words are final (Sam, 2026-12-07)", /^No default credit set up$/.test((chipOf("Grossmont College") || {}).textContent || ""));
-check("the chip sits in the college cell", chipOf("Grossmont College")
-  && chipOf("Grossmont College").closest("td").textContent.startsWith("Grossmont College"));
-check("a flagged row keeps the same cell count as a clean one",
-  rowOf("Grossmont College").querySelectorAll("td").length === rowOf("El Camino College").querySelectorAll("td").length);
-check("the chip uses tokens, not a raw hex", !/#[0-9a-fA-F]{3,6}/.test(chipOf("Grossmont College").getAttribute("style")));
-check("the chip is 12px (0.75rem)", /font-size:0\.75rem/.test(chipOf("Grossmont College").getAttribute("style")));
-check("the chip is a word only: no glyph or emoji", !/[^\x00-\x7F]/.test(chipOf("Grossmont College").textContent));
-check("exactly two chips on the page", window.document.querySelectorAll(".ca-no-default-credit").length === 2);
+check("not set up with JST: column says Not set up yet", dcOf("Grossmont College") === "Not set up yet");
+check("set up, BMS rows at 0 units: column says Not set up yet", dcOf("Los Angeles City College") === "Not set up yet");
+check("set up with applied default credit (El Camino): column says Set up", dcOf("El Camino College") === "Set up");
+check("unknown setup: column shows a dash", dcOf("Unknown College") === "—");
+check("the dash is hidden from a screen reader, which hears Not known instead",
+  cellOf("Unknown College").querySelector('[aria-hidden="true"]').textContent === "—"
+  && cellOf("Unknown College").querySelector(".ca-dc-sr").textContent === "Not known");
+check("the screen-reader words are never position:absolute (it escapes the table's scroll box on a phone)",
+  !/position\s*:\s*(absolute|fixed)/.test(cellOf("Unknown College").innerHTML));
+check("stale-row guard: flag without default_credit_units shows a dash", dcOf("Held College") === "—");
+check("stale-row guard: no default-credit fields shows a dash", dcOf("Stale College") === "—");
+check("no inline chip remains in the college cell", window.document.querySelectorAll("#collegeTableBody .ca-no-default-credit").length === 0);
+check("every row has the same cell count", new Set(rows.map(tr => tr.querySelectorAll("td").length)).size === 1);
+check("the column sits right after Vets / JST", rows[0].children[6].classList.contains("ca-default-credit-cell"));
+const totalsCells = () => Array.from(window.document.querySelectorAll("#collegeTotalsRow td"));
+check("the totals row counts the Not set up yet colleges in the column", totalsCells()[5].textContent.trim() === "2");
+check("the new cells use tokens, not a raw hex", rows.every(tr => !/#[0-9a-fA-F]{3,6}\b/.test(tr.querySelector(".ca-default-credit-cell").getAttribute("style") || "")));
+check("Not set up yet is muted", /var\(--text-muted\)/.test(rowOf("Grossmont College").querySelector(".ca-default-credit-cell").getAttribute("style")));
+check("filter chip reads No default credit set up: 2 colleges", filterChip.textContent.trim() === "No default credit set up: 2 colleges");
+check("filter chip starts unpressed", filterChip.getAttribute("aria-pressed") === "false");
+const restWeight = filterChip.style.fontWeight;
+filterChip.click();
+check("click filters to the 2 flagged colleges",
+  JSON.stringify(bodyNames().sort()) === JSON.stringify(["Grossmont College", "Los Angeles City College"]));
+check("click marks the chip pressed", filterChip.getAttribute("aria-pressed") === "true");
+check("pressed is shown by more than color (weight changes too)", filterChip.style.fontWeight !== restWeight);
+check("the totals follow the filter: 2 colleges", totalsCells()[2].textContent.trim() === "2 colleges");
+const search = window.document.getElementById("collegeSearchBox");
+search.value = "grossmont"; search.dispatchEvent(new window.Event("input"));
+check("the chip combines with the search box", JSON.stringify(bodyNames()) === JSON.stringify(["Grossmont College"]));
+search.value = ""; search.dispatchEvent(new window.Event("input"));
+check("clearing the search keeps the chip's filter", window.document.querySelectorAll("#collegeTableBody tr").length === 2);
+filterChip.click();
+check("second click shows all 6 colleges again", window.document.querySelectorAll("#collegeTableBody tr").length === 6);
+check("second click marks the chip unpressed", filterChip.getAttribute("aria-pressed") === "false");
+
+window.document.querySelector('#collegeActivityTable th[data-sort="default_credit"]').click();
+const sorted = bodyNames();
+check("first header click sorts Not set up yet first, then Set up, then the dashes",
+  ["Grossmont College", "Los Angeles City College"].includes(sorted[0])
+  && ["Grossmont College", "Los Angeles City College"].includes(sorted[1])
+  && sorted[2] === "El Camino College");
+
+let csv = null;
+window.URL.createObjectURL = () => "blob:x"; window.URL.revokeObjectURL = () => {};
+const RealBlob = window.Blob;
+window.Blob = function (parts, opts) { csv = parts.join(""); return new RealBlob(parts, opts); };
+window.HTMLAnchorElement.prototype.click = function () {};
+window.document.getElementById("exportCSVBtn").click();
+const csvLines = (csv || "").split("\n");
+const csvHdr = csvLines[0].split(",");
+const dcCol = csvHdr.indexOf("Default military credit");
+check("the CSV export carries the column", dcCol > -1);
+check("the CSV export says it in words",
+  csvLines.some(l => l.startsWith("Advancing,Grossmont College,") && l.split(",")[dcCol] === "Not set up yet")
+  && csvLines.some(l => l.startsWith("Advancing,El Camino College,") && l.split(",")[dcCol] === "Set up"));
+check("filter chip is a word only: no glyph or emoji", !/[^\x00-\x7F]/.test(filterChip.textContent));
+check("every visible header has a resize grip", window.document.querySelectorAll("#collegeActivityTable thead th .ca-col-grip").length
+  === window.document.querySelectorAll("#collegeActivityTable thead th").length);
+
+
+// Before veteran_jst.json is published the Vets / JST header is hidden and its
+// cells are not drawn: it must get no col, or every width after it lands one off.
+{
+  const d2 = new JSDOM(HTML, { runScripts: "outside-only", url: "https://example.org/" });
+  d2.window.COLLEGE_ACTIVITY_DATA = DATA.map(d => Object.assign({}, d));
+  d2.window.COLLEGE_DISCIPLINE_DETAIL = {};
+  d2.window.COLLEGE_HAS_JST = false;
+  let t2 = false;
+  try { d2.window.eval(src); } catch (e) { t2 = true; console.error("no-JST init threw:", e); }
+  const doc2 = d2.window.document;
+  const ths2 = doc2.querySelectorAll("#collegeActivityTable thead th");
+  check("no JST data: init does not throw", !t2);
+  check("no JST data: one col per visible header, none for the hidden one",
+    doc2.querySelectorAll("#collegeActivityTable colgroup col").length === ths2.length - 1);
+  check("no JST data: the hidden header gets no grip", !doc2.querySelector("#caVetsJstHeader .ca-col-grip"));
+}
+
+// The template the generator reads (excel_to_dashboard.py, render_college_activity_card).
+{
+  const tpl = fs.readFileSync("college_activity_template.html", "utf8");
+  const t = new JSDOM(tpl).window.document;
+  const chip = t.getElementById("caNoDefaultChip");
+  check("template: the chip is a button with aria-pressed", chip && chip.tagName === "BUTTON"
+    && chip.getAttribute("type") === "button" && chip.getAttribute("aria-pressed") === "false");
+  check("template: the chip sits above the table", chip
+    && (chip.compareDocumentPosition(t.getElementById("collegeActivityTable")) & 4) !== 0);
+  const ths = Array.from(t.querySelectorAll("#collegeActivityTable thead th"));
+  const i = ths.findIndex(th => th.getAttribute("data-sort") === "default_credit");
+  check("template: the header follows Vets / JST", i > 0 && ths[i - 1].id === "caVetsJstHeader");
+  check("template: the header reads Default military credit with scope col",
+    i > 0 && /^Default military credit/.test(ths[i].textContent.trim()) && ths[i].getAttribute("scope") === "col");
+  check("template: the header uses tokens, not a raw hex", i > 0 && !/#[0-9a-fA-F]{3,6}\b/.test(ths[i].getAttribute("style")));
+  const note = t.querySelector(".ca-default-credit-note");
+  check("template: the footnote names no college and types no figure",
+    note && !/College\b/.test(note.textContent) && !/\d/.test(note.textContent));
+  check("template: the generator's algo-panel marker still matches",
+    tpl.includes("      </div>\n\n    </div>"));
+}
 
 let pass = 0;
 for (const [n, ok] of results) { console.log((ok ? "PASS" : "FAIL") + "  " + n); if (ok) pass++; }
