@@ -516,6 +516,13 @@ jobs:
       - name: Sierra chat redaction backfill against Postgres (through the runner's nets, backup locked)
         if: matrix.shard == 4
         run: python3 tests/sierra_redaction_backfill_sql_proof.py
+      # Priority 2 transition support (#4510 PR 2): the table a college writes from the public funding page with no login,
+      # through the runner's nets. anon reads no attestor, course detail, position title or D text and cannot update or
+      # delete; the insert policy, the period check and the 300-character cap refuse; the view shows college, kind and
+      # status; a reviewer confirms, rejects and removes; the rollback keeps the rows.
+      - name: Funding transition-support table against Postgres (anon writes, reads only the public columns)
+        if: matrix.shard == 4
+        run: python3 tests/cpl_funding_nc_transition_sql_proof.py
       # Hand it over in place (Sam, 2026-11-20): the hand-over table, its private bucket and its three functions run
       # against the same throwaway Postgres. The anon key and a non-reviewer are shut out, the reviewer's name is
       # stamped by the database, no API role reads a file back, and the rollback keeps handed-over rows.

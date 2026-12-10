@@ -431,6 +431,7 @@
     "library.test.js": 294,
     "library_any_file.test.js": 53,
     "library_pictures.test.js": 44,
+    "library_storage_bucket.test.js": 22,
     "library_list.test.js": 35,
     "library_make_draft.test.js": 36,
     "library_mock.test.js": 50,

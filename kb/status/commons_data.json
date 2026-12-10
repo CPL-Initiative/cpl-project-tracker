@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-10T19:17:37Z",
+ "written_at": "2026-12-10T20:07:24Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -158,8 +158,8 @@
   "coe": "The regional labor market crosswalk is committed but not yet read per college here.",
   "loaded": "The load time is a column of the live program requirements table, which this file does not carry.",
   "owners": "The gap census names the change that would move each program, not who makes it; an owner joins each ask when the asks are filed with one.",
-  "slo": "Course SLO reads are committed for 61 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
-  "objectives": "Course objectives are committed for 47 hosts (butte, ccc, cccd, cerritos_simplesyllabus, chabot, citruscollege, cos, craftonhills, cuesta, elumen_avc, elumen_bakersfield, elumen_deanza, elumen_marin, elumen_porterville, elumen_sccollege, elumen_solano, elumen_westhillslemoore, elumen_westvalley, foothill, fresnocitycollege_simplesyllabus, gavilan, grok_cerro_coso_community, grok_college_of_the_desert, grok_evergreen_valley, grok_foothill, grok_lassen, grok_mt_san_jacinto, hancockcollege, laccd, lan, laspositas, lbcc_public, monterey_peninsula_handover, msjc_crosslist, mtsac_webcms, palomar, rccd, redwoods, reedley, riohondo, sac, saddleback, sbcc, sdccd, shasta, siskiyous, sjcc) under kb/course_outcomes/<host>/, not yet read per college here."
+  "slo": "Course SLO reads are committed for 64 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
+  "objectives": "Course objectives are committed for 50 hosts (butte, ccc, cccd, cerritos_simplesyllabus, chabot, citruscollege, cos, craftonhills, cuesta, elumen_avc, elumen_bakersfield, elumen_deanza, elumen_marin, elumen_porterville, elumen_sccollege, elumen_solano, elumen_westhillslemoore, elumen_westvalley, foothill, fresnocitycollege_simplesyllabus, gavilan, grok_cerro_coso_community, grok_college_of_the_desert, grok_el_camino, grok_evergreen_valley, grok_foothill, grok_grossmont, grok_lassen, grok_mt_san_jacinto, grok_santa_rosa_junior, hancockcollege, laccd, lan, laspositas, lbcc_public, monterey_peninsula_handover, msjc_crosslist, mtsac_webcms, palomar, rccd, redwoods, reedley, riohondo, sac, saddleback, sbcc, sdccd, shasta, siskiyous, sjcc) under kb/course_outcomes/<host>/, not yet read per college here."
  },
  "statewide": {
   "colleges": 118,
@@ -7331,8 +7331,10 @@
     "at": "2026-12-10 15:47Z"
    },
    "programs_file": "kb/status/commons_data_programs/el_camino.json",
-   "outcomes_file": null,
-   "outline_system": null,
+   "outcomes_file": "kb/status/commons_data_programs/el_camino.outcomes.json",
+   "outline_system": [
+    "pdf"
+   ],
    "objectives_printed": null,
    "read_at": "2026-11-30T00:04:03Z",
    "read_kind": "capture",
@@ -7379,7 +7381,13 @@
      "cost_usd": 8.53,
      "platform": "acalog"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "20261210194601",
+     "at": "2026-12-10T19:46:13Z",
+     "system": "pdf",
+     "source_kind": "course_outline",
+     "file": "kb/course_outcomes/grok_el_camino/read_20261210194601_p1of1.json"
+    },
     "plo_programs": 0,
     "ppm_member": {
      "host": "programmap.elcamino.edu",
@@ -8335,7 +8343,9 @@
    },
    "programs_file": "kb/status/commons_data_programs/grossmont.json",
    "outcomes_file": "kb/status/commons_data_programs/grossmont.outcomes.json",
-   "outline_system": null,
+   "outline_system": [
+    "word"
+   ],
    "objectives_printed": null,
    "read_at": "2026-11-30T06:45:44Z",
    "read_kind": "capture",
@@ -8394,7 +8404,13 @@
      "cost_usd": 11.22,
      "platform": "courseleaf"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "20261210194601",
+     "at": "2026-12-10T19:46:13Z",
+     "system": "word",
+     "source_kind": "course_outline",
+     "file": "kb/course_outcomes/grok_grossmont/read_20261210194601_p1of1.json"
+    },
     "plo_programs": 144,
     "ppm_member": null,
     "maps": {
@@ -13797,7 +13813,9 @@
    },
    "programs_file": "kb/status/commons_data_programs/santa_rosa_junior.json",
    "outcomes_file": "kb/status/commons_data_programs/santa_rosa_junior.outcomes.json",
-   "outline_system": null,
+   "outline_system": [
+    "srweb"
+   ],
    "objectives_printed": null,
    "read_at": "2026-11-20T08:15:45Z",
    "read_kind": "capture",
@@ -13853,7 +13871,13 @@
      "cost_usd": 22.74,
      "platform": "pdf"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "20261210194601",
+     "at": "2026-12-10T19:46:13Z",
+     "system": "srweb",
+     "source_kind": "course_outline",
+     "file": "kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json"
+    },
     "plo_programs": 248,
     "ppm_member": {
      "host": "programmap.santarosa.edu",
