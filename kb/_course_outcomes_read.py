@@ -2073,7 +2073,9 @@ OUTLINE_PATTERNS = ("CUY_PAGE_HEAD", "CUY_OBJ_HEAD", "CUY_SLO_HEAD", "CUY_HEAD",
 
 
 # A host that asks a read to stop at its first refusal (COBIx on #4474: stop at any 401, 403, 429 or challenge).
-STOP_AT_REFUSAL_HOSTS = {"www.cos.edu"}
+# The three S791 outline readers stop the same way (COBIx's note 2 on #4527, before their first full read).
+STOP_AT_REFUSAL_HOSTS = {"www.cos.edu", "www.cuyamaca.edu", "catalog.sierracollege.edu", "collegeofsanmateo.edu",
+                         "www.collegeofsanmateo.edu"}
 REFUSALS = (401, 403, 429)
 
 
