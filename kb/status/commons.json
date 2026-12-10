@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-10T18:59:24Z",
+ "written_at": "2026-12-10T19:17:48Z",
  "rows": [
   {
    "key": "requirements",
@@ -355,7 +355,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-09T22:50:14Z",
+    "at": "2026-12-09T23:50:46Z",
     "every_hours": null
    },
    "facts": {
@@ -558,7 +558,7 @@
     {
      "n": 117702,
      "of": null,
-     "words": "outcomes read from 60,807 courses at 73 colleges",
+     "words": "outcomes read from 66,620 courses at 79 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -567,9 +567,10 @@
    ],
    "facts": {
     "outcomes": 117702,
-    "courses": 60807,
+    "courses": 66620,
     "colleges": [
      "allan_hancock",
+     "american_river",
      "antelope_valley",
      "bakersfield",
      "berkeley_city",
@@ -587,6 +588,7 @@
      "college_of_the_siskiyous",
      "columbia",
      "contra_costa",
+     "cosumnes_river",
      "crafton_hills",
      "cuesta",
      "de_anza",
@@ -594,6 +596,7 @@
      "east_los_angeles",
      "evergreen_valley",
      "feather_river",
+     "folsom_lake",
      "foothill",
      "fresno_city",
      "gavilan",
@@ -628,7 +631,9 @@
      "reedley",
      "rio_hondo",
      "riverside_city",
+     "sacramento_city",
      "saddleback",
+     "san_bernardino_valley",
      "san_diego_city",
      "san_diego_mesa",
      "san_diego_miramar",
@@ -640,14 +645,15 @@
      "santiago_canyon",
      "shasta",
      "solano_community",
+     "southwestern",
      "west_los_angeles",
      "west_valley"
     ],
-    "reads": 141
+    "reads": 147
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-12-10T12:09:02Z",
+    "at": "2026-12-10T18:51:54Z",
     "every_hours": null
    },
    "sources": [
