@@ -304,5 +304,15 @@ for college, slug, keys in (("sierra", "sierra", ("KIN_0072", "HIST_0017A")),
           len(empties) == sum(1 for k in keys if EXPECT[college][k].get("empty_frame")) and len(skipped) == len(empties),
           skipped)
 
+# COBIx's note 2 on #4527: a 403 or 429 partway through one of these reads stops it, as it does for the Sequoias.
+for url in ("https://www.cuyamaca.edu/committees/curriculum/outlines/files/soc/soc114.pdf",
+            "https://catalog.sierracollege.edu/course-outlines/biol-1/",
+            "https://collegeofsanmateo.edu/articulation/courseoutlines/engl/engl161.pdf",
+            "https://www.collegeofsanmateo.edu/articulation/courseoutlines/engl/engl161.pdf"):
+    host = url.split("/")[2]
+    check("%s: a 403 stops the read, and a 200 does not" % host,
+          R.refused({"report": url, "status": 403}) and R.refused({"report": url, "access": "challenge"})
+          and not R.refused({"report": url, "status": 200}), url)
+
 print("\n%d failed" % len(fails) if fails else "\nall passed")
 sys.exit(1 if fails else 0)
