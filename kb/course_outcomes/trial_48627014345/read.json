@@ -1,0 +1,605 @@
+{
+ "run": "48627014345",
+ "index": "kb/course_outline_index/index_48624630623.json",
+ "host": "https://catalog.sierracollege.edu/course-outlines/",
+ "system": "other",
+ "source_kind": "course_outline",
+ "slugs": "sierra",
+ "part": 1,
+ "of": 1,
+ "wanted": 758,
+ "slice": 12,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": null,
+ "parser_fingerprint": "51031761c1798396ba1078a9cdaeb9d2",
+ "not_read": [],
+ "at": "2026-12-10T19:24:29Z",
+ "complete": true,
+ "summary": {
+  "read": 12,
+  "shapes": {
+   "list": 11,
+   "empty_frame": 1
+  },
+  "status_not_200": 0,
+  "outcomes": 44
+ },
+ "rows": [
+  {
+   "code": "AAD 0012",
+   "title": null,
+   "course_id": null,
+   "report": "https://catalog.sierracollege.edu/course-outlines/aad-0012/",
+   "named_by": [
+    "sierra"
+   ],
+   "status": 200,
+   "final_url": "https://catalog.sierracollege.edu/course-outlines/aad-0012/",
+   "access": "public",
+   "title_printed": "AAD 0012 - Visual Communication | Sierra College Catalog",
+   "chars": 7881,
+   "text_cut": false,
+   "html_chars": 281731,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Distinguish the influence of physical, biological, psychological, and cultural factors upon visual communication.",
+    "Critique visual messages from various theoretical perspectives including design principles.",
+    "Create and evaluate persuasive messages directed toward specific audiences.",
+    "Identify emerging technology as it relates to visual communication, including Artificial Intelligence. Examine the ethical concerns of emerging technology, including Copyright Law."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "78991215f73899f36f871e99d888d620",
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "effective_term": null,
+   "confidence": 70,
+   "flags": [
+    "source_sierra_outline_page"
+   ]
+  },
+  {
+   "code": "ALH 0001",
+   "title": null,
+   "course_id": null,
+   "report": "https://catalog.sierracollege.edu/course-outlines/alh-0001/",
+   "named_by": [
+    "sierra"
+   ],
+   "status": 200,
+   "final_url": "https://catalog.sierracollege.edu/course-outlines/alh-0001/",
+   "access": "public",
+   "title_printed": "ALH 0001 - Electronic Health Record/Billing | Sierra College Catalog",
+   "chars": 6007,
+   "text_cut": false,
+   "html_chars": 279465,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Apply HIPAA standards while working with patient data in the Electronic Health Record/Practice Management System.",
+    "Identify the 10 steps involved in Medical Documentation and Billing for the patient encounter.",
+    "Apply Meaningful Use measures while working within the Electronic Health Record."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "50554d3ce2cb0f3819928473e3688dbd",
+   "objectives": [
+    "Define HIPAA standards while working with patient data in the Electronic Health Record/Practice Management System.",
+    "Identify the 10 steps involved in Medical Documentation and Billing for the patient encounter.",
+    "Classify functions of the Electronic Health Record/Practice Management System.",
+    "Explain and discuss Meaningful Use measures while working within the Electronic Health Record.",
+    "Apply HIPAA standards as they relate to patient data with the Electronic Health Record/ Practice Management System.",
+    "Demonstrate (within Medisoft Clinical) the ability to perform each of the 10 steps involved in Medical Documentation and Billing for the patient encounter.",
+    "Identify functions of the Electronic Health Record vs.the Practice Management System."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Lecture Objectives: Lab Objectives:",
+   "objectives_fingerprint": "9ecfb0c487cfbad16bd78ed6482d4e0e",
+   "effective_term": null,
+   "confidence": 70,
+   "flags": [
+    "source_sierra_outline_page"
+   ]
+  },
+  {
+   "code": "ASTR 0002",
+   "title": null,
+   "course_id": null,
+   "report": "https://catalog.sierracollege.edu/course-outlines/astr-0002/",
+   "named_by": [
+    "sierra"
+   ],
+   "status": 200,
+   "final_url": "https://catalog.sierracollege.edu/course-outlines/astr-0002/",
+   "access": "public",
+   "title_printed": "ASTR 0002 - Introduction to Planetary Systems | Sierra College Catalog",
+   "chars": 6266,
+   "text_cut": false,
+   "html_chars": 279748,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Demonstrate knowledge and skill in Observational Astronomy, showing correlation between the observable sky to events in the cosmos.",
+    "Analyze basic science and core physics, to discover how they apply to astronomy.",
+    "Apply concepts from planetary astronomy to investigate the types of different planetary classes and other objects in the solar system.",
+    "Explain the basic concepts of solar physics - the sun's method of energy production, its anatomy, solar phenomena, and life history."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "9416970772751a202885c76ddfef538c",
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "effective_term": null,
+   "confidence": 70,
+   "flags": [
+    "source_sierra_outline_page"
+   ]
+  },
+  {
+   "code": "BUS 0028",
+   "title": null,
+   "course_id": null,
+   "report": "https://catalog.sierracollege.edu/course-outlines/bus-0028/",
+   "named_by": [
+    "sierra"
+   ],
+   "status": 200,
+   "final_url": "https://catalog.sierracollege.edu/course-outlines/bus-0028/",
+   "access": "public",
+   "title_printed": "BUS 0028 - Independent Study | Sierra College Catalog",
+   "chars": 4620,
+   "text_cut": false,
+   "html_chars": 278008,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Develop an independent study project with written goals and objectives to include critical thinking.",
+    "Complete proposed project independently.",
+    "Evaluate project success with instructor."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "bd7b7d4d3a915b867c5f3d53f0bdac9d",
+   "objectives": [
+    "Develop an independent study project with written goals and objectives which include critical thinking;",
+    "complete the proposed project independently;",
+    "demonstrate through the submission of research projects, increased knowledge and skills related to the subject area; and",
+    "evaluate project success with the instructor."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "399eec1944c0f308bd8837b128fa78a7",
+   "effective_term": null,
+   "confidence": 70,
+   "flags": [
+    "source_sierra_outline_page"
+   ]
+  },
+  {
+   "code": "DES 0003D",
+   "title": null,
+   "course_id": null,
+   "report": "https://catalog.sierracollege.edu/course-outlines/des-0003d/",
+   "named_by": [
+    "sierra"
+   ],
+   "status": 200,
+   "final_url": "https://catalog.sierracollege.edu/course-outlines/des-0003d/",
+   "access": "public",
+   "title_printed": "DES 0003D - Design for Additive Manufacturing - 3D Printing | Sierra College Catalog",
+   "chars": 592,
+   "text_cut": false,
+   "html_chars": 273236,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "empty_frame",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "effective_term": null,
+   "why_none": "empty_frame: the page prints the course's title and no outline ({\"id\":\"1\"} where a filled page starts its catalog description)",
+   "confidence": 70,
+   "flags": [
+    "source_sierra_outline_page"
+   ]
+  },
+  {
+   "code": "ENGL 0000N",
+   "title": null,
+   "course_id": null,
+   "report": "https://catalog.sierracollege.edu/course-outlines/engl-0000n/",
+   "named_by": [
+    "sierra"
+   ],
+   "status": 200,
+   "final_url": "https://catalog.sierracollege.edu/course-outlines/engl-0000n/",
+   "access": "public",
+   "title_printed": "ENGL 0000N - Introduction to College Writing | Sierra College Catalog",
+   "chars": 7195,
+   "text_cut": false,
+   "html_chars": 280812,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Develop a reading process to comprehend both explicit and implicit ideas in texts.",
+    "Analyze, interpret and evaluate the author's purpose and language usage in texts.",
+    "Analyze and evaluate the rhetorical structure of essays and texts.",
+    "Demonstrate sentence-level proficiency to write grammatically correct sentences.",
+    "Compose structured essays that develop, support and explain a thesis statement using a writing process."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "ebb92430b537e9cabef6a01ef373447a",
+   "objectives": [
+    "Employ reading strategies such as annotation, mapping, and outlining on expository text.",
+    "Analyze expository text in terms of author's purpose, thesis, supporting details, and patterns of organization.",
+    "Recognize and apply strategies of thesis development in an expository essay.",
+    "Recognize credible sources and incorporate these as effective evidence and reasoning in support of a thesis.",
+    "Analyze and evaluate texts for elementary logic and rhetorical methods, including differentiating between fact and opinion, and identifying tone and bias.",
+    "Recognize and edit sentence-level errors in grammar, punctuation, and usage.",
+    "Correctly integrate source material using paraphrases, quotations, summary.",
+    "Correctly document sources using MLA."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "e6efa6cd92b7478f4bc43b8c41778289",
+   "effective_term": null,
+   "confidence": 70,
+   "flags": [
+    "source_sierra_outline_page"
+   ]
+  },
+  {
+   "code": "ESS 0001",
+   "title": null,
+   "course_id": null,
+   "report": "https://catalog.sierracollege.edu/course-outlines/ess-0001/",
+   "named_by": [
+    "sierra"
+   ],
+   "status": 200,
+   "final_url": "https://catalog.sierracollege.edu/course-outlines/ess-0001/",
+   "access": "public",
+   "title_printed": "ESS 0001 - Introduction to Environmental Sciences and Sustainability | Sierra College Catalog",
+   "chars": 18601,
+   "text_cut": false,
+   "html_chars": 292739,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Identify and describe the five interacting subsystems of the earth (biosphere, lithosphere, hydrosphere, atmosphere and anthrosphere) and explain how a change in one system will affect the others.",
+    "Apply scientific principles & social science concepts in evaluating environmental issues and solutions regarding the biodiversity crisis, global climate change, exponential human population growth, resource depletion and pollution.",
+    "Interpret and analyze scientific data and effectively make evidence-based claims about scientific questions.",
+    "Articulate the concept of ecological sustainability and assess whether or not human particular activities are truly sustainable."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "cf562e9293a35eb38cff2326673af36f",
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "effective_term": null,
+   "confidence": 70,
+   "flags": [
+    "source_sierra_outline_page"
+   ]
+  },
+  {
+   "code": "FREN 0001",
+   "title": null,
+   "course_id": null,
+   "report": "https://catalog.sierracollege.edu/course-outlines/fren-0001/",
+   "named_by": [
+    "sierra"
+   ],
+   "status": 200,
+   "final_url": "https://catalog.sierracollege.edu/course-outlines/fren-0001/",
+   "access": "public",
+   "title_printed": "FREN 0001 - Elementary French - Level I | Sierra College Catalog",
+   "chars": 9423,
+   "text_cut": false,
+   "html_chars": 283054,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Recognize and paraphrase elementary French spoken in simple present tense at moderate conversational speed.",
+    "Produce accurate pronunciation with grammatically correct sentences in Novice Mid level conversations.",
+    "Recognize and explain what is read in simple present tense from any elementary reading passage.",
+    "Write short sentences and paragraphs in simple present tense using correct syntax.",
+    "Compare and contrast cultural perspectives based on reading, discussions and videos."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "9ddbc5dae752e2beaee9108bdf2e6842",
+   "objectives": [
+    "Differentiate between French and English stress and intonations.",
+    "Formulate French words and sentences using the correct intonation and sounds.",
+    "Recognize and use cognates in written and oral expressions.",
+    "Distinguish between formal and informal conversation.",
+    "Identify and demonstrate proper usage of articles, nouns and adjectives.",
+    "Compare affirmative and negative sentences.",
+    "Conjugate regular \"er\" and “ir” ending verbs in the present tense.",
+    "Use vocabulary to describe people, talk about activities, likes and dislikes, family, classes, time, date, weather and plans.",
+    "Distinguish between possessive and descriptive adjectives.",
+    "Recognize and practice irregular verbs 'etre', 'avoir', 'faire', “prendre”and 'aller' in the present tense.",
+    "Formulate questions.",
+    "Use prepositions to describe location.",
+    "Discuss and write about events taking place in the present and the near future.",
+    "Identify and use stem-changing verbs such as 'payer', 'acheter', \"espérer\", \"célébrer\" and 'préférer'.",
+    "Compare French grammar to English grammar.",
+    "Differentiate between French, Francophone, and American culture in areas such as geography, food, music, politics, governments, shopping, social life and student life.",
+    "Identify French-speaking countries on a map.",
+    "Watch authentic French video clips.",
+    "Demonstrate an understanding of French reading material."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "5864303d27f2724c8d8700d4b1f69c9c",
+   "effective_term": null,
+   "confidence": 70,
+   "flags": [
+    "source_sierra_outline_page"
+   ]
+  },
+  {
+   "code": "HED 0001",
+   "title": null,
+   "course_id": null,
+   "report": "https://catalog.sierracollege.edu/course-outlines/hed-0001/",
+   "named_by": [
+    "sierra"
+   ],
+   "status": 200,
+   "final_url": "https://catalog.sierracollege.edu/course-outlines/hed-0001/",
+   "access": "public",
+   "title_printed": "HED 0001 - Standard First Aid/Community CPR | Sierra College Catalog",
+   "chars": 5567,
+   "text_cut": false,
+   "html_chars": 279048,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Identify the specific emergency action in the correct order for specific emergencies like ones concerning breathing, bleeding and shock.",
+    "Compare and contrast the skills used in treating special populations such as children and older adults.",
+    "Demonstrate the first aid care that is needed in common medical emergencies.",
+    "Establish a plan of prevention of childhood and adult injuries both at home and in the workplace."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "b9a51185184dbcbef13440e59090792e",
+   "objectives": [
+    "Assess victims' injury and medical emergencies and apply emergency action plan",
+    "Identify the specific emergency action steps in the correct order for specific emergencies concerning breathing, bleeding and shock",
+    "Describe and demonstrate skills on a mannequin to sustain a person's life until professional rescuers arrive and/or an AED arrives.",
+    "Describe the signs and symptoms associated with F.A.S.T evaluations.",
+    "Compare and contrast the skills used to identify and treat heat and cold related illnesses",
+    "Identify the skills used in treating special populations such as children and older adults.",
+    "Evaluate the risks and warning signs of heart attacks and strokes.",
+    "Diagram a plan of prevention for childhood and adult injuries both at home and in the workplace.",
+    "Demonstrate the first aid care that is needed in bleeding emergencies",
+    "Demonstrate bandaging and splinting techniques for injured arms.",
+    "Select and apply proper first aid procedures for soft tissues injuries.",
+    "Demonstrate stabilizing a person with a cervical spine injury;",
+    "Analyze emergency recovery positions for non-head injuries."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "1ade1596eb756c83418da9c73019c3d9",
+   "effective_term": null,
+   "confidence": 70,
+   "flags": [
+    "source_sierra_outline_page"
+   ]
+  },
+  {
+   "code": "IT 0015",
+   "title": null,
+   "course_id": null,
+   "report": "https://catalog.sierracollege.edu/course-outlines/it-0015/",
+   "named_by": [
+    "sierra"
+   ],
+   "status": 200,
+   "final_url": "https://catalog.sierracollege.edu/course-outlines/it-0015/",
+   "access": "public",
+   "title_printed": "IT 0015 - Business Information Systems | Sierra College Catalog",
+   "chars": 6822,
+   "text_cut": false,
+   "html_chars": 280328,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Research, analyze and evaluate information to solve business problems using business information systems concepts.",
+    "Design and produce business information systems solutions incorporating current trends, security, and best practices.",
+    "Employ business information systems concepts and terminology in professional communication.",
+    "Demonstrate marketable business information systems career skills."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "d53b9706a0246857b5e7cbfdba19ab54",
+   "objectives": [
+    "Describe existing and emerging technologies and their impact on organizations and society.",
+    "Describe the development and use of information systems in business.",
+    "Solve common business problems using appropriate information technology applications and systems.",
+    "Evaluate various security issues that affect today's business systems technology.",
+    "Analyze data using spreadsheet and database tools.",
+    "Analyze a system for potential security issues such as determining what if any firewalls are in use, check anti-virus & anti-spyware installations, password policies and macro settings.",
+    "Develop a database, data storage system, and transfer existing data from various spreadsheets to populate it.",
+    "Explore ways businesses are using e-commerce sites as well as social media sites to improve customer relations."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Lecture Objectives: Laboratory Objectives:",
+   "objectives_fingerprint": "ecd0d2e5ebde8c1936537589bc8799c8",
+   "effective_term": null,
+   "confidence": 70,
+   "flags": [
+    "source_sierra_outline_page"
+   ]
+  },
+  {
+   "code": "LGBT 0001",
+   "title": null,
+   "course_id": null,
+   "report": "https://catalog.sierracollege.edu/course-outlines/lgbt-0001/",
+   "named_by": [
+    "sierra"
+   ],
+   "status": 200,
+   "final_url": "https://catalog.sierracollege.edu/course-outlines/lgbt-0001/",
+   "access": "public",
+   "title_printed": "LGBT 0001 - Introduction to LGBT Studies/Queer Theory | Sierra College Catalog",
+   "chars": 12257,
+   "text_cut": false,
+   "html_chars": 286383,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Describe and analyze the philosophical underpinnings of Queer Theory as found in the writings of Nietzsche and Foucault.",
+    "Describe the history of the LGBT rights movement in the United States including historically significant lesbian, gay, bisexual, and transgender individuals and their contributions to the movement.",
+    "Compare and contrast central issues and tensions between the lesbian, gay, bisexual, transgender and queer movements.",
+    "Describe and analyze the intersection of sexual orientation and gender identity with race and ethnicity, class and other identities from a global perspective."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "bf5e09fbb475809909511fbf6d548ed6",
+   "objectives": [
+    "describe, compare and contrast the differing strains of feminism including but not limited to liberal feminism, radical feminism, cultural feminism, Marxist feminism and postmodern feminism;",
+    "describe the feminist divorce of the social from the biological and the \"non-essential\" nature of gender;",
+    "define, compare and contrast essentialism and social constructionism;",
+    "describe, compare and contrast, and evaluate essentialist approaches to gender versus social constructionist approaches to gender;",
+    "compare and contrast various global understandings of orientations and identities, as well as policies and laws regarding those orientations and identities;",
+    "compare and contrast various understandings of orientations and identities within the United States, e.g. Native American, African American, Chicano/a and Latino/a, Asian American, Pacific Islander, Rural and Metropolitan, as well as policies and laws regarding those orientations and identities",
+    "describe the history of the LGBT Rights movement and the ways that public policies regarding health, rights, incarceration, have intersected with that movement;",
+    "chart the emergence of Gay and Lesbian studies as the academic arm of the gay rights movement;",
+    "describe, compare and contrast, and evaluate essentialist approaches to sexuality versus social constructionist approaches to sexuality;",
+    "compare and contrast Gay and Lesbian Studies with Queer Theory;",
+    "describe the oeuvre of both Nietzsche and Heidegger and the nascent roots of Postmodernism found therein;",
+    "trace both Postmodernism and Social Construction theory as they progress from the genealogical works of Nietzsche and the early Existential works of Heidegger to Foucault's History of Sexuality and Derrida's deconstructionism;",
+    "examine and evaluate Queer Politics including Race and Sexual Difference, Separatism vs. Unity, and LGBT community issues;",
+    "examine and evaluate Queer readings of contemporary film and television;",
+    "examine and evaluate Queer readings of contemporary music;",
+    "examine and evaluate Queer readings of contemporary dress, fashion and appearance;",
+    "create a Queer reading of some contemporary popular culture artifact."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Students will, through oral and written work,",
+   "objectives_fingerprint": "ac68a4b08afdc62f7b3a321b0862cc21",
+   "effective_term": null,
+   "confidence": 70,
+   "flags": [
+    "source_sierra_outline_page"
+   ]
+  },
+  {
+   "code": "NUTF 0005",
+   "title": null,
+   "course_id": null,
+   "report": "https://catalog.sierracollege.edu/course-outlines/nutf-0005/",
+   "named_by": [
+    "sierra"
+   ],
+   "status": 200,
+   "final_url": "https://catalog.sierracollege.edu/course-outlines/nutf-0005/",
+   "access": "public",
+   "title_printed": "NUTF 0005 - Food Preparation for Nutrition and Life Fitness | Sierra College Catalog",
+   "chars": 7491,
+   "text_cut": false,
+   "html_chars": 281333,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Create recipe modifications to meet dietary guidelines with regard to family, ethnic, and cultural environments and disease prevention and management.",
+    "Evaluate the nutrient value of foods through the use of product food labels and recipes.",
+    "Apply sanitation principles for personal and workspace cleanliness to prevent foodborne illness.",
+    "Distinguish factors that affect sensory attributes of food."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "9b3a53d858819101b67dfdd988f431f8",
+   "objectives": [
+    "Explain basic food science principles at work in producing, processing, preparing, preserving, and metabolizing food",
+    "Describe accepted food safety and sanitation procedures",
+    "Identify and compare preparation methods to optimize nutrient content",
+    "Explain food preparation techniques using appropriate terminology",
+    "Prepare and present a variety of products from each major category of food (e.g., dairy, grains, meat, etc.)",
+    "Apply basic food science principles in the preparation of food",
+    "Utilize accepted food safety and sanitation procedures",
+    "Demonstrate food preparation techniques using appropriate terminology",
+    "Apply the use of weights, measures and conversions in food preparation",
+    "Follow a standardized recipe",
+    "Evaluate sensory attributes of food (e.g. taste, texture, aroma, appearance)",
+    "Select, use and maintain laboratory equipment and utensils appropriately"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Lecture Objectives: Laboratory Objectives:",
+   "objectives_fingerprint": "ca7199c3801b3514d545dac8bab2418c",
+   "effective_term": null,
+   "confidence": 70,
+   "flags": [
+    "source_sierra_outline_page"
+   ]
+  }
+ ],
+ "outline_counts": {
+  "rows": 12,
+  "with_slos": 11,
+  "objectives_only": 0,
+  "empty_frame": 1,
+  "no_list": 0,
+  "not_200": 0,
+  "unclosed": 0,
+  "before_2019": 0,
+  "skips": {
+   "empty_frame": 1
+  }
+ }
+}
