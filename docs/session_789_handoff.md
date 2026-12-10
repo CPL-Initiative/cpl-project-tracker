@@ -26,7 +26,8 @@ Spend: not available; 2026-12-09T23:06Z to 2026-12-10T01:45Z.
    ([`branch_policy`](reference/branch_policy.md#ending-the-reviewmerge-loop-sam-2026-12-03)). Vault PRs auto-merge.
 2a. **Work order (2026-11-20):** collection first, data waves before fixes (`r-collection-first-sam-2026-11-20`,
    `r-collect-for-mids-work-order-sam-2026-11-20`).
-3. **Merge order now:** #4471, #4472, #4479, then this checkpoint's PR.
+3. **Merge order now:** #4479, then this checkpoint's PR. #4471 (`fdbf758a`) and #4472 (`a6182499`) merged at
+   the end of S788.
 
 ## What S788 shipped
 
@@ -36,9 +37,8 @@ Spend: not available; 2026-12-09T23:06Z to 2026-12-10T01:45Z.
   (corrected by `f-smoke-7t-stale-literal-s788`). 7t now reads `cpl_pathways_roep_data.js`. **#4479** (draft, head
   d552cff4): the answer regex requires the figure to stand alone (COBIx on #4468).
 - **Live counts:** MPC and Delta showed SLOs 0 (read at 09:43Z, before their loads). harvest-gap-census run
-  48436830354 (`d6e5ac3d`): MPC 928, Delta 874 SLO courses, group A. **#4471** (open, cleared on 3f355718, waiting on
-  `test`) runs the census after every "Course outcomes load".
-- **#4472** (open, cleared on a300efb9, waiting on `test`): COBIx's 472-record `college_collection_paths` registry;
+  48436830354 (`d6e5ac3d`): MPC 928, Delta 874 SLO courses, group A. **#4471** (merged, `fdbf758a`) runs the census after every "Course outcomes load".
+- **#4472** (merged, `a6182499`): COBIx's 472-record `college_collection_paths` registry;
   `kb/_cor_source_found.py` builds `cor_source_found.json` (25 colleges); COR still needed group M `source_found`
   (I 22 to 8, M 0 to 17 locally); Collect hunts kind `outline_source_found` (19 rows). Step 1 of the #4455 spec.
 - **#4473 (merged, fixes-main):** main went red when CER procedures run a3dc2a3d added three nosubj titles (BIM,
@@ -48,8 +48,8 @@ Spend: not available; 2026-12-09T23:06Z to 2026-12-10T01:45Z.
 
 ## Open work, in order (from the lanes' NEXT lines)
 
-1. **COBIx follow-ups, each a small PR after its parent merges:** pin live-counts' `if` to main in check (8) after
-   #4471; carry the record's evidence string beside the note pointer after #4472.
+1. **COBIx follow-ups, each a small PR (both parents merged):** pin live-counts' `if` to main in check (8)
+   (#4471); carry the record's evidence string beside the note pointer (#4472).
 2. **Sierra (`sierra-retrieval-corpus`):** #4479; #4466's hunt rows, recheck Dec 10 (the scrub and backup delete, the
    retention `.apply`, `x-forwarded-for`, smoke 7v's *COCI*); COBIx's #4464 note (the scan cap test is a source regex).
 3. **Outline readers (`program-requirements-harvest`):** #4449's readers for Cuyamaca, Sierra and San Mateo, five
@@ -92,7 +92,7 @@ is a stop for new load PRs. No session merges a tracker PR. A person's save wins
 
 ## Let go
 
-S788's conductor drops every PR subscription, check-in and artifact watch it holds at sign-off (#4471, #4472, #4479
-and the COBIx watcher); S789 starts with none and subscribes to its own.
+S788's conductor drops every PR subscription, check-in and artifact watch it holds at sign-off (#4479 and the COBIx
+watcher); S789 starts with none and subscribes to its own.
 
 Opening line: *Greetings, you are SkyKestrel (Session 789), see SkyHarrier's handoff — `docs/session_789_handoff.md` — let's keep rolling with our queue.*

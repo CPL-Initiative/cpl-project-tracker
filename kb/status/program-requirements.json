@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-10T01:46:36Z",
+  "written_at": "2026-12-10T02:03:04Z",
   "session": 788,
   "moniker": "SkyHarrier",
   "run": "Sam's session",
   "decider": "Sam",
   "handoff": "docs/session_789_handoff.md",
   "next_step": {
-    "title": "Merge the live counts trigger and the found outline sources, then load them",
-    "text": "Pull requests 4471 and 4472 merge on their checks; then the colleges whose outline source is found but not loaded go to load pull requests, and the readers from pull request 4449 sample five courses each at Cuyamaca, Sierra and San Mateo before their loads."
+    "title": "Load the colleges whose outline source is found",
+    "text": "Pull requests 4471 and 4472 merged; the colleges whose outline source is found but not loaded go to load pull requests, and the readers from pull request 4449 sample five courses each at Cuyamaca, Sierra and San Mateo before their loads."
   },
   "round": {
     "_what": "The Programs job's current round of Sam's rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -350,7 +350,7 @@
   "changes": [
     {
       "at": "2026-12-10T01:30:00Z",
-      "text": "Sam's session 788 refreshed the live counts after two outline loads: Monterey Peninsula now shows 928 courses with SLOs and San Joaquin Delta 874. Pull request 4471 refreshes those counts after every outline load. Pull request 4472 lists 25 colleges whose outline source is found but not loaded, so COR still needed shows them as their own group and Collect hunts gains 19 rows. Today's headline: 15,789 of 20,282 active programs have a complete record, at 118 colleges."
+      "text": "Sam's session 788 refreshed the live counts after two outline loads: Monterey Peninsula now shows 928 courses with SLOs and San Joaquin Delta 874. Pull request 4471, merged, refreshes those counts after every outline load. Pull request 4472, merged, lists 25 colleges whose outline source is found but not loaded, so COR still needed shows them as their own group and Collect hunts gains 19 rows. Today's headline: 15,789 of 20,282 active programs have a complete record, at 118 colleges."
     },
     {
       "at": "2026-12-09T22:12:00Z",
