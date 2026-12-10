@@ -3269,6 +3269,7 @@ jobs:
           python3 tests/gavilan_pdf_outline_test.py
           python3 tests/sequoias_pdf_outline_test.py
           python3 tests/citrus_courseleaf_objectives_test.py
+          python3 tests/sjcc_outline_slo_end_test.py
           test_group_end
       # The leftover-title decisions' file and the link-only apply (S678, COBIx's item 2 on #3464).
       - name: Leftover-title decisions (kb/_build_left_map.py, kb/_apply_left_map.py)

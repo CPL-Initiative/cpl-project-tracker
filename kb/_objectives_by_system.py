@@ -36,6 +36,20 @@ REPORTS_WITHOUT_OBJECTIVES = {
                               "(S690).",
 }
 
+# The same record for a report added after the base parser's fingerprint was pinned by other hosts' recall counts
+# (S788n). The table above is part of every host's parser fingerprint, so a new entry there stales every recall gate;
+# an entry here joins its own host's fingerprint alone (kb/_course_outcomes_read.py parser_fingerprint), by the rule
+# that keeps Peralta's section parts in Peralta's fingerprint (d-lan-parse-parts-in-lan-fingerprint-only-s703).
+REPORTS_WITHOUT_OBJECTIVES_BY_HOST = {
+    "sjcc.curriqunet.com/352": "San Jose City College's Course Outline of Record prints Student Learning Outcomes, "
+                               "then Course Lecture Content and Course Lab Content, and no objectives heading, on 5 "
+                               "of 5 pages of trials 48524033829 and 48525417151 (no page's text holds the word "
+                               "objective). The full read 48526216401 filed a Course Objectives heading on 77 of "
+                               "603 pages, with up to 181 lines under it; where that heading sits on the page is "
+                               "not known (a full read files no page text), so those lines are not loaded "
+                               "(hunt-courses-sjcc-objectives-heading-on-77-pages).",
+}
+
 
 def report_key(url):
     """A report's host and reportId (frc.curriqunet.com/485), or None when the address names no reportId."""
@@ -47,5 +61,7 @@ def report_key(url):
 
 
 def prints_objectives(url) -> bool:
-    """False for a report REPORTS_WITHOUT_OBJECTIVES names; True otherwise, and the system's own record decides."""
-    return report_key(url) not in REPORTS_WITHOUT_OBJECTIVES
+    """False for a report REPORTS_WITHOUT_OBJECTIVES or REPORTS_WITHOUT_OBJECTIVES_BY_HOST names; True otherwise, and
+    the system's own record decides."""
+    key = report_key(url)
+    return key not in REPORTS_WITHOUT_OBJECTIVES and key not in REPORTS_WITHOUT_OBJECTIVES_BY_HOST

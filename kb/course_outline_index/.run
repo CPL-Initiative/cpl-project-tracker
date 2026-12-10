@@ -1,8 +1,8 @@
-run=2026-12-10T06:20Z S788n College of the Sequoias: the Curriculum Committee page's outline list, each page its Next link names (#4474), the newest version per course code
+run=2026-12-10T10:15Z S788n San Jose City College: the public curriQunet search, Active rows, and the outline report each row names (hunt-courses-sjcc-clovis-outline-leads, #4474 ask 4)
 discover=
-index=
-pdflist=https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Pages/Curriculum-Committee.aspx
-slugs=college_of_the_sequoias
+index=https://sjcc.curriqunet.com/
+pdflist=
+slugs=san_jose_city
 report=
 status=
 client=

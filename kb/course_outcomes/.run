@@ -1,4 +1,4 @@
-index=kb/course_outline_index/index_48487405316.json
-slugs=college_of_the_sequoias
+index=kb/course_outline_index/index_48523095129.json
+slugs=san_jose_city
 parts=1
-run=2026-12-10T06:52Z S788n College of the Sequoias full read (#4474, ask 1): the newest outline of each of the 706 courses the program records name, one PDF every 3 seconds or slower in one part, stopping at the first 401, 403 or 429. The samples (runs 48488390587 and 48489860497) read ten outlines, counted by eye from their filed sections
+run=2026-12-10T10:33Z S788n San Jose City College full read (#4474 ask 4, hunt-courses-sjcc-clovis-outline-leads): report 352 for each of the 603 courses the program records name, one page every 3 seconds or slower in one part. Trial 48525417151 read five pages with the SLO cut: 4, 5, 3, 5 and 4 outcomes, each count read by eye off the filed page; the report prints no objectives

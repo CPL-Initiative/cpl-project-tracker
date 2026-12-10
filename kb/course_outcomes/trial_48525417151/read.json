@@ -1,0 +1,202 @@
+{
+ "run": "48525417151",
+ "index": "kb/course_outline_index/index_48523095129.json",
+ "host": "https://sjcc.curriqunet.com/",
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "slugs": "san_jose_city",
+ "part": 1,
+ "of": 1,
+ "wanted": 603,
+ "slice": 5,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "f2c08cd4c6af666d94e9ab977aa7d3ff",
+ "not_read": [],
+ "at": "2026-12-10T10:32:40Z",
+ "complete": true,
+ "summary": {
+  "read": 5,
+  "shapes": {
+   "list": 5
+  },
+  "status_not_200": 0,
+  "outcomes": 21
+ },
+ "rows": [
+  {
+   "code": "ACCTG 020",
+   "title": "Financial Accounting",
+   "course_id": 4081,
+   "report": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4081?entityType=Course&reportId=352",
+   "named_by": [
+    "san_jose_city"
+   ],
+   "status": 200,
+   "final_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4081?entityType=Course&reportId=352",
+   "access": "public",
+   "title_printed": "Course Outline of Record",
+   "chars": 10636,
+   "text_cut": false,
+   "html_chars": 654863,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Recognize and record financial transactions through the accounting cycle following Generally Accepted Accounting Principles (GAAP), assumptions, and constraints of underlying financial accounting theory.",
+    "Prepare, analyze, and interpret the four basic financial statements to communicate financial information to others.",
+    "Determine, evaluate, and interpret income, cost of goods sold, inventories, depreciation, receivables, and liabilities.",
+    "Identify the ethical implications inherent in financial reporting and apply internal control principles to protect a company’s resources and maintain the accuracy of the financial records."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "19d65fa368492f5dd69c8a3c63e8be96",
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "CIS 014A",
+   "title": "Internet Principles and Protocols",
+   "course_id": 4229,
+   "report": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4229?entityType=Course&reportId=352",
+   "named_by": [
+    "san_jose_city"
+   ],
+   "status": 200,
+   "final_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4229?entityType=Course&reportId=352",
+   "access": "public",
+   "title_printed": "Course Outline of Record",
+   "chars": 3957,
+   "text_cut": false,
+   "html_chars": 647717,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Describe the difference between straight through and crossover RJ-45 cables.",
+    "Compare and contrast various interconnection hardware, such as hubs, bridges, switches, and routers.",
+    "Distinguish between IPv4 and IPv6 addresses and subnet masks.",
+    "Differentiate between static and dynamic routes.",
+    "Evaluate one or more selected network security methods."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "3f9e7bf8248dddc32dac3e559e02c821",
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "ESL 500",
+   "title": "ESL in the Health Care Setting",
+   "course_id": 4673,
+   "report": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4673?entityType=Course&reportId=352",
+   "named_by": [
+    "san_jose_city"
+   ],
+   "status": 200,
+   "final_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4673?entityType=Course&reportId=352",
+   "access": "public",
+   "title_printed": "Course Outline of Record",
+   "chars": 3616,
+   "text_cut": false,
+   "html_chars": 650251,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Communicate at a basic level in the health care setting.",
+    "Apply knowledge of diversity in health care beliefs and practices to health care situations.",
+    "Recognize and utilize medical terms accurately in health care situations."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "ad1921770077018f2863ba04f6825485",
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "IRON 100",
+   "title": "Orientation and Trade Science ",
+   "course_id": 4630,
+   "report": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4630?entityType=Course&reportId=352",
+   "named_by": [
+    "san_jose_city"
+   ],
+   "status": 200,
+   "final_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4630?entityType=Course&reportId=352",
+   "access": "public",
+   "title_printed": "Course Outline of Record",
+   "chars": 3634,
+   "text_cut": false,
+   "html_chars": 646741,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Demonstrate safe working practices and procedures at the work site.",
+    "Apply green construction practices for ironworkers.",
+    "Utilize fire watch and flagger practices and responsibilities.",
+    "Identify and use appropriate hand tools.",
+    "Describe sexual harassment avoidance responsibilities."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "5f7bf3ac85ee1f0ffa7e37e58ba0b7bd",
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "PHOTO 009",
+   "title": "History of Photography",
+   "course_id": 4408,
+   "report": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4408?entityType=Course&reportId=352",
+   "named_by": [
+    "san_jose_city"
+   ],
+   "status": 200,
+   "final_url": "https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4408?entityType=Course&reportId=352",
+   "access": "public",
+   "title_printed": "Course Outline of Record",
+   "chars": 12243,
+   "text_cut": false,
+   "html_chars": 657370,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Analyze and define a photographic piece from the 20th century in the context of a wider cultural and historical movement.",
+    "Apply advanced visual art vocabulary to evaluate a photograph's elements, principles, materials, and techniques.",
+    "Evaluate the aesthetic value of a specific piece of photography and advocate their position.",
+    "Examine how photographers leverage their skills and modes of expression to depict and interpret the contemporary or historical world."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "35274fc1c461ca41618269f250a3acd3",
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  }
+ ]
+}

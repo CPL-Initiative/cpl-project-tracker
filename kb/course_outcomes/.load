@@ -1,2 +1,3 @@
-host=cos
-run=2026-12-10T09:20Z S788n College of the Sequoias, first outline load (#4474; read 48490909051, 1 part, 706 of 706 courses answered 200; the Curriculum Committee page's outline PDFs, newest version per course; dry run 1,381 rows: 680 SLO and 701 objective, 7,310 items, every row flagged pdf_outline_read; 26 courses with no SLO row, 25 flagged objectives_only_slo_link and HLTH 406 with no Course Outcomes heading; 5 with no objectives; insert-only)
+host=sjcc
+kind=slo
+run=2026-12-10T11:19Z S788n San Jose City College, first outline load (#4474 ask 4; read 48526216401, 1 part, 603 of 603 courses answered 200; report 352 with the SLO cut at Course Lecture Content; dry run 603 SLO rows, 2,696 items, 0 skipped; kind=slo: the 77 objective rows the read filed are held back, their heading not yet seen on a page; insert-only; 0 live rows for the college at 10:45Z)

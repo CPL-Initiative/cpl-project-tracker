@@ -1,0 +1,186 @@
+Course Outline of Record
+ACCTG 020 Financial Accounting
+Revision Date:
+04/20/2022
+Effective Term:
+2022 Fall Semester
+Course Credit Status
+D - Credit – Degree Applicable
+Units:
+5.000
+Catalog Description:
+Students will study financial accounting topics such as the accounting cycle, preparation and analysis of financial statements, and internal control. They will also examine depreciation, inventories, receivables, liabilities, stockholders' equity, ethical issues, and accounting as a decision-making tool. This introductory financial accounting course is designed for transfer students in business, information systems, and/or accounting.
+
+Instruction Methodology:
+Lecture And/Or Discussion
+Weekly Lecture Contact Hours
+5.000
+Weekly Lab/Activity/Studio Contact Hours
+0.000
+Total Contact Hours:
+90.000
+Homework Hours:
+10.000
+Grading:
+Letter Grade Only
+Course Prerequisite:
+None
+Course Corequisite:
+None
+Recommended Preparation:
+Completion of ACCTG 101 with a C or better, or competency in elementary algebra.
+Advisory Reading and Writing Levels:
+RW 4 = ENGL C1000 Academic Reading and Writing
+Advisory Math Levels:
+2 = completion of Elementary Algebra or equivalent
+Repeatability:
+Status: A - Non-active participatory; may not be repeated
+Times Repeatable: 0
+Student Learning Outcomes:
+Recognize and record financial transactions through the accounting cycle following Generally Accepted Accounting Principles (GAAP), assumptions, and constraints of underlying financial accounting theory.
+Prepare, analyze, and interpret the four basic financial statements to communicate financial information to others.
+Determine, evaluate, and interpret income, cost of goods sold, inventories, depreciation, receivables, and liabilities.
+
+Identify the ethical implications inherent in financial reporting and apply internal control principles to protect a company’s resources and maintain the accuracy of the financial records.
+
+Course Lecture Content:
+Accounting as an information system and as a profession
+Identification, recording, and communication of economic events of an organization
+Definition of economic events as business events, financial events, and accounting events
+Internal and external users and uses of accounting
+Ethical issues in accounting for business organizations
+Manual and computerized accounting systems
+Benefits and limitations of and use of various forms of business organizations
+Corporations, partnerships, and sole proprietorships
+Financial statements, their elements, and their relationships
+Preparation of the Income Statement, Retained Earnings Statement, Balance Sheet, and Statement of Cash Flows
+Sections of a classified balance sheet
+Cash and accrual basis of accounting
+Definition of, similarities, and differences between cash basis of accounting and accrual basis of accounting
+Determination of when each basis is appropriate and which is required according to generally accepted accounting principles
+Revenue and expense recognition
+Generally accepted accounting principles, assumptions, and constraints
+Meaning of generally accepted accounting principles (GAAP) and identification of key items of the conceptual framework of accounting
+Financial reporting rules and disclosures
+Role of Security and Exchange Commission (SEC) and Financial Accounting Standards Board (FASB)
+Economic, political and global influences on GAAP
+Qualitative characteristics of accounting information and elements of financial statements including relevance, reliability, comparability, and consistency
+Historical Cost Principle
+Revenue Recognition Principle
+Matching Principle
+Full Disclosure Principle
+Economic Entity Assumption
+Monetary Unit Assumption
+Time Period Assumption
+Going Concern Assumption
+Materiality and conservatism constraints
+Classified financial statements
+Accounting principles used in international operations
+International Financial Reporting Standards (IFRS)
+Double-entry accounting system and accounting cycle
+Basic accounting equation
+Effect of business transactions on the basic accounting equation
+Expanded accounting equation
+Definition of an account, types of accounts, and their role in the recording process
+Debits and credits
+Journal entries and the types of journals
+Ledgers
+Posting
+Trial balances
+T-account analysis
+Required steps in the accounting process and cycle
+Classification of financial transactions
+Distinction between capital and revenue expenditures
+Adjusting, correcting, and closing journal entries
+Necessity of adjusting journal entries due to the revenue recognition principle and matching principle
+Adjusted trial balance
+Correcting journal entries
+Process of closing the books
+Use of a work sheet in the preparation of financial statements
+Closing journal entries
+Content and purpose of a post-closing trial balance
+Balance sheet classifications
+Short-term, long-term assets and short-term, long-term liabilities
+Property, plant, and equipment
+Intangibles
+Stockholders’ Equity: Paid-in-Capital and Retained Earnings
+Accounting for service organizations and merchandisers
+Differences between a service and a merchandising company
+Accounting cycle: similarities and differences
+Perpetual and periodic inventory systems
+Journal entries for purchases and sales under the perpetual inventory system
+Computation and importance of gross profit
+Features of an income statement for a merchandiser under the perpetual inventory system
+Steps in the accounting cycle for a merchandiser
+Multi-step versus the single-step income statement
+Steps in determining inventory quantities
+Cost of goods sold calculations under a periodic inventory system
+Features of an income statement for a merchandiser under a periodic inventory system
+Basis of accounting for inventories and description and calculation of inventory values using inventory cost-flow assumptions including specific identification, FIFO, LIFO and weighted-average costing
+Financial statement and tax effects of each of the inventory cost-flow methods
+Application of the lower-of-cost-or-market method of accounting for inventories
+The effect of inventory errors on the financial statements
+ Periodic vs. perpetual income statement
+Computation and interpretation of inventory turnover ratio
+Internal control systems, ethics, petty cash, and bank-to-book reconciliation
+Definition of internal control
+Principles of internal control including establishment of responsibility; segregation of duties; documentation procedures; physical, mechanical, and electronic controls; independent internal verification and other controls
+Application of internal control principles to cash receipts and cash disbursements
+Operation of a petty cash fund
+Control features of a bank account and bank reconciliation
+Reporting of cash and cash equivalents and restricted cash
+Ethics: Reporting and Sarbanes-Oxley Act
+Receivables
+Identification of receivables including accounts, notes, Interest, and others
+Use of different methods and bases to value accounts receivable at net cash realizable value and record bad debts
+Percent-of-sales and percent-of-receivable allowance methods
+Direct write-off method
+Acceptability of each under generally accepted accounting principles
+Journal entries used to record the disposition of accounts receivable
+Computation of maturity date, interest, and maturity value on notes receivable
+Recognizing and valuing notes receivable
+Journal entries to record disposition of notes receivable
+Statement presentation and analysis of notes receivable
+Property, plant, and equipment
+Application of the cost principle to property, plant, and equipment including expenditures necessary to acquire the asset and put it into its intended use
+Concept of depreciation and calculation of depreciation using the straight-line, units-of-activity, and declining balance methods
+Distinctions between revenue and capital expenditures and the journal entries for each
+Account for the disposal of a plant asset through retirement, sale, or similar-asset exchange
+Accounting for intangible assets including amortization calculations and differences between legal and accounting asset lives
+Reporting and analyzing plant assets, natural resources, and intangible assets
+Research and development costs defined and accounting treatment effect on the financial statements
+Current and long-term liabilities
+Definition and identification of current liabilities
+Accounting for notes payable
+Accounting for other current liabilities, for example, sales taxes payable, payroll taxes payable, warranties, current maturities of long-term debt, and unearned revenues
+Reasons for bond issuance, application of present value analysis, and identification of types of bonds
+Accounting for long-term notes payable and bonds
+Methods for the financial statement presentation and analysis of long-term liabilities
+Effective-interest methods of amortization of bond discounts and bond presentation
+Accounting for corporations and the accounting implications of equity valuation
+Characteristics of a corporation including separate legal existence, limited liability of stockholders, transferable ownership rights, ability to acquire capital, continuous life, corporation management, governmental regulation, and additional taxes
+Journal entries to record the issuance and retirement of stock
+Accounting for treasury stock
+Differences between common stock and preferred stock
+Journal entries for cash dividends, stock dividends, and accounting for stock splits
+Stockholders’ equity and reporting requirements
+Financial Statement Analysis
+Statement of Cash Flows
+Preparation and analysis
+Operating, investing, and financing sections
+Methods of Evaluation:
+Class Participation, Class Work, Essays, Exams/Tests, Homework, Oral Presentation, Papers, Problem Solving, Projects, Quizzes, Research Papers, Research Projects.
+Critical Thinking Example #1
+
+What would the ethical dilemma be if an accountant audited a company in which he/she owns corporate stock?
+
+Representative Textbooks
+Weygandt, Kimmel and Kieso. 2021 Financial & Managerial Accounting.4th Edition. Wiley
+Excel or other spreadsheet software
+Corporation’s Annual Report, 10-K’s, and Proxy Notices
+Instructor provided resources and materials.
+Homework and Other Out-of-Class Assignments
+Read textbook, solve homework assignments, research and preparation for written and oral reports, and problem solving activities. 
+Critical thinking example(s):
+
+Analyze a company's current annual report and perform independent research. Prepare a written report and give an oral presentation on the past, current, and future profitability of the company's financial position and compare it with its competitors.
