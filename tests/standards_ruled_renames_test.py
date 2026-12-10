@@ -151,6 +151,7 @@ def pre_apply(into):
             snaps.append(os.path.dirname(path))
     undo.CREDENTIALS, undo.UNIFIED_TITLES, undo.ARTICULATIONS = (os.path.join(into, n) for n in PRE_FILES)
     undo.KEY = None
+    rename_rewind.put_back_retired(ROOT, undo.UNIFIED_TITLES, undo.ARTICULATIONS)  # the Dec 10 retires (#4519)
     for k, s in enumerate(reversed(snaps)):
         rc = os.path.join(into, "receipt%d" % k)
         shutil.copytree(s, rc)

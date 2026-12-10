@@ -33,3 +33,34 @@ def settle(receipt, credentials_path, unified_titles_path):
             ut[raw]["unified_title"] = ba["after"]
     with open(unified_titles_path, "w", encoding="utf-8") as f:
         json.dump(ut, f, ensure_ascii=False, indent=2)
+
+
+def put_back_retired(root, unified_titles_path, articulations_path=None):
+    """Put the old titles Sam retired (kb/stale_title_retires/receipt_*.json, #4519) back into copies of
+    kb/unified_titles.json and kb/coci_articulations.json, as they stood when they left. Those titles were the repo's keys
+    when the older renames ran, and an undo of an older receipt, or a plan built on the files before it, reads them; the
+    repo's own files no longer hold them. Never used on the repo's files."""
+    import glob
+    docs = []
+    for path in sorted(glob.glob(os.path.join(root, "kb", "stale_title_retires", "receipt_*.json"))):
+        with open(path, encoding="utf-8") as f:
+            docs.append(json.load(f))
+    with open(unified_titles_path, encoding="utf-8") as f:
+        ut = json.load(f)
+    for d in docs:
+        for raw, v in (d.get("removed") or {}).items():
+            ut.setdefault(raw, v["entry"])
+    with open(unified_titles_path, "w", encoding="utf-8") as f:
+        json.dump(ut, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    if articulations_path:
+        with open(articulations_path, encoding="utf-8") as f:
+            doc = json.load(f)
+        for d in docs:
+            for r in d.get("repointed_listing_rows") or []:
+                for a in doc.get("articulations") or []:
+                    if (a.get("course_id"), a.get("exhibit_id"), a.get("exhibit_title")) == (r["course_id"], r["exhibit_id"], r["now"]):
+                        a["exhibit_title"] = r["was"]
+        with open(articulations_path, "w", encoding="utf-8") as f:
+            json.dump(doc, f, ensure_ascii=False, indent=2)
+            f.write("\n")

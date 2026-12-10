@@ -127,7 +127,7 @@ def _entry_ts(entry):
     return max(entry.get("reviewed_at") or "", entry.get("classified_at") or "")
 
 
-def classify(assignments, ut, now=None):
+def classify(assignments, ut, now=None, retired=frozenset()):
     """Bucket each assignment as clean / skip / supersede / revise / stale / conflict.
 
     supersede rec shape adds: spellings (the ut keys being re-pointed) and
@@ -138,7 +138,10 @@ def classify(assignments, ut, now=None):
 
     now: the resolver for a saved title (kb/credential_aliases.py resolver). A row naming a title an applied
     rename retired folds into the title the rename made, never back onto the retired one (the stale "ASE
-    Bundle — A4, A5" row, cer-procedure-classifier@bot, 2026-10-31); a live title reads as itself."""
+    Bundle — A4, A5" row, cer-procedure-classifier@bot, 2026-10-31); a live title reads as itself.
+
+    retired: the old local titles Sam retired out of kb/unified_titles.json (kb/retired_titles.py, #4519). Such a title is
+    no longer in MAP, so its stored assignment must not add it back: it is skipped, never folded."""
     now = now or (lambda t: t)
     clean, skip, supersede, stale, conflict = [], [], [], [], []
     revise = []
@@ -150,6 +153,9 @@ def classify(assignments, ut, now=None):
             conflict.append({**rec, "kind": "conflict", "why": "empty unified_title"})
             continue
         spellings = _spellings_of(raw, ut)
+        if not spellings and raw.strip() in retired:
+            skip.append({**rec, "why": "retired by Sam (#4519): the old title stays out of kb/unified_titles.json"})
+            continue
         disagreeing = [s for s in spellings if (ut[s].get("unified_title") or "") != assigned]
         if not spellings:
             clean.append(rec)
@@ -211,7 +217,9 @@ def main():
 
     sys.path.insert(0, HERE)
     import credential_aliases
-    clean, skip, supersede, revise, stale, conflict = classify(assignments, ut, credential_aliases.resolver(ROOT))
+    import retired_titles
+    clean, skip, supersede, revise, stale, conflict = classify(assignments, ut, credential_aliases.resolver(ROOT),
+                                                           retired_titles.retired(ROOT))
 
     # Articulation ripple scan (load the big file only when there's work to do).
     art = None
