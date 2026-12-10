@@ -1,4 +1,4 @@
 index=kb/course_outline_index/index_48623861059.json
 slugs=cuyamaca
-trial=12
-run=2026-12-10T19:13Z S791 Cuyamaca College trial read (#4449, #4527, #4528): 12 outline PDFs spread across subjects from index 48623861059 (721 courses with an outline), to prove the reader on live pages before a full read; no load
+parts=1
+run=2026-12-10T19:29Z S791 Cuyamaca College full read (#4449, #4527, #4528): all 721 courses with an outline in index 48623861059, one PDF every 3 seconds or slower in one part (about 40 minutes at the trial pace). Trial 48626250658 filed 12 of 12 with SLOs; ET 110 counted by eye (7 SLOs, 9 objectives). No load
