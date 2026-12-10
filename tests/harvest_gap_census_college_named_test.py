@@ -172,7 +172,8 @@ state_before = G.census(universe, committed, {}, {})
 state_after = G.census(universe, committed, {}, {}, college_named=named)
 col_b = {(m["college"], m["control_number"]) for m in state_before["collected_with_gaps"]["members"]}
 col_a = {(m["college"], m["control_number"]) for m in state_after["collected_with_gaps"]["members"]}
-check(state_after["gap"] + state_after["collected_with_gaps"]["programs"] == len(universe)
+# Sam, 2026-12-09 (#4478): the rounds' letters A and D leave the gap, set aside for the college to confirm.
+check(state_after["gap"] + state_after["collected_with_gaps"]["programs"] + state_after["set_aside"]["programs"] == len(universe)
       and col_a == col_b | set(relisted),
       "with the files, the programs a file names join those collected (S752), the rest as without: %s, %s"
       % (counts(state_before), counts(state_after)))

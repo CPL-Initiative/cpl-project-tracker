@@ -7,7 +7,7 @@
       "goal": "Every college's current catalog and any addendums collected, read and unblocked, with a refresh procedure on a schedule, recommended connection improvements, and a known course outline source.",
       "lines": [
         { "label": "Catalogs collected", "metric": "catalogs_collected" },
-        { "label": "Catalogs read in full", "metric": "catalogs_read_in_full" },
+        { "label": "Colleges with every Active program collected", "metric": "catalogs_read_in_full" },
         { "label": "Catalogs blocked", "metric": "catalogs_blocked" },
         { "label": "Course outline source known", "metric": "outline_sources" },
         { "label": "Addendums collected", "not_measured": true },

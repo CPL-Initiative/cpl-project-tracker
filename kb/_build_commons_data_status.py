@@ -194,7 +194,7 @@ FIELDS = {
     "census_causes": "internal", "census_levers": "internal", "census_basis": "internal",
     "census_programs": "shareable", "census_passing": "shareable", "census_gap": "shareable",
     "objectives_printed": "shareable",
-    "cost_usd": "internal", "passed_at_read": "internal", "slo_queue": "internal", "scout": "internal",
+    "cost_usd": "internal", "passed_at_read": "internal", "slo_queue": "internal", "slo_next": "internal", "scout": "internal",
     "spot_check": "internal", "confidence": "shareable",
     # slice 2 (the expanding row and the side panel): what the college's read receipt says about its read
     "listed_closed": "shareable", "found": "shareable", "extracted": "shareable", "errors": "internal",
@@ -393,25 +393,54 @@ def read_live_census(root: str, path: str | None):
     progs = {}
     for name, m in d["programs_by_college"].items():
         progs[name] = {str(cn): (str(v).split("|")[0], ("|".join(str(v).split("|")[1:]) or None)) for cn, v in (m or {}).items()}
-    return {"programs": progs, "lever": lever, "written_at": d.get("written_at")}
+    # The colleges the census names anywhere (its gap or a member list): one it names with no gap has nothing left.
+    held = set(progs)
+    for key in ("collected_with_gaps", "discontinued", "set_aside", "tab_only"):
+        held |= {e.get("college") for e in (d.get(key) or {}).get("members") or [] if isinstance(e, dict)}
+    return {"programs": progs, "lever": lever, "written_at": d.get("written_at"), "held": held}
+
+
+def slo_next_of(root: str, colleges: list, live: dict) -> list:
+    """Per college, in order: {"state", "why", "runnable"} from scripts/next_slo_colleges.py's queue(), or None where
+    the scheduler lists no row (or the tree has no scheduler). Its live counts are this build's live block."""
+    path = os.path.join(root, "scripts", "next_slo_colleges.py")
+    if not os.path.isfile(path):
+        return [None] * len(colleges)
+    spec = importlib.util.spec_from_file_location("next_slo_colleges_build", path)
+    NS = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(NS)
+    lcol = (live or {}).get("colleges") or {}
+    by_slug = {c["slug"]: lcol[str(c["id"])] for c in colleges if c.get("slug") and str(c["id"]) in lcol}
+    NS.live_counts = lambda *_a, **_k: (by_slug, (live or {}).get("read_at"))
+    rows, _ = NS.queue(os.path.join(root, "kb"))
+    got = {r["slug"]: r for r in rows if r.get("slug")}
+    out = []
+    for c in colleges:
+        r = got.get(c.get("slug"))
+        out.append({"state": r["state"], "why": r.get("why"), "runnable": bool(r.get("trigger")) and not r.get("hunt")}
+                   if r else None)
+    return out
 
 
 def merge_census(census: dict, live: dict | None, harvested: dict, resolve) -> tuple[list, dict]:
     """Each harvested college's programs still to pass, from the live census where it holds the college (the same
     figures the census tab and its counts read, review of #3261), else from the committed-files census, labeled.
     Returns (gap entries, {slug: {"basis", "at"}})."""
-    by_cid = {}
+    by_cid, held = {}, set()
     if live:
         for name, m in live["programs"].items():
             cid = resolve(name)
             if cid is not None:
                 by_cid.setdefault(cid, {}).update(m)
+        held = {resolve(n) for n in live.get("held") or ()} - {None}
     out, basis = [], {}
     for slug, h in sorted(harvested.items()):
         cid = resolve(h["name"])
-        if live and cid in by_cid:
+        # #4478: a college the live census names with no gap has nothing left (Columbia, Evergreen Valley, Palo Verde
+        # on December 9), not the older committed count; one it never names keeps the committed files, labeled.
+        if live and cid is not None and (cid in by_cid or cid in held):
             basis[slug] = {"basis": "live", "at": live["written_at"]}
-            for cn, (cause, sub) in sorted(by_cid[cid].items()):
+            for cn, (cause, sub) in sorted(by_cid.get(cid, {}).items()):
                 out.append({"college": h["name"], "control_number": cn, "cause": cause, "sub": sub,
                             "lever": live["lever"].get(cn) or "reconcile_steps"})
         else:
@@ -1316,12 +1345,20 @@ def build(root: str, live_path: str | None = None, previous: dict | None = None,
     statewide["slo_waiting"] = sum(
         1 for c in colleges if c["slo_queue"] and LO.nothing_loaded(
             *((((lcol.get(str(c["id"])) or {}).get("outcomes") or {}).get(k)) for k in ("slo_courses_on_active", "objective_courses_on_active"))))
+    # #4478 (Sam, 2026-12-09, the catalog card's third question): whether the nightly SLO read can run at a college
+    # now, from the scheduler itself (scripts/next_slo_colleges.py queue(), over this build's live counts, so the
+    # file never reads its own older copy). runnable: the scheduler names a trigger file for it. commons_data.js
+    # outlineState calls a college with nothing loaded stuck when no read can run.
+    for c, nxt in zip(colleges, slo_next_of(root, colleges, live)):
+        c["slo_next"] = nxt
     # Catalog data collected, every item statewide pooled (Sam, 2026-12-06: "pool every item statewide"): the four
     # fields per college from the live block and the live gap census, weakest first (kb/_catalog_coverage.py).
     import _catalog_coverage as CC  # noqa: E402
     craw = _maybe(census_path if census_path and os.path.isabs(census_path) else os.path.join(root, census_path or CENSUS))
     craw = craw if craw and craw.get("basis") == "live" else None
-    catalog_coverage = CC.block(CC.rows_from(colleges, live, craw, resolve), CC.coci_only(root),
+    import _program_confidence_bar as PCB  # noqa: E402  (the set-aside letters, Sam 2026-12-09)
+    aside_keys = {k for k, v in PCB.not_in_catalog_round().items() if v["recommendation"] in PCB.SET_ASIDE_LETTERS}
+    catalog_coverage = CC.block(CC.rows_from(colleges, live, craw, resolve, aside_keys),
                                 connected=statewide["harvested"], colleges=statewide["colleges"],
                                 read_at=live.get("read_at"), census_at=(craw or {}).get("written_at"))
     written_at = iso_now()
@@ -1343,7 +1380,8 @@ def build(root: str, live_path: str | None = None, previous: dict | None = None,
         # checks; the dashboard counts them outside the gap with the passing (programs = passing + gap).
         "census_check": {"universe": census["universe"], "passing": census["passing"], "gap": census["gap"],
                          "collected_with_gaps": (census.get("collected_with_gaps") or {}).get("programs", 0),
-                         "discontinued": (census.get("discontinued") or {}).get("programs", 0)},
+                         "discontinued": (census.get("discontinued") or {}).get("programs", 0),
+                         "set_aside": (census.get("set_aside") or {}).get("programs", 0)},
         "census_live": census_card,
         "catalog_coverage": catalog_coverage,
         "unmatched": unmatched,

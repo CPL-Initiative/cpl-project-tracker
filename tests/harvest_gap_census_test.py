@@ -236,6 +236,30 @@ try:
           "the committed JSON keeps every gap program, by college")
     md = G.render_md(r, "fixture")
     check("| Cause | Programs |" in md and "Next wave" in md, "the table a person reads carries causes and the wave")
+
+    # Sam, 2026-12-09, 5:31 PM PT (#4478, r-set-aside-not-in-catalog-ad-sam-2026-12-09, amending
+    # r-not-in-catalog-abc-sam-2026-11-28): the rounds' letters A and D leave the gap, set aside for the college to
+    # confirm, with their flag; B and C stay in the gap with theirs.
+    B = G.B
+    nic = {(G.C.slug_of("Delta College"), "D1"): {"recommendation": "D", "code": "coci_only_not_in_catalog", "bar": 20, "college_can_correct": False},
+           (G.C.slug_of("Gamma College"), "G1"): {"recommendation": "B", "code": "not_in_current_catalog", "bar": 25, "college_can_correct": False}}
+    rs = G.census(universe, committed, live, registry, closed_now, parked={"Beta College": "fixture"}, not_in_catalog=nic)
+    bys = {p["control_number"]: p for p in rs["programs"]}
+    sa = rs["set_aside"]
+    check("D1" not in bys and rs["gap"] == r["gap"] - 1 and sa["programs"] == 1 and sa["by_letter"] == {"D": 1}
+          and sa["members"][0]["control_number"] == "D1" and sa["members"][0]["flags"] == ["coci_only_not_in_catalog"]
+          and sa["by_college"] == {"Delta College": 1},
+          "letter D leaves the gap, set aside with its flag and college: %r" % (sa,))
+    check(bys.get("G1", {}).get("not_in_catalog") == "B" and rs["not_in_catalog_round"]["in_gap"] == {"B": 1}
+          and rs["not_in_catalog_round"]["set_aside"] == {"D": 1},
+          "letter B stays in the gap with its flag; the round counts each apart")
+    check(sa["ruling"] == B.SET_ASIDE_RULING == "r-set-aside-not-in-catalog-ad-sam-2026-12-09" and sa["amends"] == B.NOT_IN_CATALOG_RULING
+          and sa["words"] == "set aside, college to confirm" and tuple(sa["letters"]) == B.SET_ASIDE_LETTERS == ("A", "D"),
+          "the block names Sam's ruling, the one it amends, its words and its letters")
+    check(rs["universe"] == rs["passing"] + rs["gap"] + rs["collected_with_gaps"]["programs"] + rs["discontinued"]["programs"]
+          + sa["programs"], "universe = passing + gap + collected with gaps + discontinued + set aside")
+    check("set aside, college to confirm" in G.render_md(rs, "fixture") and "set_aside" in json.loads(G.dumps(rs)),
+          "the files a person reads carry the set-aside")
 finally:
     shutil.rmtree(tmp)
 

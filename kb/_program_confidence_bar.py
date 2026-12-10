@@ -163,6 +163,13 @@ ITEM1_ROUND_B = os.path.join(HERE, "reference", "item1_round_b_2026-12-02.json")
 NOT_IN_CATALOG_ROUNDS = (NOT_IN_CATALOG_ROUND, CATALOG_CHECK_ROUND, ITEM1_ROUND_B)
 NOT_IN_CATALOG = {"A": ("likely_discontinued", 10), "B": ("not_in_current_catalog", 25),
                   "C": ("not_in_current_catalog_verify", 15), "D": ("coci_only_not_in_catalog", 20)}
+# SET ASIDE, COLLEGE TO CONFIRM (Sam, 2026-12-09, 5:31 PM PT, #4478; amends r-not-in-catalog-abc-sam-2026-11-28): the
+# surest of the rounds' programs, letters A and D, leave the gap and the outstanding count, listed apart for the
+# college to confirm (the census's set_aside block). Their COCI status is never changed. B and C stay in the gap
+# until the title-suffix fix re-runs.
+SET_ASIDE_RULING = "r-set-aside-not-in-catalog-ad-sam-2026-12-09"
+SET_ASIDE_LETTERS = ("A", "D")
+SET_ASIDE_WORDS = "set aside, college to confirm"
 # THE CATALOG CHECK (Sam's calls of 2026-11-28 about 4:50 PM PT on COBIx's blocked-120 check, kb/_catalog_check_round.py):
 # EXACT adds no factor, so the record's own scores set a high bar; CLOSE is a catalog_check factor (40, and the four
 # COBIx named weakest lower) with the close-match flag, the catalog's title beside ours; an IGETC or CSU-GE

@@ -310,7 +310,7 @@
   /* Everything the clock draws that comes from a file; null where the headline series cannot date a pace. */
   function base(M, pr, sk) {
     /* The program-records figure is the Commons front page's, computed once (commons_program_records.js, #3566): the
-       target leaves out the COCI-only programs, and a missed build day never blanks a pace (COBIx on #3371). */
+       target leaves out the programs set aside, college to confirm, and a missed build day never blanks a pace (COBIx on #3371). */
     var PRG = window.CPL_PROGRAM_RECORDS, R = PRG ? PRG.compute(pr) : null;
     if (!R) return null;
     var H = headlineSeries(pr), asOf = R.lastN, at = function (n) { var x = H[dstr(n)]; return x ? x.complete : null; };
@@ -344,7 +344,7 @@
         skills: s.skills, creds: s.creds });
     }
     return {
-      asOf: asOf, written: (pr && pr.written_at) || "", active: R.active, complete: R.complete, remaining: R.left, target: R.target, cociOnly: R.cociOnly,
+      asOf: asOf, written: (pr && pr.written_at) || "", active: R.active, complete: R.complete, remaining: R.left, target: R.target, setAside: R.setAside,
       collected: R.collected, gapsNoted: R.gapsNoted || 0, unit: R.unit || "complete", changes: R.countingChanges || 0,
       pace: { soonest: R.gain, latest: R.prevGain },
       span: { soonest: R.span, latest: R.prevSpan },

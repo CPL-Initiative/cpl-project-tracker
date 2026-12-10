@@ -3,14 +3,15 @@
 
 No network. What it guards, each a way the Colleges and catalogs card could mislead:
   (1) over the frozen rows of December 6 (tests/fixtures/catalog_coverage_2026-12-06.json, from the committed
-      commons_data.json live block and the live gap census on main), the headline reads Sam's 110,221 of 217,323
-      (51%), field by field: programs 17,982 of 19,569, program outcomes 14,827 of 20,282, course SLOs 41,868 of
-      88,736, course objectives 35,544 of 88,736;
+      commons_data.json live block and the live gap census on main; no college set-aside in them), the headline
+      reads 110,221 of 218,036 (51%), field by field: programs 17,982 of 20,282, program outcomes 14,827 of 20,282,
+      course SLOs 41,868 of 88,736, course objectives 35,544 of 88,736, and its split (Sam, 2026-12-09);
   (2) the five weakest colleges, weakest first, are those of that day;
-  (3) the college rows, plus the one statewide COCI-only line, sum back to the headline;
+  (3) the college rows sum back to the headline, with no statewide-only line;
   (4) the programs field statewide is complete plus gap noted, the Programs card's own figure (15,779 + 2,203);
   (5) without a live census the programs field and the headline read null (TBA), never a zero;
-  (6) the COCI-only count is read from commons_program_records.js, the one constant, never restated;
+  (6) a program set aside, college to confirm (Sam, 2026-12-09, #4478), leaves its college's programs and program
+      outcomes needed, from the census's set_aside block or, before it, from the rounds' letters A and D;
   (7) the builder files the block in commons_data.json from this tree's files, and its figures agree with the
       live census beside it (its passing and collected with gaps).
 
@@ -37,16 +38,18 @@ def check(name, ok, got=None):
 
 F = json.load(open(FIX, encoding="utf-8"))
 rows = [dict(zip(F["fields"], r)) for r in F["rows"]]
-B = CC.block(rows, F["coci_only"], F["connected"], F["colleges"])
+B = CC.block(rows, F["connected"], F["colleges"])
 S = B["statewide"]
 
 # (1)
-check("(1) the headline reads 110,221 of 217,323", (S["collected"], S["needed"]) == (110221, 217323), (S["collected"], S["needed"]))
+check("(1) the headline reads 110,221 of 218,036 (no typed COCI-only subtraction)", (S["collected"], S["needed"]) == (110221, 218036), (S["collected"], S["needed"]))
 check("(1) 51 percent", round(100 * S["collected"] / S["needed"]) == 51, S["share"])
-want = {"programs": (17982, 19569), "plos": (14827, 20282), "slos": (41868, 88736), "objectives": (35544, 88736)}
+want = {"programs": (17982, 20282), "plos": (14827, 20282), "slos": (41868, 88736), "objectives": (35544, 88736)}
 got = {k: (S["fields"][k]["collected"], S["fields"][k]["needed"]) for k in CC.FIELDS}
 check("(1) the four fields", got == want, got)
 check("(1) 118 of 118 colleges connected", (S["connected"], S["colleges"]) == (118, 118), (S["connected"], S["colleges"]))
+check("(1) the split: catalog items and course outline items (Sam, 2026-12-09)",
+      S["split"] == {"catalog": {"needed": 40564, "collected": 32809}, "outlines": {"needed": 177472, "collected": 77412}}, S["split"])
 
 # (2)
 five = [c["name"] for c in B["colleges"][:5]]
@@ -58,8 +61,8 @@ check("(2) one row per college", len(B["colleges"]) == 118 and len({c["id"] for 
 
 # (3)
 check("(3) the rows' collected sum to the headline", sum(c["collected"] for c in B["colleges"]) == S["collected"])
-check("(3) the rows' needed, less the COCI-only line, sum to the headline",
-      sum(c["needed"] for c in B["colleges"]) - S["coci_only"] == S["needed"])
+check("(3) the rows' needed sum to the headline, with no statewide-only line",
+      sum(c["needed"] for c in B["colleges"]) == S["needed"] and "coci_only" not in S)
 check("(3) each row is its four fields", all(c["needed"] == sum(c["fields"][k]["needed"] for k in CC.FIELDS)
                                             and c["collected"] == sum(c["fields"][k]["collected"] for k in CC.FIELDS)
                                             for c in B["colleges"]))
@@ -71,16 +74,41 @@ check("(4) programs collected = complete + gap noted (15,779 + 2,203)", (P["comp
 
 # (5)
 nocen = [dict(r, gap=None, gaps_noted=None, discontinued=None) for r in rows]
-N = CC.block(nocen, F["coci_only"])
+N = CC.block(nocen)
 check("(5) no live census: headline TBA", N["statewide"]["needed"] is None and N["statewide"]["collected"] is None and N["basis"] is None)
 check("(5) no live census: no complete count", N["statewide"]["fields"]["programs"]["complete"] is None)
-check("(5) no COCI-only constant: headline TBA", CC.block(rows, None)["statewide"]["needed"] is None)
+check("(5) no live census: no split", N["statewide"]["split"]["catalog"]["needed"] is None)
 
-# (6)
-c = CC.coci_only(ROOT)
-check("(6) the COCI-only count comes from commons_program_records.js", isinstance(c, int) and c > 0, c)
+# (6) set aside, college to confirm (Sam, 2026-12-09, r-set-aside-not-in-catalog-ad-sam-2026-12-09)
+one = dict(rows[0], set_aside=5)
+c1, c0 = CC.college(one), CC.college(rows[0])
+check("(6) a college's set-aside leaves its programs and program outcomes needed",
+      c1["fields"]["programs"]["needed"] == c0["fields"]["programs"]["needed"] - 5
+      and c1["fields"]["plos"]["needed"] == c0["fields"]["plos"]["needed"] - 5
+      and c1["fields"]["slos"] == c0["fields"]["slos"], (c1["fields"], c0["fields"]))
+check("(6) the set-aside is never collected: collected = active - set aside - gap - discontinued",
+      c1["fields"]["programs"]["collected"] == one["active"] - 5 - one["gap"] - (one.get("discontinued") or 0))
+S6 = CC.block([one] + rows[1:])["statewide"]
+check("(6) statewide carries the set-aside count, and the rows still sum to the headline",
+      S6["set_aside"] == 5 and S6["fields"]["programs"]["set_aside"] == 5
+      and S6["needed"] == S["needed"] - 10, (S6["set_aside"], S6["needed"]))
 src = open(os.path.join(ROOT, "kb", "_catalog_coverage.py"), encoding="utf-8").read()
-check("(6) the builder module restates no COCI-only figure", str(F["coci_only"]) not in src)
+check("(6) no typed COCI-only constant is read or restated", "PROGRAM_RECORDS_JS" not in src and "def coci_only" not in src)
+cols = [{"id": 1, "name": "A College", "slug": "a"}, {"id": 2, "name": "B College", "slug": "b"}]
+live = {"colleges": {"1": {"programs": {"active": 10}}, "2": {"programs": {"active": 4}}}}
+old = {"programs_by_college": {"A College": {"111": "x", "222": "y", "333": "z"}, "B College": {"444": "x"}}}
+res = {"A College": 1, "B College": 2}.get
+R1 = CC.rows_from(cols, live, old, res, {("a", "111"), ("a", "222"), ("b", "999")})
+check("(6) a census with no set_aside block: the rounds' letters A and D leave its gap",
+      [(r["gap"], r["set_aside"]) for r in R1] == [(1, 2), (1, 0)], R1)
+new = dict(old, programs_by_college={"A College": {"333": "z"}, "B College": {"444": "x"}},
+           set_aside={"programs": 2, "members": [{"college": "A College", "control_number": "111"},
+                                                 {"college": "A College", "control_number": "222"}]})
+R2 = CC.rows_from(cols, live, new, res, {("a", "111"), ("a", "222")})
+check("(6) a census with the block: its members are the set-aside, and the gap is its own",
+      [(r["gap"], r["set_aside"]) for r in R2] == [(1, 2), (1, 0)], R2)
+check("(6) either way the programs collected agree",
+      [CC.college(r)["fields"]["programs"]["collected"] for r in R1] == [CC.college(r)["fields"]["programs"]["collected"] for r in R2] == [7, 3])
 
 # (7)
 spec = importlib.util.spec_from_file_location("build_cdd", os.path.join(ROOT, "kb", "_build_commons_data_status.py"))
@@ -98,7 +126,10 @@ if cc.get("basis") == "live":
           (pf["complete"], pf["gaps_noted"]) == chk, (pf, chk))
     check("(7) the built rows sum to the built headline",
           sum(x["collected"] for x in cc["colleges"]) == cs["collected"]
-          and sum(x["needed"] for x in cc["colleges"]) - cs["coci_only"] == cs["needed"])
+          and sum(x["needed"] for x in cc["colleges"]) == cs["needed"])
+    check("(7) the set-aside leaves the programs needed", cs["fields"]["programs"]["needed"]
+          == sum(x["fields"]["programs"]["needed"] + x["fields"]["programs"]["set_aside"] for x in cc["colleges"]) - cs["set_aside"]
+          and isinstance(cs["set_aside"], int) and cs["set_aside"] > 0, cs["set_aside"])
     check("(7) connected is the colleges with a collected catalog", cs["connected"] == d["statewide"]["harvested"])
 
 print("\n%d failed" % len(fails) if fails else "\nall passed")

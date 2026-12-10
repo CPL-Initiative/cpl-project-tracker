@@ -4,7 +4,7 @@
   "bots": [
     { "area": "Subjects",        "id": "fc69e60c-acc4-43ab-a643-bdcb91bc21f2", "jobs": ["held", "titles"], "cards": ["subjects"] },
     { "area": "Courses",         "id": "443424f4-5f22-4634-ab4f-f050d97d910b", "jobs": ["hunt", "cor", "stuck", "terms", "hunts", "doubt", "owed", "foldretire", "foldlook", "foldstale"], "assists": ["signin"], "cards": ["courses", "courses-data"] },
-    { "area": "Programs",        "id": "445013ca-40b6-4029-b430-82a2336a24ea", "jobs": ["programs", "catalogs", "topfix"], "assists": ["cor", "stuck", "hunts"], "cards": ["programs", "colleges"] },
+    { "area": "Programs",        "id": "445013ca-40b6-4029-b430-82a2336a24ea", "jobs": ["programs", "catalogs", "topfix", "catalogdata"], "assists": ["cor", "stuck", "hunts"], "cards": ["programs", "colleges"] },
     { "area": "Exhibits",        "id": "ff833fba-edf3-407b-a962-23c584262d2a", "jobs": ["exhibit", "nosubj"], "assists": ["skills"], "cards": ["exhibit"] },
     { "area": "Credentials",     "id": "193e1ce6-e0b6-4a85-9564-0b6970ebd657", "jobs": ["skills"], "cards": ["credentials"] },
     { "area": "Common CRs",      "id": "3276c6bc-0311-437a-a375-f34569c3774f", "jobs": [], "cards": ["cr"] },

@@ -12,52 +12,51 @@ THE FOUR FIELDS, per college (needed / collected):
                the live gap census (kb/status/harvest_gap_census.json): a program in the census's gap is not
                collected, a discontinued program is neither, and every other Active program is collected; the gap
                noted count is the census's collected_with_gaps members at the college. Statewide this equals the
-               Programs card's figure (kb/status/program-requirements.json's complete plus gaps_noted).
-  plos         Active programs / Active programs whose record holds program outcomes (live records.active_with_plos).
+               Programs card's figure (kb/status/program-requirements.json's complete plus gaps_noted). A program
+               set aside (below) is neither needed nor collected.
+  plos         Active programs less those set aside / Active programs whose record holds program outcomes (live
+               records.active_with_plos), capped at the needed count.
   slos         courses on Active programs / those with course SLOs (live outcomes.slo_courses_on_active).
   objectives   courses on Active programs / those with course objectives (live outcomes.objective_courses_on_active).
 
-THE ONE STATEWIDE SUBTRACTION. The programs found only on the CO curriculum inventory (COCI), not in a current
-catalog, leave the statewide programs needed count, as on the Programs card. Their number is the one constant
-COCI_ONLY in commons_program_records.js, read from that file here and never restated. No college carries them, so
-the college rows sum to the headline plus that one statewide line.
+SET ASIDE, COLLEGE TO CONFIRM (Sam, 2026-12-09, 5:31 PM PT, r-set-aside-not-in-catalog-ad-sam-2026-12-09, amending
+r-not-in-catalog-abc-sam-2026-11-28; #4478). The surest COCI-only programs, the not-in-catalog rounds' letters A
+(likely discontinued) and D (a whole catalog listing read prints nothing for it), leave the programs and program
+outcomes needed counts at their own college. The gap census lists them (its set_aside block); a census written
+before that block reads them from its gap with the rounds' letters (aside_keys). Each college carries its own, so the
+college rows sum to the headline with no statewide-only line. This replaces the typed COCI_ONLY = 713 estimate.
+Letters B and C stay needed until the title-suffix fix re-runs.
 """
-import os
-import re
-
-PROGRAM_RECORDS_JS = "commons_program_records.js"
 FIELDS = ("programs", "plos", "slos", "objectives")
 WORDS = {"programs": "programs (complete, or with a gap noted)", "plos": "program outcomes",
          "slos": "course SLOs", "objectives": "course objectives"}
-
-
-def coci_only(root: str) -> int | None:
-    """The COCI-only Active programs, from commons_program_records.js's one constant; None when it is not found."""
-    try:
-        with open(os.path.join(root, PROGRAM_RECORDS_JS), encoding="utf-8") as f:
-            m = re.search(r"\bvar\s+COCI_ONLY\s*=\s*(\d+)\s*;", f.read())
-    except OSError:
-        return None
-    return int(m.group(1)) if m else None
+SPLIT = {"catalog": ("programs", "plos"), "outlines": ("slos", "objectives")}
+SPLIT_WORDS = {"catalog": "Catalog items (programs and program outcomes)",
+               "outlines": "Course outline items (course SLOs and objectives)"}
 
 
 def _n(v) -> int:
     return v if isinstance(v, int) and not isinstance(v, bool) and v > 0 else 0
 
 
-def rows_from(colleges: list, live: dict, census: dict | None, resolve) -> list:
-    """One input row per college: {id, name, active, gap, gaps_noted, discontinued, with_plos, courses, slos,
-    objectives}. colleges: commons_data's college rows (id, name); live: its live block; census: the gap census's
-    file when its basis is live, else None (then complete and gap noted are not known and programs read null);
-    resolve: a census college name to its crosswalk id."""
+def rows_from(colleges: list, live: dict, census: dict | None, resolve, aside_keys=None) -> list:
+    """One input row per college: {id, name, active, gap, gaps_noted, discontinued, set_aside, with_plos, courses,
+    slos, objectives}. colleges: commons_data's college rows (id, name, slug); live: its live block; census: the gap
+    census's file when its basis is live, else None (then complete and gap noted are not known and programs read
+    null); resolve: a census college name to its crosswalk id; aside_keys: the (slug, control number) pairs set aside,
+    read from the census's gap only when the census has no set_aside block of its own."""
     lcol = (live or {}).get("colleges") or {}
-    gap, noted, disc = {}, {}, {}
+    slug = {c["id"]: c.get("slug") for c in colleges}
+    gap, noted, disc, aside = {}, {}, {}, {}
     if census:
+        held = census.get("set_aside") is not None
         for name, m in (census.get("programs_by_college") or {}).items():
             cid = resolve(name)
             if cid is not None:
-                gap[cid] = gap.get(cid, 0) + len(m or {})
-        for key, into in (("collected_with_gaps", noted), ("discontinued", disc)):
+                out_n = 0 if held else sum(1 for cn in (m or {}) if (slug.get(cid), str(cn).strip()) in (aside_keys or ()))
+                gap[cid] = gap.get(cid, 0) + len(m or {}) - out_n
+                aside[cid] = aside.get(cid, 0) + out_n
+        for key, into in (("collected_with_gaps", noted), ("discontinued", disc), ("set_aside", aside)):
             for e in (census.get(key) or {}).get("members") or []:
                 cid = resolve(e.get("college"))
                 if cid is not None:
@@ -69,6 +68,7 @@ def rows_from(colleges: list, live: dict, census: dict | None, resolve) -> list:
         out.append({"id": c["id"], "name": c["name"], "active": _n(P.get("active")),
                     "gap": gap.get(c["id"], 0) if census else None, "gaps_noted": noted.get(c["id"], 0) if census else None,
                     "discontinued": disc.get(c["id"], 0) if census else None,
+                    "set_aside": aside.get(c["id"], 0) if census else None,
                     "with_plos": _n(R.get("active_with_plos")), "courses": _n(PC.get("active_courses")),
                     "slos": _n(O.get("slo_courses_on_active")), "objectives": _n(O.get("objective_courses_on_active"))})
     return out
@@ -76,13 +76,15 @@ def rows_from(colleges: list, live: dict, census: dict | None, resolve) -> list:
 
 def college(r: dict) -> dict:
     """One college's four fields and its pooled share; the programs field is null when the census is not read."""
-    prog = None
+    prog, aside = None, min(r.get("set_aside") or 0, r["active"])
+    need = r["active"] - aside
     if r.get("gap") is not None:
-        collected = max(0, r["active"] - r["gap"] - (r.get("discontinued") or 0))
+        collected = max(0, need - r["gap"] - (r.get("discontinued") or 0))
         noted = min(r.get("gaps_noted") or 0, collected)
-        prog = {"needed": r["active"], "collected": collected, "complete": collected - noted, "gaps_noted": noted}
-    f = {"programs": prog or {"needed": r["active"], "collected": 0, "complete": None, "gaps_noted": None},
-         "plos": {"needed": r["active"], "collected": min(r["with_plos"], r["active"])},
+        prog = {"needed": need, "collected": collected, "complete": collected - noted, "gaps_noted": noted,
+                "set_aside": aside}
+    f = {"programs": prog or {"needed": need, "collected": 0, "complete": None, "gaps_noted": None, "set_aside": aside},
+         "plos": {"needed": need, "collected": min(r["with_plos"], need)},
          "slos": {"needed": r["courses"], "collected": min(r["slos"], r["courses"])},
          "objectives": {"needed": r["courses"], "collected": min(r["objectives"], r["courses"])}}
     needed = sum(f[k]["needed"] for k in FIELDS)
@@ -96,29 +98,36 @@ def weakest_first(rows: list) -> list:
     return sorted(rows, key=lambda c: (c["share"] is None, c["share"] if c["share"] is not None else 0, c["name"]))
 
 
-def block(rows: list, coci: int | None, connected: int | None = None, colleges: int | None = None,
+def block(rows: list, connected: int | None = None, colleges: int | None = None,
           read_at: str | None = None, census_at: str | None = None) -> dict:
     """The catalog_coverage block from the input rows (rows_from, or a fixture of them)."""
     cs = weakest_first([college(r) for r in rows])
-    known = all(r.get("gap") is not None for r in rows) and coci is not None and rows
+    known = bool(rows) and all(r.get("gap") is not None for r in rows)
     sw = {}
     for k in FIELDS:
         sw[k] = {"needed": sum(c["fields"][k]["needed"] for c in cs), "collected": sum(c["fields"][k]["collected"] for c in cs)}
     sw["programs"]["complete"] = sum(c["fields"]["programs"]["complete"] or 0 for c in cs) if known else None
     sw["programs"]["gaps_noted"] = sum(c["fields"]["programs"]["gaps_noted"] or 0 for c in cs) if known else None
-    if known:
-        sw["programs"]["needed"] -= coci
+    aside = sum(c["fields"]["programs"]["set_aside"] for c in cs) if known else None
+    sw["programs"]["set_aside"] = aside
     needed = sum(sw[k]["needed"] for k in FIELDS) if known else None
     collected = sum(sw[k]["collected"] for k in FIELDS) if known else None
+    # Sam, 2026-12-09 (r-split-catalog-headline-sam-2026-12-09): the pooled headline splits into the catalog items
+    # (programs and program outcomes) and the course outline items (course SLOs and objectives).
+    split = {part: {"needed": sum(sw[k]["needed"] for k in ks) if known else None,
+                    "collected": sum(sw[k]["collected"] for k in ks) if known else None}
+             for part, ks in SPLIT.items()}
     return {
         "rule": "Four fields pooled, every item statewide (Sam, 2026-12-06): programs complete or with a gap noted, of "
-                "Active programs less the COCI-only ones (a statewide-only subtraction); program outcomes, of Active "
-                "programs; course SLOs and course objectives, each of the courses on Active programs. Each college's "
-                "row is its own four fields; the rows plus the COCI-only line sum to the headline. kb/_catalog_coverage.py.",
+                "Active programs less those set aside, college to confirm (Sam, 2026-12-09: letters A and D of the "
+                "not-in-catalog rounds); program outcomes, of the same; course SLOs and course objectives, each of the "
+                "courses on Active programs. Each college's row is its own four fields and the rows sum to the "
+                "headline. The headline splits into catalog items and course outline items (Sam, 2026-12-09). "
+                "kb/_catalog_coverage.py.",
         "basis": "live" if known else None, "read_at": read_at, "census_at": census_at,
-        "words": WORDS,
+        "words": WORDS, "split_words": SPLIT_WORDS,
         "statewide": {"needed": needed, "collected": collected,
                       "share": round(collected / needed, 4) if known and needed else None,
-                      "coci_only": coci, "fields": sw, "connected": connected, "colleges": colleges},
+                      "set_aside": aside, "split": split, "fields": sw, "connected": connected, "colleges": colleges},
         "colleges": cs,
     }

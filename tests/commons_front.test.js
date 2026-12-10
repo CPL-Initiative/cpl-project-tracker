@@ -105,7 +105,7 @@ const fmt = (n) => Number(n).toLocaleString("en-US");
   const col = (h) => h.complete + (h.gaps_noted || 0), paced = {};
   PR.forEach((h, i) => { paced[dnum(h.day)] = i ? paced[dnum(PR[i - 1].day)] + (h.counting_change ? h.complete - PR[i - 1].complete : col(h) - col(PR[i - 1])) : col(h); });
   let fromN = null; for (let k = lastN - 7; k >= lastN - 14 && fromN == null; k--) if (paced[k] != null) fromN = k;
-  const pace = (paced[lastN] - paced[fromN]) / (lastN - fromN), left = last.active - x.F.ASKED.cociOnly - last.complete - (last.gaps_noted || 0); // gaps noted count as collected (r-eta-gaps-noted-count-collected-sam-2026-11-28)
+  const pace = (paced[lastN] - paced[fromN]) / (lastN - fromN), left = last.active - (last.set_aside || 0) - last.complete - (last.gaps_noted || 0); // gaps noted count as collected (r-eta-gaps-noted-count-collected-sam-2026-11-28); the day's set-aside leaves the target (#4478)
   const want = longDate(lastN + Math.ceil(left / pace));
   /* Sam's compact Phase 1 Dates widget (2026-11-29, #3998): the dates are the stat table's ETA cells, the one bold. */
   const short = (n) => new Date(n * 86400000).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
@@ -114,7 +114,7 @@ const fmt = (n) => Number(n).toLocaleString("en-US");
     && txt(d.querySelector("#cmf-eta-collect .cmf-title1 .cmf-sr")).indexOf("ETA " + want + ", estimated.") >= 0);
   /* PR C2 (Sam, 2026-12-01): the Programs headline is collected (complete plus gaps noted) of the target, the same
      unit the date's "left" counts, so the two agree by construction: target - collected = left. */
-  const pair = fmt(last.complete + (last.gaps_noted || 0)) + " of " + fmt(last.active - x.F.ASKED.cociOnly);
+  const pair = fmt(last.complete + (last.gaps_noted || 0)) + " of " + fmt(last.active - (last.set_aside || 0));
   check("⭐ S490: the widget and the Programs card agree on what is left", txt(statRow(0)).indexOf(fmt(left)) >= 0
     && txt(d.querySelector("#cmf-eta-collect .cmf-title1 .cmf-sr")).indexOf("about " + fmt(left) + " Active programs left") >= 0
     && txt(d.querySelector('.cmf-card[data-key="programs"] .cmf-big')) === pair);

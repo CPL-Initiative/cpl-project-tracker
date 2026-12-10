@@ -13,7 +13,14 @@ for (let i = 0; i < 15; i++) H.push(day("2026-11-" + String(14 + i).padStart(2, 
 H[H.length - 1] = day("2026-11-28", 15700, 696);
 const R = P.compute({ headline: H });
 assert.strictEqual(R.collected, 15700 + 696, "collected is complete plus gaps noted");
-assert.strictEqual(R.left, 20282 - P.COCI_ONLY - (15700 + 696), "left leaves out the gaps-noted programs");
+assert.strictEqual(R.left, 20282 - (15700 + 696), "left leaves out the gaps-noted programs");
+assert.ok(!("COCI_ONLY" in P), "no typed COCI-only constant (#4478)");
+// The set-aside, college to confirm (Sam, 2026-12-09, #4478): the last day's set_aside comes off the target.
+const HS = H.slice(); HS[HS.length - 1] = Object.assign({}, HS[HS.length - 1], { set_aside: 161 });
+const RS = P.compute({ headline: HS });
+assert.strictEqual(RS.setAside, 161);
+assert.strictEqual(RS.target, 20282 - 161, "the target leaves out the set-aside");
+assert.strictEqual(RS.left, 20282 - 161 - (15700 + 696), "and so does what is left");
 // The pace is in the unit of what is left, collected (Sam, 2026-11-30): an unmarked rise in gaps noted is collection.
 assert.strictEqual(R.unit, "collected");
 assert.strictEqual(R.gain, 15700 + 696 - 15350, "an unmarked day's gaps noted count in the pace, the unit of what is left");
@@ -26,9 +33,10 @@ assert.strictEqual(RC.countingChanges, 1);
 // A headline with no gaps_noted counts complete alone (older days and files).
 const R0 = P.compute({ headline: H.slice(0, -1) });
 assert.strictEqual(R0.collected, R0.complete);
-assert.strictEqual(R0.left, 20282 - P.COCI_ONLY - R0.complete);
+assert.strictEqual(R0.left, 20282 - R0.complete);
+assert.strictEqual(R0.setAside, 0, "a day with no set_aside sets none aside");
 // The committed file: the 696 come off what is left.
 const pr = require("../kb/status/program-requirements.json");
 const L = P.compute(pr), last = pr.headline[pr.headline.length - 1];
-assert.strictEqual(L.left, Math.max(0, last.active - P.COCI_ONLY - last.complete - (last.gaps_noted || 0)));
+assert.strictEqual(L.left, Math.max(0, last.active - (last.set_aside || 0) - last.complete - (last.gaps_noted || 0)));
 console.log("ok   commons ETA: gaps-noted programs count as collected");

@@ -33,7 +33,9 @@ const REAL = JSON.parse(fs.readFileSync("kb/status/commons_data.json", "utf8"));
 
 /* A fixture headline with the mock's inputs: complete on Nov 1, Nov 8 and Nov 15, 2026, one day apart before them. */
 function headline() {
-  const out = [], put = (day, complete) => out.push({ day, active: 20282, complete, colleges: 118 });
+  /* set_aside 713: the census's count of programs set aside, college to confirm (#4478), which the target leaves out; the
+     mock's 713 stand in for it, so its worked dates hold. */
+  const out = [], put = (day, complete) => out.push({ day, active: 20282, complete, colleges: 118, set_aside: 713 });
   for (let d = 1; d <= 15; d++) {
     const c = d <= 1 ? 13542 : d <= 8 ? 13542 + Math.round((d - 1) * 101 / 7) : 13643 + Math.round((d - 8) * 974 / 7);
     put("2026-11-" + String(d).padStart(2, "0"), d === 8 ? 13643 : d === 15 ? 14617 : c);
@@ -86,7 +88,7 @@ M0.census_live = Object.assign({}, M0.census_live, { gap: 5751 });
 
   // (1) the mock's worked dates.
   /* #3566: the remaining work is the CPL Commons page's target, every Active program in a current catalog (20,282 less the
-     713 COCI-only programs), so #collect and the Commons read one date: 19,569 - 14,617 = 4,952. */
+     713 programs set aside, college to confirm), so #collect and the Commons read one date: 19,569 - 14,617 = 4,952. */
   check("(1) the base reads the headline: 14,617 of 20,282, 4,952 left toward the Commons' target, 974 in 7 days, 101 in the 7 before",
     B.complete === 14617 && B.remaining === 4952 && B.target === 19569 && B.pace.soonest === 974 && B.pace.latest === 101, JSON.stringify(B.pace));
   const S = E.freshState(), P = E.phase1(B, S, null);

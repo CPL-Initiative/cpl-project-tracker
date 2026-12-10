@@ -124,7 +124,8 @@ with tempfile.TemporaryDirectory() as d:
     today = [e for e in s["headline"] if e["day"] == s["written_at"][:10]]
     check("--headline records today's pair once; a second stamp the same day replaces it",
           rc == 0 and len(today) == 1 and today[0] == dict({"day": s["written_at"][:10], "active": 20282, "complete": 22, "colleges": 6},
-                                    **({"gaps_noted": M.census_gaps_noted()} if M.census_gaps_noted() is not None else {}))
+                                    **({"gaps_noted": M.census_gaps_noted()} if M.census_gaps_noted() is not None else {}),
+                                    **({"set_aside": M.census_set_aside()} if M.census_set_aside() is not None else {}))
           and len(s["headline"]) in (before, before + 1), s["headline"])
     check("--headline keeps the earlier days, oldest first",
           s["headline"][0]["day"] == "2026-10-08" and [e["day"] for e in s["headline"]] == sorted(e["day"] for e in s["headline"]), s["headline"])
@@ -210,6 +211,13 @@ with tempfile.TemporaryDirectory() as d:
           h and h[-1] == {"day": "2026-11-29", "active": 20282, "complete": 15710, "colleges": 118, "gaps_noted": 1801}
           and h[0]["day"] == "2026-11-28", h)
     check("a rerun the same night replaces its day, never adds a second", len(M.census_headline(h, cp)) == 2)
+    # Sam, 2026-12-09 (#4478, r-set-aside-not-in-catalog-ad-sam-2026-12-09): the day carries the census's set-aside
+    # count, which commons_program_records.js takes out of the target.
+    with open(cp, "w", encoding="utf-8") as f:
+        json.dump({"basis": "live", "universe": 20282, "passing": 15789, "written_at": "2026-12-10 07:44Z",
+                   "collected_with_gaps": {"programs": 2208}, "set_aside": {"programs": 161}}, f)
+    hs = M.census_headline(hist, cp)
+    check("the census's set-aside rides on its day", hs and hs[-1].get("set_aside") == 161 and M.census_set_aside(cp) == 161, hs)
     with open(cp, "w", encoding="utf-8") as f:
         json.dump({"basis": "committed", "universe": 20282, "passing": 15710, "written_at": "2026-11-29 07:44Z"}, f)
     check("a census without a live count leaves the headline alone", M.census_headline(hist, cp) is None)

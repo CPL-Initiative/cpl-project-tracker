@@ -36,6 +36,13 @@ summary.json, capture.json or capture_preview.json, kept_passing.json).
 DISCONTINUED. A program kb/_program_discontinued.py flags (kb/status/program_discontinued.json) leaves the gap
 and is listed beside it with the line that marks it, so universe = passing + gap + discontinued-in-gap.
 
+SET ASIDE, COLLEGE TO CONFIRM (Sam, 2026-12-09, 5:31 PM PT, #4478; r-set-aside-not-in-catalog-ad-sam-2026-12-09, amending
+r-not-in-catalog-abc-sam-2026-11-28). A program of the not-in-catalog rounds with letter A or D
+(kb/_program_confidence_bar.py SET_ASIDE_LETTERS) leaves the gap and the outstanding count: it is listed under
+set_aside with its flag, for the college to confirm, and its COCI status is never changed. Letters B and C stay in the
+gap with their flags until the title-suffix fix re-runs. So universe = passing + gap + discontinued + set aside
+(+ collected with gaps).
+
 COLLECTED WITH GAPS. A row whose checks.gaps names a gap (kb/_program_named_gaps.py), with coverage and invented
 passing, is collected (Sam, 2026-11-17), after the discontinued flag: it leaves the gap and is listed under collected_with_gaps by name.
 
@@ -526,7 +533,7 @@ def census(universe: list[dict], committed: dict, records: dict | None, registry
     nic_round = B.not_in_catalog_round() if not_in_catalog is None else not_in_catalog
     nic_in_gap, retired_n = collections.Counter(), 0
     by_slug = committed
-    gap, passing, tab_only, flagged, collected = [], 0, [], [], []
+    gap, passing, tab_only, flagged, collected, aside = [], 0, [], [], [], []
     for prog in universe:
         cn = norm_cn(prog["control_number"])
         slug = C.slug_of(prog["college"])
@@ -604,6 +611,11 @@ def census(universe: list[dict], committed: dict, records: dict | None, registry
             # program stays in the gap and the Active universe (the ETA counts it) with the round's flag and a low
             # bar; its COCI status is never changed and no Teachout is set (kb/_program_confidence_bar.py).
             row.update(B.not_in_catalog_fields(nic))
+            if nic["recommendation"] in B.SET_ASIDE_LETTERS:
+                # Sam, 2026-12-09 (r-set-aside-not-in-catalog-ad-sam-2026-12-09): A and D leave the gap, set aside
+                # for the college to confirm; listed apart, never a status change.
+                aside.append(row)
+                continue
             nic_in_gap[nic["recommendation"]] += 1
         gap.append(row)
 
@@ -698,6 +710,8 @@ def census(universe: list[dict], committed: dict, records: dict | None, registry
                                  "programs": dict(sorted(collections.Counter(
                                      v["recommendation"] for v in nic_round.values()).items())),
                                  "in_gap": dict(sorted(nic_in_gap.items())),
+                                 "set_aside": dict(sorted(collections.Counter(
+                                     a["not_in_catalog"] for a in aside).items())),
                                  "flags": {code: {"recommendation": k, "bar": bar, "words": B.FLAG_WORDS[code]}
                                            for k, (code, bar) in sorted(B.NOT_IN_CATALOG.items())}},
         "catalog_check": {"source": os.path.relpath(B.CATALOG_CHECK_ROUND, ROOT),
@@ -707,6 +721,15 @@ def census(universe: list[dict], committed: dict, records: dict | None, registry
                           "retired_collected": retired_n},
         "discontinued": {"cause": DISCONTINUED[0], "what": DISCONTINUED[1], "programs": len(flagged),
                          "members": sorted(flagged, key=lambda x: (x["college"], x["control_number"]))},
+        # Sam, 2026-12-09, 5:31 PM PT (#4478): letters A and D out of the gap and the outstanding count, for the
+        # college to confirm. Each member keeps its cause, its letter and its flag.
+        "set_aside": {"ruling": B.SET_ASIDE_RULING, "amends": B.NOT_IN_CATALOG_RULING, "words": B.SET_ASIDE_WORDS,
+                      "letters": list(B.SET_ASIDE_LETTERS), "programs": len(aside),
+                      "by_letter": dict(sorted(collections.Counter(a["not_in_catalog"] for a in aside).items())),
+                      "by_college": dict(sorted(collections.Counter(a["college"] for a in aside).items())),
+                      "members": [{"college": a["college"], "control_number": a["control_number"],
+                                   "not_in_catalog": a["not_in_catalog"], "cause": a["cause"], "flags": a.get("flags") or []}
+                                  for a in sorted(aside, key=lambda x: (x["college"], x["control_number"]))]},
         "statewide_by_cause": {c: by_cause.get(c, 0) for c in CAUSE_IDS},
         "sub_causes": [{"cause": c, "sub": s, "programs": n}
                        for (c, s), n in sorted(by_sub.items(), key=lambda x: -x[1])],
@@ -778,6 +801,9 @@ def render_md(r: dict, when: str) -> str:
     if (r.get("discontinued") or {}).get("programs"):
         L += ["Out of the gap, %d %s (listed in the JSON with the catalog line that marks each)."
               % (r["discontinued"]["programs"], r["discontinued"]["what"]), ""]
+    if (r.get("set_aside") or {}).get("programs"):
+        L += ["Out of the gap, %d %s (Sam, 2026-12-09: the not-in-catalog rounds' letters %s; listed in the JSON)."
+              % (r["set_aside"]["programs"], r["set_aside"]["words"], " and ".join(r["set_aside"]["letters"])), ""]
     if (r.get("collected_with_gaps") or {}).get("programs"):
         L += ["Collected with a named gap, out of the gap: %d (%s)." % (r["collected_with_gaps"]["programs"], ", ".join(
             "%s %d" % kv for kv in sorted(r["collected_with_gaps"]["by_gap"].items()))), ""]

@@ -2,16 +2,21 @@
 // item statewide"), and the Programs card read from the same live census.
 //
 // WHAT THIS GUARDS:
-//   (C1) ⭐ the card's headline reads "110,221 of 217,323 catalog data items collected (51%)" from kb/status/
-//        commons_data.json's catalog_coverage (built here by kb/_catalog_coverage.py over the frozen December 6 rows,
-//        tests/fixtures/catalog_coverage_2026-12-06.json), never a typed-in figure;
-//   (C2) the line under it names the four fields and "118 of 118 colleges connected", and opens the drill-down;
+//   (C1) ⭐ the card's headline is split (Sam, 2026-12-09, r-split-catalog-headline-sam-2026-12-09): "32,809 of 40,550
+//        catalog items collected (81%): programs and program outcomes", then the course outline items, from
+//        kb/status/commons_data.json's catalog_coverage (built here by kb/_catalog_coverage.py over the frozen December
+//        6 rows, tests/fixtures/catalog_coverage_2026-12-06.json, with 7 of Allan Hancock's gap set aside, college to
+//        confirm, as a census with the set_aside block files them), never a typed-in figure;
+//   (C2) the line under it reads the course outline items, the pooled figure, the four fields and the colleges with
+//        a saved catalog read, and opens the drill-down;
 //   (C3) ⭐ the drill-down opens in the bottom bar's Catalogs tab on the page: one row per college, weakest first (El
-//        Camino College first), the statewide COCI-only line, and a Statewide row; the rows sum back to the headline;
+//        Camino College first), and a Statewide row; the rows sum back to the headline with no statewide-only line
+//        (the typed COCI_ONLY = 713 is gone, #4478);
 //   (C4) ⭐ the Programs card reads 17,982 (the live census) when the program-requirements headline's last day lags
-//        at 17,906 (its December 3 day), and the headline's figure when the census is older;
+//        at 17,906 (its December 3 day), and the headline's figure when the census is older; its target is the
+//        headline's (the last day's active less its set_aside, none on December 3), so the date and what is left agree;
 //   (C5) without a live catalog_coverage the figure reads TBA, never the older colleges-connected headline.
-// Mutations that turn this red: typing a figure into the card (C1); dropping the COCI-only line (C3); reading the
+// Mutations that turn this red: typing a figure into the card (C1); restoring a statewide-only line (C3); reading the
 // Programs card from the headline alone (C4).
 // Run from repo root: `node tests/commons_catalog_coverage.test.js`.
 const fs = require("fs");
@@ -35,7 +40,8 @@ const COV = JSON.parse(execFileSync("python3", ["-I", "-c", [
   "import json, sys", "sys.path.insert(0, 'kb')", "import _catalog_coverage as CC",
   "F = json.load(open('tests/fixtures/catalog_coverage_2026-12-06.json'))",
   "rows = [dict(zip(F['fields'], r)) for r in F['rows']]",
-  "print(json.dumps(CC.block(rows, F['coci_only'], F['connected'], F['colleges'], '2026-12-06T13:08:20Z', '2026-12-06 13:13Z')))"].join("\n")],
+  "rows[0].update(gap=rows[0]['gap'] - 7, set_aside=7)",
+  "print(json.dumps(CC.block(rows, F['connected'], F['colleges'], '2026-12-06T13:08:20Z', '2026-12-06 13:13Z')))"].join("\n")],
   { encoding: "utf8" }));
 
 /* The Commons data with the block, and the college rows the frozen day names (so each row's slug resolves). */
@@ -81,18 +87,21 @@ const card = (d, k) => d.querySelector('.cmf-card[data-key="' + k + '"]');
   await x.M.boot(); await settle();
   const col = card(x.d, "colleges");
   const head = txt(col && col.querySelector(".cmf-headline"));
-  check("(C1) ⭐ the headline reads 110,221 of 217,323 catalog data items collected (51%)", head === "110,221 of 217,323 catalog data items collected (51%)", head);
+  check("(C1) ⭐ the headline reads the catalog items: 32,809 of 40,550 (81%)", head === "32,809 of 40,550 catalog items collected (81%): programs and program outcomes", head);
   const sub = col && col.querySelector(".cmf-subline"), st = txt(sub);
-  check("(C2) the line under it names the four fields", /^Programs 17,982 of 19,569, program outcomes 14,827 of 20,282, course SLOs 41,868 of 88,736, course objectives 35,544 of 88,736/.test(st), st);
-  check("(C2) and 118 of 118 colleges connected", /118 of 118 colleges connected$/.test(st), st);
+  check("(C1) ⭐ the line under it reads the course outline items: 77,412 of 177,472 (44%)", /^Course outline items \(course SLOs and objectives\): 77,412 of 177,472 \(44%\); /.test(st), st);
+  check("(C2) the pooled figure stays, small", /; all four pooled 110,221 of 218,022 \(51%\); /.test(st), st);
+  check("(C2) the four fields, each less its set-aside", /programs 17,982 of 20,275, program outcomes 14,827 of 20,275, course SLOs 41,868 of 88,736, course objectives 35,544 of 88,736/.test(st), st);
+  check("(C2) and 118 of 118 colleges with a saved catalog read", /118 of 118 colleges with a saved catalog read$/.test(st), st);
   const subA = sub && sub.querySelector("a");
   check("(C2) the line opens the drill-down in the bar", !!subA && subA.getAttribute("href") === "#commons/bar/catalogs", subA && subA.getAttribute("href"));
-  const meter = col && col.querySelector(".cmf-meter");
-  check("(C1) a meter carries the share in words", !!meter && /110,221 of 217,323 catalog data items collected, 51 percent/.test(meter.getAttribute("aria-label")), meter && meter.getAttribute("aria-label"));
+  const meters = col ? Array.from(col.querySelectorAll(".cmf-meter")).map((m) => m.getAttribute("aria-label") || "") : [];
+  check("(C1) a meter for each line carries its share in words", meters.some((m) => /32,809 of 40,550 catalog items collected, 81 percent/.test(m))
+    && meters.some((m) => /77,412 of 177,472 course outline items collected, 44 percent/.test(m)), meters.join(" | "));
 
   /* (C4) the Programs card: the census leads when the headline lags */
   const pg = txt(card(x.d, "programs") && card(x.d, "programs").querySelector(".cmf-headline"));
-  check("(C4) ⭐ the Programs card reads 17,982 while the headline lags at 17,906", /^17,982 of 19,569 /.test(pg) && pg.indexOf("17,906") < 0, pg);
+  check("(C4) ⭐ the Programs card reads 17,982 while the headline lags at 17,906 (its target the headline's)", /^17,982 of 20,282 /.test(pg) && pg.indexOf("17,906") < 0, pg);
 
   /* (C3) the drill-down, in the bottom bar on the page */
   const path0 = x.w.location.pathname;
@@ -110,9 +119,9 @@ const card = (d, k) => d.querySelector('.cmf-card[data-key="' + k + '"]');
   let got = 0, need = 0;
   colleges.forEach((r) => { const m = all(r); if (m) { got += num(m[1]); need += num(m[2]); } });
   const coci = rows.filter((r) => r.getAttribute("data-coverage") === "coci-only")[0], total = rows.filter((r) => r.getAttribute("data-coverage") === "statewide")[0];
-  check("(C3) ⭐ the COCI-only line is there, statewide only", !!coci && /less 713 needed/.test(txt(coci)), txt(coci));
-  check("(C3) ⭐ the rows sum back to the headline", got === 110221 && need - 713 === 217323, got + " of " + need);
-  check("(C3) the Statewide row reads the headline", !!total && txt(total.querySelector('td[data-field="all"]')) === "110,221 of 217,323 (51%)", txt(total));
+  check("(C3) ⭐ no statewide-only line: each college carries its own set-aside", !coci && !/713/.test(txt(tbl)), txt(coci));
+  check("(C3) ⭐ the rows sum back to the headline", got === 110221 && need === 218022, got + " of " + need);
+  check("(C3) the Statewide row reads the headline", !!total && txt(total.querySelector('td[data-field="all"]')) === "110,221 of 218,022 (51%)", txt(total));
   check("(C3) every header cell has a scope", Array.from(tbl.querySelectorAll("th")).every((t) => t.hasAttribute("scope")));
   check("(C3) the table scrolls in its own labeled region", !!tbl.querySelector('.cmf-cview-scroll[role="region"][aria-label]'));
 
@@ -121,14 +130,14 @@ const card = (d, k) => d.querySelector('.cmf-card[data-key="' + k + '"]');
   const y = load("#commons", { [DATA_PATH]: dataWith(old), [PR_PATH]: lagging() });
   await y.M.boot(); await settle();
   const pg2 = txt(card(y.d, "programs").querySelector(".cmf-headline"));
-  check("(C4) an older census leaves the headline's figure", /^17,906 of 19,569 /.test(pg2), pg2);
+  check("(C4) an older census leaves the headline's figure", /^17,906 of 20,282 /.test(pg2), pg2);
 
   /* (C5) no block: TBA, never the older colleges-connected headline (COBIx on #4267) */
   const z = load("#commons", { [DATA_PATH]: dataWith(null) });
   await z.M.boot(); await settle();
   const h3 = txt(card(z.d, "colleges").querySelector(".cmf-headline"));
   check("(C5) without the block the figure reads TBA, never the colleges connected",
-    /^TBA catalog data items collected \(the census is not live\)$/.test(h3) && !/colleges with a collected catalog/.test(h3), h3);
+    /^TBA catalog items collected \(the census is not live\)$/.test(h3) && !/colleges with a collected catalog/.test(h3), h3);
 
   finish();
 })().catch((e) => { console.error(e); process.exit(1); });
