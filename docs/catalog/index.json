@@ -14628,7 +14628,7 @@
   },
   {
    "blurb": "Scopes, plans, specs, briefs and workstream handoffs \u2014 everything in `docs/` that is not a lessons doc or a session handoff.",
-   "count": 118,
+   "count": 119,
    "docs": [
     {
      "created": "2026-05-30",
@@ -15784,6 +15784,20 @@
       "night-run"
      ],
      "title": "Night run S788n, the 06:12Z firing of 2026-12-10 (Butte and Sequoias outlines: index, sample and full read in flight)",
+     "type": null,
+     "updated": "2026-12-10"
+    },
+    {
+     "created": "2026-12-10",
+     "governs": [],
+     "path": "docs/session_788n_2026-12-10b.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session",
+      "night-run"
+     ],
+     "title": "Night run S788n, the 10:12Z firing of 2026-12-10 (San Jose City outlines loaded; Santa Barbara City's full read in flight; the loader carries a read's flag)",
      "type": null,
      "updated": "2026-12-10"
     },
@@ -30103,5 +30117,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1656
+ "total": 1657
 }

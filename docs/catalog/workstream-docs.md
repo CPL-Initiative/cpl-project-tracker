@@ -15,7 +15,7 @@ related:
 
 Scopes, plans, specs, briefs and workstream handoffs — everything in `docs/` that is not a lessons doc or a session handoff.
 
-118 document(s).
+119 document(s).
 
 | Title | File | Created | Updated |
 |---|---|---|---|
@@ -81,6 +81,7 @@ Scopes, plans, specs, briefs and workstream handoffs — everything in `docs/` t
 | [Military (ACE) CR Reference — scope, measured before building](../military_cr_reference_scope.md) | `military_cr_reference_scope.md` | 2026-08-14 |  |
 | [Night run S786n, the 11:12Z firing of 2026-12-09 (San Diego Mesa's lookup pages; Madera's catalog edition)](../session_786n_2026-12-09.md) | `session_786n_2026-12-09.md` | 2026-12-09 | 2026-12-09 |
 | [Night run S788n, the 06:12Z firing of 2026-12-10 (Butte and Sequoias outlines: index, sample and full read in flight)](../session_788n_2026-12-10.md) | `session_788n_2026-12-10.md` | 2026-12-10 | 2026-12-10 |
+| [Night run S788n, the 10:12Z firing of 2026-12-10 (San Jose City outlines loaded; Santa Barbara City's full read in flight; the loader carries a read's flag)](../session_788n_2026-12-10b.md) | `session_788n_2026-12-10b.md` | 2026-12-10 | 2026-12-10 |
 | [Noncredit & Learning-Partner CPL — a thinking document](../noncredit_cpl_thinking.md) | `noncredit_cpl_thinking.md` | 2026-08-05 |  |
 | [Noncredit CIP categories — scope, and the pathway that does not need the TOP](../noncredit_cip_category_scope.md) | `noncredit_cip_category_scope.md` | 2026-08-14 |  |
 | [Phrase scope — the measurement, and why GR is a one-line fix](../phrase_scope_analysis.md) | `phrase_scope_analysis.md` | 2026-08-19 |  |
