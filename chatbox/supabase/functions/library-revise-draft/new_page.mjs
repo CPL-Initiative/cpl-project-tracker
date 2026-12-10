@@ -10,7 +10,9 @@
 // Plain JavaScript with no imports, so Deno (the edge function) and Node (the test) both load it.
 
 export const STARTER_SLUG = "noncredit-to-credit-how-noncredit-learning-can-result-in-cre-mw53clp5";
-const MAX_MAIN = 60000;
+// Long pieces draft whole, a part at a time (Sam, 2026-12-10: "i want short or long pieces to draft whole"), so the
+// cap is the page's, not one model answer's.
+const MAX_MAIN = 400000;
 
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -132,4 +134,69 @@ export function buildNewPage(starter, slug, ans) {
     html = html.replace(/(<footer class="foot"><div class="foot-in">\s*<p>)[\s\S]*?(<\/p>)/i, (_m, a, b) => a + esc(ans.published) + b);
   }
   return { html };
+}
+
+// ── A new piece drafted a part at a time (Sam, 2026-12-10: "i want short or long pieces to draft whole, so as long as
+// we have the progress bar showing how long it might take") ─────────────────────────────────────────────────────
+// One model answer stops at its output limit, and one call to this function must answer inside the edge window, so a
+// long guide came back cut off ("The model's JSON did not parse"). The card now asks for the plan first (title,
+// description, the foot's line, the hero, and the sections in order), then each section in its own call, then sends
+// the plan and the parts back to be assembled. The assembled <main> passes the same checks as a one-answer draft:
+// mainProblems' allowlist, the small-count rule and frameKept. Nothing is stored until the assembly step.
+export const MAX_SECTIONS = 24;
+const SECTION_ID = /^h-[a-z0-9-]{1,60}$/;
+
+function jsonOf(text) {
+  const s = String(text || "");
+  const a = s.indexOf("{"), b = s.lastIndexOf("}");
+  if (a < 0 || b <= a) return { error: "The model did not answer with JSON." };
+  try { return { o: JSON.parse(s.slice(a, b + 1)) }; } catch (e) { return { error: "The model's JSON did not parse." }; }
+}
+
+// The plan, as the model answers it or as the card sends it back: either way it is checked here.
+export function checkPlan(o) {
+  if (!o || typeof o !== "object") return { error: "The plan is missing." };
+  const hero = typeof o.hero === "string" ? o.hero.trim() : "";
+  if (!/^<div class="hero">[\s\S]*<\/div>$/.test(hero)) return { error: 'The plan has no hero (<div class="hero">).' };
+  const secs = Array.isArray(o.sections) ? o.sections : [];
+  if (!secs.length) return { error: "The plan has no sections." };
+  if (secs.length > MAX_SECTIONS) return { error: "The plan has more than " + MAX_SECTIONS + " sections." };
+  const seen = {}, sections = [];
+  for (const x of secs) {
+    const id = String((x && x.id) || "").trim(), heading = String((x && x.heading) || "").trim().slice(0, 200);
+    if (!SECTION_ID.test(id) || seen[id]) return { error: "A section's id is missing, repeated or not h-words." };
+    if (!heading) return { error: "A section has no heading." };
+    seen[id] = true;
+    sections.push({ id, heading, covers: String((x && x.covers) || "").trim().slice(0, 1500) });
+  }
+  return {
+    plan: {
+      title: String(o.title || "").trim().slice(0, 200), description: String(o.description || "").trim().slice(0, 400),
+      published: String(o.published || "").trim().slice(0, 300), summary: typeof o.summary === "string" ? o.summary.slice(0, 1500) : "",
+      hero, sections,
+    },
+  };
+}
+export function parsePlan(text) {
+  const j = jsonOf(text);
+  return j.error ? j : checkPlan(j.o);
+}
+
+// One part: the one <section> the plan names, with its id on the h2.
+export function checkPart(html, section) {
+  const h = String(html || "").trim();
+  if (!/^<section\b[^>]*>[\s\S]*<\/section>$/.test(h)) return { error: "The part is not one <section>." };
+  if (h.indexOf('aria-labelledby="' + section.id + '"') < 0 || h.indexOf('id="' + section.id + '"') < 0)
+    return { error: "The part does not carry its section's id (" + section.id + ")." };
+  return { html: h };
+}
+export function parsePart(text, section) {
+  const j = jsonOf(text);
+  if (j.error) return j;
+  return checkPart(j.o && j.o.html, section);
+}
+
+// The page's <main>, in the starter's pattern: the hero, then the body div of sections.
+export function assembleMain(plan, parts) {
+  return '<main id="main">\n' + plan.hero + '\n<div class="body">\n\n' + parts.join("\n\n") + "\n\n</div>\n</main>";
 }
