@@ -52,6 +52,7 @@ under the host folder the PDF reader reads (PDF_LIST_HOSTS).
 Usage (runner): python3 kb/_course_outline_index.py --discover https://rccd.curriqunet.com/
                 python3 kb/_course_outline_index.py --index https://rccd.curriqunet.com/
                 python3 kb/_course_outline_index.py --pdf-list https://www.gavilan.edu/committee/curriculum/course_outline_1.php --slugs gavilan
+                python3 kb/_course_outline_index.py --pdf-list https://www.cuyamaca.edu/committees/curriculum/outlines/index.php --slugs cuyamaca
 """
 from __future__ import annotations
 
@@ -786,6 +787,140 @@ def load_paged_list(reader, url: str) -> dict:
     return {**page, "links": links, "pages": pages}
 
 
+# Step 2c (S791, #4449): a host whose outlines are linked from subject pages that one index page lists, or from one
+# page, each link's text naming its course. Cuyamaca College (committees/curriculum/outlines/index.php) links about 60
+# subject pages (anth.php ... kumey.php), each linking its outline PDFs as "HIST-100" or "ESL-1AS"; College of San
+# Mateo (articulation/outlines.asp) links its subject pages (outlines_hist.asp ...), each linking its PDFs as
+# "HIST 201 United States History I"; Sierra College's CourseLeaf page (course-outlines/) links every outline page as
+# "HIST 0017A - History of the United States to 1877" (college page reads 48590930807, 48592109156, 48592238791). The
+# code comes from the link's own text, never the file name: Cuyamaca's esl1as-addition.pdf is the whole outline of
+# ESL 1AS, linked under that code, and HISTC1001-CCN-formerly-HIST108.pdf is HIST C1001's. Filed under the host folder.
+# The workflow's pdflist= line reads these hosts too (--pdf-list), so no runner changes.
+LINK_LIST_HOSTS = {
+    "www.cuyamaca.edu": {"folder": "cuyamaca",
+                         "subject": re.compile(r"^/committees/curriculum/outlines/(?!index\.php$)[a-z0-9]+\.php$", re.I),
+                         "outline": re.compile(r"^/committees/curriculum/outlines/files/[^/]+/[^/]+\.pdf$", re.I)},
+    "www.collegeofsanmateo.edu": {"folder": "san_mateo",
+                                  "subject": re.compile(r"^/articulation/outlines_[a-z0-9]+\.asp$", re.I),
+                                  "outline": re.compile(r"^/articulation/courseoutlines/[^/]+/[^/]+\.pdf$", re.I)},
+    "catalog.sierracollege.edu": {"folder": "sierra", "subject": None,
+                                  "outline": re.compile(r"^/course-outlines/[a-z]+-[0-9a-z]+/?$", re.I)},
+}
+LINK_LIST_MAX_PAGES = 120
+REFUSED = (401, 403, 429)
+
+
+def _site(netloc: str) -> str:
+    n = (netloc or "").lower()
+    return n[4:] if n.startswith("www.") else n
+
+
+def _https(href: str) -> str:
+    """The address as printed, read over https: San Mateo's pages link some outlines and subject pages at http://."""
+    return "https://" + href[len("http://"):] if href.lower().startswith("http://") else href
+
+
+def link_list_links(links: list[dict], base: str, pattern) -> list[dict]:
+    """The page's links whose path matches, on the list page's own site (with or without www.), each address once,
+    in page order, over https."""
+    site = _site(urllib.parse.urlparse(base).netloc)
+    out, seen = [], set()
+    for ln in links or []:
+        href = _https(urllib.parse.urljoin(base, (ln.get("href") or "").split("#")[0]))
+        u = urllib.parse.urlparse(href)
+        if _site(u.netloc) != site or not pattern.search(u.path) or href.lower() in seen:
+            continue
+        seen.add(href.lower())
+        out.append({"href": href, "text": (ln.get("text") or "").strip()[:120]})
+    return out
+
+
+def link_list_index(pages: list[dict], base: str) -> tuple[dict, list[dict]]:
+    """({code: [entry]}, links whose text names no code) from the outline links of each page read: the code read from
+    the link's text, the first link per code its report, a later different link kept as also (never read)."""
+    spec = LINK_LIST_HOSTS[urllib.parse.urlparse(base).netloc.lower()]
+    index: dict[str, list[dict]] = {}
+    no_code = []
+    for page in pages:
+        for ln in link_list_links(page.get("links") or [], page.get("url") or base, spec["outline"]):
+            code = norm_code(ln["text"])
+            if not code:
+                no_code.append({"text": ln["text"], "href": ln["href"], "page": page.get("url")})
+                continue
+            if code in index:
+                e = index[code][0]
+                if ln["href"] not in e["reports"] and ln["href"] not in e.get("also", []):
+                    e.setdefault("also", []).append(ln["href"])
+                continue
+            entry = {"title": None, "course_id": None, "reports": [ln["href"]], "link_text": ln["text"][:80],
+                     "page": page.get("url")}
+            if re.search(r"-addition\.pdf$", ln["href"], re.I):
+                entry["addition_file"] = True
+            index[code] = [entry]
+    return index, no_code
+
+
+def load_link_list(reader, url: str) -> dict:
+    """The list page and, on a host with subject pages, each subject page it links, in order; a refusal (401, 403,
+    429 or a challenge) ends the read and nothing is retried. Each page keeps its links, uncapped."""
+    spec = LINK_LIST_HOSTS[urllib.parse.urlparse(url).netloc.lower()]
+    got = reader.load(url)
+    first = {k: got.get(k) for k in ("status", "final_url", "access", "title", "waf")}
+    pages, stopped = [], None
+    links = reader.page.evaluate(ALL_LINKS_JS) if got.get("status") == 200 and not got.get("waf") else []
+    if not spec["subject"]:
+        pages.append({"url": url, "status": got.get("status"), "links": links})
+        return {**first, "pages": pages, "subject_pages": 0, "stopped": None}
+    subjects = link_list_links(links, url, spec["subject"])[:LINK_LIST_MAX_PAGES]
+    for sp in subjects:
+        page = reader.load(sp["href"])
+        rec = {"url": sp["href"], "subject": sp["text"], "status": page.get("status"), "access": page.get("access")}
+        if page.get("status") in REFUSED or page.get("waf"):
+            rec["waf"] = page.get("waf")
+            pages.append(rec)
+            stopped = "%s answered %s" % (sp["href"], page.get("status"))
+            break
+        rec["links"] = reader.page.evaluate(ALL_LINKS_JS) if page.get("status") == 200 else []
+        pages.append(rec)
+    return {**first, "pages": pages, "subject_pages": len(subjects), "stopped": stopped}
+
+
+def write_link_list(url: str, listed: dict, wanted: dict, loads: int) -> int:
+    netloc = urllib.parse.urlparse(url).netloc.lower()
+    index, no_code = link_list_index(listed.get("pages") or [], url)
+    union = set().union(*wanted.values()) if wanted else set()
+    coverage = {slug: {"courses": len(codes), "with_outline": sum(1 for c in codes if c in index)}
+                for slug, codes in wanted.items()}
+    run = os.environ.get("GITHUB_RUN_ID", "local")
+    pages = [{k: p.get(k) for k in ("url", "subject", "status", "access", "waf") if p.get(k) is not None}
+             | {"outline_links": len(link_list_links(p.get("links") or [], p.get("url") or url,
+                                                     LINK_LIST_HOSTS[netloc]["outline"]))}
+             for p in listed.get("pages") or []]
+    out = {"run": run, "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "url": url,
+           "host": LINK_LIST_HOSTS[netloc]["folder"], "kind": "link_list", "loads": loads,
+           "page": {k: listed.get(k) for k in ("status", "final_url", "access", "title")},
+           "subject_pages": listed.get("subject_pages"), "stopped": listed.get("stopped"), "pages": pages,
+           # Nothing drops silently: a page that did not answer 200 and a link whose text names no code are listed.
+           "pages_not_200": [p["url"] for p in pages if p.get("status") != 200],
+           "links_without_code": no_code,
+           "codes_with_also": sum(1 for v in index.values() if v[0].get("also")),
+           "addition_files": sum(1 for v in index.values() if v[0].get("addition_file")),
+           "pdf_links": sum(len(v[0]["reports"]) + len(v[0].get("also") or []) for v in index.values()),
+           "active_codes": len(index), "active_with_report": len(index), "wanted_union": len(union),
+           "wanted_with_outline": len(union & set(index)), "coverage": coverage,
+           "missing": sorted(union - set(index)), "index": index}
+    os.makedirs(OUT_DIR, exist_ok=True)
+    path = os.path.join(OUT_DIR, "index_%s.json" % run)
+    with open(path, "w") as f:
+        json.dump(out, f, indent=1)
+    print(json.dumps({k: out.get(k) for k in ("host", "page", "subject_pages", "stopped", "pages_not_200",
+                                              "active_codes", "codes_with_also", "addition_files", "wanted_union",
+                                              "wanted_with_outline", "coverage")}, indent=1))
+    print("links whose text names no code: %d" % len(no_code))
+    print("wrote", os.path.relpath(path, os.path.dirname(HERE)))
+    return 0 if index and not listed.get("stopped") else 1
+
+
 def write_pdf_list(url: str, page: dict, wanted: dict, loads: int) -> int:
     paged = urllib.parse.urlparse(url).netloc.lower() in PAGED_LIST_HOSTS
     files = paged_files(page.get("links") or [], url) if paged else None
@@ -822,7 +957,8 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--discover", default="")
     ap.add_argument("--index", default="")
-    ap.add_argument("--pdf-list", default="", help="a page that links each course outline PDF (Step 2b)")
+    ap.add_argument("--pdf-list", "--link-list", dest="pdf_list", default="",
+                    help="a page that links each course outline PDF (Step 2b), or a LINK_LIST_HOSTS list page (Step 2c)")
     ap.add_argument("--slugs", default="riverside_city,moreno_valley,norco")
     ap.add_argument("--report", default=REPORT_TITLE, help="title pattern of the report that prints the SLOs")
     ap.add_argument("--status", default=STATUS_KEEP, help="the status words a current outline carries (a pattern)")
@@ -831,8 +967,9 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if not (a.discover or a.index or a.pdf_list):
         ap.error("--discover URL, --index URL or --pdf-list URL")
-    if a.pdf_list and urllib.parse.urlparse(a.pdf_list).netloc.lower() not in PDF_LIST_HOSTS:
-        ap.error("--pdf-list: %s is not in PDF_LIST_HOSTS" % a.pdf_list)
+    list_host = urllib.parse.urlparse(a.pdf_list).netloc.lower() if a.pdf_list else ""
+    if a.pdf_list and list_host not in PDF_LIST_HOSTS and list_host not in LINK_LIST_HOSTS:
+        ap.error("--pdf-list: %s is not in PDF_LIST_HOSTS or LINK_LIST_HOSTS" % a.pdf_list)
     wanted = record_codes([s for s in a.slugs.split(",") if s])
 
     from playwright.sync_api import sync_playwright  # runner only
@@ -843,7 +980,9 @@ def main(argv=None) -> int:
         probe.close()
         ctx = browser.new_context(user_agent=ua + " " + census.UA_SUFFIX, accept_downloads=False)
         reader = census.Reader(ctx.new_page(), ctx.request, a.delay)
-        if a.pdf_list and urllib.parse.urlparse(a.pdf_list).netloc.lower() in PAGED_LIST_HOSTS:
+        if a.pdf_list and list_host in LINK_LIST_HOSTS:
+            listed = load_link_list(reader, a.pdf_list)
+        elif a.pdf_list and list_host in PAGED_LIST_HOSTS:
             listed = load_paged_list(reader, a.pdf_list)
         elif a.pdf_list:
             listed = reader.load(a.pdf_list)
@@ -856,6 +995,8 @@ def main(argv=None) -> int:
             found = discover(reader, a.discover)
         browser.close()
 
+    if a.pdf_list and list_host in LINK_LIST_HOSTS:
+        return write_link_list(a.pdf_list, listed, wanted, reader.loads)
     if a.pdf_list:
         return write_pdf_list(a.pdf_list, listed, wanted, reader.loads)
     if a.index:

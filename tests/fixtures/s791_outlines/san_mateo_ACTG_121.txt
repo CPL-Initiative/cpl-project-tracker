@@ -1,0 +1,54 @@
+# https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG121.pdf
+# The college page read's log text: a run of lines shorter than 45 characters prints as one line joined by ' · '.
+# Runs 48590930807, 48592109156, 48592238791, 48594769933 (S790's sample); trimmed by S791.
+--- 2 of 2 PDF pages (those naming a keyword) ---
+[pdf page 1]
+College of San Mateo · Official Course Outline
+COURSE ID: ACTG 121      TITLE: Financial Accounting      C-ID: ACCT 110
+Units: 4.0 units  Hours/Semester:  64.0-72.0 Lecture hours; and 128.0-144.0 Homework hours
+Method of Grading: Letter Grade Only · Recommended Preparation: · ACTG 100 · 1. · COURSE DESIGNATION: · Degree Credit · Transfer credit: CSU; UC · 2. · COURSE DESCRIPTIONS: · Catalog Description:
+Preparation and interpretation of financial accounting information. Topics include application of Generally
+Accepted Accounting Principles (GAAP) and International Financial Reporting Standards (IFRS) to value
+assets, liabilities, and equity; accounting systems and internal controls; use of software applications to
+prepare and analyze accounting information; use of accounting information by decision makers. Students
+taking their first course in accounting are encouraged to complete ACTG 100 before enrolling in ACTG
+121. · 3. · STUDENT LEARNING OUTCOME(S) (SLO'S):
+Upon successful completion of this course, a student will meet the following outcomes:
+Discuss the terminology, concepts, principles, and ethics used in financial accounting.1.
+Using the proper formats, perform the calculations and explain the steps to solve financial accounting
+problems. · 2. · 4. · SPECIFIC INSTRUCTIONAL OBJECTIVES:
+Upon successful completion of this course, a student will be able to:
+Define commonly used terminology1.
+Apply the rules issued by authoritative standard setting bodies 2.
+Value assets, liabilities, equities, revenues and expenses 3.
+Prepare financial statements 4.
+Calculate present values and future values using time value of money concepts5.
+Identify and analyze ethical standards issued by professional organizations 6.
+5. · COURSE CONTENT: · Lecture Content: · The Financial Statements1. · Transaction Analysis2. · Accrual Accounting and Income3. · Internal Control and Cash4. · Receivables and Revenue5. · Inventory and Cost of Goods Sold6.
+Plant Assets, Natural Resources, and Intangibles7.
+Current and Contingent Liabilities8. · Long-Term Liabilities9. · Stockholders' Equity10. · The Statement of Cash Flows11. · Financial Statement Analysis12. · 6. · REPRESENTATIVE METHODS OF INSTRUCTION: · Typical methods of instruction may include: · Lecture A. · Discussion B.
+Other (Specify): Lecture on accounting theory and practice. Classroom discussion of application of
+accounting principles and problem solving techniques. Weekly readings on accounting theory, practice,
+and problem solving techniques. · C. · 7.
+[pdf page 2]
+REPRESENTATIVE ASSIGNMENTS
+Representative assignments in this course may include, but are not limited to the following:
+Writing Assignments:
+Weekly writing assignments reviewing, analyzing and discussing accounting theory and practice.  Record
+financial information following the rules of Generally Accepted Accounting Principles.
+Reading Assignments:
+Weekly readings on accounting theory, practice, and problem solving techniques.
+Other Outside Assignments:
+Use of publisher provided online learning management system to complete homework, quizzes and exams.
+8. · REPRESENTATIVE METHODS OF EVALUATION
+Representative methods of evaluation may include:
+Exams/TestsA. · HomeworkB. · Oral PresentationC. · ProjectsD. · QuizzesE.
+Group activity on accounting theory, practice, and problem solving techniques. F.
+9. · REPRESENTATIVE TEXT(S): · Possible textbooks include:
+Miller-Nobles, Mattison. Horngren's Financial & Managerial Accounting, 7th ed. Pearson, 2021A.
+Possible software includes: · MyAccountingLab. Pearson, 7th ed.
+MyAccountingLab is a learning management system provided by the publisher. All homework and testing
+is done on this site. The site also has several learning support tools to assist students in completing their
+work. · A. · 10. · Origination Date: March 2022
+Curriculum Committee Approval Date: March 2022
+Effective Term: Fall 2022 · Course Originator: [name left out of the fixture]

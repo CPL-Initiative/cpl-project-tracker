@@ -1,0 +1,7 @@
+# https://catalog.sierracollege.edu/course-outlines/psyc-0100/
+# The college page read's log text: a run of lines shorter than 45 characters prints as one line joined by ' · '.
+# Runs 48590930807, 48592109156, 48592238791, 48594769933 (S790's sample); trimmed by S791.
+--- text (whole page) ---
+{"id":"1"}
+Skip to Content AZ Index Catalog Home Institution Home
+CLASS SCHEDULE ACADEMIC CALENDAR NEED HELP? · Sierra College Catalog · 2026-2027 · 2014-2015 · View Archive · Search · ABOUT SIERRA · DEPARTMENTS · DEGREES/CERTIFICATES · COURSES · STUDENT RESOURCES · Print/Download · PSYC 0100 - General Principles of Psychology · Home · Student Resources · Course Information · Course Outline of Record · PSYC 0100 - General Principles of Psychology · Haven't Applied to Sierra? · Apply to Sierra · View Class Schedule · Back to Top · © 2026-2027 Sierra College · SIERRACOLLEGE.EDU | LEGAL | SITEMAP | INDEX

@@ -1,0 +1,26 @@
+# https://catalog.sierracollege.edu/course-outlines/math-0030/
+# The college page read's log text: a run of lines shorter than 45 characters prints as one line joined by ' · '.
+# Runs 48590930807, 48592109156, 48592238791, 48594769933 (S790's sample); trimmed by S791.
+--- text (whole page) ---
+Catalog Description
+Prerequisite: Completion of MATH 12 and MATH 27, or MATH 29 with grades of "C" or better, or appropriate placement
+Hours: 72 lecture
+Description: Introduction to differential and integral calculus. Content includes limits, continuity, differentiation and integration of algebraic, trigonometric, exponential, logarithmic, hyperbolic and other transcendental functions; as well as application problems. (C-ID MATH 210) (combined with MATH 31, C-ID MATH 900S) (CSU, UC-with unit limitation)
+Course Student Learning Outcomes
+CSLO #1: Evaluate limits of functions using limit laws, the definition of a limit, or L'Hospital's Rule; and utilize limits to determine continuity.
+CSLO #2: Calculate derivatives and integrals of algebraic and transcendental functions.
+CSLO #3: Translate, model, and solve applied problems utilizing derivatives and integrals.
+CSLO #4: Construct graphs of algebraic and transcendental functions using their derivatives.
+CSLO #5: Logically present clear, complete, accurate, and sufficiently detailed solutions to communicate reasoning and demonstrate the method of solving problems.
+Effective Term · Fall 2025 · Course Type · Credit - Degree-applicable · Contact Hours · 72 · Outside of Class Hours · 144 · Total Student Learning Hours · 216 · Course Objectives · 1. Compute the limit of a function.
+2. Find the derivative of a function using the limit definition of a derivative.
+3. Find the equation of a tangent line to a function.
+4. Compute derivatives using differentiation formulas.
+5. Use differentiation to solve applications such as related rate problems and optimization problems.
+6. Apply implicit differentiation.
+7. Graph functions using first derivatives, second derivatives, and limits.
+8. Evaluate a definite integral as the limit of a Riemann Sum.
+9. Evaluate integrals using the Fundamental Theorem of Calculus.
+10. Apply integration to find area. · General Education Information
+Approved College Associate Degree GE Applicability
+AA/AS - Comm & Analyt Thinking · AA/AS - Mathematical Skills · AA/AS - Physical Sciences

@@ -1,0 +1,49 @@
+{
+ "_readme": "S791 (#4449): what each sample outline prints, counted by eye from the college page read logs (S790's runs 48590930807, 48592109156, 48592238791, 48594769933), and S790's own count from its comment on #4449 where the two differ. slo and objective are the items as printed; s790 is S790's figure and why_differs says why the printed count stands.",
+ "cuyamaca": {
+  "SOC_114": {"code": "SOC 114", "slo": 4, "objective": 15, "approval_date": "09/16/2025",
+              "report": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/soc/SOC114.pdf"},
+  "HIST_100": {"code": "HIST 100", "slo": 5, "objective": 14, "approval_date": "10/19/2021",
+               "report": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/hist/hist100.pdf"},
+  "AUTO_111": {"code": "AUTO 111", "slo": 4, "objective": 10, "approval_date": "09/16/2025",
+               "report": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO111.pdf"},
+  "CD_106": {"code": "CD 106", "slo": 2, "objective": 8, "approval_date": "10/01/2024",
+             "report": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/cd/cd106.pdf"},
+  "ESL_1AS": {"code": "ESL 1AS", "slo": 3, "objective": 5, "approval_date": "04/18/2023",
+              "report": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/esl/esl1as-addition.pdf"}
+ },
+ "sierra": {
+  "BIOL_0001": {"code": "BIOL 0001", "slo": 5, "objective": 40, "lecture": 21, "laboratory": 19, "effective_term": "Fall 2025",
+                "report": "https://catalog.sierracollege.edu/course-outlines/biol-0001/"},
+  "CHEM_0001A": {"code": "CHEM 0001A", "slo": 5, "objective": 68, "lecture": 44, "laboratory": 24, "effective_term": "Fall 2025",
+                 "s790": {"objective": 67},
+                 "why_differs": "the log printed lecture objectives 11 and 12 on one folded line (' · '), so a count of numbered lines reads 67; the page prints 44 lecture and 24 laboratory objectives",
+                 "report": "https://catalog.sierracollege.edu/course-outlines/chem-0001a/"},
+  "MATH_0030": {"code": "MATH 0030", "slo": 5, "objective": 10, "effective_term": "Fall 2025",
+                "s790": {"objective": 9},
+                "why_differs": "the log folded objective 1 (Compute the limit of a function.) into the Effective Term line, so a count of numbered lines reads 9; the page prints 1 to 10",
+                "report": "https://catalog.sierracollege.edu/course-outlines/math-0030/"},
+  "KIN_0072": {"code": "KIN 0072", "slo": 3, "objective": 6, "effective_term": "Fall 2019",
+               "report": "https://catalog.sierracollege.edu/course-outlines/kin-0072/"},
+  "HIST_0017A": {"code": "HIST 0017A", "empty_frame": true,
+                 "report": "https://catalog.sierracollege.edu/course-outlines/hist-0017a/"},
+  "PSYC_0100": {"code": "PSYC 0100", "empty_frame": true,
+                "report": "https://catalog.sierracollege.edu/course-outlines/psyc-0100/"}
+ },
+ "san_mateo": {
+  "ENGL_161": {"code": "ENGL 161", "slo": 3, "objective": 3, "same": true, "effective_term": "Fall 2016", "before_2019": true,
+               "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/engl/ENGL161.pdf"},
+  "FIRE_714": {"code": "FIRE 714", "slo": 4, "objective": 4, "same": true, "effective_term": "Fall 2021", "before_2019": false,
+               "s790": {"slo": 3, "objective": 3},
+               "why_differs": "the fourth SLO and the fourth objective (Discuss the factors affecting wildland firefighting ...) wrap onto a second line and print their number 4. alone after it, then the section's own 4. and 5.; S790 counted the three single-line items",
+               "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/fire/FIRE714.pdf"},
+  "MATH_120": {"code": "MATH 120", "slo": 6, "objective": 6, "same": true, "effective_term": "Fall 2022", "before_2019": false,
+               "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/math/MATH120.pdf"},
+  "ACTG_121": {"code": "ACTG 121", "slo": 2, "objective": 6, "same": false, "effective_term": "Fall 2022", "before_2019": false,
+               "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG121.pdf"},
+  "HIST_201": {"code": "HIST 201", "slo": 4, "objective": 6, "objective_at_least": true, "same": false,
+               "effective_term": "Fall 2024", "before_2019": false,
+               "why_differs": "the log printed pages 1 and 5 of 5: the objectives run past objective 6 onto page 2, which the log does not hold, so only the first six are asserted and the text after them is filed as unclosed",
+               "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/hist/HIST201COR10-26-23.pdf"}
+ }
+}

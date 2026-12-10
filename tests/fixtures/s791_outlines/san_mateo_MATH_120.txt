@@ -1,0 +1,91 @@
+# https://collegeofsanmateo.edu/articulation/courseoutlines/math/MATH120.pdf
+# The college page read's log text: a run of lines shorter than 45 characters prints as one line joined by ' · '.
+# Runs 48590930807, 48592109156, 48592238791, 48594769933 (S790's sample); trimmed by S791.
+--- 2 of 3 PDF pages (those naming a keyword) ---
+[pdf page 1]
+College of San Mateo · Official Course Outline
+COURSE ID: MATH 120      TITLE: Intermediate Algebra
+Units: 5.0 units  Hours/Semester:  80.0-90.0 Lecture hours; and 160.0-180.0 Homework hours
+Method of Grading: Letter Grade Only
+Prerequisite: MATH 110 or placement by other college approved methods.
+1. · COURSE DESIGNATION: · Degree Credit · Transfer credit: none · AA/AS Degree Requirements:
+CSM - COMPETENCY REQUIREMENTS: C1 Math/Quantitative Reasoning Basic Competency
+CSM - GENERAL EDUCATION REQUIREMENTS: E2b. Communication and Analytical Thinking
+2. · COURSE DESCRIPTIONS: · Catalog Description:
+A comprehensive review of elementary algebra with certain topics studied in greater depth. Extension of
+fundamental algebraic concepts and operations, problem solving and applications, linear, quadratic,
+rational, and radical equations, equations in two variables, graphs, systems of equations, complex numbers,
+exponential and logarithmic functions, sequences and series.
+3. · STUDENT LEARNING OUTCOME(S) (SLO'S):
+Upon successful completion of this course, a student will meet the following outcomes:
+Identify and apply basic algebraic concepts including function and its properties (domain, range, intercepts,
+inverse function). slope and its meaning (rate of change); absolute value, equations and equivalency of
+equations. inequalities, exponents, laws of exponents and logarithms; Pythagorean Theorem, distance and
+midpoints. · 1.
+Perform basic operations on and simplify expressions containing algebraic expressions: Complex numbers,
+Polynomial expressions, Exponential expressions, Logarithmic expressions, Radical expressions, Rational
+expressions. · 2.
+Solve equations and inequalities: Equations in one or two variables; Inequalities in one variable; Systems
+of linear equations in two or three unknowns using elimination, substitution and graphing; Quadratic
+equations by factoring, completing the square, and quadratic formula; for real and complex roots; Simple
+exponential and logarithmic equations; Equations involving radicals; Equations involving rational
+expressions. · 3.
+Sketch the graphs of functions and relations: Algebraic, including linear equalities and inequal ities,
+polynomial , rational ; Radical; Logarithmic; Exponential; Circles.
+4. · Find and sketch inverse functions .5.
+Solve problems by application of linear, exponential and quadratic functions .6.
+4. · SPECIFIC INSTRUCTIONAL OBJECTIVES:
+Upon successful completion of this course, a student will be able to:
+Identify and apply basic algebraic concepts including function and its properties (domain, range ,
+intercepts, inverse function), slope and its meaning (rate of change); absolute value, equations and
+equivalency of equations, inequalities, exponents, laws of exponents and logarithms; Pythagorean
+Theorem, distance and midpoints. · 1.
+Perform basic operations on and simplify expressions containing algebraic expressions: Complex numbers,
+Polynomial expressions, Exponential expressions, Logarithmic expressions, Radical expressions, Rational
+expressions. · 2.
+Solve equations and inequalities: Equations in one or two variables; Inequalities in one variable; Systems
+of linear equations in two or three unknowns using elimination, substitution and graphing; Quadratic
+equations by factoring, completing the square, and quadratic formula; for real and complex roots; Simple
+exponential and logarithmic equations; Equations involving radicals; Equations involving rational
+expressions. · 3.
+Sketch the graphs of functions and relations: Algebraic, including linear equalities and inequalities,
+polynomial , rational; Radical; Logarithmic; Exponential; Circles.
+4. · Find and sketch inverse functions .5.
+Solve problems by application of linear, exponential and quadratic functions .6.
+5.
+[pdf page 3]
+REPRESENTATIVE METHODS OF INSTRUCTION: · Typical methods of instruction may include: · Lecture A.
+Other (Specify): Instructor carefully chooses or creates relevant out-of-class exercises to be completed
+either on-line or in written form. Instructor creates or uses already created in-class assignments for students
+to do with the help of other students and the instructor. Instructor may create longer written assignments
+for students to complete in essay form; these assignments are meant to incorporate mathematical modeling
+or exposition of applications of mathematics. To encourage critical thinking: (1) Lecture/discussion and
+demonstrations to model the problem-solving process, (2) Small group problem solving where proposed
+solutions are evaluated in light of constraints to the problem. Instructor directs students to resources
+available on CD and the Internet may be used to supplement the text.
+B. · 7. · REPRESENTATIVE ASSIGNMENTS
+Representative assignments in this course may include, but are not limited to the following:
+Writing Assignments:
+Instructor may create longer written assignments for students to complete in essay form; these assignments are
+meant to incorporate mathematical modeling or exposition of applications of mathematics.
+Reading Assignments:
+Instructor directs students to resources available on CD and the Internet may be used to supplement the text.
+Other Outside Assignments:
+Instructor carefully chooses or creates relevant out-of-class exercises to be completed either on-line or in written
+form. · 8. · REPRESENTATIVE METHODS OF EVALUATION
+Representative methods of evaluation may include:
+Class ParticipationA. · Exams/TestsB. · Group ProjectsC. · HomeworkD. · QuizzesE. · Written examinationF.
+Completed individual assignments and/or journal either in paper form or written on-line: to demonstrate
+individual student progress toward objectives. Small group presentations: to reflect student participation in
+problem solving process. Written exams/quizzes: to demonstrate student knowledge of vocabulary,
+concepts, and application of concepts to problem solving as presented in lectures and discussion, small
+group sessions, and text readings. A Final Examination: to demonstrate student knowledge of vocabulary,
+concepts, and applications of concepts to problem solving as presented in lectures and discussions, small
+group sessions, and text readings for the entire course. Participation: to reflect student involvement in class
+discussions, in small group sessions and in presentations.
+G. · 9. · REPRESENTATIVE TEXT(S): · Possible textbooks include:
+Lehmann, J.. Intermediate Algebra: Functions and Authentic Applications, ed. Pearson Prentice Hall, 2019A.
+Bittinger, M. L. and Ellenbogen, D. J.. Intermediate Algebra: Concepts and Applications, ed. Pearson, 2019B.
+10. · Origination Date: November 2021
+Curriculum Committee Approval Date: February 2022
+Effective Term: Fall 2022 · Course Originator: [name left out of the fixture]

@@ -1,0 +1,1909 @@
+{
+ "_readme": "The links each list page printed in S790's college page reads 48590930807 and 48592109156 (the plan's link pattern and cap applied: shown, not followed), for the link-list index test (S791).",
+ "cuyamaca": [
+  {
+   "url": "https://www.cuyamaca.edu/committees/curriculum/outlines/index.php",
+   "status": 200,
+   "links": [
+    {
+     "text": "Show Search Button",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/index.php"
+    },
+    {
+     "text": "ANTH",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/anth.php"
+    },
+    {
+     "text": "ARAM",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/aram.php"
+    },
+    {
+     "text": "ARBC",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/arbc.php"
+    },
+    {
+     "text": "ART",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/art.php"
+    },
+    {
+     "text": "ASL",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/asl.php"
+    },
+    {
+     "text": "ASTR",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/astr.php"
+    },
+    {
+     "text": "AUTO",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/auto.php"
+    },
+    {
+     "text": "BIO",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/bio.php"
+    },
+    {
+     "text": "BOT",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/bot.php"
+    },
+    {
+     "text": "BUS",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/bus.php"
+    },
+    {
+     "text": "CADD",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/cadd.php"
+    },
+    {
+     "text": "CD",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/cd.php"
+    },
+    {
+     "text": "CHEM",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/chem.php"
+    },
+    {
+     "text": "CIS",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/cis.php"
+    },
+    {
+     "text": "COMM",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/comm.php"
+    },
+    {
+     "text": "COUN",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/coun.php"
+    },
+    {
+     "text": "CS",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/cs.php"
+    },
+    {
+     "text": "CWS",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/cws.php"
+    },
+    {
+     "text": "ECON",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/econ.php"
+    },
+    {
+     "text": "ED",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/ed.php"
+    },
+    {
+     "text": "EHSM",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/ehsm.php"
+    },
+    {
+     "text": "ENGL",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/engl.php"
+    },
+    {
+     "text": "ENGR",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/engr.php"
+    },
+    {
+     "text": "ES",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/es.php"
+    },
+    {
+     "text": "ESL",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/esl.php"
+    },
+    {
+     "text": "ET",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/et.php"
+    },
+    {
+     "text": "ETHN",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/ethn.php"
+    },
+    {
+     "text": "GEND",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/gend.php"
+    },
+    {
+     "text": "GD",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/gd.php"
+    },
+    {
+     "text": "GEOG",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/geog.php"
+    },
+    {
+     "text": "GEOL",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/geol.php"
+    },
+    {
+     "text": "HED",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/hed.php"
+    },
+    {
+     "text": "HIST",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/hist.php"
+    },
+    {
+     "text": "HUM",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/hum.php"
+    },
+    {
+     "text": "IS",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/is.php"
+    },
+    {
+     "text": "KUMY",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/kumey.php"
+    },
+    {
+     "text": "MATH",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/math.php"
+    },
+    {
+     "text": "MUS",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/mus.php"
+    },
+    {
+     "text": "NUTR",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/nutr.php"
+    },
+    {
+     "text": "OCEA",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/ocea.php"
+    },
+    {
+     "text": "OH",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/oh.php"
+    },
+    {
+     "text": "PARA",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/para.php"
+    },
+    {
+     "text": "PDSS",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/pdss.php"
+    },
+    {
+     "text": "PHIL",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/phil.php"
+    },
+    {
+     "text": "PHYC",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/phyc.php"
+    },
+    {
+     "text": "POLS",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/pols.php"
+    },
+    {
+     "text": "POSC",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/posc.php"
+    },
+    {
+     "text": "PSY",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/psy.php"
+    },
+    {
+     "text": "PSYC",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/psyc.php"
+    },
+    {
+     "text": "RE",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/re.php"
+    },
+    {
+     "text": "RELG",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/relg.php"
+    },
+    {
+     "text": "SCI",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/sci.php"
+    },
+    {
+     "text": "SOC",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/soc.php"
+    },
+    {
+     "text": "SPAN",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/span.php"
+    },
+    {
+     "text": "STAT",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/stat.php"
+    },
+    {
+     "text": "STEM",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/stem.php"
+    },
+    {
+     "text": "SURV",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/surv.php"
+    },
+    {
+     "text": "SW",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/sw.php"
+    },
+    {
+     "text": "THTR",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/thtr.php"
+    },
+    {
+     "text": "WEX",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/wex.php"
+    },
+    {
+     "text": "© 2026 Cuyamaca College. All Rights Reserved.",
+     "href": "https://a.cms.omniupdate.com/11/?skin=oucampus&account=gcccd&site=cuyamaca&action=de&path=/committees/curriculum/outlines/index.pcf"
+    }
+   ]
+  },
+  {
+   "url": "https://www.cuyamaca.edu/committees/curriculum/outlines/hist.php",
+   "status": 200,
+   "links": [
+    {
+     "text": "HIST-100",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/hist/hist100.pdf"
+    },
+    {
+     "text": "HIST-101",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/hist/hist101.pdf"
+    },
+    {
+     "text": "HIST-105",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/hist/hist105.pdf"
+    },
+    {
+     "text": "HIST-106",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/hist/hist106.pdf"
+    },
+    {
+     "text": "HIST-107",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/hist/hist107.pdf"
+    },
+    {
+     "text": "HIST-108",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/hist/hist108.pdf"
+    },
+    {
+     "text": "HIST-109",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/hist/hist109.pdf"
+    },
+    {
+     "text": "HIST-114",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/hist/hist114.pdf"
+    },
+    {
+     "text": "HIST-115",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/hist/hist115.pdf"
+    },
+    {
+     "text": "HIST-118",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/hist/hist118.pdf"
+    },
+    {
+     "text": "HIST-119",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/hist/hist119.pdf"
+    },
+    {
+     "text": "HIST-122",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/hist/hist122.pdf"
+    },
+    {
+     "text": "HIST-123",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/hist/hist123.pdf"
+    },
+    {
+     "text": "HIST-124",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/hist/hist124.pdf"
+    },
+    {
+     "text": "HIST-128",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/hist/hist128.pdf"
+    },
+    {
+     "text": "HIST-129",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/hist/hist129.pdf"
+    },
+    {
+     "text": "HIST-130",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/hist/HIST130.pdf"
+    },
+    {
+     "text": "HIST-131",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/hist/HIST131.pdf"
+    },
+    {
+     "text": "HIST-148",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/hist/hist148.pdf"
+    },
+    {
+     "text": "HIST-157",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/hist/hist157-addition.pdf"
+    },
+    {
+     "text": "HIST-180",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/hist/hist180.pdf"
+    },
+    {
+     "text": "HIST-181",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/hist/hist181.pdf"
+    },
+    {
+     "text": "HIST-193",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/hist/hist193-addition.pdf"
+    },
+    {
+     "text": "HIST-194",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/hist/hist194.pdf"
+    },
+    {
+     "text": "HIST-275",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/hist/hist275.pdf"
+    },
+    {
+     "text": "HIST-276",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/hist/hist276.pdf"
+    },
+    {
+     "text": "HIST-277",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/hist/hist277.pdf"
+    },
+    {
+     "text": "HIST-C1001",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/hist/HISTC1001-CCN-formerly-HIST108.pdf"
+    },
+    {
+     "text": "HIST-C1002",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/hist/HISTC1002-CCN-formerly-HIST109.pdf"
+    }
+   ]
+  },
+  {
+   "url": "https://www.cuyamaca.edu/committees/curriculum/outlines/auto.php",
+   "status": 200,
+   "links": [
+    {
+     "text": "AUTO-099",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO099.pdf"
+    },
+    {
+     "text": "AUTO-100L",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO100L.pdf"
+    },
+    {
+     "text": "AUTO-111",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO111.pdf"
+    },
+    {
+     "text": "AUTO-111L",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO111L.pdf"
+    },
+    {
+     "text": "AUTO-111T",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO111T.pdf"
+    },
+    {
+     "text": "AUTO-121",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO121.pdf"
+    },
+    {
+     "text": "AUTO-121L",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO121L.pdf"
+    },
+    {
+     "text": "AUTO-121T",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO121T.pdf"
+    },
+    {
+     "text": "AUTO-126",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO126.pdf"
+    },
+    {
+     "text": "AUTO-126L",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO126L.pdf"
+    },
+    {
+     "text": "AUTO-126T",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO126T.pdf"
+    },
+    {
+     "text": "AUTO-131",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO131.pdf"
+    },
+    {
+     "text": "AUTO-131L",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO131L.pdf"
+    },
+    {
+     "text": "AUTO-131T",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO131T.pdf"
+    },
+    {
+     "text": "AUTO-132",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO132.pdf"
+    },
+    {
+     "text": "AUTO-132L",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO132L.pdf"
+    },
+    {
+     "text": "AUTO-132T",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO132T.pdf"
+    },
+    {
+     "text": "AUTO-143",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO143.pdf"
+    },
+    {
+     "text": "AUTO-143L",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO143L.pdf"
+    },
+    {
+     "text": "AUTO-143T",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO143T.pdf"
+    },
+    {
+     "text": "AUTO-144",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO144.pdf"
+    },
+    {
+     "text": "AUTO-144L",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO144L.pdf"
+    },
+    {
+     "text": "AUTO-144T",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO144T.pdf"
+    },
+    {
+     "text": "AUTO-151",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO151.pdf"
+    },
+    {
+     "text": "AUTO-151L",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO151L.pdf"
+    },
+    {
+     "text": "AUTO-151T",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO151T.pdf"
+    },
+    {
+     "text": "AUTO-153",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO153.pdf"
+    },
+    {
+     "text": "AUTO-153L",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO153L.pdf"
+    },
+    {
+     "text": "AUTO-153T",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO153T.pdf"
+    },
+    {
+     "text": "AUTO-161",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO161.pdf"
+    },
+    {
+     "text": "AUTO-161L",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO161L.pdf"
+    },
+    {
+     "text": "AUTO-161T",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO161T.pdf"
+    },
+    {
+     "text": "AUTO-162",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO162.pdf"
+    },
+    {
+     "text": "AUTO-162L",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO162L.pdf"
+    },
+    {
+     "text": "AUTO-162T",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO162T.pdf"
+    },
+    {
+     "text": "AUTO-163T",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/auto163t-addition.pdf"
+    },
+    {
+     "text": "AUTO-171",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO171.pdf"
+    },
+    {
+     "text": "AUTO-171L",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO171L.pdf"
+    },
+    {
+     "text": "AUTO-171T",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO171T.pdf"
+    },
+    {
+     "text": "AUTO-181",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO181.pdf"
+    },
+    {
+     "text": "AUTO-181L",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO181L.pdf"
+    },
+    {
+     "text": "AUTO-181T",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO181T.pdf"
+    },
+    {
+     "text": "AUTO-183",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO183.pdf"
+    },
+    {
+     "text": "AUTO-183L",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO183L.pdf"
+    },
+    {
+     "text": "AUTO-183T",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO183T.pdf"
+    },
+    {
+     "text": "AUTO-194",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO194.pdf"
+    },
+    {
+     "text": "AUTO-194L",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO194L.pdf"
+    },
+    {
+     "text": "AUTO-194T",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO194T.pdf"
+    },
+    {
+     "text": "AUTO-210",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO210.pdf"
+    },
+    {
+     "text": "AUTO-211",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO211.pdf"
+    },
+    {
+     "text": "AUTO-212",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO212.pdf"
+    },
+    {
+     "text": "AUTO-213",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO213.pdf"
+    },
+    {
+     "text": "AUTO-214",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO214.pdf"
+    },
+    {
+     "text": "AUTO-215",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO215.pdf"
+    },
+    {
+     "text": "AUTO-263",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO263.pdf"
+    },
+    {
+     "text": "AUTO-263L",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO263L.pdf"
+    },
+    {
+     "text": "AUTO-263T",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO263T.pdf"
+    },
+    {
+     "text": "AUTO-264",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO264.pdf"
+    },
+    {
+     "text": "AUTO-264L",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO264L.pdf"
+    },
+    {
+     "text": "AUTO-264T",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO264T.pdf"
+    },
+    {
+     "text": "AUTO-283",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO283.pdf"
+    },
+    {
+     "text": "AUTO-283L",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO283L.pdf"
+    },
+    {
+     "text": "AUTO-283T",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO283T.pdf"
+    },
+    {
+     "text": "AUTO-284",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO284.pdf"
+    },
+    {
+     "text": "AUTO-284L",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO284L.pdf"
+    },
+    {
+     "text": "AUTO-284T",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO284T.pdf"
+    },
+    {
+     "text": "AUTO-285",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO285.pdf"
+    },
+    {
+     "text": "AUTO-285L",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO285L.pdf"
+    },
+    {
+     "text": "AUTO-285T",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO285T.pdf"
+    },
+    {
+     "text": "AUTO-286T",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/auto286t-addition.pdf"
+    }
+   ]
+  },
+  {
+   "url": "https://www.cuyamaca.edu/committees/curriculum/outlines/cd.php",
+   "status": 200,
+   "links": [
+    {
+     "text": "CD-106",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/cd/cd106.pdf"
+    },
+    {
+     "text": "CD-115",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/cd/cd115.pdf"
+    },
+    {
+     "text": "CD-123",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/cd/cd123.pdf"
+    },
+    {
+     "text": "CD-124",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/cd/cd124.pdf"
+    },
+    {
+     "text": "CD-125",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/cd/cd125.pdf"
+    },
+    {
+     "text": "CD-126",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/cd/CD126.pdf"
+    },
+    {
+     "text": "CD-127",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/cd/cd127.pdf"
+    },
+    {
+     "text": "CD-128",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/cd/cd128.pdf"
+    },
+    {
+     "text": "CD-129",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/cd/CD129.pdf"
+    },
+    {
+     "text": "CD-130",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/cd/cd130.pdf"
+    },
+    {
+     "text": "CD-131",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/cd/cd131.pdf"
+    },
+    {
+     "text": "CD-132",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/cd/cd132.pdf"
+    },
+    {
+     "text": "CD-133",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/cd/CD133.pdf"
+    },
+    {
+     "text": "CD-134",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/cd/cd134.pdf"
+    },
+    {
+     "text": "CD-136",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/cd/CD136.pdf"
+    },
+    {
+     "text": "CD-137",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/cd/CD137.pdf"
+    },
+    {
+     "text": "CD-138",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/cd/cd138.pdf"
+    },
+    {
+     "text": "CD-141",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/cd/CD141.pdf"
+    },
+    {
+     "text": "CD-143",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/cd/cd143.pdf"
+    },
+    {
+     "text": "CD-145",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/cd/CD145.pdf"
+    },
+    {
+     "text": "CD-153",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/cd/cd153.pdf"
+    },
+    {
+     "text": "CD-170",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/cd/cd170.pdf"
+    },
+    {
+     "text": "CD-210",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/cd/cd210.pdf"
+    },
+    {
+     "text": "CD-212",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/cd/cd212.pdf"
+    },
+    {
+     "text": "CD-213",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/cd/cd213.pdf"
+    },
+    {
+     "text": "CDEV-C1000",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/cd/CDEVC1000-CCN-formerly-CD125.pdf"
+    }
+   ]
+  },
+  {
+   "url": "https://www.cuyamaca.edu/committees/curriculum/outlines/esl.php",
+   "status": 200,
+   "links": [
+    {
+     "text": "ESL-1A",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/esl/esl1a.pdf"
+    },
+    {
+     "text": "ESL-1AS",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/esl/esl1as-addition.pdf"
+    },
+    {
+     "text": "ESL-1B",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/esl/esl1b.pdf"
+    },
+    {
+     "text": "ESL-1BS",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/esl/esl1bs-addition.pdf"
+    },
+    {
+     "text": "ESL-2",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/esl/esl2.pdf"
+    },
+    {
+     "text": "ESL-2S",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/esl/esl2s-addition.pdf"
+    },
+    {
+     "text": "ESL-010",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/esl/ESL010.pdf"
+    },
+    {
+     "text": "ESL-020",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/esl/ESL020.pdf"
+    },
+    {
+     "text": "ESL-045",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/esl/ESL045.pdf"
+    },
+    {
+     "text": "ESL-045NC",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/esl/ESL045NC-addition.pdf"
+    },
+    {
+     "text": "ESL-045R",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/esl/ESL045R.pdf"
+    },
+    {
+     "text": "ESL-045RNC",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/esl/ESL045RNC-addition.pdf"
+    },
+    {
+     "text": "ESL-050",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/esl/ESL050.pdf"
+    },
+    {
+     "text": "ESL-050NC",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/esl/ESL050NC-addition.pdf"
+    },
+    {
+     "text": "ESL-050S",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/esl/ESL050S.pdf"
+    },
+    {
+     "text": "ESL-050SNC",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/esl/ESL050SNC-addition.pdf"
+    },
+    {
+     "text": "ESL-099A",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/esl/ESL099A.pdf"
+    },
+    {
+     "text": "ESL-099B",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/esl/ESL099B.pdf"
+    },
+    {
+     "text": "ESL-122",
+     "href": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/esl/esl122.pdf"
+    }
+   ]
+  }
+ ],
+ "san_mateo": [
+  {
+   "url": "https://www.collegeofsanmateo.edu/articulation/outlines.asp",
+   "status": 200,
+   "links": [
+    {
+     "text": "Main Content",
+     "href": "https://www.collegeofsanmateo.edu/articulation/outlines.asp"
+    },
+    {
+     "text": "Articulation",
+     "href": "https://www.collegeofsanmateo.edu/articulation/index.asp"
+    },
+    {
+     "text": "Transfer Course Information",
+     "href": "http://collegeofsanmateo.edu/articulation/courseinfo.asp"
+    },
+    {
+     "text": "Guaranteed Transfer Contracts",
+     "href": "http://collegeofsanmateo.edu/forms/transfer.asp"
+    },
+    {
+     "text": "Course Outlines",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines.asp"
+    },
+    {
+     "text": "Articulation Agreements not listed on ASSIST",
+     "href": "http://collegeofsanmateo.edu/articulation/agreements.asp"
+    },
+    {
+     "text": "Contact Us",
+     "href": "http://collegeofsanmateo.edu/articulation/contactus.asp"
+    },
+    {
+     "text": "Final Examinations",
+     "href": "https://collegeofsanmateo.edu/finalexams/fall2026.asp"
+    },
+    {
+     "text": "Accounting",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_actg.asp"
+    },
+    {
+     "text": "Administration of Justice",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_admj.asp"
+    },
+    {
+     "text": "American Sign Language",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_asl.asp"
+    },
+    {
+     "text": "Anthropology",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_anth.asp"
+    },
+    {
+     "text": "Architecture",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_arch.asp"
+    },
+    {
+     "text": "Art",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_art.asp"
+    },
+    {
+     "text": "Astronomy",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_astr.asp"
+    },
+    {
+     "text": "Biology",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_biol.asp"
+    },
+    {
+     "text": "Building Inspection Technology",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_bldg.asp"
+    },
+    {
+     "text": "Business",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_bus.asp"
+    },
+    {
+     "text": "Business Microcomputer Applications",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_busw.asp"
+    },
+    {
+     "text": "Chemistry",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_chem.asp"
+    },
+    {
+     "text": "Chinese",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_chin.asp"
+    },
+    {
+     "text": "Communication Studies",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_comm.asp"
+    },
+    {
+     "text": "Computer Information Science",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_cis.asp"
+    },
+    {
+     "text": "Cosmetology",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_cosm.asp"
+    },
+    {
+     "text": "Counseling and Career and Life Planning",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_crer.asp"
+    },
+    {
+     "text": "Dental Assisting",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_dent.asp"
+    },
+    {
+     "text": "Developmental Skills",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_dskl.asp"
+    },
+    {
+     "text": "Digital Media",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines%20dgme.asp"
+    },
+    {
+     "text": "Drafting Technology",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_draf.asp"
+    },
+    {
+     "text": "Economics",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_econ.asp"
+    },
+    {
+     "text": "Electronics Technology",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_elec.asp"
+    },
+    {
+     "text": "Engineering",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_engr.asp"
+    },
+    {
+     "text": "English",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_engl.asp"
+    },
+    {
+     "text": "English as a Second Language",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_esl.asp"
+    },
+    {
+     "text": "Ethnic Studies",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_ethn.asp"
+    },
+    {
+     "text": "Film",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_film.asp"
+    },
+    {
+     "text": "Fire Technology",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_fire.asp"
+    },
+    {
+     "text": "Geography",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_geog.asp"
+    },
+    {
+     "text": "Geology",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_geol.asp"
+    },
+    {
+     "text": "Global Studies",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_gbst.asp"
+    },
+    {
+     "text": "Health Science",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_hsci.asp"
+    },
+    {
+     "text": "History",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_hist.asp"
+    },
+    {
+     "text": "Interdisciplinary Studies",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_idst.asp"
+    },
+    {
+     "text": "Kinesiology",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_kines.asp"
+    },
+    {
+     "text": "Adapted",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_adap.asp"
+    },
+    {
+     "text": "Aquatics",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_aqua.asp"
+    },
+    {
+     "text": "Dance",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_danc.asp"
+    },
+    {
+     "text": "Fitness",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_fitn.asp"
+    },
+    {
+     "text": "Individual Sports",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_indv.asp"
+    },
+    {
+     "text": "Team Sports",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_team.asp"
+    },
+    {
+     "text": "Intercollegiate Sports (Varsity)",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_vars.asp"
+    },
+    {
+     "text": "Theory (P.E.)",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_pe.asp"
+    },
+    {
+     "text": "Learning Center",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_learningcenter.asp"
+    },
+    {
+     "text": "Library Studies",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_libr.asp"
+    },
+    {
+     "text": "Literature",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_lit.asp"
+    },
+    {
+     "text": "Management",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_mgmt.asp"
+    },
+    {
+     "text": "Mathematics",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_math.asp"
+    },
+    {
+     "text": "Music",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_mus.asp"
+    },
+    {
+     "text": "Nursing",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_nurs.asp"
+    },
+    {
+     "text": "Oceanography",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_ocen.asp"
+    },
+    {
+     "text": "Paleontology",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_paln.asp"
+    },
+    {
+     "text": "Philosophy",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_phil.asp"
+    },
+    {
+     "text": "Physics",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_phys.asp"
+    },
+    {
+     "text": "Political Science",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_plsc.asp"
+    },
+    {
+     "text": "Psychology",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_psyc.asp"
+    },
+    {
+     "text": "Reading",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_read.asp"
+    },
+    {
+     "text": "Real Estate",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_re.asp"
+    },
+    {
+     "text": "Social Science",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_sosc.asp"
+    },
+    {
+     "text": "Sociology",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_soci.asp"
+    },
+    {
+     "text": "Spanish",
+     "href": "http://collegeofsanmateo.edu/articulation/outlines_span.asp"
+    }
+   ]
+  },
+  {
+   "url": "https://www.collegeofsanmateo.edu/articulation/outlines_hist.asp",
+   "status": 200,
+   "links": [
+    {
+     "text": "HIST 100 History of Western Civilization I",
+     "href": "http://collegeofsanmateo.edu/articulation/courseoutlines/hist/HIST100.pdf"
+    },
+    {
+     "text": "HIST 101 History of Western Civilization II",
+     "href": "http://collegeofsanmateo.edu/articulation/courseoutlines/hist/HIST101.pdf"
+    },
+    {
+     "text": "HIST 104 World History I",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/hist/HIST104.pdf"
+    },
+    {
+     "text": "HIST 106 World History II: From 1500 to Present",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/hist/HIST106.pdf"
+    },
+    {
+     "text": "HIST 201 United States History I",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/hist/HIST201COR10-26-23.pdf"
+    },
+    {
+     "text": "HIST 202 United States History II",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/hist/HIST202COR10-26-23.pdf"
+    },
+    {
+     "text": "HIST 260 Women in American History",
+     "href": "http://collegeofsanmateo.edu/articulation/courseoutlines/hist/HIST260.pdf"
+    },
+    {
+     "text": "HIST 261 Women in American History I",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/hist/HIST261.pdf"
+    },
+    {
+     "text": "HIST 262 Women in American History II",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/hist/HIST262.pdf"
+    },
+    {
+     "text": "HIST 310 California History",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/hist/HIST310COR12-7-23.pdf"
+    }
+   ]
+  },
+  {
+   "url": "https://www.collegeofsanmateo.edu/articulation/outlines_fire.asp",
+   "status": 200,
+   "links": [
+    {
+     "text": "FIRE 680MD Fire Academy Preparation",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/fire/FIRE680MD.pdf"
+    },
+    {
+     "text": "FIRE 680ME Firefighter Academy",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/fire/FIRE680ME.pdf"
+    },
+    {
+     "text": "FIRE 714 Wildland Fire Control",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/fire/FIRE714.pdf"
+    },
+    {
+     "text": "FIRE 715 Principles of Emergency Services",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/fire/FIRE715.pdf"
+    },
+    {
+     "text": "FIRE 720 Fire Prevention",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/fire/FIRE720.pdf"
+    },
+    {
+     "text": "FIRE 722 Firefighter Academy",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/fire/FIRE72211-16-23.pdf"
+    },
+    {
+     "text": "FIRE 725 Fire Apparatus and Equipment",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/fire/FIRE725.pdf"
+    },
+    {
+     "text": "FIRE 730 Fire Behavior and Combustion",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/fire/FIRE730.pdf"
+    },
+    {
+     "text": "FIRE 740 Building Construction for Fire Protection",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/fire/FIRE740.pdf"
+    },
+    {
+     "text": "FIRE 745 Fire Protection Systems",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/fire/FIRE745.pdf"
+    },
+    {
+     "text": "FIRE 748 Firefighter Safety & Survival",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/fire/FIRE748.pdf"
+    },
+    {
+     "text": "FIRE 770 Fire Service Career Prep",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/fire/FIRE770.pdf"
+    },
+    {
+     "text": "FIRE 787 Emergency Medical Technician: Basic - Refresher",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/fire/FIRE787.pdf"
+    },
+    {
+     "text": "FIRE 789 Recruit Firefighter Training",
+     "href": "http://collegeofsanmateo.edu/articulation/courseoutlines/fire/FIRE789.pdf"
+    },
+    {
+     "text": "FIRE 797 Emergency Medical Technician: Basic",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/fire/FIRE797COR4-25-24.pdf"
+    },
+    {
+     "text": "FIRE 810 Firefighter Cadet I",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/fire/FIRE810.pdf"
+    },
+    {
+     "text": "FIRE 811 Firefighter Cadet II",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/fire/FIRE811.pdf"
+    },
+    {
+     "text": "FIRE 812 Firefighter Cadet III",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/fire/FIRE812.pdf"
+    },
+    {
+     "text": "FIRE 880 MB Emergency Medical Technician: Laboratory",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/fire/FIRE880MBCOR101223.pdf"
+    }
+   ]
+  },
+  {
+   "url": "https://www.collegeofsanmateo.edu/articulation/outlines_engl.asp",
+   "status": 200,
+   "links": [
+    {
+     "text": "ENGL 100 Composition and Reading",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/engl/ENGL100COR5-9-24.pdf"
+    },
+    {
+     "text": "ENGL 105 Composition with Support",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/engl/ENGL105COR5-9-24.pdf"
+    },
+    {
+     "text": "ENGL 110 Composition, Literature, and Critical Thinking",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/engl/ENGL110.pdf"
+    },
+    {
+     "text": "ENGL 161 Creative Writing I",
+     "href": "http://collegeofsanmateo.edu/articulation/courseoutlines/engl/ENGL161.pdf"
+    },
+    {
+     "text": "ENGL 162 Creative Writing II",
+     "href": "http://collegeofsanmateo.edu/articulation/courseoutlines/engl/ENGL162.pdf"
+    },
+    {
+     "text": "ENGL 163 Creative Writing III",
+     "href": "http://collegeofsanmateo.edu/articulation/courseoutlines/engl/ENGL163.pdf"
+    },
+    {
+     "text": "ENGL 165 Composition, Argument, and Critical Thinking",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/engl/ENGL165.pdf"
+    },
+    {
+     "text": "ENGL 828 Basic Composition and Reading",
+     "href": "http://collegeofsanmateo.edu/articulation/courseoutlines/engl/ENGL828.pdf"
+    },
+    {
+     "text": "ENGL 838 Intensive Introduction to Composition and Reading",
+     "href": "http://collegeofsanmateo.edu/articulation/courseoutlines/engl/ENGL838.pdf"
+    },
+    {
+     "text": "ENGL 848 Introduction to Composition and Reading",
+     "href": "http://collegeofsanmateo.edu/articulation/courseoutlines/engl/ENGL848.pdf"
+    },
+    {
+     "text": "ENGL 850 Individual Writing Instruction",
+     "href": "http://collegeofsanmateo.edu/articulation/courseoutlines/engl/ENGL850.pdf"
+    },
+    {
+     "text": "ENGL 875 English Grammar",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/engl/ENGL875.pdf"
+    }
+   ]
+  },
+  {
+   "url": "https://www.collegeofsanmateo.edu/articulation/outlines_math.asp",
+   "status": 200,
+   "links": [
+    {
+     "text": "MATH 110 Elementary Algebra",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/math/MATH110.pdf"
+    },
+    {
+     "text": "MATH 115 Geometry",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/math/MATH115.pdf"
+    },
+    {
+     "text": "MATH 120 Intermediate Algebra",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/math/MATH120.pdf"
+    },
+    {
+     "text": "MATH 125 Elementary Finite Mathematics",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/math/MATH125.pdf"
+    },
+    {
+     "text": "MATH 130 Analytic Trigonometry",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/math/MATH130.pdf"
+    },
+    {
+     "text": "MATH 145 Liberal Arts Mathematics",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/math/MATH145.pdf"
+    },
+    {
+     "text": "MATH 200 Elementary Probability and Statistics",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/math/MATH200.pdf"
+    },
+    {
+     "text": "MATH 222 Precalculus",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/math/MATH222COR1-25-24.pdf"
+    },
+    {
+     "text": "MATH 225 Path to Calculus",
+     "href": "http://collegeofsanmateo.edu/articulation/courseoutlines/math/MATH225.pdf"
+    },
+    {
+     "text": "MATH 241 Applied Calculus I",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/math/MATH241.pdf"
+    },
+    {
+     "text": "MATH 242 Applied Calculus II",
+     "href": "http://collegeofsanmateo.edu/articulation/courseoutlines/math/MATH242.pdf"
+    },
+    {
+     "text": "MATH 251 Calculus with Analytic Geometry I",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/math/MATH251COR5-9-24.pdf"
+    },
+    {
+     "text": "MATH 252 Calculus with Analytic Geometry II",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/math/MATH252.pdf"
+    },
+    {
+     "text": "MATH 253 Calculus with Analytic Geometry III",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/math/MATH253.pdf"
+    },
+    {
+     "text": "MATH 268 Discrete Mathematics",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/math/MATH268.pdf"
+    },
+    {
+     "text": "MATH 270 Linear Algebra",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/math/MATH270.pdf"
+    },
+    {
+     "text": "MATH 275 Ordinary Differential Equations",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/math/MATH275.pdf"
+    },
+    {
+     "text": "MATH 280 Proofwriting",
+     "href": "http://collegeofsanmateo.edu/articulation/courseoutlines/math/MATH280.pdf"
+    },
+    {
+     "text": "MATH 800 Just-in-Time Support for Elementary Probability and Statistics",
+     "href": "http://collegeofsanmateo.edu/articulation/courseoutlines/math/MATH800.pdf"
+    },
+    {
+     "text": "MATH 811 Arithmetic Review",
+     "href": "http://collegeofsanmateo.edu/articulation/courseoutlines/math/MATH811.pdf"
+    },
+    {
+     "text": "MATH 820 Just-in-Time Support for Intermediate Algebra",
+     "href": "http://collegeofsanmateo.edu/articulation/courseoutlines/math/MATH820.pdf"
+    },
+    {
+     "text": "MATH 825 Just-In-Time Support for Path to Calculus",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/math/MATH825.pdf"
+    },
+    {
+     "text": "MATH 830 Just-In-Time Support for Analytical Trigonometry",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/math/MATH830.pdf"
+    },
+    {
+     "text": "MATH 841 Just-In-Time Support for Applied Calculus I",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/math/MATH841.pdf"
+    },
+    {
+     "text": "MATH 851 Just-In-Time Support for Calculus I",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/math/MATH851COR12524.pdf"
+    },
+    {
+     "text": "MATH 890 Just-in-Time Support for Path to Statistics",
+     "href": "http://collegeofsanmateo.edu/articulation/courseoutlines/math/MATH890.pdf"
+    }
+   ]
+  },
+  {
+   "url": "https://www.collegeofsanmateo.edu/articulation/outlines_actg.asp",
+   "status": 200,
+   "links": [
+    {
+     "text": "ACTG 100: Accounting Procedure",
+     "href": "http://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG100.pdf"
+    },
+    {
+     "text": "ACTG 103: Ten-Key Skill",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG103.pdf"
+    },
+    {
+     "text": "ACTG 106: Accounting Cycle Survey",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG106.pdf"
+    },
+    {
+     "text": "ACTG 107: Time Value of Money Survey",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG107.pdf"
+    },
+    {
+     "text": "ACTG 108: Financial Statement Analysis Survey",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG108.pdf"
+    },
+    {
+     "text": "ACTG 118: Personal Investing",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG118.pdf"
+    },
+    {
+     "text": "ACTG 119: Personal Financial Planning",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG119.pdf"
+    },
+    {
+     "text": "ACTG 121: Financial Accounting",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG121.pdf"
+    },
+    {
+     "text": "ACTG 131: Managerial Accounting",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG131.pdf"
+    },
+    {
+     "text": "ACTG 144: Quickbooks: Set-up and Service Business",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG144.pdf"
+    },
+    {
+     "text": "ACTG 145: Quickbooks: Payroll and Merchandising Business",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG145.pdf"
+    },
+    {
+     "text": "ACTG 161: Intermediate Accounting I",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG161.pdf"
+    },
+    {
+     "text": "ACTG 162: Intermediate Accounting II",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG162.pdf"
+    },
+    {
+     "text": "ACTG 163: Auditing",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG163.pdf"
+    },
+    {
+     "text": "ACTG 164: Governmental & Nonprofit Accounting",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG164.pdf"
+    },
+    {
+     "text": "ACTG 165: Cost Accounting",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG165.pdf"
+    },
+    {
+     "text": "ACTG 167: Advanced Accounting",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG167.pdf"
+    },
+    {
+     "text": "ACTG 168: Financial Management for Accountants",
+     "href": "http://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG168.pdf"
+    },
+    {
+     "text": "ACTG 169: Accounting Ethics",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG169.pdf"
+    },
+    {
+     "text": "ACTG 175: Volunteer Income Tax Preparation",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG175.pdf"
+    },
+    {
+     "text": "ACTG 176: Enrolled Agent Exam Preparation",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG176.pdf"
+    },
+    {
+     "text": "ACTG 181: Taxation of Individuals Using Tax Software",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG181.pdf"
+    },
+    {
+     "text": "ACTG 182: Taxation of Business Entities Using Tax Software",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG182.pdf"
+    },
+    {
+     "text": "ACTG 183: Taxation of Trusts, Gifts, and Estates Using Tax Software",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG183.pdf"
+    },
+    {
+     "text": "ACTG 241: Accounting Data Analytics",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG_241_COR_12723.pdf"
+    },
+    {
+     "text": "ACTG 242: Accounting Information Systems & Internal Controls",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG242.pdf"
+    },
+    {
+     "text": "ACTG 262: Depreciation, Business & Repair Expenses",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG262.pdf"
+    },
+    {
+     "text": "ACTG 263: Sole Proprietorships",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG263.pdf"
+    },
+    {
+     "text": "ACTG 264: Lacerte Tax Software Basics",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG264.pdf"
+    },
+    {
+     "text": "ACTG 265: Taxation of Rental Real Estate",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG265.pdf"
+    },
+    {
+     "text": "ACTG 276: VITA Intermediate",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG276.pdf"
+    },
+    {
+     "text": "ACTG 277: VITA Advanced",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG277.pdf"
+    },
+    {
+     "text": "ACTG 278: VITA Supervisory",
+     "href": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG278.pdf"
+    }
+   ]
+  }
+ ],
+ "sierra": [
+  {
+   "url": "https://catalog.sierracollege.edu/course-outlines/",
+   "status": 200,
+   "links": [
+    {
+     "text": "ENGL 0000N -​ Introduction to College Writing",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0000n/"
+    },
+    {
+     "text": "ENGL 0000S -​ English 1A Support",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0000s/"
+    },
+    {
+     "text": "ENGL 0001A -​ College Reading, Writing and Research",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0001a/"
+    },
+    {
+     "text": "ENGL 0001B -​ Critical Thinking and Writing about Literature",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0001b/"
+    },
+    {
+     "text": "ENGL 0001C -​ Critical Thinking and Writing across the Curriculum",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0001c/"
+    },
+    {
+     "text": "ENGL 0002 -​ Structure of English",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0002/"
+    },
+    {
+     "text": "ENGL 0009 -​ Creative Writing (Scriptwriting)",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0009/"
+    },
+    {
+     "text": "ENGL 0011 -​ Analytical and Critical Thinking in Reading",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0011/"
+    },
+    {
+     "text": "ENGL 0012 -​ Writing in the Workplace",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0012/"
+    },
+    {
+     "text": "ENGL 0016 -​ Introduction to LGBTIQ Literature",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0016/"
+    },
+    {
+     "text": "ENGL 0017 -​ Introduction to Shakespeare and Popular Culture",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0017/"
+    },
+    {
+     "text": "ENGL 0018 -​ Creative Writing (Non-​Fiction)",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0018/"
+    },
+    {
+     "text": "ENGL 0019 -​ Introduction to Creative Writing",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0019/"
+    },
+    {
+     "text": "ENGL 0020 -​ Creative Writing (Poetry)",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0020/"
+    },
+    {
+     "text": "ENGL 0021 -​ Creative Writing (Fiction)",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0021/"
+    },
+    {
+     "text": "ENGL 0022 -​ Creative Publication",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0022/"
+    },
+    {
+     "text": "ENGL 0024 -​ Introduction to Literary Criticism and Critical Concepts",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0024/"
+    },
+    {
+     "text": "ENGL 0027 -​ Literature by Women",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0027/"
+    },
+    {
+     "text": "ENGL 0028 -​ Independent Study",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0028/"
+    },
+    {
+     "text": "ENGL 0029 -​ Introduction to Drama as Literature",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0029/"
+    },
+    {
+     "text": "ENGL 0030A -​ American Literature -​ Beginnings through Civil War",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0030a/"
+    },
+    {
+     "text": "ENGL 0030B -​ American Literature -​ Civil War to the Present",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0030b/"
+    },
+    {
+     "text": "ENGL 0032 -​ Introduction to Poetry",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0032/"
+    },
+    {
+     "text": "ENGL 0033 -​ Introduction to Shakespeare (The Drama)",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0033/"
+    },
+    {
+     "text": "ENGL 0034 -​ Introduction to the Novel",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0034/"
+    },
+    {
+     "text": "ENGL 0035 -​ Introduction to the Short Story",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0035/"
+    },
+    {
+     "text": "ENGL 0037 -​ American Film Masterpieces",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0037/"
+    },
+    {
+     "text": "ENGL 0038 -​ International Film Masterpieces",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0038/"
+    },
+    {
+     "text": "ENGL 0040 -​ The Filmed Novel",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0040/"
+    },
+    {
+     "text": "ENGL 0042 -​ The Documentary Film",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0042/"
+    },
+    {
+     "text": "ENGL 0044 -​ Children's Literature",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0044/"
+    },
+    {
+     "text": "ENGL 0045 -​ Young Adult Literature",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0045/"
+    },
+    {
+     "text": "ENGL 0046A -​ English Literature",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0046a/"
+    },
+    {
+     "text": "ENGL 0046B -​ English Literature",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0046b/"
+    },
+    {
+     "text": "ENGL 0047A -​ World Literature",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0047a/"
+    },
+    {
+     "text": "ENGL 0047B -​ World Literature",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0047b/"
+    },
+    {
+     "text": "ENGL 0048 -​ Literature of Science Fiction",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0048/"
+    },
+    {
+     "text": "ENGL 0050L -​ Mastering College Academic Literacy Laboratory",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0050l/"
+    },
+    {
+     "text": "ENGL 0802 -​ Foundations of Academic Literacy",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0802/"
+    },
+    {
+     "text": "ENGL 0812 -​ Poetry Writing and Experiment",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0812/"
+    },
+    {
+     "text": "ENGL 0814 -​ Selected Topics in Creative Writing",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0814/"
+    },
+    {
+     "text": "ENGL 0815 -​ Selected Topics in Literature",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-0815/"
+    },
+    {
+     "text": "ENGL C1000 -​ Academic Reading and Writing",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-c1000/"
+    },
+    {
+     "text": "ENGL C1001 -​ Critical Thinking and Writing",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-c1001/"
+    },
+    {
+     "text": "ENGL C1002 -​ Introduction to Literature",
+     "href": "https://catalog.sierracollege.edu/course-outlines/engl-c1002/"
+    },
+    {
+     "text": "HIST 0004A -​ Western Civilization to 1715",
+     "href": "https://catalog.sierracollege.edu/course-outlines/hist-0004a/"
+    },
+    {
+     "text": "HIST 0004B -​ Western Civilization since 1715",
+     "href": "https://catalog.sierracollege.edu/course-outlines/hist-0004b/"
+    },
+    {
+     "text": "HIST 0008A -​ Asian American History: 18th Century to 1945",
+     "href": "https://catalog.sierracollege.edu/course-outlines/hist-0008a/"
+    },
+    {
+     "text": "HIST 0008B -​ Asian American History: Early 20th Century to 21st Century",
+     "href": "https://catalog.sierracollege.edu/course-outlines/hist-0008b/"
+    },
+    {
+     "text": "HIST 0017A -​ History of the United States to 1877",
+     "href": "https://catalog.sierracollege.edu/course-outlines/hist-0017a/"
+    },
+    {
+     "text": "HIST 0017B -​ History of the United States since 1865",
+     "href": "https://catalog.sierracollege.edu/course-outlines/hist-0017b/"
+    },
+    {
+     "text": "HIST 0018A -​ The African American Experience in American History to 1877",
+     "href": "https://catalog.sierracollege.edu/course-outlines/hist-0018a/"
+    },
+    {
+     "text": "HIST 0018B -​ The African American Experience in American History since 1877",
+     "href": "https://catalog.sierracollege.edu/course-outlines/hist-0018b/"
+    },
+    {
+     "text": "HIST 0019A -​ History of Traditional East Asia",
+     "href": "https://catalog.sierracollege.edu/course-outlines/hist-0019a/"
+    },
+    {
+     "text": "HIST 0019B -​ History of Modern East Asia",
+     "href": "https://catalog.sierracollege.edu/course-outlines/hist-0019b/"
+    },
+    {
+     "text": "HIST 0020 -​ California History",
+     "href": "https://catalog.sierracollege.edu/course-outlines/hist-0020/"
+    },
+    {
+     "text": "HIST 0021 -​ Contemporary United States History",
+     "href": "https://catalog.sierracollege.edu/course-outlines/hist-0021/"
+    },
+    {
+     "text": "HIST 0022 -​ American Military History",
+     "href": "https://catalog.sierracollege.edu/course-outlines/hist-0022/"
+    },
+    {
+     "text": "HIST 0023 -​ Chicano/​Mexican American History",
+     "href": "https://catalog.sierracollege.edu/course-outlines/hist-0023/"
+    },
+    {
+     "text": "HIST 0024 -​ Russian History -​ 10th Century to Present",
+     "href": "https://catalog.sierracollege.edu/course-outlines/hist-0024/"
+    },
+    {
+     "text": "HIST 0025 -​ Native American History",
+     "href": "https://catalog.sierracollege.edu/course-outlines/hist-0025/"
+    },
+    {
+     "text": "HIST 0026 -​ Women in World History",
+     "href": "https://catalog.sierracollege.edu/course-outlines/hist-0026/"
+    },
+    {
+     "text": "HIST 0027 -​ Women in American History",
+     "href": "https://catalog.sierracollege.edu/course-outlines/hist-0027/"
+    },
+    {
+     "text": "HIST 0028 -​ Independent Study",
+     "href": "https://catalog.sierracollege.edu/course-outlines/hist-0028/"
+    },
+    {
+     "text": "HIST 0049 -​ The American West",
+     "href": "https://catalog.sierracollege.edu/course-outlines/hist-0049/"
+    },
+    {
+     "text": "HIST 0050 -​ World History to 1500",
+     "href": "https://catalog.sierracollege.edu/course-outlines/hist-0050/"
+    },
+    {
+     "text": "HIST 0051 -​ World History since 1500",
+     "href": "https://catalog.sierracollege.edu/course-outlines/hist-0051/"
+    },
+    {
+     "text": "HIST 0095 -​ Internship in History",
+     "href": "https://catalog.sierracollege.edu/course-outlines/hist-0095/"
+    },
+    {
+     "text": "HIST C1001 -​ United States History to 1877",
+     "href": "https://catalog.sierracollege.edu/course-outlines/hist-c1001/"
+    },
+    {
+     "text": "HIST C1002 -​ United States History since 1865",
+     "href": "https://catalog.sierracollege.edu/course-outlines/hist-c1002/"
+    },
+    {
+     "text": "PSYC 0028 -​ Independent Study",
+     "href": "https://catalog.sierracollege.edu/course-outlines/psyc-0028/"
+    },
+    {
+     "text": "PSYC 0100 -​ General Principles of Psychology",
+     "href": "https://catalog.sierracollege.edu/course-outlines/psyc-0100/"
+    },
+    {
+     "text": "PSYC 0102 -​ Navigating Psychology: The Major and Careers",
+     "href": "https://catalog.sierracollege.edu/course-outlines/psyc-0102/"
+    },
+    {
+     "text": "PSYC 0103 -​ Social Psychology",
+     "href": "https://catalog.sierracollege.edu/course-outlines/psyc-0103/"
+    },
+    {
+     "text": "PSYC 0104 -​ Developmental Psychology",
+     "href": "https://catalog.sierracollege.edu/course-outlines/psyc-0104/"
+    },
+    {
+     "text": "PSYC 0105 -​ Research Methods in Psychology",
+     "href": "https://catalog.sierracollege.edu/course-outlines/psyc-0105/"
+    },
+    {
+     "text": "PSYC 0106 -​ Psychology of Adjustment",
+     "href": "https://catalog.sierracollege.edu/course-outlines/psyc-0106/"
+    },
+    {
+     "text": "PSYC 0107 -​ Abnormal Psychology",
+     "href": "https://catalog.sierracollege.edu/course-outlines/psyc-0107/"
+    },
+    {
+     "text": "PSYC 0108 -​ Psychology of Death and Dying",
+     "href": "https://catalog.sierracollege.edu/course-outlines/psyc-0108/"
+    },
+    {
+     "text": "PSYC 0110 -​ Psychology of Intimate Relationships and Family",
+     "href": "https://catalog.sierracollege.edu/course-outlines/psyc-0110/"
+    },
+    {
+     "text": "HIST 0017A -​ History of the United States to 1877",
+     "href": "https://catalog.sierracollege.edu/course-outlines/hist-0017a/"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+# https://catalog.sierracollege.edu/course-outlines/kin-0072/
+# The college page read's log text: a run of lines shorter than 45 characters prints as one line joined by ' · '.
+# Runs 48590930807, 48592109156, 48592238791, 48594769933 (S790's sample); trimmed by S791.
+--- text (whole page) ---
+Catalog Description · Formerly known as PHED 74
+Advisory: Physician's approval recommended for participation
+Hours: 36 activity per unit
+Description: Aerobic fitness training for individuals with developmental and or physical challenges. Emphasis on improving individual levels of aerobic fitness through the use of fitness machines. Class activities adapted and modified to meet individual needs. (CSU, UC-with unit limitation)
+Course Student Learning Outcomes
+CSLO #1: Describe the safety rules regarding the aerobic fitness equipment.
+CSLO #2: Summarize and explain the benefits derived from a higher level of aerobic fitness.
+CSLO #3: Demonstrate proper use of aerobic fitness machines.
+Effective Term · Fall 2019 · Course Type · Credit - Degree-applicable · Contact Hours · 18-72 · Outside of Class Hours · 9-36 · Total Student Learning Hours · 27-108 · Course Objectives
+1. Summarize the rules regarding aerobic fitness facility
+2. Summarize the benefits derived from a higher level of aerobic
+fitness
+3. Use treadmill, rowing machine, stationary bike, elliptical machine
+4. Document workouts by filling out daily workout cards;
+5. Develop a nutritional plan using instructor provided information; and
+6. Discuss the importance of a daily hydration plan.
+General Education Information
+Approved College Associate Degree GE Applicability
+AA/AS - Health Ed/Physical Ed

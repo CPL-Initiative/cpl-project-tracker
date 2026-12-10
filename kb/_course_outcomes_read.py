@@ -1308,6 +1308,8 @@ SECTION_PATTERNS = ("SLO_TITLE", "MARKER", "SECTION_OBJ")
 # objectives a paragraph after its CONTENT). These parts join the fingerprint of a PDF_HOSTS host alone, so no other
 # host's self-recall gate moves (d-lan-parse-parts-in-lan-fingerprint-only-s703).
 PDF_HOSTS = {"www.gavilan.edu", "www.cos.edu"}
+# Cuyamaca's and San Mateo's outline PDFs read the same way, and their own parsers (OUTLINE_READERS, S791) file the row.
+PDF_HOSTS |= {"www.cuyamaca.edu", "collegeofsanmateo.edu", "www.collegeofsanmateo.edu"}
 PDF_PAGE_HEAD = re.compile(r"^\s*\d{1,2}/\d{1,2}/\d{4}\s+\d{1,3}\s*$")
 PDF_CONTINUED = re.compile(r"^\s*[A-Z][A-Z /&-]+\(CONTINUED\)\s*:?\s*$")
 PDF_HEAD = re.compile(r"^\s*([A-Z][A-Z /&'()-]{2,60}[A-Z)])\s*:\s*(.*)$")
@@ -1724,6 +1726,352 @@ def host_page_text(report: str | None, text: str) -> str:
 COS_PARTS = ("cos_section", "cos_items", "cos_old_objectives", "cos_pdf_parse", "host_pdf_parse", "host_page_text")
 COS_PATTERNS = ("COS_OBJ_HEAD", "COS_SLO_HEAD", "COS_TABLE_HEAD", "COS_PAGE_HEAD", "COS_HEAD", "COS_ITEM", "COS_LINK",
                 "COS_OLD_HEAD", "COS_OLD_END", "COS_OLD_PAGE", "COS_OLD_NUMBER", "COS_OLD_SLO_LINK")
+# Three colleges' public course outlines (S791, #4449; S790's layout read of 15 outlines, #4449 comment 7593503477):
+# Cuyamaca College's outline PDFs, Sierra College's CourseLeaf outline pages and College of San Mateo's outline PDFs.
+# Each college has its own parser, run on the filed row from the page's own text after the base read (pdf_read_one or
+# read_one) and in reparse, never inside pdf_parse or parse_page: these parts join these hosts' fingerprints alone, so
+# no other host's self-recall gate moves (d-lan-parse-parts-in-lan-fingerprint-only-s703). Each row carries its
+# college's public-source flag and a 0-100 confidence (Sam, 2026-12-01, "Load, don't hold"), so one filter on the flag
+# removes the batch. Sample text: college page reads 48590930807, 48592109156, 48592238791 and 48594769933.
+#
+# Cuyamaca (www.cuyamaca.edu/committees/curriculum/outlines/files/<subj>/<file>.pdf): the objectives are "N)" lines
+# under "Course Objectives", the SLOs "N)" lines under "Student Learning Outcomes" at the end. Either list can cross a
+# page break ("SOC 114 Page 2 of 3"), so the parse reads every page of the PDF, never only the pages that name a
+# heading (SOC 114: objectives 8 to 15 sit on page 2, which names neither heading). Items are counted as printed, in
+# order: SOC 114 numbers its fifteen objectives 1 to 9, 8 to 10, 13 to 15.
+CUY_HOST = "www.cuyamaca.edu"
+CUY_PAGE_HEAD = re.compile(r"^\s*([A-Z]{1,6}\s+[0-9]{1,4}[A-Z]{0,3})\s+Page\s+\d+\s+of\s+\d+\s*$")
+CUY_OBJ_HEAD = re.compile(r"^\s*Course\s+Objectives\s*:?\s*(.*)$")
+CUY_SLO_HEAD = re.compile(r"^\s*Student\s+Learning\s+Outcomes\s*:?\s*(.*)$")
+# The outline's other headings, each printed alone on its line: any one ends the list before it.
+CUY_HEAD = re.compile(r"^\s*(?:Catalog\s+Description|Prerequisites?|Corequisites?|Advisor(?:y|ies)|Recommended\s+Preparation|"
+                      r"Course\s+Content|Course\s+Objectives|Method\s+of\s+Evaluation|Special\s+Materials\s+Required\s+of\s+"
+                      r"Student|Minimum\s+Instructional\s+Facilities|Method\s+of\s+Instruction|Out-of-Class\s+Assignments|"
+                      r"Texts\s+and\s+References|Exit\s+Skills|Student\s+Learning\s+Outcomes)\s*:?\s*$")
+CUY_ITEM = re.compile(r"^\s*(\d{1,2})\)\s+(?=\S)")
+CUY_APPROVED = re.compile(r"Curriculum\s+Committee\s+Approval\s*:\s*(\d{1,2}/\d{1,2}/\d{4})")
+
+
+def _no_slo_key(objectives: list[str]) -> str:
+    """Where a row with no SLOs says why: why_none (the load's skip) only when it has no objectives either, so a course
+    whose outline prints objectives alone still loads them; no_slos_why otherwise."""
+    return "no_slos_why" if objectives else "why_none"
+
+
+def cuyamaca_list(lines: list[str], head) -> tuple[bool, str | None, list[str]]:
+    """(printed, lead, items) of the list under this heading: from the heading to the next heading (CUY_HEAD), each
+    page's header line left out. An item opens at "N)" and runs on over its wrapped lines; the lines before the first
+    item are the lead ("Students will be able to:")."""
+    start = next((i for i, x in enumerate(lines) if head.match(x)), None)
+    if start is None:
+        return False, None, []
+    rest = head.match(lines[start]).group(1).strip()
+    lead, items = ([rest] if rest else []), []
+    for line in lines[start + 1:]:
+        if CUY_HEAD.match(line):
+            break
+        if CUY_PAGE_HEAD.match(line) or not line.strip():
+            continue
+        m = CUY_ITEM.match(line)
+        if m:
+            items.append(line[m.end():].strip())
+        elif items:
+            items[-1] = _pdf_join(items[-1], line.strip())
+        else:
+            lead.append(line.strip())
+    return True, (_ws(" ".join(lead)) or None), [x for x in (_ws(y) for y in items) if x]
+
+
+def cuyamaca_pdf_parse(pages: list[str]) -> dict:
+    """A Cuyamaca outline's SLOs and objectives from every page of its PDF, in the row fields pdf_parse files."""
+    lines = "\n".join(pages or []).split("\n")
+    obj_printed, obj_lead, objectives = cuyamaca_list(lines, CUY_OBJ_HEAD)
+    slo_printed, lead, outcomes = cuyamaca_list(lines, CUY_SLO_HEAD)
+    printed = next((CUY_PAGE_HEAD.match(x).group(1) for x in lines if CUY_PAGE_HEAD.match(x)), None)
+    approved = CUY_APPROVED.search("\n".join(lines))
+    out = {"shape": "list" if len(outcomes) > 1 else ("paragraph" if outcomes else "none"),
+           "heading": "Student Learning Outcomes" if slo_printed else None, "lead": lead if outcomes else None,
+           "outcomes": outcomes, "maps_to": None, "parsed_from": "pdf",
+           "fingerprint": fingerprint(outcomes) if outcomes else None,
+           "objectives": objectives, "objectives_heading": "Course Objectives" if objectives else None,
+           "objectives_lead": obj_lead if objectives else None,
+           "objectives_fingerprint": fingerprint(objectives) if objectives else None,
+           "code_printed": index_mod.norm_code(printed) if printed else None,
+           "approval_date": approved.group(1) if approved else None}
+    if not outcomes:
+        out[_no_slo_key(objectives)] = ("the Student Learning Outcomes heading printed no numbered outcome" if slo_printed
+                           else "the outline printed no Student Learning Outcomes heading")
+    return out
+
+
+# Sierra (catalog.sierracollege.edu/course-outlines/<subj>-<number>/, CourseLeaf): the SLOs are "CSLO #N:" lines under
+# "Course Student Learning Outcomes", the objectives "N." lines under "Course Objectives" to "General Education
+# Information". A course that prints a lecture list and a laboratory list ("Lecture Objectives:", "Laboratory
+# Objectives:") files them as one list, in page order. An empty frame (HIST 17A, PSYC 100) prints the course's title and
+# no outline: it prints {"id":"1"} where a filled page starts its catalog description, and it files as empty_frame,
+# never as a course with no SLOs.
+SIERRA_HOST = "catalog.sierracollege.edu"
+SIERRA_EMPTY_MARK = '{"id":"1"}'
+SIERRA_DESCRIPTION = re.compile(r"^\s*Catalog\s+Description\s*$", re.M)
+SIERRA_SLO_HEAD = re.compile(r"^\s*Course\s+Student\s+Learning\s+Outcomes\s*:?\s*$")
+SIERRA_SLO_ITEM = re.compile(r"^\s*CSLO\s*#\s*\d{1,2}\s*:\s*")
+SIERRA_OBJ_HEAD = re.compile(r"^\s*Course\s+Objectives\s*:?\s*$")
+SIERRA_OBJ_ITEM = re.compile(r"^\s*(\d{1,3})\.\s+(?=\S)")
+SIERRA_OBJ_END = re.compile(r"^\s*(?:General\s+Education\s+Information|Articulation\s+Information|Methods\s+of\s+"
+                            r"Evaluation|Repeatable|Methods\s+of\s+Instruction)\s*$")
+SIERRA_SLO_END = re.compile(r"^\s*(?:Effective\s+Term|Course\s+Type|Course\s+Objectives|General\s+Education\s+"
+                            r"Information)\s*:?\s*$")
+SIERRA_TERM_HEAD = re.compile(r"^\s*Effective\s+Term\s*:?\s*$")
+TERM = re.compile(r"\b(Winter|Spring|Summer|Fall)\s+((?:19|20)\d{2})\b")
+# An item's wrapped line joins it only while the item has not ended ("...higher level of aerobic" / "fitness"); a line
+# after an item that ends in a stop is a label or a note under the list ("A minimum of 20 of the 32 ... lab sessions").
+ITEM_ENDED = re.compile(r"[.;:!?)]\s*$")
+
+
+def sierra_empty_frame(text: str) -> bool:
+    return SIERRA_EMPTY_MARK in (text or "") and not SIERRA_DESCRIPTION.search(text or "")
+
+
+def sierra_items(lines: list[str], item) -> tuple[list[str], list[str]]:
+    """(items, other lines): each numbered item with its wrapped lines; the labels, leads and notes apart."""
+    items, other = [], []
+    for line in lines:
+        if not line.strip():
+            continue
+        m = item.match(line)
+        if m:
+            items.append(line[m.end():].strip())
+        elif items and not ITEM_ENDED.search(items[-1]) and not re.search(r"objectives\s*:?\s*$", line, re.I):
+            items[-1] = items[-1] + " " + line.strip()
+        else:
+            other.append(line.strip())
+    return [x for x in (_ws(y) for y in items) if x], other
+
+
+def sierra_section(lines: list[str], head, end) -> tuple[bool, list[str]]:
+    start = next((i for i, x in enumerate(lines) if head.match(x)), None)
+    if start is None:
+        return False, []
+    body = []
+    for line in lines[start + 1:]:
+        if end.match(line):
+            break
+        body.append(line)
+    return True, body
+
+
+def sierra_outline_parse(text: str) -> dict:
+    """A Sierra outline page's SLOs and objectives from its text, in the row fields parse_page files."""
+    if sierra_empty_frame(text):
+        return {"shape": "empty_frame", "heading": None, "lead": None, "outcomes": [], "maps_to": None,
+                "parsed_from": "text", "fingerprint": None, **NO_OBJECTIVES, "effective_term": None,
+                "why_none": "empty_frame: the page prints the course's title and no outline (%s where a filled page "
+                            "starts its catalog description)" % SIERRA_EMPTY_MARK}
+    lines = (text or "").split("\n")
+    slo_printed, slo_lines = sierra_section(lines, SIERRA_SLO_HEAD, SIERRA_SLO_END)
+    outcomes, _ = sierra_items(slo_lines, SIERRA_SLO_ITEM)
+    obj_printed, obj_lines = sierra_section(lines, SIERRA_OBJ_HEAD, SIERRA_OBJ_END)
+    objectives, other = sierra_items(obj_lines, SIERRA_OBJ_ITEM)
+    term_at = next((i for i, x in enumerate(lines) if SIERRA_TERM_HEAD.match(x)), None)
+    term = TERM.search(lines[term_at + 1]) if term_at is not None and term_at + 1 < len(lines) else None
+    out = {"shape": "list" if len(outcomes) > 1 else ("paragraph" if outcomes else "none"),
+           "heading": "Course Student Learning Outcomes" if slo_printed else None, "lead": None,
+           "outcomes": outcomes, "maps_to": None, "parsed_from": "text",
+           "fingerprint": fingerprint(outcomes) if outcomes else None,
+           "objectives": objectives, "objectives_heading": "Course Objectives" if objectives else None,
+           "objectives_lead": (_ws(" ".join(other[:3]))[:300] or None) if objectives else None,
+           "objectives_fingerprint": fingerprint(objectives) if objectives else None,
+           "effective_term": "%s %s" % term.groups() if term else None}
+    if not outcomes:
+        out[_no_slo_key(objectives)] = ("the Course Student Learning Outcomes heading printed no CSLO line" if slo_printed
+                           else "the page printed no Course Student Learning Outcomes heading")
+    return out
+
+
+# College of San Mateo (collegeofsanmateo.edu/articulation/courseoutlines/<subj>/<file>.pdf): the SLOs print under
+# "STUDENT LEARNING OUTCOME(S) (SLO'S):" and the objectives under "SPECIFIC INSTRUCTIONAL OBJECTIVES:", and pypdf puts
+# each item's number at the END of its item ("...varying form and subject matter.1."), at the end of its last line or
+# alone on the next ("...midpoints." / "1."). Two items can share a line, and the section's own number ("4.") follows
+# the last item. So the list is read as one run of text, split where the next number in order (1, then 2, and on)
+# closes an item, never at a leading number. Text after the last closed item that is more than a section number (a
+# list cut by a page this read did not get) is kept as unclosed and never counted as an item.
+SM_HOSTS = {"collegeofsanmateo.edu", "www.collegeofsanmateo.edu"}
+SM_SLO_HEAD = re.compile(r"^\s*STUDENT\s+LEARNING\s+OUTCOME\(?S?\)?\s*(?:\(SLO.?S\))?\s*:?\s*$")
+SM_OBJ_HEAD = re.compile(r"^\s*SPECIFIC\s+INSTRUCTIONAL\s+OBJECTIVES\s*:?\s*$")
+# Any other heading in capitals ends the list ("COURSE CONTENT:", "REPRESENTATIVE METHODS OF EVALUATION").
+SM_HEAD = re.compile(r"^\s*[A-Z][A-Z ,'’()/&-]{7,}:?\s*$")
+SM_LEAD = re.compile(r"^\s*Upon\s+successful\s+completion\b.*:\s*$", re.I)
+SM_SECTION_NUMBERS = re.compile(r"^(?:\s*\d{1,2}\.)*\s*$")
+SM_TERM = re.compile(r"Effective\s+Term\s*:\s*((?:Winter|Spring|Summer|Fall)\s+(?:19|20)\d{2})")
+SM_APPROVED = re.compile(r"Curriculum\s+Committee\s+Approval\s+Date\s*:\s*([A-Za-z]+\s+\d{4})")
+SM_CODE = re.compile(r"COURSE\s+ID\s*:\s*([A-Z]{2,6}\s*\d{1,4}[A-Z]{0,3})")
+# The rows of an outline in effect before Fall 2019 carry this flag beside the college's own (S790's plan on #4449).
+OLD_TERM_FLAG = "cor_effective_before_2019"
+OLD_TERM_CUTOFF = (2019, 3)
+TERM_ORDER = {"winter": 0, "spring": 1, "summer": 2, "fall": 3}
+# Objectives count as the SLOs repeated when each one reads as its SLO at the same place, word for word apart from
+# case, punctuation and small edits ("their own work" / "his/her own work", ENGL 161).
+SAME_TEXT_RATIO = 0.85
+
+
+def san_mateo_section(lines: list[str], head) -> tuple[bool, str | None, str]:
+    """(printed, lead, the list as one run of text) from the heading to the next heading in capitals."""
+    start = next((i for i, x in enumerate(lines) if head.match(x)), None)
+    if start is None:
+        return False, None, ""
+    lead, run = None, ""
+    for line in lines[start + 1:]:
+        if SM_HEAD.match(line):
+            break
+        if not line.strip():
+            continue
+        if not run and lead is None and SM_LEAD.match(line):
+            lead = _ws(line)
+            continue
+        run = _pdf_join(run, line.strip()) if run else line.strip()
+    return True, lead, run
+
+
+def san_mateo_items(run: str) -> tuple[list[str], str]:
+    """(items, unclosed): each item closed by the next number in order printed after its text. A number with no
+    words before it (the section's own number) closes nothing; the text left after the last item is unclosed unless
+    it holds only section numbers."""
+    items, pos = [], 0
+    while True:
+        k = len(items) + 1
+        m = re.compile(r"(?<!\d)%d\.(?!\d)" % k).search(run, pos)
+        if not m or not re.search(r"[A-Za-z]", run[pos:m.start()]):
+            break
+        items.append(_ws(run[pos:m.start()]))
+        pos = m.end()
+    rest = run[pos:].strip()
+    return items, ("" if SM_SECTION_NUMBERS.match(rest) else _ws(rest))
+
+
+def _same_text(a: str, b: str) -> bool:
+    import difflib
+    def norm(s):
+        return " ".join(re.findall(r"[a-z0-9]+", (s or "").lower()))
+    return difflib.SequenceMatcher(None, norm(a), norm(b)).ratio() >= SAME_TEXT_RATIO
+
+
+def term_before(term: str | None, cutoff: tuple[int, int] = OLD_TERM_CUTOFF) -> bool:
+    m = TERM.search(term or "")
+    return bool(m) and (int(m.group(2)), TERM_ORDER[m.group(1).lower()]) < cutoff
+
+
+def san_mateo_pdf_parse(pages: list[str]) -> dict:
+    """A San Mateo outline's SLOs and objectives from its PDF text, in the row fields pdf_parse files, with the
+    Effective Term, whether the objectives repeat the SLOs, and the flag on an outline in effect before Fall 2019."""
+    text = "\n".join(pages or [])
+    lines = text.split("\n")
+    slo_printed, lead, slo_run = san_mateo_section(lines, SM_SLO_HEAD)
+    outcomes, slo_open = san_mateo_items(slo_run)
+    obj_printed, obj_lead, obj_run = san_mateo_section(lines, SM_OBJ_HEAD)
+    objectives, obj_open = san_mateo_items(obj_run)
+    term, approved, code = SM_TERM.search(text), SM_APPROVED.search(text), SM_CODE.search(text)
+    term = re.sub(r"\s+", " ", term.group(1)) if term else None
+    same = bool(outcomes) and len(outcomes) == len(objectives) and all(
+        _same_text(a, b) for a, b in zip(outcomes, objectives))
+    out = {"shape": "list" if len(outcomes) > 1 else ("paragraph" if outcomes else "none"),
+           "heading": "Student Learning Outcome(s) (SLO's)" if slo_printed else None, "lead": lead if outcomes else None,
+           "outcomes": outcomes, "maps_to": None, "parsed_from": "pdf",
+           "fingerprint": fingerprint(outcomes) if outcomes else None,
+           "objectives": objectives, "objectives_heading": "Specific Instructional Objectives" if objectives else None,
+           "objectives_lead": obj_lead if objectives else None,
+           "objectives_fingerprint": fingerprint(objectives) if objectives else None,
+           "objectives_same_as_slos": same, "effective_term": term,
+           "approval_date": approved.group(1) if approved else None,
+           "code_printed": index_mod.norm_code(code.group(1)) if code else None}
+    if slo_open or obj_open:
+        # A list whose last item's number is not in the text read (a page the read did not get): named, not counted.
+        out["unclosed"] = {k: v[:200] for k, v in (("outcomes", slo_open), ("objectives", obj_open)) if v}
+    if not outcomes:
+        out[_no_slo_key(objectives)] = ("the SLO heading printed no item closed by its number" if slo_printed
+                           else "the outline printed no Student Learning Outcome(s) heading")
+    return out
+
+
+# Each college's parser, its public-source flag and its confidence (S791's brief; S790's plan on #4449): Cuyamaca 85
+# (the college's own outline of record, both lists numbered and headed alike on every sample); Sierra 70 (the catalog's
+# outline page, its lecture and laboratory objectives merged, its empty frames named); San Mateo 60 (the objectives
+# repeat the SLOs on 3 of 5 samples, and outlines date from 2016).
+OUTLINE_READERS = {
+    CUY_HOST: {"college": "Cuyamaca College", "parse": "cuyamaca_pdf_parse", "pdf": True,
+               "flag": "source_cuyamaca_outline_pdf", "confidence": 85},
+    SIERRA_HOST: {"college": "Sierra College", "parse": "sierra_outline_parse", "pdf": False,
+                  "flag": "source_sierra_outline_page", "confidence": 70},
+    **{h: {"college": "College of San Mateo", "parse": "san_mateo_pdf_parse", "pdf": True,
+           "flag": "source_san_mateo_outline_pdf", "confidence": 60} for h in sorted(SM_HOSTS)},
+}
+
+
+def outline_reader(report: str | None) -> dict | None:
+    return OUTLINE_READERS.get(urllib.parse.urlparse(report or "").netloc.lower())
+
+
+def outline_reader_parse(row: dict, text: str) -> dict:
+    """The row parsed by its college's own outline parser (OUTLINE_READERS) from the page's text, with the college's
+    flag and confidence; a row from any other host, one that did not answer 200, or one with no text comes back as
+    it was. An empty frame keeps why_none, so the load lists it among its skips."""
+    spec = outline_reader(row.get("report"))
+    if not spec or row.get("status") != 200 or not (text or "").strip():
+        return row
+    parse = globals()[spec["parse"]]
+    got = parse([text]) if spec["pdf"] else parse(text)
+    flags = [spec["flag"]]
+    if spec["parse"] == "san_mateo_pdf_parse" and term_before(got.get("effective_term")):
+        flags.append(OLD_TERM_FLAG)
+    out = {k: v for k, v in row.items() if k not in ("why_none", "no_slos_why", "unclosed", "groups")}
+    return {**out, **got, "confidence": spec["confidence"], "flags": flags}
+
+
+def outline_reader_counts(rows: list[dict]) -> dict:
+    """What a read of an OUTLINE_READERS host filed, every row counted once: with SLOs, objectives only, an empty frame,
+    no list, or not answering 200, each with its reason, so nothing drops without a count."""
+    out = {"rows": len(rows), "with_slos": 0, "objectives_only": 0, "empty_frame": 0, "no_list": 0, "not_200": 0,
+           "unclosed": 0, "before_2019": 0, "skips": {}}
+    for r in rows:
+        if r.get("status") != 200:
+            out["not_200"] += 1
+            why = "status %s" % r.get("status")
+        elif r.get("shape") == "empty_frame":
+            out["empty_frame"] += 1
+            why = "empty_frame"
+        elif r.get("outcomes"):
+            out["with_slos"] += 1
+            why = None
+        elif r.get("objectives"):
+            out["objectives_only"] += 1
+            why = None
+        else:
+            out["no_list"] += 1
+            why = r.get("why_none") or "no SLOs and no objectives"
+        out["unclosed"] += 1 if r.get("unclosed") else 0
+        out["before_2019"] += 1 if OLD_TERM_FLAG in (r.get("flags") or []) else 0
+        if why:
+            out["skips"][why] = out["skips"].get(why, 0) + 1
+    return out
+
+
+ORIGINATOR = re.compile(r"\s*(?:Course\s+)?Originator\s*:.*$", re.I | re.M)
+
+
+def outline_page_text(report: str | None, text: str) -> str:
+    """What a trial files of an OUTLINE_READERS page for the count by eye: the text with its originator's name left out
+    (San Mateo's outlines end "Course Originator: <name>"); every other host's text comes back as it was."""
+    return ORIGINATOR.sub("", text or "") if outline_reader(report) else text
+
+
+OUTLINE_PARTS = ("_no_slo_key", "cuyamaca_list", "cuyamaca_pdf_parse", "sierra_empty_frame", "sierra_items", "sierra_section",
+                 "sierra_outline_parse", "san_mateo_section", "san_mateo_items", "_same_text", "term_before",
+                 "san_mateo_pdf_parse", "outline_reader", "outline_reader_parse")
+OUTLINE_PATTERNS = ("CUY_PAGE_HEAD", "CUY_OBJ_HEAD", "CUY_SLO_HEAD", "CUY_HEAD", "CUY_ITEM", "CUY_APPROVED",
+                    "SIERRA_DESCRIPTION", "SIERRA_SLO_HEAD", "SIERRA_SLO_ITEM", "SIERRA_OBJ_HEAD", "SIERRA_OBJ_ITEM",
+                    "SIERRA_OBJ_END", "SIERRA_SLO_END", "SIERRA_TERM_HEAD", "TERM", "ITEM_ENDED", "SM_SLO_HEAD",
+                    "SM_OBJ_HEAD", "SM_HEAD", "SM_LEAD", "SM_SECTION_NUMBERS", "SM_TERM", "SM_APPROVED", "SM_CODE")
+
+
 # A host that asks a read to stop at its first refusal (COBIx on #4474: stop at any 401, 403, 429 or challenge).
 STOP_AT_REFUSAL_HOSTS = {"www.cos.edu"}
 REFUSALS = (401, 403, 429)
@@ -1755,6 +2103,11 @@ def parser_fingerprint(host: str | None = None) -> str:
     if netloc in PDF_PARSE_HOSTS:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in COS_PARTS]
         parts += ["%s=%r/%d" % (n, g[n].pattern, g[n].flags) for n in COS_PATTERNS]
+    if netloc in OUTLINE_READERS:
+        parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in OUTLINE_PARTS]
+        parts += ["%s=%r/%d" % (n, g[n].pattern, g[n].flags) for n in OUTLINE_PATTERNS]
+        parts.append("OUTLINE_READER=%s" % json.dumps(OUTLINE_READERS[netloc], sort_keys=True))
+        parts.append("OUTLINE_CONSTANTS=%r" % ((SIERRA_EMPTY_MARK, OLD_TERM_FLAG, OLD_TERM_CUTOFF, SAME_TEXT_RATIO),))
     if netloc in OBJ_END_BY_HOST:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in OBJ_END_PARTS]
         parts.append("OBJ_END=%r/%d" % (OBJ_END_BY_HOST[netloc].pattern, OBJ_END_BY_HOST[netloc].flags))
@@ -1902,7 +2255,7 @@ def settle_row(rows: list[dict], row: dict) -> str:
     from the handed row, never the filed one: the second reader on #4307 found a trial's PDF page file written empty
     because rows[-1] had lost _text. Apart from the parser parts, so no fingerprint moves."""
     text = row.get("_text") or ""
-    rows[-1] = host_pdf_parse(host_outcomes_end(host_objectives_end(rows[-1])), text)
+    rows[-1] = outline_reader_parse(host_pdf_parse(host_outcomes_end(host_objectives_end(rows[-1])), text), text)
     return text
 
 
@@ -1943,7 +2296,7 @@ def reparse(folder: str) -> int:
         row.pop("groups", None)
         row.update(parse_page(page_html, text, page_system(row.get("report") or ""), row.get("report")),
                    offered_at=offered_at(text))
-        d["rows"][i] = host_outcomes_end(host_objectives_end(apply_sections(row, page_html)))
+        d["rows"][i] = outline_reader_parse(host_outcomes_end(host_objectives_end(apply_sections(row, page_html))), text)
     d["summary"] = summarize(d["rows"])
     d["reparsed_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     d["reparsed_note"] = ("The filed pages parsed again by parse_page, the read's own parser at the time of the "
@@ -1968,7 +2321,7 @@ def reparse_pdf(path: str, folder: str, d: dict) -> int:
             continue
         text = open(os.path.join(folder, page_stem(row) + ".txt")).read()
         row.update(pdf_parse([text]) if text.strip() else {})
-        d["rows"][i] = host_pdf_parse(host_objectives_end(row), text)
+        d["rows"][i] = outline_reader_parse(host_pdf_parse(host_objectives_end(row), text), text)
     d["summary"] = summarize(d["rows"])
     d["parser_fingerprint"] = parser_fingerprint(d.get("host"))
     d["reparsed_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -2057,6 +2410,9 @@ def main(argv=None) -> int:
     def save(done: bool):
         out = {**head, "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "complete": done,
                "summary": summarize(rows), "rows": rows}
+        if outline_reader(index["url"]):
+            # Every row counted, each skip with its reason: an empty frame is never a course with no SLOs (S791).
+            out["outline_counts"] = outline_reader_counts(rows)
         with open(path, "w") as f:
             json.dump(out, f, indent=1, ensure_ascii=False)
 
@@ -2072,7 +2428,16 @@ def main(argv=None) -> int:
         def after(n, course, row):
             if retry_alternates(reader, course, rows):
                 course = {**course, "report": rows[-1]["report"]}
+            if outline_reader(course["report"]) and not pdf_host(course["report"]) and "_text" not in row:
+                # An HTML outline reader parses the page's whole text, still open on this course (S791: Sierra).
+                row = dict(row, _text=reader.page.evaluate(FULL_BODY_JS) or "")
             page_text = settle_row(rows, row)
+            if outline_reader(course["report"]):
+                r = rows[-1]
+                print("     %-10s %s: %d slo %d obj%s" % (course["code"], r.get("shape"), len(r.get("outcomes") or []),
+                                                     len(r.get("objectives") or []),
+                                                     " (%s)" % r["why_none"][:60] if r.get("why_none") else ""),
+                      flush=True)
             if refused(rows[-1]):
                 # The host asked for a stop at its first refusal: what was read is filed, and nothing more is asked.
                 save(False)
@@ -2082,7 +2447,7 @@ def main(argv=None) -> int:
             if a.trial and pdf_host(course["report"]):
                 # The PDF's text, for a count by eye apart from the parser (a trial's page file).
                 with open(os.path.join(out_dir, page_stem(course) + ".txt"), "w") as f:
-                    f.write(host_page_text(course["report"], page_text))
+                    f.write(outline_page_text(course["report"], host_page_text(course["report"], page_text)))
             elif a.trial:
                 file_trial_page(reader, out_dir, course)
                 if outcomes_only(course["report"]):
@@ -2109,6 +2474,8 @@ def main(argv=None) -> int:
         browser.close()
     save(True)
     print(json.dumps(summarize(rows), indent=1))
+    if outline_reader(index["url"]):
+        print("outline counts:", json.dumps(outline_reader_counts(rows)))
     print("wrote", os.path.relpath(path, os.path.dirname(HERE)))
     return 0
 
