@@ -207,7 +207,7 @@ alter table public.cpl_library
   add column if not exists for_name     text;
 alter table public.cpl_library drop constraint if exists cpl_library_for_ck;
 alter table public.cpl_library add constraint cpl_library_for_ck check (
-  (for_kind is null or for_kind in ('college', 'district', 'agency', 'vendor', 'co', 'other'))
+  (for_kind is null or for_kind in ('college', 'district', 'agency', 'vendor', 'co', 'community', 'other'))
   and ((for_kind is not distinct from 'other') = (for_category is not null))
   and (for_name is null or for_kind is not null)
   and (for_category is null or (btrim(for_category) <> '' and char_length(for_category) <= 80))
