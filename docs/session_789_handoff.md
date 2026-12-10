@@ -96,3 +96,5 @@ S788's conductor drops every PR subscription, check-in and artifact watch it hol
 watcher); S789 starts with none and subscribes to its own.
 
 Opening line: *Greetings, you are SkyKestrel (Session 789), see SkyHarrier's handoff — `docs/session_789_handoff.md` — let's keep rolling with our queue.*
+
+Night run S788n (the 06:12Z firing, 2026-12-10): [`session_788n_2026-12-10.md`](session_788n_2026-12-10.md). Butte #4484 and Sequoias #4485 hold finished outline reads to check and load.

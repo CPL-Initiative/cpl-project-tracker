@@ -70,10 +70,10 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Doctrine (behavior-shaping) | 6 | [`catalog/doctrine.md`](catalog/doctrine.md) |
 | KB notes | 618 | [`catalog/kb-notes.md`](catalog/kb-notes.md) |
 | Lessons docs | 96 | [`catalog/lessons.md`](catalog/lessons.md) |
-| Workstream docs | 117 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
+| Workstream docs | 118 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 80 | [`catalog/reference.md`](catalog/reference.md) |
 | Session handoffs | 738 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1655** | |
+| **total** | **1656** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
