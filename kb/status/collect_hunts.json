@@ -22,9 +22,13 @@
     "rows": 6,
     "frees": 1776
    },
+   "outline_source_found": {
+    "rows": 19,
+    "frees": 16259
+   },
    "outline_source": {
-    "rows": 43,
-    "frees": 33504
+    "rows": 24,
+    "frees": 17245
    },
    "outline_reread": {
     "rows": 40,
@@ -403,18 +407,24 @@
    "leaves_when": "the rollback file carries the extra test, or the runner's backup table is named the only undo"
   },
   {
-   "kind": "outline_source",
+   "kind": "outline_source_found",
    "college": "American River College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census found no course outline system",
-   "found_on": "2026-12-06",
+   "source": "Course outlines, arc.losrios.edu program pages, e.g. https://scc.losrios.edu/<slug>?tab=2 (index /academics/programs-majors)",
+   "reason": "a source was found (html reader) and is not loaded yet",
+   "found_on": "2026-11-28",
+   "evidence": [
+    "kb/cor_routes.json"
+   ],
+   "found_on_basis": "found",
    "frees": {
     "n": 1638,
     "what": "courses"
    },
-   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
+   "recheck_on": "2026-12-09",
+   "recheck_was": "2026-12-05",
+   "recheck_cause": "outcome not recorded: a source was found (as of 2026-11-28) and is not loaded; nothing opens its load on a schedule, so COBI's load PR under issue #4455 moves it",
+   "owner": "COBI (load PR)",
    "pillar": "Collect",
    "examples": [
     "ACCT 101",
@@ -427,7 +437,7 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_source|American River College"
+   "key": "outline_source_found|American River College"
   },
   {
    "kind": "outline_source",
@@ -574,18 +584,23 @@
    "from": "S776n night run, the 11:12Z firing of 2026-12-06 (COBIx's brief of 2026-12-05, section 5, program lane item 1)"
   },
   {
-   "kind": "outline_source",
+   "kind": "outline_source_found",
    "college": "Santa Rosa Junior College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census found no course outline system",
+   "source": "Course outlines, https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=<SUBJ><NUM>, for example ck=MATH1C (a course-key GET; the search form needs a POST and is not used)",
+   "reason": "a source was found (html reader) and is not loaded yet",
    "found_on": "2026-12-06",
+   "evidence": [
+    "kb/reference/college_collection_paths/gaps.md",
+    "kb/reference/college_collection_paths/no-source-22-vs-collect-hunts-48-2026-12-09.md"
+   ],
+   "found_on_basis": "census",
    "frees": {
     "n": 1261,
     "what": "courses"
    },
-   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (load PR)",
    "pillar": "Collect",
    "examples": [
     "ADED 721",
@@ -598,7 +613,7 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_source|Santa Rosa Junior College"
+   "key": "outline_source_found|Santa Rosa Junior College"
   },
   {
    "kind": "outline_source",
@@ -628,18 +643,24 @@
    "key": "outline_source|College of the Canyons"
   },
   {
-   "kind": "outline_source",
+   "kind": "outline_source_found",
    "college": "Sacramento City College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census found no course outline system",
-   "found_on": "2026-12-06",
+   "source": "Course outlines, scc.losrios.edu program pages, e.g. https://scc.losrios.edu/<slug>?tab=2 (index /academics/programs-majors)",
+   "reason": "a source was found (html reader) and is not loaded yet",
+   "found_on": "2026-11-28",
+   "evidence": [
+    "kb/cor_routes.json"
+   ],
+   "found_on_basis": "found",
    "frees": {
     "n": 1178,
     "what": "courses"
    },
-   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
+   "recheck_on": "2026-12-09",
+   "recheck_was": "2026-12-05",
+   "recheck_cause": "outcome not recorded: a source was found (as of 2026-11-28) and is not loaded; nothing opens its load on a schedule, so COBI's load PR under issue #4455 moves it",
+   "owner": "COBI (load PR)",
    "pillar": "Collect",
    "examples": [
     "ACCT 101",
@@ -652,7 +673,7 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_source|Sacramento City College"
+   "key": "outline_source_found|Sacramento City College"
   },
   {
    "kind": "outline_source",
@@ -718,18 +739,22 @@
    ]
   },
   {
-   "kind": "outline_source",
+   "kind": "outline_source_found",
    "college": "Southwestern College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census found no course outline system",
+   "source": "Course outlines, https://www.swccd.edu/administration/institutional-research-and-planning/student-learning-outcomes-slo/outcomes-assessments-timelines-oats.aspx",
+   "reason": "a source was found (html reader) and is not loaded yet",
    "found_on": "2026-12-06",
+   "evidence": [
+    "kb/reference/blocked_catalog_hunt.json"
+   ],
+   "found_on_basis": "census",
    "frees": {
     "n": 1100,
     "what": "courses"
    },
-   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (load PR)",
    "pillar": "Collect",
    "examples": [
     "ACCT 101",
@@ -742,21 +767,26 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_source|Southwestern College"
+   "key": "outline_source_found|Southwestern College"
   },
   {
-   "kind": "outline_source",
+   "kind": "outline_source_found",
    "college": "El Camino College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census found no course outline system",
+   "source": "Course outlines, https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/index.php",
+   "reason": "a source was found (pdf parse) and is not loaded yet",
    "found_on": "2026-12-06",
+   "evidence": [
+    "kb/reference/college_collection_paths/gaps.md",
+    "kb/reference/college_collection_paths/no-source-22-vs-collect-hunts-48-2026-12-09.md"
+   ],
+   "found_on_basis": "census",
    "frees": {
     "n": 1023,
     "what": "courses"
    },
-   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (load PR)",
    "pillar": "Collect",
    "examples": [
     "ACR 21",
@@ -769,21 +799,26 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_source|El Camino College"
+   "key": "outline_source_found|El Camino College"
   },
   {
-   "kind": "outline_source",
+   "kind": "outline_source_found",
    "college": "San Bernardino Valley College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census found no course outline system",
+   "source": "Course outlines, https://www.valleycollege.edu/accreditation/comprehensive_slo_spreadsheet.pdf (164 pages, created Oct 14, 2024)",
+   "reason": "a source was found (pdf parse) and is not loaded yet",
    "found_on": "2026-12-06",
+   "evidence": [
+    "kb/reference/college_collection_paths/gaps.md",
+    "kb/reference/college_collection_paths/no-source-22-vs-collect-hunts-48-2026-12-09.md"
+   ],
+   "found_on_basis": "census",
    "frees": {
     "n": 1015,
     "what": "courses"
    },
-   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (load PR)",
    "pillar": "Collect",
    "examples": [
     "ACCT 010",
@@ -796,21 +831,26 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_source|San Bernardino Valley College"
+   "key": "outline_source_found|San Bernardino Valley College"
   },
   {
-   "kind": "outline_source",
+   "kind": "outline_source_found",
    "college": "Grossmont College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census found no course outline system",
+   "source": "Course outlines, https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/index.php",
+   "reason": "a source was found (html reader) and is not loaded yet",
    "found_on": "2026-12-06",
+   "evidence": [
+    "kb/reference/college_collection_paths/gaps.md",
+    "kb/reference/college_collection_paths/no-source-22-vs-collect-hunts-48-2026-12-09.md"
+   ],
+   "found_on_basis": "census",
    "frees": {
     "n": 1010,
     "what": "courses"
    },
-   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (load PR)",
    "pillar": "Collect",
    "examples": [
     "ANTH 120",
@@ -823,21 +863,27 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_source|Grossmont College"
+   "key": "outline_source_found|Grossmont College"
   },
   {
-   "kind": "outline_source",
+   "kind": "outline_source_found",
    "college": "Cosumnes River College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census found no course outline system",
-   "found_on": "2026-12-06",
+   "source": "Course outlines, crc.losrios.edu program pages, e.g. https://scc.losrios.edu/<slug>?tab=2 (index /academics/programs-majors)",
+   "reason": "a source was found (html reader) and is not loaded yet",
+   "found_on": "2026-11-28",
+   "evidence": [
+    "kb/cor_routes.json"
+   ],
+   "found_on_basis": "found",
    "frees": {
     "n": 934,
     "what": "courses"
    },
-   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
+   "recheck_on": "2026-12-09",
+   "recheck_was": "2026-12-05",
+   "recheck_cause": "outcome not recorded: a source was found (as of 2026-11-28) and is not loaded; nothing opens its load on a schedule, so COBI's load PR under issue #4455 moves it",
+   "owner": "COBI (load PR)",
    "pillar": "Collect",
    "examples": [
     "ACCT 101",
@@ -850,7 +896,7 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_source|Cosumnes River College"
+   "key": "outline_source_found|Cosumnes River College"
   },
   {
    "kind": "outline_source",
@@ -880,18 +926,22 @@
    "key": "outline_source|Victor Valley College"
   },
   {
-   "kind": "outline_source",
+   "kind": "outline_source_found",
    "college": "Ventura College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census found no course outline system",
+   "source": "Course outlines, https://catalog.vcccd.edu/course-search/ ; details API https://catalog.vcccd.edu/course-search/api/?page=fose (POST); srcdb=202607 is Fall 2026; terms Fall 2021 to Fall 2026",
+   "reason": "a source was found (api) and is not loaded yet",
    "found_on": "2026-12-06",
+   "evidence": [
+    "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449"
+   ],
+   "found_on_basis": "census",
    "frees": {
     "n": 889,
     "what": "courses"
    },
-   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (load PR)",
    "pillar": "Collect",
    "examples": [
     "ACCT V01A",
@@ -904,21 +954,25 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_source|Ventura College"
+   "key": "outline_source_found|Ventura College"
   },
   {
-   "kind": "outline_source",
+   "kind": "outline_source_found",
    "college": "Moorpark College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census found no course outline system",
+   "source": "Course outlines, https://catalog.vcccd.edu/course-search/ ; details API https://catalog.vcccd.edu/course-search/api/?page=fose (POST); srcdb=202607 is Fall 2026; terms Fall 2021 to Fall 2026",
+   "reason": "a source was found (api) and is not loaded yet",
    "found_on": "2026-12-06",
+   "evidence": [
+    "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449"
+   ],
+   "found_on_basis": "census",
    "frees": {
     "n": 870,
     "what": "courses"
    },
-   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (load PR)",
    "pillar": "Collect",
    "examples": [
     "ACCT M01",
@@ -931,7 +985,7 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_source|Moorpark College"
+   "key": "outline_source_found|Moorpark College"
   },
   {
    "kind": "outline_source",
@@ -970,18 +1024,22 @@
    ]
   },
   {
-   "kind": "outline_source",
+   "kind": "outline_source_found",
    "college": "Sierra College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census found no course outline system",
+   "source": "Course outlines, https://catalog.sierracollege.edu/course-outlines/ (1,305 outline pages, e.g. /course-outlines/biol-0001/)",
+   "reason": "a source was found (html reader) and is not loaded yet",
    "found_on": "2026-12-06",
+   "evidence": [
+    "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449"
+   ],
+   "found_on_basis": "census",
    "frees": {
     "n": 797,
     "what": "courses"
    },
-   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (load PR)",
    "pillar": "Collect",
    "examples": [
     "AAD 0012",
@@ -994,7 +1052,7 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_source|Sierra College"
+   "key": "outline_source_found|Sierra College"
   },
   {
    "kind": "outline_verdict",
@@ -1026,18 +1084,22 @@
    "key": "outline_verdict|Chaffey College"
   },
   {
-   "kind": "outline_source",
+   "kind": "outline_source_found",
    "college": "Cuyamaca College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census found no course outline system",
+   "source": "Course outlines, https://www.cuyamaca.edu/committees/curriculum/outlines/index.php (e.g. .../outlines/files/soc/SOC114.pdf)",
+   "reason": "a source was found (pdf parse) and is not loaded yet",
    "found_on": "2026-12-06",
+   "evidence": [
+    "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449"
+   ],
+   "found_on_basis": "census",
    "frees": {
     "n": 731,
     "what": "courses"
    },
-   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (load PR)",
    "pillar": "Collect",
    "examples": [
     "ANTH 120",
@@ -1050,7 +1112,7 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_source|Cuyamaca College"
+   "key": "outline_source_found|Cuyamaca College"
   },
   {
    "kind": "outline_source",
@@ -1191,18 +1253,22 @@
    "key": "outline_source|Ohlone College"
   },
   {
-   "kind": "outline_source",
+   "kind": "outline_source_found",
    "college": "Oxnard College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census found no course outline system",
+   "source": "Course outlines, https://catalog.vcccd.edu/course-search/ ; details API https://catalog.vcccd.edu/course-search/api/?page=fose (POST); srcdb=202607 is Fall 2026; terms Fall 2021 to Fall 2026",
+   "reason": "a source was found (api) and is not loaded yet",
    "found_on": "2026-12-06",
+   "evidence": [
+    "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449"
+   ],
+   "found_on_basis": "census",
    "frees": {
     "n": 655,
     "what": "courses"
    },
-   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (load PR)",
    "pillar": "Collect",
    "examples": [
     "AB R001",
@@ -1215,7 +1281,7 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_source|Oxnard College"
+   "key": "outline_source_found|Oxnard College"
   },
   {
    "kind": "outline_source",
@@ -1245,18 +1311,24 @@
    "key": "outline_source|San Jose City College"
   },
   {
-   "kind": "outline_source",
+   "kind": "outline_source_found",
    "college": "Folsom Lake College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census found no course outline system",
-   "found_on": "2026-12-06",
+   "source": "Course outlines, flc.losrios.edu program pages, e.g. https://scc.losrios.edu/<slug>?tab=2 (index /academics/programs-majors)",
+   "reason": "a source was found (html reader) and is not loaded yet",
+   "found_on": "2026-11-28",
+   "evidence": [
+    "kb/cor_routes.json"
+   ],
+   "found_on_basis": "found",
    "frees": {
     "n": 631,
     "what": "courses"
    },
-   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
+   "recheck_on": "2026-12-09",
+   "recheck_was": "2026-12-05",
+   "recheck_cause": "outcome not recorded: a source was found (as of 2026-11-28) and is not loaded; nothing opens its load on a schedule, so COBI's load PR under issue #4455 moves it",
+   "owner": "COBI (load PR)",
    "pillar": "Collect",
    "examples": [
     "ACCT 103",
@@ -1269,21 +1341,25 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_source|Folsom Lake College"
+   "key": "outline_source_found|Folsom Lake College"
   },
   {
-   "kind": "outline_source",
+   "kind": "outline_source_found",
    "college": "Butte College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census's butte.curriqunet.com outline printed no SLO heading",
+   "source": "Course outlines, https://www.butte.edu/student-resources/academic-resources/curriculum-tools/course-outlines/ (PDFs like .../2026-2027/pdf/AB-20-course-outline.pdf); also butte.curriqunet.com report 213 (public, objectives only)",
+   "reason": "a source was found (html reader) and is not loaded yet",
    "found_on": "2026-12-06",
+   "evidence": [
+    "kb/reference/college_collection_paths/no-source-22-vs-collect-hunts-48-2026-12-09.md"
+   ],
+   "found_on_basis": "census",
    "frees": {
     "n": 627,
     "what": "courses"
    },
-   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (load PR)",
    "pillar": "Collect",
    "examples": [
     "AB 15",
@@ -1296,7 +1372,7 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_source|Butte College"
+   "key": "outline_source_found|Butte College"
   },
   {
    "kind": "outline_source",
@@ -1353,18 +1429,23 @@
    "key": "outline_reread|Cerritos College"
   },
   {
-   "kind": "outline_source",
+   "kind": "outline_source_found",
    "college": "Imperial Valley College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census's imperial.curriqunet.com outline printed no SLO heading",
+   "source": "Course outlines, https://imperial.simplesyllabus.com (tenant probe, Courses Dec 8) ; https://imperial.curriqunet.com/ (census)",
+   "reason": "a source was found (syllabus) and is not loaded yet",
    "found_on": "2026-12-06",
+   "evidence": [
+    "kb/reference/college_collection_paths/gaps.md",
+    "kb/reference/college_collection_paths/no-source-22-vs-collect-hunts-48-2026-12-09.md"
+   ],
+   "found_on_basis": "census",
    "frees": {
     "n": 558,
     "what": "courses"
    },
-   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (load PR)",
    "pillar": "Collect",
    "examples": [
     "ACCT 100",
@@ -1377,21 +1458,25 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_source|Imperial Valley College"
+   "key": "outline_source_found|Imperial Valley College"
   },
   {
-   "kind": "outline_source",
+   "kind": "outline_source_found",
    "college": "Compton College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census found no course outline system",
+   "source": "Course outlines, Sam spec C 2026-11-29: eLumen trial shell; address not recorded in the registry",
+   "reason": "a source was found (sign in) and is not loaded yet",
    "found_on": "2026-12-06",
+   "evidence": [
+    "kb/cor_routes.json"
+   ],
+   "found_on_basis": "census",
    "frees": {
     "n": 542,
     "what": "courses"
    },
-   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "owner": "COBI (the nightly SLO read)",
+   "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
+   "recheck_on": "2026-12-13",
+   "owner": "COBI (load PR)",
    "pillar": "Collect",
    "examples": [
     "ACR 121",
@@ -1404,7 +1489,7 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_source|Compton College",
+   "key": "outline_source_found|Compton College",
    "also": [
     {
      "key": "elumen_guest|Compton College",
@@ -1480,18 +1565,22 @@
    "key": "outline_source|Mendocino College"
   },
   {
-   "kind": "outline_source",
+   "kind": "outline_source_found",
    "college": "College of San Mateo",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census found no course outline system",
+   "source": "Course outlines, https://www.collegeofsanmateo.edu/articulation/outlines.asp (e.g. .../courseoutlines/psyc/PSYC100COR11-16-23.pdf)",
+   "reason": "a source was found (pdf parse) and is not loaded yet",
    "found_on": "2026-12-06",
+   "evidence": [
+    "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449"
+   ],
+   "found_on_basis": "census",
    "frees": {
     "n": 510,
     "what": "courses"
    },
-   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (load PR)",
    "pillar": "Collect",
    "examples": [
     "ACTG 100",
@@ -1504,7 +1593,7 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_source|College of San Mateo"
+   "key": "outline_source_found|College of San Mateo"
   },
   {
    "kind": "outline_source",
@@ -1911,18 +2000,22 @@
    ]
   },
   {
-   "kind": "outline_source",
+   "kind": "outline_source_found",
    "college": "Coalinga College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census found no course outline system",
+   "source": "Course outlines, Sam spec C 2026-11-29: eLumen trial shell; address not recorded in the registry",
+   "reason": "a source was found (sign in) and is not loaded yet",
    "found_on": "2026-12-06",
+   "evidence": [
+    "kb/cor_routes.json"
+   ],
+   "found_on_basis": "census",
    "frees": {
     "n": 290,
     "what": "courses"
    },
-   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "owner": "COBI (the nightly SLO read)",
+   "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
+   "recheck_on": "2026-12-13",
+   "owner": "COBI (load PR)",
    "pillar": "Collect",
    "examples": [
     "AET 015",
@@ -1935,7 +2028,7 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_source|Coalinga College",
+   "key": "outline_source_found|Coalinga College",
    "also": [
     {
      "key": "elumen_guest|Coalinga College",

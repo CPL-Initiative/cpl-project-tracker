@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-10T01:16:55Z",
+ "written_at": "2026-12-10T01:52:06Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -23696,18 +23696,6 @@
     "url": null,
     "colleges": [
      {
-      "college": "Chaffey College",
-      "id": 9,
-      "slug": "chaffey",
-      "courses": 887,
-      "slo": 0,
-      "obj": 0,
-      "link": true,
-      "system": "CurrIQunet",
-      "gap": 887,
-      "note": "The census or a read recorded that its public view prints no SLOs."
-     },
-     {
       "college": "Victor Valley College",
       "id": 14,
       "slug": "victor_valley",
@@ -23717,30 +23705,6 @@
       "link": true,
       "system": "CurrIQunet",
       "gap": 842,
-      "note": "The census or a read recorded that its public view prints no SLOs."
-     },
-     {
-      "college": "Butte College",
-      "id": 22,
-      "slug": "butte",
-      "courses": 623,
-      "slo": 0,
-      "obj": 0,
-      "link": true,
-      "system": "CurrIQunet",
-      "gap": 623,
-      "note": "The census or a read recorded that its public view prints no SLOs."
-     },
-     {
-      "college": "Imperial Valley College",
-      "id": 62,
-      "slug": "imperial_valley",
-      "courses": 560,
-      "slo": 0,
-      "obj": 0,
-      "link": true,
-      "system": "CurrIQunet",
-      "gap": 560,
       "note": "The census or a read recorded that its public view prints no SLOs."
      },
      {
@@ -23767,26 +23731,15 @@
       "note": "The census or a read recorded that its public view prints no SLOs."
      }
     ],
-    "count": 6,
-    "courses": 3916
+    "count": 3,
+    "courses": 1846
    },
    {
     "id": "source_found",
     "letter": "M",
     "title": "COR source found, not loaded",
     "next": "The nightly SLO read builds the site's course index and loads what its outlines print; a hand-over or a load moves it on.",
-    "defined": "The course outline census found a public outline site, the registry holds no course outline link, and no SLOs are loaded on the college's Active-program courses.",
-    "url": null,
-    "colleges": [],
-    "count": 0,
-    "courses": 0
-   },
-   {
-    "id": "none_found",
-    "letter": "I",
-    "title": "No COR source found yet",
-    "next": "COBI scouts each college for a public COR. Hand over a COR file or link if you have one.",
-    "defined": "No course outline link in the registry and no SLOs loaded on the college's Active-program courses.",
+    "defined": "No SLOs are loaded on the college's Active-program courses, and either kb/reference/cor_source_found.json names a source found (a hand-over, a branch or a recorded route, with its evidence) or the course outline census found a public outline site and the registry holds no course outline link.",
     "url": null,
     "colleges": [
      {
@@ -23798,7 +23751,13 @@
       "obj": 0,
       "link": false,
       "system": null,
-      "gap": 1540
+      "gap": 1540,
+      "url": "https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=<SUBJ><NUM>, for example ck=MATH1C (a course-key GET; the search form needs a POST and is not used)",
+      "note": "Found (html reader); not loaded yet.",
+      "evidence": [
+       "kb/reference/college_collection_paths/gaps.md",
+       "kb/reference/college_collection_paths/no-source-22-vs-collect-hunts-48-2026-12-09.md"
+      ]
      },
      {
       "college": "Santa Barbara City College",
@@ -23809,8 +23768,238 @@
       "obj": 0,
       "link": false,
       "system": null,
-      "gap": 1397
+      "gap": 1397,
+      "url": "https://sbcc.curriqunet.com/ ; SBCC curriculum page https://www.sbcc.edu/curriculumcommittee/curricunet/",
+      "note": "Found (html reader); not loaded yet.",
+      "evidence": [
+       "kb/reference/college_collection_paths/gaps.md",
+       "kb/reference/college_collection_paths/no-source-22-vs-collect-hunts-48-2026-12-09.md"
+      ]
      },
+     {
+      "college": "Southwestern College",
+      "id": 110,
+      "slug": "southwestern",
+      "courses": 999,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null,
+      "gap": 999,
+      "url": "https://www.swccd.edu/administration/institutional-research-and-planning/student-learning-outcomes-slo/outcomes-assessments-timelines-oats.aspx",
+      "note": "Found (html reader); not loaded yet.",
+      "evidence": [
+       "kb/reference/blocked_catalog_hunt.json"
+      ]
+     },
+     {
+      "college": "Grossmont College",
+      "id": 60,
+      "slug": "grossmont",
+      "courses": 973,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null,
+      "gap": 973,
+      "url": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/index.php",
+      "note": "Found (html reader); not loaded yet.",
+      "evidence": [
+       "kb/reference/college_collection_paths/gaps.md",
+       "kb/reference/college_collection_paths/no-source-22-vs-collect-hunts-48-2026-12-09.md"
+      ]
+     },
+     {
+      "college": "San Bernardino Valley College",
+      "id": 8,
+      "slug": "san_bernardino_valley",
+      "courses": 968,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null,
+      "gap": 968,
+      "url": "https://www.valleycollege.edu/accreditation/comprehensive_slo_spreadsheet.pdf (164 pages, created Oct 14, 2024)",
+      "note": "Found (pdf parse); not loaded yet.",
+      "evidence": [
+       "kb/reference/college_collection_paths/gaps.md",
+       "kb/reference/college_collection_paths/no-source-22-vs-collect-hunts-48-2026-12-09.md"
+      ]
+     },
+     {
+      "college": "El Camino College",
+      "id": 50,
+      "slug": "el_camino",
+      "courses": 961,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null,
+      "gap": 961,
+      "url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/index.php",
+      "note": "Found (pdf parse); not loaded yet.",
+      "evidence": [
+       "kb/reference/college_collection_paths/gaps.md",
+       "kb/reference/college_collection_paths/no-source-22-vs-collect-hunts-48-2026-12-09.md"
+      ]
+     },
+     {
+      "college": "Chaffey College",
+      "id": 9,
+      "slug": "chaffey",
+      "courses": 887,
+      "slo": 0,
+      "obj": 0,
+      "link": true,
+      "system": "CurrIQunet",
+      "gap": 887,
+      "url": "https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/{CourseId}?entityType=Course&reportId=225 ; entity list: /Catalog/_getNavigation?id=718&parentId=20090 then /Catalog/_getPage?catalogId=718&id={subjectNode} (889 course entities, 883 Active)",
+      "note": "Found (html reader); not loaded yet.",
+      "evidence": [
+       "kb/course_outcomes/queue.json"
+      ]
+     },
+     {
+      "college": "Ventura College",
+      "id": 112,
+      "slug": "ventura",
+      "courses": 867,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null,
+      "gap": 867,
+      "url": "https://catalog.vcccd.edu/course-search/ ; details API https://catalog.vcccd.edu/course-search/api/?page=fose (POST); srcdb=202607 is Fall 2026; terms Fall 2021 to Fall 2026",
+      "note": "Found (api); not loaded yet.",
+      "evidence": [
+       "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449"
+      ]
+     },
+     {
+      "college": "Moorpark College",
+      "id": 85,
+      "slug": "moorpark",
+      "courses": 845,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null,
+      "gap": 845,
+      "url": "https://catalog.vcccd.edu/course-search/ ; details API https://catalog.vcccd.edu/course-search/api/?page=fose (POST); srcdb=202607 is Fall 2026; terms Fall 2021 to Fall 2026",
+      "note": "Found (api); not loaded yet.",
+      "evidence": [
+       "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449"
+      ]
+     },
+     {
+      "college": "Cuyamaca College",
+      "id": 45,
+      "slug": "cuyamaca",
+      "courses": 717,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null,
+      "gap": 717,
+      "url": "https://www.cuyamaca.edu/committees/curriculum/outlines/index.php (e.g. .../outlines/files/soc/SOC114.pdf)",
+      "note": "Found (pdf parse); not loaded yet.",
+      "evidence": [
+       "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449"
+      ]
+     },
+     {
+      "college": "College of San Mateo",
+      "id": 35,
+      "slug": "college_of_san_mateo",
+      "courses": 632,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null,
+      "gap": 632,
+      "url": "https://www.collegeofsanmateo.edu/articulation/outlines.asp (e.g. .../courseoutlines/psyc/PSYC100COR11-16-23.pdf)",
+      "note": "Found (pdf parse); not loaded yet.",
+      "evidence": [
+       "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449"
+      ]
+     },
+     {
+      "college": "Butte College",
+      "id": 22,
+      "slug": "butte",
+      "courses": 623,
+      "slo": 0,
+      "obj": 0,
+      "link": true,
+      "system": "CurrIQunet",
+      "gap": 623,
+      "url": "https://www.butte.edu/student-resources/academic-resources/curriculum-tools/course-outlines/ (PDFs like .../2026-2027/pdf/AB-20-course-outline.pdf); also butte.curriqunet.com report 213 (public, objectives only)",
+      "note": "Found (html reader); not loaded yet.",
+      "evidence": [
+       "kb/reference/college_collection_paths/no-source-22-vs-collect-hunts-48-2026-12-09.md"
+      ]
+     },
+     {
+      "college": "Sierra College",
+      "id": 107,
+      "slug": "sierra",
+      "courses": 597,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null,
+      "gap": 597,
+      "url": "https://catalog.sierracollege.edu/course-outlines/ (1,305 outline pages, e.g. /course-outlines/biol-0001/)",
+      "note": "Found (html reader); not loaded yet.",
+      "evidence": [
+       "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449"
+      ]
+     },
+     {
+      "college": "Imperial Valley College",
+      "id": 62,
+      "slug": "imperial_valley",
+      "courses": 560,
+      "slo": 0,
+      "obj": 0,
+      "link": true,
+      "system": "CurrIQunet",
+      "gap": 560,
+      "url": "https://imperial.simplesyllabus.com (tenant probe, Courses Dec 8) ; https://imperial.curriqunet.com/ (census)",
+      "note": "Found (syllabus); not loaded yet.",
+      "evidence": [
+       "kb/reference/college_collection_paths/gaps.md",
+       "kb/reference/college_collection_paths/no-source-22-vs-collect-hunts-48-2026-12-09.md"
+      ]
+     },
+     {
+      "college": "Oxnard College",
+      "id": 90,
+      "slug": "oxnard",
+      "courses": 510,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null,
+      "gap": 510,
+      "url": "https://catalog.vcccd.edu/course-search/ ; details API https://catalog.vcccd.edu/course-search/api/?page=fose (POST); srcdb=202607 is Fall 2026; terms Fall 2021 to Fall 2026",
+      "note": "Found (api); not loaded yet.",
+      "evidence": [
+       "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449"
+      ]
+     }
+    ],
+    "count": 15,
+    "courses": 13076
+   },
+   {
+    "id": "none_found",
+    "letter": "I",
+    "title": "No COR source found yet",
+    "next": "COBI scouts each college for a public COR. Hand over a COR file or link if you have one.",
+    "defined": "No course outline link in the registry and no SLOs loaded on the college's Active-program courses.",
+    "url": null,
+    "colleges": [
      {
       "college": "Santa Monica College",
       "id": 103,
@@ -23834,83 +24023,6 @@
       "gap": 1188
      },
      {
-      "college": "Southwestern College",
-      "id": 110,
-      "slug": "southwestern",
-      "courses": 999,
-      "slo": 0,
-      "obj": 0,
-      "link": false,
-      "system": null,
-      "gap": 999
-     },
-     {
-      "college": "Grossmont College",
-      "id": 60,
-      "slug": "grossmont",
-      "courses": 973,
-      "slo": 0,
-      "obj": 0,
-      "link": false,
-      "system": null,
-      "gap": 973
-     },
-     {
-      "college": "San Bernardino Valley College",
-      "id": 8,
-      "slug": "san_bernardino_valley",
-      "courses": 968,
-      "slo": 0,
-      "obj": 0,
-      "link": false,
-      "system": null,
-      "gap": 968
-     },
-     {
-      "college": "El Camino College",
-      "id": 50,
-      "slug": "el_camino",
-      "courses": 961,
-      "slo": 0,
-      "obj": 0,
-      "link": false,
-      "system": null,
-      "gap": 961
-     },
-     {
-      "college": "Ventura College",
-      "id": 112,
-      "slug": "ventura",
-      "courses": 867,
-      "slo": 0,
-      "obj": 0,
-      "link": false,
-      "system": null,
-      "gap": 867
-     },
-     {
-      "college": "Moorpark College",
-      "id": 85,
-      "slug": "moorpark",
-      "courses": 845,
-      "slo": 0,
-      "obj": 0,
-      "link": false,
-      "system": null,
-      "gap": 845
-     },
-     {
-      "college": "Cuyamaca College",
-      "id": 45,
-      "slug": "cuyamaca",
-      "courses": 717,
-      "slo": 0,
-      "obj": 0,
-      "link": false,
-      "system": null,
-      "gap": 717
-     },
-     {
       "college": "College of the Sequoias",
       "id": 38,
       "slug": "college_of_the_sequoias",
@@ -23922,28 +24034,6 @@
       "gap": 695
      },
      {
-      "college": "College of San Mateo",
-      "id": 35,
-      "slug": "college_of_san_mateo",
-      "courses": 632,
-      "slo": 0,
-      "obj": 0,
-      "link": false,
-      "system": null,
-      "gap": 632
-     },
-     {
-      "college": "Sierra College",
-      "id": 107,
-      "slug": "sierra",
-      "courses": 597,
-      "slo": 0,
-      "obj": 0,
-      "link": false,
-      "system": null,
-      "gap": 597
-     },
-     {
       "college": "MiraCosta College",
       "id": 81,
       "slug": "miracosta",
@@ -23953,17 +24043,6 @@
       "link": false,
       "system": null,
       "gap": 528
-     },
-     {
-      "college": "Oxnard College",
-      "id": 90,
-      "slug": "oxnard",
-      "courses": 510,
-      "slo": 0,
-      "obj": 0,
-      "link": false,
-      "system": null,
-      "gap": 510
      },
      {
       "college": "Clovis Community College",
@@ -24010,8 +24089,8 @@
       "gap": 266
      }
     ],
-    "count": 20,
-    "courses": 16244
+    "count": 8,
+    "courses": 5238
    },
    {
     "id": "on_file",
