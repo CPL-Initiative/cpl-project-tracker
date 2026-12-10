@@ -57,6 +57,8 @@ closes the PR path only; THIS lane stays open by design.
 push triggers, so this name edge is the only deploy path for cron commits.
 `commons-data-main.yml` deploys after "Harvest gap census", "Daily CPL Dashboard", "MID outcomes compare (read-only)", "CER procedures" by workflow NAME — runner-token pushes fire no
 push triggers, so this name edge is the only deploy path for cron commits.
+`harvest-gap-census.yml` deploys after "Course outcomes load" by workflow NAME — runner-token pushes fire no
+push triggers, so this name edge is the only deploy path for cron commits.
 `js-tests.yml` deploys after "Daily CPL Dashboard" by workflow NAME — runner-token pushes fire no
 push triggers, so this name edge is the only deploy path for cron commits.
 `mid-outcomes-compare.yml` deploys after "Course outcomes load" by workflow NAME — runner-token pushes fire no
@@ -1179,6 +1181,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/course_outcomes/gavilan_recall.json` | scripts: `kb/_course_outcomes_read.py` | — |
 | `kb/course_outcomes/grok_*` | none found | committed by: `cor-wave-intake.yml` |
 | `kb/course_outcomes/irvine_valley_recall.json` | scripts: `kb/_course_outcomes_read.py` | — |
+| `kb/course_outcomes/monterey_peninsula_handover/mpc_cor.csv` | none found | scripts: `kb/course_outcomes/monterey_peninsula_handover/parse_mpc_cor.py` |
 | `kb/course_outcomes/mtsac/read_*_p*of*.json` | scripts: `kb/_mtsac_webcms_convert.py` | — |
 | `kb/course_outcomes/mtsac_recall.json` | scripts: `kb/_course_outcomes_read.py` | — |
 | `kb/course_outcomes/peralta_recall.json` | scripts: `kb/_course_outcomes_read.py` | — |
@@ -1446,7 +1449,9 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/reference/coci_false_college_rows.json` | scripts: `excel_to_dashboard.py`, `prototype/build_ccr_atlas.py` | — |
 | `kb/reference/coci_program_course_file.csv` | none found | committed by: `program-course-fetch.yml` |
 | `kb/reference/coci_program_file.csv` | none found | committed by: `program-course-fetch.yml` |
+| `kb/reference/college_collection_paths.json` | scripts: `kb/_cor_source_found.py` | — |
 | `kb/reference/college_identity_rulings.json` | scripts: `kb/_build_college_identity_crosswalk.py` | — |
+| `kb/reference/cor_source_found.json` | scripts: `kb/_cor_source_found.py` | — |
 | `kb/reference/cos_certifications.json` | scripts: `kb/_build_it_ai_credential_catalog.py`, `kb/_match_cos_authority.py`, `kb/_suggest_unclassified.py`, `kb/_sync_cos_certifications.py` | scripts: `kb/_sync_cos_certifications.py` · committed by: `cos-authority-sync.yml` |
 | `kb/reference/credential_engine_top50.json` | scripts: `kb/_build_adopt_page.py`, `kb/_build_it_ai_credential_catalog.py`, `kb/_check_credential_links.py`, `kb/_fetch_ce_top50.py` | scripts: `kb/_fetch_ce_top50.py` |
 | `kb/reference/credential_engine_top50_ctids.json` | scripts: `kb/_fetch_ce_top50.py` | — |
@@ -1875,6 +1880,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/context_budget_test.py` | workflows: `js-tests.yml` | — |
 | `tests/cor_drop_intake_test.py` | workflows: `cor-wave-intake.yml`, `js-tests.yml` | — |
 | `tests/cor_route_templates_test.py` | workflows: `js-tests.yml` | — |
+| `tests/cor_source_found_test.py` | workflows: `js-tests.yml` | — |
 | `tests/cor_still_needed_test.py` | workflows: `js-tests.yml` | — |
 | `tests/cor_wave_intake_workflow_test.py` | workflows: `js-tests.yml` | — |
 | `tests/cor_wave_merge_rule_test.py` | workflows: `js-tests.yml` | — |
@@ -1920,6 +1926,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/dash_reports_funding_unchanged_test.py` | workflows: `js-tests.yml` | — |
 | `tests/dashboard_feed_test.py` | workflows: `js-tests.yml` | — |
 | `tests/deanza_code_rekey_s781n_test.py` | workflows: `js-tests.yml` | — |
+| `tests/delta_handover_convert_test.py` | workflows: `js-tests.yml` | — |
 | `tests/dependency_map_on_main_test.py` | workflows: `js-tests.yml` | — |
 | `tests/dependency_map_test.py` | workflows: `js-tests.yml` | — |
 | `tests/discipline_blanks_worklist_test.py` | workflows: `js-tests.yml` | — |
@@ -2039,6 +2046,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/missed_subject_pages_test.py` | workflows: `js-tests.yml` | — |
 | `tests/model_run_gates_test.py` | workflows: `js-tests.yml` | — |
 | `tests/mojibake_repair_test.py` | workflows: `js-tests.yml` | — |
+| `tests/mpc_handover_convert_test.py` | workflows: `js-tests.yml` | — |
 | `tests/mq_title5_rename_test.py` | workflows: `js-tests.yml` | — |
 | `tests/mq_view_test.py` | workflows: `js-tests.yml` | — |
 | `tests/mtsac_slo_read_test.py` | workflows: `js-tests.yml` | — |
@@ -2428,7 +2436,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `futurohealth.org` | tabs: `map-queue`, `map-users` |
 | `github.com` | pages: `kb-portal/index.html` · scripts: `scripts/library_check.py` · workflows: `history-rewrite.yml` |
 | `github.com/CPL-Initiative/cpl-knowledge-base` | pages: `kb-portal/index.html` |
-| `github.com/CPL-Initiative/cpl-project-tracker` | tabs: `canonical-subj4`, `commons`, `cr-reference`, `credential-reference`, `exhibits`, `governance`, `program-requirements`, `unified-courses` · modules: `commons_eta_clock.js`, `commons_front.js` · scripts: `prototype/ironworker_video/build.py`, `prototype/noncredit_video/build.py` |
+| `github.com/CPL-Initiative/cpl-project-tracker` | tabs: `canonical-subj4`, `commons`, `cr-reference`, `credential-reference`, `exhibits`, `governance`, `program-requirements`, `unified-courses` · modules: `commons_eta_clock.js`, `commons_front.js` · scripts: `kb/_delta_handover_convert.py`, `kb/_mpc_handover_convert.py`, `prototype/ironworker_video/build.py`, `prototype/noncredit_video/build.py` |
 | `github.com/CPL-Initiative/cpl-project-tracker)` | scripts: `kb/_csr_quarterly_probe.py` |
 | `github.com/CPL-Initiative/cpl-project-tracker;` | scripts: `tools/source_first_light_art.mjs` |
 | `github.com/cpl-initiative/cpl-project-tracker` | tabs: `commons`, `unified-courses` |
@@ -2493,6 +2501,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `webcms10.mtsac.edu` | scripts: `kb/_mtsac_webcms_convert.py` |
 | `westhillscollege.com` | tabs: `map-queue`, `map-users` |
 | `westvalley.elumenapp.com` | scripts: `kb/_course_outline_census.py` |
+| `www` | scripts: `kb/course_outcomes/monterey_peninsula_handover/parse_mpc_cor.py` |
 | `www.apprenticeship4you.com` | tabs: `coci-lookup` |
 | `www.asccc.org` | tabs: `college-briefing`, `cpl-pathways`, `map-queue`, `map-users` |
 | `www.avc.edu` | tabs: `map-queue`, `map-users` |
@@ -2605,5 +2614,5 @@ check these BY HAND before trusting an absence:
 - `kb/_row_audit_prune.py`
 - `scripts/supabase_migrate.py`
 
-Coverage: 503 Supabase tables · 73 RPCs · 16 edge functions · 1633 file
-datasets · 213 external services · 819 consumers · 83 workflows · 41 tabs.
+Coverage: 503 Supabase tables · 73 RPCs · 16 edge functions · 1639 file
+datasets · 214 external services · 823 consumers · 83 workflows · 41 tabs.
