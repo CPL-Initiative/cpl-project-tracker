@@ -181,7 +181,7 @@ check("D the assertion's served folders hold published files (" + dirs.join(", "
 // Workflows whose git add names a path the test cannot read (a variable, or a whole split folder). Each entry says
 // why it is safe; an entry no workflow needs fails as stale.
 const DYNAMIC = {
-  "cor-wave-intake.yml": "stages kb/course_outcomes/grok_<slug>/ (publish kb/course_outcomes) and kb/receipts/course_outcomes_grok_<slug>_<run>.json (withhold kb/receipts), named by the wave's manifest",
+  "cor-wave-intake.yml": "stages kb/course_outcomes/grok_<slug>/ (withhold kb/course_outcomes; only queue.json is published, #4533) and kb/receipts/course_outcomes_grok_<slug>_<run>.json (withhold kb/receipts), named by the wave's manifest",
   "cer-decision-apply.yml": "stages $PLAN_DIR, a plan folder already committed on main (and decided) before the apply runs",
   "course-title-cleanup-apply.yml": "stages $PLAN_DIR, a plan folder already committed on main before the apply runs",
   "esl-sheet-apply.yml": "stages $PLAN_DIR, a plan folder already committed on main before the apply runs",
@@ -244,6 +244,7 @@ check("G no withhold line matches a path the served-path assertion names (outsid
 // A pattern listed here may overlap only the files it names, so a later publish line inside it still fails G.
 const OVERLAP_FILES = {
   "kb/*_dryrun": ["kb/cred_rename_dryrun/alias_map.json", "kb/cred_rename_dryrun/collisions.json"],  // the Exhibits tab's two reads (S650)
+  "kb/course_outcome*": ["kb/course_outcomes/queue.json"],  // the Commons' one read; the raw reads stay off Pages (#4533)
 };
 const overlaps = patternWh.filter((w) => !OVERLAP_OK[w]
   && [...published].some((f) => matches(f, w) && (OVERLAP_FILES[w] || []).indexOf(f) < 0));

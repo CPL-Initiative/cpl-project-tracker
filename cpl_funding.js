@@ -2415,9 +2415,39 @@
       : "The institutions' targets added up; each is " + fmtInt(Math.max(0, Number(rule.n) || 0)) + ".";
   }
   // Actual for a count outcome, in the drill-in's shape (actualFtesOf's twin).
+  // THE STATEWIDE ACTUAL OF A COUNT OUTCOME (#4510 PR 1, Sam, 2026-12-10). The
+  // feed's statewide figure adds every institution, including those with no
+  // target (Calbright counts every noncredit exhibit in the state; the San Diego
+  // colleges with no noncredit share repeat what SD Cont. Ed counts), so "Actual
+  // 723 of a 424 target" read as 170% while about 37% of the funding was earned.
+  // This adds only the institutions that make up the target (a noncredit share
+  // and a target not pending), each up to its own target. null when none has one.
+  function ncStatewideCounted(p) {
+    var s = { x: 0, y: 0, n: 0, N: 0, raw: 0 };
+    oneRoster().forEach(function (col) {
+      if (!(instSplit(col).nc > 0) || countTargetPending(col, p)) return;
+      var t = countTarget(col, p);
+      if (!(t > 0)) return;
+      var fr = earnFraction(col, p);
+      var a = fr.status === "earned" ? Number(fr.actual) || 0 : 0;
+      s.N += 1; s.y += t; s.raw += a; s.x += Math.min(a, t);
+      if (a >= t) s.n += 1;
+    });
+    return s.N ? s : null;
+  }
   function actualCountOf(f, p) {
     var fr = f.fr || {};
     var unit = function (v) { return fmtInt(v) + " " + ncUnitWord(p, v === 1 ? 1 : 2); };
+    var sw = f.statewide && fr.status === "earned" ? ncStatewideCounted(p) : null;
+    if (sw) {
+      var pf0 = perf(), all = pf0 && pf0.statewide && fr.meas ? pf0.statewide[fr.meas.src] : null;
+      return { text: "Counted toward targets: " + fmtInt(sw.x) + " of " + fmtInt(sw.y) + " · " +
+          fmtInt(sw.n) + " of " + fmtInt(sw.N) + " institutions at target",
+        val: sw.x, measured: true, statewide: true,
+        tip: "Raw count: " + unit(sw.raw) + " at the " + fmtInt(sw.N) + " institutions with a target" +
+          (all != null && Number(all) !== sw.raw ? " (" + unit(Number(all)) + " counting the institutions with no target)" : "") +
+          ". Each institution counts toward its own target up to that target." };
+    }
     if (fr.status === "earned") {
       return { text: "Actual " + unit(fr.actual), val: fr.actual, measured: true,
         tip: fmtPctTrim(f.target > 0 ? fr.actual / f.target : 0) + " of the target" };
@@ -4068,28 +4098,92 @@
   // edit the explainer's passages"): Bold and Italic, **two** and *one*
   // asterisks, on top of the plain text each block already took.
   var TEXT_BLOCKS = {
-    about:         { label: "the introduction", rows: 9, marks: true },
-    reading:       { label: "Reading the funding", rows: 5, marks: true },
-    elig_intro:    { label: "the eligibility introduction", rows: 3, marks: true },
-    req_after:     { label: "the sentence under the minimum conditions", rows: 3, marks: true },
-    nc_rules:      { label: "the noncredit funding rules", rows: 7, marks: true },
-    college_intro: { label: "the institution table introduction", rows: 4, marks: true },
-    timing_note:   { label: "the timeline note", rows: 2, marks: true },
-    faq:           { label: "the frequently asked questions", rows: 24, marks: true },
+    about:         { label: "the introduction", rows: 9, marks: true, audience: "public" },
+    reading:       { label: "Reading the funding", rows: 5, marks: true, audience: "internal" },
+    elig_intro:    { label: "the eligibility introduction", rows: 3, marks: true, audience: "public" },
+    req_after:     { label: "the sentence under the minimum conditions", rows: 3, marks: true, audience: "public" },
+    nc_rules:      { label: "the noncredit funding rules", rows: 7, marks: true, audience: "internal" },
+    college_intro: { label: "the institution table introduction", rows: 4, marks: true, audience: "internal" },
+    timing_note:   { label: "the timeline note", rows: 2, marks: true, audience: "public" },
+    faq:           { label: "the frequently asked questions", rows: 24, marks: true, audience: "public" },
     // The email Accept opens to a requester, one for both kinds (responseEmailHtml).
-    accept_email:  { label: "the response email", rows: 13 },
+    accept_email:  { label: "the response email", rows: 13, audience: "internal" },
     // ── THE PUBLIC PAGE'S OWN COPIES (Sam, 2026-10-15, call 2: "Separate all
     // four") ── funding-model/ borrowed these from the Internal view, so an edit
     // made for one reached the other. Each starts from what colleges read that
     // day (the published scenario held no override for the first three, read
     // 2026-10-15, config 4134dde0), so a college saw no change. `x_about` is
     // the page's Introduction (call 3: "Add both"), see pageTextDefaultPlain().
-    x_table_intro: { label: "the public page's institution table introduction", rows: 4, marks: true, page: "institutions" },
-    x_timing_note: { label: "the public page's Timeline note", rows: 2, marks: true, page: "timeline" },
-    x_faq:         { label: "the public page's frequently asked questions", rows: 24, marks: true, page: "questions" },
-    x_about:       { label: "the public page's Introduction", rows: 9, marks: true, page: "intro" }
+    x_table_intro: { label: "the public page's institution table introduction", rows: 4, marks: true, page: "institutions", audience: "public" },
+    x_timing_note: { label: "the public page's Timeline note", rows: 2, marks: true, page: "timeline", audience: "public" },
+    x_faq:         { label: "the public page's frequently asked questions", rows: 24, marks: true, page: "questions", audience: "public" },
+    x_about:       { label: "the public page's Introduction", rows: 9, marks: true, page: "intro", audience: "public" }
   };
   function isPageCopy(key) { return !!(TEXT_BLOCKS[key] && TEXT_BLOCKS[key].page); }
+  // ── WHERE EACH PASSAGE SHOWS (Sam, 2026-12-10, 6:51 AM PT; #4513 PR 1) ────
+  // His FAQ edits went into the tab's own copy and never reached the public
+  // page. Every block declares its audience: "public" (the x_ copies, the
+  // eligibility introduction, My CPL Funding's passages) or "internal" (Reading
+  // the funding, the noncredit rules, the table introduction, the response
+  // email, the memo's passages). Each editor on the tab says which in words
+  // (audienceChipHtml). The four old keys below are public, and edit their x_
+  // copy once #4513 PR 3 lands; the map is declared here and read by nothing
+  // yet. college_intro is not in it: the tab's table has columns the public
+  // one does not, so its introduction stays its own (#4513 correction 5).
+  var TEXT_ALIAS = { faq: "x_faq", about: "x_about", req_after: "x_req_note", timing_note: "x_timing_note" };
+  function textAudience(key) { return TEXT_BLOCKS[key] ? TEXT_BLOCKS[key].audience || null : null; }
+  // Whether the public page shows this key's words today. An old key waiting on
+  // its alias keeps its own words on the tab, so it shows only where the page's
+  // copy still follows it: the Introduction, until x_about is saved.
+  function textShowsPublic(key) {
+    if (textAudience(key) !== "public") return false;
+    if (!Object.prototype.hasOwnProperty.call(TEXT_ALIAS, key)) return true;
+    return key === "about" && !textIsCustom("x_about");
+  }
+  // The chip beside an editor: plain words, never on a public rendering (only
+  // proseBlockHtml's signed-in branch calls it).
+  function audienceChipHtml(key) {
+    ensureAudienceCss();
+    if (textShowsPublic(key)) {
+      return '<span class="cplfund-aud" data-audience="public">Shows on the public page</span>' +
+        '<a class="cplfund-aud-link" href="#implementation-funding/public" data-textpreview="' + esc(key) + '">Preview the public page</a>';
+    }
+    return '<span class="cplfund-aud" data-audience="internal">Internal only: colleges do not see this</span>';
+  }
+  // The receipt under a passage just saved: it says where the words went.
+  // Shown once the save settles (offline, at once), never while it is in flight
+  // or refused.
+  function textSaveReceiptHtml(key) {
+    if (state.textSaved !== key) return "";
+    if (!(savingState === "saved" || (savingState === "" && !remoteEnabled()))) return "";
+    var words = !textShowsPublic(key) ? "Saved."
+      : activeScenario === realPublishedScenario() ? "Saved. The public page shows this now."
+      : "Saved. This scenario is not the one colleges see.";
+    return '<span class="dk" role="status" data-textreceipt="' + esc(key) + '">' + words + "</span>";
+  }
+  // The editor's name for a screen reader, with where it shows.
+  function editorLabel(key) {
+    var meta = TEXT_BLOCKS[key] || { label: key };
+    return textShowsPublic(key) ? "Public explainer: " + meta.label + " (shows on the public funding page)"
+      : meta.label + " (internal only)";
+  }
+  // Injected only where a chip is drawn, so a public page's head never changes
+  // (the ensureCerScopeCss pattern; both HTMLs stay identical, Rule 4).
+  var AUD_CSS_ID = "cpl-funding-aud-css";
+  function ensureAudienceCss() {
+    if (typeof document === "undefined" || document.getElementById(AUD_CSS_ID)) return;
+    var s = document.createElement("style");
+    s.id = AUD_CSS_ID;
+    s.textContent = [
+      ".cplfund-aud { color: var(--text-muted); font-size: .78rem; font-weight: 600; }",
+      ".cplfund-aud-link { color: var(--cobalt); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; " +
+        "display: inline-flex; align-items: center; min-height: 24px; }",
+      ".cplfund-aud-link:hover { color: var(--seal-blue-text, var(--cobalt)); text-decoration-thickness: 2px; }",
+      ".cplfund-aud-link:focus-visible { outline: 2px solid var(--gold-accent); outline-offset: 2px; }",
+      ".cplfund-aud-note { flex-basis: 100%; color: var(--text-body); font-size: .78rem; }"
+    ].join("\n");
+    document.head.appendChild(s);
+  }
   // ⚠️ THE INTRODUCTION FOLLOWS THE TAB'S UNTIL IT IS SAVED HERE. The published
   // scenario holds Sam's own Introduction as an override of `about`, and the
   // copy is seeded from it by reading it, not by writing a second copy into the
@@ -4548,8 +4642,10 @@
     "courses (the greater of 2 and 5%, capped at 10), and a noncredit Career Exploration and CPL Portfolio course " +
     "developed, adapted or documented, designed to offer credit toward an academic pathway leading to career " +
     "attainment.</li>" +
-    "<li>An exhibit counts when it is based on a noncredit course or certificate (credit by exam or a mirrored " +
-    "course), an industry credential, a not-for-credit course or certificate, or a portfolio.</li>" +
+    "<li>An exhibit counts when MAP lists its mode of learning as Noncredit and types it Credit By Exam, Industry " +
+    "Certification or Portfolio Review. An exhibit of any type also counts when it mirrors a noncredit course (its " +
+    "title, or the title of a credit course it targets, matches a CDCP course at the institution) or carries a " +
+    "credential the program&rsquo;s courses name.</li>" +
     "<li><strong>Reported, not funded:</strong> the count of former noncredit students awarded CPL credit, from the " +
     "college&rsquo;s own student information system, on the annual attestation.</li>" +
     "</ul>"; }
@@ -4915,7 +5011,7 @@
   var EXPLAINER_BY_KEY = {};
   EXPLAINER_BLOCKS.forEach(function (b) {
     EXPLAINER_BY_KEY[b.key] = b;
-    TEXT_BLOCKS[b.key] = { label: b.title + ": " + b.where.toLowerCase(), rows: b.rows, rich: true };
+    TEXT_BLOCKS[b.key] = { label: b.title + ": " + b.where.toLowerCase(), rows: b.rows, rich: true, audience: "public" };
   });
   // ── MY CPL FUNDING'S TEXT (Sam, 2026-10-15, call 8: "Let me edit the My
   //    College text blocks the way I edit the explainer's passages") ────────
@@ -5031,7 +5127,7 @@
   MC_BLOCKS.forEach(function (b) {
     MC_BY_KEY[b.key] = b;
     if (b.how) HOW_BY_KIND[b.how] = b;
-    TEXT_BLOCKS[b.key] = { label: "My CPL Funding: " + b.where.toLowerCase(), rows: b.rows || 3, rich: true };
+    TEXT_BLOCKS[b.key] = { label: "My CPL Funding: " + b.where.toLowerCase(), rows: b.rows || 3, rich: true, audience: "public" };
   });
   // The How to meet it passages, rendered as blocks: paragraphs, numbered and
   // bulleted lists, links, bold and italic, and this institution's figures.
@@ -5567,8 +5663,11 @@
     if (editing) {
       var draft = state.textDraft[key] != null ? state.textDraft[key] : textPlain(key);
       html += '<textarea class="cplfund-prose-ta" data-textarea="' + esc(key) + '" rows="' + meta.rows +
-        '" aria-label="Edit ' + esc(meta.label) + '">' + esc(draft) + "</textarea>" +
+        '" aria-label="Edit ' + esc(editorLabel(key)) + '">' + esc(draft) + "</textarea>" +
         '<div class="cplfund-prose-ctl">' +
+        // The line above Save when these words would not reach colleges yet (#4513 PR 1).
+        (textShowsPublic(key) && activeScenario !== realPublishedScenario()
+          ? '<p class="cplfund-aud-note" data-audnote="' + esc(key) + '">This scenario is not the one colleges see.</p>' : "") +
         // Bold and Italic (Sam, 2026-10-14: "How do I change a bold font in the
         // text when editing?"). The passages always took **bold** and *italic*;
         // these put the marks around the selected words so nobody has to know.
@@ -5583,6 +5682,7 @@
         '<button type="button" class="cplfund-textbtn primary" data-textsave="' + esc(key) + '">Save</button>' +
         '<button type="button" class="cplfund-textbtn" data-textcancel="' + esc(key) + '">Cancel</button>' +
         (custom ? '<button type="button" class="cplfund-textbtn" data-textreset="' + esc(key) + '">Restore the default text</button>' : "") +
+        audienceChipHtml(key) +
         (key === "faq" ? '<span class="dk">Start each question on its own line with Q: and put its answer in the paragraphs below it. A line that starts with ## names the group the questions below it belong to.</span>' : "") +
         (TEXT_BLOCKS[key] && TEXT_BLOCKS[key].rich
           ? '<span class="dk">Plain text. Select words and press Bold or Italic, or type **two asterisks** on each side for bold ' +
@@ -5599,7 +5699,8 @@
       if (canEdit) {
         html += '<div class="cplfund-prose-ctl">' +
           '<button type="button" class="cplfund-textbtn" data-textedit="' + esc(key) + '">Edit</button>' +
-          (custom ? '<span class="dk">Customized text.</span>' : "") + "</div>";
+          audienceChipHtml(key) +
+          (custom ? '<span class="dk">Customized text.</span>' : "") + textSaveReceiptHtml(key) + "</div>";
       }
     }
     return html + "</div>";
@@ -5654,7 +5755,8 @@
     "data-ncostratadd", "data-ncostratdel", "data-ncgoal",
     "data-priodrag", "data-priopos",
     "data-pooladd", "data-pooldel", "data-poolhide", "data-poolshow", "data-poolkind",
-    "data-textedit", "data-textsave", "data-textcancel", "data-textreset", "data-textarea",
+    "data-textedit", "data-textsave", "data-textcancel", "data-textreset", "data-textarea", "data-textpreview",
+    "data-audience", "data-audnote", "data-textreceipt",
     "data-secrename", "data-sectitle", "data-sectitlesave", "data-sectitlecancel", "data-cardrename",
     "data-sectitlereset",
     "data-projsel", "data-projadd", "data-projrelease", "data-priogoal", "data-priosrc",
@@ -10674,7 +10776,7 @@
       var pending = countTargetPending(null, p);
       var tgt = pending ? null : sysTarget(p, slot);
       var fr = earnFraction(null, p);
-      var act = actualCountOf({ fr: fr, target: tgt }, p);
+      var act = actualCountOf({ fr: fr, target: tgt, statewide: true }, p);
       var keys = (p.goals || []).filter(function (k) { return !!goalByKey(k); });
       var titleHtml = ro ? esc(p.title)
         : edText("nc-title", p.title, { slot: slot, idx: i, cls: "cplfund-prio-title-input", label: p.label + " title", placeholder: "Title" });
@@ -10712,8 +10814,8 @@
           (ro ? "" : ncRuleEditHtml(slot, i, p)) +
           '<p class="nums">' + esc(countTargetWords(null, p)) + "</p>") +
         cardSectionHtml("Progress", q.ncCap > 0 ? fmtMoney(q.ncEarned) + " &middot; " + fmtPctTrim(q.ncEarned / q.ncCap) : "TBA",
-          '<p class="nums dk"' + (act.measured ? "" : ' title="' + esc(TBA_TIP) + '"') + ">" +
-            (act.measured ? esc(act.text) + " statewide." : "Actual: TBA.") + "</p>" +
+          '<p class="nums dk"' + (act.measured ? (act.statewide ? ' title="' + esc(act.tip) + '"' : "") : ' title="' + esc(TBA_TIP) + '"') + ">" +
+            (act.measured ? esc(act.text) + (act.statewide ? "." : " statewide.") : "Actual: TBA.") + "</p>" +
           (q.ncCap > 0
             ? '<p class="nums cplfund-earned-line" title="' + esc("Demonstrated: what institutions have demonstrated statewide on this outcome to date, whether or not each has met the noncredit share's minimum conditions. Total Possible: the noncredit funding on this outcome, every institution's share added up.") + '">' +
               "Demonstrated: <strong>" + fmtMoney(q.ncEarned) + "</strong> of " + fmtMoney(q.ncCap) +
@@ -11951,7 +12053,7 @@
     // ncSourceByMilestone() never pairs an origination twin onto them, and
     // prioGoals() reads the outcome's own stored goals instead.
     nc_exh:    { label: "Exhibits built or adopted for the noncredit program", unit: "count", lane: "nc", milestone: "exhibit", outcome: true,
-                 basis: "MAP exhibits credited to the institution's noncredit program: MAP lists its mode of learning as Noncredit, the exhibit names a noncredit course, its target course mirrors a noncredit course, its credential is one the program's courses name, or the college lists it on its noncredit attestation; an adopted statewide exhibit counts" },
+                 basis: "MAP exhibits credited to the institution's noncredit program: MAP lists its mode of learning as Noncredit and types it Credit By Exam, Industry Certification or Portfolio Review; or, of any type, the exhibit names a noncredit course, its target course mirrors a noncredit course, its credential is one the program's courses name, or the college lists it on its noncredit attestation; an adopted statewide exhibit counts" },
     nc_course: { label: "Noncredit CPL portfolio-development course", unit: "count", lane: "nc", milestone: "course", outcome: true,
                  basis: "a noncredit CPL portfolio-development course chaptered in a CDCP program in COCI (the college attests its control number; the COCI sync confirms it)" },
     // The denominator of NC-1's target rule, never a measure a priority pins.
@@ -12776,6 +12878,7 @@
     // curator choices showing)", flipping back to edit. Session-only.
     docType: "memo",    // memo | letter | report | brief
     textEditing: null,  // key of the prose block a signed-in reviewer is editing, else null
+    textSaved: null,    // key of the prose block just saved, for its receipt (#4513 PR 1), else null
     mailTplOpen: false, // the Response email fold, kept open across renders once opened
     cardRenaming: null, // card id whose custom-title field Rename opened (2026-09-24), else null
     textDraft: {},      // what they have typed so far, kept across the re-renders an edit triggers
@@ -14628,7 +14731,7 @@
         // institutions' summed, the target TBA while no denominator has landed.
         ncOut: ncFunds > 0.5 && outcomes ? { prios: agg.ncPs, figures: function (p, i) {
           var q = agg.perNc[i] || pp0;
-          return { target: countTargetPending(null, p) ? null : q.ncTarget, fr: earnFraction(null, p),
+          return { target: countTargetPending(null, p) ? null : q.ncTarget, fr: earnFraction(null, p), statewide: true,
             maxFunds: q.ncCap, actualFunds: q.ncEarned };
         } } : null,
         // Gray while no institution qualifies yet, as the Statewide row reads.
@@ -15496,7 +15599,7 @@
   var MEMO_BY_KEY = {};
   MEMO_BLOCKS.forEach(function (b) {
     MEMO_BY_KEY[b.key] = b;
-    TEXT_BLOCKS[b.key] = { label: "the memo: " + b.where, rows: b.rows || 4, rich: true };
+    TEXT_BLOCKS[b.key] = { label: "the memo: " + b.where, rows: b.rows || 4, rich: true, audience: "internal" };
   });
   // The explainer's Overview passage, read for a memorandum: one source, one
   // statutory statement, until the memo's own is saved.
@@ -18776,6 +18879,17 @@
       b.addEventListener("click", function () {
         var key = b.getAttribute("data-textedit");
         state.textEditing = key; delete state.textDraft[key];
+        state.textSaved = null;
+        render();
+      });
+    });
+    // Preview the public page, beside a public passage's chip: the View
+    // control's Public page, in place (the link's address opens it anew).
+    document.querySelectorAll("#cplFundingMount [data-textpreview]").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+        e.preventDefault();
+        state.previewPublic = true; state.textSaved = null;
         render();
       });
     });
@@ -18785,6 +18899,7 @@
         var ta = document.querySelector('#cplFundingMount [data-textarea="' + key + '"]');
         state.textEditing = null; delete state.textDraft[key];
         savingState = "";
+        state.textSaved = key;
         setText(key, ta ? ta.value : "");
       });
     });
@@ -18826,14 +18941,14 @@
     });
     document.querySelectorAll("#cplFundingMount [data-textcancel]").forEach(function (b) {
       b.addEventListener("click", function () {
-        var key = b.getAttribute("data-textcancel");
+        var key = b.getAttribute("data-textcancel"); state.textSaved = null;
         state.textEditing = null; delete state.textDraft[key];
         render();
       });
     });
     document.querySelectorAll("#cplFundingMount [data-textreset]").forEach(function (b) {
       b.addEventListener("click", function () {
-        var key = b.getAttribute("data-textreset");
+        var key = b.getAttribute("data-textreset"); state.textSaved = null;
         state.textEditing = null; delete state.textDraft[key];
         savingState = "";
         setText(key, "", true);
@@ -19656,6 +19771,11 @@
     // Introduction and its Timeline note (call 3), as the page paints them.
     pageTextHtml: function (key) { return isPageCopy(key) ? textHtml(key) : ""; },
     pageTextKeys: function () { return Object.keys(TEXT_BLOCKS).filter(isPageCopy); },
+    // Where each passage shows (#4513 PR 1), for tests/cpl_funding_text_audience.test.js.
+    _textKeys: function () { return Object.keys(TEXT_BLOCKS); },
+    _textAudience: textAudience,
+    _textShowsPublic: textShowsPublic,
+    _textAlias: function () { return Object.assign({}, TEXT_ALIAS); },
     textMeta: function (key) {
       var m = TEXT_BLOCKS[key];
       return m ? { label: m.label, rows: m.rows || 4, rich: !!m.rich, marks: hasMarks(key), faq: key === "faq" || key === "x_faq",

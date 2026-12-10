@@ -66,7 +66,7 @@ create table if not exists public.cpl_library (
   constraint cpl_library_kind_ck     check (kind in ('deck', 'film', 'document', 'spreadsheet', 'visual')),
   constraint cpl_library_status_ck   check (status is null or status in ('requested', 'draft', 'approved', 'presented')),
   constraint cpl_library_seen_ck     check (seen_by is null or seen_by in ('team', 'colleges', 'public')),
-  constraint cpl_library_home_ck     check (home in ('drive', 'public_repo', 'vault', 'web', 'not_filed')),
+  constraint cpl_library_home_ck     check (home in ('drive', 'public_repo', 'vault', 'web', 'library', 'not_filed')),
   constraint cpl_library_filed_ck    check ((home = 'not_filed') = (url is null)),
   constraint cpl_library_url_ck      check (url is null or (url ~ '^https://' and char_length(url) <= 2000)),
   constraint cpl_library_versions_ck check (jsonb_typeof(versions) = 'array'),

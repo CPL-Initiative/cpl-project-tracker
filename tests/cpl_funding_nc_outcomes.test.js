@@ -226,11 +226,42 @@ const instNc = Array.from(doc.querySelectorAll("#cplFundTable tr.cplfund-row")).
   const a = T._alloc(tr.getAttribute("data-id").slice(2)) || {};
   return sum + (a.earned_nc || 0) + (a.held_nc || 0);
 }, 0);
-check("D8: the Statewide expand sums the institutions: the target 28 exhibits, the actual the feed's statewide figure, the funds what each institution's row shows",
-  !!s1 && s1.nc_award.line === "Target 28 exhibits" && s1.nc_current.line === "Actual 12 exhibits" &&
+// Since #4510 PR 1 (Sam, 2026-12-10) the statewide actual counts only the institutions that make up the target, each
+// up to its own target (Mt SAC 5 of 10, Alameda 0 of 2, Santa Barbara 7 of 10, NOCE 3 of 6), never the feed's 12.
+check("D8: the Statewide expand sums the institutions: the target 28 exhibits, the actual counted toward targets, the funds what each institution's row shows",
+  !!s1 && s1.nc_award.line === "Target 28 exhibits" &&
+  s1.nc_current.line === "Counted toward targets: 15 of 28 \u00b7 0 of 4 institutions at target" &&
   dollars(s1.nc_current.fig) >= dollars(c1.nc_current.fig) + dollars(c2.nc_current.fig) &&
   Math.abs(sysOut.reduce((t, r) => t + dollars(readCells(keys, r).nc_current.fig), 0) - instNc) <= 2 &&
   !s1.nc_current.gated);
+check("D8b: the statewide count's hover carries the raw count at the institutions with a target and the feed's figure",
+  !!s1 && /Raw count: 15 exhibits at the 4 institutions with a target \(12 exhibits counting the institutions with no target\)/.test(s1.nc_current.tip) &&
+  /13 exhibits to the target/.test(s1.nc_current.tip));
+const card0 = doc.querySelector('[data-nccard="0"]');
+const card0Line = card0 ? Array.from(card0.querySelectorAll("p.nums.dk")).find((el) => /Counted toward targets/.test(el.textContent)) : null;
+check("D8c: NC-1's card reads the same statewide label, its raw count in the hover, and no longer the feed's raw actual",
+  !!card0Line && card0Line.textContent === "Counted toward targets: 15 of 28 \u00b7 0 of 4 institutions at target." &&
+  /^Raw count: 15 exhibits at the 4 institutions with a target/.test(card0Line.getAttribute("title") || "") &&
+  !/Actual 12 exhibits/.test(flat(card0)));
+// An institution past its target counts up to it: Alameda 3 against a target of 2 adds 2 toward the target and 3 to
+// the raw count, and it is at target. A standalone with no denominator (no nc_cdcp) never enters the sum.
+(function () {
+  const d3 = freshDom(), w3 = d3.window;
+  const pf3 = JSON.parse(JSON.stringify(PERF));
+  pf3.colleges.Alameda.nc_exh = 3;
+  pf3.origination.in_scope.Calbright = { nc_exh: 99, nc_course: 0 };
+  w3.CPL_FUNDING_PERF = pf3;
+  const doc3 = boot(w3), T3 = w3.CPL_FUNDING_TAB;
+  const sh3 = T3._getShared();
+  T3._setShared(Object.assign({}, sh3, JSON.parse(JSON.stringify(OUTCOMES)), { pool: Object.assign({}, sh3.pool, { nc_portion_pct: 15 }) }));
+  T3.render();
+  const ds3 = openDrill(w3, doc3, "sys");
+  const r3 = ds3.rows.filter((r) => r.classList.contains("cplfund-ncoutrow"));
+  const c3 = r3.length ? readCells(keys, r3[0]) : null;
+  check("D8d: an institution past its target counts up to it, and one with no target never counts (17 of 28, 1 of 4, raw 18)",
+    !!c3 && c3.nc_current.line === "Counted toward targets: 17 of 28 \u00b7 1 of 4 institutions at target" &&
+    /Raw count: 18 exhibits at the 4 institutions with a target/.test(c3.nc_current.tip));
+})();
 const feet = Array.from(doc.querySelectorAll(".cplfund-dtl-foot")).map(flat);
 // Gone under the outcomes lane since 2026-10-28 (Sam struck it on a screenshot): the rows name their outcomes.
 check("D9: the drill-ins carry no closing rule line under the outcomes lane, and never the origination one",
