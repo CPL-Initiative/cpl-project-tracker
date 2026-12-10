@@ -2,15 +2,15 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 290,
-  "frees": 42181,
+  "rows": 292,
+  "frees": 41503,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
-   "colleges": 4,
-   "courses": 42181,
+   "colleges": 6,
+   "courses": 41503,
    "credentials": 881,
-   "other": 4678,
+   "other": 4682,
    "programs": 2197
   },
   "kinds": {
@@ -27,12 +27,12 @@
     "frees": 15632
    },
    "outline_source": {
-    "rows": 24,
-    "frees": 17245
+    "rows": 23,
+    "frees": 16520
    },
    "outline_reread": {
-    "rows": 41,
-    "frees": 6401
+    "rows": 42,
+    "frees": 6448
    },
    "programs_source_stale": {
     "rows": 1,
@@ -246,6 +246,10 @@
     "rows": 2,
     "frees": 4
    },
+   "registry_row_owed": {
+    "rows": 1,
+    "frees": 4
+   },
    "programs_rule_a_recall": {
     "rows": 1,
     "frees": 3
@@ -275,6 +279,10 @@
     "frees": 2
    },
    "outline_read_remainder": {
+    "rows": 1,
+    "frees": 2
+   },
+   "outline_source_lead": {
     "rows": 1,
     "frees": 2
    },
@@ -1113,33 +1121,6 @@
     "No source"
    ],
    "key": "outline_source_found|Cuyamaca College"
-  },
-  {
-   "kind": "outline_source",
-   "college": "College of the Sequoias",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census found no course outline system",
-   "found_on": "2026-12-06",
-   "frees": {
-    "n": 725,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "ACCT 001",
-    "ACCT 002",
-    "ACCT 210"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_source|College of the Sequoias"
   },
   {
    "kind": "outline_source",
@@ -3340,6 +3321,56 @@
    ],
    "from": "S777, COBIx's blocker on #4300 (head 898a84aa)",
    "recheck_note": "S785, 2026-12-09: A2 is complete and the daily build dropped WEXP M10HY from the inactive cards, so A3 is next. Its 50-course list (wexp_cleanup.csv, A3_no_today_mid rows) is not in this repo, GitHub or cpl_memory. A rebuild from the state list (no M-ID, coop status C or a work-experience title) does not match the ruling's counts (El Camino 26 against 24, Grossmont 42 against 2), so no course move is written from it. Waits on the list being committed under kb/reference/ by the Subjects bot, the one owner of that step (it holds the list); Sky then writes the course moves."
+  },
+  {
+   "kind": "outline_reread",
+   "college": "College of the Sequoias",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 47,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-12",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCT 001",
+    "ACCT 002",
+    "ACCT 210"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|College of the Sequoias",
+   "also": [
+    {
+     "key": "hunt-courses-sequoias-older-outlines-no-slos",
+     "source": "www.cos.edu Curriculum Committee outline PDFs, full read run 48490909051 (kb/course_outcomes/cos/read_48490909051_p1of1.json, shape none); COBIx's review of #4485 at d97de3dd",
+     "reason": "26 College of the Sequoias outlines print no SLOs, so each loads its objectives and no SLO row. 25 are older outlines (2014 to 2018, 22 of them dated 2017) that print one line, SLO: http://cos.edu/CO318, where the SLOs would be; the link is never followed. The read file flags each of the 25 objectives_only_slo_link, but the load (run 48515232472) did not carry that flag: the live objective rows carry pdf_outline_read only, so carrying it is a loader follow-up on this row. The 26th, HLTH 406 (2021), prints Course Objectives and no Course Outcomes heading and no link. The newest version of each outline is the one read (Sam, Dec 8), so nothing newer is on the list today. The row leaves when a newer outline with SLOs is read for each, or Sam resolves it.",
+     "owner": "COBI (Courses)",
+     "recheck_on": "2026-12-17"
+    },
+    {
+     "key": "hunt-courses-sequoias-19-no-outline",
+     "source": "kb/course_outline_index/index_48487405316.json (missing): the Curriculum Committee page's paged PDF list, 926 PDFs, 904 codes (index run 48487405316)",
+     "reason": "19 courses College of the Sequoias's loaded program records name have no outline on the index, so the full read never asked for them: AJ 130, ASCI 202, ASTR 010, BUS 297, CDEVC 1000, COMM 5, DRFT 204, FASH 146, GD 107, HSRV 120, HW 1, KINE 093, LING 011, PARA 204, PSY 010, SOCIC 1000, SSCI 25, WELD 107, WELD 161. Some are a code-spelling miss: the index key does not fold the record's CDEVC 1000 to the list's CDEV C1000 (common course numbering), and SOCIC 1000 reads the same way. The others are not checked yet (renumbered, inactive, or a list entry under another code). The row leaves when the index folds the common-number spelling and each course is read and loaded, or is shown to be no longer offered.",
+     "owner": "COBI",
+     "recheck_on": "2026-12-12"
+    },
+    {
+     "key": "hunt-courses-sequoias-common-number-no-objectives",
+     "source": "full read run 48490909051 (kb/course_outcomes/cos/read_48490909051_p1of1.json): rows with outcomes and no objectives",
+     "reason": "Five common-numbered College of the Sequoias outlines filed SLOs and no objectives: ASTR C1001, ECON C2001, ECON C2002, MATH C2210, MATH C2220. Whether the common-course outline template prints its objectives under another heading, or prints none, is not checked: open one filed row's lines_naming_a_list, then one PDF from a runner. If the template prints them under another heading it is a reader fix, tested on the filed rows.",
+     "owner": "COBI",
+     "recheck_on": "2026-12-12"
+    }
+   ]
   },
   {
    "area": "programs",
@@ -6254,6 +6285,34 @@
    "leaves_when": "each of the six captures is sent and kept-better, or closed with a recorded reason"
   },
   {
+   "area": "courses",
+   "id": "hunt-courses-collection-paths-butte-sequoias-rows",
+   "key": "hunt-courses-collection-paths-butte-sequoias-rows",
+   "kind": "registry_row_owed",
+   "college": "Statewide",
+   "source": "kb/reference/college_collection_paths.json (course SLOs and course objectives records for Butte College and College of the Sequoias); COBIx's ask 3 on #4474 and item 4 of the c75cfe09 review of #4485",
+   "reason": "The collection-path registry still reads Butte College's course SLOs as 'no public SLO source' (method none) and its objectives reader as not built, and College of the Sequoias's outline PDFs as having no index (method none, confidence 10). Both colleges now have an index, a full read and a live load: Butte report 213 (index 48487009175, read 48490034710, load 48504075857, objectives also filed as SLOs under source_butte_objectives_as_slos); Sequoias the Curriculum Committee page's paged PDF list (index 48487405316, read 48490909051). The four records need their source, method, reader path, load flag and last run date rewritten; the registry's dependents (cor_source_found.json, the Commons builders) are rebuilt on main.",
+   "examples": [
+    "Butte College, course SLOs: method none, 'login-only module'",
+    "College of the Sequoias, course SLOs: method none, 'no way to list file names'",
+    "College of the Sequoias, course objectives: confidence null"
+   ],
+   "found_on": "2026-12-10",
+   "recheck_on": "2026-12-11",
+   "owner": "COBI",
+   "frees": {
+    "n": 4,
+    "what": "registry records"
+   },
+   "actions": [
+    "Rewrite the four records",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S788n night run (the 06:12Z and 08:12Z firings of 2026-12-10)",
+   "leaves_when": "the four registry records name the loaded source and its runs"
+  },
+  {
    "kind": "outline_by_hand",
    "college": "Cabrillo College",
    "source": "The course outline of record for FT 165, FT 9, FT 166",
@@ -7172,6 +7231,35 @@
    "pillar": "Collect",
    "rank": 34,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-sjcc-clovis-outline-leads",
+   "key": "hunt-courses-sjcc-clovis-outline-leads",
+   "kind": "outline_source_lead",
+   "college": "Statewide",
+   "source": "COBIx's ask 4 on #4474: sjcc.curriqunet.com (San Jose City College) and Clovis Community College's outline lead",
+   "reason": "Two outline-source leads COBIx named on #4474 were not reached on the night of 2026-12-10: San Jose City College's public curriQunet host (sjcc.curriqunet.com) and Clovis Community College. Neither has an index run. Each takes one index run from an Actions runner, then a five-course trial.",
+   "examples": [
+    "San Jose City College: sjcc.curriqunet.com, no index run yet",
+    "Clovis Community College: lead named on #4474, no index run yet"
+   ],
+   "found_on": "2026-12-10",
+   "recheck_on": "2026-12-11",
+   "owner": "the CPL queue",
+   "frees": {
+    "n": 2,
+    "what": "colleges"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S788n night run (the 06:12Z firing of 2026-12-10), carried by the 08:12Z firing",
+   "leaves_when": "each host has an index run and a trial, or a verdict"
   },
   {
    "area": "programs",
