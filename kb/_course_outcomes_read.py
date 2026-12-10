@@ -1591,6 +1591,10 @@ def cos_pdf_parse(text: str) -> dict:
                            else "the outline printed no Course Outcomes heading")
         if slo_lines:
             out["slo_section_as_printed"] = slo_lines[:6]
+    if not outcomes or not objectives:
+        # A full read files no page text, so a row short of a list keeps the lines that name one, for the reader's fix.
+        out["lines_naming_a_list"] = [x.strip()[:120] for x in lines
+                                      if re.search(r"outcome|objective|\bSLOs?\b", x, re.I)][:8]
     return out
 
 
@@ -1617,7 +1621,15 @@ def host_page_text(report: str | None, text: str) -> str:
         if printed:
             keep.update(range(start, min(end + 1, len(lines))))
     if not keep:
-        return "[no Course Objectives or Course Outcomes heading in %d characters of PDF text]\n" % len(text or "")
+        # Neither heading as the newer outlines print it (sample 2, run 48489306860: four outlines from 2018 or
+        # older): the lines around each line that names outcomes or objectives, so a person can read the older
+        # shape; a line with an email address is left out.
+        named = [i for i, x in enumerate(lines) if re.search(r"outcome|objective|\bSLOs?\b", x, re.I)]
+        for i in named:
+            keep.update(range(max(0, i - 3), min(len(lines), i + 26)))
+        if not keep:
+            return "[no line names outcomes or objectives in %d characters of PDF text]\n" % len(text or "")
+        return "\n".join(lines[i] for i in sorted(keep) if "@" not in lines[i]) + "\n"
     return "\n".join(lines[i] for i in sorted(keep)) + "\n"
 
 

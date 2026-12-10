@@ -2,4 +2,4 @@ index=kb/course_outline_index/index_cos_sample2_s788n.json
 slugs=college_of_the_sequoias
 trial=4
 parts=1
-run=2026-12-10T06:40Z S788n College of the Sequoias sample 2 (#4474): four courses whose newest outline is from 2018 or older (BUS 295, HW 119, PEAC 002, SPAN 280), for the shape with only a link where the SLOs would be; four PDFs, 3 seconds apart; the page file keeps the two sections alone
+run=2026-12-10T06:44Z S788n College of the Sequoias sample 2, again (#4474): BUS 295, HW 119, PEAC 002, SPAN 280 (2018 or older). Run 48489306860 answered 200 on all four and found neither heading as the newer outlines print it, and its page files kept no text; this run files the lines around each line that names outcomes or objectives

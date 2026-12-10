@@ -113,7 +113,10 @@ check("a Sequoias trial's page file keeps the two sections alone: no proposer li
       and R.cos_pdf_parse(kept)["outcomes"] == R.cos_pdf_parse(whole)["outcomes"]
       and R.cos_pdf_parse(kept)["objectives"] == R.cos_pdf_parse(whole)["objectives"] and len(R.cos_pdf_parse(kept)["outcomes"]) == 3, kept[:200])
 check("an outline with neither heading files one line that says so",
-      R.host_page_text(OUTLINES + "X.pdf", "Proposer:\nA Person person@cos.edu\n").startswith("[no Course Objectives"))
+      R.host_page_text(OUTLINES + "X.pdf", "Proposer:\nA Person person@cos.edu\n").startswith("[no line names"))
+older = R.host_page_text(OUTLINES + "X.pdf", "A Person person@cos.edu\nOBJECTIVES\nA. Swim.\n" + "x\n" * 40 + "the end\n")
+check("an older outline with neither heading files the lines around each line that names a list, no email line",
+      "OBJECTIVES" in older and "A. Swim." in older and "@" not in older and "the end" not in older, older[:80])
 check("another host's page file is its whole text",
       R.host_page_text("https://www.gavilan.edu/committee/curriculum/docs/cor/ACCT/ACCT_103.pdf", whole) == whole)
 old = [n for n, w in EXPECT.items() if w.get("load_flag")]
