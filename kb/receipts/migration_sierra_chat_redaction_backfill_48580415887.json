@@ -1,0 +1,27 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-09_sierra_chat_redaction_backfill.sql",
+ "name": "sierra_chat_redaction_backfill",
+ "version": "20261210152821",
+ "sha256": "6e427ee9045140e65b1db3d6294d49543419b40774567276eb533513251f90be",
+ "run": "48580415887",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.chat_interactions": 8132,
+   "public.sierra_feedback": 90
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.chat_interactions": "public.chat_interactions_backup_m20261210152821",
+   "public.sierra_feedback": "public.sierra_feedback_backup_m20261210152821"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}
