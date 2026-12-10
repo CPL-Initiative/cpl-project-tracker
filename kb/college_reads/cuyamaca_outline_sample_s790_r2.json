@@ -1,0 +1,49 @@
+{
+ "_readme": "S790 #4449 round 2: four Cuyamaca subject pages (History, Automotive, Child Development, ESL), to name real outline PDFs (and their -addition files) for round 3. Writes nothing.",
+ "college": "Cuyamaca College",
+ "questions": {
+  "sample": "Issue #4449 sample-first: per outline, the SLO count, the objective count, the printed date, and any layout oddity."
+ },
+ "keywords": [
+  "Student\\s+Learning\\s+Outcome",
+  "Course\\s+Objectives",
+  "Specific\\s+Instructional\\s+Objectives",
+  "Effective\\s+Term",
+  "Curriculum\\s+Committee\\s+Approval",
+  "Revised"
+ ],
+ "pages": [
+  {
+   "url": "https://www.cuyamaca.edu/committees/curriculum/outlines/hist.php",
+   "answers": [
+    "sample"
+   ],
+   "links": "\\.pdf",
+   "links_cap": 200
+  },
+  {
+   "url": "https://www.cuyamaca.edu/committees/curriculum/outlines/auto.php",
+   "answers": [
+    "sample"
+   ],
+   "links": "\\.pdf",
+   "links_cap": 200
+  },
+  {
+   "url": "https://www.cuyamaca.edu/committees/curriculum/outlines/cd.php",
+   "answers": [
+    "sample"
+   ],
+   "links": "\\.pdf",
+   "links_cap": 200
+  },
+  {
+   "url": "https://www.cuyamaca.edu/committees/curriculum/outlines/esl.php",
+   "answers": [
+    "sample"
+   ],
+   "links": "\\.pdf",
+   "links_cap": 200
+  }
+ ]
+}
