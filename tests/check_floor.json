@@ -431,6 +431,7 @@
     "cpl_funding_outcomes_follow_institution.test.js": 24,
     "cpl_funding_step_two_view.test.js": 21,
     "library.test.js": 294,
+    "library_add_wash_buttons.test.js": 29,
     "library_any_file.test.js": 53,
     "library_pictures.test.js": 44,
     "library_storage_bucket.test.js": 22,

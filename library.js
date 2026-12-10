@@ -806,6 +806,26 @@
       "@media (max-width:560px){" + R + " .lib-bbar{max-height:92vh;}" + R + " .lib-bprev{grid-template-columns:minmax(0,1fr);}" +
         R + " .lib-rprev{grid-template-columns:minmax(0,1fr);}" +
         R + " .lib-findbox input[type=search]{padding-right:130px;}}",
+      // ── Issue 4501, piece 1 (Sam's rulings 5 and 6, Dec 9, 2026) ──
+      // The white-to-light-blue wash is the Library's standing background, copied from library/index.html's body; the
+      // Add panel and its inner blocks are white, and the panel's head is the pale-blue strip.
+      "#tab-library{background-color:var(--lib-page);background-image:linear-gradient(180deg,var(--lib-wash-top) 0,var(--lib-page) 38rem,var(--lib-page-end) 100%);}",
+      R + " .lib-panel{background:var(--surface-opaque);}",
+      R + " .lib-panel > h2.lib-h{margin:-18px -18px 0;padding:12px 18px;border-radius:8px 8px 0 0;background:var(--lib-head-bg);border-bottom:1px solid var(--border);}",
+      R + " .lib-panel .lib-drop{background:var(--surface-opaque);}",
+      // One filled seal-blue button finishes each step of Add, at least 40px tall; every other control there is an
+      // underlined word (the house rule, Sam, 2026-10-09).
+      R + " .lib-panel .lib-btn{min-height:24px;padding:0 2px;border:0;border-radius:0;background:none;color:var(--accent-link);font-weight:400;" +
+        "text-decoration:underline;text-underline-offset:3px;}",
+      R + " .lib-panel .lib-btn:hover{background:none;text-decoration-thickness:2px;}",
+      R + " .lib-panel .lib-btn[disabled]{color:var(--text-muted);text-decoration:none;}",
+      R + " .lib-panel .lib-btn.primary{min-height:40px;padding:8px 18px;border:1px solid var(--lib-primary-edge);border-radius:6px;background:var(--lib-primary);" +
+        "color:var(--lib-on-primary);font-weight:600;text-decoration:none;transition:background-color .15s ease;}",
+      R + " .lib-panel .lib-btn.primary:hover{background:var(--lib-primary-hover);}",
+      R + " .lib-panel .lib-btn.primary[disabled]{background:var(--lib-primary);color:var(--lib-on-primary);}",
+      R + " .lib-panel .lib-btn:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;}",
+      // A phone's tap target is 44px (the acceptance checks of issue 4501).
+      "@media (max-width:560px){" + R + " .lib-panel .lib-btn{min-height:44px;}" + R + " .lib-panel .lib-btn.primary{min-height:44px;}}",
       "@media (prefers-reduced-motion:reduce){" + R + " *{transition:none!important;animation:none!important;}}"
     ].join("\n");
     var st = document.createElement("style");
@@ -3009,6 +3029,9 @@
     return '<div class="lib-tpls" role="group" aria-labelledby="lib-tpls-h"><p class="lib-line" id="lib-tpls-h">Start from a template</p><div class="lib-next">' +
       t.map(function (r) { return word("data-fromit", r.id, r.title, false, ": start something new from it"); }).join("") + "</div></div>";
   }
+  // One filled button per step of Add (#4501 piece 1, Sam's ruling 5): while a later step is open under the box (the
+  // remediation report or the File form), that step's action is the filled one and Start reads as an underlined word.
+  function addLaterStep() { return !!(state.rem || state.form); }
   function panelHtml() {
     var pk = state.pick, pr = state.piece ? byId(state.piece) : null, pu = pr ? state.pieceUse : null;
     var useRow = function (v, label) {
@@ -3054,7 +3077,7 @@
       (isNew ? newFields() : "") +
       (isNew ? dupAskHtml() : "") +
       '<div class="lib-panelfoot"><p class="lib-line">' + esc(foot) + "</p>" +
-      '<button type="button" class="lib-btn primary" id="lib-go"' + (state.busy ? " disabled" : "") + ">Start</button></div>";
+      '<button type="button" class="lib-btn' + (addLaterStep() ? "" : " primary") + '" id="lib-go"' + (state.busy ? " disabled" : "") + ">Start</button></div>";
     return '<section class="lib-panel" aria-labelledby="lib-panel-h"><h2 class="lib-h" id="lib-panel-h">Create or Remediate a Document</h2>' +
       '<div class="lib-drop" id="lib-drop">' +
       (pr ? pieceHtml(pr) : "") + inputs + chooser + (pr || pk ? "" : templatesHtml()) + picked + asks +
@@ -3243,8 +3266,10 @@
       (picNeeds().length > 1 ? '<div class="lib-actions-row"><button type="button" class="lib-btn" data-remaiall="1"' + (rm.aiAll ? " disabled" : "") + ">" + (rm.aiAll ? "Reading the pictures&hellip;" : "Redraft every picture") + "</button></div>" : "") +
       (picNeeds().length ? '<p class="lib-hint">Each draft sends one picture and its ' + remPlace(rm) + "\'s words to Claude; nothing else in the file leaves this browser. Never use it on a picture of a student\'s record.</p>" : "") +
       "</div></div>" + notesHtml(rm) +
-      '<div class="lib-actions-row">' + (canGo ? '<button type="button" class="lib-btn primary" data-remgo="1"' + (state.busy ? " disabled" : "") + ">Download the remediated file</button>" : "") +
-      '<button type="button" class="lib-btn" data-remfile="1">File it in the Library</button></div>' +
+      // The report's one filled button (#4501 piece 1): Download, or File it where a PDF cannot be written; neither once
+      // the File form is open below, whose Add then finishes the step.
+      '<div class="lib-actions-row">' + (canGo ? '<button type="button" class="lib-btn' + (state.form ? "" : " primary") + '" data-remgo="1"' + (state.busy ? " disabled" : "") + ">Download the remediated file</button>" : "") +
+      '<button type="button" class="lib-btn' + (canGo || state.form ? "" : " primary") + '" data-remfile="1">File it in the Library</button></div>' +
       '<p class="lib-hint">' + (pdf
         ? "The title, the language and the title display are written into the PDF here; its tags, which a screen reader follows, come only from the deck or document it was exported from. The Chancellor\'s Office review still decides what is certified."
         : "Save the PDF from PowerPoint, Word or Excel with document structure tags turned on, so the fixes carry into it. The Chancellor\'s Office review still decides what is certified.") + "</p>" +
