@@ -225,7 +225,11 @@ const FIG = (n) => '<figure class="shot"><a href="img/' + n + '.webp" target="_b
     const fn = fs.readFileSync("chatbox/supabase/functions/library-revise-draft/index.ts", "utf8");
     check("F ⭐ the function reads the piece's pictures with the caller's credential, never one left out", /cpl_library_pictures\?library_id=eq\.\$\{libraryId\}&left_out=is\.false/.test(fn));
     check("F a picture whose bytes are not the type it claims is not sent to the model", /p\.mime === "image\/webp" && \/\^UklGR\/\.test\(p\.data\)/.test(fn));
-    check("F ⭐ it shows them to the model as images and adds the picture rules", /type: "image", source: \{ type: "base64"/.test(fn) && (fn.match(/pictures\.length \? PICTURE_RULES : ""/g) || []).length === 2);
+    check("F ⭐ it shows them to the model as images and adds the picture rules", /type: "image", source: \{ type: "base64"/.test(fn) && // Three paths add the rules: the edit (line ~172), a new piece's plan and parts (ctx.pictures, #4523), and a new piece in one call.
+      /INSTRUCTIONS \+ STUDENT_RULE \+ TOOL_RULES \+ \(pictures\.length \? PICTURE_RULES : ""\)/.test(fn) &&
+      /STUDENT_RULE \+ TOOL_RULES \+ \(ctx\.pictures\.length \? PICTURE_RULES : ""\)/.test(fn) &&
+      /NEW_INSTRUCTIONS \+ STUDENT_RULE \+ TOOL_RULES \+ \(pictures\.length \? PICTURE_RULES : ""\)/.test(fn) &&
+      (fn.match(/pictures\.length \? PICTURE_RULES : ""/g) || []).length === 3);
     check("F ⭐ markers are placed after the model's work passed its checks, on both paths", /const done = applyEdits\(page, ans\.edits\);[\s\S]{0,200}placePictures\(done\.html/.test(fn) && /buildNewPage\(starter, r\.slug, ans\);[\s\S]{0,300}placePictures\(built\.html/.test(fn));
     // The first piece published from the card carried sidebar.js?v=ec58e874 into the repo: the starter was read off Pages.
     check("F ⭐ a page read off Pages loses its version stamps before a draft is made from it",
