@@ -1,0 +1,3639 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "sjcc",
+ "load_run": "48534225227",
+ "reads": [
+  "kb/course_outcomes/sjcc/read_48526216401_p1of1.json"
+ ],
+ "kind": "slo",
+ "held_back": 77,
+ "posted": 603,
+ "inserted": 603,
+ "kept": 0,
+ "skipped": 0,
+ "skipped_rows": [],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 128110,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ACCTG 020"
+  },
+  {
+   "id": 128111,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ACCTG 021"
+  },
+  {
+   "id": 128112,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ACCTG 030"
+  },
+  {
+   "id": 128113,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ACCTG 050"
+  },
+  {
+   "id": 128114,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ACCTG 062"
+  },
+  {
+   "id": 128115,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ACCTG 063"
+  },
+  {
+   "id": 128116,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ACCTG 097"
+  },
+  {
+   "id": 128117,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ACCTG 098"
+  },
+  {
+   "id": 128118,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ACCTG 101"
+  },
+  {
+   "id": 128119,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ACCTG 138"
+  },
+  {
+   "id": 128120,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ADS 070"
+  },
+  {
+   "id": 128121,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ADS 071"
+  },
+  {
+   "id": 128122,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ADS 072"
+  },
+  {
+   "id": 128123,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ADS 073"
+  },
+  {
+   "id": 128124,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ADS 074"
+  },
+  {
+   "id": 128125,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ADS 075A"
+  },
+  {
+   "id": 128126,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ADS 076"
+  },
+  {
+   "id": 128127,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ADS 077A"
+  },
+  {
+   "id": 128128,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ADS 077B"
+  },
+  {
+   "id": 128129,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ADS 078"
+  },
+  {
+   "id": 128130,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ADS 079"
+  },
+  {
+   "id": 128131,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ADS 138"
+  },
+  {
+   "id": 128132,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "AIRC 121"
+  },
+  {
+   "id": 128133,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "AIRC 122"
+  },
+  {
+   "id": 128134,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "AIRC 131"
+  },
+  {
+   "id": 128135,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "AIRC 132"
+  },
+  {
+   "id": 128136,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "AIRC 133"
+  },
+  {
+   "id": 128137,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "AIRC 138"
+  },
+  {
+   "id": 128138,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "AIRC 141"
+  },
+  {
+   "id": 128139,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "AIRC 142"
+  },
+  {
+   "id": 128140,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "AIRC 145"
+  },
+  {
+   "id": 128141,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "AJ 010"
+  },
+  {
+   "id": 128142,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "AJ 011"
+  },
+  {
+   "id": 128143,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "AJ 013"
+  },
+  {
+   "id": 128144,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "AJ 014"
+  },
+  {
+   "id": 128145,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "AJ 015"
+  },
+  {
+   "id": 128146,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "AJ 016"
+  },
+  {
+   "id": 128147,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "AJ 019"
+  },
+  {
+   "id": 128148,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "AJ 110"
+  },
+  {
+   "id": 128149,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "AJ 111"
+  },
+  {
+   "id": 128150,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "AJ 112"
+  },
+  {
+   "id": 128151,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "AJ 113"
+  },
+  {
+   "id": 128152,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "AJ 115"
+  },
+  {
+   "id": 128153,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "AJ 116"
+  },
+  {
+   "id": 128154,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "AJ 125"
+  },
+  {
+   "id": 128155,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "AJ 127"
+  },
+  {
+   "id": 128156,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "AJ 128"
+  },
+  {
+   "id": 128157,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "AJ 129"
+  },
+  {
+   "id": 128158,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "AJ 131"
+  },
+  {
+   "id": 128159,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "AJ 132"
+  },
+  {
+   "id": 128160,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "AJ 133"
+  },
+  {
+   "id": 128161,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "AJ 138"
+  },
+  {
+   "id": 128162,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "AJ 139"
+  },
+  {
+   "id": 128163,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ANTH 062"
+  },
+  {
+   "id": 128164,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ANTH 063"
+  },
+  {
+   "id": 128165,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ART 012"
+  },
+  {
+   "id": 128166,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ART 013"
+  },
+  {
+   "id": 128167,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ART 014"
+  },
+  {
+   "id": 128168,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ART 024"
+  },
+  {
+   "id": 128169,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ART 026"
+  },
+  {
+   "id": 128170,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ART 027A"
+  },
+  {
+   "id": 128171,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ART 040"
+  },
+  {
+   "id": 128172,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ART 042"
+  },
+  {
+   "id": 128173,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ART 046A"
+  },
+  {
+   "id": 128174,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ART 046B"
+  },
+  {
+   "id": 128175,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ART 055A"
+  },
+  {
+   "id": 128176,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ART 055B"
+  },
+  {
+   "id": 128177,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ART 060"
+  },
+  {
+   "id": 128178,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ART 061"
+  },
+  {
+   "id": 128179,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ART 071"
+  },
+  {
+   "id": 128180,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ART 072"
+  },
+  {
+   "id": 128181,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ART 076"
+  },
+  {
+   "id": 128182,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ART 076B"
+  },
+  {
+   "id": 128183,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ART 089"
+  },
+  {
+   "id": 128184,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ART 090"
+  },
+  {
+   "id": 128185,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ART 093"
+  },
+  {
+   "id": 128186,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ART 095"
+  },
+  {
+   "id": 128187,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ART 095B"
+  },
+  {
+   "id": 128188,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ART 096"
+  },
+  {
+   "id": 128189,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ART 098"
+  },
+  {
+   "id": 128190,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 128191,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 128192,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ASTRO 010"
+  },
+  {
+   "id": 128193,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ASTRO 010L"
+  },
+  {
+   "id": 128194,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "BIOL 004A"
+  },
+  {
+   "id": 128195,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "BIOL 004B"
+  },
+  {
+   "id": 128196,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "BIOL 020"
+  },
+  {
+   "id": 128197,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "BIOL 020H"
+  },
+  {
+   "id": 128198,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "BIOL 021"
+  },
+  {
+   "id": 128199,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "BIOL 061"
+  },
+  {
+   "id": 128200,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "BIOL 062"
+  },
+  {
+   "id": 128201,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "BIOL 063"
+  },
+  {
+   "id": 128202,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "BIOL 064"
+  },
+  {
+   "id": 128203,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "BIOL 071"
+  },
+  {
+   "id": 128204,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "BIOL 072"
+  },
+  {
+   "id": 128205,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "BIOL 074"
+  },
+  {
+   "id": 128206,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "BUS 007A"
+  },
+  {
+   "id": 128207,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "BUS 008"
+  },
+  {
+   "id": 128208,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "BUS 060"
+  },
+  {
+   "id": 128209,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "BUS 068"
+  },
+  {
+   "id": 128210,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "BUS 071"
+  },
+  {
+   "id": 128211,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "BUS 082"
+  },
+  {
+   "id": 128212,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "BUS 138"
+  },
+  {
+   "id": 128213,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CA 005"
+  },
+  {
+   "id": 128214,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CA 010A"
+  },
+  {
+   "id": 128215,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CA 011"
+  },
+  {
+   "id": 128216,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CA 040D"
+  },
+  {
+   "id": 128217,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CA 045D"
+  },
+  {
+   "id": 128218,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CA 050D"
+  },
+  {
+   "id": 128219,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CA 055D"
+  },
+  {
+   "id": 128220,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CA 070D"
+  },
+  {
+   "id": 128221,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CA 075D"
+  },
+  {
+   "id": 128222,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CA 090"
+  },
+  {
+   "id": 128223,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CA 100D"
+  },
+  {
+   "id": 128224,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CA 150"
+  },
+  {
+   "id": 128225,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CA 151"
+  },
+  {
+   "id": 128226,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CA 152"
+  },
+  {
+   "id": 128227,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CGID 001"
+  },
+  {
+   "id": 128228,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CGID 002"
+  },
+  {
+   "id": 128229,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CGID 003"
+  },
+  {
+   "id": 128230,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CGID 004"
+  },
+  {
+   "id": 128231,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CGID 005"
+  },
+  {
+   "id": 128232,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CGID 006"
+  },
+  {
+   "id": 128233,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CGID 007"
+  },
+  {
+   "id": 128234,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CGID 011"
+  },
+  {
+   "id": 128235,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CGID 012"
+  },
+  {
+   "id": 128236,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CGID 013"
+  },
+  {
+   "id": 128237,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CGID 021"
+  },
+  {
+   "id": 128238,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CGID 022"
+  },
+  {
+   "id": 128239,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CGID 023"
+  },
+  {
+   "id": 128240,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CGID 025"
+  },
+  {
+   "id": 128241,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CHEM 001A"
+  },
+  {
+   "id": 128242,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CHEM 001AH"
+  },
+  {
+   "id": 128243,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CHEM 001B"
+  },
+  {
+   "id": 128244,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CHEM 010"
+  },
+  {
+   "id": 128245,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CHEM 012A"
+  },
+  {
+   "id": 128246,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CHEM 012B"
+  },
+  {
+   "id": 128247,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CHEM 015"
+  },
+  {
+   "id": 128248,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CHEM 015H"
+  },
+  {
+   "id": 128249,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CHEM 032A"
+  },
+  {
+   "id": 128250,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CHEM 032B"
+  },
+  {
+   "id": 128251,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CHEM 061"
+  },
+  {
+   "id": 128252,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CHEM 065"
+  },
+  {
+   "id": 128253,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 014A"
+  },
+  {
+   "id": 128254,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 017A"
+  },
+  {
+   "id": 128255,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 017B"
+  },
+  {
+   "id": 128256,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 018A"
+  },
+  {
+   "id": 128257,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 020"
+  },
+  {
+   "id": 128258,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 020A"
+  },
+  {
+   "id": 128259,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 022"
+  },
+  {
+   "id": 128260,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 024A"
+  },
+  {
+   "id": 128261,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 024B"
+  },
+  {
+   "id": 128262,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 024C"
+  },
+  {
+   "id": 128263,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 036"
+  },
+  {
+   "id": 128264,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 041"
+  },
+  {
+   "id": 128265,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 047"
+  },
+  {
+   "id": 128266,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 054"
+  },
+  {
+   "id": 128267,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 055"
+  },
+  {
+   "id": 128268,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 059"
+  },
+  {
+   "id": 128269,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 060"
+  },
+  {
+   "id": 128270,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 073"
+  },
+  {
+   "id": 128271,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 084"
+  },
+  {
+   "id": 128272,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 087"
+  },
+  {
+   "id": 128273,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 106"
+  },
+  {
+   "id": 128274,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 107"
+  },
+  {
+   "id": 128275,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 108"
+  },
+  {
+   "id": 128276,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 120"
+  },
+  {
+   "id": 128277,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 122"
+  },
+  {
+   "id": 128278,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 123"
+  },
+  {
+   "id": 128279,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 124"
+  },
+  {
+   "id": 128280,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 140"
+  },
+  {
+   "id": 128281,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 141"
+  },
+  {
+   "id": 128282,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 142"
+  },
+  {
+   "id": 128283,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 143"
+  },
+  {
+   "id": 128284,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 144"
+  },
+  {
+   "id": 128285,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 157"
+  },
+  {
+   "id": 128286,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 160"
+  },
+  {
+   "id": 128287,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CIS 164"
+  },
+  {
+   "id": 128288,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CNSTR 101A"
+  },
+  {
+   "id": 128289,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CNSTR 101B"
+  },
+  {
+   "id": 128290,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CNSTR 102A"
+  },
+  {
+   "id": 128291,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CNSTR 102B"
+  },
+  {
+   "id": 128292,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CNSTR 103"
+  },
+  {
+   "id": 128293,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CNSTR 104"
+  },
+  {
+   "id": 128294,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CNSTR 105"
+  },
+  {
+   "id": 128295,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CNSTR 107"
+  },
+  {
+   "id": 128296,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CNSTR 110"
+  },
+  {
+   "id": 128297,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CNSTR 115"
+  },
+  {
+   "id": 128298,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CNSTR 116"
+  },
+  {
+   "id": 128299,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CNSTR 117"
+  },
+  {
+   "id": 128300,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CNSTR 118"
+  },
+  {
+   "id": 128301,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CNSTR 120"
+  },
+  {
+   "id": 128302,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CNSTR 125"
+  },
+  {
+   "id": 128303,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CNSTR 128"
+  },
+  {
+   "id": 128304,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "CNSTR 138"
+  },
+  {
+   "id": 128305,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 128306,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "COMM C1000H"
+  },
+  {
+   "id": 128307,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "COMS 018"
+  },
+  {
+   "id": 128308,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "COMS 035"
+  },
+  {
+   "id": 128309,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "COMS 040"
+  },
+  {
+   "id": 128310,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "COMS 045"
+  },
+  {
+   "id": 128311,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "COMS 050"
+  },
+  {
+   "id": 128312,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "COMS 098"
+  },
+  {
+   "id": 128313,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "COMS 170"
+  },
+  {
+   "id": 128314,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "COMS 190"
+  },
+  {
+   "id": 128315,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "COS 110A"
+  },
+  {
+   "id": 128316,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "COS 110B"
+  },
+  {
+   "id": 128317,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "COS 120A"
+  },
+  {
+   "id": 128318,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "COS 120B"
+  },
+  {
+   "id": 128319,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "COS 125"
+  },
+  {
+   "id": 128320,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 002"
+  },
+  {
+   "id": 128321,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 004"
+  },
+  {
+   "id": 128322,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 006"
+  },
+  {
+   "id": 128323,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 010"
+  },
+  {
+   "id": 128324,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 010B"
+  },
+  {
+   "id": 128325,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 011"
+  },
+  {
+   "id": 128326,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 011B"
+  },
+  {
+   "id": 128327,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 011C"
+  },
+  {
+   "id": 128328,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 013A"
+  },
+  {
+   "id": 128329,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 013B"
+  },
+  {
+   "id": 128330,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 013C"
+  },
+  {
+   "id": 128331,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 014A"
+  },
+  {
+   "id": 128332,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 014B"
+  },
+  {
+   "id": 128333,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 014C"
+  },
+  {
+   "id": 128334,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 014D"
+  },
+  {
+   "id": 128335,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 014E"
+  },
+  {
+   "id": 128336,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 014F"
+  },
+  {
+   "id": 128337,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 015"
+  },
+  {
+   "id": 128338,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 015B"
+  },
+  {
+   "id": 128339,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 020"
+  },
+  {
+   "id": 128340,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 020B"
+  },
+  {
+   "id": 128341,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 021"
+  },
+  {
+   "id": 128342,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 021B"
+  },
+  {
+   "id": 128343,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 023B"
+  },
+  {
+   "id": 128344,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 023C"
+  },
+  {
+   "id": 128345,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 030"
+  },
+  {
+   "id": 128346,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 032"
+  },
+  {
+   "id": 128347,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 034A"
+  },
+  {
+   "id": 128348,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 034B"
+  },
+  {
+   "id": 128349,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 034C"
+  },
+  {
+   "id": 128350,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 040"
+  },
+  {
+   "id": 128351,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 040B"
+  },
+  {
+   "id": 128352,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 040C"
+  },
+  {
+   "id": 128353,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 050"
+  },
+  {
+   "id": 128354,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 050B"
+  },
+  {
+   "id": 128355,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 051"
+  },
+  {
+   "id": 128356,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 051B"
+  },
+  {
+   "id": 128357,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 064"
+  },
+  {
+   "id": 128358,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 065"
+  },
+  {
+   "id": 128359,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 066"
+  },
+  {
+   "id": 128360,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DANCE 067"
+  },
+  {
+   "id": 128361,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DENT 151"
+  },
+  {
+   "id": 128362,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DENT 152"
+  },
+  {
+   "id": 128363,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DENT 153"
+  },
+  {
+   "id": 128364,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DENT 154"
+  },
+  {
+   "id": 128365,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DENT 155"
+  },
+  {
+   "id": 128366,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DENT 156"
+  },
+  {
+   "id": 128367,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DENT 161"
+  },
+  {
+   "id": 128368,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DENT 162"
+  },
+  {
+   "id": 128369,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DENT 163"
+  },
+  {
+   "id": 128370,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DENT 164"
+  },
+  {
+   "id": 128371,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DENT 165"
+  },
+  {
+   "id": 128372,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DENT 171"
+  },
+  {
+   "id": 128373,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DENT 172"
+  },
+  {
+   "id": 128374,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DENT 173"
+  },
+  {
+   "id": 128375,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ECE 016"
+  },
+  {
+   "id": 128376,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ECE 017"
+  },
+  {
+   "id": 128377,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ECE 018"
+  },
+  {
+   "id": 128378,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ECE 020"
+  },
+  {
+   "id": 128379,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ECE 101"
+  },
+  {
+   "id": 128380,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ECE 101B"
+  },
+  {
+   "id": 128381,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ECE 102"
+  },
+  {
+   "id": 128382,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ECE 104"
+  },
+  {
+   "id": 128383,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ECE 105"
+  },
+  {
+   "id": 128384,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ECE 106"
+  },
+  {
+   "id": 128385,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ECE 107"
+  },
+  {
+   "id": 128386,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ECE 108"
+  },
+  {
+   "id": 128387,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ECE 109"
+  },
+  {
+   "id": 128388,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ECE 110"
+  },
+  {
+   "id": 128389,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ECE 142"
+  },
+  {
+   "id": 128390,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ECE 145"
+  },
+  {
+   "id": 128391,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ECE 146"
+  },
+  {
+   "id": 128392,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ECE 147"
+  },
+  {
+   "id": 128393,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ECE 149"
+  },
+  {
+   "id": 128394,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ECE 150"
+  },
+  {
+   "id": 128395,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ECE 191"
+  },
+  {
+   "id": 128396,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ECE 192"
+  },
+  {
+   "id": 128397,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ECE 195"
+  },
+  {
+   "id": 128398,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 128399,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 128400,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "EDUC 010"
+  },
+  {
+   "id": 128401,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ENGL 010"
+  },
+  {
+   "id": 128402,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ENGL 033"
+  },
+  {
+   "id": 128403,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ENGL 065"
+  },
+  {
+   "id": 128404,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ENGL 071A"
+  },
+  {
+   "id": 128405,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ENGL 071B"
+  },
+  {
+   "id": 128406,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ENGL 071C"
+  },
+  {
+   "id": 128407,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ENGL 073"
+  },
+  {
+   "id": 128408,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ENGL 079"
+  },
+  {
+   "id": 128409,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ENGL 080"
+  },
+  {
+   "id": 128410,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ENGL 081"
+  },
+  {
+   "id": 128411,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ENGL 084A"
+  },
+  {
+   "id": 128412,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ENGL 084B"
+  },
+  {
+   "id": 128413,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ENGL 086A"
+  },
+  {
+   "id": 128414,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ENGL 086B"
+  },
+  {
+   "id": 128415,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 128416,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 128417,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 128418,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ENGR 003"
+  },
+  {
+   "id": 128419,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ENGR 006"
+  },
+  {
+   "id": 128420,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ENGR 008"
+  },
+  {
+   "id": 128421,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ENGR 032"
+  },
+  {
+   "id": 128422,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ENGR 033"
+  },
+  {
+   "id": 128423,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ENGR 038"
+  },
+  {
+   "id": 128424,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ENVIR 010"
+  },
+  {
+   "id": 128425,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ESL 500"
+  },
+  {
+   "id": 128426,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ESL 510"
+  },
+  {
+   "id": 128427,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ESL 531"
+  },
+  {
+   "id": 128428,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ESL 532"
+  },
+  {
+   "id": 128429,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ESL 542"
+  },
+  {
+   "id": 128430,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ESL 550"
+  },
+  {
+   "id": 128431,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ETH 011"
+  },
+  {
+   "id": 128432,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ETH 018"
+  },
+  {
+   "id": 128433,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ETH 019"
+  },
+  {
+   "id": 128434,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ETH 020"
+  },
+  {
+   "id": 128435,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ETH 022"
+  },
+  {
+   "id": 128436,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ETH 026"
+  },
+  {
+   "id": 128437,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ETH 027"
+  },
+  {
+   "id": 128438,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ETH 027H"
+  },
+  {
+   "id": 128439,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ETH 028"
+  },
+  {
+   "id": 128440,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ETH 029"
+  },
+  {
+   "id": 128441,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ETH 030"
+  },
+  {
+   "id": 128442,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ETH 031"
+  },
+  {
+   "id": 128443,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ETH 033"
+  },
+  {
+   "id": 128444,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ETH 035"
+  },
+  {
+   "id": 128445,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ETH 037A"
+  },
+  {
+   "id": 128446,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ETH 037B"
+  },
+  {
+   "id": 128447,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ETH 041"
+  },
+  {
+   "id": 128448,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ETH 042"
+  },
+  {
+   "id": 128449,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "ETH 049"
+  },
+  {
+   "id": 128450,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "FCS 018"
+  },
+  {
+   "id": 128451,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "FCS 019"
+  },
+  {
+   "id": 128452,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "FCS 070"
+  },
+  {
+   "id": 128453,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "FMT 100"
+  },
+  {
+   "id": 128454,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "FMT 104"
+  },
+  {
+   "id": 128455,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "FMT 105"
+  },
+  {
+   "id": 128456,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "FMT 120"
+  },
+  {
+   "id": 128457,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "FMT 122"
+  },
+  {
+   "id": 128458,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "FMT 123"
+  },
+  {
+   "id": 128459,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "FMT 130"
+  },
+  {
+   "id": 128460,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "FREN 001A"
+  },
+  {
+   "id": 128461,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "FREN 001B"
+  },
+  {
+   "id": 128462,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "FREN 002A"
+  },
+  {
+   "id": 128463,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "FREN 002B"
+  },
+  {
+   "id": 128464,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "GEOG 010"
+  },
+  {
+   "id": 128465,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "GEOG 011"
+  },
+  {
+   "id": 128466,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "GEOG 012"
+  },
+  {
+   "id": 128467,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "GEOL 010"
+  },
+  {
+   "id": 128468,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "GEOL 010L"
+  },
+  {
+   "id": 128469,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "GEOL 015"
+  },
+  {
+   "id": 128470,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "GEOL 015L"
+  },
+  {
+   "id": 128471,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "GLOBL 001"
+  },
+  {
+   "id": 128472,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "GLOBL 002"
+  },
+  {
+   "id": 128473,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "GLOBL 003"
+  },
+  {
+   "id": 128474,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "GLOBL 007"
+  },
+  {
+   "id": 128475,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "GLOBL 012"
+  },
+  {
+   "id": 128476,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "GUIDE 001"
+  },
+  {
+   "id": 128477,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "GUIDE 003"
+  },
+  {
+   "id": 128478,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "GUIDE 085"
+  },
+  {
+   "id": 128479,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "GUIDE 096"
+  },
+  {
+   "id": 128480,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "GUIDE 130"
+  },
+  {
+   "id": 128481,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "HED 010"
+  },
+  {
+   "id": 128482,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "HED 011"
+  },
+  {
+   "id": 128483,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "HED 113"
+  },
+  {
+   "id": 128484,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "HIST 001"
+  },
+  {
+   "id": 128485,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "HIST 001H"
+  },
+  {
+   "id": 128486,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "HIST 005"
+  },
+  {
+   "id": 128487,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "HIST 009"
+  },
+  {
+   "id": 128488,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "HIST 010A"
+  },
+  {
+   "id": 128489,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "HIST 010B"
+  },
+  {
+   "id": 128490,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "HIST 011A"
+  },
+  {
+   "id": 128491,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "HIST 011B"
+  },
+  {
+   "id": 128492,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "HIST 021"
+  },
+  {
+   "id": 128493,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "HIST 024"
+  },
+  {
+   "id": 128494,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 128495,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "HIST C1001H"
+  },
+  {
+   "id": 128496,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 128497,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "HIST C1002H"
+  },
+  {
+   "id": 128498,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "HSCI 008"
+  },
+  {
+   "id": 128499,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "HSCI 138"
+  },
+  {
+   "id": 128500,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "HUMNT 001"
+  },
+  {
+   "id": 128501,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "HUMNT 002"
+  },
+  {
+   "id": 128502,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "HUMNT 003"
+  },
+  {
+   "id": 128503,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "IRON 100"
+  },
+  {
+   "id": 128504,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "IRON 110"
+  },
+  {
+   "id": 128505,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "IRON 120"
+  },
+  {
+   "id": 128506,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "IRON 130"
+  },
+  {
+   "id": 128507,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "IRON 140"
+  },
+  {
+   "id": 128508,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "IRON 150"
+  },
+  {
+   "id": 128509,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "IRON 161"
+  },
+  {
+   "id": 128510,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "IRON 170"
+  },
+  {
+   "id": 128511,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "JAPAN 001A"
+  },
+  {
+   "id": 128512,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "JAPAN 001B"
+  },
+  {
+   "id": 128513,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "JAPAN 002A"
+  },
+  {
+   "id": 128514,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "JAPAN 002B"
+  },
+  {
+   "id": 128515,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "JOURN 021"
+  },
+  {
+   "id": 128516,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "JOURN 022"
+  },
+  {
+   "id": 128517,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "JOURN 023"
+  },
+  {
+   "id": 128518,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "JOURN 032A"
+  },
+  {
+   "id": 128519,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "JOURN 032B"
+  },
+  {
+   "id": 128520,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "JOURN 138"
+  },
+  {
+   "id": 128521,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "JOURN 150"
+  },
+  {
+   "id": 128522,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "JOURN 160"
+  },
+  {
+   "id": 128523,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KIN 005"
+  },
+  {
+   "id": 128524,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KIN 008"
+  },
+  {
+   "id": 128525,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KIN 010"
+  },
+  {
+   "id": 128526,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KIN 025"
+  },
+  {
+   "id": 128527,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KINPE 008"
+  },
+  {
+   "id": 128528,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KINPE 008B"
+  },
+  {
+   "id": 128529,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KINPE 009"
+  },
+  {
+   "id": 128530,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KINPE 009B"
+  },
+  {
+   "id": 128531,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KINPE 012"
+  },
+  {
+   "id": 128532,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KINPE 012B"
+  },
+  {
+   "id": 128533,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KINPE 017"
+  },
+  {
+   "id": 128534,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KINPE 023"
+  },
+  {
+   "id": 128535,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KINPE 024"
+  },
+  {
+   "id": 128536,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KINPE 030"
+  },
+  {
+   "id": 128537,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KINPE 038"
+  },
+  {
+   "id": 128538,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KINPE 038A"
+  },
+  {
+   "id": 128539,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KINPE 039"
+  },
+  {
+   "id": 128540,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KINPE 039B"
+  },
+  {
+   "id": 128541,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KINPE 040"
+  },
+  {
+   "id": 128542,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KINPE 041"
+  },
+  {
+   "id": 128543,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KINPE 043"
+  },
+  {
+   "id": 128544,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KINPE 044"
+  },
+  {
+   "id": 128545,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KINPE 048"
+  },
+  {
+   "id": 128546,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KINPE 050"
+  },
+  {
+   "id": 128547,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KINPE 052"
+  },
+  {
+   "id": 128548,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KINPE 053"
+  },
+  {
+   "id": 128549,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KINPE 055"
+  },
+  {
+   "id": 128550,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KINPE 056"
+  },
+  {
+   "id": 128551,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KINPE 056B"
+  },
+  {
+   "id": 128552,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KINPE 059"
+  },
+  {
+   "id": 128553,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KINPE 070"
+  },
+  {
+   "id": 128554,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KINPE 099A"
+  },
+  {
+   "id": 128555,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "KINPE 099B"
+  },
+  {
+   "id": 128556,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "LASER 100"
+  },
+  {
+   "id": 128557,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "LASER 101"
+  },
+  {
+   "id": 128558,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "LASER 102"
+  },
+  {
+   "id": 128559,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "LASER 103"
+  },
+  {
+   "id": 128560,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MA 004"
+  },
+  {
+   "id": 128561,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MA 005"
+  },
+  {
+   "id": 128562,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MA 006"
+  },
+  {
+   "id": 128563,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MA 007"
+  },
+  {
+   "id": 128564,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MA 008"
+  },
+  {
+   "id": 128565,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MA 009"
+  },
+  {
+   "id": 128566,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MA 011"
+  },
+  {
+   "id": 128567,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MA 012"
+  },
+  {
+   "id": 128568,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MA 020"
+  },
+  {
+   "id": 128569,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MA 021"
+  },
+  {
+   "id": 128570,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MA 022"
+  },
+  {
+   "id": 128571,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MA 023"
+  },
+  {
+   "id": 128572,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MA 024"
+  },
+  {
+   "id": 128573,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MA 500A"
+  },
+  {
+   "id": 128574,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MA 500B"
+  },
+  {
+   "id": 128575,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MA 501"
+  },
+  {
+   "id": 128576,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MA 502"
+  },
+  {
+   "id": 128577,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MA 503"
+  },
+  {
+   "id": 128578,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MA 504"
+  },
+  {
+   "id": 128579,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MA 505"
+  },
+  {
+   "id": 128580,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MACH 098"
+  },
+  {
+   "id": 128581,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MACH 100"
+  },
+  {
+   "id": 128582,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MACH 101"
+  },
+  {
+   "id": 128583,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MACH 109"
+  },
+  {
+   "id": 128584,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MACH 110"
+  },
+  {
+   "id": 128585,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MACH 120"
+  },
+  {
+   "id": 128586,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MACH 123"
+  },
+  {
+   "id": 128587,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MACH 126"
+  },
+  {
+   "id": 128588,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MACH 129"
+  },
+  {
+   "id": 128589,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MACH 138"
+  },
+  {
+   "id": 128590,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MACH 151A"
+  },
+  {
+   "id": 128591,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MACH 151B"
+  },
+  {
+   "id": 128592,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MACH 153A"
+  },
+  {
+   "id": 128593,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MACH 153B"
+  },
+  {
+   "id": 128594,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MACH 154"
+  },
+  {
+   "id": 128595,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MACH 158"
+  },
+  {
+   "id": 128596,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MACH 159"
+  },
+  {
+   "id": 128597,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MACH 160"
+  },
+  {
+   "id": 128598,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MACH 165"
+  },
+  {
+   "id": 128599,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MATH 020"
+  },
+  {
+   "id": 128600,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MATH 021"
+  },
+  {
+   "id": 128601,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MATH 022"
+  },
+  {
+   "id": 128602,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MATH 025"
+  },
+  {
+   "id": 128603,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MATH 052"
+  },
+  {
+   "id": 128604,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MATH 054"
+  },
+  {
+   "id": 128605,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MATH 061"
+  },
+  {
+   "id": 128606,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MATH 062"
+  },
+  {
+   "id": 128607,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MATH 070"
+  },
+  {
+   "id": 128608,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MATH 071"
+  },
+  {
+   "id": 128609,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MATH 071H"
+  },
+  {
+   "id": 128610,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MATH 072"
+  },
+  {
+   "id": 128611,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MATH 073"
+  },
+  {
+   "id": 128612,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MATH 078"
+  },
+  {
+   "id": 128613,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MATH 079"
+  },
+  {
+   "id": 128614,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MATH 080"
+  },
+  {
+   "id": 128615,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MATH 521"
+  },
+  {
+   "id": 128616,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "METEO 010"
+  },
+  {
+   "id": 128617,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MUSIC 020"
+  },
+  {
+   "id": 128618,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MUSIC 028"
+  },
+  {
+   "id": 128619,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MUSIC 032"
+  },
+  {
+   "id": 128620,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MUSIC 040A"
+  },
+  {
+   "id": 128621,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MUSIC 040B"
+  },
+  {
+   "id": 128622,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MUSIC 041A"
+  },
+  {
+   "id": 128623,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MUSIC 041B"
+  },
+  {
+   "id": 128624,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MUSIC 043"
+  },
+  {
+   "id": 128625,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MUSIC 050A"
+  },
+  {
+   "id": 128626,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MUSIC 050B"
+  },
+  {
+   "id": 128627,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MUSIC 058A"
+  },
+  {
+   "id": 128628,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MUSIC 058B"
+  },
+  {
+   "id": 128629,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MUSIC 083"
+  },
+  {
+   "id": 128630,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MUSIC 083H"
+  },
+  {
+   "id": 128631,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MUSIC 091"
+  },
+  {
+   "id": 128632,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MUSIC 095"
+  },
+  {
+   "id": 128633,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MUSIC 098"
+  },
+  {
+   "id": 128634,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "MUSIC 099"
+  },
+  {
+   "id": 128635,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "OCEAN 010"
+  },
+  {
+   "id": 128636,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "PHIL 010"
+  },
+  {
+   "id": 128637,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "PHIL 012"
+  },
+  {
+   "id": 128638,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "PHIL 060"
+  },
+  {
+   "id": 128639,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "PHIL 065"
+  },
+  {
+   "id": 128640,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "PHIL 070"
+  },
+  {
+   "id": 128641,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "PHOTO 009"
+  },
+  {
+   "id": 128642,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "PHOTO 022"
+  },
+  {
+   "id": 128643,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "PHOTO 062"
+  },
+  {
+   "id": 128644,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "PHOTO 076"
+  },
+  {
+   "id": 128645,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "PHOTO 079"
+  },
+  {
+   "id": 128646,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "PHOTO 098"
+  },
+  {
+   "id": 128647,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "PHYS 002A"
+  },
+  {
+   "id": 128648,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "PHYS 002B"
+  },
+  {
+   "id": 128649,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "PHYS 004A"
+  },
+  {
+   "id": 128650,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "PHYS 004B"
+  },
+  {
+   "id": 128651,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "PHYS 004C"
+  },
+  {
+   "id": 128652,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 128653,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "POLS C1000H"
+  },
+  {
+   "id": 128654,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "POLSC 002"
+  },
+  {
+   "id": 128655,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "POLSC 004"
+  },
+  {
+   "id": 128656,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "POLSC 005"
+  },
+  {
+   "id": 128657,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 128658,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "PSYC C1000H"
+  },
+  {
+   "id": 128659,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "PSYCH 012"
+  },
+  {
+   "id": 128660,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "PSYCH 020"
+  },
+  {
+   "id": 128661,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "PSYCH 022"
+  },
+  {
+   "id": 128662,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "PSYCH 031"
+  },
+  {
+   "id": 128663,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "PSYCH 035"
+  },
+  {
+   "id": 128664,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "PSYCH 051"
+  },
+  {
+   "id": 128665,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "PSYCH 060"
+  },
+  {
+   "id": 128666,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "PSYCH 092"
+  },
+  {
+   "id": 128667,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "PSYCH 099"
+  },
+  {
+   "id": 128668,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "PSYCH 100"
+  },
+  {
+   "id": 128669,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "REST 122"
+  },
+  {
+   "id": 128670,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "REST 123"
+  },
+  {
+   "id": 128671,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "REST 124"
+  },
+  {
+   "id": 128672,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "REST 125"
+  },
+  {
+   "id": 128673,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "REST 126"
+  },
+  {
+   "id": 128674,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "REST 127"
+  },
+  {
+   "id": 128675,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "REST 128"
+  },
+  {
+   "id": 128676,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "SL 001A"
+  },
+  {
+   "id": 128677,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "SL 001B"
+  },
+  {
+   "id": 128678,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "SL 002A"
+  },
+  {
+   "id": 128679,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "SL 002B"
+  },
+  {
+   "id": 128680,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "SL 010A"
+  },
+  {
+   "id": 128681,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "SL 010B"
+  },
+  {
+   "id": 128682,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "SL 015"
+  },
+  {
+   "id": 128683,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "SOC 010"
+  },
+  {
+   "id": 128684,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "SOC 010H"
+  },
+  {
+   "id": 128685,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "SOC 011"
+  },
+  {
+   "id": 128686,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "SOC 017"
+  },
+  {
+   "id": 128687,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "SOLAR 102"
+  },
+  {
+   "id": 128688,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "SPAN 001A"
+  },
+  {
+   "id": 128689,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "SPAN 001B"
+  },
+  {
+   "id": 128690,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "SPAN 002A"
+  },
+  {
+   "id": 128691,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "SPAN 002B"
+  },
+  {
+   "id": 128692,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "SPAN 022A"
+  },
+  {
+   "id": 128693,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "SPAN 022B"
+  },
+  {
+   "id": 128694,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "SPAN 031"
+  },
+  {
+   "id": 128695,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "SPAN 032"
+  },
+  {
+   "id": 128696,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "SPAN 091A"
+  },
+  {
+   "id": 128697,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "SPAN 091B"
+  },
+  {
+   "id": 128698,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 128699,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "THEAT 002"
+  },
+  {
+   "id": 128700,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "THEAT 003"
+  },
+  {
+   "id": 128701,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "THEAT 015"
+  },
+  {
+   "id": 128702,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "THEAT 020"
+  },
+  {
+   "id": 128703,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "THEAT 030"
+  },
+  {
+   "id": 128704,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "THEAT 033"
+  },
+  {
+   "id": 128705,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "THEAT 040"
+  },
+  {
+   "id": 128706,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "THEAT 050"
+  },
+  {
+   "id": 128707,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "THEAT 051"
+  },
+  {
+   "id": 128708,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "THEAT 052"
+  },
+  {
+   "id": 128709,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "THEAT 055"
+  },
+  {
+   "id": 128710,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "VIET 001A"
+  },
+  {
+   "id": 128711,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "VIET 001B"
+  },
+  {
+   "id": 128712,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "WE 088A"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (128110, 128111, 128112, 128113, 128114, 128115, 128116, 128117, 128118, 128119, 128120, 128121, 128122, 128123, 128124, 128125, 128126, 128127, 128128, 128129, 128130, 128131, 128132, 128133, 128134, 128135, 128136, 128137, 128138, 128139, 128140, 128141, 128142, 128143, 128144, 128145, 128146, 128147, 128148, 128149, 128150, 128151, 128152, 128153, 128154, 128155, 128156, 128157, 128158, 128159, 128160, 128161, 128162, 128163, 128164, 128165, 128166, 128167, 128168, 128169, 128170, 128171, 128172, 128173, 128174, 128175, 128176, 128177, 128178, 128179, 128180, 128181, 128182, 128183, 128184, 128185, 128186, 128187, 128188, 128189, 128190, 128191, 128192, 128193, 128194, 128195, 128196, 128197, 128198, 128199, 128200, 128201, 128202, 128203, 128204, 128205, 128206, 128207, 128208, 128209, 128210, 128211, 128212, 128213, 128214, 128215, 128216, 128217, 128218, 128219, 128220, 128221, 128222, 128223, 128224, 128225, 128226, 128227, 128228, 128229, 128230, 128231, 128232, 128233, 128234, 128235, 128236, 128237, 128238, 128239, 128240, 128241, 128242, 128243, 128244, 128245, 128246, 128247, 128248, 128249, 128250, 128251, 128252, 128253, 128254, 128255, 128256, 128257, 128258, 128259, 128260, 128261, 128262, 128263, 128264, 128265, 128266, 128267, 128268, 128269, 128270, 128271, 128272, 128273, 128274, 128275, 128276, 128277, 128278, 128279, 128280, 128281, 128282, 128283, 128284, 128285, 128286, 128287, 128288, 128289, 128290, 128291, 128292, 128293, 128294, 128295, 128296, 128297, 128298, 128299, 128300, 128301, 128302, 128303, 128304, 128305, 128306, 128307, 128308, 128309, 128310, 128311, 128312, 128313, 128314, 128315, 128316, 128317, 128318, 128319, 128320, 128321, 128322, 128323, 128324, 128325, 128326, 128327, 128328, 128329, 128330, 128331, 128332, 128333, 128334, 128335, 128336, 128337, 128338, 128339, 128340, 128341, 128342, 128343, 128344, 128345, 128346, 128347, 128348, 128349, 128350, 128351, 128352, 128353, 128354, 128355, 128356, 128357, 128358, 128359, 128360, 128361, 128362, 128363, 128364, 128365, 128366, 128367, 128368, 128369, 128370, 128371, 128372, 128373, 128374, 128375, 128376, 128377, 128378, 128379, 128380, 128381, 128382, 128383, 128384, 128385, 128386, 128387, 128388, 128389, 128390, 128391, 128392, 128393, 128394, 128395, 128396, 128397, 128398, 128399, 128400, 128401, 128402, 128403, 128404, 128405, 128406, 128407, 128408, 128409, 128410, 128411, 128412, 128413, 128414, 128415, 128416, 128417, 128418, 128419, 128420, 128421, 128422, 128423, 128424, 128425, 128426, 128427, 128428, 128429, 128430, 128431, 128432, 128433, 128434, 128435, 128436, 128437, 128438, 128439, 128440, 128441, 128442, 128443, 128444, 128445, 128446, 128447, 128448, 128449, 128450, 128451, 128452, 128453, 128454, 128455, 128456, 128457, 128458, 128459, 128460, 128461, 128462, 128463, 128464, 128465, 128466, 128467, 128468, 128469, 128470, 128471, 128472, 128473, 128474, 128475, 128476, 128477, 128478, 128479, 128480, 128481, 128482, 128483, 128484, 128485, 128486, 128487, 128488, 128489, 128490, 128491, 128492, 128493, 128494, 128495, 128496, 128497, 128498, 128499, 128500, 128501, 128502, 128503, 128504, 128505, 128506, 128507, 128508, 128509, 128510, 128511, 128512, 128513, 128514, 128515, 128516, 128517, 128518, 128519, 128520, 128521, 128522, 128523, 128524, 128525, 128526, 128527, 128528, 128529, 128530, 128531, 128532, 128533, 128534, 128535, 128536, 128537, 128538, 128539, 128540, 128541, 128542, 128543, 128544, 128545, 128546, 128547, 128548, 128549, 128550, 128551, 128552, 128553, 128554, 128555, 128556, 128557, 128558, 128559, 128560, 128561, 128562, 128563, 128564, 128565, 128566, 128567, 128568, 128569, 128570, 128571, 128572, 128573, 128574, 128575, 128576, 128577, 128578, 128579, 128580, 128581, 128582, 128583, 128584, 128585, 128586, 128587, 128588, 128589, 128590, 128591, 128592, 128593, 128594, 128595, 128596, 128597, 128598, 128599, 128600, 128601, 128602, 128603, 128604, 128605, 128606, 128607, 128608, 128609, 128610, 128611, 128612, 128613, 128614, 128615, 128616, 128617, 128618, 128619, 128620, 128621, 128622, 128623, 128624, 128625, 128626, 128627, 128628, 128629, 128630, 128631, 128632, 128633, 128634, 128635, 128636, 128637, 128638, 128639, 128640, 128641, 128642, 128643, 128644, 128645, 128646, 128647, 128648, 128649, 128650, 128651, 128652, 128653, 128654, 128655, 128656, 128657, 128658, 128659, 128660, 128661, 128662, 128663, 128664, 128665, 128666, 128667, 128668, 128669, 128670, 128671, 128672, 128673, 128674, 128675, 128676, 128677, 128678, 128679, 128680, 128681, 128682, 128683, 128684, 128685, 128686, 128687, 128688, 128689, 128690, 128691, 128692, 128693, 128694, 128695, 128696, 128697, 128698, 128699, 128700, 128701, 128702, 128703, 128704, 128705, 128706, 128707, 128708, 128709, 128710, 128711, 128712);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
