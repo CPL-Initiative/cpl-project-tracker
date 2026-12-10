@@ -2,12 +2,12 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 169,
+  "rows": 175,
   "by_area": {
    "exhibits": 28,
    "subjects": 7,
    "common_crs": 2,
-   "courses": 43,
+   "courses": 49,
    "programs": 66,
    "skyview": 4,
    "library": 4,
@@ -1737,34 +1737,6 @@
    ],
    "pillar": "Build",
    "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
-  },
-  {
-   "area": "courses",
-   "id": "hunt-courses-sbcc-curriqunet",
-   "key": "hunt-courses-sbcc-curriqunet",
-   "kind": "outline_reader_not_run",
-   "college": "Santa Barbara City College",
-   "source": "sbcc.sbcc.edu/curriculumcommittee/curricunet/ (the 'Santa Barbara City College Course Outline' report)",
-   "reason": "currIQunet reader not yet run for SBCC (Sam ruled Keep, 2026-12-02 6:57 AM PT); the public report carries every course SLO and answered HTTP 200 at 6:57 AM. Nothing goes to the college.",
-   "examples": [
-    "https://sbcc.sbcc.edu/curriculumcommittee/curricunet/"
-   ],
-   "examples_note": "two course outline pages are named when the reader's index is built (this session could not reach the host)",
-   "found_on": "2026-12-02",
-   "owner": "Sky",
-   "recheck_on": "2026-12-03",
-   "frees": {
-    "n": 1397,
-    "what": "courses"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "COBIx, 2026-12-02 (Sam's Keep at 6:57 AM PT); added by Sky. Models: kb/college_reads/chaffey_curriqunet_outline, rccd_curriqunet_outline, sdcity_curriqunet_outline"
   },
   {
    "area": "courses",
@@ -4915,432 +4887,631 @@
    "pillar": "Build",
    "from": "S786n night run, the 11:12Z firing of 2026-12-09"
   },
- {
-  "area": "courses",
-  "id": "hunt-courses-mpc-held-no-current-outline",
-  "key": "hunt-courses-mpc-held-no-current-outline",
-  "kind": "outline_held",
-  "college": "Monterey Peninsula College",
-  "source": "Sam's MPC COR Library hand-over (#4452), parsed into mpc_cor.csv on claude/mpc-cor-handover (727b7a04); kb/_mpc_handover_convert.py on #4459 (head d48525a6); COBIx's follow-up on #4459 (comment 7559601746)",
-  "reason": "The MPC load holds two courses (HELD in kb/_mpc_handover_convert.py) because neither has a usable current outline. ENGL 2's only file is a screen print of a CurricUNET search page named WRONG, with no units, SLOs or objectives; POLS 90's only outline is from Spring 2005, with one SLO and no objectives or description. The row leaves when a current outline for each loads, or Sam resolves it.",
-  "examples": [
-   "ENGL 2: its only file is a screen print named WRONG",
-   "POLS 90: its only outline is from Spring 2005, with one SLO"
-  ],
-  "found_on": "2026-12-09",
-  "recheck_on": "2026-12-16",
-  "owner": "Sky (Courses)",
-  "frees": {
-   "n": 2,
-   "what": "courses"
+  {
+   "area": "courses",
+   "id": "hunt-courses-mpc-held-no-current-outline",
+   "key": "hunt-courses-mpc-held-no-current-outline",
+   "kind": "outline_held",
+   "college": "Monterey Peninsula College",
+   "source": "Sam's MPC COR Library hand-over (#4452), parsed into mpc_cor.csv on claude/mpc-cor-handover (727b7a04); kb/_mpc_handover_convert.py on #4459 (head d48525a6); COBIx's follow-up on #4459 (comment 7559601746)",
+   "reason": "The MPC load holds two courses (HELD in kb/_mpc_handover_convert.py) because neither has a usable current outline. ENGL 2's only file is a screen print of a CurricUNET search page named WRONG, with no units, SLOs or objectives; POLS 90's only outline is from Spring 2005, with one SLO and no objectives or description. The row leaves when a current outline for each loads, or Sam resolves it.",
+   "examples": [
+    "ENGL 2: its only file is a screen print named WRONG",
+    "POLS 90: its only outline is from Spring 2005, with one SLO"
+   ],
+   "found_on": "2026-12-09",
+   "recheck_on": "2026-12-16",
+   "owner": "Sky (Courses)",
+   "frees": {
+    "n": 2,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S787, COBIx's follow-up on #4459 (comment 7559601746)"
   },
-  "actions": [
-   "Paste a URL",
-   "Name a contact",
-   "Needs a sign-in",
-   "No source"
-  ],
-  "pillar": "Collect",
-  "from": "S787, COBIx's follow-up on #4459 (comment 7559601746)"
- },
- {
-  "area": "courses",
-  "id": "hunt-courses-mpc-slos-for-current-outline",
-  "key": "hunt-courses-mpc-slos-for-current-outline",
-  "kind": "outline_no_slos",
-  "college": "Monterey Peninsula College",
-  "source": "Sam's MPC COR Library hand-over (#4452), parsed into mpc_cor.csv on claude/mpc-cor-handover (727b7a04); kb/_mpc_handover_convert.py on #4459 (head d48525a6); COBIx's follow-up on #4459 (comment 7559601746)",
-  "reason": "SLOs for the current outline. Under Sam's Dec 8 newest-outline rule, the newest outline loads and an older file's SLOs do not, so eight MPC courses load with no SLOs: BUSI 120A, BUSI 70, LNSK 331F, MEDA 105 and THEA 40A print SLOs only in an older, superseded outline (their newest outline's objectives load), and CSIS 178A, ENGL 18 and THEA 57 print none in any file. The row leaves when a current outline with SLOs loads for each, or Sam resolves it.",
-  "examples": [
-   "BUSI 120A: SLOs only in an older, superseded outline",
-   "LNSK 331F: SLOs only in an older, superseded outline",
-   "CSIS 178A: no SLOs in any file"
-  ],
-  "found_on": "2026-12-09",
-  "recheck_on": "2026-12-16",
-  "owner": "Sky (Courses)",
-  "frees": {
-   "n": 8,
-   "what": "courses"
+  {
+   "area": "courses",
+   "id": "hunt-courses-mpc-slos-for-current-outline",
+   "key": "hunt-courses-mpc-slos-for-current-outline",
+   "kind": "outline_no_slos",
+   "college": "Monterey Peninsula College",
+   "source": "Sam's MPC COR Library hand-over (#4452), parsed into mpc_cor.csv on claude/mpc-cor-handover (727b7a04); kb/_mpc_handover_convert.py on #4459 (head d48525a6); COBIx's follow-up on #4459 (comment 7559601746)",
+   "reason": "SLOs for the current outline. Under Sam's Dec 8 newest-outline rule, the newest outline loads and an older file's SLOs do not, so eight MPC courses load with no SLOs: BUSI 120A, BUSI 70, LNSK 331F, MEDA 105 and THEA 40A print SLOs only in an older, superseded outline (their newest outline's objectives load), and CSIS 178A, ENGL 18 and THEA 57 print none in any file. The row leaves when a current outline with SLOs loads for each, or Sam resolves it.",
+   "examples": [
+    "BUSI 120A: SLOs only in an older, superseded outline",
+    "LNSK 331F: SLOs only in an older, superseded outline",
+    "CSIS 178A: no SLOs in any file"
+   ],
+   "found_on": "2026-12-09",
+   "recheck_on": "2026-12-16",
+   "owner": "Sky (Courses)",
+   "frees": {
+    "n": 8,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S787, COBIx's follow-up on #4459 (comment 7559601746)"
   },
-  "actions": [
-   "Paste a URL",
-   "Name a contact",
-   "Needs a sign-in",
-   "No source"
-  ],
-  "pillar": "Collect",
-  "from": "S787, COBIx's follow-up on #4459 (comment 7559601746)"
- },
- {
-  "area": "sierra",
-  "id": "hunt-sierra-chat-log-scrub-existing",
-  "key": "hunt-sierra-chat-log-scrub-existing",
-  "kind": "sierra_chat_scrub",
-  "college": "Statewide",
-  "source": "#4451 (Sierra hardening, merged 2026-12-09); Sam's ruling of 2026-12-09, 5:39 AM PT, as relayed on #4451",
-  "reason": "The redaction triggers #4451 added scrub personal details from new chat_interactions and sierra_feedback rows only. The rows written before the triggers still hold unscrubbed text, and per Sam's 5:39 AM ruling the scrub of those rows comes with the delete of the backup copy, so no unscrubbed copy outlives the scrub. The row leaves when a reviewed migration runs both and a live read shows no unscrubbed row and no backup table.",
-  "examples": [
-   "chat_interactions rows written before #4451's trigger",
-   "sierra_feedback rows written before #4451's trigger",
-   "the backup copy the scrub would otherwise leave"
-  ],
-  "found_on": "2026-12-09",
-  "owner": "Sky",
-  "recheck_on": "2026-12-10",
-  "frees": {
-   "n": 0,
-   "what": "chat rows (not counted; a live count goes on the migration's receipt)"
+  {
+   "area": "sierra",
+   "id": "hunt-sierra-chat-log-scrub-existing",
+   "key": "hunt-sierra-chat-log-scrub-existing",
+   "kind": "sierra_chat_scrub",
+   "college": "Statewide",
+   "source": "#4451 (Sierra hardening, merged 2026-12-09); Sam's ruling of 2026-12-09, 5:39 AM PT, as relayed on #4451",
+   "reason": "The redaction triggers #4451 added scrub personal details from new chat_interactions and sierra_feedback rows only. The rows written before the triggers still hold unscrubbed text, and per Sam's 5:39 AM ruling the scrub of those rows comes with the delete of the backup copy, so no unscrubbed copy outlives the scrub. The row leaves when a reviewed migration runs both and a live read shows no unscrubbed row and no backup table.",
+   "examples": [
+    "chat_interactions rows written before #4451's trigger",
+    "sierra_feedback rows written before #4451's trigger",
+    "the backup copy the scrub would otherwise leave"
+   ],
+   "found_on": "2026-12-09",
+   "owner": "Sky",
+   "recheck_on": "2026-12-10",
+   "frees": {
+    "n": 0,
+    "what": "chat rows (not counted; a live count goes on the migration's receipt)"
+   },
+   "actions": [
+    "Write the scrub migration",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx on #4451 (comment 7557996066, follow-ups due 2026-12-10); added by Sky (S787)",
+   "leaves_when": "a live read after the scrub's apply shows no unscrubbed row and no backup table"
   },
-  "actions": [
-   "Write the scrub migration",
-   "No source"
-  ],
-  "pillar": "Build",
-  "from": "COBIx on #4451 (comment 7557996066, follow-ups due 2026-12-10); added by Sky (S787)",
-  "leaves_when": "a live read after the scrub's apply shows no unscrubbed row and no backup table"
- },
- {
-  "area": "sierra",
-  "id": "hunt-sierra-chat-retention-apply",
-  "key": "hunt-sierra-chat-retention-apply",
-  "kind": "sierra_chat_retention",
-  "college": "Statewide",
-  "source": "kb/migrations/2026-12-09_sierra_chat_retention.sql (not yet named in kb/migrations/.apply)",
-  "reason": "The 90-day retention schedule (Sam, 2026-12-09, 5:31 AM PT) is a committed file that no apply has run: it schedules two pg_cron jobs, the nightly delete of chat_interactions rows older than 90 days and the sweep of chat_quota rows older than 7 days. Its header names the preconditions: a live read confirming pg_cron is enabled and that the migration role may create the runner's backup table in the cron schema. Then a PR names it in .apply.",
-  "examples": [
-   "cron job sierra-chat-retention (17 3 * * *)",
-   "cron job sierra-chat-quota-sweep (27 3 * * *)"
-  ],
-  "found_on": "2026-12-09",
-  "owner": "Sky",
-  "recheck_on": "2026-12-10",
-  "frees": {
-   "n": 2,
-   "what": "cron jobs the file schedules"
+  {
+   "area": "sierra",
+   "id": "hunt-sierra-chat-retention-apply",
+   "key": "hunt-sierra-chat-retention-apply",
+   "kind": "sierra_chat_retention",
+   "college": "Statewide",
+   "source": "kb/migrations/2026-12-09_sierra_chat_retention.sql (not yet named in kb/migrations/.apply)",
+   "reason": "The 90-day retention schedule (Sam, 2026-12-09, 5:31 AM PT) is a committed file that no apply has run: it schedules two pg_cron jobs, the nightly delete of chat_interactions rows older than 90 days and the sweep of chat_quota rows older than 7 days. Its header names the preconditions: a live read confirming pg_cron is enabled and that the migration role may create the runner's backup table in the cron schema. Then a PR names it in .apply.",
+   "examples": [
+    "cron job sierra-chat-retention (17 3 * * *)",
+    "cron job sierra-chat-quota-sweep (27 3 * * *)"
+   ],
+   "found_on": "2026-12-09",
+   "owner": "Sky",
+   "recheck_on": "2026-12-10",
+   "frees": {
+    "n": 2,
+    "what": "cron jobs the file schedules"
+   },
+   "actions": [
+    "Read pg_cron live",
+    "Name the file in .apply",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx on #4451 (comment 7557996066, follow-ups due 2026-12-10); added by Sky (S787)",
+   "leaves_when": "a live read of cron.job shows both jobs, recorded on the receipt"
   },
-  "actions": [
-   "Read pg_cron live",
-   "Name the file in .apply",
-   "No source"
-  ],
-  "pillar": "Build",
-  "from": "COBIx on #4451 (comment 7557996066, follow-ups due 2026-12-10); added by Sky (S787)",
-  "leaves_when": "a live read of cron.job shows both jobs, recorded on the receipt"
- },
- {
-  "area": "sierra",
-  "id": "hunt-sierra-quota-salt-secret",
-  "key": "hunt-sierra-quota-salt-secret",
-  "kind": "sierra_secret_missing",
-  "college": "Statewide",
-  "source": "cpl-chat ipDigest (chatbox/supabase/functions/cpl-chat/index.ts); deploy run 48368410611 (2026-12-09 18:10Z)",
-  "reason": "cpl-chat salts the per-day IP digest with the CPL_CHAT_QUOTA_SALT secret and falls back to an empty salt. The deploy of 2026-12-09 18:10Z ran before the secret was set, so the daily quota's IP digests are unsalted. Sam enters a fresh random value in the Supabase dashboard (Edge Functions, Secrets); no machine prints or sets it. cpl-chat is redeployed after, and the three post-deploy checks on #4451 run again.",
-  "examples": [
-   "CPL_CHAT_QUOTA_SALT absent at the 18:10Z deploy",
-   "chat_quota rows written since that deploy carry unsalted digests"
-  ],
-  "found_on": "2026-12-09",
-  "owner": "Sky",
-  "recheck_on": "2026-12-10",
-  "frees": {
-   "n": 0,
-   "what": "salted IP digests (not counted)"
+  {
+   "area": "sierra",
+   "id": "hunt-sierra-quota-salt-secret",
+   "key": "hunt-sierra-quota-salt-secret",
+   "kind": "sierra_secret_missing",
+   "college": "Statewide",
+   "source": "cpl-chat ipDigest (chatbox/supabase/functions/cpl-chat/index.ts); deploy run 48368410611 (2026-12-09 18:10Z)",
+   "reason": "cpl-chat salts the per-day IP digest with the CPL_CHAT_QUOTA_SALT secret and falls back to an empty salt. The deploy of 2026-12-09 18:10Z ran before the secret was set, so the daily quota's IP digests are unsalted. Sam enters a fresh random value in the Supabase dashboard (Edge Functions, Secrets); no machine prints or sets it. cpl-chat is redeployed after, and the three post-deploy checks on #4451 run again.",
+   "examples": [
+    "CPL_CHAT_QUOTA_SALT absent at the 18:10Z deploy",
+    "chat_quota rows written since that deploy carry unsalted digests"
+   ],
+   "found_on": "2026-12-09",
+   "owner": "Sky",
+   "recheck_on": "2026-12-10",
+   "frees": {
+    "n": 0,
+    "what": "salted IP digests (not counted)"
+   },
+   "actions": [
+    "Enter the secret",
+    "Redeploy cpl-chat",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx on #4451 (comment 7557996066, follow-ups due 2026-12-10); added by Sky (S787)",
+   "leaves_when": "the secret is set, cpl-chat is redeployed, and the three checks on #4451 pass"
   },
-  "actions": [
-   "Enter the secret",
-   "Redeploy cpl-chat",
-   "No source"
-  ],
-  "pillar": "Build",
-  "from": "COBIx on #4451 (comment 7557996066, follow-ups due 2026-12-10); added by Sky (S787)",
-  "leaves_when": "the secret is set, cpl-chat is redeployed, and the three checks on #4451 pass"
- },
- {
-  "area": "sierra",
-  "id": "hunt-sierra-x-forwarded-for-check",
-  "key": "hunt-sierra-x-forwarded-for-check",
-  "kind": "sierra_ip_header",
-  "college": "Statewide",
-  "source": "cpl-chat handler, the ip from x-forwarded-for's first entry (chatbox/supabase/functions/cpl-chat/index.ts)",
-  "reason": "Both the per-minute limiter and the daily per-IP quota key on the first x-forwarded-for entry. Whether the Supabase edge gateway sets that entry itself or passes on what the visitor sent decides whether the per-IP limits hold. The check reads which entry the gateway appends and keys on that one.",
-  "examples": [
-   "req.headers.get(\"x-forwarded-for\")?.split(\",\")[0]",
-   "the per-minute limiter and takeDailyQuota share the key"
-  ],
-  "found_on": "2026-12-09",
-  "owner": "Sky",
-  "recheck_on": "2026-12-10",
-  "frees": {
-   "n": 0,
-   "what": "per-IP limits (not counted)"
+  {
+   "area": "sierra",
+   "id": "hunt-sierra-x-forwarded-for-check",
+   "key": "hunt-sierra-x-forwarded-for-check",
+   "kind": "sierra_ip_header",
+   "college": "Statewide",
+   "source": "cpl-chat handler, the ip from x-forwarded-for's first entry (chatbox/supabase/functions/cpl-chat/index.ts)",
+   "reason": "Both the per-minute limiter and the daily per-IP quota key on the first x-forwarded-for entry. Whether the Supabase edge gateway sets that entry itself or passes on what the visitor sent decides whether the per-IP limits hold. The check reads which entry the gateway appends and keys on that one.",
+   "examples": [
+    "req.headers.get(\"x-forwarded-for\")?.split(\",\")[0]",
+    "the per-minute limiter and takeDailyQuota share the key"
+   ],
+   "found_on": "2026-12-09",
+   "owner": "Sky",
+   "recheck_on": "2026-12-10",
+   "frees": {
+    "n": 0,
+    "what": "per-IP limits (not counted)"
+   },
+   "actions": [
+    "Read the gateway's header",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx on #4451 (comment 7557996066, follow-ups due 2026-12-10); added by Sky (S787)",
+   "leaves_when": "a test pins the entry the gateway sets, and both limits key on it"
   },
-  "actions": [
-   "Read the gateway's header",
-   "No source"
-  ],
-  "pillar": "Build",
-  "from": "COBIx on #4451 (comment 7557996066, follow-ups due 2026-12-10); added by Sky (S787)",
-  "leaves_when": "a test pins the entry the gateway sets, and both limits key on it"
- },
- {
-  "area": "sierra",
-  "id": "hunt-sierra-smoke-7t-roep-display",
-  "key": "hunt-sierra-smoke-7t-roep-display",
-  "kind": "sierra_smoke_fail",
-  "college": "Cerritos College",
-  "source": "chatbox/smoke_test.sh mode 7t; kb/_build_roep_display.py",
-  "reason": "Smoke 7t failed after the 18:10Z deploy: the anon key reads Cerritos College control number 42158 (Field Ironworkers A.S.) with display.figure.up_to 38.0, where the test expects 31.5. The ROEP display build the page carries was not applied to the live table. python3 kb/_build_roep_display.py --verify-sql gives the read that shows which build is live.",
-  "examples": [
-   "Cerritos 42158 up_to 38.0, expected 31.5"
-  ],
-  "found_on": "2026-12-09",
-  "owner": "Sky",
-  "recheck_on": "2026-12-10",
-  "frees": {
-   "n": 1,
-   "what": "smoke checks (7t)"
+  {
+   "area": "sierra",
+   "id": "hunt-sierra-smoke-7t-roep-display",
+   "key": "hunt-sierra-smoke-7t-roep-display",
+   "kind": "sierra_smoke_fail",
+   "college": "Cerritos College",
+   "source": "chatbox/smoke_test.sh mode 7t; kb/_build_roep_display.py",
+   "reason": "Smoke 7t failed after the 18:10Z deploy: the anon key reads Cerritos College control number 42158 (Field Ironworkers A.S.) with display.figure.up_to 38.0, where the test expects 31.5. The ROEP display build the page carries was not applied to the live table. python3 kb/_build_roep_display.py --verify-sql gives the read that shows which build is live.",
+   "examples": [
+    "Cerritos 42158 up_to 38.0, expected 31.5"
+   ],
+   "found_on": "2026-12-09",
+   "owner": "Sky",
+   "recheck_on": "2026-12-10",
+   "frees": {
+    "n": 1,
+    "what": "smoke checks (7t)"
+   },
+   "actions": [
+    "Run the display build's verify SQL",
+    "Apply the build",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "chatbox/smoke_test.sh after the cpl-chat deploy of 2026-12-09 18:10Z (run 48368410611); added by Sky (S787)",
+   "leaves_when": "smoke 7t passes on a fresh run"
   },
-  "actions": [
-   "Run the display build's verify SQL",
-   "Apply the build",
-   "No source"
-  ],
-  "pillar": "Build",
-  "from": "chatbox/smoke_test.sh after the cpl-chat deploy of 2026-12-09 18:10Z (run 48368410611); added by Sky (S787)",
-  "leaves_when": "smoke 7t passes on a fresh run"
- },
- {
-  "area": "sierra",
-  "id": "hunt-sierra-smoke-7v-coci-word",
-  "key": "hunt-sierra-smoke-7v-coci-word",
-  "kind": "sierra_smoke_fail",
-  "college": "Statewide",
-  "source": "chatbox/smoke_test.sh mode 7v; cpl-chat's rule on the source's name",
-  "reason": "Smoke 7v failed after the 18:10Z deploy: a follow-up answer named the source 'COCI', an internal Chancellor's Office system name. Sam, 2026-09-18: say 'the catalog data'. The rule is in cpl-chat's prompt, so the follow-up turn either loses it or a source section carries the word into the answer.",
-  "examples": [
-   "a 7v follow-up answer that says COCI"
-  ],
-  "found_on": "2026-12-09",
-  "owner": "Sky",
-  "recheck_on": "2026-12-10",
-  "frees": {
-   "n": 1,
-   "what": "smoke checks (7v)"
+  {
+   "area": "sierra",
+   "id": "hunt-sierra-smoke-7v-coci-word",
+   "key": "hunt-sierra-smoke-7v-coci-word",
+   "kind": "sierra_smoke_fail",
+   "college": "Statewide",
+   "source": "chatbox/smoke_test.sh mode 7v; cpl-chat's rule on the source's name",
+   "reason": "Smoke 7v failed after the 18:10Z deploy: a follow-up answer named the source 'COCI', an internal Chancellor's Office system name. Sam, 2026-09-18: say 'the catalog data'. The rule is in cpl-chat's prompt, so the follow-up turn either loses it or a source section carries the word into the answer.",
+   "examples": [
+    "a 7v follow-up answer that says COCI"
+   ],
+   "found_on": "2026-12-09",
+   "owner": "Sky",
+   "recheck_on": "2026-12-10",
+   "frees": {
+    "n": 1,
+    "what": "smoke checks (7v)"
+   },
+   "actions": [
+    "Find where the word enters the follow-up",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "chatbox/smoke_test.sh after the cpl-chat deploy of 2026-12-09 18:10Z (run 48368410611); added by Sky (S787)",
+   "leaves_when": "smoke 7v passes on a fresh run"
   },
-  "actions": [
-   "Find where the word enters the follow-up",
-   "No source"
-  ],
-  "pillar": "Build",
-  "from": "chatbox/smoke_test.sh after the cpl-chat deploy of 2026-12-09 18:10Z (run 48368410611); added by Sky (S787)",
-  "leaves_when": "smoke 7v passes on a fresh run"
- },
- {
-  "area": "courses",
-  "id": "hunt-courses-butte-eight-no-outline",
-  "key": "hunt-courses-butte-eight-no-outline",
-  "kind": "outline_not_in_index",
-  "college": "Butte College",
-  "source": "kb/course_outline_index/index_48487009175.json (missing): butte.curriqunet.com report 213, Course Outline, Active rows (index run 48487009175); load receipt kb/receipts/course_outcomes_butte_48504075857.json (gaps_noted)",
-  "reason": "Eight courses Butte College's loaded program records name have no Active row in report 213, so the full read (run 48490034710, 619 of 619 answered) never asked for them and the load (run 48504075857) holds no objective or SLO row for them: CSCI 40, DFT 24, ENGR 1, GEOG 20, KIN 11, MATH 17, MUS 9, PSY 10. Whether each is renumbered, inactive, or filed under another status is not checked yet. The row leaves when each has an outline read and loaded, or is shown to be no longer offered.",
-  "examples": [
-   "CSCI 40: named by a program record, no Active outline row in report 213",
-   "ENGR 1: named by a program record, no Active outline row in report 213",
-   "PSY 10: named by a program record, no Active outline row in report 213"
-  ],
-  "found_on": "2026-12-10",
-  "recheck_on": "2026-12-12",
-  "owner": "Sky",
-  "frees": {
-   "n": 8,
-   "what": "courses"
+  {
+   "area": "courses",
+   "id": "hunt-courses-butte-eight-no-outline",
+   "key": "hunt-courses-butte-eight-no-outline",
+   "kind": "outline_not_in_index",
+   "college": "Butte College",
+   "source": "kb/course_outline_index/index_48487009175.json (missing): butte.curriqunet.com report 213, Course Outline, Active rows (index run 48487009175); load receipt kb/receipts/course_outcomes_butte_48504075857.json (gaps_noted)",
+   "reason": "Eight courses Butte College's loaded program records name have no Active row in report 213, so the full read (run 48490034710, 619 of 619 answered) never asked for them and the load (run 48504075857) holds no objective or SLO row for them: CSCI 40, DFT 24, ENGR 1, GEOG 20, KIN 11, MATH 17, MUS 9, PSY 10. Whether each is renumbered, inactive, or filed under another status is not checked yet. The row leaves when each has an outline read and loaded, or is shown to be no longer offered.",
+   "examples": [
+    "CSCI 40: named by a program record, no Active outline row in report 213",
+    "ENGR 1: named by a program record, no Active outline row in report 213",
+    "PSY 10: named by a program record, no Active outline row in report 213"
+   ],
+   "found_on": "2026-12-10",
+   "recheck_on": "2026-12-12",
+   "owner": "Sky",
+   "frees": {
+    "n": 8,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S788n night run (the 06:12Z and 08:12Z firings of 2026-12-10), #4484; COBIx's blocker on #4484 at d524bd1f",
+   "leaves_when": "each of the 8 courses has an outline loaded, or is shown to be no longer offered"
   },
-  "actions": [
-   "Paste a URL",
-   "Name a contact",
-   "Needs a sign-in",
-   "No source"
-  ],
-  "pillar": "Collect",
-  "from": "S788n night run (the 06:12Z and 08:12Z firings of 2026-12-10), #4484; COBIx's blocker on #4484 at d524bd1f",
-  "leaves_when": "each of the 8 courses has an outline loaded, or is shown to be no longer offered"
- },
- {
-  "area": "courses",
-  "id": "hunt-courses-sequoias-older-outlines-no-slos",
-  "key": "hunt-courses-sequoias-older-outlines-no-slos",
-  "kind": "outline_no_slos",
-  "college": "College of the Sequoias",
-  "source": "www.cos.edu Curriculum Committee outline PDFs, full read run 48490909051 (kb/course_outcomes/cos/read_48490909051_p1of1.json, shape none); COBIx's review of #4485 at d97de3dd",
-  "reason": "26 College of the Sequoias outlines print no SLOs, so each loads its objectives and no SLO row. 25 are older outlines (2014 to 2018, 22 of them dated 2017) that print one line, SLO: http://cos.edu/CO318, where the SLOs would be; the link is never followed. The read file flags each of the 25 objectives_only_slo_link, but the load (run 48515232472) did not carry that flag: the live objective rows carry pdf_outline_read only, so carrying it is a loader follow-up on this row. The 26th, HLTH 406 (2021), prints Course Objectives and no Course Outcomes heading and no link. The newest version of each outline is the one read (Sam, Dec 8), so nothing newer is on the list today. The row leaves when a newer outline with SLOs is read for each, or Sam resolves it.",
-  "examples": [
-   "PEAC 002 (2017): SLO link line only, 3 objectives loaded",
-   "BUS 295 (2017): SLO link line only, 10 objectives loaded",
-   "HLTH 406 (2021): no Course Outcomes heading, 9 objectives loaded"
-  ],
-  "found_on": "2026-12-10",
-  "recheck_on": "2026-12-17",
-  "owner": "Sky (Courses)",
-  "frees": {
-   "n": 26,
-   "what": "courses"
+  {
+   "area": "courses",
+   "id": "hunt-courses-sequoias-older-outlines-no-slos",
+   "key": "hunt-courses-sequoias-older-outlines-no-slos",
+   "kind": "outline_no_slos",
+   "college": "College of the Sequoias",
+   "source": "www.cos.edu Curriculum Committee outline PDFs, full read run 48490909051 (kb/course_outcomes/cos/read_48490909051_p1of1.json, shape none); COBIx's review of #4485 at d97de3dd",
+   "reason": "26 College of the Sequoias outlines print no SLOs, so each loads its objectives and no SLO row. 25 are older outlines (2014 to 2018, 22 of them dated 2017) that print one line, SLO: http://cos.edu/CO318, where the SLOs would be; the link is never followed. The read file flags each of the 25 objectives_only_slo_link, but the load (run 48515232472) did not carry that flag: the live objective rows carry pdf_outline_read only, so carrying it is a loader follow-up on this row. The 26th, HLTH 406 (2021), prints Course Objectives and no Course Outcomes heading and no link. The newest version of each outline is the one read (Sam, Dec 8), so nothing newer is on the list today. The row leaves when a newer outline with SLOs is read for each, or Sam resolves it.",
+   "examples": [
+    "PEAC 002 (2017): SLO link line only, 3 objectives loaded",
+    "BUS 295 (2017): SLO link line only, 10 objectives loaded",
+    "HLTH 406 (2021): no Course Outcomes heading, 9 objectives loaded"
+   ],
+   "found_on": "2026-12-10",
+   "recheck_on": "2026-12-17",
+   "owner": "Sky (Courses)",
+   "frees": {
+    "n": 26,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S788n night run (the 06:12Z and 08:12Z firings of 2026-12-10), #4485 and the Sequoias load PR",
+   "leaves_when": "each of the 26 courses has SLOs loaded from a newer outline, or Sam resolves it"
   },
-  "actions": [
-   "Paste a URL",
-   "Name a contact",
-   "Needs a sign-in",
-   "No source"
-  ],
-  "pillar": "Collect",
-  "from": "S788n night run (the 06:12Z and 08:12Z firings of 2026-12-10), #4485 and the Sequoias load PR",
-  "leaves_when": "each of the 26 courses has SLOs loaded from a newer outline, or Sam resolves it"
- },
- {
-  "area": "courses",
-  "id": "hunt-courses-sequoias-19-no-outline",
-  "key": "hunt-courses-sequoias-19-no-outline",
-  "kind": "outline_not_in_index",
-  "college": "College of the Sequoias",
-  "source": "kb/course_outline_index/index_48487405316.json (missing): the Curriculum Committee page's paged PDF list, 926 PDFs, 904 codes (index run 48487405316)",
-  "reason": "19 courses College of the Sequoias's loaded program records name have no outline on the index, so the full read never asked for them: AJ 130, ASCI 202, ASTR 010, BUS 297, CDEVC 1000, COMM 5, DRFT 204, FASH 146, GD 107, HSRV 120, HW 1, KINE 093, LING 011, PARA 204, PSY 010, SOCIC 1000, SSCI 25, WELD 107, WELD 161. Some are a code-spelling miss: the index key does not fold the record's CDEVC 1000 to the list's CDEV C1000 (common course numbering), and SOCIC 1000 reads the same way. The others are not checked yet (renumbered, inactive, or a list entry under another code). The row leaves when the index folds the common-number spelling and each course is read and loaded, or is shown to be no longer offered.",
-  "examples": [
-   "CDEVC 1000: the list prints CDEV C1000; the index key does not fold the two spellings",
-   "SOCIC 1000: the same common-number spelling",
-   "WELD 107: named by a program record, no PDF on the list under that code"
-  ],
-  "found_on": "2026-12-10",
-  "recheck_on": "2026-12-12",
-  "owner": "Sky",
-  "frees": {
-   "n": 19,
-   "what": "courses"
+  {
+   "area": "courses",
+   "id": "hunt-courses-sequoias-19-no-outline",
+   "key": "hunt-courses-sequoias-19-no-outline",
+   "kind": "outline_not_in_index",
+   "college": "College of the Sequoias",
+   "source": "kb/course_outline_index/index_48487405316.json (missing): the Curriculum Committee page's paged PDF list, 926 PDFs, 904 codes (index run 48487405316)",
+   "reason": "19 courses College of the Sequoias's loaded program records name have no outline on the index, so the full read never asked for them: AJ 130, ASCI 202, ASTR 010, BUS 297, CDEVC 1000, COMM 5, DRFT 204, FASH 146, GD 107, HSRV 120, HW 1, KINE 093, LING 011, PARA 204, PSY 010, SOCIC 1000, SSCI 25, WELD 107, WELD 161. Some are a code-spelling miss: the index key does not fold the record's CDEVC 1000 to the list's CDEV C1000 (common course numbering), and SOCIC 1000 reads the same way. The others are not checked yet (renumbered, inactive, or a list entry under another code). The row leaves when the index folds the common-number spelling and each course is read and loaded, or is shown to be no longer offered.",
+   "examples": [
+    "CDEVC 1000: the list prints CDEV C1000; the index key does not fold the two spellings",
+    "SOCIC 1000: the same common-number spelling",
+    "WELD 107: named by a program record, no PDF on the list under that code"
+   ],
+   "found_on": "2026-12-10",
+   "recheck_on": "2026-12-12",
+   "owner": "Sky",
+   "frees": {
+    "n": 19,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S788n night run (the 06:12Z and 08:12Z firings of 2026-12-10), #4485",
+   "leaves_when": "each of the 19 courses has an outline loaded, or is shown to be no longer offered"
   },
-  "actions": [
-   "Paste a URL",
-   "Name a contact",
-   "Needs a sign-in",
-   "No source"
-  ],
-  "pillar": "Collect",
-  "from": "S788n night run (the 06:12Z and 08:12Z firings of 2026-12-10), #4485",
-  "leaves_when": "each of the 19 courses has an outline loaded, or is shown to be no longer offered"
- },
- {
-  "area": "courses",
-  "id": "hunt-courses-sequoias-common-number-no-objectives",
-  "key": "hunt-courses-sequoias-common-number-no-objectives",
-  "kind": "outline_no_objectives",
-  "college": "College of the Sequoias",
-  "source": "full read run 48490909051 (kb/course_outcomes/cos/read_48490909051_p1of1.json): rows with outcomes and no objectives",
-  "reason": "Five common-numbered College of the Sequoias outlines filed SLOs and no objectives: ASTR C1001, ECON C2001, ECON C2002, MATH C2210, MATH C2220. Whether the common-course outline template prints its objectives under another heading, or prints none, is not checked: open one filed row's lines_naming_a_list, then one PDF from a runner. If the template prints them under another heading it is a reader fix, tested on the filed rows.",
-  "examples": [
-   "ASTR C1001: SLOs loaded, no objectives parsed",
-   "ECON C2001: SLOs loaded, no objectives parsed",
-   "MATH C2210: SLOs loaded, no objectives parsed"
-  ],
-  "found_on": "2026-12-10",
-  "recheck_on": "2026-12-12",
-  "owner": "Sky",
-  "frees": {
-   "n": 5,
-   "what": "courses"
+  {
+   "area": "courses",
+   "id": "hunt-courses-sequoias-common-number-no-objectives",
+   "key": "hunt-courses-sequoias-common-number-no-objectives",
+   "kind": "outline_no_objectives",
+   "college": "College of the Sequoias",
+   "source": "full read run 48490909051 (kb/course_outcomes/cos/read_48490909051_p1of1.json): rows with outcomes and no objectives",
+   "reason": "Five common-numbered College of the Sequoias outlines filed SLOs and no objectives: ASTR C1001, ECON C2001, ECON C2002, MATH C2210, MATH C2220. Whether the common-course outline template prints its objectives under another heading, or prints none, is not checked: open one filed row's lines_naming_a_list, then one PDF from a runner. If the template prints them under another heading it is a reader fix, tested on the filed rows.",
+   "examples": [
+    "ASTR C1001: SLOs loaded, no objectives parsed",
+    "ECON C2001: SLOs loaded, no objectives parsed",
+    "MATH C2210: SLOs loaded, no objectives parsed"
+   ],
+   "found_on": "2026-12-10",
+   "recheck_on": "2026-12-12",
+   "owner": "Sky",
+   "frees": {
+    "n": 5,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S788n night run (the 08:12Z firing of 2026-12-10), the Sequoias load PR",
+   "leaves_when": "the five outlines' objectives load, or a filed page shows the template prints none"
   },
-  "actions": [
-   "Paste a URL",
-   "Name a contact",
-   "Needs a sign-in",
-   "No source"
-  ],
-  "pillar": "Collect",
-  "from": "S788n night run (the 08:12Z firing of 2026-12-10), the Sequoias load PR",
-  "leaves_when": "the five outlines' objectives load, or a filed page shows the template prints none"
- },
- {
-  "area": "courses",
-  "id": "hunt-courses-collection-paths-butte-sequoias-rows",
-  "key": "hunt-courses-collection-paths-butte-sequoias-rows",
-  "kind": "registry_row_owed",
-  "college": "Statewide",
-  "source": "kb/reference/college_collection_paths.json (course SLOs and course objectives records for Butte College and College of the Sequoias); COBIx's ask 3 on #4474 and item 4 of the c75cfe09 review of #4485",
-  "reason": "The collection-path registry still reads Butte College's course SLOs as 'no public SLO source' (method none) and its objectives reader as not built, and College of the Sequoias's outline PDFs as having no index (method none, confidence 10). Both colleges now have an index, a full read and a live load: Butte report 213 (index 48487009175, read 48490034710, load 48504075857, objectives also filed as SLOs under source_butte_objectives_as_slos); Sequoias the Curriculum Committee page's paged PDF list (index 48487405316, read 48490909051). The four records need their source, method, reader path, load flag and last run date rewritten; the registry's dependents (cor_source_found.json, the Commons builders) are rebuilt on main.",
-  "examples": [
-   "Butte College, course SLOs: method none, 'login-only module'",
-   "College of the Sequoias, course SLOs: method none, 'no way to list file names'",
-   "College of the Sequoias, course objectives: confidence null"
-  ],
-  "found_on": "2026-12-10",
-  "recheck_on": "2026-12-11",
-  "owner": "Sky",
-  "frees": {
-   "n": 4,
-   "what": "registry records"
+  {
+   "area": "courses",
+   "id": "hunt-courses-collection-paths-butte-sequoias-rows",
+   "key": "hunt-courses-collection-paths-butte-sequoias-rows",
+   "kind": "registry_row_owed",
+   "college": "Statewide",
+   "source": "kb/reference/college_collection_paths.json (course SLOs and course objectives records for Butte College and College of the Sequoias); COBIx's ask 3 on #4474 and item 4 of the c75cfe09 review of #4485",
+   "reason": "The collection-path registry still reads Butte College's course SLOs as 'no public SLO source' (method none) and its objectives reader as not built, and College of the Sequoias's outline PDFs as having no index (method none, confidence 10). Both colleges now have an index, a full read and a live load: Butte report 213 (index 48487009175, read 48490034710, load 48504075857, objectives also filed as SLOs under source_butte_objectives_as_slos); Sequoias the Curriculum Committee page's paged PDF list (index 48487405316, read 48490909051). The four records need their source, method, reader path, load flag and last run date rewritten; the registry's dependents (cor_source_found.json, the Commons builders) are rebuilt on main.",
+   "examples": [
+    "Butte College, course SLOs: method none, 'login-only module'",
+    "College of the Sequoias, course SLOs: method none, 'no way to list file names'",
+    "College of the Sequoias, course objectives: confidence null"
+   ],
+   "found_on": "2026-12-10",
+   "recheck_on": "2026-12-11",
+   "owner": "Sky",
+   "frees": {
+    "n": 4,
+    "what": "registry records"
+   },
+   "actions": [
+    "Rewrite the four records",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S788n night run (the 06:12Z and 08:12Z firings of 2026-12-10)",
+   "leaves_when": "the four registry records name the loaded source and its runs"
   },
-  "actions": [
-   "Rewrite the four records",
-   "No source"
-  ],
-  "pillar": "Collect",
-  "from": "S788n night run (the 06:12Z and 08:12Z firings of 2026-12-10)",
-  "leaves_when": "the four registry records name the loaded source and its runs"
- },
- {
-  "area": "courses",
-  "id": "hunt-courses-sjcc-clovis-outline-leads",
-  "key": "hunt-courses-sjcc-clovis-outline-leads",
-  "kind": "outline_source_lead",
-  "college": "Statewide",
-  "source": "COBIx's ask 4 on #4474: sjcc.curriqunet.com (San Jose City College) and Clovis Community College's outline lead",
-  "reason": "Two outline-source leads COBIx named on #4474 were not reached on the night of 2026-12-10: San Jose City College's public curriQunet host (sjcc.curriqunet.com) and Clovis Community College. Neither has an index run. Each takes one index run from an Actions runner, then a five-course trial.",
-  "examples": [
-   "San Jose City College: sjcc.curriqunet.com, no index run yet",
-   "Clovis Community College: lead named on #4474, no index run yet"
-  ],
-  "found_on": "2026-12-10",
-  "recheck_on": "2026-12-11",
-  "owner": "the CPL queue",
-  "frees": {
-   "n": 2,
-   "what": "colleges"
+  {
+   "area": "courses",
+   "id": "hunt-courses-sjcc-clovis-outline-leads",
+   "key": "hunt-courses-sjcc-clovis-outline-leads",
+   "kind": "outline_source_lead",
+   "college": "Clovis Community College",
+   "source": "COBIx's ask 4 on #4474; clovis.curriqunet.com, report 362 (Course Outline); kb/course_outline_index/index_48544664327.json on claude/slo-clovis_community",
+   "reason": "Clovis Community College's curriQunet host is public: index run 48544664327 (2026-12-10, from an Actions runner; the sandbox cannot reach the host) answered 200 with the Dashboard and no sign-in, 543 Active rows, report 362 (Course Outline), and 428 of the 456 courses the loaded program records name have an outline. The collection-path registry still records the host as behind a sign-in. Trial 48545354818 parsed SLOs on 5 of 5 pages (1, 3, 9, 4 and 5, each read by eye off the filed page). The page prints its objectives under 'Objectives: In the process of completing this course, students will:', a heading with its lead-in on one line, and the reader took none on 5 of 5 pages. Full read 48546903287 (428 courses, two parts) started at 12:33Z on claude/slo-clovis_community and its result is not read. Owed: read the result, the standing test, a dry run and a load with kind=slo; a host-scoped objectives heading in the reader with a test on the five filed trial pages, then an objectives reread loaded with kind=objective; the registry's two Clovis course records; and the 28 record courses with no outline row. San Jose City College, the other lead, is loaded (#4492).",
+   "examples": [
+    "HOSP 20: 4 SLOs filed, 4 printed; 4 objectives printed, none filed",
+    "COMM 10: 3 SLOs filed; objectives printed, none filed",
+    "ACCTG 19: 1 SLO filed, 1 printed",
+    "no outline row: ANTHRO 1, BIOL 10, MATH 5A, PSY C1000H"
+   ],
+   "found_on": "2026-12-10",
+   "recheck_on": "2026-12-11",
+   "owner": "the CPL queue",
+   "frees": {
+    "n": 1,
+    "what": "colleges"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S788n night run (the 06:12Z firing of 2026-12-10), carried by the 08:12Z firing; updated by the 12:12Z firing",
+   "leaves_when": "Clovis's SLO rows are live with a receipt and a live SELECT, its objectives are read and loaded after the reader fix, and the registry records name the public host"
   },
-  "actions": [
-   "Paste a URL",
-   "Name a contact",
-   "Needs a sign-in",
-   "No source"
-  ],
-  "pillar": "Collect",
-  "from": "S788n night run (the 06:12Z firing of 2026-12-10), carried by the 08:12Z firing",
-  "leaves_when": "each host has an index run and a trial, or a verdict"
- },
- {
-  "area": "courses",
-  "id": "hunt-courses-load-drops-read-load-flag",
-  "key": "hunt-courses-load-drops-read-load-flag",
-  "kind": "reader_fix",
-  "college": "Statewide",
-  "source": "kb/_course_outcomes_load.py (the loader reads no row's load_flag); kb/course_outcomes/cos/read_48490909051_p1of1.json (25 rows with load_flag objectives_only_slo_link); the live SELECT on kb/receipts/course_outcomes_cos_48515232472.json; COBIx's note 1 on #4488 at e95aaacf",
-  "reason": "A read file's load_flag does not reach the loaded rows. College of the Sequoias's read flags 25 rows objectives_only_slo_link, and the load (run 48515232472) put that flag on 0 live rows: their objective rows carry pdf_outline_read only, so one filter on the flag finds nothing. Today cos is the only host folder whose read files set load_flag (25 rows). The fix: the loader carries a row's load_flag onto the rows it files for that course, with a test, and the 25 live rows gain the flag by a guarded update with a receipt that holds the before-values. This row stays until both are live, whatever happens to the 26 outlines on hunt-courses-sequoias-older-outlines-no-slos.",
-  "examples": [
-   "PEAC 002: load_flag objectives_only_slo_link in the read, pdf_outline_read only on the live objective row",
-   "BUS 295: the same",
-   "SPAN 280: the same"
-  ],
-  "found_on": "2026-12-10",
-  "recheck_on": "2026-12-12",
-  "owner": "Sky",
-  "frees": {
-   "n": 25,
-   "what": "rows"
+  {
+   "area": "courses",
+   "id": "hunt-courses-load-drops-read-load-flag",
+   "key": "hunt-courses-load-drops-read-load-flag",
+   "kind": "reader_fix",
+   "college": "Statewide",
+   "source": "kb/_course_outcomes_load.py (the loader reads no row's load_flag); kb/course_outcomes/cos/read_48490909051_p1of1.json (25 rows with load_flag objectives_only_slo_link); the live SELECT on kb/receipts/course_outcomes_cos_48515232472.json; COBIx's note 1 on #4488 at e95aaacf",
+   "reason": "A read file's load_flag does not reach the loaded rows. College of the Sequoias's read flags 25 rows objectives_only_slo_link, and the load (run 48515232472) put that flag on 0 live rows: their objective rows carry pdf_outline_read only, so one filter on the flag finds nothing. Today cos is the only host folder whose read files set load_flag (25 rows). The fix: the loader carries a row's load_flag onto the rows it files for that course, with a test, and the 25 live rows gain the flag by a guarded update with a receipt that holds the before-values. This row stays until both are live, whatever happens to the 26 outlines on hunt-courses-sequoias-older-outlines-no-slos. Update, the 12:12Z firing of 2026-12-10: the loader fix and its test merged (#4490, a19d0ec4). The 25-row guarded update is kb/migrations/2026-12-10_s788n_sequoias_objectives_only_flag.sql; its .apply is #4495, which applies from main after its merge. The live SELECT (expect 25) is still owed.",
+   "examples": [
+    "PEAC 002: load_flag objectives_only_slo_link in the read, pdf_outline_read only on the live objective row",
+    "BUS 295: the same",
+    "SPAN 280: the same"
+   ],
+   "found_on": "2026-12-10",
+   "recheck_on": "2026-12-11",
+   "owner": "Sky",
+   "frees": {
+    "n": 25,
+    "what": "rows"
+   },
+   "actions": [
+    "Carry load_flag in the loader",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S788n night run (the 08:12Z firing of 2026-12-10); COBIx's note 1 on #4488",
+   "leaves_when": "the loader carries a read row's load_flag, a test pins it, and a live SELECT finds objectives_only_slo_link on the 25 rows"
   },
-  "actions": [
-   "Carry load_flag in the loader",
-   "No source"
-  ],
-  "pillar": "Build",
-  "from": "S788n night run (the 08:12Z firing of 2026-12-10); COBIx's note 1 on #4488",
-  "leaves_when": "the loader carries a read row's load_flag, a test pins it, and a live SELECT finds objectives_only_slo_link on the 25 rows"
- }
+  {
+   "area": "courses",
+   "id": "hunt-courses-sbcc-52-no-outline",
+   "key": "hunt-courses-sbcc-52-no-outline",
+   "kind": "outline_not_in_index",
+   "college": "Santa Barbara City College",
+   "source": "kb/course_outline_index/index_48525017120.json (missing: 52 of 1,410 record courses); sbcc.curriqunet.com report 316, Active rows",
+   "reason": "52 courses Santa Barbara City College's loaded program records name have no Active outline row on the index, so the full read (48525689418) did not ask for them and load 48544052020 filed nothing for them. Some differ by spelling alone: a slash code (BUS/FP 240, DRFT/EH 126), a noncredit code with no space (MKTNC 001, PHOW NC001) and an honors or lab suffix (ANTH 101H, ANTH 101L).",
+   "examples": [
+    "ACCT 210: no Active outline row",
+    "BUS/FP 240: slash code",
+    "MKTNC 001: noncredit code with no space",
+    "PHOW NC001"
+   ],
+   "found_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
+   "owner": "Sky",
+   "frees": {
+    "n": 52,
+    "what": "courses"
+   },
+   "actions": [
+    "Match the code spelling",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S788n night run (the 12:12Z firing of 2026-12-10)",
+   "leaves_when": "each of the 52 has an outline row read and loaded, or a verdict that the college lists no Active outline"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-sbcc-bms100-two-active-rows",
+   "key": "hunt-courses-sbcc-bms100-two-active-rows",
+   "kind": "reader_fix",
+   "college": "Santa Barbara City College",
+   "source": "kb/course_outline_index/index_48525017120.json, key BMS 100 (course ids 9551 and 11678); kb/course_outcomes/sbcc/read_48525689418_p1of2.json",
+   "reason": "BMS 100 (The Human Body) holds two Active rows on sbcc.curriqunet.com, both a Modified Credit Course Proposal. The read takes a code's first row, so it read course id 9551 and loaded its SLO and objective rows; course id 11678 is unread, and which of the two is the current outline is not checked. It is the one code with two rows among the index's 2,136.",
+   "examples": [
+    "BMS 100, course id 9551: read and loaded",
+    "BMS 100, course id 11678: not read"
+   ],
+   "found_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
+   "owner": "Sky",
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "actions": [
+    "Pick the newer Active row in the reader",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S788n night run (the 12:12Z firing of 2026-12-10)",
+   "leaves_when": "the reader picks the newer of two Active rows by a stated rule with a test, and BMS 100's loaded rows are checked against it"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-sbcc-two-no-slo-parsed",
+   "key": "hunt-courses-sbcc-two-no-slo-parsed",
+   "kind": "outline_page_no_outcomes",
+   "college": "Santa Barbara City College",
+   "source": "kb/receipts/course_outcomes_sbcc_48544052020.json (skipped_rows); read 48525689418",
+   "reason": "Two Santa Barbara City College outlines answered 200 and the reader parsed no SLO: NATA 104 (course id 9611; its 10 objectives loaded as their own row) and DRFT 126 (course id 10162; neither SLOs nor objectives parsed). Whether each page prints none or the reader missed them is not checked; a full read files no page text.",
+   "examples": [
+    "NATA 104 (course id 9611): no SLO parsed, 10 objectives loaded",
+    "DRFT 126 (course id 10162): no SLO and no objective parsed"
+   ],
+   "found_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
+   "owner": "Sky",
+   "frees": {
+    "n": 2,
+    "what": "courses"
+   },
+   "actions": [
+    "Open the two pages in a trial",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S788n night run (the 12:12Z firing of 2026-12-10)",
+   "leaves_when": "each page is opened once (a two-course trial files the text) and the row is loaded or a verdict says the page prints none"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-sjcc-77-objectives-held",
+   "key": "hunt-courses-sjcc-77-objectives-held",
+   "kind": "outline_held",
+   "college": "San Jose City College",
+   "source": "kb/course_outcomes/sjcc/read_48526216401_p1of1.json; kb/receipts/course_outcomes_sjcc_48534225227.json (kind=slo, held_back 77)",
+   "reason": "San Jose City College's full read (48526216401) filed a Course Objectives heading on 77 of 603 pages, up to 181 lines a page, and the load posted SLO rows only, so the 77 objective rows are held back. The five trial pages print no objectives and a full read files no page text, so where the heading sits on those 77 pages, and whether the lines under it are objectives or course content, is not known.",
+   "examples": [
+    "ADS 073",
+    "ADS 074",
+    "ADS 077B"
+   ],
+   "found_on": "2026-12-10",
+   "recheck_on": "2026-12-12",
+   "owner": "Sky",
+   "frees": {
+    "n": 77,
+    "what": "rows"
+   },
+   "actions": [
+    "Open three of the 77 pages in a trial",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S788n night run (the 12:12Z firing of 2026-12-10)",
+   "leaves_when": "a trial of three of the 77 files their page text, the cut is set by what the pages print, and the 77 rows load with kind=objective or a verdict says they are not objectives"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-sjcc-45-no-outline",
+   "key": "hunt-courses-sjcc-45-no-outline",
+   "kind": "outline_not_in_index",
+   "college": "San Jose City College",
+   "source": "kb/course_outline_index/index_48523095129.json (missing: 45 of 648 record courses); sjcc.curriqunet.com report 352, Active rows",
+   "reason": "45 courses San Jose City College's loaded program records name have no Active outline row on the index, so the full read did not ask for them. Several differ by spelling alone: the records print both ART 091 and ART 91, DMA 001 and DMA 1, and codes with no leading zero (ADS 78, AJ 13, MATH 71).",
+   "examples": [
+    "ART 091 and ART 91",
+    "ADS 78",
+    "AJ 13",
+    "DMA 001 and DMA 1"
+   ],
+   "found_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
+   "owner": "Sky",
+   "frees": {
+    "n": 45,
+    "what": "courses"
+   },
+   "actions": [
+    "Match the code spelling",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S788n night run (the 12:12Z firing of 2026-12-10)",
+   "leaves_when": "each of the 45 has an outline row read and loaded, or a verdict that the college lists no Active outline"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-curriqunet-wrapped-outcome-lines",
+   "key": "hunt-courses-curriqunet-wrapped-outcome-lines",
+   "kind": "reader_fix",
+   "college": "Statewide",
+   "source": "kb/course_outcomes/sjcc/read_48526216401_p1of1.json; kb/course_outcomes/sbcc/read_48525689418_p1of2.json and p2of2.json; kb/_course_outcomes_read.py",
+   "reason": "Where a curriQunet outline page breaks one outcome over two lines, the reader files two outcomes. San Jose City: BUS 138 filed 20 lines and MACH 160 filed 18. Santa Barbara City: FIN 101's third SLO ends in a second item, 'foreign exchange instruments', and CHST 101 files 'community.' alone; 35 of its 4,502 loaded SLO items are under 25 characters, and PHOT 109 files 17 items because its first SLO carries a starred sub-list. The text is the page's own, so the rows are loaded; the item count is too high on these courses.",
+   "examples": [
+    "San Jose City BUS 138: 20 lines",
+    "San Jose City MACH 160: 18 lines",
+    "Santa Barbara City FIN 101: 'foreign exchange instruments' filed as its own outcome",
+    "Santa Barbara City CHST 101: 'community.' filed as its own outcome"
+   ],
+   "found_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
+   "owner": "Sky",
+   "frees": {
+    "n": 2,
+    "what": "colleges"
+   },
+   "actions": [
+    "Join wrapped lines in the reader",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S788n night run (the 12:12Z firing of 2026-12-10)",
+   "leaves_when": "the reader joins a wrapped line to its outcome on both hosts, a test pins it on filed pages, and the affected rows are replaced by a guarded update with before-values on the receipt"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-ccsf-gap-reindex",
+   "key": "hunt-courses-ccsf-gap-reindex",
+   "kind": "outline_read_remainder",
+   "college": "City College of San Francisco",
+   "source": "python3 scripts/next_slo_colleges.py --next (2026-12-10T12:2xZ); kb/course_outcomes/ccsf/read_45128775065_p1of4.json to p4of4.json; kb/course_outline_index/index_44696736058.json",
+   "reason": "The outline queue now offers City College of San Francisco a four-part reread on the index of 2026-11-20 (live count 11:23Z: SLOs on 1,315 of 1,563 Active-program courses, 248 left). Its newest full read (45128775065, 2026-11-23) asked for 1,420 courses on that same index, every page answered 200, and 1,419 parsed SLOs (ENGL 1B alone parsed none). A reread on the same index would ask for the same pages, so this firing did not start it. Why 248 are left is not explained: the index names 1,417 of the 1,469 record courses it was built for, and the records now name 1,478 codes. A fresh index run comes first.",
+   "examples": [
+    "ENGL 1B: the one page of 1,420 with no SLO parsed",
+    "index_44696736058.json: 1,417 of 1,469 record courses, built 2026-11-20",
+    "the queue's offer: index=kb/course_outline_index/index_44696736058.json, slugs=city_of_san_francisco, parts=4"
+   ],
+   "found_on": "2026-12-10",
+   "recheck_on": "2026-12-11",
+   "owner": "the CPL queue",
+   "frees": {
+    "n": 248,
+    "what": "courses"
+   },
+   "actions": [
+    "Run the index again",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S788n night run (the 12:12Z firing of 2026-12-10)",
+   "leaves_when": "a fresh index run names the 248, and a read of the courses the new index adds is loaded, or each has a verdict"
+  }
  ],
- "_edits": "S763, per COBIx's note of 2026-12-02 (after #4075): dropped hunt-courses-elumen-8 (the 8 live eLumen colleges are loaded) and hunt-subjects-3 (Hancock, released by #4075); split hunt-courses-elumen-5-shells into one row per college (Calbright 30, Coalinga 271, Compton 491, Glendale 1,004, Merced about 618), which the builder folds into a college's outline row when one exists. A null frees.n reads 0; a row with no owner takes its area bot, and one with no recheck date takes 2026-12-09. Added 2026-12-02 by Sky, from COBIx's 6:35 AM PT note on the S763n night run: 12 rows (rule A recall at Hartnell, Citrus, Moreno Valley; Santa Monica's timed-out PDF; Mission's unchecked 2026-27 link; the unlanded branches; the page finder's 75 page-not-found programs plus Hancock's 17 rule-B pages). S764 (COBIx on #4087, 2026-12-02): dropped hunt-programs-rulea-citrus and hunt-programs-rulea-morenovalley (#4084 and the land #4087 clear both: Citrus 160 of 160, Moreno Valley 77 of 77); rewrote hunt-programs-rulea-hartnell to its three 'Info' for 'Information' pages (08871, 31592, 31593), recheck 2026-12-09. Added 2026-12-03 by Sky (S767), from COBIx's 2026-12-02 note on the Citrus / College of the Desert shared control numbers: three skyview rows (confirm the 98 unsampled numbers on live COCI; CCC000572195, a live COCI collision to flag upstream; CCC000546118, a Riverside City / Norco check before any drop rule). COBIx's review of #4108: hunt-skyview-citrus-desert-confirm-98 narrowed to the five numbers neither MIS CB fall 2025 nor the live COCI sample confirms, renamed hunt-skyview-citrus-desert-confirm. S768 (COBIx on #4103, 2026-12-03): added hunt-subjects-remint-evidence-bar, the re-mint evidence hold from the S766 lane's NEXT (4), owner Subjects (Sam rules), recheck 2026-12-09. S765 (COBIx's Mt. SAC WebCMS load note, 2026-12-02): added hunt-courses-mtsac-outline-42543, the one outline whose blank subject COCI does not resolve, recheck 2026-12-09. S765 (COBIx on #4096, 2026-12-02): retired hunt-courses-mtsac-webcms (Pedro delivered the extract on 2026-12-02, #4096); added hunt-courses-mtsac-slo-fetch, which rewords Mt. SAC's outline_reread row to the SLO fetch, and hunt-courses-mid-compare-mtsac (6 AED M-IDs held until the nightly compare). S768n (night run, 2026-12-03): added hunt-courses-rule-w-wrong-accept (area skyview, owner Sky), held rule W's one wrong auto-accept on the decided cards (KINE M1663) after the nightly sync carried Sam's Dec 2 saves, recheck 2026-12-05. S768n (the 12:12Z firing, 2026-12-03; COBIx on #4116 and #4115): moved the night section's waiting hunt rows here, 12 new rows (nine item 1 rows, Foothill's 20 pages that answer 404, the unlanded #4101 and #4102, the unlanded #4106), and rewrote hunt-programs-unlanded-item1-paid-read to the per-college road, recheck 2026-12-04. Not carried: the second census run 47053682171 (it belongs to #4110) and the meta row for this move. S768n (later the same firing): added hunt-programs-i1read-pins-not-tried (12 pins untried and 1 refused at five colleges) and brought hunt-programs-unlanded-item1-paid-read to the second land PR owed. S766 (#4107): added two library rows from the Adult Ed CPL Starting Points student link (the MAP landing page's slow exhibit search; no course parameter on the landing page). S766 (COBIx's credential audit, 2026-12-02): added 8 credentials rows, hunt-credentials-issuer-review, -x1-review, -recs-ghosts, -links-unverified, -cer-dups, -bundles, -issuer-missing and -cdi-issuer; hunt-credentials-ghost-held is held back until the chatbox ghost apply holds any. Subjects not_read follow-up (2026-12-03): added hunt-subjects-reader-miss-bakersfield-art and -marin-elumen, the two reader misses of the job 6 note C3. S765 (COBIx on #4148): added hunt-exhibits-mode-of-learning-per-exhibit, asking the statewide builder to write each exhibit's CPL Mode of Learning from View_ArticulatedMAPExhibits_APIDataset. S772 (noncredit chip PR C, 2026-12-04): added hunt-exhibits-cabrillo-noncredit-no-articulated-course, Cabrillo's five noncredit exhibits with no articulated course in MAP. S772 (COBIx on #4158, 2026-12-04): added hunt-exhibits-noncredit-page-rows-no-coci-program, the four Adult Ed page noncredit rows at colleges with exam credit that join no COCI noncredit program once Approved programs count. S773 (handoff item 1b, 2026-12-04): removed the three gap entries whose rows were retired (hunt-courses-mtsac-webcms, S765, #4096; hunt-courses-elumen-8 and hunt-courses-elumen-5-shells, S763); every gap now names a row, and tests/area_hunt_seeds_totals_test.py checks it. S773n night run, 2026-12-04: rewrote hunt-programs-unlanded-item1-paid-read and hunt-programs-mission-2026-27 (a runner capture started), and added three rows (item 1 pins not tried at six colleges, Orange Coast's older filed records, rule A's recall at San Diego City). Also S773n: removed hunt-courses-unlanded-4101-4102 and hunt-exhibits-unlanded-4106 (#4101 merged 2026-12-04, #4102 and #4106 merged 2026-12-03) and added the CER procedure request of 2026-11-19 that no run has built. S773n night run, the 08:12Z firing of 2026-12-04: rewrote hunt-programs-unlanded-item1-paid-read (11 records at five colleges and Mission's five loaded; Merritt's capture unread; De Anza's and Palomar's reads live and waiting for a land PR), hunt-programs-mission-2026-27 (the runner capture read) and hunt-programs-i1read-pins-not-tried-s773n (the cause: a pinned program with no closed course list is passed over with no account), and added five rows: Long Beach City's 25 pages that answer 404, the two price-step refusals at Norco and College of the Sequoias, Reedley's index run, Antelope Valley 16468 (an A.S. filed from its certificate's page), and College of the Redwoods's five live records held out of the land under rule A's floor. S773n night run, the 11:12Z firing of 2026-12-04: rewrote hunt-programs-unlanded-item1-paid-read (De Anza's and Palomar's records land in claude/s773n-item1-land3; Merritt's capture is read and lists nothing to send; College of the Redwoods and College of the Desert stay out). It also rewrote hunt-programs-unlanded-saddleback: the capture is read and lists one program to send, 38813 Home Health Aide. With #4175 merged, College of the Redwoods's five land too: hunt-programs-rulea-redwoods-held-land became hunt-programs-rulea-heading-forms (the 137 right pages rule A still refuses, by form), and hunt-programs-rulea-san-diego-city left (152 of 152). S773n night run, the 13:12Z firing of 2026-12-04: rewrote hunt-programs-i1read-pins-not-tried-s773n with the measured cause (163 of 167 absent pins are no-closed-list programs; the account is fixed, the read by pin is owed, 146 programs) and folded hunt-programs-i1read-pins-not-tried into it. The same firing, after the second reader of #4179: added hunt-programs-i1read-pins-refused-on-heading (19 pins a filed capture refused on the page's heading), so Santa Ana 04197 and Foothill 40239 and 40240 keep a row. The same firing, on COBIx's finding 2 on #4179: the six pins the folded row named as never tried (Mt. San Antonio 11595, 11596, 24402; Golden West 03911, 11432, 19385) are examples on hunt-programs-i1read-pins-not-tried-s773n; each has no closed course list. S775 (SkyQuokka, 2026-12-04; COBIx on #4196, finding 1): added hunt-signin-magic-link-template, the person step that pastes the Magic Link template text (the 6-digit code and the #signin-confirm link) into the Supabase dashboard, recheck 2026-12-07. S775 (SkyQuokka, 2026-12-05): removed hunt-subjects-reader-miss-bakersfield-art; its read succeeded: the filer takes Bakersfield's \"Art - ART\" index entry (CODE_ONLY_ALLOW in kb/_file_found_subject_titles.py), and kb/status/local_subject_titles.json reads Bakersfield 90 of 90 codes named, none not_in_catalog. The same session removed hunt-subjects-reader-miss-marin-elumen: the reader has read the 2026-27 eLumen catalog since 2026-11-25 (run 45630168042; kb/hand_filed_catalogs/subjects/college_of_marin.json), and Sam's saves title ESLV, ESBS, PEN and VOCH; H ED, a second state-list spelling the catalog prints only as HED, shows the generated Health Education (88), the catalog's own title. S775 checkpoint (COBIx on #4204, blocker 1; note 3 on #4202): added hunt-nc-standalone-institutions-map-zero (recheck 2026-12-19) and hunt-subjects-marin-h-ed-generated (recheck 2026-12-12). S776n night run, the 06:12Z firing of 2026-12-05: rewrote hunt-courses-reedley-index-run (the trial ran, 12 of 12 parsed; the full read is next) and added two courses rows: Santiago Canyon's outlines are not on sac.curriqunet.com (the index names 251 of 1,079 wanted codes), and the Riverside district's three colleges still show a gap after two complete reads, cause not recorded. S776n night run, the 10:12Z firing of 2026-12-05: rewrote hunt-courses-rccd-gap-after-two-complete-reads (the cause is recorded: programs list sister colleges' courses and the loader filed each outline only where it is offered; #4218) and added hunt-courses-rccd-renamed-subject-codes (about 137 courses left: renamed subject codes and codes the index lacks; recheck 2026-12-08). S776n night run, the 12:12Z firing of 2026-12-05: rewrote hunt-courses-rccd-gap-after-two-complete-reads (the sister-college load is live, #4221: 1,563 rows inserted, 1,556 flagged; it stays until the live count shows the gap near 137). S776, COR wave 1 (#4225, 2026-12-05): added six courses rows for the wave's remainder (Long Beach City's 26 remainder courses; not in the public outline index at Cerro Coso 20, College of the Desert 172, Evergreen Valley 14, Lassen 31 and Mt. San Jacinto 41) and rewrote hunt-courses-foothill-404-pages (20 of its 31 remainder outlines answer 404; recheck 2026-12-06). Then (COBIx on #4225, note 3) split Long Beach City's row: hunt-courses-lbcc-cor-w1-remainder keeps the 18 pages that answer 404, and hunt-courses-lbcc-cor-w1-empty-pages holds the 8 that answer 200 with no SLOs or objectives. S776, Exhibits production note 2 (#4228, 2026-12-05): added hunt-exhibits-subject-held-dec4-filing (exhibit title subject held from the Dec 4 filing): the six titles the filing gives two Common SUBJ codes, and the titles where a 60+ or 90+ guess meets a person's saved subject (counted at the preview), held from the load. S776n night run, the 13:12Z firing of 2026-12-05: added hunt-courses-cor-wave-w1-not-landed on #4224, which never merged; #4223 landed and loaded (run 47534698743) and #4226 fixed both causes, so the row is not on main and #4224 is closed with a pointer (COBIx's note 1 on #4224). S776n night run, the 06:12Z firing of 2026-12-06: rewrote hunt-courses-reedley-index-run (the full read is running, run 47617130972, #4238), hunt-courses-santiago-canyon-outline-host (in #4239 itself: the eLumen guest trial 47617658150 read 12 of 12 with SLOs; recheck 2026-12-07) and hunt-courses-rccd-gap-after-two-complete-reads (the census's live counts took an upstream HTTP 500 on 2026-12-05T23:27Z; the census rerun 47618060291 shows 137 courses left, as expected; the row stays for the load's conflict-test follow-up, owner Sky, recheck 2026-12-13). The same firing, after the load: rewrote hunt-courses-reedley-index-run again (the full read is loaded, 1,444 rows, #4238; the row stays for the 26 codes the index does not name, recheck 2026-12-13). S776n night run, the 08:12Z firing of 2026-12-06: rewrote hunt-courses-mid-compare-mtsac (the objectives are live, run 47627038398, #4243; the next nightly compare reads them, recheck 2026-12-07) and hunt-courses-mtsac-slo-fetch (objectives loaded; the SLO fetch is not started, recheck 2026-12-09 unchanged). The same firing added hunt-programs-job4-item2-filed-not-live (the committed record files exceed the live rows by 189 at 50 colleges, a floor by counts; the add-only load Sam approved on 2026-12-02 is not built; owner the CPL queue, recheck 2026-12-07). It also added one sentence to hunt-courses-mid-compare-mtsac: compare run 47627262831 followed the load at 08:19Z; whether it read the six M-IDs is the recheck's. S776n night run, the 09:12Z firing of 2026-12-06: rewrote hunt-programs-job4-item2-filed-not-live (49 filed records loaded at four colleges by the workflow's own add-only load, 19,267 to 19,316 live; 36 listed at College of the Desert and Los Angeles Valley and about 81 at 43 colleges remain), added hunt-programs-filed-not-live-places-none (23 records the loader's places-none rule leaves out; owner Sky, recheck 2026-12-10), and rewrote hunt-programs-santa-monica-pdf (free capture 47632336668 started) and hunt-programs-unlanded-saddleback (free capture 47632338349 started), both recheck 2026-12-07. S776n night run, the 10:12Z firing of 2026-12-06: rewrote hunt-programs-job4-item2-filed-not-live (every college is listed by control number; 23 Active records loaded at 14 colleges, 19,316 to 19,339 live; 12 Active held, 18 non-Active listed, Los Angeles Valley and College of the Desert as before; next an only-these-keys option on step=load; recheck 2026-12-08) and hunt-programs-filed-not-live-places-none (23 to 45), and added hunt-programs-filed-not-live-error-records (7 files that are not records; owner Sky, recheck 2026-12-10). Removed hunt-programs-santa-monica-pdf: free capture 47632336668 read the catalog PDF whole from a runner (472 pages, HTTP 200), the priced read 47633705206 ($0.14) reread the two programs it listed, and keep-better kept both filed records (19605 by the extraction's guard, 21026 restored: the reread covers 59% of its list against 100%), so nothing lands from claude/s776n-capture-santamonica. Removed hunt-courses-mid-compare-mtsac: compare run 47627262831 read the Mt. San Antonio objective rows (kb/status/mid_readiness.json reads outcomes_current true, 0 stale M-IDs, and the six AED M-IDs read ready). S776n, the 11:12Z firing of 2026-12-06: added hunt-programs-load-dispatch-refused-s776n (the session's permission check refused a step=load dispatch; nine loads, 17 Active records, with the command; owner the CPL queue, recheck 2026-12-07). Removed hunt-programs-unlanded-imperial-valley: its branch holds one capture preview of 2026-12-02 that lists nothing to extract, and 45036 (the Cal-GETC certificate rule B refuses) is collected in the census as a general education pattern certificate, bar 70. Rewrote hunt-programs-unlanded-census-wave (seven capture-only colleges named with their runs and 88 listed rereads; the route is sources_from and only=; owner the CPL queue, recheck 2026-12-07), hunt-programs-unlanded-saddleback (38813 read and merged in #4250, its load waits), hunt-programs-filed-not-live-error-records (7 to 4: Monterey Peninsula's three read by run 47643034868, #4252) and hunt-programs-job4-item2-filed-not-live (the only= option is #4249). Added hunt-programs-program-course-file-refresh (the census's free lever under 1,290 no-course-list programs has not run since 2026-07-16; owner Sky, recheck 2026-12-10). Added hunt-programs-reconcile-note-cites-wrong-words (COBIx on #4252, note 2; owner Sky, recheck 2026-12-10). The load row counts 16 records, not 17: Monterey Peninsula 40936 stays held (COBIx on #4252, note 4). S776n, the 12:12Z firing of 2026-12-06: eight of the nine only= loads ran (13 records live, 19,339 to 19,352), so hunt-programs-load-dispatch-refused-s776n now names Monterey Peninsula's load alone and hunt-programs-unlanded-saddleback is removed (38813 is live by load 47648231480; the 13 programs the lookup matched to no page stay on the lookup's rows). Rewrote hunt-programs-job4-item2-filed-not-live (class (a) is live), hunt-programs-unlanded-census-wave (Golden West read, kept-better in #4254 and live by reread 47651147562; six colleges and the working route remain) and hunt-programs-e (San Jose City 22225 left). Added hunt-programs-mpc-36656-chemistry-two-pages (the recall test's third open-setting pair, #4252) and hunt-programs-goldenwest-19380-live-run-differs (held by keep-better), both owner Sky, recheck 2026-12-10. Later in the same firing: removed hunt-programs-load-dispatch-refused-s776n; the ninth load ran after #4252 merged (Monterey Peninsula 47653021079, 3 inserted; 19,352 to 19,355 by the live read of 13:09Z), so all 16 are live. S776, 2026-12-06 (Sam's ruling of 5:14 AM PT, relayed by COBIx: item 3d's \"Active\" means still offered): rewrote hunt-programs-job4-item2-filed-not-live; the Active-only filter is dropped, the 18 non-Active records of its class (c) are live (19,355 to 19,373), and its frees and leaves_when name the three statuses. S776, 2026-12-06 (COBIx, Exhibits delta note 2): hunt-exhibits-subject-held-dec4-filing gains a third kind, the 4 titles the Dec 4 filing names that the Catalog does not hold yet (Adult Nursing, Adult Nursing Laboratory, Agricultural Practices for Food Safety, Environment Effects on Food Borne Pathogens); frees 16 to 20 groups. No new row. S776, 2026-12-06 (COBIx on #4259): the reason reads \"Three kinds:\" and names the 4 titles as three Exhibits 60+ rows and one Sam row (G1052). S776, 2026-12-06 (COBIx's blocker 1 on #4264): hunt-subjects-trvl-tour-remint records the held TRVL to TOUR swap of the Subjects bot's audit, 12 M-IDs waiting on a re-mint; it reverses S749's TRVL ruling on Sam's newer approval. S776, 2026-12-06 (COBIx's blocker 1 on #4278): hunt-commons-refresh-worker-deploy records the Worker redeploy the Commons Refresh button waits on (owner COBIx, recheck 2026-12-08); it exits when GET /trigger/status answers 403 instead of 405. S776, 2026-12-07: hunt-commons-refresh-worker-deploy closed, its exit met: COBIx redeployed the cpl-proxy Worker at 4:31 PM PT Dec 6, 2026 from main 9aa83157012045b89fd7bb05fcbc827cf78c20cd (Cloudflare version c2998faf), and GET /trigger/status?workflow=commons-data-main.yml with the cpl-initiative.github.io Origin answers 403 reviewer-only (was 405). S776n, the 06:12Z firing of 2026-12-07: hunt-programs-job4-item2-filed-not-live (Los Angeles Valley's 8 live; 28 left that a load would post), hunt-programs-unlanded-census-wave (Clovis read, #4283; five colleges remain) and hunt-courses-santiago-canyon-outline-host (the full guest read is running, 47765423972) rewritten; hunt-programs-clovis-33467-transfer-section added (owner Sky, recheck 2026-12-14). Same firing: hunt-programs-keep-better-tie-drops-later-work added (owner Sky, recheck 2026-12-10): a tied reread replaces a filed record that carries a pin, a named gap or a plan's work; Clovis's six were restored by hand (#4283). S776n, the 08:12Z firing of 2026-12-07: hunt-courses-santiago-canyon-outline-host rewritten as the read's remainder (the full guest read is loaded, 2,883 rows, #4287; 1 unread course the walk does not name and PBLC 115 with no SLOs remain; recheck 2026-12-14). Same firing: hunt-programs-unlanded-census-wave updated (Clovis's 10 rereads are live, reread 47791821625; five colleges, 41 programs remain; recheck 2026-12-08 unchanged). S776n, the 10:12Z firing of 2026-12-07: the Mt. San Jacinto, Cerro Coso and Lassen wave 1 not-in-index rows rewritten from a live read against each college's wave 1 file (Mt. San Jacinto: 292 left after #4290, 201 with an outline that prints no SLOs, 91 not in the read; recheck 2026-12-10). Three rows added: hunt-courses-wave-reader-files-crosslisted-outline-under-partner (owner COBIx, recheck 2026-12-09; #4290 loaded the 25), hunt-courses-gap-counts-outlines-printing-no-slos (owner Sky, recheck 2026-12-12) and hunt-courses-active-programs-name-renumbered-codes (owner Sky, recheck 2026-12-12). S777, 2026-12-07, COBIx's blocker on #4300: two rows added, hunt-subjects-wexp-crim-m10hy-after-a2 (owner Subjects, recheck 2026-12-09, a placeholder that moves with the A2 delete's apply) and hunt-subjects-wexp-a3-mint (owner Sky, recheck 2026-12-14; route (a), CRS course moves then a pile-mint run). S777, 2026-12-07, COBIx's blocker on #4298: one row added, hunt-subjects-hancock-weex-noncredit (owner Subjects, recheck 2026-12-14): Hancock WEEX, held from Sam's WEXP cleanup section C, waits on a noncredit category decision. S779, 2026-12-07, COBIx's blocker on #4314: hunt-subjects-wexp-a1-remint-apply added (owner Sky, recheck 2026-12-09; leaves when the A1 apply, its receipt and the ALIAS_MAPS entry land in one cron window). S778 (#4307, per COBIx's review of 2026-12-07): added hunt-courses-citrus-objectives-load, hunt-courses-gavilan-pdf-outlines-skipped and hunt-courses-citrus-common-number-404s. S779 (COBIx on #4323, note 3): hunt-courses-gavilan-pdf-outlines-skipped names PHIL 23, the 13th skip of load 47919429196. S778, 2026-12-07: one row added, hunt-programs-job4-item4-shared-pages (owner Sky (Programs), recheck 2026-12-12), the hunt row Sam's Programs item 4 ruling (the shared-page programs, \"keep\" 7:23 AM PT Dec 2) waits on; frees 249, the Active page_claimed programs with no record file in the committed captures (handoff 764 counted 178). S781, 2026-12-08: retired hunt-subjects-wexp-a1-remint-apply (A1 applied in #4320; the inactive-cards file, ids through the 12-07 alias map, lists none of the nine under old or new ids); added hunt-exhibits-g1346-subject-skip (owner Sky (Exhibits), recheck 2026-12-10). S781 checkpoint: hunt-subjects-wexp-crim-m10hy-after-a2's recheck note records the A2 apply (run 48009079867); recheck 2026-12-09 holds. S782n night, 2026-12-08 (the 13:12Z firing): twelve rows added, the hunt rows the night's three firings kept in handoff 782 while #4357 held this file (owners Sky, Sky (Programs), Sky (Courses), Sam and the CPL queue; rechecks 2026-12-09 to 2026-12-12), and hunt-programs-unlanded-census-wave's reason records the Dec 8 reads. S783, 2026-12-08 (COBIx's note 2 on #4389): rewrote hunt-courses-citrus-common-number-404s from 51 to 22 courses; the 29 C-spelling codes are read at the catalog's own addresses and loaded (run 48123222618), and each of the 22 left carries its reason; recheck 2026-12-15. S785, 2026-12-09: retired hunt-exhibits-nosig-issuer-united-association-ua-local-342 and hunt-exhibits-nosig-issuer-international-association-of-bridge-structural-ornamental-an at their Dec 9 recheck; the subject-fill worklist (live read 2026-12-08T19:51Z, run 48146283394) reads no_subject 0, and a live kb_curation read finds a subj_override on every UA Local 342 title (SMTL or PLMB) and every Ironworker title (CNST, WELD, INDT or WEXP), saved Dec 5 to 7. S785: hunt-subjects-wexp-a3-mint gains a recheck_note: A3 waits on its 50-course list being committed. S785n (the 06:12Z firing of 2026-12-09): added three courses rows, hunt-courses-ccsf-248-no-slo-split (COBIx's ask on #4365, the 248 split by cause from a live read), hunt-courses-ccsf-two-new-outlines-unlanded (BIO 32L and SC 11L from the closed #4365) and hunt-courses-reread-repeats-loaded-read (the queue's reread repeats a loaded read; Diablo Valley's reread not started). S785n close: five programs rows (Fullerton's load owed after #4363, Mt. San Jacinto's 30 rereads owed after #4427, four North Orange Continuing Education records that lose their page, the page-finder lane open at close with #4424 and #4425, and the 151 rechecks due Dec 9 that the firing did not run). S786n (the 09:12Z firing of 2026-12-09; COBIx's blockers on #4424 and #4425): four programs rows added, hunt-programs-los-medanos-six-pins-not-read (six pinned pages not read and the 45774 paid read, owner the CPL queue, recheck 2026-12-10), hunt-programs-imperial-valley-38186-page-claimed (the filed record whose page the capture now reads as claimed, owner the CPL queue, recheck 2026-12-10), and the two the S785n finder worker reported on #3358, hunt-programs-diablo-valley-pinned-pages-not-listed and hunt-programs-diablo-valley-12143-pin-address-form (owner Sky (Programs), recheck 2026-12-16). S786n (the 09:12Z firing of 2026-12-09), the Dec 9 rechecks: retired 57 exhibit no-signal rows; the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0 and a live kb_curation read at 2026-12-09T09:24Z finds a subj_override on every title each row names (272 of the 303 titles on the 79 rows; cohorts exhibit-common-subjects-s776@bot 226, exhibit-subject-dec7-s777@bot 29, exhibit-subject-s638@bot 12, exhibit-subject-corrections-s776@bot 5). The other 22 no-signal rows stay with a recheck_note and recheck 2026-12-12: 31 of their titles matched no subj_override as the row spells them. Retired hunt-programs-fullerton-eight-load-owed (load 48268950877 inserted the eight, live SELECT 09:21:32Z, 321 to 329; receipt in #4431) and hunt-programs-mt-san-jacinto-30-rereads-owed (reread 48268955034 replaced 30, same SELECT; receipt in #4431). The same firing's close: four rows carry tonight's note (the Los Medanos pins, the finder lane, hunt-programs-s782n-unlanded, the rechecks row), and four programs rows added from the reread lane: hunt-programs-capture-lists-passing-first-reads, hunt-programs-held-for-person-listed-every-capture, hunt-programs-madera-catalog-edition-unconfirmed and hunt-programs-s786n-rereads-unlanded. S786n, the 10:12Z firing of 2026-12-09 (157 to 154 rows): retired hunt-courses-deanza-code-rekey-apply (applied by run 48092704015 after #4372 merged: 1,705 updated, receipt kb/receipts/migration_s781n_deanza_course_code_rekey_48092704015.json; live read 10:19Z, the backup table holds 1,705 and all 1,705 moved rows are in place), hunt-exhibits-cer-procedure-request-38b4 (the rule is in kb/cer_procedures.json, off, since #4293; its cer_procedure_built row was inserted under cer-routine-s786n@bot, receipt kb/cer_procedures_out/routine/2026-12-09.json) and hunt-courses-pr-4293-night-handoff-777-open (#4293 merged on 2026-12-09 at 06:21Z, e34e573a). hunt-programs-imperial-valley-38186-page-claimed carries the runner read's outcome and is now a reader item (owner Sky (Programs), recheck 2026-12-16); hunt-courses-deanza-rekey-rollback-where and hunt-collect-rechecks-due-dec-9-not-run carry tonight's note. S786n, the 11:12Z firing of 2026-12-09 (rows 154 to 153): retired hunt-programs-madera-catalog-edition-unconfirmed (College page read 48290051898: the address named 2025-2026-MCC-Catalog-Cover prints 'Madera Community College Catalog · 2026-2027', so the capture read the current edition) and hunt-programs-s782n-unlanded (items 1, 3 and 4 were live or on main by the 09:12Z firing; item 2, San Diego Mesa's lookup, is read and moves to the new row). Added hunt-programs-sdmesa-lookup-found-rule-b (8 found pages rule B refused, read by run 48289776105; the fix is #4437). S787, COBIx's follow-up on #4459 (comment 7559601746), 2026-12-09 (rows 154 to 156): added hunt-courses-mpc-held-no-current-outline (ENGL 2, POLS 90, held by the MPC load) and hunt-courses-mpc-slos-for-current-outline ('SLOs for the current outline': BUSI 120A, BUSI 70, LNSK 331F, MEDA 105, THEA 40A, CSIS 178A, ENGL 18, THEA 57), each rechecked 2026-12-16. S787, COBIx's follow-ups on #4451 (comment 7557996066) and the smoke run after the cpl-chat deploy of 2026-12-09 18:10Z (run 48368410611), 2026-12-09 (rows 156 to 162): added hunt-sierra-chat-log-scrub-existing, hunt-sierra-chat-retention-apply, hunt-sierra-quota-salt-secret, hunt-sierra-x-forwarded-for-check, hunt-sierra-smoke-7t-roep-display, hunt-sierra-smoke-7v-coci-word, each owned by Sky and rechecked 2026-12-10. S788n night run, the 08:12Z firing of 2026-12-10 (rows 162 to 163; COBIx's blocker on #4484): added hunt-courses-butte-eight-no-outline, the 8 Butte College record courses with no Active outline row in report 213 (owner Sky, recheck 2026-12-12); Butte's first outline load is live (run 48504075857, 1,238 rows). S788n night run, the 08:12Z firing of 2026-12-10, the Sequoias load PR (rows 163 to 168): added five courses rows: hunt-courses-sequoias-older-outlines-no-slos (26 outlines that print no SLOs: 25 with an SLO link line, and HLTH 406; owner Sky (Courses), recheck 2026-12-17), hunt-courses-sequoias-19-no-outline (19 record courses the index does not name, some by the common-number spelling; owner Sky, recheck 2026-12-12), hunt-courses-sequoias-common-number-no-objectives (5 common-numbered outlines with SLOs and no objectives; owner Sky, recheck 2026-12-12), hunt-courses-collection-paths-butte-sequoias-rows (the four registry records to rewrite; owner Sky, recheck 2026-12-11) and hunt-courses-sjcc-clovis-outline-leads (COBIx's two leads on #4474, not reached; owner the CPL queue, recheck 2026-12-11). S788n night run, the 08:12Z firing of 2026-12-10, COBIx's note 1 on #4488 (rows 168 to 169): added hunt-courses-load-drops-read-load-flag (the loader drops a read row's load_flag; 25 Sequoias rows; owner Sky, recheck 2026-12-12), its own row so it cannot close with the outline row."
+ "_edits": "S763, per COBIx's note of 2026-12-02 (after #4075): dropped hunt-courses-elumen-8 (the 8 live eLumen colleges are loaded) and hunt-subjects-3 (Hancock, released by #4075); split hunt-courses-elumen-5-shells into one row per college (Calbright 30, Coalinga 271, Compton 491, Glendale 1,004, Merced about 618), which the builder folds into a college's outline row when one exists. A null frees.n reads 0; a row with no owner takes its area bot, and one with no recheck date takes 2026-12-09. Added 2026-12-02 by Sky, from COBIx's 6:35 AM PT note on the S763n night run: 12 rows (rule A recall at Hartnell, Citrus, Moreno Valley; Santa Monica's timed-out PDF; Mission's unchecked 2026-27 link; the unlanded branches; the page finder's 75 page-not-found programs plus Hancock's 17 rule-B pages). S764 (COBIx on #4087, 2026-12-02): dropped hunt-programs-rulea-citrus and hunt-programs-rulea-morenovalley (#4084 and the land #4087 clear both: Citrus 160 of 160, Moreno Valley 77 of 77); rewrote hunt-programs-rulea-hartnell to its three 'Info' for 'Information' pages (08871, 31592, 31593), recheck 2026-12-09. Added 2026-12-03 by Sky (S767), from COBIx's 2026-12-02 note on the Citrus / College of the Desert shared control numbers: three skyview rows (confirm the 98 unsampled numbers on live COCI; CCC000572195, a live COCI collision to flag upstream; CCC000546118, a Riverside City / Norco check before any drop rule). COBIx's review of #4108: hunt-skyview-citrus-desert-confirm-98 narrowed to the five numbers neither MIS CB fall 2025 nor the live COCI sample confirms, renamed hunt-skyview-citrus-desert-confirm. S768 (COBIx on #4103, 2026-12-03): added hunt-subjects-remint-evidence-bar, the re-mint evidence hold from the S766 lane's NEXT (4), owner Subjects (Sam rules), recheck 2026-12-09. S765 (COBIx's Mt. SAC WebCMS load note, 2026-12-02): added hunt-courses-mtsac-outline-42543, the one outline whose blank subject COCI does not resolve, recheck 2026-12-09. S765 (COBIx on #4096, 2026-12-02): retired hunt-courses-mtsac-webcms (Pedro delivered the extract on 2026-12-02, #4096); added hunt-courses-mtsac-slo-fetch, which rewords Mt. SAC's outline_reread row to the SLO fetch, and hunt-courses-mid-compare-mtsac (6 AED M-IDs held until the nightly compare). S768n (night run, 2026-12-03): added hunt-courses-rule-w-wrong-accept (area skyview, owner Sky), held rule W's one wrong auto-accept on the decided cards (KINE M1663) after the nightly sync carried Sam's Dec 2 saves, recheck 2026-12-05. S768n (the 12:12Z firing, 2026-12-03; COBIx on #4116 and #4115): moved the night section's waiting hunt rows here, 12 new rows (nine item 1 rows, Foothill's 20 pages that answer 404, the unlanded #4101 and #4102, the unlanded #4106), and rewrote hunt-programs-unlanded-item1-paid-read to the per-college road, recheck 2026-12-04. Not carried: the second census run 47053682171 (it belongs to #4110) and the meta row for this move. S768n (later the same firing): added hunt-programs-i1read-pins-not-tried (12 pins untried and 1 refused at five colleges) and brought hunt-programs-unlanded-item1-paid-read to the second land PR owed. S766 (#4107): added two library rows from the Adult Ed CPL Starting Points student link (the MAP landing page's slow exhibit search; no course parameter on the landing page). S766 (COBIx's credential audit, 2026-12-02): added 8 credentials rows, hunt-credentials-issuer-review, -x1-review, -recs-ghosts, -links-unverified, -cer-dups, -bundles, -issuer-missing and -cdi-issuer; hunt-credentials-ghost-held is held back until the chatbox ghost apply holds any. Subjects not_read follow-up (2026-12-03): added hunt-subjects-reader-miss-bakersfield-art and -marin-elumen, the two reader misses of the job 6 note C3. S765 (COBIx on #4148): added hunt-exhibits-mode-of-learning-per-exhibit, asking the statewide builder to write each exhibit's CPL Mode of Learning from View_ArticulatedMAPExhibits_APIDataset. S772 (noncredit chip PR C, 2026-12-04): added hunt-exhibits-cabrillo-noncredit-no-articulated-course, Cabrillo's five noncredit exhibits with no articulated course in MAP. S772 (COBIx on #4158, 2026-12-04): added hunt-exhibits-noncredit-page-rows-no-coci-program, the four Adult Ed page noncredit rows at colleges with exam credit that join no COCI noncredit program once Approved programs count. S773 (handoff item 1b, 2026-12-04): removed the three gap entries whose rows were retired (hunt-courses-mtsac-webcms, S765, #4096; hunt-courses-elumen-8 and hunt-courses-elumen-5-shells, S763); every gap now names a row, and tests/area_hunt_seeds_totals_test.py checks it. S773n night run, 2026-12-04: rewrote hunt-programs-unlanded-item1-paid-read and hunt-programs-mission-2026-27 (a runner capture started), and added three rows (item 1 pins not tried at six colleges, Orange Coast's older filed records, rule A's recall at San Diego City). Also S773n: removed hunt-courses-unlanded-4101-4102 and hunt-exhibits-unlanded-4106 (#4101 merged 2026-12-04, #4102 and #4106 merged 2026-12-03) and added the CER procedure request of 2026-11-19 that no run has built. S773n night run, the 08:12Z firing of 2026-12-04: rewrote hunt-programs-unlanded-item1-paid-read (11 records at five colleges and Mission's five loaded; Merritt's capture unread; De Anza's and Palomar's reads live and waiting for a land PR), hunt-programs-mission-2026-27 (the runner capture read) and hunt-programs-i1read-pins-not-tried-s773n (the cause: a pinned program with no closed course list is passed over with no account), and added five rows: Long Beach City's 25 pages that answer 404, the two price-step refusals at Norco and College of the Sequoias, Reedley's index run, Antelope Valley 16468 (an A.S. filed from its certificate's page), and College of the Redwoods's five live records held out of the land under rule A's floor. S773n night run, the 11:12Z firing of 2026-12-04: rewrote hunt-programs-unlanded-item1-paid-read (De Anza's and Palomar's records land in claude/s773n-item1-land3; Merritt's capture is read and lists nothing to send; College of the Redwoods and College of the Desert stay out). It also rewrote hunt-programs-unlanded-saddleback: the capture is read and lists one program to send, 38813 Home Health Aide. With #4175 merged, College of the Redwoods's five land too: hunt-programs-rulea-redwoods-held-land became hunt-programs-rulea-heading-forms (the 137 right pages rule A still refuses, by form), and hunt-programs-rulea-san-diego-city left (152 of 152). S773n night run, the 13:12Z firing of 2026-12-04: rewrote hunt-programs-i1read-pins-not-tried-s773n with the measured cause (163 of 167 absent pins are no-closed-list programs; the account is fixed, the read by pin is owed, 146 programs) and folded hunt-programs-i1read-pins-not-tried into it. The same firing, after the second reader of #4179: added hunt-programs-i1read-pins-refused-on-heading (19 pins a filed capture refused on the page's heading), so Santa Ana 04197 and Foothill 40239 and 40240 keep a row. The same firing, on COBIx's finding 2 on #4179: the six pins the folded row named as never tried (Mt. San Antonio 11595, 11596, 24402; Golden West 03911, 11432, 19385) are examples on hunt-programs-i1read-pins-not-tried-s773n; each has no closed course list. S775 (SkyQuokka, 2026-12-04; COBIx on #4196, finding 1): added hunt-signin-magic-link-template, the person step that pastes the Magic Link template text (the 6-digit code and the #signin-confirm link) into the Supabase dashboard, recheck 2026-12-07. S775 (SkyQuokka, 2026-12-05): removed hunt-subjects-reader-miss-bakersfield-art; its read succeeded: the filer takes Bakersfield's \"Art - ART\" index entry (CODE_ONLY_ALLOW in kb/_file_found_subject_titles.py), and kb/status/local_subject_titles.json reads Bakersfield 90 of 90 codes named, none not_in_catalog. The same session removed hunt-subjects-reader-miss-marin-elumen: the reader has read the 2026-27 eLumen catalog since 2026-11-25 (run 45630168042; kb/hand_filed_catalogs/subjects/college_of_marin.json), and Sam's saves title ESLV, ESBS, PEN and VOCH; H ED, a second state-list spelling the catalog prints only as HED, shows the generated Health Education (88), the catalog's own title. S775 checkpoint (COBIx on #4204, blocker 1; note 3 on #4202): added hunt-nc-standalone-institutions-map-zero (recheck 2026-12-19) and hunt-subjects-marin-h-ed-generated (recheck 2026-12-12). S776n night run, the 06:12Z firing of 2026-12-05: rewrote hunt-courses-reedley-index-run (the trial ran, 12 of 12 parsed; the full read is next) and added two courses rows: Santiago Canyon's outlines are not on sac.curriqunet.com (the index names 251 of 1,079 wanted codes), and the Riverside district's three colleges still show a gap after two complete reads, cause not recorded. S776n night run, the 10:12Z firing of 2026-12-05: rewrote hunt-courses-rccd-gap-after-two-complete-reads (the cause is recorded: programs list sister colleges' courses and the loader filed each outline only where it is offered; #4218) and added hunt-courses-rccd-renamed-subject-codes (about 137 courses left: renamed subject codes and codes the index lacks; recheck 2026-12-08). S776n night run, the 12:12Z firing of 2026-12-05: rewrote hunt-courses-rccd-gap-after-two-complete-reads (the sister-college load is live, #4221: 1,563 rows inserted, 1,556 flagged; it stays until the live count shows the gap near 137). S776, COR wave 1 (#4225, 2026-12-05): added six courses rows for the wave's remainder (Long Beach City's 26 remainder courses; not in the public outline index at Cerro Coso 20, College of the Desert 172, Evergreen Valley 14, Lassen 31 and Mt. San Jacinto 41) and rewrote hunt-courses-foothill-404-pages (20 of its 31 remainder outlines answer 404; recheck 2026-12-06). Then (COBIx on #4225, note 3) split Long Beach City's row: hunt-courses-lbcc-cor-w1-remainder keeps the 18 pages that answer 404, and hunt-courses-lbcc-cor-w1-empty-pages holds the 8 that answer 200 with no SLOs or objectives. S776, Exhibits production note 2 (#4228, 2026-12-05): added hunt-exhibits-subject-held-dec4-filing (exhibit title subject held from the Dec 4 filing): the six titles the filing gives two Common SUBJ codes, and the titles where a 60+ or 90+ guess meets a person's saved subject (counted at the preview), held from the load. S776n night run, the 13:12Z firing of 2026-12-05: added hunt-courses-cor-wave-w1-not-landed on #4224, which never merged; #4223 landed and loaded (run 47534698743) and #4226 fixed both causes, so the row is not on main and #4224 is closed with a pointer (COBIx's note 1 on #4224). S776n night run, the 06:12Z firing of 2026-12-06: rewrote hunt-courses-reedley-index-run (the full read is running, run 47617130972, #4238), hunt-courses-santiago-canyon-outline-host (in #4239 itself: the eLumen guest trial 47617658150 read 12 of 12 with SLOs; recheck 2026-12-07) and hunt-courses-rccd-gap-after-two-complete-reads (the census's live counts took an upstream HTTP 500 on 2026-12-05T23:27Z; the census rerun 47618060291 shows 137 courses left, as expected; the row stays for the load's conflict-test follow-up, owner Sky, recheck 2026-12-13). The same firing, after the load: rewrote hunt-courses-reedley-index-run again (the full read is loaded, 1,444 rows, #4238; the row stays for the 26 codes the index does not name, recheck 2026-12-13). S776n night run, the 08:12Z firing of 2026-12-06: rewrote hunt-courses-mid-compare-mtsac (the objectives are live, run 47627038398, #4243; the next nightly compare reads them, recheck 2026-12-07) and hunt-courses-mtsac-slo-fetch (objectives loaded; the SLO fetch is not started, recheck 2026-12-09 unchanged). The same firing added hunt-programs-job4-item2-filed-not-live (the committed record files exceed the live rows by 189 at 50 colleges, a floor by counts; the add-only load Sam approved on 2026-12-02 is not built; owner the CPL queue, recheck 2026-12-07). It also added one sentence to hunt-courses-mid-compare-mtsac: compare run 47627262831 followed the load at 08:19Z; whether it read the six M-IDs is the recheck's. S776n night run, the 09:12Z firing of 2026-12-06: rewrote hunt-programs-job4-item2-filed-not-live (49 filed records loaded at four colleges by the workflow's own add-only load, 19,267 to 19,316 live; 36 listed at College of the Desert and Los Angeles Valley and about 81 at 43 colleges remain), added hunt-programs-filed-not-live-places-none (23 records the loader's places-none rule leaves out; owner Sky, recheck 2026-12-10), and rewrote hunt-programs-santa-monica-pdf (free capture 47632336668 started) and hunt-programs-unlanded-saddleback (free capture 47632338349 started), both recheck 2026-12-07. S776n night run, the 10:12Z firing of 2026-12-06: rewrote hunt-programs-job4-item2-filed-not-live (every college is listed by control number; 23 Active records loaded at 14 colleges, 19,316 to 19,339 live; 12 Active held, 18 non-Active listed, Los Angeles Valley and College of the Desert as before; next an only-these-keys option on step=load; recheck 2026-12-08) and hunt-programs-filed-not-live-places-none (23 to 45), and added hunt-programs-filed-not-live-error-records (7 files that are not records; owner Sky, recheck 2026-12-10). Removed hunt-programs-santa-monica-pdf: free capture 47632336668 read the catalog PDF whole from a runner (472 pages, HTTP 200), the priced read 47633705206 ($0.14) reread the two programs it listed, and keep-better kept both filed records (19605 by the extraction's guard, 21026 restored: the reread covers 59% of its list against 100%), so nothing lands from claude/s776n-capture-santamonica. Removed hunt-courses-mid-compare-mtsac: compare run 47627262831 read the Mt. San Antonio objective rows (kb/status/mid_readiness.json reads outcomes_current true, 0 stale M-IDs, and the six AED M-IDs read ready). S776n, the 11:12Z firing of 2026-12-06: added hunt-programs-load-dispatch-refused-s776n (the session's permission check refused a step=load dispatch; nine loads, 17 Active records, with the command; owner the CPL queue, recheck 2026-12-07). Removed hunt-programs-unlanded-imperial-valley: its branch holds one capture preview of 2026-12-02 that lists nothing to extract, and 45036 (the Cal-GETC certificate rule B refuses) is collected in the census as a general education pattern certificate, bar 70. Rewrote hunt-programs-unlanded-census-wave (seven capture-only colleges named with their runs and 88 listed rereads; the route is sources_from and only=; owner the CPL queue, recheck 2026-12-07), hunt-programs-unlanded-saddleback (38813 read and merged in #4250, its load waits), hunt-programs-filed-not-live-error-records (7 to 4: Monterey Peninsula's three read by run 47643034868, #4252) and hunt-programs-job4-item2-filed-not-live (the only= option is #4249). Added hunt-programs-program-course-file-refresh (the census's free lever under 1,290 no-course-list programs has not run since 2026-07-16; owner Sky, recheck 2026-12-10). Added hunt-programs-reconcile-note-cites-wrong-words (COBIx on #4252, note 2; owner Sky, recheck 2026-12-10). The load row counts 16 records, not 17: Monterey Peninsula 40936 stays held (COBIx on #4252, note 4). S776n, the 12:12Z firing of 2026-12-06: eight of the nine only= loads ran (13 records live, 19,339 to 19,352), so hunt-programs-load-dispatch-refused-s776n now names Monterey Peninsula's load alone and hunt-programs-unlanded-saddleback is removed (38813 is live by load 47648231480; the 13 programs the lookup matched to no page stay on the lookup's rows). Rewrote hunt-programs-job4-item2-filed-not-live (class (a) is live), hunt-programs-unlanded-census-wave (Golden West read, kept-better in #4254 and live by reread 47651147562; six colleges and the working route remain) and hunt-programs-e (San Jose City 22225 left). Added hunt-programs-mpc-36656-chemistry-two-pages (the recall test's third open-setting pair, #4252) and hunt-programs-goldenwest-19380-live-run-differs (held by keep-better), both owner Sky, recheck 2026-12-10. Later in the same firing: removed hunt-programs-load-dispatch-refused-s776n; the ninth load ran after #4252 merged (Monterey Peninsula 47653021079, 3 inserted; 19,352 to 19,355 by the live read of 13:09Z), so all 16 are live. S776, 2026-12-06 (Sam's ruling of 5:14 AM PT, relayed by COBIx: item 3d's \"Active\" means still offered): rewrote hunt-programs-job4-item2-filed-not-live; the Active-only filter is dropped, the 18 non-Active records of its class (c) are live (19,355 to 19,373), and its frees and leaves_when name the three statuses. S776, 2026-12-06 (COBIx, Exhibits delta note 2): hunt-exhibits-subject-held-dec4-filing gains a third kind, the 4 titles the Dec 4 filing names that the Catalog does not hold yet (Adult Nursing, Adult Nursing Laboratory, Agricultural Practices for Food Safety, Environment Effects on Food Borne Pathogens); frees 16 to 20 groups. No new row. S776, 2026-12-06 (COBIx on #4259): the reason reads \"Three kinds:\" and names the 4 titles as three Exhibits 60+ rows and one Sam row (G1052). S776, 2026-12-06 (COBIx's blocker 1 on #4264): hunt-subjects-trvl-tour-remint records the held TRVL to TOUR swap of the Subjects bot's audit, 12 M-IDs waiting on a re-mint; it reverses S749's TRVL ruling on Sam's newer approval. S776, 2026-12-06 (COBIx's blocker 1 on #4278): hunt-commons-refresh-worker-deploy records the Worker redeploy the Commons Refresh button waits on (owner COBIx, recheck 2026-12-08); it exits when GET /trigger/status answers 403 instead of 405. S776, 2026-12-07: hunt-commons-refresh-worker-deploy closed, its exit met: COBIx redeployed the cpl-proxy Worker at 4:31 PM PT Dec 6, 2026 from main 9aa83157012045b89fd7bb05fcbc827cf78c20cd (Cloudflare version c2998faf), and GET /trigger/status?workflow=commons-data-main.yml with the cpl-initiative.github.io Origin answers 403 reviewer-only (was 405). S776n, the 06:12Z firing of 2026-12-07: hunt-programs-job4-item2-filed-not-live (Los Angeles Valley's 8 live; 28 left that a load would post), hunt-programs-unlanded-census-wave (Clovis read, #4283; five colleges remain) and hunt-courses-santiago-canyon-outline-host (the full guest read is running, 47765423972) rewritten; hunt-programs-clovis-33467-transfer-section added (owner Sky, recheck 2026-12-14). Same firing: hunt-programs-keep-better-tie-drops-later-work added (owner Sky, recheck 2026-12-10): a tied reread replaces a filed record that carries a pin, a named gap or a plan's work; Clovis's six were restored by hand (#4283). S776n, the 08:12Z firing of 2026-12-07: hunt-courses-santiago-canyon-outline-host rewritten as the read's remainder (the full guest read is loaded, 2,883 rows, #4287; 1 unread course the walk does not name and PBLC 115 with no SLOs remain; recheck 2026-12-14). Same firing: hunt-programs-unlanded-census-wave updated (Clovis's 10 rereads are live, reread 47791821625; five colleges, 41 programs remain; recheck 2026-12-08 unchanged). S776n, the 10:12Z firing of 2026-12-07: the Mt. San Jacinto, Cerro Coso and Lassen wave 1 not-in-index rows rewritten from a live read against each college's wave 1 file (Mt. San Jacinto: 292 left after #4290, 201 with an outline that prints no SLOs, 91 not in the read; recheck 2026-12-10). Three rows added: hunt-courses-wave-reader-files-crosslisted-outline-under-partner (owner COBIx, recheck 2026-12-09; #4290 loaded the 25), hunt-courses-gap-counts-outlines-printing-no-slos (owner Sky, recheck 2026-12-12) and hunt-courses-active-programs-name-renumbered-codes (owner Sky, recheck 2026-12-12). S777, 2026-12-07, COBIx's blocker on #4300: two rows added, hunt-subjects-wexp-crim-m10hy-after-a2 (owner Subjects, recheck 2026-12-09, a placeholder that moves with the A2 delete's apply) and hunt-subjects-wexp-a3-mint (owner Sky, recheck 2026-12-14; route (a), CRS course moves then a pile-mint run). S777, 2026-12-07, COBIx's blocker on #4298: one row added, hunt-subjects-hancock-weex-noncredit (owner Subjects, recheck 2026-12-14): Hancock WEEX, held from Sam's WEXP cleanup section C, waits on a noncredit category decision. S779, 2026-12-07, COBIx's blocker on #4314: hunt-subjects-wexp-a1-remint-apply added (owner Sky, recheck 2026-12-09; leaves when the A1 apply, its receipt and the ALIAS_MAPS entry land in one cron window). S778 (#4307, per COBIx's review of 2026-12-07): added hunt-courses-citrus-objectives-load, hunt-courses-gavilan-pdf-outlines-skipped and hunt-courses-citrus-common-number-404s. S779 (COBIx on #4323, note 3): hunt-courses-gavilan-pdf-outlines-skipped names PHIL 23, the 13th skip of load 47919429196. S778, 2026-12-07: one row added, hunt-programs-job4-item4-shared-pages (owner Sky (Programs), recheck 2026-12-12), the hunt row Sam's Programs item 4 ruling (the shared-page programs, \"keep\" 7:23 AM PT Dec 2) waits on; frees 249, the Active page_claimed programs with no record file in the committed captures (handoff 764 counted 178). S781, 2026-12-08: retired hunt-subjects-wexp-a1-remint-apply (A1 applied in #4320; the inactive-cards file, ids through the 12-07 alias map, lists none of the nine under old or new ids); added hunt-exhibits-g1346-subject-skip (owner Sky (Exhibits), recheck 2026-12-10). S781 checkpoint: hunt-subjects-wexp-crim-m10hy-after-a2's recheck note records the A2 apply (run 48009079867); recheck 2026-12-09 holds. S782n night, 2026-12-08 (the 13:12Z firing): twelve rows added, the hunt rows the night's three firings kept in handoff 782 while #4357 held this file (owners Sky, Sky (Programs), Sky (Courses), Sam and the CPL queue; rechecks 2026-12-09 to 2026-12-12), and hunt-programs-unlanded-census-wave's reason records the Dec 8 reads. S783, 2026-12-08 (COBIx's note 2 on #4389): rewrote hunt-courses-citrus-common-number-404s from 51 to 22 courses; the 29 C-spelling codes are read at the catalog's own addresses and loaded (run 48123222618), and each of the 22 left carries its reason; recheck 2026-12-15. S785, 2026-12-09: retired hunt-exhibits-nosig-issuer-united-association-ua-local-342 and hunt-exhibits-nosig-issuer-international-association-of-bridge-structural-ornamental-an at their Dec 9 recheck; the subject-fill worklist (live read 2026-12-08T19:51Z, run 48146283394) reads no_subject 0, and a live kb_curation read finds a subj_override on every UA Local 342 title (SMTL or PLMB) and every Ironworker title (CNST, WELD, INDT or WEXP), saved Dec 5 to 7. S785: hunt-subjects-wexp-a3-mint gains a recheck_note: A3 waits on its 50-course list being committed. S785n (the 06:12Z firing of 2026-12-09): added three courses rows, hunt-courses-ccsf-248-no-slo-split (COBIx's ask on #4365, the 248 split by cause from a live read), hunt-courses-ccsf-two-new-outlines-unlanded (BIO 32L and SC 11L from the closed #4365) and hunt-courses-reread-repeats-loaded-read (the queue's reread repeats a loaded read; Diablo Valley's reread not started). S785n close: five programs rows (Fullerton's load owed after #4363, Mt. San Jacinto's 30 rereads owed after #4427, four North Orange Continuing Education records that lose their page, the page-finder lane open at close with #4424 and #4425, and the 151 rechecks due Dec 9 that the firing did not run). S786n (the 09:12Z firing of 2026-12-09; COBIx's blockers on #4424 and #4425): four programs rows added, hunt-programs-los-medanos-six-pins-not-read (six pinned pages not read and the 45774 paid read, owner the CPL queue, recheck 2026-12-10), hunt-programs-imperial-valley-38186-page-claimed (the filed record whose page the capture now reads as claimed, owner the CPL queue, recheck 2026-12-10), and the two the S785n finder worker reported on #3358, hunt-programs-diablo-valley-pinned-pages-not-listed and hunt-programs-diablo-valley-12143-pin-address-form (owner Sky (Programs), recheck 2026-12-16). S786n (the 09:12Z firing of 2026-12-09), the Dec 9 rechecks: retired 57 exhibit no-signal rows; the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0 and a live kb_curation read at 2026-12-09T09:24Z finds a subj_override on every title each row names (272 of the 303 titles on the 79 rows; cohorts exhibit-common-subjects-s776@bot 226, exhibit-subject-dec7-s777@bot 29, exhibit-subject-s638@bot 12, exhibit-subject-corrections-s776@bot 5). The other 22 no-signal rows stay with a recheck_note and recheck 2026-12-12: 31 of their titles matched no subj_override as the row spells them. Retired hunt-programs-fullerton-eight-load-owed (load 48268950877 inserted the eight, live SELECT 09:21:32Z, 321 to 329; receipt in #4431) and hunt-programs-mt-san-jacinto-30-rereads-owed (reread 48268955034 replaced 30, same SELECT; receipt in #4431). The same firing's close: four rows carry tonight's note (the Los Medanos pins, the finder lane, hunt-programs-s782n-unlanded, the rechecks row), and four programs rows added from the reread lane: hunt-programs-capture-lists-passing-first-reads, hunt-programs-held-for-person-listed-every-capture, hunt-programs-madera-catalog-edition-unconfirmed and hunt-programs-s786n-rereads-unlanded. S786n, the 10:12Z firing of 2026-12-09 (157 to 154 rows): retired hunt-courses-deanza-code-rekey-apply (applied by run 48092704015 after #4372 merged: 1,705 updated, receipt kb/receipts/migration_s781n_deanza_course_code_rekey_48092704015.json; live read 10:19Z, the backup table holds 1,705 and all 1,705 moved rows are in place), hunt-exhibits-cer-procedure-request-38b4 (the rule is in kb/cer_procedures.json, off, since #4293; its cer_procedure_built row was inserted under cer-routine-s786n@bot, receipt kb/cer_procedures_out/routine/2026-12-09.json) and hunt-courses-pr-4293-night-handoff-777-open (#4293 merged on 2026-12-09 at 06:21Z, e34e573a). hunt-programs-imperial-valley-38186-page-claimed carries the runner read's outcome and is now a reader item (owner Sky (Programs), recheck 2026-12-16); hunt-courses-deanza-rekey-rollback-where and hunt-collect-rechecks-due-dec-9-not-run carry tonight's note. S786n, the 11:12Z firing of 2026-12-09 (rows 154 to 153): retired hunt-programs-madera-catalog-edition-unconfirmed (College page read 48290051898: the address named 2025-2026-MCC-Catalog-Cover prints 'Madera Community College Catalog · 2026-2027', so the capture read the current edition) and hunt-programs-s782n-unlanded (items 1, 3 and 4 were live or on main by the 09:12Z firing; item 2, San Diego Mesa's lookup, is read and moves to the new row). Added hunt-programs-sdmesa-lookup-found-rule-b (8 found pages rule B refused, read by run 48289776105; the fix is #4437). S787, COBIx's follow-up on #4459 (comment 7559601746), 2026-12-09 (rows 154 to 156): added hunt-courses-mpc-held-no-current-outline (ENGL 2, POLS 90, held by the MPC load) and hunt-courses-mpc-slos-for-current-outline ('SLOs for the current outline': BUSI 120A, BUSI 70, LNSK 331F, MEDA 105, THEA 40A, CSIS 178A, ENGL 18, THEA 57), each rechecked 2026-12-16. S787, COBIx's follow-ups on #4451 (comment 7557996066) and the smoke run after the cpl-chat deploy of 2026-12-09 18:10Z (run 48368410611), 2026-12-09 (rows 156 to 162): added hunt-sierra-chat-log-scrub-existing, hunt-sierra-chat-retention-apply, hunt-sierra-quota-salt-secret, hunt-sierra-x-forwarded-for-check, hunt-sierra-smoke-7t-roep-display, hunt-sierra-smoke-7v-coci-word, each owned by Sky and rechecked 2026-12-10. S788n night run, the 08:12Z firing of 2026-12-10 (rows 162 to 163; COBIx's blocker on #4484): added hunt-courses-butte-eight-no-outline, the 8 Butte College record courses with no Active outline row in report 213 (owner Sky, recheck 2026-12-12); Butte's first outline load is live (run 48504075857, 1,238 rows). S788n night run, the 08:12Z firing of 2026-12-10, the Sequoias load PR (rows 163 to 168): added five courses rows: hunt-courses-sequoias-older-outlines-no-slos (26 outlines that print no SLOs: 25 with an SLO link line, and HLTH 406; owner Sky (Courses), recheck 2026-12-17), hunt-courses-sequoias-19-no-outline (19 record courses the index does not name, some by the common-number spelling; owner Sky, recheck 2026-12-12), hunt-courses-sequoias-common-number-no-objectives (5 common-numbered outlines with SLOs and no objectives; owner Sky, recheck 2026-12-12), hunt-courses-collection-paths-butte-sequoias-rows (the four registry records to rewrite; owner Sky, recheck 2026-12-11) and hunt-courses-sjcc-clovis-outline-leads (COBIx's two leads on #4474, not reached; owner the CPL queue, recheck 2026-12-11). S788n night run, the 08:12Z firing of 2026-12-10, COBIx's note 1 on #4488 (rows 168 to 169): added hunt-courses-load-drops-read-load-flag (the loader drops a read row's load_flag; 25 Sequoias rows; owner Sky, recheck 2026-12-12), its own row so it cannot close with the outline row. S788n night run, the 12:12Z firing of 2026-12-10 (rows 169 to 175): retired hunt-courses-sbcc-curriqunet (Santa Barbara City College is read and loaded: load 48544052020, 2,713 rows, live SELECT 12:24:46Z); added seven courses rows: hunt-courses-sbcc-52-no-outline, hunt-courses-sbcc-bms100-two-active-rows, hunt-courses-sbcc-two-no-slo-parsed, hunt-courses-sjcc-77-objectives-held, hunt-courses-sjcc-45-no-outline, hunt-courses-curriqunet-wrapped-outcome-lines (each owned by Sky, rechecks 2026-12-12 and 13) and hunt-courses-ccsf-gap-reindex (the CPL queue, 2026-12-11); rewrote hunt-courses-sjcc-clovis-outline-leads for Clovis alone (San Jose City is loaded, #4492; Clovis's host is public and indexed); noted #4490 and #4495 on hunt-courses-load-drops-read-load-flag (recheck 2026-12-11)."
 }
