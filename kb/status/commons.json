@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-10T23:36:02Z",
+ "written_at": "2026-12-10T23:43:25Z",
  "rows": [
   {
    "key": "requirements",
@@ -90,8 +90,8 @@
    "status_file": "kb/status/exhibit.json",
    "pair": [
     {
-     "n": 3317,
-     "of": 6365,
+     "n": 3069,
+     "of": 5923,
      "words": "titles carry a review stamp, counting 18 titles MAP carries with no entry yet; 2,877 credentials, 2,529 of 3,283 records stamped",
      "open": "#exhibits/list"
     }
@@ -119,7 +119,7 @@
      "error": null
     },
     {
-     "n": 816,
+     "n": 374,
      "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, or keep one a college may enter again",
      "owner": "Sam (retire or keep each, as curator)",
      "recheck_on": "2026-12-09",
@@ -156,22 +156,22 @@
     "every_hours": 24
    },
    "facts": {
-    "titles": 6347,
+    "titles": 5905,
     "backlog": 18,
-    "stamped": 3317,
-    "person": 1582,
-    "cohort": 1735,
+    "stamped": 3069,
+    "person": 1461,
+    "cohort": 1608,
     "credentials": 2877,
-    "confirmed": 1582,
+    "confirmed": 1461,
     "records": 3283,
     "records_stamped": 2529,
     "saved_at": "2026-12-08T19:51:55Z",
     "fold_at": "2026-12-10T00:21:33Z",
     "map_titles": 5549,
     "unclassified": 18,
-    "left_map": 816,
-    "below_80": 1117,
-    "below_60": 235,
+    "left_map": 374,
+    "below_80": 1071,
+    "below_60": 217,
     "no_subject": 3,
     "review_list": 14,
     "returned_unacknowledged": 0
@@ -355,7 +355,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-10T07:24:50Z",
+    "at": "2026-12-10T08:17:00Z",
     "every_hours": null
    },
    "facts": {
@@ -779,7 +779,7 @@
      {
       "ref": "exhibit",
       "title": "Common Exhibit Reference",
-      "n": 816,
+      "n": 374,
       "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, or keep one a college may enter again",
       "owner": "Sam (retire or keep each, as curator)",
       "open": "#exhibits/list/left",
@@ -864,13 +864,13 @@
     {
      "name": "classifier",
      "placed": 1003,
-     "untouched": 926,
-     "kept": 4,
-     "renamed": 54,
+     "untouched": 830,
+     "kept": 3,
+     "renamed": 48,
      "moved": 0,
      "by_procedure": 19,
-     "left": 0,
-     "looked": 58
+     "left": 103,
+     "looked": 51
     },
     {
      "name": "brand-family",
@@ -886,23 +886,23 @@
     {
      "name": "course-identity",
      "placed": 207,
-     "untouched": 178,
+     "untouched": 177,
      "kept": 0,
      "renamed": 29,
      "moved": 0,
      "by_procedure": 0,
-     "left": 0,
+     "left": 1,
      "looked": 29
     },
     {
      "name": "high-school-rop",
      "placed": 66,
-     "untouched": 41,
+     "untouched": 39,
      "kept": 20,
      "renamed": 5,
      "moved": 0,
      "by_procedure": 0,
-     "left": 0,
+     "left": 2,
      "looked": 25
     },
     {
@@ -952,13 +952,13 @@
    ],
    "total": {
     "placed": 1594,
-    "untouched": 1456,
-    "kept": 24,
-    "renamed": 90,
+    "untouched": 1357,
+    "kept": 23,
+    "renamed": 84,
     "moved": 0,
     "by_procedure": 24,
-    "left": 0,
-    "looked": 114
+    "left": 106,
+    "looked": 107
    }
   },
   {
@@ -1118,7 +1118,7 @@
   {
    "kind": "job",
    "ref": "exhibit",
-   "n": 816,
+   "n": 374,
    "title": "Common Exhibit Reference",
    "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, or keep one a college may enter again",
    "teaches": "Sam (retire or keep each, as curator)",
