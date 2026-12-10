@@ -1,8 +1,8 @@
-run=2026-12-10T10:15Z S788n San Jose City College: the public curriQunet search, Active rows, and the outline report each row names (hunt-courses-sjcc-clovis-outline-leads, #4474 ask 4)
+run=2026-12-10T18:52Z S791 Cuyamaca College: first index of the whole college from the public outline list page (#4449, #4527, #4528); a trial read follows, no full read and no load
 discover=
-index=https://sjcc.curriqunet.com/
-pdflist=
-slugs=san_jose_city
+index=
+pdflist=https://www.cuyamaca.edu/committees/curriculum/outlines/index.php
+slugs=cuyamaca
 report=
 status=
 client=
