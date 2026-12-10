@@ -60,8 +60,11 @@ check("I: no link and no SLOs", all(not r["link"] and not r["slo"] for r in by["
 hosts = {r["college"]: r["cor_url"] for r in out["proposed_registry"] if "outcomes read" in r.get("source", "")}
 named = {r["college"] for r in (ROUTES.get("proposed_registry") or {}).get("rows", []) if r.get("cor_url")}
 a_cols = {r["college"] for r in by["on_file_no_link"]["colleges"]}
+# A hand-over's read has no web host (S788: MPC and Delta, "handover:sam"): its A row proposes nothing and says why.
+handed = {r["college"] for r in by["on_file_no_link"]["colleges"] if r.get("handover")}
 check("A's proposed registry links are each college's own read host, or the link a person named, one per A college",
-      set(hosts) == a_cols - named and not (set(hosts) & named) and all(u.startswith("https://") for u in hosts.values()), hosts)
+      set(hosts) == a_cols - named - handed and not (set(hosts) & named) and all(u.startswith("https://") for u in hosts.values()), hosts)
+check("A: a college read from a hand-over proposes no registry link", not (set(hosts) & handed), sorted(handed))
 
 # A broken routes file: one college twice, one that is not a college.
 tmp = tempfile.mkdtemp()
