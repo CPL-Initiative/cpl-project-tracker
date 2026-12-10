@@ -42,7 +42,7 @@
 import { applyEdits, frameKept, parseAnswer, unstamp } from "./apply_edits.mjs";
 import { pageFolderFor, PAGES, SLUG } from "./page_url.mjs";
 import { readingText, SIERRA_MAX } from "./sierra_text.mjs";
-import { buildNewPage, googleExport, parseNewAnswer, STARTER_SLUG } from "./new_page.mjs";
+import { buildNewPage, cutOffError, googleExport, parseNewAnswer, STARTER_SLUG } from "./new_page.mjs";
 import { MAX_PICTURES, PICTURE_RULES, placePictures } from "./pictures.mjs";
 import { collegesNamed, exhibitsFor, referenceBlock, VERIFIED_URL } from "./reference_data.mjs";
 import { MAX_TURNS, runTool, STUDENT_RULE, suppressEdits, suppressInHtml, suppressText, TOOL_RULES, TOOLS } from "./cobi_data.mjs";
@@ -235,6 +235,8 @@ async function askModel(system: string, content: unknown, cred: Record<string, s
       out.usage = usage;
       // What a draft costs in practice (COBIx review on #3527): the summed tokens and the rounds it read.
       console.log("library-revise-draft usage", JSON.stringify({ rounds: turn + 1, ...usage }));
+      const cut = cutOffError(out?.stop_reason);
+      if (cut) return { error: cut };
       return { out, text: blocks.filter((c: any) => c.type === "text").map((c: any) => c.text).join("") };
     }
     messages.push({ role: "assistant", content: blocks });
