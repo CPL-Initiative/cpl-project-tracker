@@ -1,8 +1,8 @@
-# MID re-clustering, Step 1: outcomes and objectives against the M-IDs (2026-12-09)
+# MID re-clustering, Step 1: outcomes and objectives against the M-IDs (2026-12-10)
 
 Issue #2962, COBIx's operational brief of 2026-11-12, Sam's go relayed by COBIx ("yes, let's roll!", cpl_memory sam-mid-reclustering-step-1-go-2026-11-12). A no-write comparison: nothing here changes an M-ID, a table or a generated file. Built by `kb/_mid_outcomes_compare.py`; every M-ID's result is in the JSON beside this file.
 
-Source of the outcomes text: the live `course_outcomes` table (source: live; PostgREST with the anon key, read-only, 112595 rows after the newest read per course, the exact count matched). Membership: `unified_courses_members.js` (generated 2026-12-09 15:15), descriptions `unified_courses_member_desc.js`, titles `unified_courses_index.js`, exhibit reach `unified_courses_aligned.js` and `kb/exhibits_review.json`, districts `kb/college_identity/2026-11-10/crosswalk.json`, subjects `kb/reference/subject_discipline_map.json`.
+Source of the outcomes text: the live `course_outcomes` table (source: live; PostgREST with the anon key, read-only, 118530 rows after the newest read per course, the exact count matched). Membership: `unified_courses_members.js` (generated 2026-12-10 00:22), descriptions `unified_courses_member_desc.js`, titles `unified_courses_index.js`, exhibit reach `unified_courses_aligned.js` and `kb/exhibits_review.json`, districts `kb/college_identity/2026-11-10/crosswalk.json`, subjects `kb/reference/subject_discipline_map.json`.
 
 This report replaces the first run of this date (#3165, `41eeb44a`). COBIx read it and gave four findings (#2962, comment 6829696579), taken as given: the district guard now covers splits and merges, every case carries its exhibit reach, the cases for Sam are chosen by that reach, and a structural check reads subject codes. The first run's six cases stay below as examples, re-rated.
 
@@ -12,20 +12,20 @@ Course outcomes live in one table, `course_outcomes` on Supabase, and every row 
 
 | Source | Rows | Courses | Colleges |
 |---|---|---|---|
-| SLOs | 60194 | 59152 | 71 |
-| Course objectives | 52401 | 51332 | 61 |
+| SLOs | 63452 | 62410 | 75 |
+| Course objectives | 55078 | 54009 | 64 |
 | PLOs | 0 | 0 | 0 |
-| Descriptions (COCI) | one per member | 100197 members in the M-IDs read here | statewide |
+| Descriptions (COCI) | one per member | 101445 members in the M-IDs read here | statewide |
 
-Of 62500 courses with outcomes text, 56680 match a member of an M-ID (college and code). 23153 M-IDs hold at least one member with text; 6725 hold two or more (the scope of this pass), and 3656 of those are same-college suites, two or more members from one college. That is 13.6% of the 49302 M-IDs.
+Of 65785 courses with outcomes text, 59317 match a member of an M-ID (college and code). 24063 M-IDs hold at least one member with text; 6958 hold two or more (the scope of this pass), and 3725 of those are same-college suites, two or more members from one college. That is 14.1% of the 49302 M-IDs.
 
 ## Method
 
 Each course's outcome and objective statements become word stems, with the lead-ins and generic verbs removed and each stem weighted by how rare it is across all harvested courses; two courses agree when the cosine of their weighted stems reaches 0.30. Inside an M-ID the agreeing courses form groups, and more than one group is a proposed split only when the descriptions or the titles also disagree.
 
-Thresholds: agree at 0.30; strong confirmation at a mean of 0.50 with a second signal; merge candidate at 0.55 across two M-IDs of one Common SUBJ; descriptions agree at 0.30; titles agree at a stem overlap of 0.50, and a strong merge of two titles that each name something the other lacks needs descriptions at 0.50. A course with fewer than 12 stems after stripping is thin and treated as having no text; 7428 statements printed word for word by 4 or more courses were dropped as outline boilerplate.
+Thresholds: agree at 0.30; strong confirmation at a mean of 0.50 with a second signal; merge candidate at 0.55 across two M-IDs of one Common SUBJ; descriptions agree at 0.30; titles agree at a stem overlap of 0.50, and a strong merge of two titles that each name something the other lacks needs descriptions at 0.50. A course with fewer than 12 stems after stripping is thin and treated as having no text; 7721 statements printed word for word by 4 or more courses were dropped as outline boilerplate.
 
-Where the data is strong, the method agrees with the M-IDs: 122825 pairs of same-titled courses at two colleges inside one M-ID score a median of 0.291, and 47% of them reach the agree line. 1563 sampled pairs of differently titled courses in different M-IDs of one Common SUBJ score a median of 0.051, and 1% of them reach it (95th percentile 0.221).
+Where the data is strong, the method agrees with the M-IDs: 134974 pairs of same-titled courses at two colleges inside one M-ID score a median of 0.29, and 47% of them reach the agree line. 1622 sampled pairs of differently titled courses in different M-IDs of one Common SUBJ score a median of 0.05, and 2% of them reach it (95th percentile 0.217).
 
 Confidence uses Sam's three match levels (Open Asks Sheet 181, 2026-11-11): strong, partial and limited. A split the outcomes alone propose is limited, a flag for a person, since an SLO never overrides on its own. A member with no text joins no group and is never the reason for a split. TOP and units are shown and read by nothing.
 
@@ -33,20 +33,20 @@ Blind spots. Word overlap misses a paraphrase: two colleges can teach the same c
 
 One district is one voice. District outlines printed once for several colleges (RCCD, SDCCD, LACCD) agree by construction, so a pair of colleges inside one district counts as one voice everywhere: it never makes a confirmation strong or partial, a merge pair inside one district is limited, and a split is strong only when a group holds outlines from two or more districts. The district is the committed college identity crosswalk's (`kb/_college_identity_latest.py`); a college it does not name is its own voice. The calibration above counts only same-titled pairs from two districts.
 
-## Counts by class and confidence (the 6725 M-IDs in scope)
+## Counts by class and confidence (the 6958 M-IDs in scope)
 
 | Class | Strong | Partial | Limited | All | First run (no district guard) |
 |---|---|---|---|---|---|
-| Confirmed | 212 | 849 | 1746 | 2807 | 557 (221 strong) |
-| Split | 22 | 1497 | 1496 | 3015 | 760 (19 strong) |
-| Merge candidate | 156 | 553 | 0 | 709 | 221 (63 strong) |
-| Not enough text | 0 | 0 | 0 | 194 | 319 |
+| Confirmed | 236 | 880 | 1739 | 2855 | 557 (221 strong) |
+| Split | 25 | 1572 | 1586 | 3183 | 760 (19 strong) |
+| Merge candidate | 162 | 562 | 0 | 724 | 221 (63 strong) |
+| Not enough text | 0 | 0 | 0 | 196 | 319 |
 
 What moved, and why: the district guard. A confirmation or a merge that rested on one district's shared outline is one voice now, so strong confirmations and merge candidates fall the most; an M-ID that had been a merge candidate only through such a pair returns to its own class. The guard changes a split's level, never whether its groups disagree, so the split count is unchanged; its strong splits fall where every group sat inside one district. A second correction moves the merges too: the first run read a title's level word alone, so *Elementary Spanish II* and *Spanish: Beginning I* read as one level and could pair; the level reader now reads the word and the numeral, and a lecture never pairs with its laboratory.
 
 A Merge candidate here is an M-ID whose outcomes otherwise confirm it and whose courses also agree, at partial or strong, with a course in another M-ID of the same Common SUBJ. A Not enough text M-ID in scope holds two members with outcomes text, one or both too thin to judge.
 
-Outliers. 12651 single-member M-IDs carry outcomes text; the outcomes place 608 of them beside a course in another M-ID of the same Common SUBJ at partial or strong, and leave 12043 alone.
+Outliers. 13383 single-member M-IDs carry outcomes text; the outcomes place 672 of them beside a course in another M-ID of the same Common SUBJ at partial or strong, and leave 12711 alone.
 
 ## AGAB M1002, Agricultural Ambassadors
 
@@ -65,20 +65,42 @@ educational opportunities in agriculture at Merced College and beyond. Students 
 
 ## Cases for Sam, by exhibit reach
 
-Sam's rule of 2026-11-12, relayed by COBIx (6829696579 point 2): order a batch by student blast radius, how many students or members of the public a correct call would help. The cases below come from the strong and partial splits and merges, ordered by exhibit reach first and strength second. Reach is the credit-by-exam credentials whose title comes from the M-ID, since a split or a rename retitles them; certifications keep their official names (Sam, 2026-11-12) and are shown, never counted (the two columns agreed on #3111, 6827702046). Of the 6725 M-IDs in scope, 269 carry credit-by-exam reach and 299 carry certifications; 27 strong or partial splits and 341 strong or partial merge pairs reach any credit-by-exam credential.
+Sam's rule of 2026-11-12, relayed by COBIx (6829696579 point 2): order a batch by student blast radius, how many students or members of the public a correct call would help. The cases below come from the strong and partial splits and merges, ordered by exhibit reach first and strength second. Reach is the credit-by-exam credentials whose title comes from the M-ID, since a split or a rename retitles them; certifications keep their official names (Sam, 2026-11-12) and are shown, never counted (the two columns agreed on #3111, 6827702046). Of the 6958 M-IDs in scope, 269 carry credit-by-exam reach and 302 carry certifications; 28 strong or partial splits and 355 strong or partial merge pairs reach any credit-by-exam credential.
 
 Potential-CPL blast radius. The repo holds no committed per-M-ID measure of the students or members of the public a call would reach: `prototype/ccr_cpl.json` and `unified_courses_aligned.js` count credentials and colleges, structural counts only, and students per title (`exhibit_title_students`) are a reviewer-only read in Supabase. So this report shows no such column and orders by credit-by-exam reach, the nearest committed measure; the earning colleges behind each credential are shown beside it.
 
 | # | Case | Level | Credit-by-exam credentials | Earning colleges | Certifications (not counted) |
 |---|---|---|---|---|---|
-| 1 | MATH 240 and MATH 250 merge | strong | 4 | 5 | 0 |
-| 2 | MUS 110 and MUS 170 merge | partial | 4 | 4 | 0 |
-| 3 | COMP 112 and COMP 122 merge | partial | 4 | 4 | 0 |
-| 4 | REAL M1022 and REAL M1040 merge | partial | 2 | 10 | 4 |
-| 5 | FIRE 140 X and FIRE M1268 merge | strong | 2 | 6 | 14 |
-| 6 | GEOG 110 and GEOG 125 merge | strong | 2 | 3 | 0 |
+| 1 | AJ 110 split | strong | 4 | 6 | 2 |
+| 2 | MATH 240 and MATH 250 merge | strong | 4 | 5 | 0 |
+| 3 | MUS 110 and MUS 170 merge | partial | 4 | 4 | 0 |
+| 4 | COMP 112 and COMP 122 merge | partial | 4 | 4 | 0 |
+| 5 | REAL M1022 and REAL M1040 merge | partial | 2 | 10 | 4 |
+| 6 | FIRE 140 X and FIRE M1268 merge | strong | 2 | 6 | 14 |
 
-### 1. MATH 240 and MATH 250: proposed merge (strong)
+### 1. AJ 110, Introduction to Criminal Justice: proposed split (strong)
+
+116 members, 102 colleges, units 3 to 4. outcomes, descriptions and titles all say the groups teach different things, one college files courses in more than one group, and a group holds outlines from two or more districts.
+
+Group A, proposed title *Introduction to Administration of Justice* (Allan Hancock College, Antelope Valley College, Bakersfield College, Cabrillo College, Cerritos College, Cerro Coso Community College, Chabot College, Citrus College, City College of San Francisco, Coastline Community College, College of Marin, College of the Desert, College of the Redwoods, College of the Sequoias, Cuesta College, De Anza College, Diablo Valley College, East Los Angeles College, Evergreen Valley College, Feather River College, Fresno City College, Gavilan College, Golden West College, Irvine Valley College, Las Positas College, Lassen College, Lemoore College, Long Beach City College, Los Angeles City College, Los Angeles Harbor College, Los Angeles Mission College, Los Angeles Pierce College, Los Angeles Trade Technical College, Los Angeles Valley College, Los Medanos College, Merritt College, Modesto Junior College, Monterey Peninsula College, Moreno Valley College, Mt. San Antonio College, Mt. San Jacinto College, Norco College, Palomar College, Porterville College, Reedley College, Rio Hondo College, Riverside City College, Saddleback College, San Diego City College, San Diego Miramar College, San Joaquin Delta College, Santa Ana College, Santa Barbara City College, Santiago Canyon College, Shasta College, Solano Community College, West Los Angeles College, West Valley College; 40 districts):
+- Allan Hancock College (AJ 101 Introduction to Criminal Justice): "Explain the definitions of crime; and"
+- Allan Hancock College (AJ 101 Introduction to Criminal Justice): "AJ101 SLO1 - Understand the role and function of the law enforcement component system."
+- Antelope Valley College (AJ 101 Introduction to Administration of Justice): "1. Explain the history and evolution of the administration of justice system."
+- Antelope Valley College (AJ 101 Introduction to Administration of Justice): "2. Identify, compare and contrast the objectives of law enforcement, judiciary and correctional components of the criminal justice system."
+- Bakersfield College (CRIM B1 Introduction to Criminal Justice): "1. Demonstrate of the core concepts of Social and Behavioral Science research methods."
+- Bakersfield College (CRIM B1 Introduction to Criminal Justice): "2. Understand the history, development, structure, and function of American police, courts, and corrections systems."
+
+Group B, proposed title *Introduction to Addiction Counseling* (Mt. San Antonio College; 1 district):
+- Mt. San Antonio College (AD 1 Introduction to Addiction Counseling): "Students will be able to Identify and describe the different psychoactive substances used in America ."
+- Mt. San Antonio College (AD 1 Introduction to Addiction Counseling): "Students will be able to describe the impact of substance abuse on the community, family, and individual. (MO)"
+
+No text, left where they are: ADMJ 300 Introduction to Administration of Justice, American River College; ADJU 1 Introduction to the Administration of Justice, Barstow Community College; AJ 2 Administration of Justice, Butte College; CJ 1 Introduction to the Criminal Justice System, Chaffey College; CRIM 1 Introduction to Criminology, Clovis Community College; AOJ 1 Introduction to Criminal Justice, Coalinga College and 45 more.
+
+Student test: someone who completed *Introduction to Administration of Justice* would not be repeating *Introduction to Addiction Counseling*; their outcomes score at most 0.092 against each other, below the 0.30 agree line, and their descriptions score at most 0.05.
+
+Exhibit reach: AJ 110: 4 credit-by-exam credentials titled from it (6 earning colleges), *Introduction to Administration of Justice*; *Administration of Justice*; *Introduction to the Criminal Justice System*; 2 certifications, not counted, since a certification keeps its official name.
+
+### 2. MATH 240 and MATH 250: proposed merge (strong)
 
 MATH 240, *Ordinary Differential Equations* (108 members) and MATH 250, *Introduction to Linear Algebra* (99 members), one Common SUBJ. The closest pair across two districts: MATH 125 Differential Equations, City College of San Francisco and MATH 250 Linear Algebra and Differential Equations, Cerritos College, outcomes 0.59, descriptions 0.48, titles 0.50; 19 course pairs reach the merge line.
 
@@ -93,7 +115,7 @@ Student test: someone who completed MATH 125 Differential Equations, City Colleg
 
 Exhibit reach: MATH 240: 2 credit-by-exam credentials titled from it (2 earning colleges), *Introduction to Differential Equations and Linear Algebra*; *Ordinary Differential Equations*; 0 certifications, not counted, since a certification keeps its official name. MATH 250: 2 credit-by-exam credentials titled from it (3 earning colleges), *Linear Algebra*; *Introduction to Differential Equations and Linear Algebra*; 0 certifications, not counted, since a certification keeps its official name.
 
-### 2. MUS 110 and MUS 170: proposed merge (partial)
+### 3. MUS 110 and MUS 170: proposed merge (partial)
 
 MUS 110, *Music Fundamentals* (80 members) and MUS 170, *Piano I* (95 members), one Common SUBJ. The closest pair across two districts: MUS 3 Music Fundamentals, Reedley College and MUSI 124A Piano Class I, San Diego Mesa College, outcomes 0.55, descriptions 0.32, titles 0.00; 1 course pairs reach the merge line.
 
@@ -108,9 +130,9 @@ Student test: the two outlines name the same outcomes in close to the same words
 
 Exhibit reach: MUS 110: 1 credit-by-exam credential titled from it (1 earning college), *Music Fundamentals*; 0 certifications, not counted, since a certification keeps its official name. MUS 170: 3 credit-by-exam credentials titled from it (3 earning colleges), *Music Keyboards 1*; *Office Keyboarding 1*; *Piano Beginning*; 0 certifications, not counted, since a certification keeps its official name.
 
-### 3. COMP 112 and COMP 122: proposed merge (partial)
+### 4. COMP 112 and COMP 122: proposed merge (partial)
 
-COMP 112, *Introduction to Programming Concepts and Methodologies* (66 members) and COMP 122, *Programming Concepts and Methodology I* (184 members), one Common SUBJ. The closest pair across two districts: CSCI 1007 Programming I, College of the Siskiyous and CSCI 112 Programming Fundamentals I, Palomar College, outcomes 0.59, descriptions 0.19, titles 0.50; 5 course pairs reach the merge line.
+COMP 112, *Introduction to Programming Concepts and Methodologies* (66 members) and COMP 122, *Programming Concepts and Methodology I* (184 members), one Common SUBJ. The closest pair across two districts: CSCI 1007 Programming I, College of the Siskiyous and CSCI 112 Programming Fundamentals I, Palomar College, outcomes 0.60, descriptions 0.19, titles 0.50; 5 course pairs reach the merge line.
 
 - College of the Siskiyous (CSCI 1007 Programming I): "Apply reasoning skills to analyze computer-solvable problems"
 - College of the Siskiyous (CSCI 1007 Programming I): "Design, implement, test, and debug a program that uses basic computation, simple I/O, standard conditional and iterative structures, and the definition of functions;"
@@ -123,7 +145,7 @@ Student test: someone who completed CSCI 1007 Programming I, College of the Sisk
 
 Exhibit reach: COMP 112: 1 credit-by-exam credential titled from it (1 earning college), *Python Programming Fundamentals*; 0 certifications, not counted, since a certification keeps its official name. COMP 122: 3 credit-by-exam credentials titled from it (3 earning colleges), *C++ Programming*; *Programming Concepts and Methodology (C++)*; *Programming Concepts and Methodology 1*; 0 certifications, not counted, since a certification keeps its official name.
 
-### 4. REAL M1022 and REAL M1040: proposed merge (partial)
+### 5. REAL M1022 and REAL M1040: proposed merge (partial)
 
 REAL M1022, *Real Estate Economics* (42 members) and REAL M1040, *Real Estate Principles* (70 members), one Common SUBJ. The closest pair across two districts: REAL 222 Real Estate Economics, Citrus College and RLES 380 Real Estate Principles, Modesto Junior College, outcomes 0.60, descriptions 0.28, titles 0.50; 3 course pairs reach the merge line.
 
@@ -138,9 +160,9 @@ Student test: the two outlines name the same outcomes in close to the same words
 
 Exhibit reach: REAL M1022: 1 credit-by-exam credential titled from it (4 earning colleges), *Real Estate Economics*; 0 certifications, not counted, since a certification keeps its official name. REAL M1040: 1 credit-by-exam credential titled from it (6 earning colleges), *Real Estate Principles*; 4 certifications, not counted, since a certification keeps its official name.
 
-### 5. FIRE 140 X and FIRE M1268: proposed merge (strong)
+### 6. FIRE 140 X and FIRE M1268: proposed merge (strong)
 
-FIRE 140 X, *Fire Behavior and Combustion* (24 members) and FIRE M1268, *Fire Behavior and Combustion* (33 members), one Common SUBJ. The closest pair across two districts: FTEC 211 Fire Behavior and Combustion, Antelope Valley College and FIPT 105 Fire Behavior and Combustion, San Diego Miramar College, outcomes 0.84, descriptions 0.78, titles 1.00; 23 course pairs reach the merge line.
+FIRE 140 X, *Fire Behavior and Combustion* (24 members) and FIRE M1268, *Fire Behavior and Combustion* (33 members), one Common SUBJ. The closest pair across two districts: FTEC 211 Fire Behavior and Combustion, Antelope Valley College and FIPT 105 Fire Behavior and Combustion, San Diego Miramar College, outcomes 0.84, descriptions 0.78, titles 1.00; 29 course pairs reach the merge line.
 
 - Antelope Valley College (FTEC 211 Fire Behavior and Combustion): "1. Understand and describe the basic laws differentiating matter and energy."
 - Antelope Valley College (FTEC 211 Fire Behavior and Combustion): "2. Explain basic terminology, definitions, and phenomena of chemistry."
@@ -152,21 +174,6 @@ FIRE 140 X, *Fire Behavior and Combustion* (24 members) and FIRE M1268, *Fire Be
 Student test: someone who completed FTEC 211 Fire Behavior and Combustion, Antelope Valley College would be repeating much of FIPT 105 Fire Behavior and Combustion, San Diego Miramar College; the two outlines name the same outcomes in close to the same words.
 
 Exhibit reach: FIRE 140 X: 1 credit-by-exam credential titled from it (1 earning college), *Fire Behavior and Combustion*; 6 certifications, not counted, since a certification keeps its official name. FIRE M1268: 1 credit-by-exam credential titled from it (5 earning colleges), *Fire Behavior and Combustion*; 8 certifications, not counted, since a certification keeps its official name.
-
-### 6. GEOG 110 and GEOG 125: proposed merge (strong)
-
-GEOG 110, *Introduction to Physical Geography* (114 members) and GEOG 125, *World Regional Geography* (114 members), one Common SUBJ. The closest pair across two districts: GEOG 7 World Regional Geography, West Los Angeles College and GEOG 110 World Regional Geography, Antelope Valley College, outcomes 0.56, descriptions 0.43, titles 1.00; 3 course pairs reach the merge line.
-
-- West Los Angeles College (GEOG 7 World Regional Geography): "1. Demonstrate an understanding of the five themes of geography."
-- West Los Angeles College (GEOG 7 World Regional Geography): "2. Identify and describe the major global physical structures, climates and biomes and compare them to the distribution of human populations."
-- West Los Angeles College (GEOG 7 World Regional Geography): "3. Explain the origins and development of states and regions around the world."
-- Antelope Valley College (GEOG 110 World Regional Geography): "1. Interpret information about spatial features and relationships revealed though maps."
-- Antelope Valley College (GEOG 110 World Regional Geography): "2. Explain origins, spread, and development of major nations and regions using major geographic concepts."
-- Antelope Valley College (GEOG 110 World Regional Geography): "3. Compare and contrast the major regions of the world with respect to their relative locations, natural environments, peoples, resources, economies, and contemporary problems."
-
-Student test: someone who completed GEOG 7 World Regional Geography, West Los Angeles College would be repeating much of GEOG 110 World Regional Geography, Antelope Valley College; the two outlines name the same outcomes in close to the same words.
-
-Exhibit reach: GEOG 110: 1 credit-by-exam credential titled from it (1 earning college), *Physical Geography*; 0 certifications, not counted, since a certification keeps its official name. GEOG 125: 1 credit-by-exam credential titled from it (2 earning colleges), *World Regional Geography*; 0 certifications, not counted, since a certification keeps its official name.
 
 ## Two cases re-rated by the district guard
 
@@ -194,17 +201,21 @@ Group A, proposed title *Finite Mathematics* (Antelope Valley College, Bakersfie
 - Cabrillo College (MATH 13 Finite Mathematics): "Demonstrate competency in performing matrix calculations and utilize matrices for applied problem solving."
 - Cabrillo College (MATH 13 Finite Mathematics): "Analyze a financial problems and evaluate using formulas."
 
-Group B, proposed title *Finite Mathematics* (Los Angeles Trade Technical College; 1 district):
+Group B, proposed title *Quantitative Methods* (College of the Sequoias; 1 district):
+- College of the Sequoias (BUS 119 Quantitative Methods): "Given a series of cash flows and a discount rate, students will be able to calculate present and future values."
+- College of the Sequoias (BUS 119 Quantitative Methods): "Given an algebraic problem with a variable, students will be able to solve for the variable."
+
+Group C, proposed title *Finite Mathematics* (Los Angeles Trade Technical College; 1 district):
 - Los Angeles Trade Technical College (MATH 235 Finite Mathematics): "1. Analyze a wide range of applications from many disciplines and graphically solve these optimization problems in two variables with linear constraints."
 - Los Angeles Trade Technical College (MATH 235 Finite Mathematics): "2. Understand the principles of borrowing and saving to compare different financial opportunities and make informed decisions."
 
-Group C, proposed title *Quantitative Analysis* (Cabrillo College; 1 district):
+Group D, proposed title *Quantitative Analysis* (Cabrillo College; 1 district):
 - Cabrillo College (CHEM 5 Quantitative Analysis): "Define the analytical problem, select a suitable method or technique, obtain a representative sample, prepare the sample for analysis, perform any necessary chemical separations, perform the measurement, calculate the results and submit reports."
 - Cabrillo College (CHEM 5 Quantitative Analysis): "Solve analytical chemical problems, including stoichiometric calculations, gravimetric, volumetric, instrumental, separations and kinetic analysis."
 
-No text, left where they are: MATH 12 Mathematics for Business Decisions (Finite Mathematics), Butte College; MATH 125 Elementary Finite Mathematics, Cañada College; MATH 115 Finite Mathematics, Cerritos College; BA 39 Finite Mathematics for Business, Clovis Community College; MATH 39 Quantitative Analysis, Coalinga College; MATH 125 Elementary Finite Mathematics, College of San Mateo and 28 more.
+No text, left where they are: MATH 12 Mathematics for Business Decisions (Finite Mathematics), Butte College; MATH 125 Elementary Finite Mathematics, Cañada College; MATH 115 Finite Mathematics, Cerritos College; BA 39 Finite Mathematics for Business, Clovis Community College; MATH 39 Quantitative Analysis, Coalinga College; MATH 125 Elementary Finite Mathematics, College of San Mateo and 27 more.
 
-Student test: someone who completed *Finite Mathematics* would not be repeating *Finite Mathematics*; their outcomes score at most 0.264 against each other, below the 0.30 agree line, and their descriptions score at most 0.50.
+Student test: someone who completed *Finite Mathematics* would not be repeating *Quantitative Methods*; their outcomes score at most 0.261 against each other, below the 0.30 agree line, and their descriptions score at most 0.55.
 
 Exhibit reach: MATH 130: 1 credit-by-exam credential titled from it (1 earning college), *Finite Mathematics*; 0 certifications, not counted, since a certification keeps its official name.
 
@@ -212,7 +223,7 @@ Exhibit reach: MATH 130: 1 credit-by-exam credential titled from it (1 earning c
 
 32 members, 29 colleges, units 3. outcomes, descriptions and titles all say the groups teach different things, one college files courses in more than one group, and a group holds outlines from two or more districts.
 
-Group A, proposed title *Introduction to Public Health* (Cabrillo College, Cerritos College, Chabot College, Coastline Community College, Columbia College, Cuesta College, East Los Angeles College, Fresno City College, Irvine Valley College, Las Positas College, Lemoore College, Long Beach City College, Los Angeles City College, Los Angeles Harbor College, Los Angeles Pierce College, Modesto Junior College, Monterey Peninsula College, Orange Coast College, Riverside City College, Saddleback College; 13 districts):
+Group A, proposed title *Introduction to Public Health* (Cabrillo College, Cerritos College, Chabot College, Coastline Community College, College of the Sequoias, Columbia College, Cuesta College, East Los Angeles College, Fresno City College, Irvine Valley College, Las Positas College, Lemoore College, Long Beach City College, Los Angeles City College, Los Angeles Harbor College, Los Angeles Pierce College, Modesto Junior College, Monterey Peninsula College, Orange Coast College, Riverside City College, Saddleback College; 14 districts):
 - Cabrillo College (HS 50 Introduction to Public Health): "Synthesize current research data and course content to make recommendations to address public health issues and health inequities."
 - Cabrillo College (HS 50 Introduction to Public Health): "Analyze behavioral, social, and cultural factors that impact individual and population health and health disparities over the life course."
 - Cerritos College (HED 102 Introduction to Public Health): "Identify the social determinants of health and strategies for eliminating diseases, illness, and health disparities among various populations."
@@ -224,7 +235,7 @@ Group B, proposed title *Geography of Health* (Modesto Junior College; 1 distric
 - Modesto Junior College (GEOG 106 Geography of Health): "Identify and describe the global distribution of an infectious disease."
 - Modesto Junior College (GEOG 106 Geography of Health): "Propose solutions to a community health issue."
 
-No text, left where they are: ALH 3 Introduction to Public Health, Butte College; HO 102 Introduction to Public Health, Cerritos College; HS 40 Introduction to Public Health, Coalinga College; PHSC 1 Public and Community Health, College of the Sequoias; HED M20 Introduction to Public Health, Moorpark College; HED R113 Introduction to Public Health, Oxnard College and 4 more.
+No text, left where they are: ALH 3 Introduction to Public Health, Butte College; HO 102 Introduction to Public Health, Cerritos College; HS 40 Introduction to Public Health, Coalinga College; HED M20 Introduction to Public Health, Moorpark College; HED R113 Introduction to Public Health, Oxnard College; HED 50 Introduction to Public Health, Pasadena City College and 3 more.
 
 Student test: someone who completed *Introduction to Public Health* would not be repeating *Geography of Health*; their outcomes score at most 0.279 against each other, below the 0.30 agree line, and their descriptions score at most 0.28.
 
@@ -232,30 +243,30 @@ Exhibit reach: PH 101: 0 credit-by-exam credentials titled from it (0 earning co
 
 ### Example: AGAS M1136 and AGAS M1140: proposed merge (strong)
 
-AGAS M1136, *Small Ruminant Health and Management* (5 members) and AGAS M1140, *Small Ruminant Science* (3 members), one Common SUBJ. The closest pair across two districts: AGAS 316 Small Ruminant Production, Shasta College and AGAS 211 Small Ruminant Science, Cuesta College, outcomes 0.92, descriptions 0.87, titles 0.50; 5 course pairs reach the merge line.
+AGAS M1136, *Small Ruminant Health and Management* (5 members) and AGAS M1140, *Small Ruminant Science* (3 members), one Common SUBJ. The closest pair across two districts: AGAS 16 Small Ruminant Production, Shasta College and AGAS 211 Small Ruminant Science, Cuesta College, outcomes 0.78, descriptions 0.87, titles 0.50; 6 course pairs reach the merge line.
 
-- Shasta College (AGAS 316 Small Ruminant Production): "Provide an overview of the sheep and goat industries, including historical and economic perspectives."
-- Shasta College (AGAS 316 Small Ruminant Production): "Describe the factors influencing the development of the sheep and goat industries."
-- Shasta College (AGAS 316 Small Ruminant Production): "Identify common breeds of sheep and goats, and list their respective economically important strengths."
-- Cuesta College (AGAS 211 Small Ruminant Science): "Provide an overview of the sheep and goat industries, including historical and economic perspectives."
-- Cuesta College (AGAS 211 Small Ruminant Science): "Describe the factors influencing the development of the sheep and goat industries."
-- Cuesta College (AGAS 211 Small Ruminant Science): "Identify common breeds of sheep and goats and list their respective economically important strengths."
+- Shasta College (AGAS 16 Small Ruminant Production): "Identify anatomical features of sheep and goats."
+- Shasta College (AGAS 16 Small Ruminant Production): "Discuss animal welfare, environmental issues, and food safety issues in the sheep and goat industries."
+- Shasta College (AGAS 16 Small Ruminant Production): "Evaluate potential career opportunities related to the sheep and goat industries."
+- Cuesta College (AGAS 211 Small Ruminant Science): "Identify anatomical features of sheep and goats using correct terminology."
+- Cuesta College (AGAS 211 Small Ruminant Science): "Discuss animal welfare and environmental and food safety issues in the sheep and goat industries."
+- Cuesta College (AGAS 211 Small Ruminant Science): "Evaluate potential career opportunities related to the sheep and goat industries."
 
-Student test: the two outlines name the same outcomes in close to the same words, so someone who completed AGAS 316 Small Ruminant Production, Shasta College may be repeating much of AGAS 211 Small Ruminant Science, Cuesta College. The two titles each name something the other lacks (*Small Ruminant Production*, *Small Ruminant Science*), so before a merge a person checks whether a student takes both, as two required courses or two steps of one sequence; word overlap cannot tell.
+Student test: the two outlines name the same outcomes in close to the same words, so someone who completed AGAS 16 Small Ruminant Production, Shasta College may be repeating much of AGAS 211 Small Ruminant Science, Cuesta College. The two titles each name something the other lacks (*Small Ruminant Production*, *Small Ruminant Science*), so before a merge a person checks whether a student takes both, as two required courses or two steps of one sequence; word overlap cannot tell.
 
 Exhibit reach: AGAS M1136: 0 credit-by-exam credentials titled from it (0 earning colleges); 0 certifications, not counted, since a certification keeps its official name. AGAS M1140: 0 credit-by-exam credentials titled from it (0 earning colleges); 0 certifications, not counted, since a certification keeps its official name.
 
-### Example: BSOT M1209, Introduction to Electronic Health Records: proposed split (limited)
+### Example: BSOT M1209, Introduction to Electronic Health Records: proposed split (partial)
 
-34 members, 32 colleges, units 0 to 3. only the outcomes say the groups differ: a flag for a person, never a split on its own.
+34 members, 32 colleges, units 0 to 3. outcomes and the descriptions say the groups differ; the titles do not.
 
-Group A, proposed title *Records Management* (Allan Hancock College, Cerritos College, Citrus College, East Los Angeles College, Fresno City College, Lemoore College, Los Angeles City College, Los Angeles Harbor College, Los Angeles Southwest College, Los Angeles Trade Technical College, Los Angeles Valley College, Riverside City College, Shasta College; 8 districts):
+Group A, proposed title *Records Management* (Allan Hancock College, Butte College, Cerritos College, Citrus College, East Los Angeles College, Fresno City College, Lemoore College, Los Angeles City College, Los Angeles Harbor College, Los Angeles Southwest College, Los Angeles Trade Technical College, Los Angeles Valley College, Riverside City College, Shasta College; 9 districts):
 - Allan Hancock College (CBOT 302 Records Management): "assemble files accurately according to the rules for alphabetic filing and cross-references."
 - Allan Hancock College (CBOT 302 Records Management): "differentiate and properly sequence names associated with geographic, numeric and subject filing."
+- Butte College (BCIS 51 Records Management): "Examine and contrast the more popular methods used for physical records storage and retrieval including alphabetic, subject, and numeric."
+- Butte College (BCIS 51 Records Management): "Compare the advantages and disadvantages of storage and retrieval techniques used for physical and electronic records."
 - Fresno City College (BT 6 Records Management): "1. Use basic terminology and concepts of records management. This includes: creation of records, indexing and alphabetizing procedures, managing electronic files, image technology and automated systems, safety, security and disaster recovery, equipment, supplies, and methods of storage."
 - Fresno City College (BT 6 Records Management): "2. Demonstrate principles and procedures for alphabetic (card and correspondence), subject, numeric and geographic methods of filing."
-- Riverside City College (CAT 62 Records Management): "Apply records information management filing, storage, and retrieval methods to physical records."
-- Riverside City College (CAT 62 Records Management): "Apply records information management filing, storage, and retrieval methods to electronic records."
 
 Group B, proposed title *Electronic Medical Records* (Shasta College; 1 district):
 - Shasta College (BSOT 150 Electronic Medical Records): "Apply the principles of health insurance as they relate to health and accident insurance contracts."
@@ -265,7 +276,7 @@ Group C, proposed title *Electronic Medical Records* (West Valley College; 1 dis
 - West Valley College (HTCH 44 Electronic Medical Records): "Create new templates for different chief complaints"
 - West Valley College (HTCH 44 Electronic Medical Records): "Edit progress notes"
 
-No text, left where they are: BCIS 51 Records Management, Butte College; BUS 18 Records Management, Lassen College; CAT 62 Records Management, Moreno Valley College; CBTE 205 Records Management, San Diego City College; OFTECH 33 Records Management, Santa Monica College; BET 124 Records Management, Victor Valley College and 13 more.
+No text, left where they are: BUS 18 Records Management, Lassen College; CAT 62 Records Management, Moreno Valley College; CBTE 205 Records Management, San Diego City College; OFTECH 33 Records Management, Santa Monica College; BET 124 Records Management, Victor Valley College; CBA G115 Filing & Records Management, Golden West College and 12 more.
 
 Student test: someone who completed *Records Management* would not be repeating *Electronic Medical Records*; their outcomes score at most 0.119 against each other, below the 0.30 agree line, and their descriptions score at most 0.30.
 
@@ -277,7 +288,7 @@ The likely call is a rename plus a split, not a split alone. The M-ID's index ti
 
 A member whose subject code names a different discipline from the rest of its M-ID, read from subject codes alone, with no outcome text (COBIx, 6829696579 point 3). A subject reads as a discipline only through `kb/reference/subject_discipline_map.json`, which leaves ambiguous codes null; TOP is never read (CLAUDE.md Rule 7). A member is flagged when at least three members map, one discipline holds more than half of them, the member's own discipline holds a quarter or less, and its title does not agree with the M-ID's title (an *Introduction to Public Health* filed under ALH is a prefix, not another course). The map is a staging draft and a cross-listed course (an ETHN literature course beside ENGL) is the discipline cross-listing lane's case, so each flag is a candidate for a person.
 
-317 M-IDs hold 907 flagged members. 298 of those M-IDs are in this report's outcomes scope, where the outcomes class them: Confirmed strong 5, Confirmed partial 50, Confirmed limited 26, Split strong 4, Split partial 69, Split limited 142, Not enough text 2.
+317 M-IDs hold 907 flagged members. 302 of those M-IDs are in this report's outcomes scope, where the outcomes class them: Confirmed strong 5, Confirmed partial 50, Confirmed limited 30, Split strong 5, Split partial 68, Split limited 141, Not enough text 3.
 
 | M-ID | Title | Members | Discipline of the rest | Flagged members |
 |---|---|---|---|---|
@@ -311,7 +322,7 @@ Every flagged M-ID and member is in the JSON beside this file (`structural`).
 
 ## Impact track, first batch: Leadership and supervision
 
-Sam, relayed by COBIx, 2026-11-12: "the 3 hours leadership is a gold mine on the surface waiting for its day." 486 M-IDs carry Leadership or Supervision in their title; 227 of them hold a member with outcomes text and 65 hold two or more. The military side, the JST 3-hour Leadership recommendation, is in no committed file this script reads: MAP's ACE recommendation rows live in Supabase (`map_college_cr_unit`, `source_code` ACE, per `docs/military_cr_reference_scope.md`), which the anon key is not known to read. This section stays on the committed data in every run, live or not, and nothing is widened for it; which of these M-IDs those recommendations land on is a read for a later pass.
+Sam, relayed by COBIx, 2026-11-12: "the 3 hours leadership is a gold mine on the surface waiting for its day." 486 M-IDs carry Leadership or Supervision in their title; 231 of them hold a member with outcomes text and 70 hold two or more. The military side, the JST 3-hour Leadership recommendation, is in no committed file this script reads: MAP's ACE recommendation rows live in Supabase (`map_college_cr_unit`, `source_code` ACE, per `docs/military_cr_reference_scope.md`), which the anon key is not known to read. This section stays on the committed data in every run, live or not, and nothing is widened for it; which of these M-IDs those recommendations land on is a read for a later pass.
 
 | M-ID | Title | Members | Colleges | With text | Class | Colleges without outlines on file |
 |---|---|---|---|---|---|---|
@@ -338,12 +349,12 @@ Sam, relayed by COBIx, 2026-11-12: "the 3 hours leadership is a gold mine on the
 | FIRE M1317 | Ethical Leadership for Fire and Emergency Services Instructors | 6 | 5 | 1 | Not enough text | Crafton Hills College, Moreno Valley College, Las Positas College, Gavilan College |
 | IDST M1110 | Student Leadership in Higher Education | 6 | 6 | 1 | Not enough text | Gavilan College, Santa Monica College, Hartnell College, Citrus College and 1 more |
 | BUSI M1386 | Supervision and Leadership | 5 | 5 | 3 | Split (limited) | Santa Ana College, Southwestern College |
-| BUSI M1516 | Leading and Supervising Teams | 5 | 5 | 2 | Confirmed (strong) | Butte College, Allan Hancock College, College of San Mateo |
+| BUSI M1516 | Leading and Supervising Teams | 5 | 5 | 3 | Split (partial) | Allan Hancock College, College of San Mateo |
 | CDEV M1016 | Administration 2: Personnel and Leadership in ECE | 5 | 5 | 1 | Not enough text | Ohlone College, Moorpark College, Taft College |
 
 What a good call needs: outlines from the colleges that hold most of these courses and have none on file, first College of the Canyons (33 courses), De Anza College (20 courses), Allan Hancock College (19 courses), American River College (19 courses), Hartnell College (17 courses), Ohlone College (17 courses). Each is one college's outline read from the separate $40 SLO, PLO and objective pot, which is not this worker's to run. De Anza's SLO trial (#3145) is already in flight, so its courses may arrive without a new read; Merced (for AGAB M1002) and Canyons are the next two (COBIx, 6829696579 point 4). With the outlines in, the supervision courses can be compared with each other and, once the ACE rows are read, beside the JST recommendation's own description. MAP's ACE rows are public recommendations, not student data, so a one-time, read-only committed export of the Leadership and Supervision rows would let the next pass set them beside these M-IDs without widening the anon key; if that needs a key the runner lacks, it is a one-line ask for Sam.
 
 ## Partial or whole
 
-This report reads the live `course_outcomes` table (source: live; PostgREST with the anon key, read-only, 112595 rows after the newest read per course, the exact count matched). The committed reads hold every row the load receipts record, so this pass covers the outcomes the table held at the last load (18 colleges). A dispatch of `mid-outcomes-compare.yml` reads the table itself and rewrites this report, which matters once a load lands that was not filed here first.
+This report reads the live `course_outcomes` table (source: live; PostgREST with the anon key, read-only, 118530 rows after the newest read per course, the exact count matched). The committed reads hold every row the load receipts record, so this pass covers the outcomes the table held at the last load (18 colleges). A dispatch of `mid-outcomes-compare.yml` reads the table itself and rewrites this report, which matters once a load lands that was not filed here first.
 

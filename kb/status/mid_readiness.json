@@ -13,11 +13,11 @@
   "calls": "kb/status/statewide_subject_codes.json",
   "confident_from": 0.9,
   "state_list": "coci_lookup_data.js (band and category where a catalog is not filed)",
-  "outcomes_compare": "kb/status/mid_outcomes_compare_2026-12-09.json.gz",
-  "outcomes_compare_rows": 112595,
+  "outcomes_compare": "kb/status/mid_outcomes_compare_2026-12-10.json.gz",
+  "outcomes_compare_rows": 118530,
   "outcomes_reads_rows": 118287,
-  "outcomes_current": false,
-  "outcomes_stale_mids": 6
+  "outcomes_current": true,
+  "outcomes_stale_mids": 0
  },
  "folds_not_applied": {
   "n": 3,
@@ -714,10 +714,12 @@
       "VOCE": 1
      },
      "shape": "splits along code",
-     "outcomes": null,
+     "outcomes": {
+      "class": "Split",
+      "level": "limited"
+     },
      "reasons": [
-      "1 category has no common code",
-      "the outcomes comparison has not run on the current reads (1 member read since)"
+      "1 category has no common code"
      ],
      "held": [
       [
@@ -1123,10 +1125,12 @@
       "VOCE": 1
      },
      "shape": "splits along code",
-     "outcomes": null,
+     "outcomes": {
+      "class": "Not enough text",
+      "level": null
+     },
      "reasons": [
-      "1 category has no common code",
-      "the outcomes comparison has not run on the current reads (1 member read since)"
+      "1 category has no common code"
      ],
      "held": [
       [
@@ -1234,10 +1238,12 @@
       "VOCE": 1
      },
      "shape": "splits along code",
-     "outcomes": null,
+     "outcomes": {
+      "class": "Not enough text",
+      "level": null
+     },
      "reasons": [
-      "2 category has no common code",
-      "the outcomes comparison has not run on the current reads (1 member read since)"
+      "2 category has no common code"
      ],
      "held": [
       [
@@ -1396,10 +1402,12 @@
       "VOCE": 1
      },
      "shape": "splits along code",
-     "outcomes": null,
+     "outcomes": {
+      "class": "Not enough text",
+      "level": null
+     },
      "reasons": [
-      "1 category has no common code",
-      "the outcomes comparison has not run on the current reads (1 member read since)"
+      "1 category has no common code"
      ],
      "held": [
       [
@@ -2744,13 +2752,15 @@
       "COUN": 1
      },
      "shape": "splits along code",
-     "outcomes": null,
+     "outcomes": {
+      "class": "Split",
+      "level": "limited"
+     },
      "reasons": [
       "19 college not read",
       "17 call below Confident",
       "2 category has no common code",
-      "110 no noncredit category",
-      "the outcomes comparison has not run on the current reads (17 members read since)"
+      "110 no noncredit category"
      ],
      "held": [
       [
@@ -2971,11 +2981,13 @@
       "BSKL": 1
      },
      "shape": "splits along code",
-     "outcomes": null,
+     "outcomes": {
+      "class": "Split",
+      "level": "limited"
+     },
      "reasons": [
       "14 college not read",
-      "54 no noncredit category",
-      "the outcomes comparison has not run on the current reads (18 members read since)"
+      "54 no noncredit category"
      ],
      "held": [
       [

@@ -3,21 +3,21 @@
  "_rule": "M-IDs only, never C-ID or CCN; CTE by the TOP manual's asterisk; credit; at least 5 districts; fewer than two districts print enough outcome text; no shell titles. Ranked by districts reached per outline needed. Each course is a member in a district with no outcome text for its M-ID yet, at a college already read where one is, nearest the M-ID's title.",
  "_sources": {
   "members": "unified_courses_members.js generated 2026-12-10 00:22",
-  "compare": "kb/status/mid_outcomes_compare_2026-12-09.json.gz",
-  "compare_date": "2026-12-09",
+  "compare": "kb/status/mid_outcomes_compare_2026-12-10.json.gz",
+  "compare_date": "2026-12-10",
   "cte": "kb/coci_minted_courses.json"
  },
  "totals": {
   "listed": 50,
   "mids": 50,
-  "candidate_mids": 155,
+  "candidate_mids": 140,
   "skipped": {
    "not an M-ID": 564,
    "not CTE": 40314,
    "not credit": 1325,
    "shell title": 14,
    "few districts": 5926,
-   "already comparable": 1004
+   "already comparable": 1019
   }
  },
  "courses": [
@@ -151,10 +151,10 @@
   },
   {
    "rank": 9,
-   "college": "Napa Valley College",
-   "college_read": false,
-   "code": "VWT 232",
-   "course_title": "Vineyard Management",
+   "college": "Butte College",
+   "college_read": true,
+   "code": "EH 44",
+   "course_title": "Wine Vineyard Management",
    "units": 3,
    "mid": "AGPR M1020",
    "mid_title": "Vineyard Management",
@@ -199,22 +199,6 @@
   },
   {
    "rank": 12,
-   "college": "City College of San Francisco",
-   "college_read": true,
-   "code": "FASH 48",
-   "course_title": "Fashion Show Production",
-   "units": 4,
-   "mid": "FASH M1079",
-   "mid_title": "Fashion Show Production",
-   "discipline": "Fashion and Related Technologies",
-   "districts": 8,
-   "members": 9,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 13,
    "college": "Cabrillo College",
    "college_read": true,
    "code": "FT 165",
@@ -230,7 +214,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 14,
+   "rank": 13,
    "college": "City College of San Francisco",
    "college_read": true,
    "code": "F SC 34B",
@@ -246,7 +230,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 15,
+   "rank": 14,
    "college": "Cabrillo College",
    "college_read": true,
    "code": "FT 9",
@@ -262,7 +246,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 16,
+   "rank": 15,
    "college": "Orange Coast College",
    "college_read": true,
    "code": "CHT A281",
@@ -273,6 +257,22 @@
    "discipline": "Computer Information Systems",
    "districts": 8,
    "members": 12,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 16,
+   "college": "Cerritos College",
+   "college_read": true,
+   "code": "NRSG 200",
+   "course_title": "Pharmacology For Nurses",
+   "units": 2,
+   "mid": "VNRS M1017",
+   "mid_title": "Pharmacology for Nurses",
+   "discipline": "Licensed Vocational Nursing",
+   "districts": 8,
+   "members": 13,
    "districts_with_text": 1,
    "class_now": "Not enough text",
    "why": "one more district's outline makes this M-ID comparable"
@@ -471,38 +471,6 @@
   },
   {
    "rank": 29,
-   "college": "City College of San Francisco",
-   "college_read": true,
-   "code": "DMI 151",
-   "course_title": "Clinical Education I",
-   "units": 4,
-   "mid": "PTAS M1001",
-   "mid_title": "Clinical Education 1",
-   "discipline": "Physical Therapy Assisting",
-   "districts": 7,
-   "members": 7,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 30,
-   "college": "City College of San Francisco",
-   "college_read": true,
-   "code": "DMI 152",
-   "course_title": "Clinical Education II",
-   "units": 4,
-   "mid": "RADT M1085",
-   "mid_title": "Clinical Education 2",
-   "discipline": "Physical Therapy Assisting",
-   "districts": 7,
-   "members": 7,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 31,
    "college": "Imperial Valley College",
    "college_read": false,
    "code": "WELD 230",
@@ -518,7 +486,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 32,
+   "rank": 30,
    "college": "Las Positas College",
    "college_read": true,
    "code": "AUTO SDR",
@@ -534,7 +502,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 33,
+   "rank": 31,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "VOCE 7109",
@@ -550,7 +518,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 34,
+   "rank": 32,
    "college": "Lassen College",
    "college_read": true,
    "code": "BUS 34A",
@@ -566,12 +534,12 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 35,
-   "college": "Napa Valley College",
-   "college_read": false,
-   "code": "CFS 161",
-   "course_title": "Working With Families",
-   "units": 3,
+   "rank": 33,
+   "college": "Santa Barbara City College",
+   "college_read": true,
+   "code": "ECE 157E",
+   "course_title": "Working With Challenging Families",
+   "units": 1,
    "mid": "CDEV M1200",
    "mid_title": "Working with Families",
    "discipline": "Child Development/Early Childhood Education",
@@ -582,7 +550,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 36,
+   "rank": 34,
    "college": "Fullerton College",
    "college_read": false,
    "code": "CSTR 038 F",
@@ -598,7 +566,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 37,
+   "rank": 35,
    "college": "City College of San Francisco",
    "college_read": true,
    "code": "CNST 1069",
@@ -614,7 +582,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 38,
+   "rank": 36,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JLE 121",
@@ -630,7 +598,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 39,
+   "rank": 37,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "LE 357",
@@ -646,7 +614,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 40,
+   "rank": 38,
    "college": "Palomar College",
    "college_read": true,
    "code": "PHOT 222",
@@ -662,7 +630,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 41,
+   "rank": 39,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JLE 140",
@@ -678,7 +646,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 42,
+   "rank": 40,
    "college": "Moreno Valley College",
    "college_read": true,
    "code": "DEH 22",
@@ -694,7 +662,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 43,
+   "rank": 41,
    "college": "Foothill College",
    "college_read": true,
    "code": "D A 73",
@@ -710,7 +678,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 44,
+   "rank": 42,
    "college": "El Camino College",
    "college_read": false,
    "code": "ECHT 11",
@@ -726,7 +694,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 45,
+   "rank": 43,
    "college": "Fullerton College",
    "college_read": false,
    "code": "NUTR 100 F",
@@ -742,7 +710,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 46,
+   "rank": 44,
    "college": "Shasta College",
    "college_read": true,
    "code": "FTWL 130",
@@ -758,7 +726,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 47,
+   "rank": 45,
    "college": "College of the Siskiyous",
    "college_read": true,
    "code": "FIRE 9666",
@@ -774,7 +742,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 48,
+   "rank": 46,
    "college": "Cerro Coso Community College",
    "college_read": true,
    "code": "FFT C054",
@@ -790,7 +758,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 49,
+   "rank": 47,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "NURS 416",
@@ -806,7 +774,23 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 50,
+   "rank": 48,
+   "college": "Butte College",
+   "college_read": true,
+   "code": "CSCI 40",
+   "course_title": "Cisco Networks Level I",
+   "units": 3,
+   "mid": "ITIS M1003",
+   "mid_title": "Introduction to Networks Cisco 1",
+   "discipline": "Computer Information Systems",
+   "districts": 6,
+   "members": 8,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 49,
    "college": "Berkeley City College",
    "college_read": true,
    "code": "CIS 105",
@@ -819,6 +803,22 @@
    "members": 8,
    "districts_with_text": 1,
    "class_now": "Split",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 50,
+   "college": "College of the Siskiyous",
+   "college_read": true,
+   "code": "CSCI 1028",
+   "course_title": "Web Publishing I",
+   "units": 3,
+   "mid": "ITIS M1379",
+   "mid_title": "Web Publishing 1",
+   "discipline": "Computer Information Systems",
+   "districts": 6,
+   "members": 7,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
    "why": "one more district's outline makes this M-ID comparable"
   }
  ],
