@@ -121,6 +121,14 @@ check("the preflight battery asks 10 answers", G.script_calls(os.path.join(ROOT,
 # Mode 7v has two runs (two lines label it 7v), so naming it asks two answers; "7c, 9" asks two.
 check("named modes count as smoke_test.sh selects them", G.script_calls(SMOKE, "7v") == 2
       and G.script_calls(SMOKE, "7c, 9") == 2 and G.script_calls(SMOKE, "") == 34)
+# Smoke 16x (S789) asks no model: naming it costs nothing and is no typo, so it prints no warning.
+import io, contextlib
+_buf = io.StringIO()
+with contextlib.redirect_stdout(_buf):
+    _n16 = G.script_calls(SMOKE, "16x")
+    _ntypo = G.script_calls(SMOKE, "16y")
+check("a mode that asks no model (16x) counts 0 and warns nothing; a typo still warns", _n16 == 0 and _ntypo == 0
+      and "'16x'" not in _buf.getvalue() and "'16y'" in _buf.getvalue(), _buf.getvalue())
 # The A/B at every mode: 34 x 2 sides + 2 probes = 70 calls x $0.7048 = $49.336, over $40.
 check("the A/B at every mode ($49.34) is refused", not G.gate(cl, smoke_n * 2 + 2)["go"]
       and near(G.gate(cl, 70)["bound_usd"], 49.34, 0.005))
