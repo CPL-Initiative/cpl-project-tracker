@@ -1,0 +1,134 @@
+# Sierra ESS_0001 (trial 48627014345): the page's first line, then Catalog Description to General Education Information, as the trial filed it
+{"id":"1"}
+Catalog Description
+
+Formerly known as INT 1
+Advisory: Eligibility for ENGL C1000
+Hours: 54 lecture
+Description: A study of the natural world and how it is influenced by human activity. This course will introduce and analyze the scientific basis of major environmental issues and evaluate potential solutions within the context of diverse human cultures and societies. Topics include principles of physical and biological systems, biogeochemical cycles, global climate, natural laws, land, air and water resources, consumption and waste, pollution, toxicology, human population growth, and sustainability on a local, regional and global level. (C-ID ENVS 100) (CSU, UC)
+
+Course Student Learning Outcomes
+CSLO #1: Identify and describe the five interacting subsystems of the earth (biosphere, lithosphere, hydrosphere, atmosphere and anthrosphere) and explain how a change in one system will affect the others.
+CSLO #2: Apply scientific principles & social science concepts in evaluating environmental issues and solutions regarding the biodiversity crisis, global climate change, exponential human population growth, resource depletion and pollution.
+CSLO #3: Interpret and analyze scientific data and effectively make evidence-based claims about scientific questions.
+CSLO #4: Articulate the concept of ecological sustainability and assess whether or not human particular activities are truly sustainable.
+Effective Term
+
+Fall 2025
+
+Course Type
+
+Credit - Degree-applicable
+
+Contact Hours
+
+54
+
+Outside of Class Hours
+
+108
+
+Total Student Learning Hours
+
+162
+
+Course Objectives
+
+Through examinations, written work, group projects, and oral presentations, students will:
+I. Introduction
+A. Define the term environment and describe the field of environmental science
+B. Characterize the nature of environmental science
+C. Describe the scientific method and the process of science
+D. Analyze and interpret quantitative data and visual representations of data (throughout the course)
+E. Evaluate the importance of natural resources and ecosystem services to living organisms
+F. Distinguish between renewable and nonrenewable natural resources and energy
+G. Evaluate the consequences of human population growth and resource consumption
+H. Diagnose and illustrate some of the pressures on the global environment
+I. Articulate the concept of sustainability
+II. Earth’s Physical System
+A. Apply the fundamentals of matter and chemistry to real-world situations
+B. Differentiate among forms of energy and articulate the basics of energy flow in the earth system
+C. Apply Natural Laws (matter & energy) to photosynthesis, cellular respiration, and chemosynthesis, and summarize their importance to living things
+D. Explain how plate tectonics and the rock cycle shape the landscape and impact environmental systems
+E. List major types of geologic hazards and describe ways to mitigate their impacts
+III. Earth’s Biological System
+A. List the levels of ecological organization
+B. Assess logistic growth, carrying capacity, limiting factors, and other fundamental concepts in population ecology
+C. Explain natural selection and cite evidence for this process
+D. Describe how evolution influences biodiversity
+E. Discuss reasons for species extinction and mass extinction events
+F. Compare and contrast the major types of species interactions
+G. Characterize feeding relationships and energy flow, using them to construct trophic levels and food webs
+H. Distinguish characteristics of keystone species
+I. Characterize disturbance, succession, and notions of community change
+J. Perceive and predict the potential impacts of invasive species in communities
+K. Explain the goals and the methods of restoration ecology
+L. Describe biomes and identify the terrestrial biomes of the world
+M. Define ecosystems and evaluate how living and nonliving entities interact
+N. Compare and contrast how water, carbon, nitrogen, and phosphorus cycle through the environment (biogeochemical cycles)
+O. Evaluate human impacts on biogeochemical cycles
+P. Characterize the scope and importance of biodiversity on Earth
+Q. Evaluate primary causes of biodiversity loss: habitat destruction, invasive species, pollution,
+population growth, climate change, overconsumption (HIPPCO)
+R. Assess the science and practice of conservation biology
+IV. The Atmosphere
+A. Describe the composition, structure, and function of Earth’s atmosphere
+B. Relate weather and climate to atmospheric conditions
+C. Identify major pollutants,
+D. Evaluate the scope of outdoor and indoor air pollution, and assess solutions
+E. Apply Natural Laws to stratospheric ozone depletion
+V. Climate Change
+A. Describe Earth’s climate system
+B. Construct a visual model and written or verbal description of how radiation and gasses interact in the troposphere
+C. Explain the factors influencing global climate
+D. Describe how global climate has changed historically
+E. Characterize human influences on the atmosphere and on climate
+F. Summarize how researchers study climate
+G. Compare climate models and scenarios to predict future trends and impacts of global climate change
+H. Suggest ways humans may respond to climate change, differentiating between mitigation and adaptation
+VI. Ocean Systems
+A. Describe where water resources are located on earth.
+B. Utilizing data, determine percentage of water found in oceans, glaciers, groundwater, rivers, lakes, soil, the atmosphere and living organisms
+C. Evaluate how the oceans influence and are influenced by climate
+D. Assess impacts from HIPPCO on marine systems and determine solutions
+VII. Human Population
+A. Calculate human population growth
+B. Evaluate how human population, affluence, and technology affect environmental impact (I=PAT)
+D. Explain and apply the fundamentals of demography to human population growth models
+E. Outline and assess the concept of demographic transition
+F. Assess how social factors and environmental conditions impact population growth
+H. Describe the scale of urbanization, locally and globally
+C. Outline city and regional planning and land use strategies
+D. Evaluate sustainable development options
+VIII. Agriculture
+A. Evaluate the importance of natural resources and ecosystem services to agriculture
+B. Outline the goals, methods, and consequences of major developments in the history of agriculture, including the agricultural and green revolutions
+C. Summarize pathways to sustainable agriculture
+IX. Consumption & Waste
+A. Evaluate the rate of human resource consumption and degradation
+B. Summarize and compare the types of waste humans generate
+C. List the major approaches to managing waste
+D. Evaluate efficacy of approaches for reducing waste: source reduction, reuse, composting, and recycling
+X. Environmental Health & Toxicology
+A. Explain the goals of environmental health and identify major environmental health hazards
+B. Evaluate impacts of toxicants on human and environmental systems
+C. Describe the types of toxic substances in the environment and the factors that affect their toxicity
+C. Compare philosophical approaches to risk and how they relate to regulatory policy
+XI. Ethics, Economics, Policy & Sustainable Development
+A. Compare major approaches in environmental ethics
+B. Characterize the influences of culture and worldview on resource utilization and environmental impact
+C. Articulate how human economic systems exist within environmental systems
+D. Differentiate how classical, neoclassical, environmental and ecological economics view, utilize and impact natural capital
+E. Evaluate how/if environmental protection can enhance economic well-being by analyzing case studies such as the economic and environmental impacts of the Clean Air Act
+F. Describe environmental policy and assess its societal context by analyzing case studies such as the exemptions made to fracking companies exempting them from certain environmental laws
+G. Outline the environmental history of the United States
+H. Categorize the different approaches to environmental policy
+I. Analyze the role of science in policymaking
+J. Identify the institutions important to U.S. environmental policy and recognize major U.S. environmental laws
+K. Describe ways nations handle transboundary and international environmental issues
+XII. Sustainable Solutions (throughout course)
+A. Identify and brainstorm local and global approaches to sustainability
+B. Assess key approaches to designing sustainable solutions, identifying challenges and opportunities. (examples: environmental policy and law based upon sound science, conservation, land use planning, restoration, alternative and renewable energy and technology, public lands, zero waste, cradle to cradle, biomimicry, environmental heroes and heroines, NGOs, etc)
+C. Evaluate the scientific basis for proposed solutions
+
+General Education Information
