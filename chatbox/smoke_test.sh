@@ -982,7 +982,8 @@ esac
 run "7t CPL on a checked program (Cerritos, Field Ironworkers A.S.)" \
   '{"query":"Which courses in the Field Ironworkers A.S. degree at Cerritos College can a learner clear through credit for prior learning?","session_id":"smoke-ci","history":[]}'
 answer_must_match "\bIWAP[ -]?4[01]\.[0-9]" "7t names an Ironworker course by number"
-answer_must_match "$(printf '%s' "${EXPECT_UP_TO:-x.x}" | sed 's/\.0$//; s/\./\\./g')" "7t ⭐ gives the CPL figure the display build states (up to ${EXPECT_UP_TO:-?} units, as the page shows)"
+# The figure stands alone: "34-38 units" or "138" must not satisfy it (COBIx on #4468).
+answer_must_match "(^|[^0-9.–-])$(printf '%s' "${EXPECT_UP_TO:-x.x}" | sed 's/\.0$//; s/\./\\./g')(\.0)?([^0-9.]|$)" "7t ⭐ gives the CPL figure the display build states (up to ${EXPECT_UP_TO:-?} units, as the page shows)"
 
 # Who the CPL Initiative serves (Sam, open-asks sheets 33-34, 2026-10-04): his
 # statement counts California's 116 community colleges and names Cal State LA
