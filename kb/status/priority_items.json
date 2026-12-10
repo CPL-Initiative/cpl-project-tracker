@@ -1,7 +1,7 @@
 {
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, jobActs) over the committed files, on main after each merge. items is the list in the page's order; card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-10T09:23:21Z",
- "head": "25c558352c7f38c060b7322e77dfddc17cee68dd",
+ "generated_at": "2026-12-10T09:43:59Z",
+ "head": "abc9b330d4552d553e11d229fe21194b1fc86220",
  "items": [
   {
    "id": "stuck",
@@ -1938,8 +1938,8 @@
    "pillar": "Collect",
    "wave": false,
    "card": "colleges",
-   "metric": "8 colleges: 0 await your ruling, 8 you ruled COBI keeps hunting, 0 you'll ask; a hand-over clears a row",
-   "n": 8,
+   "metric": "7 colleges: 0 await your ruling, 7 you ruled COBI keeps hunting, 0 you'll ask; a hand-over clears a row",
+   "n": 7,
    "list": "cobi",
    "list_n": null,
    "to": "#collect/outlines-blocked",
@@ -1970,8 +1970,8 @@
      "what": "ruled that COBI keeps hunting at 21 colleges"
     }
    ],
-   "prompt": "COBI Courses bot, sweep: Course outlines (COR): no source found yet on CPL Commons (Collect), under COBI is working on.\nNothing on this job awaits Sam's ruling; the work left is yours.\nMetric: 8 colleges: 0 await your ruling, 8 you ruled COBI keeps hunting, 0 you'll ask; a hand-over clears a row.\nSam acted on this Dec 3, 2026: ruled that COBI keeps hunting at Butte College and reads its public outline reports past report 213.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#collect/outlines-blocked\nOwner: COBI. Recheck Dec 9, 2026.\nNext need: Collect: COBI is working on it; Curate: waits on Collect; Connect: waits on Collect.\nHolds: Nothing goes to a college from COBI. A hand-over (file or link) on a college's row clears it.\nWork the rest and hand back what you found. If an item turns up that needs Sam's ruling, file it unruled; the job returns to his list on its own. A recheck date passing does not bring it back.",
-   "sweep_prompt": "COBI Courses bot, sweep: on CPL Commons (Collect), under COBI is working on: Course outlines (COR): no source found yet.\nState hash: b6e3df2cccea4725a8f79f2cbf7a0fc3ccda1bdb6d886093bbace8fbe6a86c24. If kb/status/priority_items.json carries a different hash for job cor when you start, the job moved; read the new item first.\nMetric: 8 colleges: 0 await your ruling, 8 you ruled COBI keeps hunting, 0 you'll ask; a hand-over clears a row.\nNext need: Collect: COBI is working on it; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#collect/outlines-blocked\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"cor\", \"state_hash\": \"b6e3df2cccea4725a8f79f2cbf7a0fc3ccda1bdb6d886093bbace8fbe6a86c24\", \"written\": <UTC time, Z>, \"bot\": \"Courses\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
+   "prompt": "COBI Courses bot, sweep: Course outlines (COR): no source found yet on CPL Commons (Collect), under COBI is working on.\nNothing on this job awaits Sam's ruling; the work left is yours.\nMetric: 7 colleges: 0 await your ruling, 7 you ruled COBI keeps hunting, 0 you'll ask; a hand-over clears a row.\nSam acted on this Dec 3, 2026: ruled that COBI keeps hunting at Butte College and reads its public outline reports past report 213.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#collect/outlines-blocked\nOwner: COBI. Recheck Dec 9, 2026.\nNext need: Collect: COBI is working on it; Curate: waits on Collect; Connect: waits on Collect.\nHolds: Nothing goes to a college from COBI. A hand-over (file or link) on a college's row clears it.\nWork the rest and hand back what you found. If an item turns up that needs Sam's ruling, file it unruled; the job returns to his list on its own. A recheck date passing does not bring it back.",
+   "sweep_prompt": "COBI Courses bot, sweep: on CPL Commons (Collect), under COBI is working on: Course outlines (COR): no source found yet.\nState hash: 262d4a2032d3ea5369d5d0cf4c7704bebba49e034088719617f91c8a62804776. If kb/status/priority_items.json carries a different hash for job cor when you start, the job moved; read the new item first.\nMetric: 7 colleges: 0 await your ruling, 7 you ruled COBI keeps hunting, 0 you'll ask; a hand-over clears a row.\nNext need: Collect: COBI is working on it; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#collect/outlines-blocked\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"cor\", \"state_hash\": \"262d4a2032d3ea5369d5d0cf4c7704bebba49e034088719617f91c8a62804776\", \"written\": <UTC time, Z>, \"bot\": \"Courses\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
    "owner_bot": {
     "area": "Courses",
     "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
@@ -1982,7 +1982,7 @@
      "id": "445013ca-40b6-4029-b430-82a2336a24ea"
     }
    ],
-   "state_hash": "b6e3df2cccea4725a8f79f2cbf7a0fc3ccda1bdb6d886093bbace8fbe6a86c24",
+   "state_hash": "262d4a2032d3ea5369d5d0cf4c7704bebba49e034088719617f91c8a62804776",
    "live_overlay": "Sam's hunt-or-ask rulings read live (kb_curation, field cor_source_ruling, course_id COR:<slug>, Range-paged) over kb/reference/cor_source_rulings.json: a ruling filed since the build moves a college between await your ruling, COBI keeps hunting and you'll ask, and never leaves the count; a hand-over or a load clears a row"
   },
   {
@@ -2164,9 +2164,9 @@
     {
      "label": "Course outline source known",
      "metric": "outline_sources",
-     "n": 110,
+     "n": 111,
      "of": 118,
-     "value": "110 of 118 colleges",
+     "value": "111 of 118 colleges",
      "met": false
     },
     {
@@ -2272,17 +2272,17 @@
     {
      "label": "SLOs loaded",
      "metric": "slo_courses",
-     "n": 47410,
+     "n": 48058,
      "of": 88736,
-     "value": "47410 of 88736 courses in Active programs",
+     "value": "48058 of 88736 courses in Active programs",
      "met": false
     },
     {
      "label": "Objectives loaded",
      "metric": "objective_courses",
-     "n": 40391,
+     "n": 41060,
      "of": 88736,
-     "value": "40391 of 88736 courses in Active programs",
+     "value": "41060 of 88736 courses in Active programs",
      "met": false
     },
     {
