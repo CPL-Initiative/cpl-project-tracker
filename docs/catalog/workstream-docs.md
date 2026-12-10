@@ -83,7 +83,7 @@ Scopes, plans, specs, briefs and workstream handoffs — everything in `docs/` t
 | [Noncredit & Learning-Partner CPL — a thinking document](../noncredit_cpl_thinking.md) | `noncredit_cpl_thinking.md` | 2026-08-05 |  |
 | [Noncredit CIP categories — scope, and the pathway that does not need the TOP](../noncredit_cip_category_scope.md) | `noncredit_cip_category_scope.md` | 2026-08-14 |  |
 | [Phrase scope — the measurement, and why GR is a one-line fix](../phrase_scope_analysis.md) | `phrase_scope_analysis.md` | 2026-08-19 |  |
-| [Program requirements harvest lessons — archive 10 (S747 onward)](../program_requirements_harvest_lessons_archive_10.md) | `program_requirements_harvest_lessons_archive_10.md` | 2026-11-29 | 2026-11-30 |
+| [Program requirements harvest lessons — archive 10 (S747 onward)](../program_requirements_harvest_lessons_archive_10.md) | `program_requirements_harvest_lessons_archive_10.md` | 2026-11-29 | 2026-12-10 |
 | [Program requirements harvest lessons — archive 2 (S360-S371)](../program_requirements_harvest_lessons_archive_2.md) | `program_requirements_harvest_lessons_archive_2.md` | 2026-10-15 | 2026-10-15 |
 | [Program requirements harvest lessons — archive 3 (S399-S415)](../program_requirements_harvest_lessons_archive_3.md) | `program_requirements_harvest_lessons_archive_3.md` | 2026-10-22 | 2026-10-30 |
 | [Program requirements harvest lessons — archive 4 (S419 onward)](../program_requirements_harvest_lessons_archive_4.md) | `program_requirements_harvest_lessons_archive_4.md` | 2026-11-08 | 2026-11-12 |
