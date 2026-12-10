@@ -18028,8 +18028,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 739,
+   "count": 740,
    "docs": [
+    {
+     "created": "2026-12-10",
+     "governs": [],
+     "n": 791,
+     "path": "docs/session_791_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 791 handoff (from S790 SkyMerlin, 2026-12-10: Library drafts whole in parts, Sierra retention live, funding filter)",
+     "type": null,
+     "updated": "2026-12-10"
+    },
     {
      "created": "2026-12-10",
      "governs": [],
@@ -30148,5 +30162,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1659
+ "total": 1660
 }

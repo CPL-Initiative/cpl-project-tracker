@@ -134,6 +134,15 @@ the copy is rerun and committed. The full record moved verbatim to [`docs/librar
 
 ## Next
 
+- **One door, remediation built in (Sam, 2026-12-10, S790):** *"thinking that the remediation as a stan alone process
+  should be eliminated and instead alway remediate everything put into the library and the choice is what type of
+  artifact you want to produce."* S790 proposed it to COBIx on #4477 (comment 7594162904): Add to the Library, every
+  file remediated at intake, the choice web page (default), remediated file, or both. **NEXT:** COBIx's answer, then
+  COBIx's option-1 file route, the single Add view inside the #4501 redesign, one path on every card.
+- **Long pieces draft whole (Sam, 2026-12-10):** *"i want short or long pieces to draft whole, so as long as we have the
+  progress bar showing how long it might take"*. #4523 (COBIx: No blockers on f902c2f7): plan, part and assemble steps;
+  the card's bar names the step and the time left. **NEXT:** merge, deploy `library-revise-draft`, Sam retries the
+  Exhibit Module guide. #4522 (merged, deployed) already says "ran long" in place of the JSON error.
 - **Library records for the S745 sketches (CPLBrain CLAUDE.md: an artifact made to share gets a record).** PPM
   https://claude.ai/artifact/4rRKYwJaeTwXmfiYQ6DW7v and ASSIST https://claude.ai/artifact/Vi6yN9NUH2cckKJYqt7KxQ, home
   `web`, sources in `CPLBrain/04-projects/cpl-initiative/connections/`, through a committed receipt; private until Sam
