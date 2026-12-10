@@ -4,9 +4,9 @@
   "supabase_tables": 503,
   "rpcs": 73,
   "edge_functions": 16,
-  "file_datasets": 1633,
-  "external_services": 213,
-  "consumers": 819,
+  "file_datasets": 1639,
+  "external_services": 214,
+  "consumers": 823,
   "workflows": 83,
   "data_js_files": 71,
   "tabs": 41
@@ -580,7 +580,7 @@
      "kind": "edgefn",
      "direction": "read",
      "how": "url",
-     "line": 7749
+     "line": 7844
     },
     {
      "id": "edgefn:cpl-news-harvest",
@@ -1074,7 +1074,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 3648
+     "line": 3649
     },
     {
      "id": "module:commons_subjects.js",
@@ -2492,6 +2492,20 @@
      ]
     },
     {
+     "id": "script:kb/_delta_handover_convert.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "url",
+     "line": 54
+    },
+    {
+     "id": "script:kb/_mpc_handover_convert.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "url",
+     "line": 73
+    },
+    {
      "id": "script:prototype/ironworker_video/build.py",
      "kind": "script",
      "direction": "read",
@@ -3671,6 +3685,18 @@
      "direction": "read",
      "how": "url",
      "line": 290
+    }
+   ],
+   "main_committers": []
+  },
+  "external:www": {
+   "consumers": [
+    {
+     "id": "script:kb/course_outcomes/monterey_peninsula_handover/parse_mpc_cor.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "url",
+     "line": 92
     }
    ],
    "main_committers": []
@@ -6129,7 +6155,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 82
+     "line": 85
     },
     {
      "id": "script:scripts/next_slo_colleges.py",
@@ -7766,7 +7792,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2167
+     "line": 2168
     },
     {
      "id": "module:csr_local_subjects.js",
@@ -10644,7 +10670,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 138
+     "line": 141
     },
     {
      "id": "script:kb/_item1_round.py",
@@ -14615,7 +14641,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 207
+     "line": 213
     }
    ],
    "producers": [
@@ -16905,7 +16931,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 53
+     "line": 55
     },
     {
      "id": "script:kb/cor_route_templates.py",
@@ -17108,6 +17134,19 @@
    "served": true,
    "main_committers": []
   },
+  "file:kb/course_outcomes/monterey_peninsula_handover/mpc_cor.csv": {
+   "consumers": [
+    {
+     "id": "script:kb/course_outcomes/monterey_peninsula_handover/parse_mpc_cor.py",
+     "kind": "script",
+     "direction": "write",
+     "how": "literal",
+     "line": 451
+    }
+   ],
+   "served": true,
+   "main_committers": []
+  },
   "file:kb/course_outcomes/mtsac/read_*_p*of*.json": {
    "consumers": [
     {
@@ -17161,7 +17200,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 406
+     "line": 413
     }
    ],
    "served": true,
@@ -22889,7 +22928,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 136
+     "line": 139
     },
     {
      "id": "script:kb/_item1_round.py",
@@ -22982,7 +23021,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 237
+     "line": 243
     }
    ],
    "served": false,
@@ -23850,6 +23889,19 @@
     "workflow:program-course-fetch.yml"
    ]
   },
+  "file:kb/reference/college_collection_paths.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_cor_source_found.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 30
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:kb/reference/college_identity_rulings.json": {
    "consumers": [
     {
@@ -23861,6 +23913,19 @@
     }
    ],
    "served": true,
+   "main_committers": []
+  },
+  "file:kb/reference/cor_source_found.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_cor_source_found.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 31
+    }
+   ],
+   "served": false,
    "main_committers": []
   },
   "file:kb/reference/cos_certifications.json": {
@@ -25511,7 +25576,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 43
+     "line": 46
     },
     {
      "id": "script:scripts/close_job_rulings.py",
@@ -25646,7 +25711,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 274
+     "line": 291
     },
     {
      "id": "script:kb/_subject_sources.py",
@@ -26058,7 +26123,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 290
+     "line": 296
     },
     {
      "id": "script:kb/_file_nc_subject_saves.py",
@@ -26356,7 +26421,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 100
+     "line": 103
     },
     {
      "id": "script:kb/_mapped_remint.py",
@@ -33241,6 +33306,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/cor_source_found_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/cor_still_needed_test.py": {
    "consumers": [
     {
@@ -33835,6 +33913,19 @@
    "main_committers": []
   },
   "file:tests/deanza_code_rekey_s781n_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/delta_handover_convert_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -35408,6 +35499,19 @@
    "main_committers": []
   },
   "file:tests/mojibake_repair_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/mpc_handover_convert_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -41200,7 +41304,7 @@
      "kind": "edgefn",
      "direction": "call",
      "how": "literal",
-     "line": 6635
+     "line": 6722
     },
     {
      "id": "module:admin.js",
@@ -41770,7 +41874,7 @@
      "kind": "edgefn",
      "direction": "call",
      "how": "literal",
-     "line": 7300
+     "line": 7387
     }
    ],
    "main_committers": []
@@ -42039,7 +42143,7 @@
      "kind": "script",
      "direction": "call",
      "how": "literal",
-     "line": 1324
+     "line": 1339
     }
    ],
    "main_committers": []
@@ -47466,7 +47570,7 @@
      "kind": "edgefn",
      "direction": "write",
      "how": "literal",
-     "line": 8022
+     "line": 8117
     },
     {
      "id": "module:sierra_training.js",
@@ -51980,7 +52084,7 @@
      "kind": "edgefn",
      "direction": "read",
      "how": "literal",
-     "line": 6822
+     "line": 6909
     }
    ],
    "main_committers": []
@@ -52004,7 +52108,7 @@
      "kind": "edgefn",
      "direction": "read",
      "how": "literal",
-     "line": 6886
+     "line": 6973
     },
     {
      "id": "module:college_briefing.js",
@@ -52825,7 +52929,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 3298
+     "line": 3299
     },
     {
      "id": "module:cr_reference.js",
@@ -65219,7 +65323,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1509
+     "line": 1510
     },
     {
      "id": "module:commons_subjects.js",
@@ -69486,7 +69590,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1301
+     "line": 1316
     },
     {
      "id": "script:kb/_identity_daily_check.py",
@@ -76805,7 +76909,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1347
+     "line": 1362
     }
    ],
    "main_committers": []
@@ -76817,7 +76921,7 @@
      "kind": "edgefn",
      "direction": "read",
      "how": "literal",
-     "line": 6971
+     "line": 7058
     },
     {
      "id": "module:sierra_training.js",
@@ -89847,7 +89951,9 @@
    ],
    "push": null,
    "deploys": [],
-   "chain": [],
+   "chain": [
+    "Course outcomes load"
+   ],
    "urls": []
   },
   "history-rewrite.yml": {
@@ -90349,10 +90455,12 @@
     "tests/exhibit_cip_fill_test.py",
     "tests/course_outcomes_load_test.py",
     "tests/mtsac_webcms_convert_test.py",
+    "tests/mpc_handover_convert_test.py",
     "tests/outcome_read_order_test.py",
     "tests/deanza_code_rekey_s781n_test.py",
     "tests/laccd_elumen_read_test.py",
     "tests/simple_syllabus_read_test.py",
+    "tests/delta_handover_convert_test.py",
     "tests/elumen_campus_prefix_test.py",
     "tests/course_outcomes_objectives_standing_test.py",
     "tests/next_slo_colleges_test.py",
@@ -90372,6 +90480,7 @@
     "tests/blocked_catalogs_test.py",
     "tests/blocked_hosts_test.py",
     "tests/cor_still_needed_test.py",
+    "tests/cor_source_found_test.py",
     "tests/gavilan_pdf_outline_test.py",
     "tests/citrus_courseleaf_objectives_test.py",
     "tests/left_map_build_test.py",
@@ -91390,7 +91499,10 @@
   "kb/reference/cip_taxonomy_202609.json",
   "kb/reference/coci_false_college_rows.json",
   "kb/reference/coci_program_*.csv",
+  "kb/reference/college_collection_paths",
+  "kb/reference/college_collection_paths.json",
   "kb/reference/college_department_lists",
+  "kb/reference/cor_source_found.json",
   "kb/reference/cos_certifications.json",
   "kb/reference/credential_link_checks.json",
   "kb/reference/dash_aug8_baseline.json",

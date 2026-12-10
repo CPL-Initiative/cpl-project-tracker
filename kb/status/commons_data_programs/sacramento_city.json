@@ -1,4 +1,4 @@
-{"schema":1,"college":"Sacramento City College","slug":"sacramento_city","basis":"live","census_at":"2026-12-10 00:12Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Sacramento City College","slug":"sacramento_city","basis":"live","census_at":"2026-12-10 07:13Z","correction_rules":true,"programs":[
 {"cn":"10642","title":"Aircraft Maintenance Airframe","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"23023","title":"Aircraft Maintenance Airframe","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"23030","title":"Commercial Music: Songwriting/Arranging","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},

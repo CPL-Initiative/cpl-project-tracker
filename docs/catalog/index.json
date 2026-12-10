@@ -15874,7 +15874,7 @@
      ],
      "title": "Program requirements harvest lessons \u2014 archive 10 (S747 onward)",
      "type": null,
-     "updated": "2026-11-30"
+     "updated": "2026-12-10"
     },
     {
      "created": "2026-10-15",
@@ -17292,7 +17292,7 @@
      ],
      "title": "Program requirements harvest \u2014 lane state",
      "type": null,
-     "updated": "2026-12-09"
+     "updated": "2026-12-10"
     },
     {
      "created": "2026-08-28",
@@ -17374,7 +17374,7 @@
      ],
      "title": "Sierra retrieval + corpus \u2014 lane state",
      "type": null,
-     "updated": "2026-12-09"
+     "updated": "2026-12-10"
     },
     {
      "created": "2026-10-08",
@@ -17997,8 +17997,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 737,
+   "count": 738,
    "docs": [
+    {
+     "created": "2026-12-10",
+     "governs": [],
+     "n": 789,
+     "path": "docs/session_789_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 789 handoff (from S788 SkyHarrier, 2026-12-10: smoke 7t reads the page's data, live counts follow a load, outline sources found but not loaded)",
+     "type": null,
+     "updated": "2026-12-10"
+    },
     {
      "created": "2026-12-09",
      "governs": [],
@@ -30089,5 +30103,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1655
+ "total": 1656
 }
