@@ -511,6 +511,11 @@ jobs:
       - name: Sierra chat quota and redaction against Postgres (caps hold, both tables scrubbed, join kept)
         if: matrix.shard == 4
         run: python3 tests/sierra_chat_quota_sql_proof.py
+      # The scrub of rows stored before the triggers (Sam, 2026-12-09, ruling 4), through the runner's own nets: exact
+      # counts, both tables scrubbed, the backup unreadable by anon and authenticated, a count off by one rolls back.
+      - name: Sierra chat redaction backfill against Postgres (through the runner's nets, backup locked)
+        if: matrix.shard == 4
+        run: python3 tests/sierra_redaction_backfill_sql_proof.py
       # Hand it over in place (Sam, 2026-11-20): the hand-over table, its private bucket and its three functions run
       # against the same throwaway Postgres. The anon key and a non-reviewer are shut out, the reviewer's name is
       # stamped by the database, no API role reads a file back, and the rollback keeps handed-over rows.
