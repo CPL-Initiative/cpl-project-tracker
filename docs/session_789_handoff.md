@@ -97,4 +97,4 @@ watcher); S789 starts with none and subscribes to its own.
 
 Opening line: *Greetings, you are SkyKestrel (Session 789), see SkyHarrier's handoff — `docs/session_789_handoff.md` — let's keep rolling with our queue.*
 
-Night run S788n (the 06:12Z firing, 2026-12-10): [`session_788n_2026-12-10.md`](session_788n_2026-12-10.md). Butte #4484 and Sequoias #4485 hold finished outline reads to check and load.
+Night run S788n (the 06:12Z firing, 2026-12-10): [`session_788n_2026-12-10.md`](session_788n_2026-12-10.md). The 08:12Z firing (same file) loaded both: Butte 1,238 rows (#4484, merged) and College of the Sequoias 1,381 rows (#4488, the load PR); six hunt rows carry what is left.
