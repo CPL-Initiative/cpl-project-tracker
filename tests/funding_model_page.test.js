@@ -999,6 +999,42 @@ check("the status line is empty on a successful paint",
     reqs.length === D4.requirements.items.length && reqs.every((li, i) => li.textContent.indexOf(D4.requirements.items[i]) === 0));
 }
 
+// ── THE PUBLIC PAGE IS BYTE FOR BYTE UNCHANGED BY THE AUDIENCE CHIPS ──────
+// Sam, 2026-12-10, 7:36 AM PT: colleges use this page now, so #4513 PR 1 (the
+// tab's editors say where their words show) must not change it at all. The
+// page is rendered twice: with cpl_funding.js as shipped, and with its chip,
+// receipt, label and style emitters turned off in the source. The two
+// documents, head and body, must be the same string. A chip drawn on a public
+// rendering, or its style injected into the page's head, fails here.
+{
+  const src = fs.readFileSync(path.join(ROOT, "cpl_funding.js"), "utf8");
+  const OFF = [
+    ["function audienceChipHtml(key) {", 'function audienceChipHtml(key) { return "";'],
+    ["function textSaveReceiptHtml(key) {", 'function textSaveReceiptHtml(key) { return "";'],
+    ["function ensureAudienceCss() {", "function ensureAudienceCss() { return;"],
+    ["function textShowsPublic(key) {", "function textShowsPublic(key) { return false;"],
+    ["function editorLabel(key) {", "function editorLabel(key) { return (TEXT_BLOCKS[key] || { label: key }).label;"]
+  ];
+  let off = src;
+  const found = OFF.every(function (r) { const n = off.split(r[0]).length - 1; off = off.replace(r[0], r[1]); return n === 1; });
+  check("the chip emitters this guard turns off each exist once in cpl_funding.js", found);
+  function publicDoc(engine) {
+    const d = new JSDOM(html, { runScripts: "outside-only", url: "https://example.org/funding-model/" });
+    const w = d.window;
+    w.CPL_FUNDING_NO_REMOTE = true;
+    w.scrollTo = function () {};
+    w.eval(fs.readFileSync(path.join(ROOT, "cpl_funding_data.js"), "utf8"));
+    w.eval(fs.readFileSync(path.join(ROOT, "funding_model_payload.js"), "utf8"));
+    w.eval(engine);
+    Array.from(w.document.querySelectorAll("script:not([src])")).forEach(function (s) { w.eval(s.textContent); });
+    return w.document.documentElement.outerHTML;
+  }
+  const withChips = publicDoc(src), without = publicDoc(off);
+  check("the public page's DOM is byte-identical with and without the audience chips (#4513 PR 1, Sam's 7:36 AM rule)",
+    withChips.length > 100000 && withChips === without);
+  check("...and carries no chip, receipt or Preview link", !/data-audience|data-textreceipt|data-textpreview|data-audnote|cpl-funding-aud-css/.test(withChips));
+}
+
 let pass = 0;
 for (const [n, ok] of results) { console.log((ok ? "PASS" : "FAIL") + "  " + n); if (ok) pass++; }
 console.log(`\n${pass}/${results.length} assertions passed`);

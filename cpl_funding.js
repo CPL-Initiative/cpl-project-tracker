@@ -4068,28 +4068,92 @@
   // edit the explainer's passages"): Bold and Italic, **two** and *one*
   // asterisks, on top of the plain text each block already took.
   var TEXT_BLOCKS = {
-    about:         { label: "the introduction", rows: 9, marks: true },
-    reading:       { label: "Reading the funding", rows: 5, marks: true },
-    elig_intro:    { label: "the eligibility introduction", rows: 3, marks: true },
-    req_after:     { label: "the sentence under the minimum conditions", rows: 3, marks: true },
-    nc_rules:      { label: "the noncredit funding rules", rows: 7, marks: true },
-    college_intro: { label: "the institution table introduction", rows: 4, marks: true },
-    timing_note:   { label: "the timeline note", rows: 2, marks: true },
-    faq:           { label: "the frequently asked questions", rows: 24, marks: true },
+    about:         { label: "the introduction", rows: 9, marks: true, audience: "public" },
+    reading:       { label: "Reading the funding", rows: 5, marks: true, audience: "internal" },
+    elig_intro:    { label: "the eligibility introduction", rows: 3, marks: true, audience: "public" },
+    req_after:     { label: "the sentence under the minimum conditions", rows: 3, marks: true, audience: "public" },
+    nc_rules:      { label: "the noncredit funding rules", rows: 7, marks: true, audience: "internal" },
+    college_intro: { label: "the institution table introduction", rows: 4, marks: true, audience: "internal" },
+    timing_note:   { label: "the timeline note", rows: 2, marks: true, audience: "public" },
+    faq:           { label: "the frequently asked questions", rows: 24, marks: true, audience: "public" },
     // The email Accept opens to a requester, one for both kinds (responseEmailHtml).
-    accept_email:  { label: "the response email", rows: 13 },
+    accept_email:  { label: "the response email", rows: 13, audience: "internal" },
     // ── THE PUBLIC PAGE'S OWN COPIES (Sam, 2026-10-15, call 2: "Separate all
     // four") ── funding-model/ borrowed these from the Internal view, so an edit
     // made for one reached the other. Each starts from what colleges read that
     // day (the published scenario held no override for the first three, read
     // 2026-10-15, config 4134dde0), so a college saw no change. `x_about` is
     // the page's Introduction (call 3: "Add both"), see pageTextDefaultPlain().
-    x_table_intro: { label: "the public page's institution table introduction", rows: 4, marks: true, page: "institutions" },
-    x_timing_note: { label: "the public page's Timeline note", rows: 2, marks: true, page: "timeline" },
-    x_faq:         { label: "the public page's frequently asked questions", rows: 24, marks: true, page: "questions" },
-    x_about:       { label: "the public page's Introduction", rows: 9, marks: true, page: "intro" }
+    x_table_intro: { label: "the public page's institution table introduction", rows: 4, marks: true, page: "institutions", audience: "public" },
+    x_timing_note: { label: "the public page's Timeline note", rows: 2, marks: true, page: "timeline", audience: "public" },
+    x_faq:         { label: "the public page's frequently asked questions", rows: 24, marks: true, page: "questions", audience: "public" },
+    x_about:       { label: "the public page's Introduction", rows: 9, marks: true, page: "intro", audience: "public" }
   };
   function isPageCopy(key) { return !!(TEXT_BLOCKS[key] && TEXT_BLOCKS[key].page); }
+  // ── WHERE EACH PASSAGE SHOWS (Sam, 2026-12-10, 6:51 AM PT; #4513 PR 1) ────
+  // His FAQ edits went into the tab's own copy and never reached the public
+  // page. Every block declares its audience: "public" (the x_ copies, the
+  // eligibility introduction, My CPL Funding's passages) or "internal" (Reading
+  // the funding, the noncredit rules, the table introduction, the response
+  // email, the memo's passages). Each editor on the tab says which in words
+  // (audienceChipHtml). The four old keys below are public, and edit their x_
+  // copy once #4513 PR 3 lands; the map is declared here and read by nothing
+  // yet. college_intro is not in it: the tab's table has columns the public
+  // one does not, so its introduction stays its own (#4513 correction 5).
+  var TEXT_ALIAS = { faq: "x_faq", about: "x_about", req_after: "x_req_note", timing_note: "x_timing_note" };
+  function textAudience(key) { return TEXT_BLOCKS[key] ? TEXT_BLOCKS[key].audience || null : null; }
+  // Whether the public page shows this key's words today. An old key waiting on
+  // its alias keeps its own words on the tab, so it shows only where the page's
+  // copy still follows it: the Introduction, until x_about is saved.
+  function textShowsPublic(key) {
+    if (textAudience(key) !== "public") return false;
+    if (!Object.prototype.hasOwnProperty.call(TEXT_ALIAS, key)) return true;
+    return key === "about" && !textIsCustom("x_about");
+  }
+  // The chip beside an editor: plain words, never on a public rendering (only
+  // proseBlockHtml's signed-in branch calls it).
+  function audienceChipHtml(key) {
+    ensureAudienceCss();
+    if (textShowsPublic(key)) {
+      return '<span class="cplfund-aud" data-audience="public">Shows on the public page</span>' +
+        '<a class="cplfund-aud-link" href="#implementation-funding/public" data-textpreview="' + esc(key) + '">Preview the public page</a>';
+    }
+    return '<span class="cplfund-aud" data-audience="internal">Internal only: colleges do not see this</span>';
+  }
+  // The receipt under a passage just saved: it says where the words went.
+  // Shown once the save settles (offline, at once), never while it is in flight
+  // or refused.
+  function textSaveReceiptHtml(key) {
+    if (state.textSaved !== key) return "";
+    if (!(savingState === "saved" || (savingState === "" && !remoteEnabled()))) return "";
+    var words = !textShowsPublic(key) ? "Saved."
+      : activeScenario === realPublishedScenario() ? "Saved. The public page shows this now."
+      : "Saved. This scenario is not the one colleges see.";
+    return '<span class="dk" role="status" data-textreceipt="' + esc(key) + '">' + words + "</span>";
+  }
+  // The editor's name for a screen reader, with where it shows.
+  function editorLabel(key) {
+    var meta = TEXT_BLOCKS[key] || { label: key };
+    return textShowsPublic(key) ? "Public explainer: " + meta.label + " (shows on the public funding page)"
+      : meta.label + " (internal only)";
+  }
+  // Injected only where a chip is drawn, so a public page's head never changes
+  // (the ensureCerScopeCss pattern; both HTMLs stay identical, Rule 4).
+  var AUD_CSS_ID = "cpl-funding-aud-css";
+  function ensureAudienceCss() {
+    if (typeof document === "undefined" || document.getElementById(AUD_CSS_ID)) return;
+    var s = document.createElement("style");
+    s.id = AUD_CSS_ID;
+    s.textContent = [
+      ".cplfund-aud { color: var(--text-muted); font-size: .78rem; font-weight: 600; }",
+      ".cplfund-aud-link { color: var(--cobalt); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; " +
+        "display: inline-flex; align-items: center; min-height: 24px; }",
+      ".cplfund-aud-link:hover { color: var(--seal-blue-text, var(--cobalt)); text-decoration-thickness: 2px; }",
+      ".cplfund-aud-link:focus-visible { outline: 2px solid var(--gold-accent); outline-offset: 2px; }",
+      ".cplfund-aud-note { flex-basis: 100%; color: var(--text-body); font-size: .78rem; }"
+    ].join("\n");
+    document.head.appendChild(s);
+  }
   // ⚠️ THE INTRODUCTION FOLLOWS THE TAB'S UNTIL IT IS SAVED HERE. The published
   // scenario holds Sam's own Introduction as an override of `about`, and the
   // copy is seeded from it by reading it, not by writing a second copy into the
@@ -4915,7 +4979,7 @@
   var EXPLAINER_BY_KEY = {};
   EXPLAINER_BLOCKS.forEach(function (b) {
     EXPLAINER_BY_KEY[b.key] = b;
-    TEXT_BLOCKS[b.key] = { label: b.title + ": " + b.where.toLowerCase(), rows: b.rows, rich: true };
+    TEXT_BLOCKS[b.key] = { label: b.title + ": " + b.where.toLowerCase(), rows: b.rows, rich: true, audience: "public" };
   });
   // ── MY CPL FUNDING'S TEXT (Sam, 2026-10-15, call 8: "Let me edit the My
   //    College text blocks the way I edit the explainer's passages") ────────
@@ -5031,7 +5095,7 @@
   MC_BLOCKS.forEach(function (b) {
     MC_BY_KEY[b.key] = b;
     if (b.how) HOW_BY_KIND[b.how] = b;
-    TEXT_BLOCKS[b.key] = { label: "My CPL Funding: " + b.where.toLowerCase(), rows: b.rows || 3, rich: true };
+    TEXT_BLOCKS[b.key] = { label: "My CPL Funding: " + b.where.toLowerCase(), rows: b.rows || 3, rich: true, audience: "public" };
   });
   // The How to meet it passages, rendered as blocks: paragraphs, numbered and
   // bulleted lists, links, bold and italic, and this institution's figures.
@@ -5567,8 +5631,11 @@
     if (editing) {
       var draft = state.textDraft[key] != null ? state.textDraft[key] : textPlain(key);
       html += '<textarea class="cplfund-prose-ta" data-textarea="' + esc(key) + '" rows="' + meta.rows +
-        '" aria-label="Edit ' + esc(meta.label) + '">' + esc(draft) + "</textarea>" +
+        '" aria-label="Edit ' + esc(editorLabel(key)) + '">' + esc(draft) + "</textarea>" +
         '<div class="cplfund-prose-ctl">' +
+        // The line above Save when these words would not reach colleges yet (#4513 PR 1).
+        (textShowsPublic(key) && activeScenario !== realPublishedScenario()
+          ? '<p class="cplfund-aud-note" data-audnote="' + esc(key) + '">This scenario is not the one colleges see.</p>' : "") +
         // Bold and Italic (Sam, 2026-10-14: "How do I change a bold font in the
         // text when editing?"). The passages always took **bold** and *italic*;
         // these put the marks around the selected words so nobody has to know.
@@ -5583,6 +5650,7 @@
         '<button type="button" class="cplfund-textbtn primary" data-textsave="' + esc(key) + '">Save</button>' +
         '<button type="button" class="cplfund-textbtn" data-textcancel="' + esc(key) + '">Cancel</button>' +
         (custom ? '<button type="button" class="cplfund-textbtn" data-textreset="' + esc(key) + '">Restore the default text</button>' : "") +
+        audienceChipHtml(key) +
         (key === "faq" ? '<span class="dk">Start each question on its own line with Q: and put its answer in the paragraphs below it. A line that starts with ## names the group the questions below it belong to.</span>' : "") +
         (TEXT_BLOCKS[key] && TEXT_BLOCKS[key].rich
           ? '<span class="dk">Plain text. Select words and press Bold or Italic, or type **two asterisks** on each side for bold ' +
@@ -5599,7 +5667,8 @@
       if (canEdit) {
         html += '<div class="cplfund-prose-ctl">' +
           '<button type="button" class="cplfund-textbtn" data-textedit="' + esc(key) + '">Edit</button>' +
-          (custom ? '<span class="dk">Customized text.</span>' : "") + "</div>";
+          audienceChipHtml(key) +
+          (custom ? '<span class="dk">Customized text.</span>' : "") + textSaveReceiptHtml(key) + "</div>";
       }
     }
     return html + "</div>";
@@ -5654,7 +5723,8 @@
     "data-ncostratadd", "data-ncostratdel", "data-ncgoal",
     "data-priodrag", "data-priopos",
     "data-pooladd", "data-pooldel", "data-poolhide", "data-poolshow", "data-poolkind",
-    "data-textedit", "data-textsave", "data-textcancel", "data-textreset", "data-textarea",
+    "data-textedit", "data-textsave", "data-textcancel", "data-textreset", "data-textarea", "data-textpreview",
+    "data-audience", "data-audnote", "data-textreceipt",
     "data-secrename", "data-sectitle", "data-sectitlesave", "data-sectitlecancel", "data-cardrename",
     "data-sectitlereset",
     "data-projsel", "data-projadd", "data-projrelease", "data-priogoal", "data-priosrc",
@@ -12776,6 +12846,7 @@
     // curator choices showing)", flipping back to edit. Session-only.
     docType: "memo",    // memo | letter | report | brief
     textEditing: null,  // key of the prose block a signed-in reviewer is editing, else null
+    textSaved: null,    // key of the prose block just saved, for its receipt (#4513 PR 1), else null
     mailTplOpen: false, // the Response email fold, kept open across renders once opened
     cardRenaming: null, // card id whose custom-title field Rename opened (2026-09-24), else null
     textDraft: {},      // what they have typed so far, kept across the re-renders an edit triggers
@@ -15496,7 +15567,7 @@
   var MEMO_BY_KEY = {};
   MEMO_BLOCKS.forEach(function (b) {
     MEMO_BY_KEY[b.key] = b;
-    TEXT_BLOCKS[b.key] = { label: "the memo: " + b.where, rows: b.rows || 4, rich: true };
+    TEXT_BLOCKS[b.key] = { label: "the memo: " + b.where, rows: b.rows || 4, rich: true, audience: "internal" };
   });
   // The explainer's Overview passage, read for a memorandum: one source, one
   // statutory statement, until the memo's own is saved.
@@ -18776,6 +18847,17 @@
       b.addEventListener("click", function () {
         var key = b.getAttribute("data-textedit");
         state.textEditing = key; delete state.textDraft[key];
+        state.textSaved = null;
+        render();
+      });
+    });
+    // Preview the public page, beside a public passage's chip: the View
+    // control's Public page, in place (the link's address opens it anew).
+    document.querySelectorAll("#cplFundingMount [data-textpreview]").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+        e.preventDefault();
+        state.previewPublic = true; state.textSaved = null;
         render();
       });
     });
@@ -18785,6 +18867,7 @@
         var ta = document.querySelector('#cplFundingMount [data-textarea="' + key + '"]');
         state.textEditing = null; delete state.textDraft[key];
         savingState = "";
+        state.textSaved = key;
         setText(key, ta ? ta.value : "");
       });
     });
@@ -18826,14 +18909,14 @@
     });
     document.querySelectorAll("#cplFundingMount [data-textcancel]").forEach(function (b) {
       b.addEventListener("click", function () {
-        var key = b.getAttribute("data-textcancel");
+        var key = b.getAttribute("data-textcancel"); state.textSaved = null;
         state.textEditing = null; delete state.textDraft[key];
         render();
       });
     });
     document.querySelectorAll("#cplFundingMount [data-textreset]").forEach(function (b) {
       b.addEventListener("click", function () {
-        var key = b.getAttribute("data-textreset");
+        var key = b.getAttribute("data-textreset"); state.textSaved = null;
         state.textEditing = null; delete state.textDraft[key];
         savingState = "";
         setText(key, "", true);
@@ -19656,6 +19739,11 @@
     // Introduction and its Timeline note (call 3), as the page paints them.
     pageTextHtml: function (key) { return isPageCopy(key) ? textHtml(key) : ""; },
     pageTextKeys: function () { return Object.keys(TEXT_BLOCKS).filter(isPageCopy); },
+    // Where each passage shows (#4513 PR 1), for tests/cpl_funding_text_audience.test.js.
+    _textKeys: function () { return Object.keys(TEXT_BLOCKS); },
+    _textAudience: textAudience,
+    _textShowsPublic: textShowsPublic,
+    _textAlias: function () { return Object.assign({}, TEXT_ALIAS); },
     textMeta: function (key) {
       var m = TEXT_BLOCKS[key];
       return m ? { label: m.label, rows: m.rows || 4, rich: !!m.rich, marks: hasMarks(key), faq: key === "faq" || key === "x_faq",

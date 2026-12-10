@@ -170,6 +170,7 @@
     "cpl_funding_statewide_expand.test.js": 40,
     "cpl_funding_statutory_goals.test.js": 49,
     "cpl_funding_sticky.test.js": 9,
+    "cpl_funding_text_audience.test.js": 23,
     "cpl_funding_whomoves.test.js": 13,
     "cpl_memory.test.js": 47,
     "cpl_memory_autogen.test.js": 43,
