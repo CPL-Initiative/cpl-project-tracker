@@ -399,7 +399,18 @@ def census_gaps_noted(path=CENSUS):
     return n if isinstance(n, int) and not isinstance(n, bool) else None
 
 
-def add_headline(hist, day, active, complete, colleges, gaps_noted=None):
+def census_set_aside(path=CENSUS):
+    """The census's programs set aside, college to confirm (Sam, 2026-12-09, r-set-aside-not-in-catalog-ad-sam-2026-12-09:
+    letters A and D of the not-in-catalog rounds, out of the outstanding count), or None when the file holds none."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            n = (json.load(f).get("set_aside") or {}).get("programs")
+    except (OSError, ValueError):
+        return None
+    return n if isinstance(n, int) and not isinstance(n, bool) else None
+
+
+def add_headline(hist, day, active, complete, colleges, gaps_noted=None, set_aside=None):
     """hist with day's entry set to the pair: replaced when the day is already there. gaps_noted is the census's
     collected-with-gaps count, which the Collections ETA counts as collected (Sam, 2026-11-28,
     r-eta-gaps-noted-count-collected-sam-2026-11-28)."""
@@ -408,6 +419,9 @@ def add_headline(hist, day, active, complete, colleges, gaps_noted=None):
     row = {"day": day, "active": active, "complete": complete, "colleges": colleges}
     if gaps_noted is not None:
         row["gaps_noted"] = gaps_noted
+    # The programs set aside, college to confirm, leave the Programs card's target (commons_program_records.js).
+    if set_aside is not None:
+        row["set_aside"] = set_aside
     # A counting-change mark is a person's or a session's word on the day; a rerun of the day keeps it.
     if old and old[0].get("counting_change"):
         row["counting_change"] = old[0]["counting_change"]
@@ -433,7 +447,7 @@ def census_headline(hist, path=CENSUS):
     colleges = prior[-1].get("colleges") if prior else None
     if not isinstance(colleges, int):
         return None
-    return add_headline(hist, at, uni, ok, colleges, gaps_noted=census_gaps_noted(path))
+    return add_headline(hist, at, uni, ok, colleges, gaps_noted=census_gaps_noted(path), set_aside=census_set_aside(path))
 
 
 def now_iso():
@@ -475,7 +489,8 @@ def main(argv=None):
             q["next_run"] = nr
         if a.headline:
             g = a.gaps_noted if a.gaps_noted is not None else census_gaps_noted()
-            q["headline"] = add_headline(q.get("headline"), q["written_at"][:10], *a.headline, gaps_noted=g)
+            q["headline"] = add_headline(q.get("headline"), q["written_at"][:10], *a.headline, gaps_noted=g,
+                                         set_aside=census_set_aside())
     if a.headline_from_census:
         h = census_headline(q.get("headline"))
         if h is None:

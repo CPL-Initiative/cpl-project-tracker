@@ -59,10 +59,32 @@ SKIP_EXEMPT = {
 
 RECHECK_DAYS = 7
 NIGHTLY = 1                 # a read fault or a hunt flag is rechecked by the next nightly read (Sam, 2026-12-02)
-OWNER = {"outline_source": "COBI (the nightly SLO read)", "outline_source_found": "COBI (load PR)", "outline_reread": "COBI (the nightly SLO read)",
-         "outline_verdict": "COBI (the nightly SLO read)", "outline_read_fault": "COBI (reader fix)",
+# #4478: a row the nightly SLO read cannot run (the scheduler skips it, holds a verdict, or has no reread to offer) never
+# names that read as its owner; an outline_source row names its next step from the course SLOs row of
+# kb/reference/college_collection_paths.json (PATH_OWNER, by path_state), else the source hunt.
+OWNER = {"outline_source": "COBI (the source hunt)", "outline_source_found": "COBI (load PR)", "outline_reread": "COBI (the source hunt)",
+         "outline_verdict": "COBI (the source hunt)", "outline_read_fault": "COBI (reader fix)",
          "outline_no_gain": "COBI (the source hunt)", "outline_trial_quiet": "COBI (reader fix)", "outline_trial_blocked": "Sam's lightning round", "outline_by_hand": "Sam's lightning round",
          "outline_index": "COBI (the nightly SLO read)"}
+PATHS = os.path.join("kb", "reference", "college_collection_paths.json")
+PATH_OWNER = {"route_found_not_built": "COBI (build the reader for the route found)",
+              "route_known_never_run": "COBI (run the known route)",
+              "read_not_loaded": "COBI (load PR)", "handover_not_loaded": "COBI (load PR)",
+              "blocked": "COBI (the source hunt: the site blocks our reader)",
+              "sam_hunting": "Sam (hunting a source)",
+              "none_found": "COBI (the source hunt: nothing public found yet)"}
+
+
+def path_states(root):
+    """{college: path_state} from the course SLOs rows of kb/reference/college_collection_paths.json; {} when absent."""
+    try:
+        with open(os.path.join(root, PATHS), encoding="utf-8") as f:
+            recs = json.load(f).get("records") or []
+    except (OSError, ValueError):
+        return {}
+    return {r.get("college"): r.get("path_state") for r in recs if r.get("data_type") == "course SLOs" and r.get("college")}
+
+
 ACTIONS = ["Paste a URL", "Name a contact", "Needs a sign-in", "No source"]
 
 
@@ -365,6 +387,7 @@ def build(root=ROOT):
     gains = S.reread_gains(kb) if hasattr(S, "reread_gains") else {}
     codes_of = S._record_codes(kb)
     found = SF.load(root)   # a source found and not loaded (#4455); live SLOs outrank it (the queue's skip is no-SLOs)
+    paths = path_states(root)
     out = []
     for r in rows:
         name, why, state = r["college"], r.get("why") or "", r["state"]
@@ -428,7 +451,7 @@ def build(root=ROOT):
         elif state == "skip":
             # Every skip is a hunt row (COBIx on #4110: Yuba and Woodland were skipped with none), whatever its reason.
             out.append({"kind": "outline_source", "college": name, "source": "Course outlines (SLOs and objectives)",
-                        "reason": why, "found_on": cdates.get(name),
+                        "reason": why, "found_on": cdates.get(name), "path_state": paths.get(name),
                         "frees": {"n": r.get("courses") or 0, "what": "courses"},
                         "from": "scripts/next_slo_colleges.py over kb/course_outline_census/"})
         elif state == "gap" and not r.get("trigger") and "no reread to offer" in why:
@@ -452,7 +475,7 @@ def build(root=ROOT):
         elif x["kind"] in STALE_CAUSE and x["kind"] not in CENSUS_KINDS and x["recheck_on"] < RECHECK_FLOOR:
             x["recheck_was"], x["recheck_cause"] = x["recheck_on"], STALE_CAUSE[x["kind"]] % x["found_on"]
             x["recheck_on"] = RECHECK_FLOOR
-        x["owner"] = OWNER.get(x["kind"], "COBI")
+        x["owner"] = (PATH_OWNER.get(x.get("path_state")) if x["kind"] == "outline_source" else None) or OWNER.get(x["kind"], "COBI")
         # A reader bug is Sky's build item, never one of Sam's Collect items (COBIx, 2026-12-02, 6:35 AM PT).
         x["pillar"] = "Build" if x["kind"] in ("outline_read_fault", "outline_trial_quiet") else "Collect"
         if "examples" not in x:

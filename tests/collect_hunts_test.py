@@ -116,5 +116,21 @@ check("(7) Yuba and Woodland, skipped for a catalog mismatch, each hold a row wi
 check("(7) an exemption states its reason and is a college the queue really skips",
       all(len(v) > 30 for v in H.SKIP_EXEMPT.values()) and set(H.SKIP_EXEMPT) <= {r["college"] for r in _skips},
       sorted(set(H.SKIP_EXEMPT) - {r["college"] for r in _skips}))
+# (8) #4478 (Sam, 2026-12-09): a college the nightly SLO read cannot run is never owned by "the nightly SLO read"; a skipped
+# outline_source row takes its next step from its course SLOs path_state in kb/reference/college_collection_paths.json.
+_root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+_spec8 = importlib.util.spec_from_file_location("collect_hunts_8", os.path.join(ROOT, "kb", "_collect_hunts.py"))
+H8 = importlib.util.module_from_spec(_spec8)
+_spec8.loader.exec_module(H8)   # a fresh copy: the checks above patch H's scheduler with fixtures
+_fresh = H8.build(_root)["rows"]
+_src = [r for r in _fresh if r.get("kind") == "outline_source"]
+check("(8) no unreadable college's row names the nightly SLO read as its owner",
+      _src and not [r["college"] for r in _src if "nightly SLO read" in r["owner"]], [(r["college"], r["owner"]) for r in _src][:4])
+_ps = H8.path_states(_root)
+check("(8) the owner follows the path state: blocked, route found not built, and Sam hunting",
+      all(r["owner"] == H8.PATH_OWNER[_ps[r["college"]]] for r in _src if _ps.get(r["college"]) in H8.PATH_OWNER)
+      and {_ps.get(r["college"]) for r in _src} & {"route_found_not_built", "blocked", "sam_hunting", "none_found"}, sorted({_ps.get(r["college"]) for r in _src}, key=str))
+check("(8) a college with no path state falls to the source hunt, never the nightly read",
+      H.OWNER["outline_source"] == "COBI (the source hunt)" and H.OWNER["outline_reread"] == "COBI (the source hunt)")
 print("\n" + ("%d FAILED" % len(FAILS) if FAILS else "all passed"))
 sys.exit(1 if FAILS else 0)

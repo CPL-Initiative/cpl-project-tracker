@@ -384,7 +384,7 @@ const count = (hay, needle) => hay.split(needle).length - 1;
   check("(6) ⭐ #collect's program-records date is the Commons' date (" + longDate(R.doneN) + ")", progDay === R.doneN && txt(fr.d.querySelector("#cmf-eta-collect .cmf-title1 .cmf-sr")).indexOf("ETA " + longDate(R.doneN) + ", estimated") >= 0
     && txt(fr.d.querySelector(".cmf-eta .cmf-stat td.cmf-eta-cell")) === new Date(R.doneN * 86400000).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) && B.remaining === R.left);
   check("(6) ⭐ computed in one file: no page keeps its own COCI-only count or its own target",
-    !/\b713\b/.test(FRONT) && !/\b713\b/.test(ETA) && !/\b713\b/.test(DATA) && /COCI_ONLY = 713/.test(PRG) && !/h\.active - h\.complete/.test(ETA));
+    !/\b713\b/.test(FRONT) && !/\b713\b/.test(ETA) && !/\b713\b/.test(DATA) && !/COCI_ONLY/.test(PRG) && /target = active - setAside/.test(PRG) && !/h\.active - h\.complete/.test(ETA));
   check("(6) the shared module is published and loaded before both pages", /^publish commons_program_records\.js$/m.test(fs.readFileSync(".github/pages_allowlist.txt", "utf8"))
     && /need\("commons_program_records\.js", "CPL_PROGRAM_RECORDS"\)/.test(COMMONS) && /\["commons_program_records\.js", "CPL_PROGRAM_RECORDS"\]/.test(DATA));
 

@@ -15,7 +15,7 @@
 //   (G5) ⭐ Interconnectivity counts the integrations list: adding an entry to it moves the headline, the pill, the
 //        datasets check and the goal's Live line, and the registry holds ASSIST, PPM, CVC, the Credential Registry
 //        and eTranscript;
-//   (G6) ⭐ the Programs card and its job share one denominator, the target (Active programs less the COCI-only);
+//   (G6) ⭐ the Programs card and its job share one denominator, the target (Active programs less those set aside);
 //   (G7) ⭐ the in-doubt job belongs to the Courses bot, not Common CRs;
 //   (G8) College Data Collection has no card of its own: its checks sit on Colleges and catalogs, whose headline is the
 //        catalogs collected;
@@ -140,7 +140,9 @@ const goalLine = (x, k, metric) => x.d.querySelector('.cmf-card[data-key="' + k 
   const target = /of ([\d,]+)/.exec(txt(cardOf(x, "programs").querySelector(".cmf-big")))[1];
   check("(G6) ⭐ the Programs job and the card's line under its headline read the same count of the same target", progJob && of(txt(progJob)) === of(progSub) && of(progSub).split("/")[1] === target,
     txt(progJob) + " | " + progSub + " | target " + target);
-  check("(G6) the job never counts against all Active programs", !/20,282/.test(txt(progJob)), txt(progJob));
+  /* The target is the Active programs less the census's set-aside (#4478); with none on the headline yet it is all 20,282. */
+  const PRJ = J("kb/status/program-requirements.json"), lastDay = PRJ.headline[PRJ.headline.length - 1];
+  check("(G6) the job never counts against all Active programs once programs are set aside", !(lastDay.set_aside > 0) || !/20,282/.test(txt(progJob)), txt(progJob));
   /* Sam, 2026-12-07, 11:13 AM PT (relayed by COBIx on #4313): a job under "COBI is working on" keeps its Prompt Bot so he
      can nudge the owning area bot, and the numbering still covers only his own jobs. */
   const progCobi = x.d.querySelector('#cmf-cobi-list > li[data-job="programs"]');
@@ -164,10 +166,10 @@ const goalLine = (x, k, metric) => x.d.querySelector('.cmf-card[data-key="' + k 
   const col = cardOf(x, "colleges"), CD = J("kb/status/commons_data.json");
   check("(G8) no College Data Collection card; its checks sit on Colleges and catalogs", !cardOf(x, "cdc") && !!col.querySelector('.cmf-check[data-ref="cdc-catalogs"]') && !!col.querySelector('.cmf-check[data-ref="cdc-outlines"]'));
   const sw = CD.statewide || {}, cv = CD.catalog_coverage && CD.catalog_coverage.basis === "live" ? CD.catalog_coverage.statewide : null;
-  /* Since Sam's 2026-12-06 ruling ("pool every item statewide") the headline is the catalog data items collected
-     (tests/commons_catalog_coverage.test.js); without that block it is the catalogs collected, as before. */
+  /* Since Sam's 2026-12-06 ruling ("pool every item statewide") and his 2026-12-09 split, the headline is the catalog
+     items collected (tests/commons_catalog_coverage.test.js); without that block it is the catalogs collected, as before. */
   check("(G8) the Colleges headline is the catalog data collected, else the catalogs collected, from the statewide file",
-    cv ? txt(col.querySelector(".cmf-big")) === cv.collected.toLocaleString("en-US") + " of " + cv.needed.toLocaleString("en-US")
+    cv ? txt(col.querySelector(".cmf-big")) === (cv.split ? cv.split.catalog.collected : cv.fields.programs.collected + cv.fields.plos.collected).toLocaleString("en-US") + " of " + (cv.split ? cv.split.catalog.needed : cv.fields.programs.needed + cv.fields.plos.needed).toLocaleString("en-US")
       : sw.harvested == null || txt(col.querySelector(".cmf-big")) === sw.harvested.toLocaleString("en-US") + " of " + sw.colleges.toLocaleString("en-US"),
     txt(col.querySelector(".cmf-big")));
 

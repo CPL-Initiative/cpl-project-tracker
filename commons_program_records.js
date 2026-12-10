@@ -14,7 +14,7 @@
 //             the headline day records them in `gaps_noted` (Sam, 2026-11-28, relayed from COBIx: "The 696 'collected,
 //             gap noted' programs count as collected, not as work left"; r-eta-gaps-noted-count-collected-sam-2026-11-28).
 //             A day with no `gaps_noted` counts complete alone. What is left is the target less collected.
-//   target    Every Active program in its college's current catalog: active less the COCI-only programs (in the
+//   target    Every Active program in its college's current catalog: active less the programs set aside (in the
 //             Chancellor's Office inventory, not the current catalog; COBIx's open question 4 on #3533). Optional
 //             cleanup, never part of the date.
 //   pace      The last 7 days' net rise in collected, the same unit as what is left (Sam, 2026-11-30: "Each series'
@@ -30,9 +30,10 @@
   "use strict";
 
   var URL = "kb/status/program-requirements.json";
-  /* COCI-only Active programs, as COBIx's ask gives them (#3533 comment 7006930860); open question 4. When a committed
-     source lands, read it here and every page follows. */
-  var COCI_ONLY = 713;
+  /* The target is the Active programs less those set aside, college to confirm (Sam, 2026-12-09, 5:31 PM PT,
+     r-set-aside-not-in-catalog-ad-sam-2026-12-09, #4478): each headline day carries the gap census's set_aside count
+     (scripts/queue_status.py --headline-from-census). It replaces the typed estimate of COCI-only programs; a day written
+     before the census held that block reads 0. */
 
   function dnum(s) { var p = String(s).slice(0, 10).split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000; }
 
@@ -41,7 +42,7 @@
     return ((PR && PR.headline) || []).filter(function (r) { return r && r.day && typeof r.complete === "number"; })
       .map(function (r) { var g = typeof r.gaps_noted === "number" ? r.gaps_noted : 0;
         return { n: dnum(r.day), day: String(r.day).slice(0, 10), active: r.active, complete: r.complete,
-          gapsNoted: g, collected: r.complete + g, countingChange: typeof r.counting_change === "string" && r.counting_change ? r.counting_change : "" }; })
+          gapsNoted: g, collected: r.complete + g, setAside: typeof r.set_aside === "number" && r.set_aside > 0 ? r.set_aside : 0, countingChange: typeof r.counting_change === "string" && r.counting_change ? r.counting_change : "" }; })
       .sort(function (a, b) { return a.n - b.n; });
   }
 
@@ -88,12 +89,12 @@
     var W = windows(by, lastN), d7 = W.fromN, d14 = W.prevFromN;
     var complete = last.complete, active = last.active;
     var gapsNoted = last.gapsNoted, collected = complete + gapsNoted;
-    var target = active - COCI_ONLY, left = Math.max(0, target - collected);
+    var setAside = last.setAside, target = active - setAside, left = Math.max(0, target - collected);
     var gain = W.gain, span = W.span, prevGain = W.prevGain, prevSpan = W.prevSpan, pace = W.pace, prevPace = W.prevPace;
     var exact = left <= 0 ? 0 : pace > 0 ? left / pace : null;
     return {
       lastN: lastN, day: last.day, written: (PR && PR.written_at) || "",
-      complete: complete, gapsNoted: gapsNoted, collected: collected, active: active, cociOnly: COCI_ONLY, target: target, left: left,
+      complete: complete, gapsNoted: gapsNoted, collected: collected, active: active, setAside: setAside, target: target, left: left,
       unit: "collected", days: D,
       countingChanges: D.filter(function (d) { return d.countingChange && d7 != null && d.n > d7 && d.n <= lastN; }).length,
       gain: gain, span: span, pace: pace, fromN: d7,
@@ -120,5 +121,5 @@
       sloPace: windows(slo, dnum(lastDay)), objPace: windows(obj, dnum(lastDay)) };
   }
 
-  window.CPL_PROGRAM_RECORDS = { URL: URL, COCI_ONLY: COCI_ONLY, compute: compute, series: series, daily: daily, windows: windows, outcomes: outcomes };
+  window.CPL_PROGRAM_RECORDS = { URL: URL, compute: compute, series: series, daily: daily, windows: windows, outcomes: outcomes };
 })();

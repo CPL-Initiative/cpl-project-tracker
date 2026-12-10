@@ -129,7 +129,7 @@
     stale: { word: "Collected more than a month ago", test: function (c, M) { return ageOf(c, M) === "stale"; } },
     gaps: { word: "Programs still to pass", test: function (c) { return c.harvested && prOf(c).gap > 0; } },
     slo: { word: "SLO read waiting", test: function (c, M) { return !!c.slo_queue && !loadedOn(M || VIEW.M, c); } },
-    scouted: { word: "Scouted for a wave", test: function (c) { return !!c.scout; } },
+    scouted: { word: "Catalog websites pre-checked", test: function (c) { return !!c.scout; } },
     noncredit: { word: "Continuing education", test: function (c) { return c.kind === "continuing_education"; } },
     strong: { word: "Confidence strong", test: function (c) { return level(c) === "strong"; } },
     partial: { word: "Confidence partial", test: function (c) { return level(c) === "partial"; } },
@@ -145,12 +145,12 @@
     maps_unknown: { word: "Program maps: not looked for yet", test: function (c, M) { return mapState(M || VIEW.M, c) === "unknown"; } },
     /* The CPL Commons front page's College Data Collection card (Sam, 2026-11-21, item 8): each count opens this list
        filtered to the colleges it counts, through these words. One predicate a word, so the card and the list agree. */
-    catalogs_done: { word: "Catalogs: every program passing", test: function (c, M) { return catalogState(M || VIEW.M, c) === "done"; } },
+    catalogs_done: { word: "Catalogs: every Active program collected", test: function (c, M) { return catalogState(M || VIEW.M, c) === "done"; } },
     catalogs_progress: { word: "Catalogs: programs still to pass", test: function (c, M) { return catalogState(M || VIEW.M, c) === "progress"; } },
     catalogs_stuck: { word: "Catalogs: waiting on a person or a fix", test: function (c, M) { return catalogState(M || VIEW.M, c) === "stuck"; } },
     outlines_done: { word: "Course outlines: SLOs and objectives on every course", test: function (c, M) { return outlineState(M || VIEW.M, c) === "done"; } },
     outlines_progress: { word: "Course outlines: in progress", test: function (c, M) { return outlineState(M || VIEW.M, c) === "progress"; } },
-    outlines_stuck: { word: "Course outlines: waiting on a person or a fix", test: function (c, M) { return outlineState(M || VIEW.M, c) === "stuck"; } }
+    outlines_stuck: { word: "Course outlines: nothing loaded and no read can run", test: function (c, M) { return outlineState(M || VIEW.M, c) === "stuck"; } }
   };
   /* A college's catalog state: done when every program in its count passes; stuck when no catalog is collected or the
      scout found the catalog blocked (the fix is the scout's challenge); otherwise in progress. */
@@ -162,20 +162,22 @@
   }
   /* A college's course outline state, from the database count, loaded counts first (S761; the same rule as
      kb/loaded_outranks_notes.py state()): done when SLOs and objectives sit on every course in its Active programs;
-     progress when any are loaded; stuck only when nothing is loaded and its SLO read has nothing to read or is paused
-     (the file's own reason is the fix). */
+     progress when any are loaded; stuck when nothing is loaded and no read can run: its SLO read has nothing to read
+     or is paused (the file's own reason is the fix), or the nightly scheduler has no read to run there (#4478: the
+     builder's slo_next, from scripts/next_slo_colleges.py, runnable when it names a trigger file). */
   function outlineState(M, c) {
     if (!c) return "";
-    var n = outlineCounts(M, c), q = c.slo_queue;
+    var n = outlineCounts(M, c), q = c.slo_queue, nx = c.slo_next;
     if (n.of > 0 && n.slo >= n.of && n.obj >= n.of) return "done";
     if (n.slo > 0 || n.obj > 0) return "progress";
     if (q && (q.state === "none" || q.state === "held")) return "stuck";
+    if (nx && nx.runnable === false) return "stuck";
     return "progress";
   }
   /* The fix a stuck college waits on, in the file's own words. */
   function stuckFix(c, dataset) {
     /* The reason's first clause: the panel holds the rest. */
-    if (dataset === "outlines") return c.slo_queue && c.slo_queue.why ? String(c.slo_queue.why).split(/[;:(]/)[0].trim() : "";
+    if (dataset === "outlines") { var why = (c.slo_queue && c.slo_queue.why) || (c.slo_next && c.slo_next.runnable === false && c.slo_next.why) || ""; return why ? String(why).split(/[;:(]/)[0].trim() : ""; }
     if (!c.harvested) return "no catalog collected yet";
     return c.scout && c.scout.challenge ? "a " + words(c.scout.challenge) + " blocks our reader at the catalog" : "";
   }
@@ -314,7 +316,10 @@
       ny && n("reread") ? { f: "reread", v: fmt(n("reread")), l: "Needs a " + yearWords(ny) + " re-read", d: "Collected, but the committed capture read an earlier catalog year." } : null,
       slosTile(M),
       { f: "slo", v: fmt(n("slo")), l: "Student learning outcome (SLO) read waiting", d: "Colleges with no SLOs or objectives loaded on their Active programs whose SLO read has a queue verdict: the pages print none, the read is paused, or it waits on a reader." },
-      { f: "scouted", v: fmt(n("scouted")), l: "Scouted for a wave", d: "Colleges whose catalog host was checked ahead of a collection wave, " + fmt(S.scout_barrier) + " with an access barrier. Not a completeness score." },
+      /* #4478 (Sam, 2026-12-09): plain words, the share of every college, and the day of the last check. */
+      (function () { var last = M.colleges.reduce(function (m, c) { var t = c.scout && c.scout.checked_at; return t && t > m ? t : m; }, "");
+        return { f: "scouted", v: fmt(n("scouted")) + " of " + fmt(M.colleges.length), l: "Catalog websites pre-checked",
+          d: "Colleges whose catalog website was checked ahead of a collection wave (" + (S.scout_barrier ? fmt(S.scout_barrier) + " blocked" : "none blocked") + ")" + (last ? ", last checked " + when(last) : "") + ". Not a completeness score." }; })(),
       cp == null ? { v: "TBA", l: "Read cost per passing program", d: "No committed read receipt carries a cost yet.", tba: true }
         : { v: "$" + cp.toFixed(3), l: "Read cost per passing program", d: costWords(S) },
       apiTile(M)

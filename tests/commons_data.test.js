@@ -138,7 +138,7 @@ function plain(x, label) { return x.d.querySelector('.cdd-tile[data-tile="' + la
   check("filter slo: the colleges in the SLO queue", JSON.stringify(rows(o)) === JSON.stringify(["Beta College"]) && /SLO read paused/.test(txt(o.d.querySelector("#cdd-colleges tbody"))));
   tile(o, "scouted").click();
   check("filter scouted: the scouted colleges, with the barrier named", JSON.stringify(rows(o)) === JSON.stringify(["Gamma College"]) && /firewall/.test(txt(o.d.querySelector("#cdd-colleges tbody"))));
-  check("filter: the count line says what is shown", /^Showing 1 of 5: Scouted for a wave$/.test(txt(o.d.querySelector("#cdd-shown"))));
+  check("filter: the count line says what is shown", /^Showing 1 of 5: Catalog websites pre-checked$/.test(txt(o.d.querySelector("#cdd-shown"))));
   o.d.querySelector("#cdd-all").click();
   check("filter: Show all colleges returns the whole universe", rows(o).length === 5 && o.w.location.hash === "#collect");
 
@@ -699,7 +699,7 @@ function plain(x, label) { return x.d.querySelector('.cdd-tile[data-tile="' + la
   check("3229 order ⭐: Collected, then Confidence and the completeness figures, before what is in the way and the team's figures",
     pos("Collected") === 0 && pos("Confidence") > 0 && pos("Confidence") < pos("Program requirements passing") && pos("Program requirements passing") < pos("Active programs complete")
     && pos("Active programs complete") < pos("Overall completeness") && pos("Overall completeness") < pos("Programs still to pass") && pos("Programs still to pass") < pos("Student learning outcome (SLO) read waiting")
-    && pos("Student learning outcome (SLO) read waiting") < pos("Scouted for a wave") && pos("Scouted for a wave") < pos("Read cost per passing program"), labels);
+    && pos("Student learning outcome (SLO) read waiting") < pos("Catalog websites pre-checked") && pos("Catalog websites pre-checked") < pos("Read cost per passing program"), labels);
   check("3229 confidence card ⭐ (point 4): one card, three level words, each opening its colleges",
     labels.filter((l) => /^Confidence/.test(l)).length === 1 && JSON.stringify(Array.from(w1.d.querySelectorAll('.cdd-tile[data-tile="Confidence"] button.cdd-partw')).map(txt)) === '["1 strong","1 partial","1 limited"]');
   const confOf = (l) => txt(Array.from(w1.d.querySelectorAll(".cdd-tiles .cdd-tile")).filter((t) => txt(t.querySelector(".cdd-l")) === l)[0].querySelector(".cdd-conf"));

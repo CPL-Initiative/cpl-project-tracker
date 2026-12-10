@@ -85,7 +85,7 @@ check("(3) each college's still-to-pass is the sum of its causes", all(sum(c["ca
 cc = d["census_check"]
 check("(3) the program figures equal the gap census's committed-files count",
       (S["programs"], S["passing"], S["gap"])
-      == (cc["universe"], cc["passing"] + cc.get("collected_with_gaps", 0) + cc.get("discontinued", 0), cc["gap"]), cc)
+      == (cc["universe"], cc["passing"] + cc.get("collected_with_gaps", 0) + cc.get("discontinued", 0) + cc.get("set_aside", 0), cc["gap"]), cc)
 check("(3) unread is the universe less the harvested", S["unread"] == len(C) - S["harvested"] == sum(1 for c in C if not c["harvested"]))
 
 # (4) unread is null, never zero
@@ -412,7 +412,7 @@ off = []
 for c in C:
     if not c["harvested"]:
         continue
-    want = {k: v for k, v in (c.get("census_causes") or c["causes"] or {}).items() if v}
+    want = {k: v for k, v in ((c["census_causes"] if c.get("census_causes") is not None else c["causes"]) or {}).items() if v}
     f = c.get("programs_file")
     if not want:
         if f:
