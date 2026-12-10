@@ -690,6 +690,12 @@ def read_career_attainment(resolve, path=None):
 #      carries no funding category in COCI, or a title one letter off. The
 #      mode rides chatbox_exhibits.learning_mode, refreshed in the daily build
 #      (chatbox/sync_chatbox_exhibits.py) just before this builder runs.
+#      ONLY A QUALIFYING TYPE (Sam, 2026-12-10, 6:36 and 9:19 AM PT, #4510 PR 1):
+#      this channel counts an exhibit only when MAP types it one of
+#      NC_MODE_QUALIFYING_TYPES. A Standardized Assessment, Military or Other
+#      exhibit counts only through channels 1 to 4 (the mirrored exemption).
+#      A payload with no cpl_type key (the RPC before the S791 migration)
+#      keeps the earlier count: absent, never zero.
 # A standalone counts at its district's credit colleges (Calbright statewide):
 # the exhibits sit there, the CDCP titles are its own.
 #
@@ -699,6 +705,18 @@ def read_career_attainment(resolve, path=None):
 # RPC (no key, a failed call) every nc key stays absent and the outcomes read
 # TBA and $0, which is what they read before this builder existed.
 NC_COUNTS_RPC = "cpl_funding_nc_counts"
+# MAP's chatbox_exhibits.cpl_type values that qualify through channel 5. MAP has
+# no type for a not-for-credit certificate or a mirrored course, so these three
+# are what the filter can express (COBIx on #4510, row 2c).
+NC_MODE_QUALIFYING_TYPES = frozenset({"Credit By Exam", "Industry Certification", "Portfolio Review"})
+NC_CHANNELS = ("title", "cdcp_twin", "crosswalk", "attested", "mode")
+
+
+def nc_mode_type_ok(cpl_type, has_type):
+    """May channel 5 count this exhibit? Always, for a payload without cpl_type."""
+    if not has_type:
+        return True
+    return _loose(cpl_type) in {_loose(t) for t in NC_MODE_QUALIFYING_TYPES}
 NC_CROSSWALK = os.path.join(HERE, "nc_credential_crosswalk.json")
 
 
@@ -787,11 +805,13 @@ def exhibits_stale_warning(data, today=None, max_days=2):
     return None
 
 
-def nc_outcome_counts(data, resolve, feeder_resolve, scopes, crosswalk=()):
+def nc_outcome_counts(data, resolve, feeder_resolve, scopes, crosswalk=(), receipt=None):
     """Institution key -> {nc_cdcp, nc_exh, nc_course}, plus unmatched COCI names.
 
     Keys are funding-college names (resolve) or standalone shorts
-    (feeder_resolve), the same keys perfFor() reads."""
+    (feeder_resolve), the same keys perfFor() reads. A dict passed as `receipt`
+    is filled with what nc_receipt_lines() prints: counted by channel, dropped
+    by type, and each counted exhibit whose type does not qualify."""
     def inst_key(name):
         return feeder_resolve(name) or resolve(name)
 
@@ -804,11 +824,12 @@ def nc_outcome_counts(data, resolve, feeder_resolve, scopes, crosswalk=()):
         cdcp[k] = cdcp.get(k, 0) + int(row.get("cdcp") or 0)
         titles.setdefault(k, set()).update(t for t in (row.get("titles") or []) if t)
 
-    exhibits = []   # (funding college, xid, exhibit_id, loose title, title_norm, targets, nc_mode)
+    # (funding college, xid, exhibit_id, loose title, title_norm, targets, nc_mode, cpl_type, has_type)
+    exhibits = []
     for e in data.get("exhibits") or []:
         exhibits.append((resolve(e.get("college")), e.get("xid"), str(e.get("exhibit_id") or ""),
                          _loose(e.get("title")), e.get("title_norm") or "", set(e.get("targets") or []),
-                         e.get("nc_mode") is True))
+                         e.get("nc_mode") is True, e.get("cpl_type"), "cpl_type" in e))
 
     def pool(k):
         """The exhibits an institution's count reads: its own, or a standalone's
@@ -835,20 +856,56 @@ def nc_outcome_counts(data, resolve, feeder_resolve, scopes, crosswalk=()):
         if k:
             xwalk.setdefault(k, []).append(r)
 
+    rc = receipt if receipt is not None else {}
+    rc.update({"by_channel": {c: 0 for c in NC_CHANNELS}, "dropped_by_type": {}, "retained": [],
+               "typed": any(x[8] for x in exhibits)})
     out = {}
     for k in sorted(set(cdcp) | set(att)):
         mine, tset = pool(k), titles.get(k, set())
-        hit = {x[1] for x in mine if (x[4] and x[4] in tset) or (x[5] & tset) or x[6]}
+        chan = {}   # xid -> the channels it counted through, in NC_CHANNELS order
+        byx = {x[1]: x for x in mine}
+
+        def add(xid, c):
+            chan.setdefault(xid, [])
+            if c not in chan[xid]:
+                chan[xid].append(c)
+        mode_only = {}   # xid -> type, for a Noncredit-mode exhibit whose type does not qualify
+        for x in mine:
+            if x[4] and x[4] in tset:
+                add(x[1], "title")
+            if x[5] & tset:
+                add(x[1], "cdcp_twin")
+            if x[6]:
+                if nc_mode_type_ok(x[7], x[8]):
+                    add(x[1], "mode")
+                else:
+                    mode_only[x[1]] = x[7]
         a = att.get(k)
         if a and a.get("exhibits"):
             for tok in re.split(r"[,;\n]+", a["exhibits"]):
                 t = _loose(tok)
                 if t:
-                    hit |= {x[1] for x in mine if t == x[2].lower() or t == x[3]}
+                    for x in mine:
+                        if t == x[2].lower() or t == x[3]:
+                            add(x[1], "attested")
         for r in xwalk.get(k, []):
             if any(c.get("title_norm") in tset for c in r.get("courses") or []):
                 t = _loose(r.get("exhibit"))
-                hit |= {x[1] for x in mine if t in (_loose(x[1]), x[2].lower(), x[3])}
+                for x in mine:
+                    if t in (_loose(x[1]), x[2].lower(), x[3]):
+                        add(x[1], "crosswalk")
+        hit = set(chan)
+        for xid, cs in chan.items():
+            for c in cs:
+                rc["by_channel"][c] += 1
+            x = byx.get(xid)
+            if x and x[8] and not nc_mode_type_ok(x[7], True):
+                rc["retained"].append({"institution": k, "college": x[0], "exhibit_id": x[2] or xid,
+                                       "cpl_type": x[7], "channels": [c for c in cs if c != "mode"]})
+        for xid, typ in mode_only.items():
+            if xid not in hit:
+                t = typ or "(blank)"
+                rc["dropped_by_type"][t] = rc["dropped_by_type"].get(t, 0) + 1
         course = (a or {}).get("portfolio_course")
         rec = {"nc_exh": len(hit),
                "nc_course": 1 if course and (k, str(course).strip()) in confirmed else 0}
@@ -856,6 +913,31 @@ def nc_outcome_counts(data, resolve, feeder_resolve, scopes, crosswalk=()):
             rec["nc_cdcp"] = cdcp[k]
         out[k] = rec
     return out, sorted(n for n in unmatched if n)
+
+
+def nc_receipt_lines(rc):
+    """The per-run receipt (#4510 item 3): counts and exhibit IDs only, never a
+    title or a person. Each line counts an (institution, exhibit) pair, so a
+    standalone that re-counts its district's exhibits counts them again."""
+    if not rc:
+        return []
+    if not rc.get("typed"):
+        return ["funding-performance: nc receipt: the payload carries no cpl_type (the RPC before the S791 "
+                "migration); the mode-of-learning channel counts every type, as before #4510."]
+    ch = rc.get("by_channel") or {}
+    dropped = rc.get("dropped_by_type") or {}
+    kept = rc.get("retained") or []
+    lines = ["funding-performance: nc receipt: counted by channel (an exhibit may match several): "
+             + ", ".join(f"{c}={ch.get(c, 0)}" for c in NC_CHANNELS),
+             "funding-performance: nc receipt: dropped by type (Noncredit mode, no other channel): "
+             + (", ".join(f"{t}={n}" for t, n in sorted(dropped.items())) or "none")
+             + f"; qualifying types: {', '.join(sorted(NC_MODE_QUALIFYING_TYPES))}",
+             f"funding-performance: nc receipt: {len(kept)} counted exhibit(s) of a non-qualifying type, "
+             "kept by the mirrored exemption (institution | exhibit ID | type | channel):"]
+    for r in sorted(kept, key=lambda r: (r["institution"], r["exhibit_id"])):
+        lines.append(f"funding-performance: nc receipt:   {r['institution']} | {r['exhibit_id']} | "
+                     f"{r['cpl_type'] or '(blank)'} | {'+'.join(r['channels'])}")
+    return lines
 
 
 def apply_nc_counts(payload, counts, scopes):
@@ -1539,7 +1621,8 @@ def main():
         warn = exhibits_stale_warning(nc_data)
         if warn:
             print(warn)
-        nc, nc_unmatched = nc_outcome_counts(nc_data, resolve, feeder_resolve, scopes, xwalk)
+        nc_rc = {}
+        nc, nc_unmatched = nc_outcome_counts(nc_data, resolve, feeder_resolve, scopes, xwalk, nc_rc)
         apply_nc_counts(payload, nc, scopes)
         sw = payload["statewide"]
         print(f"funding-performance: noncredit outcomes for {len(nc)} institutions "
@@ -1547,6 +1630,8 @@ def main():
               f"nc_cdcp={sw['nc_cdcp']:,}, {len(xwalk)} confirmed crosswalk row(s)"
               + (f"; {len(nc_unmatched)} COCI name(s) unmatched: " + ", ".join(nc_unmatched)
                  if nc_unmatched else ""))
+        for line in nc_receipt_lines(nc_rc):
+            print(line)
     with open(out, "w", encoding="utf-8") as f:
         f.write(
             "// CPL funding priority-metric actuals (P2/P3 + the PE eligible-students\n"

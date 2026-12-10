@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-10_s791_funding_nc_transition.sql
-name=s791_funding_nc_transition
+file=kb/migrations/2026-12-10_s791_cpl_funding_nc_counts_cpl_type.sql
+name=s791_cpl_funding_nc_counts_cpl_type

@@ -2415,9 +2415,39 @@
       : "The institutions' targets added up; each is " + fmtInt(Math.max(0, Number(rule.n) || 0)) + ".";
   }
   // Actual for a count outcome, in the drill-in's shape (actualFtesOf's twin).
+  // THE STATEWIDE ACTUAL OF A COUNT OUTCOME (#4510 PR 1, Sam, 2026-12-10). The
+  // feed's statewide figure adds every institution, including those with no
+  // target (Calbright counts every noncredit exhibit in the state; the San Diego
+  // colleges with no noncredit share repeat what SD Cont. Ed counts), so "Actual
+  // 723 of a 424 target" read as 170% while about 37% of the funding was earned.
+  // This adds only the institutions that make up the target (a noncredit share
+  // and a target not pending), each up to its own target. null when none has one.
+  function ncStatewideCounted(p) {
+    var s = { x: 0, y: 0, n: 0, N: 0, raw: 0 };
+    oneRoster().forEach(function (col) {
+      if (!(instSplit(col).nc > 0) || countTargetPending(col, p)) return;
+      var t = countTarget(col, p);
+      if (!(t > 0)) return;
+      var fr = earnFraction(col, p);
+      var a = fr.status === "earned" ? Number(fr.actual) || 0 : 0;
+      s.N += 1; s.y += t; s.raw += a; s.x += Math.min(a, t);
+      if (a >= t) s.n += 1;
+    });
+    return s.N ? s : null;
+  }
   function actualCountOf(f, p) {
     var fr = f.fr || {};
     var unit = function (v) { return fmtInt(v) + " " + ncUnitWord(p, v === 1 ? 1 : 2); };
+    var sw = f.statewide && fr.status === "earned" ? ncStatewideCounted(p) : null;
+    if (sw) {
+      var pf0 = perf(), all = pf0 && pf0.statewide && fr.meas ? pf0.statewide[fr.meas.src] : null;
+      return { text: "Counted toward targets: " + fmtInt(sw.x) + " of " + fmtInt(sw.y) + " · " +
+          fmtInt(sw.n) + " of " + fmtInt(sw.N) + " institutions at target",
+        val: sw.x, measured: true, statewide: true,
+        tip: "Raw count: " + unit(sw.raw) + " at the " + fmtInt(sw.N) + " institutions with a target" +
+          (all != null && Number(all) !== sw.raw ? " (" + unit(Number(all)) + " counting the institutions with no target)" : "") +
+          ". Each institution counts toward its own target up to that target." };
+    }
     if (fr.status === "earned") {
       return { text: "Actual " + unit(fr.actual), val: fr.actual, measured: true,
         tip: fmtPctTrim(f.target > 0 ? fr.actual / f.target : 0) + " of the target" };
@@ -4612,8 +4642,10 @@
     "courses (the greater of 2 and 5%, capped at 10), and a noncredit Career Exploration and CPL Portfolio course " +
     "developed, adapted or documented, designed to offer credit toward an academic pathway leading to career " +
     "attainment.</li>" +
-    "<li>An exhibit counts when it is based on a noncredit course or certificate (credit by exam or a mirrored " +
-    "course), an industry credential, a not-for-credit course or certificate, or a portfolio.</li>" +
+    "<li>An exhibit counts when MAP lists its mode of learning as Noncredit and types it Credit By Exam, Industry " +
+    "Certification or Portfolio Review. An exhibit of any type also counts when it mirrors a noncredit course (its " +
+    "title, or the title of a credit course it targets, matches a CDCP course at the institution) or carries a " +
+    "credential the program&rsquo;s courses name.</li>" +
     "<li><strong>Reported, not funded:</strong> the count of former noncredit students awarded CPL credit, from the " +
     "college&rsquo;s own student information system, on the annual attestation.</li>" +
     "</ul>"; }
@@ -10744,7 +10776,7 @@
       var pending = countTargetPending(null, p);
       var tgt = pending ? null : sysTarget(p, slot);
       var fr = earnFraction(null, p);
-      var act = actualCountOf({ fr: fr, target: tgt }, p);
+      var act = actualCountOf({ fr: fr, target: tgt, statewide: true }, p);
       var keys = (p.goals || []).filter(function (k) { return !!goalByKey(k); });
       var titleHtml = ro ? esc(p.title)
         : edText("nc-title", p.title, { slot: slot, idx: i, cls: "cplfund-prio-title-input", label: p.label + " title", placeholder: "Title" });
@@ -10782,8 +10814,8 @@
           (ro ? "" : ncRuleEditHtml(slot, i, p)) +
           '<p class="nums">' + esc(countTargetWords(null, p)) + "</p>") +
         cardSectionHtml("Progress", q.ncCap > 0 ? fmtMoney(q.ncEarned) + " &middot; " + fmtPctTrim(q.ncEarned / q.ncCap) : "TBA",
-          '<p class="nums dk"' + (act.measured ? "" : ' title="' + esc(TBA_TIP) + '"') + ">" +
-            (act.measured ? esc(act.text) + " statewide." : "Actual: TBA.") + "</p>" +
+          '<p class="nums dk"' + (act.measured ? (act.statewide ? ' title="' + esc(act.tip) + '"' : "") : ' title="' + esc(TBA_TIP) + '"') + ">" +
+            (act.measured ? esc(act.text) + (act.statewide ? "." : " statewide.") : "Actual: TBA.") + "</p>" +
           (q.ncCap > 0
             ? '<p class="nums cplfund-earned-line" title="' + esc("Demonstrated: what institutions have demonstrated statewide on this outcome to date, whether or not each has met the noncredit share's minimum conditions. Total Possible: the noncredit funding on this outcome, every institution's share added up.") + '">' +
               "Demonstrated: <strong>" + fmtMoney(q.ncEarned) + "</strong> of " + fmtMoney(q.ncCap) +
@@ -12021,7 +12053,7 @@
     // ncSourceByMilestone() never pairs an origination twin onto them, and
     // prioGoals() reads the outcome's own stored goals instead.
     nc_exh:    { label: "Exhibits built or adopted for the noncredit program", unit: "count", lane: "nc", milestone: "exhibit", outcome: true,
-                 basis: "MAP exhibits credited to the institution's noncredit program: MAP lists its mode of learning as Noncredit, the exhibit names a noncredit course, its target course mirrors a noncredit course, its credential is one the program's courses name, or the college lists it on its noncredit attestation; an adopted statewide exhibit counts" },
+                 basis: "MAP exhibits credited to the institution's noncredit program: MAP lists its mode of learning as Noncredit and types it Credit By Exam, Industry Certification or Portfolio Review; or, of any type, the exhibit names a noncredit course, its target course mirrors a noncredit course, its credential is one the program's courses name, or the college lists it on its noncredit attestation; an adopted statewide exhibit counts" },
     nc_course: { label: "Noncredit CPL portfolio-development course", unit: "count", lane: "nc", milestone: "course", outcome: true,
                  basis: "a noncredit CPL portfolio-development course chaptered in a CDCP program in COCI (the college attests its control number; the COCI sync confirms it)" },
     // The denominator of NC-1's target rule, never a measure a priority pins.
@@ -14699,7 +14731,7 @@
         // institutions' summed, the target TBA while no denominator has landed.
         ncOut: ncFunds > 0.5 && outcomes ? { prios: agg.ncPs, figures: function (p, i) {
           var q = agg.perNc[i] || pp0;
-          return { target: countTargetPending(null, p) ? null : q.ncTarget, fr: earnFraction(null, p),
+          return { target: countTargetPending(null, p) ? null : q.ncTarget, fr: earnFraction(null, p), statewide: true,
             maxFunds: q.ncCap, actualFunds: q.ncEarned };
         } } : null,
         // Gray while no institution qualifies yet, as the Statewide row reads.

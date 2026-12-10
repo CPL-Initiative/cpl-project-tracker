@@ -23,7 +23,13 @@
 --                        true when MAP lists its mode of learning as Noncredit
 --                        (N) (2026-11-12; chatbox_exhibits is refreshed nightly
 --                        by chatbox/sync_chatbox_exhibits.py, and the targets
---                        read every course, where S471 read a sample of five)
+--                        read every course, where S471 read a sample of five);
+--                        cpl_type is MAP's CPL type (Credit By Exam, Industry
+--                        Certification, Portfolio Review, Standardized
+--                        Assessment, Military, Other; a blank is stored as
+--                        Other). The builder's mode-of-learning channel counts
+--                        only the first three (Sam, 2026-12-10, #4510; applied by
+--                        kb/migrations/2026-12-10_s791_cpl_funding_nc_counts_cpl_type.sql)
 --     attestations       this fiscal year's standing attestations: the exhibits
 --                        and the portfolio course the strike team named
 --     portfolio_courses  each attested control number COCI confirms: a CDCP
@@ -55,6 +61,7 @@ as $$
            min(exhibit_id::text) as exhibit_id, min(exhibit_title) as title,
            min(public.cpl_course_title_norm(exhibit_title)) as title_norm,
            coalesce(bool_or(learning_mode ~ '\(N\)\s*$'), false) as nc_mode,
+           min(cpl_type) as cpl_type,
            array_agg(distinct code) filter (where code is not null) as codes
     from public.chatbox_exhibits
     left join lateral unnest(case when cardinality(courses) > 0 then courses else sample_courses end) as code on true
@@ -68,7 +75,7 @@ as $$
     group by 1, 2
   ),
   ext as (
-    select ex.college, ex.xid, ex.exhibit_id, ex.title, ex.title_norm, ex.nc_mode, coalesce(tgt.targets, '{}') as targets
+    select ex.college, ex.xid, ex.exhibit_id, ex.title, ex.title_norm, ex.nc_mode, ex.cpl_type, coalesce(tgt.targets, '{}') as targets
     from ex left join tgt on tgt.college = ex.college and tgt.xid = ex.xid
   ),
   att as (
@@ -88,7 +95,7 @@ as $$
     'exhibits_synced_at', (select max(synced_at) from public.chatbox_exhibits),
     'institutions', coalesce((select jsonb_agg(jsonb_build_object('college', college, 'cdcp', cdcp, 'titles', to_jsonb(titles)) order by college) from inst), '[]'),
     'exhibits', coalesce((select jsonb_agg(jsonb_build_object('college', college, 'xid', xid, 'exhibit_id', exhibit_id, 'title', title,
-                          'title_norm', title_norm, 'nc_mode', nc_mode, 'targets', to_jsonb(targets)) order by college, xid) from ext), '[]'),
+                          'title_norm', title_norm, 'nc_mode', nc_mode, 'cpl_type', cpl_type, 'targets', to_jsonb(targets)) order by college, xid) from ext), '[]'),
     'attestations', coalesce((select jsonb_agg(jsonb_build_object('college', college, 'status', status,
                           'exhibits', attested_exhibits, 'portfolio_course', portfolio_course) order by college) from att), '[]'),
     'portfolio_courses', coalesce((select jsonb_agg(jsonb_build_object('college', college, 'control_number', control_number)
