@@ -424,6 +424,29 @@ PDF_ROAD_CONFIDENCE = 90
 # table's heading falls in is cut there and every item after it, the table's own units, drops; an item's assessment
 # trailer is cut), and counts both (PDF_CUT, printed per load). The filed read stays as read.
 PDF_CUT = {"items": 0, "dropped": 0}
+# Butte College alone: its course outline objectives also load as SLOs (Sam, 2026-12-09 4:44 PM PT, relayed by COBIx
+# on #4476: "go ahead and count their objectives as outcomes as well"; Butte's SLO Committee defines a course's SLOs
+# as its outline objectives). Each Butte course whose outline printed objectives and no SLOs gets its objective row
+# as every college does, and a copy of the same items as an SLO row under OBJECTIVES_AS_SLOS's flag and confidence,
+# so one filter on the flag removes the batch; the objective row keeps its own confidence and flags. Keyed by the
+# read's host folder and the college the row is for: no other college's Objectives heading reads as SLOs (S771's
+# objectives_lead_in, #4141, stands everywhere else). A course with no objectives gets no SLO row and its skip
+# says so (OBJECTIVES_AS_SLOS_GAP): the record stays, its gap noted.
+OBJECTIVES_AS_SLOS = {"butte": {"college": "Butte College", "flag": "source_butte_objectives_as_slos",
+                                "confidence": 80}}
+OBJECTIVES_AS_SLOS_GAP = "no SLOs and no objectives"
+COPIED = {"rows": 0}
+
+
+def objectives_as_slos(host: str, college: str | None) -> dict | None:
+    """The copy rule for this read's host and this college, or None: Butte College's rows from Butte's host only."""
+    rule = OBJECTIVES_AS_SLOS.get(host)
+    return rule if rule and college == rule["college"] else None
+
+
+def prints_slos(r: dict) -> bool:
+    """True when the outline printed SLOs of its own, which stand: objectives are copied only where it printed none."""
+    return bool(r.get("outcomes") or any(g.get("outcomes") for g in r.get("groups") or []))
 
 
 def pdf_cut(r: dict) -> dict:
@@ -490,7 +513,8 @@ def skip_lines(skipped: list[dict]) -> list[str]:
         out.append("  skipped %s (%s)%s: %s" % (s.get("course_code") or "-",
                                                 "course id %s" % cid if cid else "no course id in the read", where,
                                                 s.get("why") or "no reason recorded (status %s, shape %s)"
-                                                % (s.get("status"), s.get("shape"))))
+                                                % (s.get("status"), s.get("shape")))
+                   + ("; gap noted: %s" % s["gap"] if s.get("gap") else ""))
     return out
 
 
@@ -504,9 +528,10 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
     DROPPED.update(lines=0, rows=0)
     ROWS_IN.update(rows=0)
     PDF_CUT.update(items=0, dropped=0)
+    COPIED.update(rows=0)
     LABEL_CLEANED.update(colon=0, scans=0, part=0, placeholder=0, note=0, rows=0)
 
-    def add(college, r, block, d, kind="slo", sister=False):
+    def add(college, r, block, d, kind="slo", sister=False, copied=None):
         if host in LABEL_CLEAN_HOSTS:
             cleaned = label_clean(block)
             if cleaned is None:
@@ -545,6 +570,12 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
             flags = list(rows[-1].get("flags") or [])
             rows[-1].update(confidence=SISTER_CONFIDENCE,
                             flags=flags + ([SISTER_LISTED] if SISTER_LISTED not in flags else []))
+        if copied:
+            # The SLO row copied from the objectives (OBJECTIVES_AS_SLOS): its own flag and confidence.
+            flags = list(rows[-1].get("flags") or [])
+            rows[-1].update(confidence=copied["confidence"],
+                            flags=flags + ([copied["flag"]] if copied["flag"] not in flags else []))
+            COPIED["rows"] += 1
 
     def add_objectives(colleges, r, d):
         """The course objectives a page printed (Sam, 2026-11-02), one row per college beside its SLOs; a read
@@ -558,6 +589,9 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
                  "maps_to": None, "shape": "list" if len(items) > 1 else "paragraph", "fingerprint": fingerprint(items)}
         for college in colleges:
             add(college, r, block, d, kind="objective")
+            rule = objectives_as_slos(host, college)
+            if rule and not prints_slos(r):
+                add(college, r, block, d, kind="slo", copied=rule)
         if r.get("shape") != "groups":
             for college in sister_listed(host, r, names):
                 later.append((college, r, block, d, "objective"))
@@ -625,8 +659,15 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
             if not slo_read and r.get("status") == 200:
                 continue
             if r.get("status") != 200 or r.get("shape") not in ("list", "paragraph") or not r.get("outcomes"):
-                skipped.append({"course_code": r.get("code"), "status": r.get("status"), "shape": r.get("shape"),
-                                "course_id": r.get("course_id"), "why": no_slo_why(r)})
+                copy_to = [c for c in (colleges_for(host, r, names) if r.get("status") == 200 else [])
+                           if objectives_as_slos(host, c)]
+                if copy_to and r.get("objectives"):
+                    continue   # its objectives loaded as the SLO row too (add_objectives): no skip
+                skip = {"course_code": r.get("code"), "status": r.get("status"), "shape": r.get("shape"),
+                        "course_id": r.get("course_id"), "why": no_slo_why(r)}
+                if copy_to:
+                    skip["gap"] = OBJECTIVES_AS_SLOS_GAP
+                skipped.append(skip)
                 continue
             if r.get("fingerprint") != fingerprint(r["outcomes"]):
                 raise SystemExit("%s: the filed fingerprint does not match its outcomes" % r.get("code"))
@@ -775,6 +816,10 @@ def main(argv=None) -> int:
     print("rows in: %d; rows filed: %d (%d items); rows skipped: %d%s"
           % (ROWS_IN["rows"], len(rows), sum(len(r["outcomes"]) for r in rows), len(skipped),
              "".join("; %s %d" % (f, n) for f, n in sorted(flag_counts(rows).items()))))
+    if COPIED["rows"]:
+        print("SLO rows copied from the outline's objectives (%s): %d"
+              % (OBJECTIVES_AS_SLOS[a.host]["flag"] if a.host in OBJECTIVES_AS_SLOS else "objectives as SLOs",
+                 COPIED["rows"]))
     if PDF_CUT["items"]:
         print("PDF items changed by the cut at the content table or the assessment trailer: %(items)d; of them "
               "dropped (the table's own units, or left empty): %(dropped)d" % PDF_CUT)

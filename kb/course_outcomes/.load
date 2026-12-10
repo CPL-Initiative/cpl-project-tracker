@@ -1,2 +1,2 @@
-host=monterey_peninsula_handover
-run=2026-12-09T17:45Z S787 Monterey Peninsula College, COR library, Sam's hand-over (#4452; read 20261209163629, 1 part; source_kind course_outline; dry run 2,459 rows: 1,226 SLO with 2,989 items, 1,233 objective with 7,928 items, 10 skipped with reasons; ENGL 2 and POLS 90 held; insert-only)
+host=butte
+run=2026-12-10T08:40Z S788n Butte College, first outline load (#4476; read 48490034710, 1 part, 619 of 619 courses answered 200; report 213 Course Outline; dry run 1,238 rows: 619 objective with 4,200 items, 619 SLO copied from the objectives under source_butte_objectives_as_slos at confidence 80, Sam Dec 9 4:44 PM PT; 0 skipped; the 8 record courses with no outline on the index are gaps noted; insert-only)

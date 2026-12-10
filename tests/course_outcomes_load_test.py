@@ -532,6 +532,93 @@ def _():
     assert not passed, "mutants the gate lets through: %s" % passed
 
 
+def butte_read(named_by=("butte",), host="butte.curriqunet.com"):
+    """A read as the reader files Butte's report 213: Objectives and no SLOs on two courses, neither on a third,
+    and a fourth whose outline printed SLOs of its own."""
+    def row(code, cid, objectives, outcomes=()):
+        objectives, outcomes = list(objectives), list(outcomes)
+        return {"code": code, "title": code + " title", "course_id": cid, "named_by": list(named_by),
+                "report": "https://%s/DynamicReports/AllFieldsReportByEntity/%d?entityType=Course&reportId=213"
+                          % (host, cid),
+                "status": 200, "shape": "list" if outcomes else "none", "outcomes": outcomes,
+                "heading": "Student Learning Outcomes" if outcomes else None, "lead": None,
+                "fingerprint": load.fingerprint(outcomes) if outcomes else None,
+                "objectives": objectives, "objectives_heading": "Objectives" if objectives else None,
+                "objectives_lead": "Upon successful completion of this course, the student will be able to:"
+                                   if objectives else None,
+                "objectives_fingerprint": load.fingerprint(objectives) if objectives else None}
+    d = {"run": "s788n_fixture", "system": "curriqunet", "rows": [
+        row("AB 20", 101, ["Identify sheet metal tools.", "Repair a dented panel."]),
+        row("ACCT 2", 102, ["Prepare financial statements."]),
+        row("ART 99", 103, []),
+        row("BIOL 1", 104, ["Describe cell structure."], ["Explain the cell cycle.", "Use a microscope."])]}
+    f = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False)
+    json.dump(d, f)
+    f.close()
+    return f.name
+
+
+@check("GUARD: Butte College's objectives also load as SLOs (Sam, 2026-12-09, #4476): each course with objectives and "
+       "no printed SLOs gives one objective row and one SLO row with the same items, the SLO row alone flagged "
+       "source_butte_objectives_as_slos at confidence 80; a course with no objectives gives no SLO row and its skip "
+       "notes the gap; a course that printed SLOs keeps them and gets no copy (S788n)")
+def _():
+    path = butte_read()
+    try:
+        rows, skipped = load.rows_from([path], "butte")
+    finally:
+        os.unlink(path)
+    flag = "source_butte_objectives_as_slos"
+    assert load.OBJECTIVES_AS_SLOS == {"butte": {"college": "Butte College", "flag": flag, "confidence": 80}}
+    assert {r["college"] for r in rows} == {"Butte College"}
+    by = {}
+    for r in rows:
+        by.setdefault(r["course_code"], []).append(r)
+    for code, n in (("AB 20", 2), ("ACCT 2", 1)):
+        kinds = sorted(r["kind"] for r in by[code])
+        assert kinds == ["objective", "slo"], (code, kinds)
+        obj = [r for r in by[code] if r["kind"] == "objective"][0]
+        slo = [r for r in by[code] if r["kind"] == "slo"][0]
+        assert slo["outcomes"] == obj["outcomes"] and len(slo["outcomes"]) == n, code
+        assert slo["fingerprint"] == obj["fingerprint"] and slo["heading"] == "Objectives", code
+        assert slo["flags"] == [flag] and slo["confidence"] == 80, (code, slo.get("flags"), slo.get("confidence"))
+        assert "confidence" not in obj and not obj.get("flags"), "the objective row keeps its own confidence and flags"
+    assert "ART 99" not in by, "no objectives: no SLO row and no objective row"
+    gap = [s for s in skipped if s["course_code"] == "ART 99"]
+    assert len(gap) == 1 and gap[0]["gap"] == "no SLOs and no objectives" and gap[0]["course_id"] == 103, skipped
+    assert "gap noted: no SLOs and no objectives" in load.skip_lines(gap)[0]
+    assert [s["course_code"] for s in skipped] == ["ART 99"], "a course whose objectives were copied is no skip"
+    bio = by["BIOL 1"]
+    assert sorted(r["kind"] for r in bio) == ["objective", "slo"]
+    printed = [r for r in bio if r["kind"] == "slo"][0]
+    assert printed["outcomes"] == ["Explain the cell cycle.", "Use a microscope."] and not printed.get("flags") \
+        and "confidence" not in printed, "SLOs the outline printed stand, unflagged"
+    assert load.COPIED["rows"] == 2 and load.flag_counts(rows) == {flag: 2}
+
+
+@check("GUARD: the copy is Butte's alone: the same read under another host folder, or for another college on Butte's "
+       "host, gives objective rows and no copied SLO row, and its courses with no SLOs stay listed as skips (#4141's "
+       "rule, an Objectives heading is not SLOs, stands for every other college)")
+def _():
+    flag = "source_butte_objectives_as_slos"
+    for host, named in (("rccd", ("butte",)), ("shasta", ("butte",)), ("butte", ("shasta",)), ("", ("butte",))):
+        path = butte_read(named)
+        try:
+            rows, skipped = load.rows_from([path], host)
+        finally:
+            os.unlink(path)
+        assert rows, (host, named)
+        assert not [r for r in rows if flag in (r.get("flags") or [])], (host, named)
+        slos = [(r["course_code"]) for r in rows if r["kind"] == "slo"]
+        assert slos == ["BIOL 1"], "only the SLOs the outline printed: %s under %s for %s" % (slos, host, named)
+        assert sorted(r["course_code"] for r in rows if r["kind"] == "objective") == ["AB 20", "ACCT 2", "BIOL 1"]
+        assert sorted(s["course_code"] for s in skipped) == ["AB 20", "ACCT 2", "ART 99"], (host, skipped)
+        assert not [s for s in skipped if s.get("gap")], (host, named)
+        assert load.COPIED["rows"] == 0
+    assert load.objectives_as_slos("butte", "Butte College") and not load.objectives_as_slos("butte", "Shasta College")
+    assert not load.objectives_as_slos("shasta", "Butte College") and not load.objectives_as_slos("butte", None)
+
+
 def main():
     failed = 0
     for i, (name, fn) in enumerate(checks, 1):

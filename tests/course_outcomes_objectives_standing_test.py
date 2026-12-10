@@ -251,6 +251,11 @@ def _():
         # answered stand in for the SLO pages, so the same bar holds them to objectives on most pages.
         if urllib.parse.urlparse(docs[0].get("host") or "").netloc.lower() in read.OBJECTIVES_ONLY_HOSTS:
             slo = [r for r in rows if r.get("status") == 200]
+        # A host folder whose objectives the load also files as SLOs (Butte College, Sam 2026-12-09;
+        # load.OBJECTIVES_AS_SLOS) prints no SLOs of its own either: when its read holds no SLO page, the pages that
+        # answered stand in the same way, held to objectives on most of them. A page that prints SLOs keeps the bar.
+        if not slo and host in load.OBJECTIVES_AS_SLOS:
+            slo = [r for r in rows if r.get("status") == 200]
         assert slo, (host, slug, "no SLO pages")
         # A page from a report whose template prints no objectives section is not counted (Feather River's 485, S689).
         slo = [r for r in slo if read.prints_objectives(r.get("report"))]

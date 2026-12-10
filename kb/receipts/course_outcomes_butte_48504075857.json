@@ -1,0 +1,8121 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "butte",
+ "load_run": "48504075857",
+ "reads": [
+  "kb/course_outcomes/butte/read_48490034710_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "posted": 1238,
+ "inserted": 1238,
+ "kept": 0,
+ "skipped": 0,
+ "skipped_rows": [],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 125491,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AB 15"
+  },
+  {
+   "id": 125492,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AB 15"
+  },
+  {
+   "id": 125493,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AB 20"
+  },
+  {
+   "id": 125494,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AB 20"
+  },
+  {
+   "id": 125495,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AB 22"
+  },
+  {
+   "id": 125496,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AB 22"
+  },
+  {
+   "id": 125497,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AB 25"
+  },
+  {
+   "id": 125498,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AB 25"
+  },
+  {
+   "id": 125499,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AB 26"
+  },
+  {
+   "id": 125500,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AB 26"
+  },
+  {
+   "id": 125501,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AB 50"
+  },
+  {
+   "id": 125502,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AB 50"
+  },
+  {
+   "id": 125503,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AB 51"
+  },
+  {
+   "id": 125504,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AB 51"
+  },
+  {
+   "id": 125505,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AB 54"
+  },
+  {
+   "id": 125506,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AB 54"
+  },
+  {
+   "id": 125507,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ACCT 100"
+  },
+  {
+   "id": 125508,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ACCT 100"
+  },
+  {
+   "id": 125509,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ACCT 110"
+  },
+  {
+   "id": 125510,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ACCT 110"
+  },
+  {
+   "id": 125511,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ACCT 2"
+  },
+  {
+   "id": 125512,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ACCT 2"
+  },
+  {
+   "id": 125513,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ACCT 20"
+  },
+  {
+   "id": 125514,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ACCT 20"
+  },
+  {
+   "id": 125515,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ACCT 30"
+  },
+  {
+   "id": 125516,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ACCT 30"
+  },
+  {
+   "id": 125517,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ACCT 4"
+  },
+  {
+   "id": 125518,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ACCT 4"
+  },
+  {
+   "id": 125519,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AET 22"
+  },
+  {
+   "id": 125520,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AET 22"
+  },
+  {
+   "id": 125521,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AET 26"
+  },
+  {
+   "id": 125522,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AET 26"
+  },
+  {
+   "id": 125523,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AET 30"
+  },
+  {
+   "id": 125524,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AET 30"
+  },
+  {
+   "id": 125525,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AET 34"
+  },
+  {
+   "id": 125526,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AET 34"
+  },
+  {
+   "id": 125527,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AET 35"
+  },
+  {
+   "id": 125528,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AET 35"
+  },
+  {
+   "id": 125529,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AET 36"
+  },
+  {
+   "id": 125530,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AET 36"
+  },
+  {
+   "id": 125531,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AET 38"
+  },
+  {
+   "id": 125532,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AET 38"
+  },
+  {
+   "id": 125533,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AET 43"
+  },
+  {
+   "id": 125534,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AET 43"
+  },
+  {
+   "id": 125535,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AET 44"
+  },
+  {
+   "id": 125536,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AET 44"
+  },
+  {
+   "id": 125537,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AGS 10"
+  },
+  {
+   "id": 125538,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AGS 10"
+  },
+  {
+   "id": 125539,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AGS 20"
+  },
+  {
+   "id": 125540,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AGS 20"
+  },
+  {
+   "id": 125541,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AGS 30"
+  },
+  {
+   "id": 125542,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AGS 30"
+  },
+  {
+   "id": 125543,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AGS 40"
+  },
+  {
+   "id": 125544,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AGS 40"
+  },
+  {
+   "id": 125545,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AGS 45"
+  },
+  {
+   "id": 125546,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AGS 45"
+  },
+  {
+   "id": 125547,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AGS 50"
+  },
+  {
+   "id": 125548,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AGS 50"
+  },
+  {
+   "id": 125549,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AGS 51"
+  },
+  {
+   "id": 125550,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AGS 51"
+  },
+  {
+   "id": 125551,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AGS 75"
+  },
+  {
+   "id": 125552,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AGS 75"
+  },
+  {
+   "id": 125553,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AGS 99"
+  },
+  {
+   "id": 125554,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AGS 99"
+  },
+  {
+   "id": 125555,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AJ 1"
+  },
+  {
+   "id": 125556,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AJ 1"
+  },
+  {
+   "id": 125557,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AJ 10"
+  },
+  {
+   "id": 125558,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AJ 10"
+  },
+  {
+   "id": 125559,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AJ 11"
+  },
+  {
+   "id": 125560,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AJ 11"
+  },
+  {
+   "id": 125561,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AJ 13"
+  },
+  {
+   "id": 125562,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AJ 13"
+  },
+  {
+   "id": 125563,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AJ 14"
+  },
+  {
+   "id": 125564,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AJ 14"
+  },
+  {
+   "id": 125565,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AJ 2"
+  },
+  {
+   "id": 125566,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AJ 2"
+  },
+  {
+   "id": 125567,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AJ 3"
+  },
+  {
+   "id": 125568,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AJ 3"
+  },
+  {
+   "id": 125569,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AJ 4"
+  },
+  {
+   "id": 125570,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AJ 4"
+  },
+  {
+   "id": 125571,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AJ 6"
+  },
+  {
+   "id": 125572,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AJ 6"
+  },
+  {
+   "id": 125573,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AJ 8"
+  },
+  {
+   "id": 125574,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AJ 8"
+  },
+  {
+   "id": 125575,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AJ 99"
+  },
+  {
+   "id": 125576,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AJ 99"
+  },
+  {
+   "id": 125577,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AJLE 100"
+  },
+  {
+   "id": 125578,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AJLE 100"
+  },
+  {
+   "id": 125579,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AJLE 130"
+  },
+  {
+   "id": 125580,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AJLE 130"
+  },
+  {
+   "id": 125581,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AJLE 140"
+  },
+  {
+   "id": 125582,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AJLE 140"
+  },
+  {
+   "id": 125583,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AJLE 141"
+  },
+  {
+   "id": 125584,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AJLE 141"
+  },
+  {
+   "id": 125585,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ALH 104"
+  },
+  {
+   "id": 125586,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ALH 104"
+  },
+  {
+   "id": 125587,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ALH 3"
+  },
+  {
+   "id": 125588,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ALH 3"
+  },
+  {
+   "id": 125589,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ALH 5"
+  },
+  {
+   "id": 125590,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ALH 5"
+  },
+  {
+   "id": 125591,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ALH 6"
+  },
+  {
+   "id": 125592,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ALH 6"
+  },
+  {
+   "id": 125593,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ANTH 13"
+  },
+  {
+   "id": 125594,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ANTH 13"
+  },
+  {
+   "id": 125595,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ANTH 14"
+  },
+  {
+   "id": 125596,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ANTH 14"
+  },
+  {
+   "id": 125597,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ANTH 16"
+  },
+  {
+   "id": 125598,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ANTH 16"
+  },
+  {
+   "id": 125599,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ANTH 32"
+  },
+  {
+   "id": 125600,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ANTH 32"
+  },
+  {
+   "id": 125601,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ANTH 33"
+  },
+  {
+   "id": 125602,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ANTH 33"
+  },
+  {
+   "id": 125603,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ANTH 4"
+  },
+  {
+   "id": 125604,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ANTH 4"
+  },
+  {
+   "id": 125605,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ANTH C1001"
+  },
+  {
+   "id": 125606,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ANTH C1001"
+  },
+  {
+   "id": 125607,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ART 1"
+  },
+  {
+   "id": 125608,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ART 1"
+  },
+  {
+   "id": 125609,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ART 14"
+  },
+  {
+   "id": 125610,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ART 14"
+  },
+  {
+   "id": 125611,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ART 17"
+  },
+  {
+   "id": 125612,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ART 17"
+  },
+  {
+   "id": 125613,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ART 23"
+  },
+  {
+   "id": 125614,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ART 23"
+  },
+  {
+   "id": 125615,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ART 3"
+  },
+  {
+   "id": 125616,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ART 3"
+  },
+  {
+   "id": 125617,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ART 31"
+  },
+  {
+   "id": 125618,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ART 31"
+  },
+  {
+   "id": 125619,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ART 32"
+  },
+  {
+   "id": 125620,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ART 32"
+  },
+  {
+   "id": 125621,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ART 34"
+  },
+  {
+   "id": 125622,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ART 34"
+  },
+  {
+   "id": 125623,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ART 35"
+  },
+  {
+   "id": 125624,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ART 35"
+  },
+  {
+   "id": 125625,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ART 36"
+  },
+  {
+   "id": 125626,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ART 36"
+  },
+  {
+   "id": 125627,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ART 5"
+  },
+  {
+   "id": 125628,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ART 5"
+  },
+  {
+   "id": 125629,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ART 50"
+  },
+  {
+   "id": 125630,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ART 50"
+  },
+  {
+   "id": 125631,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ART 52"
+  },
+  {
+   "id": 125632,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ART 52"
+  },
+  {
+   "id": 125633,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ART 54"
+  },
+  {
+   "id": 125634,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ART 54"
+  },
+  {
+   "id": 125635,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ART 56"
+  },
+  {
+   "id": 125636,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ART 56"
+  },
+  {
+   "id": 125637,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ART 6"
+  },
+  {
+   "id": 125638,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ART 6"
+  },
+  {
+   "id": 125639,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ART 60"
+  },
+  {
+   "id": 125640,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ART 60"
+  },
+  {
+   "id": 125641,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ART 7"
+  },
+  {
+   "id": 125642,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ART 7"
+  },
+  {
+   "id": 125643,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ART 70"
+  },
+  {
+   "id": 125644,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ART 70"
+  },
+  {
+   "id": 125645,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ART 8"
+  },
+  {
+   "id": 125646,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ART 8"
+  },
+  {
+   "id": 125647,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ART 81"
+  },
+  {
+   "id": 125648,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ART 81"
+  },
+  {
+   "id": 125649,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ART 9"
+  },
+  {
+   "id": 125650,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ART 9"
+  },
+  {
+   "id": 125651,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ART 99"
+  },
+  {
+   "id": 125652,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ART 99"
+  },
+  {
+   "id": 125653,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 125654,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 125655,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 125656,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 125657,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ASL 1"
+  },
+  {
+   "id": 125658,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ASL 1"
+  },
+  {
+   "id": 125659,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ASL 2"
+  },
+  {
+   "id": 125660,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ASL 2"
+  },
+  {
+   "id": 125661,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ASL 3"
+  },
+  {
+   "id": 125662,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ASL 3"
+  },
+  {
+   "id": 125663,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ASL 4"
+  },
+  {
+   "id": 125664,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ASL 4"
+  },
+  {
+   "id": 125665,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ASTR C1000"
+  },
+  {
+   "id": 125666,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ASTR C1000"
+  },
+  {
+   "id": 125667,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AUT 20"
+  },
+  {
+   "id": 125668,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AUT 20"
+  },
+  {
+   "id": 125669,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AUT 21"
+  },
+  {
+   "id": 125670,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AUT 21"
+  },
+  {
+   "id": 125671,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AUT 22"
+  },
+  {
+   "id": 125672,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AUT 22"
+  },
+  {
+   "id": 125673,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AUT 23"
+  },
+  {
+   "id": 125674,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AUT 23"
+  },
+  {
+   "id": 125675,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AUT 30"
+  },
+  {
+   "id": 125676,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AUT 30"
+  },
+  {
+   "id": 125677,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AUT 31"
+  },
+  {
+   "id": 125678,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AUT 31"
+  },
+  {
+   "id": 125679,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AUT 52"
+  },
+  {
+   "id": 125680,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AUT 52"
+  },
+  {
+   "id": 125681,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AUT 53"
+  },
+  {
+   "id": 125682,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AUT 53"
+  },
+  {
+   "id": 125683,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AUT 56"
+  },
+  {
+   "id": 125684,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AUT 56"
+  },
+  {
+   "id": 125685,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AUT 57"
+  },
+  {
+   "id": 125686,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AUT 57"
+  },
+  {
+   "id": 125687,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AUT 6"
+  },
+  {
+   "id": 125688,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AUT 6"
+  },
+  {
+   "id": 125689,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AUT 60"
+  },
+  {
+   "id": 125690,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AUT 60"
+  },
+  {
+   "id": 125691,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AUT 7"
+  },
+  {
+   "id": 125692,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AUT 7"
+  },
+  {
+   "id": 125693,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AUT 73"
+  },
+  {
+   "id": 125694,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AUT 73"
+  },
+  {
+   "id": 125695,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AUT 74"
+  },
+  {
+   "id": 125696,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AUT 74"
+  },
+  {
+   "id": 125697,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AUT 8"
+  },
+  {
+   "id": 125698,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AUT 8"
+  },
+  {
+   "id": 125699,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AUT 81"
+  },
+  {
+   "id": 125700,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AUT 81"
+  },
+  {
+   "id": 125701,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AUT 82"
+  },
+  {
+   "id": 125702,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AUT 82"
+  },
+  {
+   "id": 125703,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AUT 83"
+  },
+  {
+   "id": 125704,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AUT 83"
+  },
+  {
+   "id": 125705,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "AUT 9"
+  },
+  {
+   "id": 125706,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "AUT 9"
+  },
+  {
+   "id": 125707,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BCIS 13"
+  },
+  {
+   "id": 125708,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BCIS 13"
+  },
+  {
+   "id": 125709,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BCIS 16"
+  },
+  {
+   "id": 125710,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BCIS 16"
+  },
+  {
+   "id": 125711,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BCIS 17"
+  },
+  {
+   "id": 125712,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BCIS 17"
+  },
+  {
+   "id": 125713,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BCIS 18"
+  },
+  {
+   "id": 125714,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BCIS 18"
+  },
+  {
+   "id": 125715,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BCIS 20"
+  },
+  {
+   "id": 125716,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BCIS 20"
+  },
+  {
+   "id": 125717,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BCIS 28"
+  },
+  {
+   "id": 125718,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BCIS 28"
+  },
+  {
+   "id": 125719,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BCIS 33"
+  },
+  {
+   "id": 125720,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BCIS 33"
+  },
+  {
+   "id": 125721,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BCIS 46"
+  },
+  {
+   "id": 125722,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BCIS 46"
+  },
+  {
+   "id": 125723,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BCIS 50"
+  },
+  {
+   "id": 125724,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BCIS 50"
+  },
+  {
+   "id": 125725,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BCIS 51"
+  },
+  {
+   "id": 125726,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BCIS 51"
+  },
+  {
+   "id": 125727,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BCIS 59"
+  },
+  {
+   "id": 125728,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BCIS 59"
+  },
+  {
+   "id": 125729,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BCIS 60"
+  },
+  {
+   "id": 125730,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BCIS 60"
+  },
+  {
+   "id": 125731,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BCIS 70"
+  },
+  {
+   "id": 125732,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BCIS 70"
+  },
+  {
+   "id": 125733,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BCIS 81"
+  },
+  {
+   "id": 125734,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BCIS 81"
+  },
+  {
+   "id": 125735,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BCIS 85"
+  },
+  {
+   "id": 125736,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BCIS 85"
+  },
+  {
+   "id": 125737,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BCIS 99"
+  },
+  {
+   "id": 125738,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BCIS 99"
+  },
+  {
+   "id": 125739,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BIOL 10"
+  },
+  {
+   "id": 125740,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BIOL 10"
+  },
+  {
+   "id": 125741,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BIOL 15"
+  },
+  {
+   "id": 125742,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BIOL 15"
+  },
+  {
+   "id": 125743,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BIOL 2"
+  },
+  {
+   "id": 125744,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BIOL 2"
+  },
+  {
+   "id": 125745,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BIOL 20"
+  },
+  {
+   "id": 125746,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BIOL 20"
+  },
+  {
+   "id": 125747,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BIOL 21"
+  },
+  {
+   "id": 125748,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BIOL 21"
+  },
+  {
+   "id": 125749,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BIOL 41"
+  },
+  {
+   "id": 125750,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BIOL 41"
+  },
+  {
+   "id": 125751,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BIOL 42"
+  },
+  {
+   "id": 125752,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BIOL 42"
+  },
+  {
+   "id": 125753,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BIOL 43"
+  },
+  {
+   "id": 125754,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BIOL 43"
+  },
+  {
+   "id": 125755,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BIOL 5"
+  },
+  {
+   "id": 125756,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BIOL 5"
+  },
+  {
+   "id": 125757,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BIOL C1000"
+  },
+  {
+   "id": 125758,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BIOL C1000"
+  },
+  {
+   "id": 125759,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BUS 20"
+  },
+  {
+   "id": 125760,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BUS 20"
+  },
+  {
+   "id": 125761,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BUS 25"
+  },
+  {
+   "id": 125762,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BUS 25"
+  },
+  {
+   "id": 125763,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BUS 35"
+  },
+  {
+   "id": 125764,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BUS 35"
+  },
+  {
+   "id": 125765,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BUS 40"
+  },
+  {
+   "id": 125766,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BUS 40"
+  },
+  {
+   "id": 125767,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BUS 44"
+  },
+  {
+   "id": 125768,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BUS 44"
+  },
+  {
+   "id": 125769,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BUS 46"
+  },
+  {
+   "id": 125770,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BUS 46"
+  },
+  {
+   "id": 125771,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BUS 50"
+  },
+  {
+   "id": 125772,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BUS 50"
+  },
+  {
+   "id": 125773,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BUS 60"
+  },
+  {
+   "id": 125774,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BUS 60"
+  },
+  {
+   "id": 125775,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BUS 64"
+  },
+  {
+   "id": 125776,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BUS 64"
+  },
+  {
+   "id": 125777,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BUS 68"
+  },
+  {
+   "id": 125778,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BUS 68"
+  },
+  {
+   "id": 125779,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "BUS 8"
+  },
+  {
+   "id": 125780,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "BUS 8"
+  },
+  {
+   "id": 125781,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CDEV C1000"
+  },
+  {
+   "id": 125782,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CDEV C1000"
+  },
+  {
+   "id": 125783,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CDF 12"
+  },
+  {
+   "id": 125784,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CDF 12"
+  },
+  {
+   "id": 125785,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CDF 310"
+  },
+  {
+   "id": 125786,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CDF 310"
+  },
+  {
+   "id": 125787,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CDF 315"
+  },
+  {
+   "id": 125788,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CDF 315"
+  },
+  {
+   "id": 125789,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CDF 324"
+  },
+  {
+   "id": 125790,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CDF 324"
+  },
+  {
+   "id": 125791,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CDF 325"
+  },
+  {
+   "id": 125792,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CDF 325"
+  },
+  {
+   "id": 125793,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CDF 40"
+  },
+  {
+   "id": 125794,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CDF 40"
+  },
+  {
+   "id": 125795,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CDF 48"
+  },
+  {
+   "id": 125796,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CDF 48"
+  },
+  {
+   "id": 125797,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CDF 57"
+  },
+  {
+   "id": 125798,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CDF 57"
+  },
+  {
+   "id": 125799,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CDF 63"
+  },
+  {
+   "id": 125800,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CDF 63"
+  },
+  {
+   "id": 125801,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CDF 78"
+  },
+  {
+   "id": 125802,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CDF 78"
+  },
+  {
+   "id": 125803,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CDF 80"
+  },
+  {
+   "id": 125804,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CDF 80"
+  },
+  {
+   "id": 125805,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CHEM 1"
+  },
+  {
+   "id": 125806,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CHEM 1"
+  },
+  {
+   "id": 125807,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CHEM 11"
+  },
+  {
+   "id": 125808,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CHEM 11"
+  },
+  {
+   "id": 125809,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CHEM 2"
+  },
+  {
+   "id": 125810,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CHEM 2"
+  },
+  {
+   "id": 125811,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CHEM 21"
+  },
+  {
+   "id": 125812,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CHEM 21"
+  },
+  {
+   "id": 125813,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CHEM 51"
+  },
+  {
+   "id": 125814,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CHEM 51"
+  },
+  {
+   "id": 125815,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CHEM 52"
+  },
+  {
+   "id": 125816,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CHEM 52"
+  },
+  {
+   "id": 125817,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CMST 12"
+  },
+  {
+   "id": 125818,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CMST 12"
+  },
+  {
+   "id": 125819,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CMST 13"
+  },
+  {
+   "id": 125820,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CMST 13"
+  },
+  {
+   "id": 125821,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CMST 14"
+  },
+  {
+   "id": 125822,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CMST 14"
+  },
+  {
+   "id": 125823,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CMST 4"
+  },
+  {
+   "id": 125824,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CMST 4"
+  },
+  {
+   "id": 125825,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CMST 6"
+  },
+  {
+   "id": 125826,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CMST 6"
+  },
+  {
+   "id": 125827,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CMST 9"
+  },
+  {
+   "id": 125828,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CMST 9"
+  },
+  {
+   "id": 125829,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CNST 1"
+  },
+  {
+   "id": 125830,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CNST 1"
+  },
+  {
+   "id": 125831,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CNST 10"
+  },
+  {
+   "id": 125832,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CNST 10"
+  },
+  {
+   "id": 125833,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CNST 15"
+  },
+  {
+   "id": 125834,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CNST 15"
+  },
+  {
+   "id": 125835,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CNST 20"
+  },
+  {
+   "id": 125836,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CNST 20"
+  },
+  {
+   "id": 125837,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CNST 21"
+  },
+  {
+   "id": 125838,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CNST 21"
+  },
+  {
+   "id": 125839,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CNST 25"
+  },
+  {
+   "id": 125840,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CNST 25"
+  },
+  {
+   "id": 125841,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CNST 30"
+  },
+  {
+   "id": 125842,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CNST 30"
+  },
+  {
+   "id": 125843,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CNST 35"
+  },
+  {
+   "id": 125844,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CNST 35"
+  },
+  {
+   "id": 125845,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CNST 40"
+  },
+  {
+   "id": 125846,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CNST 40"
+  },
+  {
+   "id": 125847,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CNST 45"
+  },
+  {
+   "id": 125848,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CNST 45"
+  },
+  {
+   "id": 125849,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CNST 5"
+  },
+  {
+   "id": 125850,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CNST 5"
+  },
+  {
+   "id": 125851,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CNST 55"
+  },
+  {
+   "id": 125852,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CNST 55"
+  },
+  {
+   "id": 125853,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 125854,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 125855,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 125856,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 125857,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "COS 10"
+  },
+  {
+   "id": 125858,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "COS 10"
+  },
+  {
+   "id": 125859,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "COS 11"
+  },
+  {
+   "id": 125860,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "COS 11"
+  },
+  {
+   "id": 125861,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "COS 12"
+  },
+  {
+   "id": 125862,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "COS 12"
+  },
+  {
+   "id": 125863,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "COS 19"
+  },
+  {
+   "id": 125864,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "COS 19"
+  },
+  {
+   "id": 125865,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "COS 20"
+  },
+  {
+   "id": 125866,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "COS 20"
+  },
+  {
+   "id": 125867,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "COS 21"
+  },
+  {
+   "id": 125868,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "COS 21"
+  },
+  {
+   "id": 125869,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "COS 23"
+  },
+  {
+   "id": 125870,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "COS 23"
+  },
+  {
+   "id": 125871,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "COS 29"
+  },
+  {
+   "id": 125872,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "COS 29"
+  },
+  {
+   "id": 125873,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CSCI 10"
+  },
+  {
+   "id": 125874,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CSCI 10"
+  },
+  {
+   "id": 125875,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CSCI 11"
+  },
+  {
+   "id": 125876,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CSCI 11"
+  },
+  {
+   "id": 125877,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CSCI 17"
+  },
+  {
+   "id": 125878,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CSCI 17"
+  },
+  {
+   "id": 125879,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CSCI 18"
+  },
+  {
+   "id": 125880,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CSCI 18"
+  },
+  {
+   "id": 125881,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CSCI 19"
+  },
+  {
+   "id": 125882,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CSCI 19"
+  },
+  {
+   "id": 125883,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CSCI 2"
+  },
+  {
+   "id": 125884,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CSCI 2"
+  },
+  {
+   "id": 125885,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CSCI 20"
+  },
+  {
+   "id": 125886,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CSCI 20"
+  },
+  {
+   "id": 125887,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CSCI 21"
+  },
+  {
+   "id": 125888,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CSCI 21"
+  },
+  {
+   "id": 125889,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CSCI 22"
+  },
+  {
+   "id": 125890,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CSCI 22"
+  },
+  {
+   "id": 125891,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CSCI 25"
+  },
+  {
+   "id": 125892,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CSCI 25"
+  },
+  {
+   "id": 125893,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CSCI 26"
+  },
+  {
+   "id": 125894,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CSCI 26"
+  },
+  {
+   "id": 125895,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CSCI 31"
+  },
+  {
+   "id": 125896,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CSCI 31"
+  },
+  {
+   "id": 125897,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CSCI 32"
+  },
+  {
+   "id": 125898,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CSCI 32"
+  },
+  {
+   "id": 125899,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CSCI 36"
+  },
+  {
+   "id": 125900,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CSCI 36"
+  },
+  {
+   "id": 125901,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CSCI 4"
+  },
+  {
+   "id": 125902,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CSCI 4"
+  },
+  {
+   "id": 125903,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CSCI 41"
+  },
+  {
+   "id": 125904,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CSCI 41"
+  },
+  {
+   "id": 125905,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CSCI 42"
+  },
+  {
+   "id": 125906,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CSCI 42"
+  },
+  {
+   "id": 125907,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CSCI 49"
+  },
+  {
+   "id": 125908,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CSCI 49"
+  },
+  {
+   "id": 125909,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CSCI 5"
+  },
+  {
+   "id": 125910,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CSCI 5"
+  },
+  {
+   "id": 125911,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CSCI 50"
+  },
+  {
+   "id": 125912,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CSCI 50"
+  },
+  {
+   "id": 125913,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CSCI 52"
+  },
+  {
+   "id": 125914,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CSCI 52"
+  },
+  {
+   "id": 125915,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CSCI 65"
+  },
+  {
+   "id": 125916,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CSCI 65"
+  },
+  {
+   "id": 125917,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "CSCI 76"
+  },
+  {
+   "id": 125918,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "CSCI 76"
+  },
+  {
+   "id": 125919,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "DFT 12"
+  },
+  {
+   "id": 125920,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "DFT 12"
+  },
+  {
+   "id": 125921,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "DFT 16"
+  },
+  {
+   "id": 125922,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "DFT 16"
+  },
+  {
+   "id": 125923,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "DFT 2"
+  },
+  {
+   "id": 125924,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "DFT 2"
+  },
+  {
+   "id": 125925,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "DFT 4"
+  },
+  {
+   "id": 125926,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "DFT 4"
+  },
+  {
+   "id": 125927,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "DFT 45"
+  },
+  {
+   "id": 125928,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "DFT 45"
+  },
+  {
+   "id": 125929,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "DFT 46"
+  },
+  {
+   "id": 125930,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "DFT 46"
+  },
+  {
+   "id": 125931,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "DFT 8"
+  },
+  {
+   "id": 125932,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "DFT 8"
+  },
+  {
+   "id": 125933,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "DRAM 10"
+  },
+  {
+   "id": 125934,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "DRAM 10"
+  },
+  {
+   "id": 125935,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "DRAM 12"
+  },
+  {
+   "id": 125936,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "DRAM 12"
+  },
+  {
+   "id": 125937,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "DRAM 14"
+  },
+  {
+   "id": 125938,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "DRAM 14"
+  },
+  {
+   "id": 125939,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "DRAM 15"
+  },
+  {
+   "id": 125940,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "DRAM 15"
+  },
+  {
+   "id": 125941,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "DRAM 16"
+  },
+  {
+   "id": 125942,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "DRAM 16"
+  },
+  {
+   "id": 125943,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "DRAM 2"
+  },
+  {
+   "id": 125944,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "DRAM 2"
+  },
+  {
+   "id": 125945,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "DRAM 20"
+  },
+  {
+   "id": 125946,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "DRAM 20"
+  },
+  {
+   "id": 125947,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "DRAM 21"
+  },
+  {
+   "id": 125948,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "DRAM 21"
+  },
+  {
+   "id": 125949,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "DRAM 22"
+  },
+  {
+   "id": 125950,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "DRAM 22"
+  },
+  {
+   "id": 125951,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "DRAM 23"
+  },
+  {
+   "id": 125952,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "DRAM 23"
+  },
+  {
+   "id": 125953,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "DRAM 3"
+  },
+  {
+   "id": 125954,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "DRAM 3"
+  },
+  {
+   "id": 125955,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "DRAM 8"
+  },
+  {
+   "id": 125956,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "DRAM 8"
+  },
+  {
+   "id": 125957,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "DRAM 9"
+  },
+  {
+   "id": 125958,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "DRAM 9"
+  },
+  {
+   "id": 125959,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ECON 20"
+  },
+  {
+   "id": 125960,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ECON 20"
+  },
+  {
+   "id": 125961,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ECON 25"
+  },
+  {
+   "id": 125962,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ECON 25"
+  },
+  {
+   "id": 125963,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 125964,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 125965,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 125966,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 125967,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "EDUC 10"
+  },
+  {
+   "id": 125968,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "EDUC 10"
+  },
+  {
+   "id": 125969,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "EDUC 2"
+  },
+  {
+   "id": 125970,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "EDUC 2"
+  },
+  {
+   "id": 125971,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "EH 20"
+  },
+  {
+   "id": 125972,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "EH 20"
+  },
+  {
+   "id": 125973,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "EH 22"
+  },
+  {
+   "id": 125974,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "EH 22"
+  },
+  {
+   "id": 125975,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "EH 23"
+  },
+  {
+   "id": 125976,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "EH 23"
+  },
+  {
+   "id": 125977,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "EH 24"
+  },
+  {
+   "id": 125978,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "EH 24"
+  },
+  {
+   "id": 125979,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "EH 26"
+  },
+  {
+   "id": 125980,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "EH 26"
+  },
+  {
+   "id": 125981,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "EH 28"
+  },
+  {
+   "id": 125982,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "EH 28"
+  },
+  {
+   "id": 125983,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "EH 30"
+  },
+  {
+   "id": 125984,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "EH 30"
+  },
+  {
+   "id": 125985,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "EH 38"
+  },
+  {
+   "id": 125986,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "EH 38"
+  },
+  {
+   "id": 125987,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "EH 60"
+  },
+  {
+   "id": 125988,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "EH 60"
+  },
+  {
+   "id": 125989,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "EH 61"
+  },
+  {
+   "id": 125990,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "EH 61"
+  },
+  {
+   "id": 125991,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "EH 62"
+  },
+  {
+   "id": 125992,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "EH 62"
+  },
+  {
+   "id": 125993,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "EH 66"
+  },
+  {
+   "id": 125994,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "EH 66"
+  },
+  {
+   "id": 125995,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "EH 70"
+  },
+  {
+   "id": 125996,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "EH 70"
+  },
+  {
+   "id": 125997,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "EH 72"
+  },
+  {
+   "id": 125998,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "EH 72"
+  },
+  {
+   "id": 125999,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "EH 74"
+  },
+  {
+   "id": 126000,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "EH 74"
+  },
+  {
+   "id": 126001,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "EH 99"
+  },
+  {
+   "id": 126002,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "EH 99"
+  },
+  {
+   "id": 126003,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "EMS 170"
+  },
+  {
+   "id": 126004,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "EMS 170"
+  },
+  {
+   "id": 126005,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "EMS 171"
+  },
+  {
+   "id": 126006,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "EMS 171"
+  },
+  {
+   "id": 126007,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ENGL 10"
+  },
+  {
+   "id": 126008,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ENGL 10"
+  },
+  {
+   "id": 126009,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ENGL 14"
+  },
+  {
+   "id": 126010,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ENGL 14"
+  },
+  {
+   "id": 126011,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ENGL 15"
+  },
+  {
+   "id": 126012,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ENGL 15"
+  },
+  {
+   "id": 126013,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ENGL 16"
+  },
+  {
+   "id": 126014,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ENGL 16"
+  },
+  {
+   "id": 126015,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ENGL 20"
+  },
+  {
+   "id": 126016,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ENGL 20"
+  },
+  {
+   "id": 126017,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ENGL 25"
+  },
+  {
+   "id": 126018,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ENGL 25"
+  },
+  {
+   "id": 126019,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ENGL 26"
+  },
+  {
+   "id": 126020,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ENGL 26"
+  },
+  {
+   "id": 126021,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ENGL 31"
+  },
+  {
+   "id": 126022,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ENGL 31"
+  },
+  {
+   "id": 126023,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ENGL 35"
+  },
+  {
+   "id": 126024,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ENGL 35"
+  },
+  {
+   "id": 126025,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ENGL 47"
+  },
+  {
+   "id": 126026,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ENGL 47"
+  },
+  {
+   "id": 126027,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ENGL 6"
+  },
+  {
+   "id": 126028,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ENGL 6"
+  },
+  {
+   "id": 126029,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ENGL 60"
+  },
+  {
+   "id": 126030,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ENGL 60"
+  },
+  {
+   "id": 126031,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ENGL 8"
+  },
+  {
+   "id": 126032,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ENGL 8"
+  },
+  {
+   "id": 126033,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 126034,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 126035,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ENGL C1000E"
+  },
+  {
+   "id": 126036,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ENGL C1000E"
+  },
+  {
+   "id": 126037,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 126038,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 126039,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 126040,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 126041,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ENGR 10"
+  },
+  {
+   "id": 126042,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ENGR 10"
+  },
+  {
+   "id": 126043,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ENGR 11"
+  },
+  {
+   "id": 126044,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ENGR 11"
+  },
+  {
+   "id": 126045,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ENGR 17"
+  },
+  {
+   "id": 126046,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ENGR 17"
+  },
+  {
+   "id": 126047,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ENGR 2"
+  },
+  {
+   "id": 126048,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ENGR 2"
+  },
+  {
+   "id": 126049,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ENGR 3"
+  },
+  {
+   "id": 126050,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ENGR 3"
+  },
+  {
+   "id": 126051,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ENGR 4"
+  },
+  {
+   "id": 126052,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ENGR 4"
+  },
+  {
+   "id": 126053,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ENGR 45"
+  },
+  {
+   "id": 126054,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ENGR 45"
+  },
+  {
+   "id": 126055,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ENGR 8"
+  },
+  {
+   "id": 126056,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ENGR 8"
+  },
+  {
+   "id": 126057,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ENGR 99"
+  },
+  {
+   "id": 126058,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ENGR 99"
+  },
+  {
+   "id": 126059,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ETHS 10"
+  },
+  {
+   "id": 126060,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ETHS 10"
+  },
+  {
+   "id": 126061,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ETHS 30"
+  },
+  {
+   "id": 126062,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ETHS 30"
+  },
+  {
+   "id": 126063,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ETHS 40"
+  },
+  {
+   "id": 126064,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ETHS 40"
+  },
+  {
+   "id": 126065,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "FASH 18"
+  },
+  {
+   "id": 126066,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "FASH 18"
+  },
+  {
+   "id": 126067,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "FASH 6"
+  },
+  {
+   "id": 126068,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "FASH 6"
+  },
+  {
+   "id": 126069,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "FASH 64"
+  },
+  {
+   "id": 126070,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "FASH 64"
+  },
+  {
+   "id": 126071,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "FASH 74"
+  },
+  {
+   "id": 126072,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "FASH 74"
+  },
+  {
+   "id": 126073,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "FASH 80"
+  },
+  {
+   "id": 126074,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "FASH 80"
+  },
+  {
+   "id": 126075,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "FASH 90"
+  },
+  {
+   "id": 126076,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "FASH 90"
+  },
+  {
+   "id": 126077,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "FASH 99"
+  },
+  {
+   "id": 126078,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "FASH 99"
+  },
+  {
+   "id": 126079,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "FN 10"
+  },
+  {
+   "id": 126080,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "FN 10"
+  },
+  {
+   "id": 126081,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "FN 12"
+  },
+  {
+   "id": 126082,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "FN 12"
+  },
+  {
+   "id": 126083,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "FN 2"
+  },
+  {
+   "id": 126084,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "FN 2"
+  },
+  {
+   "id": 126085,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "FN 50"
+  },
+  {
+   "id": 126086,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "FN 50"
+  },
+  {
+   "id": 126087,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "FSC 10"
+  },
+  {
+   "id": 126088,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "FSC 10"
+  },
+  {
+   "id": 126089,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "FSC 105"
+  },
+  {
+   "id": 126090,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "FSC 105"
+  },
+  {
+   "id": 126091,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "FSC 106"
+  },
+  {
+   "id": 126092,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "FSC 106"
+  },
+  {
+   "id": 126093,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "FSC 107"
+  },
+  {
+   "id": 126094,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "FSC 107"
+  },
+  {
+   "id": 126095,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "FSC 12"
+  },
+  {
+   "id": 126096,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "FSC 12"
+  },
+  {
+   "id": 126097,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "FSC 14"
+  },
+  {
+   "id": 126098,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "FSC 14"
+  },
+  {
+   "id": 126099,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "FSC 16"
+  },
+  {
+   "id": 126100,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "FSC 16"
+  },
+  {
+   "id": 126101,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "FSC 18"
+  },
+  {
+   "id": 126102,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "FSC 18"
+  },
+  {
+   "id": 126103,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "FSC 2"
+  },
+  {
+   "id": 126104,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "FSC 2"
+  },
+  {
+   "id": 126105,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "FSC 4"
+  },
+  {
+   "id": 126106,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "FSC 4"
+  },
+  {
+   "id": 126107,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "FSC 6"
+  },
+  {
+   "id": 126108,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "FSC 6"
+  },
+  {
+   "id": 126109,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "FSC 8"
+  },
+  {
+   "id": 126110,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "FSC 8"
+  },
+  {
+   "id": 126111,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "GEOG 10"
+  },
+  {
+   "id": 126112,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "GEOG 10"
+  },
+  {
+   "id": 126113,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "GEOG 2"
+  },
+  {
+   "id": 126114,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "GEOG 2"
+  },
+  {
+   "id": 126115,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "GEOG 3"
+  },
+  {
+   "id": 126116,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "GEOG 3"
+  },
+  {
+   "id": 126117,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "GEOG 4"
+  },
+  {
+   "id": 126118,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "GEOG 4"
+  },
+  {
+   "id": 126119,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "GEOG 8"
+  },
+  {
+   "id": 126120,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "GEOG 8"
+  },
+  {
+   "id": 126121,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "GEOL 32"
+  },
+  {
+   "id": 126122,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "GEOL 32"
+  },
+  {
+   "id": 126123,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "GEOL 34"
+  },
+  {
+   "id": 126124,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "GEOL 34"
+  },
+  {
+   "id": 126125,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "GERM 1"
+  },
+  {
+   "id": 126126,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "GERM 1"
+  },
+  {
+   "id": 126127,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "GERM 2"
+  },
+  {
+   "id": 126128,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "GERM 2"
+  },
+  {
+   "id": 126129,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "HIM 56"
+  },
+  {
+   "id": 126130,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "HIM 56"
+  },
+  {
+   "id": 126131,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "HIM 58"
+  },
+  {
+   "id": 126132,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "HIM 58"
+  },
+  {
+   "id": 126133,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "HIM 62"
+  },
+  {
+   "id": 126134,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "HIM 62"
+  },
+  {
+   "id": 126135,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "HIM 63"
+  },
+  {
+   "id": 126136,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "HIM 63"
+  },
+  {
+   "id": 126137,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "HIM 64"
+  },
+  {
+   "id": 126138,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "HIM 64"
+  },
+  {
+   "id": 126139,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "HIM 76"
+  },
+  {
+   "id": 126140,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "HIM 76"
+  },
+  {
+   "id": 126141,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "HIST 18"
+  },
+  {
+   "id": 126142,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "HIST 18"
+  },
+  {
+   "id": 126143,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "HIST 20"
+  },
+  {
+   "id": 126144,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "HIST 20"
+  },
+  {
+   "id": 126145,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "HIST 21"
+  },
+  {
+   "id": 126146,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "HIST 21"
+  },
+  {
+   "id": 126147,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "HIST 23"
+  },
+  {
+   "id": 126148,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "HIST 23"
+  },
+  {
+   "id": 126149,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "HIST 26"
+  },
+  {
+   "id": 126150,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "HIST 26"
+  },
+  {
+   "id": 126151,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "HIST 3"
+  },
+  {
+   "id": 126152,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "HIST 3"
+  },
+  {
+   "id": 126153,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "HIST 30"
+  },
+  {
+   "id": 126154,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "HIST 30"
+  },
+  {
+   "id": 126155,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "HIST 5"
+  },
+  {
+   "id": 126156,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "HIST 5"
+  },
+  {
+   "id": 126157,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 126158,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 126159,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 126160,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 126161,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "HLTH 2"
+  },
+  {
+   "id": 126162,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "HLTH 2"
+  },
+  {
+   "id": 126163,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "HLTH 40"
+  },
+  {
+   "id": 126164,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "HLTH 40"
+  },
+  {
+   "id": 126165,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "HVAC 11"
+  },
+  {
+   "id": 126166,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "HVAC 11"
+  },
+  {
+   "id": 126167,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "HVAC 12"
+  },
+  {
+   "id": 126168,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "HVAC 12"
+  },
+  {
+   "id": 126169,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "HVAC 13"
+  },
+  {
+   "id": 126170,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "HVAC 13"
+  },
+  {
+   "id": 126171,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "HVAC 21"
+  },
+  {
+   "id": 126172,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "HVAC 21"
+  },
+  {
+   "id": 126173,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "HVAC 22"
+  },
+  {
+   "id": 126174,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "HVAC 22"
+  },
+  {
+   "id": 126175,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "HVAC 23"
+  },
+  {
+   "id": 126176,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "HVAC 23"
+  },
+  {
+   "id": 126177,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "HVAC 31"
+  },
+  {
+   "id": 126178,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "HVAC 31"
+  },
+  {
+   "id": 126179,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "HVAC 32"
+  },
+  {
+   "id": 126180,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "HVAC 32"
+  },
+  {
+   "id": 126181,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "HVAC 33"
+  },
+  {
+   "id": 126182,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "HVAC 33"
+  },
+  {
+   "id": 126183,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "HVAC 41"
+  },
+  {
+   "id": 126184,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "HVAC 41"
+  },
+  {
+   "id": 126185,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "HVAC 42"
+  },
+  {
+   "id": 126186,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "HVAC 42"
+  },
+  {
+   "id": 126187,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "HVAC 43"
+  },
+  {
+   "id": 126188,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "HVAC 43"
+  },
+  {
+   "id": 126189,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ITEC 55"
+  },
+  {
+   "id": 126190,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ITEC 55"
+  },
+  {
+   "id": 126191,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "ITEC 65"
+  },
+  {
+   "id": 126192,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "ITEC 65"
+  },
+  {
+   "id": 126193,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "JOUR 10"
+  },
+  {
+   "id": 126194,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "JOUR 10"
+  },
+  {
+   "id": 126195,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "JOUR 12"
+  },
+  {
+   "id": 126196,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "JOUR 12"
+  },
+  {
+   "id": 126197,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "JOUR 2"
+  },
+  {
+   "id": 126198,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "JOUR 2"
+  },
+  {
+   "id": 126199,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "JPN 1"
+  },
+  {
+   "id": 126200,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "JPN 1"
+  },
+  {
+   "id": 126201,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "JPN 2"
+  },
+  {
+   "id": 126202,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "JPN 2"
+  },
+  {
+   "id": 126203,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "JPN 3"
+  },
+  {
+   "id": 126204,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "JPN 3"
+  },
+  {
+   "id": 126205,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "JPN 4"
+  },
+  {
+   "id": 126206,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "JPN 4"
+  },
+  {
+   "id": 126207,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "KIN 1"
+  },
+  {
+   "id": 126208,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "KIN 1"
+  },
+  {
+   "id": 126209,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "KIN 23"
+  },
+  {
+   "id": 126210,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "KIN 23"
+  },
+  {
+   "id": 126211,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "KIN 24"
+  },
+  {
+   "id": 126212,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "KIN 24"
+  },
+  {
+   "id": 126213,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "KIN 27"
+  },
+  {
+   "id": 126214,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "KIN 27"
+  },
+  {
+   "id": 126215,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "KIN 38"
+  },
+  {
+   "id": 126216,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "KIN 38"
+  },
+  {
+   "id": 126217,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "KIN 39"
+  },
+  {
+   "id": 126218,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "KIN 39"
+  },
+  {
+   "id": 126219,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "KIN 40"
+  },
+  {
+   "id": 126220,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "KIN 40"
+  },
+  {
+   "id": 126221,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "KIN 42"
+  },
+  {
+   "id": 126222,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "KIN 42"
+  },
+  {
+   "id": 126223,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "KIN 43"
+  },
+  {
+   "id": 126224,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "KIN 43"
+  },
+  {
+   "id": 126225,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "KIN 45"
+  },
+  {
+   "id": 126226,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "KIN 45"
+  },
+  {
+   "id": 126227,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "KIN 48"
+  },
+  {
+   "id": 126228,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "KIN 48"
+  },
+  {
+   "id": 126229,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "KIN 49"
+  },
+  {
+   "id": 126230,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "KIN 49"
+  },
+  {
+   "id": 126231,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "KIN 51"
+  },
+  {
+   "id": 126232,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "KIN 51"
+  },
+  {
+   "id": 126233,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "KIN 52"
+  },
+  {
+   "id": 126234,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "KIN 52"
+  },
+  {
+   "id": 126235,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "KIN 53"
+  },
+  {
+   "id": 126236,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "KIN 53"
+  },
+  {
+   "id": 126237,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "KIN 57"
+  },
+  {
+   "id": 126238,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "KIN 57"
+  },
+  {
+   "id": 126239,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "KIN 58"
+  },
+  {
+   "id": 126240,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "KIN 58"
+  },
+  {
+   "id": 126241,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "KIN 59"
+  },
+  {
+   "id": 126242,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "KIN 59"
+  },
+  {
+   "id": 126243,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "KIN 60"
+  },
+  {
+   "id": 126244,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "KIN 60"
+  },
+  {
+   "id": 126245,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "KIN 61"
+  },
+  {
+   "id": 126246,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "KIN 61"
+  },
+  {
+   "id": 126247,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "KIN 64"
+  },
+  {
+   "id": 126248,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "KIN 64"
+  },
+  {
+   "id": 126249,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "KIN 65"
+  },
+  {
+   "id": 126250,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "KIN 65"
+  },
+  {
+   "id": 126251,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "KIN 66"
+  },
+  {
+   "id": 126252,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "KIN 66"
+  },
+  {
+   "id": 126253,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "KIN 67"
+  },
+  {
+   "id": 126254,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "KIN 67"
+  },
+  {
+   "id": 126255,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "KIN 68"
+  },
+  {
+   "id": 126256,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "KIN 68"
+  },
+  {
+   "id": 126257,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "KIN 69"
+  },
+  {
+   "id": 126258,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "KIN 69"
+  },
+  {
+   "id": 126259,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "KIN 70"
+  },
+  {
+   "id": 126260,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "KIN 70"
+  },
+  {
+   "id": 126261,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "KIN 71"
+  },
+  {
+   "id": 126262,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "KIN 71"
+  },
+  {
+   "id": 126263,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "KIN 73"
+  },
+  {
+   "id": 126264,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "KIN 73"
+  },
+  {
+   "id": 126265,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "KIN 74"
+  },
+  {
+   "id": 126266,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "KIN 74"
+  },
+  {
+   "id": 126267,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "KIN 77"
+  },
+  {
+   "id": 126268,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "KIN 77"
+  },
+  {
+   "id": 126269,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MATH 12"
+  },
+  {
+   "id": 126270,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MATH 12"
+  },
+  {
+   "id": 126271,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MATH 12S"
+  },
+  {
+   "id": 126272,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MATH 12S"
+  },
+  {
+   "id": 126273,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MATH 13"
+  },
+  {
+   "id": 126274,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MATH 13"
+  },
+  {
+   "id": 126275,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MATH 13S"
+  },
+  {
+   "id": 126276,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MATH 13S"
+  },
+  {
+   "id": 126277,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MATH 20"
+  },
+  {
+   "id": 126278,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MATH 20"
+  },
+  {
+   "id": 126279,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MATH 26"
+  },
+  {
+   "id": 126280,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MATH 26"
+  },
+  {
+   "id": 126281,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MATH 26S"
+  },
+  {
+   "id": 126282,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MATH 26S"
+  },
+  {
+   "id": 126283,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MATH 28"
+  },
+  {
+   "id": 126284,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MATH 28"
+  },
+  {
+   "id": 126285,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MATH 28S"
+  },
+  {
+   "id": 126286,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MATH 28S"
+  },
+  {
+   "id": 126287,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MATH 32"
+  },
+  {
+   "id": 126288,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MATH 32"
+  },
+  {
+   "id": 126289,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MATH 4"
+  },
+  {
+   "id": 126290,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MATH 4"
+  },
+  {
+   "id": 126291,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MATH 40"
+  },
+  {
+   "id": 126292,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MATH 40"
+  },
+  {
+   "id": 126293,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MATH 42"
+  },
+  {
+   "id": 126294,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MATH 42"
+  },
+  {
+   "id": 126295,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MATH C2210"
+  },
+  {
+   "id": 126296,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MATH C2210"
+  },
+  {
+   "id": 126297,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MATH C2210E"
+  },
+  {
+   "id": 126298,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MATH C2210E"
+  },
+  {
+   "id": 126299,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MATH C2220"
+  },
+  {
+   "id": 126300,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MATH C2220"
+  },
+  {
+   "id": 126301,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MCGS 10"
+  },
+  {
+   "id": 126302,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MCGS 10"
+  },
+  {
+   "id": 126303,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MCGS 8"
+  },
+  {
+   "id": 126304,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MCGS 8"
+  },
+  {
+   "id": 126305,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MFG 10"
+  },
+  {
+   "id": 126306,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MFG 10"
+  },
+  {
+   "id": 126307,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MFG 12"
+  },
+  {
+   "id": 126308,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MFG 12"
+  },
+  {
+   "id": 126309,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MFG 14"
+  },
+  {
+   "id": 126310,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MFG 14"
+  },
+  {
+   "id": 126311,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MFG 16"
+  },
+  {
+   "id": 126312,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MFG 16"
+  },
+  {
+   "id": 126313,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MFG 20"
+  },
+  {
+   "id": 126314,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MFG 20"
+  },
+  {
+   "id": 126315,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MFG 22"
+  },
+  {
+   "id": 126316,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MFG 22"
+  },
+  {
+   "id": 126317,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MFG 24"
+  },
+  {
+   "id": 126318,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MFG 24"
+  },
+  {
+   "id": 126319,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MFG 26"
+  },
+  {
+   "id": 126320,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MFG 26"
+  },
+  {
+   "id": 126321,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MFG 30"
+  },
+  {
+   "id": 126322,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MFG 30"
+  },
+  {
+   "id": 126323,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MFG 32"
+  },
+  {
+   "id": 126324,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MFG 32"
+  },
+  {
+   "id": 126325,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MFG 34"
+  },
+  {
+   "id": 126326,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MFG 34"
+  },
+  {
+   "id": 126327,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MFG 36"
+  },
+  {
+   "id": 126328,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MFG 36"
+  },
+  {
+   "id": 126329,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MFG 40"
+  },
+  {
+   "id": 126330,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MFG 40"
+  },
+  {
+   "id": 126331,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MFG 42"
+  },
+  {
+   "id": 126332,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MFG 42"
+  },
+  {
+   "id": 126333,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MFG 44"
+  },
+  {
+   "id": 126334,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MFG 44"
+  },
+  {
+   "id": 126335,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MFG 46"
+  },
+  {
+   "id": 126336,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MFG 46"
+  },
+  {
+   "id": 126337,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MSP 1"
+  },
+  {
+   "id": 126338,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MSP 1"
+  },
+  {
+   "id": 126339,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MSP 10"
+  },
+  {
+   "id": 126340,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MSP 10"
+  },
+  {
+   "id": 126341,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MSP 12"
+  },
+  {
+   "id": 126342,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MSP 12"
+  },
+  {
+   "id": 126343,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MSP 30"
+  },
+  {
+   "id": 126344,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MSP 30"
+  },
+  {
+   "id": 126345,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MSP 45"
+  },
+  {
+   "id": 126346,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MSP 45"
+  },
+  {
+   "id": 126347,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MSP 5"
+  },
+  {
+   "id": 126348,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MSP 5"
+  },
+  {
+   "id": 126349,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MSP 74"
+  },
+  {
+   "id": 126350,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MSP 74"
+  },
+  {
+   "id": 126351,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MSP 75"
+  },
+  {
+   "id": 126352,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MSP 75"
+  },
+  {
+   "id": 126353,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MSP 9"
+  },
+  {
+   "id": 126354,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MSP 9"
+  },
+  {
+   "id": 126355,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MSP 96"
+  },
+  {
+   "id": 126356,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MSP 96"
+  },
+  {
+   "id": 126357,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MUS 1"
+  },
+  {
+   "id": 126358,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MUS 1"
+  },
+  {
+   "id": 126359,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MUS 3"
+  },
+  {
+   "id": 126360,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MUS 3"
+  },
+  {
+   "id": 126361,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MUS 4"
+  },
+  {
+   "id": 126362,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MUS 4"
+  },
+  {
+   "id": 126363,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MUS 40"
+  },
+  {
+   "id": 126364,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MUS 40"
+  },
+  {
+   "id": 126365,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MUS 41"
+  },
+  {
+   "id": 126366,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MUS 41"
+  },
+  {
+   "id": 126367,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MUS 42"
+  },
+  {
+   "id": 126368,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MUS 42"
+  },
+  {
+   "id": 126369,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MUS 5"
+  },
+  {
+   "id": 126370,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MUS 5"
+  },
+  {
+   "id": 126371,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MUS 51"
+  },
+  {
+   "id": 126372,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MUS 51"
+  },
+  {
+   "id": 126373,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MUS 52"
+  },
+  {
+   "id": 126374,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MUS 52"
+  },
+  {
+   "id": 126375,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MUS 53"
+  },
+  {
+   "id": 126376,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MUS 53"
+  },
+  {
+   "id": 126377,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MUS 54"
+  },
+  {
+   "id": 126378,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MUS 54"
+  },
+  {
+   "id": 126379,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MUS 55"
+  },
+  {
+   "id": 126380,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MUS 55"
+  },
+  {
+   "id": 126381,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MUS 6"
+  },
+  {
+   "id": 126382,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MUS 6"
+  },
+  {
+   "id": 126383,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MUS 60"
+  },
+  {
+   "id": 126384,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MUS 60"
+  },
+  {
+   "id": 126385,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MUS 61"
+  },
+  {
+   "id": 126386,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MUS 61"
+  },
+  {
+   "id": 126387,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MUS 63"
+  },
+  {
+   "id": 126388,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MUS 63"
+  },
+  {
+   "id": 126389,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MUS 64"
+  },
+  {
+   "id": 126390,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MUS 64"
+  },
+  {
+   "id": 126391,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MUS 65"
+  },
+  {
+   "id": 126392,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MUS 65"
+  },
+  {
+   "id": 126393,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MUS 67"
+  },
+  {
+   "id": 126394,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MUS 67"
+  },
+  {
+   "id": 126395,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MUS 68"
+  },
+  {
+   "id": 126396,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MUS 68"
+  },
+  {
+   "id": 126397,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MUS 69"
+  },
+  {
+   "id": 126398,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MUS 69"
+  },
+  {
+   "id": 126399,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MUS 7"
+  },
+  {
+   "id": 126400,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MUS 7"
+  },
+  {
+   "id": 126401,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MUS 70"
+  },
+  {
+   "id": 126402,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MUS 70"
+  },
+  {
+   "id": 126403,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MUS 80"
+  },
+  {
+   "id": 126404,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MUS 80"
+  },
+  {
+   "id": 126405,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MUS 82"
+  },
+  {
+   "id": 126406,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MUS 82"
+  },
+  {
+   "id": 126407,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MUS 84"
+  },
+  {
+   "id": 126408,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MUS 84"
+  },
+  {
+   "id": 126409,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MUS 86"
+  },
+  {
+   "id": 126410,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MUS 86"
+  },
+  {
+   "id": 126411,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MUS 87"
+  },
+  {
+   "id": 126412,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MUS 87"
+  },
+  {
+   "id": 126413,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MUS 88"
+  },
+  {
+   "id": 126414,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MUS 88"
+  },
+  {
+   "id": 126415,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MUS 89"
+  },
+  {
+   "id": 126416,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MUS 89"
+  },
+  {
+   "id": 126417,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MUS 90"
+  },
+  {
+   "id": 126418,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MUS 90"
+  },
+  {
+   "id": 126419,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "MUS 92"
+  },
+  {
+   "id": 126420,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "MUS 92"
+  },
+  {
+   "id": 126421,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NR 20"
+  },
+  {
+   "id": 126422,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NR 20"
+  },
+  {
+   "id": 126423,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NR 55"
+  },
+  {
+   "id": 126424,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NR 55"
+  },
+  {
+   "id": 126425,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 1"
+  },
+  {
+   "id": 126426,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 1"
+  },
+  {
+   "id": 126427,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 10"
+  },
+  {
+   "id": 126428,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 10"
+  },
+  {
+   "id": 126429,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 11"
+  },
+  {
+   "id": 126430,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 11"
+  },
+  {
+   "id": 126431,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 12"
+  },
+  {
+   "id": 126432,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 12"
+  },
+  {
+   "id": 126433,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 13"
+  },
+  {
+   "id": 126434,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 13"
+  },
+  {
+   "id": 126435,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 14"
+  },
+  {
+   "id": 126436,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 14"
+  },
+  {
+   "id": 126437,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 15"
+  },
+  {
+   "id": 126438,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 15"
+  },
+  {
+   "id": 126439,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 16"
+  },
+  {
+   "id": 126440,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 16"
+  },
+  {
+   "id": 126441,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 17"
+  },
+  {
+   "id": 126442,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 17"
+  },
+  {
+   "id": 126443,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 18"
+  },
+  {
+   "id": 126444,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 18"
+  },
+  {
+   "id": 126445,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 2"
+  },
+  {
+   "id": 126446,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 2"
+  },
+  {
+   "id": 126447,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 21"
+  },
+  {
+   "id": 126448,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 21"
+  },
+  {
+   "id": 126449,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 22"
+  },
+  {
+   "id": 126450,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 22"
+  },
+  {
+   "id": 126451,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 23"
+  },
+  {
+   "id": 126452,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 23"
+  },
+  {
+   "id": 126453,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 24"
+  },
+  {
+   "id": 126454,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 24"
+  },
+  {
+   "id": 126455,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 28"
+  },
+  {
+   "id": 126456,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 28"
+  },
+  {
+   "id": 126457,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 3"
+  },
+  {
+   "id": 126458,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 3"
+  },
+  {
+   "id": 126459,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 31"
+  },
+  {
+   "id": 126460,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 31"
+  },
+  {
+   "id": 126461,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 32"
+  },
+  {
+   "id": 126462,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 32"
+  },
+  {
+   "id": 126463,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 35"
+  },
+  {
+   "id": 126464,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 35"
+  },
+  {
+   "id": 126465,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 36"
+  },
+  {
+   "id": 126466,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 36"
+  },
+  {
+   "id": 126467,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 37"
+  },
+  {
+   "id": 126468,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 37"
+  },
+  {
+   "id": 126469,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 4"
+  },
+  {
+   "id": 126470,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 4"
+  },
+  {
+   "id": 126471,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 41"
+  },
+  {
+   "id": 126472,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 41"
+  },
+  {
+   "id": 126473,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 42"
+  },
+  {
+   "id": 126474,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 42"
+  },
+  {
+   "id": 126475,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 43"
+  },
+  {
+   "id": 126476,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 43"
+  },
+  {
+   "id": 126477,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 44"
+  },
+  {
+   "id": 126478,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 44"
+  },
+  {
+   "id": 126479,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 47"
+  },
+  {
+   "id": 126480,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 47"
+  },
+  {
+   "id": 126481,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 49"
+  },
+  {
+   "id": 126482,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 49"
+  },
+  {
+   "id": 126483,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 5"
+  },
+  {
+   "id": 126484,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 5"
+  },
+  {
+   "id": 126485,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 51"
+  },
+  {
+   "id": 126486,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 51"
+  },
+  {
+   "id": 126487,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 52"
+  },
+  {
+   "id": 126488,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 52"
+  },
+  {
+   "id": 126489,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 6"
+  },
+  {
+   "id": 126490,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 6"
+  },
+  {
+   "id": 126491,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 64"
+  },
+  {
+   "id": 126492,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 64"
+  },
+  {
+   "id": 126493,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 65"
+  },
+  {
+   "id": 126494,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 65"
+  },
+  {
+   "id": 126495,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 68"
+  },
+  {
+   "id": 126496,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 68"
+  },
+  {
+   "id": 126497,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 69"
+  },
+  {
+   "id": 126498,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 69"
+  },
+  {
+   "id": 126499,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 7"
+  },
+  {
+   "id": 126500,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 7"
+  },
+  {
+   "id": 126501,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 74"
+  },
+  {
+   "id": 126502,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 74"
+  },
+  {
+   "id": 126503,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 78"
+  },
+  {
+   "id": 126504,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 78"
+  },
+  {
+   "id": 126505,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 79"
+  },
+  {
+   "id": 126506,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 79"
+  },
+  {
+   "id": 126507,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 8"
+  },
+  {
+   "id": 126508,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 8"
+  },
+  {
+   "id": 126509,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 88"
+  },
+  {
+   "id": 126510,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 88"
+  },
+  {
+   "id": 126511,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 89"
+  },
+  {
+   "id": 126512,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 89"
+  },
+  {
+   "id": 126513,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "NSG 9"
+  },
+  {
+   "id": 126514,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "NSG 9"
+  },
+  {
+   "id": 126515,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "OLS 324"
+  },
+  {
+   "id": 126516,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "OLS 324"
+  },
+  {
+   "id": 126517,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "OLS 325"
+  },
+  {
+   "id": 126518,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "OLS 325"
+  },
+  {
+   "id": 126519,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "OLS 326"
+  },
+  {
+   "id": 126520,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "OLS 326"
+  },
+  {
+   "id": 126521,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "OLS 327"
+  },
+  {
+   "id": 126522,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "OLS 327"
+  },
+  {
+   "id": 126523,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "OLS 328"
+  },
+  {
+   "id": 126524,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "OLS 328"
+  },
+  {
+   "id": 126525,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "OLS 329"
+  },
+  {
+   "id": 126526,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "OLS 329"
+  },
+  {
+   "id": 126527,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "OLS 340"
+  },
+  {
+   "id": 126528,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "OLS 340"
+  },
+  {
+   "id": 126529,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "OLS 341"
+  },
+  {
+   "id": 126530,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "OLS 341"
+  },
+  {
+   "id": 126531,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "PHIL 10"
+  },
+  {
+   "id": 126532,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "PHIL 10"
+  },
+  {
+   "id": 126533,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "PHIL 16"
+  },
+  {
+   "id": 126534,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "PHIL 16"
+  },
+  {
+   "id": 126535,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "PHIL 18"
+  },
+  {
+   "id": 126536,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "PHIL 18"
+  },
+  {
+   "id": 126537,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "PHIL 2"
+  },
+  {
+   "id": 126538,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "PHIL 2"
+  },
+  {
+   "id": 126539,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "PHIL 4"
+  },
+  {
+   "id": 126540,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "PHIL 4"
+  },
+  {
+   "id": 126541,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "PHIL 6"
+  },
+  {
+   "id": 126542,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "PHIL 6"
+  },
+  {
+   "id": 126543,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "PHIL 8"
+  },
+  {
+   "id": 126544,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "PHIL 8"
+  },
+  {
+   "id": 126545,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "PHO 2"
+  },
+  {
+   "id": 126546,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "PHO 2"
+  },
+  {
+   "id": 126547,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "PHO 4"
+  },
+  {
+   "id": 126548,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "PHO 4"
+  },
+  {
+   "id": 126549,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "PHO 8"
+  },
+  {
+   "id": 126550,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "PHO 8"
+  },
+  {
+   "id": 126551,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "PHYS 10"
+  },
+  {
+   "id": 126552,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "PHYS 10"
+  },
+  {
+   "id": 126553,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "PHYS 11"
+  },
+  {
+   "id": 126554,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "PHYS 11"
+  },
+  {
+   "id": 126555,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "PHYS 21"
+  },
+  {
+   "id": 126556,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "PHYS 21"
+  },
+  {
+   "id": 126557,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "PHYS 22"
+  },
+  {
+   "id": 126558,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "PHYS 22"
+  },
+  {
+   "id": 126559,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "PHYS 41"
+  },
+  {
+   "id": 126560,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "PHYS 41"
+  },
+  {
+   "id": 126561,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "PHYS 42"
+  },
+  {
+   "id": 126562,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "PHYS 42"
+  },
+  {
+   "id": 126563,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "PHYS 43"
+  },
+  {
+   "id": 126564,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "PHYS 43"
+  },
+  {
+   "id": 126565,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 126566,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 126567,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "POS 12"
+  },
+  {
+   "id": 126568,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "POS 12"
+  },
+  {
+   "id": 126569,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "POS 16"
+  },
+  {
+   "id": 126570,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "POS 16"
+  },
+  {
+   "id": 126571,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "POS 18"
+  },
+  {
+   "id": 126572,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "POS 18"
+  },
+  {
+   "id": 126573,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "POS 3"
+  },
+  {
+   "id": 126574,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "POS 3"
+  },
+  {
+   "id": 126575,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "PSC 10"
+  },
+  {
+   "id": 126576,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "PSC 10"
+  },
+  {
+   "id": 126577,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "PSC 11"
+  },
+  {
+   "id": 126578,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "PSC 11"
+  },
+  {
+   "id": 126579,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "PSC 12"
+  },
+  {
+   "id": 126580,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "PSC 12"
+  },
+  {
+   "id": 126581,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "PSC 50"
+  },
+  {
+   "id": 126582,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "PSC 50"
+  },
+  {
+   "id": 126583,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "PSC 51"
+  },
+  {
+   "id": 126584,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "PSC 51"
+  },
+  {
+   "id": 126585,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "PSY 15"
+  },
+  {
+   "id": 126586,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "PSY 15"
+  },
+  {
+   "id": 126587,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "PSY 20"
+  },
+  {
+   "id": 126588,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "PSY 20"
+  },
+  {
+   "id": 126589,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "PSY 3"
+  },
+  {
+   "id": 126590,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "PSY 3"
+  },
+  {
+   "id": 126591,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "PSY 41"
+  },
+  {
+   "id": 126592,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "PSY 41"
+  },
+  {
+   "id": 126593,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "PSY 6"
+  },
+  {
+   "id": 126594,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "PSY 6"
+  },
+  {
+   "id": 126595,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "PSY 7"
+  },
+  {
+   "id": 126596,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "PSY 7"
+  },
+  {
+   "id": 126597,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 126598,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 126599,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "RLS 20"
+  },
+  {
+   "id": 126600,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "RLS 20"
+  },
+  {
+   "id": 126601,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "RLS 25"
+  },
+  {
+   "id": 126602,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "RLS 25"
+  },
+  {
+   "id": 126603,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "RLS 30"
+  },
+  {
+   "id": 126604,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "RLS 30"
+  },
+  {
+   "id": 126605,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "RLS 35"
+  },
+  {
+   "id": 126606,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "RLS 35"
+  },
+  {
+   "id": 126607,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "RLS 40"
+  },
+  {
+   "id": 126608,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "RLS 40"
+  },
+  {
+   "id": 126609,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "RLS 45"
+  },
+  {
+   "id": 126610,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "RLS 45"
+  },
+  {
+   "id": 126611,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "RLS 50"
+  },
+  {
+   "id": 126612,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "RLS 50"
+  },
+  {
+   "id": 126613,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "RLS 55"
+  },
+  {
+   "id": 126614,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "RLS 55"
+  },
+  {
+   "id": 126615,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "RLS 60"
+  },
+  {
+   "id": 126616,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "RLS 60"
+  },
+  {
+   "id": 126617,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "RT 110"
+  },
+  {
+   "id": 126618,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "RT 110"
+  },
+  {
+   "id": 126619,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "RT 115"
+  },
+  {
+   "id": 126620,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "RT 115"
+  },
+  {
+   "id": 126621,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "RT 118"
+  },
+  {
+   "id": 126622,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "RT 118"
+  },
+  {
+   "id": 126623,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "RT 120"
+  },
+  {
+   "id": 126624,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "RT 120"
+  },
+  {
+   "id": 126625,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "RT 125"
+  },
+  {
+   "id": 126626,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "RT 125"
+  },
+  {
+   "id": 126627,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "RT 135"
+  },
+  {
+   "id": 126628,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "RT 135"
+  },
+  {
+   "id": 126629,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "RT 140"
+  },
+  {
+   "id": 126630,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "RT 140"
+  },
+  {
+   "id": 126631,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "RT 142"
+  },
+  {
+   "id": 126632,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "RT 142"
+  },
+  {
+   "id": 126633,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "RT 145"
+  },
+  {
+   "id": 126634,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "RT 145"
+  },
+  {
+   "id": 126635,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "RT 155"
+  },
+  {
+   "id": 126636,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "RT 155"
+  },
+  {
+   "id": 126637,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "RT 160"
+  },
+  {
+   "id": 126638,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "RT 160"
+  },
+  {
+   "id": 126639,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "RT 165"
+  },
+  {
+   "id": 126640,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "RT 165"
+  },
+  {
+   "id": 126641,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "RTVF 12"
+  },
+  {
+   "id": 126642,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "RTVF 12"
+  },
+  {
+   "id": 126643,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "RTVF 13"
+  },
+  {
+   "id": 126644,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "RTVF 13"
+  },
+  {
+   "id": 126645,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "RTVF 14"
+  },
+  {
+   "id": 126646,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "RTVF 14"
+  },
+  {
+   "id": 126647,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "RTVF 15"
+  },
+  {
+   "id": 126648,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "RTVF 15"
+  },
+  {
+   "id": 126649,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "RTVF 30"
+  },
+  {
+   "id": 126650,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "RTVF 30"
+  },
+  {
+   "id": 126651,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "RTVF 40"
+  },
+  {
+   "id": 126652,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "RTVF 40"
+  },
+  {
+   "id": 126653,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "RTVF 55"
+  },
+  {
+   "id": 126654,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "RTVF 55"
+  },
+  {
+   "id": 126655,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "SOC 10"
+  },
+  {
+   "id": 126656,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "SOC 10"
+  },
+  {
+   "id": 126657,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "SOC 14"
+  },
+  {
+   "id": 126658,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "SOC 14"
+  },
+  {
+   "id": 126659,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "SOC 20"
+  },
+  {
+   "id": 126660,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "SOC 20"
+  },
+  {
+   "id": 126661,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "SOC 30"
+  },
+  {
+   "id": 126662,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "SOC 30"
+  },
+  {
+   "id": 126663,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "SOC 4"
+  },
+  {
+   "id": 126664,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "SOC 4"
+  },
+  {
+   "id": 126665,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "SOC 5"
+  },
+  {
+   "id": 126666,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "SOC 5"
+  },
+  {
+   "id": 126667,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "SOC 8"
+  },
+  {
+   "id": 126668,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "SOC 8"
+  },
+  {
+   "id": 126669,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "SOCI C1000"
+  },
+  {
+   "id": 126670,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "SOCI C1000"
+  },
+  {
+   "id": 126671,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "SPAN 1"
+  },
+  {
+   "id": 126672,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "SPAN 1"
+  },
+  {
+   "id": 126673,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "SPAN 14"
+  },
+  {
+   "id": 126674,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "SPAN 14"
+  },
+  {
+   "id": 126675,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "SPAN 16"
+  },
+  {
+   "id": 126676,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "SPAN 16"
+  },
+  {
+   "id": 126677,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "SPAN 2"
+  },
+  {
+   "id": 126678,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "SPAN 2"
+  },
+  {
+   "id": 126679,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "SPAN 3"
+  },
+  {
+   "id": 126680,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "SPAN 3"
+  },
+  {
+   "id": 126681,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "SPAN 4"
+  },
+  {
+   "id": 126682,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "SPAN 4"
+  },
+  {
+   "id": 126683,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 126684,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 126685,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "STAT C1000E"
+  },
+  {
+   "id": 126686,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "STAT C1000E"
+  },
+  {
+   "id": 126687,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "SWHS 1"
+  },
+  {
+   "id": 126688,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "SWHS 1"
+  },
+  {
+   "id": 126689,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "SWHS 2"
+  },
+  {
+   "id": 126690,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "SWHS 2"
+  },
+  {
+   "id": 126691,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "WLD 154"
+  },
+  {
+   "id": 126692,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "WLD 154"
+  },
+  {
+   "id": 126693,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "WLD 156"
+  },
+  {
+   "id": 126694,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "WLD 156"
+  },
+  {
+   "id": 126695,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "WLD 160"
+  },
+  {
+   "id": 126696,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "WLD 160"
+  },
+  {
+   "id": 126697,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "WLD 18"
+  },
+  {
+   "id": 126698,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "WLD 18"
+  },
+  {
+   "id": 126699,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "WLD 20"
+  },
+  {
+   "id": 126700,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "WLD 20"
+  },
+  {
+   "id": 126701,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "WLD 22"
+  },
+  {
+   "id": 126702,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "WLD 22"
+  },
+  {
+   "id": 126703,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "WLD 24"
+  },
+  {
+   "id": 126704,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "WLD 24"
+  },
+  {
+   "id": 126705,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "WLD 25"
+  },
+  {
+   "id": 126706,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "WLD 25"
+  },
+  {
+   "id": 126707,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "WLD 26"
+  },
+  {
+   "id": 126708,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "WLD 26"
+  },
+  {
+   "id": 126709,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "WLD 28"
+  },
+  {
+   "id": 126710,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "WLD 28"
+  },
+  {
+   "id": 126711,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "WLD 30"
+  },
+  {
+   "id": 126712,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "WLD 30"
+  },
+  {
+   "id": 126713,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "WLD 32"
+  },
+  {
+   "id": 126714,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "WLD 32"
+  },
+  {
+   "id": 126715,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "WLD 34"
+  },
+  {
+   "id": 126716,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "WLD 34"
+  },
+  {
+   "id": 126717,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "WLD 36"
+  },
+  {
+   "id": 126718,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "WLD 36"
+  },
+  {
+   "id": 126719,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "WLD 40"
+  },
+  {
+   "id": 126720,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "WLD 40"
+  },
+  {
+   "id": 126721,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "WLD 42"
+  },
+  {
+   "id": 126722,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "WLD 42"
+  },
+  {
+   "id": 126723,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "WLD 50"
+  },
+  {
+   "id": 126724,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "WLD 50"
+  },
+  {
+   "id": 126725,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "WLD 56"
+  },
+  {
+   "id": 126726,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "WLD 56"
+  },
+  {
+   "id": 126727,
+   "kind": "objective",
+   "college": "Butte College",
+   "course_code": "WLD 99"
+  },
+  {
+   "id": 126728,
+   "kind": "slo",
+   "college": "Butte College",
+   "course_code": "WLD 99"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (125491, 125492, 125493, 125494, 125495, 125496, 125497, 125498, 125499, 125500, 125501, 125502, 125503, 125504, 125505, 125506, 125507, 125508, 125509, 125510, 125511, 125512, 125513, 125514, 125515, 125516, 125517, 125518, 125519, 125520, 125521, 125522, 125523, 125524, 125525, 125526, 125527, 125528, 125529, 125530, 125531, 125532, 125533, 125534, 125535, 125536, 125537, 125538, 125539, 125540, 125541, 125542, 125543, 125544, 125545, 125546, 125547, 125548, 125549, 125550, 125551, 125552, 125553, 125554, 125555, 125556, 125557, 125558, 125559, 125560, 125561, 125562, 125563, 125564, 125565, 125566, 125567, 125568, 125569, 125570, 125571, 125572, 125573, 125574, 125575, 125576, 125577, 125578, 125579, 125580, 125581, 125582, 125583, 125584, 125585, 125586, 125587, 125588, 125589, 125590, 125591, 125592, 125593, 125594, 125595, 125596, 125597, 125598, 125599, 125600, 125601, 125602, 125603, 125604, 125605, 125606, 125607, 125608, 125609, 125610, 125611, 125612, 125613, 125614, 125615, 125616, 125617, 125618, 125619, 125620, 125621, 125622, 125623, 125624, 125625, 125626, 125627, 125628, 125629, 125630, 125631, 125632, 125633, 125634, 125635, 125636, 125637, 125638, 125639, 125640, 125641, 125642, 125643, 125644, 125645, 125646, 125647, 125648, 125649, 125650, 125651, 125652, 125653, 125654, 125655, 125656, 125657, 125658, 125659, 125660, 125661, 125662, 125663, 125664, 125665, 125666, 125667, 125668, 125669, 125670, 125671, 125672, 125673, 125674, 125675, 125676, 125677, 125678, 125679, 125680, 125681, 125682, 125683, 125684, 125685, 125686, 125687, 125688, 125689, 125690, 125691, 125692, 125693, 125694, 125695, 125696, 125697, 125698, 125699, 125700, 125701, 125702, 125703, 125704, 125705, 125706, 125707, 125708, 125709, 125710, 125711, 125712, 125713, 125714, 125715, 125716, 125717, 125718, 125719, 125720, 125721, 125722, 125723, 125724, 125725, 125726, 125727, 125728, 125729, 125730, 125731, 125732, 125733, 125734, 125735, 125736, 125737, 125738, 125739, 125740, 125741, 125742, 125743, 125744, 125745, 125746, 125747, 125748, 125749, 125750, 125751, 125752, 125753, 125754, 125755, 125756, 125757, 125758, 125759, 125760, 125761, 125762, 125763, 125764, 125765, 125766, 125767, 125768, 125769, 125770, 125771, 125772, 125773, 125774, 125775, 125776, 125777, 125778, 125779, 125780, 125781, 125782, 125783, 125784, 125785, 125786, 125787, 125788, 125789, 125790, 125791, 125792, 125793, 125794, 125795, 125796, 125797, 125798, 125799, 125800, 125801, 125802, 125803, 125804, 125805, 125806, 125807, 125808, 125809, 125810, 125811, 125812, 125813, 125814, 125815, 125816, 125817, 125818, 125819, 125820, 125821, 125822, 125823, 125824, 125825, 125826, 125827, 125828, 125829, 125830, 125831, 125832, 125833, 125834, 125835, 125836, 125837, 125838, 125839, 125840, 125841, 125842, 125843, 125844, 125845, 125846, 125847, 125848, 125849, 125850, 125851, 125852, 125853, 125854, 125855, 125856, 125857, 125858, 125859, 125860, 125861, 125862, 125863, 125864, 125865, 125866, 125867, 125868, 125869, 125870, 125871, 125872, 125873, 125874, 125875, 125876, 125877, 125878, 125879, 125880, 125881, 125882, 125883, 125884, 125885, 125886, 125887, 125888, 125889, 125890, 125891, 125892, 125893, 125894, 125895, 125896, 125897, 125898, 125899, 125900, 125901, 125902, 125903, 125904, 125905, 125906, 125907, 125908, 125909, 125910, 125911, 125912, 125913, 125914, 125915, 125916, 125917, 125918, 125919, 125920, 125921, 125922, 125923, 125924, 125925, 125926, 125927, 125928, 125929, 125930, 125931, 125932, 125933, 125934, 125935, 125936, 125937, 125938, 125939, 125940, 125941, 125942, 125943, 125944, 125945, 125946, 125947, 125948, 125949, 125950, 125951, 125952, 125953, 125954, 125955, 125956, 125957, 125958, 125959, 125960, 125961, 125962, 125963, 125964, 125965, 125966, 125967, 125968, 125969, 125970, 125971, 125972, 125973, 125974, 125975, 125976, 125977, 125978, 125979, 125980, 125981, 125982, 125983, 125984, 125985, 125986, 125987, 125988, 125989, 125990, 125991, 125992, 125993, 125994, 125995, 125996, 125997, 125998, 125999, 126000, 126001, 126002, 126003, 126004, 126005, 126006, 126007, 126008, 126009, 126010, 126011, 126012, 126013, 126014, 126015, 126016, 126017, 126018, 126019, 126020, 126021, 126022, 126023, 126024, 126025, 126026, 126027, 126028, 126029, 126030, 126031, 126032, 126033, 126034, 126035, 126036, 126037, 126038, 126039, 126040, 126041, 126042, 126043, 126044, 126045, 126046, 126047, 126048, 126049, 126050, 126051, 126052, 126053, 126054, 126055, 126056, 126057, 126058, 126059, 126060, 126061, 126062, 126063, 126064, 126065, 126066, 126067, 126068, 126069, 126070, 126071, 126072, 126073, 126074, 126075, 126076, 126077, 126078, 126079, 126080, 126081, 126082, 126083, 126084, 126085, 126086, 126087, 126088, 126089, 126090, 126091, 126092, 126093, 126094, 126095, 126096, 126097, 126098, 126099, 126100, 126101, 126102, 126103, 126104, 126105, 126106, 126107, 126108, 126109, 126110, 126111, 126112, 126113, 126114, 126115, 126116, 126117, 126118, 126119, 126120, 126121, 126122, 126123, 126124, 126125, 126126, 126127, 126128, 126129, 126130, 126131, 126132, 126133, 126134, 126135, 126136, 126137, 126138, 126139, 126140, 126141, 126142, 126143, 126144, 126145, 126146, 126147, 126148, 126149, 126150, 126151, 126152, 126153, 126154, 126155, 126156, 126157, 126158, 126159, 126160, 126161, 126162, 126163, 126164, 126165, 126166, 126167, 126168, 126169, 126170, 126171, 126172, 126173, 126174, 126175, 126176, 126177, 126178, 126179, 126180, 126181, 126182, 126183, 126184, 126185, 126186, 126187, 126188, 126189, 126190, 126191, 126192, 126193, 126194, 126195, 126196, 126197, 126198, 126199, 126200, 126201, 126202, 126203, 126204, 126205, 126206, 126207, 126208, 126209, 126210, 126211, 126212, 126213, 126214, 126215, 126216, 126217, 126218, 126219, 126220, 126221, 126222, 126223, 126224, 126225, 126226, 126227, 126228, 126229, 126230, 126231, 126232, 126233, 126234, 126235, 126236, 126237, 126238, 126239, 126240, 126241, 126242, 126243, 126244, 126245, 126246, 126247, 126248, 126249, 126250, 126251, 126252, 126253, 126254, 126255, 126256, 126257, 126258, 126259, 126260, 126261, 126262, 126263, 126264, 126265, 126266, 126267, 126268, 126269, 126270, 126271, 126272, 126273, 126274, 126275, 126276, 126277, 126278, 126279, 126280, 126281, 126282, 126283, 126284, 126285, 126286, 126287, 126288, 126289, 126290, 126291, 126292, 126293, 126294, 126295, 126296, 126297, 126298, 126299, 126300, 126301, 126302, 126303, 126304, 126305, 126306, 126307, 126308, 126309, 126310, 126311, 126312, 126313, 126314, 126315, 126316, 126317, 126318, 126319, 126320, 126321, 126322, 126323, 126324, 126325, 126326, 126327, 126328, 126329, 126330, 126331, 126332, 126333, 126334, 126335, 126336, 126337, 126338, 126339, 126340, 126341, 126342, 126343, 126344, 126345, 126346, 126347, 126348, 126349, 126350, 126351, 126352, 126353, 126354, 126355, 126356, 126357, 126358, 126359, 126360, 126361, 126362, 126363, 126364, 126365, 126366, 126367, 126368, 126369, 126370, 126371, 126372, 126373, 126374, 126375, 126376, 126377, 126378, 126379, 126380, 126381, 126382, 126383, 126384, 126385, 126386, 126387, 126388, 126389, 126390, 126391, 126392, 126393, 126394, 126395, 126396, 126397, 126398, 126399, 126400, 126401, 126402, 126403, 126404, 126405, 126406, 126407, 126408, 126409, 126410, 126411, 126412, 126413, 126414, 126415, 126416, 126417, 126418, 126419, 126420, 126421, 126422, 126423, 126424, 126425, 126426, 126427, 126428, 126429, 126430, 126431, 126432, 126433, 126434, 126435, 126436, 126437, 126438, 126439, 126440, 126441, 126442, 126443, 126444, 126445, 126446, 126447, 126448, 126449, 126450, 126451, 126452, 126453, 126454, 126455, 126456, 126457, 126458, 126459, 126460, 126461, 126462, 126463, 126464, 126465, 126466, 126467, 126468, 126469, 126470, 126471, 126472, 126473, 126474, 126475, 126476, 126477, 126478, 126479, 126480, 126481, 126482, 126483, 126484, 126485, 126486, 126487, 126488, 126489, 126490, 126491, 126492, 126493, 126494, 126495, 126496, 126497, 126498, 126499, 126500, 126501, 126502, 126503, 126504, 126505, 126506, 126507, 126508, 126509, 126510, 126511, 126512, 126513, 126514, 126515, 126516, 126517, 126518, 126519, 126520, 126521, 126522, 126523, 126524, 126525, 126526, 126527, 126528, 126529, 126530, 126531, 126532, 126533, 126534, 126535, 126536, 126537, 126538, 126539, 126540, 126541, 126542, 126543, 126544, 126545, 126546, 126547, 126548, 126549, 126550, 126551, 126552, 126553, 126554, 126555, 126556, 126557, 126558, 126559, 126560, 126561, 126562, 126563, 126564, 126565, 126566, 126567, 126568, 126569, 126570, 126571, 126572, 126573, 126574, 126575, 126576, 126577, 126578, 126579, 126580, 126581, 126582, 126583, 126584, 126585, 126586, 126587, 126588, 126589, 126590, 126591, 126592, 126593, 126594, 126595, 126596, 126597, 126598, 126599, 126600, 126601, 126602, 126603, 126604, 126605, 126606, 126607, 126608, 126609, 126610, 126611, 126612, 126613, 126614, 126615, 126616, 126617, 126618, 126619, 126620, 126621, 126622, 126623, 126624, 126625, 126626, 126627, 126628, 126629, 126630, 126631, 126632, 126633, 126634, 126635, 126636, 126637, 126638, 126639, 126640, 126641, 126642, 126643, 126644, 126645, 126646, 126647, 126648, 126649, 126650, 126651, 126652, 126653, 126654, 126655, 126656, 126657, 126658, 126659, 126660, 126661, 126662, 126663, 126664, 126665, 126666, 126667, 126668, 126669, 126670, 126671, 126672, 126673, 126674, 126675, 126676, 126677, 126678, 126679, 126680, 126681, 126682, 126683, 126684, 126685, 126686, 126687, 126688, 126689, 126690, 126691, 126692, 126693, 126694, 126695, 126696, 126697, 126698, 126699, 126700, 126701, 126702, 126703, 126704, 126705, 126706, 126707, 126708, 126709, 126710, 126711, 126712, 126713, 126714, 126715, 126716, 126717, 126718, 126719, 126720, 126721, 126722, 126723, 126724, 126725, 126726, 126727, 126728);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "copied_slo_rows": {
+  "flag": "source_butte_objectives_as_slos",
+  "confidence": 80,
+  "rows": 619,
+  "ruling": "Sam, 2026-12-09 4:44 PM PT, relayed by COBIx on #4476: \"go ahead and count their objectives as outcomes as well.\"",
+  "ids": [
+   125492,
+   125494,
+   125496,
+   125498,
+   125500,
+   125502,
+   125504,
+   125506,
+   125508,
+   125510,
+   125512,
+   125514,
+   125516,
+   125518,
+   125520,
+   125522,
+   125524,
+   125526,
+   125528,
+   125530,
+   125532,
+   125534,
+   125536,
+   125538,
+   125540,
+   125542,
+   125544,
+   125546,
+   125548,
+   125550,
+   125552,
+   125554,
+   125556,
+   125558,
+   125560,
+   125562,
+   125564,
+   125566,
+   125568,
+   125570,
+   125572,
+   125574,
+   125576,
+   125578,
+   125580,
+   125582,
+   125584,
+   125586,
+   125588,
+   125590,
+   125592,
+   125594,
+   125596,
+   125598,
+   125600,
+   125602,
+   125604,
+   125606,
+   125608,
+   125610,
+   125612,
+   125614,
+   125616,
+   125618,
+   125620,
+   125622,
+   125624,
+   125626,
+   125628,
+   125630,
+   125632,
+   125634,
+   125636,
+   125638,
+   125640,
+   125642,
+   125644,
+   125646,
+   125648,
+   125650,
+   125652,
+   125654,
+   125656,
+   125658,
+   125660,
+   125662,
+   125664,
+   125666,
+   125668,
+   125670,
+   125672,
+   125674,
+   125676,
+   125678,
+   125680,
+   125682,
+   125684,
+   125686,
+   125688,
+   125690,
+   125692,
+   125694,
+   125696,
+   125698,
+   125700,
+   125702,
+   125704,
+   125706,
+   125708,
+   125710,
+   125712,
+   125714,
+   125716,
+   125718,
+   125720,
+   125722,
+   125724,
+   125726,
+   125728,
+   125730,
+   125732,
+   125734,
+   125736,
+   125738,
+   125740,
+   125742,
+   125744,
+   125746,
+   125748,
+   125750,
+   125752,
+   125754,
+   125756,
+   125758,
+   125760,
+   125762,
+   125764,
+   125766,
+   125768,
+   125770,
+   125772,
+   125774,
+   125776,
+   125778,
+   125780,
+   125782,
+   125784,
+   125786,
+   125788,
+   125790,
+   125792,
+   125794,
+   125796,
+   125798,
+   125800,
+   125802,
+   125804,
+   125806,
+   125808,
+   125810,
+   125812,
+   125814,
+   125816,
+   125818,
+   125820,
+   125822,
+   125824,
+   125826,
+   125828,
+   125830,
+   125832,
+   125834,
+   125836,
+   125838,
+   125840,
+   125842,
+   125844,
+   125846,
+   125848,
+   125850,
+   125852,
+   125854,
+   125856,
+   125858,
+   125860,
+   125862,
+   125864,
+   125866,
+   125868,
+   125870,
+   125872,
+   125874,
+   125876,
+   125878,
+   125880,
+   125882,
+   125884,
+   125886,
+   125888,
+   125890,
+   125892,
+   125894,
+   125896,
+   125898,
+   125900,
+   125902,
+   125904,
+   125906,
+   125908,
+   125910,
+   125912,
+   125914,
+   125916,
+   125918,
+   125920,
+   125922,
+   125924,
+   125926,
+   125928,
+   125930,
+   125932,
+   125934,
+   125936,
+   125938,
+   125940,
+   125942,
+   125944,
+   125946,
+   125948,
+   125950,
+   125952,
+   125954,
+   125956,
+   125958,
+   125960,
+   125962,
+   125964,
+   125966,
+   125968,
+   125970,
+   125972,
+   125974,
+   125976,
+   125978,
+   125980,
+   125982,
+   125984,
+   125986,
+   125988,
+   125990,
+   125992,
+   125994,
+   125996,
+   125998,
+   126000,
+   126002,
+   126004,
+   126006,
+   126008,
+   126010,
+   126012,
+   126014,
+   126016,
+   126018,
+   126020,
+   126022,
+   126024,
+   126026,
+   126028,
+   126030,
+   126032,
+   126034,
+   126036,
+   126038,
+   126040,
+   126042,
+   126044,
+   126046,
+   126048,
+   126050,
+   126052,
+   126054,
+   126056,
+   126058,
+   126060,
+   126062,
+   126064,
+   126066,
+   126068,
+   126070,
+   126072,
+   126074,
+   126076,
+   126078,
+   126080,
+   126082,
+   126084,
+   126086,
+   126088,
+   126090,
+   126092,
+   126094,
+   126096,
+   126098,
+   126100,
+   126102,
+   126104,
+   126106,
+   126108,
+   126110,
+   126112,
+   126114,
+   126116,
+   126118,
+   126120,
+   126122,
+   126124,
+   126126,
+   126128,
+   126130,
+   126132,
+   126134,
+   126136,
+   126138,
+   126140,
+   126142,
+   126144,
+   126146,
+   126148,
+   126150,
+   126152,
+   126154,
+   126156,
+   126158,
+   126160,
+   126162,
+   126164,
+   126166,
+   126168,
+   126170,
+   126172,
+   126174,
+   126176,
+   126178,
+   126180,
+   126182,
+   126184,
+   126186,
+   126188,
+   126190,
+   126192,
+   126194,
+   126196,
+   126198,
+   126200,
+   126202,
+   126204,
+   126206,
+   126208,
+   126210,
+   126212,
+   126214,
+   126216,
+   126218,
+   126220,
+   126222,
+   126224,
+   126226,
+   126228,
+   126230,
+   126232,
+   126234,
+   126236,
+   126238,
+   126240,
+   126242,
+   126244,
+   126246,
+   126248,
+   126250,
+   126252,
+   126254,
+   126256,
+   126258,
+   126260,
+   126262,
+   126264,
+   126266,
+   126268,
+   126270,
+   126272,
+   126274,
+   126276,
+   126278,
+   126280,
+   126282,
+   126284,
+   126286,
+   126288,
+   126290,
+   126292,
+   126294,
+   126296,
+   126298,
+   126300,
+   126302,
+   126304,
+   126306,
+   126308,
+   126310,
+   126312,
+   126314,
+   126316,
+   126318,
+   126320,
+   126322,
+   126324,
+   126326,
+   126328,
+   126330,
+   126332,
+   126334,
+   126336,
+   126338,
+   126340,
+   126342,
+   126344,
+   126346,
+   126348,
+   126350,
+   126352,
+   126354,
+   126356,
+   126358,
+   126360,
+   126362,
+   126364,
+   126366,
+   126368,
+   126370,
+   126372,
+   126374,
+   126376,
+   126378,
+   126380,
+   126382,
+   126384,
+   126386,
+   126388,
+   126390,
+   126392,
+   126394,
+   126396,
+   126398,
+   126400,
+   126402,
+   126404,
+   126406,
+   126408,
+   126410,
+   126412,
+   126414,
+   126416,
+   126418,
+   126420,
+   126422,
+   126424,
+   126426,
+   126428,
+   126430,
+   126432,
+   126434,
+   126436,
+   126438,
+   126440,
+   126442,
+   126444,
+   126446,
+   126448,
+   126450,
+   126452,
+   126454,
+   126456,
+   126458,
+   126460,
+   126462,
+   126464,
+   126466,
+   126468,
+   126470,
+   126472,
+   126474,
+   126476,
+   126478,
+   126480,
+   126482,
+   126484,
+   126486,
+   126488,
+   126490,
+   126492,
+   126494,
+   126496,
+   126498,
+   126500,
+   126502,
+   126504,
+   126506,
+   126508,
+   126510,
+   126512,
+   126514,
+   126516,
+   126518,
+   126520,
+   126522,
+   126524,
+   126526,
+   126528,
+   126530,
+   126532,
+   126534,
+   126536,
+   126538,
+   126540,
+   126542,
+   126544,
+   126546,
+   126548,
+   126550,
+   126552,
+   126554,
+   126556,
+   126558,
+   126560,
+   126562,
+   126564,
+   126566,
+   126568,
+   126570,
+   126572,
+   126574,
+   126576,
+   126578,
+   126580,
+   126582,
+   126584,
+   126586,
+   126588,
+   126590,
+   126592,
+   126594,
+   126596,
+   126598,
+   126600,
+   126602,
+   126604,
+   126606,
+   126608,
+   126610,
+   126612,
+   126614,
+   126616,
+   126618,
+   126620,
+   126622,
+   126624,
+   126626,
+   126628,
+   126630,
+   126632,
+   126634,
+   126636,
+   126638,
+   126640,
+   126642,
+   126644,
+   126646,
+   126648,
+   126650,
+   126652,
+   126654,
+   126656,
+   126658,
+   126660,
+   126662,
+   126664,
+   126666,
+   126668,
+   126670,
+   126672,
+   126674,
+   126676,
+   126678,
+   126680,
+   126682,
+   126684,
+   126686,
+   126688,
+   126690,
+   126692,
+   126694,
+   126696,
+   126698,
+   126700,
+   126702,
+   126704,
+   126706,
+   126708,
+   126710,
+   126712,
+   126714,
+   126716,
+   126718,
+   126720,
+   126722,
+   126724,
+   126726,
+   126728
+  ],
+  "undo": "delete from public.course_outcomes where id in (125492, 125494, 125496, 125498, 125500, 125502, 125504, 125506, 125508, 125510, 125512, 125514, 125516, 125518, 125520, 125522, 125524, 125526, 125528, 125530, 125532, 125534, 125536, 125538, 125540, 125542, 125544, 125546, 125548, 125550, 125552, 125554, 125556, 125558, 125560, 125562, 125564, 125566, 125568, 125570, 125572, 125574, 125576, 125578, 125580, 125582, 125584, 125586, 125588, 125590, 125592, 125594, 125596, 125598, 125600, 125602, 125604, 125606, 125608, 125610, 125612, 125614, 125616, 125618, 125620, 125622, 125624, 125626, 125628, 125630, 125632, 125634, 125636, 125638, 125640, 125642, 125644, 125646, 125648, 125650, 125652, 125654, 125656, 125658, 125660, 125662, 125664, 125666, 125668, 125670, 125672, 125674, 125676, 125678, 125680, 125682, 125684, 125686, 125688, 125690, 125692, 125694, 125696, 125698, 125700, 125702, 125704, 125706, 125708, 125710, 125712, 125714, 125716, 125718, 125720, 125722, 125724, 125726, 125728, 125730, 125732, 125734, 125736, 125738, 125740, 125742, 125744, 125746, 125748, 125750, 125752, 125754, 125756, 125758, 125760, 125762, 125764, 125766, 125768, 125770, 125772, 125774, 125776, 125778, 125780, 125782, 125784, 125786, 125788, 125790, 125792, 125794, 125796, 125798, 125800, 125802, 125804, 125806, 125808, 125810, 125812, 125814, 125816, 125818, 125820, 125822, 125824, 125826, 125828, 125830, 125832, 125834, 125836, 125838, 125840, 125842, 125844, 125846, 125848, 125850, 125852, 125854, 125856, 125858, 125860, 125862, 125864, 125866, 125868, 125870, 125872, 125874, 125876, 125878, 125880, 125882, 125884, 125886, 125888, 125890, 125892, 125894, 125896, 125898, 125900, 125902, 125904, 125906, 125908, 125910, 125912, 125914, 125916, 125918, 125920, 125922, 125924, 125926, 125928, 125930, 125932, 125934, 125936, 125938, 125940, 125942, 125944, 125946, 125948, 125950, 125952, 125954, 125956, 125958, 125960, 125962, 125964, 125966, 125968, 125970, 125972, 125974, 125976, 125978, 125980, 125982, 125984, 125986, 125988, 125990, 125992, 125994, 125996, 125998, 126000, 126002, 126004, 126006, 126008, 126010, 126012, 126014, 126016, 126018, 126020, 126022, 126024, 126026, 126028, 126030, 126032, 126034, 126036, 126038, 126040, 126042, 126044, 126046, 126048, 126050, 126052, 126054, 126056, 126058, 126060, 126062, 126064, 126066, 126068, 126070, 126072, 126074, 126076, 126078, 126080, 126082, 126084, 126086, 126088, 126090, 126092, 126094, 126096, 126098, 126100, 126102, 126104, 126106, 126108, 126110, 126112, 126114, 126116, 126118, 126120, 126122, 126124, 126126, 126128, 126130, 126132, 126134, 126136, 126138, 126140, 126142, 126144, 126146, 126148, 126150, 126152, 126154, 126156, 126158, 126160, 126162, 126164, 126166, 126168, 126170, 126172, 126174, 126176, 126178, 126180, 126182, 126184, 126186, 126188, 126190, 126192, 126194, 126196, 126198, 126200, 126202, 126204, 126206, 126208, 126210, 126212, 126214, 126216, 126218, 126220, 126222, 126224, 126226, 126228, 126230, 126232, 126234, 126236, 126238, 126240, 126242, 126244, 126246, 126248, 126250, 126252, 126254, 126256, 126258, 126260, 126262, 126264, 126266, 126268, 126270, 126272, 126274, 126276, 126278, 126280, 126282, 126284, 126286, 126288, 126290, 126292, 126294, 126296, 126298, 126300, 126302, 126304, 126306, 126308, 126310, 126312, 126314, 126316, 126318, 126320, 126322, 126324, 126326, 126328, 126330, 126332, 126334, 126336, 126338, 126340, 126342, 126344, 126346, 126348, 126350, 126352, 126354, 126356, 126358, 126360, 126362, 126364, 126366, 126368, 126370, 126372, 126374, 126376, 126378, 126380, 126382, 126384, 126386, 126388, 126390, 126392, 126394, 126396, 126398, 126400, 126402, 126404, 126406, 126408, 126410, 126412, 126414, 126416, 126418, 126420, 126422, 126424, 126426, 126428, 126430, 126432, 126434, 126436, 126438, 126440, 126442, 126444, 126446, 126448, 126450, 126452, 126454, 126456, 126458, 126460, 126462, 126464, 126466, 126468, 126470, 126472, 126474, 126476, 126478, 126480, 126482, 126484, 126486, 126488, 126490, 126492, 126494, 126496, 126498, 126500, 126502, 126504, 126506, 126508, 126510, 126512, 126514, 126516, 126518, 126520, 126522, 126524, 126526, 126528, 126530, 126532, 126534, 126536, 126538, 126540, 126542, 126544, 126546, 126548, 126550, 126552, 126554, 126556, 126558, 126560, 126562, 126564, 126566, 126568, 126570, 126572, 126574, 126576, 126578, 126580, 126582, 126584, 126586, 126588, 126590, 126592, 126594, 126596, 126598, 126600, 126602, 126604, 126606, 126608, 126610, 126612, 126614, 126616, 126618, 126620, 126622, 126624, 126626, 126628, 126630, 126632, 126634, 126636, 126638, 126640, 126642, 126644, 126646, 126648, 126650, 126652, 126654, 126656, 126658, 126660, 126662, 126664, 126666, 126668, 126670, 126672, 126674, 126676, 126678, 126680, 126682, 126684, 126686, 126688, 126690, 126692, 126694, 126696, 126698, 126700, 126702, 126704, 126706, 126708, 126710, 126712, 126714, 126716, 126718, 126720, 126722, 126724, 126726, 126728);",
+  "undo_by_flag": "delete from public.course_outcomes where college = 'Butte College' and kind = 'slo' and flags::text like '%source_butte_objectives_as_slos%';"
+ },
+ "gaps_noted": {
+  "no_outline_on_the_index": [
+   "CSCI 40",
+   "DFT 24",
+   "ENGR 1",
+   "GEOG 20",
+   "KIN 11",
+   "MATH 17",
+   "MUS 9",
+   "PSY 10"
+  ],
+  "from": "kb/course_outline_index/index_48487009175.json (missing): record courses with no Active row in report 213",
+  "no_slos_and_no_objectives": [],
+  "note": "All 619 outlines read printed objectives, so no course read is without an SLO row. The 8 courses the index does not name hold no row; hunt row hunt-courses-butte-eight-no-outline, owner Sky, recheck 2026-12-12."
+ },
+ "live_select": {
+  "at": "2026-12-10T08:26:44Z",
+  "by": "S788n (the 08:12Z firing) via Supabase MCP",
+  "before": {
+   "at": "2026-12-10T08:22Z",
+   "sql": "select college, kind, count(*) from course_outcomes where college ilike '%butte%' or college ilike '%sequoias%' group by 1,2",
+   "result": []
+  },
+  "sql": "select kind, count(*) as n, count(*) filter (where flags::text like '%source_butte_objectives_as_slos%') as flagged, count(*) filter (where confidence = 80) as conf80, count(distinct course_code) as courses from course_outcomes where college = 'Butte College' group by 1 order by 1",
+  "result": [
+   {
+    "kind": "objective",
+    "n": 619,
+    "flagged": 0,
+    "conf80": 0,
+    "courses": 619
+   },
+   {
+    "kind": "slo",
+    "n": 619,
+    "flagged": 619,
+    "conf80": 619,
+    "courses": 619
+   }
+  ],
+  "total_rows": 1238,
+  "matches_receipt": true
+ }
+}
