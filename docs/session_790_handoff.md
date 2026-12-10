@@ -26,6 +26,7 @@ Spend: not available; 2026-12-10T12:40Z to 2026-12-10T15:42Z.
    ([`branch_policy`](reference/branch_policy.md#ending-the-reviewmerge-loop-sam-2026-12-03)). Vault PRs auto-merge.
 2a. **Work order (2026-11-20):** collection first, data waves before fixes (`r-collection-first-sam-2026-11-20`,
    `r-collect-for-mids-work-order-sam-2026-11-20`).
+3. **First, Ready lines:** S789 marked #4514, #4515 and #4518 ready at sign-off before `test` ran on their heads; when `test` is green on each, post "Ready for COBIx review on <head SHA>".
 3. **Merge order now:** #4514 (records the scrub's backup drop), #4515 (enables pg_cron alone), then this
    checkpoint's PR. #4507 (`d2f0f1bc`) and #4479 merged. The `library-revise-draft` deploy for #4507 was dispatched at sign-off (`cpl-chat-deploy.yml`, function=library-revise-draft): confirm the run succeeded, then try Make the draft on the ELL piece.
 
