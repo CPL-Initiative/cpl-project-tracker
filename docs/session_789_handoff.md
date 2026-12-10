@@ -97,4 +97,4 @@ watcher); S789 starts with none and subscribes to its own.
 
 Opening line: *Greetings, you are SkyKestrel (Session 789), see SkyHarrier's handoff — `docs/session_789_handoff.md` — let's keep rolling with our queue.*
 
-Night run S788n (the 06:12Z firing, 2026-12-10): [`session_788n_2026-12-10.md`](session_788n_2026-12-10.md). The 08:12Z firing (same file) loaded both: Butte 1,238 rows (#4484, merged) and College of the Sequoias 1,381 rows (#4488, the load PR); six hunt rows carry what is left.
+Night run S788n (the 06:12Z firing, 2026-12-10): [`session_788n_2026-12-10.md`](session_788n_2026-12-10.md). The 08:12Z firing (same file) loaded both: Butte 1,238 rows (#4484, merged) and College of the Sequoias 1,381 rows (#4488, the load PR); six hunt rows carry what is left. The 10:12Z firing: [`session_788n_2026-12-10b.md`](session_788n_2026-12-10b.md) (San Jose City loaded, 603 SLO rows, #4492; Santa Barbara City's full read 48525689418 in flight; the loader's flag, #4490).
