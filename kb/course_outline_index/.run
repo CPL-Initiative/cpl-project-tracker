@@ -1,8 +1,8 @@
-run=2026-12-08T17:45Z S783 Citrus College discover, again: outline_links keeps the whole course-outlines list (the first run, 48118527628, kept 40 of 1,407 links)
-discover=https://catalog.citruscollege.edu/course-outlines/
-index=
+run=2026-12-10T06:18Z S788n Butte College index: the dashboard search and its report list (census found report 213 public, objectives only; #4476)
+discover=
+index=https://butte.curriqunet.com/
 pdflist=
-slugs=citrus
+slugs=butte
 report=
 status=
 client=
