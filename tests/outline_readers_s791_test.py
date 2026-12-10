@@ -12,6 +12,10 @@ failure mode each college's layout sets:
             section's own number follows the list: items split on the next number in order after the text.
 Also: each row's flag and confidence, the Effective Term and the before-Fall-2019 flag, objectives_same_as_slos, the
 link-list index (subject pages, the code from the link's text), and the parts joining these hosts' fingerprints alone.
+The trial gaps (S791 trials 48627014345 and 48627858195, expect.json trial_gaps): Sierra objectives printed unnumbered,
+Roman or lettered under Roman topics; Sierra record codes the catalog prints zero-padded; San Mateo link texts with a
+no-break space or a dotted subject; NURS 211's THEORY and CLINICAL groups; and the objectives_unparsed flag where a
+page's objectives text yields no item.
 No network. Run from the repo root: python3 tests/outline_readers_s791_test.py
 """
 import importlib.util
@@ -313,6 +317,96 @@ for url in ("https://www.cuyamaca.edu/committees/curriculum/outlines/files/soc/s
     check("%s: a 403 stops the read, and a 200 does not" % host,
           R.refused({"report": url, "status": 403}) and R.refused({"report": url, "access": "challenge"})
           and not R.refused({"report": url, "status": 200}), url)
+
+# 8. The gaps the S791 trials found (trials 48627014345 and 48627858195), each counted by eye (expect.json trial_gaps).
+print("trial gaps (parse against the count by eye; the trial filed 0 objectives on each):")
+GAPS = {k: v for k, v in EXPECT["trial_gaps"].items() if not k.startswith("_")}
+for key, want in GAPS.items():
+    college = "san_mateo" if key.startswith("san_mateo") else "sierra"
+    text = "\n".join(pages(key))
+    got = R.san_mateo_pdf_parse([text]) if college == "san_mateo" else R.sierra_outline_parse(text)
+    seen = "%d/%d" % (len(got["outcomes"]), len(got["objectives"]))
+    print("    %-10s %-8s eye %d/%d  (before %d objectives)" % (want["code"], seen, want["slo"], want["objective"],
+                                                              want["before"]))
+    check("%s: SLOs and objectives as printed (%s)" % (want["code"], want.get("form") or "groups"),
+          len(got["outcomes"]) == want["slo"] and len(got["objectives"]) == want["objective"], seen)
+    check("%s: the objectives were read, so no objectives_unparsed reason" % want["code"], "objectives_why" not in got,
+          got.get("objectives_why"))
+    if want.get("form"):
+        check("%s: filed as %s objectives" % (want["code"], want["form"]), got.get("objectives_form") == want["form"],
+              got.get("objectives_form"))
+ess = R.sierra_outline_parse("\n".join(pages("sierra_ESS_0001")))
+check("ESS 1: the lettered I. after H. is an objective, never a Roman heading",
+      ess["objectives"][8] == "Articulate the concept of sustainability", ess["objectives"][8])
+check("ESS 1: Q's second line joins it, and no Roman topic heading is an objective",
+      any(x.endswith("overconsumption (HIPPCO)") and x.startswith("Evaluate primary causes") for x in ess["objectives"])
+      and "Introduction" not in ess["objectives"] and not any(x.startswith("Earth’s Physical System") for x in ess["objectives"]))
+astr = R.sierra_outline_parse("\n".join(pages("sierra_ASTR_0002")))
+check("ASTR 2: Roman objectives I. to XII. in order",
+      astr["objectives"][0] == "Overview of Astronomy; Scales of the Universe" and astr["objectives"][-1] ==
+      "Life on other Planetary Objects", astr["objectives"][:1])
+aad = R.sierra_outline_parse("\n".join(pages("sierra_AAD_0012")))
+check("AAD 12: the lead is not an objective, and the lines under it are, as printed",
+      aad["objectives_lead"].startswith("Through written assignments") and aad["objectives"][0] ==
+      "describe the unique characteristics of visual communication;" and aad["objectives"][-1].startswith("respond to"),
+      (aad["objectives_lead"], aad["objectives"][:1]))
+nurs = R.san_mateo_pdf_parse(pages("san_mateo_NURS_211"))
+check("NURS 211: ten group headings, THEORY and CLINICAL each I. to V., set apart from the items",
+      len(nurs.get("objectives_groups") or []) == 10 and nurs["objectives_groups"][0].startswith("THEORY OBJECTIVES: I.")
+      and nurs["objectives_groups"][0].endswith("PROMOTE HOMEOSTASIS") and nurs["objectives_groups"][5].startswith(
+          "CLINICAL OBJECTIVES: I."), nurs.get("objectives_groups"))
+check("NURS 211: THEORY I's 17 items, then II starts again at 1 (Define the process of communication.)",
+      nurs["objectives"][16] == "Define chronic versus acute illness." and nurs["objectives"][17] ==
+      "Define the process of communication.", nurs["objectives"][16:18])
+check("NURS 211: the repeated item after a stray 5. is unclosed text, never a 95th objective",
+      "List three examples" in ((nurs.get("unclosed") or {}).get("objectives") or ""), nurs.get("unclosed"))
+check("NURS 211: the SLO (one paragraph) is as before", nurs["outcomes"] == [
+    "Using the nursing process, students engage in an ongoing evaluation of care delivered and change the plan of care "
+    "as appropriate."], nurs["outcomes"])
+
+# Sierra record codes that match the catalog only zero-padded (index 48624630623 missed 32, 11 of them courses no
+# padded spelling in the records named): the reader and the index match them on Sierra's host alone.
+SI_URL = "https://catalog.sierracollege.edu/course-outlines/"
+fake = {"AAD 0028": [{"reports": [SI_URL + "aad-0028/"]}], "KIN 0004": [{"reports": [SI_URL + "kin-0004/"]}],
+        "DES 0012": [{"reports": [SI_URL + "des-0012/"]}]}
+check("index_key: AAD 28 reads AAD 0028 on Sierra's host, and stays AAD 28 on another",
+      IDX.index_key("AAD 28", fake, SI_URL) == "AAD 0028" and IDX.index_key("AAD 28", fake, "https://x.edu/") == "AAD 28"
+      and IDX.index_key("AAD 0028", fake, SI_URL) == "AAD 0028" and IDX.index_key("ZZZ 9", fake, SI_URL) == "ZZZ 9")
+si_codes = IDX.record_codes(["sierra"])["sierra"]
+want_unpadded = [c for c in ("KIN 4", "DES 12") if c in si_codes and IDX.index_key(c, fake, SI_URL) not in si_codes]
+wanted = R.wanted_courses({"url": SI_URL, "index": fake}, ["sierra"])
+got_codes = sorted(c["code"] for c in wanted)
+check("Sierra: the records' KIN 4 and DES 12 (named no other way) are read as KIN 0004 and DES 0012, AAD 28 and AAD 0028 "
+      "once", want_unpadded == ["KIN 4", "DES 12"] and got_codes == ["AAD 0028", "DES 0012", "KIN 0004"], got_codes)
+
+# San Mateo link texts with a no-break space or a dotted subject (index 48625416286 listed 39 with no code).
+with open(os.path.join(FIX, "san_mateo_link_texts.json"), encoding="utf-8") as f:
+    SM_LINKS = json.load(f)
+sm2, sm2_no = IDX.link_list_index(SM_LINKS["pages"], SM_LINKS["list_page"])
+check("San Mateo: 38 of the 39 links name a code (35 courses; FITN 201.1 to .4 keep the first), the one with no text "
+      "is still listed", len(sm2) == 35 and [x["text"] for x in sm2_no] == [""], (len(sm2), sm2_no[:2]))
+check("San Mateo: ART 105 and COMM 110 (no-break space), P.E. 101, R.E. 100 and MUS. 130 (dots) read as codes",
+      all(c in sm2 for c in ("ART 105", "COMM 110", "PE 101", "RE 100", "MUS 130")), sorted(sm2)[:6])
+
+# Nothing drops silently: objective-shaped text under the heading and no item read files a flag and a reason.
+aad_lines = pages("sierra_AAD_0012")[0].split("\n")
+cut = aad_lines.index("Course Objectives")
+prose = "\n".join(aad_lines[:cut + 1] + ["", "Students study visual communication in print, film and digital media "
+                                                 "through projects and discussion.", ""] + aad_lines[
+                                                     aad_lines.index("General Education Information"):])
+flat = R.outline_reader_parse({"code": "AAD 0012", "report": GAPS["sierra_AAD_0012"]["report"], "status": 200}, prose)
+check("a page whose objectives print as prose files 0 objectives with objectives_why and the objectives_unparsed flag",
+      not flat["objectives"] and flat.get("objectives_why", "").startswith("objectives_unparsed")
+      and R.UNPARSED_FLAG in flat["flags"] and len(flat["outcomes"]) == 4, (flat.get("objectives_why"), flat["flags"]))
+kin_row = R.outline_reader_parse({"code": "KIN 0072", "report": EXPECT["sierra"]["KIN_0072"]["report"], "status": 200},
+                                 "\n".join(pages("sierra_KIN_0072")))
+cnt = R.outline_reader_counts([flat, kin_row])
+check("the read's counts name the unparsed row by code, and it is not a skip (its SLOs file)",
+      cnt["objectives_unparsed"] == 1 and cnt["objectives_unparsed_codes"] == ["AAD 0012"] and cnt["skips"] == {}
+      and cnt["with_slos"] == 2 and R.UNPARSED_FLAG not in kin_row["flags"], cnt)
+check("an outline with no objectives heading files no objectives_unparsed reason",
+      "objectives_why" not in R.sierra_outline_parse("Catalog Description\nx\nCourse Student Learning Outcomes\n"
+                                                    "CSLO #1: Do a thing.\nCSLO #2: Do another."))
 
 print("\n%d failed" % len(fails) if fails else "\nall passed")
 sys.exit(1 if fails else 0)

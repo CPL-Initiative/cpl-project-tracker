@@ -782,7 +782,8 @@ def wanted_courses(index: dict, slugs: list[str]) -> list[dict]:
     colleges (by slug) whose records name it; on a shared-code host, once per college (shared_code_rows)."""
     by_code: dict[str, list[str]] = {}
     for slug, codes in index_mod.record_codes(slugs).items():
-        for c in codes:
+        # A record's code under the index's key: on Sierra's host AAD 28 reads AAD 0028 (index_key, S791), once a slug.
+        for c in sorted({index_mod.index_key(x, index.get("index") or {}, index.get("url")) for x in codes}):
             by_code.setdefault(c, []).append(slug)
     pats = SHARED_CODE_HOSTS.get(urllib.parse.urlparse(index.get("url") or "").netloc.lower())
     if pats:
@@ -1798,6 +1799,9 @@ def cuyamaca_pdf_parse(pages: list[str]) -> dict:
            "objectives_fingerprint": fingerprint(objectives) if objectives else None,
            "code_printed": index_mod.norm_code(printed) if printed else None,
            "approval_date": approved.group(1) if approved else None}
+    unparsed = objectives_unparsed_why(obj_printed, obj_lead or "", objectives)
+    if unparsed:
+        out["objectives_why"] = unparsed
     if not outcomes:
         out[_no_slo_key(objectives)] = ("the Student Learning Outcomes heading printed no numbered outcome" if slo_printed
                            else "the outline printed no Student Learning Outcomes heading")
@@ -1860,6 +1864,57 @@ def sierra_section(lines: list[str], head, end) -> tuple[bool, list[str]]:
     return True, body
 
 
+# Where a Sierra page's objectives are not numbered "N." (S791 trial 48627014345, 3 of 11 filled pages filed none):
+# ESS 1 prints a topic outline, "I. Introduction" over lettered objectives "A. Define the term environment ..."; ASTR 2
+# prints Roman-numbered objectives alone ("I. Overview of Astronomy; Scales of the Universe" to "XII."); AAD 12 prints
+# a lead ending in a colon over one objective per line, unnumbered ("describe the unique characteristics of visual
+# communication;"). The lettered items are the objectives where the page prints them, the Roman items where it prints
+# those alone, and the lines under the lead where it prints neither. A Roman item is the next numeral in order, so
+# ESS 1's ninth lettered objective "I. Articulate the concept of sustainability" (after H.) is no group heading.
+SIERRA_ROMAN_ITEM = re.compile(r"^\s*([IVXL]{1,6})\.\s+(?=\S)")
+SIERRA_LETTER_ITEM = re.compile(r"^\s*([A-Z])\.\s+(?=\S)")
+SIERRA_LEAD = re.compile(r":\s*$")
+ROMAN = ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII",
+         "XVIII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV", "XXV")
+
+
+def sierra_unnumbered_objectives(lines: list[str]) -> tuple[list[str], str | None]:
+    """(objectives, form) of an objectives section that prints no "N." item: "lettered" (A. under I.), "roman" (I.
+    alone) or "lines" (one per line under a lead ending in a colon); ([], None) where it prints none of these."""
+    groups, letters, cur = [], [], None
+    for line in (x.strip() for x in lines):
+        if not line:
+            continue
+        r, l = SIERRA_ROMAN_ITEM.match(line), SIERRA_LETTER_ITEM.match(line)
+        if r and len(groups) < len(ROMAN) and r.group(1) == ROMAN[len(groups)]:
+            groups.append(line[r.end():].strip())
+            cur = groups
+        elif l and groups:
+            letters.append(line[l.end():].strip())
+            cur = letters
+        elif cur and not ITEM_ENDED.search(cur[-1]) and not re.search(r"objectives\s*:?\s*$", line, re.I):
+            cur[-1] = cur[-1] + " " + line
+    if letters:
+        return [x for x in (_ws(y) for y in letters) if x], "lettered"
+    if len(groups) > 1:
+        return [x for x in (_ws(y) for y in groups) if x], "roman"
+    kept = [x.strip() for x in lines if x.strip()]
+    lead = next((i for i, x in enumerate(kept) if SIERRA_LEAD.search(x)), None)
+    rows = kept[lead + 1:] if lead is not None else []
+    if len(rows) > 1 and not any(SIERRA_LEAD.search(x) for x in rows):
+        return [x for x in (_ws(y) for y in rows) if x], "lines"
+    return [], None
+
+
+def objectives_unparsed_why(printed: bool, body: str, objectives: list[str]) -> str | None:
+    """Why a filed page with objective-shaped text under its objectives heading filed none (Collection rules: nothing
+    drops silently, S791): the row keeps this reason and the objectives_unparsed flag, never a quiet 0."""
+    if objectives or not printed or len(re.findall(r"[A-Za-z]{3,}", body or "")) < 4:
+        return None
+    return "objectives_unparsed: the objectives heading printed %d characters of text and no item this parser reads (%s)" % (
+        len(_ws(body)), _ws(body)[:80])
+
+
 def sierra_outline_parse(text: str) -> dict:
     """A Sierra outline page's SLOs and objectives from its text, in the row fields parse_page files."""
     if sierra_empty_frame(text):
@@ -1872,6 +1927,10 @@ def sierra_outline_parse(text: str) -> dict:
     outcomes, _ = sierra_items(slo_lines, SIERRA_SLO_ITEM)
     obj_printed, obj_lines = sierra_section(lines, SIERRA_OBJ_HEAD, SIERRA_OBJ_END)
     objectives, other = sierra_items(obj_lines, SIERRA_OBJ_ITEM)
+    form = "numbered" if objectives else None
+    if not objectives:
+        objectives, form = sierra_unnumbered_objectives(obj_lines)
+        other = [x.strip() for x in obj_lines if SIERRA_LEAD.search(x)][:1]
     term_at = next((i for i, x in enumerate(lines) if SIERRA_TERM_HEAD.match(x)), None)
     term = TERM.search(lines[term_at + 1]) if term_at is not None and term_at + 1 < len(lines) else None
     out = {"shape": "list" if len(outcomes) > 1 else ("paragraph" if outcomes else "none"),
@@ -1882,6 +1941,11 @@ def sierra_outline_parse(text: str) -> dict:
            "objectives_lead": (_ws(" ".join(other[:3]))[:300] or None) if objectives else None,
            "objectives_fingerprint": fingerprint(objectives) if objectives else None,
            "effective_term": "%s %s" % term.groups() if term else None}
+    if form:
+        out["objectives_form"] = form
+    unparsed = objectives_unparsed_why(obj_printed, "\n".join(obj_lines), objectives)
+    if unparsed:
+        out["objectives_why"] = unparsed
     if not outcomes:
         out[_no_slo_key(objectives)] = ("the Course Student Learning Outcomes heading printed no CSLO line" if slo_printed
                            else "the page printed no Course Student Learning Outcomes heading")
@@ -1905,6 +1969,9 @@ SM_SECTION_NUMBERS = re.compile(r"^(?:\s*\d{1,2}\.)*\s*$")
 SM_TERM = re.compile(r"Effective\s+Term\s*:\s*((?:Winter|Spring|Summer|Fall)\s+(?:19|20)\d{2})")
 SM_APPROVED = re.compile(r"Curriculum\s+Committee\s+Approval\s+Date\s*:\s*([A-Za-z]+\s+\d{4})")
 SM_CODE = re.compile(r"COURSE\s+ID\s*:\s*([A-Z]{2,6}\s*\d{1,4}[A-Z]{0,3})")
+# A filed page whose objectives heading printed text this parser filed no item from carries this flag and its reason
+# (objectives_why), so the batch is one filter away (Collection rules, S791).
+UNPARSED_FLAG = "objectives_unparsed"
 # The rows of an outline in effect before Fall 2019 carry this flag beside the college's own (S790's plan on #4449).
 OLD_TERM_FLAG = "cor_effective_before_2019"
 OLD_TERM_CUTOFF = (2019, 3)
@@ -1919,12 +1986,13 @@ def san_mateo_section(lines: list[str], head) -> tuple[bool, str | None, str]:
     start = next((i for i, x in enumerate(lines) if head.match(x)), None)
     if start is None:
         return False, None, ""
-    lead, run = None, ""
+    lead, run, prev = None, "", ""
     for line in lines[start + 1:]:
-        if SM_HEAD.match(line):
+        if SM_HEAD.match(line) and not SM_GROUP_LINE.match(prev):
             break
         if not line.strip():
             continue
+        prev = line
         if not run and lead is None and SM_LEAD.match(line):
             lead = _ws(line)
             continue
@@ -1948,6 +2016,59 @@ def san_mateo_items(run: str) -> tuple[list[str], str]:
     return items, ("" if SM_SECTION_NUMBERS.match(rest) else _ws(rest))
 
 
+# NURS 211 (S791 trial 48627858195) prints its objectives in groups: "THEORY OBJECTIVES: I. OPERATIONALIZE THE NURSING
+# PROCESS AND USE CRITICAL" / "THINKING SKILLS TO PROMOTE HOMEOSTASIS", then "II. ASSUME ROLE AS COMMUNICATOR", and
+# "CLINICAL OBJECTIVES: I. ..." again, each group (and each clinical sub-list) numbering its items from 1. The heading's
+# second line of capitals is the heading's, never the next section's; the list splits at each Roman heading, the heading
+# set apart as a group, and inside a group an item closes at the next number in order or at a 1. that starts the next
+# sub-list, whichever is printed first. Before this the read stopped at the heading's second line and filed none of its
+# 94 objectives.
+SM_GROUP_LINE = re.compile(r"^\s*(?:[A-Z]+\s+OBJECTIVES\s*:\s*)?[IVX]{1,5}\.\s+[A-Z][A-Z ,'’()/&-]*$")
+SM_GROUP = re.compile(r"(?:\b[A-Z]+\s+OBJECTIVES\s*:\s*)?(?<![A-Za-z.])([IVX]{1,5})\.\s+(?=[A-Z]{2,}\b)")
+SM_GROUP_HEAD = re.compile(r"^(?:[A-Z][A-Z,'’()/&-]*\s+)+(?=[A-Z][a-z]|$)")
+
+
+def san_mateo_restart_items(run: str) -> tuple[list[str], str]:
+    """(items, unclosed) of a group whose sub-lists each number from 1: as san_mateo_items, and a 1. printed after
+    words and before the next number in order closes an item and starts the next sub-list."""
+    items, pos, k = [], 0, 1
+    while True:
+        mk = re.compile(r"(?<!\d)%d\.(?!\d)" % k).search(run, pos)
+        m1 = re.compile(r"(?<!\d)1\.(?!\d)").search(run, pos) if k > 1 else None
+        ok_k = bool(mk) and bool(re.search(r"[A-Za-z]", run[pos:mk.start()]))
+        ok_1 = bool(m1) and bool(re.search(r"[A-Za-z]", run[pos:m1.start()]))
+        m = m1 if ok_1 and (not ok_k or m1.start() < mk.start()) else (mk if ok_k else None)
+        if not m:
+            break
+        items.append(_ws(run[pos:m.start()]))
+        pos, k = m.end(), (2 if m is m1 else k + 1)
+    rest = run[pos:].strip()
+    return items, ("" if SM_SECTION_NUMBERS.match(rest) else _ws(rest))
+
+
+def san_mateo_grouped_items(run: str) -> tuple[list[str], str, list[str]]:
+    """(items, unclosed, group headings) of a list printed under Roman headings (SM_GROUP, two or more); a list with
+    fewer is san_mateo_items' with no groups."""
+    heads = list(SM_GROUP.finditer(run))
+    if len(heads) < 2:
+        items, rest = san_mateo_items(run)
+        return items, rest, []
+    items, rests, groups = [], [], []
+    pre = run[:heads[0].start()]
+    if re.search(r"[A-Za-z]", pre):
+        got, rest = san_mateo_items(pre)
+        items += got
+        rests += [rest] if rest else []
+    for i, h in enumerate(heads):
+        chunk = run[h.end():heads[i + 1].start() if i + 1 < len(heads) else len(run)].strip()
+        head = SM_GROUP_HEAD.match(chunk)
+        groups.append(_ws("%s %s" % (h.group(0).strip(), head.group(0) if head else "")))
+        got, rest = san_mateo_restart_items(chunk[head.end():] if head else chunk)
+        items += got
+        rests += [rest] if rest else []
+    return items, " | ".join(rests), groups
+
+
 def _same_text(a: str, b: str) -> bool:
     import difflib
     def norm(s):
@@ -1968,7 +2089,7 @@ def san_mateo_pdf_parse(pages: list[str]) -> dict:
     slo_printed, lead, slo_run = san_mateo_section(lines, SM_SLO_HEAD)
     outcomes, slo_open = san_mateo_items(slo_run)
     obj_printed, obj_lead, obj_run = san_mateo_section(lines, SM_OBJ_HEAD)
-    objectives, obj_open = san_mateo_items(obj_run)
+    objectives, obj_open, obj_groups = san_mateo_grouped_items(obj_run)
     term, approved, code = SM_TERM.search(text), SM_APPROVED.search(text), SM_CODE.search(text)
     term = re.sub(r"\s+", " ", term.group(1)) if term else None
     same = bool(outcomes) and len(outcomes) == len(objectives) and all(
@@ -1983,6 +2104,11 @@ def san_mateo_pdf_parse(pages: list[str]) -> dict:
            "objectives_same_as_slos": same, "effective_term": term,
            "approval_date": approved.group(1) if approved else None,
            "code_printed": index_mod.norm_code(code.group(1)) if code else None}
+    if obj_groups:
+        out["objectives_groups"] = obj_groups
+    unparsed = objectives_unparsed_why(obj_printed, obj_run, objectives)
+    if unparsed:
+        out["objectives_why"] = unparsed
     if slo_open or obj_open:
         # A list whose last item's number is not in the text read (a page the read did not get): named, not counted.
         out["unclosed"] = {k: v[:200] for k, v in (("outcomes", slo_open), ("objectives", obj_open)) if v}
@@ -2022,7 +2148,9 @@ def outline_reader_parse(row: dict, text: str) -> dict:
     flags = [spec["flag"]]
     if spec["parse"] == "san_mateo_pdf_parse" and term_before(got.get("effective_term")):
         flags.append(OLD_TERM_FLAG)
-    out = {k: v for k, v in row.items() if k not in ("why_none", "no_slos_why", "unclosed", "groups")}
+    if got.get("objectives_why"):
+        flags.append(UNPARSED_FLAG)
+    out = {k: v for k, v in row.items() if k not in ("why_none", "no_slos_why", "unclosed", "groups", "objectives_why")}
     return {**out, **got, "confidence": spec["confidence"], "flags": flags}
 
 
@@ -2030,7 +2158,7 @@ def outline_reader_counts(rows: list[dict]) -> dict:
     """What a read of an OUTLINE_READERS host filed, every row counted once: with SLOs, objectives only, an empty frame,
     no list, or not answering 200, each with its reason, so nothing drops without a count."""
     out = {"rows": len(rows), "with_slos": 0, "objectives_only": 0, "empty_frame": 0, "no_list": 0, "not_200": 0,
-           "unclosed": 0, "before_2019": 0, "skips": {}}
+           "unclosed": 0, "before_2019": 0, "objectives_unparsed": 0, "objectives_unparsed_codes": [], "skips": {}}
     for r in rows:
         if r.get("status") != 200:
             out["not_200"] += 1
@@ -2049,6 +2177,10 @@ def outline_reader_counts(rows: list[dict]) -> dict:
             why = r.get("why_none") or "no SLOs and no objectives"
         out["unclosed"] += 1 if r.get("unclosed") else 0
         out["before_2019"] += 1 if OLD_TERM_FLAG in (r.get("flags") or []) else 0
+        if r.get("objectives_why"):
+            # Not a skip: the row files its SLOs; its objectives are named as unread, never a quiet 0.
+            out["objectives_unparsed"] += 1
+            out["objectives_unparsed_codes"].append(r.get("code"))
         if why:
             out["skips"][why] = out["skips"].get(why, 0) + 1
     return out
@@ -2064,12 +2196,14 @@ def outline_page_text(report: str | None, text: str) -> str:
 
 
 OUTLINE_PARTS = ("_no_slo_key", "cuyamaca_list", "cuyamaca_pdf_parse", "sierra_empty_frame", "sierra_items", "sierra_section",
-                 "sierra_outline_parse", "san_mateo_section", "san_mateo_items", "_same_text", "term_before",
+                 "sierra_unnumbered_objectives", "objectives_unparsed_why", "sierra_outline_parse", "san_mateo_section",
+                 "san_mateo_items", "san_mateo_restart_items", "san_mateo_grouped_items", "_same_text", "term_before",
                  "san_mateo_pdf_parse", "outline_reader", "outline_reader_parse")
 OUTLINE_PATTERNS = ("CUY_PAGE_HEAD", "CUY_OBJ_HEAD", "CUY_SLO_HEAD", "CUY_HEAD", "CUY_ITEM", "CUY_APPROVED",
                     "SIERRA_DESCRIPTION", "SIERRA_SLO_HEAD", "SIERRA_SLO_ITEM", "SIERRA_OBJ_HEAD", "SIERRA_OBJ_ITEM",
                     "SIERRA_OBJ_END", "SIERRA_SLO_END", "SIERRA_TERM_HEAD", "TERM", "ITEM_ENDED", "SM_SLO_HEAD",
-                    "SM_OBJ_HEAD", "SM_HEAD", "SM_LEAD", "SM_SECTION_NUMBERS", "SM_TERM", "SM_APPROVED", "SM_CODE")
+                    "SM_OBJ_HEAD", "SM_HEAD", "SM_LEAD", "SM_SECTION_NUMBERS", "SM_TERM", "SM_APPROVED", "SM_CODE",
+                    "SIERRA_ROMAN_ITEM", "SIERRA_LETTER_ITEM", "SIERRA_LEAD", "SM_GROUP_LINE", "SM_GROUP", "SM_GROUP_HEAD")
 
 
 # A host that asks a read to stop at its first refusal (COBIx on #4474: stop at any 401, 403, 429 or challenge).
@@ -2109,7 +2243,8 @@ def parser_fingerprint(host: str | None = None) -> str:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in OUTLINE_PARTS]
         parts += ["%s=%r/%d" % (n, g[n].pattern, g[n].flags) for n in OUTLINE_PATTERNS]
         parts.append("OUTLINE_READER=%s" % json.dumps(OUTLINE_READERS[netloc], sort_keys=True))
-        parts.append("OUTLINE_CONSTANTS=%r" % ((SIERRA_EMPTY_MARK, OLD_TERM_FLAG, OLD_TERM_CUTOFF, SAME_TEXT_RATIO),))
+        parts.append("OUTLINE_CONSTANTS=%r" % ((SIERRA_EMPTY_MARK, OLD_TERM_FLAG, OLD_TERM_CUTOFF, SAME_TEXT_RATIO,
+                                                UNPARSED_FLAG, ROMAN),))
     if netloc in OBJ_END_BY_HOST:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in OBJ_END_PARTS]
         parts.append("OBJ_END=%r/%d" % (OBJ_END_BY_HOST[netloc].pattern, OBJ_END_BY_HOST[netloc].flags))
@@ -2436,9 +2571,11 @@ def main(argv=None) -> int:
             page_text = settle_row(rows, row)
             if outline_reader(course["report"]):
                 r = rows[-1]
-                print("     %-10s %s: %d slo %d obj%s" % (course["code"], r.get("shape"), len(r.get("outcomes") or []),
-                                                     len(r.get("objectives") or []),
-                                                     " (%s)" % r["why_none"][:60] if r.get("why_none") else ""),
+                print("     %-10s %s: %d slo %d obj%s%s" % (course["code"], r.get("shape"), len(r.get("outcomes") or []),
+                                                       len(r.get("objectives") or []),
+                                                       " (%s)" % r["why_none"][:60] if r.get("why_none") else "",
+                                                       " (%s)" % r["objectives_why"][:100] if r.get("objectives_why")
+                                                       else ""),
                       flush=True)
             if refused(rows[-1]):
                 # The host asked for a stop at its first refusal: what was read is filed, and nothing more is asked.
@@ -2476,6 +2613,8 @@ def main(argv=None) -> int:
         browser.close()
     save(True)
     print(json.dumps(summarize(rows), indent=1))
+    if outline_reader(index["url"]):
+        print("outline counts:", json.dumps(outline_reader_counts(rows)))
     if outline_reader(index["url"]):
         print("outline counts:", json.dumps(outline_reader_counts(rows)))
     print("wrote", os.path.relpath(path, os.path.dirname(HERE)))
