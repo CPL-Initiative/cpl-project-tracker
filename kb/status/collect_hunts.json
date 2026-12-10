@@ -449,13 +449,14 @@
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
    "found_on": "2026-12-06",
+   "path_state": "sam_hunting",
    "frees": {
     "n": 1457,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "Sam (hunting a source)",
    "pillar": "Collect",
    "examples": [
     "ACCT 001",
@@ -476,13 +477,14 @@
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census recorded sign_in at login.microsoftonline.com",
    "found_on": "2026-12-06",
+   "path_state": "blocked",
    "frees": {
     "n": 1444,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt: the site blocks our reader)",
    "pillar": "Collect",
    "examples": [
     "ABE 3001",
@@ -503,13 +505,14 @@
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
    "found_on": "2026-12-06",
+   "path_state": "none_found",
    "frees": {
     "n": 1352,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt: nothing public found yet)",
    "pillar": "Collect",
    "examples": [
     "ACCTG 1",
@@ -589,13 +592,14 @@
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
    "found_on": "2026-12-06",
+   "path_state": "none_found",
    "frees": {
     "n": 1256,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt: nothing public found yet)",
    "pillar": "Collect",
    "examples": [
     "ADMJ 199A",
@@ -649,13 +653,14 @@
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
    "found_on": "2026-12-06",
+   "path_state": "sam_hunting",
    "frees": {
     "n": 1142,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "Sam (hunting a source)",
    "pillar": "Collect",
    "examples": [
     "AC/R 036",
@@ -676,13 +681,14 @@
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the read has no reader for coursedog (list_only)",
    "found_on": "2026-12-06",
+   "path_state": "unknown",
    "frees": {
     "n": 1101,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-12-09",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ABSE 10",
@@ -872,13 +878,14 @@
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census's victorvalley.curriqunet.com outline printed no SLO heading",
    "found_on": "2026-12-06",
+   "path_state": "unknown",
    "frees": {
     "n": 922,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "AGNR 100",
@@ -961,13 +968,14 @@
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
    "found_on": "2026-12-06",
+   "path_state": "unknown",
    "frees": {
     "n": 819,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-12-09",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ACTG 04A",
@@ -1036,7 +1044,7 @@
    "recheck_on": "2026-12-09",
    "recheck_was": "2026-10-20",
    "recheck_cause": "outcome not recorded: a recorded verdict holds the row and nothing reopens it on a schedule; the verdict was recorded on 2026-10-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ACCTG 1A",
@@ -1088,13 +1096,14 @@
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
    "found_on": "2026-12-06",
+   "path_state": "none_found",
    "frees": {
     "n": 716,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt: nothing public found yet)",
    "pillar": "Collect",
    "examples": [
     "ACCT 101",
@@ -1172,13 +1181,14 @@
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census recorded refused at www.curricunet.com",
    "found_on": "2026-12-06",
+   "path_state": "blocked",
    "frees": {
     "n": 677,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt: the site blocks our reader)",
    "pillar": "Collect",
    "examples": [
     "AJ 101",
@@ -1263,13 +1273,14 @@
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the read has no reader for coursedog (list_only)",
    "found_on": "2026-12-06",
+   "path_state": "none_found",
    "frees": {
     "n": 581,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt: nothing public found yet)",
    "pillar": "Collect",
    "examples": [
     "AAT 100",
@@ -1296,7 +1307,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "A&P 120",
@@ -1426,13 +1437,14 @@
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
    "found_on": "2026-12-06",
+   "path_state": "unknown",
    "frees": {
     "n": 540,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ADJ 104",
@@ -1484,13 +1496,14 @@
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
    "found_on": "2026-12-06",
+   "path_state": "none_found",
    "frees": {
     "n": 484,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt: nothing public found yet)",
    "pillar": "Collect",
    "examples": [
     "ACTG 100",
@@ -1511,13 +1524,14 @@
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census's madera.curriqunet.com outline printed no SLO heading",
    "found_on": "2026-12-06",
+   "path_state": "unknown",
    "frees": {
     "n": 478,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ACCTG 31",
@@ -1538,13 +1552,14 @@
    "source": "Course outlines (SLOs and objectives)",
    "reason": "its eLumen catalog is not the catalog its harvest capture names",
    "found_on": "2026-12-06",
+   "path_state": "unknown",
    "frees": {
     "n": 466,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ACCT 10",
@@ -1565,13 +1580,14 @@
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
    "found_on": "2026-12-06",
+   "path_state": "none_found",
    "frees": {
     "n": 456,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-12-11",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt: nothing public found yet)",
    "pillar": "Collect",
    "examples": [
     "ACCTG 19",
@@ -1629,13 +1645,14 @@
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
    "found_on": "2026-12-06",
+   "path_state": "none_found",
    "frees": {
     "n": 453,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt: nothing public found yet)",
    "pillar": "Collect",
    "examples": [
     "ADMJ 1501",
@@ -1662,7 +1679,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ACCT 120",
@@ -1683,13 +1700,14 @@
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
    "found_on": "2026-12-06",
+   "path_state": "unknown",
    "frees": {
     "n": 361,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ACCT 1",
@@ -1710,13 +1728,14 @@
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
    "found_on": "2026-12-06",
+   "path_state": "none_found",
    "frees": {
     "n": 353,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt: nothing public found yet)",
    "pillar": "Collect",
    "examples": [
     "ACTG 100",
@@ -1745,7 +1764,7 @@
    "recheck_on": "2026-12-09",
    "recheck_was": "2026-10-30",
    "recheck_cause": "outcome not recorded: a recorded verdict holds the row and nothing reopens it on a schedule; the verdict was recorded on 2026-10-23",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ABE 040",
@@ -1781,7 +1800,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "AAPI 124",
@@ -1808,7 +1827,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-12",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ACCTG 020",
@@ -1883,7 +1902,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "AAS 100",
@@ -1910,7 +1929,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-10",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ACCT 124",
@@ -1980,13 +1999,14 @@
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census recorded refused at cmccd.curriqunet.com",
    "found_on": "2026-12-06",
+   "path_state": "blocked",
    "frees": {
     "n": 284,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt: the site blocks our reader)",
    "pillar": "Collect",
    "examples": [
     "ACCT 001",
@@ -2007,13 +2027,14 @@
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census recorded refused at www.curricunet.com",
    "found_on": "2026-12-06",
+   "path_state": "sam_hunting",
    "frees": {
     "n": 271,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "Sam (hunting a source)",
    "pillar": "Collect",
    "examples": [
     "ABED 102",
@@ -2065,13 +2086,14 @@
    "source": "Course outlines (SLOs and objectives)",
    "reason": "its eLumen catalog is not the catalog its harvest capture names",
    "found_on": "2026-12-06",
+   "path_state": "unknown",
    "frees": {
     "n": 259,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ACCT 1",
@@ -2162,7 +2184,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ACCTG 19",
@@ -2189,7 +2211,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "AF 1",
@@ -2216,7 +2238,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ABE 010",
@@ -2304,7 +2326,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "AAPI 124",
@@ -2505,7 +2527,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-06",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ABE 320A",
@@ -2541,7 +2563,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ACCT 110",
@@ -2616,7 +2638,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ADAM 001",
@@ -2643,7 +2665,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ACCT 112",
@@ -2670,7 +2692,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ACCT 100",
@@ -2697,7 +2719,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ACCT 031",
@@ -2753,7 +2775,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ACCT 10A",
@@ -2818,7 +2840,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ACCTG 001",
@@ -2845,7 +2867,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "A/C 100",
@@ -2872,7 +2894,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-10",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ACAD C100X",
@@ -2908,7 +2930,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ACCT 120",
@@ -3089,7 +3111,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ACCT 010",
@@ -3144,7 +3166,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ACCT 102",
@@ -3171,7 +3193,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ACCT 103",
@@ -3198,7 +3220,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "AFRAM 001",
@@ -3225,7 +3247,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ACCTG 001",
@@ -3252,7 +3274,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ACCTG 001",
@@ -3308,7 +3330,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ACCTG 001",
@@ -3362,7 +3384,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-12",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ACCT 001",
@@ -3439,7 +3461,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-10",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "AERO 50",
@@ -3504,7 +3526,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ACCTG 001",
@@ -3560,7 +3582,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ADMJ 2",
@@ -3603,7 +3625,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ACCT 001",
@@ -3974,7 +3996,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "AFRAM 001",
@@ -4028,7 +4050,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ACCTG 304A",
@@ -4177,7 +4199,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-12",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "AB 15",
@@ -4213,7 +4235,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ADMJ 40",
@@ -4298,7 +4320,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ADJUS 021",
@@ -4643,7 +4665,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ACCTG 001",
@@ -4699,7 +4721,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-06",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ACCTG 001A",
@@ -4793,7 +4815,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ACCTG 001",
@@ -7165,7 +7187,7 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "COBI (the source hunt)",
    "pillar": "Collect",
    "examples": [
     "ACCT P110",
