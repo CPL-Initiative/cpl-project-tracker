@@ -1,0 +1,50 @@
+{
+ "_readme": "S790 (SkyMerlin), #4449 round 1: Sierra's outline pages for BIOL 1, CHEM 1A, MATH 30 and KIN 72 (the issue's Fall 2019 example), and from the index up to five History outlines by the index's own links. Writes nothing.",
+ "college": "Sierra College",
+ "questions": {
+  "sample": "Issue #4449 sample-first: per outline, the SLO count, the objective count, the printed date, and any layout oddity."
+ },
+ "keywords": [
+  "Student\\s+Learning\\s+Outcome",
+  "Course\\s+Objectives",
+  "Specific\\s+Instructional\\s+Objectives",
+  "Effective\\s+Term",
+  "Curriculum\\s+Committee\\s+Approval",
+  "Revised"
+ ],
+ "pages": [
+  {
+   "url": "https://catalog.sierracollege.edu/course-outlines/biol-0001/",
+   "answers": [
+    "sample"
+   ]
+  },
+  {
+   "url": "https://catalog.sierracollege.edu/course-outlines/chem-0001a/",
+   "answers": [
+    "sample"
+   ]
+  },
+  {
+   "url": "https://catalog.sierracollege.edu/course-outlines/math-0030/",
+   "answers": [
+    "sample"
+   ]
+  },
+  {
+   "url": "https://catalog.sierracollege.edu/course-outlines/kin-0072/",
+   "answers": [
+    "sample"
+   ]
+  },
+  {
+   "url": "https://catalog.sierracollege.edu/course-outlines/",
+   "answers": [
+    "sample"
+   ],
+   "links": "/course-outlines/(hist|psyc|engl)-",
+   "links_cap": 80,
+   "follow": "/course-outlines/hist-0017a?/?$"
+  }
+ ]
+}

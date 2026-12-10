@@ -1,0 +1,31 @@
+{
+ "_readme": "S790 (SkyMerlin), #4449 round 1: Cuyamaca's outline index (to list the 60 subject pages by address) and SOC 114, the one outline PDF whose address the issue prints. Round 2 reads four more subjects' pages and one PDF each. Writes nothing.",
+ "college": "Cuyamaca College",
+ "questions": {
+  "sample": "Issue #4449 sample-first: per outline, the SLO count, the objective count, the printed date, and any layout oddity."
+ },
+ "keywords": [
+  "Student\\s+Learning\\s+Outcome",
+  "Course\\s+Objectives",
+  "Specific\\s+Instructional\\s+Objectives",
+  "Effective\\s+Term",
+  "Curriculum\\s+Committee\\s+Approval",
+  "Revised"
+ ],
+ "pages": [
+  {
+   "url": "https://www.cuyamaca.edu/committees/curriculum/outlines/index.php",
+   "answers": [
+    "sample"
+   ],
+   "links": "/outlines/",
+   "links_cap": 120
+  },
+  {
+   "url": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/soc/SOC114.pdf",
+   "answers": [
+    "sample"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "_readme": "S790 (SkyMerlin), #4449 round 1: College of San Mateo's articulation outline index, to list the 61 subject pages by address. Round 2 reads five subjects' pages and one PDF each. Writes nothing.",
+ "college": "College of San Mateo",
+ "questions": {
+  "sample": "Issue #4449 sample-first: per outline, the SLO count, the objective count, the printed date, and any layout oddity."
+ },
+ "keywords": [
+  "Student\\s+Learning\\s+Outcome",
+  "Course\\s+Objectives",
+  "Specific\\s+Instructional\\s+Objectives",
+  "Effective\\s+Term",
+  "Curriculum\\s+Committee\\s+Approval",
+  "Revised"
+ ],
+ "pages": [
+  {
+   "url": "https://www.collegeofsanmateo.edu/articulation/outlines.asp",
+   "answers": [
+    "sample"
+   ],
+   "links": "outline|\\.asp",
+   "links_cap": 120
+  }
+ ]
+}
