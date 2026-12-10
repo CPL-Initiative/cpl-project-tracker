@@ -2,7 +2,7 @@
  "schema": 1,
  "built_from": {
   "audit": "2026-12-10T00:28:45+00:00",
-  "unified_titles": 6347
+  "unified_titles": 5905
  },
  "rule": {
   "graded": [
@@ -19,167 +19,17 @@
   "twin": "a title still in MAP with the same wording once spaces and punctuation are ignored, or already under the same canonical title, or a longer form of the same wording; a noncredit title is never a twin of an industry title"
  },
  "counts": {
-  "titles": 816,
-  "credentials": 579,
-  "nothing_points": 368,
-  "still_used": 448,
-  "reviewed": 112,
-  "nothing_points_with_twin": 216,
-  "nothing_points_no_twin": 52,
-  "nothing_points_no_twin_only_local": 44,
-  "with_twin": 545
+  "titles": 374,
+  "credentials": 318,
+  "nothing_points": 55,
+  "still_used": 319,
+  "reviewed": 11,
+  "nothing_points_with_twin": 0,
+  "nothing_points_no_twin": 55,
+  "nothing_points_no_twin_only_local": 45,
+  "with_twin": 103
  },
  "titles": {
-  "\tFTECH 323X Fire Service In-Service Training/Command & Control - Internship/Apprenticeship": {
-   "canonical": "Fire Service In-Service Training: Command and Control",
-   "type": "Portfolio Review",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "FTECH 323X Fire Service In-Service Training/Command & Control - Internship/Apprenticeship",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  " Advanced Metal Framing": {
-   "canonical": "Metal Framing Advanced",
-   "type": "Portfolio Review",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing",
-    "Common CR worklist"
-   ],
-   "twin": {
-    "title": "Advanced Metal Framing",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  " Automotive Services Excellence (A5: Brakes) Certificate": {
-   "canonical": "ASE A5: Brakes",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Automotive Services Excellence (A5: Brakes) Certificate",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  " CLEP Principles of Management (CSU Semester Units Earned Toward CSU Admission)": {
-   "canonical": "CLEP Principles of Management",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP Principles of Management (CSU Semester Units Earned Toward CSU Admission)",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  " CPA – C++ CERTIFIED ASSOCIATE PROGRAMMER": {
-   "canonical": "C++ Certified Associate Programmer (CPA)",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "CPA – C++ CERTIFIED ASSOCIATE PROGRAMMER",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  " Framing Ceilings and Soffits": {
-   "canonical": "Framing Ceilings and Soffits",
-   "type": "Portfolio Review",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing",
-    "Common CR worklist"
-   ],
-   "twin": {
-    "title": "Framing Ceilings and Soffits",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  " PLNT SC 812 - Landscape Installation and Maintenance I": {
-   "canonical": "Landscape Installation and Maintenance 1",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "PLNT SC 812 - Landscape Installation and Maintenance I",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  " S-130 and C-219 and S-230 and S-231 and S-270 Wildland Fire Certifications": {
-   "canonical": "NWCG Wildland Fire Certifications (S-130/S-230/S-231/S-270 Bundle)",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "S-130 and C-219 and S-230 and S-231 and S-270 Wildland Fire Certifications",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  " U.S. HOMELAND SECURITY IS-200 Basic Incident Command System (ICS)": {
-   "canonical": "FEMA IS-200 Basic Incident Command System for Initial Response",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "U.S. HOMELAND SECURITY IS-200 Basic Incident Command System (ICS)",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "A S T 025 - Fundamentals of Auto Mechanics ": {
-   "canonical": "Fundamentals of Auto Mechanics",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "A S T 025 - Fundamentals of Auto Mechanics",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "AAG Industry Recognized Training": {
    "canonical": "AAG Industry Recognized Training",
    "type": "CPL type not recorded",
@@ -187,7 +37,7 @@
    "used": false,
    "where": [],
    "twin": null,
-   "reviewed": true,
+   "reviewed": false,
    "only_local": true
   },
   "AB MILLER HIGH SCHOOL- Business and Finance": {
@@ -214,132 +64,6 @@
    "reviewed": false,
    "only_local": true
   },
-  "ADJU 232 - Juvenile Justice Procedures - Credit by Exam ": {
-   "canonical": "Juvenile Law and Procedures",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "ADJU 232 - Juvenile Justice Procedures - Credit by Exam",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "ADM JUS 067 ": {
-   "canonical": "Community and the Justice System",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "ADM JUS 067",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AERO 040 - Instrument Ground School - Training Log ": {
-   "canonical": "FAA Instrument Ground School",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "AERO 040 - Instrument Ground School - Training Log",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP - Psychology ": {
-   "canonical": "AP Psychology",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP : Psychology",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP 2-D Art and Design ": {
-   "canonical": "AP 2D Art and Design",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing",
-    "Common CR worklist"
-   ],
-   "twin": {
-    "title": "AP 2-D Art and Design",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP 2-D Art and Design - Score of 3 or higher - HISTORICAL Type 1": {
-   "canonical": "AP 2D Art and Design",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP 2-D Art and Design",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP 3-D Art and Design - Score of 3 or higher - HISTORICAL Type 1": {
-   "canonical": "AP 3-D Art and Design",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP 3-D Art and Design",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Art History - Score of 3 or higher - HISTORICAL Type 2": {
-   "canonical": "AP Art History",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Art History",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Calculus AB - Score of 3 or higher - HISTORICAL Type 1": {
-   "canonical": "AP Calculus AB",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Calculus AB",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "AP Calculus BC/AB Subscore (Score 3-5)": {
    "canonical": "AP Calculus AB",
    "type": "Standardized Assessment",
@@ -352,192 +76,7 @@
     "title": "AP - Calculus AB",
     "how": "already under the same title"
    },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Calculus BC/AB Subscore - Score of 3 or higher - HISTORICAL Type 1": {
-   "canonical": "AP Calculus AB",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Calculus AB",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Chemistry - Score of 3 or higher - HISTORICAL Type 2": {
-   "canonical": "AP Chemistry",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Chemistry",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Chinese Language and Culture (Score 3-5)": {
-   "canonical": "AP Chinese Language and Culture",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Chinese Language & Culture",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Chinese Language and Culture - Score of 3 or higher - HISTORICAL Type 1": {
-   "canonical": "AP Chinese Language and Culture",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Chinese Language & Culture",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Comparative Government and Politics - Score of 3 or higher - HISTORICAL Type 1": {
-   "canonical": "AP Comparative Government and Politics",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Comparative Government & Politics",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Computer Science Principles - Score of 3 or higher - HISTORICAL Type 1": {
-   "canonical": "AP Computer Science Principles",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Computer Science Principles",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Drawing - Score of 3 or higher - HISTORICAL Type 1": {
-   "canonical": "AP Drawing",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP Art and Design - Drawing",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP English Language Composition ": {
-   "canonical": "AP English Language and Composition",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - English Language/Composition",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP English Language and Composition (IGETC) ": {
-   "canonical": "AP English Language and Composition",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP English Language and Composition (IGETC)",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP English Language and Composition - Score of 3 or higher - HISTORICAL Type 2": {
-   "canonical": "AP English Language and Composition",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - English Language",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP English Literature and Composition ": {
-   "canonical": "AP English Literature and Composition",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing",
-    "Common CR worklist"
-   ],
-   "twin": {
-    "title": "AP English - Literature and Composition",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP English Literature and Composition - Score of 3 or higher - HISTORICAL Type 2": {
-   "canonical": "AP English Literature and Composition",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - English Literature",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Environmental Science - Score of 3 or higher - HISTORICAL Type 1": {
-   "canonical": "AP Environmental Science",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Environmental Science",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP European History - Score of 3 or higher - HISTORICAL Type 1": {
-   "canonical": "AP European History",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - European History",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
+   "reviewed": true,
    "only_local": false
   },
   "AP Exam 2-D Art and Design (Score 3-5)": {
@@ -600,21 +139,6 @@
    "reviewed": false,
    "only_local": false
   },
-  "AP Exam Calculus AB (Score 3-5) ": {
-   "canonical": "AP Calculus AB",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "AP Exam Calculus AB (Score 3-5)",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "AP Exam Calculus BC (Score 3-5)": {
    "canonical": "AP Calculus BC",
    "type": "Standardized Assessment",
@@ -640,19 +164,6 @@
    ],
    "twin": {
     "title": "AP - Calculus BC",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Exam Calculus BC/AB Sub-score (Score 3-5)": {
-   "canonical": "AP Calculus AB",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Calculus AB",
     "how": "already under the same title"
    },
    "reviewed": false,
@@ -703,32 +214,6 @@
    "reviewed": false,
    "only_local": false
   },
-  "AP Exam Computer Science AB (Score 3-5)": {
-   "canonical": "AP Computer Science AB",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP CS \"AB\" test - Score of 3",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Exam Computer Science Principles (Score 3-5)": {
-   "canonical": "AP Computer Science Principles",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Computer Science Principles",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "AP Exam Drawing (Score 3-5)": {
    "canonical": "AP Drawing",
    "type": "Standardized Assessment",
@@ -744,19 +229,6 @@
    "reviewed": false,
    "only_local": false
   },
-  "AP Exam English Language (Score 3-5)": {
-   "canonical": "AP English Language and Composition",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - English Language",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "AP Exam English Language and Composition (Score 3-5)": {
    "canonical": "AP English Language and Composition",
    "type": "Standardized Assessment",
@@ -767,19 +239,6 @@
    ],
    "twin": {
     "title": "AP - English Language",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Exam English Literature (Score 3-5)": {
-   "canonical": "AP English Literature and Composition",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - English Literature",
     "how": "already under the same title"
    },
    "reviewed": false,
@@ -830,84 +289,6 @@
    "reviewed": false,
    "only_local": false
   },
-  "AP Exam French Language and Culture (Score 3-5)": {
-   "canonical": "AP French Language and Culture",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - French Language & Culture",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Exam German Language and Culture (Score 3-5)": {
-   "canonical": "AP German Language and Culture",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - German Language & Culture",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Exam Human Geography (Score 3-5)": {
-   "canonical": "AP Human Geography",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Human Geography",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Exam Italian Language and Culture (Score 3-5)": {
-   "canonical": "AP Italian Language and Culture",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Italian Language & Culture",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Exam Japanese Language and Culture (Score 3-5)": {
-   "canonical": "AP Japanese Language and Culture",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Japanese Language & Culture",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Exam Latin (Score 3-5)": {
-   "canonical": "AP Latin",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Latin",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "AP Exam Macroeconomics (Score 3-5)": {
    "canonical": "AP Macroeconomics",
    "type": "Standardized Assessment",
@@ -933,19 +314,6 @@
    ],
    "twin": {
     "title": "AP - Microeconomics",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Exam Music Theory (Score 3-5)": {
-   "canonical": "AP Music Theory",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP Exam - Music Theory",
     "how": "already under the same title"
    },
    "reviewed": false,
@@ -978,7 +346,7 @@
     "title": "AP - Physics 1",
     "how": "already under the same title"
    },
-   "reviewed": false,
+   "reviewed": true,
    "only_local": false
   },
   "AP Exam Physics 1: Algebra-Based Score of 4 or 5 ": {
@@ -1008,7 +376,7 @@
     "title": "AP - Physics 2: Algebra-Based",
     "how": "already under the same title"
    },
-   "reviewed": false,
+   "reviewed": true,
    "only_local": false
   },
   "AP Exam Physics 2: Algebra-Based (Score of 3) ": {
@@ -1041,19 +409,6 @@
    "reviewed": false,
    "only_local": false
   },
-  "AP Exam Physics C: Electricity and Magnetism (Score 4-5)": {
-   "canonical": "AP Physics C: Electricity and Magnetism",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Physics C Electricity/Magnetism",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "AP Exam Physics C: Electricity and Magnetism Score of 3": {
    "canonical": "AP Physics C: Electricity and Magnetism",
    "type": "Standardized Assessment",
@@ -1081,7 +436,7 @@
     "title": "AP - Physics C Electricity/Magnetism",
     "how": "already under the same title"
    },
-   "reviewed": false,
+   "reviewed": true,
    "only_local": false
   },
   "AP Exam Physics C: Electricity and Magnetism Score of 4 or 5 ": {
@@ -1094,19 +449,6 @@
    ],
    "twin": {
     "title": "AP - Physics C Electricity/Magnetism",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Exam Physics C: Mechanics (Score 4-5)": {
-   "canonical": "AP Physics C: Mechanics",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Physics C Mechanics",
     "how": "already under the same title"
    },
    "reviewed": false,
@@ -1142,32 +484,6 @@
    "reviewed": false,
    "only_local": false
   },
-  "AP Exam Precalculus (Score 3-5)": {
-   "canonical": "AP Precalculus",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Precalculus",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Exam Psychology": {
-   "canonical": "AP Psychology",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP Exam - Psychology",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "AP Exam Spanish Language and Culture Score of 3": {
    "canonical": "AP Spanish Language and Culture",
    "type": "Standardized Assessment",
@@ -1193,49 +509,6 @@
    ],
    "twin": {
     "title": "AP - Spanish Language",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Exam Spanish Literature and Culture": {
-   "canonical": "AP Spanish Literature and Culture",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "AP Exam: Spanish Literature and Culture",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Exam Statistics": {
-   "canonical": "AP Statistics",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "AP Exam - Statistics",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Exam Statistics (Score 3-5)": {
-   "canonical": "AP Statistics",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Statistics",
     "how": "already under the same title"
    },
    "reviewed": false,
@@ -1301,644 +574,6 @@
    "reviewed": false,
    "only_local": false
   },
-  "AP Exam World History: Modern (prior to Fall 2025) (Score 3-5)": {
-   "canonical": "AP World History: Modern",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - World History",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Exam: Calculus AB (or Calculus BC/AB SubScore) ": {
-   "canonical": "AP Calculus AB",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "AP Exam: Calculus AB (or Calculus BC/AB SubScore)",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Exam: Computer Science Principles ": {
-   "canonical": "AP Computer Science Principles",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP Exam: Computer Science Principles",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Exam: English Language and Composition ": {
-   "canonical": "AP English Language and Composition",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "AP Exam: English - Language and Composition",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Exam: Microeconomics ": {
-   "canonical": "AP Microeconomics",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "AP Exam - Microeconomics",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Exam: Precalcululs ": {
-   "canonical": "AP Precalculus",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP Exam: Precalcululs",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP French Language and Culture - Score of 3 or higher - HISTORICAL Type 1": {
-   "canonical": "AP French Language and Culture",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - French Language & Culture",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP German Language and Culture - Score of 3 or higher - HISTORICAL Type 1": {
-   "canonical": "AP German Language and Culture",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - German Language & Culture",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Human Geography - Score of 3 or higher - HISTORICAL Type 1": {
-   "canonical": "AP Human Geography",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Human Geography",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Latin - Score of 3 or higher - HISTORICAL Type 1": {
-   "canonical": "AP Latin",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Latin",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Latin: Virgil - Score of 3 or higher - HISTORICAL Type 1": {
-   "canonical": "AP Latin",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Latin",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "AP Macroeconomics - Score of 3 or higher - HISTORICAL Type 1": {
-   "canonical": "AP Macroeconomics",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Macroeconomics",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Microeconomics - Score of 3 or higher - HISTORICAL Type 1": {
-   "canonical": "AP Microeconomics",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Microeconomics",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Music Theory - Score of 3 or higher - HISTORICAL Type 1": {
-   "canonical": "AP Music Theory",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP Exam - Music Theory",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Physics 1\tNatural Sciences - 4\tCredit for PHYS 2A ": {
-   "canonical": "AP Physics 1: Algebra-Based",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "AP Physics 1\tNatural Sciences - 4\tCredit for PHYS 2A",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Physics 1: Algebra based": {
-   "canonical": "AP Physics 1: Algebra-Based",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "AP - Physics 1: Algebra-Based",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Physics 1: Algebra-Based - Score of 3 - HISTORICAL Type 2": {
-   "canonical": "AP Physics 1: Algebra-Based",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Physics 1",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Physics 2: Algebra based": {
-   "canonical": "AP Physics 2: Algebra-Based",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "AP - Physics 2: Algebra-Based",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Physics 2: Algebra-Based - Score of 3 - HISTORICAL Type 1": {
-   "canonical": "AP Physics 2: Algebra-Based",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Physics 2: Algebra-Based",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Physics 2: Algebra-Based - Score of 4-5 - HISTORICAL Type 1": {
-   "canonical": "AP Physics 2: Algebra-Based",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Physics 2: Algebra-Based",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Physics C: Electricity and Magnetism - Score of 3 - HISTORICAL Type 1": {
-   "canonical": "AP Physics C: Electricity and Magnetism",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Physics C Electricity/Magnetism",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Physics C: Electricity and Magnetism - Score of 4-5 - HISTORICAL Type 2": {
-   "canonical": "AP Physics C: Electricity and Magnetism",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Physics C Electricity/Magnetism",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Physics C: Mechanics - Score of 3 - HISTORICAL Type 1": {
-   "canonical": "AP Physics C: Mechanics",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Physics C Mechanics",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Physics C: Mechanics - Score of 4-5 - HISTORICAL Type 1": {
-   "canonical": "AP Physics C: Mechanics",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Physics C Mechanics",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Precalculus - Score of 3 or higher - HISTORICAL Type 1": {
-   "canonical": "AP Precalculus",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Precalculus",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Psychology - Score of 3 or higher - HISTORICAL Type 1": {
-   "canonical": "AP Psychology",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Psychology",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Seminar - Score of 3 or higher - HISTORICAL Type 1": {
-   "canonical": "AP Seminar",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP Exam Seminar",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Spanish Language and Culture - Score of 3 - HISTORICAL Type 1": {
-   "canonical": "AP Spanish Language and Culture",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Spanish Language",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Spanish Language and Culture - Score of 4-5 - HISTORICAL Type 2": {
-   "canonical": "AP Spanish Language and Culture",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Spanish Language",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Spanish Literature ": {
-   "canonical": "AP Spanish Literature and Culture",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "Common CR worklist"
-   ],
-   "twin": {
-    "title": "AP - Spanish Literature",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Spanish Literature (Score 3-5)": {
-   "canonical": "AP Spanish Literature and Culture",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Spanish Literature",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Spanish Literature and Culture - Score of 3 - HISTORICAL Type 2": {
-   "canonical": "AP Spanish Literature and Culture",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Spanish Literature",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP Statistics - Score of 3 or higher - HISTORICAL Type 1": {
-   "canonical": "AP Statistics",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Statistics",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP U.S. Government and Politics - Score of 3 or higher - HISTORICAL Type 1": {
-   "canonical": "AP United States Government and Politics",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - U.S. Government & Politics",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP U.S. History - Score of 3 or higher - HISTORICAL Type 2": {
-   "canonical": "AP United States History",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - U.S. History",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP World History: Modern - Score of 3 or higher - HISTORICAL Type 1": {
-   "canonical": "AP World History: Modern",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - World History",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP:  Human Geography ": {
-   "canonical": "AP Human Geography",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Human Geography",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP: Art History ": {
-   "canonical": "AP Art History",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Art History",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP: Chemistry ": {
-   "canonical": "AP Chemistry",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Chemistry",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP: Comparative Government & Politics ": {
-   "canonical": "AP Comparative Government and Politics",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Comparative Government & Politics",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP: English Language & Composition ": {
-   "canonical": "AP English Language and Composition",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - English Language/Composition",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP: Environmental  Science ": {
-   "canonical": "AP Environmental Science",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Environmental Science",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP: German Language & Culture ": {
-   "canonical": "AP German Language and Culture",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - German Language & Culture",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP: History European ": {
-   "canonical": "AP European History",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP History - European",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP: History U.S. History ": {
-   "canonical": "AP United States History",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP: History U.S. History",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP: Music Theory  ": {
-   "canonical": "AP Music Theory",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP Music Theory",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP: Physics C- Electricity/ Magnetism ": {
-   "canonical": "AP Physics C: Electricity and Magnetism",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Physics C Electricity/Magnetism",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AP: Physics C- Mechanics ": {
-   "canonical": "AP Physics C: Mechanics",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "AP - Physics C Mechanics",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "ARC 291 - Strength of Architectural Materials I": {
    "canonical": "Strength of Architectural Materials 1",
    "type": "Credit By Exam",
@@ -1975,66 +610,6 @@
    "reviewed": false,
    "only_local": false
   },
-  "AUTO 600 Completion ": {
-   "canonical": "Introduction to Automotive Technology",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "AUTO 600 Completion",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AUTO 601 Completion ": {
-   "canonical": "Automotive Lubrication Service",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "AUTO 601 Completion",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "AUTO 602 Completion ": {
-   "canonical": "Automotive Tire Service",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "AUTO 602 Completion",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Adobe Photoshop Certified Professional ": {
-   "canonical": "Adobe Certified Professional: Visual Design (Photoshop)",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Adobe Photoshop Certified Professional",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "Aerial Work Platform Initial": {
    "canonical": "Aerial Work Platform Operator Certification",
    "type": "Standardized Assessment",
@@ -2047,21 +622,6 @@
    "twin": null,
    "reviewed": false,
    "only_local": true
-  },
-  "American National Standard Institute (ANSI) Food Manager Certificate ": {
-   "canonical": "ANSI-Accredited Food Protection Manager Certification",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "American National Standard Institute (ANSI) Food Manager Certificate",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
   },
   "Apprenticeship Carpentry, Acoustical Installer, AS": {
    "canonical": "Carpenters Apprenticeship: Acoustical Installer",
@@ -2198,93 +758,6 @@
    "reviewed": false,
    "only_local": false
   },
-  "Auto Service Excellence (ASE) ASE A7": {
-   "canonical": "ASE A7: Heating and Air Conditioning",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "ASE A7 Certificate",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Auto Service Excellence (ASE) ASE A7 - Active Certification awarded in the past five years": {
-   "canonical": "ASE A7: Heating and Air Conditioning",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "ASE A7 Certificate",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Automotive ": {
-   "canonical": "Introduction to Automotive Technology",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing",
-    "Common CR worklist"
-   ],
-   "twin": {
-    "title": "Automotive",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Automotive Service Excellence (ASE) A4 Certificate Suspension & Steering ": {
-   "canonical": "ASE A4: Suspension and Steering",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Automotive Service Excellence (ASE) A4 Certificate Suspension & Steering",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Automotive Service Excellence (ASE) A5 Certificate Brakes ": {
-   "canonical": "ASE A5: Brakes",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Automotive Service Excellence (ASE) A5 Certificate Brakes",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Automotive Service Excellence (ASE) L3: Light Duty Hybrid/Electric Vehicle Specialist Certiication ": {
-   "canonical": "ASE L3: Light Duty Hybrid/Electric Vehicle Specialist",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Automotive Service Excellence (ASE) L3: Light Duty Hybrid/Electric Vehicle Specialist Certiication",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "Automotive Service and Introduction Industry Certification": {
    "canonical": "Introduction to Automotive Service",
    "type": "Industry Certification",
@@ -2297,37 +770,7 @@
     "title": "Introduction to Automotive Service - Credit by Exam (ATEC 1 )",
     "how": "already under the same title"
    },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Automotive Technology MLR I & II - Irvine High School ": {
-   "canonical": "Automotive Technology Maintenance and Light Repair (MLR)",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Automotive Technology MLR I & II - Irvine High School",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "BUSAD 210 Business Communication - Military Training ": {
-   "canonical": "Business Communication",
-   "type": "Military",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "BUSAD 210 Business Communication - Military Training",
-    "how": "the same wording"
-   },
-   "reviewed": false,
+   "reviewed": true,
    "only_local": false
   },
   "Baldy View ROP - Civil Engineering & Architecture (CEA)": {
@@ -2378,7 +821,7 @@
     "course-credit listing"
    ],
    "twin": null,
-   "reviewed": false,
+   "reviewed": true,
    "only_local": false
   },
   "Baldy View ROP - Transportation, Distribution and Logistics": {
@@ -2392,19 +835,6 @@
    "twin": null,
    "reviewed": false,
    "only_local": true
-  },
-  "Biocom Institute Technician Certification (BioTC) - This certification has no expiration": {
-   "canonical": "Biocom Institute Technician Certification (BioTC)",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Biocom Institute Technician Certification (BioTC)",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
   },
   "Blueprint Reading Orientation, Basic": {
    "canonical": "Blueprint Reading 1",
@@ -2448,7 +878,7 @@
     "title": "Boatworks 101 Apprenticeship Industry Recognized Training",
     "how": "already under the same title"
    },
-   "reviewed": true,
+   "reviewed": false,
    "only_local": false
   },
   "Boatworks 101 Yacht Propulsion Systems": {
@@ -2464,83 +894,6 @@
    "reviewed": false,
    "only_local": true
   },
-  "Building Construction for Fire Protection ": {
-   "canonical": "Building Construction for Fire Protection",
-   "type": "Credit By Exam and Industry Certification (mixed)",
-   "group": "mixed",
-   "used": true,
-   "where": [
-    "course-credit listing",
-    "Common CR worklist"
-   ],
-   "twin": {
-    "title": "Building Construction for Fire Protection",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Building Construction for Fire Protection Credit by Exam ": {
-   "canonical": "Building Construction for Fire Protection",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Building Construction for Fire Protection Credit by Exam",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Bus Operator ": {
-   "canonical": "Bus Operator",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing",
-    "Common CR worklist"
-   ],
-   "twin": {
-    "title": "Bus Operator",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "C-190, C-290, ICS 100 and ICS 700 Wildland Fire Certifications ": {
-   "canonical": "NWCG Wildland Fire Certifications (S-190/S-290/ICS-100/ICS-700 Bundle)",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "C-190, C-290, ICS 100 and ICS 700 Wildland Fire Certifications",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CA Smog Repair License ": {
-   "canonical": "California Smog Check Repair Technician License",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "CA Smog Repair License",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "CAJON HIGH SCHOOL- Business Management and Entrepreneurship (BUS Mgmt & Entr IS266/IS267)": {
    "canonical": "Business Management and Entrepreneurship",
    "type": "Credit By Exam",
@@ -2550,7 +903,7 @@
     "course-credit listing"
    ],
    "twin": null,
-   "reviewed": false,
+   "reviewed": true,
    "only_local": false
   },
   "CAJON HIGH SCHOOL- Business Management and Entrepreneurship (BUS Mgmt & Entr IS266/IS267) ": {
@@ -2592,226 +945,6 @@
    "reviewed": false,
    "only_local": false
   },
-  "CIT 144 - Medical Terminology ": {
-   "canonical": "Medical Terminology",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "CIT 144 - Medical Terminology",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CIT 144 - Medical Terminology - BVNPT Licensure ": {
-   "canonical": "Medical Terminology",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "CIT 144 - Medical Terminology - BVNPT Licensure",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP American Government - Score of 50 or higher - HISTORICAL Type 1": {
-   "canonical": "CLEP American Government",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP : American Government",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP American Literature ": {
-   "canonical": "CLEP American Literature",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "CLEP : American Literature",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Analyzing & Interpreting Literature ": {
-   "canonical": "CLEP Analyzing and Interpreting Literature",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP Analyzing, Interpreting Literature",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Calculus ": {
-   "canonical": "CLEP Calculus",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing",
-    "Common CR worklist"
-   ],
-   "twin": {
-    "title": "CLEP : Calculus",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Chemistry ": {
-   "canonical": "CLEP Chemistry",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing",
-    "Common CR worklist"
-   ],
-   "twin": {
-    "title": "CLEP : Chemistry",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Exam American Government (Score of 50 or higher)": {
-   "canonical": "CLEP American Government",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP : American Government",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Exam American Literature (Score of 50 or higher)": {
-   "canonical": "CLEP American Literature",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP : American Literature",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Exam Analyzing and Interpreting Literature (Score of 50 or higher)": {
-   "canonical": "CLEP Analyzing and Interpreting Literature",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP : Analyzing and Interpreting Literature",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Exam Biology (Score of 50 or higher)": {
-   "canonical": "CLEP Biology",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP : Biology",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Exam Calculus (Score of 50 or higher)": {
-   "canonical": "CLEP Calculus",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP : Calculus",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Exam Chemistry (Score of 50 or higher)": {
-   "canonical": "CLEP Chemistry",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP : Chemistry",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Exam College Algebra (Score of 50 or higher)": {
-   "canonical": "CLEP College Algebra",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP : College Algebra",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Exam College Algebra - Trigonometry (Score of 50 or higher)": {
-   "canonical": "CLEP College Algebra-Trigonometry",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP : College Algebra – Trigonometry",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Exam College English Literature (Score of 50 or higher)": {
-   "canonical": "CLEP English Literature",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP English Literature",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "CLEP Exam Financial Accounting": {
    "canonical": "CLEP Financial Accounting",
    "type": "Standardized Assessment",
@@ -2822,110 +955,6 @@
    ],
    "twin": {
     "title": "CLEP Financial Accounting",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Exam French Language, Level I (Score of 50 or higher)": {
-   "canonical": "CLEP French Language",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP  French Level I (SAC Associate Degree Units)",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Exam French Language, Level II (Score of 59 or higher)": {
-   "canonical": "CLEP French Language",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP  French Level I (SAC Associate Degree Units)",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Exam German Language, Level I (Score of 50 or higher)": {
-   "canonical": "CLEP German Language",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP  German Level I (SAC Associate Degree Units)",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Exam German Language, Level II (Score of 60 or higher)": {
-   "canonical": "CLEP German Language",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP  German Level I (SAC Associate Degree Units)",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Exam History, United States I (Score of 50 or higher)": {
-   "canonical": "CLEP History of the United States 1",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP : History, United States I",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Exam History, United States II (Score of 50 or higher)": {
-   "canonical": "CLEP History of the United States 2",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP Exam: History of the United States II",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Exam Human Growth and Development (Score of 50 or higher)": {
-   "canonical": "CLEP Human Growth and Development",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP : Human Growth and Development",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Exam Humanities (Score of 50 or higher)": {
-   "canonical": "CLEP Humanities",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP : Humanities",
     "how": "already under the same title"
    },
    "reviewed": false,
@@ -2961,71 +990,6 @@
    "reviewed": false,
    "only_local": false
   },
-  "CLEP Exam Introductory Psychology (Score of 50 or higher)": {
-   "canonical": "CLEP Introductory Psychology",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP : Introductory Psychology",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Exam Introductory Sociology (Score of 50 or higher)": {
-   "canonical": "CLEP Introductory Sociology",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP : Introductory Sociology",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Exam Natural Sciences (Score of 50 or higher)": {
-   "canonical": "CLEP Natural Sciences",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP : Natural Sciences",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Exam Precalculus (Score of 50 or higher)": {
-   "canonical": "CLEP Precalculus",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP : Pre-Calculus",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Exam Principles of Macroeconomics (Score of 50 or higher)": {
-   "canonical": "CLEP Principles of Macroeconomics",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP  Principles of Macroeconomics (ACE Recommended Score of 50)",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "CLEP Exam Principles of Management (Score of 50 or higher)": {
    "canonical": "CLEP Principles of Management",
    "type": "Standardized Assessment",
@@ -3056,237 +1020,6 @@
    "reviewed": false,
    "only_local": false
   },
-  "CLEP Exam Principles of Microeconomics": {
-   "canonical": "CLEP Principles of Microeconomics",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP Exam: Principles of Microeconomics",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Exam Spanish Level I (Score of 50 or higher)": {
-   "canonical": "CLEP Spanish Language",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP : Spanish Level II",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Exam Spanish Level II (Score of 63 or higher)": {
-   "canonical": "CLEP Spanish Language",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP : Spanish Level II",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Exam Spanish with Writing I (Score of 50 or higher)": {
-   "canonical": "CLEP Spanish with Writing",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP : Spanish with Writing Level II",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Exam Spanish with Writing II (Score of 63 or higher)": {
-   "canonical": "CLEP Spanish with Writing",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP : Spanish with Writing Level II",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Exam Western Civilization I (Score of 50 or higher)": {
-   "canonical": "CLEP Western Civilization 1",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP : Western Civilization I  Area 3",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Exam Western Civilization Ii (Score of 50 or higher)": {
-   "canonical": "CLEP Western Civilization 2",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP : Western Civilization II",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Exam: Human Growth and Development ": {
-   "canonical": "CLEP Human Growth and Development",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP Exam: Human Growth and Development",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP History, United States I - Score of 50 or higher - HISTORICAL Type 1": {
-   "canonical": "CLEP History of the United States 1",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP : History, United States I",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Introductory Business Law - Score of 50 or higher - HISTORICAL Type 1": {
-   "canonical": "CLEP Introductory Business Law",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP Exam Introductory Business Law (Score of 50 or higher)",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Introductory Sociology - Score of 50 or higher - HISTORICAL Type 1": {
-   "canonical": "CLEP Introductory Sociology",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP : Introductory Sociology",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Principles Marketing ": {
-   "canonical": "CLEP Principles of Marketing",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "CLEP Principles Marketing",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Principles of Macroeconomics ": {
-   "canonical": "CLEP Principles of Macroeconomics",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing",
-    "Common CR worklist"
-   ],
-   "twin": {
-    "title": "CLEP : Principles of Macroeconomics",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Principles of Management - Score of 50 or higher - HISTORICAL Type 1": {
-   "canonical": "CLEP Principles of Management",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP Exam: Principles of Management",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Principles of Marketing - Score of 50 or higher - HISTORICAL Type 1": {
-   "canonical": "CLEP Principles of Marketing",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CLEP  Principles of Marketing (ACE Recommended Score of 50)",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLEP Principles of Microeconomics ": {
-   "canonical": "CLEP Principles of Microeconomics",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing",
-    "Common CR worklist"
-   ],
-   "twin": {
-    "title": "CLEP : Principles of Microeconomics",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CLP – C CERTIFIED PROFESSIONAL PROGRAMMER ": {
-   "canonical": "CLP: C Certified Professional Programmer",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "CLP – C CERTIFIED PROFESSIONAL PROGRAMMER",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "CNSTR 117 Industry Certification": {
    "canonical": "Construction Industry Certification",
    "type": "Industry Certification",
@@ -3309,21 +1042,6 @@
    "reviewed": false,
    "only_local": false
   },
-  "COMPTIA LINUX+ ": {
-   "canonical": "CompTIA Linux+",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "CompTIA LiNUX+",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "CORONA HIGH SCHOOL- Automotive Technology 3A/3B": {
    "canonical": "Automotive Technology 3A/3B",
    "type": "Credit By Exam",
@@ -3335,126 +1053,6 @@
    "twin": null,
    "reviewed": false,
    "only_local": true
-  },
-  "CPP – C++ CERTIFIED PROFESSIONAL PROGRAMMER ": {
-   "canonical": "CPP: C++ Certified Professional Programmer",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "CPP – C++ CERTIFIED PROFESSIONAL PROGRAMMER",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CUL ART 041 ": {
-   "canonical": "Desserts and Pastries",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "CUL ART 041",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "CULART 250 CBE ": {
-   "canonical": "Wine, Beverage, and Food Pairing Concepts",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "CULART 250 CBE",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Cal Fire Hazardous Materials First Responder Operational Level, Decontamination ": {
-   "canonical": "Hazardous Materials First Responder Operational: Decontamination",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Cal Fire Hazardous Materials First Responder Operational Level, Decontamination",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Cal Fire Instructor I ": {
-   "canonical": "Fire Instructor 1",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Cal Fire Instructor I",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Cal-JAC Fire Fighter Paramedic Journeyperson Certificate ": {
-   "canonical": "Fire Fighter Paramedic Journeyperson Certificate",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Cal-JAC Fire Fighter Paramedic Journeyperson Certificate",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Cal-JAC Firefighter EMT Certificate ": {
-   "canonical": "Firefighter EMT Certificate",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Cal-JAC Firefighter EMT Certificate",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Cal-JAC Firefighter Journeyperson Certificate ": {
-   "canonical": "Firefighter Journeyperson Certificate",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Cal-JAC Firefighter Journeyperson Certificate",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
   },
   "Carpenter’s Training Center CTCNC CARP 001": {
    "canonical": "The Acoustical Apprentice, Safety, and the Trade",
@@ -3785,7 +1383,7 @@
    "used": false,
    "where": [],
    "twin": null,
-   "reviewed": true,
+   "reviewed": false,
    "only_local": false
   },
   "Carpenter’s Training Center CTCNC CARP 110": {
@@ -4059,7 +1657,7 @@
    "used": false,
    "where": [],
    "twin": null,
-   "reviewed": true,
+   "reviewed": false,
    "only_local": false
   },
   "Carpenter’s Training Center CTCNC CARP 285": {
@@ -5062,21 +2660,6 @@
    "reviewed": false,
    "only_local": true
   },
-  "Center for Financial Training: CFTA-0025 Human Resources Management; ": {
-   "canonical": "Center for Financial Training (CFT): Human Resources Management",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Center for Financial Training: CFTA-0025 Human Resources Management;",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "Chaffey Joint Union - Rancho Cucamonga HS - Advanced Engineering Design II H 1&2": {
    "canonical": "Engineering Design 2 Honors Advanced",
    "type": "Credit By Exam",
@@ -5086,7 +2669,7 @@
     "course-credit listing"
    ],
    "twin": null,
-   "reviewed": false,
+   "reviewed": true,
    "only_local": false
   },
   "Chaffey Joint Union - Rancho Cucamonga HS - Advanced Engineering Design II H 1&2\t": {
@@ -5101,21 +2684,6 @@
    "reviewed": false,
    "only_local": false
   },
-  "Cinema 24- Credit by Exam ": {
-   "canonical": "Basic Film Production",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Cinema 24- Credit by Exam",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "Colton-Redlands-Yucaipa ROP Anatomy and Physiology Honors": {
    "canonical": "Anatomy and Physiology Honors",
    "type": "Credit By Exam",
@@ -5125,7 +2693,7 @@
     "course-credit listing"
    ],
    "twin": null,
-   "reviewed": false,
+   "reviewed": true,
    "only_local": false
   },
   "Colton-Redlands-Yucaipa ROP Anatomy and Physiology Honors ": {
@@ -5137,37 +2705,6 @@
     "course-credit listing"
    ],
    "twin": null,
-   "reviewed": false,
-   "only_local": false
-  },
-  "CompTIA Tech+ Certification ": {
-   "canonical": "CompTIA Tech+",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "CompTIA Tech + Certification",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Computer Information Systems ": {
-   "canonical": "Computer Information Systems",
-   "type": "Portfolio Review and Other (mixed)",
-   "group": "mixed",
-   "used": true,
-   "where": [
-    "course-credit listing",
-    "Common CR worklist"
-   ],
-   "twin": {
-    "title": "Computer Information Systems",
-    "how": "the same wording"
-   },
    "reviewed": false,
    "only_local": false
   },
@@ -5184,22 +2721,6 @@
    "reviewed": false,
    "only_local": true
   },
-  "Cosmetology License ": {
-   "canonical": "Cosmetology License",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing",
-    "Common CR worklist"
-   ],
-   "twin": {
-    "title": "Cosmetology License",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "Credit by Exam AUTO A1 Engine Repair": {
    "canonical": "ASE A1: Engine Repair",
    "type": "Credit By Exam",
@@ -5212,7 +2733,7 @@
     "title": "ASE CERTIFICATION (A1) A1 – ENGINE REPAIR",
     "how": "already under the same title"
    },
-   "reviewed": false,
+   "reviewed": true,
    "only_local": false
   },
   "Credit by Exam AUTO A1 Engine Repair ": {
@@ -5257,7 +2778,7 @@
     "title": "ASE CERTIFICATION (A3) A3 – MANUAL DRIVE TRAIN & AXLES",
     "how": "already under the same title"
    },
-   "reviewed": false,
+   "reviewed": true,
    "only_local": false
   },
   "Credit by Exam AUTO A4 Suspension and Steering": {
@@ -5416,7 +2937,7 @@
     "course-credit listing"
    ],
    "twin": null,
-   "reviewed": true,
+   "reviewed": false,
    "only_local": false
   },
   "Credit by Exam ESL 121A Intermediate Reading and Writing": {
@@ -5440,7 +2961,7 @@
     "course-credit listing"
    ],
    "twin": null,
-   "reviewed": true,
+   "reviewed": false,
    "only_local": false
   },
   "Credit by Exam ESL 130A Beginning Grammar for Reading and Writing": {
@@ -5464,7 +2985,7 @@
     "course-credit listing"
    ],
    "twin": null,
-   "reviewed": true,
+   "reviewed": false,
    "only_local": false
   },
   "Credit by Exam ESL 131A Beginning Reading and Writing": {
@@ -5488,7 +3009,7 @@
     "course-credit listing"
    ],
    "twin": null,
-   "reviewed": true,
+   "reviewed": false,
    "only_local": false
   },
   "Credit by Exam JAMS 12 Introduction to Photojournalism": {
@@ -5622,34 +3143,6 @@
    "twin": {
     "title": "Credit by Exam: Spanish 2 (SPA-2)",
     "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Credit by Exam- Introduction to Legal Research and Terminology ": {
-   "canonical": "Introduction to Legal Research and Terminology",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Credit by Exam- Introduction to Legal Research and Terminology",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Credit by Exam: History Of Architecture I ": {
-   "canonical": "History of Architecture 1",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Credit by Exam: History Of Architecture I",
-    "how": "the same wording"
    },
    "reviewed": false,
    "only_local": false
@@ -5798,79 +3291,6 @@
    "reviewed": false,
    "only_local": false
   },
-  "DANCETQ 141 - Modern Dance Techniques I ": {
-   "canonical": "Modern Dance Techniques 1",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "DANCETQ 141 - Modern Dance Techniques I",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "DEPT of VA POST ": {
-   "canonical": "Department of Veterans Affairs Police Officer (VA POST)",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "DEPT of VA POST",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Digital Illustration with Adobe- Credit by Exam ": {
-   "canonical": "Digital Illustration with Adobe",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Digital Illustration with Adobe- Credit by Exam",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Dollar General Store Manager Training DLGC-0001 Store Manager Training ": {
-   "canonical": "Dollar General Store Manager Training",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Dollar General Store Manager Training DLGC-0001 Store Manager Training",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "ENV DES 101 - Foundations of Design I": {
-   "canonical": "Foundations of Design 1",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "ENV 101 - Foundations of Design I",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
   "Elevators Training Center Orientation": {
    "canonical": "Elevator Constructor Apprenticeship: Orientation",
    "type": "Industry Certification",
@@ -5989,53 +3409,6 @@
    "reviewed": false,
    "only_local": true
   },
-  "Emergency Medical Technician ": {
-   "canonical": "Emergency Medical Technician",
-   "type": "Credit By Exam and Industry Certification (mixed)",
-   "group": "mixed",
-   "used": true,
-   "where": [
-    "course-credit listing",
-    "Common CR worklist"
-   ],
-   "twin": {
-    "title": "Emergency Medical Technician",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Emergency Medical Technician (EMT) ": {
-   "canonical": "Emergency Medical Technician",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing",
-    "Common CR worklist"
-   ],
-   "twin": {
-    "title": "Emergency Medical Technician (EMT)",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "F.C.C. License ": {
-   "canonical": "FCC Commercial Radio Operator License",
-   "type": "Credit By Exam and Industry Certification (mixed)",
-   "group": "mixed",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "F.C.C. License",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "FONTANA HIGH SCHOOL-  Fire Behavior": {
    "canonical": "Fire Behavior and Combustion",
    "type": "Credit By Exam",
@@ -6060,7 +3433,7 @@
     "course-credit listing"
    ],
    "twin": null,
-   "reviewed": true,
+   "reviewed": false,
    "only_local": true
   },
   "FONTANA HIGH SCHOOL- Emergency Medical Responder": {
@@ -6093,19 +3466,6 @@
    "reviewed": false,
    "only_local": false
   },
-  "FONTANA HIGH SCHOOL- Law Enforcement": {
-   "canonical": "Law Enforcement",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Law Enforcement HS-JUSD",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "FONTANA HIGH SCHOOL- Safety & Survival": {
    "canonical": "Safety & Survival",
    "type": "Credit By Exam",
@@ -6117,128 +3477,6 @@
    "twin": null,
    "reviewed": false,
    "only_local": true
-  },
-  "FTECH 302 Fire Prevention ": {
-   "canonical": "Fire Prevention",
-   "type": "Portfolio Review",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "FTECH 302 Fire Prevention",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "FTECH 324B - Fire Service In-ServiceTraining  Administration ": {
-   "canonical": "Fire Service In-Service Training: Administration",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "FTECH 324B - Fire Service In-ServiceTraining  Administration",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Fire Behavior and Combustion ": {
-   "canonical": "Fire Behavior and Combustion",
-   "type": "Credit By Exam and Industry Certification (mixed)",
-   "group": "mixed",
-   "used": true,
-   "where": [
-    "course-credit listing",
-    "Common CR worklist"
-   ],
-   "twin": {
-    "title": "Fire Behavior and Combustion",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Fire Inspector 2A: Fire Prevention Administration ": {
-   "canonical": "Fire Inspector 2A",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Fire Inspector 2A: Fire Prevention Administration",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Fire Inspector 2B: Fire and Life Safety Requirements ": {
-   "canonical": "Fire Inspector 2B",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Fire Inspector 2B: Fire and Life Safety Requirements",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Fire Inspector 2D: Hazardous Materials, Operations, and Processes ": {
-   "canonical": "Fire Inspector 2D",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing",
-    "Common CR worklist"
-   ],
-   "twin": {
-    "title": "Fire Inspector 2D: Hazardous Materials, Operations, and Processes",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Firefighter 1 Certification ": {
-   "canonical": "Firefighter 1",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Firefighter 1 Certification",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Firefighter 1A Certification ": {
-   "canonical": "Firefighter 1A",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Firefighter 1A Certification",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
   },
   "First Aid, CPR and AED": {
    "canonical": "First Aid, CPR, and AED",
@@ -6371,37 +3609,6 @@
    "reviewed": false,
    "only_local": false
   },
-  "Forecasting Financial Statemen- Credit by Exam ": {
-   "canonical": "Forecasting Financial Statements",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Forecasting Financial Statemen- Credit by Exam",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Foreman Training ": {
-   "canonical": "Foreman Training",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing",
-    "Common CR worklist"
-   ],
-   "twin": {
-    "title": "Foreman Training",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "Forklift Orientation Initial": {
    "canonical": "Powered Industrial Truck (Forklift) Operator Certification",
    "type": "Standardized Assessment",
@@ -6431,21 +3638,6 @@
    "reviewed": false,
    "only_local": false
   },
-  "GEOG 025 - Introduction to Geographic Information Systems and Laboratory ": {
-   "canonical": "Introduction to Geographic Information Systems and Laboratory",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "GEOG 025 - Introduction to Geographic Information Systems and Laboratory",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "GEOG 037 - Introduction to Global Positioning Systems": {
    "canonical": "Introduction to Global Positioning Systems (GPS)",
    "type": "Credit By Exam",
@@ -6458,21 +3650,6 @@
    "reviewed": false,
    "only_local": false
   },
-  "GIS 025 - Introduction to Geographic Information Systems and Laboratory ": {
-   "canonical": "Introduction to Geographic Information Systems and Laboratory",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "GIS 025 - Introduction to Geographic Information Systems and Laboratory",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "GIS 037 - Introduction to Global Positioning Systems": {
    "canonical": "Introduction to Global Positioning Systems (GPS)",
    "type": "Credit By Exam",
@@ -6482,32 +3659,6 @@
     "course-credit listing"
    ],
    "twin": null,
-   "reviewed": false,
-   "only_local": false
-  },
-  "GIST 12": {
-   "canonical": "Introduction to Geospatial Technology",
-   "type": "Portfolio Review",
-   "group": "graded",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Introduction to Geospatial Technology",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "GIST 58": {
-   "canonical": "Remote Sensing and Digital Image Processing",
-   "type": "Portfolio Review",
-   "group": "graded",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Remote Sensing and Digital Image Processing",
-    "how": "already under the same title"
-   },
    "reviewed": false,
    "only_local": false
   },
@@ -6560,19 +3711,6 @@
    "reviewed": false,
    "only_local": true
   },
-  "HLTH 104 - Personal Health and Wellness - Credit by Exam": {
-   "canonical": "Personal Health and Wellness",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "HE 035: Personal Health and Hygiene",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "HLTH 106 - Women's Health Education - Credit by Exam": {
    "canonical": "Women's Health Education",
    "type": "CPL type not recorded",
@@ -6582,71 +3720,6 @@
    "twin": null,
    "reviewed": false,
    "only_local": true
-  },
-  "HORT 60D": {
-   "canonical": "Landscape Design: Planting",
-   "type": "Portfolio Review",
-   "group": "graded",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Landscape Design: Planting",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "HORT 60J": {
-   "canonical": "Sketchup for Landscape Designers",
-   "type": "Portfolio Review",
-   "group": "graded",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Sketchup for Landscape Designers",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "HORT 90E": {
-   "canonical": "Horticultural and Landscape Photography",
-   "type": "Portfolio Review",
-   "group": "graded",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Horticultural & Landscape Photography",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "HORT 90K": {
-   "canonical": "Landscaping with Edibles",
-   "type": "Portfolio Review",
-   "group": "graded",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Landscaping with Edibles",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "HORT 90U": {
-   "canonical": "Landscape Design: Perspective Sketching",
-   "type": "Portfolio Review",
-   "group": "graded",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Landscape Design: Perspective Sketching",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
   },
   "Hazardous Waste Removal Initial": {
    "canonical": "Hazardous Waste Operations and Emergency Response (HAZWOPER): Initial",
@@ -6661,84 +3734,6 @@
    "reviewed": false,
    "only_local": true
   },
-  "High School Articulation- Criminal Justice/Crime Scene Investigation": {
-   "canonical": "Introduction to Criminal Justice",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "ADM JUS 001 - Introduction to Administration of Justice",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "High School Articulation- Developmental Psychology of Children II": {
-   "canonical": "Principles and Practices of Teaching Young Children",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "High School Articulation (Emerald)- Developmental Psychology of Children II",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Human Anatomy & Physiology III": {
-   "canonical": "Human Anatomy and Physiology 3",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "BIOL 40C: Human Anatomy & Physiology III",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB Biology HL - Score of 5 or higher - HISTORICAL Type 1": {
-   "canonical": "IB Biology HL",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB : Biology HL",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB Economics HL - Score of 5 or higher - HISTORICAL Type 1": {
-   "canonical": "IB Economics HL",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB : Economics HL",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB Exam Arabic A1 HL (Score 4-7)": {
-   "canonical": "IB Language A1 HL (Non-English)",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB Exam Language A1 (any other language) HL",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "IB Exam Chemistry (Score 5-7)": {
    "canonical": "IB Chemistry HL",
    "type": "Standardized Assessment",
@@ -6749,253 +3744,6 @@
    ],
    "twin": {
     "title": "IB : Chemistry HL",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB Exam English A1 HL (Score 4-7)": {
-   "canonical": "IB Language A1 HL",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB Exam Language A1 (English) HL",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB Exam English A2 HL (Score 4-7)": {
-   "canonical": "IB Language A2 HL",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB Exam Language A2 (English) HL",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB Exam French A1 HL (Score 4-7)": {
-   "canonical": "IB Language A1 HL (Non-English)",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB Exam Language A1 (any other language) HL",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB Exam French A2 HL (Score 4-7)": {
-   "canonical": "IB Language A2 HL (Non-English)",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB Exam Language A2 (any other language) HL",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB Exam Geography HL (Score 5-7)": {
-   "canonical": "IB Geography HL",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB  Geography HL",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB Exam German A2 HL (Score 4-7)": {
-   "canonical": "IB Language A2 HL (Non-English)",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB Exam Language A2 (any other language) HL",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB Exam Greek A1 HL (Score 4-7)": {
-   "canonical": "IB Language A1 HL (Non-English)",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB Exam Language A1 (any other language) HL",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB Exam Greek A2 HL (Score 4-7)": {
-   "canonical": "IB Language A2 HL (Non-English)",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB Exam Language A2 (any other language) HL",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB Exam Hindi A1 HL (Score 4-7)": {
-   "canonical": "IB Language A1 HL (Non-English)",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB Exam Language A1 (any other language) HL",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB Exam Hindi A2 HL (Score 4-7)": {
-   "canonical": "IB Language A2 HL (Non-English)",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB Exam Language A2 (any other language) HL",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB Exam History (any region) HL (Score 5-7)": {
-   "canonical": "IB History HL",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB : History HL Area 3",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB Exam Italian A1 HL (Score 4-7)": {
-   "canonical": "IB Language A1 HL (Non-English)",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB Exam Language A1 (any other language) HL",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB Exam Italian A2 HL (Score 4-7)": {
-   "canonical": "IB Language A2 HL (Non-English)",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB Exam Language A2 (any other language) HL",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB Exam Japanese A1 HL (Score 4-7)": {
-   "canonical": "IB Language A1 HL (Non-English)",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB Exam Language A1 (any other language) HL",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB Exam Korean B HL": {
-   "canonical": "IB Language B HL",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB English B HL (Minimum Passing Score of 4)",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB Exam Latin A1 HL (Score 4-7)": {
-   "canonical": "IB Language A1 HL (Non-English)",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB Exam Language A1 (any other language) HL",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB Exam Latin A2 HL (Score 4-7)": {
-   "canonical": "IB Language A2 HL (Non-English)",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB Exam Language A2 (any other language) HL",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB Exam Mathematics: Analysis and Approaches HL (Score 4-7)": {
-   "canonical": "IB Mathematics: Analysis and Approaches HL",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB : Mathematics: Analysis and Approaches HL",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB Exam Mathematics: Applications and Interpretation HL (Score 4-7)": {
-   "canonical": "IB Mathematics: Applications and Interpretation HL",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB : Mathematics: Applications and Interpretation HL",
     "how": "already under the same title"
    },
    "reviewed": false,
@@ -7016,265 +3764,6 @@
    "reviewed": false,
    "only_local": false
   },
-  "IB Exam Spanish A1 HL (Score 4-7)": {
-   "canonical": "IB Language A1 HL (Non-English)",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB Exam Language A1 (any other language) HL",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB Exam Spanish A2 HL (Score 4-7)": {
-   "canonical": "IB Language A2 HL (Non-English)",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB Exam Language A2 (any other language) HL",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB Exam Spanish B HL (Score 4-7)": {
-   "canonical": "IB Language B HL",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB English B HL (Minimum Passing Score of 4)",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB Exam Theater HL (Score 5-7)": {
-   "canonical": "IB Theatre HL",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB : Theater HL",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB History - any region HL - Score of 5 or higher - HISTORICAL Type 1": {
-   "canonical": "IB History HL",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB : History HL Area 3",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB History - any region HL - Score of 5 or higher - HISTORICAL Type 2": {
-   "canonical": "IB History HL",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB : History HL Area 3",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB Language A: Language and Literature HL - Score of 4 or higher - HISTORICAL Type 1": {
-   "canonical": "IB Language A: Language and Literature HL",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB : Language A: Language and Literature HL",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB Language B - any language HL - Score of 4 or higher - HISTORICAL Type 2": {
-   "canonical": "IB Language B HL",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB English B HL (Minimum Passing Score of 4)",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB Math Higher Level - Score of 4 or higher - HISTORICAL Type 1": {
-   "canonical": "IB Mathematics HL",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB Exam Mathematics HL",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB Physics HL - Score of 5 or higher - HISTORICAL Type 1": {
-   "canonical": "IB Physics HL",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB : Physics HL",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB Psychology HL - Score of 5 or higher - HISTORICAL Type 1": {
-   "canonical": "IB Psychology HL",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB : Psychology HL",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IB exam German A1 HL (Score 4-7)": {
-   "canonical": "IB Language A1 HL (Non-English)",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "IB Exam Language A1 (any other language) HL",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "ICS 100, IS 700, L-180, L-280, S-130, S-190, S-215 Wildland Fire Certifications ": {
-   "canonical": "Wildland Fire ICS/NWCG Certification Bundle",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "ICS 100, IS 700, L-180, L-280, S-130, S-190, S-215 Wildland Fire Certifications",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "ICS 300: Intermediate Incident Command System for Expanding Incidents (2019) ": {
-   "canonical": "ICS 300: Intermediate Incident Command System",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "ICS 300: Intermediate Incident Command System for Expanding Incidents (2019)",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "ICS 400: Advanced Incident Command System for Command and General Staff Complex Incidents (2019) ": {
-   "canonical": "ICS 400: Advanced Incident Command System",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "ICS 400: Advanced Incident Command System for Command and General Staff Complex Incidents (2019)",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "INSPEC 015 - Advanced Construction Inspection: Uniform Plumbing Code (UPC)\t": {
-   "canonical": "Construction Inspection: Uniform Plumbing Code (UPC) Advanced",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "INSPEC 015 - Advanced Construction Inspection: Uniform Plumbing Code (UPC)",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "INSPEC 017 - California State Energy Regulations for Residential Buildings - PORTFOLIO Review ": {
-   "canonical": "California State Energy Regulations for Residential Buildings",
-   "type": "Portfolio Review",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "INSPEC 017 - California State Energy Regulations for Residential Buildings - PORTFOLIO Review",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "ISA Certified Arborist": {
-   "canonical": "ISA Certified Arborist",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "International Society of Arboriculture (ISA) Certified Arborist",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "IW- Detailing ": {
-   "canonical": "Ironworker Apprenticeship: Detailing",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "IW- Detailing",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "Industry Training Certification AUTO L3 Light Duty Hybrid/Electric Vehicles": {
    "canonical": "ASE L3: Light Duty Hybrid/Electric Vehicle Specialist",
    "type": "Industry Certification",
@@ -7286,658 +3775,6 @@
    "twin": {
     "title": "Industry Training Evidence for AUTO L3",
     "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Industry for AJ 50": {
-   "canonical": "Introduction to Administration of Justice",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for AJ 50",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for AJ 54": {
-   "canonical": "Investigative Report Writing for Public Safety Personnel",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for AJ 54",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for AJ 60": {
-   "canonical": "Criminal Law",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for AJ 60",
-    "how": "a longer form of the same wording"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for AJ 61": {
-   "canonical": "Criminal Evidence",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for AJ 61",
-    "how": "a longer form of the same wording"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for AJ 63": {
-   "canonical": "Criminal Investigation",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for AJ 63",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for AJ 64": {
-   "canonical": "Police Patrol Operations",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for AJ 64",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for AJ 66": {
-   "canonical": "Juvenile Procedures",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for AJ 66",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for AJ 68": {
-   "canonical": "Police Ethics and Leadership",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for AJ 68",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for AUTO A1": {
-   "canonical": "ASE A1: Engine Repair",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for AUTO A1",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for AUTO A2": {
-   "canonical": "ASE A2: Automatic Transmission/Transaxle",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for AUTO A2",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for AUTO A3": {
-   "canonical": "ASE A3: Manual Drive Train and Axles",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for AUTO A3",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for AUTO A4": {
-   "canonical": "ASE A4: Suspension and Steering",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for AUTO A4",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for AUTO A5": {
-   "canonical": "ASE A5: Brakes",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for AUTO A5",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Industry for AUTO A6": {
-   "canonical": "ASE A6: Electrical/Electronic Systems",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for AUTO A6",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Industry for AUTO A7": {
-   "canonical": "ASE A7: Heating and Air Conditioning",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for AUTO A7",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Industry for AUTO A8": {
-   "canonical": "ASE A8: Engine Performance",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for AUTO A8",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Industry for AUTO A9": {
-   "canonical": "ASE A9: Light Vehicle Diesel Engines",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for AUTO A9",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Industry for AUTO INT": {
-   "canonical": "Automotive Technology",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for AUTO INT",
-    "how": "a longer form of the same wording"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for AUTO INTL": {
-   "canonical": "Automotive Technology",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for AUTO INTL",
-    "how": "a longer form of the same wording"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for AUTO L1": {
-   "canonical": "ASE L1: Advanced Engine Performance Specialist",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for AUTO L1",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Industry for AUTO L3": {
-   "canonical": "ASE L3: Light Duty Hybrid/Electric Vehicle Specialist",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for AUTO L3",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Industry for AUTO SDR": {
-   "canonical": "BAR Specified Diagnostic and Level 2 Technician",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for AUTO SDR",
-    "how": "a longer form of the same wording"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for AUTO SMOG": {
-   "canonical": "California BAR Smog Check Inspector and Repair Technician License",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for AUTO SMOG",
-    "how": "a longer form of the same wording"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for BUSN 65": {
-   "canonical": "Federal Income Tax Accounting",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for BUSN 65",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for CIS 66": {
-   "canonical": "Networking Fundamentals",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for CIS 66",
-    "how": "a longer form of the same wording"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for CNT 52": {
-   "canonical": "Networking Fundamentals",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for CNT 52",
-    "how": "a longer form of the same wording"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for CNT 68": {
-   "canonical": "Digital Forensics Fundamentals",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for CNT 68",
-    "how": "a longer form of the same wording"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for CNT 7285": {
-   "canonical": "CompTIA Cloud+",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for CNT 7285",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for EMS 10": {
-   "canonical": "Paramedic Theory 1",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for EMS 10",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for EMS 11": {
-   "canonical": "Paramedic Theory 2",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for EMS 11",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for EMS 12": {
-   "canonical": "Paramedic Laboratory 1",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for EMS 12",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for EMS 13": {
-   "canonical": "Paramedic Laboratory 2",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for EMS 13",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for EMS 16": {
-   "canonical": "Paramedic Clinical Occupational Work Experience",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for EMS 16",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for EMS 17": {
-   "canonical": "Paramedic Field Internship",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for EMS 17",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for EMS 20": {
-   "canonical": "Emergency Medical Technician (EMT) Certification",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for EMS 20",
-    "how": "a longer form of the same wording"
-   },
-   "reviewed": true,
-   "only_local": true
-  },
-  "Industry for EMS 30": {
-   "canonical": "Emergency Medical Responder",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for EMS 30",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for EMS 70": {
-   "canonical": "CPR for Healthcare Providers",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for EMS 70",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for FST 1": {
-   "canonical": "Fire Protection Organization",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for FST 1",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for GDDM 53": {
-   "canonical": "Adobe Photoshop 1",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for GDDM 53",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for GDDM 54": {
-   "canonical": "Adobe Illustrator 2",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for GDDM 54",
-    "how": "a longer form of the same wording"
-   },
-   "reviewed": true,
-   "only_local": true
-  },
-  "Industry for GDDM 64": {
-   "canonical": "Adobe InDesign 1",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for GDDM 64",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for HORT 55": {
-   "canonical": "Greenhouse, Nursery, and Garden Center Management",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for HORT 55",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for HORT 56": {
-   "canonical": "Arboriculture and Urban Forestry",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for HORT 56",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for HORT 57": {
-   "canonical": "Landscape and Turfgrass Management",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for HORT 57",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for HORT 59": {
-   "canonical": "Landscape Design",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for HORT 59",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for HORT 60": {
-   "canonical": "Landscape Irrigation Systems",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for HORT 60",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for KIN 6": {
-   "canonical": "Personal Training",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for KIN 6",
-    "how": "a longer form of the same wording"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for KIN YO1": {
-   "canonical": "Yoga 1",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for KIN YO1",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Industry for KIN ZUM1": {
-   "canonical": "Zumba 1",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Industry Training Evidence for KIN ZUM1",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Intro to Entrepreneurship High School to College Articulatio ": {
-   "canonical": "Introduction to Entrepreneurship",
-   "type": "Other",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Intro to Entrepreneurship High School to College Articulatio",
-    "how": "the same wording"
    },
    "reviewed": false,
    "only_local": false
@@ -8190,21 +4027,6 @@
    "reviewed": false,
    "only_local": false
   },
-  "LA CITY (FCAW) D1.1 STRUCTURAL WELDING CERTIFICATION SEMI-AUTOMATIC ": {
-   "canonical": "LA City Certified Welder: AWS D1.1 FCAW",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "LA CITY (FCAW) D1.1 STRUCTURAL WELDING CERTIFICATION SEMI-AUTOMATIC",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "Learn 4 Life - Emergency Medical Responder": {
    "canonical": "Emergency Medical Responder (EMR)",
    "type": "Credit By Exam",
@@ -8216,984 +4038,6 @@
    "twin": null,
    "reviewed": false,
    "only_local": true
-  },
-  "MDAST 320 - Introduction to Medical Assisting - Industry Certification ": {
-   "canonical": "Introduction to Medical Assisting",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "MDAST 320 - Introduction to Medical Assisting - Industry Certification",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "MDAST 322 Medical Assisting Administrative Procedures - Industry Certification ": {
-   "canonical": "Medical Assisting Administrative Procedures",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "MDAST 322 Medical Assisting Administrative Procedures - Industry Certification",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "MDAST 323 - Medical Assisting Clinical - Indsutry Certification ": {
-   "canonical": "Medical Assisting Clinical Procedures",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "MDAST 323 - Medical Assisting Clinical - Indsutry Certification",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "MDAST 324 - Introduction to Disease & Pharmacology - Industrial Certification ": {
-   "canonical": "Introduction to Disease and Pharmacology",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "MDAST 324 - Introduction to Disease & Pharmacology - Industrial Certification",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "MDAST 325 - Medical Assisting Lab Procedures - Industry Certification ": {
-   "canonical": "Medical Assisting Laboratory Procedures",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "MDAST 325 - Medical Assisting Lab Procedures - Industry Certification",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "MDAST 326 Medical Assisting Practicum - Indsutry Certification ": {
-   "canonical": "Medical Assisting Practicum",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "MDAST 326 Medical Assisting Practicum - Indsutry Certification",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "MICROSOFT OFFICE SPECIALIST OUTLOOK CERTIFICATION ": {
-   "canonical": "Microsoft Office Specialist: Outlook",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "MICROSOFT OFFICE SPECIALIST OUTLOOK CERTIFICATION",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "MUSIC 165 - Introduction to Recording Arts ": {
-   "canonical": "Introduction to Recording Arts",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "MUSIC 165 - Introduction to Recording Arts",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Math 095 CBE ": {
-   "canonical": "Algebra Intermediate",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Math 095 CBE",
-    "how": "the same wording"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "McDonald's Corporation MCD-0051 Business Leadership Practices; ": {
-   "canonical": "McDonald's Business Leadership Practices",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "McDonald's Corporation MCD-0051 Business Leadership Practices;",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "McDonald's Corporation: MCD-0074 Mid Management Foundations Curriculum: Getting Started & Transition to the Role; ": {
-   "canonical": "McDonald's Mid-Management Foundations Curriculum",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "McDonald's Corporation: MCD-0074 Mid Management Foundations Curriculum: Getting Started & Transition to the Role;",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Microsoft Office Specialist (MOS): Access Expert (Office 2019)": {
-   "canonical": "Microsoft Office Specialist: Access Expert",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "MICROSOFT OFFICE SPECIALIST ACCESS EXPERT CERTIFICATION",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Microsoft Office Specialist (MOS): Excel Associate (Microsoft 365 Apps)": {
-   "canonical": "Microsoft Office Specialist: Excel",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CIT 114 - Spreadsheets: Excel (Microsoft Office Specialist Cert)",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Microsoft Office Specialist (MOS): Excel Associate (Office 2019)": {
-   "canonical": "Microsoft Office Specialist: Excel",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CIT 114 - Spreadsheets: Excel (Microsoft Office Specialist Cert)",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Microsoft Office Specialist (MOS): Excel Expert (Microsoft 365 Apps)": {
-   "canonical": "Microsoft Office Specialist: Excel Expert",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "BIT 262\tAdvanced Microsoft Excel - Industry Certificate",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Microsoft Office Specialist (MOS): Outlook Associate (Office 2019)": {
-   "canonical": "Microsoft Office Specialist: Outlook",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "MICROSOFT OFFICE SPECIALIST OUTLOOK CERTIFICATION",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Microsoft Office Specialist (MOS): Word Associate (Microsoft 365 Apps)": {
-   "canonical": "Microsoft Office Specialist: Word",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CIT 021 - Word Processing: Comprehensive Microsoft Word",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Microsoft Office Specialist (MOS): Word Associate (Office 2019)": {
-   "canonical": "Microsoft Office Specialist: Word",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "CIT 021 - Word Processing: Comprehensive Microsoft Word",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Microsoft Office Specialist (MOS): Word Expert (Microsoft 365 Apps)": {
-   "canonical": "Microsoft Office Specialist: Word Expert",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "MICROSOFT OFFICE SPECIALIST WORD EXPERT CERTIFICATION",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Microsoft Office Specialist (MOS): Word Expert (Office 2019)": {
-   "canonical": "Microsoft Office Specialist: Word Expert",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "MICROSOFT OFFICE SPECIALIST WORD EXPERT CERTIFICATION",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Music Skills II - Credit by Exam ": {
-   "canonical": "Music Skills 2",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Music Skills II - Credit by Exam",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "NCCER Welding Level 1 ": {
-   "canonical": "NCCER Welding Level 1",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing",
-    "Common CR worklist"
-   ],
-   "twin": {
-    "title": "NCCER Welding Level 1",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "NURSING 402 - Pharmacology ": {
-   "canonical": "Pharmacology",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "NURSING 402 - Pharmacology",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "National Center for Construction Education and Research (NCCER) ": {
-   "canonical": "NCCER Certification (unspecified)",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "National Center for Construction Education and Research (NCCER)",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "National Center for Construction Education and Research (NCCER) (10 Certificates) ": {
-   "canonical": "NCCER Certification Bundle (10 Certificates)",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "National Center for Construction Education and Research (NCCER) (10 Certificates)",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Noncredit for ARHS 6": {
-   "canonical": "Museum and Gallery Techniques",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for ARHS 6",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for AUTO A1": {
-   "canonical": "Engine Diagnosis and Repair",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for AUTO A1",
-    "how": "a longer form of the same wording"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for AUTO A2": {
-   "canonical": "Automatic Transmission/Transaxle (ASE A2 standards)",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for AUTO A2",
-    "how": "a longer form of the same wording"
-   },
-   "reviewed": true,
-   "only_local": true
-  },
-  "Noncredit for AUTO A3": {
-   "canonical": "Manual Drive Train and Axles (ASE A3 standards)",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for AUTO A3",
-    "how": "a longer form of the same wording"
-   },
-   "reviewed": true,
-   "only_local": true
-  },
-  "Noncredit for AUTO A4": {
-   "canonical": "Suspension and Steering (ASE A4 Standards)",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for AUTO A4",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for AUTO A5": {
-   "canonical": "Brakes (ASE A5 Standards)",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for AUTO A5",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for AUTO A6": {
-   "canonical": "Automotive Electrical/Electronic Systems (ASE A6 Standards)",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for AUTO A6",
-    "how": "a longer form of the same wording"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for AUTO A7": {
-   "canonical": "Heating and Air Conditioning (ASE A7 Standards)",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for AUTO A7",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for AUTO A8": {
-   "canonical": "Engine Performance (ASE A8 Standards)",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for AUTO A8",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for AUTO A9": {
-   "canonical": "Light Vehicle Diesel Engines (ASE A9 standards)",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for AUTO A9",
-    "how": "a longer form of the same wording"
-   },
-   "reviewed": true,
-   "only_local": true
-  },
-  "Noncredit for AUTO INT": {
-   "canonical": "Automotive Technology",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for AUTO INT",
-    "how": "a longer form of the same wording"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for AUTO INTL": {
-   "canonical": "Automotive Technology",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for AUTO INTL",
-    "how": "a longer form of the same wording"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for AUTO L1": {
-   "canonical": "Advanced Engine Performance Specialist (ASE L1 standards)",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for AUTO L1",
-    "how": "a longer form of the same wording"
-   },
-   "reviewed": true,
-   "only_local": true
-  },
-  "Noncredit for AUTO L3": {
-   "canonical": "Light Duty Hybrid/Electric Vehicle Specialist (ASE L3 standards)",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for AUTO L3",
-    "how": "a longer form of the same wording"
-   },
-   "reviewed": true,
-   "only_local": true
-  },
-  "Noncredit for AUTO P1": {
-   "canonical": "Medium/Heavy Truck Parts Specialist (ASE P1 standards)",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for AUTO P1",
-    "how": "a longer form of the same wording"
-   },
-   "reviewed": true,
-   "only_local": true
-  },
-  "Noncredit for AUTO SDR": {
-   "canonical": "Automotive Technology",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for AUTO SDR",
-    "how": "a longer form of the same wording"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for AUTO SMOG": {
-   "canonical": "Automotive Technology",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for AUTO SMOG",
-    "how": "a longer form of the same wording"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for AVI 110": {
-   "canonical": "Drone Coding and Piloting",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for AVI 110",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for BUSN 33": {
-   "canonical": "Personal and Family Financial Planning Fundamentals",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for BUSN 33",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for CIS 100": {
-   "canonical": "Artificial Intelligence in the Workplace",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for CIS 100",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Noncredit for ENG 110": {
-   "canonical": "Craft of the Sentence",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for ENG 110",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Noncredit for ENG 115": {
-   "canonical": "Personalized Coaching for Academic Reading and Writing",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for ENG 115",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Noncredit for ESL 113": {
-   "canonical": "Speaking and Listening Fluency for Academic and Professional Purposes",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for ESL 113",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Noncredit for ESL 123": {
-   "canonical": "Oral Communication Intermediate",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for ESL 123",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for ESL 126": {
-   "canonical": "Pronunciation and Fluency Intermediate",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for ESL 126",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for ESL 133": {
-   "canonical": "Oral Communication Beginning",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for ESL 133",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for ESL 136": {
-   "canonical": "Pronunciation and Fluency",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for ESL 136",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for ESL 220A": {
-   "canonical": "English as a Second Language",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for ESL 220A",
-    "how": "a longer form of the same wording"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for ESL 220B": {
-   "canonical": "English as a Second Language",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for ESL 220B",
-    "how": "a longer form of the same wording"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for ESL 221A": {
-   "canonical": "English as a Second Language",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for ESL 221A",
-    "how": "a longer form of the same wording"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for ESL 221B": {
-   "canonical": "English as a Second Language",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for ESL 221B",
-    "how": "a longer form of the same wording"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for ESL 230A": {
-   "canonical": "English as a Second Language",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for ESL 230A",
-    "how": "a longer form of the same wording"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for ESL 230B": {
-   "canonical": "English as a Second Language",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for ESL 230B",
-    "how": "a longer form of the same wording"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for ESL 231A": {
-   "canonical": "English as a Second Language",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for ESL 231A",
-    "how": "a longer form of the same wording"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for ESL 231B": {
-   "canonical": "English as a Second Language",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for ESL 231B",
-    "how": "a longer form of the same wording"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for FREN 1A": {
-   "canonical": "Elementary French 1",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for FREN 1A",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Noncredit for FREN 1B": {
-   "canonical": "Elementary French 2",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for FREN 1B",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for KIN PL1": {
-   "canonical": "Pilates 1",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for KIN PL1",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for KIN SW1": {
-   "canonical": "Swimming 1",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for KIN SW1",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for KIN SWF1": {
-   "canonical": "Swim Fitness 1",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for KIN SWF1",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for KIN YO1": {
-   "canonical": "Yoga 1",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for KIN YO1",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for MATH 100C": {
-   "canonical": "Concurrent Support for SLAM Mathematics",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for MATH 100C",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for MATH 101C": {
-   "canonical": "Concurrent Support for BSTEM Mathematics",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for MATH 101C",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for MUS 16": {
-   "canonical": "Philharmonic Orchestra",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for MUS 16",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for MUS 45": {
-   "canonical": "Chamber Choir",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for MUS 45",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for MUS 46": {
-   "canonical": "Vocal Jazz Ensemble",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for MUS 46",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Noncredit for NKIN WT1": {
-   "canonical": "Weight Training 1",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Noncredit Course for NKIN WT1",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "OFADM 256 (change to BIT 250) Introduction to Microsoft Word - Military Training ": {
-   "canonical": "Microsoft Office Specialist: Word",
-   "type": "Military",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "OFADM 256 (change to BIT 250) Introduction to Microsoft Word - Military Training",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
   },
   "OSHA 10 Hour Norcal": {
    "canonical": "OSHA 10: Outreach (10-hour)",
@@ -9231,19 +4075,6 @@
    "reviewed": false,
    "only_local": true
   },
-  "PHOT 22": {
-   "canonical": "Photojournalism",
-   "type": "Portfolio Review",
-   "group": "graded",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Photojournalism",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "PHOT 5": {
    "canonical": "Photography (PHOT 5 — local)",
    "type": "Portfolio Review",
@@ -9264,32 +4095,6 @@
    "reviewed": false,
    "only_local": true
   },
-  "PHOT 74A": {
-   "canonical": "Studio Photography Techniques 1",
-   "type": "Portfolio Review",
-   "group": "graded",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Studio Photography Techniques I",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "PHOT 7A": {
-   "canonical": "Darkroom 1",
-   "type": "Portfolio Review",
-   "group": "graded",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Darkroom I",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "PHOTO 74A": {
    "canonical": "DSLR and Lighting for Professional Production 1 Beginning",
    "type": "Portfolio Review",
@@ -9299,51 +4104,6 @@
    "twin": null,
    "reviewed": false,
    "only_local": true
-  },
-  "PLNT SC 714 - Principles of Horticulture ": {
-   "canonical": "Principles of Horticulture",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "PLNT SC 714 - Principles of Horticulture",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "PLNT SC 827 - Sustainable Gardening for Landscapes ": {
-   "canonical": "Sustainable Gardening for Landscapes (Horticulture)",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "PLNT SC 827 - Sustainable Gardening for Landscapes",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "POST - Peace Officer Standards and Training ": {
-   "canonical": "POST Basic Academy",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "POST - Peace Officer Standards and Training",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
   },
   "POST - Peace Officer Standards and Training - Basic Academy Certificate plus verified 1 year full time employment as a Peace Officer": {
    "canonical": "POST Basic Academy",
@@ -9356,542 +4116,6 @@
    "twin": {
     "title": "ADJUS 101 - CA POST Training Record",
     "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Paramedic NCTI (EMS-60/91) ": {
-   "canonical": "Paramedic License",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Paramedic NCTI (EMS-60/91)",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "PayrollOrg (PAYO) APAE-0001 Certified Payroll Professional Examination  ": {
-   "canonical": "Certified Payroll Professional (CPP)",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "PayrollOrg (PAYO) APAE-0001 Certified Payroll Professional Examination",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Peace Officer Basic Training (POST)": {
-   "canonical": "POST Basic Academy",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "ADJUS 101 - CA POST Training Record",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Peace Officer Standards and Training (POST) Basic Certificate": {
-   "canonical": "POST Basic Academy",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "ADJUS 101 - CA POST Training Record",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Peace Officer Standards and Training Basic Academy Certificate (POST) ": {
-   "canonical": "POST Basic Academy",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Peace Officer Standards and Training Basic Academy Certificate (POST)",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Portfolio AJ 54": {
-   "canonical": "Administration of Justice",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "ADJUS 105",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Portfolio ARHS 6": {
-   "canonical": "Museum and Gallery Techniques",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Portfolio Evidence for ARHS 6",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Portfolio Production Studio- Credit by Exam ": {
-   "canonical": "Portfolio Production Studio",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Portfolio Production Studio- Credit by Exam",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Portfolio Review - Direct and Alternating Current Circuit Analysis and Laboratory ": {
-   "canonical": "DC and AC Circuit Analysis",
-   "type": "Portfolio Review",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Portfolio Review - Direct and Alternating Current Circuit Analysis and Laboratory",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Portfolio for ARTS 12A": {
-   "canonical": "Oil and Acrylic Painting: Beginning 1",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Portfolio Evidence for ARTS 12A",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Portfolio for ARTS 2A": {
-   "canonical": "Introduction to Drawing",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Portfolio Evidence for ARTS 2A",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Portfolio for ARTS 3A": {
-   "canonical": "Figure and Composition 1",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Portfolio Evidence for ARTS 3A",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Portfolio for ARTS 7A": {
-   "canonical": "Introduction to Watercolor Painting",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Portfolio Evidence for ARTS 7A",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Portfolio for BUSN 20": {
-   "canonical": "International Business",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Portfolio Evidence for BUSN 20",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Portfolio for BUSN 33": {
-   "canonical": "Personal and Family Financial Planning Fundamentals",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Portfolio Evidence for BUSN 33",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Portfolio for BUSN 40": {
-   "canonical": "Introduction to Business",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "BUS-10 Introduction to Business",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Portfolio for BUSN 45": {
-   "canonical": "Entrepreneurship",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Portfolio Evidence for BUSN 45",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Portfolio for BUSN 48": {
-   "canonical": "Human Relations in Organizations",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Human Relations in Organizations-Portfolio",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Portfolio for BUSN 52": {
-   "canonical": "Business Communication",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "BUSAD 210\tBusiness Communication - Credit by Exam",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Portfolio for BUSN 56": {
-   "canonical": "Introduction to Management",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Introduction to Management",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Portfolio for BUSN 58": {
-   "canonical": "Small Business Management",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Portfolio Evidence for BUSN 58",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Portfolio for BUSN 61": {
-   "canonical": "QuickBooks Accounting",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Portfolio Evidence for BUSN 61",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Portfolio for BUSN 65": {
-   "canonical": "Federal Income Tax Accounting",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Portfolio Evidence for BUSN 65",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Portfolio for BUSN 88": {
-   "canonical": "Human Resources Management",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "BUS 035: Human Resources Management",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Portfolio for ENG 19A": {
-   "canonical": "Journal of Arts and Literature",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Portfolio Evidence for ENG 19A",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Portfolio for JAMS 12": {
-   "canonical": "Introduction to Photojournalism",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Examination for JAMS 12",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Portfolio for JAMS 19A": {
-   "canonical": "Journal of Arts and Literature",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Portfolio Evidence for ENG 19A",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Portfolio for JAMS 23": {
-   "canonical": "Digital Storytelling",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Portfolio Evidence for JAMS 23",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Portfolio for JAMS 3": {
-   "canonical": "Introduction to Public Relations",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Portfolio Evidence for JAMS 3",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Portfolio for MKTG 50": {
-   "canonical": "Introduction to Marketing",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "High School Articulation ( Tri Valley ROP)- Integrated Marketing Communications",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Portfolio for MKTG 56": {
-   "canonical": "Marketing Strategies",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Portfolio Evidence for MKTG 56",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Portfolio for MKTG 61": {
-   "canonical": "Professional Selling",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Portfolio Evidence for MKTG 61",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Portfolio for MUS 19": {
-   "canonical": "Studies in Music Composition",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Portfolio Evidence for MUS 19",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Portfolio for MUS 25": {
-   "canonical": "Teaching Beginning Piano",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Portfolio Evidence for MUS 25",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Portfolio for MUS 27": {
-   "canonical": "Teaching Intermediate Piano",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Portfolio Evidence for MUS 27",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Portfolio for MUS 35": {
-   "canonical": "Introduction to Music Technology",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Examination for MUS 35",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Portfolio for PHTO 72": {
-   "canonical": "Introduction to Photojournalism",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Examination for JAMS 12",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Portfolio: History Of Architecture I ": {
-   "canonical": "History of Architecture 1",
-   "type": "Portfolio Review",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Portfolio: History Of Architecture I",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Principles of Emergency Services Credit by Exam ": {
-   "canonical": "Principles of Emergency Services",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Principles of Emergency Services Credit by Exam",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Principles of Emergency Services Safety and Survival Credit by Exam ": {
-   "canonical": "Principles of Fire and Emergency Services Safety and Survival",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Principles of Emergency Services Safety and Survival Credit by Exam",
-    "how": "the same wording"
    },
    "reviewed": false,
    "only_local": false
@@ -9912,62 +4136,6 @@
    "reviewed": false,
    "only_local": false
   },
-  "Psych c1000 - Introduction to Psychology - AP Credit ": {
-   "canonical": "AP Psychology",
-   "type": "Standardized Assessment",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Psych c1000 - Introduction to Psychology - AP Credit",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "Quality Improvement Associate Certification/CQIA (American Society for Quality/ASQ) -  This certification has no expiration": {
-   "canonical": "Quality Improvement Associate Certification (CQIA)",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Quality Improvement Associate Certification/CQIA (American Society for Quality/ASQ)",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "QuickBooks Certified User Online": {
-   "canonical": "Intuit QuickBooks Online Certified User",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Intuit QuickBooks Online Certified User",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "QuickBooks: Online Software- Credit by Exam ": {
-   "canonical": "QuickBooks Online",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "QuickBooks: Online Software- Credit by Exam",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "RANCHO CUCUMONGA HIGH SCHOOL- Engineering Design II": {
    "canonical": "Engineering Design 2",
    "type": "Credit By Exam",
@@ -9979,19 +4147,6 @@
    "twin": null,
    "reviewed": false,
    "only_local": true
-  },
-  "REALES 3, Real Estate Practice ": {
-   "canonical": "Real Estate Practice",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "REALES 3, Real Estate Practice",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
   },
   "Rigging and Signaling": {
    "canonical": "Rigging and Signaling",
@@ -10005,21 +4160,6 @@
    "twin": null,
    "reviewed": false,
    "only_local": true
-  },
-  "S-110, IS 700, IS 800, P-101, FI 110, ICS 300 Wildland Fire Certifications ": {
-   "canonical": "NWCG Wildland Fire Certifications (S-110 IS-700/IS-800/P-101/FI-110/ICS-300 Bundle)",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "S-110, IS 700, IS 800, P-101, FI 110, ICS 300 Wildland Fire Certifications",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
   },
   "SAN BERNARDINO HIGH SCHOOL- PLTW Intro to Engineering Design  IS414H/IS415H": {
    "canonical": "PLTW Introduction to Engineering Design",
@@ -10069,51 +4209,6 @@
    "reviewed": false,
    "only_local": false
   },
-  "SFT CFSTES Courses: Fire Inspector 1B and 1C (or former SFT Fire Marshal curriculum) OR Work Experience ": {
-   "canonical": "SFT Fire Inspector 1B and 1C",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "SFT CFSTES Courses: Fire Inspector 1B and 1C (or former SFT Fire Marshal curriculum) OR Work Experience",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "SFT Fire Inspector 1C + EXP ": {
-   "canonical": "Fire Inspector 1C",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "SFT Fire Inspector 1C + EXP",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "SMOG Inspector and Repair License ": {
-   "canonical": "California BAR Smog Check Inspector and Repair Technician License",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "SMOG Inspector and Repair License",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "SPAN 1": {
    "canonical": "Elementary Spanish 1",
    "type": "Credit By Exam",
@@ -10127,21 +4222,6 @@
     "how": "already under the same title"
    },
    "reviewed": false,
-   "only_local": false
-  },
-  "SPAN 103 - CBE ": {
-   "canonical": "Intermediate Spanish 1",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "SPAN 103 - CBE",
-    "how": "the same wording"
-   },
-   "reviewed": true,
    "only_local": false
   },
   "SPAN 2": {
@@ -10159,19 +4239,6 @@
    "reviewed": false,
    "only_local": false
   },
-  "SPAN 3": {
-   "canonical": "Intermediate Spanish 1",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Credit by Exam: Spanish 3 (SPA-3)",
-    "how": "already under the same title"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
   "SUMMIT HIGH SCHOOL- Automotive Maintenance Light Repair 3": {
    "canonical": "Automotive Maintenance and Light Repair",
    "type": "Credit By Exam",
@@ -10184,7 +4251,7 @@
     "title": "Auto LMR I & II (UC) -Rancho Alamitos High School",
     "how": "already under the same title"
    },
-   "reviewed": true,
+   "reviewed": false,
    "only_local": false
   },
   "SUMMIT HIGH SCHOOL- Business and Finance": {
@@ -10348,21 +4415,6 @@
    "reviewed": false,
    "only_local": true
   },
-  "ServeSafe Managerial Certification and resume for CUL 003 ": {
-   "canonical": "ServSafe Food Protection Manager Certification",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "ServeSafe Managerial Certification and resume for CUL 003",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
   "Skid Steer Loader Orientation Initial": {
    "canonical": "Skid Steer Loader Operator",
    "type": "Standardized Assessment",
@@ -10375,38 +4427,6 @@
    "twin": null,
    "reviewed": false,
    "only_local": true
-  },
-  "Spanish I ": {
-   "canonical": "Elementary Spanish 1",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing",
-    "Common CR worklist"
-   ],
-   "twin": {
-    "title": "Spanish I",
-    "how": "the same wording"
-   },
-   "reviewed": true,
-   "only_local": false
-  },
-  "Spanish II ": {
-   "canonical": "Elementary Spanish 2",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing",
-    "Common CR worklist"
-   ],
-   "twin": {
-    "title": "Spanish II",
-    "how": "the same wording"
-   },
-   "reviewed": true,
-   "only_local": false
   },
   "Traffic Control": {
    "canonical": "Traffic Control",
@@ -10433,21 +4453,6 @@
    "twin": null,
    "reviewed": false,
    "only_local": true
-  },
-  "Transportation Security Administration (HLS-1) ": {
-   "canonical": "Transportation Security Administration Training (HLS-1)",
-   "type": "Industry Certification",
-   "group": "cert",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "Transportation Security Administration (HLS-1)",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
   },
   "UA Local 342 Plumbers/Pipefitters SHME 100": {
    "canonical": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 100",
@@ -10695,7 +4700,7 @@
    ],
    "twin": null,
    "reviewed": false,
-   "only_local": false
+   "only_local": true
   },
   "Upland Unified School District - Introduction to Engineering Design PLTW": {
    "canonical": "PLTW Introduction to Engineering Design",
@@ -10718,36 +4723,6 @@
     "course-credit listing"
    ],
    "twin": null,
-   "reviewed": false,
-   "only_local": false
-  },
-  "WELD 045 CBE ": {
-   "canonical": "Shielded Metal Arc Welding Beginning",
-   "type": "Credit By Exam",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "WELD 045 CBE",
-    "how": "the same wording"
-   },
-   "reviewed": false,
-   "only_local": false
-  },
-  "WST 034 -  Introduction to Water Resource Management - Portfolio Review ": {
-   "canonical": "Introduction to Water Resource Management",
-   "type": "Portfolio Review",
-   "group": "graded",
-   "used": true,
-   "where": [
-    "course-credit listing"
-   ],
-   "twin": {
-    "title": "WST 034 -  Introduction to Water Resource Management - Portfolio Review",
-    "how": "the same wording"
-   },
    "reviewed": false,
    "only_local": false
   },
@@ -11379,10 +5354,6 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Adobe Illustrator 2": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
   "Adobe InDesign 1": {
    "type": "CPL type not recorded",
    "group": ""
@@ -11460,10 +5431,6 @@
    "group": ""
   },
   "Advanced Engine Performance Specialist (ASE L1 Standards)": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Advanced Engine Performance Specialist (ASE L1 standards)": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -11964,10 +5931,6 @@
    "group": "graded"
   },
   "Automatic Transmission/Transaxle (ASE A2 Standards)": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Automatic Transmission/Transaxle (ASE A2 standards)": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -14312,8 +8275,8 @@
    "group": "graded"
   },
   "Darkroom 1": {
-   "type": "Portfolio Review",
-   "group": "graded"
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Data Visualization": {
    "type": "Portfolio Review",
@@ -14995,10 +8958,6 @@
    "type": "Credit By Exam, Portfolio Review, Industry Certification and Military (mixed)",
    "group": "mixed"
   },
-  "Emergency Medical Technician (EMT) Certification": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
   "Emergency Medical Technician Preparation": {
    "type": "CPL type not recorded",
    "group": ""
@@ -15090,10 +9049,6 @@
   "English Composition and Reading": {
    "type": "Credit By Exam and Portfolio Review (mixed)",
    "group": "graded"
-  },
-  "English as a Second Language": {
-   "type": "CPL type not recorded",
-   "group": ""
   },
   "Entrepreneurship": {
    "type": "CPL type not recorded",
@@ -16444,8 +10399,8 @@
    "group": "graded"
   },
   "Horticultural and Landscape Photography": {
-   "type": "Portfolio Review",
-   "group": "graded"
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Hospitality Cost Control": {
    "type": "Credit By Exam and Industry Certification (mixed)",
@@ -17392,8 +11347,8 @@
    "group": "graded"
   },
   "Introduction to Geospatial Technology": {
-   "type": "Portfolio Review",
-   "group": "graded"
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Introduction to Global Positioning Systems (GPS)": {
    "type": "Credit By Exam",
@@ -17464,8 +11419,8 @@
    "group": "cert"
   },
   "Introduction to Legal Research and Terminology": {
-   "type": "Credit By Exam",
-   "group": "graded"
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Introduction to LiDAR Acquisition": {
    "type": "CPL type not recorded",
@@ -17528,8 +11483,8 @@
    "group": ""
   },
   "Introduction to Medical Assisting": {
-   "type": "Industry Certification",
-   "group": "cert"
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Introduction to Medical Surgical Nursing": {
    "type": "Credit By Exam",
@@ -18232,12 +12187,12 @@
    "group": "graded"
   },
   "Landscape Design: Perspective Sketching": {
-   "type": "Portfolio Review",
-   "group": "graded"
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Landscape Design: Planting": {
-   "type": "Portfolio Review",
-   "group": "graded"
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Landscape Installation and Maintenance 1": {
    "type": "Credit By Exam",
@@ -18252,8 +12207,8 @@
    "group": ""
   },
   "Landscaping with Edibles": {
-   "type": "Portfolio Review",
-   "group": "graded"
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Law Enforcement": {
    "type": "Credit By Exam",
@@ -18351,10 +12306,6 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Light Duty Hybrid/Electric Vehicle Specialist (ASE L3 standards)": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
   "Light Gage Welding: AWS A": {
    "type": "Portfolio Review",
    "group": "graded"
@@ -18368,10 +12319,6 @@
    "group": "graded"
   },
   "Light Vehicle Diesel Engines (ASE A9 Standards)": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Light Vehicle Diesel Engines (ASE A9 standards)": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -18456,10 +12403,6 @@
    "group": ""
   },
   "Manual Drive Train and Axles (ASE A3 Standards)": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Manual Drive Train and Axles (ASE A3 standards)": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -18616,8 +12559,8 @@
    "group": "cert"
   },
   "Medical Assisting Practicum": {
-   "type": "Industry Certification",
-   "group": "cert"
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Medical Core": {
    "type": "Credit By Exam",
@@ -18668,10 +12611,6 @@
    "group": "graded"
   },
   "Medical/Surgical Nursing and Pediatric Nursing Advanced": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Medium/Heavy Truck Parts Specialist (ASE P1 standards)": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -19108,8 +13047,8 @@
    "group": ""
   },
   "NCCER Certification (unspecified)": {
-   "type": "Industry Certification",
-   "group": "cert"
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "NCCER Certification Bundle (10 Certificates)": {
    "type": "Industry Certification",
@@ -19780,8 +13719,8 @@
    "group": "cert"
   },
   "Photojournalism": {
-   "type": "Portfolio Review",
-   "group": "graded"
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Photoshop Advanced": {
    "type": "CPL type not recorded",
@@ -20440,8 +14379,8 @@
    "group": "graded"
   },
   "Remote Sensing and Digital Image Processing": {
-   "type": "Portfolio Review",
-   "group": "graded"
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Rescue Boat Operations": {
    "type": "CPL type not recorded",
@@ -20808,8 +14747,8 @@
    "group": "graded"
   },
   "Sketchup for Landscape Designers": {
-   "type": "Portfolio Review",
-   "group": "graded"
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Skid Steer Loader Operator": {
    "type": "Standardized Assessment",
@@ -21060,8 +14999,8 @@
    "group": ""
   },
   "Studio Photography Techniques 1": {
-   "type": "Portfolio Review",
-   "group": "graded"
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Studio Portrait Photography": {
    "type": "Credit By Exam",

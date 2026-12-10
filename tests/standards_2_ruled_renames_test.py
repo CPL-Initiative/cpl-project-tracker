@@ -173,6 +173,7 @@ try:
                     rec["unified_title"] = src
     json.dump(cr_w, open(W["credentials.json"], "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     json.dump(ut_w, open(W["unified_titles.json"], "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    rename_rewind.put_back_retired(ROOT, W["unified_titles.json"], W["coci_articulations.json"])  # the Dec 10 retires (#4519)
     # From the first snapshot that carried a standards entry on, every applied one: a later apply (the 2026-12-05
     # exhibit titles: "(ASE A4 standards)" took a capital S) renames a title again, and the undo runs newest first.
     snaps = []

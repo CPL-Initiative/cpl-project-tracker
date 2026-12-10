@@ -115,6 +115,13 @@ if RECEIPT:
         check(not ca[t] or all(k in pending for k, v in now.items() if v["c"] == t),
               "live: %r: every exhibit, the newer one included, takes %r (or waits on its Review card)" % (t, m[t]))
     undo_doc = load(os.path.join(RECEIPT, "undo.json"))
+    # The old titles Sam retired on Dec 10 (#4519, kb/retired_titles.py) left kb/unified_titles.json after this apply; the
+    # checks below read the keys that are still the repo's to hold.
+    sys.path.insert(0, os.path.join(ROOT, "tests", "lib"))
+    import rename_rewind  # noqa: E402
+    import retired_titles  # noqa: E402
+    undo_doc["unified_titles"] = {r: v for r, v in undo_doc["unified_titles"].items()
+                                  if r not in retired_titles.retired(ROOT, exact=True)}
     check(all(r in ut for r in undo_doc["unified_titles"]), "live: the raw-title keys the apply touched are all still keys")
     check(all(now[k]["l"] for k in now), "live: every exhibit keeps its local title l")
     # The rollback: the real receipt's undo over copies of the three files puts every moved title back.
@@ -127,6 +134,7 @@ if RECEIPT:
         UNDO.CREDENTIALS, UNDO.UNIFIED_TITLES, UNDO.ARTICULATIONS = (os.path.join(tmp_u, n) for n in
                                                                     ("credentials.json", "unified_titles.json", "coci_articulations.json"))
         UNDO.KEY = None
+        rename_rewind.put_back_retired(ROOT, UNDO.UNIFIED_TITLES, UNDO.ARTICULATIONS)  # the Dec 10 retires (#4519)
         rc = os.path.join(tmp_u, "receipt")
         shutil.copytree(RECEIPT, rc)
         buf = io.StringIO()

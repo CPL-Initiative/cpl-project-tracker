@@ -83,6 +83,8 @@ withhold kb/*_apply
 withhold kb/*_dryrun
 withhold kb/*_fold
 withhold kb/*_out
+# The #4519 retire receipt (removed title entries and repointed listing rows); kb/retired_titles.py reads it, no page does.
+withhold kb/stale_title_retires
 withhold kb/subj4_*
 withhold kb/subject_title_hunt
 # Audit provenance: only the slim latest.json summaries are served.
