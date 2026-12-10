@@ -2,13 +2,13 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 293,
-  "frees": 39913,
+  "rows": 294,
+  "frees": 39914,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 6,
-   "courses": 39913,
+   "courses": 39914,
    "credentials": 881,
    "other": 4707,
    "programs": 2197
@@ -19,8 +19,8 @@
     "frees": 31055
    },
    "reader_fix": {
-    "rows": 7,
-    "frees": 1801
+    "rows": 9,
+    "frees": 1804
    },
    "outline_source_found": {
     "rows": 18,
@@ -279,10 +279,6 @@
     "frees": 2
    },
    "outline_read_remainder": {
-    "rows": 1,
-    "frees": 2
-   },
-   "outline_source_lead": {
     "rows": 1,
     "frees": 2
    },
@@ -1574,7 +1570,7 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-13",
+   "recheck_on": "2026-12-11",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1588,7 +1584,16 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_source|Clovis Community College"
+   "key": "outline_source|Clovis Community College",
+   "also": [
+    {
+     "key": "hunt-courses-sjcc-clovis-outline-leads",
+     "source": "COBIx's ask 4 on #4474; clovis.curriqunet.com, report 362 (Course Outline); kb/course_outline_index/index_48544664327.json on claude/slo-clovis_community",
+     "reason": "Clovis Community College's curriQunet host is public: index run 48544664327 (2026-12-10, from an Actions runner; the sandbox cannot reach the host) answered 200 with the Dashboard and no sign-in, 543 Active rows, report 362 (Course Outline), and 428 of the 456 courses the loaded program records name have an outline. The collection-path registry still records the host as behind a sign-in. Trial 48545354818 parsed SLOs on 5 of 5 pages (1, 3, 9, 4 and 5, each read by eye off the filed page). The page prints its objectives under 'Objectives: In the process of completing this course, students will:', a heading with its lead-in on one line, and the reader took none on 5 of 5 pages. Full read 48546903287 (428 courses, two parts) started at 12:33Z on claude/slo-clovis_community and its result is not read. Owed: read the result, the standing test, a dry run and a load with kind=slo; a host-scoped objectives heading in the reader with a test on the five filed trial pages, then an objectives reread loaded with kind=objective; the registry's two Clovis course records; and the 28 record courses with no outline row. San Jose City College, the other lead, is loaded (#4492).",
+     "owner": "the CPL queue",
+     "recheck_on": "2026-12-11"
+    }
+   ]
   },
   {
    "area": "credentials",
@@ -1802,7 +1807,7 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-13",
+   "recheck_on": "2026-12-12",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1816,7 +1821,23 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_reread|San Jose City College"
+   "key": "outline_reread|San Jose City College",
+   "also": [
+    {
+     "key": "hunt-courses-sjcc-77-objectives-held",
+     "source": "kb/course_outcomes/sjcc/read_48526216401_p1of1.json; kb/receipts/course_outcomes_sjcc_48534225227.json (kind=slo, held_back 77)",
+     "reason": "San Jose City College's full read (48526216401) filed a Course Objectives heading on 77 of 603 pages, up to 181 lines a page, and the load posted SLO rows only, so the 77 objective rows are held back. The five trial pages print no objectives and a full read files no page text, so where the heading sits on those 77 pages, and whether the lines under it are objectives or course content, is not known.",
+     "owner": "COBI",
+     "recheck_on": "2026-12-12"
+    },
+    {
+     "key": "hunt-courses-sjcc-45-no-outline",
+     "source": "kb/course_outline_index/index_48523095129.json (missing: 45 of 648 record courses); sjcc.curriqunet.com report 352, Active rows",
+     "reason": "45 courses San Jose City College's loaded program records name have no Active outline row on the index, so the full read did not ask for them. Several differ by spelling alone: the records print both ART 091 and ART 91, DMA 001 and DMA 1, and codes with no leading zero (ADS 78, AJ 13, MATH 71).",
+     "owner": "COBI",
+     "recheck_on": "2026-12-13"
+    }
+   ]
   },
   {
    "area": "programs",
@@ -2519,7 +2540,7 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-03",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2536,11 +2557,18 @@
    "key": "outline_reread|Santa Barbara City College",
    "also": [
     {
-     "key": "hunt-courses-sbcc-curriqunet",
-     "source": "sbcc.sbcc.edu/curriculumcommittee/curricunet/ (the 'Santa Barbara City College Course Outline' report)",
-     "reason": "currIQunet reader not yet run for SBCC (Sam ruled Keep, 2026-12-02 6:57 AM PT); the public report carries every course SLO and answered HTTP 200 at 6:57 AM. Nothing goes to the college.",
+     "key": "hunt-courses-sbcc-52-no-outline",
+     "source": "kb/course_outline_index/index_48525017120.json (missing: 52 of 1,410 record courses); sbcc.curriqunet.com report 316, Active rows",
+     "reason": "52 courses Santa Barbara City College's loaded program records name have no Active outline row on the index, so the full read (48525689418) did not ask for them and load 48544052020 filed nothing for them. Some differ by spelling alone: a slash code (BUS/FP 240, DRFT/EH 126), a noncredit code with no space (MKTNC 001, PHOW NC001) and an honors or lab suffix (ANTH 101H, ANTH 101L).",
      "owner": "COBI",
-     "recheck_on": "2026-12-03"
+     "recheck_on": "2026-12-13"
+    },
+    {
+     "key": "hunt-courses-sbcc-two-no-slo-parsed",
+     "source": "kb/receipts/course_outcomes_sbcc_48544052020.json (skipped_rows); read 48525689418",
+     "reason": "Two Santa Barbara City College outlines answered 200 and the reader parsed no SLO: NATA 104 (course id 9611; its 10 objectives loaded as their own row) and DRFT 126 (course id 10162; neither SLOs nor objectives parsed). Whether each page prints none or the reader missed them is not checked; a full read files no page text.",
+     "owner": "COBI",
+     "recheck_on": "2026-12-13"
     }
    ]
   },
@@ -4089,14 +4117,14 @@
    "kind": "reader_fix",
    "college": "Statewide",
    "source": "kb/_course_outcomes_load.py (the loader reads no row's load_flag); kb/course_outcomes/cos/read_48490909051_p1of1.json (25 rows with load_flag objectives_only_slo_link); the live SELECT on kb/receipts/course_outcomes_cos_48515232472.json; COBIx's note 1 on #4488 at e95aaacf",
-   "reason": "A read file's load_flag does not reach the loaded rows. College of the Sequoias's read flags 25 rows objectives_only_slo_link, and the load (run 48515232472) put that flag on 0 live rows: their objective rows carry pdf_outline_read only, so one filter on the flag finds nothing. Today cos is the only host folder whose read files set load_flag (25 rows). The fix: the loader carries a row's load_flag onto the rows it files for that course, with a test, and the 25 live rows gain the flag by a guarded update with a receipt that holds the before-values. This row stays until both are live, whatever happens to the 26 outlines on hunt-courses-sequoias-older-outlines-no-slos.",
+   "reason": "A read file's load_flag does not reach the loaded rows. College of the Sequoias's read flags 25 rows objectives_only_slo_link, and the load (run 48515232472) put that flag on 0 live rows: their objective rows carry pdf_outline_read only, so one filter on the flag finds nothing. Today cos is the only host folder whose read files set load_flag (25 rows). The fix: the loader carries a row's load_flag onto the rows it files for that course, with a test, and the 25 live rows gain the flag by a guarded update with a receipt that holds the before-values. This row stays until both are live, whatever happens to the 26 outlines on hunt-courses-sequoias-older-outlines-no-slos. Update, the 12:12Z firing of 2026-12-10: the loader fix and its test merged (#4490, a19d0ec4). The 25-row guarded update is kb/migrations/2026-12-10_s788n_sequoias_objectives_only_flag.sql; its .apply is #4495, which applies from main after its merge. The live SELECT (expect 25) is still owed.",
    "examples": [
     "PEAC 002: load_flag objectives_only_slo_link in the read, pdf_outline_read only on the live objective row",
     "BUS 295: the same",
     "SPAN 280: the same"
    ],
    "found_on": "2026-12-10",
-   "recheck_on": "2026-12-12",
+   "recheck_on": "2026-12-11",
    "owner": "COBI",
    "frees": {
     "n": 25,
@@ -5495,7 +5523,7 @@
     "F SC 125 (FIRE M1436)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-12",
+   "recheck_on": "2026-12-11",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -5512,6 +5540,13 @@
      "reason": "City College of San Francisco's 248 Active-program courses with no SLOs, split by cause. 154 are not in the Nov 20 outline index under that code at all (AIRC 103, AIRC 104, AIRC 105, AIRC 106). 49 are on the index's own missing list: wanted, with no outline found (BCST 163, BSEN 74, BTEC 21A, BTEC 21B). 44 are in the index and were never asked for, because the read takes its wanted list from the loaded program records and the state's course list names more (ACCT 57, AMS 5, AMSL 2A, ART 140D). 1 was read and prints an empty SLO section (ENGL 1B). A reread on the same index repeats the Nov 23 read (#4365: four slices, two new courses), so none of the four groups leaves by a reread. It leaves when the index is rebuilt and the read's wanted list takes the state's Active-program courses, or each group has a recorded reason.",
      "owner": "COBI (Courses)",
      "recheck_on": "2026-12-12"
+    },
+    {
+     "key": "hunt-courses-ccsf-gap-reindex",
+     "source": "python3 scripts/next_slo_colleges.py --next (2026-12-10T12:2xZ); kb/course_outcomes/ccsf/read_45128775065_p1of4.json to p4of4.json; kb/course_outline_index/index_44696736058.json",
+     "reason": "The outline queue now offers City College of San Francisco a four-part reread on the index of 2026-11-20 (live count 11:23Z: SLOs on 1,315 of 1,563 Active-program courses, 248 left). Its newest full read (45128775065, 2026-11-23) asked for 1,420 courses on that same index, every page answered 200, and 1,419 parsed SLOs (ENGL 1B alone parsed none). A reread on the same index would ask for the same pages, so this firing did not start it. Why 248 are left is not explained: the index names 1,417 of the 1,469 record courses it was built for, and the records now name 1,478 codes. A fresh index run comes first.",
+     "owner": "the CPL queue",
+     "recheck_on": "2026-12-11"
     }
    ]
   },
@@ -7261,35 +7296,6 @@
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
   },
   {
-   "area": "courses",
-   "id": "hunt-courses-sjcc-clovis-outline-leads",
-   "key": "hunt-courses-sjcc-clovis-outline-leads",
-   "kind": "outline_source_lead",
-   "college": "Statewide",
-   "source": "COBIx's ask 4 on #4474: sjcc.curriqunet.com (San Jose City College) and Clovis Community College's outline lead",
-   "reason": "Two outline-source leads COBIx named on #4474 were not reached on the night of 2026-12-10: San Jose City College's public curriQunet host (sjcc.curriqunet.com) and Clovis Community College. Neither has an index run. Each takes one index run from an Actions runner, then a five-course trial.",
-   "examples": [
-    "San Jose City College: sjcc.curriqunet.com, no index run yet",
-    "Clovis Community College: lead named on #4474, no index run yet"
-   ],
-   "found_on": "2026-12-10",
-   "recheck_on": "2026-12-11",
-   "owner": "the CPL queue",
-   "frees": {
-    "n": 2,
-    "what": "colleges"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "S788n night run (the 06:12Z firing of 2026-12-10), carried by the 08:12Z firing",
-   "leaves_when": "each host has an index run and a trial, or a verdict"
-  },
-  {
    "area": "programs",
    "id": "hunt-programs-i1read-price-refusals-s773n",
    "key": "hunt-programs-i1read-price-refusals-s773n",
@@ -7342,6 +7348,34 @@
    "pillar": "Build",
    "from": "Sky, the S782n night run (2026-12-08)",
    "leaves_when": "the account names a load only when the run filed a new program"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-curriqunet-wrapped-outcome-lines",
+   "key": "hunt-courses-curriqunet-wrapped-outcome-lines",
+   "kind": "reader_fix",
+   "college": "Statewide",
+   "source": "kb/course_outcomes/sjcc/read_48526216401_p1of1.json; kb/course_outcomes/sbcc/read_48525689418_p1of2.json and p2of2.json; kb/_course_outcomes_read.py",
+   "reason": "Where a curriQunet outline page breaks one outcome over two lines, the reader files two outcomes. San Jose City: BUS 138 filed 20 lines and MACH 160 filed 18. Santa Barbara City: FIN 101's third SLO ends in a second item, 'foreign exchange instruments', and CHST 101 files 'community.' alone; 35 of its 4,502 loaded SLO items are under 25 characters, and PHOT 109 files 17 items because its first SLO carries a starred sub-list. The text is the page's own, so the rows are loaded; the item count is too high on these courses.",
+   "examples": [
+    "San Jose City BUS 138: 20 lines",
+    "San Jose City MACH 160: 18 lines",
+    "Santa Barbara City FIN 101: 'foreign exchange instruments' filed as its own outcome"
+   ],
+   "found_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
+   "owner": "COBI",
+   "frees": {
+    "n": 2,
+    "what": "colleges"
+   },
+   "actions": [
+    "Join wrapped lines in the reader",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S788n night run (the 12:12Z firing of 2026-12-10)",
+   "leaves_when": "the reader joins a wrapped line to its outcome on both hosts, a test pins it on filed pages, and the affected rows are replaced by a guarded update with before-values on the receipt"
   },
   {
    "area": "sierra",
@@ -8158,6 +8192,33 @@
    "rank": 52,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
    "examples_note": "one item"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-sbcc-bms100-two-active-rows",
+   "key": "hunt-courses-sbcc-bms100-two-active-rows",
+   "kind": "reader_fix",
+   "college": "Santa Barbara City College",
+   "source": "kb/course_outline_index/index_48525017120.json, key BMS 100 (course ids 9551 and 11678); kb/course_outcomes/sbcc/read_48525689418_p1of2.json",
+   "reason": "BMS 100 (The Human Body) holds two Active rows on sbcc.curriqunet.com, both a Modified Credit Course Proposal. The read takes a code's first row, so it read course id 9551 and loaded its SLO and objective rows; course id 11678 is unread, and which of the two is the current outline is not checked. It is the one code with two rows among the index's 2,136.",
+   "examples": [
+    "BMS 100, course id 9551: read and loaded",
+    "BMS 100, course id 11678: not read"
+   ],
+   "found_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
+   "owner": "COBI",
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "actions": [
+    "Pick the newer Active row in the reader",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S788n night run (the 12:12Z firing of 2026-12-10)",
+   "leaves_when": "the reader picks the newer of two Active rows by a stated rule with a test, and BMS 100's loaded rows are checked against it"
   },
   {
    "kind": "outline_by_hand",
