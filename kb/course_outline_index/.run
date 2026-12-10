@@ -1,8 +1,8 @@
-run=2026-12-10T10:15Z S788n San Jose City College: the public curriQunet search, Active rows, and the outline report each row names (hunt-courses-sjcc-clovis-outline-leads, #4474 ask 4)
+run=2026-12-10T18:52Z S791 College of San Mateo: first index of the whole college from the public outline list page (#4449, #4527, #4528); a trial read follows, no full read and no load
 discover=
-index=https://sjcc.curriqunet.com/
-pdflist=
-slugs=san_jose_city
+index=
+pdflist=https://www.collegeofsanmateo.edu/articulation/outlines.asp
+slugs=college_of_san_mateo
 report=
 status=
 client=
