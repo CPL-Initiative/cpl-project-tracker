@@ -68,12 +68,12 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Lane | Docs | Catalog |
 |---|---:|---|
 | Doctrine (behavior-shaping) | 6 | [`catalog/doctrine.md`](catalog/doctrine.md) |
-| KB notes | 618 | [`catalog/kb-notes.md`](catalog/kb-notes.md) |
+| KB notes | 619 | [`catalog/kb-notes.md`](catalog/kb-notes.md) |
 | Lessons docs | 96 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 119 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 80 | [`catalog/reference.md`](catalog/reference.md) |
-| Session handoffs | 738 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1657** | |
+| Session handoffs | 739 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
+| **total** | **1659** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -124,6 +124,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- 2026-12-10 (S789 SkyKestrel, Sam's session, full checkpoint): #4498 and #4503 (queue_lock exits 2 on an unknown command), #4499 (smoke 16x, a forged x-forwarded-for held), #4500 and #4509 (Sierra's stored chats scrubbed, 8,132 and 90, none left), #4502 (Made for Student/Community), #4504 (Library upload only, Supabase Storage), #4506 (ask COBIx directly), #4507 (#4456); #4514 and #4515 open (backup drop record, pg_cron step 1). New KB note `playbook-a-declared-table-must-exist-before-the-file-runs`.
 - 2026-12-10 (S788 SkyHarrier, Sam's session, light checkpoint): #4468 (Sierra smoke 7t reads the Ironworker figure from the page's data, not a typed-in 31.5) and #4473 (fixes-main, the nosubj checks follow the live worklist) merged, then #4471 (harvest-gap-census after every outcomes load) and #4472 (outline sources found but not loaded, group M); #4479 (7t's figure stands alone) open; lessons S758-S759 moved to archive 10; handoff 789.
 - 2026-12-09 (S787 SkyOsprey, Sam's session, full checkpoint): #4458 (Delta outlines, 1,469 live rows) and #4459 (Monterey Peninsula, 2,459 live rows) loaded with their live SELECTs; #4461 and #4465 (MPC hunt rows, the label rename); #4450 and #4451 (Sierra hardening) merged and deployed with #4462 (a library piece found by its page text, read at the passage) at 18:10Z, before the salt; #4464 (notes, not yet deployed) and #4466 (Sierra hunt rows). KB note `methodology-a-long-page-is-read-at-the-passage-the-question-names`; handoff 788 (SkyHarrier).
 - 2026-12-09 (S786 SkyFalcon, Sam's session, full checkpoint): #4440 (Cerritos showcase Rev 52), #4441 (Library on a magic-link sign-in), #4442 (library_check reads a showcase page), #4443 and #4445 (the mapped re-mint, dry run and apply: 564 pinned, DENT M1105 and COMP M1038 split), #4444 (the Ready-to-remint-as-mapped card), #4454 (fixes-main: SkyView payloads rebuilt). Lanes `program-requirements-harvest`, `common-subjects-reference`, `library` and `sierra-retrieval-corpus` compacted; handoff `session_787_handoff.md`.
@@ -131,4 +132,3 @@ Authoritative external sources we've cached:
 - 2026-12-08 (S784 SkyTakahe, Sam's session, full checkpoint): #4400 (fixes-main, the WEXP pins read the synced state), #4401 (WEXP A2 dry run) and #4404 (applied: CRIM M10HY to WEXP M10HY; rekey run 48163732068, 0 rows live), #4402 (CPL Pathways Reading line, issue #4391), #4396 and #4397 (showcase); #4406 open; one KB note (a re-run tests the original merge); handoff 785 (SkyKiwi).
 - 2026-12-08 (S783 SkyHeron, Sam's session, light checkpoint at start): a checkpoint of S782's afternoon: #4370 and #4386 (Citrus objectives, 972 rows live), #4384 (Library part B) with apply #4387, #4385 (List panel follow-up). Lanes `commons`, `library`; handoff 784.
 - 2026-12-08 (S782 SkyWombat, Sam's session, light checkpoint at start): the web session took the S782 queue over from the phone session (which finishes #4369 and #4370); `main` red behind #4382. No lane moved; handoff 783.
-- 2026-12-08 (S781 SkyPipit, Sam's session, full checkpoint): #4343 (hunt rows), #4345 (WEXP A2 applied, run 48009079867), #4346 (fixes-main, the ruled white background), #4347 (59 nosubj picks), #4348 (showcase rebuild in the daily build) merged; #4350 and #4351 cleared. Lane `common-subjects-reference`; Pipeline re-mint card; handoff 782.

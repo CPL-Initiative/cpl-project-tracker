@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-10T02:03:04Z",
-  "session": 788,
-  "moniker": "SkyHarrier",
+  "written_at": "2026-12-10T16:04:25Z",
+  "session": 789,
+  "moniker": "SkyKestrel",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_789_handoff.md",
+  "handoff": "docs/session_790_handoff.md",
   "next_step": {
-    "title": "Load the colleges whose outline source is found",
-    "text": "Pull requests 4471 and 4472 merged; the colleges whose outline source is found but not loaded go to load pull requests, and the readers from pull request 4449 sample five courses each at Cuyamaca, Sierra and San Mateo before their loads."
+    "title": "Read outlines at Cuyamaca, Sierra and San Mateo",
+    "text": "The readers from pull request 4449 sample five courses at each of the three colleges first, then read and load the rest; the follow-ups from pull requests 4471 and 4472 and the spec's items 3 to 6 from issue 4455 come next."
   },
   "round": {
     "_what": "The Programs job's current round of Sam's rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,10 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-10T15:45:00Z",
+      "text": "Sam's session 789 worked on Sierra's privacy and the Library; the harvest's tables did not move. Sierra's stored chats were scrubbed of contact emails, and the Library now takes uploaded files only."
+    },
     {
       "at": "2026-12-10T01:30:00Z",
       "text": "Sam's session 788 refreshed the live counts after two outline loads: Monterey Peninsula now shows 928 courses with SLOs and San Joaquin Delta 874. Pull request 4471, merged, refreshes those counts after every outline load. Pull request 4472, merged, lists 25 colleges whose outline source is found but not loaded, so COR still needed shows them as their own group and Collect hunts gains 19 rows. Today's headline: 15,789 of 20,282 active programs have a complete record, at 118 colleges."
@@ -1526,7 +1530,7 @@
   "next_run": {
     "name": "CPL Queue",
     "every_hours": 1,
-    "at": "2026-12-10T06:12:00Z"
+    "at": "2026-12-11T06:12:00Z"
   },
   "harvest": {
     "day": "2026-12-10",
@@ -1556,7 +1560,7 @@
       ],
       "outcomes": {
         "slo": [
-          46810,
+          49355,
           88736
         ],
         "plo": [

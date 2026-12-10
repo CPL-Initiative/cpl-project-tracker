@@ -15,7 +15,7 @@ related:
 
 Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).
 
-618 document(s).
+619 document(s).
 
 | Title | Type | Status | Created | Updated |
 |---|---|---|---|---|
@@ -550,6 +550,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [Write a model's rule as the sentence you want the reader to leave with, because the model will say it](../kb-notes/methodology-write-the-rule-as-the-sentence-you-want-said.md) | methodology | published | 2026-10-03 | 2026-10-03 |
 | [Write the dependency-free output first](../kb-notes/methodology-write-the-dependency-free-output-first.md) | methodology | published | 2026-09-17 | 2026-09-17 |
 | [A decision sheet takes its replies on the page, and the session reads them from the store](../kb-notes/playbook-decision-sheet-replies.md) | playbook | published | 2026-09-05 | 2026-09-05 |
+| [A declared table must exist before the migration file runs](../kb-notes/playbook-a-declared-table-must-exist-before-the-file-runs.md) | playbook | published | 2026-12-10 | 2026-12-10 |
 | [Answering a vulnerability notice about a host we link to](../kb-notes/playbook-answering-a-vulnerability-notice-about-a-host-we-link-to.md) | playbook | published | 2026-09-11 | 2026-09-11 |
 | [Curate-editable overlay for a standalone static page](../kb-notes/playbook-curate-editable-standalone-page.md) | playbook | published | 2026-06-28 | 2026-06-28 |
 | [Deploy a Supabase Edge Function from the runner, not by hand](../kb-notes/playbook-deploy-an-edge-function-from-the-runner.md) | playbook | published | 2026-08-07 | 2026-08-07 |

@@ -1,7 +1,7 @@
 ---
 title: "Library / where decks, films and documents live — lane state"
 created: 2026-10-05
-updated: 2026-12-09
+updated: 2026-12-10
 tags: [reference, roadmap-lane, library, drive, deliverables]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -26,7 +26,20 @@ redraft. Replace with a new version opens a panel that says the step ships in PR
 
 **LIVE (S780, #4332, #4334, #4337): the Innovation Showcase pages.** `library/cpl-innovation-showcase/` and `library/my-cpl-story/` (37 stories, Caladea self-hosted), built by `scripts/innovation_showcase/build.py` (`--check` in tests); figures read at build time, programs with CPL from `pathways_with_cpl.compute()` (2,663 of 20,352; Sam, Dec 7, after COBIx could not correct it on its side). Records `cpl-innovation-showcase` and `my-cpl-story` live in `cpl_library` (cohort `library-showcase-s780@bot`; v3 apply run 47968337220). #4396 and #4397 merged (Sam, Dec 8: star colleges, no *gold*; photos higher). **NEXT (Sam, Dec 8):** each trade shows its top program's units, blocked until `apprenticeship_launch_data.js` lands on `main`. **LIVE (S782, #4384): part B, Replace with a new version, Version history and Restore.** Part A (#4095) is in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S780 checkpoint)*. **Applied (#4387, `e16cf495`):** `supabase-migrate` 48120024046, its receipt reads replace and restore true. **NEXT (part B):** Sam presses Replace on CPL Funding in Motion (`8b406c1c-5834-4018-ab10-b7b54e363bf0`) with the n2 page link. No session makes that swap.
 
-**S786 (2026-12-09):** #4441 (#4417): a reviewer's magic-link sign-in opens the Library without the team phrase; Sam's browser check is open. #4442: `scripts/library_check.py` reads a showcase record's page by its url, showcase folder only, 24px targets (#4415). #4440: Cerritos showcase Rev 52; Sam owes the Cerritos record's public summary and Publish. **DONE: #4457 merged (17:11Z):** the ELL Healthcare Pathways v2 draft at `library/ell-healthcare-pathways-cpl-starting-points-v2-draft/`; its receipt ran 17:11:56Z, 1 row. **NEXT (COBIx, non-blocking):** a signed-in non-reviewer's lock, its text naming sign-in; the README's screenshots line; library-publish's globs. **S787:** Sierra finds a hosted piece by its page text when no title matches (#4462, [Sierra lane](sierra-retrieval-corpus.md)); the guard refused a session's write of the ELL record's empty `public_topics`, so Sam adds them in the Library tab.
+**S789 (2026-12-10):** **Made for** offers Student/Community (Sam; #4502, migrate run 48569641857; the live constraint
+includes `community`). **#4507 merged** (`d2f0f1bc`, builds #4456): *Make the draft* works for suffixed slugs
+(`page_url.mjs`), a failed draft never goes to a session, one primary button per step, titles open the piece, *Open*
+reads *Details*, Replace wording. a11y on its head: every Library view passes. **NEXT:** dispatch `cpl-chat-deploy.yml`
+`function=library-revise-draft confirm=DEPLOY` (the function change is not live until then). **Build order (Sam,
+S789):** #4456 (done), the wash and buttons, full-width bottom sections, upload-only storage (Replace takes a dropped
+file), the hero (after COBIx's assets), topic chips (a new shared table, its governance entry first). COBIx's redesign
+is issue #4501; asked (comment 7589070598) for the per-photo framing table, two fill images and the mock boards.
+**NEXT (#4477, Sam's Dec 9 decision):** a Library web-page copy of Kristen's CPL Student Portal Guide 2027 (a
+SharePoint PDF the a11y check cannot read); Sam wants Kristen to remediate PDFs and PPTs from Google Drive into the
+Library. **Open from S786 and S787:** Sam's magic-link browser check (#4441); the Cerritos record's public summary and
+Publish (#4440); COBIx's non-blocking notes (a signed-in non-reviewer's lock naming sign-in, the README's screenshots
+line, library-publish's globs); the ELL record's `public_topics`, Sam's in the Library tab. The S786 paragraph as it
+stood: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S789 checkpoint)*.
 
 **The check run, the S735 pitfalls and the publish prefill (#3865):** the check-run paragraph as it stood, verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S765 checkpoint)*.
 
@@ -65,25 +78,11 @@ under 10 reads `<10`; buttons open the college's MAP landing page (`reference_da
 107, 108). The full record: [`library_lessons.md`](../../library_lessons.md), *Moved from the lane (S683 Library side
 job)*.
 
-**Adult Ed CPL Starting Points' *Send a student* now names the card's exhibit (S766, 2026-12-03; COBIx found the bare
-link on main and live MAP, Dec 2).** Both *Get credit at* and *Credit at this college* build the link with
-`studentUrl(landing, MAP ID)`, the MAP ID of the exhibit the chip opens (shared builders included); 253 of the 255
-credit rows carry `?Exhibit=`, and Cerro Coso and Canyons read *CPL page not on file*. Request Quick Adopt is unchanged.
-MAP's side is two hunt rows for Pedro: the `?Exhibit=` course search runs past 60 s, and the landing page takes no
-course parameter (`hunt-library-map-landing-*` in `kb/reference/area_hunt_seeds.json`).
+**Adult Ed CPL Starting Points' *Send a student* names the card's exhibit (S766)**; MAP's side is two hunt rows for Pedro (`hunt-library-map-landing-*`): verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S789 checkpoint)*.
 
 **LIVE (#3909, S744): a Library button opens the landing page on its exhibit** (`?Exhibit=<MAP ID>`): moved verbatim to [`docs/library_lessons.md`](../../library_lessons.md), *Moved from the lane (S753 checkpoint)*.
 
-**The Cable Splicer flyer waits on Sam's press** (`cable-splicer-cpl-opportunities-mwmo31a1`, Apprenticeship Sprint, for
-San Joaquin Adult School; draft, not publicly listed, has a Pages copy). Its five college buttons go to bare landing
-pages. The re-point is *Revise* on its card with the ask *"Point each college's Request CPL button at its exhibit on
-the landing page."*; a session cannot call the revise function. Expected buttons: Cabrillo `CABC?Exhibit=MAPICP-GEC-1-001`
-(all 4 courses, live-checked); Chaffey `CHC?Exhibit=MAPCXS-ITE1-1-001,MAPCXS-OST-1-001` (not live-checked); Laney the
-landing page alone (only a `&` code); Modesto Junior `MJC?Exhibit=MAPCXS-E2OE-1-001,MAPPRA-E2RF-1-001` (2 of 3; ELTEC 320
-has only `--` codes); Norco its IBEW codes (6 of 10). **Open question:** no record exists for "Foothill Sheet Metal"
-(Sam named it); is it filed under another title? **NEXT:** the re-point (Sam's press); Ashley's remaining flyers through
-Start (her press or Sam's); read the logged usage of a tool-reading draft (`library-revise-draft usage`) to see what one
-costs.
+**The Cable Splicer flyer waits on Sam's press** (the re-point is *Revise* on its card; open question: no record for "Foothill Sheet Metal"; Ashley's remaining flyers through Start): verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S789 checkpoint)*.
 
 ✅ **Version 22 and the List** (2026-11-05): moved verbatim to [`docs/library_lessons.md`](../../library_lessons.md), *Moved from the lane (tender-fermi, 2026-11-10)*.
 
@@ -104,28 +103,11 @@ is a good call!"*, *"this will make the ui simpler as well"*. Capture: `CPLBrain
 - **Download** on every record saves the file anywhere (a person's own SharePoint folders, a desktop, an email).
 - **Build order:** (1) the bucket, its policies and the `library` home value (migration, governance map);
   (2) the drop saves the file and files the record with home `library`; (3) Download; (4) the intake drops its link
-  fields; (5) move the existing records' files that a session can reach (the 29 Google Drive and team rows wait on a
+  fields and keeps the one link kind left, a page the Library itself hosts (COBIx on #4504); (5) move the existing records' files that a session can reach (the 29 Google Drive and team rows wait on a
   person's download and drop). **Open:** a size limit for video (other buckets cap at 25 to 50 MB); whether Storage's
   policies see the `x-team-pass` header (a reviewer sign-in works either way; a small function is the fallback).
 
-## How a file reaches the SharePoint folder (Sam, Open Asks Sheet 49, 2026-10-08; SUPERSEDED by the section above, S789)
-
-The folder is **CPLLibrary** on the MAP team's SharePoint site (`studentrcc.sharepoint.com`, site
-*MilitaryArticulationPlatform*, Shared Documents/CCCCO/AI/CPLLibrary), drafts in a Drafts folder inside it;
-`LIBRARY_FOLDER` in `library.js` carries the link. Sam made it, the whole team can open it, and guests from
-outside RCCD are allowed (cards 1 and 2).
-
-- **By hand, now (card 3):** a cloud session sends Sam the file, he drops it in, and the link is filed with
-  **File it**. The brief's paste says so.
-- **Through his OneDrive sync, now:** a Cowork session on Sam's computer saves into the synced folder.
-- **Automatic, later:** *"For now by hand and sync but later automatically so we avoid creating different artifact
-  storage solutions."* The later upload goes to this same folder: a Microsoft app RCCD IT approves for the one
-  site, three saved values, `graph.microsoft.com` added to the environment's allowed domains (refused today,
-  CONNECT 403, measured 2026-10-08), and a filer for Microsoft Graph. The Drive filer (`scripts/library_file.py`,
-  [`library_filer`](../library_filer.md)) is parked; its Google sign-in was never completed. Its privacy page
-  (`privacy.html`, the link on Google's consent screen) stays while that screen links it; S351's UI pass put it on
-  First Light's type and dark palette (`npm run a11y -- privacy privacy-dark`, clean).
-- **Reading the folder** and **the tab's home label** moved verbatim to the lessons, *Moved from the lane (S643)*.
+**How a file reached the SharePoint folder (Sheet 49, 2026-10-08) is superseded by the upload-only section above;** the section as it stood: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S789 checkpoint)*.
 
 **What stays in a repo** moved verbatim to [`docs/library_lessons.md`](../../library_lessons.md), *Moved from the lane (S643)*.
 
@@ -182,9 +164,7 @@ the copy is rerun and committed. The full record moved verbatim to [`docs/librar
   Module*, pictures 25% smaller); pictures 4, 5 and 14 show names or emails and need covering before it publishes. IACA's
   `regen` (`iaca-mvpmcjyl`, Crystal Nasio) waits on her file, a SharePoint deck a session cannot read. ELL IET reads
   33,971 of Sierra's 34,000 characters. The paragraph as it stood: lessons, *Moved from the lane (S650 checkpoint)*.
-- **Once RCCD's admin approves it, Sam connects the Microsoft 365 connector** (held, Sam, 2026-10-26); the next session after that reads the CPLLibrary folder, confirms the 16
-  copies he made on 2026-10-08, and moves the three Drive-linked records and the six repo pieces to their SharePoint links
-  (a guarded update per record). The Summit film's v3 cuts (S482) go into the SharePoint Drafts folder, Sam's by hand.
+- **The Microsoft 365 connector bullet** (superseded by upload only, S789): verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S789 checkpoint)*.
 - **PR 2, the move (call 5):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/library.md (S787 checkpoint)*.
 - The noncredit visual's bullet (published 2026-11-06) moved verbatim to [`docs/library_lessons.md`](../../library_lessons.md), *Moved from the lane (S605)*.
 - Three standing notes (the open-asks series record, a film re-render's record, Sam's sheet 47 to 49 calls) moved verbatim to

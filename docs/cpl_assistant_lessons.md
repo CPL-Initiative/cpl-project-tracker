@@ -934,3 +934,24 @@ The deploy (run 48368410611, 18:10Z) also took #4451's hardening live before `CP
 - Sam's 22:25Z deploy (run 48420038760) went live with `CPL_CHAT_QUOTA_SALT` set and #4464; its smoke job failed 7t (Cerritos 42158, Field Ironworkers A.S.). The page and the live display say up to 38.0 since S746; `chatbox/smoke_test.sh` still expected the 31.5 typed in at S327. The data was right. S787's memory row, which blamed an unapplied display build, was wrong; memory row `f-smoke-7t-stale-literal-s788` corrects it.
 - **#4468 (merged):** 7t reads its figure from `cpl_pathways_roep_data.js`, so a rebuild cannot strand it. **#4479 (draft, head d552cff4):** the answer regex requires the figure to stand alone (COBIx's note on #4468).
 - Lesson: a smoke check holding a number is a typed-in figure under the Collection rules; read it from the data the page reads, then a mismatch means the answer is wrong.
+
+## S789 SkyKestrel (2026-12-10): the scrub of stored rows, a forged header, and retention in two steps
+
+- **Smoke 7t and 7v pass** on the salted deploy, so #4466's hunt rows for them close. **A forged `x-forwarded-for`**
+  escapes neither the per-minute limiter nor the daily quota (runs 48551191799, 48551597636); smoke mode 16x guards it
+  (#4499), and `kb/_model_run_gate.py` learned which smoke modes are free.
+- **The scrub (Sam's Dec 9 ruling; his "Go" on Dec 10):** #4500 filed it with its counts, a locked backup and its proof;
+  #4509 applied it (run 48580415887) and raises when any row is left unscrubbed (COBIx's note a), so a partial scrub
+  can never be recorded as done. Receipt `public.sierra_redaction_backfill_receipt` id 1: `chat_interactions` 8,132 and
+  `sierra_feedback` 90 scrubbed, 0 and 0 left. Every match was a college CPL contact email inside Sierra's own answers;
+  no visitor question held one.
+- **Dropping the backups:** `supabase_migrate.py` refuses to drop a table that existed before the file, by design, so
+  the two backup tables were dropped through `apply_migration` and the file is recorded after the fact (#4514). Live
+  read: 0 backups remain.
+- **Retention needs pg_cron first.** pg_cron is not installed live, and the runner creates a backup of each declared
+  table (`cron.job`) before the file runs, so one file cannot both create the extension and schedule the job. Step 1
+  (#4515) enables pg_cron alone; step 2 applies `kb/migrations/2026-12-09_sierra_chat_retention.sql` once a live read
+  shows `cron.job` and the migration role can create the backup in the `cron` schema. The first nightly run deletes
+  3,324 rows older than 90 days. KB note:
+  [`playbook-a-declared-table-must-exist-before-the-file-runs`](kb-notes/playbook-a-declared-table-must-exist-before-the-file-runs.md).
+- Lesson: a scrub's receipt is a count of what is left, and the apply fails rather than record a partial result.

@@ -72,7 +72,7 @@
   },
   {
    "blurb": "Distilled, durable, reusable knowledge \u2014 the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).",
-   "count": 618,
+   "count": 619,
    "docs": [
     {
      "created": "2026-08-14",
@@ -10480,6 +10480,23 @@
      "updated": "2026-09-05"
     },
     {
+     "created": "2026-12-10",
+     "governs": [
+      "scripts/supabase_migrate.py",
+      "kb/migrations/2026-12-09_sierra_chat_retention.sql"
+     ],
+     "path": "docs/kb-notes/playbook-a-declared-table-must-exist-before-the-file-runs.md",
+     "status": "published",
+     "tags": [
+      "playbook",
+      "supabase",
+      "migrations"
+     ],
+     "title": "A declared table must exist before the migration file runs",
+     "type": "playbook",
+     "updated": "2026-12-10"
+    },
+    {
      "created": "2026-09-11",
      "governs": [
       ".github/workflows/cpl-stories.yml",
@@ -17163,7 +17180,7 @@
      ],
      "title": "Library / where decks, films and documents live \u2014 lane state",
      "type": null,
-     "updated": "2026-12-09"
+     "updated": "2026-12-10"
     },
     {
      "created": "2026-08-28",
@@ -18011,8 +18028,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 738,
+   "count": 739,
    "docs": [
+    {
+     "created": "2026-12-10",
+     "governs": [],
+     "n": 790,
+     "path": "docs/session_790_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 790 handoff (from S789 SkyKestrel, 2026-12-10: Sierra's stored chats scrubbed, Library upload-only, pg_cron step 1)",
+     "type": null,
+     "updated": "2026-12-10"
+    },
     {
      "created": "2026-12-10",
      "governs": [],
@@ -30117,5 +30148,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1657
+ "total": 1659
 }
