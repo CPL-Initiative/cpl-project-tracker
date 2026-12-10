@@ -3,12 +3,12 @@
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
   "rows": 293,
-  "frees": 41182,
+  "frees": 39913,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 6,
-   "courses": 41182,
+   "courses": 39913,
    "credentials": 881,
    "other": 4707,
    "programs": 2197
@@ -30,10 +30,6 @@
     "rows": 22,
     "frees": 15872
    },
-   "outline_reread": {
-    "rows": 43,
-    "frees": 6775
-   },
    "programs_source_stale": {
     "rows": 1,
     "frees": 1290
@@ -49,6 +45,10 @@
    "outline_reader_not_run": {
     "rows": 1,
     "frees": 699
+   },
+   "outline_reread": {
+    "rows": 43,
+    "frees": 5506
    },
    "programs_lookup_held": {
     "rows": 1,
@@ -500,42 +500,6 @@
     "No source"
    ],
    "key": "outline_source|Pasadena City College"
-  },
-  {
-   "kind": "outline_reread",
-   "college": "Santa Barbara City College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "no SLO is on an Active-program course yet (a load receipt names it), and the census found no course outline system",
-   "found_on": "2026-12-06",
-   "frees": {
-    "n": 1397,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-03",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "ACCT 110",
-    "ACCT 120",
-    "ACCT 130"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_reread|Santa Barbara City College",
-   "also": [
-    {
-     "key": "hunt-courses-sbcc-curriqunet",
-     "source": "sbcc.sbcc.edu/curriculumcommittee/curricunet/ (the 'Santa Barbara City College Course Outline' report)",
-     "reason": "currIQunet reader not yet run for SBCC (Sam ruled Keep, 2026-12-02 6:57 AM PT); the public report carries every course SLO and answered HTTP 200 at 6:57 AM. Nothing goes to the college.",
-     "owner": "COBI",
-     "recheck_on": "2026-12-03"
-    }
-   ]
   },
   {
    "kind": "outline_source",
@@ -2541,6 +2505,42 @@
      "reason": "172 Active-program courses from wave 1 are not in the college's public outline index, so the wave could not read them. It leaves when each course is found in the index under another code, gets an outline by another route, or gets a recorded reason.",
      "owner": "The CPL queue (nightly)",
      "recheck_on": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Santa Barbara City College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 128,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-03",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCT 110",
+    "ACCT 120",
+    "ACCT 130"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Santa Barbara City College",
+   "also": [
+    {
+     "key": "hunt-courses-sbcc-curriqunet",
+     "source": "sbcc.sbcc.edu/curriculumcommittee/curricunet/ (the 'Santa Barbara City College Course Outline' report)",
+     "reason": "currIQunet reader not yet run for SBCC (Sam ruled Keep, 2026-12-02 6:57 AM PT); the public report carries every course SLO and answered HTTP 200 at 6:57 AM. Nothing goes to the college.",
+     "owner": "COBI",
+     "recheck_on": "2026-12-03"
     }
    ]
   },
