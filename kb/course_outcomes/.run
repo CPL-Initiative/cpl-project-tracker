@@ -1,4 +1,4 @@
 index=kb/course_outline_index/index_48487009175.json
 slugs=butte
-trial=5
-run=2026-12-10T06:30Z S788n Butte College trial: 5 outlines from report 213 (Course Outline, public; index run 48487009175, 619 of 627 records courses), to see the Objectives section parse (#4476)
+parts=1
+run=2026-12-10T06:40Z S788n Butte College full read: the 619 records courses with report 213 (Course Outline, public; index run 48487009175), objectives as printed; trial 48488646589 parsed objectives on 5 of 5 (#4476). No load.
