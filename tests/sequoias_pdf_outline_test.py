@@ -97,6 +97,25 @@ for name, want in EXPECT.items():
     check("%s: no heading, page header or link filed as an item" % name,
           not any("Course Outcomes" in x or "COS Course Objectives" in x or "http" in x
                   for x in row["outcomes"] + row["objectives"]), row)
+acct = R.cos_pdf_parse(text("ACCT_001"))
+check("ACCT 001: a page's opening line inside the list is not part of an outcome (the third runs on past it)",
+      len(acct["outcomes"]) == 3 and not any("ACCT 001:" in x for x in acct["outcomes"])
+      and acct["outcomes"][2].startswith("Given a company's comparative balance sheets"), acct["outcomes"])
+check("a wrapped line that opens with a number stays in its item",
+      R.cos_pdf_parse(text("OLD_STYLE"))["objectives"][1] == "Evaluate an argument's validity in 2 steps.")
+check("no table header line, ligature or no-break space is filed in an item",
+      not any(ch in x for n in EXPECT for x in R.cos_pdf_parse(text(n))["objectives"] + R.cos_pdf_parse(text(n))["outcomes"]
+              for ch in ("\ufb01", "\ufb02", "\u00a0")))
+whole = "Proposer:\nName: Email:\nA Person person@cos.edu\n" + text("MUS_037") + "Textbooks or other support materials\n"
+kept = R.host_page_text(OUTLINES + "MUS 037.pdf", whole)
+check("a Sequoias trial's page file keeps the two sections alone: no proposer line, and the same parse",
+      "@" not in kept and "Proposer" not in kept and "Textbooks" not in kept
+      and R.cos_pdf_parse(kept)["outcomes"] == R.cos_pdf_parse(whole)["outcomes"]
+      and R.cos_pdf_parse(kept)["objectives"] == R.cos_pdf_parse(whole)["objectives"] and len(R.cos_pdf_parse(kept)["outcomes"]) == 3, kept[:200])
+check("an outline with neither heading files one line that says so",
+      R.host_page_text(OUTLINES + "X.pdf", "Proposer:\nA Person person@cos.edu\n").startswith("[no Course Objectives"))
+check("another host's page file is its whole text",
+      R.host_page_text("https://www.gavilan.edu/committee/curriculum/docs/cor/ACCT/ACCT_103.pdf", whole) == whole)
 old = [n for n, w in EXPECT.items() if w.get("load_flag")]
 check("an outline with only a link where its SLOs would be is among the fixtures", bool(old), list(EXPECT))
 check("the flag is a bare snake_case word", R.COS_LINK_FLAG == "objectives_only_slo_link")

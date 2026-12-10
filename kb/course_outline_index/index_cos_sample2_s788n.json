@@ -1,0 +1,74 @@
+{
+ "run": "s788n sample 2",
+ "from": "kb/course_outline_index/index_48487405316.json",
+ "url": "https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Pages/Curriculum-Committee.aspx",
+ "host": "cos",
+ "kind": "pdf_list",
+ "note": "One course per year among those whose newest outline is from 2018 or older, for the shape COBIx names on #4474: objectives printed, and only a link where the SLOs would be.",
+ "index": {
+  "BUS 295": [
+   {
+    "title": null,
+    "course_id": null,
+    "reports": [
+     "https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Outlines/BUS%20295%20-%202018.pdf"
+    ],
+    "link_text": "BUS 295 - 2018",
+    "file": "BUS 295 - 2018",
+    "version": [
+     2018,
+     0,
+     0
+    ]
+   }
+  ],
+  "HW 119": [
+   {
+    "title": null,
+    "course_id": null,
+    "reports": [
+     "https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Outlines/HW%20119%2012-8-2014.pdf"
+    ],
+    "link_text": "HW 119 12-8-2014",
+    "file": "HW 119 12-8-2014",
+    "version": [
+     2014,
+     12,
+     8
+    ]
+   }
+  ],
+  "PEAC 002": [
+   {
+    "title": null,
+    "course_id": null,
+    "reports": [
+     "https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Outlines/PEAC%20002%20-%202017.pdf"
+    ],
+    "link_text": "PEAC 002 - 2017",
+    "file": "PEAC 002 - 2017",
+    "version": [
+     2017,
+     0,
+     0
+    ]
+   }
+  ],
+  "SPAN 280": [
+   {
+    "title": null,
+    "course_id": null,
+    "reports": [
+     "https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Outlines/SPAN%20280%20%209-14-2015.pdf"
+    ],
+    "link_text": "SPAN 280  9-14-2015",
+    "file": "SPAN 280  9-14-2015",
+    "version": [
+     2015,
+     9,
+     14
+    ]
+   }
+  ]
+ }
+}

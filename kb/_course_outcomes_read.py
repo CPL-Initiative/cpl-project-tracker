@@ -1512,55 +1512,85 @@ OBJ_END_PARTS = ("host_objectives_end",)
 # flag COS_LINK_FLAG, and the link is never followed. The parse runs on the filed row from the PDF's own text, after
 # pdf_read_one and in reparse, never inside pdf_parse: these parts join this host's fingerprint alone, so Gavilan's
 # self-recall gate does not move (d-lan-parse-parts-in-lan-fingerprint-only-s703).
-COS_OBJ_HEAD = re.compile(r"^\s*COS\s+Course\s+Objectives\s*:?\s*(.*)$", re.I)
-COS_SLO_HEAD = re.compile(r"^\s*Course\s+Outcomes\s*:?\s*(.*)$", re.I)
+# The text pypdf gives (sample read 48488390587, six outlines): the heading alone on its line ("COS Course Objectives:",
+# or "Course Objectives:" on some), then the table's own header line (a no-break space and the heading again), then
+# each item as its number, a space and the text, wrapped lines following; "Assignments:" follows the outcomes. Each
+# page opens with the course's title and the page number after a run of no-break spaces, and that line can fall
+# inside a list (ACCT 001's third outcome).
+COS_OBJ_HEAD = re.compile(r"^\s*(?:COS\s+)?Course\s+Objectives\s*:\s*$", re.I)
+COS_SLO_HEAD = re.compile(r"^\s*Course\s+Outcomes\s*:\s*$", re.I)
+COS_TABLE_HEAD = re.compile(r"^[\s ]*(?:COS\s+)?Course\s+(?:Objectives|Outcomes)\s*$", re.I)
+COS_PAGE_HEAD = re.compile(r"^\s*[A-Z][A-Z&/]{1,6} [A-Z0-9]+: .*?[\s ]{3,}\d{1,3}\s*$")
 # Any other heading the outline prints: a short line of words that ends in a colon.
 COS_HEAD = re.compile(r"^\s*[A-Z][A-Za-z0-9 ,/&'()-]{2,70}:\s*$")
+COS_ITEM = re.compile(r"^\s*(\d{1,3})[.)]?\s+(?=\S)")
 COS_LINK = re.compile(r"https?://|\bwww\.|\.aspx\b|\bcos\.edu\b", re.I)
 COS_LINK_FLAG = "objectives_only_slo_link"
 PDF_PARSE_HOSTS = {"www.cos.edu"}
+_COS_LIGATURES = {"ﬁ": "fi", "ﬂ": "fl", "ﬀ": "ff", "ﬃ": "ffi", "ﬄ": "ffl", " ": " "}
 
 
-def cos_section(lines: list[str], head) -> tuple[bool, list[str]]:
-    """(printed, body lines) of the first section under this heading: from the heading to the next heading line."""
-    body, inside = [], False
-    for line in lines:
-        m = head.match(line)
-        if m and not inside:
-            inside = True
-            if m.group(1).strip():
-                body.append(m.group(1).strip())
+def cos_section(lines: list[str], head) -> tuple[bool, list[str], int, int]:
+    """(printed, body lines, first line, line after the last) of the first section under this heading: from the
+    heading to the next heading line, the table's header line and each page's opening line left out."""
+    body, start = [], None
+    for i, line in enumerate(lines):
+        if start is None:
+            if head.match(line):
+                start = i
             continue
-        if inside:
-            if COS_OBJ_HEAD.match(line) or COS_SLO_HEAD.match(line) or COS_HEAD.match(line):
-                break
-            if line.strip():
-                body.append(line.strip())
-    return inside, body
+        if COS_OBJ_HEAD.match(line) or COS_SLO_HEAD.match(line) or COS_HEAD.match(line):
+            return True, body, start, i
+        if COS_TABLE_HEAD.match(line) or COS_PAGE_HEAD.match(line) or not line.strip():
+            continue
+        body.append(line.strip())
+    return start is not None, body, (start if start is not None else -1), len(lines)
+
+
+def cos_items(lines: list[str]) -> tuple[list[str], list[str]]:
+    """(items, the lines before the first item): an item opens at the next number in order (1, then 2, and on), so
+    a wrapped line that begins with a number stays in its item."""
+    items, lead = [], []
+    for line in lines:
+        m = COS_ITEM.match(line)
+        if m and int(m.group(1)) == len(items) + 1:
+            items.append(line[m.end():].strip())
+        elif items:
+            items[-1] = _pdf_join(items[-1], line.strip())
+        else:
+            lead.append(line.strip())
+    clean = []
+    for x in items:
+        for k, v in _COS_LIGATURES.items():
+            x = x.replace(k, v)
+        clean.append(_ws(x))
+    return [x for x in clean if x], lead
 
 
 def cos_pdf_parse(text: str) -> dict:
     """A Sequoias outline's SLOs and objectives from its PDF text, in the row fields pdf_parse files. An SLO section
-    that prints only a link files no outcomes and the flag."""
-    lines = [x for x in (text or "").split("\n") if not PDF_PAGE_HEAD.match(x)]
-    obj_printed, obj_lines = cos_section(lines, COS_OBJ_HEAD)
-    slo_printed, slo_lines = cos_section(lines, COS_SLO_HEAD)
-    obj_lead, objectives = pdf_items(obj_lines)
-    link_only = False
-    if slo_printed and not any(PDF_ITEM.match(x) for x in slo_lines) and any(COS_LINK.search(x) for x in slo_lines):
-        link_only, lead, outcomes = True, None, []
-    else:
-        lead, outcomes = pdf_items(slo_lines)
+    that prints a link and no numbered outcome files no outcomes and the flag."""
+    lines = (text or "").split("\n")
+    obj_printed, obj_lines, _, _ = cos_section(lines, COS_OBJ_HEAD)
+    slo_printed, slo_lines, _, _ = cos_section(lines, COS_SLO_HEAD)
+    objectives, _ = cos_items(obj_lines)
+    outcomes, slo_lead = cos_items(slo_lines)
+    link_only = slo_printed and not outcomes and any(COS_LINK.search(x) for x in slo_lines)
     shape = "list" if len(outcomes) > 1 else ("paragraph" if outcomes else "none")
-    out = {"shape": shape, "heading": "Course Outcomes" if slo_printed else None, "lead": lead if outcomes else None,
+    out = {"shape": shape, "heading": "Course Outcomes" if slo_printed else None, "lead": None,
            "outcomes": outcomes, "maps_to": None, "parsed_from": "pdf",
            "fingerprint": fingerprint(outcomes) if outcomes else None,
-           "objectives": objectives, "objectives_heading": "COS Course Objectives" if objectives else None,
-           "objectives_lead": obj_lead if objectives else None,
+           "objectives": objectives, "objectives_heading": "Course Objectives" if objectives else None,
+           "objectives_lead": None,
            "objectives_fingerprint": fingerprint(objectives) if objectives else None,
            "load_flag": COS_LINK_FLAG if (link_only and objectives) else None}
     if link_only:
         out["why_none"] = "the outline prints a link where its SLOs would be; the link is not followed"
+    elif not outcomes:
+        out["why_none"] = ("the Course Outcomes section printed no numbered outcome" if slo_printed
+                           else "the outline printed no Course Outcomes heading")
+        if slo_lines:
+            out["slo_section_as_printed"] = slo_lines[:6]
     return out
 
 
@@ -1573,8 +1603,26 @@ def host_pdf_parse(row: dict, text: str) -> dict:
     return {**row, **cos_pdf_parse(text)}
 
 
-COS_PARTS = ("cos_section", "cos_pdf_parse", "host_pdf_parse")
-COS_PATTERNS = ("COS_OBJ_HEAD", "COS_SLO_HEAD", "COS_HEAD", "COS_LINK")
+def host_page_text(report: str | None, text: str) -> str:
+    """What a trial files of a PDF's text for the count by eye. A Sequoias outline opens with its proposer's name and
+    email, so its page file keeps the two sections alone, each from its heading to the heading that ends it (the same
+    lines the parse reads, so a reparse of the file gives the same row); an outline with neither heading files one
+    line that says so. Every other host's text comes back whole."""
+    if urllib.parse.urlparse(report or "").netloc.lower() not in PDF_PARSE_HOSTS:
+        return text
+    lines = (text or "").split("\n")
+    keep: set[int] = set()
+    for head in (COS_OBJ_HEAD, COS_SLO_HEAD):
+        printed, _, start, end = cos_section(lines, head)
+        if printed:
+            keep.update(range(start, min(end + 1, len(lines))))
+    if not keep:
+        return "[no Course Objectives or Course Outcomes heading in %d characters of PDF text]\n" % len(text or "")
+    return "\n".join(lines[i] for i in sorted(keep)) + "\n"
+
+
+COS_PARTS = ("cos_section", "cos_items", "cos_pdf_parse", "host_pdf_parse", "host_page_text")
+COS_PATTERNS = ("COS_OBJ_HEAD", "COS_SLO_HEAD", "COS_TABLE_HEAD", "COS_PAGE_HEAD", "COS_HEAD", "COS_ITEM", "COS_LINK")
 # A host that asks a read to stop at its first refusal (COBIx on #4474: stop at any 401, 403, 429 or challenge).
 STOP_AT_REFUSAL_HOSTS = {"www.cos.edu"}
 REFUSALS = (401, 403, 429)
@@ -1927,7 +1975,7 @@ def main(argv=None) -> int:
             if a.trial and pdf_host(course["report"]):
                 # The PDF's text, for a count by eye apart from the parser (a trial's page file).
                 with open(os.path.join(out_dir, page_stem(course) + ".txt"), "w") as f:
-                    f.write(page_text)
+                    f.write(host_page_text(course["report"], page_text))
             elif a.trial:
                 file_trial_page(reader, out_dir, course)
                 if outcomes_only(course["report"]):

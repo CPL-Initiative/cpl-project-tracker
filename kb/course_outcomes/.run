@@ -1,5 +1,5 @@
-index=kb/course_outline_index/index_cos_sample_s788n.json
+index=kb/course_outline_index/index_cos_sample2_s788n.json
 slugs=college_of_the_sequoias
-trial=6
+trial=4
 parts=1
-run=2026-12-10T06:33Z S788n College of the Sequoias sample (#4474): the five outlines COBIx counted (BUS 082, ACCT 001, MUS 037, SMED 040, HIST 004) and ACCT 002 (2019) for the link-only shape; six PDFs, 3 seconds apart, the PDF text filed for a count by eye
+run=2026-12-10T06:40Z S788n College of the Sequoias sample 2 (#4474): four courses whose newest outline is from 2018 or older (BUS 295, HW 119, PEAC 002, SPAN 280), for the shape with only a link where the SLOs would be; four PDFs, 3 seconds apart; the page file keeps the two sections alone
