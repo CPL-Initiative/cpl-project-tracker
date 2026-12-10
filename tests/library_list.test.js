@@ -90,7 +90,8 @@ function load(hash, withList) {
   const cell = function (title, i) { const tr = rowOf(title); return tr ? tr.querySelectorAll("td")[i].textContent.trim() : ""; };
   check("⭐ a piece in no group reads None in Grouped with, and no band is drawn", cell("Summit deck", 1) === "None" && cell("ELL IET CPL Ideas", 1) === "ELL IET CPL" &&
     !/Not in a project/.test(doc.getElementById("lib-list").textContent), cell("Summit deck", 1));
-  check("the title is bold and no control", !!rowOf("Summit deck").querySelector("td b.libl-tplain") && !rowOf("Summit deck").querySelector("td:first-child a"));
+  check("the title is bold, and a button that opens the piece itself (Sam, issue 4456), never a link out",
+    !!rowOf("Summit deck").querySelector('td b.libl-tplain button.lib-tbtn[data-barpiece="l3"]') && !rowOf("Summit deck").querySelector("td:first-child a"));
   check("⭐ a listed piece carries the Public tag on its title, never in Status",
     /· Public/.test(rowOf("ELL IET CPL Starting Points").querySelector("td").textContent) && !/Public/.test(cell("ELL IET CPL Starting Points", 4)) && !/· Public/.test(rowOf("A memo").textContent));
   check("each row offers Open; a listed one Unpublish", !!rowOf("A memo").querySelector('[data-baropen="l4"]') && !!rowOf("ELL IET CPL Starting Points").querySelector('[data-unpub="l1"]'));

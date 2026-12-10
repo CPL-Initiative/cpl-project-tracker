@@ -51,6 +51,30 @@ def due(record):
     return bool(g.get("approved_at")) or g.get("publish") == "replace"
 
 
+def folder(record):
+    """The folder under library/ that holds the record's public copy. Pure.
+
+    Its url's folder when the url is a Library Pages address (the absolute address under PAGES, /library/<folder>/ or
+    library/<folder>/...), else its slug (#4456: the ELL record's slug ends -mw9tepdk, and its page lives at
+    library/ell-healthcare-pathways-cpl-starting-points/). Mirrors pagesFolder() in library.js and pageFolderFor() in
+    chatbox/supabase/functions/library-revise-draft/page_url.mjs, so the page the card drafts from is the page this
+    run replaces. A new piece has no url yet and is made at library/<slug>/.
+    """
+    u = str(record.get("url") or "").strip()
+    rest = None
+    if u.startswith(PAGES):
+        rest = u[len(PAGES):]
+    else:
+        m = re.match(r"^/?library/(.*)$", u)
+        if m:
+            rest = m.group(1)
+    if rest is not None:
+        f = re.split(r"[/?#]", rest, maxsplit=1)[0]
+        if SLUG.match(f):
+            return f
+    return record.get("slug") or ""
+
+
 def next_version(record):
     v = str(record.get("version") or "").strip()
     return int(v) + 1 if v.isdigit() else None
@@ -299,14 +323,14 @@ def record_update(record, draft, today):
     who = g.get("approved_by") or g.get("requested_by") or "the team"
     note = (draft.get("summary") or "Revised from the card.").strip()
     verb = "published the first public copy" if is_new_piece(record) else "replaced the public copy"
-    entry = {"url": PAGES + record["slug"] + "/", "date": today, "label": label,
+    entry = {"url": PAGES + folder(record) + "/", "date": today, "label": label,
              "status": f"Current: {note} Drafted from the card by {draft.get('made_by') or 'the team'} "
                        f"(draft {draft['id']}); {verb} on {who}'s approval."}
     if source_behind(record, draft):
         entry["source_behind"] = True
     versions.append(entry)
     out = {"versions": versions, "refresh_note": None, "regen": None, "updated_by": BOT,
-           "url": PAGES + record["slug"] + "/"}
+           "url": PAGES + folder(record) + "/"}
     if n:
         out["version"] = str(n)
     if is_new_piece(record):
@@ -324,7 +348,7 @@ def receipt(record, draft, update, today):
                       "--finish makes, guarded on updated_at; cpl_library_history also files the prior row. Roll back by "
                       "writing the before-values and reverting the page's commit.",
             "at": today, "slug": record["slug"], "record_id": record["id"], "draft_id": draft["id"],
-            "page": f"library/{record['slug']}/index.html",
+            "page": f"library/{folder(record)}/index.html",
             "before": {k: record.get(k) for k in keys}, "update": update}
 
 
@@ -350,15 +374,16 @@ def write_phase(today):
     for r in rows:
         if not due(r):
             continue
-        if not SLUG.match(r.get("slug") or ""):
+        fo = folder(r)
+        if not SLUG.match(fo or ""):
             skipped.append(f"{r.get('slug')}: not a Pages address")
             continue
-        page = ROOT / "library" / r["slug"] / "index.html"
+        page = ROOT / "library" / fo / "index.html"
         if not page.exists() and not is_new_piece(r):
-            skipped.append(f"{r.get('slug')}: no Pages copy at library/<slug>/")
+            skipped.append(f"{r.get('slug')}: no Pages copy at library/{fo}/")
             continue
         if page.exists() and is_new_piece(r) and not r.get("url"):
-            skipped.append(f"{r['slug']}: a new piece whose folder library/{r['slug']}/ already holds another page")
+            skipped.append(f"{r['slug']}: a new piece whose folder library/{fo}/ already holds another page")
             continue
         did = urllib.parse.quote(r["regen"]["draft_id"])
         d = api(f"cpl_library_drafts?id=eq.{did}&library_id=eq.{r['id']}&select=id,slug,html,summary,made_by,model,published_at")

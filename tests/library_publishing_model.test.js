@@ -110,7 +110,9 @@ const buttonWords = (el) => Array.prototype.map.call(el.querySelectorAll("button
       f.querySelector('button[type="submit"]').textContent === "Publish to Internal Library" && !!f.querySelector('button[data-pubask="n1"]'));
     check("A ⭐ Publish it and List publicly are gone from the tab", !/Publish it\b/.test(m.root.textContent) && !/List publicly/.test(m.root.textContent));
     check("A ⭐ and from the code's rendered words", !/>Publish it</.test(SRC) && !/"List publicly"/.test(SRC) && !/>List publicly</.test(SRC));
-    check("A the words are underlined-word controls with no glyph", !!f && Array.prototype.every.call(f.querySelectorAll("button"), (b) => /lib-word/.test(b.className)) &&
+    check("A Publish to Internal Library, which finishes the step, is the one filled button; the other words are underlined (issue 4456), with no glyph", !!f &&
+      f.querySelectorAll("button.lib-btn.primary").length === 1 && f.querySelector('button[type="submit"]').classList.contains("primary") &&
+      Array.prototype.every.call(f.querySelectorAll("button:not(.primary)"), (b) => /lib-word/.test(b.className)) &&
       !/[←-⯿\u{1F300}-\u{1FAFF}]/u.test(words.join("")));
     // Sam's mock, 2026-12-02: the card's top press is Publish, which opens the Publish step in the bottom bar.
     check("A a page already up offers Publish on its card, and a new piece does not",

@@ -7,8 +7,10 @@
 //
 //   1. reads the record with the caller's own credentials (the team phrase or a reviewer
 //      sign-in), so cpl_library's policies decide what it may see;
-//   2. reads the piece's public copy from GitHub Pages (library/<slug>/), the page the
-//      revision starts from; a piece with no Pages copy is refused, a session revises it;
+//   2. reads the piece's public copy from GitHub Pages, the page the revision starts from: the folder its url names
+//      when that is a Library Pages address, else library/<slug>/ (page_url.mjs; #4456, a suffixed slug names no
+//      folder). When that copy cannot be read, the reply says so in plain words and the card offers Try again; no
+//      reply sends the person to a session (Sam, Dec 9, 2026, on #4456);
 //   3. asks Claude for EDITS to that page (an exact passage and its replacement, each
 //      occurring once), never a whole page, and applies them (apply_edits.mjs), so every
 //      byte the notes did not ask about stays as it is;
@@ -38,6 +40,7 @@
 // Governance: kb/governance_surface_map.json, function:library-revise-draft.
 
 import { applyEdits, frameKept, parseAnswer, unstamp } from "./apply_edits.mjs";
+import { pageFolderFor, PAGES, SLUG } from "./page_url.mjs";
 import { readingText, SIERRA_MAX } from "./sierra_text.mjs";
 import { buildNewPage, googleExport, parseNewAnswer, STARTER_SLUG } from "./new_page.mjs";
 import { MAX_PICTURES, PICTURE_RULES, placePictures } from "./pictures.mjs";
@@ -47,10 +50,8 @@ import { MAX_TURNS, runTool, STUDENT_RULE, suppressEdits, suppressInHtml, suppre
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") || "https://hvuwhnbuahrtptokpqfh.supabase.co";
 const ANON = Deno.env.get("SUPABASE_ANON_KEY") || "";
 const MODEL = Deno.env.get("LIBRARY_REVISE_MODEL") || "claude-opus-5-5";
-const PAGES = "https://cpl-initiative.github.io/cpl-project-tracker/library/";
 const MAX_PAGE = 400_000;          // characters of the public page
 const MAX_SOURCES = 60_000;        // characters of pasted documents, all together
-const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -125,7 +126,10 @@ Deno.serve(async (req) => {
   const brief = r.brief && typeof r.brief === "object" ? r.brief : {};
   if (isNew ? !(brief.say || r.refresh_note || pasted.length) : !(r.refresh_note || pasted.length || linked.some((x: any) => googleExport(x.url))))
     return reply(409, { error: isNew ? "Say what the piece must say, or add a document to work from, before drafting." : "Say what to change, or paste a document to work from, before drafting." });
-  if (!SLUG.test(r.slug || "")) return reply(409, { error: "The record's slug is not a Pages address." });
+  // A new piece is made at library/<slug>/, so its slug must be a folder name; a revision reads the folder its public
+  // copy actually lives in (page_url.mjs), which is the one that must be a folder name.
+  const folder = isNew ? (SLUG.test(r.slug || "") ? r.slug : "") : pageFolderFor(r);
+  if (!folder) return reply(409, { error: isNew ? "This piece's slug cannot be a page address, so no draft was made." : "This piece has no Library page address to revise from, so no draft was made." });
   const fromGoogle = await readGoogle(linked);
   // More changes to a draft (Sam, 2026-11-05: Ask for more changes must never lose the draft): the card names the
   // draft it builds on in regen.based_on_draft, and the new draft starts from that draft's page, never the public copy.
@@ -134,21 +138,21 @@ Deno.serve(async (req) => {
   // to be any way to add new instructions") are edits to that draft, made the way a public page's draft is edited.
   if (isNew && !baseDraft) return draftNew(r, g, brief, pasted, linked, fromGoogle, by, cred);
 
-  const pageUrl = PAGES + r.slug + "/";
-  if (baseDraft && !/^[0-9a-f-]{36}$/i.test(baseDraft)) return reply(409, { error: "The draft this builds on is not one the Library stored; a session revises it: Copy the request." });
+  const pageUrl = PAGES + folder + "/";
+  if (baseDraft && !/^[0-9a-f-]{36}$/i.test(baseDraft)) return reply(409, { error: "The draft these changes build on is not one the Library stored, so no new draft was made." });
   let page = "", basedOn = pageUrl, pageWords = `The page (${pageUrl})`;
   if (baseDraft) {
     const bd = await rest(`cpl_library_drafts?id=eq.${baseDraft}&library_id=eq.${r.id}&select=html`, cred);
     const rows = bd.ok ? await bd.json() : [];
-    if (!rows[0] || !rows[0].html) return reply(409, { error: "The draft this builds on could not be read, so a session revises it: Copy the request." });
+    if (!rows[0] || !rows[0].html) return reply(409, { error: "The draft these changes build on could not be read just now" + (bd.ok ? "" : " (" + bd.status + ")") + ", so no new draft was made." });
     page = unstamp(rows[0].html); basedOn = "draft " + baseDraft;
     pageWords = isNew ? `The draft of a new page, not yet public (it will be published at ${pageUrl})` : `The draft of the page, not yet public (it will replace ${pageUrl})`;
   } else {
     const pr = await fetch(pageUrl).catch(() => null);
-    if (!pr || !pr.ok) return reply(409, { error: "This piece has no public copy on GitHub Pages to revise from, so a session revises it: Copy the request." });
+    if (!pr || !pr.ok) return reply(409, { error: "The public copy at " + pageUrl + " did not open (" + (pr ? pr.status : "no answer") + "), so no draft was made." });
     page = unstamp(await pr.text());
   }
-  if (page.length > MAX_PAGE) return reply(413, { error: "The page is too large to revise here; a session revises it." });
+  if (page.length > MAX_PAGE) return reply(413, { error: "The page runs " + page.length.toLocaleString("en-US") + " characters, past the " + MAX_PAGE.toLocaleString("en-US") + " a draft here can read, so no draft was made." });
 
   const docs = docsText(pasted, fromGoogle.read);
   const unopened = linked.filter((x: any) => !fromGoogle.read.some((y) => y.url === x.url));
@@ -329,7 +333,7 @@ Rules for "main":
 async function draftNew(r: any, g: any, brief: any, pasted: any[], linked: any[], google: { read: any[]; closed: string[] }, by: string, cred: Record<string, string>) {
   const starterUrl = PAGES + STARTER_SLUG + "/";
   const sr = await fetch(starterUrl).catch(() => null);
-  if (!sr || !sr.ok) return reply(502, { error: "The starter page could not be read from GitHub Pages. Try again in a minute, or Copy the brief for a session." });
+  if (!sr || !sr.ok) return reply(502, { error: "The starter page did not open from GitHub Pages (" + (sr ? sr.status : "no answer") + "), so no draft was made." });
   const starter = unstamp(await sr.text());
   const docs = docsText(pasted, google.read);
   const unopened = linked.filter((x: any) => !google.read.some((y) => y.url === x.url));

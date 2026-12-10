@@ -217,7 +217,7 @@ block("(3)", function () {
     check("(3) a not-filed piece offers File it and no Open",
       !!card("a1").querySelector("[data-file]") && !card("a1").querySelector("a.lib-word"));
     const open = card("a4").querySelector('[data-baropen="a4"]');
-    check("(3) a filed piece offers Open, which opens it in the bar below (Sam's mock, 2026-12-02)", !!open && open.tagName === "BUTTON" && /^Open/.test(open.textContent));
+    check("(3) a filed piece offers Details, which opens it in the bar below (Sam's mock, 2026-12-02; renamed from Open on issue 4456)", !!open && open.tagName === "BUTTON" && /^Details/.test(open.textContent));
     check("(3) a film shows its title frame", !!card("a2").querySelector('img[src="library/posters/noncredit-summit-in-motion.jpg"]'));
     check("(3) an unset status and audience say Not set in words", /Status: Not set/.test(card("a5").textContent) && /Seen by: Not set/.test(card("a5").textContent));
     const groups = Array.prototype.map.call(m.root.querySelectorAll(".lib-group h2"), function (h) { return h.textContent; });
@@ -784,9 +784,11 @@ block("(14)", function () {
     check("(14) ⭐ every record offers its next step on the card: Revise, Ask for more changes or Change what you asked (Version 22)",
       ["a1", "a2", "a3", "a4", "a5"].every(function (id) {
         return !!card(id).querySelector('.lib-state [data-revise="' + id + '"], .lib-state [data-change="' + id + '"]'); }));
-    check("(14) a waiting request names who asked and when, in words, and leads with Copy the request when a session must make it",
+    check("(14) a waiting request names who asked and when, in words, and shows Other ways to make it open, with Copy for a session, when drafting here cannot work (issue 4456)",
       /Rebuild requested by Ashley, 26 October 2026, 14:10 UTC/.test(card("a4").querySelector(".lib-state").textContent) &&
-      card("a4").querySelector('.lib-state [data-request="a4"]').classList.contains("lead") && !card("a4").querySelector(".lib-flags"));
+      card("a4").querySelector('.lib-state [data-otherways="a4"]').getAttribute("aria-expanded") === "true" &&
+      !!card("a4").querySelector('.lib-state .lib-other [data-request="a4"]') && !card("a4").querySelector('[data-draftnowform="a4"]') &&
+      !card("a4").querySelector(".lib-flags"));
     check("(14) a ready draft leads with Open the draft and offers Replace the public copy and Ask for more changes",
       card("a3").querySelector('a.lib-word.lead[href="https://claude.ai/artifact/DRAFT1"]') !== null &&
       !!card("a3").querySelector('[data-regenokform="a3"] button[type="submit"]') && /Ask for more changes/.test(card("a3").querySelector('[data-revise="a3"]').textContent));
@@ -814,7 +816,7 @@ block("(14)", function () {
       !!box && /Ask a session to redraft: Update to the Board of Governors/.test(box.textContent) && doc.activeElement === doc.getElementById("cb-instr-a5") && !doc.getElementById("lc-pu-revise"),
       box ? box.textContent.slice(0, 300) : m.root.textContent.slice(0, 300));
     check("(14) the box says a session makes a deck, and keeps a student's record out", /A Claude session makes the revision/.test(box.textContent) &&
-      /Never add a student's record/.test(box.textContent) && /Send to a session/.test(box.textContent));
+      /Never add a student's record/.test(box.textContent) && /Save the request/.test(box.textContent) && box.querySelector('button[type="submit"].lib-btn.primary'));
     check("(14) a piece off the public library asks no publish question", !box.querySelector("select") && !/Replace the public copy/.test(box.textContent));
     doc.getElementById("cb-instr-a5").value = "Add the welding exhibit.";
     click(m.w, box.querySelector('[data-cbdocs="a5"]'));
@@ -844,7 +846,7 @@ block("(14)", function () {
       b.sources[1].title === "guide" && b.sources[1].url === "https://example.org/guide.pdf" && b.sources[1].text === null &&
       b.regen && b.regen.requested_by === "Sam" && b.regen.publish === "show" && /^\d{4}-\d{2}-\d{2}T/.test(b.regen.requested_at), JSON.stringify(b));
     check("(14) and says what happens next on the card itself, and closes the box",
-      /Saved\. A Claude session makes this one/.test((m.root.querySelector("#lib-t-a5").closest("article").querySelector(".lib-msg") || {}).textContent || "") &&
+      /Saved\. The next scheduled run makes this one/.test((m.root.querySelector("#lib-t-a5").closest("article").querySelector(".lib-msg") || {}).textContent || "") &&
       !m.root.querySelector('form[data-cboxform="a5"]'));
     const card = function (id) { return m.root.querySelector("#lib-t-" + id).closest("article"); };
     let scrolled = false;
@@ -1387,7 +1389,7 @@ block("(19)", function () {
       doc.getElementById("lc-piece").value === "" && doc.activeElement === doc.getElementById("cb-instr-p1"));
     check("(19) the top box no longer offers the four radios", !doc.getElementById("lc-pu-revise") && !doc.getElementById("lc-pu-details"));
     check("(19) a public piece drafts on its card, and the box says the public copy stays until replaced",
-      /Draft it now/.test(cbox().textContent) && /Version 2 stays public until you replace it/.test(cbox().textContent) && !cbox().querySelector("select"));
+      /Make the draft/.test(cbox().querySelector("button.lib-btn.primary").textContent) && /Version 2 stays public until you replace it/.test(cbox().textContent) && !cbox().querySelector("select"));
     click(m.w, cbox().querySelector('[data-cboxcancel="p1"]'));
     check("(19) Cancel closes the box", !cbox());
     type("lc-link", "https://cpl-initiative.github.io/cpl-project-tracker/library/ell-iet/");

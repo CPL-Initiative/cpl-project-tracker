@@ -90,7 +90,7 @@ function storageKeys(w) {
     const m = loadModule(); await m.M.activate(); await tick();
     const b = word(m, "n1");
     check("A ⭐ an approved new piece waiting for the run shows Publish now to a signed-in reviewer", !!b && /^Publish now/.test(b.textContent));
-    check("A it is a real button with words and no glyph", !!b && b.tagName === "BUTTON" && b.getAttribute("type") === "button" && /lib-word/.test(b.className) && !/[←-⯿\u{1F300}-\u{1FAFF}]/u.test(b.textContent));
+    check("A it is a real button with words and no glyph, filled as the step's finishing action (issue 4456)", !!b && b.tagName === "BUTTON" && b.getAttribute("type") === "button" && /lib-btn primary/.test(b.className) && !/[←-⯿\u{1F300}-\u{1FAFF}]/u.test(b.textContent));
     check("A it sits beside the words that say the next scheduled run puts it up",
       !!b && /The next scheduled run puts it on its page \(every three hours\)/.test(b.closest(".lib-state").textContent));
     check("A an approved revision of a public page shows it too (Replace the public copy)", !!word(m, "p1"));
