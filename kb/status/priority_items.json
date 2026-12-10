@@ -1,7 +1,7 @@
 {
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, jobActs) over the committed files, on main after each merge. items is the list in the page's order; card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-10T08:17:00Z",
- "head": "b53bd6a2bbae24fc0f3445808cdecfd38392fe7c",
+ "generated_at": "2026-12-10T08:35:31Z",
+ "head": "099640ee24f3050ef08380924e9b19084a8eef6e",
  "items": [
   {
    "id": "stuck",
@@ -2272,17 +2272,17 @@
     {
      "label": "SLOs loaded",
      "metric": "slo_courses",
-     "n": 46810,
+     "n": 47410,
      "of": 88736,
-     "value": "46810 of 88736 courses in Active programs",
+     "value": "47410 of 88736 courses in Active programs",
      "met": false
     },
     {
      "label": "Objectives loaded",
      "metric": "objective_courses",
-     "n": 39791,
+     "n": 40391,
      "of": 88736,
-     "value": "39791 of 88736 courses in Active programs",
+     "value": "40391 of 88736 courses in Active programs",
      "met": false
     },
     {
