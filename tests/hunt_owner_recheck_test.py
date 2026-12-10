@@ -160,5 +160,18 @@ for words in ("old titles no MAP exhibit uses any more", "credentials with no Co
     check("(5) the '%s' row names Sam as owner and carries recheck_on" % words,
           '"owner": "Sam (' in block and '"recheck_on": RECHECK_DEFAULT' in block, block[:200])
 
+# (7) COBIx on #4472: a found, unloaded source waits on a load PR no schedule opens, so its row never carries a
+# passed recheck without a cause, and a census-dated row says its date is the census's.
+import datetime as _dt
+_today = _dt.date.today().isoformat()
+sf = [r for r in rows if r["kind"] == "outline_source_found"]
+check("(7) no outline_source_found row has a recheck before today without a recheck_cause",
+      not [r["college"] for r in sf if r["recheck_on"] < _today and not r.get("recheck_cause")],
+      [(r["college"], r["recheck_on"]) for r in sf if r["recheck_on"] < _today and not r.get("recheck_cause")])
+check("(7) every outline_source_found row says whether its date is the find's or the census's",
+      all(r.get("found_on_basis") in ("found", "census") for r in sf), [r["college"] for r in sf if not r.get("found_on_basis")])
+check("(7) the found kind's cause names what moves it (the load PR under #4455)",
+      "#4455" in H.STALE_CAUSE.get("outline_source_found", ""))
+
 print("\n" + ("%d FAILED" % len(FAILS) if FAILS else "all passed"))
 sys.exit(1 if FAILS else 0)

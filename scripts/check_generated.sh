@@ -55,6 +55,7 @@ srun() {
   ( eval "$2" >"$st/$i.out" 2>&1; echo $? >"$st/$i.rc" ) &
 }
 # The subject family, in the daily run's order (scripts/daily_build.sh): each reads the one before it.
+srun "reference: cor_source_found.json"         "python3 kb/_cor_source_found.py --check"
 srun "status: local_subject_titles.json"          "python3 kb/_build_local_subject_titles.py --check"
 srun "status: held_subject_codes.json"            "python3 kb/_held_subject_codes.py --check"
 srun "status: noncredit_categories.json"          "python3 kb/_build_noncredit_categories.py --check"

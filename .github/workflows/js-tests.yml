@@ -3265,6 +3265,7 @@ jobs:
         run: |
           source scripts/test_group.sh
           python3 tests/cor_still_needed_test.py
+          python3 tests/cor_source_found_test.py
           python3 tests/gavilan_pdf_outline_test.py
           python3 tests/citrus_courseleaf_objectives_test.py
           test_group_end

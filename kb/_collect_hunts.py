@@ -38,6 +38,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _cor_source_found as SF  # noqa: E402  (a source found, not loaded: #4455)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join("kb", "status", "collect_hunts.json")
@@ -56,7 +59,7 @@ SKIP_EXEMPT = {
 
 RECHECK_DAYS = 7
 NIGHTLY = 1                 # a read fault or a hunt flag is rechecked by the next nightly read (Sam, 2026-12-02)
-OWNER = {"outline_source": "COBI (the nightly SLO read)", "outline_reread": "COBI (the nightly SLO read)",
+OWNER = {"outline_source": "COBI (the nightly SLO read)", "outline_source_found": "COBI (load PR)", "outline_reread": "COBI (the nightly SLO read)",
          "outline_verdict": "COBI (the nightly SLO read)", "outline_read_fault": "COBI (reader fix)",
          "outline_no_gain": "COBI (the source hunt)", "outline_trial_quiet": "COBI (reader fix)", "outline_trial_blocked": "Sam's lightning round", "outline_by_hand": "Sam's lightning round",
          "outline_index": "COBI (the nightly SLO read)"}
@@ -157,6 +160,9 @@ STALE_CAUSE = {
                           "of %s, and the reader fix that read needs is COBI's",
     "outline_verdict": "outcome not recorded: a recorded verdict holds the row and nothing reopens it on a schedule; the "
                        "verdict was recorded on %s",
+    # A found, unloaded source waits on its load PR, which no schedule opens (COBIx on #4472): the row says so.
+    "outline_source_found": "outcome not recorded: a source was found (as of %s) and is not loaded; nothing opens its "
+                            "load on a schedule, so COBI's load PR under issue #4455 moves it",
 }
 
 
@@ -358,6 +364,7 @@ def build(root=ROOT):
     notes = S.ledger(kb)
     gains = S.reread_gains(kb) if hasattr(S, "reread_gains") else {}
     codes_of = S._record_codes(kb)
+    found = SF.load(root)   # a source found and not loaded (#4455); live SLOs outrank it (the queue's skip is no-SLOs)
     out = []
     for r in rows:
         name, why, state = r["college"], r.get("why") or "", r["state"]
@@ -406,6 +413,18 @@ def build(root=ROOT):
                         "frees": {"n": r.get("courses") or 0, "what": "courses"}, "from": "kb/course_outcomes/queue.json"})
         elif state == "skip" and name in SKIP_EXEMPT:
             continue   # a named exemption, with its reason: never a quiet skip
+        elif state == "skip" and name in found:
+            # A source found and not loaded (kb/reference/cor_source_found.json, #4455): its own kind, dated by the
+            # find, never "no source" (MPC and Delta read "no source" for days after their hand-overs).
+            f = found[name]
+            out.append({"kind": "outline_source_found", "college": name,
+                        "source": "Course outlines, %s" % (f.get("found") or "a source found"),
+                        "reason": "a source was found (%s) and is not loaded yet" % (f.get("method") or "a route").replace("_", " "),
+                        "found_on": f.get("found_on") or cdates.get(name), "evidence": f.get("evidence"),
+                        # The registry dates few finds; the census date stands in, and the row says which it is.
+                        "found_on_basis": "found" if f.get("found_on") else "census",
+                        "frees": {"n": r.get("courses") or 0, "what": "courses"},
+                        "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)"})
         elif state == "skip":
             # Every skip is a hunt row (COBIx on #4110: Yuba and Woodland were skipped with none), whatever its reason.
             out.append({"kind": "outline_source", "college": name, "source": "Course outlines (SLOs and objectives)",
@@ -464,8 +483,9 @@ def build(root=ROOT):
             host.setdefault("also", []).append({k: sd.get(k) for k in ("key", "source", "reason", "owner", "recheck_on")})
             # An earlier seed date never pulls a row back to the recheck it already marked as passed (recheck_was):
             # Foothill's 404 seed (2026-12-04) undid its read fault's floor and left recheck_on == recheck_was (S769).
+            # A found source's row is driven by its load PR (COBIx on #4472): a seed keeps its own date in "also".
             if sd["recheck_on"] and (not host.get("recheck_on") or sd["recheck_on"] < host["recheck_on"]) \
-                    and sd["recheck_on"] > host.get("recheck_was", ""):
+                    and sd["recheck_on"] > host.get("recheck_was", "") and host["kind"] != "outline_source_found":
                 host["recheck_on"] = sd["recheck_on"]
             continue
         out.append(sd)
