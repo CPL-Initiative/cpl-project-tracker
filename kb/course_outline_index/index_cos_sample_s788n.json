@@ -1,0 +1,106 @@
+{
+ "run": "s788n sample",
+ "from": "kb/course_outline_index/index_48487405316.json",
+ "url": "https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Pages/Curriculum-Committee.aspx",
+ "host": "cos",
+ "kind": "pdf_list",
+ "note": "The five courses COBIx counted on #4474 (BUS 082, ACCT 001, MUS 037, SMED 040, HIST 004), each at the newest version index run 48487405316 filed, and ACCT 002 (2019) as one outline from 2019 or older, for the link-only shape.",
+ "index": {
+  "BUS 082": [
+   {
+    "title": null,
+    "course_id": null,
+    "reports": [
+     "https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Outlines/BUS%20082_%20Introduction%20to%20Business%20-%202025.pdf"
+    ],
+    "link_text": "BUS 082_ Introduction to Business - 2025",
+    "file": "BUS 082  Introduction to Business - 2025",
+    "version": [
+     2025,
+     0,
+     0
+    ]
+   }
+  ],
+  "ACCT 001": [
+   {
+    "title": null,
+    "course_id": null,
+    "reports": [
+     "https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Outlines/ACCT%20001_%20Financial%20Accounting%20-%202025.pdf"
+    ],
+    "link_text": "ACCT 001_ Financial Accounting - 2025",
+    "file": "ACCT 001  Financial Accounting - 2025",
+    "version": [
+     2025,
+     0,
+     0
+    ]
+   }
+  ],
+  "MUS 037": [
+   {
+    "title": null,
+    "course_id": null,
+    "reports": [
+     "https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Outlines/MUS%20037_%20Chamber%20Singers%20Classical%20-%202024.pdf"
+    ],
+    "link_text": "MUS 037_ Chamber Singers Classical - 2024",
+    "file": "MUS 037  Chamber Singers Classical - 2024",
+    "version": [
+     2024,
+     0,
+     0
+    ]
+   }
+  ],
+  "SMED 040": [
+   {
+    "title": null,
+    "course_id": null,
+    "reports": [
+     "https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Outlines/SMED%20040_%20Intro%20to%20Sports%20Injuries%20-%202025.pdf"
+    ],
+    "link_text": "SMED 040_ Intro to Sports Injuries - 2025",
+    "file": "SMED 040  Intro to Sports Injuries - 2025",
+    "version": [
+     2025,
+     0,
+     0
+    ]
+   }
+  ],
+  "HIST 004": [
+   {
+    "title": null,
+    "course_id": null,
+    "reports": [
+     "https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Outlines/HIST%20004_%20Western%20Civilization%20to%201648%20-%202025.pdf"
+    ],
+    "link_text": "HIST 004_ Western Civilization to 1648 - 2025",
+    "file": "HIST 004  Western Civilization to 1648 - 2025",
+    "version": [
+     2025,
+     0,
+     0
+    ]
+   }
+  ],
+  "ACCT 002": [
+   {
+    "title": null,
+    "course_id": null,
+    "reports": [
+     "https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Outlines/ACCT%20002_%20Managerial%20Accounting%20-%202019.pdf"
+    ],
+    "link_text": "ACCT 002_ Managerial Accounting - 2019",
+    "file": "ACCT 002  Managerial Accounting - 2019",
+    "version": [
+     2019,
+     0,
+     0
+    ]
+   }
+  ]
+ }
+}

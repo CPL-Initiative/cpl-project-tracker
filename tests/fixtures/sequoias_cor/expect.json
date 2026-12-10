@@ -1,0 +1,55 @@
+{
+ "BUS_082": {
+  "outcomes": 2,
+  "objectives": 15,
+  "first_outcome": "Given the various types of economies, students will be able to define economics and distinguish between the two types of economic systems: Capitalism (Market Economy) and Command Economy at a rate of accuracy not less than 70%.",
+  "first_objective": "Cite the various ways the U.S. government affects, restricts, and protects business.",
+  "load_flag": null
+ },
+ "ACCT_001": {
+  "outcomes": 3,
+  "objectives": 18,
+  "first_outcome": "Given a financial transaction, students will be able to analyze and record the transaction using the process of journalizing and posting to ledgers.",
+  "first_objective": "Explain the nature and purpose of generally accepted accounting principles (GAAP) and International Financial Reporting Standards (IFRS).",
+  "load_flag": null
+ },
+ "MUS_037": {
+  "outcomes": 3,
+  "objectives": 4,
+  "first_outcome": "Students will be able to perform a Classical mass movement with choral precision, proper tone, dynamics and rhythmic integrity at the excellent and superior level.",
+  "first_objective": "Demonstrate an understanding and mastery of the various skills and performance practices for vocal chamber ensembles in the Baroque and Classical genres.",
+  "load_flag": null
+ },
+ "SMED_040": {
+  "outcomes": 3,
+  "objectives": 7,
+  "first_outcome": "Students will be able to diagram and identify the anatomical structures for the various joints of the human body.",
+  "first_objective": "differentiate the specialization areas of Sports Medicine involving performance enhancement and injury care and management.",
+  "load_flag": null
+ },
+ "HIST_004": {
+  "outcomes": 3,
+  "objectives": 5,
+  "first_outcome": "Constructive Diversity of Viewpoints: In a written assignment, students will engage a diversity of viewpoints in a civil and constructive fashion.",
+  "first_objective": "Demonstrate the ability to interpret primary and secondary sources and to compose an argument which uses them, as appropriate, for support.",
+  "load_flag": null
+ },
+ "PEAC_002": {
+  "outcomes": 0,
+  "objectives": 3,
+  "first_objective": "Analyze level of cardiovascular fitness by comparing target and resting heart rate.",
+  "load_flag": "objectives_only_slo_link"
+ },
+ "BUS_295": {
+  "outcomes": 0,
+  "objectives": 10,
+  "first_objective": "Perform basic mathematic computations that involve adding, subtracting, multiplying and dividing whole numbers, decimals, fractions, and percentages.",
+  "load_flag": "objectives_only_slo_link"
+ },
+ "OLD_STYLE": {
+  "outcomes": 0,
+  "objectives": 3,
+  "first_objective": "Identify the premises of an argument.",
+  "load_flag": "objectives_only_slo_link"
+ }
+}

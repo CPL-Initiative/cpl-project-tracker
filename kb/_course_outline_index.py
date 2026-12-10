@@ -621,7 +621,7 @@ def write_index(url: str, searched: dict, wanted: dict, loads: int, title: str =
 
 # A host whose outlines are PDFs listed on one page (Step 2b): the host folder its reads file under, and the pattern of
 # an outline link, the subject folder and the file stem (SUBJ_NUM) as printed.
-PDF_LIST_HOSTS = {"www.gavilan.edu": "gavilan"}
+PDF_LIST_HOSTS = {"www.gavilan.edu": "gavilan", "www.cos.edu": "cos"}
 ALL_LINKS_JS = "() => Array.from(document.querySelectorAll('a[href]')).map(a => ({href: a.href, text: (a.textContent || '').trim()}))"
 PDF_LINK = re.compile(r"/docs/cor/([A-Za-z]+)/([A-Za-z]+)_([A-Za-z0-9.]+)\.pdf$", re.I)
 
@@ -647,8 +647,147 @@ def pdf_list_index(links: list[dict], base: str) -> dict:
     return index
 
 
+# A list printed a page at a time (S788n, COBIx's note on #4474). College of the Sequoias' Curriculum Committee page
+# lists its outline library 75 files a page; its Next control carries the next page's address with PageFirstRow=76,
+# 151 and on, in an href or in an onclick. The files sit under .../Curriculum-Committee/Outlines/, each name the
+# course code and then its version as the college printed it. The index keeps every file the pages link (files, as
+# printed, so the choice can be made again with no load) and, per course code, the newest version alone (Sam,
+# 2026-12-08: one representative outline per course); the older versions are named, never read.
+PAGED_LIST_HOSTS = {"www.cos.edu"}
+PAGED_LIST_MAX = 20
+PAGED_LINKS_JS = """() => {
+  const rowOf = a => a.closest('tr') || a.closest('li') || a.parentElement;
+  const links = Array.from(document.querySelectorAll('a[href]')).map(a => ({href: a.href,
+      text: (a.textContent || '').trim(),
+      row: ((rowOf(a) || {}).innerText || '').replace(/\\s+/g, ' ').trim().slice(0, 300)}));
+  const next = [];
+  for (const el of document.querySelectorAll('a, td, button, img, span, input')) {
+    for (const attr of ['href', 'onclick']) {
+      const v = el.getAttribute(attr);
+      if (v && /PageFirstRow/i.test(v)) next.push(v);
+    }
+  }
+  // A list drawn by script keeps its Next address in the page's own source (NextHref), not on a control.
+  for (const v of (document.documentElement.innerHTML.match(/[^"'\\s<>()]*PageFirstRow[^"'\\s<>()]*/g) || []).slice(0, 40)) next.push(v);
+  return {links: links, next: next};
+}"""
+COS_OUTLINE = re.compile(r"/Curriculum-Committee/Outlines/([^/]+)\.pdf$", re.I)
+_FIRST_ROW = re.compile(r"PageFirstRow(?:=|%3d)(\d+)", re.I)
+_YEAR = re.compile(r"(?<!\d)((?:19|20)\d{2})(?!\d)")
+_MDY = re.compile(r"(?<!\d)(\d{1,2})[-./_](\d{1,2})[-./_]((?:19|20)?\d{2})(?!\d)")
+
+
+def next_page_url(cands: list[str], current: str) -> str | None:
+    """The next page of a paged list, from the values the page's own controls carry (an href, or an onclick that
+    holds the address in quotes): the lowest PageFirstRow past the current page's, on the list page's own path and
+    host. None when the page prints no later page. An address on any other path is never followed."""
+    cur = urllib.parse.urlparse(current)
+    m = _FIRST_ROW.search(cur.query)
+    here = int(m.group(1)) if m else 1
+    best = None
+    for raw in cands or []:
+        text = raw or ""
+        for esc, ch in (("\\u0026", "&"), ("\\x26", "&"), ("&amp;", "&"), ("\\u002f", "/"), ("\\/", "/"),
+                        ("\\u003d", "="), ("\\x3d", "="), ("\\u003f", "?"), ("\\x3f", "?")):
+            text = text.replace(esc, ch)
+        for piece in re.findall(r"[^\"'()\s]*PageFirstRow[^\"'()\s]*", text, re.I):
+            url = urllib.parse.urljoin(current, piece)
+            u = urllib.parse.urlparse(url)
+            m = _FIRST_ROW.search(u.query)
+            if not m or u.netloc.lower() != cur.netloc.lower():
+                continue
+            if urllib.parse.unquote(u.path).lower() != urllib.parse.unquote(cur.path).lower():
+                continue
+            row = int(m.group(1))
+            if row > here and (best is None or row < best[0]):
+                best = (row, url)
+    return best[1] if best else None
+
+
+def outline_version(stem: str, code: str | None) -> tuple:
+    """What a file name prints past the course code, as a sort key: (year, month, day), zeros where it prints none.
+    'BUS 082 2024' reads (2024, 0, 0); 'ACCT 001 10-14-2024' reads (2024, 10, 14)."""
+    rest = stem
+    m = CODE.search(stem.upper())
+    if code and m:
+        rest = stem[m.end():]
+    d = _MDY.search(rest)
+    if d:
+        y = int(d.group(3))
+        y += 2000 if y < 100 else 0
+        if 1 <= int(d.group(1)) <= 12 and 1 <= int(d.group(2)) <= 31:
+            return (y, int(d.group(1)), int(d.group(2)))
+    years = [int(y) for y in _YEAR.findall(rest)]
+    return (years[-1], 0, 0) if years else (0, 0, 0)   # the last year printed: a title may hold one of its own
+
+
+def paged_files(links: list[dict], base: str) -> list[dict]:
+    """Each outline PDF the pages link, once, as printed: its address, file name, code and version."""
+    out, seen = [], set()
+    for ln in links or []:
+        href = urllib.parse.urljoin(base, (ln.get("href") or "").split("#")[0].split("?")[0])
+        m = COS_OUTLINE.search(urllib.parse.urlparse(href).path)
+        if not m or href.lower() in seen:
+            continue
+        seen.add(href.lower())
+        stem = urllib.parse.unquote(m.group(1)).replace("_", " ").strip()
+        code = norm_code(stem)
+        out.append({"href": href, "name": stem, "code": code, "version": list(outline_version(stem, code)),
+                    "link_text": (ln.get("text") or "")[:80], "row": (ln.get("row") or "")[:300]})
+    return out
+
+
+def newest_per_code(files: list[dict]) -> dict:
+    """{code: [entry]}: the newest version's address as the one report; the older versions named under older. Two
+    files with one version keep the later name, and the entry says so (same_version)."""
+    by_code: dict[str, list[dict]] = {}
+    for f in files:
+        if f.get("code"):
+            by_code.setdefault(f["code"], []).append(f)
+    index = {}
+    for code, fs in by_code.items():
+        fs = sorted(fs, key=lambda f: (tuple(f["version"]), f["name"]), reverse=True)
+        top = fs[0]
+        entry = {"title": None, "course_id": None, "reports": [top["href"]], "link_text": top["link_text"],
+                 "file": top["name"], "version": top["version"]}
+        if len(fs) > 1:
+            entry["older"] = [f["href"] for f in fs[1:]]
+            if tuple(fs[1]["version"]) == tuple(top["version"]):
+                entry["same_version"] = True
+        index[code] = [entry]
+    return index
+
+
+def load_paged_list(reader, url: str) -> dict:
+    """The list page and each later page its Next control names, in order, stopping at the first page that does not
+    answer 200 (a 401, 403, 429 or a challenge ends the read: nothing is retried or routed around)."""
+    got = reader.load(url)
+    page = {k: got.get(k) for k in ("status", "final_url", "access", "title", "waf")}
+    links, pages, seen, cur = [], [], {url}, url
+    while True:
+        rec = {"url": cur, "status": got.get("status"), "access": got.get("access")}
+        if got.get("status") != 200 or got.get("waf"):
+            rec["waf"] = got.get("waf")
+            pages.append(rec)
+            break
+        found = reader.page.evaluate(PAGED_LINKS_JS)
+        links += found.get("links") or []
+        rec["links"] = len(found.get("links") or [])
+        rec["next_controls"] = [x[:300] for x in (found.get("next") or [])[:4]]
+        pages.append(rec)
+        nxt = next_page_url(found.get("next") or [], cur)
+        if not nxt or nxt in seen or len(pages) >= PAGED_LIST_MAX:
+            break
+        seen.add(nxt)
+        cur = nxt
+        got = reader.load(cur)
+    return {**page, "links": links, "pages": pages}
+
+
 def write_pdf_list(url: str, page: dict, wanted: dict, loads: int) -> int:
-    index = pdf_list_index(page.get("links") or [], url)
+    paged = urllib.parse.urlparse(url).netloc.lower() in PAGED_LIST_HOSTS
+    files = paged_files(page.get("links") or [], url) if paged else None
+    index = newest_per_code(files) if paged else pdf_list_index(page.get("links") or [], url)
     union = set().union(*wanted.values()) if wanted else set()
     coverage = {slug: {"courses": len(codes), "with_outline": sum(1 for c in codes if c in index)}
                 for slug, codes in wanted.items()}
@@ -662,12 +801,17 @@ def write_pdf_list(url: str, page: dict, wanted: dict, loads: int) -> int:
            "active_with_report": len(index), "wanted_union": len(union),
            "wanted_with_outline": len(union & set(index)), "coverage": coverage,
            "missing": sorted(union - set(index)), "index": index}
+    if paged:
+        out.update(pdf_links=len(files), pages=page.get("pages"), newest_per_code=True,
+                   files_without_code=[f["name"] for f in files if not f["code"]],
+                   codes_with_older=sum(1 for v in index.values() if v[0].get("older")), files=files)
     os.makedirs(OUT_DIR, exist_ok=True)
     path = os.path.join(OUT_DIR, "index_%s.json" % run)
     with open(path, "w") as f:
         json.dump(out, f, indent=1)
-    print(json.dumps({k: out[k] for k in ("host", "page", "links_on_page", "pdf_links", "active_codes",
-                                          "wanted_union", "wanted_with_outline", "coverage")}, indent=1))
+    print(json.dumps({k: out.get(k) for k in ("host", "page", "pages", "links_on_page", "pdf_links", "active_codes",
+                                              "codes_with_older", "wanted_union", "wanted_with_outline", "coverage")},
+                     indent=1))
     print("wrote", os.path.relpath(path, os.path.dirname(HERE)))
     return 0 if index else 1
 
@@ -697,7 +841,9 @@ def main(argv=None) -> int:
         probe.close()
         ctx = browser.new_context(user_agent=ua + " " + census.UA_SUFFIX, accept_downloads=False)
         reader = census.Reader(ctx.new_page(), ctx.request, a.delay)
-        if a.pdf_list:
+        if a.pdf_list and urllib.parse.urlparse(a.pdf_list).netloc.lower() in PAGED_LIST_HOSTS:
+            listed = load_paged_list(reader, a.pdf_list)
+        elif a.pdf_list:
             listed = reader.load(a.pdf_list)
             if listed.get("status") == 200:
                 # Every link, uncapped: the Reader keeps the first 1,500 and this page prints about 1,200.
