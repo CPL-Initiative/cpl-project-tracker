@@ -152,8 +152,16 @@
         </div>
       </div>
 
+      <!-- Default military credit filter chip (Sam 2026-12-10) -->
+      <div style="margin:0 0 0.5rem 0;display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;">
+        <button type="button" id="caNoDefaultChip" class="ca-no-default-filter" aria-pressed="false"
+                style="min-height:24px;padding:0.15rem 0.7rem;font-size:0.75rem;font-weight:600;line-height:1.35;
+                       color:var(--seal-blue-text);background:transparent;border:1px solid var(--seal-blue-text);border-radius:999px;
+                       cursor:pointer;">No default credit set up</button>
+      </div>
+
       <!-- Main Table Container -->
-      <div tabindex="0" role="region" aria-label="College Activity table" style="max-height:600px;overflow-y:auto;border:1px solid var(--border);
+      <div tabindex="0" role="region" aria-label="College Activity table" style="max-height:600px;overflow:auto;border:1px solid var(--border);
                   border-radius:4px;scrollbar-width:thin;
                   scrollbar-color:var(--border) transparent;">
         <table id="collegeActivityTable" style="width:100%;border-collapse:collapse;">
@@ -183,6 +191,11 @@
                         text-align:right;cursor:pointer;white-space:nowrap;" data-sort="jst_rate"
                   title="Veterans reported to MIS / JSTs uploaded to MAP. ⭐ when JST ≥ 75% of Vets.">
                 Vets / JST <span class="sort-indicator"></span>
+              </th>
+              <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--text-muted);
+                        text-align:center;cursor:pointer;min-width:112px;padding-right:12px !important;" data-sort="default_credit" scope="col"
+                  title="Whether the college has default credit for Basic Military Service (JST) set up in MAP. JST students are counted at every college; default units are applied only where it is set up.">
+                Default military credit <span class="sort-indicator"></span>
               </th>
               <th style="padding:0.3rem 0.3rem;font-size:0.59rem;color:var(--text-muted);
                         text-align:right;cursor:pointer;" data-sort="working_adults">
@@ -249,6 +262,9 @@
         <span style="font-size:0.61rem;color:var(--hunter);">● ≤30d</span>
         <span style="font-size:0.61rem;color:var(--mustard-text);margin-left:0.3rem;">● 31–90d</span>
         <span style="font-size:0.61rem;color:var(--crimson);margin-left:0.3rem;">● 90+d</span>
+      </div>
+      <div class="ca-default-credit-note" style="margin-top:0.35rem;font-size:0.61rem;color:var(--text-muted);line-height:1.45;">
+        Default military credit: "Not set up yet" means the college has JST students and no default credit for Basic Military Service is set up or applied in MAP. "Set up" means it is. A dash means the status is not known. JST students are counted at every college; the default units are applied only where the default is set up. The chip above the table shows only the colleges marked "Not set up yet"; click it again to show all colleges.
       </div>
 
     </div>

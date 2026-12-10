@@ -88,7 +88,7 @@ for (const [f, h] of [["college_activity_template.html", TPL], ...HTMLS]) {
   check(`${f}: no filter control suppresses its focus ring`,
     !/id="(collegeSearchBox|caDistrictFilter|tierFilter|caDisciplineFilter)"[^>]*outline:none/.test(h));
   check(`${f}: the College Activity table is a focusable, named region`,
-    /<div tabindex="0" role="region" aria-label="College Activity table" style="max-height:600px;overflow-y:auto;/.test(h));
+    /<div tabindex="0" role="region" aria-label="College Activity table" style="max-height:600px;overflow(?:-y)?:auto;/.test(h));
   check(`${f}: the four export buttons reach 24px`,
     ["exportExcelBtn", "exportCSVBtn", "exportJSONBtn", "caCustomReportBtn"]
       .every((id) => new RegExp('<button id="' + id + '" style="min-height:24px;').test(h)));

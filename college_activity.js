@@ -131,6 +131,7 @@
           <td style="${s}text-align:left;font-size:0.6rem;color:${MUTED};">${filteredData.length} colleges</td>
           <td style="${s}">${fmtN(sums.students)}</td>
           ${vetsJstTotal}
+          <td style="${s}text-align:center;color:${MUTED};font-weight:400;">${filteredData.filter(r => defaultCreditState(r) === 'not').length}</td>
           <td style="${s}">${fmtN(sums.working_adults)}</td>
           <td style="${s}">${fmtN(sums.apprentices)}</td>
           <td style="${s}">${fmtU(sums.eligible_units)}</td>
@@ -144,20 +145,57 @@
         </tr>`;
       }
 
-      // Default credit (dash source fix 2, Sam 2026-12-06; words and style final
-      // 2026-12-07, KPI hold lifted): a college with JST students and no default
-      // credit at all — nothing applied on its Default Credit / Basic Military
-      // Service rows and no default_credit_units — gets a word chip for CSM
-      // follow-up. The chip still needs default_credit_units to be a number: the
-      // generator leaves every default-credit field off a stale or missing row, and
-      // a flag without units must not draw. Word only (no glyph), 12px, a thin
-      // outline, tokens for colour so the dark theme keeps its contrast.
-      function defaultCreditChip(row) {
-        if (row.no_default_credit !== true || typeof row.default_credit_units !== 'number') return '';
-        return ' <span class="ca-no-default-credit" title="JST students here, and no default credit set up in MAP"'
-          + ' style="display:inline-block;color:var(--text-body);border:1px solid var(--text-muted);border-radius:999px;'
-          + 'padding:0 0.45rem;font-size:0.75rem;font-weight:600;line-height:1.35;margin-left:0.35rem;white-space:nowrap;">'
-          + 'No default credit set up</span>';
+      // Default military credit (Sam 2026-12-06 source; column and filter chip
+      // Sam 2026-12-10). Source: map_dash_student_totals_daily, fields
+      // no_default_credit, default_credit_status and default_credit_units, baked
+      // into COLLEGE_ACTIVITY_DATA by excel_to_dashboard.py. "Not set up yet" is
+      // the existing flag: the college has JST students and nothing is applied on
+      // its Default Credit / Basic Military Service rows and default_credit_units
+      // is 0. "Set up" is default_credit_status "set_up" and not flagged. Anything
+      // else (status unknown, or a stale row whose fields the generator left off)
+      // shows a dash. The stale-row guard stays: a flag without a numeric
+      // default_credit_units is not drawn as "Not set up yet".
+      function defaultCreditState(row) {
+        if (typeof row.default_credit_units !== 'number') return 'unknown';
+        if (row.no_default_credit === true) return 'not';
+        if (row.default_credit_status === 'set_up') return 'set';
+        return 'unknown';
+      }
+      // A header sorts descending on its first click, so "Not set up yet" ranks
+      // highest and leads the list there; a dash ranks lowest.
+      function defaultCreditRank(row) {
+        const st = defaultCreditState(row);
+        return st === 'not' ? 2 : (st === 'set' ? 1 : 0);
+      }
+      function defaultCreditCell(row) {
+        const st = defaultCreditState(row);
+        const base = 'padding:0.2rem 0.3rem;font-size:0.67rem;text-align:center;white-space:nowrap;';
+        if (st === 'not') {
+          return '<td class="ca-default-credit-cell" data-dc="not" style="' + base + 'color:var(--text-muted);">Not set up yet</td>';
+        }
+        if (st === 'set') {
+          return '<td class="ca-default-credit-cell" data-dc="set" style="' + base + 'color:var(--text-body);">Set up</td>';
+        }
+        // The dash is hidden from a screen reader, which hears "Not known". The
+        // words stay in flow (1px, clipped, never position:absolute): an absolute
+        // span here escapes the table's scroll box and widened the phone page by
+        // the table's width (measured at 390px).
+        return '<td class="ca-default-credit-cell" data-dc="unknown" style="' + base + 'color:var(--text-muted);" title="Default military credit status is not known">'
+          + '<span aria-hidden="true">—</span><span class="ca-dc-sr" style="display:inline-block;width:1px;height:1px;margin:-1px;'
+          + 'overflow:hidden;clip-path:inset(50%);white-space:nowrap;vertical-align:top;">Not known</span></td>';
+      }
+      const noDefaultCount = allData.filter(r => defaultCreditState(r) === 'not').length;
+      let noDefaultOnly = false;
+      const noDefaultChip = document.getElementById('caNoDefaultChip');
+      function syncNoDefaultChip() {
+        if (!noDefaultChip) return;
+        noDefaultChip.setAttribute('aria-pressed', noDefaultOnly ? 'true' : 'false');
+        noDefaultChip.textContent = 'No default credit set up: ' + noDefaultCount + (noDefaultCount === 1 ? ' college' : ' colleges');
+        noDefaultChip.style.background = noDefaultOnly ? 'var(--surface-muted)' : 'transparent';
+        noDefaultChip.style.borderColor = 'var(--seal-blue-text)';
+        noDefaultChip.style.color = 'var(--seal-blue-text)';
+        noDefaultChip.style.boxShadow = noDefaultOnly ? 'inset 0 0 0 1px var(--seal-blue-text)' : 'none';
+        noDefaultChip.style.fontWeight = noDefaultOnly ? '700' : '600';
       }
 
       // ── Render data rows ───────────────────────────────────────
@@ -195,10 +233,11 @@
               <span style="color:${tc};font-weight:700;border:1px solid ${tc};border-radius:2px;padding:0.02rem 0.2rem;font-size:0.55rem;text-transform:uppercase;letter-spacing:0.3px;">${row.tier}</span>
             </td>
             <td style="padding:0.2rem 0.2rem;text-align:center;font-size:0.7rem;">${star}</td>
-            <td style="padding:0.2rem 0.3rem;font-size:0.68rem;color:${nc};white-space:nowrap;">${row.college}${defaultCreditChip(row)}</td>
+            <td style="padding:0.2rem 0.3rem;font-size:0.68rem;color:${nc};white-space:nowrap;">${row.college}</td>
             <td style="padding:0.2rem 0.3rem;font-size:0.6rem;color:${MUTED};max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${row.district}">${row.district}</td>
             <td style="padding:0.2rem 0.3rem;font-size:0.67rem;color:var(--text-body);text-align:right;">${fmtN(row.students)}</td>
             ${vetsJstTd}
+            ${defaultCreditCell(row)}
             <td style="padding:0.2rem 0.3rem;font-size:0.67rem;color:var(--text-body);text-align:right;">${fmtN(row.working_adults)}</td>
             <td style="padding:0.2rem 0.3rem;font-size:0.67rem;color:var(--text-body);text-align:right;">${fmtN(row.apprentices)}</td>
             <td style="padding:0.2rem 0.3rem;font-size:0.67rem;color:var(--text-body);text-align:right;">${fmtU(row.eligible_units)}</td>
@@ -239,13 +278,17 @@
             const cd = collegeDisciplineDetail[row.college];
             if (!cd || !cd[disc]) return false;
           }
+          if (noDefaultOnly && defaultCreditState(row) !== 'not') return false;
           return true;
         });
 
         if (sortKey) {
           filteredData.sort((a, b) => {
             let va = a[sortKey], vb = b[sortKey];
-            if (disc && (sortKey === 'exhibits' || sortKey === 'credit_recs' || sortKey === 'disciplines')) {
+            if (sortKey === 'default_credit') {
+              va = defaultCreditRank(a);
+              vb = defaultCreditRank(b);
+            } else if (disc && (sortKey === 'exhibits' || sortKey === 'credit_recs' || sortKey === 'disciplines')) {
               const aev = getExhibitVals(a), bev = getExhibitVals(b);
               va = sortKey === 'disciplines' ? aev.disciplines : aev[sortKey];
               vb = sortKey === 'disciplines' ? bev.disciplines : bev[sortKey];
@@ -308,6 +351,7 @@
             Tier: r.tier, College: r.college, District: r.district,
             Students: r.students,
             ...(hasJst ? { Vets: r.vets, JST: r.jst, 'JST %': r.jst_rate, 'Veteran Star': r.vstar ? 'Yes' : '' } : {}),
+            'Default military credit': defaultCreditState(r) === 'not' ? 'Not set up yet' : (defaultCreditState(r) === 'set' ? 'Set up' : '—'),
             'Working Adults': r.working_adults,
             Apprentices: r.apprentices, 'Applied Units': Math.round(r.eligible_units),
             'Transcribed Units': Math.round(r.transcribed_units),
@@ -399,5 +443,92 @@
       }
 
       // Initial render (sorted by students desc)
+      if (noDefaultChip) {
+        noDefaultChip.addEventListener('click', (e) => {
+          e.preventDefault();
+          noDefaultOnly = !noDefaultOnly;
+          syncNoDefaultChip();
+          applyFilters();
+        });
+      }
+      syncNoDefaultChip();
+
+      // Resizable columns (Sam's dash rule: every column resizable). A thin grip
+      // on the right edge of each header; drag to resize, double-click to reset.
+      (function enableColumnResize() {
+        const table = document.getElementById('collegeActivityTable');
+        if (!table) return;
+        const headRow = table.querySelector('thead tr');
+        if (!headRow) return;
+        // A hidden header (Vets / JST before veteran_jst.json is published) has no
+        // cells under it, so it gets no col and no grip, or every col after it
+        // would sit one column off.
+        const ths = Array.from(headRow.children).filter(th => th.style.display !== 'none');
+        let colgroup = table.querySelector('colgroup');
+        if (!colgroup) {
+          colgroup = document.createElement('colgroup');
+          ths.forEach(() => colgroup.appendChild(document.createElement('col')));
+          table.insertBefore(colgroup, table.firstChild);
+        }
+        const cols = Array.from(colgroup.children);
+        let widths = null;
+        const measure = () => ths.map(th => Math.max(44, Math.ceil(th.getBoundingClientRect().width)));
+        const apply = () => {
+          if (!widths) {
+            table.style.tableLayout = '';
+            cols.forEach(c => { c.style.width = ''; });
+            return;
+          }
+          table.style.tableLayout = 'fixed';
+          table.style.width = widths.reduce((a, b) => a + b, 0) + 'px';
+          widths.forEach((w, i) => { if (cols[i]) cols[i].style.width = w + 'px'; });
+        };
+        ths.forEach((th, i) => {
+          if (th.querySelector('.ca-col-grip')) return;
+          th.style.position = 'relative';
+          if (!th.style.paddingRight) th.style.paddingRight = '10px';
+          const grip = document.createElement('span');
+          grip.className = 'ca-col-grip';
+          grip.setAttribute('role', 'separator');
+          grip.setAttribute('aria-orientation', 'vertical');
+          grip.setAttribute('aria-label', 'Resize column. Drag, or double-click to reset.');
+          grip.title = 'Drag to resize. Double-click to reset.';
+          grip.style.cssText = 'position:absolute;top:0;right:0;bottom:0;width:10px;cursor:col-resize;touch-action:none;z-index:12;display:flex;align-items:center;justify-content:flex-end;';
+          const line = document.createElement('span');
+          line.style.cssText = 'display:block;width:2px;height:58%;margin-right:1px;border-radius:1px;background:var(--text-muted);opacity:0.7;';
+          grip.appendChild(line);
+          let drag = null;
+          grip.addEventListener('pointerdown', (e) => {
+            e.stopPropagation();
+            e.preventDefault();
+            if (!widths) widths = measure();
+            grip.setPointerCapture(e.pointerId);
+            drag = { x: e.clientX, w: widths[i] };
+          });
+          grip.addEventListener('pointermove', (e) => {
+            if (!drag || !widths) return;
+            const next = Math.max(44, Math.round(drag.w + e.clientX - drag.x));
+            if (next === widths[i]) return;
+            widths[i] = next;
+            apply();
+          });
+          const end = (e) => {
+            if (!drag) return;
+            drag = null;
+            if (grip.hasPointerCapture(e.pointerId)) grip.releasePointerCapture(e.pointerId);
+          };
+          grip.addEventListener('pointerup', end);
+          grip.addEventListener('pointercancel', end);
+          grip.addEventListener('dblclick', (e) => {
+            e.stopPropagation();
+            widths = null;
+            table.style.width = '';
+            apply();
+          });
+          grip.addEventListener('click', (e) => e.stopPropagation());
+          th.appendChild(grip);
+        });
+      })();
+
       applyFilters();
     })();
