@@ -619,6 +619,22 @@ def _():
     assert not load.objectives_as_slos("shasta", "Butte College") and not load.objectives_as_slos("butte", None)
 
 
+@check("a flag the read put on a course rides on every row the course gives (Sequoias' objectives_only_slo_link)")
+def _():
+    path = os.path.join(ROOT, "kb", "course_outcomes", "cos", "read_48490909051_p1of1.json")
+    read = json.load(open(path, encoding="utf-8"))
+    flagged = {p["code"]: p["load_flag"] for p in read["rows"] if p.get("load_flag")}
+    assert len(flagged) == 25 and set(flagged.values()) == {"objectives_only_slo_link"}, flagged
+    rows, _ = load.rows_from([path], "cos")
+    theirs = [r for r in rows if r["course_code"] in flagged]
+    assert len(theirs) == 25 and {r["kind"] for r in theirs} == {"objective"}, len(theirs)
+    for r in theirs:
+        assert r["flags"] == [load.PDF_ROAD_FLAG, "objectives_only_slo_link"], (r["course_code"], r["flags"])
+        assert r["confidence"] == load.PDF_ROAD_CONFIDENCE
+    others = [r for r in rows if r["course_code"] not in flagged]
+    assert others and not [r for r in others if "objectives_only_slo_link" in (r.get("flags") or [])]
+
+
 def main():
     failed = 0
     for i, (name, fn) in enumerate(checks, 1):
