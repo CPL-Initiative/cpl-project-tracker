@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-09T23:40:44.940Z",
+  "scraped_at": "2026-12-10T00:09:44.423Z",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "college_count": 116,
@@ -34,12 +34,12 @@
         {
           "college": "Moreno Valley College",
           "students": 2643,
-          "units": 13932.5,
-          "avgUnits": 5.271471812334468,
+          "units": 13937.5,
+          "avgUnits": 5.2733636019674615,
           "transcriptionRate": 94.7,
           "avgTranscribed": 4.99470298902762,
           "criteriaMetCount": 5,
-          "militaryStudents": 1091,
+          "militaryStudents": 1092,
           "nonMilitaryStudents": 1571,
           "apprenticeStudents": 0,
           "savings": 18626270,
@@ -48,18 +48,18 @@
         },
         {
           "college": "Riverside City College",
-          "students": 1118,
-          "units": 5712,
-          "avgUnits": 5.10912343470483,
+          "students": 1120,
+          "units": 5719,
+          "avgUnits": 5.10625,
           "transcriptionRate": 80.6,
-          "avgTranscribed": 4.118962432915922,
+          "avgTranscribed": 4.117857142857143,
           "criteriaMetCount": 5,
-          "militaryStudents": 1097,
+          "militaryStudents": 1099,
           "nonMilitaryStudents": 23,
           "apprenticeStudents": 0,
-          "savings": 10325295,
-          "yearImpact": 36370780,
-          "transcribedUnits": 4605
+          "savings": 10342595,
+          "yearImpact": 36431450,
+          "transcribedUnits": 4612
         },
         {
           "college": "Norco College",
@@ -154,17 +154,17 @@
         {
           "college": "San Diego Miramar College",
           "students": 3654,
-          "units": 13292.7,
-          "avgUnits": 3.637848932676519,
+          "units": 13292.699999999992,
+          "avgUnits": 3.6378489326765164,
           "transcriptionRate": 47.4,
-          "avgTranscribed": 1.7226874657909144,
+          "avgTranscribed": 1.7226874657909148,
           "criteriaMetCount": 3,
           "militaryStudents": 1737,
           "nonMilitaryStudents": 1922,
           "apprenticeStudents": 14,
           "savings": 18633835.5,
-          "yearImpact": 74656885.80000001,
-          "transcribedUnits": 6294.700000000001
+          "yearImpact": 74656885.80000004,
+          "transcribedUnits": 6294.700000000003
         },
         {
           "college": "Merced College",
@@ -1772,11 +1772,11 @@
   "metrics": [
     {
       "title": "STUDENTS SERVED",
-      "value": "62,818",
+      "value": "62,820",
       "breakdowns": [
         {
           "label": "Military",
-          "value": "34,058"
+          "value": "34,061"
         },
         {
           "label": "Workforce/Other",
@@ -1892,15 +1892,15 @@
     }
   ],
   "raw": {
-    "Students": 62818,
-    "Units": 314704.7,
-    "TranscribedUnits": 119756.15,
-    "Savings": 444171234.25,
-    "YearImpact": 1801148156.3,
-    "MilitaryStudents": 34058,
+    "Students": 62820,
+    "Units": 314716.7,
+    "TranscribedUnits": 119763.15,
+    "Savings": 444188534.25,
+    "YearImpact": 1801208826.3,
+    "MilitaryStudents": 34061,
     "NonMilitaryStudents": 28883,
     "AprenticeStudents": 970,
-    "AverageUnits": 5.0097854118246365,
-    "TranscribedAverage": 1.90639864370085
+    "AverageUnits": 5.009816937281121,
+    "TranscribedAverage": 1.9064493791786055
   }
 }

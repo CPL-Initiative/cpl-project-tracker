@@ -219,6 +219,10 @@ def status(root: str, colleges: list, live: dict, outcomes: dict | None = None, 
             named = next((p for p in proposed if p["college"] == c["name"] and p.get("cor_url")), None)
             if named:   # a person named this college's link (kb/cor_routes.json proposed_registry): theirs stands
                 row["url"] = named["cor_url"]
+            elif h and str(h["host"]).startswith("handover:"):
+                # A hand-over's read names no web address (MPC and Delta, Dec 9: "handover:sam"): nothing to propose
+                # for the registry link; the row's "handover" says whose hand-over it was.
+                row["handover"] = h["host"].split(":", 1)[1]
             elif h:
                 row["url"] = h["host"]
                 proposed.append({"college": c["name"], "cor_url": h["host"], "cor_system": h["system"],

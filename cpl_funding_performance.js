@@ -4,26 +4,26 @@
 // pull. Aggregate, small-cell-suppressed counts ONLY (see
 // docs/kb-notes/adr-funding-priority-metrics-privacy.md). Do not hand-edit.
 window.CPL_FUNDING_PERF = {
- "as_of": "2026-12-09",
+ "as_of": "2026-12-10",
  "basis": "MAP View_StudentAggregatedValues_APIDataset — distinct students per college; Test students and test colleges excluded; P2 = transcribed CPL units >= 6, P3 = any transcribed CPL, PE = any eligible CPL units identified, PA = any APPLIED CPL units (the middle funnel rung: eligible -> applied -> transcribed; unlike eligible it does not carry the ACE/JST skill-level duplication, and unlike eligible it is an action the college took), PP = portal-origin (Potential Student = Yes) with any transcribed CPL (the CPL Student Portal / Landing Page metric; small & mostly test until launch), PPA = APPLIED units among those same portal-origin students — the measure the Access metric asks for, and NOT a subset of PA: pe/pa/p2/p3 all EXCLUDE Potential Student = Yes, so PA and PPA describe disjoint cohorts (per MAP). PAC/PTC = APPLIED/TRANSCRIBED units for students whose Counselor step is checked (Counselor_Verified), both cohorts; present only when the pull carries that column. NC_PE/NC_PA/NC_PT = the same three rungs among students whose LocID2 resolves to a known noncredit origin (present only when the pull carries LocID2; see the `origination` block for the per-origin scoped cuts). *_u keys are UNIT sums over exactly the same students as their count (first row per college+student, matching the count dedupe); statewide unit sums are the plain sum of the per-college sums, NOT sid-deduped, because units are awarded per college",
  "suppress_below": 10,
  "statewide": {
-  "pe": 56547,
-  "pa": 51077,
-  "ppa": 122,
+  "pe": 56549,
+  "pa": 51079,
+  "ppa": 123,
   "p2": 5393,
-  "p3": 20645,
+  "p3": 20647,
   "pp": 4,
-  "ppe": 134,
+  "ppe": 135,
   "pac": 9034,
   "ptc": 8318,
-  "pe_u": 1743195.75,
-  "pa_u": 313950.7,
-  "ppa_u": 754.0,
-  "ppe_u": 7389.0,
+  "pe_u": 1743205.75,
+  "pa_u": 313957.7,
+  "ppa_u": 759.0,
+  "ppe_u": 7394.0,
   "pac_u": 72438.7,
   "ptc_u": 65841.45,
-  "p3_u": 119702.65,
+  "p3_u": 119709.65,
   "pp_u": 53.5,
   "nc_exh": 723,
   "nc_course": 0,
@@ -1524,7 +1524,7 @@ window.CPL_FUNDING_PERF = {
    "pa_u": 13879.0,
    "ppa": null,
    "ppa_suppressed": true,
-   "ppa_u": 53.5,
+   "ppa_u": 58.5,
    "p2": 530,
    "p3": 2187,
    "p3_u": 13162.5,
@@ -1533,7 +1533,7 @@ window.CPL_FUNDING_PERF = {
    "pp_u": 38.5,
    "ppe": null,
    "ppe_suppressed": true,
-   "ppe_u": 265.5,
+   "ppe_u": 270.5,
    "pac": 698,
    "pac_u": 2206.5,
    "ptc": 698,
@@ -1839,15 +1839,15 @@ window.CPL_FUNDING_PERF = {
    "nc_cdcp": 85
   },
   "Riverside": {
-   "pe": 1114,
-   "pe_u": 50256.0,
-   "pa": 1094,
-   "pa_u": 5712.0,
+   "pe": 1116,
+   "pe_u": 50266.0,
+   "pa": 1096,
+   "pa_u": 5719.0,
    "ppa": 0,
    "ppa_u": 0.0,
    "p2": 22,
-   "p3": 931,
-   "p3_u": 4605.0,
+   "p3": 933,
+   "p3_u": 4612.0,
    "pp": 0,
    "pp_u": 0.0,
    "ppe": null,
@@ -3945,9 +3945,9 @@ window.CPL_FUNDING_PERF = {
     "p3_suppressed": true
    },
    "Military": {
-    "pe": 1091,
-    "pa": 1071,
-    "p3": 908
+    "pe": 1093,
+    "pa": 1073,
+    "p3": 910
    }
   },
   "Sacramento City": {
@@ -4618,9 +4618,9 @@ window.CPL_FUNDING_PERF = {
    "p3_suppressed": true
   },
   "Military": {
-   "pe": 33152,
-   "pa": 29459,
-   "p3": 2751
+   "pe": 33154,
+   "pa": 29461,
+   "p3": 2753
   },
   "Military | Other": {
    "pe": null,
@@ -4675,14 +4675,14 @@ window.CPL_FUNDING_PERF = {
   "source": "View_CreditDistributionByCollege_APIDataset",
   "note": "MAP's own per-college totals, which include Test/Potential rows we exclude — so a small positive gap is expected. A ratio near 2.0 would mean our per-student rows are partitions, not repeats, and the first-seen reducer is dropping units.",
   "ours": {
-   "pe_u": 1743195.75,
-   "pa_u": 313950.7,
-   "p3_u": 119702.65
+   "pe_u": 1743205.75,
+   "pa_u": 313957.7,
+   "p3_u": 119709.65
   },
   "map": {
-   "pe_u": 1750584.75,
-   "pa_u": 314704.7,
-   "p3_u": 119756.15
+   "pe_u": 1750599.75,
+   "pa_u": 314716.7,
+   "p3_u": 119763.15
   },
   "ratio": {
    "pe_u": 1.0042,
@@ -4807,7 +4807,7 @@ window.CPL_FUNDING_PERF = {
   "Folsom Lake": false,
   "Cosumnes River": false
  },
- "vet_star_as_of": "2026-12-09",
+ "vet_star_as_of": "2026-12-10",
  "vet_star_threshold": 0.75,
  "vet_star_n": 83,
  "vet_jst": {
@@ -4843,8 +4843,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Moreno Valley": {
    "vets": 938,
-   "jst": 1091,
-   "pct": 1.1631
+   "jst": 1092,
+   "pct": 1.1642
   },
   "San Diego Miramar": {
    "vets": 1172,
@@ -4883,8 +4883,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Riverside": {
    "vets": 1508,
-   "jst": 1097,
-   "pct": 0.7275
+   "jst": 1099,
+   "pct": 0.7288
   },
   "De Anza": {
    "vets": 273,
