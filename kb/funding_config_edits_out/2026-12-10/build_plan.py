@@ -44,8 +44,8 @@ ATTEST_ADD = (" A college with no noncredit program, meaning it did not claim ap
 # Answer 1: keep the reviewer-sent email; say a Chancellor's Office reviewer will email you.
 CONFIRM_OLD = ("CPL Initiative staff review each confirmation, and it shows as complete on the dashboard once "
                "they approve it.")
-CONFIRM_NEW = ("A Chancellor's Office reviewer reviews each confirmation and will email you. The confirmation "
-               "shows as complete on the dashboard once the reviewer approves it.")
+CONFIRM_NEW = ("A Chancellor's Office reviewer checks each confirmation and will email you. It shows as complete "
+               "on the dashboard once approved.")
 PART_OLD = "The CPL Initiative team will send an email response, but the confirmation counts from the day you submit it."
 PART_NEW = "A Chancellor's Office reviewer will email you, but the confirmation counts from the day you submit it."
 NC_OLD = "3. CPL Initiative team emails a confirmation and the priority is checked complete on the dashboard."

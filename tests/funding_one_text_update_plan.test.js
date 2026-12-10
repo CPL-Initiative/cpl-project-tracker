@@ -117,7 +117,7 @@ check("c3 the attestation answer only gains the no-noncredit-program sentence",
 
 // ── (c2) the three passages say a Chancellor's Office reviewer will email you ──
 const AUTO = /email (is|was|gets|will be) sent|sends? an? (confirmation )?email automatically|automatic(ally)? (email|confirmation)|team will send an email/i;
-check("c2a the confirmation answer says a Chancellor's Office reviewer will email you", /A Chancellor's Office reviewer reviews each confirmation and will email you\./.test(ans(CONF)));
+check("c2a the confirmation answer says a Chancellor's Office reviewer will email you", ans(CONF).endsWith(" A Chancellor's Office reviewer checks each confirmation and will email you. It shows as complete on the dashboard once approved."));
 check("c2b mc_how_part says it, and keeps 'but the confirmation counts from the day you submit it.'",
   /A Chancellor's Office reviewer will email you, but the confirmation counts from the day you submit it\./.test(T1.mc_how_part));
 check("c2c mc_how_nc_coord step 3 says it", /\n3\. A Chancellor's Office reviewer will email you a confirmation, and the priority is checked complete on the dashboard\.$/.test(T1.mc_how_nc_coord));
