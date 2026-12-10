@@ -1,8 +1,8 @@
-run=2026-12-08T17:45Z S783 Citrus College discover, again: outline_links keeps the whole course-outlines list (the first run, 48118527628, kept 40 of 1,407 links)
-discover=https://catalog.citruscollege.edu/course-outlines/
+run=2026-12-10T06:20Z S788n College of the Sequoias: the Curriculum Committee page's outline list, each page its Next link names (#4474), the newest version per course code
+discover=
 index=
-pdflist=
-slugs=citrus
+pdflist=https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Pages/Curriculum-Committee.aspx
+slugs=college_of_the_sequoias
 report=
 status=
 client=
