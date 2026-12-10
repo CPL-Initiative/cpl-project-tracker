@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-09_sierra_chat_redaction_backfill.sql
-name=sierra_chat_redaction_backfill
+file=kb/migrations/2026-12-10_s789_enable_pg_cron.sql
+name=s789_enable_pg_cron

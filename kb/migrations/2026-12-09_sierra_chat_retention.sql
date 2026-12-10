@@ -12,6 +12,8 @@
 -- rows for the first apply. A re-apply unschedules and reschedules (four rows) and needs the header changed.
 -- S789 (2026-12-10): the live read found pg_cron not installed (1.6.4 available), so this file enables it first, in the
 -- same transaction: if the runner cannot back up cron.job or schedule, the whole file rolls back, the extension with it.
+-- The runner backs up cron.job BEFORE this file runs, so pg_cron must already be installed: step 1 is
+-- 2026-12-10_s789_enable_pg_cron.sql, applied on its own first; the create extension below is then a no-op.
 -- At that read 3,324 chat_interactions rows were older than 90 days; the first nightly run deletes them.
 --
 -- Backup per docs/reference/branch_policy.md: this is a standing delete, not a one-off, so the safety net is the window
