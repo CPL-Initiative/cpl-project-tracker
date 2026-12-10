@@ -1,0 +1,41 @@
+# https://collegeofsanmateo.edu/articulation/courseoutlines/fire/FIRE714.pdf
+# The college page read's log text: a run of lines shorter than 45 characters prints as one line joined by ' · '.
+# Runs 48590930807, 48592109156, 48592238791, 48594769933 (S790's sample); trimmed by S791.
+--- 2 of 2 PDF pages (those naming a keyword) ---
+[pdf page 1]
+College of San Mateo · Official Course Outline
+COURSE ID: FIRE 714      TITLE: Wildland Fire Control
+Units: 3.0 units  Hours/Semester:  48.0-54.0 Lecture hours; and 96.0-108.0 Homework hours
+Method of Grading: Letter Grade Only · Recommended Preparation:
+Eligibility for ENGL 100, or ENGL 105. FIRE 715
+1. · COURSE DESIGNATION: · Degree Credit · Transfer credit: CSU · 2. · COURSE DESCRIPTIONS: · Catalog Description:
+This course focuses on the principles and techniques used to extinguish wildland fires, as well as
+prevention and control of their occurrences. Discussion points will include California’s wildland fire
+problem, safety, weather effects, wildland fuels, fire behavior, attack methods, urban-interfaces and
+investigation. · 3. · STUDENT LEARNING OUTCOME(S) (SLO'S):
+Upon successful completion of this course, a student will meet the following outcomes:
+Explain the unique nature of wildland fires relating to fuels, topography, weather, and fire behavior1.
+Discuss the various approaches to prevent, control, and extinguish wildland fires2.
+Describe the specific safety considerations connected with wildland firefighting3.
+Discuss the factors affecting wildland firefighting given the recognized tactics employed to extinguish
+wildland fires and promote personnel safety issues
+4. · 4. · SPECIFIC INSTRUCTIONAL OBJECTIVES:
+Upon successful completion of this course, a student will be able to:
+Explain the unique nature of wildland fires relating to fuels, topography, weather, and fire behavior1.
+Discuss the various approaches to prevent, control, and extinguish wildland fires2.
+Describe the specific safety considerations connected with wildland firefighting3.
+Discuss the factors affecting wildland firefighting given the recognized tactics employed to extinguish
+wildland fires and promote personnel safety issues
+4. · 5. · COURSE CONTENT: · Lecture Content: · Introduction · Fire control historyA. · Wildland valuesB. · California’s wildland fire problemC. · 1. · Organizations and Resources · Organizations for fire controlA. · California’s Mutual Aid ProgramB. · 2. · Prevention
+Fire prevention codes and their enforcementA.
+Fire prevention planningB. · Fire laws in CaliforniaC. · 3. · Tactics · Pre-Suppression planningA. · Fire control methodsB. · Fire control operationsC. · 4. · Suppression · The suppression organizationA. · Ground attack equipmentB. · Fire control operationsC. · Handline constructionD. · Backfiring operationsE. · Air operationsF. · 5. · 6.
+[pdf page 2]
+Air operationsF. · Detection · Detection and communicationsA. · Tools and support equipmentB. · Maps and reconnaissanceC. · 6. · Fire Behavior in Wildland Areas · Fire chemistryA. · Fire behavior · Fuelsa. · Topographyb. · Weatherc. · B. · Fire classificationsC. · Fire danger rating systemD. · 7. · Safety · Personal Protective Equipment (PPE)A. · Fireline safetyB. · SurvivalC. · 8. · Urban-Interface · Urban-interface firefightingA. · Structure protectionB. · Water supply utilizationC. · Off-road operationsD. · 9. · Investigation · Scene and evidence preservationA. · Fire cause determinationB. · 10. · REPRESENTATIVE METHODS OF INSTRUCTION: · Typical methods of instruction may include: · Lecture A. · Activity B. · Discussion C. · 7. · REPRESENTATIVE ASSIGNMENTS
+Representative assignments in this course may include, but are not limited to the following:
+Writing Assignments: · Essay analysis of case studies · Reading Assignments: · Pre-reading for class session · 8. · REPRESENTATIVE METHODS OF EVALUATION
+Representative methods of evaluation may include:
+Exams/TestsA. · Oral PresentationB. · PapersC. · QuizzesD. · 9. · REPRESENTATIVE TEXT(S): · Possible textbooks include:
+Teie, W., C.. Firefighter's Handbook on Wildland Firefighting, 4th ed. IFSTA, 2018A.
+10. · Origination Date: August 2020
+Curriculum Committee Approval Date: October 2020
+Effective Term: Fall 2021 · Course Originator: [name left out of the fixture]

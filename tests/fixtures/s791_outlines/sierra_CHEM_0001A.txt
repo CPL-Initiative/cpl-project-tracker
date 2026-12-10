@@ -1,0 +1,90 @@
+# https://catalog.sierracollege.edu/course-outlines/chem-0001a/
+# The college page read's log text: a run of lines shorter than 45 characters prints as one line joined by ' · '.
+# Runs 48590930807, 48592109156, 48592238791, 48594769933 (S790's sample); trimmed by S791.
+--- text (whole page) ---
+Catalog Description
+Prerequisite: Completion of CHEM A or equivalent with grade of "C" or better; and completion of MATH D or MATH G with grade of "C" or better, or placement by matriculation assessment process, or equivalent; and satisfactory score on the Chemistry Placement Examination
+Advisory: Eligibility for ENGL C1000 strongly recommended
+Hours: 162 (54 lecture, 108 laboratory)
+Description: Introduction to the general principles of chemistry with emphasis upon quantitative relationships. Properties of matter related whenever possible to present concepts of atomic structure and to the periodic table. Includes atomic structure, the mole concept, gas laws, stoichiometry, redox, states of matter, solutions, and an introduction to modern theories of chemical bonding through related lecture and laboratory exercises. Students enrolling in CHEM 1A after having completed CHEM 3A will lose credit for CHEM 3A. Note: Not open to students who have completed CHEM 3B. CHEM 1A/1B sequence may be started any semester. (C-ID CHEM 110) (combined with CHEM 1B, C-ID CHEM 120S) (CSU, UC-with unit limitation)
+Course Student Learning Outcomes
+CSLO #1: Demonstrate proficiency in solving problems and analyzing data related to chemical formulas and stoichiometry.
+CSLO #2: Demonstrate proficiency in solving problems and analyzing data related to thermodynamics.
+CSLO #3: Demonstrate proficiency in solving problems and analyzing data related to atomic and molecular structure.
+CSLO #4: Demonstrate proficiency in solving problems and analyzing data related to states of matter.
+CSLO #5: Demonstrate proficiency in scientific communication.
+Effective Term · Fall 2025 · Course Type · Credit - Degree-applicable · Contact Hours · 162 · Outside of Class Hours · 108 · Total Student Learning Hours · 270 · Course Objectives
+Given a periodic chart, an ion chart, a strong and weak electrolyte chart, and a calculator, students will perform the following on written examinations, on laboratory exercises, or in laboratory experiments:
+Lecture Objectives:
+1. decide if a given change is a chemical change or a physical change;
+2. convert within the metric system and between English and metric systems;
+3. calculate numerical problem answers in proper scientific notation and to the proper number of significant figures using dimensional analysis;
+4. calculate the numbers of protons, neutrons, and electrons for given atoms and ions;
+5. solve problems involving atomic number, mass number, and numbers of protons, neutrons, and electrons;
+6. compute the percent abundance or average atomic mass of an element;
+7. solve problems involving grams, moles, and particles;
+8. calculate the percent composition of a given compound;
+9. determine the empirical and/or molecular formula for a given compound from the given composition;
+10. Determine the chemical formulas for given chemical names, determine the chemical names for given chemical formulas;
+11. construct balanced chemical equations; · 12. construct ionic and net ionic equations;
+13. solve the oxidation states for given chemical formulas;
+14. solve stoichiometry problems involving grams, moles, and particles;
+15. solve stoichiometry problems involving a limiting reagent;
+16. solve problems using molarity;
+17. solve stoichiometry problems involving molarity;
+18. solve problems involving specific heat, mass, and temperature;
+19. solve stoichiometry problems involving enthalpy;
+20. compute the enthalpy of reaction by combining other equations;
+21. compute the enthalpy of reaction by using enthalpy of formations;
+22. solve problems involving wavelength, frequency, and energy;
+23. compute the wavelength, frequency, and energy of an electron transition;
+24. diagram atomic orbitals;
+25. determine the quantum numbers for an electron in an atom;
+26. write the electron configuration for given elements and ions;
+27. determine the electron configuration and atomic properties for an element from its location on the periodic chart;
+28. draw the electron dot formulas for given chemical names or formulas;
+29. determine the shape and polarity of a molecule;
+30. determine the correct hybridization of atomic orbitals for given compounds;
+31. solve problems correlating the Valence Bond Theory with the molecular shapes predicted by the VSEPR theory;
+32. write molecular orbital configurations for given compounds;
+33. prepare molecular orbital diagrams for given compounds;
+34. solve gas problems involving grams, pressure, volume, temperature, and number of moles;
+35. solve stoichiometry problems involving gas volumes;
+36. solve gas problems involving Dalton's Law and Graham's Law;
+37. identify and explain the behavior of metals, semiconductors, and insulators using molecular orbital diagrams;
+38. explain the existence of the various states of matter using the Kinetic-Molecular Theory;
+39. infer solubility, vapor pressure, melting point, and boiling point trends;
+40. prepare and interpret phase diagrams;
+41. identify solids by type using bonding between the basic units;
+42. determine density of solids using crystal structures;
+43. solve problems involving molality, molarity, and mass percent;
+44. solve problems involving colligative properties.
+Laboratory Objectives:
+1. Perform laboratory experiments to reinforce the concepts, to teach basic laboratory technique, and to prepare for more advanced work in chemistry;
+2. develop skills for keeping and maintaining a proper scientific lab notebook;
+3. develop techniques for measurement and recording data with correct significant figures;
+4. use appropriate equipment to measure mass and volume in order to determine density;
+5. determine the empirical formula of a compound;
+6. investigate different types of chemical reactions;
+7. write chemical formulas for given chemical names, write chemical names for given chemical formulas;
+8. identify strong electrolytes, weak electrolytes, and nonelectrolytes in an aqueous solution;  write ionic and net ionic equations;
+9. given the equation for an oxidation-reduction reaction, identify the substance oxidized and the substance reduced, as well as the oxidizing agent and the reducing agent;
+10. determine the oxidation states of chemical formulas;
+11. determine the concentration of a solution through titration;
+12. using a calorimeter, determine the specific heat of a substance;
+13. atomic structure will be investigated by observing line spectra of elements;
+14. determine the Rydberg constant by observing line spectra of hydrogen;
+15. determine the Lewis Structure, shape, and polarity of a molecule/ion;
+16. practice writing the correct hybridization of atomic orbitals for given compounds;
+17. investigate problems correlating the Valence Bond Theory with the molecular shapes predicted by the VSEPR theory;
+18. practice writing molecular orbital configurations for given compounds;
+19. experimentally determine the molar mass of gas;
+20. determine standard molar volume and the molar mass of a metal using gas laws;
+21. determine the enthalpy of fusion and enthalpy of vaporization of a liquid;
+22. investigate colligative properties using freezing point depression;
+23. exhibit cooperative and individual skills in the collection and analysis of data;
+24. develop clear, cogent reporting of experimental observations, analysis and conclusions using the scientific method.
+A minimum of 20 of the 32 (maximum) lab sessions during the semester will be experiments which require the student to obtain, record, and analyze observations and measurements. A range of 22-24 lab sessions of this type is most commonly scheduled.
+General Education Information
+Approved College Associate Degree GE Applicability
+AA/AS - Physical Sciences · AS - Physical Science Lab · AA/AS - Natural Sciences · AA/AS - Natural Sciences Laboratory
