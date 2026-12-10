@@ -1,0 +1,29 @@
+{
+  "_about": "Library check receipt (scripts/library_check.py): the cpl_library_checks rows this run inserted and each listing's before-values, written before the listing's update. Roll back a listing by writing its before-values with the service key; roll back the rows with: delete from public.cpl_library_checks where created_by = '<created_by>' (the table's owner; no role may delete a check).",
+  "at": "2026-12-10T03:40:20.912634+00:00",
+  "created_by": "library-publish.yml run 48465973130 attempt 1",
+  "checks": [
+    {
+      "id": "a9706bf9-d7c6-41a1-b7e9-6047ac13bdd4",
+      "library_id": "d26fe02f-43e9-41b2-9c74-a90940320505",
+      "version_key": "version:1",
+      "url": "https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-innovation-showcase/",
+      "result": "fail",
+      "findings": 8,
+      "checked_at": "2026-12-10T03:40:40.672448+00:00",
+      "report_url": "https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-innovation-showcase/accessibility/20261210-034020Z.txt"
+    },
+    {
+      "id": "217af1f6-05bd-41e0-8eb5-99b914eb845a",
+      "library_id": "51291767-1de0-43c4-96f1-f66fdaa11458",
+      "version_key": "version:2",
+      "url": "https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-innovation-showcase/cerritos-iron-steel/",
+      "result": "pass",
+      "findings": 0,
+      "checked_at": "2026-12-10T03:40:40.672448+00:00",
+      "report_url": "https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-innovation-showcase/cerritos-iron-steel/accessibility/20261210-034020Z.txt"
+    }
+  ],
+  "listed": [],
+  "unlisted": []
+}

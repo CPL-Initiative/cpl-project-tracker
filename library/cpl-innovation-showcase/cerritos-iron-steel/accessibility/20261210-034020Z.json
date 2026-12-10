@@ -1,0 +1,10 @@
+{
+  "check_id": "217af1f6-05bd-41e0-8eb5-99b914eb845a",
+  "library_id": "51291767-1de0-43c4-96f1-f66fdaa11458",
+  "version_key": "version:2",
+  "url": "https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-innovation-showcase/cerritos-iron-steel/",
+  "result": "pass",
+  "sha256": "9548585d8558758bc536371ed06e69d751300ff8c4b688d945a10508ade570cf",
+  "report": "https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-innovation-showcase/cerritos-iron-steel/accessibility/20261210-034020Z.txt",
+  "_about": "The page this check saw: sha256 of library/cpl-innovation-showcase/cerritos-iron-steel/index.html with the accessibility line taken out (scripts/library_check.py content_hash). The line prints this check's pass only while the page still has this hash."
+}
