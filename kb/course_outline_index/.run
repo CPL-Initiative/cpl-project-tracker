@@ -1,4 +1,4 @@
-run=2026-12-10T18:52Z S791 Sierra College: first index of the whole college from the public outline list page (#4449, #4527, #4528); a trial read follows, no full read and no load
+run=2026-12-10T19:42Z S791 Sierra College index again with the gap fixes (claude/s791-outline-readers-gap-fixes): record codes the catalog prints zero-padded (AAD 28 = AAD 0028) now match; no load
 discover=
 index=
 pdflist=https://catalog.sierracollege.edu/course-outlines/
