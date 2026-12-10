@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-10T00:13:46Z",
+ "written_at": "2026-12-10T01:16:55Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -22931,7 +22931,7 @@
       "link": false,
       "system": null,
       "gap": 95,
-      "url": "handover:sam",
+      "handover": "sam",
       "note": "95 Active-program courses still without SLOs. No objectives on file."
      },
      {
@@ -22944,7 +22944,7 @@
       "link": false,
       "system": null,
       "gap": 34,
-      "url": "handover:sam",
+      "handover": "sam",
       "note": "34 Active-program courses still without SLOs."
      },
      {
@@ -24225,12 +24225,6 @@
     "source": "the host of its own outcomes read, kb/course_outcomes/laccd/read_46277024152_p1of9.json"
    },
    {
-    "college": "Monterey Peninsula College",
-    "cor_url": "handover:sam",
-    "cor_system": "handover",
-    "source": "the host of its own outcomes read, kb/course_outcomes/monterey_peninsula_handover/read_20261209163629_p1of1.json"
-   },
-   {
     "college": "Mt. San Antonio College",
     "cor_url": "https://www.mtsac.edu/slo/",
     "cor_system": "other",
@@ -24260,12 +24254,6 @@
     "cor_url": "https://sdccd.curriqunet.com/",
     "cor_system": "curriqunet",
     "source": "the host of its own outcomes read, kb/course_outcomes/sdccd/read_38351637385_p1of4.json"
-   },
-   {
-    "college": "San Joaquin Delta College",
-    "cor_url": "handover:sam",
-    "cor_system": "handover",
-    "source": "the host of its own outcomes read, kb/course_outcomes/san_joaquin_delta_handover/read_20261209162753_p1of1.json"
    },
    {
     "college": "Santiago Canyon College",
