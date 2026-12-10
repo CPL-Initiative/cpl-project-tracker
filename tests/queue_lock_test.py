@@ -55,6 +55,9 @@ check(q.main(["x", "acquire", "S683n 09:45"]) == 0, "a firing takes a stale lock
 q.main(["x", "release", "S683n 08:12"])
 check(q.read()[0] == "held" and q.read()[2] == "S683n 09:45",
       "the earlier firing's release leaves the later firing's lock held (one lock name per firing)")
+before = q.read()
+check(q.main(["x", "--help"]) == 2 and q.read() == before, "an unknown command changes nothing (S789: --help took the lock)")
+check(q.main(["x", "acquire"]) == 2 and q.read() == before, "acquire with no name changes nothing")
 doc = open(os.path.join(ROOT, "docs", "reference", "scheduled_sessions.md"), encoding="utf-8").read()
 check("scripts/queue_lock.py acquire" in doc and "scripts/queue_lock.py release" in doc and "approval prompt" in doc
       and "exit 3 never runs release" in doc and "area_hunt_seeds.json" in doc and 'acquire "<lock name>"' in doc and 'release "<lock name>"' in doc,

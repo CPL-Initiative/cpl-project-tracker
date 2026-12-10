@@ -26,7 +26,9 @@ cases = {"ACC-1A": "ACC 1A", "ACC 1A": "ACC 1A", "acc 1a": "ACC 1A", "ACC 19L": 
          "KIN-A11": "KIN A11", "COS-60A1": "COS 60A1", "ADJ-R1A2": "ADJ R1A2",
          "ACCT 116A": "ACCT 116A", "CHIL 291D": "CHIL 291D",
          "ADJ-B1B": "ADJ B1B", "ADJ B1B": "ADJ B1B", "ARTH C1100H": "ARTH C1100H",
-         "Course Outline: ACC-1A Principles of Accounting I": "ACC 1A"}
+         "Course Outline: ACC-1A Principles of Accounting I": "ACC 1A",
+         # Santa Barbara City's noncredit numbers lead with NC; the subject stays in the key (S788n).
+         "ESLN NC000": "ESLN NC000", "ACTV NC101": "ACTV NC101", "esln-nc000": "ESLN NC000"}
 got = {k: idx.norm_code(k) for k in cases}
 check("1 one spelling per course: a hyphen or a space, either case; RCCD's letter-led and A1-suffixed numbers; "
       "a common course number (C1100) keeps its letter",

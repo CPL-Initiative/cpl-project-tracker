@@ -75,8 +75,10 @@ _spec.loader.exec_module(census)
 
 # A course code as catalogs and outline lists print it: a one-word subject of
 # letters (& and / allowed), then a number with an optional letter
-# before it (RCCD's KIN-A11) and an optional suffix (COS-60A1).
-CODE = re.compile(r"\b([A-Z][A-Z&/]{1,6})[ \-]?([A-Z]?\d{1,4}(?:[A-Z]{1,3}\d{0,2})?)\b")
+# before it (RCCD's KIN-A11) and an optional suffix (COS-60A1). Santa Barbara City's noncredit numbers lead with NC
+# ("ESLN NC000"): without the NC the key read "NC 000" and 266 keys held up to 19 different courses (index
+# 48523088692, S788n). Across every college's loaded records the NC lead changes Santa Barbara City's codes alone.
+CODE = re.compile(r"\b([A-Z][A-Z&/]{1,6})[ \-]?((?:NC|[A-Z])?\d{1,4}(?:[A-Z]{1,3}\d{0,2})?)\b")
 
 # The page's report links, each with the text of the row that holds it.
 ROWS_JS = """() => {

@@ -59,7 +59,13 @@ def decide(lock, now):
 
 
 def main(argv):
-    cmd, name = argv[1], " ".join(argv[2:]) or "queue run"
+    cmd = argv[1] if len(argv) > 1 else ""
+    name = " ".join(argv[2:])
+    if cmd not in ("acquire", "release") or not name:
+        # S789, 2026-12-10: "queue_lock.py --help" took the lock as "queue run", since every command but release
+        # acquired and the name defaulted. An unknown command or a missing name now changes nothing.
+        print("usage: queue_lock.py acquire|release NAME (nothing changed)")
+        return 2
     now = datetime.datetime.now(datetime.timezone.utc)
     if cmd == "release":
         lease, lock = tip(), read()

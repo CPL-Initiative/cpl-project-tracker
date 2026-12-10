@@ -111,7 +111,10 @@ def script_calls(path: str, modes: str = "") -> int:
     (chatbox/smoke_test.sh's run, chatbox/preflight_bgca.sh's ask). modes, a comma list as SMOKE_MODES takes it,
     keeps only the runs whose label's first word it names, as smoke_test.sh's mode_selected does."""
     with open(path, encoding="utf-8") as fh:
-        lines = RUN_LINE.findall(fh.read())
+        text = fh.read()
+    lines = RUN_LINE.findall(text)
+    # A mode that asks no model (smoke 16x, S789) is named by a `mode_selected "<mode>"` line: it costs nothing.
+    free = set(re.findall(r'mode_selected "([^"]+)"', text))
     want = {m for m in re.sub(r"\s", "", modes or "").split(",") if m}
     if not want:
         return len(lines)
@@ -120,7 +123,7 @@ def script_calls(path: str, modes: str = "") -> int:
         m = re.match(r'"([^"]*)"', rest)
         if m and m.group(1).split(" ")[0] in want:
             n += 1
-    if n == 0:
+    if n == 0 and not want <= free:
         # A typo in a mode name asks nothing of the suite, and the gate would pass on the extra calls alone.
         print("::warning::%s: no run matches the modes %r; check the names against the labels' first words"
               % (os.path.basename(path), modes), flush=True)
