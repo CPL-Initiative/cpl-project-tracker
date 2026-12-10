@@ -33,6 +33,14 @@ on:
     branches: [main]
     paths:
       - 'kb/program_requirements_college/*/records/**'
+  # A course-outcomes load moves the live SLO and objective counts too, but it runs on a claude/** branch and its
+  # receipt commit uses the workflow token, so neither the push path above nor a merge restamped them: S788 found
+  # Monterey Peninsula and San Joaquin Delta at SLOs 0 in the Commons eight hours after their loads (2,459 and
+  # 1,469 rows live), because the 17:47 schedule had not fired yet. A finished load recounts now (a failed or
+  # skipped one costs one harmless recount). A workflow_run runs main's file on main's ref, so the key stays main-only.
+  workflow_run:
+    workflows: ["Course outcomes load"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       # COBIx, 6857150335 on #3232: the Commons live counts compare a read's Active programs with the last good
@@ -168,7 +176,7 @@ jobs:
           # Each cause's programs, one file per college (S649); -A files a college's file removed as well as written.
           if [ -d kb/status/commons_data_programs ]; then git add -A kb/status/commons_data_programs; fi
           if git diff --cached --quiet; then echo "nothing to file"; exit 0; fi
-          git commit -m "Harvest gap census (run ${{ github.run_id }}${{ github.event_name == 'push' && ', a land of records' || '' }})"
+          git commit -m "Harvest gap census (run ${{ github.run_id }}${{ github.event_name == 'push' && ', a land of records' || github.event_name == 'workflow_run' && ', a course-outcomes load' || '' }})"
           for i in 1 2 3 4; do
             git push origin "HEAD:${{ github.ref_name }}" && exit 0
             sleep $((i * 5)); git pull --rebase origin "${{ github.ref_name }}"
