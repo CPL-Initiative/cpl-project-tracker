@@ -87,7 +87,28 @@ costs.
 
 ✅ **Version 22 and the List** (2026-11-05): moved verbatim to [`docs/library_lessons.md`](../../library_lessons.md), *Moved from the lane (tender-fermi, 2026-11-10)*.
 
-## How a file reaches the SharePoint folder (Sam, Open Asks Sheet 49, 2026-10-08)
+## Files live in the Library itself: upload only, Supabase Storage (Sam, S789, 2026-12-10)
+
+**DECIDED (Sam, 2026-12-10, in session; replaces the Oct 8 SharePoint home below):** *"i'm thinking about eliminating
+using links because of not knowing until you try to draft a doc that the link is not usable"*; the SharePoint folder
+*"we don't use ... we can't give you access to office 365"*; on Supabase Storage over git: *"sounds good and supabase
+is a good call!"*, *"this will make the ui simpler as well"*. Capture: `CPLBrain` braindump
+`braindump-2026-12-10-1415-library-upload-only-files-off-sharepoint.md`; `cpl_memory`
+`d-library-upload-only-supabase-storage-s789`.
+
+- **Upload only.** A piece enters as a dropped file, read and checked at the drop. The one link kind left is a page the
+  Library itself hosts (a claude.ai original and its Pages copy). No Google Drive, SharePoint or other outside link.
+- **Where files live.** A private bucket `cpl-library` holds every piece's file; the team phrase or a reviewer sign-in
+  reads and adds, nobody deletes from the page (a new version is a new object; `versions` keeps the history). A listed
+  public piece keeps its Pages copy as today. Not git: the tracker is public and under the Nov 17 size ruling.
+- **Download** on every record saves the file anywhere (a person's own SharePoint folders, a desktop, an email).
+- **Build order:** (1) the bucket, its policies and the `library` home value (migration, governance map);
+  (2) the drop saves the file and files the record with home `library`; (3) Download; (4) the intake drops its link
+  fields; (5) move the existing records' files that a session can reach (the 29 Google Drive and team rows wait on a
+  person's download and drop). **Open:** a size limit for video (other buckets cap at 25 to 50 MB); whether Storage's
+  policies see the `x-team-pass` header (a reviewer sign-in works either way; a small function is the fallback).
+
+## How a file reaches the SharePoint folder (Sam, Open Asks Sheet 49, 2026-10-08; SUPERSEDED by the section above, S789)
 
 The folder is **CPLLibrary** on the MAP team's SharePoint site (`studentrcc.sharepoint.com`, site
 *MilitaryArticulationPlatform*, Shared Documents/CCCCO/AI/CPLLibrary), drafts in a Drafts folder inside it;
