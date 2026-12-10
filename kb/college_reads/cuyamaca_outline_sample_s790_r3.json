@@ -1,0 +1,49 @@
+{
+ "_readme": "S790 #4449 round 3: five Cuyamaca outline PDFs from five subjects (SOC 114 again, all its pages this time; HIST 100; AUTO 111; CD 106; ESL 1AS, an -addition file, to see whether such a file is a full outline or an addendum). Writes nothing.",
+ "college": "Cuyamaca College",
+ "questions": {
+  "sample": "Issue #4449 sample-first: per outline, the SLO count, the objective count, the printed date, and any layout oddity."
+ },
+ "keywords": [
+  "Student\\s+Learning\\s+Outcome",
+  "Course\\s+Objectives",
+  "Specific\\s+Instructional\\s+Objectives",
+  "Effective\\s+Term",
+  "Curriculum\\s+Committee\\s+Approval",
+  "Revised",
+  "Page\\s+\\d+\\s+of\\s+\\d+",
+  "Course\\s+Outline\\s+of\\s+Record"
+ ],
+ "pages": [
+  {
+   "url": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/soc/SOC114.pdf",
+   "answers": [
+    "sample"
+   ]
+  },
+  {
+   "url": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/hist/hist100.pdf",
+   "answers": [
+    "sample"
+   ]
+  },
+  {
+   "url": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/auto/AUTO111.pdf",
+   "answers": [
+    "sample"
+   ]
+  },
+  {
+   "url": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/cd/cd106.pdf",
+   "answers": [
+    "sample"
+   ]
+  },
+  {
+   "url": "https://www.cuyamaca.edu/committees/curriculum/outlines/files/esl/esl1as-addition.pdf",
+   "answers": [
+    "sample"
+   ]
+  }
+ ]
+}

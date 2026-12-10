@@ -1,0 +1,49 @@
+{
+ "_readme": "S790 #4449 round 3: five San Mateo outline PDFs from five subjects, revised 2016 to 2023 on the subject pages (ENGL 161 05-2016, FIRE 714 10-2020, MATH 120 02-2022, ACTG 121, HIST 201 10-2023). Writes nothing.",
+ "college": "College of San Mateo",
+ "questions": {
+  "sample": "Issue #4449 sample-first: per outline, the SLO count, the objective count, the printed date, and any layout oddity."
+ },
+ "keywords": [
+  "Student\\s+Learning\\s+Outcome",
+  "Course\\s+Objectives",
+  "Specific\\s+Instructional\\s+Objectives",
+  "Effective\\s+Term",
+  "Curriculum\\s+Committee\\s+Approval",
+  "Revised",
+  "Page\\s+\\d+\\s+of\\s+\\d+",
+  "Course\\s+Outline\\s+of\\s+Record"
+ ],
+ "pages": [
+  {
+   "url": "https://collegeofsanmateo.edu/articulation/courseoutlines/hist/HIST201COR10-26-23.pdf",
+   "answers": [
+    "sample"
+   ]
+  },
+  {
+   "url": "https://collegeofsanmateo.edu/articulation/courseoutlines/fire/FIRE714.pdf",
+   "answers": [
+    "sample"
+   ]
+  },
+  {
+   "url": "https://collegeofsanmateo.edu/articulation/courseoutlines/engl/ENGL161.pdf",
+   "answers": [
+    "sample"
+   ]
+  },
+  {
+   "url": "https://collegeofsanmateo.edu/articulation/courseoutlines/math/MATH120.pdf",
+   "answers": [
+    "sample"
+   ]
+  },
+  {
+   "url": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG121.pdf",
+   "answers": [
+    "sample"
+   ]
+  }
+ ]
+}
