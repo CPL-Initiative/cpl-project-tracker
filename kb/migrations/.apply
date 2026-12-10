@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-10_s789_enable_pg_cron.sql
-name=s789_enable_pg_cron
+file=kb/migrations/2026-12-10_s791_funding_nc_transition.sql
+name=s791_funding_nc_transition
