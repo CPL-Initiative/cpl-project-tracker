@@ -330,9 +330,9 @@ function load(rows, onFetch) {
       /now: String\(e\?\.new/.test(FN), eds[0].new);
     check("G3: a revision never suppresses the whole page; a new page suppresses the model's own parts (title, description, main, summary)",
       !/suppressInHtml\(pics\.html\)/.test(FN) && /\["title", "description", "published", "summary"\]/.test(FN) && /\.main = suppressInHtml\(/.test(FN));
-    check("G4: the model is told the rule, including the total that would back a hidden count out",
+    check("G4: the model is told the rule, including the total that would back a hidden count out (the one-answer prompts and the plan and part steps, 2026-12-10)",
       /under 10 for a specific category/.test(C.STUDENT_RULE) && /Never show a total or a remainder that would let a reader work a hidden count back out/.test(C.STUDENT_RULE) &&
-      (FN.match(/STUDENT_RULE \+ TOOL_RULES/g) || []).length === 2);
+      (FN.match(/STUDENT_RULE \+ TOOL_RULES/g) || []).length === 3 && /PLAN_INSTRUCTIONS \+ SHARED_RULES \+ rules/.test(FN) && /PART_INSTRUCTIONS \+ SHARED_RULES \+ rules/.test(FN));
     check("G5: no staff-data block: staff names, titles and work emails may appear; a student's never",
       (FN.match(/Staff names, titles/g) || []).length === 2 && !/Never copy a person's (own )?email/.test(FN) && /Never a student's name, email or ID/.test(FN));
     const seen = [];

@@ -209,7 +209,7 @@
     // The bottom bar (Sam's approved mock, 2026-12-02): the piece open in it and its mode (view, publish, replace), its
     // height once dragged, the taller full-page bar, the Publish step's fields, the job whose progress it shows, the
     // piece a draft is being made for, and the Cards' one filter.
-    bar: null, barH: null, full: false, pubDraft: null, pubFields: null, job: null, drafting: null, cfilter: "all", pubOnly: false,
+    bar: null, barH: null, full: false, pubDraft: null, pubFields: null, job: null, drafting: null, draftJob: null, cfilter: "all", pubOnly: false,
     // Replace with a new version (S782): the panel's draft ({ id, url, label, note, by, title, err }) and its settings
     // (kb/reference/library_replace_config.json; null until read, false when it could not be read).
     rep: null, repCfg: null
@@ -1570,6 +1570,9 @@
   }
   // The card's message line, and Try again under a draft that failed (Sam, #4456).
   function msgHtml(r) {
+    // A new piece drafting a part at a time shows its bar here, on the card, as well as in the bottom bar.
+    if (state.draftJob && state.draftJob.id === r.id) return draftJobProgress(state.draftJob) +
+      (state.msgFor === r.id && state.message ? '<p class="lib-msg" role="status">' + esc(state.message) + "</p>" : "");
     if (!(state.msgFor === r.id && state.message && !pubActive(r))) return "";
     return '<p class="lib-msg' + (state.msgErr ? " err" : "") + '" role="status">' + esc(state.message) + "</p>" +
       (state.msgErr && state.retryFor === r.id ? '<div class="lib-next">' + word("data-draftretry", r.id, "Try again", false, "making the draft of " + r.title) + "</div>" : "");
@@ -1584,10 +1587,11 @@
     var h = headers({ "Content-Type": "application/json" }), tok = reviewerToken();
     if (tok && !teamPhrase()) h.Authorization = "Bearer " + tok;
     state.busy = true; state.drafting = id; state.retryFor = null; sayOn(id, (lead ? lead + " " : "") + (isNewPiece(r) ? "Claude is drafting " + r.title + " from its brief and documents." : "Claude is drafting the changes to " + r.title + ".") + " This takes about a minute."); render(); focusState(id);
-    return window.fetch(REVISE_DRAFT_URL, { method: "POST", headers: h, body: JSON.stringify({ id: id, by: by }) })
-      .then(function (res) { return res.json().then(function (j) { return { ok: res.ok, j: j || {} }; }); })
+    var run = isNewPiece(r) ? draftInParts(id, by, h) : window.fetch(REVISE_DRAFT_URL, { method: "POST", headers: h, body: JSON.stringify({ id: id, by: by }) })
+      .then(function (res) { return res.json().then(function (j) { return { ok: res.ok, j: j || {} }; }); });
+    return run
       .then(function (o) {
-        state.busy = false; state.drafting = null;
+        state.busy = false; state.drafting = null; state.draftJob = null;
         if (!o.ok) throw new Error((o.j.error || "The draft was not made.") + (o.j.summary ? " The model said: " + o.j.summary : ""));
         sayOn(id, "The draft is ready: " + (o.j.summary || "open it to read the changes.") +
           (o.j.google_closed && o.j.google_closed.length ? " Not opened (share it as Anyone with the link, then draft again): " + o.j.google_closed.join("; ") + "." : "") +
@@ -1595,7 +1599,66 @@
         return load().then(function () { focusState(id); });
       // A failed draft says what went wrong and offers Try again, here on the card (Sam, #4456: a failed draft never
       // sends the person to a session; that route stays under Other ways to make it).
-      }).catch(function (e) { state.busy = false; state.drafting = null; sayOn(id, e.message, true); state.retryFor = id; render(); focusState(id); });
+      }).catch(function (e) { state.busy = false; state.drafting = null; state.draftJob = null; sayOn(id, e.message, true); state.retryFor = id; render(); focusState(id); });
+  }
+  // A new piece drafts whole, however long, a part at a time (Sam, 2026-12-10: "i want short or long pieces to draft
+  // whole, so as long as we have the progress bar showing how long it might take"). The function plans the page, writes
+  // each section in its own call, then assembles and checks the page and stores it; every call answers inside the edge
+  // window. The parts wait here, in this tab, until the last step stores the draft, so closing the tab drops them and
+  // Make the draft starts again. The bar counts the steps and estimates the time left from the parts already written.
+  function draftInParts(id, by, h) {
+    var job = state.draftJob = { id: id, phase: "plan", total: 0, done: 0, started: Date.now(), partMs: [] };
+    function post(extra) {
+      var payload = { id: id, by: by };
+      Object.keys(extra).forEach(function (k) { payload[k] = extra[k]; });
+      return window.fetch(REVISE_DRAFT_URL, { method: "POST", headers: h, body: JSON.stringify(payload) })
+        .then(function (res) { return res.json().then(function (j) { return { ok: res.ok, j: j || {} }; }); });
+    }
+    render();
+    return post({ step: "plan" }).then(function (o) {
+      // A piece the function drafts from an earlier draft answers in one go; its reply is the draft itself.
+      if (!o.ok || !o.j.plan) return o;
+      var plan = o.j.plan, parts = [];
+      job.total = plan.sections.length; job.phase = "part"; job.planMs = Date.now() - job.started; render();
+      function next(k) {
+        if (k >= plan.sections.length) {
+          job.phase = "assemble"; render();
+          return post({ step: "assemble", plan: plan, parts: parts });
+        }
+        var t0 = Date.now();
+        return post({ step: "part", plan: plan, index: k }).then(function (p) {
+          if (!p.ok) return p;
+          parts[k] = p.j.html; job.done = k + 1; job.partMs.push(Date.now() - t0); render();
+          return next(k + 1);
+        });
+      }
+      return next(0);
+    });
+  }
+  // Seconds left: the parts still to write at the average of those written (a minute each until one is), plus the
+  // assembly; null while the plan is still coming, since the plan is what says how long the page is.
+  function draftSecondsLeft(job) {
+    if (!job || job.phase === "plan" || !job.total) return null;
+    var per = job.partMs.length ? job.partMs.reduce(function (a, b) { return a + b; }, 0) / job.partMs.length : 60000;
+    return Math.round(((job.total - job.done) * per + 15000) / 1000);
+  }
+  function aboutTime(sec) {
+    if (sec == null) return "";
+    if (sec < 60) return "under a minute";
+    var m = Math.round(sec / 60);
+    return "about " + m + " minute" + (m === 1 ? "" : "s");
+  }
+  function draftJobProgress(job) {
+    var steps = job.total + 2, at = job.phase === "plan" ? 0 : job.phase === "assemble" ? job.total + 1 : 1 + job.done;
+    var pct = Math.max(5, Math.round(at / steps * 100));
+    var label = job.phase === "plan" ? "Planning the page" : job.phase === "assemble" ? "Putting the page together"
+      : "Writing part " + Math.min(job.done + 1, job.total) + " of " + job.total;
+    var left = draftSecondsLeft(job);
+    var note = job.phase === "plan" ? "Claude is reading the brief and the documents and planning the page; the plan says how long it will take."
+      : (aboutTime(left) ? aboutTime(left) + " left. " : "") + "Keep this tab open until the draft is stored.";
+    return '<div class="lib-job" data-job="redraft" role="status"><p class="lib-jobstep">' + esc(label) + "</p>" +
+      '<div class="lib-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="Drafting, ' +
+      esc(label) + '"><span style="width:' + pct + '%"></span></div><p>' + pct + "%</p><p>" + esc(note) + "</p></div>";
   }
   // A draft from the card lives in cpl_library_drafts, behind the team phrase: read it and
   // open it as a page of its own in a new tab.
@@ -1890,7 +1953,7 @@
           next.push(word("data-change", r.id, "Change what you asked", false, "for " + r.title));
           if (g.based_on_draft) next.push(openDraftWord({ regen: { draft_id: g.based_on_draft }, title: r.title }, false));
         }
-        why = "Make the draft makes the page right here, in about a minute: Claude drafts it in the public library's look from the brief and the documents and checks its accessibility. Nothing is published until you press Publish to Internal Library or Publish to Public Library.";
+        why = "Make the draft makes the page right here, a part at a time, with a bar that shows the time left: Claude drafts it in the public library's look from the brief and the documents and checks its accessibility. Nothing is published until you press Publish to Internal Library or Publish to Public Library.";
       } else why = "Say what it must say (Edit record), or add a document to work from, and Claude drafts it here.";
       // The piece's documents, added on the card itself (Sam's request 71931018 was saved before its PDF was read).
       next.push('<label class="lib-word" for="nd-file-' + esc(r.id) + '">Add a document</label><input id="nd-file-' + esc(r.id) + '" class="lib-vh" type="file" data-newdoc="' + esc(r.id) + '">');
@@ -2982,7 +3045,7 @@
         (pr.public_listed ? "; the public copy stays until you press Replace the public copy" : "") +
         ". A session reads a public link or a file's words read here, and cannot open SharePoint until RCCD approves the Microsoft 365 connector. Never add a student's record."
       : isNew ? "Start saves it in the Library as Requested" + (pu === "background" || pk ? ", with " + (pr ? pr.title : pk.name) + " as a document to work from" : "") +
-        ". Claude then drafts it on its card in the public library's look, in about a minute; nothing is public until you publish it. A visual made for a college with no working title of its own writes its CPL Opportunity page and workbook at once; one with its own title is a separate piece."
+        ". Claude then drafts it on its card in the public library's look, a part at a time, with a bar that shows the time left; nothing is public until you publish it. A visual made for a college with no working title of its own writes its CPL Opportunity page and workbook at once; one with its own title is a separate piece."
       : "A deck starts on the Chancellor's Office template, with a speaker script in each slide's notes for you to edit; a memo or report starts in the Chancellor's Office styles. Remediation runs in this browser; with drafting on, each picture and the words around it go to Claude for its alt text, and nothing else leaves until you file it.";
     var asks = pu === "details" ? editForm(pr) : pu === "version" ? "" :
       (pr ? pieceDocsHtml() : "") +
@@ -3834,7 +3897,7 @@
       say(sharePointOnly(Object.assign({}, r, { sources: list }))
         ? "Requested. " + SP_INSTEAD + " Pick " + name + " there, and the next scheduled run rebuilds it."
         : canDraftHere(Object.assign({}, r, body))
-        ? "Requested. Press Make the draft on " + name + "'s card, and Claude makes the draft right here in about a minute."
+        ? "Requested. Press Make the draft on " + name + "'s card, and Claude makes the draft right here; a bar shows the time left."
         : "Requested. The next scheduled run rebuilds " + name + " from its source, your instructions and the documents, checks its accessibility, and puts the draft on its card. Other ways to make it, on the card, starts it in a session now.");
       clearPiece();
       ["lc-instr", "lc-link"].forEach(function (x) { var n = document.getElementById(x); if (n) n.value = ""; });
@@ -4185,6 +4248,7 @@
     return mine && j.err ? '<p class="lib-msg err" role="alert">' + esc(j.err) + "</p>" : progressHtml("publish", 1);
   }
   function redraftProgress(r) {
+    if (state.draftJob && state.draftJob.id === r.id) return draftJobProgress(state.draftJob);
     var rs = regenState(r);
     if (!rs) return "";
     if (rs === "ready" || rs === "approved") {
@@ -5457,7 +5521,7 @@
     _knowledgeValue: knowledgeValue,
     _regenState: regenState, _goToRequest: goToRequest,
     _sharePointOnly: sharePointOnly,
-    _regenWords: regenWords, _canDraftHere: canDraftHere, _pagesFolder: pagesFolder, _draftNow: draftNow, _openDraft: openDraft,
+    _regenWords: regenWords, _canDraftHere: canDraftHere, _pagesFolder: pagesFolder, _draftNow: draftNow, _draftSecondsLeft: draftSecondsLeft, _openDraft: openDraft,
     _checkDoc: checkDoc,
     _sierraText: sierraText,
     _requestText: requestText,

@@ -42,7 +42,7 @@
 import { applyEdits, frameKept, parseAnswer, unstamp } from "./apply_edits.mjs";
 import { pageFolderFor, PAGES, SLUG } from "./page_url.mjs";
 import { readingText, SIERRA_MAX } from "./sierra_text.mjs";
-import { buildNewPage, cutOffError, googleExport, parseNewAnswer, STARTER_SLUG } from "./new_page.mjs";
+import { assembleMain, buildNewPage, checkPart, checkPlan, cutOffError, googleExport, MAX_SECTIONS, parseNewAnswer, parsePart, parsePlan, STARTER_SLUG } from "./new_page.mjs";
 import { MAX_PICTURES, PICTURE_RULES, placePictures } from "./pictures.mjs";
 import { collegesNamed, exhibitsFor, referenceBlock, VERIFIED_URL } from "./reference_data.mjs";
 import { MAX_TURNS, runTool, STUDENT_RULE, suppressEdits, suppressInHtml, suppressText, TOOL_RULES, TOOLS } from "./cobi_data.mjs";
@@ -136,7 +136,7 @@ Deno.serve(async (req) => {
   const baseDraft = g.based_on_draft ? String(g.based_on_draft) : "";
   // A new piece's first draft comes from the starter. Changes asked after it (Sam, 2026-11-11: "there doesn't appear
   // to be any way to add new instructions") are edits to that draft, made the way a public page's draft is edited.
-  if (isNew && !baseDraft) return draftNew(r, g, brief, pasted, linked, fromGoogle, by, cred);
+  if (isNew && !baseDraft) return draftNew(r, g, brief, pasted, linked, fromGoogle, by, cred, body);
 
   const pageUrl = PAGES + folder + "/";
   if (baseDraft && !/^[0-9a-f-]{36}$/i.test(baseDraft)) return reply(409, { error: "The draft these changes build on is not one the Library stored, so no new draft was made." });
@@ -332,7 +332,84 @@ Rules for "main":
 - Staff names, titles, work emails and office addresses may appear when the brief or the documents call for them (Sam, 2026-11-18). Never a student's name, email or ID.
 - Keep the page inside Sierra's reading budget, which the request states.`;
 
-async function draftNew(r: any, g: any, brief: any, pasted: any[], linked: any[], google: { read: any[]; closed: string[] }, by: string, cred: Record<string, string>) {
+// ── Drafting a new piece a part at a time (Sam, 2026-12-10: "i want short or long pieces to draft whole") ──────────
+// The card sends step "plan", then "part" once per section (index), then "assemble" with the plan and the parts; each
+// call answers well inside the edge window, and the page has no length but its own. A request with no step is the
+// one-answer path above, kept for a caller that has not moved.
+// Each step rereads what draftNew reads (the starter, the Google exports, the reference block, the pictures), so a
+// document edited mid-run can give parts written from different text; a run takes minutes, so that stays rare
+// (COBIx on #4523). The assembled page passes storeNew's checks whatever the card sends back.
+const SHARED_RULES = NEW_INSTRUCTIONS.slice(NEW_INSTRUCTIONS.indexOf("- Use only these tags"));
+const PLAN_INSTRUCTIONS = `You plan a new public page for the CPL Library, the California Community Colleges Chancellor's Office's collection of visuals about Credit for Prior Learning (CPL). You are given a starter page for the library's look and pattern, the brief for the new piece, and the documents to work from. The page is written a section at a time after you answer, so plan every section the page needs, however long: a long guide gets a section for each module or part, up to ${MAX_SECTIONS}.
+
+Answer with JSON alone, no fence and no preface:
+{"title":"<the page's title, short>","description":"<one sentence for search and link previews>","published":"<the foot's first line, in the starter's form, dated today and naming Draft 1>","summary":"<two or three plain sentences: what the page covers, what it drew from, and anything the brief asked for that you could not do and why>","hero":"<div class=\\"hero\\">...</div>","sections":[{"id":"h-<words>","heading":"<the section's h2>","covers":"<what the section says, the documents and pages it draws from, and its pattern: cards, numbered steps or paragraphs>"}]}
+
+Rules:
+- "hero" is the starter's hero in its own classes: hero, hero-in, eyebrow, the page's one h1, sub, title-accent, lede.
+- Sections in reading order, each a part a reader takes in at once; an id is h- and lowercase words joined by dashes, unique on the page.
+- Say in "covers" everything the section's writer needs, since that writer sees this plan and the documents but not the other sections.
+`;
+const PART_INSTRUCTIONS = `You write one section of a new public page for the CPL Library, the California Community Colleges Chancellor's Office's collection of visuals about Credit for Prior Learning (CPL), from the page's plan, the starter page for the library's look and pattern, the brief and the documents. The other sections are written apart from yours.
+
+Answer with JSON alone, no fence and no preface:
+{"html":"<section aria-labelledby=\\"ID\\">...</section>"}
+
+Rules:
+- One <section aria-labelledby="ID"> element and nothing outside it, where ID is the section's id in the plan. Its h2 carries id="ID" and the plan's heading. Below it, h3 and h4 only, in order; never an h1 or the hero.
+- Build it from the starter's own classes and pattern: cards (cards, card), numbered steps (ol class="cards four steps" with li class="card"), and plain paragraphs.
+- Cover what the plan gives this section, all of it, and nothing another section covers.
+`;
+
+function stepContent(ask: string, pictures: any[], step: string): unknown {
+  // The shared part (starter, brief, documents, pictures) is the same for every call of one draft, so it is cached.
+  const base = userContent(ask, pictures);
+  const blocks: any[] = typeof base === "string" ? [{ type: "text", text: base }] : (base as any[]).slice();
+  blocks[blocks.length - 1] = { ...blocks[blocks.length - 1], cache_control: { type: "ephemeral" } };
+  blocks.push({ type: "text", text: step });
+  return blocks;
+}
+
+async function draftStep(step: string, body: any, ctx: any, r: any, g: any, brief: any, pasted: any[], linked: any[], google: { read: any[]; closed: string[] }, by: string, cred: Record<string, string>) {
+  const rules = STUDENT_RULE + TOOL_RULES + (ctx.pictures.length ? PICTURE_RULES : "");
+  if (step === "plan") {
+    const asked = await askModel(PLAN_INSTRUCTIONS + SHARED_RULES + rules, stepContent(ctx.ask, ctx.pictures, "Answer with the plan's JSON."), cred);
+    if (asked.error) return reply(502, { error: asked.error });
+    const p = parsePlan(asked.text);
+    if (p.error) return reply(502, { error: p.error + " Try again." });
+    return reply(200, { step: "plan", plan: p.plan, usage: asked.out?.usage || null });
+  }
+  const c = checkPlan(body?.plan);
+  if (c.error) return reply(400, { error: c.error });
+  const plan = c.plan as any;
+  if (step === "part") {
+    const k = Number(body?.index);
+    if (!Number.isInteger(k) || k < 0 || k >= plan.sections.length) return reply(400, { error: "Send the part's index in the plan." });
+    const sec = plan.sections[k];
+    const say = `The page's plan:\n${JSON.stringify({ title: plan.title, sections: plan.sections })}\n\n` +
+      `Write section ${k + 1} of ${plan.sections.length}: id ${sec.id}, heading "${sec.heading}". It covers: ${sec.covers || "what its heading says"}\n\nAnswer with the section's JSON.`;
+    const asked = await askModel(PART_INSTRUCTIONS + SHARED_RULES + rules, stepContent(ctx.ask, ctx.pictures, say), cred);
+    if (asked.error) return reply(502, { error: asked.error });
+    const part = parsePart(asked.text, sec);
+    if (part.error) return reply(502, { error: part.error + " Try again." });
+    return reply(200, { step: "part", index: k, html: part.html, usage: asked.out?.usage || null });
+  }
+  if (step === "assemble") {
+    const parts = Array.isArray(body?.parts) ? body.parts : [];
+    if (parts.length !== plan.sections.length) return reply(400, { error: "Send one part for each section of the plan." });
+    const kept: string[] = [];
+    for (let k = 0; k < parts.length; k++) {
+      const one = checkPart(parts[k], plan.sections[k]);
+      if (one.error) return reply(422, { error: "Section " + (k + 1) + ": " + one.error });
+      kept.push(one.html as string);
+    }
+    const ans = { title: plan.title, description: plan.description, published: plan.published, summary: plan.summary, main: assembleMain(plan, kept) };
+    return storeNew(r, g, brief, pasted, linked, google, by, cred, ctx, ans, { parts: kept.length }, null);
+  }
+  return reply(400, { error: "Send step plan, part or assemble." });
+}
+
+async function draftNew(r: any, g: any, brief: any, pasted: any[], linked: any[], google: { read: any[]; closed: string[] }, by: string, cred: Record<string, string>, body: any = {}) {
   const starterUrl = PAGES + STARTER_SLUG + "/";
   const sr = await fetch(starterUrl).catch(() => null);
   if (!sr || !sr.ok) return reply(502, { error: "The starter page did not open from GitHub Pages (" + (sr ? sr.status : "no answer") + "), so no draft was made." });
@@ -352,11 +429,19 @@ async function draftNew(r: any, g: any, brief: any, pasted: any[], linked: any[]
     (unopened.length ? `\nDocuments linked on the card, not opened here: ${unopened.map((x: any) => x.title || x.url).join("; ")}. Say in the summary if the page needs one of them.\n` : "") +
     (ref.block ? `\n${ref.block}` : "") +
     "\nAnswer with the JSON.";
+  const ctx = { starter, starterUrl, ask, pictures, ref };
+  const step = typeof body?.step === "string" ? body.step : "";
+  if (step) return draftStep(step, body, ctx, r, g, brief, pasted, linked, google, by, cred);
   const asked = await askModel(NEW_INSTRUCTIONS + STUDENT_RULE + TOOL_RULES + (pictures.length ? PICTURE_RULES : ""), userContent(ask, pictures), cred);
   if (asked.error) return reply(502, { error: asked.error });
-  const out = asked.out, text = asked.text;
-  const ans = parseNewAnswer(text);
+  const ans = parseNewAnswer(asked.text);
   if (ans.error) return reply(502, { error: ans.error + " Try again." });
+  return storeNew(r, g, brief, pasted, linked, google, by, cred, ctx, ans, null, asked.out?.usage || null);
+}
+
+// Stores a new piece's first draft, from one answer or from the assembled parts: the same checks either way.
+async function storeNew(r: any, g: any, brief: any, pasted: any[], linked: any[], google: { read: any[]; closed: string[] }, by: string, cred: Record<string, string>, ctx: any, ans: any, stepped: any, usage: any) {
+  const { starter, pictures, ref } = ctx;
   // Sam's small-count rule on the way out: the model's own parts of a new page (title, description, <main>, the foot's
   // line and the summary), never the starter's frame, so the frame check still compares like with like.
   for (const k of ["title", "description", "published", "summary"]) if (typeof (ans as any)[k] === "string") (ans as any)[k] = suppressText((ans as any)[k]);
@@ -376,7 +461,7 @@ async function draftNew(r: any, g: any, brief: any, pasted: any[], linked: any[]
       summary: ans.summary || null, edits: 0,
       request: { new_piece: true, brief: brief.say || null, refresh_note: r.refresh_note || null,
         sources: pasted.map((x: any) => x.title || "pasted").concat(linked.map((x: any) => x.title || x.url)),
-        google_closed: google.closed, regen: g, sierra, title: ans.title, pictures: pics.placed, reference_colleges: ref.colleges },
+        google_closed: google.closed, regen: g, sierra, title: ans.title, pictures: pics.placed, reference_colleges: ref.colleges, ...(stepped ? { drafted_in_parts: stepped.parts } : {}) },
     }),
   });
   if (!ins.ok) return reply(502, { error: "The draft could not be stored (" + ins.status + ")." });
@@ -384,5 +469,5 @@ async function draftNew(r: any, g: any, brief: any, pasted: any[], linked: any[]
   const regen = { ...g, new_piece: true, ready_at: new Date().toISOString(), draft_id: draft.id, draft_url: null, drafted_by: by, drafted_with: "library-revise-draft" };
   const up = await rest(`cpl_library?id=eq.${r.id}`, cred, { method: "PATCH", body: JSON.stringify({ regen, updated_by: by }) });
   if (!up.ok) return reply(502, { error: "The draft is stored, but the card could not be updated (" + up.status + ")." });
-  return reply(200, { draft_id: draft.id, summary: ans.summary, new_piece: true, title: ans.title, google_closed: google.closed, pictures: pics.placed.length, sierra, model: MODEL, usage: out?.usage || null });
+  return reply(200, { draft_id: draft.id, summary: ans.summary, new_piece: true, title: ans.title, google_closed: google.closed, pictures: pics.placed.length, sierra, model: MODEL, usage, parts: stepped ? stepped.parts : undefined });
 }
