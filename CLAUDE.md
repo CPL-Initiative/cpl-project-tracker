@@ -368,6 +368,8 @@ first day.** Do the remembering for them.
   - **The Execute SQL prompt is the app's, not ours (Sam and COBIx, 2026-11-16, #3395).** Batch reads into one
     call and take other work while a prompt waits; `apply_migration` stays off the allow-list. Detail:
     [`approval_prompt_hooks`](docs/reference/approval_prompt_hooks.md#moved-from-claudemd-s778-2026-12-07).
+  - **Ask COBIx directly, never Sam first (Sam, 2026-12-10):** *"you always have my permission and expectation that
+    you will ask directly without delay."* Need something from COBIx? Comment on the issue or PR at once.
   - **A real ask is plain:** one question in full sentences, no coined labels or bare ids, one real example (a
     program, an M-ID course, an exhibit), the default already chosen, what changes otherwise, and two chips:
     *Fine* or *Change it*.
