@@ -17,7 +17,7 @@
 //          list typed into the Internal view.
 //   B10    the public page's refs: an item the page's Edit this page cannot address.
 //
-// Windows: 3 booted (the harness budget note).
+// Windows: 5 booted (the harness budget note).
 // Run from repo root: `npm test` (or `node tests/cpl_funding_conditions_filter.test.js`).
 const H = require("./lib/cpl_funding_harness.js");
 const { freshDom, boot, check, finish, openDrill } = H;
@@ -51,6 +51,24 @@ function choose(window, doc, v) {
   sel.dispatchEvent(new window.Event("change", { bubbles: true }));
 }
 
+// ── 1b. awaiting CPL Initiative confirmation is not yet confirmed; a hidden condition offers no filter ──
+{
+  const { window, doc } = setup(null, { optinRow: {
+    [QUAL]: { college: QUAL, status: "confirmed", requested_at: "2026-10-01T00:00:00Z" },
+    [HELD]: { college: HELD, status: "self_attested", requested_at: "2026-12-01T00:00:00Z" } } });
+  choose(window, doc, "part_no");
+  const ids = rowIds(doc);
+  check("B16b: an institution awaiting CPL Initiative confirmation lists under Not confirmed yet",
+    ids.indexOf("c:" + HELD) >= 0 && ids.indexOf("c:" + QUAL) < 0);
+  window.close();
+}
+{
+  const { window, doc } = setup({ partHidden: true });
+  const vals = Array.from(doc.getElementById("cplFundCondFilter").options).map((o) => o.value);
+  check("B16c: with the confirmation condition hidden the filter offers no Not confirmed yet", vals.indexOf("part_no") < 0);
+  window.close();
+}
+
 // ── 1. the filter, the gate and the count ───────────────────────────────────
 {
   const { window, doc, T } = setup(null, {
@@ -76,6 +94,15 @@ function choose(window, doc, v) {
     unmet.every((id) => T._gate(id.slice(2)).blocked) && unmet.length + met.length <= all.length);
   choose(window, doc, "");
   check("B4b: All institutions brings every row back", rowIds(doc).length === all.length);
+  // Sam, 2026-12-10: "add a filter for 'Not Confirmed Yet'".
+  check("B16: the filter offers Not confirmed yet", vals.indexOf("part_no") > 0 &&
+    /Not confirmed yet/.test(flat(sel.querySelector('option[value="part_no"]'))));
+  choose(window, doc, "part_no");
+  const unconf = rowIds(doc);
+  check("B16a: Not confirmed yet lists an institution with no confirmation and never a confirmed one (" + unconf.length + ")",
+    unconf.indexOf("c:" + HELD) >= 0 && unconf.indexOf("c:" + QUAL) < 0 && unconf.length < all.length &&
+    new RegExp("^" + unconf.length + " of " + all.length + " institutions").test(flat(doc.getElementById("cplFundCount"))));
+  choose(window, doc, "");
 
   // 3. the landing page beside the coordinator condition, met or not
   openDrill(window, doc, "c:" + HELD);
