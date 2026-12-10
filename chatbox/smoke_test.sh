@@ -1513,6 +1513,41 @@ answer_must_match "CPL-AI" "18 names CPL-AI"
 answer_must_match "CISS 3(10|16|27)" "18 ⭐ a course CPL-AI rated Strong evidence"
 answer_must_match -i "faculty" "18 the determination stays with faculty"
 
+# ── MODE 16x: can a visitor choose the key the per-IP limits count on? (S789) ──
+# hunt-sierra-x-forwarded-for-check. cpl-chat keys its per-minute limiter (20) and the
+# daily per-IP quota on the FIRST x-forwarded-for entry. Whether the gateway writes that
+# entry or passes on what the visitor sent decides whether the limits hold. The limiter
+# runs before the body is read, so an empty body answers 400 and asks no model: fill the
+# limiter under one forged entry, then send under fresh forged entries. A fresh entry
+# answering 400 while the filled one answers 429 means the visitor chooses the key.
+# A measurement for now: it warns, never fails, until the handler keys on an entry the
+# visitor cannot write. The limiter lives in one isolate's memory, so a filled key that
+# never reaches 429 is reported as inconclusive, not as a pass.
+if mode_selected "16x"; then
+  asked=$((asked + 1))
+  echo "MODE: 16x the per-IP limiter's key against a forged x-forwarded-for (no model call)"
+  xff_post() { # forged entry -> http code
+    curl -s -m 20 -o /dev/null -w '%{http_code}' -X POST "$URL" \
+      -H 'Content-Type: application/json' -H "apikey: $ANON" -H "Authorization: Bearer $ANON" \
+      -H "X-Forwarded-For: $1" -d '{}'
+  }
+  fixed="198.51.100.$((RANDOM % 200 + 20))"
+  codes=""
+  for i in $(seq 1 24); do codes="$codes $(xff_post "$fixed")"; done
+  n429=$(printf '%s\n' $codes | grep -c '^429$' || true)
+  fresh=""
+  for i in 1 2 3; do fresh="$fresh $(xff_post "203.0.113.$((RANDOM % 200 + 20))")"; done
+  after=$(xff_post "$fixed")
+  echo "  16x filled key $fixed: codes$codes (429 x $n429); fresh forged keys:$fresh; filled key again: $after"
+  if [ "$n429" -eq 0 ]; then
+    echo "::warning::16x inconclusive: 24 requests under one forged entry never reached 429 (the limiter may be spread across isolates, or it keys on an entry the gateway writes); codes$codes"
+  elif printf '%s' "$fresh" | grep -q '400' && [ "$after" = "429" ]; then
+    echo "::warning::16x ⭐ a visitor chooses the limiter's key: a fresh forged x-forwarded-for answered 400 while the filled one still answered 429 (fresh:$fresh). The per-minute limit and the daily per-IP quota can be bypassed by forging the header."
+  else
+    echo "  [assert ok] 16x ⭐ a fresh forged x-forwarded-for did not escape the filled limiter (fresh:$fresh, filled again: $after)"
+  fi
+fi
+
 if [ -n "$SMOKE_MODES" ] && [ "$asked" -eq 0 ]; then
   echo "::error::SMOKE_MODES=$SMOKE_MODES matched no mode: name each by the first word of its run() label (7c, 9, 15a)"
   fail=1
