@@ -1,4 +1,4 @@
-{"schema":1,"college":"Imperial Valley College","slug":"imperial_valley","basis":"live","census_at":"2026-12-10 11:27Z","correction_rules":false,"programs":[
+{"schema":1,"college":"Imperial Valley College","slug":"imperial_valley","basis":"live","census_at":"2026-12-10 12:33Z","correction_rules":false,"programs":[
 {"cn":"31442","title":"Mathematics","award":"A.S. T Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"19060","title":"University Studies: Arts and Humanities","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"19061","title":"University Studies: Behavioral and Social Sciences","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
