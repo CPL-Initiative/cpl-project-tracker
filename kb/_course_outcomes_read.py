@@ -1307,7 +1307,7 @@ SECTION_PATTERNS = ("SLO_TITLE", "MARKER", "SECTION_OBJ")
 # "COURSE OBJECTIVES(CONTINUED):") or, unit by unit, under "STUDENT PERFORMANCE OBJECTIVES:" (ENGL 1A, each unit's
 # objectives a paragraph after its CONTENT). These parts join the fingerprint of a PDF_HOSTS host alone, so no other
 # host's self-recall gate moves (d-lan-parse-parts-in-lan-fingerprint-only-s703).
-PDF_HOSTS = {"www.gavilan.edu"}
+PDF_HOSTS = {"www.gavilan.edu", "www.cos.edu"}
 PDF_PAGE_HEAD = re.compile(r"^\s*\d{1,2}/\d{1,2}/\d{4}\s+\d{1,3}\s*$")
 PDF_CONTINUED = re.compile(r"^\s*[A-Z][A-Z /&-]+\(CONTINUED\)\s*:?\s*$")
 PDF_HEAD = re.compile(r"^\s*([A-Z][A-Z /&'()-]{2,60}[A-Z)])\s*:\s*(.*)$")
@@ -1505,6 +1505,208 @@ def host_objectives_end(row: dict) -> dict:
 OBJ_END_PARTS = ("host_objectives_end",)
 
 
+# College of the Sequoias' outline PDFs (S788n, COBIx's note on #4474). The Curriculum Committee page links each
+# outline under .../Curriculum-Committee/Outlines/; the PDF prints its objectives under "COS Course Objectives:" and
+# its SLOs under "Course Outcomes:", in mixed case, so Gavilan's caps headings (PDF_HEAD) never match them. An outline
+# from 2019 or older prints objectives and, where the SLOs would be, only a link: it files objectives only with the
+# flag COS_LINK_FLAG, and the link is never followed. The parse runs on the filed row from the PDF's own text, after
+# pdf_read_one and in reparse, never inside pdf_parse: these parts join this host's fingerprint alone, so Gavilan's
+# self-recall gate does not move (d-lan-parse-parts-in-lan-fingerprint-only-s703).
+# The text pypdf gives (sample read 48488390587, six outlines): the heading alone on its line ("COS Course Objectives:",
+# or "Course Objectives:" on some), then the table's own header line (a no-break space and the heading again), then
+# each item as its number, a space and the text, wrapped lines following; "Assignments:" follows the outcomes. Each
+# page opens with the course's title and the page number after a run of no-break spaces, and that line can fall
+# inside a list (ACCT 001's third outcome).
+COS_OBJ_HEAD = re.compile(r"^\s*(?:COS\s+)?Course\s+Objectives\s*:\s*$", re.I)
+COS_SLO_HEAD = re.compile(r"^\s*Course\s+Outcomes\s*:\s*$", re.I)
+COS_TABLE_HEAD = re.compile(r"^[\s ]*(?:COS\s+)?Course\s+(?:Objectives|Outcomes)\s*$", re.I)
+COS_PAGE_HEAD = re.compile(r"^\s*[A-Z][A-Z&/]{1,6} [A-Z0-9]+: .*?[\s ]{3,}\d{1,3}\s*$")
+# Any other heading the outline prints: a short line of words that ends in a colon.
+COS_HEAD = re.compile(r"^\s*[A-Z][A-Za-z0-9 ,/&'()-]{2,70}:\s*$")
+COS_ITEM = re.compile(r"^\s*(\d{1,3})[.)]?\s+(?=\S)")
+COS_LINK = re.compile(r"https?://|\bwww\.|\.aspx\b|\bcos\.edu\b", re.I)
+COS_LINK_FLAG = "objectives_only_slo_link"
+PDF_PARSE_HOSTS = {"www.cos.edu"}
+_COS_LIGATURES = {"ﬁ": "fi", "ﬂ": "fl", "ﬀ": "ff", "ﬃ": "ffi", "ﬄ": "ffl", " ": " "}
+
+
+def cos_section(lines: list[str], head) -> tuple[bool, list[str], int, int]:
+    """(printed, body lines, first line, line after the last) of the first section under this heading: from the
+    heading to the next heading line, the table's header line and each page's opening line left out."""
+    body, start = [], None
+    for i, line in enumerate(lines):
+        if start is None:
+            if head.match(line):
+                start = i
+            continue
+        if COS_OBJ_HEAD.match(line) or COS_SLO_HEAD.match(line) or COS_HEAD.match(line):
+            return True, body, start, i
+        if COS_TABLE_HEAD.match(line) or COS_PAGE_HEAD.match(line) or not line.strip():
+            continue
+        body.append(line.strip())
+    return start is not None, body, (start if start is not None else -1), len(lines)
+
+
+def cos_items(lines: list[str]) -> tuple[list[str], list[str]]:
+    """(items, the lines before the first item): an item opens at the next number in order (1, then 2, and on), so
+    a wrapped line that begins with a number stays in its item."""
+    items, lead = [], []
+    for line in lines:
+        m = COS_ITEM.match(line)
+        if m and int(m.group(1)) == len(items) + 1:
+            items.append(line[m.end():].strip())
+        elif items:
+            items[-1] = _pdf_join(items[-1], line.strip())
+        else:
+            lead.append(line.strip())
+    clean = []
+    for x in items:
+        for k, v in _COS_LIGATURES.items():
+            x = x.replace(k, v)
+        clean.append(_ws(x))
+    return [x for x in clean if x], lead
+
+
+# The older outline (sample 2, run 48489860497: BUS 295 of 2018, PEAC 002 of 2017, SPAN 280 of 2015, HW 119 of 2014)
+# prints "OUTCOMES:", then "Course Objectives" with no colon, a lead line, and each objective with its number after
+# the text: at the line's end ("...weight control.1.") or, for a wrapped item, alone on the next line ("7."). The list
+# ends at "Institutional Outcomes" (the college's, never the course's) or "Assignments". Where its SLOs would be it
+# prints one line, "SLO: http://cos.edu/CO318", which is never followed.
+COS_OLD_HEAD = re.compile(r"^\s*Course\s+Objectives\s*$")
+COS_OLD_END = re.compile(r"^\s*(?:Institutional\s+Outcomes|Assignments|[A-Z][A-Z ,/&'()-]{3,}:.*)\s*$")
+COS_OLD_PAGE = re.compile(r"^\s*Status:.*\bpage \d+ of \d+\b", re.I)
+COS_OLD_NUMBER = re.compile(r"^(.*?)(\d{1,3})\.\s*$")
+COS_OLD_SLO_LINK = re.compile(r"^\s*SLOs?\s*:\s*\S*(?:https?://|www\.|cos\.edu)", re.I)
+
+
+def cos_old_objectives(lines: list[str]) -> tuple[list[str], str | None, int, int]:
+    """(objectives, lead, first line, the line after the last item) of an older outline; (-1, -1) when it prints no
+    "Course Objectives" line. An item closes at its own number, the next in order, printed after its text."""
+    start = next((i for i, x in enumerate(lines) if COS_OLD_HEAD.match(x)), None)
+    if start is None:
+        return [], None, -1, -1
+    items, buf, lead, last = [], [], None, start
+    for i in range(start + 1, len(lines)):
+        line = lines[i]
+        if COS_OLD_END.match(line):
+            break
+        if COS_OLD_PAGE.match(line) or not line.strip():
+            continue
+        if not items and not buf and lead is None and re.search(r"(?:\.\.\.|:)\s*$", line):
+            lead = _ws(line)
+            continue
+        m = COS_OLD_NUMBER.match(line)
+        if m and int(m.group(2)) == len(items) + 1:
+            if m.group(1).strip():
+                buf.append(m.group(1).strip())
+            text = ""
+            for part in buf:
+                text = _pdf_join(text, part) if text else part
+            for k, v in _COS_LIGATURES.items():
+                text = text.replace(k, v)
+            items.append(_ws(text))
+            buf, last = [], i
+        else:
+            buf.append(line.strip())
+    return [x for x in items if x], lead, start, last + 1
+
+
+def cos_pdf_parse(text: str) -> dict:
+    """A Sequoias outline's SLOs and objectives from its PDF text, in the row fields pdf_parse files. An SLO section
+    that prints a link and no numbered outcome files no outcomes and the flag."""
+    lines = (text or "").split("\n")
+    obj_printed, obj_lines, _, _ = cos_section(lines, COS_OBJ_HEAD)
+    slo_printed, slo_lines, _, _ = cos_section(lines, COS_SLO_HEAD)
+    objectives, _ = cos_items(obj_lines)
+    outcomes, slo_lead = cos_items(slo_lines)
+    link_only = slo_printed and not outcomes and any(COS_LINK.search(x) for x in slo_lines)
+    obj_lead, obj_heading = None, "Course Objectives"
+    if not obj_printed and not slo_printed:
+        # The older outline: its objectives, and a link where its SLOs would be.
+        objectives, obj_lead, _, _ = cos_old_objectives(lines)
+        link_only = any(COS_OLD_SLO_LINK.match(x) for x in lines)
+    shape = "list" if len(outcomes) > 1 else ("paragraph" if outcomes else "none")
+    out = {"shape": shape, "heading": "Course Outcomes" if slo_printed else None, "lead": None,
+           "outcomes": outcomes, "maps_to": None, "parsed_from": "pdf",
+           "fingerprint": fingerprint(outcomes) if outcomes else None,
+           "objectives": objectives, "objectives_heading": obj_heading if objectives else None,
+           "objectives_lead": obj_lead if objectives else None,
+           "objectives_fingerprint": fingerprint(objectives) if objectives else None,
+           "load_flag": COS_LINK_FLAG if (link_only and objectives) else None}
+    if link_only:
+        out["why_none"] = "the outline prints a link where its SLOs would be; the link is not followed"
+    elif not outcomes:
+        out["why_none"] = ("the Course Outcomes section printed no numbered outcome" if slo_printed
+                           else "the outline printed no Course Outcomes heading")
+        if slo_lines:
+            out["slo_section_as_printed"] = slo_lines[:6]
+    if not outcomes or not objectives:
+        # A full read files no page text, so a row short of a list keeps the lines that name one, for the reader's fix.
+        # A line with an email address or a proposer's or originator's name is left out, as host_page_text leaves
+        # it out: this list is the one place a contact line could reach a filed row (COBIx on #4485).
+        out["lines_naming_a_list"] = [x.strip()[:120] for x in lines
+                                      if re.search(r"outcome|objective|\bSLOs?\b", x, re.I) and "@" not in x
+                                      and not re.match(r"\s*(?:ORIGINATOR|Proposer|Name)\b", x, re.I)][:8]
+    return out
+
+
+def host_pdf_parse(row: dict, text: str) -> dict:
+    """The row parsed by its host's own PDF parser (PDF_PARSE_HOSTS) from the PDF's text; a row from any other host,
+    one that did not answer 200, or one with no text comes back as it was."""
+    netloc = urllib.parse.urlparse(row.get("report") or "").netloc.lower()
+    if netloc not in PDF_PARSE_HOSTS or row.get("status") != 200 or not (text or "").strip():
+        return row
+    return {**row, **cos_pdf_parse(text)}
+
+
+def host_page_text(report: str | None, text: str) -> str:
+    """What a trial files of a PDF's text for the count by eye. A Sequoias outline opens with its proposer's name and
+    email, so its page file keeps the two sections alone, each from its heading to the heading that ends it (the same
+    lines the parse reads, so a reparse of the file gives the same row); an outline with neither heading files one
+    line that says so. Every other host's text comes back whole."""
+    if urllib.parse.urlparse(report or "").netloc.lower() not in PDF_PARSE_HOSTS:
+        return text
+    lines = (text or "").split("\n")
+    keep: set[int] = set()
+    for head in (COS_OBJ_HEAD, COS_SLO_HEAD):
+        printed, _, start, end = cos_section(lines, head)
+        if printed:
+            keep.update(range(start, min(end + 1, len(lines))))
+    if not keep:
+        _, _, start, end = cos_old_objectives(lines)
+        if start >= 0:
+            # The older outline: "OUTCOMES:" and its objectives to the line that ends them, and its SLO link line.
+            first = start - 1 if start and lines[start - 1].strip() == "OUTCOMES:" else start
+            keep.update(range(first, min(end + 1, len(lines))))
+            keep.update(i for i, x in enumerate(lines) if COS_OLD_SLO_LINK.match(x))
+            return "\n".join(lines[i] for i in sorted(keep)) + "\n"
+        # Neither heading as the newer outlines print it (sample 2, run 48489306860: four outlines from 2018 or
+        # older): the lines around each line that names outcomes or objectives, so a person can read the older
+        # shape; a line with an email address is left out.
+        named = [i for i, x in enumerate(lines) if re.search(r"outcome|objective|\bSLOs?\b", x, re.I)]
+        for i in named:
+            keep.update(range(max(0, i - 3), min(len(lines), i + 26)))
+        if not keep:
+            return "[no line names outcomes or objectives in %d characters of PDF text]\n" % len(text or "")
+        return "\n".join(lines[i] for i in sorted(keep) if "@" not in lines[i]
+                         and not re.match(r"\s*(?:ORIGINATOR|Proposer|Name)\b", lines[i], re.I)) + "\n"
+    return "\n".join(lines[i] for i in sorted(keep)) + "\n"
+
+
+COS_PARTS = ("cos_section", "cos_items", "cos_old_objectives", "cos_pdf_parse", "host_pdf_parse", "host_page_text")
+COS_PATTERNS = ("COS_OBJ_HEAD", "COS_SLO_HEAD", "COS_TABLE_HEAD", "COS_PAGE_HEAD", "COS_HEAD", "COS_ITEM", "COS_LINK",
+                "COS_OLD_HEAD", "COS_OLD_END", "COS_OLD_PAGE", "COS_OLD_NUMBER", "COS_OLD_SLO_LINK")
+# A host that asks a read to stop at its first refusal (COBIx on #4474: stop at any 401, 403, 429 or challenge).
+STOP_AT_REFUSAL_HOSTS = {"www.cos.edu"}
+REFUSALS = (401, 403, 429)
+
+
+def refused(row: dict) -> bool:
+    netloc = urllib.parse.urlparse(row.get("report") or "").netloc.lower()
+    return netloc in STOP_AT_REFUSAL_HOSTS and (row.get("status") in REFUSALS
+                                                or row.get("access") in ("blocked", "challenge", "robots_disallow"))
+
+
 def parser_fingerprint(host: str | None = None) -> str:
     """md5 over the parser's functions' source (_ws among them), its patterns, the census's SLO_HEADING that
     _heads_section reads, the Reader's HTML cap page_html_of reads, and the reports recorded as printing no
@@ -1522,6 +1724,9 @@ def parser_fingerprint(host: str | None = None) -> str:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in PDF_PARTS]
         parts += ["%s=%r/%d" % (n, g[n].pattern, g[n].flags) for n in PDF_PATTERNS]
         parts.append("PDF_SECTIONS=%r" % ((PDF_SLO, PDF_OBJ, PDF_SPO),))
+    if netloc in PDF_PARSE_HOSTS:
+        parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in COS_PARTS]
+        parts += ["%s=%r/%d" % (n, g[n].pattern, g[n].flags) for n in COS_PATTERNS]
     if netloc in OBJ_END_BY_HOST:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in OBJ_END_PARTS]
         parts.append("OBJ_END=%r/%d" % (OBJ_END_BY_HOST[netloc].pattern, OBJ_END_BY_HOST[netloc].flags))
@@ -1663,7 +1868,7 @@ def settle_row(rows: list[dict], row: dict) -> str:
     from the handed row, never the filed one: the second reader on #4307 found a trial's PDF page file written empty
     because rows[-1] had lost _text. Apart from the parser parts, so no fingerprint moves."""
     text = row.get("_text") or ""
-    rows[-1] = host_objectives_end(rows[-1])
+    rows[-1] = host_pdf_parse(host_objectives_end(rows[-1]), text)
     return text
 
 
@@ -1729,7 +1934,7 @@ def reparse_pdf(path: str, folder: str, d: dict) -> int:
             continue
         text = open(os.path.join(folder, page_stem(row) + ".txt")).read()
         row.update(pdf_parse([text]) if text.strip() else {})
-        d["rows"][i] = host_objectives_end(row)
+        d["rows"][i] = host_pdf_parse(host_objectives_end(row), text)
     d["summary"] = summarize(d["rows"])
     d["parser_fingerprint"] = parser_fingerprint(d.get("host"))
     d["reparsed_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -1834,10 +2039,16 @@ def main(argv=None) -> int:
             if retry_alternates(reader, course, rows):
                 course = {**course, "report": rows[-1]["report"]}
             page_text = settle_row(rows, row)
+            if refused(rows[-1]):
+                # The host asked for a stop at its first refusal: what was read is filed, and nothing more is asked.
+                save(False)
+                raise SystemExit("%s answered %s (%s) on %s: the read stops here, %d row(s) filed" % (
+                    urllib.parse.urlparse(course["report"]).netloc, rows[-1].get("status"), rows[-1].get("access"),
+                    course["code"], len(rows)))
             if a.trial and pdf_host(course["report"]):
                 # The PDF's text, for a count by eye apart from the parser (a trial's page file).
                 with open(os.path.join(out_dir, page_stem(course) + ".txt"), "w") as f:
-                    f.write(page_text)
+                    f.write(host_page_text(course["report"], page_text))
             elif a.trial:
                 file_trial_page(reader, out_dir, course)
                 if outcomes_only(course["report"]):

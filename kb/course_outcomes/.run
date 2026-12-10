@@ -1,4 +1,4 @@
-index=kb/course_outline_index/index_48487009175.json
-slugs=butte
+index=kb/course_outline_index/index_48487405316.json
+slugs=college_of_the_sequoias
 parts=1
-run=2026-12-10T06:40Z S788n Butte College full read: the 619 records courses with report 213 (Course Outline, public; index run 48487009175), objectives as printed; trial 48488646589 parsed objectives on 5 of 5 (#4476). No load.
+run=2026-12-10T06:52Z S788n College of the Sequoias full read (#4474, ask 1): the newest outline of each of the 706 courses the program records name, one PDF every 3 seconds or slower in one part, stopping at the first 401, 403 or 429. The samples (runs 48488390587 and 48489860497) read ten outlines, counted by eye from their filed sections

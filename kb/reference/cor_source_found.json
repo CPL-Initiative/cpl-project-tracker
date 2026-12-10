@@ -34,6 +34,14 @@
    ],
    "evidence": [
     "kb/cor_routes.json"
+   ],
+   "evidence_basis": "record",
+   "evidence_text": [
+    "/workspace/commons-bots/courses/losrios-slo-read.md",
+    "/workspace/commons-bots/courses/laccd-cor-routes.md",
+    "kb/cor_routes.json (los_rios)",
+    "hunt outline_source|American River College",
+    "collect_hunts.json row outline_source|American River College (the census found no course outline system; found 2026-12-06; frees 1638 courses; recheck 2026-12-13)"
    ]
   },
   {
@@ -57,6 +65,12 @@
    ],
    "evidence": [
     "kb/reference/college_collection_paths/no-source-22-vs-collect-hunts-48-2026-12-09.md"
+   ],
+   "evidence_basis": "note",
+   "evidence_text": [
+    "/workspace/commons-bots/courses/stuck-shortcuts-2026-12-08.md (section 2)",
+    "/workspace/commons-bots/courses/cor-no-source-23-2026-12-03.md",
+    "collect_hunts.json row outline_source|Butte College (the census's butte.curriqunet.com outline printed no SLO heading; found 2026-12-06; frees 627 courses; recheck 2026-12-13)"
    ]
   },
   {
@@ -78,6 +92,11 @@
    ],
    "evidence": [
     "kb/cor_routes.json"
+   ],
+   "evidence_basis": "record",
+   "evidence_text": [
+    "kb/cor_routes.json (elumen_trial)",
+    "kb/status/commons_data.json cor_needed"
    ]
   },
   {
@@ -101,6 +120,12 @@
    ],
    "evidence": [
     "kb/course_outcomes/queue.json"
+   ],
+   "evidence_basis": "record",
+   "evidence_text": [
+    "/workspace/commons-bots/courses/stuck-shortcuts-2026-12-08.md (section 1)",
+    "/workspace/commons-bots/courses/outlines-stuck-4-2026-12-08.md",
+    "kb/course_outcomes/queue.json (chaffey)"
    ]
   },
   {
@@ -122,6 +147,12 @@
    ],
    "evidence": [
     "kb/cor_routes.json"
+   ],
+   "evidence_basis": "record",
+   "evidence_text": [
+    "kb/cor_routes.json (elumen_trial)",
+    "kb/status/commons_data.json cor_needed",
+    "collect_hunts.json row outline_source|Coalinga College (the census found no course outline system; found 2026-12-06; frees 290 courses; recheck 2026-12-09)"
    ]
   },
   {
@@ -145,6 +176,12 @@
    ],
    "evidence": [
     "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449"
+   ],
+   "evidence_basis": "record",
+   "evidence_text": [
+    "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449",
+    "/workspace/commons-bots/courses/cor-no-source-recheck-2026-12-09.md",
+    "collect_hunts.json row outline_source|College of San Mateo (the census found no course outline system; found 2026-12-06; frees 510 courses; recheck 2026-12-13)"
    ]
   },
   {
@@ -166,6 +203,12 @@
    ],
    "evidence": [
     "kb/cor_routes.json"
+   ],
+   "evidence_basis": "record",
+   "evidence_text": [
+    "kb/cor_routes.json (elumen_trial)",
+    "kb/status/commons_data.json cor_needed",
+    "collect_hunts.json row outline_source|Compton College (the census found no course outline system; found 2026-12-06; frees 542 courses; recheck 2026-12-09)"
    ]
   },
   {
@@ -192,6 +235,14 @@
    ],
    "evidence": [
     "kb/cor_routes.json"
+   ],
+   "evidence_basis": "record",
+   "evidence_text": [
+    "/workspace/commons-bots/courses/losrios-slo-read.md",
+    "/workspace/commons-bots/courses/laccd-cor-routes.md",
+    "kb/cor_routes.json (los_rios)",
+    "hunt outline_source|Cosumnes River College",
+    "collect_hunts.json row outline_source|Cosumnes River College (the census found no course outline system; found 2026-12-06; frees 934 courses; recheck 2026-12-13)"
    ]
   },
   {
@@ -217,6 +268,13 @@
    ],
    "evidence": [
     "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449"
+   ],
+   "evidence_basis": "record",
+   "evidence_text": [
+    "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449",
+    "/workspace/commons-bots/courses/cor-no-source-recheck-2026-12-09.md",
+    "hunt outline_source|Cuyamaca College (stale)",
+    "collect_hunts.json row outline_source|Cuyamaca College (the census found no course outline system; found 2026-12-06; frees 731 courses; recheck 2026-12-13)"
    ]
   },
   {
@@ -241,6 +299,13 @@
    "evidence": [
     "kb/reference/college_collection_paths/gaps.md",
     "kb/reference/college_collection_paths/no-source-22-vs-collect-hunts-48-2026-12-09.md"
+   ],
+   "evidence_basis": "note",
+   "evidence_text": [
+    "/workspace/commons-bots/courses/no-source-shortcuts-2026-12-08.md (section 3)",
+    "/workspace/commons-bots/courses/cor-no-source-21.md",
+    "hunt outline_source|El Camino College (stale)",
+    "collect_hunts.json row outline_source|El Camino College (the census found no course outline system; found 2026-12-06; frees 1023 courses; recheck 2026-12-13)"
    ]
   },
   {
@@ -267,6 +332,14 @@
    ],
    "evidence": [
     "kb/cor_routes.json"
+   ],
+   "evidence_basis": "record",
+   "evidence_text": [
+    "/workspace/commons-bots/courses/losrios-slo-read.md",
+    "/workspace/commons-bots/courses/laccd-cor-routes.md",
+    "kb/cor_routes.json (los_rios)",
+    "hunt outline_source|Folsom Lake College",
+    "collect_hunts.json row outline_source|Folsom Lake College (the census found no course outline system; found 2026-12-06; frees 631 courses; recheck 2026-12-13)"
    ]
   },
   {
@@ -291,6 +364,12 @@
    "evidence": [
     "kb/reference/college_collection_paths/gaps.md",
     "kb/reference/college_collection_paths/no-source-22-vs-collect-hunts-48-2026-12-09.md"
+   ],
+   "evidence_basis": "note",
+   "evidence_text": [
+    "/workspace/commons-bots/courses/no-source-shortcuts-2026-12-08.md (section 5)",
+    "hunt outline_source|Grossmont College (stale)",
+    "collect_hunts.json row outline_source|Grossmont College (the census found no course outline system; found 2026-12-06; frees 1010 courses; recheck 2026-12-13)"
    ]
   },
   {
@@ -315,6 +394,12 @@
    "evidence": [
     "kb/reference/college_collection_paths/gaps.md",
     "kb/reference/college_collection_paths/no-source-22-vs-collect-hunts-48-2026-12-09.md"
+   ],
+   "evidence_basis": "note",
+   "evidence_text": [
+    "/workspace/commons-bots/courses/simple-syllabus-sweep-2026-12-08.md (sections 2-4, 6)",
+    "hunt outline_source|Imperial Valley College",
+    "collect_hunts.json row outline_source|Imperial Valley College (the census's imperial.curriqunet.com outline printed no SLO heading; found 2026-12-06; frees 558 courses; recheck 2026-12-13)"
    ]
   },
   {
@@ -344,6 +429,15 @@
    ],
    "evidence": [
     "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4452"
+   ],
+   "evidence_basis": "record",
+   "evidence_text": [
+    "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4452",
+    "/workspace/commons-bots/courses/mpc-cor-handover-2026-12-09.md",
+    "/workspace/commons-bots/courses/no-source-shortcuts-2026-12-08.md (section 6)",
+    "branch claude/mpc-cor-handover @ 727b7a04",
+    "hunt outline_source|Monterey Peninsula College (stale)",
+    "collect_hunts.json row outline_source|Monterey Peninsula College (the census found no course outline system; found 2026-12-06; frees 974 courses; recheck 2026-12-13)"
    ]
   },
   {
@@ -374,6 +468,14 @@
    ],
    "evidence": [
     "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449"
+   ],
+   "evidence_basis": "record",
+   "evidence_text": [
+    "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449 (comment of Dec 9, 7:21 AM PT)",
+    "/workspace/commons-bots/courses/vcccd-course-search-2026-12-09.md",
+    "/workspace/commons-bots/courses/evidence/vcccd/",
+    "hunt outline_source|Moorpark College (stale)",
+    "collect_hunts.json row outline_source|Moorpark College (the census found no course outline system; found 2026-12-06; frees 870 courses; recheck 2026-12-13)"
    ]
   },
   {
@@ -404,6 +506,14 @@
    ],
    "evidence": [
     "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449"
+   ],
+   "evidence_basis": "record",
+   "evidence_text": [
+    "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449 (comment of Dec 9, 7:21 AM PT)",
+    "/workspace/commons-bots/courses/vcccd-course-search-2026-12-09.md",
+    "/workspace/commons-bots/courses/evidence/vcccd/",
+    "hunt outline_source|Oxnard College (stale)",
+    "collect_hunts.json row outline_source|Oxnard College (the census found no course outline system; found 2026-12-06; frees 655 courses; recheck 2026-12-13)"
    ]
   },
   {
@@ -427,6 +537,12 @@
    ],
    "evidence": [
     "kb/course_outcomes/queue.json"
+   ],
+   "evidence_basis": "record",
+   "evidence_text": [
+    "/workspace/commons-bots/courses/palo-verde-elumen-public-view-2026-12-08.md",
+    "/workspace/commons-bots/courses/stuck-shortcuts-2026-12-08.md (section 3)",
+    "kb/course_outcomes/queue.json (palo_verde)"
    ]
   },
   {
@@ -453,6 +569,14 @@
    ],
    "evidence": [
     "kb/cor_routes.json"
+   ],
+   "evidence_basis": "record",
+   "evidence_text": [
+    "/workspace/commons-bots/courses/losrios-slo-read.md",
+    "/workspace/commons-bots/courses/laccd-cor-routes.md",
+    "kb/cor_routes.json (los_rios)",
+    "hunt outline_source|Sacramento City College",
+    "collect_hunts.json row outline_source|Sacramento City College (the census found no course outline system; found 2026-12-06; frees 1178 courses; recheck 2026-12-13)"
    ]
   },
   {
@@ -476,6 +600,12 @@
    "evidence": [
     "kb/reference/college_collection_paths/gaps.md",
     "kb/reference/college_collection_paths/no-source-22-vs-collect-hunts-48-2026-12-09.md"
+   ],
+   "evidence_basis": "note",
+   "evidence_text": [
+    "/workspace/commons-bots/courses/no-source-shortcuts-2026-12-08.md (section 2)",
+    "hunt outline_source|San Bernardino Valley College (stale)",
+    "collect_hunts.json row outline_source|San Bernardino Valley College (the census found no course outline system; found 2026-12-06; frees 1015 courses; recheck 2026-12-13)"
    ]
   },
   {
@@ -501,6 +631,15 @@
    ],
    "evidence": [
     "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4447"
+   ],
+   "evidence_basis": "record",
+   "evidence_text": [
+    "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4447",
+    "/workspace/commons-bots/courses/delta-slo-handover-2026-12-09.md",
+    "/workspace/commons-bots/courses/evidence/delta_slo/",
+    "branch claude/delta-slo-handover @ 863dba0abd46909666da572cdc3828fef7f3b6cf; branch claude/mpc-cor-handover @ 727b7a04 also carries these two files",
+    "hunt outline_source|San Joaquin Delta College (stale: \"census found no course outline system\")",
+    "collect_hunts.json row outline_source|San Joaquin Delta College (the census found no course outline system; found 2026-12-06; frees 1031 courses; recheck 2026-12-13)"
    ]
   },
   {
@@ -525,6 +664,11 @@
    "evidence": [
     "kb/reference/college_collection_paths/gaps.md",
     "kb/reference/college_collection_paths/no-source-22-vs-collect-hunts-48-2026-12-09.md"
+   ],
+   "evidence_basis": "note",
+   "evidence_text": [
+    "/workspace/commons-bots/courses/stuck-shortcuts-2026-12-08.md (section 4)",
+    "/workspace/commons-bots/courses/cor-no-source-22-2026-12-06.md"
    ]
   },
   {
@@ -547,6 +691,13 @@
    "evidence": [
     "kb/reference/college_collection_paths/gaps.md",
     "kb/reference/college_collection_paths/no-source-22-vs-collect-hunts-48-2026-12-09.md"
+   ],
+   "evidence_basis": "note",
+   "evidence_text": [
+    "/workspace/commons-bots/courses/no-source-shortcuts-2026-12-08.md (section 1)",
+    "/workspace/commons-bots/courses/cor-no-source-21.md",
+    "hunt outline_source|Santa Rosa Junior College (stale)",
+    "collect_hunts.json row outline_source|Santa Rosa Junior College (the census found no course outline system; found 2026-12-06; frees 1261 courses; recheck 2026-12-13)"
    ]
   },
   {
@@ -571,6 +722,12 @@
    ],
    "evidence": [
     "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449"
+   ],
+   "evidence_basis": "record",
+   "evidence_text": [
+    "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449",
+    "/workspace/commons-bots/courses/cor-no-source-recheck-2026-12-09.md",
+    "collect_hunts.json row outline_source|Sierra College (the census found no course outline system; found 2026-12-06; frees 797 courses; recheck 2026-12-13)"
    ]
   },
   {
@@ -595,6 +752,13 @@
    ],
    "evidence": [
     "kb/reference/blocked_catalog_hunt.json"
+   ],
+   "evidence_basis": "record",
+   "evidence_text": [
+    "/workspace/commons-bots/courses/no-source-shortcuts-2026-12-08.md (section 4)",
+    "kb/reference/blocked_catalog_hunt.json",
+    "hunt outline_source|Southwestern College (stale)",
+    "collect_hunts.json row outline_source|Southwestern College (the census found no course outline system; found 2026-12-06; frees 1100 courses; recheck 2026-12-13)"
    ]
   },
   {
@@ -625,6 +789,14 @@
    ],
    "evidence": [
     "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449"
+   ],
+   "evidence_basis": "record",
+   "evidence_text": [
+    "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449 (comment of Dec 9, 7:21 AM PT)",
+    "/workspace/commons-bots/courses/vcccd-course-search-2026-12-09.md",
+    "/workspace/commons-bots/courses/evidence/vcccd/",
+    "hunt outline_source|Ventura College (stale)",
+    "collect_hunts.json row outline_source|Ventura College (the census found no course outline system; found 2026-12-06; frees 889 courses; recheck 2026-12-13)"
    ]
   }
  ],

@@ -337,7 +337,8 @@ block("15. without display facts the block is unchanged, and the read asks for t
     /\.select\("control_number,catalog_year,source_url,measure,total_min,total_max,record,display"\)/.test(FN));
   const SMOKE = fs.readFileSync("chatbox/smoke_test.sh", "utf8");
   check("smoke 7t holds the answer to the page's figure",
-    /run "7t CPL on a checked program/.test(SMOKE) && /answer_must_match "\$\(printf '%s' "\$\{EXPECT_UP_TO/.test(SMOKE));
+    /run "7t CPL on a checked program/.test(SMOKE) && /answer_must_match "\(\^\|\[\^0-9\.–-\]\)\$\(printf '%s' "\$\{EXPECT_UP_TO[^\n]*\(\[\^0-9\.\]\|\$\)"/.test(SMOKE));
+  // COBIx on #4468: the figure stands alone, so a range ("34-38") or a longer number ("138") does not satisfy it.
   // S788: the figure comes from the page's data file, never a typed-in number (31.5 went stale at S746's 38).
   check("smoke 7t reads its figure from cpl_pathways_roep_data.js and types none in",
     /ROEP_JS="\$\(dirname "\$0"\)\/\.\.\/cpl_pathways_roep_data\.js"/.test(SMOKE) && !/"up_to":"3\d\.\d"/.test(SMOKE));

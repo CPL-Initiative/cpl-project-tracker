@@ -689,48 +689,9 @@ Handoff 757 named SkyPuffin, and Sam's Commons side session (#3998) carries that
 - **One branch per college lets captures run side by side:** fifteen colleges in under three hours, against S754's three in 3.7 hours.
 - **The spend meter undercounts.** `kb/_spend_meter.py` is a library with no CLI, and `kb/reference/model_spend_daily.json` reads each college's `summary.json`, which keeps only its latest run: a later free run overwrites a paid total (Delta's and El Camino's Nov 29 reads sit at $0.00).
 
-## S758 (SkyShearwater, Sam's plain session, 2026-11-30): the seven falses were the oracle's, and the found-page pass
+## S758-S759: moved to archive 10 (S788 compaction)
 
-- **An oracle's false is a claim to test.** The lookup's self-test called six Chabot and Crafton Hills programs false; COBIx's live read showed the oracle had filed misprinted copies (Chabot's 6084 pages) and sibling awards (Crafton's Master Teacher for Teacher; Social Justice: Ethnic Studies for Social Justice Studies). #4007 retargeted and pinned them, and #4019 makes the check general: test a false against the live page, and never file a parent or department index as the program page. Taft's two CLOSE pins are the same shape and stay unfiled (#4020).
-- **A heading need not carry the award.** The paid extract refused Crafton Hills 11766 and 41675 because the heading check wanted the title with the award; Sam's Nov 29 ruling files an EXACT or CLOSE pin that binds with page text without it. #4011 loosens the check; the two rereads follow as a data PR.
-- **A successor printed on the page is a named gap, not a false.** Orange Coast 32235's only page prints 46863 (Mathematics 2.0); 32235 is held `successor_printed` and 46863 joined through reconcile `added_programs`.
-- **Found is not extractable.** Of 156 found no-closed-list pages, 108 show a real list; 20 Skyline pages print *Total Required Units: N/A*, Napa 11495 is narrative, El Camino's 24 and Delta's 3 could not be fetched. Drop an `only=` name whose capture holds no text before the paid read (Gavilan 4, Alameda 1, Lemoore 1).
-- **Renumbered courses need a crosswalk, not a looser match.** El Camino's filed records place few courses because 8 of 9 programs print new numbers (BUS 1A to BUS 150); #4021 maps title and units, cited, and leaves title matching as it was.
-- Spend on `main`: Crafton Hills $2.14 (26 records), Orange Coast $0.97 (14); Chabot's load used no new paid read. Diablo Valley's found-page read (46520468806) about $2.00, on its branch.
-
-## S759 (SkyPetrel, the CPL Queue routine's 06:12Z run of 2026-12-01): 131 rows on five open PRs, and main red twice
-
-Sam's evening session ran as S759 too (#4027, #4030, #4031 closed into #4032, #4032) and stopped about 03:11Z with no handoff; the routine's firing took the queue at 06:45Z under the same number. Four workers, one writer per college (the split is in `docs/session_760_handoff.md`). 127 new programs, 131 rows inserted and 16 replaced by reread, for about $7.60 in paid reads; every row is live, every receipt sits on an unmerged PR branch.
-
-| College | PR | Paid | Result |
-|---|---|---|---|
-| Diablo Valley | #4040 | (S758's read) | 20 found-page records loaded |
-| College of Alameda | #4040 | (S758's read) | 11 loaded |
-| Gavilan | #4040 | (S758's read) | 7 loaded; 06111 held, empty list |
-| Glendale | #4040 | $0.55 | 12 loaded |
-| Skyline | #4040 | $2.39 (46590587809) | 31 loaded; the load also inserted 45600, 45698, 45699 |
-| Lemoore | — | $0 | 0; 33017 rule B |
-| Irvine Valley | #4037 | $2.39 (46590378324) | 11 new, 13 replaced; keep-better restored 18364; 16 of 171 missing |
-| Long Beach City | #4038 | $0.15 (46592079970) | 45849, 45949 replaced; 02686 not sent; 23 of 391 missing |
-| Crafton Hills | #4039 | $0.17 (46594911879) | 11766 replaced; 41675 held |
-| Mt. San Antonio | #4041 | $0.79 | self-test 342/234/0/5; 14 read, 14 inserted |
-| Butte | #4041 | $0.11 | 159/150/0/13; 1, 1 |
-| Rio Hondo | #4041 | $0.28 | 279/263/0/9; 7, 7 |
-| Foothill | — | $0 | 65/42/0/0; 19 searched, none found |
-| Victor Valley | #4041 | $0.25 | 172/163/0/0; 5 read, 4 inserted (07547, 07558 held); also 04967 |
-| Fresno City | #4041 | $0.32 | 168/145/0/1; 5, 5; found_read shows 11 wrong, none read |
-| Norco | #4041 | $0.20 | 67/60/0/2; 5, 5 |
-
-(Self-test columns: tested, right, false, false off its own page.)
-
-- **A load posts older no-block records.** Skyline's load inserted three records read from index pages that earlier loads skipped (bar 9 to 10), and Victor Valley's one from a department landing page; `load_rows` posts a record with empty blocks though hard rule `no_record` names it. Each PR body carries the one-line delete; a person decides, default keep.
-- **A capture under the pages floor can still load on its records' own pages.** Skyline's capture answers 421 of 476 pages twice (0.884 against the 0.9 floor that holds a restaged capture); the conductor loaded each record on its own page (`d-skyline-loaded-under-pages-floor-s759`).
-- **A retarget can make a reread read as filed.** Crafton Hills' read needed `force=11766,41675` because S758's retarget marked both filed; 41675's own-page read fails coverage (ANTH 107 against ANTHRO 107), so the filed sibling-page record stays (`d-crafton-41675-sibling-record-stays-s759`). #4039 loosens two S758 tests that pinned the hand-retarget marks.
-- **Los Medanos' four units gaps are gaps noted.** 01531, 30466, 32029, 32030 print 60 units and a major of 24, 29, 18, 18 to 20 with no GE figure or electives rule; no printed figure reaches 60 (`d-list-minimum-units-refused-s748`).
-- **A scheduled census commit can break pinned tests.** `3acbcba9` (07:59Z) broke three Commons tests on `main` an hour after #4032's fix waited on its check (`p-census-commit-breaks-pinned-commons-tests-s759`).
-- **COBIx's check came once, six hours later.** #4032 was asked 06:18Z and merged by `cobi-cto` at 12:19Z; every data PR waited behind it. Ask early and batch (`f-cobix-check-arrives-hours-later-s759`).
-- **The five S758 memory receipts were applied** at about 06:55Z as committed; three summaries are dated as written (Pierce's migration, the read ranking, the COR-wave row).
-- Spend from committed accounts (collection only): Nov 28 $0.91; Nov 29 $8.02; Nov 30 $14.14.
+The S758 SkyShearwater and S759 SkyPetrel sections moved verbatim to `docs/program_requirements_harvest_lessons_archive_10.md`, *Moved at the S788 checkpoint*.
 
 ## S763 night (SkyNoddy, the CPL Queue routine's 06:12Z run of 2026-12-02): 34 rows for $1.91, and the page finder exhausted at the clean cohort
 
@@ -770,3 +731,10 @@ Free captures that gained nothing: Shasta 18146, 18147, 18152 (rule A, no text; 
 - **Delta (#4458) and Monterey Peninsula (#4459) loaded:** Delta read 20261209162753, run 48359604913, 1,469 live rows (ids 121563-123031); MPC read 20261209163629, run 48364207498, 2,459 live rows (1,226 SLO, 1,233 objective; ids 123032-125490), with COBIx's notes 5 and 6 on its receipt. Main merged into MPC once after Delta landed; its `.load` line stayed, and the push path filter compares before and after, so no second load ran.
 - **Pitfall:** the load workflow's github-actions receipt commit starts no `test` (the runs read action_required). The session's live-SELECT push onto the receipt is the next real change `branch_policy` asks for; keep the receipt's indent=1 JSON so that diff stays small.
 - Program source census shards 2 to 4 timed out on MPC's branch push (an external TimeoutError, noted on #4459). MPC hunt rows #4461 merged (recheck 2026-12-16); the label rename `newest_outline_prints_no_slos` merged as #4465.
+
+## S788 SkyHarrier (2026-12-09 to 12-10): stale live counts, a source found but not loaded, and main red on a new worklist title
+
+- **Live counts lag a load.** MPC and Delta showed SLOs 0 on the Commons because the live-counts block was read at 09:43Z, before their loads. A dispatched harvest-gap-census (run 48436830354, commit d6e5ac3d) put MPC at 928 and Delta at 874 SLO courses, group A. #4471 adds a `workflow_run` trigger so the census runs after every "Course outcomes load"; COBIx's follow-up: check (8) should also assert live-counts' `if` is main-only.
+- **Source found is its own group.** #4472 lands COBIx's 472-record `college_collection_paths` registry in `kb/reference/`; `kb/_cor_source_found.py` builds `kb/reference/cor_source_found.json` (25 colleges whose outline source is found but not loaded). COR still needed files them under group M `source_found` (locally I `none_found` 22 to 8, M 0 to 17), and Collect hunts gets kind `outline_source_found` (19 rows, owner "COBI (load PR)"). It answers step 1 of COBIx's freshness spec on #4455; items 3 to 6 are not started. COBIx's follow-up: carry the record's own evidence string beside the note pointer.
+- **A check pinned to a filing goes red when the live worklist grows.** CER procedures run a3dc2a3d added BIM, Concrete Construction and Project Management for Construction to the nosubj worklist that Sam's Dec 7 filing (#4299) does not name, and main went red. #4473 (`fixes-main`) makes the checks follow the live worklist; handover hosts no longer propose a registry link in COR still needed.
+- Live 01:2xZ 2026-12-10: 20,282 Active, 15,789 complete, 118 colleges; slo_courses 46,810, program_courses 88,736.

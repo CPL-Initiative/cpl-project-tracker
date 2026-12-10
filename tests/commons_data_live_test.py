@@ -537,7 +537,10 @@ check("(5) a key that only ends in a newline is stripped, so urllib never sees t
 # S788: a course-outcomes load recounts the live SLO counts (MPC and Delta sat at 0 for eight hours after loading).
 check("(8) a finished Course outcomes load starts the live recount, and the key's jobs keep their main-only if",
       (_on.get("workflow_run") or {}).get("workflows") == ["Course outcomes load"]
-      and (_on.get("workflow_run") or {}).get("types") == ["completed"])
+      and (_on.get("workflow_run") or {}).get("types") == ["completed"]
+      # COBIx on #4471: the name claims the main-only if, so pin it; a workflow_run must never reach the key elsewhere.
+      and str((wf.get("jobs") or {}).get("live-counts", {}).get("if", "")).strip() == "github.ref == 'refs/heads/main'",
+      (wf.get("jobs") or {}).get("live-counts", {}).get("if"))
 
 failed_n = [n for n, ok in results if not ok]
 print("\n%d/%d checks passed" % (len(results) - len(failed_n), len(results)))

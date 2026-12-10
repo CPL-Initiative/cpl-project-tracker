@@ -1,4 +1,4 @@
-{"schema":1,"college":"Coastline Community College","slug":"coastline_community","basis":"live","census_at":"2026-12-10 00:12Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Coastline Community College","slug":"coastline_community","basis":"live","census_at":"2026-12-10 08:32Z","correction_rules":true,"programs":[
 {"cn":"18050","title":"Business Administration","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"38557","title":"Management Skills for Retail","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"37793","title":"Preparation for College Writing","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},

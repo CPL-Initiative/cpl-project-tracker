@@ -1,4 +1,4 @@
-{"schema":1,"college":"Los Angeles Pierce College","slug":"los_angeles_pierce","basis":"live","census_at":"2026-12-10 00:12Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Los Angeles Pierce College","slug":"los_angeles_pierce","basis":"live","census_at":"2026-12-10 08:32Z","correction_rules":true,"programs":[
 {"cn":"36587","title":"Custodial Technician Preparation","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"33773","title":"Economics","award":"A.A- T Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"44232","title":"Environmental Science","award":"A.S. T Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},

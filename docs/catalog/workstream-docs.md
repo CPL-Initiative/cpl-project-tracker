@@ -15,7 +15,7 @@ related:
 
 Scopes, plans, specs, briefs and workstream handoffs — everything in `docs/` that is not a lessons doc or a session handoff.
 
-117 document(s).
+118 document(s).
 
 | Title | File | Created | Updated |
 |---|---|---|---|
@@ -80,10 +80,11 @@ Scopes, plans, specs, briefs and workstream handoffs — everything in `docs/` t
 | [MAP → Supabase datasets — Access query sequence, the reports to build, and the Supabase pass](../map_dataset_spec_for_malone.md) | `map_dataset_spec_for_malone.md` | 2026-08-11 | 2026-08-11 |
 | [Military (ACE) CR Reference — scope, measured before building](../military_cr_reference_scope.md) | `military_cr_reference_scope.md` | 2026-08-14 |  |
 | [Night run S786n, the 11:12Z firing of 2026-12-09 (San Diego Mesa's lookup pages; Madera's catalog edition)](../session_786n_2026-12-09.md) | `session_786n_2026-12-09.md` | 2026-12-09 | 2026-12-09 |
+| [Night run S788n, the 06:12Z firing of 2026-12-10 (Butte and Sequoias outlines: index, sample and full read in flight)](../session_788n_2026-12-10.md) | `session_788n_2026-12-10.md` | 2026-12-10 | 2026-12-10 |
 | [Noncredit & Learning-Partner CPL — a thinking document](../noncredit_cpl_thinking.md) | `noncredit_cpl_thinking.md` | 2026-08-05 |  |
 | [Noncredit CIP categories — scope, and the pathway that does not need the TOP](../noncredit_cip_category_scope.md) | `noncredit_cip_category_scope.md` | 2026-08-14 |  |
 | [Phrase scope — the measurement, and why GR is a one-line fix](../phrase_scope_analysis.md) | `phrase_scope_analysis.md` | 2026-08-19 |  |
-| [Program requirements harvest lessons — archive 10 (S747 onward)](../program_requirements_harvest_lessons_archive_10.md) | `program_requirements_harvest_lessons_archive_10.md` | 2026-11-29 | 2026-11-30 |
+| [Program requirements harvest lessons — archive 10 (S747 onward)](../program_requirements_harvest_lessons_archive_10.md) | `program_requirements_harvest_lessons_archive_10.md` | 2026-11-29 | 2026-12-10 |
 | [Program requirements harvest lessons — archive 2 (S360-S371)](../program_requirements_harvest_lessons_archive_2.md) | `program_requirements_harvest_lessons_archive_2.md` | 2026-10-15 | 2026-10-15 |
 | [Program requirements harvest lessons — archive 3 (S399-S415)](../program_requirements_harvest_lessons_archive_3.md) | `program_requirements_harvest_lessons_archive_3.md` | 2026-10-22 | 2026-10-30 |
 | [Program requirements harvest lessons — archive 4 (S419 onward)](../program_requirements_harvest_lessons_archive_4.md) | `program_requirements_harvest_lessons_archive_4.md` | 2026-11-08 | 2026-11-12 |
