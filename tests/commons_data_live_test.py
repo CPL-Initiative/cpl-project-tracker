@@ -507,7 +507,7 @@ check("(7) the push keeps the one concurrency group", wf.get("concurrency", {}).
 # S678 (COBIx's item 1b): dispatch-only let the live counts go unread from Nov 13 to 17, so it also runs on one daily
 # schedule; a schedule runs on main, where the keyed job is allowed, and passes no input (accept_active_shift stays off).
 _on = wf.get(True) or wf.get("on") or {}
-check("(7) the workflow runs on dispatch, one daily schedule and a land of records on main", sorted(_on.keys()) == ["push", "schedule", "workflow_dispatch"]
+check("(7) the workflow runs on dispatch, one daily schedule, a land of records on main and a finished course-outcomes load (S788)", sorted(_on.keys()) == ["push", "schedule", "workflow_dispatch", "workflow_run"]
       and [c.get("cron") for c in _on["schedule"]] == ["47 17 * * *"])
 # COB-30 item 2 (Sam's note of 2026-11-30): a land of records reaching main restamps the census, the headline's day and
 # collected_first; only main, only the records paths, and the nightly stays.
@@ -535,5 +535,9 @@ check("(5) a key that only ends in a newline is stripped, so urllib never sees t
       L.clean_key(DUMMY)[0] == DUMMY.strip() and "\n" not in L.clean_key(DUMMY)[0])
 
 failed_n = [n for n, ok in results if not ok]
+# S788: a course-outcomes load recounts the live SLO counts (MPC and Delta sat at 0 for eight hours after loading).
+check("(8) a finished Course outcomes load starts the live recount, and the key's jobs keep their main-only if",
+      (_on.get("workflow_run") or {}).get("workflows") == ["Course outcomes load"]
+      and (_on.get("workflow_run") or {}).get("types") == ["completed"])
 print("\n%d/%d checks passed" % (len(results) - len(failed_n), len(results)))
 sys.exit(1 if failed_n else 0)
