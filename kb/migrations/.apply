@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-09_sierra_chat_quota_and_privacy.sql
-name=s786_sierra_chat_quota_and_privacy
+file=kb/migrations/2026-12-10_s788n_sequoias_objectives_only_flag.sql
+name=s788n_sequoias_objectives_only_flag
