@@ -14,7 +14,7 @@
   "objective"
  ],
  "objectives_printed": null,
- "parser_fingerprint": "5f084099d2b80e2b7cdda099e3a72a34",
+ "parser_fingerprint": "491e736dd1885ce7df8e559a8424e3b4",
  "not_read": [],
  "at": "2026-12-10T06:49:09Z",
  "complete": true,
@@ -54,17 +54,26 @@
    "maps_to": null,
    "parsed_from": "pdf",
    "fingerprint": null,
-   "objectives": [],
-   "objectives_heading": null,
-   "objectives_lead": null,
-   "objectives_fingerprint": null,
-   "load_flag": null,
-   "why_none": "the outline printed no Course Outcomes heading",
+   "objectives": [
+    "Perform basic mathematic computations that involve adding, subtracting, multiplying and dividing whole numbers, decimals, fractions, and percentages.",
+    "Perform mathematic computations that involve business equations and formulas.",
+    "Understand how mathematics is used in the business environment.",
+    "Understand how mathematics is used as a decision-making tool.",
+    "Understand and perform mathematic computations involving simple interest, compound interest, consumer loans, bank reconciliations, and other banking applications.",
+    "Understand and perform mathematic computations involving annuities, stocks, bonds, and other investment-related applications.",
+    "Understand and perform mathematic computations involving insurance, depreciation, and other accounting applications.",
+    "Understand and perform mathematic computations related to wages, payroll taxes, and other payroll applications.",
+    "Understand and perform mathematic computations related to income taxes, property taxes, and other business related taxes.",
+    "Understand and perform mathematic computations that involve buying, selling, and other marketing applications."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The main concepts for this course will ask students to...",
+   "objectives_fingerprint": "f4b41181a24972e259fa5cfdf68f1e34",
+   "load_flag": "objectives_only_slo_link",
+   "why_none": "the outline prints a link where its SLOs would be; the link is not followed",
    "lines_naming_a_list": [
     "OUTCOMES:",
     "Course Objectives",
-    "Bus 295 - SLOs",
-    "BUS Outcomes",
     "SLO: http://cos.edu/CO318"
    ]
   },
@@ -95,18 +104,26 @@
    "maps_to": null,
    "parsed_from": "pdf",
    "fingerprint": null,
-   "objectives": [],
-   "objectives_heading": null,
-   "objectives_lead": null,
-   "objectives_fingerprint": null,
-   "load_flag": null,
-   "why_none": "the outline printed no Course Outcomes heading",
+   "objectives": [
+    "Identify relevant nutritional and fitness information related to health, performance and weight control.",
+    "Summarize the factors which influence energy expenditure in physical performance.",
+    "Analyze the roles of water and electrolytes in physical performance.",
+    "Identify the principles of temperature regulation in physical performance.",
+    "Apply principles of nutrition and exercise to weight control.",
+    "Evaluate the validity of nutritional information based on scientifically supported concepts.",
+    "Review supplement products currently available and evaluate them based on valid nutrition/science principles.",
+    "Identify types of eating disorders and athletes most at risk.",
+    "Utilize a nutrient database to plan and assess athletic diets."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The main concepts for this course will ask students to...",
+   "objectives_fingerprint": "2b0b754f55267d207eb7cb9cf4d0ae79",
+   "load_flag": "objectives_only_slo_link",
+   "why_none": "the outline prints a link where its SLOs would be; the link is not followed",
    "lines_naming_a_list": [
     "OUTCOMES:",
     "Course Objectives",
     "Institutional Outcomes",
-    "achieve their transfer and/or occupational objectives and to advance the economic growth and",
-    "outcomes",
     "SLO: http://cos.edu/CO318"
    ]
   },
@@ -137,17 +154,19 @@
    "maps_to": null,
    "parsed_from": "pdf",
    "fingerprint": null,
-   "objectives": [],
-   "objectives_heading": null,
-   "objectives_lead": null,
-   "objectives_fingerprint": null,
-   "load_flag": null,
-   "why_none": "the outline printed no Course Outcomes heading",
+   "objectives": [
+    "Analyze level of cardiovascular fitness by comparing target and resting heart rate.",
+    "Apply knowledge of the benefits of a cardiovascular fitness program.",
+    "Acquire a basic knowledge of the body and how to regulate weight gain/loss through proper exercise and diet."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The main concepts for this course will ask students to...",
+   "objectives_fingerprint": "f52552cdbe83b422e7fe7e407e88019e",
+   "load_flag": "objectives_only_slo_link",
+   "why_none": "the outline prints a link where its SLOs would be; the link is not followed",
    "lines_naming_a_list": [
     "OUTCOMES:",
     "Course Objectives",
-    "PEAC TracDat Outcomes",
-    "Aerobic Family SLO's",
     "SLO: http://cos.edu/CO318"
    ]
   },
@@ -178,19 +197,25 @@
    "maps_to": null,
    "parsed_from": "pdf",
    "fingerprint": null,
-   "objectives": [],
-   "objectives_heading": null,
-   "objectives_lead": null,
-   "objectives_fingerprint": null,
-   "load_flag": null,
-   "why_none": "the outline printed no Course Outcomes heading",
+   "objectives": [
+    "Use sight translation, consecutive interpretation, and simultaneous interpretation.",
+    "Utilize Spanish and English vocabulary to correctly interpret.",
+    "Memorize the roles of people involved in the courtroom hearing proceedings.",
+    "Discuss the ethical issues involved with interpreting."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The main concepts for this course will ask students to...",
+   "objectives_fingerprint": "80037781f1225822288acda7741eb541",
+   "load_flag": "objectives_only_slo_link",
+   "why_none": "the outline prints a link where its SLOs would be; the link is not followed",
    "lines_naming_a_list": [
     "OUTCOMES:",
     "Course Objectives",
     "Institutional Outcomes",
-    "Outcomes",
     "SLO: http://cos.edu/CO318"
    ]
   }
- ]
+ ],
+ "reparsed_at": "2026-12-10T06:51:20Z",
+ "reparsed_note": "The filed PDF text parsed again by pdf_parse, the read's own parser at the time of the reparse, and stamped with its fingerprint (S778: the content table's heading ends a list)."
 }

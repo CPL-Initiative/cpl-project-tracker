@@ -34,6 +34,18 @@
   "first_objective": "Demonstrate the ability to interpret primary and secondary sources and to compose an argument which uses them, as appropriate, for support.",
   "load_flag": null
  },
+ "PEAC_002": {
+  "outcomes": 0,
+  "objectives": 3,
+  "first_objective": "Analyze level of cardiovascular fitness by comparing target and resting heart rate.",
+  "load_flag": "objectives_only_slo_link"
+ },
+ "BUS_295": {
+  "outcomes": 0,
+  "objectives": 10,
+  "first_objective": "Perform basic mathematic computations that involve adding, subtracting, multiplying and dividing whole numbers, decimals, fractions, and percentages.",
+  "load_flag": "objectives_only_slo_link"
+ },
  "OLD_STYLE": {
   "outcomes": 0,
   "objectives": 3,

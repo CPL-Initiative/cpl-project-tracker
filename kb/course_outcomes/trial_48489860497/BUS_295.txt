@@ -1,6 +1,3 @@
-12. Business and Consumer Loans
-13. Taxes and Insurance
-14. Depreciation
 OUTCOMES:
 Course Objectives
 The main concepts for this course will ask students to... 
@@ -29,11 +26,4 @@ Understand and perform mathematic computations that involve buying, selling, and
 applications.
 10.
 1. MyMathLab - Stand alone Access Card by Pearson (with E-Book)  ISBN-10:0135027020
-Distance Ed
-DLA Form - Bus 295 
-Bus 295 - SLOs
-BUS Outcomes
-ORIGINATOR: Andy Hinojosa
-DATE: 10/04/2017
-Status: Launched page 3 of 3 Date Printed: 03/13/2018 
 SLO: http://cos.edu/CO318

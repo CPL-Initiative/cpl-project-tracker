@@ -1567,6 +1567,50 @@ def cos_items(lines: list[str]) -> tuple[list[str], list[str]]:
     return [x for x in clean if x], lead
 
 
+# The older outline (sample 2, run 48489860497: BUS 295 of 2018, PEAC 002 of 2017, SPAN 280 of 2015, HW 119 of 2014)
+# prints "OUTCOMES:", then "Course Objectives" with no colon, a lead line, and each objective with its number after
+# the text: at the line's end ("...weight control.1.") or, for a wrapped item, alone on the next line ("7."). The list
+# ends at "Institutional Outcomes" (the college's, never the course's) or "Assignments". Where its SLOs would be it
+# prints one line, "SLO: http://cos.edu/CO318", which is never followed.
+COS_OLD_HEAD = re.compile(r"^\s*Course\s+Objectives\s*$")
+COS_OLD_END = re.compile(r"^\s*(?:Institutional\s+Outcomes|Assignments|[A-Z][A-Z ,/&'()-]{3,}:.*)\s*$")
+COS_OLD_PAGE = re.compile(r"^\s*Status:.*\bpage \d+ of \d+\b", re.I)
+COS_OLD_NUMBER = re.compile(r"^(.*?)(\d{1,3})\.\s*$")
+COS_OLD_SLO_LINK = re.compile(r"^\s*SLOs?\s*:\s*\S*(?:https?://|www\.|cos\.edu)", re.I)
+
+
+def cos_old_objectives(lines: list[str]) -> tuple[list[str], str | None, int, int]:
+    """(objectives, lead, first line, the line after the last item) of an older outline; (-1, -1) when it prints no
+    "Course Objectives" line. An item closes at its own number, the next in order, printed after its text."""
+    start = next((i for i, x in enumerate(lines) if COS_OLD_HEAD.match(x)), None)
+    if start is None:
+        return [], None, -1, -1
+    items, buf, lead, last = [], [], None, start
+    for i in range(start + 1, len(lines)):
+        line = lines[i]
+        if COS_OLD_END.match(line):
+            break
+        if COS_OLD_PAGE.match(line) or not line.strip():
+            continue
+        if not items and not buf and lead is None and re.search(r"(?:\.\.\.|:)\s*$", line):
+            lead = _ws(line)
+            continue
+        m = COS_OLD_NUMBER.match(line)
+        if m and int(m.group(2)) == len(items) + 1:
+            if m.group(1).strip():
+                buf.append(m.group(1).strip())
+            text = ""
+            for part in buf:
+                text = _pdf_join(text, part) if text else part
+            for k, v in _COS_LIGATURES.items():
+                text = text.replace(k, v)
+            items.append(_ws(text))
+            buf, last = [], i
+        else:
+            buf.append(line.strip())
+    return [x for x in items if x], lead, start, last + 1
+
+
 def cos_pdf_parse(text: str) -> dict:
     """A Sequoias outline's SLOs and objectives from its PDF text, in the row fields pdf_parse files. An SLO section
     that prints a link and no numbered outcome files no outcomes and the flag."""
@@ -1576,12 +1620,17 @@ def cos_pdf_parse(text: str) -> dict:
     objectives, _ = cos_items(obj_lines)
     outcomes, slo_lead = cos_items(slo_lines)
     link_only = slo_printed and not outcomes and any(COS_LINK.search(x) for x in slo_lines)
+    obj_lead, obj_heading = None, "Course Objectives"
+    if not obj_printed and not slo_printed:
+        # The older outline: its objectives, and a link where its SLOs would be.
+        objectives, obj_lead, _, _ = cos_old_objectives(lines)
+        link_only = any(COS_OLD_SLO_LINK.match(x) for x in lines)
     shape = "list" if len(outcomes) > 1 else ("paragraph" if outcomes else "none")
     out = {"shape": shape, "heading": "Course Outcomes" if slo_printed else None, "lead": None,
            "outcomes": outcomes, "maps_to": None, "parsed_from": "pdf",
            "fingerprint": fingerprint(outcomes) if outcomes else None,
-           "objectives": objectives, "objectives_heading": "Course Objectives" if objectives else None,
-           "objectives_lead": None,
+           "objectives": objectives, "objectives_heading": obj_heading if objectives else None,
+           "objectives_lead": obj_lead if objectives else None,
            "objectives_fingerprint": fingerprint(objectives) if objectives else None,
            "load_flag": COS_LINK_FLAG if (link_only and objectives) else None}
     if link_only:
@@ -1621,6 +1670,13 @@ def host_page_text(report: str | None, text: str) -> str:
         if printed:
             keep.update(range(start, min(end + 1, len(lines))))
     if not keep:
+        _, _, start, end = cos_old_objectives(lines)
+        if start >= 0:
+            # The older outline: "OUTCOMES:" and its objectives to the line that ends them, and its SLO link line.
+            first = start - 1 if start and lines[start - 1].strip() == "OUTCOMES:" else start
+            keep.update(range(first, min(end + 1, len(lines))))
+            keep.update(i for i, x in enumerate(lines) if COS_OLD_SLO_LINK.match(x))
+            return "\n".join(lines[i] for i in sorted(keep)) + "\n"
         # Neither heading as the newer outlines print it (sample 2, run 48489306860: four outlines from 2018 or
         # older): the lines around each line that names outcomes or objectives, so a person can read the older
         # shape; a line with an email address is left out.
@@ -1629,12 +1685,14 @@ def host_page_text(report: str | None, text: str) -> str:
             keep.update(range(max(0, i - 3), min(len(lines), i + 26)))
         if not keep:
             return "[no line names outcomes or objectives in %d characters of PDF text]\n" % len(text or "")
-        return "\n".join(lines[i] for i in sorted(keep) if "@" not in lines[i]) + "\n"
+        return "\n".join(lines[i] for i in sorted(keep) if "@" not in lines[i]
+                         and not re.match(r"\s*(?:ORIGINATOR|Proposer|Name)\b", lines[i], re.I)) + "\n"
     return "\n".join(lines[i] for i in sorted(keep)) + "\n"
 
 
-COS_PARTS = ("cos_section", "cos_items", "cos_pdf_parse", "host_pdf_parse", "host_page_text")
-COS_PATTERNS = ("COS_OBJ_HEAD", "COS_SLO_HEAD", "COS_TABLE_HEAD", "COS_PAGE_HEAD", "COS_HEAD", "COS_ITEM", "COS_LINK")
+COS_PARTS = ("cos_section", "cos_items", "cos_old_objectives", "cos_pdf_parse", "host_pdf_parse", "host_page_text")
+COS_PATTERNS = ("COS_OBJ_HEAD", "COS_SLO_HEAD", "COS_TABLE_HEAD", "COS_PAGE_HEAD", "COS_HEAD", "COS_ITEM", "COS_LINK",
+                "COS_OLD_HEAD", "COS_OLD_END", "COS_OLD_PAGE", "COS_OLD_NUMBER", "COS_OLD_SLO_LINK")
 # A host that asks a read to stop at its first refusal (COBIx on #4474: stop at any 401, 403, 429 or challenge).
 STOP_AT_REFUSAL_HOSTS = {"www.cos.edu"}
 REFUSALS = (401, 403, 429)

@@ -114,11 +114,27 @@ check("a Sequoias trial's page file keeps the two sections alone: no proposer li
       and R.cos_pdf_parse(kept)["objectives"] == R.cos_pdf_parse(whole)["objectives"] and len(R.cos_pdf_parse(kept)["outcomes"]) == 3, kept[:200])
 check("an outline with neither heading files one line that says so",
       R.host_page_text(OUTLINES + "X.pdf", "Proposer:\nA Person person@cos.edu\n").startswith("[no line names"))
-older = R.host_page_text(OUTLINES + "X.pdf", "A Person person@cos.edu\nOBJECTIVES\nA. Swim.\n" + "x\n" * 40 + "the end\n")
-check("an older outline with neither heading files the lines around each line that names a list, no email line",
-      "OBJECTIVES" in older and "A. Swim." in older and "@" not in older and "the end" not in older, older[:80])
+older = R.host_page_text(OUTLINES + "X.pdf", "A Person person@cos.edu\nOriginator: A Person\nOBJECTIVES\nA. Swim.\n" + "x\n" * 40 + "the end\n")
+check("an outline in neither shape files the lines around each line that names a list, no email or originator line",
+      "OBJECTIVES" in older and "A. Swim." in older and "@" not in older and "A Person" not in older
+      and "the end" not in older, older[:80])
 check("another host's page file is its whole text",
       R.host_page_text("https://www.gavilan.edu/committee/curriculum/docs/cor/ACCT/ACCT_103.pdf", whole) == whole)
+peac = R.cos_pdf_parse(text("PEAC_002"))
+check("PEAC 002 (2017): the older shape, each objective closed by its own number after the text, a wrapped one whole",
+      peac["objectives"][2] == "Acquire a basic knowledge of the body and how to regulate weight gain/loss through "
+      "proper exercise and diet." and peac["objectives_lead"].startswith("The main concepts for this course")
+      and not any(x.rstrip().endswith(("1.", "2.", "3.")) and x[-3:-2].isdigit() for x in peac["objectives"]), peac["objectives"])
+check("PEAC 002: the SLO link line files no outcome, and says why", peac["outcomes"] == [] and peac["shape"] == "none"
+      and "link" in (peac.get("why_none") or ""), peac.get("why_none"))
+check("an older outline's Institutional Outcomes are never filed as the course's",
+      R.cos_pdf_parse("OUTCOMES:\nCourse Objectives\nSwim a lap.1.\nInstitutional Outcomes\nParticipate in active "
+                      "living.1.\nAssignments \n")["objectives"] == ["Swim a lap."])
+whole_old = "Topics\n" + text("PEAC_002").replace("SLO: http", "ORIGINATOR: A Person\nDATE: 02/24/2017\nSLO: http")
+kept_old = R.host_page_text(OUTLINES + "PEAC 002.pdf", whole_old)
+check("an older outline's page file keeps its objectives and its SLO link line, never the originator's name",
+      "ORIGINATOR" not in kept_old and "A Person" not in kept_old and "SLO: http" in kept_old
+      and R.cos_pdf_parse(kept_old)["objectives"] == peac["objectives"], kept_old)
 old = [n for n, w in EXPECT.items() if w.get("load_flag")]
 check("an outline with only a link where its SLOs would be is among the fixtures", bool(old), list(EXPECT))
 check("the flag is a bare snake_case word", R.COS_LINK_FLAG == "objectives_only_slo_link")
