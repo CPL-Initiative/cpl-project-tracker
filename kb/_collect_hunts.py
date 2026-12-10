@@ -38,6 +38,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _cor_source_found as SF  # noqa: E402  (a source found, not loaded: #4455)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join("kb", "status", "collect_hunts.json")
@@ -56,7 +59,7 @@ SKIP_EXEMPT = {
 
 RECHECK_DAYS = 7
 NIGHTLY = 1                 # a read fault or a hunt flag is rechecked by the next nightly read (Sam, 2026-12-02)
-OWNER = {"outline_source": "COBI (the nightly SLO read)", "outline_reread": "COBI (the nightly SLO read)",
+OWNER = {"outline_source": "COBI (the nightly SLO read)", "outline_source_found": "COBI (load PR)", "outline_reread": "COBI (the nightly SLO read)",
          "outline_verdict": "COBI (the nightly SLO read)", "outline_read_fault": "COBI (reader fix)",
          "outline_no_gain": "COBI (the source hunt)", "outline_trial_quiet": "COBI (reader fix)", "outline_trial_blocked": "Sam's lightning round", "outline_by_hand": "Sam's lightning round",
          "outline_index": "COBI (the nightly SLO read)"}
@@ -358,6 +361,7 @@ def build(root=ROOT):
     notes = S.ledger(kb)
     gains = S.reread_gains(kb) if hasattr(S, "reread_gains") else {}
     codes_of = S._record_codes(kb)
+    found = SF.load(root)   # a source found and not loaded (#4455); live SLOs outrank it (the queue's skip is no-SLOs)
     out = []
     for r in rows:
         name, why, state = r["college"], r.get("why") or "", r["state"]
@@ -406,6 +410,16 @@ def build(root=ROOT):
                         "frees": {"n": r.get("courses") or 0, "what": "courses"}, "from": "kb/course_outcomes/queue.json"})
         elif state == "skip" and name in SKIP_EXEMPT:
             continue   # a named exemption, with its reason: never a quiet skip
+        elif state == "skip" and name in found:
+            # A source found and not loaded (kb/reference/cor_source_found.json, #4455): its own kind, dated by the
+            # find, never "no source" (MPC and Delta read "no source" for days after their hand-overs).
+            f = found[name]
+            out.append({"kind": "outline_source_found", "college": name,
+                        "source": "Course outlines, %s" % (f.get("found") or "a source found"),
+                        "reason": "a source was found (%s) and is not loaded yet" % (f.get("method") or "a route").replace("_", " "),
+                        "found_on": f.get("found_on") or cdates.get(name), "evidence": f.get("evidence"),
+                        "frees": {"n": r.get("courses") or 0, "what": "courses"},
+                        "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)"})
         elif state == "skip":
             # Every skip is a hunt row (COBIx on #4110: Yuba and Woodland were skipped with none), whatever its reason.
             out.append({"kind": "outline_source", "college": name, "source": "Course outlines (SLOs and objectives)",

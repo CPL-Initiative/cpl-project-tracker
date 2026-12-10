@@ -1424,6 +1424,7 @@
      due for a recheck" named no source): "54 outline sites with no route, 27 with no reread to offer". */
   /* Each kind as [one, many], so a count of one reads "1 outline site", never "1 outline sites" (S770). */
   var HUNT_KIND = { outline_source: ["outline site with no route", "outline sites with no route"],
+    outline_source_found: ["outline source found, not loaded", "outline sources found, not loaded"],
     outline_reread: ["outline site with no reread to offer", "outline sites with no reread to offer"],
     outline_read_fault: ["outline read with a fault", "outline reads with a fault"],
     outline_verdict: ["outline site held by a verdict", "outline sites held by a verdict"],

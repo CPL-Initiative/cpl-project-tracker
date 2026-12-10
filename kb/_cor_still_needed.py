@@ -8,6 +8,7 @@ link alone. kb/_build_commons_data_status.py calls status() and writes the resul
 "cor_needed" key of kb/status/commons_data.json; commons_data.js draws the view from it.
 
 WHAT IT READS, committed files only:
+  kb/reference/cor_source_found.json     a source found and not loaded (generated from the college registry, #4455)
   kb/cor_routes.json                     the membership a person chose (Sam on a college, the
                                          Los Angeles library, the eLumen tiers, Los Rios, the routes
                                          a trial found, Evergreen Valley), each entry with its source
@@ -50,6 +51,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import loaded_outranks_notes as LO  # noqa: E402  (loaded outranks notes, S761)
+import _cor_source_found as SF  # noqa: E402  (a source found, not loaded: #4455)
 ROUTES = "kb/cor_routes.json"
 # The curated group a person holds: Sam asks these colleges himself, so loaded SLOs never move them; the rows print
 # their live figures instead (Person-settled wins, CLAUDE.md). Every other curated group yields to loaded SLOs.
@@ -74,7 +76,7 @@ DERIVED = [
      "defined": "The registry holds a course outline link and no SLOs are loaded on the college's Active-program courses."},
     {"id": "source_found", "letter": "M", "title": "COR source found, not loaded",
      "next": "The nightly SLO read builds the site's course index and loads what its outlines print; a hand-over or a load moves it on.",
-     "defined": "The course outline census found a public outline site, the registry holds no course outline link, and no SLOs are loaded on the college's Active-program courses."},
+     "defined": "No SLOs are loaded on the college's Active-program courses, and either kb/reference/cor_source_found.json names a source found (a hand-over, a branch or a recorded route, with its evidence) or the course outline census found a public outline site and the registry holds no course outline link."},
     {"id": "none_found", "letter": "I", "title": "No COR source found yet",
      "next": "COBI scouts each college for a public COR. Hand over a COR file or link if you have one.",
      "defined": "No course outline link in the registry and no SLOs loaded on the college's Active-program courses."},
@@ -174,6 +176,7 @@ def status(root: str, colleges: list, live: dict, outcomes: dict | None = None, 
     groups += [dict(d, url=None, colleges=[]) for d in DERIVED]
     gi = {g["id"]: g for g in groups}
     proposed = list(((routes.get("proposed_registry") or {}).get("rows")) or [])
+    found = SF.load(root)   # kb/reference/cor_source_found.json: a source found and not loaded (#4455)
     for c in colleges:
         lv = L.get(str(c["id"])) or {}
         oc = _outcomes(root, c, outcomes)
@@ -223,6 +226,16 @@ def status(root: str, colleges: list, live: dict, outcomes: dict | None = None, 
             gi["on_file_no_link"]["colleges"].append(row)
         elif slo:
             gi["on_file" if st["done"] else "on_file_gap"]["colleges"].append(row)
+        elif c["name"] in found:
+            # A source found on a hand-over, a branch or a bot's route, and not loaded: group M, never "none found"
+            # (#4455: Monterey Peninsula and Delta read "no source" for days after their hand-overs). Ahead of the
+            # census's blocked label: a hand-over answers a sign-in. Loaded SLOs (above) outrank the entry.
+            f = found[c["name"]]
+            row["url"] = f.get("found")
+            row["note"] = "Found%s (%s); not loaded yet." % (" " + f["found_on"] if f.get("found_on") else "",
+                                                            (f.get("method") or "a route").replace("_", " "))
+            row["evidence"] = f.get("evidence")
+            gi["source_found"]["colleges"].append(row)
         elif blocked:
             row["note"] = "Its " + (row["system"] or "curriculum system") + " " + ACCESS_WORDS[blocked] + "."
             row["access"] = blocked

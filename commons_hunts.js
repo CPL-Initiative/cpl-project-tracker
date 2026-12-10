@@ -16,6 +16,7 @@
   var TITLE = "Sources COBI cannot read";
   var KIND = {
     outline_source: "No machine route to its course outlines",
+    outline_source_found: "A source found, its outlines not loaded yet",
     outline_reread: "Outlines loaded, courses left, no reread to offer",
     outline_verdict: "Held by a recorded verdict",
     outline_read_fault: "Its newest read has pages that did not answer",
