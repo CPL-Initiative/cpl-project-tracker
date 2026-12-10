@@ -297,6 +297,12 @@ const posts = (m) => m.writes.filter((x) => x.method === "POST" && /\/rest\/v1\/
     check("F ⭐ library_publish.py refuses the same pages before it writes a new piece (the second gate), and passes a clean one",
       flags.slice(0, bypass.length).every(Boolean) && flags[bypass.length] === false, py);
     // The revision path too (COBIx's second note on #3077): the same strings sent in as edits to a real public page.
+    // Sam, 2026-12-10 (S790): a draft cut off at max_tokens said "The model's JSON did not parse." twice.
+    check("F ⭐ an answer cut off at max_tokens is named as too long, with what to do; a finished one is not",
+      /ran longer than one draft can write/.test(np.cutOffError("max_tokens") || "") && /Change what you asked/.test(np.cutOffError("max_tokens") || "") &&
+      np.cutOffError("end_turn") === null && np.cutOffError(undefined) === null);
+    check("F ⭐ the function checks for a cut-off answer before it parses one",
+      /const cut = cutOffError\(out\?\.stop_reason\);\s*if \(cut\) return \{ error: cut \};/.test(fs.readFileSync("chatbox/supabase/functions/library-revise-draft/index.ts", "utf8")));
     const ae = await import("../chatbox/supabase/functions/library-revise-draft/apply_edits.mjs");
     const live = fs.readFileSync("library/ell-iet-cpl-starting-points/index.html", "utf8");
     const anchor = (live.match(/<h1[^>]*>[^<]{3,}<\/h1>/) || [""])[0];

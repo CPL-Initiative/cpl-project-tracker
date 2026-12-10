@@ -13430,6 +13430,10 @@
     { val: "", label: "All institutions" },
     { val: "met", label: "Met all three minimum conditions" },
     { val: "unmet", label: "Not yet met all three" },
+    // Sam, 2026-12-10: "add a filter for 'Not Confirmed Yet'". The participation confirmation alone: no
+    // confirmed row on file, an institution awaiting CPL Initiative confirmation included (it is not yet
+    // confirmed). It reads condCardState("part"), the state the Confirmed participation card and the pie read.
+    { val: "part_no", label: "Not confirmed yet", part: true },
     { val: "nc_yes", label: "Noncredit CPL Lead attested", nc: true },
     { val: "nc_no", label: "Noncredit CPL Lead not yet attested", nc: true }
   ];
@@ -13518,7 +13522,7 @@
   }
   function condFilterChoices() {
     var nc = ncOutcomesMode() && ncCoordShown();
-    var list = COND_FILTERS.filter(function (f) { return !f.nc || nc; });
+    var list = COND_FILTERS.filter(function (f) { return (!f.nc || nc) && (!f.part || partShown()); });
     // A pressed card is the filter's choice while it holds, so the menu says what the table shows.
     var d = cardOfFilter(state.condFilter);
     if (d) list = list.concat([{ val: "c_" + d.key, label: cardLabel(d) }]);
@@ -13536,6 +13540,8 @@
   function condFilterKeeps(r, v) {
     var card = cardOfFilter(v);
     if (card) return condCardState(card.key, r) === true;
+    // An institution still loading, or one the confirmation does not apply to, is in no list.
+    if (v === "part_no") return condCardState("part", r) === false;
     if (v === "met" || v === "unmet") {
       var g = baselineGate(r.college);
       if (g.pending) return false;

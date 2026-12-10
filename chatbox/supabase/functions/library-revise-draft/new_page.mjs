@@ -16,6 +16,18 @@ const MAX_MAIN = 400000;
 
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+// A draft the model could not finish (Sam, 2026-12-10, S790: "tried drafting this twice but get this error"). The New
+// Exhibit Module Training Guide, 26,477 characters with 12 pictures, ran both tries to max_tokens (16,000 out of
+// 16,000, logged): the answer stopped mid-page and the message blamed the JSON. A cut-off answer is named as one, with
+// what to do, before any parse is tried. The cap stays: each try already took about two minutes, near the edge
+// function's limit on how long a reply may take to start.
+export function cutOffError(stopReason) {
+  if (stopReason !== "max_tokens") return null;
+  return "The page ran longer than one draft can write, so the draft stopped partway. Ask for a shorter page with " +
+    "Change what you asked (for example, a short section per part, with the full document as a download), or split " +
+    "the piece in two.";
+}
+
 // The model's answer: {"title","description","main","published","summary"}.
 export function parseNewAnswer(text) {
   const s = String(text || "");
