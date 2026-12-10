@@ -1642,8 +1642,11 @@ def cos_pdf_parse(text: str) -> dict:
             out["slo_section_as_printed"] = slo_lines[:6]
     if not outcomes or not objectives:
         # A full read files no page text, so a row short of a list keeps the lines that name one, for the reader's fix.
+        # A line with an email address or a proposer's or originator's name is left out, as host_page_text leaves
+        # it out: this list is the one place a contact line could reach a filed row (COBIx on #4485).
         out["lines_naming_a_list"] = [x.strip()[:120] for x in lines
-                                      if re.search(r"outcome|objective|\bSLOs?\b", x, re.I)][:8]
+                                      if re.search(r"outcome|objective|\bSLOs?\b", x, re.I) and "@" not in x
+                                      and not re.match(r"\s*(?:ORIGINATOR|Proposer|Name)\b", x, re.I)][:8]
     return out
 
 

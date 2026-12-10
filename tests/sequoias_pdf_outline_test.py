@@ -142,6 +142,12 @@ other = {"report": "https://www.gavilan.edu/committee/curriculum/docs/cor/ACCT/A
 check("a row from another host comes back as it was", R.host_pdf_parse(other, text(old[0])) == other)
 gone = {"report": OUTLINES + "X.pdf", "status": 404, "outcomes": []}
 check("a row that did not answer 200 comes back as it was", R.host_pdf_parse(gone, "") == gone)
+# A row short of a list keeps the lines that name one; a contact line never rides along (COBIx on #4485).
+contact = R.cos_pdf_parse("Proposer: Pat Example, Outcomes Coordinator\nORIGINATOR: Pat Example (objectives)\n"
+                          "pat.example@cos.edu SLO lead\nName of the objectives committee chair\n"
+                          "Units: 3\nCourse objectives are on file\n")
+check("a row short of a list keeps the lines naming one, never an email, proposer, originator or name line",
+      contact.get("lines_naming_a_list") == ["Course objectives are on file"], contact.get("lines_naming_a_list"))
 
 # 5. the fingerprint, and Gavilan's filed reads
 base = R.parser_fingerprint("https://rccd.curriqunet.com/")
