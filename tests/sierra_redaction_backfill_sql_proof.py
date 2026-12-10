@@ -69,6 +69,8 @@ def header_checks():
     check("the prose states the declared counts", n_chat and n_fb and format(n_chat, ",") in body
           and ("sierra_feedback %d of" % n_fb) in body, (n_chat, n_fb))
     check("no transaction control in the file", M.transaction_control(body) is None)
+    check("the file raises when any row is left unscrubbed (COBIx #4500 note a)",
+          re.search(r"if left_chat > 0 or left_fb > 0 then\s+raise exception", body) is not None)
 
 
 def main():

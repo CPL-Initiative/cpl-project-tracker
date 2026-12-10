@@ -80,6 +80,11 @@ begin
       or response is distinct from public.sierra_redact_pii(response)
       or note     is distinct from public.sierra_redact_pii(note);
 
+  -- COBIx #4500 note (a): fail rather than record a partial scrub. The raise rolls back the whole file, receipt included.
+  if left_chat > 0 or left_fb > 0 then
+    raise exception 'sierra redaction backfill left % chat and % feedback rows unscrubbed; nothing applied', left_chat, left_fb;
+  end if;
+
   insert into public.sierra_redaction_backfill_receipt
     (migration, chat_interactions_rows_scrubbed, sierra_feedback_rows_scrubbed,
      chat_interactions_rows_left_unscrubbed, sierra_feedback_rows_left_unscrubbed)
@@ -87,4 +92,4 @@ begin
 end $$;
 
 -- Read-back (counts only): select * from public.sierra_redaction_backfill_receipt order by id desc limit 1;
--- The two *_left_unscrubbed columns must be 0.
+-- The two *_left_unscrubbed columns are always 0: the file raises otherwise.
