@@ -1,10 +1,16 @@
 name: COBIx merge
 
-# Merge a tracker pull request once COBIx has cleared it and its `test` passed (S759, 2026-12-01, in session:
+# Merge a tracker pull request once its `test` passed and its tier is cleared (S759, 2026-12-01, in session:
 # "When a PR has green required checks and a cobi-cto 'No blockers' comment on its head, it merges on its own
 # (squash)"; "Its No blockers carries over to a new head that only merges main"). scripts/cobix_merge.py holds every
 # rule (its docstring lists them; COBIx's review on #4043 hardened them): the anchored `Verdict: No blockers on <sha>`
 # line, the holds for COBIx's three, a red main, a review that requests changes and the `hold` label.
+#
+# The tiered gate (Sam, 2026-12-10, about 3:10 PM PT, S791): a high-risk PR (migrations and any .sql, the funding
+# figures and text colleges see, data-write apply paths, security (auth, RLS, sign-in, reviewer lists, the Edge
+# Functions), these workflows and the gate script, or the `cobix-review`
+# label; HIGH_RISK_PATHS in the script is the one list) still waits for COBIx's verdict; every other PR merges on a
+# green `test` and the session's Ready line naming its head. Each sweep line names the PR's tier and matched path.
 #
 # It merges with secrets.MERGE_BOT_TOKEN only. A merge made with the built-in token starts no workflow, and about
 # thirty run on a push to main (the outcomes load and the migration apply among them), so without that secret the
@@ -17,8 +23,9 @@ name: COBIx merge
 #
 # A sweep starts on:
 #   - a cobi-cto comment on a PR (its verdict);
-#   - a session's own "Ready for COBIx review on <head>" comment (samueltlee), so a PR COBIx cleared as a draft merges
-#     once a session marks it ready and says so. This replaces the pull_request_target trigger on ready_for_review
+#   - a session's own Ready comment (samueltlee: "Ready for COBIx review on <head>" or "Ready to merge on <head>"), so
+#     a low-risk PR merges on it and a PR COBIx cleared as a draft merges once a session marks it ready and says
+#     so. This replaces the pull_request_target trigger on ready_for_review
 #     (S770, #4134): GitHub's default policy restricts pull_request_target on public repositories, so all six of its
 #     runs ended in startup_failure (47221242743 first, 47229575816 last). The comment body is read in the job's `if`
 #     only, never in a shell step;
@@ -50,12 +57,12 @@ permissions:
 
 jobs:
   decide:
-    # A comment starts a sweep only from cobi-cto, or from samueltlee when it opens "Ready for COBIx review"; a JS
+    # A comment starts a sweep only from cobi-cto, or from samueltlee when it opens "Ready "; a JS
     # tests run only on a pull request or a push to main.
     if: >-
       (github.event_name != 'issue_comment' || (github.event.issue.pull_request
         && (github.event.comment.user.login == 'cobi-cto'
-          || (github.event.comment.user.login == 'samueltlee' && startsWith(github.event.comment.body, 'Ready for COBIx review')))))
+          || (github.event.comment.user.login == 'samueltlee' && startsWith(github.event.comment.body, 'Ready ')))))
       && (github.event_name != 'workflow_run' || (github.event.workflow_run.event == 'pull_request'
         || (github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main')))
     concurrency:
