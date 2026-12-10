@@ -1,0 +1,135 @@
+Course Outline
+Catalog Description
+HVAC 11 - Introduction to HVACR
+Transfer Status: CSU
+Corequisite: ITEC 55, HVAC 12, HVAC 13
+
+Unit(s): 4.00
+Lecture: 34.00 Contact hours/68.00 Out of class hours/102.00 Total hours/2.00 Unit(s)
+Lab: 102.00 Contact hours/0.00 Out of class hours/102.00 Total hours/2.00 Unit(s)
+Total: 136.00 Contact hours/68.00 Out of class hours/204.00 Total hours/4.00 Unit(s)
+Course Description:
+This course is designed to teach the introduction to Heating, Ventilation, Air Conditioning and Refrigeration (HVACR) as an industrial trade. Emphasis will be placed on developing basic safety skills, trade math, and the terminology, history, and future of the HVACR industry. These areas of instruction will be applied in several hands-on performance lab exercises. This course is part of the National Center For Construction Education and Research (NCCER) Heating, Ventilation, and Air Conditioning curriculum qualification.
+Objectives
+Upon successful completion of this course, the student should be able to:
+Practice safety skills that are required on job-sites.
+Explain the basic principles of heating, ventilation, air conditioning, and refrigeration.
+Describe the principles that guide HVAC installation and service techniques.
+Identify career paths available in the HVAC trade.
+Convert units of measurement from the inch-pound system to the metric systems, and vice-versa.
+Course Content
+Topic Titles / Suggested Time Topic
+Lecture
+Topics	Lec Hrs
+
+
+Introduction and Safety
+
+	3.50
+
+
+Industry History
+
+	5.50
+
+
+Industry Future
+
+	5.50
+
+
+Industry Terminology
+
+	5.00
+
+
+Trade Math
+
+	5.00
+
+
+Safety in the field
+
+	6.50
+
+
+Business Communication
+
+	3.00
+Total Hours:	34.00
+Lab
+Topics	Lab Hrs
+
+
+Introduction and Safety
+
+	6.00
+
+
+Industry History
+
+	12.00
+
+
+Industry Future
+
+	12.00
+
+
+Industry Terminology
+
+	12.00
+
+
+Trade Math
+
+	20.00
+
+
+Safety in the field
+
+	20.00
+
+
+Business Communication
+
+	20.00
+Total Hours:	102.00
+Methods of Instruction
+Demonstrations
+Homework: Students are required to complete two hours of outside-of-class homework for each hour of lecture
+Laboratory Experiments
+Lecture
+Multimedia Presentations
+Methods of Evaluation
+Exams/Tests
+Quizzes
+Homework
+Lab Projects
+Examples of Assignments
+Reading Assignments
+
+Read the module on field safety and be prepared to discuss in class.
+
+Read assigned trade journal article and be prepared to discuss in class.
+
+Writing Assignments
+
+Write an order of operations for service techniques used as it relates to field inspections of equipment.
+
+Write a two-page essay, explaining how the trade journal article can be implemented in workplace safety and how it relates to the class.
+
+Out-of-Class Assignments
+
+Research online the proper process for setting up an electrical circuit using manufactures publications and be prepared to discuss in class.
+
+Research OSHA publications for the use and safety of power tools properly and write a one-page essay.
+
+Recommended Materials of Instruction
+National Center for Construction Education and Research (NCCER) . (2018). Heating, Ventilating, and Air Conditioning - Level 1. Pearson Education INC, . .
+Other Learning Materials
+All tools listed in the HVACR Program Guide.
+Minimum Qualifications
+Air Cond,Refrig,Heating, or Industrial Technology
+Created/Revised by: Williams, Tom
+Date:02/25/2019
