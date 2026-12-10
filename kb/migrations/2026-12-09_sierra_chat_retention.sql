@@ -1,3 +1,13 @@
+-- APPLIED 2026-12-10 17:29Z by S790 through the Supabase apply_migration tool (Sam approved the prompt), as
+-- 2026_12_09_sierra_chat_retention, on COBIx's go on #4439 (17:21Z): cron.job is owned by supabase_admin, so neither
+-- the runner's backup trigger nor its schedule write can run from the migration role; Sam's 7:33 AM PT rule allows a
+-- connector write the runner truly cannot do. Not for kb/migrations/.apply. This file is the record of what ran.
+-- Receipt (live read, 2026-12-10 17:29Z): cron.job holds exactly 2 jobs, both active:
+--   1 sierra-chat-retention   '17 3 * * *'  delete from public.chat_interactions where created_at < now() - interval '90 days'
+--   2 sierra-chat-quota-sweep '27 3 * * *'  delete from public.chat_quota where day < current_date - 7
+-- chat_interactions then held 11,762 rows, 3,404 of them older than 90 days; the first nightly run (03:17 UTC Dec 11)
+-- deletes those. Next-morning check: 0 rows older than 90 days, posted on #4439.
+--
 -- declared-rows: cron.job 2
 --
 -- Sierra chat log retention (#4439): 90 days, ruled by Sam 2026-12-09 5:31 AM PT (ruling 1: keep chat text 90 days,
