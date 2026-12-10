@@ -9,6 +9,7 @@ The lock is the branch claude/queue-lock on origin. Its tip commit's message is 
   python3 scripts/queue_lock.py release NAME   always exit 0; frees the lock only when NAME holds it ("not ours, left
                                                as is" otherwise). The last step of every run that took the lock; a run
                                                that got exit 3 never runs it. Acquire and release take the same NAME.
+  Any other command, or a missing NAME: exit 2, prints the usage line and touches nothing (#4498).
 
 Every write is --force-with-lease on the tip just read, so two runs starting in the same seconds cannot both take it.
 
