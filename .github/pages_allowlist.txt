@@ -94,6 +94,9 @@ withhold kb/exhibit_blocker_scope.json
 withhold kb/exhibit_blocker_rules_list.json
 withhold kb/row_audit/*.md
 # Data-write receipts (Rule 10 a2): 2.0 GB of the 2.9 GB site on 2026-11-10 (COBIx on #3077).
+# Raw course-outline reads (grok_<slug>/read_*.json, trial_<run>/, per-college reads): 221 MB and about 10 MB a wave,
+# never fetched by a page. Over GitHub Pages' 1 GB limit on Dec 10, 2026 (#4533, COBIx). Only queue.json is published.
+withhold kb/course_outcome*
 withhold kb/receipts
 # Session reports (S761, the hidden-blockers sweep): internal working notes, no page reads them.
 withhold kb/reports
@@ -393,7 +396,7 @@ publish kb/college_short_names.json
 publish kb/common_courses_era.json
 publish kb/control_number_audit
 publish kb/cos_matches.json
-publish kb/course_outcomes
+publish kb/course_outcomes/queue.json
 publish kb/course_outline_census
 publish kb/course_outline_index
 publish kb/cpl_ai
