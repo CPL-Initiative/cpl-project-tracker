@@ -19,9 +19,11 @@
   var RPC = SUPABASE_URL + "/rest/v1/rpc/cpl_library_public";
   var KIND = { visual: "Visual", deck: "Slides", film: "Film", document: "Document", spreadsheet: "Spreadsheet" };
   var OPEN = { visual: "Open the visual", deck: "Open the slides", film: "Watch the film", document: "Open the document", spreadsheet: "Open the spreadsheet" };
-  var FOR_KIND = { college: "College", district: "District", agency: "Agency", vendor: "Vendor", co: "Chancellor's Office", other: "Other" };
-  var FOR_PLURAL = { college: "Colleges", district: "Districts", agency: "Agencies", vendor: "Vendors", co: "Chancellor's Office", other: "Other" };
-  var FOR_ORDER = ["college", "district", "agency", "vendor", "co", "other"];
+  var FOR_KIND = { college: "College", district: "District", agency: "Agency", vendor: "Vendor", co: "Chancellor's Office", community: "Student/Community", other: "Other" };
+  var FOR_PLURAL = { college: "Colleges", district: "Districts", agency: "Agencies", vendor: "Vendors", co: "Chancellor's Office", community: "Students and community", other: "Other" };
+  // Student/Community (Sam, S789, 2026-12-10: "add an audience choice \"Student/Community\""): a piece made for
+  // students or the public at large; its name is optional (a cohort, a program, a community group).
+  var FOR_ORDER = ["college", "district", "agency", "vendor", "co", "community", "other"];
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var HERO_MS = 7000;
   var state = { rows: null, error: null, q: "", forName: "all", sort: "recent" };

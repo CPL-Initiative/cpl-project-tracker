@@ -124,9 +124,11 @@
   // Kind reads "Video" for a film everywhere in the interface (Sam, 2026-12-02, relayed by COBIx); the database value
   // stays kind = film.
   var KIND = { visual: "Visual", deck: "Deck", film: "Video", document: "Document", spreadsheet: "Spreadsheet" };
-  var FOR_KIND = { college: "College", district: "District", agency: "Agency", vendor: "Vendor", co: "Chancellor's Office", other: "Other" };
-  var FOR_PLURAL = { college: "Colleges", district: "Districts", agency: "Agencies", vendor: "Vendors", co: "Chancellor's Office", other: "Other" };
-  var FOR_ORDER = ["college", "district", "agency", "vendor", "co", "other"];
+  var FOR_KIND = { college: "College", district: "District", agency: "Agency", vendor: "Vendor", co: "Chancellor's Office", community: "Student/Community", other: "Other" };
+  var FOR_PLURAL = { college: "Colleges", district: "Districts", agency: "Agencies", vendor: "Vendors", co: "Chancellor's Office", community: "Students and community", other: "Other" };
+  // Student/Community (Sam, S789, 2026-12-10: "add an audience choice \"Student/Community\""): a piece made for
+  // students or the public at large; its name is optional (a cohort, a program, a community group).
+  var FOR_ORDER = ["college", "district", "agency", "vendor", "co", "community", "other"];
   // MAP's list of colleges (map_colleges, the college and district identity lane): the
   // For picker offers these names, so a piece's college matches the CPL Pathways pick.
   var NAMES_URL = SUPABASE_URL + "/rest/v1/map_colleges?select=college_name,entity_kind,district&entity_kind=in.(college,continuing_education)&order=college_name.asc";
@@ -1239,7 +1241,7 @@
       : "";
     var list = kind === "college" ? ' list="lib-names-colleges"' : kind === "district" ? ' list="lib-names-districts"' : "";
     var name = kind
-      ? '<div class="lib-field"><label for="' + p + '-forname">For</label><input id="' + p + '-forname" type="text" maxlength="200"' + list + ' value="' + esc(r.for_name || "") + '" placeholder="' + (kind === "college" ? "Start typing the college\'s name" : "The entity\'s name") + '"></div>'
+      ? '<div class="lib-field"><label for="' + p + '-forname">For</label><input id="' + p + '-forname" type="text" maxlength="200"' + list + ' value="' + esc(r.for_name || "") + '" placeholder="' + (kind === "college" ? "Start typing the college\'s name" : kind === "community" ? "Optional: a cohort, program or group" : "The entity\'s name") + '"></div>'
       : "";
     return sel + cat + name;
   }

@@ -547,7 +547,7 @@ block("(11)", function () {
     check("(11) an Other record shows its typed category", /Made for Union · For Ironworkers Local 433/.test(doc.getElementById("lib-t-f3").closest("article").textContent));
     check("(11) a record made for no one entity says nothing of it", !/Made for/.test(doc.getElementById("lib-t-a5").closest("article").textContent));
     const forBtns = Array.prototype.map.call(m.root.querySelectorAll("[data-madefor]"), function (b) { return b.getAttribute("data-madefor"); });
-    check("(11) Made for offers the five types, and Other because an Other piece exists", forBtns.join(",") === "all,college,district,agency,vendor,co,other", forBtns.join(","));
+    check("(11) Made for offers the six types (Student/Community since S789), and Other because an Other piece exists", forBtns.join(",") === "all,college,district,agency,vendor,co,community,other", forBtns.join(","));
     click(m.w, m.root.querySelector('[data-madefor="agency"]'));
     check("(11) Agencies shows the agency piece alone", m.root.querySelectorAll(".lib-item").length === 1 && /Showing 1 of 4/.test(m.root.textContent));
     click(m.w, m.root.querySelector('[data-madefor="all"]'));
@@ -706,9 +706,9 @@ block("(11c)", function () {
 });
 block("(11d)", function () {
   check("(11d) the schema holds the three made-for columns under one check", /add column if not exists for_kind/.test(SQL) && /add column if not exists for_category/.test(SQL) && /add column if not exists for_name/.test(SQL) && /cpl_library_for_ck/.test(SQL));
-  check("(11d) Other needs its category, a name needs a type, and the five types are named",
+  check("(11d) Other needs its category, a name needs a type, and the six types are named",
     /\(for_kind is not distinct from 'other'\) = \(for_category is not null\)/.test(SQL) && /for_name is null or for_kind is not null/.test(SQL) &&
-    /for_kind in \('college', 'district', 'agency', 'vendor', 'co', 'other'\)/.test(SQL));
+    /for_kind in \('college', 'district', 'agency', 'vendor', 'co', 'community', 'other'\)/.test(SQL));
   const M = loadModule({}).M;
   check("(11d) the pair's slug follows the first twelve", M._collegeSlug("Mt San Antonio College") === "mt-san-antonio" && M._collegeSlug("San Bernardino Valley College") === "san-bernardino-valley" && M._collegeSlug("College of Alameda") === "college-of-alameda");
   check("(11d) who a piece is made for reads in words", M._forLine({ for_kind: "co" }) === "Made for Chancellor's Office" && M._forLine({ for_kind: "other", for_category: "Union", for_name: "Local 433" }) === "Made for Union · For Local 433" && M._forLine({}) === "");
