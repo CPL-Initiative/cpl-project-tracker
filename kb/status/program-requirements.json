@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-10T02:03:04Z",
+  "written_at": "2026-12-10T16:04:25Z",
   "session": 789,
   "moniker": "SkyKestrel",
   "run": "Sam's session",
@@ -1530,7 +1530,7 @@
   "next_run": {
     "name": "CPL Queue",
     "every_hours": 1,
-    "at": "2026-12-10T06:12:00Z"
+    "at": "2026-12-11T06:12:00Z"
   },
   "harvest": {
     "day": "2026-12-10",
@@ -1560,7 +1560,7 @@
       ],
       "outcomes": {
         "slo": [
-          46810,
+          49355,
           88736
         ],
         "plo": [

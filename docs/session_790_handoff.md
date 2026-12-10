@@ -27,7 +27,7 @@ Spend: not available; 2026-12-10T12:40Z to 2026-12-10T15:42Z.
 2a. **Work order (2026-11-20):** collection first, data waves before fixes (`r-collection-first-sam-2026-11-20`,
    `r-collect-for-mids-work-order-sam-2026-11-20`).
 3. **Merge order now:** #4514 (records the scrub's backup drop), #4515 (enables pg_cron alone), then this
-   checkpoint's PR. #4507 (`d2f0f1bc`) and #4479 merged.
+   checkpoint's PR. #4507 (`d2f0f1bc`) and #4479 merged. The `library-revise-draft` deploy for #4507 was dispatched at sign-off (`cpl-chat-deploy.yml`, function=library-revise-draft): confirm the run succeeded, then try Make the draft on the ELL piece.
 
 ## What S789 shipped
 
