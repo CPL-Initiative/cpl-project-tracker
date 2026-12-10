@@ -15,9 +15,9 @@
   "state_list": "coci_lookup_data.js (band and category where a catalog is not filed)",
   "outcomes_compare": "kb/status/mid_outcomes_compare_2026-12-09.json.gz",
   "outcomes_compare_rows": 112595,
-  "outcomes_reads_rows": 115574,
+  "outcomes_reads_rows": 118287,
   "outcomes_current": false,
-  "outcomes_stale_mids": 2
+  "outcomes_stale_mids": 6
  },
  "folds_not_applied": {
   "n": 3,
@@ -714,12 +714,10 @@
       "VOCE": 1
      },
      "shape": "splits along code",
-     "outcomes": {
-      "class": "Not enough text",
-      "level": null
-     },
+     "outcomes": null,
      "reasons": [
-      "1 category has no common code"
+      "1 category has no common code",
+      "the outcomes comparison has not run on the current reads (1 member read since)"
      ],
      "held": [
       [
@@ -1127,7 +1125,8 @@
      "shape": "splits along code",
      "outcomes": null,
      "reasons": [
-      "1 category has no common code"
+      "1 category has no common code",
+      "the outcomes comparison has not run on the current reads (1 member read since)"
      ],
      "held": [
       [
@@ -1237,7 +1236,8 @@
      "shape": "splits along code",
      "outcomes": null,
      "reasons": [
-      "2 category has no common code"
+      "2 category has no common code",
+      "the outcomes comparison has not run on the current reads (1 member read since)"
      ],
      "held": [
       [
@@ -1398,7 +1398,8 @@
      "shape": "splits along code",
      "outcomes": null,
      "reasons": [
-      "1 category has no common code"
+      "1 category has no common code",
+      "the outcomes comparison has not run on the current reads (1 member read since)"
      ],
      "held": [
       [
@@ -2749,7 +2750,7 @@
       "17 call below Confident",
       "2 category has no common code",
       "110 no noncredit category",
-      "the outcomes comparison has not run on the current reads (6 members read since)"
+      "the outcomes comparison has not run on the current reads (17 members read since)"
      ],
      "held": [
       [
@@ -2974,7 +2975,7 @@
      "reasons": [
       "14 college not read",
       "54 no noncredit category",
-      "the outcomes comparison has not run on the current reads (7 members read since)"
+      "the outcomes comparison has not run on the current reads (18 members read since)"
      ],
      "held": [
       [
