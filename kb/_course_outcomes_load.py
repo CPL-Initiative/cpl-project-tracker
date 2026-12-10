@@ -563,6 +563,12 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
             rows[-1].update(confidence=r.get("confidence"), flags=list(r.get("flags") or []))
         elif r.get("parsed_from") == "pdf":
             rows[-1].update(confidence=PDF_ROAD_CONFIDENCE, flags=[PDF_ROAD_FLAG])
+        if r.get("load_flag"):
+            # A flag the read itself put on the course (Sequoias' objectives_only_slo_link, an older outline that
+            # prints a link where its SLOs would be) rides on every row the course gives, so one filter on the
+            # flag finds the batch (hunt-courses-load-drops-read-load-flag: 25 rows loaded without it, #4488).
+            flags = list(rows[-1].get("flags") or [])
+            rows[-1]["flags"] = flags + ([r["load_flag"]] if r["load_flag"] not in flags else [])
         if college_from_file(r) and not r.get("named_by"):
             flags = list(rows[-1].get("flags") or [])
             rows[-1]["flags"] = flags + ([NOT_IN_RECORDS] if NOT_IN_RECORDS not in flags else [])
