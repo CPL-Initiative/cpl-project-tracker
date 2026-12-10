@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-10T19:17:48Z",
+ "written_at": "2026-12-10T20:07:38Z",
  "rows": [
   {
    "key": "requirements",
@@ -355,7 +355,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-09T23:50:46Z",
+    "at": "2026-12-10T00:13:48Z",
     "every_hours": null
    },
    "facts": {
@@ -558,7 +558,7 @@
     {
      "n": 117702,
      "of": null,
-     "words": "outcomes read from 66,620 courses at 79 colleges",
+     "words": "outcomes read from 69,087 courses at 82 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -567,7 +567,7 @@
    ],
    "facts": {
     "outcomes": 117702,
-    "courses": 66620,
+    "courses": 69087,
     "colleges": [
      "allan_hancock",
      "american_river",
@@ -594,6 +594,7 @@
      "de_anza",
      "diablo_valley",
      "east_los_angeles",
+     "el_camino",
      "evergreen_valley",
      "feather_river",
      "folsom_lake",
@@ -601,6 +602,7 @@
      "fresno_city",
      "gavilan",
      "golden_west",
+     "grossmont",
      "irvine_valley",
      "lake_tahoe_community",
      "laney",
@@ -642,6 +644,7 @@
      "san_jose_city",
      "santa_ana",
      "santa_barbara_city",
+     "santa_rosa_junior",
      "santiago_canyon",
      "shasta",
      "solano_community",
@@ -649,11 +652,11 @@
      "west_los_angeles",
      "west_valley"
     ],
-    "reads": 147
+    "reads": 150
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-12-10T18:51:54Z",
+    "at": "2026-12-10T19:46:13Z",
     "every_hours": null
    },
    "sources": [
