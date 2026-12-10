@@ -1,4 +1,4 @@
-index=kb/course_outline_index/index_citrus_common_numbers_s783.json
-slugs=citrus
-parts=1
-run=2026-12-08T18:00Z S783 Citrus College common course numbers: the 29 records codes in the C spelling that answered 404 in read 48075657356, each at the address the catalog's own outline list gives it (discover run 48119182712); objectives only
+index=kb/course_outline_index/index_48487009175.json
+slugs=butte
+trial=5
+run=2026-12-10T06:30Z S788n Butte College trial: 5 outlines from report 213 (Course Outline, public; index run 48487009175, 619 of 627 records courses), to see the Objectives section parse (#4476)
