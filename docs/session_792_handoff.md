@@ -28,7 +28,7 @@ Sam's words: "yes, go ahead with the procedure changes and if you can think of a
   - funding text and figures;
   - data-write plans;
   - `.github/workflows/**` and the gate itself;
-  - anything labelled `cobix-review`.
+  - anything labeled `cobix-review`.
 - **Everything else** merges on a green `test` plus a Ready line, and COBIx reviews it after the merge. A problem found then becomes a follow-up or a revert, never a hold.
 - **COBIx hands work over as pushed `cobix/*` branches**, never as paths on its own machine. The #4478 patch was stranded that way.
 - **Speed rules:**
