@@ -44,7 +44,10 @@ REPORTS_WITHOUT_OBJECTIVES_BY_HOST = {
     "sjcc.curriqunet.com/352": "San Jose City College's Course Outline of Record prints Student Learning Outcomes, "
                                "then Course Lecture Content and Course Lab Content, and no objectives heading, on 5 "
                                "of 5 pages of trials 48524033829 and 48525417151 (no page's text holds the word "
-                               "objective).",
+                               "objective). The full read 48526216401 filed a Course Objectives heading on 77 of "
+                               "603 pages, with up to 181 lines under it; where that heading sits on the page is "
+                               "not known (a full read files no page text), so those lines are not loaded "
+                               "(hunt-courses-sjcc-objectives-heading-on-77-pages).",
 }
 
 
