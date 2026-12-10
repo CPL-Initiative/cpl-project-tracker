@@ -718,7 +718,7 @@ def outline_version(stem: str, code: str | None) -> tuple:
         if 1 <= int(d.group(1)) <= 12 and 1 <= int(d.group(2)) <= 31:
             return (y, int(d.group(1)), int(d.group(2)))
     years = [int(y) for y in _YEAR.findall(rest)]
-    return (max(years), 0, 0) if years else (0, 0, 0)
+    return (years[-1], 0, 0) if years else (0, 0, 0)   # the last year printed: a title may hold one of its own
 
 
 def paged_files(links: list[dict], base: str) -> list[dict]:

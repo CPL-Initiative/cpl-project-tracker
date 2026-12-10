@@ -1,0 +1,7 @@
+{
+ "NEW_STYLE": {"outcomes": 2, "objectives": 2,
+  "first_outcome": "Students will analyze a business plan and identify its parts.",
+  "first_objective": "Describe the forms of business ownership.", "load_flag": null},
+ "OLD_STYLE": {"outcomes": 0, "objectives": 3,
+  "first_objective": "Identify the premises of an argument.", "load_flag": "objectives_only_slo_link"}
+}

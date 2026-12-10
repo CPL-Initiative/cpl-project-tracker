@@ -3267,6 +3267,7 @@ jobs:
           python3 tests/cor_still_needed_test.py
           python3 tests/cor_source_found_test.py
           python3 tests/gavilan_pdf_outline_test.py
+          python3 tests/sequoias_pdf_outline_test.py
           python3 tests/citrus_courseleaf_objectives_test.py
           test_group_end
       # The leftover-title decisions' file and the link-only apply (S678, COBIx's item 2 on #3464).

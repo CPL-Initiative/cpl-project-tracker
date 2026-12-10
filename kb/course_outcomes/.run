@@ -1,4 +1,5 @@
-index=kb/course_outline_index/index_citrus_common_numbers_s783.json
-slugs=citrus
+index=kb/course_outline_index/index_cos_sample_s788n.json
+slugs=college_of_the_sequoias
+trial=6
 parts=1
-run=2026-12-08T18:00Z S783 Citrus College common course numbers: the 29 records codes in the C spelling that answered 404 in read 48075657356, each at the address the catalog's own outline list gives it (discover run 48119182712); objectives only
+run=2026-12-10T06:33Z S788n College of the Sequoias sample (#4474): the five outlines COBIx counted (BUS 082, ACCT 001, MUS 037, SMED 040, HIST 004) and ACCT 002 (2019) for the link-only shape; six PDFs, 3 seconds apart, the PDF text filed for a count by eye

@@ -1,0 +1,25 @@
+{
+ "note": "A cut of the Sequoias list page's links and Next controls, in the shapes a SharePoint list prints them (S788n, #4474). Synthetic: the sandbox cannot reach www.cos.edu, so the shapes come from COBIx's note, not from a saved page.",
+ "links": [
+  {"href": "https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Outlines/ACCT%20001%202024.pdf", "text": "ACCT 001 2024"},
+  {"href": "https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Outlines/BUS%20082%202025.pdf", "text": "BUS 082 2025"},
+  {"href": "https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Outlines/BUS%20082%202019.pdf", "text": "BUS 082 2019"},
+  {"href": "https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Outlines/BUS%20082%202025.pdf", "text": "again"},
+  {"href": "https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Outlines/PHIL%20025%202017.pdf", "text": "PHIL 025 2017"},
+  {"href": "https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Outlines/", "text": "Outlines"},
+  {"href": "https://www.cos.edu/en-us/Outcomes-Assessment/Lists/Course%20Outcomes/AllItems.aspx", "text": "Course Outcomes"},
+  {"href": "https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Documents/Handbook.pdf", "text": "Handbook"}
+ ],
+ "next": [
+  "javascript:RefreshPageTo(event, \"/en-us/Governance/Academic-Senate/Curriculum-Committee/Pages/Curriculum-Committee.aspx?Paged=TRUE\\u0026p_SortBehavior=0\\u0026p_FileLeafRef=BIOL%20040%202024%2epdf\\u0026p_ID=118\\u0026PageFirstRow=76\\u0026\\u0026View={ABC}\");javascript:return false;"
+ ],
+ "expect": {
+  "files": 4,
+  "codes": ["ACCT 001", "BUS 082", "PHIL 025"],
+  "newest": {
+   "BUS 082": "https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Outlines/BUS%20082%202025.pdf",
+   "ACCT 001": "https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Outlines/ACCT%20001%202024.pdf"
+  },
+  "older": {"BUS 082": 1}
+ }
+}

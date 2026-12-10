@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""sequoias_pdf_outline_test.py: College of the Sequoias' PDF course outlines (S788n; COBIx's note on #4474).
+
+Guards: (1) the paged list: the index follows the page's own Next address (PageFirstRow=76, 151 and on) on the list
+page's path alone, never an address under /Lists/ or the Outlines folder page, and stops when the page prints no later
+page; (2) one outline per course code, the newest version (Sam, 2026-12-08), the older versions named and never read;
+(3) the reader takes the objectives under "COS Course Objectives:" and the SLOs under "Course Outcomes:"; (4) an
+outline that prints only a link where its SLOs would be files objectives only, with the flag, and no outcome; (5) the
+Sequoias parts join the Sequoias host's parser fingerprint alone, and Gavilan's filed PDF reads parse as they did;
+(6) a refusal (401, 403, 429) from the Sequoias host stops the read.
+No network. Run from the repo root: python3 tests/sequoias_pdf_outline_test.py
+"""
+import glob
+import importlib.util
+import json
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "kb"))
+FIX = os.path.join(ROOT, "tests", "fixtures", "sequoias_cor")
+fails = []
+
+
+def check(name, ok, detail=None):
+    print(("  ok   " if ok else "  FAIL ") + name + ("" if ok else "  -- %r" % (detail,)))
+    if not ok:
+        fails.append(name)
+
+
+def load(name, rel):
+    spec = importlib.util.spec_from_file_location(name, os.path.join(ROOT, rel))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+IDX = load("coi", "kb/_course_outline_index.py")
+R = load("cor_read", "kb/_course_outcomes_read.py")
+LIST = "https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Pages/Curriculum-Committee.aspx"
+OUTLINES = "https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Outlines/"
+
+# 1. the paged list
+with open(os.path.join(FIX, "list_page.json"), encoding="utf-8") as f:
+    page = json.load(f)
+nxt = IDX.next_page_url(page["next"], LIST)
+check("the Next control's address is followed: PageFirstRow=76 on the list page's own path",
+      nxt is not None and "PageFirstRow=76" in nxt and nxt.startswith(LIST + "?"), nxt)
+check("an escaped address (\\u0026) reads as the address the control opens", nxt and "\\u0026" not in nxt and "&" in nxt, nxt)
+check("from page two the next page is 151, never back to the page before",
+      "PageFirstRow=151" in (IDX.next_page_url(
+          [LIST + "?Paged=TRUE&PagedPrev=TRUE&PageFirstRow=1", "?Paged=TRUE&PageFirstRow=151&View=x"], nxt) or ""))
+check("a page that prints no later page ends the list",
+      IDX.next_page_url(["?Paged=TRUE&PagedPrev=TRUE&PageFirstRow=826"], LIST + "?Paged=TRUE&PageFirstRow=901") is None)
+check("an address on another path is never followed (a /Lists/ page, the Outlines folder page)",
+      IDX.next_page_url(["/en-us/Outcomes-Assessment/Lists/Course%20Outcomes/AllItems.aspx?PageFirstRow=76",
+                         OUTLINES + "?PageFirstRow=76", "https://example.org/x.aspx?PageFirstRow=76"], LIST) is None)
+check("the Sequoias host is a paged PDF list filed under its own folder",
+      "www.cos.edu" in IDX.PAGED_LIST_HOSTS and IDX.PDF_LIST_HOSTS.get("www.cos.edu") == "cos")
+
+# 2. the newest version per course code
+files = IDX.paged_files(page["links"], LIST)
+index = IDX.newest_per_code(files)
+check("only the PDFs under the Outlines folder are kept, each once",
+      len(files) == page["expect"]["files"] and all("/Curriculum-Committee/Outlines/" in f["href"] for f in files),
+      [f["name"] for f in files])
+check("one entry per course code", sorted(index) == page["expect"]["codes"], sorted(index))
+for code, want in page["expect"]["newest"].items():
+    e = index[code][0]
+    check("%s: the newest version is the one report, the older named and not a report" % code,
+          e["reports"] == [want] and want not in (e.get("older") or [])
+          and len(e.get("older") or []) == page["expect"]["older"].get(code, 0), e)
+check("no entry offers an older version as an alternate address to read",
+      not any("alt_reports" in e for v in index.values() for e in v))
+
+# 3 and 4. the reader
+
+
+def text(name):
+    with open(os.path.join(FIX, name + ".txt"), encoding="utf-8") as f:
+        return f.read()
+
+
+with open(os.path.join(FIX, "expect.json"), encoding="utf-8") as f:
+    EXPECT = json.load(f)
+for name, want in EXPECT.items():
+    row = R.host_pdf_parse({"report": OUTLINES + name + ".pdf", "status": 200, **R.pdf_parse([text(name)])}, text(name))
+    check("%s: %d outcome(s) under Course Outcomes, %d objective(s) under COS Course Objectives" % (
+        name, want["outcomes"], want["objectives"]),
+        len(row["outcomes"]) == want["outcomes"] and len(row["objectives"]) == want["objectives"],
+        (row["outcomes"], row["objectives"]))
+    check("%s: the first outcome and objective as printed" % name,
+          (row["outcomes"][:1] or [None])[0] == want.get("first_outcome")
+          and (row["objectives"][:1] or [None])[0] == want.get("first_objective"),
+          (row["outcomes"][:1], row["objectives"][:1]))
+    check("%s: the flag" % name, row.get("load_flag") == want.get("load_flag"), row.get("load_flag"))
+    check("%s: no heading, page header or link filed as an item" % name,
+          not any("Course Outcomes" in x or "COS Course Objectives" in x or "http" in x
+                  for x in row["outcomes"] + row["objectives"]), row)
+old = [n for n, w in EXPECT.items() if w.get("load_flag")]
+check("an outline with only a link where its SLOs would be is among the fixtures", bool(old), list(EXPECT))
+check("the flag is a bare snake_case word", R.COS_LINK_FLAG == "objectives_only_slo_link")
+other = {"report": "https://www.gavilan.edu/committee/curriculum/docs/cor/ACCT/ACCT_103.pdf", "status": 200, "outcomes": ["x"]}
+check("a row from another host comes back as it was", R.host_pdf_parse(other, text(old[0])) == other)
+gone = {"report": OUTLINES + "X.pdf", "status": 404, "outcomes": []}
+check("a row that did not answer 200 comes back as it was", R.host_pdf_parse(gone, "") == gone)
+
+# 5. the fingerprint, and Gavilan's filed reads
+base = R.parser_fingerprint("https://rccd.curriqunet.com/")
+gav = R.parser_fingerprint("https://www.gavilan.edu/committee/curriculum/course_outline_1.php")
+with open(os.path.join(ROOT, "kb", "course_outcomes", "gavilan_recall.json"), encoding="utf-8") as f:
+    recall = json.load(f)
+check("the Sequoias parts join the Sequoias host's fingerprint", R.parser_fingerprint(LIST) not in (base, gav))
+check("Gavilan's fingerprint is the one its recall count names (its gate does not move)",
+      gav in json.dumps(recall), gav)
+right = wrong = 0
+for folder in sorted(glob.glob(os.path.join(ROOT, "kb", "course_outcomes", "trial_*"))):
+    try:
+        with open(os.path.join(folder, "read.json"), encoding="utf-8") as f:
+            d = json.load(f)
+    except (OSError, ValueError):
+        continue
+    if "gavilan.edu" not in (d.get("host") or ""):
+        continue
+    for row in d["rows"]:
+        path = os.path.join(folder, R.page_stem(row) + ".txt")
+        if row.get("status") != 200 or not os.path.exists(path):
+            continue
+        with open(path, encoding="utf-8") as f:
+            t = f.read()
+        again = R.host_pdf_parse({**row, **(R.pdf_parse([t]) if t.strip() else {})}, t)
+        same = again.get("outcomes") == row.get("outcomes") and again.get("objectives") == row.get("objectives")
+        right, wrong = right + same, wrong + (not same)
+print("  Gavilan's filed PDF trials parsed again: %d as filed, %d changed" % (right, wrong))
+check("every filed Gavilan trial page parses as it was filed (at least 12 pages)", wrong == 0 and right >= 12, (right, wrong))
+
+# 6. a refusal stops the read
+check("a 401, 403 or 429 from the Sequoias host is a refusal",
+      all(R.refused({"report": OUTLINES + "X.pdf", "status": s}) for s in (401, 403, 429)))
+check("a 404 or a 200 is not; nor is another host's 403",
+      not R.refused({"report": OUTLINES + "X.pdf", "status": 404}) and not R.refused({"report": OUTLINES + "X.pdf", "status": 200})
+      and not R.refused({"report": "https://www.gavilan.edu/x.pdf", "status": 403}))
+
+print("sequoias_pdf_outline_test: " + ("all passed" if not fails else "%d FAILED" % len(fails)))
+sys.exit(1 if fails else 0)

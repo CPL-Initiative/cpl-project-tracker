@@ -1307,7 +1307,7 @@ SECTION_PATTERNS = ("SLO_TITLE", "MARKER", "SECTION_OBJ")
 # "COURSE OBJECTIVES(CONTINUED):") or, unit by unit, under "STUDENT PERFORMANCE OBJECTIVES:" (ENGL 1A, each unit's
 # objectives a paragraph after its CONTENT). These parts join the fingerprint of a PDF_HOSTS host alone, so no other
 # host's self-recall gate moves (d-lan-parse-parts-in-lan-fingerprint-only-s703).
-PDF_HOSTS = {"www.gavilan.edu"}
+PDF_HOSTS = {"www.gavilan.edu", "www.cos.edu"}
 PDF_PAGE_HEAD = re.compile(r"^\s*\d{1,2}/\d{1,2}/\d{4}\s+\d{1,3}\s*$")
 PDF_CONTINUED = re.compile(r"^\s*[A-Z][A-Z /&-]+\(CONTINUED\)\s*:?\s*$")
 PDF_HEAD = re.compile(r"^\s*([A-Z][A-Z /&'()-]{2,60}[A-Z)])\s*:\s*(.*)$")
@@ -1505,6 +1505,87 @@ def host_objectives_end(row: dict) -> dict:
 OBJ_END_PARTS = ("host_objectives_end",)
 
 
+# College of the Sequoias' outline PDFs (S788n, COBIx's note on #4474). The Curriculum Committee page links each
+# outline under .../Curriculum-Committee/Outlines/; the PDF prints its objectives under "COS Course Objectives:" and
+# its SLOs under "Course Outcomes:", in mixed case, so Gavilan's caps headings (PDF_HEAD) never match them. An outline
+# from 2019 or older prints objectives and, where the SLOs would be, only a link: it files objectives only with the
+# flag COS_LINK_FLAG, and the link is never followed. The parse runs on the filed row from the PDF's own text, after
+# pdf_read_one and in reparse, never inside pdf_parse: these parts join this host's fingerprint alone, so Gavilan's
+# self-recall gate does not move (d-lan-parse-parts-in-lan-fingerprint-only-s703).
+COS_OBJ_HEAD = re.compile(r"^\s*COS\s+Course\s+Objectives\s*:?\s*(.*)$", re.I)
+COS_SLO_HEAD = re.compile(r"^\s*Course\s+Outcomes\s*:?\s*(.*)$", re.I)
+# Any other heading the outline prints: a short line of words that ends in a colon.
+COS_HEAD = re.compile(r"^\s*[A-Z][A-Za-z0-9 ,/&'()-]{2,70}:\s*$")
+COS_LINK = re.compile(r"https?://|\bwww\.|\.aspx\b|\bcos\.edu\b", re.I)
+COS_LINK_FLAG = "objectives_only_slo_link"
+PDF_PARSE_HOSTS = {"www.cos.edu"}
+
+
+def cos_section(lines: list[str], head) -> tuple[bool, list[str]]:
+    """(printed, body lines) of the first section under this heading: from the heading to the next heading line."""
+    body, inside = [], False
+    for line in lines:
+        m = head.match(line)
+        if m and not inside:
+            inside = True
+            if m.group(1).strip():
+                body.append(m.group(1).strip())
+            continue
+        if inside:
+            if COS_OBJ_HEAD.match(line) or COS_SLO_HEAD.match(line) or COS_HEAD.match(line):
+                break
+            if line.strip():
+                body.append(line.strip())
+    return inside, body
+
+
+def cos_pdf_parse(text: str) -> dict:
+    """A Sequoias outline's SLOs and objectives from its PDF text, in the row fields pdf_parse files. An SLO section
+    that prints only a link files no outcomes and the flag."""
+    lines = [x for x in (text or "").split("\n") if not PDF_PAGE_HEAD.match(x)]
+    obj_printed, obj_lines = cos_section(lines, COS_OBJ_HEAD)
+    slo_printed, slo_lines = cos_section(lines, COS_SLO_HEAD)
+    obj_lead, objectives = pdf_items(obj_lines)
+    link_only = False
+    if slo_printed and not any(PDF_ITEM.match(x) for x in slo_lines) and any(COS_LINK.search(x) for x in slo_lines):
+        link_only, lead, outcomes = True, None, []
+    else:
+        lead, outcomes = pdf_items(slo_lines)
+    shape = "list" if len(outcomes) > 1 else ("paragraph" if outcomes else "none")
+    out = {"shape": shape, "heading": "Course Outcomes" if slo_printed else None, "lead": lead if outcomes else None,
+           "outcomes": outcomes, "maps_to": None, "parsed_from": "pdf",
+           "fingerprint": fingerprint(outcomes) if outcomes else None,
+           "objectives": objectives, "objectives_heading": "COS Course Objectives" if objectives else None,
+           "objectives_lead": obj_lead if objectives else None,
+           "objectives_fingerprint": fingerprint(objectives) if objectives else None,
+           "load_flag": COS_LINK_FLAG if (link_only and objectives) else None}
+    if link_only:
+        out["why_none"] = "the outline prints a link where its SLOs would be; the link is not followed"
+    return out
+
+
+def host_pdf_parse(row: dict, text: str) -> dict:
+    """The row parsed by its host's own PDF parser (PDF_PARSE_HOSTS) from the PDF's text; a row from any other host,
+    one that did not answer 200, or one with no text comes back as it was."""
+    netloc = urllib.parse.urlparse(row.get("report") or "").netloc.lower()
+    if netloc not in PDF_PARSE_HOSTS or row.get("status") != 200 or not (text or "").strip():
+        return row
+    return {**row, **cos_pdf_parse(text)}
+
+
+COS_PARTS = ("cos_section", "cos_pdf_parse", "host_pdf_parse")
+COS_PATTERNS = ("COS_OBJ_HEAD", "COS_SLO_HEAD", "COS_HEAD", "COS_LINK")
+# A host that asks a read to stop at its first refusal (COBIx on #4474: stop at any 401, 403, 429 or challenge).
+STOP_AT_REFUSAL_HOSTS = {"www.cos.edu"}
+REFUSALS = (401, 403, 429)
+
+
+def refused(row: dict) -> bool:
+    netloc = urllib.parse.urlparse(row.get("report") or "").netloc.lower()
+    return netloc in STOP_AT_REFUSAL_HOSTS and (row.get("status") in REFUSALS
+                                                or row.get("access") in ("blocked", "challenge", "robots_disallow"))
+
+
 def parser_fingerprint(host: str | None = None) -> str:
     """md5 over the parser's functions' source (_ws among them), its patterns, the census's SLO_HEADING that
     _heads_section reads, the Reader's HTML cap page_html_of reads, and the reports recorded as printing no
@@ -1522,6 +1603,9 @@ def parser_fingerprint(host: str | None = None) -> str:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in PDF_PARTS]
         parts += ["%s=%r/%d" % (n, g[n].pattern, g[n].flags) for n in PDF_PATTERNS]
         parts.append("PDF_SECTIONS=%r" % ((PDF_SLO, PDF_OBJ, PDF_SPO),))
+    if netloc in PDF_PARSE_HOSTS:
+        parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in COS_PARTS]
+        parts += ["%s=%r/%d" % (n, g[n].pattern, g[n].flags) for n in COS_PATTERNS]
     if netloc in OBJ_END_BY_HOST:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in OBJ_END_PARTS]
         parts.append("OBJ_END=%r/%d" % (OBJ_END_BY_HOST[netloc].pattern, OBJ_END_BY_HOST[netloc].flags))
@@ -1663,7 +1747,7 @@ def settle_row(rows: list[dict], row: dict) -> str:
     from the handed row, never the filed one: the second reader on #4307 found a trial's PDF page file written empty
     because rows[-1] had lost _text. Apart from the parser parts, so no fingerprint moves."""
     text = row.get("_text") or ""
-    rows[-1] = host_objectives_end(rows[-1])
+    rows[-1] = host_pdf_parse(host_objectives_end(rows[-1]), text)
     return text
 
 
@@ -1729,7 +1813,7 @@ def reparse_pdf(path: str, folder: str, d: dict) -> int:
             continue
         text = open(os.path.join(folder, page_stem(row) + ".txt")).read()
         row.update(pdf_parse([text]) if text.strip() else {})
-        d["rows"][i] = host_objectives_end(row)
+        d["rows"][i] = host_pdf_parse(host_objectives_end(row), text)
     d["summary"] = summarize(d["rows"])
     d["parser_fingerprint"] = parser_fingerprint(d.get("host"))
     d["reparsed_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -1834,6 +1918,12 @@ def main(argv=None) -> int:
             if retry_alternates(reader, course, rows):
                 course = {**course, "report": rows[-1]["report"]}
             page_text = settle_row(rows, row)
+            if refused(rows[-1]):
+                # The host asked for a stop at its first refusal: what was read is filed, and nothing more is asked.
+                save(False)
+                raise SystemExit("%s answered %s (%s) on %s: the read stops here, %d row(s) filed" % (
+                    urllib.parse.urlparse(course["report"]).netloc, rows[-1].get("status"), rows[-1].get("access"),
+                    course["code"], len(rows)))
             if a.trial and pdf_host(course["report"]):
                 # The PDF's text, for a count by eye apart from the parser (a trial's page file).
                 with open(os.path.join(out_dir, page_stem(course) + ".txt"), "w") as f:
