@@ -1,4 +1,4 @@
-run=2026-12-10T18:52Z S791 College of San Mateo: first index of the whole college from the public outline list page (#4449, #4527, #4528); a trial read follows, no full read and no load
+run=2026-12-10T19:47Z S791 College of San Mateo index again with the gap fixes (claude/s791-outline-readers-gap-fixes): link texts with a no-break space or a dotted subject (ART 105, P.E. 101) now name their code; no load
 discover=
 index=
 pdflist=https://www.collegeofsanmateo.edu/articulation/outlines.asp
