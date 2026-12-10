@@ -1520,9 +1520,10 @@ answer_must_match -i "faculty" "18 the determination stays with faculty"
 # runs before the body is read, so an empty body answers 400 and asks no model: fill the
 # limiter under one forged entry, then send under fresh forged entries. A fresh entry
 # answering 400 while the filled one answers 429 means the visitor chooses the key.
-# A measurement for now: it warns, never fails, until the handler keys on an entry the
-# visitor cannot write. The limiter lives in one isolate's memory, so a filled key that
-# never reaches 429 is reported as inconclusive, not as a pass.
+# Measured 2026-12-10 (run 48551191799): 20 x 400, then 429; three fresh forged entries
+# also 429. The gateway, not the visitor, sets the key, so the limits hold. An escape now
+# fails the run. The limiter lives in one isolate's memory, so a filled key that never
+# reaches 429 is reported as inconclusive (a warning), not as a pass.
 if mode_selected "16x"; then
   asked=$((asked + 1))
   echo "MODE: 16x the per-IP limiter's key against a forged x-forwarded-for (no model call)"
@@ -1542,7 +1543,7 @@ if mode_selected "16x"; then
   if [ "$n429" -eq 0 ]; then
     echo "::warning::16x inconclusive: 24 requests under one forged entry never reached 429 (the limiter may be spread across isolates, or it keys on an entry the gateway writes); codes$codes"
   elif printf '%s' "$fresh" | grep -q '400' && [ "$after" = "429" ]; then
-    echo "::warning::16x ⭐ a visitor chooses the limiter's key: a fresh forged x-forwarded-for answered 400 while the filled one still answered 429 (fresh:$fresh). The per-minute limit and the daily per-IP quota can be bypassed by forging the header."
+    echo "::error::16x ⭐ a visitor chooses the limiter's key: a fresh forged x-forwarded-for answered 400 while the filled one still answered 429 (fresh:$fresh). The per-minute limit and the daily per-IP quota can be bypassed by forging the header."; fail=1
   else
     echo "  [assert ok] 16x ⭐ a fresh forged x-forwarded-for did not escape the filled limiter (fresh:$fresh, filled again: $after)"
   fi
