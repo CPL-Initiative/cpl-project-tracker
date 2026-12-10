@@ -987,6 +987,14 @@ JSON) and Saves/Resumes to Supabase `tmc_submissions`.
   `kb/migrations/2026-11-20_commons_handover.sql` (its rollback keeps a table that holds rows) and
   `kb/migrations/2026-11-20_commons_handover_note.sql` (its rollback keeps every note written); proofs
   `tests/commons_handover_sql_proof.py` and `tests/commons_handover_note_sql_proof.py`.
+- **The `cpl-library` Storage bucket** (added 2026-12-10, S791; the Library lane's upload-only build, step 1;
+  governance map `bucket:cpl-library`, dismissed with its reason): every Library file. **Private**; three policies on
+  `storage.objects` for `bucket_id = 'cpl-library'`, read, add and change, each gated `team_pass_ok() or
+  is_allowed_reviewer()` for anon and authenticated, the gate of `cpl_library` and `cpl_library_pictures`; **no delete
+  policy** (a new version is a new object, the record's `versions` keeps the history); the service role reads. 50 MB
+  an object; PDF, docx, pptx, xlsx, PNG, JPEG, GIF, WebP and MP4. `cpl_library.home` takes `library` for a record whose
+  file sits here. Schema of record: `kb/migrations/2026-12-10_s791_library_storage_bucket.sql` (its rollback closes
+  the policies and keeps every file); guard `tests/library_storage_bucket.test.js`.
 - **`cpl_funding_participation`** (added 2026-07-06, Session 3): the funding
   tab's **baseline-eligibility opt-in registry** — one row per college that has
   requested to participate by the deadline (absence = not opted in; no PII).
