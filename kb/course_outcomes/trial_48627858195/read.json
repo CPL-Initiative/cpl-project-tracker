@@ -1,0 +1,663 @@
+{
+ "run": "48627858195",
+ "index": "kb/course_outline_index/index_48625416286.json",
+ "host": "https://www.collegeofsanmateo.edu/articulation/outlines.asp",
+ "system": "other",
+ "source_kind": "course_outline",
+ "slugs": "college_of_san_mateo",
+ "part": 1,
+ "of": 1,
+ "wanted": 406,
+ "slice": 12,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": null,
+ "parser_fingerprint": "7e7ef351a3e4de55d4b5b7946c58ac8d",
+ "not_read": [],
+ "at": "2026-12-10T19:28:39Z",
+ "complete": true,
+ "summary": {
+  "read": 12,
+  "shapes": {
+   "list": 11,
+   "paragraph": 1
+  },
+  "status_not_200": 0,
+  "outcomes": 53
+ },
+ "rows": [
+  {
+   "code": "ACTG 100",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG100.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ],
+   "status": 200,
+   "final_url": "https://collegeofsanmateo.edu/articulation/courseoutlines/actg/ACTG100.pdf",
+   "access": "ok",
+   "title_printed": "",
+   "chars": 3952,
+   "text_cut": false,
+   "html_chars": 0,
+   "html_cut": false,
+   "offered_at": null,
+   "pdf_bytes": 89144,
+   "pdf_pages": 2,
+   "extractor": "pypdf",
+   "shape": "list",
+   "heading": "Student Learning Outcome(s) (SLO's)",
+   "lead": "Upon successful completion of this course, a student will meet the following outcomes:",
+   "outcomes": [
+    "Discuss the terminology, concepts, principles, and ethics used in accounting procedures.",
+    "Using the proper formats, perform the calculations and explain the steps to solve accounting procedures problems."
+   ],
+   "maps_to": null,
+   "parsed_from": "pdf",
+   "fingerprint": "d87936c56838591883818b9b0aab5630",
+   "objectives": [
+    "Define terms commonly used in accounting for a small business",
+    "Record transactions for a small business, including the sales cycle, purchasing cycle and payroll",
+    "Record adjusting journal entries for a small business",
+    "Prepare financial statements for a small business",
+    "Describe internal controls for a small business",
+    "Explain and demonstrate the ethical behavior required in the accounting profession"
+   ],
+   "objectives_heading": "Specific Instructional Objectives",
+   "objectives_lead": "Upon successful completion of this course, a student will be able to:",
+   "objectives_fingerprint": "b1fd4f59e88c4c8cb702eb52eaa2d83c",
+   "objectives_same_as_slos": false,
+   "effective_term": "Fall 2020",
+   "approval_date": "November 2019",
+   "code_printed": "ACTG 100",
+   "confidence": 60,
+   "flags": [
+    "source_san_mateo_outline_pdf"
+   ]
+  },
+  {
+   "code": "AQUA 109",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/aqua/AQUA109.1COR3-21-24.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ],
+   "status": 200,
+   "final_url": "https://collegeofsanmateo.edu/articulation/courseoutlines/aqua/AQUA109.1COR3-21-24.pdf",
+   "access": "ok",
+   "title_printed": "",
+   "chars": 4083,
+   "text_cut": false,
+   "html_chars": 0,
+   "html_cut": false,
+   "offered_at": null,
+   "pdf_bytes": 81534,
+   "pdf_pages": 2,
+   "extractor": "pypdf",
+   "shape": "list",
+   "heading": "Student Learning Outcome(s) (SLO's)",
+   "lead": "Upon successful completion of this course, a student will meet the following outcomes:",
+   "outcomes": [
+    "Perform fundamental skills important in the sport of water polo: passing, dribbling, shooting, picking up the ball in water.",
+    "Swim competently to perform.",
+    "Understand and perform beginning tactical elements and strategies of team play in water polo.",
+    "Improve in one or more: body composition, range of motion, overall body weight, resting heart rate, strength and endurance, and aerobic capacity at the beginning level.",
+    "Demonstrate knowledge of the various strokes; freestyle, breast stroke, back stroke and butterfly at the beginning level."
+   ],
+   "maps_to": null,
+   "parsed_from": "pdf",
+   "fingerprint": "1a81519c0d1679034316db4a983ff226",
+   "objectives": [
+    "At the beginning level: Perform fundamental skills important in the sport of water polo: Passing, dribbling, shooting, picking up the ball in water.",
+    "Swim competently to perform.",
+    "Understand and perform beginning tactical elements and strategies of team play in water polo."
+   ],
+   "objectives_heading": "Specific Instructional Objectives",
+   "objectives_lead": "Upon successful completion of this course, a student will be able to:",
+   "objectives_fingerprint": "c5e8abe78d13ccbfe6e1fa94261e3f77",
+   "objectives_same_as_slos": false,
+   "effective_term": "Fall 2024",
+   "approval_date": "March 2024",
+   "code_printed": "AQUA 109",
+   "confidence": 60,
+   "flags": [
+    "source_san_mateo_outline_pdf"
+   ]
+  },
+  {
+   "code": "ASTR 103",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/astr/ASTR103.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ],
+   "status": 200,
+   "final_url": "https://collegeofsanmateo.edu/articulation/courseoutlines/astr/ASTR103.pdf",
+   "access": "ok",
+   "title_printed": "",
+   "chars": 3647,
+   "text_cut": false,
+   "html_chars": 0,
+   "html_cut": false,
+   "offered_at": null,
+   "pdf_bytes": 99965,
+   "pdf_pages": 2,
+   "extractor": "pypdf",
+   "shape": "list",
+   "heading": "Student Learning Outcome(s) (SLO's)",
+   "lead": "Upon successful completion of this course, a student will meet the following outcomes:",
+   "outcomes": [
+    "Identify some of the major constellations in the sky.",
+    "Identify some of the brighter double stars seen in the current night sky.",
+    "Explain the operation of a typical telescope.",
+    "Analyze and explain the moon's phases.",
+    "Recognize some of the brighter Messier objects."
+   ],
+   "maps_to": null,
+   "parsed_from": "pdf",
+   "fingerprint": "63021a092a5433e29d979dfb47a79018",
+   "objectives": [
+    "Identify some of the major constellations in the sky.",
+    "Identify some of the brighter double stars seen in the current night sky.",
+    "Explain the operation of a typical telescope.",
+    "Analyze and explain the moon’s phases.",
+    "Recognize some of the brighter Messier objects."
+   ],
+   "objectives_heading": "Specific Instructional Objectives",
+   "objectives_lead": "Upon successful completion of this course, a student will be able to:",
+   "objectives_fingerprint": "7854ee4665411ad90bf5b1841e4babdd",
+   "objectives_same_as_slos": true,
+   "effective_term": "Fall 2021",
+   "approval_date": "October 2020",
+   "code_printed": "ASTR 103",
+   "confidence": 60,
+   "flags": [
+    "source_san_mateo_outline_pdf"
+   ]
+  },
+  {
+   "code": "CHIN 111",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/chin/CHIN111.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ],
+   "status": 200,
+   "final_url": "https://collegeofsanmateo.edu/articulation/courseoutlines/chin/CHIN111.pdf",
+   "access": "ok",
+   "title_printed": "",
+   "chars": 4155,
+   "text_cut": false,
+   "html_chars": 0,
+   "html_cut": false,
+   "offered_at": null,
+   "pdf_bytes": 89496,
+   "pdf_pages": 2,
+   "extractor": "pypdf",
+   "shape": "list",
+   "heading": "Student Learning Outcome(s) (SLO's)",
+   "lead": "Upon successful completion of this course, a student will meet the following outcomes:",
+   "outcomes": [
+    "Master the Pinyin phonetic system. Conduct oral communication with accurate pronunciation and intonation.",
+    "Comprehend and replicate short dialogues and narratives on selected daily life situations.",
+    "Comprehend simple reading texts on personal and social matters based on the vocabulary, grammar and syntax studied.",
+    "Master strokes, stroke orders, and radicals. Employ basic sentence structures and vocabulary studied to write coherent sentences, short paragraphs and dialogues.",
+    "Understand common Chinese cultural aspects, such as greeting styles, lunar calendar, festivals, and social manners."
+   ],
+   "maps_to": null,
+   "parsed_from": "pdf",
+   "fingerprint": "415b18dad54c7727f275c76f89e1fb7e",
+   "objectives": [
+    "Identify and reproduce the sounds and tones of Mandarin Chinese.",
+    "Understand the principles of Chinese character, stroke order and common radicals, write standard characters.",
+    "Comprehend simple dialogues and short readings based on the vocabulary, grammar, and syntax studied.",
+    "Compose and orally present short dialogues and paragraphs on selected topics studied in class.",
+    "Understand common Chinese cultural aspects. Such as lunar calendar Greeting styles, and social manners."
+   ],
+   "objectives_heading": "Specific Instructional Objectives",
+   "objectives_lead": "Upon successful completion of this course, a student will be able to:",
+   "objectives_fingerprint": "6c9810597c9c0314693853fd95d4b3cf",
+   "objectives_same_as_slos": false,
+   "effective_term": "Fall 2017",
+   "approval_date": "April 2017",
+   "code_printed": "CHIN 111",
+   "confidence": 60,
+   "flags": [
+    "source_san_mateo_outline_pdf",
+    "cor_effective_before_2019"
+   ]
+  },
+  {
+   "code": "COUN 111",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/crer/COUN111.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ],
+   "status": 200,
+   "final_url": "https://collegeofsanmateo.edu/articulation/courseoutlines/crer/COUN111.pdf",
+   "access": "ok",
+   "title_printed": "",
+   "chars": 5899,
+   "text_cut": false,
+   "html_chars": 0,
+   "html_cut": false,
+   "offered_at": null,
+   "pdf_bytes": 99495,
+   "pdf_pages": 3,
+   "extractor": "pypdf",
+   "shape": "list",
+   "heading": "Student Learning Outcome(s) (SLO's)",
+   "lead": "Upon successful completion of this course, a student will meet the following outcomes:",
+   "outcomes": [
+    "Identify strategies for improving academic performance.",
+    "Locate and use on-campus programs and services that contribute to student success.",
+    "Identify the primary functions of a community college (certificate achievement, associate degree achievement, university transfer).",
+    "Know how to research and explore college majors and potential transfer destinations.",
+    "Create a first draft of a personal statement.",
+    "Know how to establish academic and personal goals.",
+    "Create a comprehensive educational plan with a Counselor that includes appropriate classes to complete their academic goals."
+   ],
+   "maps_to": null,
+   "parsed_from": "pdf",
+   "fingerprint": "66e80b030c8d9431f7a5a03b75da572d",
+   "objectives": [
+    "Identify strategies for improving academic performance.",
+    "Locate and use a variety of programs and services on campus that contribute to student success.",
+    "Identify the primary functions of a community college (certificate, associate degree, university transfer, etc.).",
+    "Know how to research and explore college majors and potential transfer destinations.",
+    "Create a first draft of a personal statement.",
+    "Know how to establish academic and personal goals.",
+    "Create a comprehensive educational plan with a Counselor that includes appropriate classes to complete their academic goals."
+   ],
+   "objectives_heading": "Specific Instructional Objectives",
+   "objectives_lead": "Upon successful completion of this course, a student will be able to:",
+   "objectives_fingerprint": "80e0889f900cd744b10c6f97dc62bd2b",
+   "objectives_same_as_slos": false,
+   "effective_term": "Fall 2019",
+   "approval_date": "March 2019",
+   "code_printed": "COUN 111",
+   "confidence": 60,
+   "flags": [
+    "source_san_mateo_outline_pdf"
+   ]
+  },
+  {
+   "code": "ENGL 161",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/engl/ENGL161.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ],
+   "status": 200,
+   "final_url": "https://collegeofsanmateo.edu/articulation/courseoutlines/engl/ENGL161.pdf",
+   "access": "ok",
+   "title_printed": "",
+   "chars": 6440,
+   "text_cut": false,
+   "html_chars": 0,
+   "html_cut": false,
+   "offered_at": null,
+   "pdf_bytes": 100219,
+   "pdf_pages": 3,
+   "extractor": "pypdf",
+   "shape": "list",
+   "heading": "Student Learning Outcome(s) (SLO's)",
+   "lead": "Upon successful completion of this course, a student will meet the following outcomes:",
+   "outcomes": [
+    "Identify, integrate and use specific elements of poetry to create poems of varying form and subject matter.",
+    "Identify, understand and use specific elements of fiction to create short stories.",
+    "Critique their own work and works of their peers with regard to elements of poetry and fiction."
+   ],
+   "maps_to": null,
+   "parsed_from": "pdf",
+   "fingerprint": "66c0ab8be0c73fc7b3e7873ebdf87ee4",
+   "objectives": [
+    "Identify, integrate and use specific elements of poetry to create poems of varying form and subject matter.",
+    "Identify, understand and use specific elements of fiction to create short stories.",
+    "Critique his/her own work and work of his/her peers with regard to elements of poetry and fiction."
+   ],
+   "objectives_heading": "Specific Instructional Objectives",
+   "objectives_lead": "Upon successful completion of this course, a student will be able to:",
+   "objectives_fingerprint": "092110df3b663d6ff6f0ebc34ace4469",
+   "objectives_same_as_slos": true,
+   "effective_term": "Fall 2016",
+   "approval_date": "May 2016",
+   "code_printed": "ENGL 161",
+   "confidence": 60,
+   "flags": [
+    "source_san_mateo_outline_pdf",
+    "cor_effective_before_2019"
+   ]
+  },
+  {
+   "code": "FILM 100",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/film/FILM100COR4-11-24.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ],
+   "status": 200,
+   "final_url": "https://collegeofsanmateo.edu/articulation/courseoutlines/film/FILM100COR4-11-24.pdf",
+   "access": "ok",
+   "title_printed": "",
+   "chars": 5777,
+   "text_cut": false,
+   "html_chars": 0,
+   "html_cut": false,
+   "offered_at": null,
+   "pdf_bytes": 105327,
+   "pdf_pages": 2,
+   "extractor": "pypdf",
+   "shape": "list",
+   "heading": "Student Learning Outcome(s) (SLO's)",
+   "lead": "Upon successful completion of this course, a student will meet the following outcomes:",
+   "outcomes": [
+    "Demonstrate the ability to describe and analyze the formal aesthetic elements of film.",
+    "Demonstrate the ability to interpret film in writing, using film studies vocabulary.",
+    "Demonstrate visual literacy with regard to different styles, genres and ideologies of filmmaking."
+   ],
+   "maps_to": null,
+   "parsed_from": "pdf",
+   "fingerprint": "82573b40b9d8e1e85a42cadf7ad9c119",
+   "objectives": [
+    "Identify the basic techniques of film form.",
+    "Analyze film form in a film segment, emphasizing aesthetics, narrative and/or ideology.",
+    "Distinguish and explain key directors, genres and modes of film.",
+    "Critically analyze film as a technology, industry, cultural product, entertainment and art form.",
+    "Demonstrate an ability to discuss film’s complex relationship to ideology, history and society."
+   ],
+   "objectives_heading": "Specific Instructional Objectives",
+   "objectives_lead": "Upon successful completion of this course, a student will be able to:",
+   "objectives_fingerprint": "ce9e74e1f54a34c9c75b729acd7eb430",
+   "objectives_same_as_slos": false,
+   "effective_term": "Fall 2024",
+   "approval_date": "April 2024",
+   "code_printed": "FILM 100",
+   "confidence": 60,
+   "flags": [
+    "source_san_mateo_outline_pdf"
+   ]
+  },
+  {
+   "code": "GEOG 100",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/geog/GEOG100COR12-7-23.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ],
+   "status": 200,
+   "final_url": "https://collegeofsanmateo.edu/articulation/courseoutlines/geog/GEOG100COR12-7-23.pdf",
+   "access": "ok",
+   "title_printed": "",
+   "chars": 8172,
+   "text_cut": false,
+   "html_chars": 0,
+   "html_cut": false,
+   "offered_at": null,
+   "pdf_bytes": 108045,
+   "pdf_pages": 4,
+   "extractor": "pypdf",
+   "shape": "list",
+   "heading": "Student Learning Outcome(s) (SLO's)",
+   "lead": "Upon successful completion of this course, a student will meet the following outcomes:",
+   "outcomes": [
+    "Demonstrate an understanding of the size, shape, and movements of the Earth in space and their importance to environmental patterns and processes",
+    "Demonstrate an understanding of the atmospheric, geomorphological, and biotic processes that shape the Earth’s surface environments",
+    "Demonstrate an understanding of the global distribution of the world’s major climates, ecosystems, and physiographic (landform) features",
+    "Demonstrate an understanding of basic concepts of physical geography in the analysis of real-world variations in environmental patterns",
+    "Demonstrate an understanding of the scientific method and practical experience using the tools and concepts of physical geography (laboratory component)"
+   ],
+   "maps_to": null,
+   "parsed_from": "pdf",
+   "fingerprint": "b8e032a61e63cba8e9b98df97141a607",
+   "objectives": [
+    "Demonstrate an understanding of the size, shape, and movements of the Earth in space and their importance to environmental patterns and processes",
+    "Demonstrate an understanding of the atmospheric, geomorphological, and biotic processes that shape the Earth’s surface environments",
+    "Demonstrate an understanding of the global distribution of the world’s major climates, ecosystems, and physiographic (landform) features",
+    "Demonstrate an understanding of basic concepts of physical geography in the analysis of real-world variations in environmental patterns",
+    "Demonstrate an understanding of the scientific method and practical experience using the tools and concepts of physical geography (laboratory component)"
+   ],
+   "objectives_heading": "Specific Instructional Objectives",
+   "objectives_lead": "Upon successful completion of this course, a student will be able to:",
+   "objectives_fingerprint": "b8e032a61e63cba8e9b98df97141a607",
+   "objectives_same_as_slos": true,
+   "effective_term": "Fall 2017",
+   "approval_date": "December 2016",
+   "code_printed": "GEOG 100",
+   "confidence": 60,
+   "flags": [
+    "source_san_mateo_outline_pdf",
+    "cor_effective_before_2019"
+   ]
+  },
+  {
+   "code": "IDST 110",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/idst/IDST110.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ],
+   "status": 200,
+   "final_url": "https://collegeofsanmateo.edu/articulation/courseoutlines/idst/IDST110.pdf",
+   "access": "ok",
+   "title_printed": "",
+   "chars": 4728,
+   "text_cut": false,
+   "html_chars": 0,
+   "html_cut": false,
+   "offered_at": null,
+   "pdf_bytes": 91541,
+   "pdf_pages": 2,
+   "extractor": "pypdf",
+   "shape": "list",
+   "heading": "Student Learning Outcome(s) (SLO's)",
+   "lead": "Upon successful completion of this course, a student will meet the following outcomes:",
+   "outcomes": [
+    "Identify the difference between the high school and college environment and related student expectations.",
+    "Identify strategies of successful college students.",
+    "Demonstrate and apply growth mindset & MINDSET 4.0 principles to broader course content and student experience.",
+    "Develop and utilize critical reading strategies for diverse texts suited for college-level work.",
+    "Demonstrate growth and awareness of effective use of diverse research resources."
+   ],
+   "maps_to": null,
+   "parsed_from": "pdf",
+   "fingerprint": "f2aa88a03e933f2c154ee057ee06d532",
+   "objectives": [
+    "Demonstrate metacognitive reading habits.",
+    "Demonstrate awareness of effective use of diverse research resources.",
+    "Demonstrate knowledge of strategies of successful college students, critical reading strategies and awareness of effective use of diverse research resources.",
+    "Demonstrate knowledge of student expectations, knowledge of strategies of successful college students, and apply MINDSET 4.0 principles.",
+    "Librarian-led workshops that highlight information literacy habits and skills such as application of inquiry practices, evaluation of sources, and identification and analysis of peer-reviewed articles.",
+    "Through class discussion and extensive small group learning sessions, students will demonstrate the ability to work with their peers in a respectful manner."
+   ],
+   "objectives_heading": "Specific Instructional Objectives",
+   "objectives_lead": "Upon successful completion of this course, a student will be able to:",
+   "objectives_fingerprint": "6e34e8f4798cd2656773e6bfa54b3844",
+   "objectives_same_as_slos": false,
+   "effective_term": "Fall 2018",
+   "approval_date": "December 2017",
+   "code_printed": "IDST 110",
+   "confidence": 60,
+   "flags": [
+    "source_san_mateo_outline_pdf",
+    "cor_effective_before_2019"
+   ]
+  },
+  {
+   "code": "LIBR 100",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/libr/LIBR100.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ],
+   "status": 200,
+   "final_url": "https://collegeofsanmateo.edu/articulation/courseoutlines/libr/LIBR100.pdf",
+   "access": "ok",
+   "title_printed": "",
+   "chars": 7517,
+   "text_cut": false,
+   "html_chars": 0,
+   "html_cut": false,
+   "offered_at": null,
+   "pdf_bytes": 109376,
+   "pdf_pages": 3,
+   "extractor": "pypdf",
+   "shape": "list",
+   "heading": "Student Learning Outcome(s) (SLO's)",
+   "lead": "Upon successful completion of this course, a student will meet the following outcomes:",
+   "outcomes": [
+    "Determine the extent of information needed.",
+    "Access the needed information effectively and efficiently.",
+    "Evaluate information and its sources critically.",
+    "Incorporate selected information into one’s knowledge base.",
+    "Use information effectively to accomplish a specific purpose.",
+    "Understand the economic, legal, and social issues surrounding the use of information, and access and use information ethically and legally."
+   ],
+   "maps_to": null,
+   "parsed_from": "pdf",
+   "fingerprint": "f1804c8b878749548c3df57d0e89ea96",
+   "objectives": [
+    "Summarize an information need, and develop and revise a research question or thesis statement with a manageable focus.",
+    "Compare and contrast the differences and values of potential information resources.",
+    "Construct and implement effective and efficient search strategies for searching information resources.",
+    "Demonstrate that sources used for a research project or annotated bibliography are pertinent for the chosen topic.",
+    "Evaluate information resources using a consistent set of standardized criteria to find credible information.",
+    "Interpret and construct a bibliographic citation using the rules of an appropriate citation style.",
+    "Describe multiple strategies that aid in avoiding plagiarism or copyright infringement.",
+    "Reflect on their information seeking behavior."
+   ],
+   "objectives_heading": "Specific Instructional Objectives",
+   "objectives_lead": "Upon successful completion of this course, a student will be able to:",
+   "objectives_fingerprint": "e9feb350633775ef2f540eb80cd45e51",
+   "objectives_same_as_slos": false,
+   "effective_term": "Fall 2021",
+   "approval_date": "November 2020",
+   "code_printed": "LIBR 100",
+   "confidence": 60,
+   "flags": [
+    "source_san_mateo_outline_pdf"
+   ]
+  },
+  {
+   "code": "NURS 211",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/nurs/NURS211.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ],
+   "status": 200,
+   "final_url": "https://collegeofsanmateo.edu/articulation/courseoutlines/nurs/NURS211.pdf",
+   "access": "ok",
+   "title_printed": "",
+   "chars": 14790,
+   "text_cut": false,
+   "html_chars": 0,
+   "html_cut": false,
+   "offered_at": null,
+   "pdf_bytes": 121196,
+   "pdf_pages": 5,
+   "extractor": "pypdf",
+   "shape": "paragraph",
+   "heading": "Student Learning Outcome(s) (SLO's)",
+   "lead": "Upon successful completion of this course, a student will meet the following outcomes:",
+   "outcomes": [
+    "Using the nursing process, students engage in an ongoing evaluation of care delivered and change the plan of care as appropriate."
+   ],
+   "maps_to": null,
+   "parsed_from": "pdf",
+   "fingerprint": "fd21df21be1dbec8f6c4a7273944bf54",
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "objectives_same_as_slos": false,
+   "effective_term": "Fall 2022",
+   "approval_date": "April 2022",
+   "code_printed": "NURS 211",
+   "unclosed": {
+    "objectives": "THEORY OBJECTIVES: I. OPERATIONALIZE THE NURSING PROCESS AND USE CRITICAL"
+   },
+   "confidence": 60,
+   "flags": [
+    "source_san_mateo_outline_pdf"
+   ]
+  },
+  {
+   "code": "PHYS 100",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/phys/PHYS100.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ],
+   "status": 200,
+   "final_url": "https://collegeofsanmateo.edu/articulation/courseoutlines/phys/PHYS100.pdf",
+   "access": "ok",
+   "title_printed": "",
+   "chars": 4526,
+   "text_cut": false,
+   "html_chars": 0,
+   "html_cut": false,
+   "offered_at": null,
+   "pdf_bytes": 99576,
+   "pdf_pages": 2,
+   "extractor": "pypdf",
+   "shape": "list",
+   "heading": "Student Learning Outcome(s) (SLO's)",
+   "lead": "Upon successful completion of this course, a student will meet the following outcomes:",
+   "outcomes": [
+    "State Newton's Laws of Motion, explain the meaning of each, and identify applications of each.",
+    "List and identify forms of energy and ways in which one form of energy can be transformed into another form.",
+    "State the source of electric and magnetic forces and fields and describe phenomena relating to electricity and magnetism, including forces, flow of charge, and induction.",
+    "Describe matter on the atomic scale.",
+    "Describe the properties and nature of the different states of matter.",
+    "Describe properties of different types of waves which may include light and sound."
+   ],
+   "maps_to": null,
+   "parsed_from": "pdf",
+   "fingerprint": "4ade08a94d535cbe5fafaf73cfb4f240",
+   "objectives": [
+    "Identify applications of specific physical principles.",
+    "Explain physical phenomenon using appropriate physics terminology.",
+    "Use physical laws to answer qualitative and quantitative questions.",
+    "State the criteria under which a physical principle is valid."
+   ],
+   "objectives_heading": "Specific Instructional Objectives",
+   "objectives_lead": "Upon successful completion of this course, a student will be able to:",
+   "objectives_fingerprint": "f389bed93032be5b3b54d8f2cc593890",
+   "objectives_same_as_slos": false,
+   "effective_term": "Fall 2021",
+   "approval_date": "December 2020",
+   "code_printed": "PHYS 100",
+   "confidence": 60,
+   "flags": [
+    "source_san_mateo_outline_pdf"
+   ]
+  }
+ ],
+ "outline_counts": {
+  "rows": 12,
+  "with_slos": 12,
+  "objectives_only": 0,
+  "empty_frame": 0,
+  "no_list": 0,
+  "not_200": 0,
+  "unclosed": 1,
+  "before_2019": 4,
+  "skips": {}
+ }
+}

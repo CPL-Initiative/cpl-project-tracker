@@ -1,0 +1,221 @@
+College of San Mateo
+Official Course Outline 
+COURSE ID: GEOG 100      TITLE: Physical Geography      C-ID: GEOG 110      
+Units: 3.0 units  Hours/Semester:  48.0-54.0 Lecture hours; 96.0-108.0 Homework hours; 144.0-162.0 Total
+Student Learning hours 
+Method of Grading: Grade Option (Letter Grade or Pass/No Pass) 
+Recommended Preparation:
+Successful completion of Elementary Algebra or equivalent, or placement by other measures as applicable.
+Completion of or concurrent enrollment in ENGL 100 or ENGL 105. 
+1.
+COURSE DESIGNATION:
+Degree Credit
+Transfer credit: CSU; UC
+AA/AS Degree Requirements:
+CSM - GENERAL EDUCATION REQUIREMENTS: E5a. Natural Science
+CSU GE:
+CSU GE Area B: SCIENTIFIC INQUIRY AND QUANTITATIVE REASONING: B1 - Physical Science
+IGETC:
+IGETC Area 5: PHYSICAL AND BIOLOGICAL SCIENCES: A: Physical Science
+2.
+COURSE DESCRIPTIONS:
+Catalog Description:
+This course is a spatial study of the Earth’s dynamic physical systems and processes. Topics include:
+Earth-sun geometry, weather, climate, water, landforms, soil, and the biosphere. Emphasis is on the
+interrelationships among environmental and human systems and processes and their resulting patterns and
+distributions. Tools of geographic inquiry are also briefly covered; they may include: maps, remote
+sensing, Geographic Information Systems (GIS) and Global Positioning Systems (GPS).
+3.
+STUDENT LEARNING OUTCOME(S) (SLO'S):
+Upon successful completion of this course, a student will meet the following outcomes: 
+Demonstrate an understanding of the size, shape, and movements of the Earth in space and their
+importance to environmental patterns and processes
+1.
+Demonstrate an understanding of the atmospheric, geomorphological, and biotic processes that shape the
+Earth’s surface environments
+2.
+Demonstrate an understanding of the global distribution of the world’s major climates, ecosystems, and
+physiographic (landform) features
+3.
+Demonstrate an understanding of basic concepts of physical geography in the analysis of real-world
+variations in environmental patterns
+4.
+Demonstrate an understanding of the scientific method and practical experience using the tools and
+concepts of physical geography (laboratory component)
+5.
+4.
+SPECIFIC INSTRUCTIONAL OBJECTIVES:
+Upon successful completion of this course, a student will be able to: 
+Demonstrate an understanding of the size, shape, and movements of the Earth in space and their
+importance to environmental patterns and processes
+1.
+Demonstrate an understanding of the atmospheric, geomorphological, and biotic processes that shape the
+Earth’s surface environments
+2.
+Demonstrate an understanding of the global distribution of the world’s major climates, ecosystems, and
+physiographic (landform) features
+3.
+Demonstrate an understanding of basic concepts of physical geography in the analysis of real-world
+variations in environmental patterns
+4.
+Demonstrate an understanding of the scientific method and practical experience using the tools and
+concepts of physical geography (laboratory component)
+5.
+5.
+COURSE CONTENT:
+Lecture Content:
+Introduction1.
+Chapter 1—The Field of Geography
+What is Geography? Fundamental Spatial Concepts of GeographyA.
+2.
+6.
+What is Geography? Fundamental Spatial Concepts of GeographyA.
+The Four Basic Traditions of GeographyB.
+A Brief History of the Development of GeographyC.
+Physical GeographyD.
+Systems ScienceE.
+Earth's Four Spheres: Atmosphere, Lithosphere, Hydrosphere, BiosphereF.
+Chapter 2—Planet Earth
+Earth's Formation—The Current ParadigmA.
+Earth's Shape, Size and Movements: Centrifugal Force and Other ComplicationsB.
+Latitude and Longitude—The Geographic GridC.
+The Problem of Accurate Navigation: Great Circles and Small CirclesD.
+Earth in SpaceE.
+TimeF.
+Maps: The Geographer's Tool
+Modern Mapping Techniques and Toolsa.
+G.
+3.
+Chapter 3—Earth's Atmosphere
+Earth's Primordial Atmosphere and Its EvolutionA.
+General Description of the AtmosphereB.
+Composition and Vertical Structure of the AtmosphereC.
+Weather and ClimateD.
+Earth's Energy Budget and Global Heat Balance; Energy TransferE.
+Temperature and Global Temperature PatternsF.
+Air Pollution; Increasing CO2 Levels and Global TemperaturesG.
+4.
+Chapter 4—Wind: Atmosphere In Motion
+Atmospheric PressureA.
+Wind (Advection)
+Convection Cells; Local Winds; Three Forces Affecting Wind Motiona.
+B.
+High and Low Pressure CellsC.
+Global Atmospheric Circulation Patterns; Seasonal VariationsD.
+5.
+Chapter 5—Clouds and Precipitation: The Transfer of Latent Heat
+Latent Heat Transfer—Water Changing State: Gas, Liquid, SolidA.
+Saturation of an Air ParcelB.
+HumidityC.
+The Adiabatic ProcessD.
+Stability of Air and Causes of UpliftE.
+Clouds and Precipitation
+Global Distribution and Seasonal Precipitation Patternsa.
+Acid Precipitationb.
+F.
+6.
+Chapter 6—Air Masses, Fronts, and Storms
+Air Masses—Characteristics, Source Regions, and ClassificationA.
+FrontsB.
+Major Midlatitude Disturbances; Tropical Disturbances; Hurricanes, TornadoesC.
+Easterly Waves and Weak Equatorial LowsD.
+ThunderstormsE.
+7.
+Chapter 7—Global Climates
+Classifying Climates—The Modified Koppen Classification System; ClimographsA.
+Global Distribution of ClimatesB.
+8.
+Chapter 8—The Hydrosphere
+The Hydrologic CycleA.
+Underground WaterB.
+Surface WaterC.
+Oceans—Characteristics and Movements: Waves, Tides, and Currents
+El Nino Southern Oscillation (ENSO)a.
+D.
+9.
+Chapter 9—Rocks, Minerals, and Plate Tectonics
+Earth's Interior
+Crust, MohoroviCi6 Discontinuity ("Moho"), and Mantlea.
+A.
+Composition of Earth's Interior
+Minerals, Rocks, and The Rock Cyclea.
+B.
+Continental Drift and the Theory of Plate TectonicsC.
+Plate BoundariesD.
+10.
+VolcanismE.
+DiastrophismF.
+EarthquakesG.
+Chapter 10—Weathering Processes and Soils (Biotic Processes)
+Weathering—Mechanical vs. Chemical WeatheringA.
+Karst LandscapesB.
+Mass WastingC.
+SoilsD.
+11.
+Chapter 11—Fluvial Geomorphology
+Fluvial Processes: Erosion, Transportation, DepositionA.
+Channel FlowB.
+Graded Streams and Stream RejuvenationC.
+12.
+Chapter 12—Coastal Geomorphology
+Shore-Shaping ForcesA.
+Landforms Created by Coastal Erosion and DepositionB.
+Types of CoastlinesC.
+Human InterventionD.
+13.
+Chapter 13—Arid and Glacial Processes and Landforms (Physiographic Features)
+ARID LANDS
+Processes At Work In Arid Lands
+Fluvial Activity and Eolian Processes in the Deserti.
+a.
+Desert Landforms and Landscapesb.
+A.
+GLACIAL LANDSCAPES
+What is a Glacier?
+Glaciations Past and Presenti.
+a.
+How Glaciers Formb.
+Glacial Movement; Erosion, Transportation, and Deposition by Glaciersc.
+Continental Ice Sheets and Alpine Glaciersd.
+B.
+14.
+Real-World Applications:  Basic concepts of physical geography in the analysis of real-world variations in
+environmental patterns.
+15.
+REPRESENTATIVE METHODS OF INSTRUCTION:
+Typical methods of instruction may include:
+Lecture A.
+Discussion B.
+Field Trips C.
+7.
+REPRESENTATIVE ASSIGNMENTS
+Representative assignments in this course may include, but are not limited to the following:
+Writing Assignments:
+Short, in-class writing assignments.  Worksheets and chapter study guides focus on critical thinking skills
+and reinforce lecture topics. 
+Reading Assignments:
+Weekly readings from the assigned textbook as well as assigned articles.
+Other Outside Assignments:
+In order to encourage student interest in Physical Geography, extra credit assignments are offered on an
+irregular basis, according to students' expressed interests in specific topics.
+8.
+REPRESENTATIVE METHODS OF EVALUATION
+Representative methods of evaluation may include: 
+Class ParticipationA.
+Exams/TestsB.
+QuizzesC.
+Written examinationD.
+9.
+REPRESENTATIVE TEXT(S):
+Possible textbooks include: 
+Tom McKnight and Darrel Hess. Physical Geography: A Landscape Appreciation , 12th ed. Pearson, 2017A.
+R. W. Christopherson. Geosystems: An Introduction to Physical Geography , 9th ed. Pearson, 2015B.
+Strahler, A. Introducing Physical Geography, 6th ed. Wiley, 2013C.
+10.
+Other: 
+Use of the Internet, google earthA.
+A current world atlas of the student's choosingB.
+Maps of California and the Bay AreaC.
+Origination Date: October 2016
+Curriculum Committee Approval Date: December 2016
+Effective Term: Fall 2017
