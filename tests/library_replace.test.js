@@ -151,7 +151,7 @@ const rowOf = (m, t) => Array.prototype.filter.call(m.doc.querySelectorAll("#lib
     nw.getAttribute("data-preview") === "video" && /Detected kind: Video/.test(nw.textContent) &&
     doc.getElementById("lr-warn").textContent.indexOf(CFG.warnings.pinned_blob.text) >= 0 && !doc.getElementById("lr-go").disabled);
   type(m.w, doc.getElementById("lr-url"), "https://example.com/elsewhere.html");
-  check("a host off the list is named, and Replace stays off", /The Library takes links from/.test(doc.getElementById("lr-warn").textContent) && doc.getElementById("lr-go").disabled);
+  check("a host off the list is named, and Replace stays off", /The Library takes addresses from/.test(doc.getElementById("lr-warn").textContent) && doc.getElementById("lr-go").disabled);
   type(m.w, doc.getElementById("lr-url"), "https://studentrcc.sharepoint.com/sites/x/memo.docx");
   nw = form.querySelector('[data-rcol="new"]');
   check("a file the browser cannot show says Open to check, and reads its kind from the file", nw.getAttribute("data-preview") === "open" &&

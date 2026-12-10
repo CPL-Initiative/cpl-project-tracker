@@ -132,6 +132,23 @@ check(not lp.pictures_checked(N) and lp.pictures_checked({"regen": {"pictures_ch
       "an approval says who checked the pictures, or it does not count")
 check("if files and not pictures_checked(r):" in src, "--write skips a draft with pictures nobody is recorded as checking")
 
+# #4456: a suffixed slug names no folder; the record's url names the one its page lives in, and the publish run
+# replaces that page (the same cases as tests/library_make_draft.test.js runs on library.js and page_url.mjs).
+ELL = {**R, "slug": "ell-healthcare-pathways-cpl-starting-points-mw9tepdk",
+       "url": lp.PAGES + "ell-healthcare-pathways-cpl-starting-points/"}
+check(lp.folder(ELL) == "ell-healthcare-pathways-cpl-starting-points", "a suffixed slug publishes to the folder its url names")
+check(lp.folder({**ELL, "url": "/library/ell-healthcare-pathways-cpl-starting-points/"}) == "ell-healthcare-pathways-cpl-starting-points"
+      and lp.folder({**ELL, "url": "library/ell-healthcare-pathways-cpl-starting-points/index.html"}) == "ell-healthcare-pathways-cpl-starting-points",
+      "a relative /library/<folder>/ or library/<folder>/... url names the folder too")
+check(lp.folder({**ELL, "url": "https://claude.ai/artifact/x"}) == ELL["slug"] and lp.folder({**ELL, "url": None}) == ELL["slug"],
+      "a url that is not a Library Pages address falls back to the slug")
+check(lp.folder({**ELL, "url": lp.PAGES + "Bad_Folder/"}) == ELL["slug"], "a url whose folder is not a slug's shape falls back to the slug")
+ue = lp.record_update(ELL, D, "2026-12-10")
+check(ue["url"] == ELL["url"] and ue["versions"][-1]["url"] == ELL["url"]
+      and lp.receipt(ELL, D, ue, "2026-12-10")["page"] == "library/ell-healthcare-pathways-cpl-starting-points/index.html",
+      "the update keeps the url's folder, and the receipt names that page")
+check('page = ROOT / "library" / fo / "index.html"' in src, "--write replaces the page in the url's folder")
+
 if fails:
     print("\n%d check(s) failed" % len(fails))
     sys.exit(1)

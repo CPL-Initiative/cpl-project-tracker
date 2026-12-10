@@ -114,6 +114,19 @@
     not_certified: "Accessibility: Not yet certified." };
   var PUBLIC_CONFIRM = "This lists it in the Public Library, where anyone can find it.";
   var PUBLIC_PAGE = "https://cpl-initiative.github.io/cpl-project-tracker/library/";
+  // The folder a Library Pages address names, or "" when the address is not one (#4456): a record's slug and its
+  // folder can differ (the ELL record's slug ends -mw9tepdk; its page lives at library/ell-healthcare-pathways-cpl-
+  // starting-points/), so Make the draft reads the folder from the url. Mirrors pagesFolder() in
+  // chatbox/supabase/functions/library-revise-draft/page_url.mjs; tests/library_make_draft.test.js holds both to it.
+  var FOLDER_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  function pagesFolder(url) {
+    var u = String(url == null ? "" : url).trim(), rest = null, m;
+    if (u.indexOf(PUBLIC_PAGE) === 0) rest = u.slice(PUBLIC_PAGE.length);
+    else if ((m = /^\/?library\/(.*)$/.exec(u))) rest = m[1];
+    if (rest == null) return "";
+    var folder = rest.split(/[\/?#]/)[0];
+    return FOLDER_RE.test(folder) ? folder : "";
+  }
   var TEAM_KEY = "cpl_team_pass";
   var AUTHOR_KEY = "cpl_library_author";
   var ROOT_ID = "library-root";
@@ -171,7 +184,7 @@
   var state = {
     rows: null, loading: false, error: null,
     q: "", kind: "all", seen: "all", status: "all", flag: null,
-    open: {}, edit: null, form: null, formFor: null, message: "", msgErr: false, busy: false,
+    open: {}, edit: null, form: null, formFor: null, message: "", msgErr: false, busy: false, retryFor: null, otherWays: {},
     retireAsk: null, dupAsk: null, dupOk: null, moreOpen: false, briefShown: {}, requestShown: {}, pub: null,
     madeFor: "all", forName: "all", make: null, names: null, namesLoading: false, forPick: {},
     view: "list", src: {}, picsFor: {}, pics: { ls: [], cb: [] }, picOpen: null, picEdit: null,
@@ -330,7 +343,7 @@
     if (srcs.some(function (x) { return (x.text && String(x.text).trim()) || (x.url && !isSharePoint(x.url)); })) return false;
     return isSharePoint(r.url) || srcs.some(function (x) { return isSharePoint(x.url); });
   }
-  function say(text, isErr) { state.message = text; state.msgErr = !!isErr; state.msgFor = null; }
+  function say(text, isErr) { state.message = text; state.msgErr = !!isErr; state.msgFor = null; state.retryFor = null; }
   // A card's own action answers on that card, where the person is looking (Sam, 2026-11-05).
   function sayOn(id, text, isErr) { say(text, isErr); state.msgFor = id; }
   function statusWord(r) { return r.status ? STATUS[r.status] || r.status : "Not set"; }
@@ -509,6 +522,11 @@
       R + " .lib-word:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;}",
       R + " .lib-word.lead{font-weight:700;font-size:1.05rem;}",
       R + " .lib-word[disabled]{color:var(--text-muted);cursor:default;}",
+      // The List's title opens the piece itself (Sam, issue 4456): an underlined word in the title's weight.
+      R + " .lib-tbtn{display:inline-block;min-height:24px;padding:0;background:none;border:0;font:inherit;font-weight:700;color:var(--accent-link);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left;}",
+      R + " .lib-tbtn:hover{text-decoration-thickness:2px;}",
+      R + " .lib-tbtn:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;}",
+      R + " .lib-other{display:grid;gap:6px;}",
       R + " .lib-state{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--border);display:grid;gap:8px;}",
       R + " .lib-state:focus{outline:none;}",
       R + " .lib-state .now{margin:0;font-weight:600;color:var(--text-strong);}",
@@ -559,8 +577,12 @@
       R + " .lib-for{margin:0;font-size:.92rem;color:var(--text-body);}",
       R + " .lib-for b{font-weight:600;color:var(--text-strong);}",
       R + " .lib-chips{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;}",
-      R + " .lib-chip{border-radius:10px;font-size:.74rem;font-weight:600;padding:2px 8px;border:1px solid var(--border-strong);color:var(--text-body);background:var(--surface-subtle);}",
-      R + " .lib-chip.unset{color:var(--text-muted);border-style:dashed;background:transparent;}",
+      // A status is a plain label, never a pill that reads as a control (Sam, issue 4456, Dec 9, 2026): no border, no fill,
+      // no pointer; the labels run as one line split by a middle dot.
+      R + " .lib-chips{gap:0 6px;}",
+      R + " .lib-chip{font-size:.85rem;font-weight:400;padding:0;border:0;border-radius:0;color:var(--text-muted);background:none;cursor:default;}",
+      R + " .lib-chip + .lib-chip::before{content:'\\00B7';margin-right:6px;color:var(--text-muted);}",
+      R + " .lib-chip.unset{font-style:italic;}",
       R + " .lib-flags{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;}",
       R + " .lib-flags li{color:var(--crimson);font-weight:600;font-size:.88rem;}",
       R + " .lib-acts{display:flex;flex-direction:column;gap:8px;align-items:stretch;}",
@@ -1212,7 +1234,7 @@
       : (gate.check && gate.check.result !== "pass" ? "Its draft's accessibility check of " + fmtDate(String(gate.check.checked_at).slice(0, 10)) + " did not pass. " : "") +
         "It publishes to the Internal Library now, and the Public Library lists it once its page's accessibility check passes.";
     return '<p class="lib-confirm" data-pubconfirm="' + esc(r.id) + '">' + esc(PUBLIC_CONFIRM) + "</p>" + '<p class="why">' + esc(note) + "</p>" +
-      '<button type="submit" class="lib-word lead"' + (state.busy ? " disabled" : "") + ">" + (gate.absent ? "Publish to Internal Library" : "Publish to Public Library") + "</button>" +
+      '<button type="submit" class="lib-btn primary"' + (state.busy ? " disabled" : "") + ">" + (gate.absent ? "Publish to Internal Library" : "Publish to Public Library") + "</button>" +
       word("data-pubaskno", r.id, "Cancel", false, "publishing " + r.title);
   }
 
@@ -1491,11 +1513,13 @@
       return esc("More changes asked by " + (g.requested_by || "the team") + ", " + stamp(g.requested_at) + ", on top of " +
         (pv ? "Version " + (pv + 1) + ", the draft" : "the draft") + "; its changes are kept. " +
         (pv ? "Version " + pv + " stays public." : "The public copy stays as it is.") +
-        (canDraftHere(r) ? "" : " A session makes this one: Copy the request starts it now, or the next scheduled run picks it up."));
+        (canDraftHere(r) ? "" : " The next scheduled run makes this one; Other ways to make it, below, starts it in a session now."));
     }
     if (rs === "waiting") {
+      // Where drafting here works, the card names no session (Sam, #4456): Make the draft, below, is the way.
+      if (canDraftHere(r)) return esc("Changes asked by " + (g.requested_by || "the team") + ", " + stamp(g.requested_at) + ".");
       return esc("Rebuild requested by " + (g.requested_by || "the team") + ", " + stamp(g.requested_at) + ". The next scheduled run rebuilds it from its source" +
-        (sourceList(r).length ? " and the documents" : "") + " and remediates it; Copy the request starts it in a session now.");
+        (sourceList(r).length ? " and the documents" : "") + " and remediates it; Other ways to make it, below, starts it in a session now.");
     }
     if (rs === "ready") {
       // Name the draft's version (Sam, 2026-11-05: the card said "Version 2" and he read
@@ -1514,13 +1538,40 @@
     }
     return "";
   }
-  // Draft it now needs a public copy on GitHub Pages to revise from, and something to change.
+  // Make the draft needs a public copy on GitHub Pages to revise from, and something to change. The copy is the folder
+  // the record's url names (pagesFolder; #4456), the one library-revise-draft reads, never a folder built from the slug.
   function canDraftHere(r) {
     var pasted = sourceList(r).some(function (x) { return !x.url && x.text; });
     var linkOnly = !!(r.regen && r.regen.based_on_url && !r.regen.based_on_draft);
-    return !!(r.slug && r.url && r.url.indexOf(PUBLIC_PAGE) === 0 && !sharePointOnly(r) && !linkOnly && (r.refresh_note || pasted));
+    return !!(pagesFolder(r.url) && !sharePointOnly(r) && !linkOnly && (r.refresh_note || pasted));
   }
   function g0Replace(r) { return !!(r.regen && r.regen.publish === "replace"); }
+  // Make the draft (Sam, #4456, Dec 9, 2026: "Make the draft", a filled button, the only one in its box). The Library's
+  // rule, which Sam confirmed the same day: the action that finishes a step is a filled .lib-btn.primary; every other
+  // action stays an underlined lib-word.
+  var MAKE_DRAFT = "Make the draft";
+  function makeDraftForm(r) {
+    return '<form data-draftnowform="' + esc(r.id) + '">' + nameOrField("dn-by-", r.id) +
+      '<button type="submit" class="lib-btn primary"' + (state.busy ? " disabled" : "") + ">" + MAKE_DRAFT + "</button></form>";
+  }
+  // Other ways to make it: the session route, kept behind one word (Sam, #4456). Closed where Make the draft works,
+  // open where it cannot (a SharePoint-only or link-only source, or no public copy to revise); a press flips it.
+  function otherWaysOpen(r, here) { return Object.prototype.hasOwnProperty.call(state.otherWays, r.id) ? !!state.otherWays[r.id] : !here; }
+  function otherWaysWord(r, here) {
+    return '<button type="button" class="lib-word" data-otherways="' + esc(r.id) + '" aria-expanded="' + (otherWaysOpen(r, here) ? "true" : "false") +
+      '" aria-controls="lib-ow-' + esc(r.id) + '">Other ways to make it<span class="lib-vh"> ' + esc(r.title) + "</span></button>";
+  }
+  function otherWaysHtml(r, here) {
+    if (!otherWaysOpen(r, here)) return "";
+    return '<div class="lib-other" id="lib-ow-' + esc(r.id) + '"><p class="why">A Claude session can make it instead: Copy for a session copies the request to paste into a new session, and the next scheduled run picks it up as well.</p>' +
+      '<div class="lib-next">' + requestWord(r, false, "Copy for a session") + "</div></div>";
+  }
+  // The card's message line, and Try again under a draft that failed (Sam, #4456).
+  function msgHtml(r) {
+    if (!(state.msgFor === r.id && state.message && !pubActive(r))) return "";
+    return '<p class="lib-msg' + (state.msgErr ? " err" : "") + '" role="status">' + esc(state.message) + "</p>" +
+      (state.msgErr && state.retryFor === r.id ? '<div class="lib-next">' + word("data-draftretry", r.id, "Try again", false, "making the draft of " + r.title) + "</div>" : "");
+  }
   function draftNow(id, byName, lead) {
     var r = byId(id);
     var fresh = isNewPiece(r) && !regenState(r);
@@ -1530,7 +1581,7 @@
     rememberAuthor(by);
     var h = headers({ "Content-Type": "application/json" }), tok = reviewerToken();
     if (tok && !teamPhrase()) h.Authorization = "Bearer " + tok;
-    state.busy = true; state.drafting = id; sayOn(id, (lead ? lead + " " : "") + (isNewPiece(r) ? "Claude is drafting " + r.title + " from its brief and documents." : "Claude is drafting the changes to " + r.title + ".") + " This takes about a minute."); render(); focusState(id);
+    state.busy = true; state.drafting = id; state.retryFor = null; sayOn(id, (lead ? lead + " " : "") + (isNewPiece(r) ? "Claude is drafting " + r.title + " from its brief and documents." : "Claude is drafting the changes to " + r.title + ".") + " This takes about a minute."); render(); focusState(id);
     return window.fetch(REVISE_DRAFT_URL, { method: "POST", headers: h, body: JSON.stringify({ id: id, by: by }) })
       .then(function (res) { return res.json().then(function (j) { return { ok: res.ok, j: j || {} }; }); })
       .then(function (o) {
@@ -1540,7 +1591,9 @@
           (o.j.google_closed && o.j.google_closed.length ? " Not opened (share it as Anyone with the link, then draft again): " + o.j.google_closed.join("; ") + "." : "") +
           (o.j.new_piece ? " Open it, then publish it to the Internal or the Public Library when it reads right." : o.j.replaces_now ? " It replaces the public copy in the next scheduled run." : " Open it, then Replace the public copy when it reads right."));
         return load().then(function () { focusState(id); });
-      }).catch(function (e) { state.busy = false; state.drafting = null; sayOn(id, e.message, true); render(); focusState(id); });
+      // A failed draft says what went wrong and offers Try again, here on the card (Sam, #4456: a failed draft never
+      // sends the person to a session; that route stays under Other ways to make it).
+      }).catch(function (e) { state.busy = false; state.drafting = null; sayOn(id, e.message, true); state.retryFor = id; render(); focusState(id); });
   }
   // A draft from the card lives in cpl_library_drafts, behind the team phrase: read it and
   // open it as a page of its own in a new tab.
@@ -1573,7 +1626,8 @@
           '<body><iframe sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" title="The draft"></iframe></body></html>');
         d.close();
         d.title = "Draft: " + (rows[0].slug || "Library piece");
-        d.querySelector("iframe").srcdoc = draftDoc(rows[0].html, rows[0].slug);
+        var rec = byId(rows[0].library_id);
+        d.querySelector("iframe").srcdoc = draftDoc(rows[0].html, (rec && pagesFolder(rec.url)) || rows[0].slug);
       }).catch(function (e) { if (w) w.close(); say(e.message, true); render(); });
   }
 
@@ -1822,20 +1876,19 @@
     return !!((r.brief && r.brief.say) || r.refresh_note || sourceList(r).some(function (x) { return (!x.url && x.text) || googleLink(x.url); }));
   }
   function newPieceBlock(r) {
-    var rs = regenState(r), g = r.regen || {}, line = "", why = "", next = [], extra = "";
+    var rs = regenState(r), g = r.regen || {}, line = "", why = "", next = [], extra = "", other = "";
     var box = state.cardBox && state.cardBox.id === r.id ? state.cardBox : null;
     if (!rs || rs === "waiting") {
       if (rs === "waiting" && g.based_on_draft && r.refresh_note) line = esc("Changes to make to the draft: " + r.refresh_note);
       if (canDraftNew(r)) {
-        next.push('<form data-draftnowform="' + esc(r.id) + '">' + nameOrField("dn-by-", r.id) +
-          '<button type="submit" class="lib-word lead"' + (state.busy ? " disabled" : "") + ">Draft it now</button></form>");
+        next.push(makeDraftForm(r));
         // A draft that came back with no change, or not at all, can always be asked again in other words (Sam,
         // 2026-11-18: "after the second draft, there was no way to try a new draft by adding more instructions").
         if (rs === "waiting") {
           next.push(word("data-change", r.id, "Change what you asked", false, "for " + r.title));
           if (g.based_on_draft) next.push(openDraftWord({ regen: { draft_id: g.based_on_draft }, title: r.title }, false));
         }
-        why = "Claude drafts the page in the public library's look from the brief and the documents, in about a minute, and checks its accessibility. Nothing is published until you press Publish to Internal Library or Publish to Public Library.";
+        why = "Make the draft makes the page right here, in about a minute: Claude drafts it in the public library's look from the brief and the documents and checks its accessibility. Nothing is published until you press Publish to Internal Library or Publish to Public Library.";
       } else why = "Say what it must say (Edit record), or add a document to work from, and Claude drafts it here.";
       // The piece's documents, added on the card itself (Sam's request 71931018 was saved before its PDF was read).
       next.push('<label class="lib-word" for="nd-file-' + esc(r.id) + '">Add a document</label><input id="nd-file-' + esc(r.id) + '" class="lib-vh" type="file" data-newdoc="' + esc(r.id) + '">');
@@ -1851,7 +1904,7 @@
         word("data-revise", r.id, "Ask for changes", false, "to " + r.title),
         '<form data-regenokform="' + esc(r.id) + '">' + nameOrField("ro-by-", r.id) + picsGate(r, ask && state.pubAsk.pics) +
           (ask ? draftPublicConfirm(r)
-            : '<button type="submit" class="lib-word"' + (state.busy ? " disabled" : "") + ">Publish to Internal Library</button>" +
+            : '<button type="submit" class="lib-btn primary"' + (state.busy ? " disabled" : "") + ">Publish to Internal Library</button>" +
               word("data-pubask", r.id, "Publish to Public Library", false, r.title)) + "</form>");
       why = "Ask for changes says what to add, cut or reword, and Claude drafts it on top of this draft. Publish to Internal Library puts the page at its own address on the CPL Initiative's site for the team to share. Publish to Public Library does the same, and the Public Library lists it once its accessibility check passes.";
       if (g.based_on_draft) extra = changedHtml(r);
@@ -1861,10 +1914,10 @@
         (r.publish_target === "public" ? "; the Public Library lists it once its accessibility check passes." : "."));
       next.push(openDraftWord(r, false), publishNowWord(r));
     }
-    var msg = state.msgFor === r.id && state.message && !pubActive(r) ? '<p class="lib-msg' + (state.msgErr ? " err" : "") + '" role="status">' + esc(state.message) + "</p>" : "";
+    var msg = msgHtml(r);
     return '<div class="lib-state" id="lib-st-' + esc(r.id) + '" tabindex="-1" aria-label="Where ' + esc(r.title) + ' stands"' + (!rs || rs === "waiting" ? ' data-newdrop="' + esc(r.id) + '"' : "") + ">" +
       (line ? '<p class="now">' + line + "</p>" : "") + (why && !box ? '<p class="why">' + esc(why) + "</p>" : "") +
-      (box ? cardBoxHtml(r, box) : (next.length ? '<div class="lib-next">' + next.join("") + "</div>" : "")) +
+      (box ? cardBoxHtml(r, box) : (next.length ? '<div class="lib-next">' + next.join("") + "</div>" : "") + other) +
       (box ? "" : extra + picsBlock(r) + publishNowSaid(r) + msg) + "</div>";
   }
   // A new piece's drafts count from 1: each earlier draft kept under regen.earlier adds one.
@@ -1886,7 +1939,7 @@
       return write(TABLE_URL + "?id=eq." + encodeURIComponent(id), { method: "PATCH", body: { sources: list, updated_by: storedAuthor() || null } }).then(function () {
         return readPictures(file).then(function (pics) { return savePictures(id, pics); });
       }).then(function (added) {
-        sayOn(id, "Added " + name + " (" + wordCount(text) + " words read" + (added ? ", " + picsWord(added) + " found" : "") + "). Press Draft it now.");
+        sayOn(id, "Added " + name + " (" + wordCount(text) + " words read" + (added ? ", " + picsWord(added) + " found" : "") + "). Press Make the draft.");
         return load().then(function () { focusState(id); });
       });
     }, function () { sayOn(id, unreadWords(name, ext) + " Nothing was saved.", true); render(); })
@@ -1908,7 +1961,7 @@
   function publishNowWord(r) {
     if (!awaitsPublishRun(r) || !reviewerToken()) return "";
     var p = state.pubNow[r.id] || {};
-    return '<button type="button" class="lib-word" data-pubnow="' + esc(r.id) + '"' + (p.busy ? " disabled" : "") + ">" +
+    return '<button type="button" class="lib-btn primary" data-pubnow="' + esc(r.id) + '"' + (p.busy ? " disabled" : "") + ">" +
       (p.busy ? "Starting the publish run" : "Publish now") + '<span class="lib-vh"> ' + esc(r.title) + "</span></button>";
   }
   /* One status line per card (#3560, Sam's test of Nov 19): once Publish now is pressed, its line replaces the approval
@@ -2035,7 +2088,7 @@
     if (isNewPiece(r)) return newPieceBlock(r);
     if (r.status === "requested") return "";
     var rs = regenState(r), g = r.regen || {}, box = state.cardBox && state.cardBox.id === r.id ? state.cardBox : null;
-    var line = "", why = "", next = [], extra = "";
+    var line = "", why = "", next = [], extra = "", other = "";
     if (r.remediation === "in_remediation" && !r.url) next.push(resumeBtn(r));
     else if (!rs && r.refresh_note) {
       line = esc("Changes to make: " + r.refresh_note);
@@ -2044,31 +2097,31 @@
       next.push(word("data-revise", r.id, REDRAFT, true, r.title));
     } else if (rs === "waiting") {
       line = regenWords(r);
-      if (canDraftHere(r)) {
-        next.push('<form data-draftnowform="' + esc(r.id) + '">' + nameOrField("dn-by-", r.id) +
-          '<button type="submit" class="lib-word lead"' + (state.busy ? " disabled" : "") + ">Draft it now</button></form>",
-          word("data-change", r.id, "Change what you asked"), requestWord(r, false, "Copy for a session"));
-        why = "Claude drafts the changes in about a minute and checks the draft's accessibility. " +
+      var here = canDraftHere(r);
+      if (here) {
+        next.push(makeDraftForm(r), word("data-change", r.id, "Change what you asked"), otherWaysWord(r, true));
+        why = "Make the draft makes it right here, in about a minute, and checks its accessibility. " +
           (publicVersion(r) ? "Version " + publicVersion(r) + " stays public until you replace it." : "The public copy stays until you replace it.") +
           (g0Replace(r) ? " This request asked to replace the public copy at once." : "");
       } else {
-        next.push(requestWord(r, true), word("data-change", r.id, "Change what you asked"));
+        next.push(word("data-change", r.id, "Change what you asked"), otherWaysWord(r, false));
       }
+      other = otherWaysHtml(r, here);
     } else if (rs === "ready") {
       line = esc(readyLine(r));
       next.push(openDraftWord(r, true),
         '<form data-regenokform="' + esc(r.id) + '">' + nameOrField("ro-by-", r.id) + picsGate(r) +
-          '<button type="submit" class="lib-word"' + (state.busy ? " disabled" : "") + ">Replace the public copy</button></form>",
+          '<button type="submit" class="lib-btn primary"' + (state.busy ? " disabled" : "") + ">Replace the public copy</button></form>",
         word("data-revise", r.id, "Ask for more changes", false, r.title));
       extra = changedHtml(r);
     } else if (rs === "approved") {
       if (!pubActive(r)) line = regenWords(r);
       next.push(openDraftWord(r, false), publishNowWord(r), word("data-keep", r.id, "Keep " + (publicVersion(r) ? "Version " + publicVersion(r) : "the public copy") + " instead"));
     }
-    var msg = state.msgFor === r.id && state.message && !pubActive(r) ? '<p class="lib-msg' + (state.msgErr ? " err" : "") + '" role="status">' + esc(state.message) + "</p>" : "";
+    var msg = msgHtml(r);
     return '<div class="lib-state" id="lib-st-' + esc(r.id) + '" tabindex="-1" aria-label="Where ' + esc(r.title) + ' stands">' +
       (line ? '<p class="now">' + line + "</p>" : "") + (why && !box ? '<p class="why">' + esc(why) + "</p>" : "") +
-      (box ? cardBoxHtml(r, box) : (next.length ? '<div class="lib-next">' + next.join("") + "</div>" : "")) +
+      (box ? cardBoxHtml(r, box) : (next.length ? '<div class="lib-next">' + next.join("") + "</div>" : "") + other) +
       (box ? "" : extra + picsBlock(r) + publishNowSaid(r) + msg) + requestBox(r) + "</div>";
   }
   function requestWord(r, lead, label) {
@@ -2080,7 +2133,7 @@
   function boxDraftsHere(r, mode) {
     // A piece not yet public drafts here from its own draft, or again from its brief.
     if (isNewPiece(r)) return mode === "more" ? !!(r.regen && r.regen.draft_id) : true;
-    if (!(r.slug && r.url && r.url.indexOf(PUBLIC_PAGE) === 0) || sharePointOnly(r)) return false;
+    if (!pagesFolder(r.url) || sharePointOnly(r)) return false;
     var g = r.regen || {};
     if (mode === "more") return !!g.draft_id;
     if (mode === "change") return !(g.based_on_url && !g.based_on_draft);
@@ -2103,9 +2156,9 @@
       ? (mode === "fresh" ? "Claude drafts the page again from the brief, the documents and what you say here, in about a minute. The draft you have stays in the record. Nothing is public until you press Publish it."
                           : "Claude drafts the changes on top of the draft in about a minute and checks its accessibility. The draft you have stays in the record. Nothing is public until you press Publish it.")
       : mode === "more"
-      ? (here ? "Claude drafts the new changes on top of the draft in about a minute and checks its accessibility. The draft you have stays in the record."
+      ? (here ? "Make the draft makes the new changes right here, on top of the draft, in about a minute and checks its accessibility. The draft you have stays in the record."
               : "A Claude session makes these changes on top of the draft; the request saves now, and the card says when the new draft is back.")
-      : here ? "Claude drafts the changes onto the public page in about a minute and checks its accessibility. " + (pv ? "Version " + pv + " stays public until you replace it." : "The public copy stays until you replace it.")
+      : here ? "Make the draft makes the changes right here, onto the public page, in about a minute and checks its accessibility. " + (pv ? "Version " + pv + " stays public until you replace it." : "The public copy stays until you replace it.")
       : "A Claude session makes the revision from the piece's source; the request saves now, and the card says when the draft is back. Never add a student's record.";
     return '<form class="lib-cbox" data-cboxform="' + esc(r.id) + '" aria-labelledby="cb-h-' + esc(r.id) + '"><h4 id="cb-h-' + esc(r.id) + '">' + esc(head) + "</h4>" +
       (asked.length ? '<div><p class="why">Asked so far</p>' + asked.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") + "</div>" : "") +
@@ -2125,7 +2178,7 @@
       (by && !state.cbName
         ? '<p class="why">as ' + esc(by) + ' <button type="button" class="lib-word" data-cbname="' + esc(r.id) + '">change</button></p>'
         : '<div class="lib-field"><label for="cb-by-' + esc(r.id) + '">Your name</label><input id="cb-by-' + esc(r.id) + '" type="text" required autocomplete="name" value="' + esc(by) + '"></div>') +
-      '<div class="lib-next"><button type="submit" class="lib-word lead"' + (state.busy ? " disabled" : "") + ">" + (here ? "Draft it now" : "Send to a session") + "</button>" +
+      '<div class="lib-next"><button type="submit" class="lib-btn primary"' + (state.busy ? " disabled" : "") + ">" + (here ? MAKE_DRAFT : "Save the request") + "</button>" +
       (mode === "more" ? word("data-startover", r.id, "Start over from " + (isNew ? "the brief" : pv ? "Version " + pv : "the public copy")) : "") +
       word("data-cboxcancel", r.id, "Cancel") + "</div>" +
       '<p class="why">' + esc(note) + "</p></form>";
@@ -2231,7 +2284,7 @@
       if (here && fresh && (canDraftHere(fresh) || (isNewPiece(fresh) && regenState(fresh) === "waiting"))) return draftNow(id, by);
       sayOn(id, sharePointOnly(Object.assign({}, r, { sources: list }))
         ? "Saved. " + SP_INSTEAD
-        : "Saved. A Claude session makes this one: Copy the request starts it now, or the next scheduled run picks it up.");
+        : "Saved. The next scheduled run makes this one; Other ways to make it, on the card, starts it in a session now.");
       render(); focusState(id);
     }).catch(function (e) { state.busy = false; sayOn(id, e.message, true); render(); });
   }
@@ -2417,8 +2470,8 @@
       if (rs === "waiting" && canDraftHere(r)) {
         html += '<form class="lib-inline" data-draftnowform="' + esc(r.id) + '"><label for="dn-by-' + esc(r.id) + '">Your name</label>' +
           '<input id="dn-by-' + esc(r.id) + '" type="text" required value="' + esc(storedAuthor()) + '">' +
-          '<button type="submit" class="lib-btn primary"' + (state.busy ? " disabled" : "") + ">Draft it now</button></form>" +
-          '<p class="lib-hint">Drafts the changes onto the public page in about a minute. The public copy stays until someone presses Replace the public copy' +
+          '<button type="submit" class="lib-btn primary"' + (state.busy ? " disabled" : "") + ">" + MAKE_DRAFT + "</button></form>" +
+          '<p class="lib-hint">Makes the draft right here, onto the public page, in about a minute. The public copy stays until someone presses Replace the public copy' +
           (g0Replace(r) ? ", except that this request asked to replace it at once." : ".") + "</p>";
       }
       if (rs === "ready") {
@@ -3778,7 +3831,9 @@
     write(TABLE_URL + "?id=eq." + encodeURIComponent(id), { method: "PATCH", body: body }).then(function () {
       say(sharePointOnly(Object.assign({}, r, { sources: list }))
         ? "Requested. " + SP_INSTEAD + " Pick " + name + " there, and the next scheduled run rebuilds it."
-        : "Requested. Claude rebuilds " + name + " from its source, your instructions and the documents, checks its accessibility, and puts the draft on its card. Copy the request on the card starts it in a session now.");
+        : canDraftHere(Object.assign({}, r, body))
+        ? "Requested. Press Make the draft on " + name + "'s card, and Claude makes the draft right here in about a minute."
+        : "Requested. The next scheduled run rebuilds " + name + " from its source, your instructions and the documents, checks its accessibility, and puts the draft on its card. Other ways to make it, on the card, starts it in a session now.");
       clearPiece();
       ["lc-instr", "lc-link"].forEach(function (x) { var n = document.getElementById(x); if (n) n.value = ""; });
       return load().then(function () { goToRequest(id); });
@@ -3811,7 +3866,7 @@
   // 2026-11-02: "had to scroll down the list to find what I was working on"), its Copy the
   // request focused, so the next step is the one under the cursor.
   function goToRequest(id) {
-    var btn = document.querySelector('[data-request="' + id + '"]');
+    var btn = document.querySelector('[data-draftnowform="' + id + '"] button[type="submit"]') || document.querySelector('[data-request="' + id + '"]');
     if (!btn) return;
     if (btn.scrollIntoView) btn.scrollIntoView({ block: "center" });
     btn.focus();
@@ -3887,7 +3942,7 @@
     if (r.status === "requested") return "Requested";
     if (rs === "ready") return "Draft to review";
     if (rs === "approved") return "Replacing the public copy";
-    if (rs === "waiting") return canDraftHere(r) ? "Changes asked; draft it now" : "Changes asked; a session makes it";
+    if (rs === "waiting") return canDraftHere(r) ? "Changes asked; make the draft" : "Changes asked; a session makes it";
     if (r.refresh_note) return "Changes to make";
     if (r.remediation === "in_remediation") return "In remediation";
     if (r.remediation === "remediated" && !r.url) return "Remediated; file it";
@@ -3905,7 +3960,11 @@
   function listCols() {
     return [
       // Sam's mock (2026-12-02): Title, Grouped with, Kind, Made for, Status, Updated. Status is the workflow state.
-      { h: "Title", w: 30, v: function (r) { return r.title; } },
+      // The title opens the piece itself in the bottom bar (Sam, #4456): the full bar with its page, or Details when no
+      // file is linked yet.
+      { h: "Title", w: 30, v: function (r) { return r.title; }, cell: function (r, el) {
+        return [el("button", { type: "button", cls: "lib-tbtn", "data-barpiece": r.id }, [r.title, el("span", { cls: "lib-vh" }, [r.url ? ", open the piece" : ", open its details"])])];
+      } },
       { h: "Grouped with", w: 14, v: groupedWord },
       { h: "Kind", w: 8, v: kindWord },
       { h: "Made for", w: 18, v: function (r) { return r.for_kind ? forKindWord(r) + (r.for_name ? ": " + r.for_name : "") : ""; } },
@@ -4035,7 +4094,8 @@
   function barWord(attr, id, label, title) {
     return '<button type="button" class="lib-word" ' + attr + '="' + esc(id) + '">' + esc(label) + (title ? '<span class="lib-vh"> ' + esc(title) + "</span>" : "") + "</button>";
   }
-  function barOpenWord(r) { return barWord("data-baropen", r.id, "Open", r.title); }
+  // Details opens the piece's workflow panel in the bar (Sam, #4456: the title opens the piece itself).
+  function barOpenWord(r) { return barWord("data-baropen", r.id, "Details", "of " + r.title); }
   function canPublishNow(r) { return !!(r && r.url) && !r.public_listed && (!waitsToList(r) || publicGate(r).ok) && !isNewPiece(r); }
   function canReplace(r) { return !!(r && r.url) && !draftsOnCard(r) && !isNewPiece(r); }
   // The row's words (Sam's mock): Open on every piece; Publish (or Unpublish) and Replace with a new version on a piece
@@ -4131,7 +4191,7 @@
       return progressHtml("redraft", 2, "<p>The new version is ready.</p>" + (open ? '<div class="lib-bwords">' + open + "</div>" : ""));
     }
     if (state.drafting === r.id) return progressHtml("redraft", 1, "<p>Claude is drafting it now; this takes about a minute.</p>");
-    return progressHtml("redraft", 0, "<p>" + (canDraftHere(r) ? "Draft it now, below, drafts it here in about a minute."
+    return progressHtml("redraft", 0, "<p>" + (canDraftHere(r) ? "Make the draft, below, makes it right here in about a minute."
       : "A session redrafts it from the request; this bar moves on when the draft is on the record.") + "</p>");
   }
   // The Publish step: every field filled in from the record, every field editable, then a preview, the safety box,
@@ -4311,6 +4371,10 @@
       "<p>" + esc(RW("kind_label")) + ": " + esc(kind) + "</p>" +
       (which === "new" && d && d.title ? "<p>" + esc(RW("page_title")) + ": " + esc(d.title) + "</p>" : "") + "</div>";
   }
+  // Replace takes a new version's address for now. The Library is going upload-only, files in Supabase Storage and no
+  // outside links (Sam, S789, 2026-12-10; docs/reference/lanes/library.md, "Files live in the Library itself"), so the
+  // help names the new version, never a link, and this input changes when Storage is built. Before the press it says
+  // that a listed piece leaves the Public Library at once and that What changed is kept in Version history only (#4456).
   function replacePanel(r) {
     if (!state.repCfg) {
       if (state.repCfg == null) loadReplaceConfig().then(render);
@@ -4335,7 +4399,7 @@
       '<p id="lr-say">' + esc(RW("sentence")) + "</p>" +
       (r.public_listed ? '<p class="lib-pubwarn" id="lr-listed">' + esc(RW("listed_sentence")) + "</p>" : "") +
       (d.err ? '<p class="lib-msg err" role="alert" id="lr-err">' + esc(d.err) + "</p>" : "") +
-      '<div class="lib-bwords"><button type="submit" class="lib-act" id="lr-go"' + (repProblem(r, d) || state.busy ? " disabled" : "") + ">" +
+      '<div class="lib-bwords"><button type="submit" class="lib-btn primary" id="lr-go"' + (repProblem(r, d) || state.busy ? " disabled" : "") + ">" +
         esc(r.public_listed ? RW("button_listed") : RW("button")) + "</button>" + barWord("data-barmode", "view", RW("cancel")) + "</div></form>";
   }
   // Typing in the panel updates its draft, its warning, its New column (only when the link changed, so a page in the
@@ -5148,6 +5212,12 @@
       else if ((v = b.getAttribute("data-barrep"))) { openBar(v, "replace"); say(""); render(); var rp = document.querySelector('[data-replace="' + v + '"] .lib-jobstep'); focusBar(); if (rp && rp.scrollIntoView) rp.scrollIntoView({ block: "nearest" }); }
       else if ((v = b.getAttribute("data-barmode"))) { if (state.bar) state.bar.mode = v; render(); focusBar(); }
       else if ((v = b.getAttribute("data-barclose"))) { var gone = closeBar(); render(); var back = gone && root.querySelector('[data-baropen="' + gone + '"]'); if (back) back.focus(); }
+      else if ((v = b.getAttribute("data-barpiece"))) {
+        var pr = byId(v);
+        if (state.view === "list") openInList(v); else openBar(v, "view");
+        say("");
+        if (pr && pr.url) { state.full = true; render(); var pt = document.getElementById("lib-full-t"); if (pt) pt.focus(); } else { render(); focusBar(); }
+      }
       else if ((v = b.getAttribute("data-barfull"))) { if (!state.bar || state.bar.id !== v) openBar(v, "view"); state.full = true; render(); var ft = document.getElementById("lib-full-t"); if (ft) ft.focus(); }
       else if (b.getAttribute("data-fullclose")) { state.full = false; render(); focusBar(); }
       else if (b.getAttribute("data-barcopy")) barCopy(b);
@@ -5191,6 +5261,8 @@
       }
       else if ((v = b.getAttribute("data-brief"))) copyBrief(v);
       else if ((v = b.getAttribute("data-request"))) copyRequest(v);
+      else if ((v = b.getAttribute("data-otherways"))) { state.otherWays[v] = b.getAttribute("aria-expanded") !== "true"; render(); var ow = root.querySelector('[data-otherways="' + v + '"]'); if (ow) ow.focus(); }
+      else if ((v = b.getAttribute("data-draftretry"))) draftNow(v);
       else if ((v = b.getAttribute("data-revise"))) openCardBox(v);
       else if ((v = b.getAttribute("data-change"))) openCardBox(v, "change");
       else if ((v = b.getAttribute("data-startover")) && state.cardBox) { state.cardBox.mode = "fresh"; render(); var so = document.getElementById("cb-instr-" + v); if (so) so.focus(); }
@@ -5383,7 +5455,7 @@
     _knowledgeValue: knowledgeValue,
     _regenState: regenState, _goToRequest: goToRequest,
     _sharePointOnly: sharePointOnly,
-    _regenWords: regenWords, _canDraftHere: canDraftHere, _draftNow: draftNow, _openDraft: openDraft,
+    _regenWords: regenWords, _canDraftHere: canDraftHere, _pagesFolder: pagesFolder, _draftNow: draftNow, _openDraft: openDraft,
     _checkDoc: checkDoc,
     _sierraText: sierraText,
     _requestText: requestText,

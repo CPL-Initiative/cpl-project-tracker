@@ -222,8 +222,8 @@ const posts = (m) => m.writes.filter((x) => x.method === "POST" && /\/rest\/v1\/
       await until(() => add.writes.some((x) => x.method === "PATCH" && x.body.sources));
       const pw = add.writes.filter((x) => x.method === "PATCH" && x.body.sources)[0];
       check("E ⭐ a PDF dropped on it saves its words to the record's documents at once", !!pw && /cpl_library\?id=eq\.n1$/.test(pw.url) && /Log in to MAP/.test((pw.body.sources[0] || {}).text || ""));
-      await until(() => /Press Draft it now/.test(add.root.textContent));
-      check("E and says to press Draft it now", /Added Adding_CPL_Coordinator\.pdf \(\d+ words read\)\. Press Draft it now\./.test(add.root.textContent));
+      await until(() => /Press Make the draft/.test(add.root.textContent));
+      check("E and says to press Make the draft", /Added Adding_CPL_Coordinator\.pdf \(\d+ words read\)\. Press Make the draft\./.test(add.root.textContent));
     }
     const none = loadModule(null, [Object.assign({}, ROWS[1], { brief: { requested_by: "Sam" }, sources: [] })]);
     await none.M.activate(); await tick();
@@ -253,7 +253,7 @@ const posts = (m) => m.writes.filter((x) => x.method === "POST" && /\/rest\/v1\/
     if (ask) {
       click(m.w, ask);
       const box = m.root.querySelector('form[data-cboxform="n1"]');
-      check("E2 ⭐ it opens the box on the card, drafting here", !!box && /Changes to Draft 1 of/.test(box.textContent) && /Draft it now/.test(box.textContent) && !/Send to a session/.test(box.textContent) && /Start over from the brief/.test(box.textContent));
+      check("E2 ⭐ it opens the box on the card, drafting here", !!box && /Changes to Draft 1 of/.test(box.textContent) && /Make the draft/.test(box.textContent) && !/Save the request|Send to a session/.test(box.textContent) && /Start over from the brief/.test(box.textContent));
       if (box) {
         m.doc.getElementById("cb-instr-n1").value = "Add a note under step 3 about the Student Contact box.";
         box.dispatchEvent(new m.w.Event("submit", { bubbles: true, cancelable: true }));

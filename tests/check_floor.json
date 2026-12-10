@@ -432,6 +432,7 @@
     "library_any_file.test.js": 53,
     "library_pictures.test.js": 44,
     "library_list.test.js": 35,
+    "library_make_draft.test.js": 36,
     "library_mock.test.js": 50,
     "library_replace.test.js": 46,
     "library_pubtop.test.js": 17,

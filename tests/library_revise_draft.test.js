@@ -193,7 +193,8 @@ function load(rows, onFetch) {
   check("C: the function reads and writes with the caller's credential, never the service key", !/SERVICE_ROLE|service_role|SUPABASE_SERVICE/i.test(FN));
   check("C: it asks for edits, never a whole page", /"edits":\[/.test(FN) && /applyEdits\(page, ans\.edits\)/.test(FN));
   check("C: it publishes nothing: no git, no Pages write", !/git |api\.github\.com/.test(FN));
-  check("C: it refuses a piece with no Pages copy", /has no public copy on GitHub Pages/.test(FN));
+  check("C: it refuses a piece with no Pages copy, in plain words that send no one to a session (issue 4456)", /has no Library page address to revise from/.test(FN) &&
+    /The public copy at " \+ pageUrl \+ " did not open/.test(FN) && !/session revises it|Copy the request|Copy the brief for a session/.test(FN));
   check("C: the workflow serializes with the daily cron", /group: daily-dashboard/.test(WF));
   // Since #3560 part 2 (S688) the deploy also follows the check run's commit, and runs though a check step failed.
   check("C: ⭐ after it commits a page it starts a Pages deploy, since its own push starts none (2026-11-05)",

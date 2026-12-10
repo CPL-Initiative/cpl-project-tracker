@@ -142,7 +142,7 @@ const FIG = (n) => '<figure class="shot"><a href="img/' + n + '.webp" target="_b
       !!post && post.body.length === 1 && post.body[0].library_id === "n1" && post.body[0].n === 1 && post.body[0].page === 1 && post.body[0].mime === "image/webp" &&
       /^[A-Za-z0-9+/=]+$/.test(post.body[0].data) && post.body[0].source_title === "Adding CPL Coordinator" && post.body[0].added_by === "Sam", JSON.stringify(post && post.body).slice(0, 300));
     await until(() => /1 picture found/.test(m.root.textContent));
-    check("C the card says how many pictures it found", /words read, 1 picture found\)\. Press Draft it now\./.test(m.root.textContent), m.root.textContent.slice(0, 400));
+    check("C the card says how many pictures it found", /words read, 1 picture found\)\. Press Make the draft\./.test(m.root.textContent), m.root.textContent.slice(0, 400));
     const before = m.writes.length;
     drop(m, m.root.querySelector('[data-newdrop="n1"]'), file);
     await until(() => m.writes.length > before); await tick(); await tick();
