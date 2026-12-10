@@ -1,11 +1,11 @@
 {
-  "scraped_at": "2026-12-09T23:40:45.067695+00:00",
+  "scraped_at": "2026-12-10T00:09:44.919382+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
   "statewide": {
     "vets": 34565,
-    "jst": 34058,
+    "jst": 34061,
     "star_colleges": 83
   },
   "computed_star_colleges": 83,
@@ -42,7 +42,7 @@
     },
     "Moreno Valley College": {
       "vets": 938,
-      "jst": 1091,
+      "jst": 1092,
       "star": true
     },
     "San Diego Miramar College": {
@@ -82,7 +82,7 @@
     },
     "Riverside City College": {
       "vets": 1508,
-      "jst": 1097,
+      "jst": 1099,
       "star": false
     },
     "De Anza College": {

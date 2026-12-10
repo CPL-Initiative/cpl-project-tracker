@@ -176,8 +176,12 @@ function NSFIX(extra) {
   /* (N1) nosubj: Sam's filing of Dec 7 (the committed entry), removed, and a worklist title it does not name. */
   const nsReal = real("nosubj");
   const titles = WORK.items.map((x) => x.title);
-  check("(N1) the committed nosubj filing names every title on the worklist", nsReal.length === 1 && Array.isArray(nsReal[0].titles)
-    && titles.every((t) => nsReal[0].titles.indexOf(t) >= 0), nsReal.map((e) => e.titles && e.titles.length));
+  /* S788: the worklist is live data. The CER procedures run of Dec 9 (a3dc2a3d) added three construction credentials
+     the Dec 7 filing does not name, and main went red on a check that pinned the filing to every title. The rule is
+     the one N1's last check tests: a title the filing does not name brings nosubj back to Sam's list (C1 checks it
+     on the committed files). */
+  check("(N1) the committed nosubj filing is one entry with its titles", nsReal.length === 1 && Array.isArray(nsReal[0].titles)
+    && nsReal[0].titles.length > 0, nsReal.map((e) => e.titles && e.titles.length));
   const pN = await B.loadPage({ files: files(NS_OPEN, null, NSFIX()) });
   const nY = job(pN.F, pN.M, "nosubj");
   check("(N1) ⭐ nosubj with a filing that names every worklist title: x 0, cobi, its line waits on the filing's pull request",
@@ -213,7 +217,15 @@ function NSFIX(extra) {
   /* nosubj leaves the list when nothing is left to count (no-subject count 0) or its ruling has ended; otherwise it
      must sit under cobi like the others. */
   const nsGone = NOSUBJ_N === 0 || (real("nosubj").length > 0 && real("nosubj").every((e) => e.done_at));
-  ["topfix", "nosubj", "signin"].forEach((id) => {
+  /* Worklist titles the filing does not name (S788): while any is left, nosubj is Sam's again, never under cobi. */
+  const nsNamed = [].concat(...real("nosubj").map((e) => e.titles || []));
+  const nsUnnamed = WORK.items.map((w) => w.title).filter((t) => nsNamed.indexOf(t) < 0);
+  if (nsUnnamed.length) {
+    const x = by("nosubj");
+    check("(C1) ⭐ worklist titles the filing does not name put nosubj on Sam's list (" + nsUnnamed.length + ")",
+      x && x.list === "sam", x ? [x.list, nsUnnamed] : [x, nsUnnamed]);
+  }
+  ["topfix", "nosubj", "signin"].filter((id) => id !== "nosubj" || !nsUnnamed.length).forEach((id) => {
     const x = by(id);
     const absentOk = id === "nosubj" && !x && nsGone;
     check("(C1) ⭐ the committed rulings put " + id + " under cobi with list_n null and Sam's act" + (id === "nosubj" ? " (or leave it off at count 0 or an ended ruling)" : ""),

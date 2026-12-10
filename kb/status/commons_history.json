@@ -271,6 +271,12 @@
    "exhibit|#exhibits/list/nosubj|credentials with no Common SUBJ (# exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist": 3,
    "requirements|#program-requirements/list/fail|active programs whose record fails a check": 2052,
    "requirements|#program-requirements/list/unread|active programs with no record yet": 2446
+  },
+  "2026-12-10": {
+   "course|#coci-lookup/list/nodesc|blank descriptions": 5303,
+   "exhibit|#exhibits/list/nosubj|credentials with no Common SUBJ (# exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist": 3,
+   "requirements|#program-requirements/list/fail|active programs whose record fails a check": 2052,
+   "requirements|#program-requirements/list/unread|active programs with no record yet": 2446
   }
  },
  "outcomes": {
@@ -387,6 +393,11 @@
   "2026-12-09": [
    45008,
    38862,
+   88736
+  ],
+  "2026-12-10": [
+   46810,
+   39791,
    88736
   ]
  },
