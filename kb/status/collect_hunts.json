@@ -3,12 +3,12 @@
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
   "rows": 290,
-  "frees": 42785,
+  "frees": 42181,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 4,
-   "courses": 42785,
+   "courses": 42181,
    "credentials": 881,
    "other": 4678,
    "programs": 2197
@@ -23,16 +23,16 @@
     "frees": 1776
    },
    "outline_source_found": {
-    "rows": 19,
-    "frees": 16259
+    "rows": 18,
+    "frees": 15632
    },
    "outline_source": {
     "rows": 24,
     "frees": 17245
    },
    "outline_reread": {
-    "rows": 40,
-    "frees": 6378
+    "rows": 41,
+    "frees": 6401
    },
    "programs_source_stale": {
     "rows": 1,
@@ -1342,37 +1342,6 @@
     "No source"
    ],
    "key": "outline_source_found|Folsom Lake College"
-  },
-  {
-   "kind": "outline_source_found",
-   "college": "Butte College",
-   "source": "Course outlines, https://www.butte.edu/student-resources/academic-resources/curriculum-tools/course-outlines/ (PDFs like .../2026-2027/pdf/AB-20-course-outline.pdf); also butte.curriqunet.com report 213 (public, objectives only)",
-   "reason": "a source was found (html reader) and is not loaded yet",
-   "found_on": "2026-12-06",
-   "evidence": [
-    "kb/reference/college_collection_paths/no-source-22-vs-collect-hunts-48-2026-12-09.md"
-   ],
-   "found_on_basis": "census",
-   "frees": {
-    "n": 627,
-    "what": "courses"
-   },
-   "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
-   "recheck_on": "2026-12-13",
-   "owner": "COBI (load PR)",
-   "pillar": "Collect",
-   "examples": [
-    "AB 15",
-    "AB 20",
-    "AB 22"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_source_found|Butte College"
   },
   {
    "kind": "outline_source",
@@ -4108,6 +4077,42 @@
    ],
    "pillar": "Build",
    "from": "COBIx on #4148 (PR B of the noncredit mirror chip), 2026-12-03"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Butte College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census's butte.curriqunet.com outline printed no SLO heading",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 23,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-12",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "AB 15",
+    "AB 20",
+    "AB 22"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Butte College",
+   "also": [
+    {
+     "key": "hunt-courses-butte-eight-no-outline",
+     "source": "kb/course_outline_index/index_48487009175.json (missing): butte.curriqunet.com report 213, Course Outline, Active rows (index run 48487009175); load receipt kb/receipts/course_outcomes_butte_48504075857.json (gaps_noted)",
+     "reason": "Eight courses Butte College's loaded program records name have no Active row in report 213, so the full read (run 48490034710, 619 of 619 answered) never asked for them and the load (run 48504075857) holds no objective or SLO row for them: CSCI 40, DFT 24, ENGR 1, GEOG 20, KIN 11, MATH 17, MUS 9, PSY 10. Whether each is renumbered, inactive, or filed under another status is not checked yet. The row leaves when each has an outline read and loaded, or is shown to be no longer offered.",
+     "owner": "COBI",
+     "recheck_on": "2026-12-12"
+    }
+   ]
   },
   {
    "kind": "outline_reread",
