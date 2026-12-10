@@ -15,10 +15,11 @@ related:
 
 One per session, newest first. **Only the highest-numbered handoff is authoritative** — the rest are history.
 
-737 document(s).
+738 document(s).
 
 | N | Handoff | Created |
 |---|---|---|
+| 789 | [Session 789 handoff (from S788 SkyHarrier, 2026-12-10: smoke 7t reads the page's data, live counts follow a load, outline sources found but not loaded)](../session_789_handoff.md) | 2026-12-10 |
 | 788 | [Session 788 handoff (from S787 SkyOsprey, 2026-12-09: Delta and MPC outlines loaded, Sierra finds a long library page's passage, hardening live without the salt)](../session_788_handoff.md) | 2026-12-09 |
 | 787 | [Session 787 handoff (from S786 SkyFalcon, 2026-12-09: the mapped re-mint applied, main fixed, the Jan 15 collection plan, three cleared PRs to merge)](../session_787_handoff.md) | 2026-12-09 |
 | 786 | [Session 786 handoff (from S785 SkyKiwi, 2026-12-09: A2 verified, nosubj hunt rows retired, Simple Syllabus outcomes live, A3 waits on its list)](../session_786_handoff.md) | 2026-12-09 |
