@@ -1,0 +1,8575 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "cos",
+ "load_run": "48515232472",
+ "reads": [
+  "kb/course_outcomes/cos/read_48490909051_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "posted": 1381,
+ "inserted": 1381,
+ "kept": 0,
+ "skipped": 26,
+ "skipped_rows": [
+  {
+   "course_code": "BUS 295",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "HLTH 406",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "HW 119",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PEAC 002",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PEAC 003",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PEAC 004",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PEAC 015",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PEAC 016",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PEAC 017",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PEAC 021",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PEAC 022",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PEAC 025",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PEAC 036",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PEAC 037",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PEAC 038",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PEAC 039",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PEAC 042",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PEAC 046",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PEAC 048",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PEAC 064",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PEAC 068",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PEAC 069",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PEAC 070",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PEAC 074",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PEAC 075",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "SPAN 280",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 126729,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ACCT 001"
+  },
+  {
+   "id": 126730,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ACCT 001"
+  },
+  {
+   "id": 126731,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ACCT 002"
+  },
+  {
+   "id": 126732,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ACCT 002"
+  },
+  {
+   "id": 126733,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ACCT 210"
+  },
+  {
+   "id": 126734,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ACCT 210"
+  },
+  {
+   "id": 126735,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ACCT 282"
+  },
+  {
+   "id": 126736,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ACCT 282"
+  },
+  {
+   "id": 126737,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AG 001"
+  },
+  {
+   "id": 126738,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AG 001"
+  },
+  {
+   "id": 126739,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AG 002"
+  },
+  {
+   "id": 126740,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AG 002"
+  },
+  {
+   "id": 126741,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AG 003"
+  },
+  {
+   "id": 126742,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AG 003"
+  },
+  {
+   "id": 126743,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AG 004"
+  },
+  {
+   "id": 126744,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AG 004"
+  },
+  {
+   "id": 126745,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AG 110"
+  },
+  {
+   "id": 126746,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AG 110"
+  },
+  {
+   "id": 126747,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AG 125"
+  },
+  {
+   "id": 126748,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AG 125"
+  },
+  {
+   "id": 126749,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AGMT 001"
+  },
+  {
+   "id": 126750,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AGMT 001"
+  },
+  {
+   "id": 126751,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AGMT 005"
+  },
+  {
+   "id": 126752,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AGMT 005"
+  },
+  {
+   "id": 126753,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AGMT 102"
+  },
+  {
+   "id": 126754,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AGMT 102"
+  },
+  {
+   "id": 126755,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AGMT 103"
+  },
+  {
+   "id": 126756,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AGMT 103"
+  },
+  {
+   "id": 126757,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AGMT 104"
+  },
+  {
+   "id": 126758,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AGMT 104"
+  },
+  {
+   "id": 126759,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AGMT 108"
+  },
+  {
+   "id": 126760,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AGMT 108"
+  },
+  {
+   "id": 126761,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AGTC 103"
+  },
+  {
+   "id": 126762,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AGTC 103"
+  },
+  {
+   "id": 126763,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AGTC 106"
+  },
+  {
+   "id": 126764,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AGTC 106"
+  },
+  {
+   "id": 126765,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AGTC 120"
+  },
+  {
+   "id": 126766,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AGTC 120"
+  },
+  {
+   "id": 126767,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AGTC 123"
+  },
+  {
+   "id": 126768,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AGTC 123"
+  },
+  {
+   "id": 126769,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AGTC 124"
+  },
+  {
+   "id": 126770,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AGTC 124"
+  },
+  {
+   "id": 126771,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AGTC 125"
+  },
+  {
+   "id": 126772,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AGTC 125"
+  },
+  {
+   "id": 126773,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AGTC 126"
+  },
+  {
+   "id": 126774,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AGTC 126"
+  },
+  {
+   "id": 126775,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AGTC 127"
+  },
+  {
+   "id": 126776,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AGTC 127"
+  },
+  {
+   "id": 126777,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AGTC 202"
+  },
+  {
+   "id": 126778,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AGTC 202"
+  },
+  {
+   "id": 126779,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AGTC 210"
+  },
+  {
+   "id": 126780,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AGTC 210"
+  },
+  {
+   "id": 126781,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AGTC 213"
+  },
+  {
+   "id": 126782,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AGTC 213"
+  },
+  {
+   "id": 126783,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AGTC 225"
+  },
+  {
+   "id": 126784,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AGTC 225"
+  },
+  {
+   "id": 126785,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AJ 011"
+  },
+  {
+   "id": 126786,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AJ 011"
+  },
+  {
+   "id": 126787,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AJ 013"
+  },
+  {
+   "id": 126788,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AJ 013"
+  },
+  {
+   "id": 126789,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AJ 014"
+  },
+  {
+   "id": 126790,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AJ 014"
+  },
+  {
+   "id": 126791,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AJ 025"
+  },
+  {
+   "id": 126792,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AJ 025"
+  },
+  {
+   "id": 126793,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AJ 045"
+  },
+  {
+   "id": 126794,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AJ 045"
+  },
+  {
+   "id": 126795,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AJ 111"
+  },
+  {
+   "id": 126796,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AJ 111"
+  },
+  {
+   "id": 126797,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AJ 112"
+  },
+  {
+   "id": 126798,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AJ 112"
+  },
+  {
+   "id": 126799,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AJ 113"
+  },
+  {
+   "id": 126800,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AJ 113"
+  },
+  {
+   "id": 126801,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AJ 114"
+  },
+  {
+   "id": 126802,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AJ 114"
+  },
+  {
+   "id": 126803,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AJ 115"
+  },
+  {
+   "id": 126804,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AJ 115"
+  },
+  {
+   "id": 126805,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AJ 117"
+  },
+  {
+   "id": 126806,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AJ 117"
+  },
+  {
+   "id": 126807,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AJ 118"
+  },
+  {
+   "id": 126808,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AJ 118"
+  },
+  {
+   "id": 126809,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AJ 119"
+  },
+  {
+   "id": 126810,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AJ 119"
+  },
+  {
+   "id": 126811,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AJ 121"
+  },
+  {
+   "id": 126812,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AJ 121"
+  },
+  {
+   "id": 126813,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AJ 123"
+  },
+  {
+   "id": 126814,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AJ 123"
+  },
+  {
+   "id": 126815,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ANTH 010"
+  },
+  {
+   "id": 126816,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ANTH 010"
+  },
+  {
+   "id": 126817,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ANTH 011"
+  },
+  {
+   "id": 126818,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ANTH 011"
+  },
+  {
+   "id": 126819,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ANTH 012"
+  },
+  {
+   "id": 126820,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ANTH 012"
+  },
+  {
+   "id": 126821,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ANTH 013"
+  },
+  {
+   "id": 126822,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ANTH 013"
+  },
+  {
+   "id": 126823,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ANTH 015"
+  },
+  {
+   "id": 126824,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ANTH 015"
+  },
+  {
+   "id": 126825,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ANTH C1001"
+  },
+  {
+   "id": 126826,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ANTH C1001"
+  },
+  {
+   "id": 126827,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ARCH 010"
+  },
+  {
+   "id": 126828,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ARCH 010"
+  },
+  {
+   "id": 126829,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ARCH 011"
+  },
+  {
+   "id": 126830,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ARCH 011"
+  },
+  {
+   "id": 126831,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ARCH 013"
+  },
+  {
+   "id": 126832,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ARCH 013"
+  },
+  {
+   "id": 126833,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ARCH 014"
+  },
+  {
+   "id": 126834,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ARCH 014"
+  },
+  {
+   "id": 126835,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ARCH 020"
+  },
+  {
+   "id": 126836,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ARCH 020"
+  },
+  {
+   "id": 126837,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ARCH 021"
+  },
+  {
+   "id": 126838,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ARCH 021"
+  },
+  {
+   "id": 126839,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ARCH 070"
+  },
+  {
+   "id": 126840,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ARCH 070"
+  },
+  {
+   "id": 126841,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ARCH 071"
+  },
+  {
+   "id": 126842,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ARCH 071"
+  },
+  {
+   "id": 126843,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ARCH 120"
+  },
+  {
+   "id": 126844,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ARCH 120"
+  },
+  {
+   "id": 126845,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ARCH 121"
+  },
+  {
+   "id": 126846,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ARCH 121"
+  },
+  {
+   "id": 126847,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ARCH 160"
+  },
+  {
+   "id": 126848,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ARCH 160"
+  },
+  {
+   "id": 126849,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ARCH 161"
+  },
+  {
+   "id": 126850,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ARCH 161"
+  },
+  {
+   "id": 126851,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ARCH 162"
+  },
+  {
+   "id": 126852,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ARCH 162"
+  },
+  {
+   "id": 126853,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ARCH 163"
+  },
+  {
+   "id": 126854,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ARCH 163"
+  },
+  {
+   "id": 126855,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ART 006"
+  },
+  {
+   "id": 126856,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ART 006"
+  },
+  {
+   "id": 126857,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ART 008"
+  },
+  {
+   "id": 126858,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ART 008"
+  },
+  {
+   "id": 126859,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ART 009"
+  },
+  {
+   "id": 126860,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ART 009"
+  },
+  {
+   "id": 126861,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ART 015"
+  },
+  {
+   "id": 126862,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ART 015"
+  },
+  {
+   "id": 126863,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ART 016"
+  },
+  {
+   "id": 126864,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ART 016"
+  },
+  {
+   "id": 126865,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ART 023"
+  },
+  {
+   "id": 126866,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ART 023"
+  },
+  {
+   "id": 126867,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ART 025"
+  },
+  {
+   "id": 126868,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ART 025"
+  },
+  {
+   "id": 126869,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ART 032"
+  },
+  {
+   "id": 126870,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ART 032"
+  },
+  {
+   "id": 126871,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ART 043"
+  },
+  {
+   "id": 126872,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ART 043"
+  },
+  {
+   "id": 126873,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ART 044"
+  },
+  {
+   "id": 126874,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ART 044"
+  },
+  {
+   "id": 126875,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ART 049"
+  },
+  {
+   "id": 126876,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ART 049"
+  },
+  {
+   "id": 126877,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ART 061"
+  },
+  {
+   "id": 126878,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ART 061"
+  },
+  {
+   "id": 126879,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ART 062"
+  },
+  {
+   "id": 126880,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ART 062"
+  },
+  {
+   "id": 126881,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ART 063"
+  },
+  {
+   "id": 126882,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ART 063"
+  },
+  {
+   "id": 126883,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ART 064"
+  },
+  {
+   "id": 126884,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ART 064"
+  },
+  {
+   "id": 126885,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ART 066"
+  },
+  {
+   "id": 126886,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ART 066"
+  },
+  {
+   "id": 126887,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ART 067"
+  },
+  {
+   "id": 126888,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ART 067"
+  },
+  {
+   "id": 126889,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ART 080"
+  },
+  {
+   "id": 126890,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ART 080"
+  },
+  {
+   "id": 126891,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ART 111"
+  },
+  {
+   "id": 126892,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ART 111"
+  },
+  {
+   "id": 126893,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ART 112"
+  },
+  {
+   "id": 126894,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ART 112"
+  },
+  {
+   "id": 126895,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ART 121"
+  },
+  {
+   "id": 126896,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ART 121"
+  },
+  {
+   "id": 126897,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ART 122"
+  },
+  {
+   "id": 126898,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ART 122"
+  },
+  {
+   "id": 126899,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ART 130"
+  },
+  {
+   "id": 126900,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ART 130"
+  },
+  {
+   "id": 126901,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ART 141"
+  },
+  {
+   "id": 126902,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ART 141"
+  },
+  {
+   "id": 126903,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ART 176"
+  },
+  {
+   "id": 126904,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ART 176"
+  },
+  {
+   "id": 126905,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ART 177"
+  },
+  {
+   "id": 126906,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ART 177"
+  },
+  {
+   "id": 126907,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ART 178"
+  },
+  {
+   "id": 126908,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ART 178"
+  },
+  {
+   "id": 126909,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ART 179"
+  },
+  {
+   "id": 126910,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ART 179"
+  },
+  {
+   "id": 126911,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ARTH 001"
+  },
+  {
+   "id": 126912,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ARTH 001"
+  },
+  {
+   "id": 126913,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ARTH 004"
+  },
+  {
+   "id": 126914,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ARTH 004"
+  },
+  {
+   "id": 126915,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ARTH 005"
+  },
+  {
+   "id": 126916,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ARTH 005"
+  },
+  {
+   "id": 126917,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ARTH 081"
+  },
+  {
+   "id": 126918,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ARTH 081"
+  },
+  {
+   "id": 126919,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 126920,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 126921,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 126922,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 126923,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 001"
+  },
+  {
+   "id": 126924,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 001"
+  },
+  {
+   "id": 126925,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 002"
+  },
+  {
+   "id": 126926,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 002"
+  },
+  {
+   "id": 126927,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 022"
+  },
+  {
+   "id": 126928,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 022"
+  },
+  {
+   "id": 126929,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 103"
+  },
+  {
+   "id": 126930,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 103"
+  },
+  {
+   "id": 126931,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 104"
+  },
+  {
+   "id": 126932,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 104"
+  },
+  {
+   "id": 126933,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 110"
+  },
+  {
+   "id": 126934,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 110"
+  },
+  {
+   "id": 126935,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 111"
+  },
+  {
+   "id": 126936,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 111"
+  },
+  {
+   "id": 126937,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 112"
+  },
+  {
+   "id": 126938,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 112"
+  },
+  {
+   "id": 126939,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 113"
+  },
+  {
+   "id": 126940,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 113"
+  },
+  {
+   "id": 126941,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 118"
+  },
+  {
+   "id": 126942,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 118"
+  },
+  {
+   "id": 126943,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 119"
+  },
+  {
+   "id": 126944,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 119"
+  },
+  {
+   "id": 126945,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 123"
+  },
+  {
+   "id": 126946,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 123"
+  },
+  {
+   "id": 126947,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 124"
+  },
+  {
+   "id": 126948,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 124"
+  },
+  {
+   "id": 126949,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 126"
+  },
+  {
+   "id": 126950,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 126"
+  },
+  {
+   "id": 126951,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 130"
+  },
+  {
+   "id": 126952,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 130"
+  },
+  {
+   "id": 126953,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 140"
+  },
+  {
+   "id": 126954,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 140"
+  },
+  {
+   "id": 126955,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 141"
+  },
+  {
+   "id": 126956,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 141"
+  },
+  {
+   "id": 126957,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 207"
+  },
+  {
+   "id": 126958,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 207"
+  },
+  {
+   "id": 126959,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 224"
+  },
+  {
+   "id": 126960,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ASCI 224"
+  },
+  {
+   "id": 126961,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ASL 001"
+  },
+  {
+   "id": 126962,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ASL 001"
+  },
+  {
+   "id": 126963,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ASL 002"
+  },
+  {
+   "id": 126964,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ASL 002"
+  },
+  {
+   "id": 126965,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ASL 003"
+  },
+  {
+   "id": 126966,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ASL 003"
+  },
+  {
+   "id": 126967,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ASL 004"
+  },
+  {
+   "id": 126968,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ASL 004"
+  },
+  {
+   "id": 126969,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ASL 005"
+  },
+  {
+   "id": 126970,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ASL 005"
+  },
+  {
+   "id": 126971,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ASL 006"
+  },
+  {
+   "id": 126972,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ASL 006"
+  },
+  {
+   "id": 126973,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ASL 110"
+  },
+  {
+   "id": 126974,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ASL 110"
+  },
+  {
+   "id": 126975,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ASL 210"
+  },
+  {
+   "id": 126976,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ASL 210"
+  },
+  {
+   "id": 126977,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ASL 211"
+  },
+  {
+   "id": 126978,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ASL 211"
+  },
+  {
+   "id": 126979,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ASTR C1001"
+  },
+  {
+   "id": 126980,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AUTO 130"
+  },
+  {
+   "id": 126981,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AUTO 130"
+  },
+  {
+   "id": 126982,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AUTO 136"
+  },
+  {
+   "id": 126983,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AUTO 136"
+  },
+  {
+   "id": 126984,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AUTO 231"
+  },
+  {
+   "id": 126985,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AUTO 231"
+  },
+  {
+   "id": 126986,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AUTO 232"
+  },
+  {
+   "id": 126987,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AUTO 232"
+  },
+  {
+   "id": 126988,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AUTO 233"
+  },
+  {
+   "id": 126989,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AUTO 233"
+  },
+  {
+   "id": 126990,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AUTO 234"
+  },
+  {
+   "id": 126991,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AUTO 234"
+  },
+  {
+   "id": 126992,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AUTO 235"
+  },
+  {
+   "id": 126993,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AUTO 235"
+  },
+  {
+   "id": 126994,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AUTO 237"
+  },
+  {
+   "id": 126995,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AUTO 237"
+  },
+  {
+   "id": 126996,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "AUTO 238"
+  },
+  {
+   "id": 126997,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "AUTO 238"
+  },
+  {
+   "id": 126998,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "BIOL 001"
+  },
+  {
+   "id": 126999,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "BIOL 001"
+  },
+  {
+   "id": 127000,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "BIOL 002"
+  },
+  {
+   "id": 127001,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "BIOL 002"
+  },
+  {
+   "id": 127002,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "BIOL 020"
+  },
+  {
+   "id": 127003,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "BIOL 020"
+  },
+  {
+   "id": 127004,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "BIOL 021"
+  },
+  {
+   "id": 127005,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "BIOL 021"
+  },
+  {
+   "id": 127006,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "BIOL 022"
+  },
+  {
+   "id": 127007,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "BIOL 022"
+  },
+  {
+   "id": 127008,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "BIOL 025"
+  },
+  {
+   "id": 127009,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "BIOL 025"
+  },
+  {
+   "id": 127010,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "BIOL 030"
+  },
+  {
+   "id": 127011,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "BIOL 030"
+  },
+  {
+   "id": 127012,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "BIOL 031"
+  },
+  {
+   "id": 127013,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "BIOL 031"
+  },
+  {
+   "id": 127014,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "BIOL 040"
+  },
+  {
+   "id": 127015,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "BIOL 040"
+  },
+  {
+   "id": 127016,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "BIOL C1000"
+  },
+  {
+   "id": 127017,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "BIOL C1000"
+  },
+  {
+   "id": 127018,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 018"
+  },
+  {
+   "id": 127019,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 018"
+  },
+  {
+   "id": 127020,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 020"
+  },
+  {
+   "id": 127021,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 020"
+  },
+  {
+   "id": 127022,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 082"
+  },
+  {
+   "id": 127023,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 082"
+  },
+  {
+   "id": 127024,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 097"
+  },
+  {
+   "id": 127025,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 097"
+  },
+  {
+   "id": 127026,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 100"
+  },
+  {
+   "id": 127027,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 100"
+  },
+  {
+   "id": 127028,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 112"
+  },
+  {
+   "id": 127029,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 112"
+  },
+  {
+   "id": 127030,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 119"
+  },
+  {
+   "id": 127031,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 119"
+  },
+  {
+   "id": 127032,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 174"
+  },
+  {
+   "id": 127033,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 174"
+  },
+  {
+   "id": 127034,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 181"
+  },
+  {
+   "id": 127035,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 181"
+  },
+  {
+   "id": 127036,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 184"
+  },
+  {
+   "id": 127037,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 184"
+  },
+  {
+   "id": 127038,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 185"
+  },
+  {
+   "id": 127039,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 185"
+  },
+  {
+   "id": 127040,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 188"
+  },
+  {
+   "id": 127041,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 188"
+  },
+  {
+   "id": 127042,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 268"
+  },
+  {
+   "id": 127043,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 268"
+  },
+  {
+   "id": 127044,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 270"
+  },
+  {
+   "id": 127045,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 270"
+  },
+  {
+   "id": 127046,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 271"
+  },
+  {
+   "id": 127047,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 271"
+  },
+  {
+   "id": 127048,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 293"
+  },
+  {
+   "id": 127049,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 293"
+  },
+  {
+   "id": 127050,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 295"
+  },
+  {
+   "id": 127051,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CHEM 001"
+  },
+  {
+   "id": 127052,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CHEM 001"
+  },
+  {
+   "id": 127053,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CHEM 002"
+  },
+  {
+   "id": 127054,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CHEM 002"
+  },
+  {
+   "id": 127055,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CHEM 010"
+  },
+  {
+   "id": 127056,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CHEM 010"
+  },
+  {
+   "id": 127057,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CHEM 012"
+  },
+  {
+   "id": 127058,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CHEM 012"
+  },
+  {
+   "id": 127059,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CHEM 013"
+  },
+  {
+   "id": 127060,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CHEM 013"
+  },
+  {
+   "id": 127061,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CHEM 020"
+  },
+  {
+   "id": 127062,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CHEM 020"
+  },
+  {
+   "id": 127063,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CHEM 021"
+  },
+  {
+   "id": 127064,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CHEM 021"
+  },
+  {
+   "id": 127065,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CHLD 039"
+  },
+  {
+   "id": 127066,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CHLD 039"
+  },
+  {
+   "id": 127067,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CHLD 042"
+  },
+  {
+   "id": 127068,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CHLD 042"
+  },
+  {
+   "id": 127069,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CHLD 126"
+  },
+  {
+   "id": 127070,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CHLD 126"
+  },
+  {
+   "id": 127071,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CHLD 134"
+  },
+  {
+   "id": 127072,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CHLD 134"
+  },
+  {
+   "id": 127073,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CHLD 139"
+  },
+  {
+   "id": 127074,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CHLD 139"
+  },
+  {
+   "id": 127075,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CHLD 140"
+  },
+  {
+   "id": 127076,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CHLD 140"
+  },
+  {
+   "id": 127077,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CHLD 141"
+  },
+  {
+   "id": 127078,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CHLD 141"
+  },
+  {
+   "id": 127079,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CHLD 146"
+  },
+  {
+   "id": 127080,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CHLD 146"
+  },
+  {
+   "id": 127081,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CHLD 147"
+  },
+  {
+   "id": 127082,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CHLD 147"
+  },
+  {
+   "id": 127083,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CHLD 148"
+  },
+  {
+   "id": 127084,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CHLD 148"
+  },
+  {
+   "id": 127085,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CHLD 149"
+  },
+  {
+   "id": 127086,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CHLD 149"
+  },
+  {
+   "id": 127087,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CHLD 152"
+  },
+  {
+   "id": 127088,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CHLD 152"
+  },
+  {
+   "id": 127089,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CHLD 154"
+  },
+  {
+   "id": 127090,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CHLD 154"
+  },
+  {
+   "id": 127091,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CHLD 158"
+  },
+  {
+   "id": 127092,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CHLD 158"
+  },
+  {
+   "id": 127093,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CINA 031"
+  },
+  {
+   "id": 127094,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CINA 031"
+  },
+  {
+   "id": 127095,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CINA 032"
+  },
+  {
+   "id": 127096,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CINA 032"
+  },
+  {
+   "id": 127097,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "COMM 002"
+  },
+  {
+   "id": 127098,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "COMM 002"
+  },
+  {
+   "id": 127099,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "COMM 005"
+  },
+  {
+   "id": 127100,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "COMM 005"
+  },
+  {
+   "id": 127101,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "COMM 007"
+  },
+  {
+   "id": 127102,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "COMM 007"
+  },
+  {
+   "id": 127103,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "COMM 008"
+  },
+  {
+   "id": 127104,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "COMM 008"
+  },
+  {
+   "id": 127105,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "COMM 009"
+  },
+  {
+   "id": 127106,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "COMM 009"
+  },
+  {
+   "id": 127107,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "COMM 103"
+  },
+  {
+   "id": 127108,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "COMM 103"
+  },
+  {
+   "id": 127109,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 127110,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 127111,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 127112,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 127113,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "COMP 005"
+  },
+  {
+   "id": 127114,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "COMP 005"
+  },
+  {
+   "id": 127115,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "COMP 006"
+  },
+  {
+   "id": 127116,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "COMP 006"
+  },
+  {
+   "id": 127117,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "COMP 008"
+  },
+  {
+   "id": 127118,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "COMP 008"
+  },
+  {
+   "id": 127119,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "COMP 009"
+  },
+  {
+   "id": 127120,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "COMP 009"
+  },
+  {
+   "id": 127121,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "COMP 130"
+  },
+  {
+   "id": 127122,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "COMP 130"
+  },
+  {
+   "id": 127123,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "COMP 200"
+  },
+  {
+   "id": 127124,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "COMP 200"
+  },
+  {
+   "id": 127125,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "COMP 229"
+  },
+  {
+   "id": 127126,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "COMP 229"
+  },
+  {
+   "id": 127127,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "COMP 230"
+  },
+  {
+   "id": 127128,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "COMP 230"
+  },
+  {
+   "id": 127129,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "COMP 233"
+  },
+  {
+   "id": 127130,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "COMP 233"
+  },
+  {
+   "id": 127131,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "COMP 238"
+  },
+  {
+   "id": 127132,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "COMP 238"
+  },
+  {
+   "id": 127133,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "COMP 250"
+  },
+  {
+   "id": 127134,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "COMP 250"
+  },
+  {
+   "id": 127135,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "COSM 261"
+  },
+  {
+   "id": 127136,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "COSM 261"
+  },
+  {
+   "id": 127137,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "COSM 262"
+  },
+  {
+   "id": 127138,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "COSM 262"
+  },
+  {
+   "id": 127139,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "COSM 263"
+  },
+  {
+   "id": 127140,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "COSM 263"
+  },
+  {
+   "id": 127141,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CSCI 001"
+  },
+  {
+   "id": 127142,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CSCI 001"
+  },
+  {
+   "id": 127143,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CSCI 002"
+  },
+  {
+   "id": 127144,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CSCI 002"
+  },
+  {
+   "id": 127145,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CSCI 005"
+  },
+  {
+   "id": 127146,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CSCI 005"
+  },
+  {
+   "id": 127147,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CSCI 006"
+  },
+  {
+   "id": 127148,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CSCI 006"
+  },
+  {
+   "id": 127149,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CSCI 020"
+  },
+  {
+   "id": 127150,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CSCI 020"
+  },
+  {
+   "id": 127151,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CT 100"
+  },
+  {
+   "id": 127152,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CT 100"
+  },
+  {
+   "id": 127153,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CT 101"
+  },
+  {
+   "id": 127154,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CT 101"
+  },
+  {
+   "id": 127155,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CT 105"
+  },
+  {
+   "id": 127156,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CT 105"
+  },
+  {
+   "id": 127157,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CT 132"
+  },
+  {
+   "id": 127158,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CT 132"
+  },
+  {
+   "id": 127159,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CT 205"
+  },
+  {
+   "id": 127160,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CT 205"
+  },
+  {
+   "id": 127161,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CT 220"
+  },
+  {
+   "id": 127162,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CT 220"
+  },
+  {
+   "id": 127163,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CT 221"
+  },
+  {
+   "id": 127164,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CT 221"
+  },
+  {
+   "id": 127165,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CT 222"
+  },
+  {
+   "id": 127166,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CT 222"
+  },
+  {
+   "id": 127167,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CT 223"
+  },
+  {
+   "id": 127168,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CT 223"
+  },
+  {
+   "id": 127169,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CT 270"
+  },
+  {
+   "id": 127170,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CT 270"
+  },
+  {
+   "id": 127171,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CULN 221"
+  },
+  {
+   "id": 127172,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CULN 221"
+  },
+  {
+   "id": 127173,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CULN 222"
+  },
+  {
+   "id": 127174,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CULN 222"
+  },
+  {
+   "id": 127175,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CULN 223"
+  },
+  {
+   "id": 127176,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CULN 223"
+  },
+  {
+   "id": 127177,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CULN 224"
+  },
+  {
+   "id": 127178,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CULN 224"
+  },
+  {
+   "id": 127179,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CULN 225"
+  },
+  {
+   "id": 127180,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CULN 225"
+  },
+  {
+   "id": 127181,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "CULN 226"
+  },
+  {
+   "id": 127182,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "CULN 226"
+  },
+  {
+   "id": 127183,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 020"
+  },
+  {
+   "id": 127184,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 020"
+  },
+  {
+   "id": 127185,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 041"
+  },
+  {
+   "id": 127186,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 041"
+  },
+  {
+   "id": 127187,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 050"
+  },
+  {
+   "id": 127188,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 050"
+  },
+  {
+   "id": 127189,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 051"
+  },
+  {
+   "id": 127190,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 051"
+  },
+  {
+   "id": 127191,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 054"
+  },
+  {
+   "id": 127192,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 054"
+  },
+  {
+   "id": 127193,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 055"
+  },
+  {
+   "id": 127194,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 055"
+  },
+  {
+   "id": 127195,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 056"
+  },
+  {
+   "id": 127196,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 056"
+  },
+  {
+   "id": 127197,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 058"
+  },
+  {
+   "id": 127198,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 058"
+  },
+  {
+   "id": 127199,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 059"
+  },
+  {
+   "id": 127200,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 059"
+  },
+  {
+   "id": 127201,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 061"
+  },
+  {
+   "id": 127202,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 061"
+  },
+  {
+   "id": 127203,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 062"
+  },
+  {
+   "id": 127204,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 062"
+  },
+  {
+   "id": 127205,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 063"
+  },
+  {
+   "id": 127206,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 063"
+  },
+  {
+   "id": 127207,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 070"
+  },
+  {
+   "id": 127208,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 070"
+  },
+  {
+   "id": 127209,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 071"
+  },
+  {
+   "id": 127210,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 071"
+  },
+  {
+   "id": 127211,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 080"
+  },
+  {
+   "id": 127212,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 080"
+  },
+  {
+   "id": 127213,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 081"
+  },
+  {
+   "id": 127214,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 081"
+  },
+  {
+   "id": 127215,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 082"
+  },
+  {
+   "id": 127216,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 082"
+  },
+  {
+   "id": 127217,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 085"
+  },
+  {
+   "id": 127218,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 085"
+  },
+  {
+   "id": 127219,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 160"
+  },
+  {
+   "id": 127220,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DANC 160"
+  },
+  {
+   "id": 127221,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 001"
+  },
+  {
+   "id": 127222,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 001"
+  },
+  {
+   "id": 127223,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 002"
+  },
+  {
+   "id": 127224,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 002"
+  },
+  {
+   "id": 127225,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 003"
+  },
+  {
+   "id": 127226,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 003"
+  },
+  {
+   "id": 127227,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 004"
+  },
+  {
+   "id": 127228,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 004"
+  },
+  {
+   "id": 127229,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 005"
+  },
+  {
+   "id": 127230,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 005"
+  },
+  {
+   "id": 127231,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 006"
+  },
+  {
+   "id": 127232,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 006"
+  },
+  {
+   "id": 127233,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 012"
+  },
+  {
+   "id": 127234,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 012"
+  },
+  {
+   "id": 127235,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 013"
+  },
+  {
+   "id": 127236,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 013"
+  },
+  {
+   "id": 127237,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 014"
+  },
+  {
+   "id": 127238,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 014"
+  },
+  {
+   "id": 127239,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 015"
+  },
+  {
+   "id": 127240,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 015"
+  },
+  {
+   "id": 127241,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 016"
+  },
+  {
+   "id": 127242,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 016"
+  },
+  {
+   "id": 127243,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 017"
+  },
+  {
+   "id": 127244,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 017"
+  },
+  {
+   "id": 127245,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 019"
+  },
+  {
+   "id": 127246,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 019"
+  },
+  {
+   "id": 127247,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 020"
+  },
+  {
+   "id": 127248,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 020"
+  },
+  {
+   "id": 127249,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 021"
+  },
+  {
+   "id": 127250,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 021"
+  },
+  {
+   "id": 127251,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 022"
+  },
+  {
+   "id": 127252,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 022"
+  },
+  {
+   "id": 127253,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 030"
+  },
+  {
+   "id": 127254,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DRAM 030"
+  },
+  {
+   "id": 127255,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DRFT 016"
+  },
+  {
+   "id": 127256,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DRFT 016"
+  },
+  {
+   "id": 127257,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DRFT 017"
+  },
+  {
+   "id": 127258,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DRFT 017"
+  },
+  {
+   "id": 127259,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DRFT 114"
+  },
+  {
+   "id": 127260,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DRFT 114"
+  },
+  {
+   "id": 127261,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "DRFT 115"
+  },
+  {
+   "id": 127262,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "DRFT 115"
+  },
+  {
+   "id": 127263,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ECON 025"
+  },
+  {
+   "id": 127264,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ECON 025"
+  },
+  {
+   "id": 127265,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 127266,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 127267,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ECT 242"
+  },
+  {
+   "id": 127268,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ECT 242"
+  },
+  {
+   "id": 127269,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ECT 280"
+  },
+  {
+   "id": 127270,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ECT 280"
+  },
+  {
+   "id": 127271,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ECT 281"
+  },
+  {
+   "id": 127272,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ECT 281"
+  },
+  {
+   "id": 127273,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ECT 282"
+  },
+  {
+   "id": 127274,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ECT 282"
+  },
+  {
+   "id": 127275,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "EDUC 050"
+  },
+  {
+   "id": 127276,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "EDUC 050"
+  },
+  {
+   "id": 127277,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "EDUC 120"
+  },
+  {
+   "id": 127278,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "EDUC 120"
+  },
+  {
+   "id": 127279,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "EMT 251"
+  },
+  {
+   "id": 127280,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "EMT 251"
+  },
+  {
+   "id": 127281,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL 010"
+  },
+  {
+   "id": 127282,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL 010"
+  },
+  {
+   "id": 127283,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL 014"
+  },
+  {
+   "id": 127284,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL 014"
+  },
+  {
+   "id": 127285,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL 015"
+  },
+  {
+   "id": 127286,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL 015"
+  },
+  {
+   "id": 127287,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL 016"
+  },
+  {
+   "id": 127288,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL 016"
+  },
+  {
+   "id": 127289,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL 018"
+  },
+  {
+   "id": 127290,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL 018"
+  },
+  {
+   "id": 127291,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL 019"
+  },
+  {
+   "id": 127292,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL 019"
+  },
+  {
+   "id": 127293,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL 030"
+  },
+  {
+   "id": 127294,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL 030"
+  },
+  {
+   "id": 127295,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL 031"
+  },
+  {
+   "id": 127296,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL 031"
+  },
+  {
+   "id": 127297,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL 044"
+  },
+  {
+   "id": 127298,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL 044"
+  },
+  {
+   "id": 127299,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL 045"
+  },
+  {
+   "id": 127300,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL 045"
+  },
+  {
+   "id": 127301,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL 046"
+  },
+  {
+   "id": 127302,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL 046"
+  },
+  {
+   "id": 127303,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL 123"
+  },
+  {
+   "id": 127304,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL 123"
+  },
+  {
+   "id": 127305,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL 124"
+  },
+  {
+   "id": 127306,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL 124"
+  },
+  {
+   "id": 127307,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL 125"
+  },
+  {
+   "id": 127308,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL 125"
+  },
+  {
+   "id": 127309,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL 126"
+  },
+  {
+   "id": 127310,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL 126"
+  },
+  {
+   "id": 127311,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL 380"
+  },
+  {
+   "id": 127312,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL 380"
+  },
+  {
+   "id": 127313,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 127314,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 127315,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 127316,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 127317,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 127318,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 127319,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ENGR 001"
+  },
+  {
+   "id": 127320,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ENGR 001"
+  },
+  {
+   "id": 127321,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ENGR 002"
+  },
+  {
+   "id": 127322,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ENGR 002"
+  },
+  {
+   "id": 127323,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ENGR 003"
+  },
+  {
+   "id": 127324,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ENGR 003"
+  },
+  {
+   "id": 127325,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ENGR 004"
+  },
+  {
+   "id": 127326,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ENGR 004"
+  },
+  {
+   "id": 127327,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ENGR 020"
+  },
+  {
+   "id": 127328,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ENGR 020"
+  },
+  {
+   "id": 127329,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ENGR 110"
+  },
+  {
+   "id": 127330,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ENGR 110"
+  },
+  {
+   "id": 127331,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ESCI 001"
+  },
+  {
+   "id": 127332,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ESCI 001"
+  },
+  {
+   "id": 127333,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 402"
+  },
+  {
+   "id": 127334,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 402"
+  },
+  {
+   "id": 127335,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 403"
+  },
+  {
+   "id": 127336,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 403"
+  },
+  {
+   "id": 127337,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 404"
+  },
+  {
+   "id": 127338,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 404"
+  },
+  {
+   "id": 127339,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 410"
+  },
+  {
+   "id": 127340,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 410"
+  },
+  {
+   "id": 127341,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 411"
+  },
+  {
+   "id": 127342,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 411"
+  },
+  {
+   "id": 127343,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 412"
+  },
+  {
+   "id": 127344,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 412"
+  },
+  {
+   "id": 127345,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 420"
+  },
+  {
+   "id": 127346,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 420"
+  },
+  {
+   "id": 127347,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 421"
+  },
+  {
+   "id": 127348,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 421"
+  },
+  {
+   "id": 127349,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 422"
+  },
+  {
+   "id": 127350,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 422"
+  },
+  {
+   "id": 127351,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 430"
+  },
+  {
+   "id": 127352,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 430"
+  },
+  {
+   "id": 127353,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 431"
+  },
+  {
+   "id": 127354,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 431"
+  },
+  {
+   "id": 127355,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 432"
+  },
+  {
+   "id": 127356,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 432"
+  },
+  {
+   "id": 127357,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 440"
+  },
+  {
+   "id": 127358,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 440"
+  },
+  {
+   "id": 127359,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 441"
+  },
+  {
+   "id": 127360,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 441"
+  },
+  {
+   "id": 127361,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 442"
+  },
+  {
+   "id": 127362,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 442"
+  },
+  {
+   "id": 127363,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 450"
+  },
+  {
+   "id": 127364,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 450"
+  },
+  {
+   "id": 127365,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 451"
+  },
+  {
+   "id": 127366,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 451"
+  },
+  {
+   "id": 127367,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 452"
+  },
+  {
+   "id": 127368,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ESL 452"
+  },
+  {
+   "id": 127369,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ET 200"
+  },
+  {
+   "id": 127370,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ET 200"
+  },
+  {
+   "id": 127371,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ET 201"
+  },
+  {
+   "id": 127372,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ET 201"
+  },
+  {
+   "id": 127373,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ET 202"
+  },
+  {
+   "id": 127374,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ET 202"
+  },
+  {
+   "id": 127375,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ET 203"
+  },
+  {
+   "id": 127376,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ET 203"
+  },
+  {
+   "id": 127377,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ET 204"
+  },
+  {
+   "id": 127378,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ET 204"
+  },
+  {
+   "id": 127379,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ET 205"
+  },
+  {
+   "id": 127380,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ET 205"
+  },
+  {
+   "id": 127381,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ET 206"
+  },
+  {
+   "id": 127382,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ET 206"
+  },
+  {
+   "id": 127383,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ET 207"
+  },
+  {
+   "id": 127384,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ET 207"
+  },
+  {
+   "id": 127385,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ETHN 001"
+  },
+  {
+   "id": 127386,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ETHN 001"
+  },
+  {
+   "id": 127387,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ETHN 002"
+  },
+  {
+   "id": 127388,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ETHN 002"
+  },
+  {
+   "id": 127389,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ETHN 003"
+  },
+  {
+   "id": 127390,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ETHN 003"
+  },
+  {
+   "id": 127391,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ETHN 004"
+  },
+  {
+   "id": 127392,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ETHN 004"
+  },
+  {
+   "id": 127393,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ETHN 010"
+  },
+  {
+   "id": 127394,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ETHN 010"
+  },
+  {
+   "id": 127395,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "FASH 076"
+  },
+  {
+   "id": 127396,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "FASH 076"
+  },
+  {
+   "id": 127397,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "FASH 139"
+  },
+  {
+   "id": 127398,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "FASH 139"
+  },
+  {
+   "id": 127399,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "FASH 140"
+  },
+  {
+   "id": 127400,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "FASH 140"
+  },
+  {
+   "id": 127401,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "FASH 141"
+  },
+  {
+   "id": 127402,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "FASH 141"
+  },
+  {
+   "id": 127403,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "FASH 142"
+  },
+  {
+   "id": 127404,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "FASH 142"
+  },
+  {
+   "id": 127405,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "FASH 143"
+  },
+  {
+   "id": 127406,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "FASH 143"
+  },
+  {
+   "id": 127407,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "FASH 160"
+  },
+  {
+   "id": 127408,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "FASH 160"
+  },
+  {
+   "id": 127409,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "FASH 161"
+  },
+  {
+   "id": 127410,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "FASH 161"
+  },
+  {
+   "id": 127411,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "FASH 162"
+  },
+  {
+   "id": 127412,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "FASH 162"
+  },
+  {
+   "id": 127413,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "FASH 163"
+  },
+  {
+   "id": 127414,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "FASH 163"
+  },
+  {
+   "id": 127415,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "FASH 165"
+  },
+  {
+   "id": 127416,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "FASH 165"
+  },
+  {
+   "id": 127417,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "FASH 264"
+  },
+  {
+   "id": 127418,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "FASH 264"
+  },
+  {
+   "id": 127419,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "FASH 268"
+  },
+  {
+   "id": 127420,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "FASH 268"
+  },
+  {
+   "id": 127421,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "FASH 271"
+  },
+  {
+   "id": 127422,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "FASH 271"
+  },
+  {
+   "id": 127423,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "FASH 272"
+  },
+  {
+   "id": 127424,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "FASH 272"
+  },
+  {
+   "id": 127425,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "FASH 273"
+  },
+  {
+   "id": 127426,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "FASH 273"
+  },
+  {
+   "id": 127427,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "FIRE 125"
+  },
+  {
+   "id": 127428,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "FIRE 125"
+  },
+  {
+   "id": 127429,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "FIRE 155"
+  },
+  {
+   "id": 127430,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "FIRE 155"
+  },
+  {
+   "id": 127431,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "FIRE 157"
+  },
+  {
+   "id": 127432,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "FIRE 157"
+  },
+  {
+   "id": 127433,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "FIRE 159"
+  },
+  {
+   "id": 127434,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "FIRE 159"
+  },
+  {
+   "id": 127435,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "FIRE 160"
+  },
+  {
+   "id": 127436,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "FIRE 160"
+  },
+  {
+   "id": 127437,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "FIRE 163"
+  },
+  {
+   "id": 127438,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "FIRE 163"
+  },
+  {
+   "id": 127439,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "FIRE 182"
+  },
+  {
+   "id": 127440,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "FIRE 182"
+  },
+  {
+   "id": 127441,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "FIRE 230"
+  },
+  {
+   "id": 127442,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "FIRE 230"
+  },
+  {
+   "id": 127443,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "FIRE 231"
+  },
+  {
+   "id": 127444,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "FIRE 231"
+  },
+  {
+   "id": 127445,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "FIRE 232"
+  },
+  {
+   "id": 127446,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "FIRE 232"
+  },
+  {
+   "id": 127447,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "FIRE 233"
+  },
+  {
+   "id": 127448,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "FIRE 233"
+  },
+  {
+   "id": 127449,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "FIRE 234"
+  },
+  {
+   "id": 127450,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "FIRE 234"
+  },
+  {
+   "id": 127451,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "FIRE 280"
+  },
+  {
+   "id": 127452,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "FIRE 280"
+  },
+  {
+   "id": 127453,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "FIRE 285"
+  },
+  {
+   "id": 127454,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "FIRE 285"
+  },
+  {
+   "id": 127455,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "GD 100"
+  },
+  {
+   "id": 127456,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "GD 100"
+  },
+  {
+   "id": 127457,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "GD 101"
+  },
+  {
+   "id": 127458,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "GD 101"
+  },
+  {
+   "id": 127459,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "GD 102"
+  },
+  {
+   "id": 127460,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "GD 102"
+  },
+  {
+   "id": 127461,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "GD 110"
+  },
+  {
+   "id": 127462,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "GD 110"
+  },
+  {
+   "id": 127463,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "GD 112"
+  },
+  {
+   "id": 127464,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "GD 112"
+  },
+  {
+   "id": 127465,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "GD 114"
+  },
+  {
+   "id": 127466,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "GD 114"
+  },
+  {
+   "id": 127467,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "GD 116"
+  },
+  {
+   "id": 127468,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "GD 116"
+  },
+  {
+   "id": 127469,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "GD 118"
+  },
+  {
+   "id": 127470,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "GD 118"
+  },
+  {
+   "id": 127471,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "GD 120"
+  },
+  {
+   "id": 127472,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "GD 120"
+  },
+  {
+   "id": 127473,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "GD 140"
+  },
+  {
+   "id": 127474,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "GD 140"
+  },
+  {
+   "id": 127475,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "GD 203"
+  },
+  {
+   "id": 127476,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "GD 203"
+  },
+  {
+   "id": 127477,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "GD 209"
+  },
+  {
+   "id": 127478,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "GD 209"
+  },
+  {
+   "id": 127479,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "GEOG 001"
+  },
+  {
+   "id": 127480,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "GEOG 001"
+  },
+  {
+   "id": 127481,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "GEOG 001L"
+  },
+  {
+   "id": 127482,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "GEOG 001L"
+  },
+  {
+   "id": 127483,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "GEOG 002"
+  },
+  {
+   "id": 127484,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "GEOG 002"
+  },
+  {
+   "id": 127485,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "GEOG 005"
+  },
+  {
+   "id": 127486,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "GEOG 005"
+  },
+  {
+   "id": 127487,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "GEOL 001"
+  },
+  {
+   "id": 127488,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "GEOL 001"
+  },
+  {
+   "id": 127489,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "GEOL 005"
+  },
+  {
+   "id": 127490,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "GEOL 005"
+  },
+  {
+   "id": 127491,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "GEOL 012"
+  },
+  {
+   "id": 127492,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "GEOL 012"
+  },
+  {
+   "id": 127493,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "GEOL 151"
+  },
+  {
+   "id": 127494,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "GEOL 151"
+  },
+  {
+   "id": 127495,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "GEOL 152"
+  },
+  {
+   "id": 127496,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "GEOL 152"
+  },
+  {
+   "id": 127497,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "GEOL 153"
+  },
+  {
+   "id": 127498,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "GEOL 153"
+  },
+  {
+   "id": 127499,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "GEOL 154"
+  },
+  {
+   "id": 127500,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "GEOL 154"
+  },
+  {
+   "id": 127501,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "HIST 004"
+  },
+  {
+   "id": 127502,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "HIST 004"
+  },
+  {
+   "id": 127503,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "HIST 005"
+  },
+  {
+   "id": 127504,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "HIST 005"
+  },
+  {
+   "id": 127505,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "HIST 023"
+  },
+  {
+   "id": 127506,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "HIST 023"
+  },
+  {
+   "id": 127507,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "HIST 025"
+  },
+  {
+   "id": 127508,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "HIST 025"
+  },
+  {
+   "id": 127509,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 127510,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 127511,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 127512,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 127513,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "HLTH 405"
+  },
+  {
+   "id": 127514,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "HLTH 405"
+  },
+  {
+   "id": 127515,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "HLTH 406"
+  },
+  {
+   "id": 127516,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "HSRV 012"
+  },
+  {
+   "id": 127517,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "HSRV 012"
+  },
+  {
+   "id": 127518,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "HSRV 101"
+  },
+  {
+   "id": 127519,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "HSRV 101"
+  },
+  {
+   "id": 127520,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "HSRV 102"
+  },
+  {
+   "id": 127521,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "HSRV 102"
+  },
+  {
+   "id": 127522,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "HSRV 104"
+  },
+  {
+   "id": 127523,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "HSRV 104"
+  },
+  {
+   "id": 127524,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "HSRV 121"
+  },
+  {
+   "id": 127525,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "HSRV 121"
+  },
+  {
+   "id": 127526,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "HSRV 122"
+  },
+  {
+   "id": 127527,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "HSRV 122"
+  },
+  {
+   "id": 127528,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "HSRV 124"
+  },
+  {
+   "id": 127529,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "HSRV 124"
+  },
+  {
+   "id": 127530,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "HW 001"
+  },
+  {
+   "id": 127531,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "HW 001"
+  },
+  {
+   "id": 127532,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "HW 003"
+  },
+  {
+   "id": 127533,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "HW 003"
+  },
+  {
+   "id": 127534,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "HW 007"
+  },
+  {
+   "id": 127535,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "HW 007"
+  },
+  {
+   "id": 127536,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "HW 060"
+  },
+  {
+   "id": 127537,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "HW 060"
+  },
+  {
+   "id": 127538,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "HW 104"
+  },
+  {
+   "id": 127539,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "HW 104"
+  },
+  {
+   "id": 127540,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "HW 119"
+  },
+  {
+   "id": 127541,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "IA 001AD"
+  },
+  {
+   "id": 127542,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "IA 001AD"
+  },
+  {
+   "id": 127543,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "IA 002AD"
+  },
+  {
+   "id": 127544,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "IA 002AD"
+  },
+  {
+   "id": 127545,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "IA 003AD"
+  },
+  {
+   "id": 127546,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "IA 003AD"
+  },
+  {
+   "id": 127547,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "IA 006AD"
+  },
+  {
+   "id": 127548,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "IA 006AD"
+  },
+  {
+   "id": 127549,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "IA 008AD"
+  },
+  {
+   "id": 127550,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "IA 008AD"
+  },
+  {
+   "id": 127551,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "IA 012AD"
+  },
+  {
+   "id": 127552,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "IA 012AD"
+  },
+  {
+   "id": 127553,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "IA 016AD"
+  },
+  {
+   "id": 127554,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "IA 016AD"
+  },
+  {
+   "id": 127555,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "IA 023AD"
+  },
+  {
+   "id": 127556,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "IA 023AD"
+  },
+  {
+   "id": 127557,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "IA 024AD"
+  },
+  {
+   "id": 127558,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "IA 024AD"
+  },
+  {
+   "id": 127559,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "IA 029AD"
+  },
+  {
+   "id": 127560,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "IA 029AD"
+  },
+  {
+   "id": 127561,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "IA 030AD"
+  },
+  {
+   "id": 127562,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "IA 030AD"
+  },
+  {
+   "id": 127563,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "IA 031AD"
+  },
+  {
+   "id": 127564,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "IA 031AD"
+  },
+  {
+   "id": 127565,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "IA 032AD"
+  },
+  {
+   "id": 127566,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "IA 032AD"
+  },
+  {
+   "id": 127567,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "IA 047AD"
+  },
+  {
+   "id": 127568,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "IA 047AD"
+  },
+  {
+   "id": 127569,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "IA 049AD"
+  },
+  {
+   "id": 127570,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "IA 049AD"
+  },
+  {
+   "id": 127571,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "IA 051AD"
+  },
+  {
+   "id": 127572,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "IA 051AD"
+  },
+  {
+   "id": 127573,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ICT 201"
+  },
+  {
+   "id": 127574,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ICT 201"
+  },
+  {
+   "id": 127575,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ICT 210"
+  },
+  {
+   "id": 127576,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ICT 210"
+  },
+  {
+   "id": 127577,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ICT 221"
+  },
+  {
+   "id": 127578,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ICT 221"
+  },
+  {
+   "id": 127579,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ICT 222"
+  },
+  {
+   "id": 127580,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ICT 222"
+  },
+  {
+   "id": 127581,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ICT 223"
+  },
+  {
+   "id": 127582,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ICT 223"
+  },
+  {
+   "id": 127583,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ICT 224"
+  },
+  {
+   "id": 127584,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ICT 224"
+  },
+  {
+   "id": 127585,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ICT 230"
+  },
+  {
+   "id": 127586,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ICT 230"
+  },
+  {
+   "id": 127587,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ICT 235"
+  },
+  {
+   "id": 127588,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ICT 235"
+  },
+  {
+   "id": 127589,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ICT 240"
+  },
+  {
+   "id": 127590,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ICT 240"
+  },
+  {
+   "id": 127591,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ITEC 110"
+  },
+  {
+   "id": 127592,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ITEC 110"
+  },
+  {
+   "id": 127593,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ITEC 111"
+  },
+  {
+   "id": 127594,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ITEC 111"
+  },
+  {
+   "id": 127595,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ITEC 112"
+  },
+  {
+   "id": 127596,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ITEC 112"
+  },
+  {
+   "id": 127597,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ITEC 120"
+  },
+  {
+   "id": 127598,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ITEC 120"
+  },
+  {
+   "id": 127599,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ITEC 174"
+  },
+  {
+   "id": 127600,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ITEC 174"
+  },
+  {
+   "id": 127601,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ITEC 176"
+  },
+  {
+   "id": 127602,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ITEC 176"
+  },
+  {
+   "id": 127603,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ITEC 182"
+  },
+  {
+   "id": 127604,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ITEC 182"
+  },
+  {
+   "id": 127605,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ITEC 184"
+  },
+  {
+   "id": 127606,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ITEC 184"
+  },
+  {
+   "id": 127607,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ITEC 213"
+  },
+  {
+   "id": 127608,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ITEC 213"
+  },
+  {
+   "id": 127609,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ITEC 222"
+  },
+  {
+   "id": 127610,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ITEC 222"
+  },
+  {
+   "id": 127611,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ITEC 223"
+  },
+  {
+   "id": 127612,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ITEC 223"
+  },
+  {
+   "id": 127613,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ITEC 224"
+  },
+  {
+   "id": 127614,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ITEC 224"
+  },
+  {
+   "id": 127615,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ITEC 279"
+  },
+  {
+   "id": 127616,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ITEC 279"
+  },
+  {
+   "id": 127617,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ITEC 283"
+  },
+  {
+   "id": 127618,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ITEC 283"
+  },
+  {
+   "id": 127619,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ITEC 285"
+  },
+  {
+   "id": 127620,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ITEC 285"
+  },
+  {
+   "id": 127621,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "ITEC 287"
+  },
+  {
+   "id": 127622,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "ITEC 287"
+  },
+  {
+   "id": 127623,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "JOUR 001"
+  },
+  {
+   "id": 127624,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "JOUR 001"
+  },
+  {
+   "id": 127625,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "JOUR 007"
+  },
+  {
+   "id": 127626,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "JOUR 007"
+  },
+  {
+   "id": 127627,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "JOUR 020"
+  },
+  {
+   "id": 127628,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "JOUR 020"
+  },
+  {
+   "id": 127629,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "JOUR 130"
+  },
+  {
+   "id": 127630,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "JOUR 130"
+  },
+  {
+   "id": 127631,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "JOUR 131"
+  },
+  {
+   "id": 127632,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "JOUR 131"
+  },
+  {
+   "id": 127633,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "KINE 001"
+  },
+  {
+   "id": 127634,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "KINE 001"
+  },
+  {
+   "id": 127635,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "KINE 082"
+  },
+  {
+   "id": 127636,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "KINE 082"
+  },
+  {
+   "id": 127637,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "KINE 084"
+  },
+  {
+   "id": 127638,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "KINE 084"
+  },
+  {
+   "id": 127639,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "KINE 088"
+  },
+  {
+   "id": 127640,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "KINE 088"
+  },
+  {
+   "id": 127641,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MATH 010"
+  },
+  {
+   "id": 127642,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MATH 010"
+  },
+  {
+   "id": 127643,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MATH 011"
+  },
+  {
+   "id": 127644,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MATH 011"
+  },
+  {
+   "id": 127645,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MATH 035"
+  },
+  {
+   "id": 127646,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MATH 035"
+  },
+  {
+   "id": 127647,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MATH 044"
+  },
+  {
+   "id": 127648,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MATH 044"
+  },
+  {
+   "id": 127649,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MATH 054"
+  },
+  {
+   "id": 127650,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MATH 054"
+  },
+  {
+   "id": 127651,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MATH 065"
+  },
+  {
+   "id": 127652,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MATH 065"
+  },
+  {
+   "id": 127653,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MATH 066"
+  },
+  {
+   "id": 127654,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MATH 066"
+  },
+  {
+   "id": 127655,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MATH 067"
+  },
+  {
+   "id": 127656,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MATH 067"
+  },
+  {
+   "id": 127657,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MATH 080"
+  },
+  {
+   "id": 127658,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MATH 080"
+  },
+  {
+   "id": 127659,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MATH 081"
+  },
+  {
+   "id": 127660,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MATH 081"
+  },
+  {
+   "id": 127661,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MATH C2210"
+  },
+  {
+   "id": 127662,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MATH C2220"
+  },
+  {
+   "id": 127663,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 001"
+  },
+  {
+   "id": 127664,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 001"
+  },
+  {
+   "id": 127665,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 004"
+  },
+  {
+   "id": 127666,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 004"
+  },
+  {
+   "id": 127667,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 005"
+  },
+  {
+   "id": 127668,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 005"
+  },
+  {
+   "id": 127669,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 006"
+  },
+  {
+   "id": 127670,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 006"
+  },
+  {
+   "id": 127671,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 007"
+  },
+  {
+   "id": 127672,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 007"
+  },
+  {
+   "id": 127673,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 010"
+  },
+  {
+   "id": 127674,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 010"
+  },
+  {
+   "id": 127675,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 014"
+  },
+  {
+   "id": 127676,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 014"
+  },
+  {
+   "id": 127677,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 020AD"
+  },
+  {
+   "id": 127678,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 020AD"
+  },
+  {
+   "id": 127679,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 030"
+  },
+  {
+   "id": 127680,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 030"
+  },
+  {
+   "id": 127681,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 034AD"
+  },
+  {
+   "id": 127682,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 034AD"
+  },
+  {
+   "id": 127683,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 036"
+  },
+  {
+   "id": 127684,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 036"
+  },
+  {
+   "id": 127685,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 037"
+  },
+  {
+   "id": 127686,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 037"
+  },
+  {
+   "id": 127687,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 038"
+  },
+  {
+   "id": 127688,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 038"
+  },
+  {
+   "id": 127689,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 039"
+  },
+  {
+   "id": 127690,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 039"
+  },
+  {
+   "id": 127691,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 041AD"
+  },
+  {
+   "id": 127692,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 041AD"
+  },
+  {
+   "id": 127693,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 054AD"
+  },
+  {
+   "id": 127694,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 054AD"
+  },
+  {
+   "id": 127695,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 072AD"
+  },
+  {
+   "id": 127696,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 072AD"
+  },
+  {
+   "id": 127697,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 074AD"
+  },
+  {
+   "id": 127698,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 074AD"
+  },
+  {
+   "id": 127699,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 180"
+  },
+  {
+   "id": 127700,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 180"
+  },
+  {
+   "id": 127701,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 226"
+  },
+  {
+   "id": 127702,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 226"
+  },
+  {
+   "id": 127703,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 227"
+  },
+  {
+   "id": 127704,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 227"
+  },
+  {
+   "id": 127705,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 281"
+  },
+  {
+   "id": 127706,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 281"
+  },
+  {
+   "id": 127707,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 282"
+  },
+  {
+   "id": 127708,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "MUS 282"
+  },
+  {
+   "id": 127709,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "NSCI 131"
+  },
+  {
+   "id": 127710,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "NSCI 131"
+  },
+  {
+   "id": 127711,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "NURS 106"
+  },
+  {
+   "id": 127712,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "NURS 106"
+  },
+  {
+   "id": 127713,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "NURS 121"
+  },
+  {
+   "id": 127714,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "NURS 121"
+  },
+  {
+   "id": 127715,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "NURS 123"
+  },
+  {
+   "id": 127716,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "NURS 123"
+  },
+  {
+   "id": 127717,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "NURS 124"
+  },
+  {
+   "id": 127718,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "NURS 124"
+  },
+  {
+   "id": 127719,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "NURS 133"
+  },
+  {
+   "id": 127720,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "NURS 133"
+  },
+  {
+   "id": 127721,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "NURS 134"
+  },
+  {
+   "id": 127722,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "NURS 134"
+  },
+  {
+   "id": 127723,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "NURS 135"
+  },
+  {
+   "id": 127724,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "NURS 135"
+  },
+  {
+   "id": 127725,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "NURS 143"
+  },
+  {
+   "id": 127726,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "NURS 143"
+  },
+  {
+   "id": 127727,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "NURS 144"
+  },
+  {
+   "id": 127728,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "NURS 144"
+  },
+  {
+   "id": 127729,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "NURS 174"
+  },
+  {
+   "id": 127730,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "NURS 174"
+  },
+  {
+   "id": 127731,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "NURS 175"
+  },
+  {
+   "id": 127732,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "NURS 175"
+  },
+  {
+   "id": 127733,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "NURS 256"
+  },
+  {
+   "id": 127734,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "NURS 256"
+  },
+  {
+   "id": 127735,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "NUTR 018"
+  },
+  {
+   "id": 127736,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "NUTR 018"
+  },
+  {
+   "id": 127737,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "NUTR 020"
+  },
+  {
+   "id": 127738,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "NUTR 020"
+  },
+  {
+   "id": 127739,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "NUTR 107"
+  },
+  {
+   "id": 127740,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "NUTR 107"
+  },
+  {
+   "id": 127741,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "NUTR 119"
+  },
+  {
+   "id": 127742,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "NUTR 119"
+  },
+  {
+   "id": 127743,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "OH 001"
+  },
+  {
+   "id": 127744,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "OH 001"
+  },
+  {
+   "id": 127745,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "OH 002"
+  },
+  {
+   "id": 127746,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "OH 002"
+  },
+  {
+   "id": 127747,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "OH 003"
+  },
+  {
+   "id": 127748,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "OH 003"
+  },
+  {
+   "id": 127749,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "OH 007"
+  },
+  {
+   "id": 127750,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "OH 007"
+  },
+  {
+   "id": 127751,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "OH 105"
+  },
+  {
+   "id": 127752,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "OH 105"
+  },
+  {
+   "id": 127753,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "OH 109"
+  },
+  {
+   "id": 127754,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "OH 109"
+  },
+  {
+   "id": 127755,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "OH 204"
+  },
+  {
+   "id": 127756,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "OH 204"
+  },
+  {
+   "id": 127757,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "OH 206"
+  },
+  {
+   "id": 127758,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "OH 206"
+  },
+  {
+   "id": 127759,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "OH 208"
+  },
+  {
+   "id": 127760,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "OH 208"
+  },
+  {
+   "id": 127761,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "OH 210"
+  },
+  {
+   "id": 127762,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "OH 210"
+  },
+  {
+   "id": 127763,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "OH 217"
+  },
+  {
+   "id": 127764,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "OH 217"
+  },
+  {
+   "id": 127765,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "OH 218"
+  },
+  {
+   "id": 127766,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "OH 218"
+  },
+  {
+   "id": 127767,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "OH 220"
+  },
+  {
+   "id": 127768,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "OH 220"
+  },
+  {
+   "id": 127769,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "OH 222"
+  },
+  {
+   "id": 127770,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "OH 222"
+  },
+  {
+   "id": 127771,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PARA 101"
+  },
+  {
+   "id": 127772,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PARA 101"
+  },
+  {
+   "id": 127773,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PARA 102"
+  },
+  {
+   "id": 127774,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PARA 102"
+  },
+  {
+   "id": 127775,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PARA 142"
+  },
+  {
+   "id": 127776,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PARA 142"
+  },
+  {
+   "id": 127777,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PARA 203"
+  },
+  {
+   "id": 127778,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PARA 203"
+  },
+  {
+   "id": 127779,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PARA 205"
+  },
+  {
+   "id": 127780,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PARA 205"
+  },
+  {
+   "id": 127781,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PARA 210"
+  },
+  {
+   "id": 127782,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PARA 210"
+  },
+  {
+   "id": 127783,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PARA 237"
+  },
+  {
+   "id": 127784,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PARA 237"
+  },
+  {
+   "id": 127785,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 002"
+  },
+  {
+   "id": 127786,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 003"
+  },
+  {
+   "id": 127787,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 004"
+  },
+  {
+   "id": 127788,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 008"
+  },
+  {
+   "id": 127789,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 008"
+  },
+  {
+   "id": 127790,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 009"
+  },
+  {
+   "id": 127791,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 009"
+  },
+  {
+   "id": 127792,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 010"
+  },
+  {
+   "id": 127793,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 010"
+  },
+  {
+   "id": 127794,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 011"
+  },
+  {
+   "id": 127795,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 011"
+  },
+  {
+   "id": 127796,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 015"
+  },
+  {
+   "id": 127797,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 016"
+  },
+  {
+   "id": 127798,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 017"
+  },
+  {
+   "id": 127799,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 021"
+  },
+  {
+   "id": 127800,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 022"
+  },
+  {
+   "id": 127801,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 025"
+  },
+  {
+   "id": 127802,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 036"
+  },
+  {
+   "id": 127803,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 037"
+  },
+  {
+   "id": 127804,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 038"
+  },
+  {
+   "id": 127805,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 039"
+  },
+  {
+   "id": 127806,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 042"
+  },
+  {
+   "id": 127807,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 046"
+  },
+  {
+   "id": 127808,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 048"
+  },
+  {
+   "id": 127809,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 052"
+  },
+  {
+   "id": 127810,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 052"
+  },
+  {
+   "id": 127811,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 053"
+  },
+  {
+   "id": 127812,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 053"
+  },
+  {
+   "id": 127813,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 056"
+  },
+  {
+   "id": 127814,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 056"
+  },
+  {
+   "id": 127815,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 060"
+  },
+  {
+   "id": 127816,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 060"
+  },
+  {
+   "id": 127817,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 061"
+  },
+  {
+   "id": 127818,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 061"
+  },
+  {
+   "id": 127819,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 064"
+  },
+  {
+   "id": 127820,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 065"
+  },
+  {
+   "id": 127821,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 065"
+  },
+  {
+   "id": 127822,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 068"
+  },
+  {
+   "id": 127823,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 069"
+  },
+  {
+   "id": 127824,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 070"
+  },
+  {
+   "id": 127825,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 074"
+  },
+  {
+   "id": 127826,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 075"
+  },
+  {
+   "id": 127827,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 076"
+  },
+  {
+   "id": 127828,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 076"
+  },
+  {
+   "id": 127829,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 262"
+  },
+  {
+   "id": 127830,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 262"
+  },
+  {
+   "id": 127831,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 263"
+  },
+  {
+   "id": 127832,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PEAC 263"
+  },
+  {
+   "id": 127833,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PHIL 001"
+  },
+  {
+   "id": 127834,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PHIL 001"
+  },
+  {
+   "id": 127835,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PHIL 005"
+  },
+  {
+   "id": 127836,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PHIL 005"
+  },
+  {
+   "id": 127837,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PHIL 012"
+  },
+  {
+   "id": 127838,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PHIL 012"
+  },
+  {
+   "id": 127839,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PHIL 020"
+  },
+  {
+   "id": 127840,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PHIL 020"
+  },
+  {
+   "id": 127841,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PHIL 025"
+  },
+  {
+   "id": 127842,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PHIL 025"
+  },
+  {
+   "id": 127843,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PHSC 001"
+  },
+  {
+   "id": 127844,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PHSC 001"
+  },
+  {
+   "id": 127845,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PHSC 002"
+  },
+  {
+   "id": 127846,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PHSC 002"
+  },
+  {
+   "id": 127847,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PHYS 020"
+  },
+  {
+   "id": 127848,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PHYS 020"
+  },
+  {
+   "id": 127849,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PHYS 021"
+  },
+  {
+   "id": 127850,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PHYS 021"
+  },
+  {
+   "id": 127851,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PHYS 055"
+  },
+  {
+   "id": 127852,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PHYS 055"
+  },
+  {
+   "id": 127853,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PHYS 056"
+  },
+  {
+   "id": 127854,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PHYS 056"
+  },
+  {
+   "id": 127855,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PHYS 057"
+  },
+  {
+   "id": 127856,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PHYS 057"
+  },
+  {
+   "id": 127857,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PLSI 001"
+  },
+  {
+   "id": 127858,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PLSI 001"
+  },
+  {
+   "id": 127859,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PLSI 012"
+  },
+  {
+   "id": 127860,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PLSI 012"
+  },
+  {
+   "id": 127861,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PLSI 105"
+  },
+  {
+   "id": 127862,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PLSI 105"
+  },
+  {
+   "id": 127863,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PLSI 106"
+  },
+  {
+   "id": 127864,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PLSI 106"
+  },
+  {
+   "id": 127865,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PLSI 108"
+  },
+  {
+   "id": 127866,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PLSI 108"
+  },
+  {
+   "id": 127867,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PLSI 110"
+  },
+  {
+   "id": 127868,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PLSI 110"
+  },
+  {
+   "id": 127869,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PLSI 111"
+  },
+  {
+   "id": 127870,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PLSI 111"
+  },
+  {
+   "id": 127871,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PLSI 113"
+  },
+  {
+   "id": 127872,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PLSI 113"
+  },
+  {
+   "id": 127873,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PLSI 118"
+  },
+  {
+   "id": 127874,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PLSI 118"
+  },
+  {
+   "id": 127875,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PM 201"
+  },
+  {
+   "id": 127876,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PM 201"
+  },
+  {
+   "id": 127877,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PM 202"
+  },
+  {
+   "id": 127878,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PM 202"
+  },
+  {
+   "id": 127879,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PM 203"
+  },
+  {
+   "id": 127880,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PM 203"
+  },
+  {
+   "id": 127881,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PM 230"
+  },
+  {
+   "id": 127882,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PM 230"
+  },
+  {
+   "id": 127883,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "POLS 006"
+  },
+  {
+   "id": 127884,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "POLS 006"
+  },
+  {
+   "id": 127885,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "POLS 008"
+  },
+  {
+   "id": 127886,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "POLS 008"
+  },
+  {
+   "id": 127887,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "POLS 010"
+  },
+  {
+   "id": 127888,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "POLS 010"
+  },
+  {
+   "id": 127889,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "POLS 011"
+  },
+  {
+   "id": 127890,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "POLS 011"
+  },
+  {
+   "id": 127891,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "POLS 012"
+  },
+  {
+   "id": 127892,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "POLS 012"
+  },
+  {
+   "id": 127893,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "POLS 013"
+  },
+  {
+   "id": 127894,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "POLS 013"
+  },
+  {
+   "id": 127895,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 127896,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 127897,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PS 200M1"
+  },
+  {
+   "id": 127898,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PS 200M1"
+  },
+  {
+   "id": 127899,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PS 200M2"
+  },
+  {
+   "id": 127900,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PS 200M2"
+  },
+  {
+   "id": 127901,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PS 200M3"
+  },
+  {
+   "id": 127902,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PS 200M3"
+  },
+  {
+   "id": 127903,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PSCI 020"
+  },
+  {
+   "id": 127904,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PSCI 020"
+  },
+  {
+   "id": 127905,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PSYC 005"
+  },
+  {
+   "id": 127906,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PSYC 005"
+  },
+  {
+   "id": 127907,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PSYC 010"
+  },
+  {
+   "id": 127908,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PSYC 010"
+  },
+  {
+   "id": 127909,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PSYC 029"
+  },
+  {
+   "id": 127910,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PSYC 029"
+  },
+  {
+   "id": 127911,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PSYC 034"
+  },
+  {
+   "id": 127912,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PSYC 034"
+  },
+  {
+   "id": 127913,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PSYC 080"
+  },
+  {
+   "id": 127914,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PSYC 080"
+  },
+  {
+   "id": 127915,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PSYC 130"
+  },
+  {
+   "id": 127916,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PSYC 130"
+  },
+  {
+   "id": 127917,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PSYC 133"
+  },
+  {
+   "id": 127918,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PSYC 133"
+  },
+  {
+   "id": 127919,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 127920,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 127921,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PT 200"
+  },
+  {
+   "id": 127922,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PT 200"
+  },
+  {
+   "id": 127923,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PT 215"
+  },
+  {
+   "id": 127924,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PT 215"
+  },
+  {
+   "id": 127925,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PT 216"
+  },
+  {
+   "id": 127926,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PT 216"
+  },
+  {
+   "id": 127927,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PT 217"
+  },
+  {
+   "id": 127928,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PT 217"
+  },
+  {
+   "id": 127929,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PT 218"
+  },
+  {
+   "id": 127930,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PT 218"
+  },
+  {
+   "id": 127931,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PT 225"
+  },
+  {
+   "id": 127932,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PT 225"
+  },
+  {
+   "id": 127933,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PT 226"
+  },
+  {
+   "id": 127934,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PT 226"
+  },
+  {
+   "id": 127935,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PT 227"
+  },
+  {
+   "id": 127936,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PT 227"
+  },
+  {
+   "id": 127937,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PT 228"
+  },
+  {
+   "id": 127938,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PT 228"
+  },
+  {
+   "id": 127939,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PT 229"
+  },
+  {
+   "id": 127940,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PT 229"
+  },
+  {
+   "id": 127941,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PT 402"
+  },
+  {
+   "id": 127942,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PT 402"
+  },
+  {
+   "id": 127943,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PT 404"
+  },
+  {
+   "id": 127944,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PT 404"
+  },
+  {
+   "id": 127945,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PTA 121"
+  },
+  {
+   "id": 127946,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PTA 121"
+  },
+  {
+   "id": 127947,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PTA 125"
+  },
+  {
+   "id": 127948,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PTA 125"
+  },
+  {
+   "id": 127949,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PTA 128"
+  },
+  {
+   "id": 127950,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PTA 128"
+  },
+  {
+   "id": 127951,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PTA 130"
+  },
+  {
+   "id": 127952,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PTA 130"
+  },
+  {
+   "id": 127953,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PTA 131"
+  },
+  {
+   "id": 127954,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PTA 131"
+  },
+  {
+   "id": 127955,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PTA 139"
+  },
+  {
+   "id": 127956,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PTA 139"
+  },
+  {
+   "id": 127957,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PTA 140"
+  },
+  {
+   "id": 127958,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PTA 140"
+  },
+  {
+   "id": 127959,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PTA 145"
+  },
+  {
+   "id": 127960,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PTA 145"
+  },
+  {
+   "id": 127961,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PTA 148"
+  },
+  {
+   "id": 127962,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PTA 148"
+  },
+  {
+   "id": 127963,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PTA 150"
+  },
+  {
+   "id": 127964,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PTA 150"
+  },
+  {
+   "id": 127965,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PTA 152"
+  },
+  {
+   "id": 127966,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PTA 152"
+  },
+  {
+   "id": 127967,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PTA 155"
+  },
+  {
+   "id": 127968,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PTA 155"
+  },
+  {
+   "id": 127969,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PTA 160"
+  },
+  {
+   "id": 127970,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PTA 160"
+  },
+  {
+   "id": 127971,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PTA 161"
+  },
+  {
+   "id": 127972,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PTA 161"
+  },
+  {
+   "id": 127973,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "PTA 170"
+  },
+  {
+   "id": 127974,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "PTA 170"
+  },
+  {
+   "id": 127975,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "SMED 040"
+  },
+  {
+   "id": 127976,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "SMED 040"
+  },
+  {
+   "id": 127977,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "SMED 060"
+  },
+  {
+   "id": 127978,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "SMED 060"
+  },
+  {
+   "id": 127979,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "SMED 151"
+  },
+  {
+   "id": 127980,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "SMED 151"
+  },
+  {
+   "id": 127981,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "SMED 152"
+  },
+  {
+   "id": 127982,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "SMED 152"
+  },
+  {
+   "id": 127983,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "SMED 153"
+  },
+  {
+   "id": 127984,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "SMED 153"
+  },
+  {
+   "id": 127985,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "SMED 154"
+  },
+  {
+   "id": 127986,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "SMED 154"
+  },
+  {
+   "id": 127987,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "SMED 181"
+  },
+  {
+   "id": 127988,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "SMED 181"
+  },
+  {
+   "id": 127989,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "SMED 182"
+  },
+  {
+   "id": 127990,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "SMED 182"
+  },
+  {
+   "id": 127991,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "SMED 183"
+  },
+  {
+   "id": 127992,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "SMED 183"
+  },
+  {
+   "id": 127993,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "SMED 184"
+  },
+  {
+   "id": 127994,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "SMED 184"
+  },
+  {
+   "id": 127995,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "SOC 001"
+  },
+  {
+   "id": 127996,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "SOC 001"
+  },
+  {
+   "id": 127997,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "SOC 002"
+  },
+  {
+   "id": 127998,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "SOC 002"
+  },
+  {
+   "id": 127999,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "SOC 010"
+  },
+  {
+   "id": 128000,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "SOC 010"
+  },
+  {
+   "id": 128001,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "SOC 015"
+  },
+  {
+   "id": 128002,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "SOC 015"
+  },
+  {
+   "id": 128003,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "SOC 026"
+  },
+  {
+   "id": 128004,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "SOC 026"
+  },
+  {
+   "id": 128005,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "SOC 043"
+  },
+  {
+   "id": 128006,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "SOC 043"
+  },
+  {
+   "id": 128007,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "SPAN 001"
+  },
+  {
+   "id": 128008,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "SPAN 001"
+  },
+  {
+   "id": 128009,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "SPAN 002"
+  },
+  {
+   "id": 128010,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "SPAN 002"
+  },
+  {
+   "id": 128011,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "SPAN 003"
+  },
+  {
+   "id": 128012,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "SPAN 003"
+  },
+  {
+   "id": 128013,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "SPAN 004"
+  },
+  {
+   "id": 128014,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "SPAN 004"
+  },
+  {
+   "id": 128015,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "SPAN 012"
+  },
+  {
+   "id": 128016,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "SPAN 012"
+  },
+  {
+   "id": 128017,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "SPAN 022"
+  },
+  {
+   "id": 128018,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "SPAN 022"
+  },
+  {
+   "id": 128019,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "SPAN 023"
+  },
+  {
+   "id": 128020,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "SPAN 023"
+  },
+  {
+   "id": 128021,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "SPAN 280"
+  },
+  {
+   "id": 128022,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "SPAN 281"
+  },
+  {
+   "id": 128023,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "SPAN 281"
+  },
+  {
+   "id": 128024,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "SPAN 282"
+  },
+  {
+   "id": 128025,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "SPAN 282"
+  },
+  {
+   "id": 128026,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "SSCI 025"
+  },
+  {
+   "id": 128027,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "SSCI 025"
+  },
+  {
+   "id": 128028,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "SSCI 050"
+  },
+  {
+   "id": 128029,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "SSCI 050"
+  },
+  {
+   "id": 128030,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 128031,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 128032,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "VT 109"
+  },
+  {
+   "id": 128033,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "VT 109"
+  },
+  {
+   "id": 128034,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "VT 216"
+  },
+  {
+   "id": 128035,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "VT 216"
+  },
+  {
+   "id": 128036,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WELD 104"
+  },
+  {
+   "id": 128037,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WELD 104"
+  },
+  {
+   "id": 128038,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WELD 105"
+  },
+  {
+   "id": 128039,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WELD 105"
+  },
+  {
+   "id": 128040,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WELD 162"
+  },
+  {
+   "id": 128041,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WELD 162"
+  },
+  {
+   "id": 128042,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WELD 171"
+  },
+  {
+   "id": 128043,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WELD 171"
+  },
+  {
+   "id": 128044,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WELD 172"
+  },
+  {
+   "id": 128045,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WELD 172"
+  },
+  {
+   "id": 128046,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WELD 181"
+  },
+  {
+   "id": 128047,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WELD 181"
+  },
+  {
+   "id": 128048,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WELD 273"
+  },
+  {
+   "id": 128049,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WELD 273"
+  },
+  {
+   "id": 128050,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WELD 274"
+  },
+  {
+   "id": 128051,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WELD 274"
+  },
+  {
+   "id": 128052,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WELD 275"
+  },
+  {
+   "id": 128053,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WELD 275"
+  },
+  {
+   "id": 128054,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WELD 276"
+  },
+  {
+   "id": 128055,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WELD 276"
+  },
+  {
+   "id": 128056,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 193C"
+  },
+  {
+   "id": 128057,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 193C"
+  },
+  {
+   "id": 128058,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 193DD"
+  },
+  {
+   "id": 128059,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 193DD"
+  },
+  {
+   "id": 128060,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 193F"
+  },
+  {
+   "id": 128061,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 193F"
+  },
+  {
+   "id": 128062,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 193HS"
+  },
+  {
+   "id": 128063,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 193HS"
+  },
+  {
+   "id": 128064,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 193I"
+  },
+  {
+   "id": 128065,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 193I"
+  },
+  {
+   "id": 128066,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 193L"
+  },
+  {
+   "id": 128067,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 193L"
+  },
+  {
+   "id": 128068,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 193M"
+  },
+  {
+   "id": 128069,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 193M"
+  },
+  {
+   "id": 128070,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 193P"
+  },
+  {
+   "id": 128071,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 193P"
+  },
+  {
+   "id": 128072,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 193S"
+  },
+  {
+   "id": 128073,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 193S"
+  },
+  {
+   "id": 128074,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 193Y"
+  },
+  {
+   "id": 128075,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 193Y"
+  },
+  {
+   "id": 128076,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 193Z"
+  },
+  {
+   "id": 128077,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 193Z"
+  },
+  {
+   "id": 128078,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 194C"
+  },
+  {
+   "id": 128079,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 194C"
+  },
+  {
+   "id": 128080,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 194DD"
+  },
+  {
+   "id": 128081,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 194DD"
+  },
+  {
+   "id": 128082,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 194I"
+  },
+  {
+   "id": 128083,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 194I"
+  },
+  {
+   "id": 128084,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 194L"
+  },
+  {
+   "id": 128085,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 194L"
+  },
+  {
+   "id": 128086,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 194M"
+  },
+  {
+   "id": 128087,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 194M"
+  },
+  {
+   "id": 128088,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 194P"
+  },
+  {
+   "id": 128089,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 194P"
+  },
+  {
+   "id": 128090,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 194Y"
+  },
+  {
+   "id": 128091,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 194Y"
+  },
+  {
+   "id": 128092,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 195C"
+  },
+  {
+   "id": 128093,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 195C"
+  },
+  {
+   "id": 128094,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 195DD"
+  },
+  {
+   "id": 128095,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 195DD"
+  },
+  {
+   "id": 128096,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 195I"
+  },
+  {
+   "id": 128097,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 195I"
+  },
+  {
+   "id": 128098,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 195M"
+  },
+  {
+   "id": 128099,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 195M"
+  },
+  {
+   "id": 128100,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 195Y"
+  },
+  {
+   "id": 128101,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 195Y"
+  },
+  {
+   "id": 128102,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 196C"
+  },
+  {
+   "id": 128103,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 196C"
+  },
+  {
+   "id": 128104,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 196I"
+  },
+  {
+   "id": 128105,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 196I"
+  },
+  {
+   "id": 128106,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 196M"
+  },
+  {
+   "id": 128107,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 196M"
+  },
+  {
+   "id": 128108,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 196Y"
+  },
+  {
+   "id": 128109,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "WEXP 196Y"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (126729, 126730, 126731, 126732, 126733, 126734, 126735, 126736, 126737, 126738, 126739, 126740, 126741, 126742, 126743, 126744, 126745, 126746, 126747, 126748, 126749, 126750, 126751, 126752, 126753, 126754, 126755, 126756, 126757, 126758, 126759, 126760, 126761, 126762, 126763, 126764, 126765, 126766, 126767, 126768, 126769, 126770, 126771, 126772, 126773, 126774, 126775, 126776, 126777, 126778, 126779, 126780, 126781, 126782, 126783, 126784, 126785, 126786, 126787, 126788, 126789, 126790, 126791, 126792, 126793, 126794, 126795, 126796, 126797, 126798, 126799, 126800, 126801, 126802, 126803, 126804, 126805, 126806, 126807, 126808, 126809, 126810, 126811, 126812, 126813, 126814, 126815, 126816, 126817, 126818, 126819, 126820, 126821, 126822, 126823, 126824, 126825, 126826, 126827, 126828, 126829, 126830, 126831, 126832, 126833, 126834, 126835, 126836, 126837, 126838, 126839, 126840, 126841, 126842, 126843, 126844, 126845, 126846, 126847, 126848, 126849, 126850, 126851, 126852, 126853, 126854, 126855, 126856, 126857, 126858, 126859, 126860, 126861, 126862, 126863, 126864, 126865, 126866, 126867, 126868, 126869, 126870, 126871, 126872, 126873, 126874, 126875, 126876, 126877, 126878, 126879, 126880, 126881, 126882, 126883, 126884, 126885, 126886, 126887, 126888, 126889, 126890, 126891, 126892, 126893, 126894, 126895, 126896, 126897, 126898, 126899, 126900, 126901, 126902, 126903, 126904, 126905, 126906, 126907, 126908, 126909, 126910, 126911, 126912, 126913, 126914, 126915, 126916, 126917, 126918, 126919, 126920, 126921, 126922, 126923, 126924, 126925, 126926, 126927, 126928, 126929, 126930, 126931, 126932, 126933, 126934, 126935, 126936, 126937, 126938, 126939, 126940, 126941, 126942, 126943, 126944, 126945, 126946, 126947, 126948, 126949, 126950, 126951, 126952, 126953, 126954, 126955, 126956, 126957, 126958, 126959, 126960, 126961, 126962, 126963, 126964, 126965, 126966, 126967, 126968, 126969, 126970, 126971, 126972, 126973, 126974, 126975, 126976, 126977, 126978, 126979, 126980, 126981, 126982, 126983, 126984, 126985, 126986, 126987, 126988, 126989, 126990, 126991, 126992, 126993, 126994, 126995, 126996, 126997, 126998, 126999, 127000, 127001, 127002, 127003, 127004, 127005, 127006, 127007, 127008, 127009, 127010, 127011, 127012, 127013, 127014, 127015, 127016, 127017, 127018, 127019, 127020, 127021, 127022, 127023, 127024, 127025, 127026, 127027, 127028, 127029, 127030, 127031, 127032, 127033, 127034, 127035, 127036, 127037, 127038, 127039, 127040, 127041, 127042, 127043, 127044, 127045, 127046, 127047, 127048, 127049, 127050, 127051, 127052, 127053, 127054, 127055, 127056, 127057, 127058, 127059, 127060, 127061, 127062, 127063, 127064, 127065, 127066, 127067, 127068, 127069, 127070, 127071, 127072, 127073, 127074, 127075, 127076, 127077, 127078, 127079, 127080, 127081, 127082, 127083, 127084, 127085, 127086, 127087, 127088, 127089, 127090, 127091, 127092, 127093, 127094, 127095, 127096, 127097, 127098, 127099, 127100, 127101, 127102, 127103, 127104, 127105, 127106, 127107, 127108, 127109, 127110, 127111, 127112, 127113, 127114, 127115, 127116, 127117, 127118, 127119, 127120, 127121, 127122, 127123, 127124, 127125, 127126, 127127, 127128, 127129, 127130, 127131, 127132, 127133, 127134, 127135, 127136, 127137, 127138, 127139, 127140, 127141, 127142, 127143, 127144, 127145, 127146, 127147, 127148, 127149, 127150, 127151, 127152, 127153, 127154, 127155, 127156, 127157, 127158, 127159, 127160, 127161, 127162, 127163, 127164, 127165, 127166, 127167, 127168, 127169, 127170, 127171, 127172, 127173, 127174, 127175, 127176, 127177, 127178, 127179, 127180, 127181, 127182, 127183, 127184, 127185, 127186, 127187, 127188, 127189, 127190, 127191, 127192, 127193, 127194, 127195, 127196, 127197, 127198, 127199, 127200, 127201, 127202, 127203, 127204, 127205, 127206, 127207, 127208, 127209, 127210, 127211, 127212, 127213, 127214, 127215, 127216, 127217, 127218, 127219, 127220, 127221, 127222, 127223, 127224, 127225, 127226, 127227, 127228, 127229, 127230, 127231, 127232, 127233, 127234, 127235, 127236, 127237, 127238, 127239, 127240, 127241, 127242, 127243, 127244, 127245, 127246, 127247, 127248, 127249, 127250, 127251, 127252, 127253, 127254, 127255, 127256, 127257, 127258, 127259, 127260, 127261, 127262, 127263, 127264, 127265, 127266, 127267, 127268, 127269, 127270, 127271, 127272, 127273, 127274, 127275, 127276, 127277, 127278, 127279, 127280, 127281, 127282, 127283, 127284, 127285, 127286, 127287, 127288, 127289, 127290, 127291, 127292, 127293, 127294, 127295, 127296, 127297, 127298, 127299, 127300, 127301, 127302, 127303, 127304, 127305, 127306, 127307, 127308, 127309, 127310, 127311, 127312, 127313, 127314, 127315, 127316, 127317, 127318, 127319, 127320, 127321, 127322, 127323, 127324, 127325, 127326, 127327, 127328, 127329, 127330, 127331, 127332, 127333, 127334, 127335, 127336, 127337, 127338, 127339, 127340, 127341, 127342, 127343, 127344, 127345, 127346, 127347, 127348, 127349, 127350, 127351, 127352, 127353, 127354, 127355, 127356, 127357, 127358, 127359, 127360, 127361, 127362, 127363, 127364, 127365, 127366, 127367, 127368, 127369, 127370, 127371, 127372, 127373, 127374, 127375, 127376, 127377, 127378, 127379, 127380, 127381, 127382, 127383, 127384, 127385, 127386, 127387, 127388, 127389, 127390, 127391, 127392, 127393, 127394, 127395, 127396, 127397, 127398, 127399, 127400, 127401, 127402, 127403, 127404, 127405, 127406, 127407, 127408, 127409, 127410, 127411, 127412, 127413, 127414, 127415, 127416, 127417, 127418, 127419, 127420, 127421, 127422, 127423, 127424, 127425, 127426, 127427, 127428, 127429, 127430, 127431, 127432, 127433, 127434, 127435, 127436, 127437, 127438, 127439, 127440, 127441, 127442, 127443, 127444, 127445, 127446, 127447, 127448, 127449, 127450, 127451, 127452, 127453, 127454, 127455, 127456, 127457, 127458, 127459, 127460, 127461, 127462, 127463, 127464, 127465, 127466, 127467, 127468, 127469, 127470, 127471, 127472, 127473, 127474, 127475, 127476, 127477, 127478, 127479, 127480, 127481, 127482, 127483, 127484, 127485, 127486, 127487, 127488, 127489, 127490, 127491, 127492, 127493, 127494, 127495, 127496, 127497, 127498, 127499, 127500, 127501, 127502, 127503, 127504, 127505, 127506, 127507, 127508, 127509, 127510, 127511, 127512, 127513, 127514, 127515, 127516, 127517, 127518, 127519, 127520, 127521, 127522, 127523, 127524, 127525, 127526, 127527, 127528, 127529, 127530, 127531, 127532, 127533, 127534, 127535, 127536, 127537, 127538, 127539, 127540, 127541, 127542, 127543, 127544, 127545, 127546, 127547, 127548, 127549, 127550, 127551, 127552, 127553, 127554, 127555, 127556, 127557, 127558, 127559, 127560, 127561, 127562, 127563, 127564, 127565, 127566, 127567, 127568, 127569, 127570, 127571, 127572, 127573, 127574, 127575, 127576, 127577, 127578, 127579, 127580, 127581, 127582, 127583, 127584, 127585, 127586, 127587, 127588, 127589, 127590, 127591, 127592, 127593, 127594, 127595, 127596, 127597, 127598, 127599, 127600, 127601, 127602, 127603, 127604, 127605, 127606, 127607, 127608, 127609, 127610, 127611, 127612, 127613, 127614, 127615, 127616, 127617, 127618, 127619, 127620, 127621, 127622, 127623, 127624, 127625, 127626, 127627, 127628, 127629, 127630, 127631, 127632, 127633, 127634, 127635, 127636, 127637, 127638, 127639, 127640, 127641, 127642, 127643, 127644, 127645, 127646, 127647, 127648, 127649, 127650, 127651, 127652, 127653, 127654, 127655, 127656, 127657, 127658, 127659, 127660, 127661, 127662, 127663, 127664, 127665, 127666, 127667, 127668, 127669, 127670, 127671, 127672, 127673, 127674, 127675, 127676, 127677, 127678, 127679, 127680, 127681, 127682, 127683, 127684, 127685, 127686, 127687, 127688, 127689, 127690, 127691, 127692, 127693, 127694, 127695, 127696, 127697, 127698, 127699, 127700, 127701, 127702, 127703, 127704, 127705, 127706, 127707, 127708, 127709, 127710, 127711, 127712, 127713, 127714, 127715, 127716, 127717, 127718, 127719, 127720, 127721, 127722, 127723, 127724, 127725, 127726, 127727, 127728, 127729, 127730, 127731, 127732, 127733, 127734, 127735, 127736, 127737, 127738, 127739, 127740, 127741, 127742, 127743, 127744, 127745, 127746, 127747, 127748, 127749, 127750, 127751, 127752, 127753, 127754, 127755, 127756, 127757, 127758, 127759, 127760, 127761, 127762, 127763, 127764, 127765, 127766, 127767, 127768, 127769, 127770, 127771, 127772, 127773, 127774, 127775, 127776, 127777, 127778, 127779, 127780, 127781, 127782, 127783, 127784, 127785, 127786, 127787, 127788, 127789, 127790, 127791, 127792, 127793, 127794, 127795, 127796, 127797, 127798, 127799, 127800, 127801, 127802, 127803, 127804, 127805, 127806, 127807, 127808, 127809, 127810, 127811, 127812, 127813, 127814, 127815, 127816, 127817, 127818, 127819, 127820, 127821, 127822, 127823, 127824, 127825, 127826, 127827, 127828, 127829, 127830, 127831, 127832, 127833, 127834, 127835, 127836, 127837, 127838, 127839, 127840, 127841, 127842, 127843, 127844, 127845, 127846, 127847, 127848, 127849, 127850, 127851, 127852, 127853, 127854, 127855, 127856, 127857, 127858, 127859, 127860, 127861, 127862, 127863, 127864, 127865, 127866, 127867, 127868, 127869, 127870, 127871, 127872, 127873, 127874, 127875, 127876, 127877, 127878, 127879, 127880, 127881, 127882, 127883, 127884, 127885, 127886, 127887, 127888, 127889, 127890, 127891, 127892, 127893, 127894, 127895, 127896, 127897, 127898, 127899, 127900, 127901, 127902, 127903, 127904, 127905, 127906, 127907, 127908, 127909, 127910, 127911, 127912, 127913, 127914, 127915, 127916, 127917, 127918, 127919, 127920, 127921, 127922, 127923, 127924, 127925, 127926, 127927, 127928, 127929, 127930, 127931, 127932, 127933, 127934, 127935, 127936, 127937, 127938, 127939, 127940, 127941, 127942, 127943, 127944, 127945, 127946, 127947, 127948, 127949, 127950, 127951, 127952, 127953, 127954, 127955, 127956, 127957, 127958, 127959, 127960, 127961, 127962, 127963, 127964, 127965, 127966, 127967, 127968, 127969, 127970, 127971, 127972, 127973, 127974, 127975, 127976, 127977, 127978, 127979, 127980, 127981, 127982, 127983, 127984, 127985, 127986, 127987, 127988, 127989, 127990, 127991, 127992, 127993, 127994, 127995, 127996, 127997, 127998, 127999, 128000, 128001, 128002, 128003, 128004, 128005, 128006, 128007, 128008, 128009, 128010, 128011, 128012, 128013, 128014, 128015, 128016, 128017, 128018, 128019, 128020, 128021, 128022, 128023, 128024, 128025, 128026, 128027, 128028, 128029, 128030, 128031, 128032, 128033, 128034, 128035, 128036, 128037, 128038, 128039, 128040, 128041, 128042, 128043, 128044, 128045, 128046, 128047, 128048, 128049, 128050, 128051, 128052, 128053, 128054, 128055, 128056, 128057, 128058, 128059, 128060, 128061, 128062, 128063, 128064, 128065, 128066, 128067, 128068, 128069, 128070, 128071, 128072, 128073, 128074, 128075, 128076, 128077, 128078, 128079, 128080, 128081, 128082, 128083, 128084, 128085, 128086, 128087, 128088, 128089, 128090, 128091, 128092, 128093, 128094, 128095, 128096, 128097, 128098, 128099, 128100, 128101, 128102, 128103, 128104, 128105, 128106, 128107, 128108, 128109);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "gaps_noted": {
+  "no_slo_row": {
+   "n": 26,
+   "courses": [
+    "BUS 295",
+    "HLTH 406",
+    "HW 119",
+    "PEAC 002",
+    "PEAC 003",
+    "PEAC 004",
+    "PEAC 015",
+    "PEAC 016",
+    "PEAC 017",
+    "PEAC 021",
+    "PEAC 022",
+    "PEAC 025",
+    "PEAC 036",
+    "PEAC 037",
+    "PEAC 038",
+    "PEAC 039",
+    "PEAC 042",
+    "PEAC 046",
+    "PEAC 048",
+    "PEAC 064",
+    "PEAC 068",
+    "PEAC 069",
+    "PEAC 070",
+    "PEAC 074",
+    "PEAC 075",
+    "SPAN 280"
+   ],
+   "why": "25 older outlines (2014 to 2018) print one SLO link line where the SLOs would be (the read's load_flag objectives_only_slo_link; the link is never followed); HLTH 406 (2021) prints no Course Outcomes heading. Each loads its objectives as an objective row.",
+   "hunt_row": "hunt-courses-sequoias-older-outlines-no-slos, owner Sky (Courses), recheck 2026-12-17"
+  },
+  "no_objective_row": {
+   "n": 5,
+   "courses": [
+    "ASTR C1001",
+    "ECON C2001",
+    "ECON C2002",
+    "MATH C2210",
+    "MATH C2220"
+   ],
+   "hunt_row": "hunt-courses-sequoias-common-number-no-objectives, owner Sky, recheck 2026-12-12"
+  },
+  "no_outline_on_the_index": {
+   "n": 19,
+   "from": "kb/course_outline_index/index_48487405316.json (missing)",
+   "hunt_row": "hunt-courses-sequoias-19-no-outline, owner Sky, recheck 2026-12-12"
+  },
+  "flag_not_carried": "The read file flags 25 rows objectives_only_slo_link (load_flag). The live SELECT finds that flag on 0 loaded rows: the loaded objective rows carry pdf_outline_read only. The 25 courses are named above and on the hunt row; carrying the flag onto the objective rows is a loader follow-up on the same hunt row."
+ },
+ "sample_page_files": "The sample page files the samples were counted from (trial_48489306860, trial_48489860497) are in branch history at 1e5892abb2f670803c7381f5b2017b09d6f9838b (#4485); they were removed before the merge because they held proposer and originator names.",
+ "live_select": {
+  "at": "2026-12-10T09:33:21Z",
+  "by": "S788n (the 08:12Z firing) via Supabase MCP",
+  "before": {
+   "at": "2026-12-10T09:16Z",
+   "sql": "select college, kind, count(*) from course_outcomes where college ilike '%sequoias%' group by 1,2",
+   "result": []
+  },
+  "sql": "select kind, count(*) as n, count(distinct course_code) as courses, min(id) as min_id, max(id) as max_id, count(*) filter (where flags::text like '%pdf_outline_read%') as pdf_flagged, count(*) filter (where flags::text like '%objectives_only_slo_link%') as link_flagged from course_outcomes where college = 'College of the Sequoias' group by 1 order by 1",
+  "result": [
+   {
+    "kind": "objective",
+    "n": 701,
+    "courses": 701,
+    "min_id": 126729,
+    "max_id": 128108,
+    "pdf_flagged": 701,
+    "link_flagged": 0
+   },
+   {
+    "kind": "slo",
+    "n": 680,
+    "courses": 680,
+    "min_id": 126730,
+    "max_id": 128109,
+    "pdf_flagged": 680,
+    "link_flagged": 0
+   }
+  ],
+  "total_rows": 1381,
+  "matches_receipt": true
+ }
+}

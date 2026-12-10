@@ -1,2 +1,2 @@
-host=butte
-run=2026-12-10T08:40Z S788n Butte College, first outline load (#4476; read 48490034710, 1 part, 619 of 619 courses answered 200; report 213 Course Outline; dry run 1,238 rows: 619 objective with 4,200 items, 619 SLO copied from the objectives under source_butte_objectives_as_slos at confidence 80, Sam Dec 9 4:44 PM PT; 0 skipped; the 8 record courses with no outline on the index are gaps noted; insert-only)
+host=cos
+run=2026-12-10T09:20Z S788n College of the Sequoias, first outline load (#4474; read 48490909051, 1 part, 706 of 706 courses answered 200; the Curriculum Committee page's outline PDFs, newest version per course; dry run 1,381 rows: 680 SLO and 701 objective, 7,310 items, every row flagged pdf_outline_read; 26 courses with no SLO row, 25 flagged objectives_only_slo_link and HLTH 406 with no Course Outcomes heading; 5 with no objectives; insert-only)
