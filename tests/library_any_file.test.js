@@ -267,8 +267,10 @@ const posts = (m) => m.writes.filter((x) => x.method === "POST" && /\/rest\/v1\/
       }
     }
     const fn = fs.readFileSync("chatbox/supabase/functions/library-revise-draft/index.ts", "utf8");
-    check("E2 ⭐ the function edits a new piece's draft when the request names one, and keeps new_piece for the publisher",
-      /if \(isNew && !baseDraft\) return draftNew\(/.test(fn) && /\.\.\.\(isNew \? \{ new_piece: true \} : \{\}\)/.test(fn));
+    // COBIx on #4523 (2026-12-10): a new piece drafts from the starter in parts even when the request names an earlier
+    // draft; the edit path refused a whole guide as one edit. tests/library_draft_in_parts.test.js F runs the handler.
+    check("E2 ⭐ the function redrafts a new piece from the starter when the request names an earlier draft, and keeps new_piece for the publisher",
+      /if \(isNew\) return draftNew\(/.test(fn) && !/if \(isNew && !baseDraft\) return draftNew\(/.test(fn) && /\.\.\.\(isNew \? \{ new_piece: true \} : \{\}\)/.test(fn));
   }
   // ── F. new_page.mjs and the function ──
   {

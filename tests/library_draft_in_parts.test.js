@@ -15,7 +15,8 @@
 //   C. the card: plan, then every part in order, then assemble; the bar names the step, counts the parts and says the
 //      time left; the draft is ready at the end;
 //   D. a part that fails stops the run, says why and offers Try again; the bar goes away;
-//   E. a piece the function drafts in one answer (built on an earlier draft) still finishes on the plan call's reply.
+//   E. a draft that comes back in one answer on the plan call still finishes there;
+//   F. the function's handler, run under Node: a new piece built on an earlier draft answers step plan with a plan.
 //
 // Run: node tests/library_draft_in_parts.test.js
 const fs = require("fs");
@@ -182,6 +183,69 @@ function load(rows, onDraft) {
     await m.M.activate(); await settle();
     await m.M._draftNow(rec().id, "Sam"); await settle();
     check("E: a draft that comes back on the plan call finishes there", m.posts.length === 1 && /The draft is ready: Built on the earlier draft/.test(m.root.textContent));
+  }
+
+  // ── F. the function's own handler: a new piece built on an earlier draft drafts in parts ──
+  // COBIx on #4523 (2026-12-10, The New Exhibit Module Training Guide): a new piece whose request named an earlier
+  // draft (regen.based_on_draft) ignored the card's step and went down the edit path, where the whole guide as one edit
+  // was "too long" and the model's description meta read as a frozen piece. The handler runs here under Node, with
+  // TypeScript's types stripped and Deno, the database, Pages and the model stubbed: step plan must come back a plan.
+  // Node 20 (CI's setup-node) has no module.stripTypeScriptTypes, so there the same three checks read the handler's
+  // source instead: every new piece goes to draftNew before the edit path reads an earlier draft.
+  if (typeof require("module").stripTypeScriptTypes !== "function") {
+    const a0 = FN.indexOf("Deno.serve(async (req) => {"), a1 = FN.indexOf("\n});\n", a0);
+    const handler = a0 >= 0 && a1 > a0 ? FN.slice(a0, a1) : "";
+    const route = handler.indexOf("if (isNew) return draftNew("), edit = handler.indexOf("cpl_library_drafts?id=eq.${baseDraft}");
+    console.log("note F: Node " + process.version + " cannot strip TypeScript; F reads the handler's source");
+    check("F: ⭐ a new piece built on an earlier draft answers step plan with a plan, not an edits answer (COBIx on #4523)", route > 0 && edit > route);
+    check("F: it asks the model for a plan from the starter, never for edits to the earlier draft", !/if \(isNew && !baseDraft\) return draftNew\(/.test(handler));
+    check("F: the plan step stores nothing", /if \(step\) return draftStep\(step, body, ctx,/.test(FN));
+  } else {
+    const os = require("os");
+    const { pathToFileURL } = require("url");
+    const dir = path.resolve("chatbox/supabase/functions/library-revise-draft");
+    const js = require("module").stripTypeScriptTypes(FN)
+      .replace(/from "\.\/([a-z_]+\.mjs)"/g, (_, f) => 'from "' + pathToFileURL(path.join(dir, f)).href + '"');
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "library-revise-draft-"));
+    const file = path.join(tmp, "index.mjs");
+    fs.writeFileSync(file, js);
+    let handler = null;
+    const env = { SUPABASE_ANON_KEY: "anon-key", ANTHROPIC_API_KEY: "test" };
+    globalThis.Deno = { env: { get: (k) => env[k] }, serve: (h) => { handler = h; } };
+    const N = await import(path.resolve(dir, "new_page.mjs"));
+    const starter = fs.readFileSync("library/" + N.STARTER_SLUG + "/index.html", "utf8");
+    const BASE = "66666666-6666-6666-6666-666666666666";
+    const row = rec({ refresh_note: "Place the pictures in the guide.",
+      regen: { requested_at: "2026-12-10T18:20:00Z", requested_by: "Sam", publish: "show", based_on_draft: BASE, earlier: [{ draft_id: BASE }] } });
+    const seen = [], systems = [];
+    const realFetch = globalThis.fetch;
+    globalThis.fetch = async (url, init) => {
+      url = String(url); seen.push((init && init.method || "GET") + " " + url);
+      const json = (b) => new Response(JSON.stringify(b), { status: 200, headers: { "content-type": "application/json" } });
+      if (/\/rpc\/team_pass_ok/.test(url)) return json(true);
+      if (/\/cpl_library\?id=eq\./.test(url)) return json([row]);
+      if (/\/cpl_library_drafts\?id=eq\./.test(url)) return json([{ html: starter }]);
+      if (url.indexOf(N.STARTER_SLUG + "/") >= 0) return new Response(starter, { status: 200 });
+      if (/api\.anthropic\.com/.test(url)) {
+        systems.push(JSON.parse(init.body).system);
+        return json({ stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify(PLAN) }], usage: { input_tokens: 1, output_tokens: 1 } });
+      }
+      return json([]);
+    };
+    try {
+      await import(pathToFileURL(file).href);
+      const res = await handler(new Request("https://x.supabase.co/functions/v1/library-revise-draft", { method: "POST",
+        headers: { "content-type": "application/json", "x-team-pass": "open-sesame" }, body: JSON.stringify({ id: row.id, by: "Sam", step: "plan" }) }));
+      const out = await res.json().catch(() => ({}));
+      check("F: ⭐ a new piece built on an earlier draft answers step plan with a plan, not an edits answer (COBIx on #4523)",
+        res.status === 200 && out.step === "plan" && !!out.plan && out.plan.sections.length === 3 && !("edits" in out), res.status + " " + JSON.stringify(out).slice(0, 200));
+      check("F: it asks the model for a plan from the starter, never for edits to the earlier draft",
+        systems.length === 1 && /^You plan a new public page/.test(systems[0]) && !seen.some((u) => /cpl_library_drafts\?id=eq\./.test(u)), seen.join(" | ").slice(0, 300));
+      check("F: the plan step stores nothing", !seen.some((u) => /^(POST|PATCH) .*\/rest\/v1\/cpl_library/.test(u)));
+    } finally {
+      globalThis.fetch = realFetch; delete globalThis.Deno;
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
   }
 
   let pass = 0;

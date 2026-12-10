@@ -134,9 +134,12 @@ Deno.serve(async (req) => {
   // More changes to a draft (Sam, 2026-11-05: Ask for more changes must never lose the draft): the card names the
   // draft it builds on in regen.based_on_draft, and the new draft starts from that draft's page, never the public copy.
   const baseDraft = g.based_on_draft ? String(g.based_on_draft) : "";
-  // A new piece's first draft comes from the starter. Changes asked after it (Sam, 2026-11-11: "there doesn't appear
-  // to be any way to add new instructions") are edits to that draft, made the way a public page's draft is edited.
-  if (isNew && !baseDraft) return draftNew(r, g, brief, pasted, linked, fromGoogle, by, cred, body);
+  // A new piece always drafts from the starter, through plan, part and assemble, even when the request builds on an
+  // earlier draft (COBIx on #4523, 2026-12-10): the edit path refused a whole guide as one edit past MAX_EDIT_CHARS
+  // and the model's new description meta as a frozen piece. buildNewPage writes the title, the description meta and
+  // the foot line, and <main> passes its allowlist. The earlier draft stays listed under regen.earlier; Ask for
+  // changes on a new piece redrafts it from the brief, the documents and the changes asked.
+  if (isNew) return draftNew(r, g, brief, pasted, linked, fromGoogle, by, cred, body);
 
   const pageUrl = PAGES + folder + "/";
   if (baseDraft && !/^[0-9a-f-]{36}$/i.test(baseDraft)) return reply(409, { error: "The draft these changes build on is not one the Library stored, so no new draft was made." });
