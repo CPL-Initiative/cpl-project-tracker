@@ -1,4 +1,4 @@
-index=kb/course_outline_index/index_48523095129.json
-slugs=san_jose_city
-parts=1
-run=2026-12-10T10:33Z S788n San Jose City College full read (#4474 ask 4, hunt-courses-sjcc-clovis-outline-leads): report 352 for each of the 603 courses the program records name, one page every 3 seconds or slower in one part. Trial 48525417151 read five pages with the SLO cut: 4, 5, 3, 5 and 4 outcomes, each count read by eye off the filed page; the report prints no objectives
+index=kb/course_outline_index/index_48544664327.json
+slugs=clovis_community
+trial=5
+run=2026-12-10T12:26Z S788n Clovis Community College trial: five outline pages (report 362), one every 3 seconds or slower, stopping at the first 401, 403 or 429 (hunt-courses-sjcc-clovis-outline-leads, #4474 ask 4)
