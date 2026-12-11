@@ -18,5 +18,6 @@
  "expected_after": "the three courses sit on MUSC M10QL, MUSC M11MU and MUSC M12GY with no merge pointer after the re-key, the next curation sync and the daily build",
  "undo": "kb/migrations/2026-12-11_s793_subjects_musc_unfold_pointers_rollback.sql, or restore from kb_curation_backup_m<version>",
  "live_before_read": "kb/subject_unfold_out/2026-12-11/musc/live.json: 14 rows, all bot rows",
- "live_after_read": "outcome not recorded"
+ "live_after_read": "outcome not recorded",
+ "pre_apply_read": "S795, 2026-12-11 ~18:20Z (Supabase, read-only): the three merge_into rows exactly as planned (MUSI M10QL->MUSI M1590 automerge-titlelane-v1@bot, MUSI M11MU->MUSI M1620 automerge-titlelane-v1@bot, MUSI M12GY->MUSI M1435 automerge-v1@bot), none validated; 0 rows by a person on the six ids"
 }
