@@ -1,5 +1,5 @@
 {
-  "_generated_at": "2026-12-11T02:48:36Z",
+  "_generated_at": "2026-12-11T19:34:27Z",
   "mode": "apply",
   "gates": {
     "V2_target_credential": true,
@@ -5521,14 +5521,6 @@
       "why": "already classified to the same target"
     },
     {
-      "raw": "ASF 003: Agriculture Safety",
-      "assigned": "Agricultural Safety",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-course-identity@bot",
-      "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
-      "why": "already classified to the same target"
-    },
-    {
       "raw": "ASF 004: Equipment Operation, Configuration and Troubleshooting",
       "assigned": "Equipment Operation, Configuration and Troubleshooting",
       "issuer": "California Community Colleges",
@@ -10765,7 +10757,7 @@
       "assigned": "ESL Multiple Skills 1",
       "issuer": "California Community Colleges",
       "reviewed_by": "slee@cccco.edu",
-      "reviewed_at": "2026-11-22T15:18:06.616611+00:00",
+      "reviewed_at": "2026-12-10T15:18:00+00:00",
       "why": "already classified to the same target"
     },
     {
@@ -12788,8 +12780,8 @@
       "raw": "ESLN 309A",
       "assigned": "ESL Multiple Skills 1",
       "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-course-identity@bot",
-      "reviewed_at": "2026-11-21T15:42:56.294188+00:00",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-10T15:18:00+00:00",
       "why": "already classified to the same target"
     },
     {
@@ -12806,14 +12798,6 @@
       "issuer": "California Community Colleges",
       "reviewed_by": "slee@cccco.edu",
       "reviewed_at": "2026-11-22T15:28:37.367+00:00",
-      "why": "already classified to the same target"
-    },
-    {
-      "raw": "ESOL 570 Accelerated Academic English for Nonnative Speakers III (Non-credit version for ESOL 70)",
-      "assigned": "Accelerated Academic English for Nonnative Speakers III",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-course-identity@bot",
-      "reviewed_at": "2026-12-08T19:51:55.387707+00:00",
       "why": "already classified to the same target"
     },
     {
@@ -24666,8 +24650,61 @@
     }
   ],
   "supersede": [],
-  "revise": [],
-  "credential_moves": [],
+  "revise": [
+    {
+      "raw": "ASF 003: Agriculture Safety",
+      "assigned": "Agriculture Safety",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-10T15:17:00+00:00",
+      "spellings": [
+        "ASF 003: Agriculture Safety"
+      ],
+      "disagreeing": [
+        "ASF 003: Agriculture Safety"
+      ],
+      "displaced": [
+        "Agricultural Safety"
+      ],
+      "supersedes": "Agricultural Safety"
+    },
+    {
+      "raw": "ESOL 570 Accelerated Academic English for Nonnative Speakers III (Non-credit version for ESOL 70)",
+      "assigned": "Accelerated Academic English for Nonnative Speakers 3",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-10T15:17:00+00:00",
+      "spellings": [
+        "ESOL 570 Accelerated Academic English for Nonnative Speakers III (Non-credit version for ESOL 70)"
+      ],
+      "disagreeing": [
+        "ESOL 570 Accelerated Academic English for Nonnative Speakers III (Non-credit version for ESOL 70)"
+      ],
+      "displaced": [
+        "Accelerated Academic English for Nonnative Speakers III"
+      ],
+      "supersedes": "Accelerated Academic English for Nonnative Speakers III"
+    }
+  ],
+  "credential_moves": [
+    {
+      "title": "Accelerated Academic English for Nonnative Speakers III",
+      "records": [
+        {
+          "issuing_agency": "California Community Colleges",
+          "training_agency": null,
+          "confidence_issuer": 1.0,
+          "confidence_trainer": 0.9,
+          "classified_at": "2026-12-08",
+          "classified_by": "curator (CER unclassified-triage)",
+          "reviewed_at": "2026-12-08T19:51:55.387707+00:00",
+          "reviewed_by": "cer-procedure-course-identity@bot"
+        }
+      ],
+      "panel_rows_left": [],
+      "to": "Accelerated Academic English for Nonnative Speakers 3"
+    }
+  ],
   "credential_retires": [],
   "stale": [
     {

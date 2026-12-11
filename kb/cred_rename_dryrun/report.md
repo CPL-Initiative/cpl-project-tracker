@@ -1,6 +1,6 @@
 # Credential Rename Dry-Run — 2026-12-11
 
-Generated: `2026-12-11T02:56:33Z`
+Generated: `2026-12-11T19:42:07Z`
 
 **Mode B preview** — projects `unified_title_override` curator entries from `kb/credential_review_overlay.json` onto the post-rename state of the three credential-identity files (`unified_titles.json`, `credentials.json`, `coci_articulations.json`). Reports collisions + downstream impact. **Does NOT apply.** Apply is Cred-Ref PR-5b/1, manual workflow_dispatch.
 
@@ -16,7 +16,9 @@ Generated: `2026-12-11T02:56:33Z`
 
 ## Confirmed merges (would FOLD on apply — PR-5b/2)
 
-_None._ A queued collision becomes a confirmed merge when the curator clicks **✓ Confirm merge** in the CER triage lane (writes `unified_title_merge_confirm` naming the exact target).
+| Old unified_title | ⇒ folds into | Records folding | Already on target | raw_titles | articulations |
+|---|---|---:|---:|---:|---:|
+| `Agriculture Safety` | ⇒ `Agricultural Safety` | 1 | 1 | 1 | 0 |
 
 ## Held: folds into a family title
 
@@ -67,10 +69,13 @@ _None._ A queued collision becomes a confirmed merge when the curator clicks **�
 - `Basic CNC Machining/Mill` (rename) into `Basic CNC Machining and Mill`, plan slash-to-and-2026-11-18
 - `CNC Operator/Programmer 1` (rename) into `CNC Operator and Programmer 1`, plan slash-to-and-2026-11-18
 - `CNC Operator/Programmer 2` (rename) into `CNC Operator and Programmer 2`, plan slash-to-and-2026-11-18
+- `Agriculture Safety` (merge) into `Agricultural Safety`, plan exhibit-common-titles-2026-12-04
 
 ## Issuer of each folded title (preview, kb/fold_issuer.py)
 
-_No folds._
+Rule 1, reviewer: a person's explicit issuer in the group wins (newest on a disagreement). Rule 2, cert form: the target's issuer stays and a folded college record is dropped. Rule 3, additive.
+
+- `Agricultural Safety` (rule 3, additive)
 
 ## Clean renames (would land on apply)
 
