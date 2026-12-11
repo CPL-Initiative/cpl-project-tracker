@@ -1,7 +1,7 @@
 {
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, jobActs) over the committed files, on main after each merge. items is the list in the page's order; card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-11T18:15:26Z",
- "head": "b326ad66922600715a9e582535faede7b09232fd",
+ "generated_at": "2026-12-11T18:43:24Z",
+ "head": "0b99fd6619bd76e4cb83a678b6afadc2e09e9f57",
  "items": [
   {
    "id": "stuck",
@@ -1978,6 +1978,10 @@
      "what": "sent Hartnell College a request for an export of its course outlines himself, waiting on Hartnell College's reply to Sam's export request (hunt key outline_source|Hartnell College)"
     },
     {
+     "date": "2026-12-09",
+     "what": "sent Pasadena City College a request for an export of its course outlines himself, after his Dec 7 request for access to its curriculum system, waiting on Pasadena City College's reply to Sam's export request (hunt key outline_source|Pasadena City College)"
+    },
+    {
      "date": "2026-12-03",
      "what": "ruled that COBI keeps hunting at Butte College and reads its public outline reports past report 213"
     },
@@ -1991,7 +1995,7 @@
     }
    ],
    "prompt": "COBI Courses bot, sweep: Course outlines (COR): no source found yet on CPL Commons (Collect), under COBI is working on.\nNothing on this job awaits Sam's ruling; the work left is yours.\nMetric: 7 colleges: 0 await your ruling, 7 you ruled COBI keeps hunting, 0 you'll ask; a hand-over clears a row.\nSam acted on this Dec 9, 2026: sent MiraCosta College a request for an export of its course outlines himself, waiting on MiraCosta College's reply to Sam's export request (hunt key outline_source|MiraCosta College).\nView: https://cpl-initiative.github.io/cpl-project-tracker/#collect/outlines-blocked\nOwner: COBI. Recheck Dec 9, 2026.\nNext need: Collect: COBI is working on it; Curate: waits on Collect; Connect: waits on Collect.\nHolds: Nothing goes to a college from COBI. A hand-over (file or link) on a college's row clears it.\nWork the rest and hand back what you found. If an item turns up that needs Sam's ruling, file it unruled; the job returns to his list on its own. A recheck date passing does not bring it back.",
-   "sweep_prompt": "COBI Courses bot, sweep: on CPL Commons (Collect), under COBI is working on: Course outlines (COR): no source found yet.\nState hash: ed8dad30e0799ed0cd09c22158bd7a284ad9ac3c10e8d9524160a6b189322e27. If kb/status/priority_items.json carries a different hash for job cor when you start, the job moved; read the new item first.\nMetric: 7 colleges: 0 await your ruling, 7 you ruled COBI keeps hunting, 0 you'll ask; a hand-over clears a row.\nNext need: Collect: COBI is working on it; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#collect/outlines-blocked\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"cor\", \"state_hash\": \"ed8dad30e0799ed0cd09c22158bd7a284ad9ac3c10e8d9524160a6b189322e27\", \"written\": <UTC time, Z>, \"bot\": \"Courses\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
+   "sweep_prompt": "COBI Courses bot, sweep: on CPL Commons (Collect), under COBI is working on: Course outlines (COR): no source found yet.\nState hash: 963a72b48d93558f80abc9787193c42b9c9406c0776df10de59f40b98a8ad9fa. If kb/status/priority_items.json carries a different hash for job cor when you start, the job moved; read the new item first.\nMetric: 7 colleges: 0 await your ruling, 7 you ruled COBI keeps hunting, 0 you'll ask; a hand-over clears a row.\nNext need: Collect: COBI is working on it; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#collect/outlines-blocked\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"cor\", \"state_hash\": \"963a72b48d93558f80abc9787193c42b9c9406c0776df10de59f40b98a8ad9fa\", \"written\": <UTC time, Z>, \"bot\": \"Courses\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
    "owner_bot": {
     "area": "Courses",
     "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
@@ -2002,7 +2006,7 @@
      "id": "445013ca-40b6-4029-b430-82a2336a24ea"
     }
    ],
-   "state_hash": "ed8dad30e0799ed0cd09c22158bd7a284ad9ac3c10e8d9524160a6b189322e27",
+   "state_hash": "963a72b48d93558f80abc9787193c42b9c9406c0776df10de59f40b98a8ad9fa",
    "live_overlay": "Sam's hunt-or-ask rulings read live (kb_curation, field cor_source_ruling, course_id COR:<slug>, Range-paged) over kb/reference/cor_source_rulings.json: a ruling filed since the build moves a college between await your ruling, COBI keeps hunting and you'll ask, and never leaves the count; a hand-over or a load clears a row"
   },
   {
