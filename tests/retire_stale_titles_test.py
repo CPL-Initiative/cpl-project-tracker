@@ -176,8 +176,12 @@ if os.path.exists(rp):
           not (gone & set(ut)) and not (gone & {a.get("exhibit_title") for a in arts}) and not (gone & set(left["titles"])))
     check("live: every live title a retired title went into is still a key under its canonical title",
           all(v["into"] in ut for v in rec["removed"].values() if v["into"]))
-    check("live: every canonical title of a retired title is still in kb/credentials.json",
-          all(v["canonical"] in cr for v in rec["removed"].values()))
+    # A canonical title whose only raw variants this retire folded away leaves the nightly reference; its key then
+    # moves to kb/credentials_retired.json with its records intact (S793: nine on Dec 11). Either way the record stays.
+    cr_ret = json.load(open(os.path.join(ROOT, "kb", "credentials_retired.json"), encoding="utf-8"))
+    check("live: every canonical title of a retired title is still in kb/credentials.json, or retired with its records",
+          all(v["canonical"] in cr or (v["canonical"] in cr_ret and cr_ret[v["canonical"]].get("records"))
+              for v in rec["removed"].values()))
     check("live: the retired titles are what the nightly fold skips", retired_titles.retired(ROOT, exact=True) >= gone)
 else:
     print("(committed files: the retire is not in this tree yet; the live checks wait for its receipt)")
