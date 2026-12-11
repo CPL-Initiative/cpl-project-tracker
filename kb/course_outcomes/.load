@@ -1,2 +1,2 @@
-host=sbcc
-run=2026-12-10T12:30Z S788n Santa Barbara City College, first outline load (hunt-courses-sbcc-curriqunet; read 48525689418, 2 parts, 1,358 of 1,358 courses answered 200; report 316, SLOs and objectives; dry run 2,713 rows: 1,356 SLO and 1,357 objective, 15,064 items; skipped NATA 104 (no SLO parsed, its 10 objectives load) and DRFT 126 (neither parsed); standing test 28 of 28; insert-only; 0 live rows for the college at 12:17Z)
+host=chaffey
+run=2026-12-11T12:35Z S794n Chaffey College, first outline load (#4411, #4570, #4582; Sam's Dec 11 ruling: load SLOs and objectives, ACES-ILO lines are institutional outcomes, the 6 Historical entries skipped and noted; read 48755220313, 1 part, 883 of 883 courses answered 200; report 225; dry run 1,758 rows: 875 SLO and 883 objective, 11,227 items; 684 ACES-ILO lines split out; 8 BUSTEC courses parsed no SLO and load their objectives only; standing test 28 of 28; insert-only; 0 live rows for the college at 12:33Z)
