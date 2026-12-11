@@ -34,3 +34,8 @@ The gh/, src/ and tree files were left out because they're copies of main at 1e9
 | Box path | Branch path |
 |---|---|
 | /workspace/programs/calbright_catalog_20261210/ (minus pages/, which are page images) | handoffs/20261210/programs/calbright_catalog_20261210/ (start with summary.md) |
+
+## Added 6:06 PM PT: Programs Calbright 2026-27 catalog
+| Box path | Branch path |
+|---|---|
+| /workspace/programs/calbright_catalog_20261210/ (minus pages/) | handoffs/20261210/programs/calbright_catalog_20261210/ (start with summary.md) |
