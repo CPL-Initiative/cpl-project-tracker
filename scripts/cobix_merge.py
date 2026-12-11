@@ -47,7 +47,8 @@ A PR merges (squash, pinned to its head SHA) when every one of these holds:
   - a PR that touches kb/migrations/ (the `.apply` pointer included) merges like any other once COBIx's review has
     read the SQL and posted No blockers on its head (Sam, 2026-12-03, 12:59 PM PT, replacing S760's hand merge). The
     bot reads no SQL: COBIx does, and the safety nets run at apply, in scripts/supabase_migrate.py (#4045);
-  - main's last full `JS tests` run succeeded (cancelled or timed out is not green), or the PR carries `fixes-main`
+  - main's newest finished full `JS tests` run succeeded (a superseded canceled run is passed over; Sam, 2026-12-10,
+    5:38 PM PT; a timed-out run, or a canceled one that is main's newest, is not green), or the PR carries `fixes-main`
     and a full-mode `test` (all six lints shards) passed on its head.
 Anything else leaves the PR alone and says why. It reads every comment page before it decides.
 
@@ -421,11 +422,24 @@ def lints_all_green(runs: list[dict]) -> bool:
     return all("lints (%d)" % i in green for i in range(1, LINT_SHARDS + 1))
 
 
+MAIN_EVENTS = ("push", "workflow_dispatch", "schedule", "workflow_run", "merge_group")   # full-mode runs on main
+
+
 def main_is_red(repo: str) -> bool:
-    runs = gh("repos/%s/actions/workflows/js-tests.yml/runs?branch=main&status=completed&per_page=10" % repo)
-    for r in (runs or {}).get("workflow_runs", []):
-        if r.get("event") in ("push", "workflow_dispatch", "schedule", "workflow_run", "merge_group"):
-            return r.get("conclusion") != "success"      # cancelled or timed out is not green (COBIx on #4043)
+    """main's newest FINISHED FULL `JS tests` run is not a success. Main pushes share one concurrency group (Sam,
+    2026-12-10, 5:38 PM PT): a newer push replaces the waiting run, which ends `cancelled`. So a run still queued or
+    in progress is passed over, and so is a canceled run with a newer main run after it (superseded); a canceled
+    run that is main's newest, or a timed-out run, is not green (COBIx on #4043). Pull-request runs never count."""
+    runs = gh("repos/%s/actions/workflows/js-tests.yml/runs?branch=main&per_page=30" % repo)
+    newer = False                                         # a newer main run (any state) has been seen
+    for r in (runs or {}).get("workflow_runs", []):       # newest first
+        if r.get("event") not in MAIN_EVENTS:
+            continue
+        unfinished = r.get("status") not in (None, "completed")          # queued or in progress
+        superseded = r.get("conclusion") == "cancelled" and newer        # replaced by a newer main run
+        if not (unfinished or superseded):
+            return r.get("conclusion") != "success"
+        newer = True
     return True
 
 

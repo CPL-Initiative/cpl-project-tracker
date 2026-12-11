@@ -77,11 +77,24 @@ on:
 # about a check that never REPORTS on the head being merged, which blocks a
 # required check forever. Here the group is keyed to the PULL REQUEST, so only
 # runs on SUPERSEDED commits are canceled and the newest commit always gets its
-# own run that reports normally. A push to main keys on the SHA instead, so each
-# main commit is its own group and can never be canceled by a later one — main
-# is the permanent record and its run has to finish.
+# own run that reports normally.
+#
+# Main pushes share ONE group, `JS tests-main` (Sam, 2026-12-10, 5:38 PM PT:
+# skip older WAITING main runs once a newer main commit is in line, so only the
+# newest waiting main commit gets a full run; keep the run already in progress;
+# the merge sweep's main-green check reads the newest FINISHED FULL run). With
+# cancel-in-progress false, GitHub keeps the main run in progress and holds one
+# pending run; a newer push replaces that pending run, which ends `cancelled`.
+# So the newest main commit always gets its full run, and an in-progress one
+# always finishes. Measured 2026-12-10, 5:29 PM PT: 6 main runs queued, the
+# oldest since 4:21 PM (#4560 item 4). Every reader of "is main green" skips a
+# superseded canceled run and reads the newest finished full one:
+# scripts/cobix_merge.py main_is_red and cor-wave-intake.yml's red-main stop;
+# workflow-failure-watch.yml raises no alert on `cancelled`.
+# PR runs keep their per-PR group (cancel in progress); schedule, workflow_run,
+# dispatch and merge_group runs keep a group per SHA and are never canceled.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  group: ${{ github.workflow }}-${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') && 'main' || (github.event.pull_request.number || github.sha) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # `playwright` is a RUNTIME dependency of this package, but NOTHING under
