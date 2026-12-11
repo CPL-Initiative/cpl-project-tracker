@@ -1,0 +1,421 @@
+{
+ "run": "48716654993",
+ "index": "catalog:chaffey",
+ "host": "https://chaffey.curriqunet.com/",
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "slugs": "chaffey",
+ "part": 1,
+ "of": 1,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "215517611d48413396f7dcb84a38da49",
+ "user_agent": "Mozilla/5.0 (compatible; CPLInitiativeCatalogCensus/1.0 (California Community Colleges CPL Initiative; +https://cpl-initiative.github.io/cpl-project-tracker/))",
+ "wanted": 883,
+ "slice": 5,
+ "catalog": {
+  "subjects": 87,
+  "subject_pages_failed": [],
+  "entities": 889,
+  "by_status": {
+   "Active": 883,
+   "Historical": 6
+  },
+  "to_read": 883,
+  "not_read": 6,
+  "named_by_records": 723
+ },
+ "not_read": [
+  {
+   "course_id": 8233,
+   "code": "JOUR 11",
+   "title": "TOP Code: 060200 - Transfer Status: Transferable to both UC and CSU.",
+   "status": "Historical",
+   "entity_type_id": "1",
+   "subject": "JOUR-Journalism",
+   "node": 18843,
+   "why": "catalog status Historical"
+  },
+  {
+   "course_id": 7422,
+   "code": "JOUR 31",
+   "title": "TOP Code: 060200 - Transfer Status: Transferable to CSU only.",
+   "status": "Historical",
+   "entity_type_id": "1",
+   "subject": "JOUR-Journalism",
+   "node": 18843,
+   "why": "catalog status Historical"
+  },
+  {
+   "course_id": 7421,
+   "code": "JOUR 30",
+   "title": "TOP Code: 060200 - Transfer Status: Transferable to CSU only.",
+   "status": "Historical",
+   "entity_type_id": "1",
+   "subject": "JOUR-Journalism",
+   "node": 18843,
+   "why": "catalog status Historical"
+  },
+  {
+   "course_id": 7419,
+   "code": "JOUR 10",
+   "title": "TOP Code: 060200 - Transfer Status: Transferable to both UC and CSU.",
+   "status": "Historical",
+   "entity_type_id": "1",
+   "subject": "JOUR-Journalism",
+   "node": 18843,
+   "why": "catalog status Historical"
+  },
+  {
+   "course_id": 7264,
+   "code": "ESL 604",
+   "title": "Transfer Status: Not transferable",
+   "status": "Historical",
+   "entity_type_id": "1",
+   "subject": "ESL-English as a Second Language",
+   "node": 18827,
+   "why": "catalog status Historical"
+  },
+  {
+   "course_id": 7243,
+   "code": "ESL 603",
+   "title": "Transfer Status: Not transferable",
+   "status": "Historical",
+   "entity_type_id": "1",
+   "subject": "ESL-English as a Second Language",
+   "node": 18827,
+   "why": "catalog status Historical"
+  }
+ ],
+ "at": "2026-12-11T05:08:43Z",
+ "complete": true,
+ "summary": {
+  "read": 5,
+  "shapes": {
+   "list": 5
+  },
+  "status_not_200": 0,
+  "outcomes": 17
+ },
+ "outline_counts": {
+  "rows": 5,
+  "with_slos": 5,
+  "objectives_only": 0,
+  "no_list": 0,
+  "from_pdf": 0,
+  "slo_lines": 17,
+  "aces_ilo_lines": 5,
+  "objectives": 53,
+  "skips": {}
+ },
+ "rows": [
+  {
+   "code": "ACCTG 1A",
+   "title": "TOP Code: 050200 - Transfer Status: Transferable to both UC and CSU.",
+   "course_id": 8650,
+   "report": "https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8650?entityType=Course&reportId=225",
+   "named_by": [
+    "chaffey"
+   ],
+   "college_from_file": true,
+   "college": "Chaffey College",
+   "status": 200,
+   "final_url": "https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8650?entityType=Course&reportId=225",
+   "access": "ok",
+   "chars": 55933,
+   "html_chars": 55933,
+   "text_cut": false,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Accounting cycle: Identify the steps in the accounting cycle. (Accounting)",
+    "Accounting Cycle & Financial Statements: Demonstrate knowledge of the accounting cycle and financial statements through analysis, preparation and interpretation of accounting data. (Accounting)",
+    "Identify ethical issues across varied accounting contexts using established professional frameworks. (Accounting)"
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "658440f514a42af1036cf95e3ff3129e",
+   "institutional_outcomes": [
+    {
+     "text": "Identifies solutions: Identifies different approaches to solving problem or issue. (ACES-ILO: Critical Thinking)",
+     "ilo": "Critical Thinking"
+    },
+    {
+     "text": "Implements Solutions: Applies appropriate strategies to implement reasoned and/or feasible solutions. (ACES-ILO: Critical Thinking)",
+     "ilo": "Critical Thinking"
+    }
+   ],
+   "objectives": [
+    "Explain the nature and purpose of generally accepted accounting principles and international financial reporting standards.",
+    "Explain and apply components of the conceptual framework for financial accounting and reporting, including qualitative characteristics of accounting information, the assumptions underlying accounting, the basic principles of financial accounting, and the constraints and limitations of accounting information.",
+    "Define and use accounting and business terminology.",
+    "Explain what an accounting system is and how an accounting system is designed to satisfy the needs of specific businesses and users.",
+    "Complete an accounting project using a general ledger software package (QuickBooks or Carol Yacht). The project includes identifying transactions, recording transactions to the general journal, posting transactions to the general ledger, preparing a trial balance, preparing the four financial statements, recording & posting closing entries, and preparing a post-closing trial balance.",
+    "Distinguish between cash basis and accrual basis accounting and their impact on the financial statements, including revenue recognition and matching principles.",
+    "Analyze internal control problems to ensure the integrity of financial information.",
+    "Explain the content, form, and purpose of the basic financial statements (including footnotes) and the annual report. Explain how the financial statements satisfy the information needs of investors, creditors, and other users.",
+    "Explain the nature of current assets, including the measurement and reporting of cash and cash equivalents, receivables, bad debts, inventory, and cost of goods sold.",
+    "Explain the valuation and reporting of current liabilities, estimated liabilities, and other contingencies.",
+    "Identify and illustrate issues relating to long-term asset acquisition, use, cost allocation, and disposal.",
+    "Distinguish between capital and revenue expenditures.",
+    "Identify and illustrate issues relating to long-term liabilities, including issuance, valuation, and retirement of debt (including time value of money).",
+    "Identify and illustrate issues relating to stockholders' equity, including issuance, repurchase of capital stock and dividends.",
+    "Prepare and analyze the cash flow statement including the operating, investing, and financing activities sections of the cash flow statement.",
+    "Interpret and analyze company activity, profitability, liquidity and solvency through selection and application of appropriate financial statement ratios.",
+    "Understand the role of ethics in accounting."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "6a1c8fe38bc2dfd87e258c37bb827a0d",
+   "code_printed": "ACCTG 1A",
+   "title_printed": "Financial Accounting",
+   "sections_printed": [
+    "Course Objectives",
+    "Student Learning Outcomes"
+   ],
+   "confidence": 90,
+   "flags": [
+    "source_chaffey_outline_report",
+    "aces_ilo_lines_split_out"
+   ]
+  },
+  {
+   "code": "BUSMKT 13",
+   "title": "Transfer Status: Transferable to CSU only.",
+   "course_id": 8746,
+   "report": "https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8746?entityType=Course&reportId=225",
+   "named_by": [
+    "chaffey"
+   ],
+   "college_from_file": true,
+   "college": "Chaffey College",
+   "status": 200,
+   "final_url": "https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8746?entityType=Course&reportId=225",
+   "access": "ok",
+   "chars": 59004,
+   "html_chars": 59004,
+   "text_cut": false,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Business Principles: Analyze discipline specific concepts and principles to solve course related problems. (Business)",
+    "Social Responsibilities: Analyze discipline specific concepts, and principles, to solve ethical, social, and professional issues to solve course related problems. (Business)",
+    "Clear Communication: Analyze discipline specific concepts and principles to create clear written or oral communications. (Business)"
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "358ffaeb5a160794b74dd39dc533b730",
+   "institutional_outcomes": [
+    {
+     "text": "CURIOSITY: Seeks new information and/or experiences in order to learn, grow, improve, or question existing systems. (ACES-ILO: Innovation)",
+     "ilo": "Innovation"
+    },
+    {
+     "text": "PROFESSIONAL/DISCIPLINE NORMS: Understands discipline norms and expectations around codes of conduct and how to apply them in their academic and career endeavors. (ACES-ILO: Professionalism)",
+     "ilo": "Professionalism"
+    },
+    {
+     "text": "CONTENT DEVELOPMENT: Develops and/or adapts content that is intentional in its ability to convey a message to a particular audience. (ACES-ILO: Communication)",
+     "ilo": "Communication"
+    }
+   ],
+   "objectives": [
+    "Analyze various business situations and apply the principles and techniques of professional selling to real-life business related situations while applying legally acceptable, ethical solutions.",
+    "Identify characteristics of successful sales professionals and evaluate whether the student feels that he or she possesses these characteristics.",
+    "Identify the steps in the sales process and use that knowledge to analyze professional sales situations and formulate a plan that is appropriate for the situation.",
+    "Identify instances of ethical issues pertaining to sales, evaluate various alternatives, and formulate an appropriate response.",
+    "Identify and apply legal rules that affect salespeople while carrying out their sales activities.",
+    "Analyze a sales situation and apply the principles learned in the course to formulate an effective sales plan.",
+    "Identify the motives that cause people to purchase products and services in various situations, and use that information to prepare an appropriate sales approach.",
+    "Analyze and evaluate various sales situations, and apply the principles of selling to each situation.",
+    "Identify potential sales employment opportunities."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "2e467dd4e31de08edf6c096f74ed06d5",
+   "code_printed": "BUSMKT 13",
+   "title_printed": "Professional Selling",
+   "sections_printed": [
+    "Course Objectives",
+    "Student Learning Outcomes"
+   ],
+   "confidence": 90,
+   "flags": [
+    "source_chaffey_outline_report",
+    "aces_ilo_lines_split_out"
+   ]
+  },
+  {
+   "code": "EMP 611",
+   "title": "Transfer Status: Not transferable",
+   "course_id": 7319,
+   "report": "https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7319?entityType=Course&reportId=225",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Chaffey College",
+   "status": 200,
+   "final_url": "https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7319?entityType=Course&reportId=225",
+   "access": "ok",
+   "chars": 44371,
+   "html_chars": 44371,
+   "text_cut": false,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Understand what employability skills are and how they assist with success in employment and personal life.",
+    "Identify opportunities for employability skill development in specific areas.",
+    "Develop personal skills necessary for improvement within the workplace and personal life."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "0de12e18b436b7728609e51e1e978227",
+   "institutional_outcomes": [],
+   "objectives": [
+    "Develop an understanding of what employability skills are and how they assist with success in employment and personal life.",
+    "Recognize opportunities for employability development in specific ACES areas.",
+    "Apply self-reflective methods to interpret experiences, connect them to one’s employability and recognize how a student's unique qualities translate into job performance.",
+    "Determine how to develop one’s employability through skill development and understand the benefits of lifelong learning and consequences of stagnation.",
+    "Establish appropriate goals and objectives for the workplace and personal life.",
+    "Develop personal skills necessary for improvement within the workplace and personal life."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "b08fe1bd2393e7048d62cdde2ee0918d",
+   "code_printed": "EMP 611",
+   "title_printed": "Essential Workplace Skills",
+   "sections_printed": [
+    "Course Objectives",
+    "Student Learning Outcomes"
+   ],
+   "confidence": 90,
+   "flags": [
+    "source_chaffey_outline_report"
+   ]
+  },
+  {
+   "code": "HS 15",
+   "title": "TOP Code: 120100 - Transfer Status: Transferable to CSU only.",
+   "course_id": 8312,
+   "report": "https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8312?entityType=Course&reportId=225",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Chaffey College",
+   "status": 200,
+   "final_url": "https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8312?entityType=Course&reportId=225",
+   "access": "ok",
+   "chars": 50480,
+   "html_chars": 50480,
+   "text_cut": false,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Demonstrate job research techniques to learn about various health care careers and job-seeking skills.",
+    "Identify and describe the personal and professional skills necessary for health care workers.",
+    "Identify and describe various health care careers, career pathways, and educational and training requirements",
+    "Employ basic medical terminology.",
+    "Practice workplace skills necessary for health care workers in a variety of settings."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "e3770e87c356407b8858fdda68e711b3",
+   "institutional_outcomes": [],
+   "objectives": [
+    "Demonstrate job research techniques to learn about various health care careers and job-seeking skills.",
+    "Identify and describe various health care careers, career pathways, and educational and training requirements.",
+    "Identify and describe the personal and professional skills necessary for health care workers.",
+    "Practice workplace skills necessary for health care workers in a variety of settings.",
+    "Employ basic medical terminology."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "58041c3a35b9812a716b5c7033140ff8",
+   "code_printed": "HS 15",
+   "title_printed": "Exploration of Health Professions",
+   "sections_printed": [
+    "Course Objectives",
+    "Student Learning Outcomes"
+   ],
+   "confidence": 90,
+   "flags": [
+    "source_chaffey_outline_report"
+   ]
+  },
+  {
+   "code": "PH 10",
+   "title": "TOP Code: 120100 - Transfer Status: Transferable to both UC and CSU.",
+   "course_id": 6943,
+   "report": "https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6943?entityType=Course&reportId=225",
+   "named_by": [
+    "chaffey"
+   ],
+   "college_from_file": true,
+   "college": "Chaffey College",
+   "status": 200,
+   "final_url": "https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6943?entityType=Course&reportId=225",
+   "access": "ok",
+   "chars": 54262,
+   "html_chars": 54262,
+   "text_cut": false,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Identify immediate and long-term rewards of healthy behaviors.",
+    "Define the four components of psychological health.",
+    "Discuss ways to improve communication skills and interpersonal interactions."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "dd6d1ac496ec41ec5759f4de10eae8f7",
+   "institutional_outcomes": [],
+   "objectives": [
+    "Describe the six dimensions of wellness (physical, emotional intellectual, social, spiritual, and environmental) and their interrelationship from a biopsychosocial perspective.",
+    "Distinguish the difference between personal health and public health.",
+    "Apply the dietary recommendations to diet planning throughout the lifecycle and in the promotion of fitness/physical activity, weight management, and disease prevention.",
+    "Identify fitness principles and exercise program components to improve cardiorespiratory endurance, muscular strength and endurance, flexibility, and body composition.",
+    "Describe the role of stress and mental health in health promotion and disease prevention.",
+    "Recognize the stimulus leading to violence and be able to minimize its occurrence.",
+    "Describe the role of substance use and abuse in our society and its impact on the individual, the community, the economy and the social structure.",
+    "Analyze personal and family health as it relates to human sexuality, relationships, sexual orientation, LGBTQIA+ status, and parenthood.",
+    "Identify and discuss specific preventative measures to reduce the risk of various diseases and infections, unintended pregnancies, violence, and addiction.",
+    "Examine the physiological, emotional, psychological and sexual aspects of aging.",
+    "Describe the inter-relationship between human beings and their environment.",
+    "Identify common practices and attitudes that contribute to accidents on a personal and community level and strategies that would reduce their occurrence.",
+    "Analyze the health care delivery system, including inequities and discrepancies.",
+    "Interpret and evaluate health and medical information from general and subject specific library and web sources.",
+    "Communicate orally and in writing in the scientific language of the discipline.",
+    "Analyze their lifestyle from a wellness perspective. In response, areas of personal behavior change will be identified and ideally, health-enhancing behaviors adopted."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "b79b84443937e6ab8bc249f0effb6eea",
+   "code_printed": "PH 10",
+   "title_printed": "Personal Health and Wellness",
+   "sections_printed": [
+    "Course Objectives",
+    "Student Learning Outcomes"
+   ],
+   "confidence": 90,
+   "flags": [
+    "source_chaffey_outline_report"
+   ]
+  }
+ ]
+}
