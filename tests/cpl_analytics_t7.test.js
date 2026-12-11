@@ -159,6 +159,15 @@ block("chart without series", () => {
   check("without the series the canvases stay", !!dom.window.document.getElementById("goalChart") && !dom.window.document.getElementById("cplPathChart"));
 });
 
+// The generator side (tests/cpl_analytics_t7_test.py) runs here, so `npm test` executes it.
+block("python checks", () => {
+  const run = require("child_process").spawnSync("python3", ["tests/cpl_analytics_t7_test.py"], { encoding: "utf8" });
+  const py = (run.stdout || "").split("\n").map(l => /^(PASS|FAIL)  (.*)$/.exec(l)).filter(Boolean);
+  py.forEach(m => check("py: " + m[2], m[1] === "PASS"));
+  check("py: the python checks ran and exited clean", run.status === 0 && py.length > 0);
+  if (run.status !== 0) console.log((run.stderr || "").slice(-2000));
+});
+
 let fails = 0;
 for (const [n, ok] of results) { console.log((ok ? "PASS  " : "FAIL  ") + n); if (!ok) fails++; }
 console.log(`\n${results.length - fails}/${results.length} assertions passed`);

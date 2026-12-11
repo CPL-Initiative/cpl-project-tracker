@@ -6844,6 +6844,26 @@ def _student_xlsx(a):
     return out
 
 
+def _college_gap_note(rows_sum, total_recs, no_college):
+    """The College card's footnote on why its rows add to less than the statewide
+    total, or "" when they add up. Every figure comes from the tables: the rows'
+    sum, the total, and the credit recommendations with a blank Articulation
+    College (no_college, keyed by collaborative category)."""
+    gap = total_recs - rows_sum
+    if not gap:
+        return ""
+    blank = sum((no_college or {}).values())
+    if blank == gap:
+        ccc = (no_college or {}).get("CCC Collaborative", 0)
+        of_ccc = f", {ccc:,} of them on CCC Collaborative exhibits" if ccc else ""
+        return (f"The college rows add to {rows_sum:,}. The other {gap:,} of the {total_recs:,} "
+                f"statewide credit recommendations name no articulation college in MAP: they sit "
+                f"on exhibits no college has adopted yet{of_ccc}, so no college row holds them.")
+    return (f"The credit recommendation rows add to {rows_sum:,}, not the {total_recs:,} "
+            f"statewide used for Share; {blank:,} name no articulation college, and the source "
+            f"does not say where the other {gap - blank:,} sit.")
+
+
 def build_exhibit_analysis_tables(exhibit_data):
     """
     Compute analysis tables from the combined CustomReport JSON.
@@ -6905,6 +6925,8 @@ def build_exhibit_analysis_tables(exhibit_data):
     by_college_disc = defaultdict(lambda: defaultdict(lambda: {"recs": 0, "exhibits": set()}))
 
     total_recs = len(rows)
+    no_college = defaultdict(int)       # blank Articulation College, by collaborative category
+    no_college_src = defaultdict(int)   # ... and by the row's own College field
 
     for row in rows:
         college = (row[i_college] or "").strip()
@@ -6929,7 +6951,14 @@ def build_exhibit_analysis_tables(exhibit_data):
         else:
             collab_cat = "Industry/Other"
 
-        # By College
+        # By College. A row with a blank Articulation College is a credit
+        # recommendation on an exhibit that no college has articulated (adopted)
+        # yet: it counts in the statewide total but in no college row
+        # (tests/statewide_kpi_test.py rule 2; tests/dash_path_to_2030_test.py).
+        if not artic:
+            no_college[collab_cat] += 1
+            if college:
+                no_college_src[college] += 1
         if artic:
             c = by_college[artic]
             c["recs"] += 1
@@ -7030,6 +7059,9 @@ def build_exhibit_analysis_tables(exhibit_data):
         },
 
         "total_credit_recs": total_recs,
+        # Credit recommendations with no Articulation College: the statewide total
+        # less the college rows. Keyed by collaborative category.
+        "no_college_recs": dict(no_college),
         "generated_at": exhibit_data.get("generated_at", ""),
     }
 
@@ -7055,6 +7087,10 @@ def build_exhibit_analysis_tables(exhibit_data):
           f"{len(tables['by_discipline'])} disciplines, {len(tables['by_cpl_type'])} CPL types, "
           f"{len(tables['by_mode_of_learning'])} modes, {len(tables['top_exhibits'])} top exhibits"
           + (f", {len(statewide_adoption)} statewide exhibits" if statewide_adoption else ""))
+    if no_college:
+        top_src = sorted(no_college_src.items(), key=lambda kv: -kv[1])[:5]
+        print(f"  {sum(no_college.values()):,} credit recs name no articulation college "
+              f"(by category {dict(no_college)}; top source colleges {top_src})")
 
     return tables
 
@@ -11755,15 +11791,14 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
         shown = {id(r): dict(stu["by_college"].get(r["college"]) or _student_agg()) for r in rows}
         _suppress_student_rows(list(shown.values()))
         tot, tot_x = s_total()
-        gap = sum(r["credit_recs"] for r in rows) != total_recs
         notes = [N_COUNT,
                  "The student total also counts students at colleges in the student record that "
                  "have no articulations on file, so the rows can add to less than the total.",
                  N_PER, N_PRIV]
-        if gap:
-            notes.insert(2, f"The credit recommendation rows add to "
-                            f"{sum(r['credit_recs'] for r in rows):,}, not the {total_recs:,} "
-                            f"statewide used for Share; the source does not say where the difference sits.")
+        gap_note = _college_gap_note(sum(r["credit_recs"] for r in rows), total_recs,
+                                     tables.get("no_college_recs"))
+        if gap_note:
+            notes.insert(2, gap_note)
         return {"lead": 2, "cells": lambda r: _student_cells(shown[id(r)]),
                 "xlsx": lambda r: _student_xlsx(shown[id(r)]),
                 "total": tot, "total_xlsx": tot_x, "notes": notes}
