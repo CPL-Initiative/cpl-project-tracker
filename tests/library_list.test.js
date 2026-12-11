@@ -81,7 +81,7 @@ function load(hash, withList) {
   const rowsText = function () { return Array.prototype.map.call(doc.querySelectorAll("#lib-list tbody tr"), function (tr) { return tr.textContent; }); };
   const titles = rowsText().join(" | ");
   check("⭐ every piece is a row of the List", ROWS.every(function (r) { return titles.indexOf(r.title) >= 0; }), titles.slice(0, 400));
-  const heads = Array.prototype.map.call(doc.querySelectorAll("#lib-list thead th"), function (th) { return th.textContent.replace(/\s*[↑↓].*$/, "").trim(); });
+  const heads = Array.prototype.map.call(doc.querySelectorAll("#lib-list thead th"), function (th) { const b = th.querySelector(".libl-sort"); return (b && b.firstChild ? b.firstChild.nodeValue : th.textContent).trim(); });
   check("⭐ six columns: Title, Grouped with, Kind, Made for, Status, Updated (Sam's mock, 2026-12-02)",
     heads.join("|") === "Title|Grouped with|Kind|Made for|Status|Updated", JSON.stringify(heads));
   check("every header is a th with scope col", Array.prototype.every.call(doc.querySelectorAll("#lib-list thead th"), function (th) { return th.getAttribute("scope") === "col"; }));
@@ -90,11 +90,13 @@ function load(hash, withList) {
   const cell = function (title, i) { const tr = rowOf(title); return tr ? tr.querySelectorAll("td")[i].textContent.trim() : ""; };
   check("⭐ a piece in no group reads None in Grouped with, and no band is drawn", cell("Summit deck", 1) === "None" && cell("ELL IET CPL Ideas", 1) === "ELL IET CPL" &&
     !/Not in a project/.test(doc.getElementById("lib-list").textContent), cell("Summit deck", 1));
-  check("the title is bold, and a button that opens the piece itself (Sam, issue 4456), never a link out",
-    !!rowOf("Summit deck").querySelector('td b.libl-tplain button.lib-tbtn[data-barpiece="l3"]') && !rowOf("Summit deck").querySelector("td:first-child a"));
-  check("⭐ a listed piece carries the Public tag on its title, never in Status",
-    /· Public/.test(rowOf("ELL IET CPL Starting Points").querySelector("td").textContent) && !/Public/.test(cell("ELL IET CPL Starting Points", 4)) && !/· Public/.test(rowOf("A memo").textContent));
-  check("each row offers Open; a listed one Unpublish", !!rowOf("A memo").querySelector('[data-baropen="l4"]') && !!rowOf("ELL IET CPL Starting Points").querySelector('[data-unpub="l1"]'));
+  check("the title is bold text (the Team Library mock, 2026-12-11), never a link out",
+    !!rowOf("Summit deck").querySelector("td b.libl-tplain") && !rowOf("Summit deck").querySelector("td b.libl-tplain button") && !rowOf("Summit deck").querySelector("td:first-child a"));
+  check("⭐ a listed piece carries In the Public Library after its title, a team piece Team only, never in Status",
+    /In the Public Library/.test(rowOf("ELL IET CPL Starting Points").querySelector("td .lib-pubtag.on").textContent) && !/Public/.test(cell("ELL IET CPL Starting Points", 4)) &&
+    rowOf("A memo").querySelector("td .lib-pubtag").textContent === "Team only");
+  check("each row offers Open; a listed one Take off the Public Library", /^Open/.test(rowOf("A memo").querySelector('[data-baropen="l4"]').textContent) &&
+    !!rowOf("ELL IET CPL Starting Points").querySelector('[data-bartakeoff="l1"]'));
   check("three views: List pressed, Cards and Knowledge Base beside it",
     m.root.querySelector('[data-view="list"]').getAttribute("aria-pressed") === "true" && !!m.root.querySelector('[data-view="cards"]') && !!m.root.querySelector('[data-view="kb"]'));
   check("the box to create or remediate stays above the List", /Create or remediate a document/i.test(m.root.textContent));
@@ -129,7 +131,7 @@ function load(hash, withList) {
   check("the bar carries the state line and the next step",
     !!bar && /Version 3 is ready to review/.test(bar.textContent) && !!bar.querySelector('[data-regenokform="l1"]') && !!bar.querySelector('[data-revise="l1"]'));
   check("the bar carries What changed, read from the draft", !!bar && /What changed in Version 3/.test(bar.textContent) && /Removed one grantee/.test(bar.textContent));
-  check("and the record's Details with Edit details", !!bar && !!bar.querySelector('[data-edittop="l1"]') && /Edit details/.test(bar.textContent) && /Where it lives/.test(bar.textContent));
+  check("and the record's one Details section, its fields edited in place", !!bar && !!bar.querySelector('form.lib-detform[data-editform="l1"]') && !/Edit details/.test(bar.textContent) && /Where it lives/.test(bar.textContent));
   click(m.w, bar.querySelector('[data-revise="l1"]'));
   await settle();
   const b2 = doc.getElementById("lib-bar");
@@ -137,11 +139,10 @@ function load(hash, withList) {
     !!b2 && !!b2.querySelector('form[data-cboxform="l1"]') && /More changes to Version 3/.test(b2.textContent) && doc.activeElement === doc.getElementById("cb-instr-l1"));
   click(m.w, b2.querySelector('[data-cboxcancel="l1"]'));
   await settle();
-  click(m.w, doc.getElementById("lib-bar").querySelector('[data-edittop="l1"]'));
-  check("Edit details opens its form in the bar", !!doc.querySelector('#lib-bar form[data-editform="l1"]'));
+  check("Details keeps its form in the section after the box closes", !!doc.querySelector('#lib-bar form[data-editform="l1"]'));
   m.M._state.edit = null;
   click(m.w, doc.getElementById("lib-bar").querySelector('[data-barclose="l1"]'));
-  check("Close takes the bar away", !doc.getElementById("lib-bar"));
+  check("Close takes the section away", !doc.getElementById("lib-bar"));
 
   // A piece found in the top box opens the bar and its box.
   const inp = doc.getElementById("lc-piece");
@@ -162,8 +163,7 @@ function load(hash, withList) {
   check("⭐ the List's rows take the one text size", /#library-root \.libl-table\{font-size:var\(--lib-row-font\);line-height:var\(--lib-row-lh\);\}/.test(css) &&
     /--lib-fs:13px;--lib-row-font:13px/.test(css));
   check("the header strip is the pale cobalt token on the List", /#library-root \.libl-table thead th\{[^}]*background:var\(--lib-head-bg\)/.test(css));
-  check("the List's height is measured from where it starts", /^\d+px$/.test(m.root.style.getPropertyValue("--lib-fill-h")) && /getBoundingClientRect\(\)\.top/.test(SRC),
-    m.root.style.getPropertyValue("--lib-fill-h"));
+  check("the List grows with its rows above the section, with no inner scroll", /#library-root \.libl-wrap,#library-root \.libl-split > \.libl-wrap\{max-height:none!important;height:auto!important;\}/.test(css));
 
   let pass = 0;
   results.forEach(([n, ok, why]) => { if (ok) pass += 1; console.log((ok ? "ok   " : "FAIL ") + n + (ok || !why ? "" : "  — " + why)); });

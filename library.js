@@ -395,7 +395,7 @@
   function viewHash(v) { return v === "kb" ? KB_HASH : v === "cards" ? "#library/cards" : "#library"; }
   // A piece has an address of its own, #library/piece/<id> (Sam, 2026-12-10: "i published the new exhibit guide view to
   // the private library but don't see how to share a link with the team"). The record's id names it, since a slug can
-  // change with Edit details; a slug in the address opens the piece too. It opens the List with the piece in the bar.
+  // change in its Details; a slug in the address opens the piece too. It opens the List with the piece in the bar.
   function pieceFromHash() {
     var h = (window.location.hash || "").replace(/^#/, "").split("/");
     if (h[0] !== "library" || h[1] !== "piece" || !h[2]) return null;
@@ -848,6 +848,103 @@
       R + " .lib-panel .lib-btn:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;}",
       // A phone's tap target is 44px (the acceptance checks of issue 4501).
       "@media (max-width:560px){" + R + " .lib-panel .lib-btn{min-height:44px;}" + R + " .lib-panel .lib-btn.primary{min-height:44px;}}",
+      // ── The Team Library (the mock Sam approved, 2026-12-11) ──
+      // The hero: the public Library's band, size and curve; the story tight against the photo; the mark on its lower edge.
+      "#lib-teamhero{position:relative;display:grid;grid-template-columns:58% 42%;grid-template-areas:'text photo' 'sig photo';grid-template-rows:auto 1fr;" +
+        "min-height:clamp(380px,30vw,520px);margin:0 0 18px;border-radius:8px;overflow:hidden;" +
+        "background:radial-gradient(circle at 54% 55%,var(--lib-glow),var(--lib-glow-0) 32%),linear-gradient(90deg,var(--lib-wash-top) 0%,var(--lib-wash-top) 51%,var(--lib-page) 72%,var(--lib-hero-end) 100%);}",
+      "#lib-teamhero .lib-hero-text{grid-area:text;padding:clamp(28px,4vw,56px) clamp(16px,4vw,40px) 0;align-self:end;}",
+      "#lib-teamhero .lib-hero-title{margin:0;font-family:Georgia,'Times New Roman',serif;font-weight:700;color:var(--lib-hero-title);font-size:clamp(2.6rem,1.6rem + 3.4vw,4.1rem);line-height:.98;letter-spacing:-.035em;text-wrap:balance;}",
+      "#lib-teamhero .lib-hero-photo{grid-area:photo;position:relative;min-height:100%;}",
+      "#lib-teamhero .lib-slide{position:absolute;inset:0;overflow:hidden;clip-path:ellipse(67% 60% at 75% 50%);opacity:0;transition:opacity 1.2s ease;}",
+      "#lib-teamhero .lib-slide.on{opacity:1;}",
+      "#lib-teamhero .lib-slide img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% var(--dy,30%);transform:scale(var(--ds,1));transform-origin:var(--do,50% 50%);}",
+      "#lib-teamhero .lib-slide.contain img{object-fit:contain;object-position:100% 0%;}",
+      "#lib-teamhero .lib-slide.bg-black{background:var(--lib-photo-fill-black);}",
+      "#lib-teamhero .lib-slide.bg-kevin{background:var(--lib-photo-fill-kevin);}",
+      "#lib-teamhero .lib-hero-pause{position:absolute;z-index:4;right:16px;bottom:16px;min-height:28px;padding:3px 12px;border:0;border-radius:999px;background:var(--lib-chip);color:var(--lib-sig-head);" +
+        "font:inherit;font-size:.86rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}",
+      "#lib-teamhero .lib-hero-pause:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;}",
+      "#lib-teamhero .lib-sig{grid-area:sig;position:relative;z-index:1;align-self:end;justify-self:end;max-width:34rem;text-align:right;margin-right:clamp(-44px,-3vw,-18px);" +
+        "padding:14px 0 40px clamp(16px,4vw,40px);display:grid;gap:4px;font-family:Georgia,'Times New Roman',serif;}",
+      "#lib-teamhero .lib-sig p{margin:0;}",
+      "#lib-teamhero .lib-sig .nm{font-size:clamp(1.6rem,1.2rem + 1.2vw,2.3rem);font-weight:700;color:var(--lib-sig-name);line-height:1.05;}",
+      "#lib-teamhero .lib-sig .cap{font-size:16px;color:var(--lib-sig-cap);}",
+      "#lib-teamhero .lib-sig .hd{font-size:18px;font-style:italic;color:var(--lib-sig-head);}",
+      // The mark sits on the photo's lower edge, on the side nearest the story; its halo is its own, never a box or a fade.
+      "#lib-teamhero .lib-markwrap{position:absolute;z-index:3;left:20%;bottom:-22px;pointer-events:none;" +
+        "filter:drop-shadow(0 0 2px var(--lib-sig-glow)) drop-shadow(0 0 7px var(--lib-sig-glow)) drop-shadow(0 0 14px var(--lib-sig-glow));}",
+      "#lib-teamhero .lib-mark{display:block;width:clamp(200px,19vw,280px);aspect-ratio:1600/484;background:var(--lib-sig-mark);" +
+        "-webkit-mask:var(--sigmask) no-repeat center/contain;mask:var(--sigmask) no-repeat center/contain;transform:rotate(-2deg);}",
+      "@media (max-width:760px){#lib-teamhero{grid-template-columns:minmax(0,1fr);grid-template-areas:'text' 'photo' 'sig';grid-template-rows:auto 200px auto;min-height:0;}" +
+        "#lib-teamhero .lib-hero-text{padding:24px clamp(16px,4vw,40px) 18px;}#lib-teamhero .lib-hero-photo{min-height:200px;}" +
+        "#lib-teamhero .lib-markwrap{left:16px;bottom:-18px;}#lib-teamhero .lib-mark{width:190px;}" +
+        "#lib-teamhero .lib-sig{align-self:start;justify-self:stretch;text-align:left;margin:0;max-width:none;padding:24px clamp(16px,4vw,40px);}" +
+        "#lib-teamhero .lib-slide img{object-position:50% var(--py,var(--dy,30%));transform:scale(var(--ps,var(--ds,1)));}}",
+      "@media (prefers-reduced-motion:reduce){#lib-teamhero .lib-slide{transition:none;}#lib-teamhero .lib-hero-pause{display:none;}}",
+      // The section under the list: in the page flow, full width, a 2px seal-blue top border, no grip.
+      R + ".lib-hasbar{padding-bottom:0;}",
+      R + " .lib-bbar," + R + " .lib-fbar{position:static;height:auto;max-height:none;min-height:0;margin-top:18px;box-shadow:none;border:1px solid var(--border);border-top:2px solid var(--lib-primary);border-radius:0 0 8px 8px;z-index:auto;}",
+      R + " .lib-bhead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:10px 16px;background:var(--lib-head-bg);}",
+      R + " .lib-bt .lib-kick{display:block;font-family:inherit;font-weight:600;color:var(--text-muted);letter-spacing:.02em;}",
+      R + " .lib-bacts{justify-content:flex-end;}",
+      R + " .lib-bbody{overflow:visible;padding:16px;gap:14px;}",
+      R + " .lib-pubtag{display:inline-block;margin-left:8px;padding:0 8px;border-radius:999px;border:1px solid var(--border-strong);color:var(--text-muted);font-weight:400;vertical-align:1px;}",
+      R + " .lib-pubtag.on{color:var(--text-strong);font-weight:600;}",
+      R + " .lib-seltag{display:inline-block;margin-left:6px;font-weight:600;color:var(--text-strong);}",
+      R + " .libl-table tr:has(.lib-seltag) td{background:var(--lib-sel-bg);}",
+      R + " .libl-table tr:has(.lib-seltag) td:first-child{box-shadow:inset 4px 0 0 var(--lib-primary);}",
+      R + " .lib-rowacts{flex-wrap:nowrap;white-space:nowrap;}",
+      R + " .lib-word{display:inline-flex;align-items:center;min-height:24px;padding:0 2px;background:none;border:0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-align:left;}",
+      R + " .libl-sort{text-decoration:underline;text-underline-offset:3px;font-weight:600;color:var(--text-strong);}",
+      R + " .libl-sortstate{display:block;font-weight:400;color:var(--text-muted);}",
+      R + " .lib-kwline{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:6px;}",
+      R + " .lib-kwlab{color:var(--text-muted);}",
+      R + " .lib-kwchips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 6px;min-width:0;}",
+      R + " .lib-kwchips li{display:inline-flex;align-items:center;gap:6px;padding:1px 8px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface-opaque);color:var(--text-strong);overflow-wrap:anywhere;font-weight:400;}",
+      R + " .lib-kwchips li.none{background:none;border:0;color:var(--text-muted);padding:0;}",
+      R + " .lib-kwchips.edit{margin:0 0 6px;}",
+      R + " .lib-details dl.lib-dets{margin:0 0 4px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;}",
+      // The list grows with its rows above the section (no inner scroll), so the open row and the section read together.
+      R + " .libl-wrap," + R + " .libl-split > .libl-wrap{max-height:none!important;height:auto!important;}",
+      R + " .lib-bt:focus{outline:none;}",
+      R + " .lib-detrow{display:grid;grid-template-columns:minmax(110px,160px) minmax(0,1fr);gap:4px 12px;align-items:center;min-width:0;}",
+      R + " .lib-detrow.wide{grid-column:1/-1;}",
+      R + " .lib-detrow dt{color:var(--text-muted);}",
+      R + " .lib-detrow dd{margin:0;min-width:0;display:grid;gap:4px;overflow-wrap:anywhere;}",
+      R + " .lib-detfor dd{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px 18px;}",
+      R + " .lib-dirty{display:grid;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);max-width:40rem;}",
+      R + " .lib-dirty[hidden]{display:none;}",
+      R + " .lib-detacts{margin-top:4px;}",
+      R + " .lib-bpanel .lib-btn{min-height:24px;padding:0 2px;border:0;border-radius:0;background:none;color:var(--accent-link);font-weight:400;text-decoration:underline;text-underline-offset:3px;}",
+      R + " .lib-bbar .lib-btn.primary{min-height:40px;padding:8px 18px;border:1px solid var(--lib-primary-edge);border-radius:6px;background:var(--lib-primary);color:var(--lib-on-primary);font-weight:600;text-decoration:none;}",
+      R + " .lib-bbar .lib-btn.primary:hover{background:var(--lib-primary-hover);}",
+      R + " .lib-clearf{align-self:flex-end;min-height:40px;}",
+      "@media (max-width:760px){" + R + " .lib-details dl.lib-dets," + R + " .lib-detrow{grid-template-columns:minmax(0,1fr);}}",
+      // Phone: the section fills the screen in place of the hero and the list, Back to list replaces Close, the table
+      // reads as one column with its sort words in a line above it, and every word is a 44px target.
+      "@media (max-width:560px){" +
+        "#tab-library.lib-secopen #lib-teamhero,#tab-library.lib-secopen " + R + " .lib-list,#tab-library.lib-secopen " + R + " .lib-boxfold,#tab-library.lib-secopen " + R + " .lib-views{display:none;}" +
+        R + " .lib-bhead{grid-template-columns:minmax(0,1fr);}" + R + " .lib-closeword{display:none;}" + R + " .lib-bacts{justify-content:flex-start;}" +
+        R + " .lib-bbar{margin-top:0;}" +
+        R + " .lib-rowacts{flex-wrap:wrap;white-space:normal;}" +
+        R + " .libl-wrap{overflow-x:visible;max-height:none;}" +
+        R + " .libl-table{min-width:0!important;width:100%;}" +
+        R + " .libl-table colgroup{display:none;}" +
+        R + " .libl-table thead," + R + " .libl-table thead tr{display:flex;flex-wrap:wrap;gap:0 14px;padding:6px 12px;}" +
+        R + " .libl-table thead th{display:block;padding:0;border:0;text-align:left;background:none;}" +
+        R + " .libl-table thead th .libl-grip{display:none;}" +
+        R + " .libl-table," + R + " .libl-table tbody," + R + " .libl-table tbody tr," + R + " .libl-table tbody td{display:block;width:100%;box-sizing:border-box;}" +
+        R + " .libl-table tbody tr{border-bottom:1px solid var(--border);padding:6px 0;}" +
+        R + " .libl-table tbody td{border:0;padding:2px 12px;text-align:left;}" +
+        R + " .libl-table tbody td[data-h]::before{content:attr(data-h) ': ';color:var(--text-muted);}" +
+        R + " .lib-word," + R + " .libl-sort{min-height:44px;}" +
+      "}",
+      // One explanation per control, on hover, focus and a long press; the same words reach a screen reader.
+      ".lib-tipbox{position:fixed;z-index:1000;max-width:min(280px,calc(100vw - 16px));padding:6px 10px;border-radius:6px;background:var(--lib-tip-bg);color:var(--lib-tip-fg);" +
+        "font:13px/1.4 Inter,ui-sans-serif,system-ui,sans-serif;box-shadow:0 4px 14px color-mix(in srgb,var(--lib-tip-bg) 30%,transparent);pointer-events:none;}",
+      ".lib-tipbox[hidden]{display:none;}",
+      "#lib-tips{display:none;}",
       "@media (prefers-reduced-motion:reduce){" + R + " *{transition:none!important;animation:none!important;}}"
     ].join("\n");
     var st = document.createElement("style");
@@ -1033,29 +1130,32 @@
       (state.edit === r.id ? editForm(r) : "");
     return recActs + detailsList(r);
   }
-  function detailsList(r) {
+  function detailsList(r, inPlace) {
     var home = homeOf(r);
     var where = r.url
       ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(home.label) + "</a>"
       : esc(home.label);
     if (r.file_name) where += ", <code>" + esc(r.file_name) + "</code>";
+    // inPlace: the Team Library's one Details section edits Seen by, Made for and Knowledge in its own fields above.
     var rows = [
       ["Where it lives", where],
-      ["Who can open it now", esc(home.reach)],
+      ["Who can open it now", esc(home.reach)]
+    ].concat(inPlace ? [] : [
       ["Seen by", esc(r.seen_by ? seenWord(r) : "Not set. Sam decides who this is for.")],
-      ["Made for", esc(r.for_kind ? forLine(r) : "Not set. Say who this piece is made for with Edit.")],
+      ["Made for", esc(r.for_kind ? forLine(r) : "Not set. Say who this piece is made for with Edit.")]
+    ]).concat([
       ["Made by", esc(r.made_by || "Not recorded.")],
       ["Approved", esc(r.ruling || "None recorded.")],
       ["Figures", esc(r.figures || "Not recorded.")]
-    ];
-    rows.push(["Knowledge", knowledgeCell(r)]);
+    ]);
+    if (!inPlace) rows.push(["Knowledge", knowledgeCell(r)]);
     if (r.refresh_note) rows.push(["Changes to make", esc(r.refresh_note)]);
     if (sourceList(r).length) rows.push(["Documents to work from", srcListHtml(sourceList(r))]);
     if (regenState(r)) rows.push(["Rebuild", regenWords(r)]);
     rows.push(["Rebuild from", r.rebuild_from ? "<code>" + esc(r.rebuild_from) + "</code>" : "Not recorded."]);
     if (r.note) rows.push(["Note", esc(r.note)]);
     accessRows(r).forEach(function (x) { rows.push(x); });
-    rows.push(["Public Library", publicCell(r)]);
+    if (!inPlace) rows.push(["Public Library", publicCell(r)]);
     rows.push(["Record", esc("Added by " + (r.added_by || "unknown") + (r.updated_by ? "; last edited by " + r.updated_by : "") + ".")]);
     var html = "<dl>" + rows.map(function (x) { return "<dt>" + x[0] + "</dt><dd>" + x[1] + "</dd>"; }).join("");
     var vs = Array.isArray(r.versions) ? r.versions : [];
@@ -4069,22 +4169,22 @@
   // Grouped with (Sam, 2026-12-02): the free-text cpl_library.project, or None.
   function groupedWord(r) { return r && r.project && String(r.project).trim() ? String(r.project).trim() : "None"; }
   // Public is a tag on the title, never a Status value (Sam, 2026-12-02).
-  function publicTag(r) { return r && r.public_listed ? '<span class="lib-pubtag"> · Public</span>' : ""; }
+  // The Team Library mock (2026-12-11): every title carries its tag, In the Public Library or Team only.
+  function publicTag(r) { return r ? '<span class="lib-pubtag' + (r.public_listed ? ' on">In the Public Library' : '">Team only') + "</span>" : ""; }
   function listCols() {
     return [
       // Sam's mock (2026-12-02): Title, Grouped with, Kind, Made for, Status, Updated. Status is the workflow state.
-      // The title opens the piece itself in the bottom bar (Sam, #4456): the full bar with its page, or Details when no
-      // file is linked yet.
-      { h: "Title", w: 30, v: function (r) { return r.title; }, cell: function (r, el) {
-        return [el("button", { type: "button", cls: "lib-tbtn", "data-barpiece": r.id }, [r.title, el("span", { cls: "lib-vh" }, [r.url ? ", open the piece" : ", open its details"])])];
-      } },
+      // The Team Library mock (Sam, 2026-12-11): the title is bold text; Open, on the row's own line, opens Details.
+      { h: "Title", w: 34, v: function (r) { return r.title; } },
       { h: "Grouped with", w: 14, v: groupedWord },
       { h: "Kind", w: 8, v: kindWord },
       { h: "Made for", w: 18, v: function (r) { return r.for_kind ? forKindWord(r) + (r.for_name ? ": " + r.for_name : "") : ""; } },
       { h: "Status", w: 9, v: function (r) { return r.status ? statusWord(r) : "Not set"; } },
-      { h: "Updated", w: 9, v: function (r) { return modified(r).slice(0, 10); } }
+      // Updated sorts as a date, never as text (the Team Library mock, 2026-12-11).
+      { h: "Updated", w: 9, v: function (r) { return modified(r).slice(0, 10); }, sortBy: updatedAt }
     ];
   }
+  function updatedAt(r) { var x = Date.parse(modified(r)); return isFinite(x) ? x : null; }
   function listPass(r, L) {
     var f = L.f, rs = regenState(r);
     if (!f) return true;
@@ -4118,7 +4218,97 @@
       (words ? '<div class="lib-next">' + words + '<span class="lib-copyslot" id="lib-c-' + esc(r.id) + '"></span></div>' : "") +
       (r.status === "requested" && state.briefShown[r.id] ? '<label class="lib-vh" for="lib-b-' + esc(r.id) + '">The brief to paste into a new session</label><textarea class="lib-brief" id="lib-b-' + esc(r.id) + '" readonly>' + esc(briefText(r)) + "</textarea>" : "") +
       stateBlock(r) +
-      '<div class="lib-details" id="lib-d-' + esc(r.id) + '">' + details(r) + "</div></div>";
+      '<div class="lib-details" id="lib-d-' + esc(r.id) + '">' + detailsSection(r) + "</div></div>";
+  }
+  // ── One Details section (the Team Library mock, 2026-12-11) ──
+  // Details and Edit details in one: the fields Edit details changed are edited in place, and Save and Cancel (with Your
+  // name, so the history says who changed it) appear only once a field differs from the record. Save writes through
+  // submitEdit's PATCH, as Edit details did; the keywords Sierra finds it by write through cpl_library_set_public(), the
+  // one path the database takes for a public field (its guard refuses any other), keeping the piece's listing as it is.
+  function kwDraft(r) {
+    if (!state.kw || state.kw.id !== r.id) state.kw = { id: r.id, list: topicsOf(r) };
+    return state.kw.list;
+  }
+  function kwEditorHtml(r) {
+    var list = kwDraft(r);
+    return '<ul class="lib-kwchips edit" id="le-kwlist" aria-label="Keywords">' + (list.length ? list.map(function (k, n) {
+      return "<li><span>" + esc(k) + '</span><button type="button" class="lib-word" data-kwdel="' + n + '">Remove<span class="lib-vh"> ' + esc(k) + "</span></button></li>";
+    }).join("") : '<li class="none">No keywords yet</li>') + "</ul>";
+  }
+  function detRow(label, forId, html, wide) {
+    return '<div class="lib-detrow' + (wide ? " wide" : "") + '"><dt>' + (forId ? '<label for="' + forId + '">' + label + "</label>" : label) + "</dt><dd>" + html + "</dd></div>";
+  }
+  function detailsSection(r) {
+    var ask = state.retireAsk === r.id;
+    var sel = function (id, opts, cur) { return '<select id="' + id + '">' + opts.map(function (o) { return opt(o[0], o[1], cur); }).join("") + "</select>"; };
+    var k = r.knowledge === true ? "yes" : r.knowledge === false ? "no" : "";
+    var fields =
+      detRow("Status", "le-status", sel("le-status", [["", "Not set"], ["requested", "Requested"], ["draft", "Draft"], ["approved", "Approved"], ["presented", "Presented"]], r.status || "")) +
+      detRow("Seen by", "le-seen", sel("le-seen", [["", "Not set"], ["team", "Team"], ["colleges", "Colleges"], ["public", "Public"]], r.seen_by || "")) +
+      '<div class="lib-detrow wide lib-detfor"><dt class="lib-vh">Who it is made for</dt><dd>' + forFields("le", r) + "</dd></div>" +
+      detRow("Grouped with", "le-project", '<input id="le-project" type="text" list="lib-projects" maxlength="200" value="' + esc(r.project || "") + '" placeholder="ELL IET CPL">') +
+      detRow("Keywords Sierra finds it by", "le-kwadd", '<div id="le-kw">' + kwEditorHtml(r) + "</div>" +
+        '<input id="le-kwadd" type="text" autocomplete="off" maxlength="80" placeholder="Type a keyword, then press Enter" aria-describedby="le-kw-h">' +
+        '<span class="lib-hint" id="le-kw-h">Press Enter to add it, up to ' + KW_MAX + ". Sierra also matches the title and whom it was made for.</span>", true) +
+      (r.url
+        ? detRow("Link to the file", "le-url", '<input id="le-url" type="url" readonly aria-describedby="le-url-h" value="' + esc(r.url) + '"><span class="lib-hint" id="le-url-h">' + esc(RW("edit_link_note")) + "</span>", true)
+        : detRow("Link to the file", "le-url", '<input id="le-url" type="url" value="" placeholder="https://studentrcc.sharepoint.com/...">', true)) +
+      detRow("Knowledge", "le-knowledge", sel("le-knowledge", [["", "Not set"], ["yes", "Yes, its substance is knowledge"], ["no", "No, a deck, video or data piece"]], k)) +
+      detRow("KB note", "le-kbnote", '<input id="le-kbnote" type="text" maxlength="300" value="' + esc(r.kb_note || "") + '" placeholder="The note\'s path in cpl-knowledge-base, or its link">') +
+      (publishingReady() ? detRow("Template", null, '<label class="lib-check" for="le-template"><input type="checkbox" id="le-template"' + (r.template ? " checked" : "") +
+        "> A starting point for pieces with a similar purpose</label>") : "");
+    var acts = (r.public_listed ? barWord("data-bartakeoff", r.id, "Take off the Public Library", ": " + r.title) : canPublishNow(r) ? barWord("data-barpub", r.id, "Publish", r.title) : "") +
+      (canReplace(r) ? barWord("data-barrep", r.id, "Replace with a new version", "of " + r.title) : "") +
+      word("data-fromit", r.id, "Start something new from it") +
+      (ask ? '<span>Retire this record? It leaves the list, and the history keeps it.</span>' + barWord("data-retireyes", r.id, "Retire", r.title) + barWord("data-retireno", "1", "Keep it")
+        : barWord("data-retire", r.id, "Retire", r.title));
+    return '<form class="lib-detform" data-editform="' + esc(r.id) + '" novalidate><dl class="lib-dets">' + fields + "</dl>" +
+      '<div class="lib-dirty" id="le-dirty" hidden><div class="lib-field"><label for="le-by">Your name</label><input id="le-by" type="text" required autocomplete="name" value="' + esc(storedAuthor()) + '"></div>' +
+      '<div class="lib-bwords"><button type="submit" class="lib-btn primary" id="le-save"' + (state.busy ? " disabled" : "") + ">Save</button>" + barWord("data-detcancel", r.id, "Cancel") +
+      '<span class="lib-hint">Each change keeps the record as it was in the history, so it can be undone.</span></div></div></form>' +
+      '<div class="lib-bwords lib-detacts">' + acts + "</div>" + detailsList(r, true);
+  }
+  // Save and Cancel show only once a Details field differs from the record (Your name and the keyword box aside).
+  function detDirty() {
+    var form = document.querySelector("form.lib-detform"), r = form && byId(form.getAttribute("data-editform"));
+    if (!r) return false;
+    var kwNow = kwDraft(r).join("\u0001") !== topicsOf(r).join("\u0001");
+    return kwNow || Array.prototype.some.call(form.querySelectorAll("input:not(#le-by):not(#le-kwadd),select"), function (n) {
+      if (n.readOnly) return false;
+      return n.type === "checkbox" ? n.checked !== n.defaultChecked : n.tagName === "SELECT" ? !(n.options[n.selectedIndex] || {}).defaultSelected : n.value !== n.defaultValue;
+    });
+  }
+  function paintDirty() {
+    var d = document.getElementById("le-dirty");
+    if (d) d.hidden = !detDirty();
+  }
+  function kwAdd(input) {
+    var r = byId(state.kw && state.kw.id);
+    if (!r) return;
+    var list = kwDraft(r), v = String(input.value || "").trim().replace(/\s+/g, " ").slice(0, 80);
+    var have = list.some(function (x) { return x.toLowerCase() === v.toLowerCase(); });
+    if (v && !have && list.length < KW_MAX) list.push(v);
+    input.value = "";
+    var box = document.getElementById("le-kw"); if (box) box.innerHTML = kwEditorHtml(r);
+    paintDirty();
+  }
+  // The keywords, written through cpl_library_set_public() with the piece's listing unchanged (p_listed is what it is
+  // now), so a team-only piece stays team only and a listed one stays listed.
+  function saveTopics(r, list, by) {
+    var token = reviewerToken();
+    return window.fetch(SET_PUBLIC_URL, {
+      method: "POST",
+      headers: token ? { apikey: SUPABASE_ANON, Authorization: "Bearer " + token, "Content-Type": "application/json" }
+                     : headers({ "Content-Type": "application/json" }),
+      body: JSON.stringify({ p_slug: r.slug, p_listed: !!r.public_listed, p_topics: list.slice(0, KW_MAX), p_by: by || null })
+    }).then(function (res) {
+      if (res.ok) return;
+      return res.text().then(function (x) {
+        throw new Error(/accessibility check record/i.test(x) ? "The keywords were not saved: a listed piece needs a passing accessibility check for the page it names now."
+          : /reviewer|team phrase/i.test(x) ? "The keywords need the team phrase or a reviewer sign-in. Enter the phrase, or sign in from About, and try again."
+          : "The keywords were not saved (" + res.status + ").");
+      });
+    });
   }
   function listSpec() {
     return {
@@ -4136,12 +4326,22 @@
       filters: LIST_FILTERS, filterPass: listPass,
       sortFor: function () { return [{ col: 5, dir: -1 }]; },
       hay: function (r) { return [r.title, r.project, r.occasion, r.file_name, r.summary, KIND[r.kind], r.made_by, r.version, r.for_name, forKindWord(r), standsWord(r)].join(" "); },
+      // After the title: its tag (In the Public Library or Team only), Open below while its section is open, the row's
+      // words on one line, then the keywords Sierra finds it by (the Team Library mock, 2026-12-11).
       titleSubs: function (r) {
+        var tag = document.createElement("span");
+        tag.className = "lib-pubtag" + (r.public_listed ? " on" : "");
+        tag.textContent = r.public_listed ? "In the Public Library" : "Team only";
+        var out = [tag];
+        if (inBar(r)) { var s = document.createElement("span"); s.className = "lib-seltag"; s.textContent = "Open below"; out.push(s); }
         var d = document.createElement("div");
         d.className = "lib-rowacts";
         d.innerHTML = rowWords(r);
-        var out = [d];
-        if (r.public_listed) { var t = document.createElement("span"); t.className = "lib-pubtag"; t.textContent = " · Public"; out.unshift(t); }
+        out.push(d);
+        var k = document.createElement("div");
+        k.className = "lib-kwline";
+        k.innerHTML = kwLine(r);
+        out.push(k);
         return out;
       }
     };
@@ -4214,14 +4414,24 @@
   function barOpenWord(r) { return barWord("data-baropen", r.id, "Details", "of " + r.title); }
   function canPublishNow(r) { return !!(r && r.url) && !r.public_listed && (!waitsToList(r) || publicGate(r).ok) && !isNewPiece(r); }
   function canReplace(r) { return !!(r && r.url) && !draftsOnCard(r) && !isNewPiece(r); }
-  // The row's words (Sam's mock): Open on every piece; Publish (or Unpublish) and Replace with a new version on a piece
-  // that already has a link and is not waiting on a Claude draft.
+  // The row's words, on one line (the Team Library mock, 2026-12-11): Open on every piece; Take off the Public Library on
+  // a listed piece, or Publish; Replace file on a piece that already has a link and is not waiting on a Claude draft.
   function rowWords(r) {
-    var w = barOpenWord(r);
-    if (r.public_listed) w += barWord("data-unpub", r.id, "Unpublish", r.title);
+    var w = barWord("data-baropen", r.id, "Open", r.title);
+    if (r.public_listed) w += barWord("data-bartakeoff", r.id, "Take off the Public Library", ": " + r.title);
     else if (canPublishNow(r)) w += barWord("data-barpub", r.id, "Publish", r.title);
-    if (canReplace(r)) w += barWord("data-barrep", r.id, "Replace with a new version", "of " + r.title);
+    if (canReplace(r)) w += barWord("data-barrep", r.id, "Replace file", "of " + r.title);
     return w;
+  }
+  // Sierra matches a piece on its title, whom it was made for and its topics (cpl_library.public_topics, at most 12);
+  // the row shows the topics as chips, and Edit keywords opens Details at the keywords field.
+  var KW_MAX = 12;
+  function topicsOf(r) { return (Array.isArray(r && r.public_topics) ? r.public_topics : []).filter(function (x) { return String(x || "").trim(); }).slice(0, KW_MAX); }
+  function kwLine(r) {
+    var kw = topicsOf(r);
+    return '<span class="lib-kwlab">Sierra finds it by</span>' + barWord("data-barkw", r.id, "Edit keywords", "for " + r.title) +
+      '<ul class="lib-kwchips" aria-label="Keywords Sierra finds ' + esc(r.title) + ' by">' +
+      (kw.length ? kw.map(function (k) { return "<li>" + esc(k) + "</li>"; }).join("") : '<li class="none">No keywords yet</li>') + "</ul>";
   }
   function compactCard(r, cls) {
     return '<article class="' + cls + ' lib-compact" aria-labelledby="lib-tc-' + esc(r.id) + '"><div class="lib-body"><h3 class="lib-title" id="lib-tc-' + esc(r.id) + '">' +
@@ -4242,7 +4452,7 @@
     return id;
   }
   function copyCtl(r, where) {
-    return '<span class="lib-copywrap"><button type="button" class="lib-copy" data-barcopy="' + esc(r.id) + '" id="lib-copy-' + where + '">Copy link</button>' +
+    return '<span class="lib-copywrap"><button type="button" class="lib-copy" data-barcopy="' + esc(r.id) + '" id="lib-copy-' + where + '">' + (where === "bar" ? "Copy link to this view" : "Copy link") + "</button>" +
       '<span class="lib-toast" role="status" id="lib-toast-' + where + '"></span></span>';
   }
   function barCopy(btn) {
@@ -4340,7 +4550,7 @@
     if (gate.absent) return '<div class="lib-bpanel"><p>' + esc(gate.why) + '</p><div class="lib-bwords">' + cancel + "</div></div>";
     var aud = r.for_kind
       ? '<input id="lb-aud" type="text" maxlength="200" value="' + esc(d.aud) + '">'
-      : '<input id="lb-aud" type="text" value="' + esc(forLine(r)) + '" disabled aria-describedby="lb-aud-h"><span class="lib-hint" id="lb-aud-h">Set who it is made for in Edit details first.</span>';
+      : '<input id="lb-aud" type="text" value="' + esc(forLine(r)) + '" disabled aria-describedby="lb-aud-h"><span class="lib-hint" id="lb-aud-h">Set who it is made for in Details first.</span>';
     var reach = publicReach(r);
     return '<form class="lib-bpanel" data-barpubform="' + esc(r.id) + '" novalidate><p class="lib-jobstep">Publish to the public Library</p>' +
       "<p>Filled in from the document. Check and change anything before you publish. " + esc(PUBLIC_CONFIRM) + "</p>" +
@@ -4648,25 +4858,31 @@
       '</th><th scope="col">' + esc(RW("col_changed")) + '</th><th scope="col">' + esc(RW("col_open")) + '</th><th scope="col">' + esc(RW("col_restore")) + "</th></tr></thead><tbody>" +
       rows + "</tbody></table></div>";
   }
+  // The section under the list (Sam's ruling 1 on #4501, built from the Team Library mock of 2026-12-11): in the page
+  // flow, full width, never fixed over the list and with no grip. Its head has Back to list at the top left, the step
+  // and the piece's title, and Close at the top right; Details adds Copy link to this view and Open full page.
+  var SECTION_WORDS = { view: "Details", publish: "Publish", replace: "Replace with a new version", takeoff: "Take off the Public Library" };
+  function takeoffPanel(r) {
+    return '<div class="lib-bpanel" data-takeoff="' + esc(r.id) + '"><p>This takes ' + esc(r.title) + " off the Public Library. The team keeps the record, and people need the phrase to open it.</p>" +
+      '<div class="lib-bwords"><button type="button" class="lib-btn primary" data-unpub="' + esc(r.id) + '"' + (state.busy ? " disabled" : "") + ">Take off the Public Library</button>" +
+      barWord("data-barmode", "view", "Cancel") + "</div></div>";
+  }
   function barHtml() {
     var r = state.bar && byId(state.bar.id);
     if (!r) { state.bar = null; state.full = false; return ""; }
     var mode = state.bar.mode;
-    var words = (r.public_listed ? barWord("data-unpub", r.id, "Unpublish", r.title) : canPublishNow(r) ? barWord("data-barpub", r.id, "Publish", r.title) : "") +
-      barWord("data-edittop", r.id, "Edit details", "of " + r.title) +
-      (canReplace(r) ? barWord("data-barrep", r.id, "Replace with a new version", "of " + r.title) : "");
+    if (mode === "takeoff" && !r.public_listed) mode = state.bar.mode = "view";
     var own = state.message && state.msgFor === r.id ? "" : (state.message && !state.msgFor ? '<p class="lib-msg' + (state.msgErr ? " err" : "") + '" role="status">' + esc(state.message) + "</p>" : "");
     return '<section class="lib-bbar" id="lib-bar" aria-labelledby="lib-bar-t">' +
-      '<div class="lib-bgrip" data-bargrip="1" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="Resize the bar" aria-valuemin="' + BAR_MIN +
-        '" aria-valuemax="' + Math.round((window.innerHeight || 800) * 0.92) + '" aria-valuenow="' + Math.round(state.barH || (window.innerHeight || 800) * 0.5) + '"></div>' +
-      '<div class="lib-bhead"><h3 class="lib-bt" id="lib-bar-t" tabindex="-1">' + esc(r.title) + publicTag(r) + "</h3>" +
-        '<div class="lib-bacts">' + (r.url ? barWord("data-barfull", r.id, "Open full page", "of " + r.title) : "") + copyCtl(r, "bar") +
-        barWord("data-barclose", r.id, "Close", "the bar for " + r.title) + "</div></div>" +
+      '<div class="lib-bhead"><div class="lib-bback">' + barWord("data-barback", r.id, "Back to list") + "</div>" +
+        '<h3 class="lib-bt" id="lib-bar-t" tabindex="-1"><span class="lib-kick">' + esc(SECTION_WORDS[mode] || "Details") + "</span>" + esc(r.title) + publicTag(r) + "</h3>" +
+        '<div class="lib-bacts">' + (mode === "view" ? copyCtl(r, "bar") + (r.url ? barWord("data-barfull", r.id, "Open full page", "of " + r.title) : "") : "") +
+        '<span class="lib-closeword">' + barWord("data-barclose", r.id, "Close", "the section for " + r.title) + "</span></div></div>" +
       (r.public_listed ? "" : '<p class="lib-bnote">' + esc(TEAM_NOTE + " " + SHARE_NOTE) + "</p>") +
-      '<div class="lib-bbody">' + metaLine(r, true) + (words ? '<div class="lib-bwords">' + words + "</div>" : "") + own +
+      '<div class="lib-bbody">' + metaLine(r, true) + own +
         publishProgress(r) + redraftProgress(r) +
-        (mode === "publish" ? barPubForm(r) : mode === "replace" ? replacePanel(r) : "") +
-        panelCard(r) + "</div></section>";
+        (mode === "publish" ? barPubForm(r) : mode === "replace" ? replacePanel(r) : mode === "takeoff" ? takeoffPanel(r) : "") +
+        (mode === "view" ? panelCard(r) : "") + "</div></section>";
   }
   // What the taller bar shows: the document itself, in a sandboxed frame (no access to this page or its storage), a
   // player for a video file, or an image; a site that will not show in a frame still opens on its own.
@@ -4704,6 +4920,9 @@
   function placeBars() {
     var root = document.getElementById(ROOT_ID);
     if (!root) return;
+    // The bars are sections in the page flow now (Sam's ruling 1 on #4501): nothing to place, and no inline width left.
+    Array.prototype.forEach.call(root.querySelectorAll(".lib-bbar, .lib-fbar"), function (b) { b.style.left = ""; b.style.right = ""; b.style.width = ""; });
+    if (root) return;
     var x = root.getBoundingClientRect ? root.getBoundingClientRect() : null;
     Array.prototype.forEach.call(root.querySelectorAll(".lib-bbar, .lib-fbar"), function (b) {
       if (x && x.width > 0 && window.innerWidth > 560) { b.style.left = Math.max(0, Math.round(x.left)) + "px"; b.style.right = "auto"; b.style.width = Math.round(x.width) + "px"; }
@@ -4728,6 +4947,311 @@
     inner.insertBefore(q, inner.firstChild);
     q.removeAttribute("aria-label");
     q.setAttribute("placeholder", FIND_PLACEHOLDER);
+    // Clear filters (the Team Library mock, 2026-12-11): the search and the filter back to every piece, any section shut.
+    var bar = host.querySelector(".libl-bar");
+    if (bar && !bar.querySelector("[data-clearfilters]")) bar.insertAdjacentHTML("beforeend", '<button type="button" class="lib-word lib-clearf" data-clearfilters="1">Clear filters</button>');
+  }
+
+  // ── The Team Library hero (Sam's rulings 2 and 3 on #4501; the Team Library mock, 2026-12-11) ──────────────────────
+  // The title, Team Library, on the white-to-light-blue wash; the 37 My CPL Story photos cycling in the public Library's
+  // curve, 7 seconds each with a 1.2-second fade; each student's story (name, caption, quote) tight against the photo;
+  // and the My CPL Story script mark on the photo's lower edge. The stories are read from the story view itself
+  // (var S in library/my-cpl-story/index.html), its photos and its mark from its folders, so nothing is copied here but
+  // the framing each photo needs in this wider, shorter curve. A hero above the root survives the tab's repaints.
+  var STORY_DIR = "library/my-cpl-story/";
+  var HERO_MS = 7000;
+  // Framing per story key: dy/py the vertical position on desktop and phone, ds/ps a scale on the student and its origin
+  // (do), contain to show the whole photo pinned top right on its own edge color (bg). The first eight are COBIx's values
+  // in the mock; the rest are measured on the photos (faces kept clear of the mark on the lower edge).
+  var HERO_FRAME = {
+    valencia: { contain: true, ds: "1.2", d0: "100% 0%", bg: "black" },
+    ismael: { dy: "62%", py: "55%" }, brody: { dy: "27%", py: "29%" }, luis: { dy: "20%", py: "22%" },
+    christian: { dy: "30%", py: "30%" }, randy: { dy: "22%", py: "22%" }, matthewm: { dy: "9%", py: "16%" }, april: { dy: "60%", py: "52%" },
+    jorge: { dy: "30%", py: "30%" }, garet: { dy: "20%", py: "22%" }, corey: { dy: "30%", py: "32%" }, koa: { dy: "42%", py: "42%" },
+    santiagojr: { dy: "40%", py: "35%", ds: "1.65", ps: "1.65", d0: "56% 38%" }, santiagosr: { dy: "40%", py: "35%", ds: "1.65", ps: "1.65", d0: "28% 38%" },
+    nadine: { dy: "12%", py: "15%" }, brandon: { dy: "55%", py: "52%" }, josias: { dy: "20%", py: "22%" }, haley: { dy: "75%", py: "70%" },
+    marth: { dy: "42%", py: "42%" }, matthewh: { dy: "22%", py: "24%" }, johnn: { dy: "55%", py: "55%", ds: "1.65", ps: "1.65", d0: "45% 55%" },
+    kevin: { contain: true, bg: "kevin" }, eric: { dy: "30%", py: "32%" }, connor: { dy: "40%", py: "42%" },
+    julio: { dy: "60%", py: "60%", ds: "1.65", ps: "1.65", d0: "50% 62%" }, david: { dy: "42%", py: "42%" }, joey: { dy: "30%", py: "32%" },
+    darrell: { dy: "40%", py: "42%" }, mauricio: { dy: "40%", py: "40%" }, harold: { dy: "60%", py: "55%" }, johnr: { dy: "85%", py: "80%" },
+    jason: { dy: "30%", py: "32%" }, rocio: { dy: "40%", py: "42%" }, juan: { dy: "30%", py: "30%" }, sierra: { dy: "75%", py: "70%" },
+    doron: { dy: "30%", py: "32%" }, perry: { dy: "75%", py: "70%" }
+  };
+  var hero = { stories: null, i: 0, timer: null, paused: false, loading: false, failed: false };
+  // The story view's caption (#college): the units and their note, then the college; with no unit count, the college.
+  function storyCaption(p) {
+    var lead = p.units ? p.units + " units of CPL" + (p.unitsNote ? " " + p.unitsNote : "") : (p.unitsLabel && p.unitsLabel.indexOf("TBD") < 0 ? p.unitsLabel : "");
+    return lead ? lead + " at " + p.college : p.college;
+  }
+  function parseStories(html) {
+    var at = String(html || "").indexOf("var S=");
+    if (at < 0) return null;
+    var line = html.slice(at + 6).split("\n")[0].replace(/;\s*$/, "");
+    try {
+      var S = JSON.parse(line);
+      return Array.isArray(S) ? S.filter(function (p) { return p && p.k && p.photo && !/_cta\./.test(p.photo); }) : null;
+    } catch (e) { return null; }
+  }
+  function heroReduced() { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
+  function heroSign(n) {
+    var p = hero.stories && hero.stories[n];
+    if (!p) return;
+    var set = function (id, v) { var x = document.getElementById(id); if (x) x.textContent = v; };
+    set("lib-sig-name", p.name); set("lib-sig-cap", storyCaption(p)); set("lib-sig-head", p.head || "");
+  }
+  function heroShow(n) {
+    var clips = document.querySelectorAll("#lib-teamhero .lib-slide");
+    if (!clips.length) return;
+    n = ((n % clips.length) + clips.length) % clips.length;
+    Array.prototype.forEach.call(clips, function (c, k) { c.classList.toggle("on", k === n); });
+    hero.i = n; heroSign(n);
+  }
+  function heroStop() { if (hero.timer) window.clearInterval(hero.timer); hero.timer = null; }
+  function heroPlay() {
+    heroStop();
+    if (hero.paused || heroReduced() || !hero.stories || hero.stories.length < 2) return;
+    hero.timer = window.setInterval(function () {
+      if (!document.getElementById("lib-teamhero")) { heroStop(); return; }
+      heroShow(hero.i + 1);
+    }, HERO_MS);
+  }
+  function heroSlides() {
+    return hero.stories.map(function (p, n) {
+      var f = HERO_FRAME[p.k] || {}, vars = [];
+      if (f.dy) vars.push("--dy:" + f.dy);
+      if (f.py) vars.push("--py:" + f.py);
+      if (f.ds) vars.push("--ds:" + f.ds);
+      if (f.ps) vars.push("--ps:" + f.ps);
+      if (f.d0) vars.push("--do:" + f.d0);
+      return '<div class="lib-slide' + (f.contain ? " contain" : "") + (f.bg ? " bg-" + f.bg : "") + (n === hero.i ? " on" : "") + '"' +
+        (vars.length ? ' style="' + vars.join(";") + '"' : "") + '><img src="' + esc(STORY_DIR + p.photo) + '" alt="" decoding="async"' + (n ? ' loading="lazy"' : "") + "></div>";
+    }).join("");
+  }
+  function heroFill() {
+    var ph = document.getElementById("lib-hero-photo");
+    if (!ph || !hero.stories || ph.getAttribute("data-filled")) return;
+    ph.setAttribute("data-filled", "1");
+    ph.insertAdjacentHTML("afterbegin", heroSlides());
+    var pb = document.getElementById("lib-hero-pause");
+    if (pb) pb.hidden = hero.stories.length < 2;
+    heroShow(hero.i);
+    heroPlay();
+  }
+  function heroLoad() {
+    if (hero.stories || hero.loading || hero.failed) return;
+    hero.loading = true;
+    window.fetch(STORY_DIR + "index.html").then(function (res) { return res.ok ? res.text() : ""; }).then(function (html) {
+      hero.loading = false;
+      hero.stories = parseStories(html);
+      if (!hero.stories || !hero.stories.length) { hero.stories = null; hero.failed = true; return; }
+      heroFill();
+    }, function () { hero.loading = false; hero.failed = true; });
+  }
+  var heroWired = false;
+  function ensureHero() {
+    var root = document.getElementById(ROOT_ID);
+    if (!root || !root.parentNode) return;
+    var h = document.getElementById("lib-teamhero");
+    if (!h) {
+      h = document.createElement("header");
+      h.className = "lib-teamhero";
+      h.id = "lib-teamhero";
+      h.innerHTML = '<div class="lib-hero-text"><h2 class="lib-hero-title">Team Library</h2></div>' +
+        '<div class="lib-hero-photo" id="lib-hero-photo"><span class="lib-markwrap" aria-hidden="true"><span class="lib-mark"></span></span>' +
+        '<button type="button" class="lib-hero-pause" id="lib-hero-pause" hidden>' + (hero.paused ? "Play photos" : "Pause photos") + "</button></div>" +
+        '<div class="lib-sig"><p class="nm" id="lib-sig-name"></p><p class="cap" id="lib-sig-cap"></p><p class="hd" id="lib-sig-head"></p></div>';
+      h.style.setProperty("--sigmask", "url(" + STORY_DIR + "assets/sam_signature.png)");
+      root.parentNode.insertBefore(h, root);
+      h.querySelector("#lib-hero-pause").addEventListener("click", function (e) {
+        hero.paused = !hero.paused;
+        e.currentTarget.textContent = hero.paused ? "Play photos" : "Pause photos";
+        if (hero.paused) heroStop(); else heroPlay();
+      });
+    }
+    if (!heroWired) {
+      heroWired = true;
+      // Cycling pauses while the browser tab is hidden and resumes unless the reader paused it.
+      document.addEventListener("visibilitychange", function () { if (document.hidden) heroStop(); else heroPlay(); });
+    }
+    if (hero.stories) heroFill(); else heroLoad();
+    ensureTips();
+  }
+
+  // ── One sentence per control (the Team Library mock, 2026-12-11) ──────────────────────────────────────────────────
+  // Every button in the Library tab carries one plain sentence saying what it does, worded from the handler it runs. The
+  // sentence shows on hover, on keyboard focus and on a long press on a phone, and a screen reader hears it through
+  // aria-describedby. A press that showed the sentence does not act; a tap acts as usual.
+  var TIP_ATTR = {
+    "data-baropen": "Opens this piece's details in a section under the list.",
+    "data-barkw": "Opens this piece's details at its keywords, the words Sierra finds it by, so you can add or remove them.",
+    "data-bartakeoff": "Opens the step that takes this piece off the Public Library.",
+    "data-barpub": "Opens the Publish step, filled in from the record; a piece is listed once its accessibility check has passed.",
+    "data-barrep": "Opens the step to put a new version in place; the current file stays in the history as an earlier version.",
+    "data-barback": "Scrolls back up to the row you opened; on a phone it closes the section and returns to that row.",
+    "data-barclose": "Closes this section and returns to the row you opened.",
+    "data-barfull": "Shows the piece itself in a section under this one.",
+    "data-fullclose": "Closes the piece's full page and leaves its details open.",
+    "data-barcopy": "Copies a link that opens this piece's details; teammates need the phrase to open it.",
+    "data-barmode": "Closes this step without saving anything and goes back to the piece's details.",
+    "data-barpiece": "Opens this piece's details in a section under the list.",
+    "data-kwdel": "Takes this keyword off the piece; nothing changes until you save.",
+    "data-detcancel": "Discards your changes and shows the record as it was.",
+    "data-unpub": "Takes the piece off the Public Library; the team keeps the record, and people need the phrase to open it.",
+    "data-retire": "Asks first, then takes the record off the list; the history keeps it.",
+    "data-retireyes": "Takes the record off the list now; the history keeps it, so it can be brought back.",
+    "data-retireno": "Keeps the record on the list.",
+    "data-edittop": "Opens the record's fields so you can change them; the history keeps the record as it was.",
+    "data-editcancel": "Closes the fields without saving anything.",
+    "data-fromit": "Starts a new piece that copies this one's purpose and audience.",
+    "data-restore": "Puts this earlier version back as the current one; the history records who did it.",
+    "data-browse": "Opens your files, so you can choose one to add or remediate.",
+    "data-clearfilters": "Clears the search and the filter, and closes any open section.",
+    "data-view": "Shows the Library in this view.",
+    "data-kind": "Shows only pieces of this kind.",
+    "data-madefor": "Shows only pieces made for this audience.",
+    "data-flag": "Shows only the pieces this count names; press it again to show every piece.",
+    "data-toggle": "Shows or hides this piece's details on its card.",
+    "data-copy": "Copies the link to the piece's file.",
+    "data-file": "Opens the form to file this piece: where its file lives and its link.",
+    "data-brief": "Copies the brief a new session needs to make this piece.",
+    "data-revise": "Opens a box to say what should change, so Claude or a session redrafts the piece.",
+    "data-request": "Opens the request this piece is waiting on.",
+    "data-draftopen": "Opens the draft in a new browser tab so you can read it before publishing.",
+    "data-draftretry": "Tries the draft again from the same request.",
+    "data-change": "Opens the request again, so you can change what you asked for.",
+    "data-keep": "Keeps the public copy as it is and closes the draft.",
+    "data-startover": "Clears the draft and starts the request again from the start.",
+    "data-fixask": "Sends these fixes to the drafter as a new request on the piece.",
+    "data-pub": "Opens the form to list this piece in the Public Library.",
+    "data-pubtop": "Opens the form to list this piece in the Public Library.",
+    "data-pubcancel": "Closes the Publish form without listing anything.",
+    "data-pubask": "Asks first, then lists the piece in the Public Library.",
+    "data-pubaskno": "Closes the question without listing anything.",
+    "data-pubnow": "Publishes the draft now, without waiting for the next scheduled run.",
+    "data-picsopen": "Shows or hides the pictures taken from the file, to check each before publishing.",
+    "data-picedit": "Opens this picture so you can cover a part of it or keep only a part.",
+    "data-picout": "Leaves this picture out of the piece.",
+    "data-picback": "Puts this picture back in the piece.",
+    "data-piccover": "Covers the part you marked, so it never shows.",
+    "data-piccrop": "Keeps only the part you marked.",
+    "data-piccancel": "Closes the picture without changing it.",
+    "data-otherways": "Shows or hides the other ways to make this draft.",
+    "data-srcadd": "Adds this document to the ones the drafter works from.",
+    "data-srcdel": "Takes this document off the list the drafter works from.",
+    "data-cbdocs": "Opens the place to add a document for the drafter to work from.",
+    "data-cbname": "Lets you change the name the request is filed under.",
+    "data-cboxcancel": "Closes the box without saving the request.",
+    "data-formcancel": "Closes the form without saving anything.",
+    "data-dupopen": "Opens the piece that already has this title and occasion.",
+    "data-dupver": "Adds what you are making as a new version of the piece that already exists.",
+    "data-dupgo": "Starts a separate piece even though one with this title and occasion exists.",
+    "data-unpick": "Clears the file you chose.",
+    "data-unpiece": "Clears the piece you chose.",
+    "data-remgo": "Downloads the remediated file to your computer.",
+    "data-remzoom": "Shows this slide larger or smaller.",
+    "data-remat": "Shows this slide larger.",
+    "data-remshow": "Shows the accessibility report now.",
+    "data-remai": "Asks Claude to draft the text this item needs.",
+    "data-remaiall": "Asks Claude to draft text for every picture that needs it.",
+    "data-remscriptai": "Asks Claude to draft the script for this slide.",
+    "data-remfile": "Files the remediated document in the Library as a record.",
+    "data-remclose": "Closes the accessibility report; nothing is saved to the Library.",
+    "data-newver": "Adds the file as a new version of the piece."
+  };
+  var TIP_WORD = {
+    "Start": "Starts the work this box describes, from your instructions and any file or link you gave.",
+    "Save": "Saves your changes to the record; the history keeps the earlier record, so it can be undone.",
+    "Publish": "Lists the piece in the Public Library, where anyone can find it and Sierra can link it.",
+    "Cancel": "Closes this step without saving anything.",
+    "Close": "Closes this without saving anything.",
+    "Pause photos": "Stops the student photos from changing.",
+    "Play photos": "Starts the student photos changing again, every 7 seconds."
+  };
+  function tipFor(b) {
+    var attrs = b.attributes || [];
+    for (var i = 0; i < attrs.length; i++) if (TIP_ATTR[attrs[i].name]) return TIP_ATTR[attrs[i].name];
+    if (/(^| )libl-sort( |$)/.test(b.className || "")) {
+      var w0 = (b.firstChild && b.firstChild.nodeType === 3 ? b.firstChild.nodeValue : b.textContent).trim();
+      return "Sorts the list by " + w0 + "; press it again to reverse the order.";
+    }
+    var w = (b.firstChild && b.firstChild.nodeType === 3 ? b.firstChild.nodeValue : b.textContent).trim();
+    if (TIP_WORD[w]) return TIP_WORD[w];
+    if (/^Show [\d,]+ more$/.test(w)) return "Shows the next rows of the list.";
+    if (b.type === "submit") return "Saves this form and finishes the step.";
+    return "";
+  }
+  var tip = { box: null, store: null, ids: {}, n: 0, current: null, hideT: null, pressT: null, pressed: false, obs: null };
+  function tipId(text) {
+    if (!tip.ids[text]) {
+      var sp = document.createElement("span");
+      sp.id = tip.ids[text] = "lib-tip-" + (++tip.n);
+      sp.textContent = text;
+      tip.store.appendChild(sp);
+    }
+    return tip.ids[text];
+  }
+  // Each Library button gets its sentence; the List's own redraws and every repaint are caught by one observer.
+  // A table cell also gets its column's name, which a phone shows before the value.
+  function tipAnnotate() {
+    var pane = document.getElementById("tab-library");
+    if (!pane || !tip.store) return;
+    Array.prototype.forEach.call(pane.querySelectorAll("button"), function (b) {
+      var t = tipFor(b);
+      if (!t) return;
+      var id = tipId(t);
+      if (b.getAttribute("aria-describedby") !== id) b.setAttribute("aria-describedby", id);
+      if (b.getAttribute("data-tipped") !== "1") b.setAttribute("data-tipped", "1");
+    });
+    Array.prototype.forEach.call(pane.querySelectorAll(".libl-table"), function (tb) {
+      var hs = Array.prototype.map.call(tb.querySelectorAll("thead th"), function (th) { var s = th.querySelector(".libl-sort"); return s && s.firstChild ? String(s.firstChild.nodeValue || "").trim() : ""; });
+      Array.prototype.forEach.call(tb.querySelectorAll("tbody tr"), function (tr) {
+        Array.prototype.forEach.call(tr.children, function (td, k) { if (k && hs[k] && td.getAttribute("data-h") !== hs[k]) td.setAttribute("data-h", hs[k]); });
+      });
+    });
+  }
+  function tipShow(b) {
+    var id = b.getAttribute("aria-describedby"), sp = id && document.getElementById(id);
+    if (!sp || !tip.box) return;
+    clearTimeout(tip.hideT); tip.current = b;
+    tip.box.textContent = sp.textContent; tip.box.hidden = false;
+    var r = b.getBoundingClientRect(), bw = tip.box.offsetWidth, bh = tip.box.offsetHeight;
+    var vw = document.documentElement.clientWidth || window.innerWidth || 0, vh = window.innerHeight || 0;
+    tip.box.style.left = Math.max(8, Math.min(r.left, vw - bw - 8)) + "px";
+    tip.box.style.top = (r.bottom + 6 + bh <= vh - 8 ? r.bottom + 6 : Math.max(8, r.top - bh - 6)) + "px";
+  }
+  function tipHide(now) {
+    clearTimeout(tip.hideT);
+    tip.hideT = setTimeout(function () { if (tip.box) tip.box.hidden = true; tip.current = null; }, now ? 0 : 150);
+  }
+  function ensureTips() {
+    var pane = document.getElementById("tab-library");
+    if (!pane) return;
+    if (!tip.store) {
+      tip.store = document.createElement("div"); tip.store.id = "lib-tips"; pane.appendChild(tip.store);
+      tip.box = document.createElement("div"); tip.box.className = "lib-tipbox"; tip.box.hidden = true; tip.box.setAttribute("aria-hidden", "true");
+      document.body.appendChild(tip.box);
+      var tipped = function (e) { return e.target && e.target.closest ? e.target.closest("#tab-library button[data-tipped]") : null; };
+      document.addEventListener("mouseover", function (e) { var b = tipped(e); if (b) tipShow(b); });
+      document.addEventListener("mouseout", function (e) { if (tipped(e)) tipHide(); });
+      document.addEventListener("focusin", function (e) { var b = tipped(e); if (b) tipShow(b); else if (tip.current) tipHide(true); });
+      document.addEventListener("focusout", function (e) { if (tipped(e)) tipHide(true); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && tip.box && !tip.box.hidden) tipHide(true); });
+      window.addEventListener("scroll", function () { if (tip.current && tip.box && !tip.box.hidden) { if (tip.current.isConnected) tipShow(tip.current); else tipHide(true); } }, { passive: true });
+      document.addEventListener("touchstart", function (e) {
+        var b = tipped(e); tip.pressed = false;
+        if (!b) { if (tip.current) tipHide(true); return; }
+        tip.pressT = setTimeout(function () { tip.pressed = true; tipShow(b); }, 500);
+      }, { passive: true });
+      document.addEventListener("touchend", function () { clearTimeout(tip.pressT); }, { passive: true });
+      document.addEventListener("touchmove", function () { clearTimeout(tip.pressT); }, { passive: true });
+      document.addEventListener("click", function (e) { if (tip.pressed && tipped(e)) { tip.pressed = false; e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+      document.addEventListener("contextmenu", function (e) { if (tipped(e)) e.preventDefault(); });
+      if (window.MutationObserver) {
+        tip.obs = new MutationObserver(function () { if (tip.current && !tip.current.isConnected) tipHide(true); tipAnnotate(); });
+        tip.obs.observe(pane, { childList: true, subtree: true });
+      }
+    }
+    tipAnnotate();
   }
 
   function render() {
@@ -4737,8 +5261,10 @@
     pollChecks();
     root.style.cssText = "";
     root.classList.remove("lib-hasbar");
-    // A quieter top (Sam's mock, 2026-12-02): the title alone, no line under it, then the view tabs.
-    var head = '<h2 class="lib-h lib-top">Library</h2>';
+    // The Team Library mock (Sam, 2026-12-11): the hero above the root carries the title, Team Library, with no gold
+    // rule and no welcome line; the view tabs follow it.
+    ensureHero();
+    var head = "";
     // Three views as tabs (Sam, Open Asks Sheet 121 card 1, 2026-10-23, and the mock): the List, the Cards and the
     // Knowledge Base reading portal. Memory is the site's own tab, linked, not a second one here.
     head += '<div class="lib-views" role="group" aria-label="Library views">' +
@@ -4829,7 +5355,7 @@
       '<a href="' + LIBRARY_FOLDER + '" target="_blank" rel="noopener">CPLLibrary folder</a>, drafts in its Drafts folder. ' +
       "The repos keep only the source that rebuilds each piece.</p>" +
       "<p>Create or Remediate a Document saves a new piece as a Requested record when you press Start, or remediates a file in this browser. A PDF's pictures (the screens in a deck saved as PDF) come with its words: Claude places each under the steps it shows, and the card shows every picture to cover, crop or leave out before you publish. To change a piece already here, press " + REDRAFT + " on it: say what to change, and Claude drafts it on the card in about a minute (a web page with a public copy) or a session rebuilds it (a deck, a document, a file on SharePoint). The card then shows what changed and its accessibility check; Replace the public copy makes it public. Each new version is its own file, and the earlier ones stay.</p>" +
-      "<p>Publish lists a piece in the Public Library, where anyone can find it and Sierra can link it, once a passing accessibility check record exists for that version; until then it stays team only, and people need the phrase to open it. Unpublish takes it off the Public Library and leaves it in the Library. Mark a piece as a Template in Edit details, and it shows first when someone starts a new draft.</p>" +
+      "<p>Publish lists a piece in the Public Library, where anyone can find it and Sierra can link it, once a passing accessibility check record exists for that version; until then it stays team only, and people need the phrase to open it. Take off the Public Library takes it off the Public Library and leaves it in the Library. Mark a piece as a Template in its Details, and it shows first when someone starts a new draft.</p>" +
       "<p>A piece whose substance is knowledge (a training-facts page, a guide, an explainer's argument) gets a note in the public CPL Knowledge Base through its curation pipeline, and the record links it; a deck, a film or a data piece does not.</p></details></footer>";
 
     // A full repaint (a filter click, Retire's question) must not wipe what was
@@ -4840,7 +5366,10 @@
     var sameAdd = painted.formFor === state.formFor && painted.form === !!state.form;
     var sameEdit = painted.edit === state.edit;
     var focusId = document.activeElement && document.activeElement.id;
-    root.innerHTML = head + controls + list + how + barHtml() + fullHtml();
+    // The open Details section edits the record in place, so its typed values survive a repaint like Edit details' did.
+    if (state.bar && state.bar.mode === "view") state.edit = state.bar.id;
+    if (state.detReset) { Object.keys(typed).forEach(function (id) { if (id.indexOf("le-") === 0) delete typed[id]; }); state.detReset = false; sameEdit = false; }
+    root.innerHTML = head + controls + list + barHtml() + fullHtml() + how;
     var lh = document.getElementById("lib-list"), E = lh && listEngine();
     if (E) { E.render(lh); decorateFind(lh); fitList(); }
     Object.keys(typed).forEach(function (id) {
@@ -4848,7 +5377,11 @@
       var n = document.getElementById(id); if (n) n.value = typed[id];
     });
     painted = { form: !!state.form, formFor: state.formFor, edit: state.edit };
-    if (state.bar) { root.classList.add("lib-hasbar"); if (state.barH) root.style.setProperty("--lib-bar-h", state.barH + "px"); placeBars(); }
+    if (state.bar) root.classList.add("lib-hasbar");
+    var pane = document.getElementById("tab-library");
+    if (pane) pane.classList.toggle("lib-secopen", !!state.bar);
+    paintDirty();
+    ensureTips();
     if (focusId) { var again = document.getElementById(focusId); if (again && again.focus) again.focus(); }
   }
   // The Library's lock says one word, Unlock, and who to ask for the phrase (Sam's mock, 2026-12-02). The shared
@@ -5013,9 +5546,19 @@
     // without one takes today's, so it sorts with its peers rather than last.
     var r = byId(id) || {};
     if (!r.made_on && body.status && body.status !== "requested") body.made_on = today();
-    write(TABLE_URL + "?id=eq." + encodeURIComponent(id), { method: "PATCH", body: body }).then(function () {
+    // The one Details section: the record's fields PATCH only when one of them changed, and the keywords Sierra finds it
+    // by go through cpl_library_set_public() only when they changed.
+    var inPlace = !!document.querySelector('form.lib-detform[data-editform="' + id + '"]');
+    var kw = inPlace && state.kw && state.kw.id === id ? state.kw.list.slice() : null;
+    var kwChanged = !!kw && kw.join("\u0001") !== topicsOf(r).join("\u0001");
+    var fieldsChanged = !inPlace || Array.prototype.some.call(document.querySelectorAll('form.lib-detform input:not(#le-by):not(#le-kwadd),form.lib-detform select'), function (n) {
+      if (n.readOnly) return false;
+      return n.type === "checkbox" ? n.checked !== n.defaultChecked : n.tagName === "SELECT" ? !(n.options[n.selectedIndex] || {}).defaultSelected : n.value !== n.defaultValue;
+    });
+    var first = fieldsChanged ? write(TABLE_URL + "?id=eq." + encodeURIComponent(id), { method: "PATCH", body: body }) : Promise.resolve();
+    first.then(function () { return kwChanged ? saveTopics(r, kw, by) : null; }).then(function () {
       say("Saved. The earlier version is in the history.");
-      state.edit = null; state.retireAsk = null; delete state.forPick.le; clearPiece();
+      state.edit = inPlace ? id : null; state.retireAsk = null; state.kw = null; state.detReset = true; delete state.forPick.le; clearPiece();
       return load();
     }).catch(function (e) { state.busy = false; say(e.message, true); render(); });
   }
@@ -5183,6 +5726,7 @@
     root.addEventListener("pointermove", picMove);
     root.addEventListener("pointerup", function (e) { picMove(e); picDrag = null; });
     root.addEventListener("input", function (e) {
+      if (e.target.closest && e.target.closest("form.lib-detform") && e.target.id !== "le-by" && e.target.id !== "le-kwadd") paintDirty();
       var pf = e.target.closest ? e.target.closest("form[data-barpubform]") : null;
       if (pf) { syncPubForm(pf); return; }
       var rf = e.target.closest ? e.target.closest("form[data-repform]") : null;
@@ -5214,6 +5758,7 @@
       if (e.target && e.target.classList && e.target.classList.contains("lib-morefilters")) state.moreFilters = e.target.open;
     }, true);
     root.addEventListener("change", function (e) {
+      if (e.target.closest && e.target.closest("form.lib-detform") && e.target.id !== "le-by" && e.target.id !== "le-kwadd") paintDirty();
       var pf2 = e.target.closest ? e.target.closest("form[data-barpubform]") : null;
       if (pf2) { syncPubForm(pf2); return; }
       // Browse to attach: the file goes to Create or remediate, read in this browser; nothing is uploaded.
@@ -5327,6 +5872,35 @@
         if (state.view === "list") openInList(v); else openBar(v, "view");
         say(""); render(); focusBar();
       }
+      // Edit keywords opens Details at the keywords field (the Team Library mock, 2026-12-11).
+      else if ((v = b.getAttribute("data-barkw"))) {
+        if (state.view === "list") openInList(v); else openBar(v, "view");
+        say(""); render();
+        var kwIn = document.getElementById("le-kwadd");
+        if (kwIn) { if (kwIn.scrollIntoView) kwIn.scrollIntoView({ block: "center" }); try { kwIn.focus({ preventScroll: true }); } catch (e1) { kwIn.focus(); } }
+      }
+      else if (b.getAttribute("data-clearfilters")) {
+        var CL0 = state.ls; CL0.f = ""; CL0.q = ""; CL0.limit = undefined; closeBar(); say(""); render();
+        var qf = document.getElementById("libl-find"); if (qf) qf.focus();
+      }
+      else if ((v = b.getAttribute("data-bartakeoff"))) { openBar(v, "takeoff"); say(""); render(); focusBar(); }
+      // Back to list: on a desktop it scrolls up to the row and leaves the section open; on a phone it closes the section.
+      else if ((v = b.getAttribute("data-barback"))) {
+        var phone = window.matchMedia && window.matchMedia("(max-width: 560px)").matches;
+        if (phone) { closeBar(); render(); }
+        var rowOpen = root.querySelector('#lib-list [data-baropen="' + v + '"]');
+        if (rowOpen) { if (rowOpen.scrollIntoView) rowOpen.scrollIntoView({ block: "center" }); try { rowOpen.focus({ preventScroll: true }); } catch (e2) { rowOpen.focus(); } }
+      }
+      else if ((v = b.getAttribute("data-kwdel"))) {
+        var kr = byId(state.kw && state.kw.id);
+        if (kr) {
+          var kn = +v, kl = kwDraft(kr); kl.splice(kn, 1);
+          var kbox = document.getElementById("le-kw"); if (kbox) kbox.innerHTML = kwEditorHtml(kr);
+          paintDirty();
+          var nx = document.querySelector('[data-kwdel="' + Math.min(kn, kl.length - 1) + '"]') || document.getElementById("le-kwadd"); if (nx) nx.focus();
+        }
+      }
+      else if ((v = b.getAttribute("data-detcancel"))) { state.kw = null; state.retireAsk = null; state.detReset = true; delete state.forPick.le; render(); focusBar(); }
       else if ((v = b.getAttribute("data-barpub"))) { openBar(v, "publish"); say(""); render(); var bt = document.getElementById("lb-title"); if (bt) bt.focus(); }
       else if ((v = b.getAttribute("data-barrep"))) { openBar(v, "replace"); say(""); render(); var rp = document.querySelector('[data-replace="' + v + '"] .lib-jobstep'); focusBar(); if (rp && rp.scrollIntoView) rp.scrollIntoView({ block: "nearest" }); }
       else if ((v = b.getAttribute("data-barmode"))) { if (state.bar) state.bar.mode = v; render(); focusBar(); }
@@ -5447,7 +6021,7 @@
       else if ((v = b.getAttribute("data-retireyes"))) retire(v);
       else if ((v = b.getAttribute("data-pub"))) { state.pub = v; say(""); render(); landOnPubForm(v); }
       else if (b.getAttribute("data-pubcancel")) { state.pub = null; render(); }
-      else if ((v = b.getAttribute("data-unpub"))) setPublic(v, false);
+      else if ((v = b.getAttribute("data-unpub"))) { if (state.bar && state.bar.id === v) state.bar.mode = "view"; setPublic(v, false); }
       else if ((v = b.getAttribute("data-view"))) setView(v, true);
     });
     window.addEventListener("resize", fitList);
@@ -5466,6 +6040,7 @@
       ["pointerup", "pointercancel"].forEach(function (t) { document.addEventListener(t, up); });
     });
     root.addEventListener("keydown", function (e) {
+      if (e.target && e.target.id === "le-kwadd" && e.key === "Enter") { e.preventDefault(); kwAdd(e.target); return; }
       var g = e.target.closest ? e.target.closest("[data-bargrip]") : null;
       if (g) {
         var now = state.barH || Math.round((window.innerHeight || 800) * 0.5);
@@ -5487,7 +6062,12 @@
     });
     window.addEventListener("cpl-tab-activated", function (e) {
       // A pick lasts the visit (Sam, 2026-10-21): the Template filter and an open Public confirmation start clear.
-      if (e && e.detail && e.detail.tab === "library") { state.view = viewFromHash(); state.tpl = false; state.pubAsk = null; load(); }
+      // The List's search, filter and sort start clear too, and no section stays open from the last visit.
+      if (e && e.detail && e.detail.tab === "library") {
+        state.view = viewFromHash(); state.tpl = false; state.pubAsk = null;
+        state.ls.f = ""; state.ls.q = ""; state.ls.sortMine = false; closeBar(); state.kw = null;
+        load();
+      }
     });
   }
 
@@ -5582,6 +6162,7 @@
     _sourcesText: sourcesText,
     _ensureSierraBar: ensureSierraBar,
     _pageLink: pageLink, _safeWords: SAFE_WORDS, _copyToast: COPY_TOAST, _teamNote: TEAM_NOTE, _shareNote: SHARE_NOTE,
-    _replaceConfigUrl: REPLACE_CONFIG_URL, _currentVersion: currentVersion
+    _replaceConfigUrl: REPLACE_CONFIG_URL, _currentVersion: currentVersion,
+    _hero: { show: heroShow, stop: heroStop, state: hero, frame: HERO_FRAME, caption: storyCaption, parse: parseStories }, _tipFor: tipFor
   };
 })();
