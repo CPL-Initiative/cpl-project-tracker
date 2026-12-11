@@ -1090,3 +1090,11 @@ alone; renamed, they would work, which is worth passing to Pedro. Cerritos's lan
   `p.kpi-trends-fn` at 2.21:1 and the public Fact Sheet.
 - Lesson: a link that fails only when a draft tries to read it is a late failure; taking the file at the drop moves
   the check to the moment a person can fix it.
+
+## S791 (SkyWren, Sam's session, 2026-12-10): drafting whole, the earlier-draft route, the bucket
+
+- **A request field can silently pick the path (#4543).** A new piece whose request named an earlier draft (`regen.based_on_draft`) went down the edit path and was refused as "edit 3 is too long"; COBIx traced it on #4523. Every new piece now routes to `draftNew` (plan, parts, assemble). Lesson: route on what the card asked for, never on an optional field's presence.
+- **A function change is not live until its deploy runs.** S791's `cpl-chat-deploy.yml` dispatch was denied by the permission check; the fix waits on COBIx or Sam. Record a denied deploy on the lane as NEXT; never route around it.
+- **Upload-only step 1 (#4531):** the private `cpl-library` bucket with read, add and change policies and no delete; the governance map dismisses `bucket:cpl-library` with its reason (Rule 10 a3).
+- **#4501 piece 1 (#4546, merged 23:51Z):** the blue wash and one filled button per step on Add.
+- Lane state: [`library`](reference/lanes/library.md); retired lane text: `library_lessons_archive_3.md`, *Moved from the lane (S792 checkpoint)*.
