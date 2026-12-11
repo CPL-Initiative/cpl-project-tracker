@@ -205,6 +205,15 @@ jobs:
               echo "::warning title=Exhibits files not rebuilt::the review queue, the credential catalog, the cert links or the side by side failed; all of them stay as main holds them."
               git checkout -- $EXHIBITS 2>/dev/null || true
             fi
+            # The course outline reads on claude/* branches that main does not hold (S792; Sam, 2026-12-10): the Outlines
+            # card's "read on a branch, not merged". Read from git before the Commons data reads the file; a failure keeps
+            # main's copy and warns, never stops the build.
+            if python3 kb/_outline_read_state.py --branches --quiet; then
+              git add kb/reference/outline_reads_on_branches.json
+            else
+              echo "::warning title=Branch reads not refreshed::kb/_outline_read_state.py --branches failed; the copy main holds stands."
+              git checkout -- kb/reference/outline_reads_on_branches.json 2>/dev/null || true
+            fi
             if ! python3 kb/_build_commons_data_status.py --check --quiet; then
               python3 kb/_build_commons_data_status.py --quiet || { echo "::error::kb/_build_commons_data_status.py failed"; exit 1; }
               git add kb/status/commons_data.json
