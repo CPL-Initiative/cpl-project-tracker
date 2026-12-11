@@ -98,6 +98,12 @@ GAP_ROWS.forEach((want) => {
   }
 });
 CHAFFEY.correction_rules = false;
+/* The SLO-read gap line draws only for a college with no outlines loaded. Chaffey's SLOs and objectives loaded on
+   2026-12-11 (12:19Z), which hid the line and turned main red at 7bc0195e; the fixture holds the college unloaded so
+   check (1) keeps a case to read. */
+{ const cid = String(((M2.colleges || []).find((c) => c && c.name === "Chaffey College") || {}).id);
+  const lv = ((M2.live || {}).colleges || {})[cid];
+  if (lv) delete lv.outcomes; }
 CHAFFEY.programs.forEach((r) => { if (UNITS[r.cn]) r.units = UNITS[r.cn]; });
 /* The census's new lever words, so the page draws what the rebuilt file will hold. */
 const lw = /"reconcile_steps": \("free", "([^"]+)"\s*"([^"]+)"\)/.exec(CENSUS);
