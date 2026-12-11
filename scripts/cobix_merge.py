@@ -362,15 +362,18 @@ def decide(pr: dict, test_ok: bool, comments: list[dict], files: list, main_red:
 
 
 def freshen(pr: dict, test_failed: bool, comments: list[dict], files: list, main_red: bool, carried,
-            reviews: list[dict] = (), commits: list[str] = ()) -> tuple[bool, str]:
+            reviews: list[dict] = (), commits: list[str] = (), behind_by: int | None = None) -> tuple[bool, str]:
     """Whether the workflow brings a stale, cleared PR up to main (Sam, 2026-12-11, "yes, please", relayed by S793).
-    A PR that is `behind` main and whose `test` failed is freshened by GitHub's update-branch (a merge of main, pinned
+    A PR that is behind main (`behind_by` > 0) and whose `test` failed is freshened by GitHub's update-branch (a merge of main, pinned
     to the head) when everything else in decide() would merge it: green main, the clearance on the head or carried,
     no hold. The new head only merged main, so the clearance carries (pr_change_same.py) and it merges once `test`
     goes green. A real failure costs one CI run per main commit, never a merge: decide() still needs a green `test`.
     The worked case is #4552 (57 behind; the receipt gate, commons status build and exhibit pairs checks read a main
     it no longer matched)."""
-    if pr.get("mergeable_state") != "behind":
+    # `behind_by` is the compare API's count of main commits the head lacks. GitHub reports `mergeable_state`
+    # "behind" only under a require-up-to-date rule, which this repo has none of (S794: #4590 at 4 behind read
+    # `unstable`, #4552 at 61 read `clean`). An unread count (None) never freshens: the guard fails open.
+    if not behind_by:
         return False, "not behind main"
     if not test_failed:
         return False, "`test` has not failed on the head"
@@ -474,12 +477,16 @@ def run(repo: str, number: int, dry: bool, sleep=time.sleep) -> str:
     note += " [%s]" % tier(pr, files)[1]                              # the tier and the matched path, every line
     if not ok:
         test_failed = any(c.get("name") == "test" and c.get("conclusion") == "failure" for c in ours)
-        fresh, fwhy = freshen(pr, test_failed, comments, files, red, carried, reviews, commits)
+        try:
+            behind_by = (gh("repos/%s/compare/main...%s" % (repo, head)) or {}).get("behind_by")
+        except RuntimeError:
+            behind_by = None                                          # unread: never freshen
+        fresh, fwhy = freshen(pr, test_failed, comments, files, red, carried, reviews, commits, behind_by)
         if fresh:
             if dry:
                 return "#%d would be brought up to main: %s%s" % (number, fwhy, note)
             gh("-X", "PUT", "repos/%s/pulls/%d/update-branch" % (repo, number), "-f", "expected_head_sha=" + head)
-            return "#%d brought up to main from %s (behind, `test` failed): %s%s" % (number, head[:8], fwhy, note)
+            return "#%d brought up to main from %s (%d behind, `test` failed): %s%s" % (number, head[:8], behind_by, fwhy, note)
         return "#%d left alone: %s%s" % (number, why, note)
     if dry:
         return "#%d would merge: %s%s" % (number, why, note)

@@ -375,10 +375,11 @@ or elsewhere says otherwise, this section governs.
    carries across it only when every commit since the cleared SHA is a clean merge of main (its second parent on main)
    or only rebuilt a generated status file; any PR edit pushed on top needs a fresh verdict (`only_main_merges`; Sam,
    2026-12-11).
-   **Known bug (S794, 2026-12-11): `freshen()` keys on `mergeable_state == "behind"`, which GitHub never reports here**
-   (no require-up-to-date rule: #4590 at `behind_by` 4 read `unstable`, #4552 at 61 read `clean`), so it has not fired.
-   The follow-up keys on the compare API's `behind_by > 0`
+   **It keys on the compare API's `behind_by > 0` (S795, 2026-12-11).** The first build keyed on `mergeable_state ==
+   "behind"`, which GitHub reports only under a require-up-to-date rule this repo does not have (#4590 at `behind_by`
+   4 read `unstable`, #4552 at 61 read `clean`), so it never fired
    ([`methodology-mergeable-state-behind-needs-the-up-to-date-rule`](../kb-notes/methodology-mergeable-state-behind-needs-the-up-to-date-rule.md)).
+   An unread count never freshens.
    A label or a re-run does not refresh the merge; only a branch update does
    ([`methodology-a-rerun-tests-the-original-merge`](../kb-notes/methodology-a-rerun-tests-the-original-merge.md)).
    **The gate's terms (Sam's concern, 2026-12-11: *"we stop all jobs to fix the fixes that stopped the jobs"*):** a new

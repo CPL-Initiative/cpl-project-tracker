@@ -462,17 +462,24 @@ check("main_is_red reads every status (no status=completed filter), so it sees t
       "status=completed" not in open(os.path.join(HERE, "..", "scripts", "cobix_merge.py")).read().split(
           "def main_is_red", 1)[1].split("\ndef ", 1)[0])
 
+_src0 = open(os.path.join(HERE, "..", "scripts", "cobix_merge.py")).read()
 # Freshening a stale, cleared PR (Sam, 2026-12-11, relayed by S793; worked case #4552).
-f = lambda pr=None, failed=True, comments=OK, files=HI, red=False, carried=never, commits=(H, OLD): \
-    M.freshen(pr or PR(mergeable_state="behind"), failed, comments, list(files), red, carried, [], list(commits))  # noqa: E731
+f = lambda pr=None, failed=True, comments=OK, files=HI, red=False, carried=never, commits=(H, OLD), behind=4: \
+    M.freshen(pr or PR(mergeable_state="unstable"), failed, comments, list(files), red, carried, [], list(commits),
+              behind)  # noqa: E731
 check("freshens: behind main, `test` failed, cleared on the head", f()[0], f())
 check("freshens: a carried clearance (the head only merged main since)", f(comments=[C(V(OLD))], carried=lambda s: True)[0])
-check("holds: not behind (clean or unstable)", not f(pr=PR(mergeable_state="unstable"))[0])
+check("freshens on behind_by, whatever mergeable_state reads (S794: #4590 read unstable, #4552 clean)",
+      f(pr=PR(mergeable_state="clean"))[0] and f(pr=PR(mergeable_state="unstable"))[0])
+check("holds: not behind main (behind_by 0)", not f(behind=0)[0])
+check("holds: behind_by unread (None) fails open, never freshens", not f(behind=None)[0])
 check("holds: `test` has not failed (still running or green)", not f(failed=False)[0])
 check("holds: main is red", not f(red=True)[0])
 check("holds: no clearance on a high-risk PR", not f(comments=[])[0])
-check("holds: labeled hold", not f(pr=PR(mergeable_state="behind", labels=[{"name": "hold"}]))[0])
-check("holds: a draft", not f(pr=PR(mergeable_state="behind", draft=True))[0])
+check("holds: labeled hold", not f(pr=PR(labels=[{"name": "hold"}]))[0])
+check("holds: a draft", not f(pr=PR(draft=True))[0])
+check("run() reads behind_by from the compare API, main...head",
+      '"repos/%s/compare/main...%s" % (repo, head)' in _src0 and '.get("behind_by")' in _src0)
 _src = open(os.path.join(HERE, "..", "scripts", "cobix_merge.py")).read()
 check("it freshens through update-branch pinned to the head, never a merge of the PR",
       '"repos/%s/pulls/%d/update-branch"' in _src and '"expected_head_sha=" + head' in _src)
