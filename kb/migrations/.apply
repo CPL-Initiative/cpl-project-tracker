@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-11_s793_subjects_musc_moves.sql
-name=s793_subjects_musc_moves
+file=kb/migrations/2026-12-10_s792_s791_cpl_memory_rows.sql
+name=s792_s791_cpl_memory_rows
