@@ -901,6 +901,37 @@ def undo_procedure(procedure, cur, now=None, out=print):
     return {"removed": len(removed), "already_folded": folded, "receipt": path}
 
 
+def classifier_record(classify_n, need, calls, spend, titles_answered, at):
+    """The report's classifier_run, written on every run. A null here once meant both "did not run" and "ran with
+    nothing to ask" (S794: null on every run Dec 9 to 10, while all 18 waiting titles already held an answer under
+    the night's procedures and hints, so run() skipped the classifier). `ran` says whether a call was made and
+    `reason` why not, or how it went; `offered` is the titles needing an answer, `asked` those the $40 gate let
+    through. `answered` counts the calls that came back without an error and `error_count` those that did not;
+    `errors` keeps the first five messages (the Exhibits tab's Blocked on COBI line reads it) and `first_error`
+    the first."""
+    errs = [c["error"] for c in calls if c.get("error")]
+    answered = sum(1 for c in calls if not c.get("error"))
+    if not classify_n:
+        reason = "the run asked the classifier about 0 titles (--classify 0: the rule procedures only)"
+    elif not need:
+        reason = ("nothing to ask: every waiting title no rule settles already has an answer under tonight's "
+                  "procedures and hints")
+    elif spend.get("refused") and not calls:
+        reason = "held: " + spend["refused"]
+    elif errs and not answered:
+        reason = "failed: every one of %d calls returned an error; the first: %s" % (len(calls), errs[0])
+    elif errs:
+        reason = "ran with errors: %d of %d calls failed; their titles wait for the next night" % (len(errs), len(calls))
+    elif spend.get("refused"):
+        reason = "ran, then held: " + spend["refused"]
+    else:
+        reason = "ran: %d calls answered" % answered
+    return {"ran": bool(calls), "reason": reason, "at": at, "offered": len(need),
+            "asked": spend.get("asked", 0), "calls": len(calls), "answered": answered,
+            "titles_answered": titles_answered, "error_count": len(errs), "first_error": errs[0] if errs else None,
+            "errors": errs[:5], "cost_usd": cost_usd(calls), "spend": spend}
+
+
 # ── the run ──────────────────────────────────────────────────────────────────
 
 def run(classify_n=0, dry_run=False, key=None, call=post, now=None, catalog=True, save=None, cur=None,
@@ -949,6 +980,7 @@ def run(classify_n=0, dry_run=False, key=None, call=post, now=None, catalog=True
         r not in records or (as_proposal(records[r])["confidence"] < SURE and (
             records[r].get("rules") != phash or asked_with(r) != hints_key(hints.get(r, [])))))]
     calls = []
+    got_n = 0    # titles the classifier answered this run
     spend = {}   # the gate's estimate, the meter's count, and why the classifier was held, when it was
     if classify_n and need:
         if not key:
@@ -965,6 +997,7 @@ def run(classify_n=0, dry_run=False, key=None, call=post, now=None, catalog=True
         rows = [classifier_row(r, cards[r].get("colleges"), raw_meta.get(r) or {}, hints.get(r, []))
                 for r in ask]
         got, calls, spend = ask_classifier(rows, rules, key, call=call)
+        got_n = len(got)
         stamp = (now or datetime.now(timezone.utc)).strftime("%Y-%m-%d")
         for raw, rec in got.items():
             records[raw] = dict(rec, rules=phash, hints=hints_key(hints.get(raw, [])), asked=stamp)
@@ -1054,9 +1087,7 @@ def run(classify_n=0, dry_run=False, key=None, call=post, now=None, catalog=True
                                    "and every procedure above.", source={"who": "Sam", "date": "2026-10-18",
                                    "words": "have you classify and complete common exhibit titles"},
                               **by_proc["classifier"])],
-        "classifier_run": {"calls": len(calls), "answered": sum(1 for c in calls if not c["error"]),
-                           "errors": [c["error"] for c in calls if c["error"]][:5],
-                           "cost_usd": cost_usd(calls), "spend": spend} if (calls or spend) else None,
+        "classifier_run": classifier_record(classify_n, need, calls, spend, got_n, gen),
         "needs_you": sorted(needs_you, key=lambda n: (-len(n.get("colleges") or []), n["raw_title"])),
     }
     stage = {
@@ -1169,11 +1200,20 @@ def main():
                          run_id=os.environ.get("GITHUB_RUN_ID", ""))
     # A classifier the gate or the hard stop held: the rule procedures, the save and the rebuilds after this step
     # still run, and cer-procedures.yml's last step ends the job red on this output (S655, card 10).
-    held = ((report or {}).get("classifier_run") or {}).get("spend", {}).get("refused")
+    cr = (report or {}).get("classifier_run") or {}
+    held = (cr.get("spend") or {}).get("refused")
+    # A call that failed is said in the log and the step summary, and a run whose every call failed ends red (the
+    # workflow's last step), so a failure never reads as a quiet night (S794).
+    failed = bool(cr.get("calls")) and not cr.get("answered")
+    if cr.get("error_count"):
+        print("::%s::classifier: %d of %d calls failed; the first: %s"
+              % ("error" if failed else "warning", cr["error_count"], cr["calls"], cr.get("first_error")), flush=True)
+    print("classifier_run: %s" % cr.get("reason"))
     out = os.environ.get("GITHUB_OUTPUT")
     if out:
         with open(out, "a") as fh:
             fh.write("classifier_held=%s\n" % ("true" if held else "false"))
+            fh.write("classifier_failed=%s\n" % ("true" if failed else "false"))
 
 
 if __name__ == "__main__":

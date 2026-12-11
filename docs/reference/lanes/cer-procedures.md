@@ -1,7 +1,7 @@
 ---
 title: "CER procedures and the simpler CER tab — lane state"
 created: 2026-10-18
-updated: 2026-12-07
+updated: 2026-12-11
 tags: [reference, roadmap-lane, cer, exhibit-canonicalization]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -43,6 +43,8 @@ rows retired at their recheck, every title holding a subject (worklist `no_subje
 **The Credentials area cleanup (S766):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S776 checkpoint)*.
 
 **The classifier's HTTP 413 (2026-11-07 to #2925, S604) and the procedures report's Pages fix (#2924):** `docs/exhibit_canonicalization_lessons.md`, *Moved from the lane (S640)*. Read each nightly report's `classifier_run.answered` and `errors`.
+
+**`classifier_run` is written on every run (S794, 2026-12-11):** it read null on the Dec 9 and Dec 10 runs because all 18 waiting titles already held an answer under the night's procedures and hints, so the run asked nothing and wrote null, which also stood for "did not run". `classifier_record` in `kb/_cer_procedures.py` now always writes `ran`, `reason`, `at`, `offered`, `asked`, `answered` (calls), `titles_answered`, `error_count`, `first_error` and `errors`; a run whose every call fails ends red (`classifier_failed`). Guarded in `tests/cer_procedures_test.py`.
 
 ## Titles that have left MAP (S678, 2026-11-17; nightly, Rename and Combine, the guard, S679)
 
