@@ -8,3 +8,12 @@ Copied from the COBIx box so Sky can reach them. Paths on the box map here:
 - /workspace/commons-bots/courses/top500-queue-priority-2026-12-10.md and top500_union_by_college.csv -> courses/
 
 Reference only. Not for merging to main.
+
+## Added 5:55 PM PT: Courses unfold-and-await-re-mint rule
+| Box path | Branch path |
+|---|---|
+| /workspace/commons-bots/courses/unfold-rule-handoff-2026-12-10.md | handoffs/20261210/courses/unfold_rule/unfold-rule-handoff-2026-12-10.md |
+| /workspace/commons-bots/courses/unfold-awaiting-remint-impact-2026-12-10.md | handoffs/20261210/courses/unfold_rule/unfold-awaiting-remint-impact-2026-12-10.md |
+| /workspace/commons-bots/courses/evidence/unfold_awaiting_remint_2026-12-10/ (summaries, CSVs, scripts) | handoffs/20261210/courses/unfold_rule/evidence/ |
+
+The gh/, src/ and tree files were left out because they're copies of main at 1e9b4d78eb.

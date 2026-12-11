@@ -1,0 +1,159 @@
+{
+ "Citrus batch": {
+  "mids": 89,
+  "courses": 89,
+  "outcomes": {
+   "singleton: not a fold, re-key only": 49,
+   "fold": 40
+  },
+  "cid_ccn_mids": 13,
+  "in_top500_567": 12,
+  "in_top500_585": 12,
+  "refs": {
+   "exhibit_articulations": 12,
+   "kb_curation_rows": 35,
+   "merged_into_this_card": 31,
+   "this_card_merged_into_another": 18,
+   "in_promotions": 9,
+   "in_pattern_fold_files": 4,
+   "blast_radius_listed": 28,
+   "coci_lookup_rows": 560,
+   "hunts": 0,
+   "priority_items": 0,
+   "ccr_doubt": 0,
+   "commons_data": 0
+  },
+  "mids_with_ref": {
+   "exhibit_articulations": 7,
+   "kb_curation_rows": 35,
+   "merged_into_this_card": 11,
+   "this_card_merged_into_another": 18,
+   "in_promotions": 9,
+   "in_pattern_fold_files": 4,
+   "blast_radius_listed": 28,
+   "coci_lookup_rows": 89,
+   "hunts": 0,
+   "priority_items": 0,
+   "ccr_doubt": 0,
+   "commons_data": 0
+  }
+ },
+ "G2 recoded since filing, M-ID still on old code": {
+  "mids": 2079,
+  "courses": 2641,
+  "outcomes": {
+   "fold": 340,
+   "singleton: not a fold, re-key only": 1613,
+   "fold retired entirely": 126
+  },
+  "cid_ccn_mids": 108,
+  "in_top500_567": 15,
+  "in_top500_585": 15,
+  "refs": {
+   "exhibit_articulations": 81,
+   "kb_curation_rows": 812,
+   "merged_into_this_card": 345,
+   "this_card_merged_into_another": 719,
+   "in_promotions": 125,
+   "in_pattern_fold_files": 19,
+   "blast_radius_listed": 257,
+   "coci_lookup_rows": 3658,
+   "hunts": 2,
+   "priority_items": 0,
+   "ccr_doubt": 0,
+   "commons_data": 0
+  },
+  "mids_with_ref": {
+   "exhibit_articulations": 48,
+   "kb_curation_rows": 812,
+   "merged_into_this_card": 79,
+   "this_card_merged_into_another": 719,
+   "in_promotions": 106,
+   "in_pattern_fold_files": 6,
+   "blast_radius_listed": 257,
+   "coci_lookup_rows": 2079,
+   "hunts": 1,
+   "priority_items": 0,
+   "ccr_doubt": 0,
+   "commons_data": 0
+  }
+ },
+ "Saddleback TRVL to TOUR (held)": {
+  "mids": 8,
+  "courses": 8,
+  "outcomes": {
+   "held: re-key singleton (curation merge card follows)": 8
+  },
+  "cid_ccn_mids": 0,
+  "in_top500_567": 0,
+  "in_top500_585": 0,
+  "refs": {
+   "exhibit_articulations": 2,
+   "kb_curation_rows": 5,
+   "merged_into_this_card": 0,
+   "this_card_merged_into_another": 5,
+   "in_promotions": 0,
+   "in_pattern_fold_files": 0,
+   "blast_radius_listed": 0,
+   "coci_lookup_rows": 8,
+   "hunts": 2,
+   "priority_items": 0,
+   "ccr_doubt": 0,
+   "commons_data": 0
+  },
+  "mids_with_ref": {
+   "exhibit_articulations": 2,
+   "kb_curation_rows": 5,
+   "merged_into_this_card": 0,
+   "this_card_merged_into_another": 5,
+   "in_promotions": 0,
+   "in_pattern_fold_files": 0,
+   "blast_radius_listed": 0,
+   "coci_lookup_rows": 8,
+   "hunts": 2,
+   "priority_items": 0,
+   "ccr_doubt": 0,
+   "commons_data": 0
+  }
+ },
+ "WEXP cleanup B": {
+  "mids": 51,
+  "courses": 67,
+  "outcomes": {
+   "singleton: not a fold, re-key only": 29,
+   "fold": 20,
+   "fold retired entirely": 2
+  },
+  "cid_ccn_mids": 4,
+  "in_top500_567": 2,
+  "in_top500_585": 2,
+  "refs": {
+   "exhibit_articulations": 2,
+   "kb_curation_rows": 14,
+   "merged_into_this_card": 11,
+   "this_card_merged_into_another": 12,
+   "in_promotions": 4,
+   "in_pattern_fold_files": 0,
+   "blast_radius_listed": 9,
+   "coci_lookup_rows": 2337,
+   "hunts": 0,
+   "priority_items": 0,
+   "ccr_doubt": 0,
+   "commons_data": 0
+  },
+  "mids_with_ref": {
+   "exhibit_articulations": 2,
+   "kb_curation_rows": 14,
+   "merged_into_this_card": 3,
+   "this_card_merged_into_another": 12,
+   "in_promotions": 3,
+   "in_pattern_fold_files": 0,
+   "blast_radius_listed": 9,
+   "coci_lookup_rows": 51,
+   "hunts": 0,
+   "priority_items": 0,
+   "ccr_doubt": 0,
+   "commons_data": 0
+  }
+ }
+}

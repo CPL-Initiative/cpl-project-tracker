@@ -1,0 +1,341 @@
+{
+ "TRVL held set (12 cards + 4 outside members)": {
+  "mids": 16,
+  "total_refs": {
+   "artic": 2,
+   "cur_row": 13,
+   "cur_merge_pointer_in": 9,
+   "cur_is_merged_source": 9,
+   "promotions": 0,
+   "blast": 0,
+   "rank_pool": 0,
+   "rank_top500": 0,
+   "hunts": 4,
+   "prio": 0,
+   "doubt": 0,
+   "commons_data": 0,
+   "foldrulings": 0,
+   "cw": 0,
+   "lookup_rows": 12,
+   "cid_pattern_from": 0
+  },
+  "mids_with_ref": {
+   "cur_row": 13,
+   "cur_is_merged_source": 9,
+   "lookup_rows": 12,
+   "cur_merge_pointer_in": 4,
+   "artic": 2,
+   "hunts": 3
+  }
+ },
+ "WEXP A1 (9 old ids)": {
+  "mids": 9,
+  "total_refs": {
+   "artic": 0,
+   "cur_row": 0,
+   "cur_merge_pointer_in": 0,
+   "cur_is_merged_source": 0,
+   "promotions": 0,
+   "blast": 0,
+   "rank_pool": 0,
+   "rank_top500": 0,
+   "hunts": 0,
+   "prio": 0,
+   "doubt": 0,
+   "commons_data": 0,
+   "foldrulings": 0,
+   "cw": 0,
+   "lookup_rows": 11,
+   "cid_pattern_from": 0
+  },
+  "mids_with_ref": {
+   "lookup_rows": 9
+  }
+ },
+ "WEXP A1 (9 new ids)": {
+  "mids": 9,
+  "total_refs": {
+   "artic": 0,
+   "cur_row": 0,
+   "cur_merge_pointer_in": 0,
+   "cur_is_merged_source": 0,
+   "promotions": 0,
+   "blast": 0,
+   "rank_pool": 0,
+   "rank_top500": 0,
+   "hunts": 0,
+   "prio": 0,
+   "doubt": 0,
+   "commons_data": 0,
+   "foldrulings": 0,
+   "cw": 0,
+   "lookup_rows": 0,
+   "cid_pattern_from": 0
+  },
+  "mids_with_ref": {}
+ },
+ "WEXP A2 + splits (CRIM M10HY, WEXP M10HY, WEXP M10CZ, HORT M1106, CRIM M1330, HORT M10KU, CRIM M10HX, CRIM M10HZ)": {
+  "mids": 8,
+  "total_refs": {
+   "artic": 0,
+   "cur_row": 5,
+   "cur_merge_pointer_in": 3,
+   "cur_is_merged_source": 3,
+   "promotions": 0,
+   "blast": 0,
+   "rank_pool": 0,
+   "rank_top500": 0,
+   "hunts": 1,
+   "prio": 0,
+   "doubt": 0,
+   "commons_data": 0,
+   "foldrulings": 0,
+   "cw": 0,
+   "lookup_rows": 5,
+   "cid_pattern_from": 0
+  },
+  "mids_with_ref": {
+   "cur_row": 5,
+   "cur_is_merged_source": 3,
+   "lookup_rows": 5,
+   "hunts": 1,
+   "cur_merge_pointer_in": 2
+  }
+ },
+ "Citrus batch (89 M-IDs whose prefix differs)": {
+  "mids": 89,
+  "total_refs": {
+   "artic": 12,
+   "cur_row": 35,
+   "cur_merge_pointer_in": 31,
+   "cur_is_merged_source": 18,
+   "promotions": 9,
+   "blast": 28,
+   "rank_pool": 19,
+   "rank_top500": 10,
+   "hunts": 0,
+   "prio": 0,
+   "doubt": 0,
+   "commons_data": 0,
+   "foldrulings": 0,
+   "cw": 0,
+   "lookup_rows": 560,
+   "cid_pattern_from": 4
+  },
+  "mids_with_ref": {
+   "cur_row": 35,
+   "cur_is_merged_source": 18,
+   "lookup_rows": 89,
+   "promotions": 9,
+   "blast": 28,
+   "cur_merge_pointer_in": 11,
+   "rank_pool": 19,
+   "rank_top500": 10,
+   "artic": 7,
+   "cid_pattern_from": 4
+  }
+ },
+ "Citrus batch (all 125)": {
+  "mids": 125,
+  "total_refs": {
+   "artic": 17,
+   "cur_row": 49,
+   "cur_merge_pointer_in": 31,
+   "cur_is_merged_source": 32,
+   "promotions": 25,
+   "blast": 38,
+   "rank_pool": 20,
+   "rank_top500": 10,
+   "hunts": 0,
+   "prio": 0,
+   "doubt": 0,
+   "commons_data": 0,
+   "foldrulings": 0,
+   "cw": 0,
+   "lookup_rows": 742,
+   "cid_pattern_from": 4
+  },
+  "mids_with_ref": {
+   "cur_row": 49,
+   "cur_is_merged_source": 32,
+   "lookup_rows": 125,
+   "promotions": 21,
+   "blast": 38,
+   "cur_merge_pointer_in": 11,
+   "rank_pool": 20,
+   "rank_top500": 10,
+   "artic": 9,
+   "cid_pattern_from": 4
+  }
+ },
+ "WEXP B (51 M-IDs whose prefix differs)": {
+  "mids": 51,
+  "total_refs": {
+   "artic": 2,
+   "cur_row": 14,
+   "cur_merge_pointer_in": 11,
+   "cur_is_merged_source": 12,
+   "promotions": 4,
+   "blast": 9,
+   "rank_pool": 5,
+   "rank_top500": 2,
+   "hunts": 0,
+   "prio": 0,
+   "doubt": 0,
+   "commons_data": 0,
+   "foldrulings": 0,
+   "cw": 0,
+   "lookup_rows": 2337,
+   "cid_pattern_from": 0
+  },
+  "mids_with_ref": {
+   "lookup_rows": 51,
+   "rank_pool": 5,
+   "cur_row": 14,
+   "cur_is_merged_source": 12,
+   "blast": 9,
+   "cur_merge_pointer_in": 3,
+   "rank_top500": 2,
+   "artic": 2,
+   "promotions": 3
+  }
+ },
+ "G2b (289)": {
+  "mids": 289,
+  "total_refs": {
+   "artic": 16,
+   "cur_row": 196,
+   "cur_merge_pointer_in": 187,
+   "cur_is_merged_source": 188,
+   "promotions": 2,
+   "blast": 70,
+   "rank_pool": 7,
+   "rank_top500": 4,
+   "hunts": 0,
+   "prio": 0,
+   "doubt": 0,
+   "commons_data": 0,
+   "foldrulings": 0,
+   "cw": 0,
+   "lookup_rows": 580,
+   "cid_pattern_from": 0
+  },
+  "mids_with_ref": {
+   "cur_row": 196,
+   "cur_is_merged_source": 188,
+   "blast": 70,
+   "lookup_rows": 289,
+   "promotions": 2,
+   "cur_merge_pointer_in": 18,
+   "rank_pool": 7,
+   "artic": 4,
+   "rank_top500": 4
+  }
+ },
+ "G2 (2,079)": {
+  "mids": 2079,
+  "total_refs": {
+   "artic": 81,
+   "cur_row": 812,
+   "cur_merge_pointer_in": 345,
+   "cur_is_merged_source": 719,
+   "promotions": 125,
+   "blast": 257,
+   "rank_pool": 70,
+   "rank_top500": 11,
+   "hunts": 2,
+   "prio": 0,
+   "doubt": 0,
+   "commons_data": 0,
+   "foldrulings": 0,
+   "cw": 0,
+   "lookup_rows": 3658,
+   "cid_pattern_from": 19
+  },
+  "mids_with_ref": {
+   "lookup_rows": 2079,
+   "cur_row": 812,
+   "cur_is_merged_source": 719,
+   "rank_pool": 70,
+   "cur_merge_pointer_in": 79,
+   "blast": 257,
+   "promotions": 106,
+   "artic": 48,
+   "cid_pattern_from": 6,
+   "rank_top500": 11,
+   "hunts": 1
+  }
+ },
+ "G3 upper bound (20,405)": {
+  "mids": 20405,
+  "total_refs": {
+   "artic": 1296,
+   "cur_row": 7398,
+   "cur_merge_pointer_in": 6543,
+   "cur_is_merged_source": 5741,
+   "promotions": 713,
+   "blast": 3354,
+   "rank_pool": 1219,
+   "rank_top500": 295,
+   "hunts": 21,
+   "prio": 3,
+   "doubt": 13,
+   "commons_data": 8,
+   "foldrulings": 0,
+   "cw": 3,
+   "lookup_rows": 47975,
+   "cid_pattern_from": 424
+  },
+  "mids_with_ref": {
+   "lookup_rows": 20404,
+   "promotions": 615,
+   "blast": 3354,
+   "cur_row": 7398,
+   "cur_is_merged_source": 5741,
+   "cid_pattern_from": 136,
+   "cur_merge_pointer_in": 1578,
+   "rank_pool": 1219,
+   "artic": 663,
+   "rank_top500": 295,
+   "prio": 3,
+   "doubt": 13,
+   "cw": 1,
+   "hunts": 12,
+   "commons_data": 4
+  }
+ },
+ "Named sets union (TRVL + Citrus 89 + WEXP B 51)": {
+  "mids": 156,
+  "total_refs": {
+   "artic": 16,
+   "cur_row": 62,
+   "cur_merge_pointer_in": 51,
+   "cur_is_merged_source": 39,
+   "promotions": 13,
+   "blast": 37,
+   "rank_pool": 24,
+   "rank_top500": 12,
+   "hunts": 4,
+   "prio": 0,
+   "doubt": 0,
+   "commons_data": 0,
+   "foldrulings": 0,
+   "cw": 0,
+   "lookup_rows": 2909,
+   "cid_pattern_from": 4
+  },
+  "mids_with_ref": {
+   "cur_row": 62,
+   "cur_is_merged_source": 39,
+   "lookup_rows": 152,
+   "promotions": 12,
+   "blast": 37,
+   "cur_merge_pointer_in": 18,
+   "rank_pool": 24,
+   "rank_top500": 12,
+   "artic": 11,
+   "hunts": 3,
+   "cid_pattern_from": 4
+  }
+ }
+}
