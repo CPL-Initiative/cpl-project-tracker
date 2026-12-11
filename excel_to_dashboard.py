@@ -6859,9 +6859,10 @@ def _college_gap_note(rows_sum, total_recs, no_college):
         return (f"The college rows add to {rows_sum:,}. The other {gap:,} of the {total_recs:,} "
                 f"statewide credit recommendations name no articulation college in MAP: they sit "
                 f"on exhibits no college has adopted yet{of_ccc}, so no college row holds them.")
+    named = f"{blank:,} name no articulation college, and " if blank else ""
     return (f"The credit recommendation rows add to {rows_sum:,}, not the {total_recs:,} "
-            f"statewide used for Share; {blank:,} name no articulation college, and the source "
-            f"does not say where the other {gap - blank:,} sit.")
+            f"statewide used for Share; {named}the source does not say where the other "
+            f"{gap - blank:,} sit.")
 
 
 def build_exhibit_analysis_tables(exhibit_data):

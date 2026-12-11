@@ -33,7 +33,7 @@
     '.exhibit-card-t7 .t7-notes { padding: 0.5rem 1rem 0.3rem; font-size: 0.72rem; color: var(--text-muted); }',
     '.exhibit-card-t7 .t7-notes p { margin: 0.15rem 0; max-width: var(--cpl-measure, none); }',
     '.exhibit-card-t7 .t7-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }',
-    '.exhibit-card-t7 button.t7-sort { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }',
+    '.exhibit-card-t7 button.t7-sort { background: none; border: 0; padding: 0; margin: 0; min-height: 24px; min-width: 24px; text-align: inherit; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }',
     '.exhibit-card-t7 button.t7-sort:focus-visible, .exhibit-card-t7 .t7-grip:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }',
     '.exhibit-card-t7 th[aria-sort="ascending"] button.t7-sort::after { content: " (low to high)"; font-weight: 400; }',
     '.exhibit-card-t7 th[aria-sort="descending"] button.t7-sort::after { content: " (high to low)"; font-weight: 400; }',
@@ -138,7 +138,12 @@
       grip.setAttribute('role', 'separator');
       grip.setAttribute('aria-orientation', 'vertical');
       grip.setAttribute('aria-label', 'Resize the ' + label + ' column');
+      // A focusable separator carries its value (WCAG 4.1.2; axe aria-required-attr):
+      // the column's width in pixels, kept current by setWidth.
+      grip.setAttribute('aria-valuemin', '48');
+      grip.setAttribute('aria-valuemax', '1200');
       grip.tabIndex = 0;
+      col._t7grip = grip;
       th.appendChild(grip);
       wireGrip(grip, col, table);
     }
@@ -173,6 +178,7 @@
         total -= over;
       }
     }
+    cols.forEach(syncGrip);
     table.insertBefore(cg, table.firstChild);
     table.style.tableLayout = 'fixed';
     if (total) table.style.minWidth = total + 'px';
@@ -181,10 +187,16 @@
     for (var q = 0; q < names.length; q++) if (!names[q].title) names[q].title = names[q].textContent.trim();
   }
 
+  function syncGrip(col) {
+    var g = col._t7grip;
+    if (g) g.setAttribute('aria-valuenow', String(parseInt(col.style.width, 10) || 0));
+  }
+
   function setWidth(col, table, w) {
     var old = parseInt(col.style.width, 10) || 0;
-    var nw = Math.max(48, Math.round(w));
+    var nw = Math.min(1200, Math.max(48, Math.round(w)));
     col.style.width = nw + 'px';
+    syncGrip(col);
     var mw = parseInt(table.style.minWidth, 10) || 0;
     if (mw) table.style.minWidth = (mw - old + nw) + 'px';
   }

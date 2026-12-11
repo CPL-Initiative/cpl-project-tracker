@@ -95,6 +95,15 @@ block("tables", () => {
   const before = parseInt(col.style.width, 10);
   ths[2].querySelector(".t7-grip").dispatchEvent(new w.KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
   check("the arrow key widens the column", parseInt(col.style.width, 10) === before + 16);
+  // npm run a11y, 2026-12-11: a focusable separator needs aria-valuenow (axe
+  // aria-required-attr), and each sort word is a 24px target (WCAG 2.5.8).
+  const grip = ths[2].querySelector(".t7-grip");
+  check("each grip carries its column's width as aria-valuenow, kept current",
+    grip.getAttribute("aria-valuenow") === String(before + 16)
+    && [...d.querySelectorAll(".t7-grip")].every(g => /^\d+$/.test(g.getAttribute("aria-valuenow") || ""))
+    && grip.getAttribute("aria-valuemin") === "48" && grip.getAttribute("aria-valuemax") === "1200");
+  const t7css = d.getElementById("cpl-t7-tables-css").textContent;
+  check("a sort word is at least 24px tall and wide", /button\.t7-sort \{[^}]*min-height: 24px; min-width: 24px;/.test(t7css));
 });
 
 const D = {
