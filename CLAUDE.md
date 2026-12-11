@@ -497,7 +497,7 @@ against, and the toggle history are in
   comment says "No blockers" and names the current head SHA (a low-risk PR: the Ready line), or a head whose later commits only merged `main` or rebuilt
   generated status files; never on silence, an older head's own change, or another login. It supersedes the signed-in
   Commons rule in scope for the merge. Merge on `clean`, `unstable` or `behind`; never merge `main` in first (only on a
-  real conflict, pushed once), never push to a cleared PR (a follow-up is a new small PR), and no PR commits a generated
+  real conflict, pushed once; the workflow freshens a cleared PR whose `test` failed behind main, Sam, 2026-12-11), never push to a cleared PR (a follow-up is a new small PR), and no PR commits a generated
   status file (`commons_data.json`, `priority_items.json`, `collect_hunts.json`: main builds them). A load runs after the
   merge. Squash; branches auto-delete (never `git push origin --delete`); never force-push `main`. Wording, the COR-wave
   rule, the fast set, the COBIx merge workflow: [`branch_policy`](docs/reference/branch_policy.md#every-tracker-pr-sam-2026-11-30), [Dec 3](docs/reference/branch_policy.md#ending-the-reviewmerge-loop-sam-2026-12-03).
