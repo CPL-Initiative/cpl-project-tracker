@@ -1158,3 +1158,18 @@ Riverside's Colleague is the only other schedule system on file; no other colleg
 - **MUSC:** #4572 merged the 16 decisions and the dry run; #4578 (`.apply`) and #4581 (the unfold apply, 24 courses, alias map in `ALIAS_MAPS`, a 3-pointer delete) are open.
 - **Count to the root.** VNRS's dry run (#4579) finds 125 courses in other-discipline folds, not the 74 first counted, because `merge_into` is followed to the root; 80 unfold, 24 exempt, 21 held.
 - **ACCT waits** for VNRS and for COBIx's full 567-id top-500 list (asked on #4572).
+
+## S795 (SkyFinch, 2026-12-11): the MUSC unfold, applied and re-keyed
+
+- **Order that worked:** the unfold PR (#4581) merged with its alias map in `ALIAS_MAPS`; a separate `.apply` PR
+  (#4607) carried the migration with a `pre_apply_read` on its receipt (a fresh live read at ~18:20Z matched the plan,
+  0 person rows); `supabase-migrate` applied it from `main`; the read-back showed 0 `merge_into` pointers on the three
+  MUSI ids; then `supabase-rekey.yml` with the MUSC alias map moved 9 pairs, measured before and after (4 self-keys and
+  3 pointers moved from the old ids to the new ones).
+- **The re-key skips a split's kept id.** `kb/_rekey_kb_curation_supabase.py` takes only pairs where `new_id != old_id`,
+  so a split that keeps its old id writes nothing for it; count pairs from the map's changed entries, not its length.
+- **An assertion waits for the rebuild.** Asserting Commercial Music's modal code as MUSC in
+  `tests/ccr_rules_g_m_test.py` failed before the re-key and the daily rebuild (the modal read `None`); it stays
+  `in (None, "MUSC")` until `daily-dashboard` rebuilds, then tightens.
+- **A migration header comes from its generator.** The VNRS header line on Crafton Hills VNUR/N (a noncredit code of
+  its own, filed whole) went into `render_sql` in `kb/_subject_unfold.py` (#4608), never a hand edit of the SQL.

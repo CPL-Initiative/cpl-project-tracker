@@ -26,10 +26,7 @@ related:
 minutes), so the box survives a wrong code and a re-mount, with *Use a different email* to start over. **NEXT:** (1)
 Sam tests it live: request a code, type a wrong one, the box stays. (2) COBIx's follow-up: the local 15 minutes can
 refuse a code Supabase still takes (GoTrue's default life is 3,600 s), so match the Auth setting or let the server
-decide; the confirm page's fallback restarts the clock when the page opens. **#4600 (open, COBIx No blockers on
-`f2fbffd7`):** `#signin-confirm` becomes a solid card on a new `--scrim` token (both HTMLs, light and dark), in Source
-Sans 3, with a filled `--cobalt` Sign in button. Sam asked for it (2026-12-11), a deliberate exception to underlined-word
-controls. Guards `tests/signin_confirm_card.test.js` (19). It needs its Ready line once `test` is green.
+decide; the confirm page's fallback restarts the clock when the page opens. **The confirm card (#4600, merged S795):** a solid card on the `--scrim` token with a filled `--cobalt` Sign in button, Sam's deliberate exception to underlined-word controls (2026-12-11); guards `tests/signin_confirm_card.test.js`. **#4609 (merged S795, at Sam's ask):** a Close word in the card's corner, Escape and a scrim click all call `closeConfirm()`, so a failed link never traps the reader; `.cobi-rsi-confirm-go[hidden]{display:none}` hides the dead Sign in when the code fallback opens; `.cobi-rsi-code` is 13ch, so all 8 digits show. Guards `tests/signin_confirm_close.test.js` (12). Checked in Playwright at phone width: Close contrast 11.4:1 light and dark, 24px tall. **NEXT (3), optional:** COBIx's non-blocking note on #4609: the card neither traps focus nor makes the page behind it inert.
 
 **A sign-in lasts 30 days in the browser (SkyCartwheel, S622, 2026-11-09).** Sam, in session, on the funding door:
 *"how long with the reviewers access persist? hopefully for some time"*; then *"30 days sounds good"* and *"everyone if

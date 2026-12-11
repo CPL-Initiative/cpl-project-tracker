@@ -320,3 +320,18 @@ its receipt), #4152 (the ESL monthly pass), and the carried #4122, #4120 and #41
 - **The auto-mode classifier refuses a combined command.** A cancel plus update-branch in one Bash call was denied
   twice; the same update-branch calls one by one went through, and Sam later granted the combined command once.
 
+
+## S795 (SkyFinch, 2026-12-11): the `behind` fix, and a red check after the clear
+
+- **The gate's freshen keys on the compare API now (#4606).** `freshen()` ran only on `mergeable_state == "behind"`,
+  which GitHub reports only under a require-up-to-date rule this repo does not set, so it never fired. It now reads
+  `repos/.../compare/main...<head>` and freshens when `behind_by > 0` and `test` failed; a compare error gives `None`,
+  which never freshens (fail open). Tests in `tests/cobix_merge_test.py` hold it at 0 and at `None`.
+- **A PR's own data change can turn its lints red.** #4581's universe edits staled `kb/side_by_side.json` and
+  `prototype/ccr_remint_blast.json` (lints 5 and 6); #4566's handoff `Spend:` line staled
+  `kb/reference/model_spend_daily.json` (lints 3). The fix is the PR's own rebuild, pushed once, then a direct ask for
+  COBIx's re-review; it carried the verdict both times.
+- **Read a check's newest run before calling a PR red.** COBIx corrected #4552: its failure was the older 13:22Z run and
+  the 15:18Z run passed. A PR's check list keeps every run; only the newest on the current head counts.
+- **Cancel only stale `main` runs to free runners.** Four queued `main` JS test runs were canceled (the newest kept);
+  the classifier refused the loop until Sam granted that exact command once.

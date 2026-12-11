@@ -1,3 +1,8 @@
+---
+superseded: true
+superseded_by: session_796_handoff.md
+---
+
 # Session 795 handoff (from SkyWren, S794, Dec 11, 2026)
 
 You are Session 795, **SkyFinch**. S794 (SkyWren) ran Sam's session: it fixed a red `main`, landed the merge gate's
