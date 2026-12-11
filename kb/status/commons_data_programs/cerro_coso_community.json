@@ -1,4 +1,4 @@
-{"schema":1,"college":"Cerro Coso Community College","slug":"cerro_coso_community","basis":"live","census_at":"2026-12-10 23:57Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Cerro Coso Community College","slug":"cerro_coso_community","basis":"live","census_at":"2026-12-11 08:45Z","correction_rules":true,"programs":[
 {"cn":"18557","title":"Liberal Arts: Arts & Humanities","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"18558","title":"Liberal Arts: Mathematics & Science","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"18559","title":"Liberal Arts: Social & Behavioral Sciences","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},

@@ -1,0 +1,39 @@
+{
+ "round": "calbright-catalog-2026-12-11",
+ "session": "S793",
+ "ruling": "Sam, in session, 2026-12-11: \"Flag 41215 and 42862 as possibly COCI-only.\"",
+ "source": "kb/program_requirements_handover/calbright_credit_2026-27/coci_not_in_catalog.json",
+ "label": "active on the CO curriculum inventory but not in the current college catalog",
+ "flag": "coci_only_not_in_catalog",
+ "letter": "D",
+ "bar": 20,
+ "rule": "the college's whole current catalog was read (a hand-over of the full PDF) and printed nothing for the program; read ahead of the Nov 28 round, whose letter C rested on no catalog to check",
+ "totals": {
+  "n": 2,
+  "colleges": 1
+ },
+ "programs": [
+  {
+   "college": "Calbright College Credit",
+   "slug": "calbright_credit",
+   "cn": "41215",
+   "title": "Transition to Technology: IT Help Desk Technician",
+   "award": "Noncredit program",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "evidence": "the college's whole 2026-27 catalog (102 pages, sha256 2667bbe5...) prints no page for this program; its state course list is IT530, IT531"
+  },
+  {
+   "college": "Calbright College Credit",
+   "slug": "calbright_credit",
+   "cn": "42862",
+   "title": "Licensed Vocational Nursing (LVN) Program",
+   "award": "Noncredit program",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "evidence": "the college's whole 2026-27 catalog (102 pages, sha256 2667bbe5...) prints no page for this program; its state course list is LVN501, LVN502, LVN503, LVN504"
+  }
+ ]
+}

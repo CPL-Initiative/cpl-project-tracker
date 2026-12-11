@@ -1,7 +1,7 @@
 ---
 title: cpl-project-tracker docs — Index
 created: 2026-05-27
-updated: 2026-12-10
+updated: 2026-12-11
 tags: [meta, index, obsidian-target]
 kb-status: internal
 obsidian-folder: cpl-project-tracker
@@ -68,12 +68,12 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Lane | Docs | Catalog |
 |---|---:|---|
 | Doctrine (behavior-shaping) | 6 | [`catalog/doctrine.md`](catalog/doctrine.md) |
-| KB notes | 619 | [`catalog/kb-notes.md`](catalog/kb-notes.md) |
+| KB notes | 620 | [`catalog/kb-notes.md`](catalog/kb-notes.md) |
 | Lessons docs | 96 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 119 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 80 | [`catalog/reference.md`](catalog/reference.md) |
-| Session handoffs | 741 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1661** | |
+| Session handoffs | 742 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
+| **total** | **1663** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -124,6 +124,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- 2026-12-11 (S793 SkyLark, Sam's session, full checkpoint at WARN): #4570 (Chaffey outline reader), #4572 (MUSC decisions and unfold dry run), #4571 (Calbright catalog), #4576 and #4561 (fixes-main) recorded; Sam's four rulings (Chaffey reader exception, statewide MUSC/VNRS/ACCT moves and the unfold rule, Path to 2030, Calbright 38573) in the CSR, harvest and Commons lanes; CSR and harvest lanes compacted (verbatim in `roadmap_archive_9`); 9 memory rows drafted as `kb/receipts/cpl_memory_s793_rows_2026-12-11.sql`; KB note `methodology-a-live-trial-catches-what-a-clean-fixture-hides`; handoff 794 (SkyWren).
 - 2026-12-10 (S792 SkyFinch, Sam's session, full checkpoint's documents after S791's emergency handoff #4547): S791's #4523, #4527, #4528, #4531, #4536 to #4541, #4543 to #4546 recorded in the funding, library, harvest and Commons lanes; the four lanes compacted under 20,000 bytes (retired text verbatim in `cpl_funding_lessons_archive_5`, `library_lessons_archive_3`, `roadmap_archive_9`); `kb/README.md` names `retired_titles.py`; cpl_memory rows drafted as a receipt for the conductor.
 - 2026-12-10 (S789 SkyKestrel, Sam's session, full checkpoint): #4498 and #4503 (queue_lock exits 2 on an unknown command), #4499 (smoke 16x, a forged x-forwarded-for held), #4500 and #4509 (Sierra's stored chats scrubbed, 8,132 and 90, none left), #4502 (Made for Student/Community), #4504 (Library upload only, Supabase Storage), #4506 (ask COBIx directly), #4507 (#4456); #4514 and #4515 open (backup drop record, pg_cron step 1). New KB note `playbook-a-declared-table-must-exist-before-the-file-runs`.
 - 2026-12-10 (S788 SkyHarrier, Sam's session, light checkpoint): #4468 (Sierra smoke 7t reads the Ironworker figure from the page's data, not a typed-in 31.5) and #4473 (fixes-main, the nosubj checks follow the live worklist) merged, then #4471 (harvest-gap-census after every outcomes load) and #4472 (outline sources found but not loaded, group M); #4479 (7t's figure stands alone) open; lessons S758-S759 moved to archive 10; handoff 789.
@@ -131,4 +132,3 @@ Authoritative external sources we've cached:
 - 2026-12-09 (S786 SkyFalcon, Sam's session, full checkpoint): #4440 (Cerritos showcase Rev 52), #4441 (Library on a magic-link sign-in), #4442 (library_check reads a showcase page), #4443 and #4445 (the mapped re-mint, dry run and apply: 564 pinned, DENT M1105 and COMP M1038 split), #4444 (the Ready-to-remint-as-mapped card), #4454 (fixes-main: SkyView payloads rebuilt). Lanes `program-requirements-harvest`, `common-subjects-reference`, `library` and `sierra-retrieval-corpus` compacted; handoff `session_787_handoff.md`.
 - 2026-12-09 (S785 SkyKiwi, Sam's session, light checkpoint): A2's daily build verified; #4416 (UA Local 342 and Iron Workers hunt rows retired; A3 waits on its list); the other S785 session's #4410 and #4418 (the Simple Syllabus reader). Handoff 786.
 - 2026-12-08 (S784 SkyTakahe, Sam's session, full checkpoint): #4400 (fixes-main, the WEXP pins read the synced state), #4401 (WEXP A2 dry run) and #4404 (applied: CRIM M10HY to WEXP M10HY; rekey run 48163732068, 0 rows live), #4402 (CPL Pathways Reading line, issue #4391), #4396 and #4397 (showcase); #4406 open; one KB note (a re-run tests the original merge); handoff 785 (SkyKiwi).
-- 2026-12-08 (S783 SkyHeron, Sam's session, light checkpoint at start): a checkpoint of S782's afternoon: #4370 and #4386 (Citrus objectives, 972 rows live), #4384 (Library part B) with apply #4387, #4385 (List panel follow-up). Lanes `commons`, `library`; handoff 784.
