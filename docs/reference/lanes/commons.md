@@ -1,7 +1,7 @@
 ---
 title: "The Commons — one tracking system for the common references, and a Commons dash — lane state"
 created: 2026-10-18
-updated: 2026-12-08
+updated: 2026-12-10
 tags: [reference, roadmap-lane, commons, program-requirements, cer, ccr, cr-reference, csr]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -49,22 +49,7 @@ on every item, milestones and parts, a run log. The list as it stood: [`docs/roa
 **Moved (S778):** #4297's paragraph (a ruled job waits on its PR), S777's Gavilan and Citrus IN PROGRESS block and COBIx's #4281 notes as they stood: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S778 checkpoint)*.
 **Moved (S785):** the #4336 and #4306 lines: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S785 checkpoint)*.
 **Moved (S783):** the #4326 and #4313 OPEN lines as S779 left them (#4326 merged): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S783 checkpoint)*.
-**LIVE (#4307, `4c8ee658`; #4323, `5c24b10e`; S779): Gavilan's PDF outlines loaded.** Read 47839879771, load run
-47919429196, receipt `kb/receipts/course_outcomes_gavilan_47919429196.json`: 1,014 inserted (545 SLO, 469 objective),
-13 skipped; a live SELECT (21:3xZ) finds 1,014 rows with that read run, all `pdf_outline_read` at confidence 90. The
-cut lives in `kb/_course_outcomes_pdf_cut.py`; `commons_cor_still_needed` accepts outlines that print none (Citrus).
-The 13 skips (11 C-numbered common courses, SPAN 23, PHIL 23 cut by `pdf_items_cut`) sit on
-`hunt-courses-gavilan-pdf-outlines-skipped` (recheck 2026-12-12). Undo:
-`select public.course_outcomes_delete_by_flag('pdf_outline_read', true)` (confirms 1,014 ids), then `false`.
-**Sam's ruling (Dec 7, 8:20 AM PT, relayed by COBIx on #4307):** Citrus
-SLOs on hold; objectives only, from its public CourseLeaf outlines. **LIVE (S782, #4370, #4386): Citrus objectives
-loaded,** 972 rows (6,967 objectives at 972 of 1,029 courses, 0 SLOs), load run 48100000869, receipt
-`kb/receipts/course_outcomes_citruscollege_48100000869.json` with its live SELECT (ids 116775 to 117746);
-`hunt-courses-citrus-objectives-load` retired. **LIVE (S783, #4389, #4390): 29 common-number courses** read from the catalog's C-less addresses, load run 48123222618, ids 117747 to 117775, live SELECT on the receipt; #4390 merged (`ecce8cd5`). **NEXT (Citrus):** 22 codes stay on `hunt-courses-citrus-common-number-404s` (recheck 2026-12-15) with reasons; `hunt-courses-citrus-outline-stubs` (6 pages).
-**MERGED (#4418, S785, issue #4409): the Simple Syllabus reader** (`kb/_simple_syllabus_read.py`), one syllabus per course (Sam, Dec 8 PM). Read 48193440338: Cerritos 930 courses (917 with SLOs, 30 with objectives; dry run 947 rows), Fresno City 1,424 (1,421 SLOs, 1,418 objectives; dry run 2,839 rows); person lines cut, `person_free` stops any. **LIVE (#4420 merged 06:30Z Dec 9; #4423 marks the failed run's rollback do-not-run):** Cerritos 947 rows (run 48207785293), Fresno City 2,839 (run 48208170496), live SELECT on each receipt; Cerritos left `queue.json`. `source_kind` admits only course_outline, catalog, other (test 12). Citrus SLOs wait on a CourseLeaf API (Sam, Dec 8, 2:15 PM PT): `hunt-courses-citrus-slos-wait-courseleaf-api`, recheck 2027-03-09.
-**Known, not addressed:** the nightly Commons click-through check has failed every night since Dec 1
-(`#coci-lookup/list/nomid`, `#exhibits/list/nosubj`); it is a scheduled monitor, not the merge gate. **Needs a
-person:** delete the never-merge branch `claude/priority-list-screens` (head 5165a8249) on GitHub.
+**LIVE (S779 to S785): Gavilan's PDF outlines (1,014 rows), Citrus objectives (972 rows) and 29 common-number courses, and the Simple Syllabus reader (Cerritos 947, Fresno City 2,839):** each load's receipt carries its live SELECT; the block as it stood: [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S792 checkpoint)*. **Open from it:** `hunt-courses-gavilan-pdf-outlines-skipped` (recheck 2026-12-12); `hunt-courses-citrus-common-number-404s` (22 codes, recheck 2026-12-15) and `hunt-courses-citrus-outline-stubs`; Citrus SLOs wait on a CourseLeaf API (`hunt-courses-citrus-slos-wait-courseleaf-api`, recheck 2027-03-09). **Known, not addressed:** the nightly Commons click-through check has failed every night since Dec 1 (`#coci-lookup/list/nomid`, `#exhibits/list/nosubj`); a scheduled monitor, not the merge gate. **Needs a person:** delete the never-merge branch `claude/priority-list-screens` on GitHub.
 
 **Moved (S776 Dec 7):** S774's College Data Collection fold into the Commons (#4188, #4189; `d-cdc-fold-into-commons-sam-2026-12-04`, guard `tests/commons_cdc_fold.test.js`) and S775's header stamp (#4201, #4203 merged): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S776 Dec 7 checkpoint)*. **Sam's call, not session work:** the Phase 1 Dates row-name buttons at 15px wait on his card `q-phase1-row-height-target-size-s757d`.
 
@@ -136,4 +121,4 @@ recount); the generators' `#commons/data` links to `#collect`. Guard `tests/comm
 
 **DECIDED (S761)** `d-course-key-folded-s761` supersedes `d-course-key-normalized-s648`: [`course_key_collisions`](../../../kb/reports/course_key_collisions.md).
 
-**RULED (Sam, 2026-12-09, about 5:31 PM PT, #4478)** `r-split-catalog-headline-sam-2026-12-09`: the Colleges and catalogs headline reads catalog items (programs and program outcomes) and course outline items (course SLOs and objectives), the pooled figure under them (`catalog_coverage.statewide.split`). Same PR: the Priority List job *Catalog data still to collect* (`catalogdata`), the `stuck` job renamed *Colleges with no course outlines loaded*, with stuck as nothing loaded and no read can run (the builder's `slo_next`), *Catalog websites pre-checked* moved off the card, and *Colleges with every Active program collected* (a college the live census lists nothing for reads 0 left).
+**RULED (Sam, 2026-12-09, about 5:31 PM PT, #4478)** `r-split-catalog-headline-sam-2026-12-09`: the Colleges and catalogs headline reads catalog items (programs and program outcomes) and course outline items (course SLOs and objectives), the pooled figure under them (`catalog_coverage.statewide.split`). Same PR: the Priority List job *Catalog data still to collect* (`catalogdata`), the `stuck` job renamed *Colleges with no course outlines loaded*, with stuck as nothing loaded and no read can run (the builder's `slo_next`), *Catalog websites pre-checked* moved off the card, and *Colleges with every Active program collected* (a college the live census lists nothing for reads 0 left). **Merged S791 (#4545, COBIx's patch, `ad1e7343`);** harvest-gap-census run 48676109835 followed on `main`. **Also S791, the exhibit card's data:** #4544 (#4519, COBIx's patch) retired 410 stale exhibit titles and folded 32 cut-off ones (`stale_kb_entry` 816 to 374; `kb/unified_titles.json` 6,347 to 5,905; receipt `kb/stale_title_retires/receipt_2026-12-10.json`; `kb/retired_titles.py` keeps the nightly fold from adding one back).

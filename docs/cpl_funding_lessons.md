@@ -1,7 +1,7 @@
 ---
 title: CPL Implementation Funding tab — workstream lessons
 created: 2026-06-11
-updated: 2026-11-25
+updated: 2026-12-10
 tags: [lessons, funding, implementation-funding, dashboard-tab, parallel-session]
 artifacts:
   - CPL_Dashboard.html / index.html (tab shell — PR #352)
@@ -669,3 +669,11 @@ Verbatim from `docs/reference/lanes/implementation-funding.md` (links rewritten 
   receipt never gets `test` until a person's commit lands. After the main sync, 26 colleges carry the report's lead
   and 27 meet the NC lead condition (was 2).
 
+
+## S791 (SkyWren, Sam's session, 2026-12-10): the funding window's first pieces, and the text that never reached the page
+
+- **An editor must say where its words show (#4537).** Sam's FAQ edits went into the tab's own copy (`faq`) while the public page read `x_faq`; nothing on the tab said so. Every text block now declares an audience, and the editor shows *Shows on the public page* or *Internal only*. Lesson: a two-copy text store needs the copy's reader named at the point of edit, or a curator's work vanishes silently.
+- **One text update, built from a snapshot, applied by a workflow (#4540).** `build_plan.py` built seven named edits against the committed snapshot of the live row (md5 436700c4), the applier wrote them (run 48664827723, 22:44Z) and the live checks read back 48 questions, the June 30, 2028 deadline and `x_about` md5 2ba770bf. Rollback is the same workflow in mode `rollback`. Sam's confirmation sentence was taken word for word from his 1:53 PM PT answer.
+- **P1 counts only qualifying types on the mode-of-learning channel (#4539);** the other four channels count any type. A payload without `cpl_type` keeps the earlier count, so the builder never drops a college's count on an old feed.
+- **P2's table opens to the team phrase as the attestation review does** (Sam: *"phrase whould open it too"*), with no anon UPDATE or DELETE; a throwaway-Postgres proof (91 checks) runs both migration files.
+- Lane state: [`implementation-funding`](reference/lanes/implementation-funding.md); retired lane text: `cpl_funding_lessons_archive_5.md`, *Moved from the lane (S792 checkpoint)*.
