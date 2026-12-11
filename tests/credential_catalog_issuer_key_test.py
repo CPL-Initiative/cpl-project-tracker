@@ -15,6 +15,7 @@ The failure modes:
 
 Run: python3 tests/credential_catalog_issuer_key_test.py
 """
+import datetime
 import json
 import os
 import sys
@@ -212,7 +213,8 @@ class RetiredKeys(unittest.TestCase):
         ref = {u["ut"] for u in cer["unified_titles"]}
         # A key made live ahead of its fold (#4516 ask 3, Sam 2026-12-10): "Agriculture Safety" is keyed before the
         # kb_curation rows land and the nightly fold moves Lemoore's ASF 003 onto it, after which the export names it.
-        ahead_of_fold = {"Agriculture Safety"}
+        # The exemption ends 2026-12-14 (S795): by then the fold has run, and a title still missing is a real fault.
+        ahead_of_fold = {"Agriculture Safety"} if datetime.date.today() <= datetime.date(2026, 12, 14) else set()
         self.assertEqual(set(creds) - ahead_of_fold, ref - ahead_of_fold)
 
     def test_retired_file(self):
