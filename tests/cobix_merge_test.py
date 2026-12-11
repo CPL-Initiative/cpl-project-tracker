@@ -432,5 +432,24 @@ _src = open(os.path.join(HERE, "..", "scripts", "cobix_merge.py")).read()
 check("it freshens through update-branch pinned to the head, never a merge of the PR",
       '"repos/%s/pulls/%d/update-branch"' in _src and '"expected_head_sha=" + head' in _src)
 
+# Carry only across clean merges of main (Sam, 2026-12-11).
+_K = lambda sha, *parents: {"sha": sha, "parents": [{"sha": p} for p in parents]}  # noqa: E731
+_MAINP, _FEAT = "m" * 40, "f" * 40
+_on_main = lambda p: p == _MAINP  # noqa: E731
+_files = {"e" * 40: ["scripts/x.py"], "g" * 40: ["kb/status/commons_data.json"]}
+_fo = lambda c: _files.get(c, [])  # noqa: E731
+check("carries: the only commit since the cleared SHA is a merge of main",
+      M.only_main_merges([_K(OLD), _K(H, OLD, _MAINP)], OLD, _on_main, _fo))
+check("holds: a PR edit pushed on top of the merge of main",
+      not M.only_main_merges([_K(OLD), _K(H, OLD, _MAINP), _K("e" * 40, H)], OLD, _on_main, _fo))
+check("holds: a merge whose second parent is not on main",
+      not M.only_main_merges([_K(OLD), _K(H, OLD, _FEAT)], OLD, _on_main, _fo))
+check("carries: a commit that only rebuilt a generated status file (Sam, 2026-12-03)",
+      M.only_main_merges([_K(OLD), _K("g" * 40, OLD)], OLD, _on_main, _fo))
+check("holds: the cleared SHA is not one of the PR's commits",
+      not M.only_main_merges([_K(H)], OLD, _on_main, _fo))
+check("run() carries only when both the commits and the own diff say so",
+      "only_main_merges(full, sha, on_main, files_of)" in open(os.path.join(HERE, "..", "scripts", "cobix_merge.py")).read())
+
 print("cobix_merge_test.py: %d/%d checks passed" % (sum(results), len(results)))
 sys.exit(0 if all(results) else 1)

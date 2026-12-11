@@ -368,7 +368,10 @@ or elsewhere says otherwise, this section governs.
    its `test` failed, `scripts/cobix_merge.py` (`freshen`) calls GitHub's update-branch, pinned to the head, instead
    of waiting on a session: a staleness check (the receipt gate, a status file rebuilt from the tree, a floor main
    moved) then reads the main it merges into. The new head only merged main, so the clearance carries (item 3), and it
-   merges once `test` is green. It never freshens on a red `main`, a `hold`, or a PR with no clearance.
+   merges once `test` is green. It never freshens on a red `main`, a `hold`, or a PR with no clearance. The clearance
+   carries across it only when every commit since the cleared SHA is a clean merge of main (its second parent on main)
+   or only rebuilt a generated status file; any PR edit pushed on top needs a fresh verdict (`only_main_merges`; Sam,
+   2026-12-11).
 6. **Fix blockers only.** *"Keep the diff to the named finding."*
 7. **"Data loads get one test."** *"A load PR's script and .load step are reviewed once; the load runs after merge.
    Don't re-run the reread or re-collect on later pushes."* A COR wave loads after its merge too, never on the PR

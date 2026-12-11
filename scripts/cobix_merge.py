@@ -72,7 +72,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from pr_change_same import compare, same  # noqa: E402
+from pr_change_same import compare, generated, same  # noqa: E402
 
 COBIX = "cobi-cto"
 MARK = "<!-- cobix -->"
@@ -415,6 +415,27 @@ def freshen(pr: dict, test_failed: bool, comments: list[dict], files: list, main
     return True, why
 
 
+def only_main_merges(commits: list[dict], sha: str, on_main, files_of) -> bool:
+    """Every commit after the cleared `sha` is a clean merge of main, so no PR edit was pushed on top (Sam, 2026-12-11:
+    "carry COBIx's verdict across update-branch merges only when the only commits added since the cleared SHA are
+    clean merges of main"). A merge commit counts when its second parent is on main (`on_main(sha)`). A plain commit
+    counts only when it touches nothing but the generated status files main builds (Sam, 2026-12-03). `commits` are
+    pulls/N/commits entries in order; `files_of(sha)` lists a commit's file names. A doubt reads as an edit."""
+    shas = [c.get("sha") for c in commits]
+    if sha not in shas:
+        return False
+    for c in commits[shas.index(sha) + 1:]:
+        parents = [p.get("sha") for p in c.get("parents") or []]
+        if len(parents) == 2:
+            if not on_main(parents[1]):
+                return False
+        else:
+            names = files_of(c.get("sha"))
+            if not names or not all(generated(n) for n in names):
+                return False
+    return True
+
+
 def lints_all_green(runs: list[dict]) -> bool:
     """Every one of the six `lints (N)` shards succeeded on the head (a full-mode run). One green shard, or five, is
     not the full set (COBIx's note on 7642af79)."""
@@ -462,8 +483,12 @@ def run(repo: str, number: int, dry: bool, sleep=time.sleep) -> str:
     comments = pages("repos/%s/issues/%d/comments" % (repo, number))
     reviews = pages("repos/%s/pulls/%d/reviews" % (repo, number))   # read to the last page before any merge
     files = pages("repos/%s/pulls/%d/files" % (repo, number))
-    commits = [c["sha"] for c in pages("repos/%s/pulls/%d/commits" % (repo, number))]
-    carried = lambda sha: same(compare(repo, "main", sha), compare(repo, "main", head))  # noqa: E731
+    full = pages("repos/%s/pulls/%d/commits" % (repo, number))
+    commits = [c["sha"] for c in full]
+    on_main = lambda p: (gh("repos/%s/compare/%s...main" % (repo, p)) or {}).get("status") in ("ahead", "identical")  # noqa: E731
+    files_of = lambda c: [f.get("filename") for f in (gh("repos/%s/commits/%s" % (repo, c)) or {}).get("files") or []]  # noqa: E731
+    carried = lambda sha: (only_main_merges(full, sha, on_main, files_of)                       # noqa: E731
+                           and same(compare(repo, "main", sha), compare(repo, "main", head)))
     red = main_is_red(repo)
     ok, why = decide(pr, test_ok, comments, files, red, carried, reviews, commits, full_ok)
     note += " [%s]" % tier(pr, files)[1]                              # the tier and the matched path, every line
