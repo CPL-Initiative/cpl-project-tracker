@@ -670,7 +670,8 @@ code only drops its merge pointer. Old ids alias, are never reused, and an empti
 re-mint: the top-500 (567-id union), the pinned-ready 564 (`kb/reference/mapped_mids.json`) and any fold carrying a
 C-ID or CCN (`kb/promotions.json`, `kb/reference/cid_pattern_folds.json`, a member's own C-ID/CCN). Held: WEXP folds
 (the WEXP holds), held courses, a merge a person made, and a fold of five or more colleges whose top-500 standing the
-known list (`kb/reference/top500_union_567_known_2026-12-10.json`) cannot settle. Local subject codes never change.
+union list cannot settle; since S793 the list is the full union (`kb/reference/top500_union_567_full_2026-12-11.json`,
+all 567 plus every other catalog M-ID), so none holds for that reason. Local subject codes never change.
 **The marker:** the pulled course's minted record (`coci_minted_courses.json` or `coci_minted_singletons.json`)
 carries `"awaiting_remint": {"since", "rule", "scope", "from_mid", "from_fold"}` until the full re-mint on collected
 SLOs and objectives; the record key is the smallest field the model holds, and nothing else reads it yet (Clarity

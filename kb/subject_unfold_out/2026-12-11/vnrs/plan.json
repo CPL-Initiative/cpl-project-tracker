@@ -7,46 +7,35 @@
   "credit_courses_under_them": 260,
   "courses_in_folds_of_another_discipline": 125,
   "fates": {
-   "unfold": 80,
+   "unfold": 70,
    "stays": 135,
-   "held": 21,
-   "exempt": 24
+   "exempt": 55
   },
   "reasons": {
    "exempt: C-ID/CCN on the fold": 6,
-   "exempt: pinned ready": 14,
-   "exempt: top-500": 4,
-   "held: top-500 unknown: 11 colleges, not on the known list": 1,
-   "held: top-500 unknown: 12 colleges, not on the known list": 2,
-   "held: top-500 unknown: 13 colleges, not on the known list": 5,
-   "held: top-500 unknown: 14 colleges, not on the known list": 3,
-   "held: top-500 unknown: 15 colleges, not on the known list": 1,
-   "held: top-500 unknown: 24 colleges, not on the known list": 2,
-   "held: top-500 unknown: 5 colleges, not on the known list": 3,
-   "held: top-500 unknown: 6 colleges, not on the known list": 1,
-   "held: top-500 unknown: 7 colleges, not on the known list": 2,
-   "held: top-500 unknown: 8 colleges, not on the known list": 1,
+   "exempt: pinned ready": 5,
+   "exempt: top-500": 44,
    "stays: fold is already Licensed Vocational Nursing": 38,
    "stays: no M-ID": 9,
    "stays: singleton: not in a fold": 88
   },
   "unfold_ops": {
    "whole fold move": 13,
-   "split": 20,
-   "whole move": 10,
-   "unmerge": 22
+   "split": 18,
+   "whole move": 12,
+   "unmerge": 18
   },
-  "merge_pointers_to_drop": 35,
+  "merge_pointers_to_drop": 30,
   "folds_moved_whole": 7,
   "folds_retired": 0,
-  "folds_left_smaller": 38,
+  "folds_left_smaller": 41,
   "references_on_touched_ids": {
-   "articulations": 8,
-   "kb_curation_fields": 70,
-   "merged_into_it": 94,
+   "articulations": 6,
+   "kb_curation_fields": 65,
+   "merged_into_it": 92,
    "promotions": 0,
    "pattern_folds": 0,
-   "blast_radius": 15,
+   "blast_radius": 10,
    "pinned": 0
   },
   "gates": {
@@ -245,10 +234,10 @@
    "fold_members": 13,
    "fold_colleges": 13,
    "fold_discipline": "Nursing",
-   "fate": "held",
-   "why": "top-500 unknown: 13 colleges, not on the known list",
+   "fate": "exempt",
+   "why": "top-500 (NRSR M1147)",
    "all_reasons": [
-    "top-500 unknown: 13 colleges, not on the known list"
+    "top-500 (NRSR M1147)"
    ]
   },
   {
@@ -333,8 +322,11 @@
    "fold_members": 21,
    "fold_colleges": 18,
    "fold_discipline": "Nursing",
-   "fate": "unfold",
-   "why": "fold is Nursing, the move makes it Licensed Vocational Nursing"
+   "fate": "exempt",
+   "why": "top-500 (NRSR M1057)",
+   "all_reasons": [
+    "top-500 (NRSR M1057)"
+   ]
   },
   {
    "college": "Bakersfield College",
@@ -376,10 +368,10 @@
    "fold_members": 14,
    "fold_colleges": 13,
    "fold_discipline": "Nursing",
-   "fate": "held",
-   "why": "top-500 unknown: 13 colleges, not on the known list",
+   "fate": "exempt",
+   "why": "top-500 (NRSR M1023)",
    "all_reasons": [
-    "top-500 unknown: 13 colleges, not on the known list"
+    "top-500 (NRSR M1023)"
    ]
   },
   {
@@ -422,8 +414,11 @@
    "fold_members": 42,
    "fold_colleges": 29,
    "fold_discipline": "Nursing",
-   "fate": "unfold",
-   "why": "fold is Nursing, the move makes it Licensed Vocational Nursing"
+   "fate": "exempt",
+   "why": "top-500 (NRSR M1101)",
+   "all_reasons": [
+    "top-500 (NRSR M1101)"
+   ]
   },
   {
    "college": "Chaffey College",
@@ -570,10 +565,10 @@
    "fold_members": 13,
    "fold_colleges": 13,
    "fold_discipline": "Nursing",
-   "fate": "held",
-   "why": "top-500 unknown: 13 colleges, not on the known list",
+   "fate": "exempt",
+   "why": "top-500 (NRSR M1147)",
    "all_reasons": [
-    "top-500 unknown: 13 colleges, not on the known list"
+    "top-500 (NRSR M1147)"
    ]
   },
   {
@@ -615,10 +610,10 @@
    "fold_members": 14,
    "fold_colleges": 13,
    "fold_discipline": "Nursing",
-   "fate": "held",
-   "why": "top-500 unknown: 13 colleges, not on the known list",
+   "fate": "exempt",
+   "why": "top-500 (NRSR M1023)",
    "all_reasons": [
-    "top-500 unknown: 13 colleges, not on the known list"
+    "top-500 (NRSR M1023)"
    ]
   },
   {
@@ -703,11 +698,8 @@
    "fold_members": 9,
    "fold_colleges": 7,
    "fold_discipline": "Nursing",
-   "fate": "held",
-   "why": "top-500 unknown: 7 colleges, not on the known list",
-   "all_reasons": [
-    "top-500 unknown: 7 colleges, not on the known list"
-   ]
+   "fate": "unfold",
+   "why": "fold is Nursing, the move makes it Licensed Vocational Nursing"
   },
   {
    "college": "Chaffey College",
@@ -814,8 +806,11 @@
    "fold_members": 21,
    "fold_colleges": 18,
    "fold_discipline": "Nursing",
-   "fate": "unfold",
-   "why": "fold is Nursing, the move makes it Licensed Vocational Nursing"
+   "fate": "exempt",
+   "why": "top-500 (NRSR M1057)",
+   "all_reasons": [
+    "top-500 (NRSR M1057)"
+   ]
   },
   {
    "college": "Chaffey College",
@@ -878,10 +873,10 @@
    "fold_members": 27,
    "fold_colleges": 24,
    "fold_discipline": "Nursing",
-   "fate": "held",
-   "why": "top-500 unknown: 24 colleges, not on the known list",
+   "fate": "exempt",
+   "why": "top-500 (NRSR M1028)",
    "all_reasons": [
-    "top-500 unknown: 24 colleges, not on the known list"
+    "top-500 (NRSR M1028)"
    ]
   },
   {
@@ -903,11 +898,8 @@
    "fold_members": 9,
    "fold_colleges": 7,
    "fold_discipline": "Nursing",
-   "fate": "held",
-   "why": "top-500 unknown: 7 colleges, not on the known list",
-   "all_reasons": [
-    "top-500 unknown: 7 colleges, not on the known list"
-   ]
+   "fate": "unfold",
+   "why": "fold is Nursing, the move makes it Licensed Vocational Nursing"
   },
   {
    "college": "City College of San Francisco",
@@ -1025,8 +1017,7 @@
    "fate": "exempt",
    "why": "pinned ready (NRSR M1298)",
    "all_reasons": [
-    "pinned ready (NRSR M1298)",
-    "top-500 unknown: 6 colleges, not on the known list"
+    "pinned ready (NRSR M1298)"
    ]
   },
   {
@@ -1110,10 +1101,10 @@
    "fold_members": 16,
    "fold_colleges": 14,
    "fold_discipline": "Nursing",
-   "fate": "held",
-   "why": "top-500 unknown: 14 colleges, not on the known list",
+   "fate": "exempt",
+   "why": "top-500 (NRSR M1113)",
    "all_reasons": [
-    "top-500 unknown: 14 colleges, not on the known list"
+    "top-500 (NRSR M1113)"
    ]
   },
   {
@@ -1156,10 +1147,10 @@
    "fold_colleges": 10,
    "fold_discipline": "Nursing",
    "fate": "exempt",
-   "why": "pinned ready (NRSR M1169)",
+   "why": "top-500 (NRSR M1169)",
    "all_reasons": [
-    "pinned ready (NRSR M1169)",
-    "top-500 unknown: 10 colleges, not on the known list"
+    "top-500 (NRSR M1169)",
+    "pinned ready (NRSR M1169)"
    ]
   },
   {
@@ -1205,10 +1196,10 @@
    "fold_members": 14,
    "fold_colleges": 13,
    "fold_discipline": "Nursing",
-   "fate": "held",
-   "why": "top-500 unknown: 13 colleges, not on the known list",
+   "fate": "exempt",
+   "why": "top-500 (NRSR M1023)",
    "all_reasons": [
-    "top-500 unknown: 13 colleges, not on the known list"
+    "top-500 (NRSR M1023)"
    ]
   },
   {
@@ -1251,8 +1242,11 @@
    "fold_members": 42,
    "fold_colleges": 29,
    "fold_discipline": "Nursing",
-   "fate": "unfold",
-   "why": "fold is Nursing, the move makes it Licensed Vocational Nursing"
+   "fate": "exempt",
+   "why": "top-500 (NRSR M1101)",
+   "all_reasons": [
+    "top-500 (NRSR M1101)"
+   ]
   },
   {
    "college": "City College of San Francisco",
@@ -1319,7 +1313,7 @@
    "all_reasons": [
     "C-ID/CCN on the fold (promotions.json: DENT M1105)",
     "C-ID/CCN on the fold (cid_pattern_folds.json: DENT M1105)",
-    "top-500 unknown: 26 colleges, not on the known list"
+    "top-500 (DENT M1105)"
    ]
   },
   {
@@ -1405,10 +1399,10 @@
    "fold_colleges": 10,
    "fold_discipline": "Nursing",
    "fate": "exempt",
-   "why": "pinned ready (NRSR M1169)",
+   "why": "top-500 (NRSR M1169)",
    "all_reasons": [
-    "pinned ready (NRSR M1169)",
-    "top-500 unknown: 10 colleges, not on the known list"
+    "top-500 (NRSR M1169)",
+    "pinned ready (NRSR M1169)"
    ]
   },
   {
@@ -1514,10 +1508,10 @@
    "fold_members": 13,
    "fold_colleges": 11,
    "fold_discipline": "Psychology",
-   "fate": "held",
-   "why": "top-500 unknown: 11 colleges, not on the known list",
+   "fate": "exempt",
+   "why": "top-500 (PSYC M1119)",
    "all_reasons": [
-    "top-500 unknown: 11 colleges, not on the known list"
+    "top-500 (PSYC M1119)"
    ]
   },
   {
@@ -2213,8 +2207,11 @@
    "fold_members": 18,
    "fold_colleges": 16,
    "fold_discipline": "Health",
-   "fate": "unfold",
-   "why": "fold is Health, the move makes it Licensed Vocational Nursing"
+   "fate": "exempt",
+   "why": "top-500 (HLTH M1157)",
+   "all_reasons": [
+    "top-500 (HLTH M1157)"
+   ]
   },
   {
    "college": "Lassen College",
@@ -2237,8 +2234,7 @@
    "fate": "exempt",
    "why": "pinned ready (NRSR M1298)",
    "all_reasons": [
-    "pinned ready (NRSR M1298)",
-    "top-500 unknown: 6 colleges, not on the known list"
+    "pinned ready (NRSR M1298)"
    ]
   },
   {
@@ -2259,8 +2255,11 @@
    "fold_members": 42,
    "fold_colleges": 29,
    "fold_discipline": "Nursing",
-   "fate": "unfold",
-   "why": "fold is Nursing, the move makes it Licensed Vocational Nursing"
+   "fate": "exempt",
+   "why": "top-500 (NRSR M1101)",
+   "all_reasons": [
+    "top-500 (NRSR M1101)"
+   ]
   },
   {
    "college": "Lassen College",
@@ -2388,10 +2387,10 @@
    "fold_colleges": 10,
    "fold_discipline": "Nursing",
    "fate": "exempt",
-   "why": "pinned ready (NRSR M1169)",
+   "why": "top-500 (NRSR M1169)",
    "all_reasons": [
-    "pinned ready (NRSR M1169)",
-    "top-500 unknown: 10 colleges, not on the known list"
+    "top-500 (NRSR M1169)",
+    "pinned ready (NRSR M1169)"
    ]
   },
   {
@@ -2438,8 +2437,11 @@
    "fold_members": 18,
    "fold_colleges": 16,
    "fold_discipline": "Health",
-   "fate": "unfold",
-   "why": "fold is Health, the move makes it Licensed Vocational Nursing"
+   "fate": "exempt",
+   "why": "top-500 (HLTH M1157)",
+   "all_reasons": [
+    "top-500 (HLTH M1157)"
+   ]
   },
   {
    "college": "Lassen College",
@@ -2482,8 +2484,11 @@
    "fold_members": 42,
    "fold_colleges": 29,
    "fold_discipline": "Nursing",
-   "fate": "unfold",
-   "why": "fold is Nursing, the move makes it Licensed Vocational Nursing"
+   "fate": "exempt",
+   "why": "top-500 (NRSR M1101)",
+   "all_reasons": [
+    "top-500 (NRSR M1101)"
+   ]
   },
   {
    "college": "Long Beach City College",
@@ -2503,10 +2508,10 @@
    "fold_members": 27,
    "fold_colleges": 24,
    "fold_discipline": "Nursing",
-   "fate": "held",
-   "why": "top-500 unknown: 24 colleges, not on the known list",
+   "fate": "exempt",
+   "why": "top-500 (NRSR M1028)",
    "all_reasons": [
-    "top-500 unknown: 24 colleges, not on the known list"
+    "top-500 (NRSR M1028)"
    ]
   },
   {
@@ -2549,8 +2554,11 @@
    "fold_members": 18,
    "fold_colleges": 16,
    "fold_discipline": "Health",
-   "fate": "unfold",
-   "why": "fold is Health, the move makes it Licensed Vocational Nursing"
+   "fate": "exempt",
+   "why": "top-500 (HLTH M1157)",
+   "all_reasons": [
+    "top-500 (HLTH M1157)"
+   ]
   },
   {
    "college": "Long Beach City College",
@@ -2575,7 +2583,7 @@
    "all_reasons": [
     "C-ID/CCN on the fold (promotions.json: DENT M1105)",
     "C-ID/CCN on the fold (cid_pattern_folds.json: DENT M1105)",
-    "top-500 unknown: 26 colleges, not on the known list"
+    "top-500 (DENT M1105)"
    ]
   },
   {
@@ -2684,10 +2692,10 @@
    "fold_members": 16,
    "fold_colleges": 14,
    "fold_discipline": "Nursing",
-   "fate": "held",
-   "why": "top-500 unknown: 14 colleges, not on the known list",
+   "fate": "exempt",
+   "why": "top-500 (NRSR M1113)",
    "all_reasons": [
-    "top-500 unknown: 14 colleges, not on the known list"
+    "top-500 (NRSR M1113)"
    ]
   },
   {
@@ -3062,10 +3070,10 @@
    "fold_colleges": 10,
    "fold_discipline": "Nursing",
    "fate": "exempt",
-   "why": "pinned ready (NRSR M1169)",
+   "why": "top-500 (NRSR M1169)",
    "all_reasons": [
-    "pinned ready (NRSR M1169)",
-    "top-500 unknown: 10 colleges, not on the known list"
+    "top-500 (NRSR M1169)",
+    "pinned ready (NRSR M1169)"
    ]
   },
   {
@@ -3108,11 +3116,8 @@
    "fold_members": 7,
    "fold_colleges": 5,
    "fold_discipline": "Administration of Justice",
-   "fate": "held",
-   "why": "top-500 unknown: 5 colleges, not on the known list",
-   "all_reasons": [
-    "top-500 unknown: 5 colleges, not on the known list"
-   ]
+   "fate": "unfold",
+   "why": "fold is Administration of Justice, the move makes it Licensed Vocational Nursing"
   },
   {
    "college": "Los Medanos College",
@@ -3175,11 +3180,8 @@
    "fold_members": 5,
    "fold_colleges": 5,
    "fold_discipline": "Nursing",
-   "fate": "held",
-   "why": "top-500 unknown: 5 colleges, not on the known list",
-   "all_reasons": [
-    "top-500 unknown: 5 colleges, not on the known list"
-   ]
+   "fate": "unfold",
+   "why": "fold is Nursing, the move makes it Licensed Vocational Nursing"
   },
   {
    "college": "Los Medanos College",
@@ -3265,8 +3267,11 @@
    "fold_members": 18,
    "fold_colleges": 16,
    "fold_discipline": "Health",
-   "fate": "unfold",
-   "why": "fold is Health, the move makes it Licensed Vocational Nursing"
+   "fate": "exempt",
+   "why": "top-500 (HLTH M1157)",
+   "all_reasons": [
+    "top-500 (HLTH M1157)"
+   ]
   },
   {
    "college": "Los Medanos College",
@@ -3298,10 +3303,10 @@
    "fold_members": 15,
    "fold_colleges": 12,
    "fold_discipline": "Nursing",
-   "fate": "held",
-   "why": "top-500 unknown: 12 colleges, not on the known list",
+   "fate": "exempt",
+   "why": "top-500 (NRSR M1098)",
    "all_reasons": [
-    "top-500 unknown: 12 colleges, not on the known list"
+    "top-500 (NRSR M1098)"
    ]
   },
   {
@@ -3388,8 +3393,7 @@
    "fate": "exempt",
    "why": "pinned ready (NRSR M1298)",
    "all_reasons": [
-    "pinned ready (NRSR M1298)",
-    "top-500 unknown: 6 colleges, not on the known list"
+    "pinned ready (NRSR M1298)"
    ]
   },
   {
@@ -3478,7 +3482,7 @@
    "all_reasons": [
     "C-ID/CCN on the fold (promotions.json: DENT M1105)",
     "C-ID/CCN on the fold (cid_pattern_folds.json: DENT M1105)",
-    "top-500 unknown: 26 colleges, not on the known list"
+    "top-500 (DENT M1105)"
    ]
   },
   {
@@ -3500,10 +3504,10 @@
    "fold_colleges": 12,
    "fold_discipline": "Health",
    "fate": "exempt",
-   "why": "pinned ready (HLTH M1053)",
+   "why": "top-500 (HLTH M1053)",
    "all_reasons": [
-    "pinned ready (HLTH M1053)",
-    "top-500 unknown: 12 colleges, not on the known list"
+    "top-500 (HLTH M1053)",
+    "pinned ready (HLTH M1053)"
    ]
   },
   {
@@ -3525,8 +3529,11 @@
    "fold_members": 18,
    "fold_colleges": 16,
    "fold_discipline": "Health",
-   "fate": "unfold",
-   "why": "fold is Health, the move makes it Licensed Vocational Nursing"
+   "fate": "exempt",
+   "why": "top-500 (HLTH M1157)",
+   "all_reasons": [
+    "top-500 (HLTH M1157)"
+   ]
   },
   {
    "college": "Mendocino College",
@@ -3610,10 +3617,10 @@
    "fold_members": 15,
    "fold_colleges": 12,
    "fold_discipline": "Nursing",
-   "fate": "held",
-   "why": "top-500 unknown: 12 colleges, not on the known list",
+   "fate": "exempt",
+   "why": "top-500 (NRSR M1098)",
    "all_reasons": [
-    "top-500 unknown: 12 colleges, not on the known list"
+    "top-500 (NRSR M1098)"
    ]
   },
   {
@@ -3782,8 +3789,11 @@
    "fold_members": 18,
    "fold_colleges": 16,
    "fold_discipline": "Health",
-   "fate": "unfold",
-   "why": "fold is Health, the move makes it Licensed Vocational Nursing"
+   "fate": "exempt",
+   "why": "top-500 (HLTH M1157)",
+   "all_reasons": [
+    "top-500 (HLTH M1157)"
+   ]
   },
   {
    "college": "Modesto Junior College",
@@ -3998,10 +4008,10 @@
    "fold_colleges": 10,
    "fold_discipline": "Nursing",
    "fate": "exempt",
-   "why": "pinned ready (NRSR M1177)",
+   "why": "top-500 (NRSR M1177)",
    "all_reasons": [
-    "pinned ready (NRSR M1177)",
-    "top-500 unknown: 10 colleges, not on the known list"
+    "top-500 (NRSR M1177)",
+    "pinned ready (NRSR M1177)"
    ]
   },
   {
@@ -4024,10 +4034,10 @@
    "fold_colleges": 10,
    "fold_discipline": "Nursing",
    "fate": "exempt",
-   "why": "pinned ready (NRSR M1177)",
+   "why": "top-500 (NRSR M1177)",
    "all_reasons": [
-    "pinned ready (NRSR M1177)",
-    "top-500 unknown: 10 colleges, not on the known list"
+    "top-500 (NRSR M1177)",
+    "pinned ready (NRSR M1177)"
    ]
   },
   {
@@ -4222,11 +4232,8 @@
    "fold_members": 9,
    "fold_colleges": 5,
    "fold_discipline": "Nursing",
-   "fate": "held",
-   "why": "top-500 unknown: 5 colleges, not on the known list",
-   "all_reasons": [
-    "top-500 unknown: 5 colleges, not on the known list"
-   ]
+   "fate": "unfold",
+   "why": "fold is Nursing, the move makes it Licensed Vocational Nursing"
   },
   {
    "college": "Porterville College",
@@ -4355,8 +4362,7 @@
    "fate": "exempt",
    "why": "pinned ready (HEIT M1014)",
    "all_reasons": [
-    "pinned ready (HEIT M1014)",
-    "top-500 unknown: 8 colleges, not on the known list"
+    "pinned ready (HEIT M1014)"
    ]
   },
   {
@@ -4568,10 +4574,10 @@
    "fold_colleges": 10,
    "fold_discipline": "Nursing",
    "fate": "exempt",
-   "why": "pinned ready (NRSR M1169)",
+   "why": "top-500 (NRSR M1169)",
    "all_reasons": [
-    "pinned ready (NRSR M1169)",
-    "top-500 unknown: 10 colleges, not on the known list"
+    "top-500 (NRSR M1169)",
+    "pinned ready (NRSR M1169)"
    ]
   },
   {
@@ -4808,8 +4814,11 @@
    "fold_members": 18,
    "fold_colleges": 16,
    "fold_discipline": "Health",
-   "fate": "unfold",
-   "why": "fold is Health, the move makes it Licensed Vocational Nursing"
+   "fate": "exempt",
+   "why": "top-500 (HLTH M1157)",
+   "all_reasons": [
+    "top-500 (HLTH M1157)"
+   ]
   },
   {
    "college": "Sacramento City College",
@@ -4995,10 +5004,10 @@
    "fold_members": 16,
    "fold_colleges": 14,
    "fold_discipline": "Nursing",
-   "fate": "held",
-   "why": "top-500 unknown: 14 colleges, not on the known list",
+   "fate": "exempt",
+   "why": "top-500 (NRSR M1113)",
    "all_reasons": [
-    "top-500 unknown: 14 colleges, not on the known list"
+    "top-500 (NRSR M1113)"
    ]
   },
   {
@@ -5030,10 +5039,10 @@
    "fold_members": 16,
    "fold_colleges": 15,
    "fold_discipline": "Nursing",
-   "fate": "held",
-   "why": "top-500 unknown: 15 colleges, not on the known list",
+   "fate": "exempt",
+   "why": "top-500 (NRSR M1140)",
    "all_reasons": [
-    "top-500 unknown: 15 colleges, not on the known list"
+    "top-500 (NRSR M1140)"
    ]
   },
   {
@@ -5054,11 +5063,8 @@
    "fold_members": 6,
    "fold_colleges": 6,
    "fold_discipline": "Nursing",
-   "fate": "held",
-   "why": "top-500 unknown: 6 colleges, not on the known list",
-   "all_reasons": [
-    "top-500 unknown: 6 colleges, not on the known list"
-   ]
+   "fate": "unfold",
+   "why": "fold is Nursing, the move makes it Licensed Vocational Nursing"
   },
   {
    "college": "Santa Barbara City College",
@@ -5080,10 +5086,10 @@
    "fold_colleges": 19,
    "fold_discipline": "Nursing",
    "fate": "exempt",
-   "why": "pinned ready (NRSR M1081)",
+   "why": "top-500 (NRSR M1081)",
    "all_reasons": [
-    "pinned ready (NRSR M1081)",
-    "top-500 unknown: 19 colleges, not on the known list"
+    "top-500 (NRSR M1081)",
+    "pinned ready (NRSR M1081)"
    ]
   },
   {
@@ -5139,8 +5145,7 @@
    "fate": "exempt",
    "why": "pinned ready (NRSR M1100)",
    "all_reasons": [
-    "pinned ready (NRSR M1100)",
-    "top-500 unknown: 5 colleges, not on the known list"
+    "pinned ready (NRSR M1100)"
    ]
   },
   {
@@ -5204,8 +5209,11 @@
    "fold_members": 42,
    "fold_colleges": 29,
    "fold_discipline": "Nursing",
-   "fate": "unfold",
-   "why": "fold is Nursing, the move makes it Licensed Vocational Nursing"
+   "fate": "exempt",
+   "why": "top-500 (NRSR M1101)",
+   "all_reasons": [
+    "top-500 (NRSR M1101)"
+   ]
   },
   {
    "college": "Southwestern College",
@@ -5226,8 +5234,11 @@
    "fold_members": 42,
    "fold_colleges": 29,
    "fold_discipline": "Nursing",
-   "fate": "unfold",
-   "why": "fold is Nursing, the move makes it Licensed Vocational Nursing"
+   "fate": "exempt",
+   "why": "top-500 (NRSR M1101)",
+   "all_reasons": [
+    "top-500 (NRSR M1101)"
+   ]
   },
   {
    "college": "Southwestern College",
@@ -5248,8 +5259,11 @@
    "fold_members": 42,
    "fold_colleges": 29,
    "fold_discipline": "Nursing",
-   "fate": "unfold",
-   "why": "fold is Nursing, the move makes it Licensed Vocational Nursing"
+   "fate": "exempt",
+   "why": "top-500 (NRSR M1101)",
+   "all_reasons": [
+    "top-500 (NRSR M1101)"
+   ]
   },
   {
    "college": "Southwestern College",
@@ -5293,8 +5307,7 @@
    "fate": "exempt",
    "why": "C-ID/CCN on the fold (promotions.json: NRSR M1152)",
    "all_reasons": [
-    "C-ID/CCN on the fold (promotions.json: NRSR M1152)",
-    "top-500 unknown: 7 colleges, not on the known list"
+    "C-ID/CCN on the fold (promotions.json: NRSR M1152)"
    ]
   },
   {
@@ -5568,8 +5581,11 @@
    "fold_members": 21,
    "fold_colleges": 18,
    "fold_discipline": "Nursing",
-   "fate": "unfold",
-   "why": "fold is Nursing, the move makes it Licensed Vocational Nursing"
+   "fate": "exempt",
+   "why": "top-500 (NRSR M1057)",
+   "all_reasons": [
+    "top-500 (NRSR M1057)"
+   ]
   },
   {
    "college": "Southwestern College",
@@ -5611,11 +5627,8 @@
    "fold_members": 8,
    "fold_colleges": 8,
    "fold_discipline": "Business",
-   "fate": "held",
-   "why": "top-500 unknown: 8 colleges, not on the known list",
-   "all_reasons": [
-    "top-500 unknown: 8 colleges, not on the known list"
-   ]
+   "fate": "unfold",
+   "why": "fold is Business, the move makes it Licensed Vocational Nursing"
   },
   {
    "college": "Southwestern College",
@@ -5866,6 +5879,24 @@
    },
    {
     "op": "split",
+    "id": "BUSI M1381",
+    "new_id": "VNRS M1381",
+    "how": "kept number",
+    "members": [
+     "Southwestern College VN 251"
+    ],
+    "left_on_old_id": 7,
+    "hanging_cards": 0,
+    "awaiting_remint": {
+     "since": "2026-12-11",
+     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+     "scope": "subjects-vnrs-s793",
+     "from_mid": "BUSI M1381",
+     "from_fold": "BUSI M1381"
+    }
+   },
+   {
+    "op": "split",
     "id": "DENT M1106",
     "new_id": "VNRS M1106",
     "how": "kept number",
@@ -5883,23 +5914,19 @@
     }
    },
    {
-    "op": "split",
-    "id": "HLTH M1048",
-    "new_id": "VNRS M1048",
-    "how": "kept number",
+    "op": "whole move",
+    "id": "HLTH M10CK",
+    "new_id": "VNRS M10EU",
+    "how": "gap-filled",
     "members": [
-     "Long Beach City College VN 222",
-     "Madera College LVN 210",
-     "Merced College VOCN 48"
+     "City College of San Francisco VOCN 25"
     ],
-    "left_on_old_id": 1,
-    "hanging_cards": 1,
     "awaiting_remint": {
      "since": "2026-12-11",
      "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
      "scope": "subjects-vnrs-s793",
-     "from_mid": "HLTH M1048",
-     "from_fold": "HLTH M1157"
+     "from_mid": "HLTH M10CK",
+     "from_fold": "NRSR M1011"
     }
    },
    {
@@ -6010,45 +6037,9 @@
     }
    },
    {
-    "op": "split",
-    "id": "NRSR M1044",
-    "new_id": "VNRS M1044",
-    "how": "kept number",
-    "members": [
-     "Sacramento City College VN 150"
-    ],
-    "left_on_old_id": 5,
-    "hanging_cards": 0,
-    "awaiting_remint": {
-     "since": "2026-12-11",
-     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
-     "scope": "subjects-vnrs-s793",
-     "from_mid": "NRSR M1044",
-     "from_fold": "HLTH M1157"
-    }
-   },
-   {
-    "op": "split",
-    "id": "NRSR M1057",
-    "new_id": "VNRS M1057",
-    "how": "kept number",
-    "members": [
-     "Bakersfield College VNRS B88"
-    ],
-    "left_on_old_id": 6,
-    "hanging_cards": 10,
-    "awaiting_remint": {
-     "since": "2026-12-11",
-     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
-     "scope": "subjects-vnrs-s793",
-     "from_mid": "NRSR M1057",
-     "from_fold": "NRSR M1057"
-    }
-   },
-   {
     "op": "whole move",
     "id": "NRSR M10ET",
-    "new_id": "VNRS M10EU",
+    "new_id": "VNRS M10EV",
     "how": "gap-filled",
     "members": [
      "Porterville College VNRS P073"
@@ -6075,6 +6066,22 @@
      "scope": "subjects-vnrs-s793",
      "from_mid": "NRSR M10EY",
      "from_fold": "NRSR M1010"
+    }
+   },
+   {
+    "op": "whole move",
+    "id": "NRSR M10FG",
+    "new_id": "VNRS M10FG",
+    "how": "kept number",
+    "members": [
+     "Chaffey College NURVN 414"
+    ],
+    "awaiting_remint": {
+     "since": "2026-12-11",
+     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+     "scope": "subjects-vnrs-s793",
+     "from_mid": "NRSR M10FG",
+     "from_fold": "NRSR M1011"
     }
    },
    {
@@ -6111,22 +6118,6 @@
    },
    {
     "op": "whole move",
-    "id": "NRSR M10UM",
-    "new_id": "VNRS M10UM",
-    "how": "kept number",
-    "members": [
-     "Chaffey College NURVN 421"
-    ],
-    "awaiting_remint": {
-     "since": "2026-12-11",
-     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
-     "scope": "subjects-vnrs-s793",
-     "from_mid": "NRSR M10UM",
-     "from_fold": "NRSR M1057"
-    }
-   },
-   {
-    "op": "whole move",
     "id": "NRSR M10UQ",
     "new_id": "VNRS M10UQ",
     "how": "kept number",
@@ -6142,42 +6133,19 @@
     }
    },
    {
-    "op": "split",
-    "id": "NRSR M1101",
-    "new_id": "VNRS M1101",
+    "op": "whole move",
+    "id": "NRSR M10ZE",
+    "new_id": "VNRS M10ZE",
     "how": "kept number",
     "members": [
-     "Lassen College VN 51"
+     "Porterville College VNRS P070"
     ],
-    "left_on_old_id": 5,
-    "hanging_cards": 4,
     "awaiting_remint": {
      "since": "2026-12-11",
      "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
      "scope": "subjects-vnrs-s793",
-     "from_mid": "NRSR M1101",
-     "from_fold": "NRSR M1101"
-    }
-   },
-   {
-    "op": "split",
-    "id": "NRSR M1102",
-    "new_id": "VNRS M1102",
-    "how": "kept number",
-    "members": [
-     "Chaffey College NURVN 403",
-     "City College of San Francisco VOCN 51A",
-     "Long Beach City College VN 215",
-     "Southwestern College VN 10"
-    ],
-    "left_on_old_id": 27,
-    "hanging_cards": 0,
-    "awaiting_remint": {
-     "since": "2026-12-11",
-     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
-     "scope": "subjects-vnrs-s793",
-     "from_mid": "NRSR M1102",
-     "from_fold": "NRSR M1101"
+     "from_mid": "NRSR M10ZE",
+     "from_fold": "NRSR M1289"
     }
    },
    {
@@ -6237,6 +6205,24 @@
    },
    {
     "op": "split",
+    "id": "NRSR M1141",
+    "new_id": "VNRS M1141",
+    "how": "kept number",
+    "members": [
+     "Los Medanos College VONUR 18"
+    ],
+    "left_on_old_id": 4,
+    "hanging_cards": 0,
+    "awaiting_remint": {
+     "since": "2026-12-11",
+     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+     "scope": "subjects-vnrs-s793",
+     "from_mid": "NRSR M1141",
+     "from_fold": "NRSR M1141"
+    }
+   },
+   {
+    "op": "split",
     "id": "NRSR M1144",
     "new_id": "VNRS M1144",
     "how": "kept number",
@@ -6269,6 +6255,24 @@
      "scope": "subjects-vnrs-s793",
      "from_mid": "NRSR M1151",
      "from_fold": "NRSR M1151"
+    }
+   },
+   {
+    "op": "split",
+    "id": "NRSR M1155",
+    "new_id": "VNRS M1155",
+    "how": "kept number",
+    "members": [
+     "Santa Barbara City College VN 171"
+    ],
+    "left_on_old_id": 4,
+    "hanging_cards": 1,
+    "awaiting_remint": {
+     "since": "2026-12-11",
+     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+     "scope": "subjects-vnrs-s793",
+     "from_mid": "NRSR M1155",
+     "from_fold": "NRSR M1155"
     }
    },
    {
@@ -6380,35 +6384,6 @@
    },
    {
     "op": "unmerge",
-    "id": "VNRS M1015",
-    "members": [
-     "Imperial Valley College VN 240"
-    ],
-    "awaiting_remint": {
-     "since": "2026-12-11",
-     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
-     "scope": "subjects-vnrs-s793",
-     "from_mid": "VNRS M1015",
-     "from_fold": "HLTH M1157"
-    }
-   },
-   {
-    "op": "unmerge",
-    "id": "VNRS M1022",
-    "members": [
-     "Lassen College VN 59",
-     "Los Medanos College VONUR 30"
-    ],
-    "awaiting_remint": {
-     "since": "2026-12-11",
-     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
-     "scope": "subjects-vnrs-s793",
-     "from_mid": "VNRS M1022",
-     "from_fold": "HLTH M1157"
-    }
-   },
-   {
-    "op": "unmerge",
     "id": "VNRS M10AS",
     "members": [
      "Southwestern College VN 250L"
@@ -6419,20 +6394,6 @@
      "scope": "subjects-vnrs-s793",
      "from_mid": "VNRS M10AS",
      "from_fold": "NRSR M1212"
-    }
-   },
-   {
-    "op": "unmerge",
-    "id": "VNRS M10AT",
-    "members": [
-     "Southwestern College VN 250"
-    ],
-    "awaiting_remint": {
-     "since": "2026-12-11",
-     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
-     "scope": "subjects-vnrs-s793",
-     "from_mid": "VNRS M10AT",
-     "from_fold": "NRSR M1057"
     }
    },
    {
@@ -6507,20 +6468,6 @@
    },
    {
     "op": "unmerge",
-    "id": "VNRS M10CM",
-    "members": [
-     "Southwestern College VN 8"
-    ],
-    "awaiting_remint": {
-     "since": "2026-12-11",
-     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
-     "scope": "subjects-vnrs-s793",
-     "from_mid": "VNRS M10CM",
-     "from_fold": "NRSR M1101"
-    }
-   },
-   {
-    "op": "unmerge",
     "id": "VNRS M10CO",
     "members": [
      "Imperial Valley College VN 130"
@@ -6549,16 +6496,16 @@
    },
    {
     "op": "unmerge",
-    "id": "VNRS M10DA",
+    "id": "VNRS M10CY",
     "members": [
-     "Southwestern College VN 9"
+     "Los Medanos College VONUR 15"
     ],
     "awaiting_remint": {
      "since": "2026-12-11",
      "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
      "scope": "subjects-vnrs-s793",
-     "from_mid": "VNRS M10DA",
-     "from_fold": "NRSR M1101"
+     "from_mid": "VNRS M10CY",
+     "from_fold": "CRIM M1225"
     }
    },
    {
@@ -6708,9 +6655,9 @@
   ],
   "merge_pointers_to_drop": [
    {
-    "course_id": "HLTH M1048",
+    "course_id": "HLTH M10CK",
     "field": "merge_into",
-    "value": "HLTH M1157",
+    "value": "NRSR M1011",
     "reviewed_by": "automerge-titlelane-v1@bot"
    },
    {
@@ -6718,12 +6665,6 @@
     "field": "merge_into",
     "value": "HTEC M1108",
     "reviewed_by": "automerge-titlelane-v1@bot"
-   },
-   {
-    "course_id": "NRSR M1044",
-    "field": "merge_into",
-    "value": "HLTH M1048",
-    "reviewed_by": "automerge-v1@bot"
    },
    {
     "course_id": "NRSR M10ET",
@@ -6735,6 +6676,12 @@
     "course_id": "NRSR M10EY",
     "field": "merge_into",
     "value": "NRSR M1010",
+    "reviewed_by": "automerge-titlelane-v1@bot"
+   },
+   {
+    "course_id": "NRSR M10FG",
+    "field": "merge_into",
+    "value": "NRSR M1011",
     "reviewed_by": "automerge-titlelane-v1@bot"
    },
    {
@@ -6750,22 +6697,16 @@
     "reviewed_by": "automerge-titlelane-v1@bot"
    },
    {
-    "course_id": "NRSR M10UM",
-    "field": "merge_into",
-    "value": "NRSR M1056",
-    "reviewed_by": "automerge-v1@bot"
-   },
-   {
     "course_id": "NRSR M10UQ",
     "field": "merge_into",
     "value": "NRSR M1258",
     "reviewed_by": "automerge-titlelane-v1@bot"
    },
    {
-    "course_id": "NRSR M1102",
+    "course_id": "NRSR M10ZE",
     "field": "merge_into",
-    "value": "NRSR M1101",
-    "reviewed_by": "automerge-v1@bot"
+    "value": "NRSR M1289",
+    "reviewed_by": "automerge-titlelane-v1@bot"
    },
    {
     "course_id": "NRSR M11EN",
@@ -6786,27 +6727,9 @@
     "reviewed_by": "automerge-titlelane-v1@bot"
    },
    {
-    "course_id": "VNRS M1015",
-    "field": "merge_into",
-    "value": "HLTH M1157",
-    "reviewed_by": "automerge-titlelane-v1@bot"
-   },
-   {
-    "course_id": "VNRS M1022",
-    "field": "merge_into",
-    "value": "HLTH M1157",
-    "reviewed_by": "automerge-titlelane-v1@bot"
-   },
-   {
     "course_id": "VNRS M10AS",
     "field": "merge_into",
     "value": "NRSR M1212",
-    "reviewed_by": "automerge-titlelane-v1@bot"
-   },
-   {
-    "course_id": "VNRS M10AT",
-    "field": "merge_into",
-    "value": "NRSR M1057",
     "reviewed_by": "automerge-titlelane-v1@bot"
    },
    {
@@ -6840,12 +6763,6 @@
     "reviewed_by": "automerge-v1@bot"
    },
    {
-    "course_id": "VNRS M10CM",
-    "field": "merge_into",
-    "value": "NRSR M1101",
-    "reviewed_by": "automerge-v1@bot"
-   },
-   {
     "course_id": "VNRS M10CO",
     "field": "merge_into",
     "value": "NRSR M1227",
@@ -6858,9 +6775,9 @@
     "reviewed_by": "automerge-titlelane-v1@bot"
    },
    {
-    "course_id": "VNRS M10DA",
+    "course_id": "VNRS M10CY",
     "field": "merge_into",
-    "value": "NRSR M1101",
+    "value": "CRIM M1225",
     "reviewed_by": "automerge-v1@bot"
    },
    {
@@ -6997,6 +6914,24 @@
     "how": "gap-filled",
     "retired": true
    },
+   "BUSI M1381": {
+    "new_id": "BUSI M1381",
+    "splits": [
+     {
+      "new_id": "BUSI M1381",
+      "part": "stays",
+      "is_plurality": true
+     },
+     {
+      "new_id": "VNRS M1381",
+      "part": "VNRS",
+      "how": "kept number",
+      "members": [
+       "CCC000569691"
+      ]
+     }
+    ]
+   },
    "DENT M1106": {
     "new_id": "DENT M1106",
     "splits": [
@@ -7015,25 +6950,11 @@
      }
     ]
    },
-   "HLTH M1048": {
-    "new_id": "HLTH M1048",
-    "splits": [
-     {
-      "new_id": "HLTH M1048",
-      "part": "stays",
-      "is_plurality": true
-     },
-     {
-      "new_id": "VNRS M1048",
-      "part": "VNRS",
-      "how": "kept number",
-      "members": [
-       "CCC000345655",
-       "CCC000595815",
-       "CCC000615502"
-      ]
-     }
-    ]
+   "HLTH M10CK": {
+    "new_id": "VNRS M10EU",
+    "route": "VNRS",
+    "how": "gap-filled",
+    "retired": true
    },
    "HTEC M1014": {
     "new_id": "HTEC M1014",
@@ -7132,50 +7053,20 @@
      }
     ]
    },
-   "NRSR M1044": {
-    "new_id": "NRSR M1044",
-    "splits": [
-     {
-      "new_id": "NRSR M1044",
-      "part": "stays",
-      "is_plurality": true
-     },
-     {
-      "new_id": "VNRS M1044",
-      "part": "VNRS",
-      "how": "kept number",
-      "members": [
-       "CCC000330219"
-      ]
-     }
-    ]
-   },
-   "NRSR M1057": {
-    "new_id": "NRSR M1057",
-    "splits": [
-     {
-      "new_id": "NRSR M1057",
-      "part": "stays",
-      "is_plurality": true
-     },
-     {
-      "new_id": "VNRS M1057",
-      "part": "VNRS",
-      "how": "kept number",
-      "members": [
-       "CCC000553792"
-      ]
-     }
-    ]
-   },
    "NRSR M10ET": {
-    "new_id": "VNRS M10EU",
+    "new_id": "VNRS M10EV",
     "route": "VNRS",
     "how": "gap-filled",
     "retired": true
    },
    "NRSR M10EY": {
     "new_id": "VNRS M10EY",
+    "route": "VNRS",
+    "how": "kept number",
+    "retired": true
+   },
+   "NRSR M10FG": {
+    "new_id": "VNRS M10FG",
     "route": "VNRS",
     "how": "kept number",
     "retired": true
@@ -7192,56 +7083,17 @@
     "how": "kept number",
     "retired": true
    },
-   "NRSR M10UM": {
-    "new_id": "VNRS M10UM",
-    "route": "VNRS",
-    "how": "kept number",
-    "retired": true
-   },
    "NRSR M10UQ": {
     "new_id": "VNRS M10UQ",
     "route": "VNRS",
     "how": "kept number",
     "retired": true
    },
-   "NRSR M1101": {
-    "new_id": "NRSR M1101",
-    "splits": [
-     {
-      "new_id": "NRSR M1101",
-      "part": "stays",
-      "is_plurality": true
-     },
-     {
-      "new_id": "VNRS M1101",
-      "part": "VNRS",
-      "how": "kept number",
-      "members": [
-       "CCC000650691"
-      ]
-     }
-    ]
-   },
-   "NRSR M1102": {
-    "new_id": "NRSR M1102",
-    "splits": [
-     {
-      "new_id": "NRSR M1102",
-      "part": "stays",
-      "is_plurality": true
-     },
-     {
-      "new_id": "VNRS M1102",
-      "part": "VNRS",
-      "how": "kept number",
-      "members": [
-       "CCC000210706",
-       "CCC000523152",
-       "CCC000602949",
-       "CCC000644973"
-      ]
-     }
-    ]
+   "NRSR M10ZE": {
+    "new_id": "VNRS M10ZE",
+    "route": "VNRS",
+    "how": "kept number",
+    "retired": true
    },
    "NRSR M1103": {
     "new_id": "NRSR M1103",
@@ -7298,6 +7150,24 @@
      }
     ]
    },
+   "NRSR M1141": {
+    "new_id": "NRSR M1141",
+    "splits": [
+     {
+      "new_id": "NRSR M1141",
+      "part": "stays",
+      "is_plurality": true
+     },
+     {
+      "new_id": "VNRS M1141",
+      "part": "VNRS",
+      "how": "kept number",
+      "members": [
+       "CCC000105329"
+      ]
+     }
+    ]
+   },
    "NRSR M1144": {
     "new_id": "NRSR M1144",
     "splits": [
@@ -7330,6 +7200,24 @@
       "how": "kept number",
       "members": [
        "CCC000646832"
+      ]
+     }
+    ]
+   },
+   "NRSR M1155": {
+    "new_id": "NRSR M1155",
+    "splits": [
+     {
+      "new_id": "NRSR M1155",
+      "part": "stays",
+      "is_plurality": true
+     },
+     {
+      "new_id": "VNRS M1155",
+      "part": "VNRS",
+      "how": "kept number",
+      "members": [
+       "CCC000625188"
       ]
      }
     ]
@@ -7432,6 +7320,18 @@
   },
   "folds": [
    {
+    "root": "BUSI M1381",
+    "members_before": 8,
+    "members_after": 7,
+    "fate": "left smaller"
+   },
+   {
+    "root": "CRIM M1225",
+    "members_before": 7,
+    "members_after": 6,
+    "fate": "left smaller"
+   },
+   {
     "root": "DENT M1106",
     "members_before": 2,
     "members_after": 1,
@@ -7441,12 +7341,6 @@
     "root": "DENT M1119",
     "members_before": 5,
     "members_after": 4,
-    "fate": "left smaller"
-   },
-   {
-    "root": "HLTH M1157",
-    "members_before": 18,
-    "members_after": 11,
     "fate": "left smaller"
    },
    {
@@ -7486,6 +7380,12 @@
     "fate": "left smaller"
    },
    {
+    "root": "NRSR M1011",
+    "members_before": 9,
+    "members_after": 7,
+    "fate": "left smaller"
+   },
+   {
     "root": "NRSR M1021",
     "members_before": 2,
     "members_after": 1,
@@ -7508,18 +7408,6 @@
     "members_before": 2,
     "members_after": 0,
     "fate": "moved whole"
-   },
-   {
-    "root": "NRSR M1057",
-    "members_before": 21,
-    "members_after": 18,
-    "fate": "left smaller"
-   },
-   {
-    "root": "NRSR M1101",
-    "members_before": 42,
-    "members_after": 35,
-    "fate": "left smaller"
    },
    {
     "root": "NRSR M1103",
@@ -7564,6 +7452,12 @@
     "fate": "left smaller"
    },
    {
+    "root": "NRSR M1141",
+    "members_before": 5,
+    "members_after": 4,
+    "fate": "left smaller"
+   },
+   {
     "root": "NRSR M1144",
     "members_before": 2,
     "members_after": 1,
@@ -7573,6 +7467,12 @@
     "root": "NRSR M1151",
     "members_before": 2,
     "members_after": 1,
+    "fate": "left smaller"
+   },
+   {
+    "root": "NRSR M1155",
+    "members_before": 6,
+    "members_after": 5,
     "fate": "left smaller"
    },
    {
@@ -7642,6 +7542,12 @@
     "fate": "left smaller"
    },
    {
+    "root": "NRSR M1289",
+    "members_before": 9,
+    "members_after": 8,
+    "fate": "left smaller"
+   },
+   {
     "root": "NRSR M1290",
     "members_before": 2,
     "members_after": 1,
@@ -7703,6 +7609,26 @@
    }
   ],
   "references": {
+   "BUSI M1381": {
+    "articulations": 0,
+    "kb_curation_fields": [],
+    "merged_into_it": 0,
+    "promotions": 0,
+    "pattern_folds": 0,
+    "blast_radius": 0,
+    "pinned": 0
+   },
+   "CRIM M1225": {
+    "articulations": 0,
+    "kb_curation_fields": [
+     "unified_title"
+    ],
+    "merged_into_it": 2,
+    "promotions": 0,
+    "pattern_folds": 0,
+    "blast_radius": 1,
+    "pinned": 0
+   },
    "DENT M1106": {
     "articulations": 0,
     "kb_curation_fields": [],
@@ -7723,27 +7649,15 @@
     "blast_radius": 0,
     "pinned": 0
    },
-   "HLTH M1048": {
+   "HLTH M10CK": {
     "articulations": 0,
     "kb_curation_fields": [
-     "merge_into",
-     "unified_title"
+     "merge_into"
     ],
-    "merged_into_it": 1,
+    "merged_into_it": 0,
     "promotions": 0,
     "pattern_folds": 0,
-    "blast_radius": 1,
-    "pinned": 0
-   },
-   "HLTH M1157": {
-    "articulations": 0,
-    "kb_curation_fields": [
-     "unified_title"
-    ],
-    "merged_into_it": 5,
-    "promotions": 0,
-    "pattern_folds": 0,
-    "blast_radius": 1,
+    "blast_radius": 0,
     "pinned": 0
    },
    "HTEC M1014": {
@@ -7819,6 +7733,17 @@
     "blast_radius": 1,
     "pinned": 0
    },
+   "NRSR M1011": {
+    "articulations": 0,
+    "kb_curation_fields": [
+     "unified_title"
+    ],
+    "merged_into_it": 6,
+    "promotions": 0,
+    "pattern_folds": 0,
+    "blast_radius": 1,
+    "pinned": 0
+   },
    "NRSR M1021": {
     "articulations": 0,
     "kb_curation_fields": [],
@@ -7846,17 +7771,6 @@
     "blast_radius": 1,
     "pinned": 0
    },
-   "NRSR M1044": {
-    "articulations": 0,
-    "kb_curation_fields": [
-     "merge_into"
-    ],
-    "merged_into_it": 0,
-    "promotions": 0,
-    "pattern_folds": 0,
-    "blast_radius": 1,
-    "pinned": 0
-   },
    "NRSR M1054": {
     "articulations": 0,
     "kb_curation_fields": [],
@@ -7864,17 +7778,6 @@
     "promotions": 0,
     "pattern_folds": 0,
     "blast_radius": 0,
-    "pinned": 0
-   },
-   "NRSR M1057": {
-    "articulations": 0,
-    "kb_curation_fields": [
-     "unified_title"
-    ],
-    "merged_into_it": 8,
-    "promotions": 0,
-    "pattern_folds": 0,
-    "blast_radius": 1,
     "pinned": 0
    },
    "NRSR M10ET": {
@@ -7890,6 +7793,17 @@
    },
    "NRSR M10EY": {
     "articulations": 0,
+    "kb_curation_fields": [
+     "merge_into"
+    ],
+    "merged_into_it": 0,
+    "promotions": 0,
+    "pattern_folds": 0,
+    "blast_radius": 0,
+    "pinned": 0
+   },
+   "NRSR M10FG": {
+    "articulations": 1,
     "kb_curation_fields": [
      "merge_into"
     ],
@@ -7943,17 +7857,6 @@
     "blast_radius": 0,
     "pinned": 0
    },
-   "NRSR M10UM": {
-    "articulations": 1,
-    "kb_curation_fields": [
-     "merge_into"
-    ],
-    "merged_into_it": 0,
-    "promotions": 0,
-    "pattern_folds": 0,
-    "blast_radius": 0,
-    "pinned": 0
-   },
    "NRSR M10UQ": {
     "articulations": 0,
     "kb_curation_fields": [
@@ -7965,26 +7868,15 @@
     "blast_radius": 0,
     "pinned": 0
    },
-   "NRSR M1101": {
-    "articulations": 1,
-    "kb_curation_fields": [
-     "unified_title"
-    ],
-    "merged_into_it": 6,
-    "promotions": 0,
-    "pattern_folds": 0,
-    "blast_radius": 1,
-    "pinned": 0
-   },
-   "NRSR M1102": {
-    "articulations": 1,
+   "NRSR M10ZE": {
+    "articulations": 0,
     "kb_curation_fields": [
      "merge_into"
     ],
     "merged_into_it": 0,
     "promotions": 0,
     "pattern_folds": 0,
-    "blast_radius": 1,
+    "blast_radius": 0,
     "pinned": 0
    },
    "NRSR M1103": {
@@ -8056,6 +7948,15 @@
     "blast_radius": 0,
     "pinned": 0
    },
+   "NRSR M1141": {
+    "articulations": 0,
+    "kb_curation_fields": [],
+    "merged_into_it": 0,
+    "promotions": 0,
+    "pattern_folds": 0,
+    "blast_radius": 0,
+    "pinned": 0
+   },
    "NRSR M1144": {
     "articulations": 0,
     "kb_curation_fields": [],
@@ -8072,6 +7973,17 @@
     "promotions": 0,
     "pattern_folds": 0,
     "blast_radius": 0,
+    "pinned": 0
+   },
+   "NRSR M1155": {
+    "articulations": 0,
+    "kb_curation_fields": [
+     "unified_title"
+    ],
+    "merged_into_it": 1,
+    "promotions": 0,
+    "pattern_folds": 0,
+    "blast_radius": 1,
     "pinned": 0
    },
    "NRSR M1156": {
@@ -8235,6 +8147,17 @@
     "blast_radius": 0,
     "pinned": 0
    },
+   "NRSR M1289": {
+    "articulations": 0,
+    "kb_curation_fields": [
+     "unified_title"
+    ],
+    "merged_into_it": 9,
+    "promotions": 0,
+    "pattern_folds": 0,
+    "blast_radius": 0,
+    "pinned": 0
+   },
    "NRSR M1290": {
     "articulations": 0,
     "kb_curation_fields": [
@@ -8365,40 +8288,7 @@
     "blast_radius": 0,
     "pinned": 0
    },
-   "VNRS M1015": {
-    "articulations": 0,
-    "kb_curation_fields": [
-     "merge_into"
-    ],
-    "merged_into_it": 0,
-    "promotions": 0,
-    "pattern_folds": 0,
-    "blast_radius": 1,
-    "pinned": 0
-   },
-   "VNRS M1022": {
-    "articulations": 0,
-    "kb_curation_fields": [
-     "merge_into"
-    ],
-    "merged_into_it": 0,
-    "promotions": 0,
-    "pattern_folds": 0,
-    "blast_radius": 1,
-    "pinned": 0
-   },
    "VNRS M10AS": {
-    "articulations": 0,
-    "kb_curation_fields": [
-     "merge_into"
-    ],
-    "merged_into_it": 0,
-    "promotions": 0,
-    "pattern_folds": 0,
-    "blast_radius": 0,
-    "pinned": 0
-   },
-   "VNRS M10AT": {
     "articulations": 0,
     "kb_curation_fields": [
      "merge_into"
@@ -8464,17 +8354,6 @@
     "blast_radius": 0,
     "pinned": 0
    },
-   "VNRS M10CM": {
-    "articulations": 0,
-    "kb_curation_fields": [
-     "merge_into"
-    ],
-    "merged_into_it": 0,
-    "promotions": 0,
-    "pattern_folds": 0,
-    "blast_radius": 0,
-    "pinned": 0
-   },
    "VNRS M10CO": {
     "articulations": 0,
     "kb_curation_fields": [
@@ -8497,7 +8376,7 @@
     "blast_radius": 0,
     "pinned": 0
    },
-   "VNRS M10DA": {
+   "VNRS M10CY": {
     "articulations": 0,
     "kb_curation_fields": [
      "merge_into"
@@ -8643,6 +8522,12 @@
     "why": "SURG M10BB -> VNRS (unfold)"
    },
    {
+    "old_id": "HLTH M10CK",
+    "wanted": "VNRS M10CK",
+    "new_id": "VNRS M10EU",
+    "why": "HLTH M10CK -> VNRS (unfold)"
+   },
+   {
     "old_id": "HTEC M1014",
     "wanted": "VNRS M1014",
     "new_id": "VNRS M1032",
@@ -8657,7 +8542,7 @@
    {
     "old_id": "NRSR M10ET",
     "wanted": "VNRS M10ET",
-    "new_id": "VNRS M10EU",
+    "new_id": "VNRS M10EV",
     "why": "NRSR M10ET -> VNRS (unfold)"
    },
    {
