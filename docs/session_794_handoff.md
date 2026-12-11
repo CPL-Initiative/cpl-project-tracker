@@ -193,4 +193,8 @@ because the night's work was landing and one runner read). Serving model: not me
 claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 09:12-09:50 UTC. Collected: 0/0 rows; outline rows 0.
 Substantive PRs merged: 0. Waiting on COBIx: none (all twelve hold a verdict; they wait on `test`). Hunt rows added: 4.
 
+Memory: one row drafted and not run, `kb/receipts/cpl_memory_s794n_rows_2026-12-11.sql` (`m-collection-s794n-1`); the
+next checkpoint's memory-rows migration carries it. This section's PR is #4586 (ready; it needs its Ready line once
+`test` passes).
+
 Let go: no PR subscription, check-in or artifact watch was taken. The queue lock is released at the end.
