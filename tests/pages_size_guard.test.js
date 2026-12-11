@@ -30,7 +30,7 @@ function lineFor(file) {
 const isPublished = (f) => { const p = lineFor(f); return !!p && kindOf.get(p) === "publish"; };
 const tracked = execFileSync("git", ["ls-files", "-z"], { encoding: "utf8", maxBuffer: 64 << 20 }).split("\0").filter(Boolean);
 const published = tracked.filter(isPublished);
-check("the deploy publishes from the allowlist", /\.github\/pages_allowlist\.txt/.test(assemble) && /archive --format=tar HEAD -- "\$\{publish\[@\]\}"/.test(assemble));
+check("the deploy publishes from the allowlist", /\.github\/pages_allowlist\.txt/.test(assemble) && /specs\+=\(":\(literal\)\$p"\)/.test(assemble) && /archive --format=tar HEAD -- "\$\{specs\[@\]\}"/.test(assemble));
 check("kb/receipts is withheld from the site", kindOf.get("kb/receipts") === "withhold" && !published.some((f) => f.startsWith("kb/receipts/")));
 check("the build fails over 1000 MB and warns over 800 MB", /du -sm _site/.test(assemble) && /-gt 1000[\s\S]*exit 1/.test(assemble) && /-gt 800[\s\S]*::warning::/.test(assemble));
 const deploy = WF.slice(WF.indexOf("uses: actions/deploy-pages@")).split("\n      - ")[0];

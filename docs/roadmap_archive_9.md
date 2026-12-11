@@ -629,6 +629,57 @@ loaded,** 972 rows (6,967 objectives at 972 of 1,029 courses, 0 SLOs), load run 
 (`#coci-lookup/list/nomid`, `#exhibits/list/nosubj`); it is a scheduled monitor, not the merge gate. **Needs a
 person:** delete the never-merge branch `claude/priority-list-screens` (head 5165a8249) on GitHub.
 
+## Moved from lanes/common-subjects-reference.md (S793 checkpoint)
+
+**NEXT (S749), in order:**
+1. **After #3958:** confirm 1,663 picks apply, 0 refused, on the next dashboard build. Not blocking: SkyView's leftover *Dietetics/Nutritional Science* island; stale `_machine_cluster_members` and `current_home` fields.
+2. **COBIx's #3956** (titles for the 137 untitled, Sam's rulings, folds, chips): Sky files it.
+3. **The rest of COBIx's list:** display chips (FLNG, WEXP, AGRI, ETHS, VOCE, CDCP) and the noncredit flag; noncredit picks (#4010 and #4008 landed, above); 33 duplicate college and code keys; CIP-family headers on Subjects; course-level moves (BUS to MRKT, MGMT, ACCT and the rest).
+4. Then the S744 list.
+
+**NEXT (S744), in order:**
+1. **LACCD:** 41 codes still untitled; offer Sam the 87 schedule titles that differ from the catalog as one list.
+2. **The schedule-tool sweep beyond LACCD** (`r-schedule-tool-first-for-subject-titles-sam-2026-11-26`): none read.
+   The most codes left in the lightning round after #3929 (before #3932's 22 titles): Glendale 31, Santa Barbara City 28, North Orange
+   Continuing Education 20, MiraCosta 20, Canyons 17, Santiago Canyon 17, Allan Hancock 15. Name each college's system in `data_sources` as it is found.
+3. **The Accounting move, RULED (Sam, 2:35 PM PT, 2026-12-01, relayed by COBIx: *"move them to acct"*):** ACC, ACCT, ACCTG and ACTG leave Business for ACCT, over his Business saves of 2026-11-24; Copper Mountain's ACC (ACCESS) excluded; mixed families stay in BUSI; a later college save that differs wins. The dry run (#3867, `kb/_acct_repoint_dryrun.py`): 372 M-IDs and 907 courses; re-run it from current main first and explain a difference over 5%. It is the plan's PR A, after PR 9 and PR 17, with a backup of every affected row and the ruling in the same commit (DR-25).
+4. **The 35 held and the 50 under 90** (the stray-codes paragraph above): Sam's picks.
+
+## Moved from lanes/common-subjects-reference.md (S793 checkpoint), the mapped re-mint
+
+**The mapped re-mint, APPLIED (#4445, S786, 2026-12-09; dry run #4443; COBIx's #4419):** the 564 mapped M-IDs are pinned (`kb/reference/mapped_mids.json`); DENT M1105 and COMP M1038 split (the ids, runs and receipt: [`mid_lifecycle`](../mid_lifecycle.md), the re-mint record). **The Ready-to-remint-as-mapped card (#4444, COBIx's #4414):** `kb/_mid_mapped_readiness.py` builds `kb/status/mapped_remint_readiness.json` on `main`; eligible members only, and only paired outlines count toward the bar (`hunt-courses-outlines-not-in-pairs`, recheck 2026-12-16). After the apply: ready 552, pool 2,622, needs text 1,243, held 827 (711 weak agreement, 62 over-merge, 54 split), 202 on the bar. Two placement questions are with Sam (asked in session, S786): split the other part by sibling subject (EMST, COUN, PHMT), and whether nursing/LVN joins NRSR M1128, NRSR M1179 or VNRS M1017; the apply stands until he answers. **NEXT:** COBIx's non-blocking #4444 note (the `paired` line above the hold returns), a small PR. The S778 readiness list: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S786 checkpoint)*.
+
+## Moved from lanes/program-requirements-harvest (S793 checkpoint), running
+
+**Parked, displayed or standing as filed earlier** (no college is parked: the census reads `parked_college` 0, S754; eleven colleges, Monterey Peninsula to Butte; Redwoods and De Anza open; a choose-courses list's printed units are its floor, Sheet 144 card 2): lessons, *Moved from the lane (S644)*. **A refused read follows [`blocked_sources`](../blocked_sources.md) before any card.**
+
+**Running a college:** `program-requirements-college.yml` (`college`, `extract` default `1`, so leaving it out spends; `limit`, `step`, `force` adds programs and never limits; `route`). A run files to the branch it ran on: a paid run goes on the college's branch, never `ref main`.
+**A wave** (`program-requirements-wave.yml`, #3191): up to eight colleges on distinct hosts, one branch, one PR, one filing job, no table written (lessons, *Running a wave*). **DECIDED** `d-wave-one-branch-hard-stop-s644`, `d-wave-price-rate-floor-s644`.
+**The display apply (#3190, #3204, #3495):** `step=display` writes the whole build, `display_college` one college; no display receipt is committed (the private bucket `cpl-receipts` holds it). The two paragraphs as they stood: lessons, *Moved from the lane (S687 checkpoint)*.
+
+## Moved from lanes/program-requirements-harvest (S793 checkpoint), standing
+
+**Standing pieces moved at the S739 checkpoint** (the extraction gate and one spend meter, `d-extraction-gate-every-run-s653` and `d-one-spend-meter-s654`; cheap piles under Sam's collect-with-gaps ruling, `sam-collect-with-gaps-2026-11-17`; the unblocker step, `scheduled_sessions` step 12; Rule D, `d-rule-d-from-committed-previews-s687`): each as it stood, lessons archive 9, *Moved from the lane (S739 checkpoint)*. They stand.
+
+**The reader's page checks (#3514, #3587, #3590) and the reread waves** (rules A to D and `fold`; `refused_filed`; keep-the-better; the S683 reread plan, worked through row 73 in S691; the $40 stop per college per run, `d-reads-stop-is-forty-dollars-s685`): the paragraph as it stood, with its slugs, lessons archive 9, *Moved from the lane (S714 checkpoint)*.
+
+**Posts and NEXT lists of S742 to S766** (the catalog speed-up `r-catalog-speedup-recs-sam-2026-11-28`, S749's signed-in verdicts, S750 to S766's posts): verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md) (*S745*, *S754*, *S757 night*, *S764*, *S765 checkpoint*) and [`roadmap_archive_9`](../../roadmap_archive_9.md) (*S786 checkpoint*); open items are in NEXT below.
+
+**San Diego Mesa's found pages (#4437 merged 11:51Z 2026-12-09):** rule B now types a looked-up curriQunet entry by its other tabs; next, one free capture of San Diego Mesa, then a paid read of what it files (`hunt-programs-sdmesa-lookup-found-rule-b`; Imperial Valley 45036 may be the same case). The S786n paragraph as it stood: [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/program-requirements-harvest (S786 checkpoint)*.
+
+## Moved from docs/INDEX.md Update history (S793 checkpoint)
+
+- 2026-12-08 (S783 SkyHeron, Sam's session, light checkpoint at start): a checkpoint of S782's afternoon: #4370 and #4386 (Citrus objectives, 972 rows live), #4384 (Library part B) with apply #4387, #4385 (List panel follow-up). Lanes `commons`, `library`; handoff 784.
+
 ## Moved from docs/INDEX.md Update history (S792 checkpoint)
 
 - 2026-12-08 (S782 SkyWombat, Sam's session, light checkpoint at start): the web session took the S782 queue over from the phone session (which finishes #4369 and #4370); `main` red behind #4382. No lane moved; handoff 783.
+
+## Moved from lanes/cer-procedures.md (S794 checkpoint)
+
+- **Moved verbatim to `docs/exhibit_canonicalization_lessons_archive.md`:** the CER decision-plan applier (#3118, #3120; *Moved from the lane (S678 checkpoint)*), and in *Moved from the lane (S679 checkpoint)* the fold's one issuer (#3116, `kb/fold_issuer.py`, `effective_issuer`), readers ignoring a saved row on an emptied title (**DECIDED** Sky and COBIx, 2026-11-11, #3110), the exhibit subject fill (#3119; `kb/exhibit_subject_out/worklist.json`), a person's save never returning (`d-person-saved-never-returns-s666`), the *(ASE <code> standards)* title rule, and a decided Review card staying decided (`d-exhibits-review-reads-saved-titles-s649`, `d-review-builder-anon-read-s649`). All stand.
+- **Moved verbatim to `docs/exhibit_canonicalization_lessons.md`, *Moved from the lane (S642)*:** the applier's retry-safe undo (S639, #3123; `tests/cer_decision_apply_retry_test.py`), the family live on 25 titles under `credential-family-s638@bot` (undo `credential-family-apply.yml` `mode=rollback`), Sheet 181's four rulings (all carried out; `d-sheet-181-replies-2026-11-11`) and the S639 conductor's two titles left for a person.
+
+## Moved from docs/INDEX.md Update history (S794 checkpoint)
+
+- 2026-12-08 (S784 SkyTakahe, Sam's session, full checkpoint): #4400 (fixes-main, the WEXP pins read the synced state), #4401 (WEXP A2 dry run) and #4404 (applied: CRIM M10HY to WEXP M10HY; rekey run 48163732068, 0 rows live), #4402 (CPL Pathways Reading line, issue #4391), #4396 and #4397 (showcase); #4406 open; one KB note (a re-run tests the original merge); handoff 785 (SkyKiwi).

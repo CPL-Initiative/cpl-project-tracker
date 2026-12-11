@@ -3,14 +3,16 @@
 //
 // Guards:
 //   A. The list is well formed: "publish <path>" and "publish? <path>" (literal, sorted, none under another) and
-//      "withhold <pattern>" (literal or * within a segment); no line twice; no literal withhold line on, under or
-//      over a publish line.
+//      "withhold <pattern>" (literal or * within a segment); no line twice; no literal withhold line on or over a
+//      publish line. A literal withhold line under a publish line is an exclusion (Sam, 2026-12-10: seven video
+//      drafts withheld from inside the whole-published prototype/).
 //   B. Every tracked file is under a publish line or matched by a withhold line, and every plain publish line and
 //      literal withhold line covers a tracked file. A new path fails here until someone decides whether it is
 //      public; that decision is the point.
 //   C. pages.yml builds _site from the publish lines alone. The test RUNS the deploy's own export block on a fixture
 //      repo: a missing publish line stops it, an absent publish? line is skipped with a notice, and only the publish
-//      paths reach _site. No rm or find -delete deny list sits in the assemble step.
+//      paths reach _site, less any literal withhold under one of them. No rm or find -delete deny list sits in the
+//      assemble step.
 //   D. Every path the deploy's served-path assertion requires is published, so an omission fails the PR.
 //   F. Every literal path a workflow stages with git add is decided, tracked yet or not, so a routine cron commit
 //      cannot turn main red. A workflow whose staging cannot be read is listed in DYNAMIC with its reason.
@@ -63,6 +65,11 @@ function publishLineFor(file) {
   return null;
 }
 const withholdFor = (file) => L.withhold.find((w) => matches(file, w)) || null;
+const literalWh = L.withhold.filter((w) => !w.includes("*"));
+const patternWh = L.withhold.filter((w) => w.includes("*"));
+// A literal withhold line strictly under a publish line excludes that file or folder from the published folder.
+const exclusions = literalWh.filter((w) => { const p = publishLineFor(w); return p && p !== w; });
+const exclusionFor = (file) => exclusions.find((w) => file === w || file.startsWith(w + "/")) || null;
 const decided = (file) => !!(publishLineFor(file) || withholdFor(file));
 
 // A. form
@@ -78,10 +85,11 @@ check("A publish lines are literal (no pattern can publish what nobody named)", 
   L.order.filter((p) => /[*?[\]]/.test(p)).join(", "));
 const nestedPub = L.order.filter((p) => { const parts = p.split("/"); for (let i = 1; i < parts.length; i++) if (pubLines.has(parts.slice(0, i).join("/"))) return true; return false; });
 check("A no publish line sits under another", nestedPub.length === 0, nestedPub.slice(0, 5).join(", "));
-const literalWh = L.withhold.filter((w) => !w.includes("*"));
-const patternWh = L.withhold.filter((w) => w.includes("*"));
-const clash = literalWh.filter((w) => publishLineFor(w) || L.order.some((p) => p.startsWith(w + "/")));
-check("A no literal withhold line sits on, under or over a publish line", clash.length === 0, clash.join(", "));
+const clashFor = (lits, pubs) => lits.filter((w) => pubs.some((p) => p === w || p.startsWith(w + "/")));
+const clash = clashFor(literalWh, L.order);
+check("A no literal withhold line sits on or over a publish line (one under a publish line is an exclusion)", clash.length === 0, clash.join(", "));
+check("A a planted withhold on or over a publish line would be refused, one under it would not",
+  clashFor(["lib", "lib/a"], ["lib/a"]).join("|") === "lib|lib/a" && clashFor(["lib/a/x.mp4"], ["lib/a"]).length === 0);
 
 // B. coverage
 const undecided = [];
@@ -89,6 +97,8 @@ const published = new Set();
 const usedPub = new Set();
 const usedWh = new Set();
 tracked.forEach((f) => {
+  const x = exclusionFor(f);
+  if (x) { usedWh.add(x); return; }
   const p = publishLineFor(f);
   if (p) { published.add(f); usedPub.add(p); return; }
   const w = withholdFor(f);
@@ -156,9 +166,22 @@ const pages = Array.from({ length: 101 }, (_, i) => "p" + String(i).padStart(3, 
 const base = pages.concat(["café.html", "lib/a/index.html", "secret/x.json"]);
 const baseAllow = pages.map((p) => "publish " + p).concat(["publish café.html", "publish lib", "withhold secret"]).join("\n") + "\n";
 const good = fixture(base, baseAllow + "publish? later/out.json\n");
+// A literal withhold under a published folder: the file (a name with glob characters and non-ASCII, matched
+// literally) and a subfolder stay off the site, their siblings publish.
+const odd = "lib/a/brouillon_[é]?.mp4";
+const ex = fixture(base.concat([odd, "lib/a/brouillon_x.mp4", "lib/a/keep.mp4", "lib/b/old/x.mp4", "lib/b/new.mp4"]),
+  baseAllow + "withhold " + odd + "\nwithhold lib/b/old\n");
 check("C fixture: the export publishes exactly the publish paths (a non-ASCII name included) and passes",
   good.status === 0 && good.site.join("|") === pages.concat(["café.html", "lib/a/index.html"]).sort().join("|"), good.status + " " + good.out.slice(0, 300) + " " + good.site.length);
 check("C fixture: an absent publish? line is skipped with a notice", /::notice::publish\? line not in the commit yet, skipped: later\/out\.json/.test(good.out));
+check("C fixture: a literal withhold under a published folder is absent from _site and its siblings are present",
+  ex.status === 0 && !ex.site.includes(odd) && !ex.site.some((f) => f.startsWith("lib/b/old/"))
+  && ["lib/a/brouillon_x.mp4", "lib/a/keep.mp4", "lib/a/index.html", "lib/b/new.mp4"].every((f) => ex.site.includes(f)),
+  ex.status + " " + ex.out.slice(0, 300) + " " + ex.site.filter((f) => f.startsWith("lib/")).join(","));
+check("C fixture: without the withhold line the same files publish", (() => {
+  const r = fixture(base.concat([odd, "lib/b/old/x.mp4"]), baseAllow);
+  return r.status === 0 && r.site.includes(odd) && r.site.includes("lib/b/old/x.mp4");
+})());
 const opt = fixture(base.concat(["later/out.json"]), baseAllow + "publish? later/out.json\n");
 check("C fixture: a present publish? line is published", opt.status === 0 && opt.site.includes("later/out.json"), opt.out.slice(0, 300));
 const gone = fixture(base, baseAllow + "publish gone.js\npublish gone2/\n".replace("gone2/", "gone2"));

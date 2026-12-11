@@ -269,7 +269,8 @@ the affected rows backed up first, and a rollback when the rows touched differ f
 migration drops or truncates a table. A migration that writes rows names each table and its count in a
 `-- declared-rows: <schema.table> <N>` line ([`data_write_rollback`](data_write_rollback.md)). COBIx's re-review of
 `7642af79` showed why: a diff scan cannot see the file `.apply` points at, nor a quoted, aliased or dynamic write. The
-bot still holds the funding pages (`cpl_funding_public.html`, `funding-model/`) and the `funding-to-colleges` label.
+bot still holds the `funding-to-colleges` label for Sam; since 2026-12-11 the funding pages (`cpl_funding_public.html`,
+`funding-model/`) are high-risk paths COBIx clears, never a Sam hold.
 
 ## The tiered merge gate (Sam, 2026-12-10)
 
@@ -287,7 +288,7 @@ this page or the script's docstring drops one of its patterns.
   included). A PR is high-risk when it changes any of:
   - `kb/migrations/**` (the `.apply` pointer included) or any other `*.sql`;
   - the funding figures and text colleges see: `kb/funding_config_edits_out/**`, `funding/**`, `funding-model/**`,
-    `cpl_funding*.js`, `edit_page.js`;
+    `cpl_funding*.js`, `cpl_funding_public.html`, `edit_page.js`;
   - a data-write plan or apply path: `kb/*_apply/**` or an `*_apply.py` writer;
   - security, Sierra's included: auth, RLS, sign-in and reviewer-list checks (COBIx, relaying Sam's 2:41 PM PT
     review-by-risk ruling the same day). That is the Edge Functions and their auth helpers,
@@ -307,15 +308,17 @@ this page or the script's docstring drops one of its patterns.
     rows, no write of their own). `tests/cobix_merge_test.py` reads every database-secret workflow on its own and
     fails when a trigger path or called script is neither high-risk nor on `ADD_ONLY`, so a new loader cannot slip in;
   - or it carries the label `cobix-review`, which lets anyone opt a PR in.
-- **Low-risk** is every other PR. It merges once `test` succeeded on its current head and the session posted its Ready
-  line: one anchored line `Ready for COBIx review on <40-hex>` (or `Ready to merge on <40-hex>`) in a samueltlee
-  comment, never edited, outside a code fence, naming the head or a commit the head only merged main into. It needs
-  no COBIx comment. While COBIx's newest verdict is `Verdict: Blockers` on the head (or on a commit the head carries
-  over from, or naming no SHA), the PR holds, whatever its order with the Ready line: a new Ready line never clears
-  it. A fix that moves the PR's own change past the named SHA, or COBIx's new verdict, does (COBIx on #4549).
+- **Low-risk** is every other PR. It merges once it is not a draft and `test` succeeded on its current head. It needs
+  no Ready line and no COBIx comment (Sam, 2026-12-10, 5:02 PM PT: *"for low-risk PRs, a non-draft PR with a green
+  test on its current head counts as ready; drop the separate Ready comment requirement in scripts/cobix_merge.py and
+  stop posting Ready lines on low-risk PRs. A COBIx Blockers still holds. Keep draft as the way to say 'not done
+  yet'."*). A draft means not done yet. While COBIx's newest verdict is `Verdict: Blockers` on the head (or on a
+  commit the head carries over from, or naming no SHA), the PR holds. A fix that moves the PR's own change past the
+  named SHA, or COBIx's new verdict, clears it (COBIx on #4549).
 - **Every hold stays, for both tiers:** the `hold` label, a red main (only a `fixes-main` PR with a full-mode `test`
-  merges), a review requesting changes, funding figures for colleges (the `funding-to-colleges` label or the public
-  funding pages), a draft, and `dirty` or `blocked`.
+  merges), a review requesting changes, funding figures for colleges (the `funding-to-colleges` label alone; Sam,
+  2026-12-11: the public funding pages are high-risk and wait for COBIx, never for Sam), a draft, and `dirty` or
+  `blocked`.
 - **COBIx reviews low-risk PRs after the merge,** when it has time. A problem found then becomes a follow-up PR or a
   `git revert`, never a hold on the next PR.
 
@@ -324,8 +327,8 @@ pushed to origin, or as a patch comment carrying its sha256, never as a path on 
 patch for #4478 was stranded that way: the comment named a file only COBIx's machine holds.
 
 **Speed extras (the "anything else" in Sam's answer).**
-- A worker marks its PR ready as soon as `test` passes on its head, and the session posts the Ready line in the same
-  step.
+- A worker keeps its PR a draft until the work is done, then marks it ready; a low-risk PR then merges on the next
+  green `test` on its head, and a session posts a Ready line only on a high-risk PR.
 - Low-risk PRs that touch disjoint files run in parallel; a session may run up to five workers at once.
 - A follow-up never waits on a review of the PR before it: it branches from `main` once its predecessor merges, or
   stands alone when it touches other files.
@@ -364,6 +367,22 @@ or elsewhere says otherwise, this section governs.
    follow-up fixes in a new small PR instead of adding commits to a cleared one."*
 5. **Merge main only on a real conflict.** *"If you must merge main (real conflict only), push once and wait for
    COBIx's carry-over comment, usually within minutes. Don't rebuild generated files in the PR."*
+   **The workflow freshens a stale PR (Sam, 2026-12-11, relayed by S793).** When a cleared PR is `behind` main and
+   its `test` failed, `scripts/cobix_merge.py` (`freshen`) calls GitHub's update-branch, pinned to the head, instead
+   of waiting on a session: a staleness check (the receipt gate, a status file rebuilt from the tree, a floor main
+   moved) then reads the main it merges into. The new head only merged main, so the clearance carries (item 3), and it
+   merges once `test` is green. It never freshens on a red `main`, a `hold`, or a PR with no clearance. The clearance
+   carries across it only when every commit since the cleared SHA is a clean merge of main (its second parent on main)
+   or only rebuilt a generated status file; any PR edit pushed on top needs a fresh verdict (`only_main_merges`; Sam,
+   2026-12-11).
+   **Known bug (S794, 2026-12-11): `freshen()` keys on `mergeable_state == "behind"`, which GitHub never reports here**
+   (no require-up-to-date rule: #4590 at `behind_by` 4 read `unstable`, #4552 at 61 read `clean`), so it has not fired.
+   The follow-up keys on the compare API's `behind_by > 0`
+   ([`methodology-mergeable-state-behind-needs-the-up-to-date-rule`](../kb-notes/methodology-mergeable-state-behind-needs-the-up-to-date-rule.md)).
+   A label or a re-run does not refresh the merge; only a branch update does
+   ([`methodology-a-rerun-tests-the-original-merge`](../kb-notes/methodology-a-rerun-tests-the-original-merge.md)).
+   **The gate's terms (Sam's concern, 2026-12-11: *"we stop all jobs to fix the fixes that stopped the jobs"*):** a new
+   guard fails open, one gate change lands before the next, and a fix that misbehaves is reverted, never patched over.
 6. **Fix blockers only.** *"Keep the diff to the named finding."*
 7. **"Data loads get one test."** *"A load PR's script and .load step are reviewed once; the load runs after merge.
    Don't re-run the reread or re-collect on later pushes."* A COR wave loads after its merge too, never on the PR
@@ -383,8 +402,8 @@ generated file that starts appearing in most PRs joins this list the same way.
 
 ## Fast set, full set and the COBIx merge (in session, 2026-12-01)
 
-*Since 2026-12-10 only a high-risk PR waits for COBIx's verdict; a low-risk PR clears on the session's Ready line
-([the tiered merge gate](#the-tiered-merge-gate-sam-2026-12-10)).*
+*Since 2026-12-10 only a high-risk PR waits for COBIx's verdict; a low-risk PR clears once it is not a draft and its
+`test` is green, with no Ready line ([the tiered merge gate](#the-tiered-merge-gate-sam-2026-12-10)).*
 
 **Live since 2026-12-03, 11:30 AM PT: the workflow merges, sessions do not.** Sam added `MERGE_BOT_TOKEN` then, and
 `cobix-merge.yml` ran live at 11:31 (`HAS_BOT` true). It sweeps after each cobi-cto comment, each session's "Ready for

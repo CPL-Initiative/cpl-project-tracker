@@ -1,6 +1,6 @@
 // The sign-in confirm page, #signin-confirm — jsdom test.
 //
-// Sam, 2026-12-04, 11:53 AM PT, picked "code plus a safer link": the Magic Link email carries the 6-digit code and a
+// Sam, 2026-12-04, 11:53 AM PT, picked "code plus a safer link": the Magic Link email carries the sign-in code and a
 // link to #signin-confirm?token_hash=…&type=email. Microsoft 365 Safe Links opens every link before the person does
 // (both of Terence's links that morning were spent that way), so opening the page must spend nothing.
 //
@@ -117,7 +117,7 @@ const verifyCalls = (w) => w.__calls.filter((c) => /\/auth\/v1\/verify$/.test(c.
     check("(d) …and says the link expired or was already used, in plain words",
       !!msg && /expired or was already used/i.test(msg.textContent) && !/otp_expired|403/.test(msg.textContent), msg && msg.textContent);
     const code = page && page.querySelector("[data-rsi-code]");
-    check("(d) the 6-digit code box opens for the address", !!code && !!page.querySelector("[data-rsi-verify]") && page.textContent.indexOf(EMAIL) >= 0);
+    check("(d) the code box opens for the address", !!code && !!page.querySelector("[data-rsi-verify]") && page.textContent.indexOf(EMAIL) >= 0);
     const send = page && page.querySelector("[data-rsi-send]");
     check("(d) Send a new code is offered", !!send && send.textContent.trim() === "Send a new code", send && send.textContent);
     const em = page && page.querySelector("[data-rsi-email]");

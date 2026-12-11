@@ -1,23 +1,23 @@
 {
  "schema": 1,
  "_about": "The Exhibits tab's Review queue (kb/_build_exhibits_review.py): one record per title the CER procedures held, with its proposed canonical title and where that came from, its exhibits, where it is articulated and who could adopt it. Students per title are a reviewer-only read (exhibit_title_students).",
- "written_at": "2026-12-11T00:48:45Z",
+ "written_at": "2026-12-11T04:33:07Z",
  "sources": {
   "procedures_run": "2026-12-11T00:48:37Z",
-  "suggestions": "2026-12-08T21:47:22Z",
-  "statewide": "2026-12-10T00:08:50",
-  "audit": "2026-12-10T00:28:45+00:00",
+  "suggestions": "2026-12-11T02:56:33Z",
+  "statewide": "2026-12-11T02:46:28",
+  "audit": "2026-12-11T02:56:04+00:00",
   "assignments": {
    "read": "live",
-   "at": "2026-12-11T00:48:42Z",
+   "at": "2026-12-11T04:33:03Z",
    "decided": []
   }
  },
  "tiles": {
   "names": {
    "n": 5905,
-   "of": 5923,
-   "waiting": 18
+   "of": 6257,
+   "waiting": 352
   },
   "aligned": {
    "n": 5,
@@ -26,11 +26,16 @@
   "saved_not_folded": 0,
   "settled_since_run": 0,
   "review_list": {
-   "n": 14,
+   "n": 20,
    "unacknowledged": 0
   }
  },
  "review_list": [
+  {
+   "title": "Agriculture Safety",
+   "kind": "brought back",
+   "words": "Renamed once and back in the reference, so it reads as itself. Brought back by Sam Lee, his Another look ruling on card 253b65d70237 (2026-12-10 7:17 AM PT, relayed by COBIx on issue #4516), filed by S794 as a live kb/credentials.json record on 2026-12-11."
+  },
   {
    "title": "Arc and Gas Welding",
    "kind": "brought back",
@@ -57,9 +62,29 @@
    "words": "Renamed to “Art of Graphic Design I”, which is no longer in the reference."
   },
   {
+   "title": "Automotive Technology (ASE A2 Automatic Transmission/Transaxle)",
+   "kind": "dead end",
+   "words": "Renamed to “Automatic Transmission/Transaxle (ASE A2 standards)”, which is no longer in the reference."
+  },
+  {
    "title": "Automotive Technology (ASE A6 Electrical/Electronic Systems)",
    "kind": "dead end",
    "words": "Renamed to “Electrical/Electronic Systems (ASE A6 standards)”, which is no longer in the reference."
+  },
+  {
+   "title": "Automotive Technology (ASE A9 Light Vehicle Diesel Engines)",
+   "kind": "dead end",
+   "words": "Renamed to “Light Vehicle Diesel Engines (ASE A9 standards)”, which is no longer in the reference."
+  },
+  {
+   "title": "Automotive Technology (ASE L1 Advanced Engine Performance Specialist)",
+   "kind": "dead end",
+   "words": "Renamed to “Advanced Engine Performance Specialist (ASE L1 standards)”, which is no longer in the reference."
+  },
+  {
+   "title": "Automotive Technology (ASE L3 Light Duty Hybrid/Electric Vehicle Specialist)",
+   "kind": "dead end",
+   "words": "Renamed to “Light Duty Hybrid/Electric Vehicle Specialist (ASE L3 standards)”, which is no longer in the reference."
   },
   {
    "title": "Carpenters Apprenticeship — CARP 002",
@@ -90,6 +115,11 @@
    "title": "Construction Fundamentals Lab",
    "kind": "dead end",
    "words": "Renamed to “Construction Fundamentals”, which is no longer in the reference."
+  },
+  {
+   "title": "Manual Drive Train and Axles (ASE A3 Manual Drive Train and Axles)",
+   "kind": "dead end",
+   "words": "Renamed to “Manual Drive Train and Axles (ASE A3 standards)”, which is no longer in the reference."
   },
   {
    "title": "Plant Propagation",
@@ -532,7 +562,7 @@
   "Villa Park High School"
  ],
  "no_cr": {
-  "of": 3040,
+  "of": 3374,
   "owners_read": "2026-10-26T23:35Z",
   "rows": [
    {

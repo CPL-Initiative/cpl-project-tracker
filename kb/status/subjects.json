@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 785,
-  "moniker": "SkyKiwi",
+  "session": 794,
+  "moniker": "SkyWren",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_786_handoff.md",
+  "handoff": "docs/session_795_handoff.md",
   "calls": [
     {
       "title": "The noncredit subject title list",
@@ -62,13 +62,21 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-09T08:04:46Z",
+  "written_at": "2026-12-11T16:46:12Z",
   "project": "subjects",
   "next_step": {
-    "title": "The last part of the WEXP cleanup",
-    "text": "Waits on the Subjects bot committing the ruled course list under kb/reference/; then one course move per course and the pile mint (recheck 2026-12-14)."
+    "title": "The MUSC unfold, then VNRS and ACCT",
+    "text": "After pull request 4581 merges, apply the MUSC unfold delete and re-key with the MUSC alias map, then a second MUSC apply for five new unfolds on a fresh live read; then apply VNRS and its unfold, then ACCT."
   },
   "changes": [
+    {
+      "at": "2026-12-11T16:45:00Z",
+      "text": "Sam's session 794: The 16 MUSC decisions are live (read back 16 rows) and VNRS's decisions merged (pull request 4579, not yet applied); 4594 carries the full 567-id top 500 list and the VNRS and ACCT dry runs."
+    },
+    {
+      "at": "2026-12-11T05:35:00Z",
+      "text": "Sam confirmed the statewide MUSC, VNRS and ACCT moves and the unfold rule in session. Pull request 4572 filed the 16 MUSC college decisions and the unfold dry run; the MUSC apply (4578), the MUSC unfold apply (4581, 24 courses) and VNRS (4579, 25 decisions; 80 unfold, 24 exempt, 21 held) are open. ACCT comes last."
+    },
     {
       "at": "2026-12-09T08:05:00Z",
       "text": "Checked the WEXP A2 daily build (WEXP M10HY left the inactive cards). A3 is held: its ruled course list is not committed, and a rebuild from the state list does not match the ruling's counts."

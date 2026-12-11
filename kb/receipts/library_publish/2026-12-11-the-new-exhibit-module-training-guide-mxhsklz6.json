@@ -1,0 +1,61 @@
+{
+  "_about": "Library publish receipt (scripts/library_publish.py): the record's before-values and the update --finish makes, guarded on updated_at; cpl_library_history also files the prior row. Roll back by writing the before-values and reverting the page's commit.",
+  "at": "2026-12-11",
+  "slug": "the-new-exhibit-module-training-guide-mxhsklz6",
+  "record_id": "96ea8976-17da-491a-8494-76ea97c4225b",
+  "draft_id": "57b42375-bef3-4348-b7c9-1ef2e77fd21e",
+  "page": "library/the-new-exhibit-module-training-guide-mxhsklz6/index.html",
+  "before": {
+    "file_type": null,
+    "home": "not_filed",
+    "refresh_note": "here's the file to use",
+    "regen": {
+      "earlier": [
+        {
+          "note": null,
+          "draft_id": "9ce0806f-90d7-45db-a236-0c2244cd6af6",
+          "ready_at": "2026-12-10T16:49:31.719Z",
+          "documents": [],
+          "draft_url": null,
+          "requested_by": "Sam"
+        }
+      ],
+      "publish": "show",
+      "draft_id": "57b42375-bef3-4348-b7c9-1ef2e77fd21e",
+      "ready_at": "2026-12-10T23:57:03.965Z",
+      "draft_url": null,
+      "new_piece": true,
+      "drafted_by": "Sam",
+      "approved_at": "2026-12-10T23:58:20.775Z",
+      "approved_by": "Sam",
+      "drafted_with": "library-revise-draft",
+      "requested_at": "2026-12-10T16:51:11.275Z",
+      "requested_by": "Sam",
+      "based_on_draft": "9ce0806f-90d7-45db-a236-0c2244cd6af6",
+      "pictures_checked_at": "2026-12-10T23:58:20.775Z",
+      "pictures_checked_by": "Sam"
+    },
+    "updated_at": "2026-12-11T00:05:50.158985+00:00",
+    "updated_by": null,
+    "url": null,
+    "version": null,
+    "versions": []
+  },
+  "update": {
+    "versions": [
+      {
+        "url": "https://cpl-initiative.github.io/cpl-project-tracker/library/the-new-exhibit-module-training-guide-mxhsklz6/",
+        "date": "2026-12-11",
+        "label": "Version 1",
+        "status": "Current: This page turns The New Exhibit Module Training Guide (last updated 12/09/26) into a web guide. It covers what changed, workflow setup, searching the module, the ten steps to adopt an exhibit, the nine steps to create one, the MAP team review, the FAQ and the support contacts, with eleven of the twelve screenshots placed under the steps they show. The guide names an MAP Platform login and an office hours schedule but gives no address for either, so the page names them without links. Pictures 6 and 7 show the names of faculty reviewers, facilitators and an administrator on the Faculty Collaborative recommendation sheet, so the team should cover or crop them before publishing; Picture 7 repeats Picture 6 and Picture 9 repeats Picture 8, so the page leaves out 7 and 9. Drafted from the card by Sam (draft 57b42375-bef3-4348-b7c9-1ef2e77fd21e); published the first public copy on Sam's approval."
+      }
+    ],
+    "refresh_note": null,
+    "regen": null,
+    "updated_by": "library-publish@bot",
+    "url": "https://cpl-initiative.github.io/cpl-project-tracker/library/the-new-exhibit-module-training-guide-mxhsklz6/",
+    "version": "1",
+    "home": "web",
+    "file_type": "html"
+  }
+}

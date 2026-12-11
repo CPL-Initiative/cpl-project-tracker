@@ -15,6 +15,7 @@ The failure modes:
 
 Run: python3 tests/credential_catalog_issuer_key_test.py
 """
+import datetime
 import json
 import os
 import sys
@@ -203,16 +204,26 @@ class JoinCheck(unittest.TestCase):
 
 
 class RetiredKeys(unittest.TestCase):
-    """The 23 stale kb/credentials.json keys moved to kb/credentials_retired.json, records intact (S766)."""
+    """Stale kb/credentials.json keys move to kb/credentials_retired.json, records intact: 23 on Dec 2 (S766), and 9
+    on Dec 11 (S793) when the daily export stopped naming them (six were old spellings whose new titles are keyed)."""
 
     def test_keys_are_the_reference_titles(self):
         creds = load("kb/credentials.json")
         cer = b.load_js_object(os.path.join(REPO, "credential_reference_data.js"))
-        self.assertEqual(set(creds), {u["ut"] for u in cer["unified_titles"]})
+        ref = {u["ut"] for u in cer["unified_titles"]}
+        # A key made live ahead of its fold (#4516 ask 3, Sam 2026-12-10): "Agriculture Safety" is keyed before the
+        # kb_curation rows land and the nightly fold moves Lemoore's ASF 003 onto it, after which the export names it.
+        # The exemption ends 2026-12-14 (S795): by then the fold has run, and a title still missing is a real fault.
+        ahead_of_fold = {"Agriculture Safety"} if datetime.date.today() <= datetime.date(2026, 12, 14) else set()
+        self.assertEqual(set(creds) - ahead_of_fold, ref - ahead_of_fold)
 
     def test_retired_file(self):
         ret = load("kb/credentials_retired.json")
-        self.assertEqual(len(ret), 23)
+        self.assertEqual(len(ret), 32)
+        by_day = {}
+        for v in ret.values():
+            by_day[v["retired_on"]] = by_day.get(v["retired_on"], 0) + 1
+        self.assertEqual(by_day, {"2026-12-02": 23, "2026-12-11": 9})
         creds = load("kb/credentials.json")
         # A retired key stays out of the reference unless a ruled rename since made it a title again (S776 moved
         # "Automotive Maintenance & Light Repair" onto "Automotive Maintenance and Light Repair"): then some earlier
@@ -223,9 +234,9 @@ class RetiredKeys(unittest.TestCase):
         for t, v in ret.items():
             if t in creds:
                 self.assertIn(t, renamed_onto, "%r is live again and no rename names it" % t)
-            self.assertEqual(v["retired_on"], "2026-12-02")
+            self.assertIn(v["retired_on"], ("2026-12-02", "2026-12-11"))
             self.assertTrue(v["records"])
-        reviewed = sum(1 for v in ret.values() if "map@rccd.edu" in json.dumps(v["records"]))
+        reviewed = sum(1 for v in ret.values() if v["retired_on"] == "2026-12-02" and "map@rccd.edu" in json.dumps(v["records"]))
         self.assertEqual(reviewed, 16)
 
 

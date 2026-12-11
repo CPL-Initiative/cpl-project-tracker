@@ -111,7 +111,18 @@ jobs:
             if grep -qxF -- "$p" "$have"; then publish+=("$p")
             else echo "::notice::publish? line not in the commit yet, skipped: $p"; fi
           done
-          git --literal-pathspecs archive --format=tar HEAD -- "${publish[@]}" | tar -x -C _site
+          # A literal withhold line under a published folder is an exclusion: that file or folder
+          # stays off the site while the rest of the folder publishes. Every pathspec is literal
+          # (no globbing), so names with spaces or * still match only themselves.
+          mapfile -t withheld < <(awk '$1 == "withhold" && $2 !~ /\*/ { print $2 }' "$allow")
+          specs=()
+          for p in "${publish[@]}"; do specs+=(":(literal)$p"); done
+          for w in "${withheld[@]}"; do
+            for p in "${publish[@]}"; do
+              case "$w" in "$p"/*) specs+=(":(literal,exclude)$w"); echo "withheld under $p: $w"; break ;; esac
+            done
+          done
+          git archive --format=tar HEAD -- "${specs[@]}" | tar -x -C _site
           # <<< allowlist export
           # GitHub Pages must skip Jekyll for a static site (the repo also ships a
           # root .nojekyll; this is belt + braces).

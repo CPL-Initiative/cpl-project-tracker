@@ -661,6 +661,24 @@ Prior: **KIN/PE pass 2** (Session 51, `kb/_kin_pe_pass2.py`, 1,057 re-keys,
 **2026-06-12 canonical-SUBJ4 fold** (Session 50) — 71,037-alias permutation,
 `kb/subj4_fold_out/2026-06-12/`, downstream chain `kb/_post_apply_chain.py`.
 
+**The unfold-and-await-re-mint rule and its marker (Sam, in session S793, 2026-12-11; `r-unfold-awaiting-remint-sam-2026-12-11`).**
+Sam confirmed the rule himself, so the Dec 10 hand-off's "relayed approval" caveat is satisfied. A course leaves its
+merged M-ID only when a ruled recode of its local code moves it to a different discipline than that fold's. A fold
+whose every member leaves moves whole under the new code (each id keeps its number where free, pointers kept); a
+partial leaver splits to a new id under the new code (kept number of the parent where free); an id already on the new
+code only drops its merge pointer. Old ids alias, are never reused, and an emptied M-ID retires. Exempt until the full
+re-mint: the top-500 (567-id union), the pinned-ready 564 (`kb/reference/mapped_mids.json`) and any fold carrying a
+C-ID or CCN (`kb/promotions.json`, `kb/reference/cid_pattern_folds.json`, a member's own C-ID/CCN). Held: WEXP folds
+(the WEXP holds), held courses, a merge a person made, and a fold of five or more colleges whose top-500 standing the
+union list cannot settle; since S793 the list is the full union (`kb/reference/top500_union_567_full_2026-12-11.json`,
+all 567 plus every other catalog M-ID), so none holds for that reason. Local subject codes never change.
+**The marker:** the pulled course's minted record (`coci_minted_courses.json` or `coci_minted_singletons.json`)
+carries `"awaiting_remint": {"since", "rule", "scope", "from_mid", "from_fold"}` until the full re-mint on collected
+SLOs and objectives; the record key is the smallest field the model holds, and nothing else reads it yet (Clarity
+owns its display). Tool: `kb/_subject_unfold.py --subject <MUSC|VNRS|ACCT>` writes the code-move migration trio and
+the dry run under `kb/subject_unfold_out/<date>/<subject>/`; the apply is a follow-up PR per subject, after review and
+a fresh read, under the playbook above.
+
 
 ## Moved from CLAUDE.md (S760, 2026-12-01)
 

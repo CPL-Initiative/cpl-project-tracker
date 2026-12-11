@@ -1,7 +1,7 @@
 ---
 title: "Common Subjects Reference (CSR) — one Common SUBJ per MQ discipline — lane state"
 created: 2026-10-19
-updated: 2026-12-09
+updated: 2026-12-11
 tags: [reference, roadmap-lane, csr, commons, subjects, mq-disciplines]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -98,6 +98,11 @@ Grossmont 42 vs 2), so no move is written until the Subjects bot commits it unde
 **DECIDED (S777) `d-wexp-a3-route-a-s777`:** A3's 50 mints (ARC FSE 297 goes to funeral service, not
 WEXP) take route (a), one course-move row per course in `kb_curation`, then a pile-mint run (a follow-up PR after #4300).
 
+**OPEN (S793): Sam's statewide MUSC, VNRS and ACCT moves, one PR per subject in that order** (Sam in session, 2026-12-11, confirming the Dec 10 list, `APPROVED_MOVES.md`, and, directly for the first time, the unfold rule that had only been relayed; `kb/reference/subjects_statewide_acct_vnrs_musc_2026-12-10.csv`). Scope: every CLEAR row except Citrus MUS, plus only the 16 MIXED rows named; never file by local code alone; the plain-"Music" MUSC colleges stay out; unfold and await the re-mint, exempting the top 500, the pinned-ready and C-ID/CCN members; net out the Nov 28 re-mint; check WEXP members against the WEXP holds; never change a local subject code; COBIx reviews each PR.
+- **MUSC:** the 16 college decisions are live (#4578 applied in run 48740841335; read-back 16 rows, md5 `d7d2e433f6f8f80fd2583b39e1896fab`). #4581, the unfold apply (24 courses, its alias map in `ALIAS_MAPS`, a 3-pointer delete), is open in the merge wave; #4594's dry run reads 29 to unfold, 8 held.
+- **VNRS:** #4579 merged (`5b709ab9`; 25 decision rows, md5 `b76d5b8d196c584a226da3cbea803470`; `kb/migrations/2026-12-11_s793_subjects_vnrs_moves.sql`, not yet applied). #4594's dry run: 70 to unfold, 0 held, 55 exempt (125 courses sit in other-discipline folds because `merge_into` is followed to the root).
+- **ACCT:** last; #4594 (open) carries the full 567-id top-500 union and its dry run, 191 to unfold, 46 held, 249 exempt; its 31 WEXP members are checked against `kb/subject_title_hunt/20261207_common_picks_sam_rulings_wexp.csv` (it carries out the Dec 1 Accounting ruling, S744 item 3 below).
+**NEXT, one `.apply` file at a time:** (1) after #4581 merges, `.apply` the MUSC unfold delete, then `supabase-rekey.yml` with the MUSC alias map (9 pairs), rebuild the blast radius and coci-lookup, then `daily-dashboard`; (2) a second MUSC apply for the 5 new unfolds #4594 found, on a fresh live read, with a hunt row carrying a recheck date; (3) VNRS's `.apply`, then its unfold per #4594; (4) ACCT's PR. Small follow-up PRs: one header line in the VNRS migration (line 7) on why Crafton Hills VNUR/N files on the whole noncredit band (no common code); assert MUSC outright at `tests/ccr_rules_g_m_test.py:445-446`.
 **NEXT:** ECONMT and Electricity's adult-education codes, his refile in Local subjects; the Commons card's second count
 (local codes confirmed by a person) needs the confirms synced to a committed file.
 
@@ -145,21 +150,9 @@ The stray-codes paragraph (S730 to S733: `r-no-mid-on-a-stray-code-sam-2026-11-2
 **RECORDED, not applied (#3991, S756): Sam's CTE remint intents** (`kb/cte_remint/intents_2026-11-29.json`; FCSH M1020, BIOL M1022, HLTH M1157): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S766 checkpoint)*. **NEXT:** its dry run under the playbook ([`mid_lifecycle`](../mid_lifecycle.md)).
 
 **LIVE (#4101): C-ID pattern folds** (`kb/reference/cid_pattern_folds.json`, `r-cid-pattern-fold-sam-2026-12-02`): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S778 checkpoint)*.
-**The mapped re-mint, APPLIED (#4445, S786, 2026-12-09; dry run #4443; COBIx's #4419):** the 564 mapped M-IDs are pinned (`kb/reference/mapped_mids.json`); DENT M1105 and COMP M1038 split (the ids, runs and receipt: [`mid_lifecycle`](../mid_lifecycle.md), the re-mint record). **The Ready-to-remint-as-mapped card (#4444, COBIx's #4414):** `kb/_mid_mapped_readiness.py` builds `kb/status/mapped_remint_readiness.json` on `main`; eligible members only, and only paired outlines count toward the bar (`hunt-courses-outlines-not-in-pairs`, recheck 2026-12-16). After the apply: ready 552, pool 2,622, needs text 1,243, held 827 (711 weak agreement, 62 over-merge, 54 split), 202 on the bar. Two placement questions are with Sam (asked in session, S786): split the other part by sibling subject (EMST, COUN, PHMT), and whether nursing/LVN joins NRSR M1128, NRSR M1179 or VNRS M1017; the apply stands until he answers. **NEXT:** COBIx's non-blocking #4444 note (the `paired` line above the hold returns), a small PR. The S778 readiness list: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S786 checkpoint)*.
+**The mapped re-mint, APPLIED (#4445, S786; 564 M-IDs pinned; the Ready-to-remint-as-mapped card, #4444):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S793 checkpoint), the mapped re-mint*; its two placement questions with Sam (the other part by sibling subject; nursing/LVN to NRSR M1128, NRSR M1179 or VNRS M1017) and its NEXT (COBIx's #4444 note, a small PR) stand there.
 
-**NEXT (S749), in order:**
-1. **After #3958:** confirm 1,663 picks apply, 0 refused, on the next dashboard build. Not blocking: SkyView's leftover *Dietetics/Nutritional Science* island; stale `_machine_cluster_members` and `current_home` fields.
-2. **COBIx's #3956** (titles for the 137 untitled, Sam's rulings, folds, chips): Sky files it.
-3. **The rest of COBIx's list:** display chips (FLNG, WEXP, AGRI, ETHS, VOCE, CDCP) and the noncredit flag; noncredit picks (#4010 and #4008 landed, above); 33 duplicate college and code keys; CIP-family headers on Subjects; course-level moves (BUS to MRKT, MGMT, ACCT and the rest).
-4. Then the S744 list.
-
-**NEXT (S744), in order:**
-1. **LACCD:** 41 codes still untitled; offer Sam the 87 schedule titles that differ from the catalog as one list.
-2. **The schedule-tool sweep beyond LACCD** (`r-schedule-tool-first-for-subject-titles-sam-2026-11-26`): none read.
-   The most codes left in the lightning round after #3929 (before #3932's 22 titles): Glendale 31, Santa Barbara City 28, North Orange
-   Continuing Education 20, MiraCosta 20, Canyons 17, Santiago Canyon 17, Allan Hancock 15. Name each college's system in `data_sources` as it is found.
-3. **The Accounting move, RULED (Sam, 2:35 PM PT, 2026-12-01, relayed by COBIx: *"move them to acct"*):** ACC, ACCT, ACCTG and ACTG leave Business for ACCT, over his Business saves of 2026-11-24; Copper Mountain's ACC (ACCESS) excluded; mixed families stay in BUSI; a later college save that differs wins. The dry run (#3867, `kb/_acct_repoint_dryrun.py`): 372 M-IDs and 907 courses; re-run it from current main first and explain a difference over 5%. It is the plan's PR A, after PR 9 and PR 17, with a backup of every affected row and the ruling in the same commit (DR-25).
-4. **The 35 held and the 50 under 90** (the stray-codes paragraph above): Sam's picks.
+**NEXT (S749) and NEXT (S744), in order** (after #3958; COBIx's #3956; display chips and course-level moves; LACCD's 41 untitled codes; the schedule-tool sweep beyond LACCD; the Accounting move ruled 2026-12-01, now the S793 ACCT PR above; the 35 held and the 50 under 90): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S793 checkpoint)*; the items stand there.
 
 **NEXT (S719)** (re-point the folded local codes: LING, HOSP, the religion codes, MCOM, AERO; CIP in place of TOP for MQ type, #3948; the outline's MQ discipline; `mq_sections.json` from the 20th edition): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S786 checkpoint)*.
 

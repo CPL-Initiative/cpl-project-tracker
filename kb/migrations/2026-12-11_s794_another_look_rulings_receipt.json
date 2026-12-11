@@ -1,0 +1,164 @@
+{
+ "_what": "Receipt for kb/migrations/2026-12-11_s794_another_look_rulings.sql (S794): Sam's rulings on the six Another look exhibit cards (2026-12-10 7:17 AM PT) and his ESL Foundations rule (7:18 AM PT), relayed by COBIx on issue #4516.",
+ "migration": "kb/migrations/2026-12-11_s794_another_look_rulings.sql",
+ "rollback": "kb/migrations/2026-12-11_s794_another_look_rulings_rollback.sql",
+ "issue": "#4516",
+ "table": "public.kb_curation",
+ "declared_rows": "-- declared-rows: public.kb_curation 12",
+ "split": {
+  "insert": 6,
+  "update": 6
+ },
+ "reviewer_email": "slee@cccco.edu",
+ "approval": "Sam, 2026-12-10 7:17 AM PT (the six cards, on a question card in COBIx's chat) and 7:18 AM PT (\"i want all the esl foundations to be multiple skills\"); COBIx's note #4516.",
+ "shape": "guarded upsert on (course_id, field): the DO block refuses the file when an UPDATE key moved since the pre-read or an INSERT key now holds a row; ON CONFLICT DO UPDATE moves value, reviewer_email and reviewed_at",
+ "pre_read": "the conductor's live read, S794, 2026-12-11 ~14:45Z (Supabase): the 6 UPDATE keys below hold the before-values; the 6 INSERT keys hold no row; no pending unified_title_merge_confirm names a target title",
+ "backup_table": "public.kb_curation_backup_m<version>, written by scripts/supabase_migrate.py's BEFORE UPDATE trigger (6 rows); the runner's apply receipt names the version",
+ "before": [
+  {
+   "course_id": "_UNCLASSIFIED::ESOL 570 Accelerated Academic English for Nonnative Speakers III (Non-credit version for ESOL 70)",
+   "field": "unified_title_assignment",
+   "value": "Accelerated Academic English for Nonnative Speakers III",
+   "reviewer_email": "cer-procedure-course-identity@bot",
+   "reviewed_at": "2026-12-08 19:51:55.387707+00"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::ESOL 570 Accelerated Academic English for Nonnative Speakers III (Non-credit version for ESOL 70)",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-course-identity@bot",
+   "reviewed_at": "2026-12-08 19:51:55.387707+00"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::ASF 003: Agriculture Safety",
+   "field": "unified_title_assignment",
+   "value": "Agriculture Safety",
+   "reviewer_email": "cer-procedure-course-identity@bot",
+   "reviewed_at": "2026-10-18 17:37:29.85451+00"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::ASF 003: Agriculture Safety",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-course-identity@bot",
+   "reviewed_at": "2026-10-18 17:37:29.85451+00"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::ESLN 309A",
+   "field": "unified_title_assignment",
+   "value": "ESL - Foundations",
+   "reviewer_email": "cer-procedure-course-identity@bot",
+   "reviewed_at": "2026-11-21 15:42:56.294188+00"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Completion of ESLN 310C",
+   "field": "unified_title_assignment",
+   "value": "ESL - Foundations",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-11-22 15:18:06.616606+00"
+  }
+ ],
+ "after": [
+  {
+   "course_id": "_UNCLASSIFIED::ESOL 570 Accelerated Academic English for Nonnative Speakers III (Non-credit version for ESOL 70)",
+   "field": "unified_title_assignment",
+   "value": "Accelerated Academic English for Nonnative Speakers 3",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-12-10T15:17:00Z",
+   "op": "update"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::ESOL 570 Accelerated Academic English for Nonnative Speakers III (Non-credit version for ESOL 70)",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-12-10T15:17:00Z",
+   "op": "update"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::ESOL 570 Accelerated Academic English for Nonnative Speakers III (Non-credit version for ESOL 70)",
+   "field": "unified_title_supersedes",
+   "value": "Accelerated Academic English for Nonnative Speakers III",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-12-10T15:17:00Z",
+   "op": "insert"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AI-1 and AI-3 Portfolio Review KG 11/23/26",
+   "field": "title_sweep_kept",
+   "value": "Artificial Intelligence",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-12-10T15:17:00Z",
+   "op": "insert"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::ASF 003: Agriculture Safety",
+   "field": "unified_title_assignment",
+   "value": "Agriculture Safety",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-12-10T15:17:00Z",
+   "op": "update"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::ASF 003: Agriculture Safety",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-12-10T15:17:00Z",
+   "op": "update"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::ASF 003: Agriculture Safety",
+   "field": "unified_title_supersedes",
+   "value": "Agricultural Safety",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-12-10T15:17:00Z",
+   "op": "insert"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Creating Accessible Documents",
+   "field": "title_sweep_kept",
+   "value": "Creating Accessible Documents",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-12-10T15:17:00Z",
+   "op": "insert"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Creating Accessible Media",
+   "field": "title_sweep_kept",
+   "value": "Creating Accessible Media",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-12-10T15:17:00Z",
+   "op": "insert"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::ESLN 309A",
+   "field": "title_sweep_kept",
+   "value": "ESL - Foundations",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-12-10T15:17:00Z",
+   "op": "insert"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::ESLN 309A",
+   "field": "unified_title_assignment",
+   "value": "ESL Multiple Skills 1",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-12-10T15:18:00Z",
+   "op": "update"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Completion of ESLN 310C",
+   "field": "unified_title_assignment",
+   "value": "ESL Multiple Skills 1",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-12-10T15:18:00Z",
+   "op": "update"
+  }
+ ],
+ "undo": "apply kb/migrations/2026-12-11_s794_another_look_rulings_rollback.sql through kb/migrations/.apply: the 6 updated rows return to `before` (value, reviewer_email, reviewed_at) and the 6 inserted rows are deleted, each only while it still holds what this file wrote; or restore by key from the backup table: update public.kb_curation k set value = b.value, reviewer_email = b.reviewer_email, reviewed_at = b.reviewed_at from public.kb_curation_backup_m<version> b where b._op = 'UPDATE' and k.course_id = b.course_id and k.field = b.field. Then revert the PR's kb/credentials.json record.",
+ "order": "(1) this PR merges: the live \"Agriculture Safety\" record is on main; (2) supabase-migrate.yml applies this file from main; (3) the nightly CER sync and fold carry the rows into kb/unified_titles.json",
+ "tested": "against a local Postgres 16 through scripts/supabase_migrate.py wrap(): 12 rows touched (6 backed up), a second apply refused by the guard, the rollback restores all 6 before-values and deletes the 6 inserts, a changed row and a new row each refuse the file",
+ "status": "not applied",
+ "verify": "select json_agg(json_build_object('course_id', course_id, 'field', field, 'value', value, 'reviewer_email', reviewer_email, 'reviewed_at', reviewed_at) order by course_id, field) from public.kb_curation where reviewer_email = 'slee@cccco.edu' and reviewed_at in ('2026-12-10T15:17:00Z', '2026-12-10T15:18:00Z');"
+}

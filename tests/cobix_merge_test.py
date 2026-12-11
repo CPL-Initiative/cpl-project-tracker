@@ -8,8 +8,8 @@ it; a migration PR merges on No blockers like any other; run() re-reads a PR Git
 before it decides; and the workflow merges only with MERGE_BOT_TOKEN, triggers only on cobi-cto's comments and a
 session's "Ready for COBIx review" comment, holds its concurrency group on the job, and runs main's code.
 
-The tiered gate (Sam, 2026-12-10, S791): a low-risk PR merges on green `test` and the session's Ready line with no COBIx
-comment; each high-risk class (a migration or any .sql, funding for colleges, a data-write apply path, a workflow or the
+The tiered gate (Sam, 2026-12-10, S791; no Ready line, 5:02 PM PT): a low-risk PR merges once it is not a draft and `test`
+is green on its head, with no Ready line and no COBIx comment, and holds as a draft or on COBIx's Blockers; each high-risk class (a migration or any .sql, funding for colleges, a data-write apply path, a workflow or the
 gate, the `cobix-review` label) still waits for COBIx; every hold still holds a low-risk PR; the sweep logs the tier.
 """
 import os
@@ -86,10 +86,17 @@ for label, f in (("the .apply pointer alone", {"filename": "kb/migrations/.apply
           not d(files=[f], comments=[C(V(OLD))])[0])
 check("the bot reads no SQL: a statement outside kb/migrations/ is not its business",
       d(files=[SQL("scripts/x.sql", "drop table x;")])[0] and not hasattr(M, "HARD_STOP") and not hasattr(M, "held_write"))
-check("holds: funding figures published to colleges (the label, or the public funding pages)",
+check("holds: funding figures published to colleges (the funding-to-colleges label)",
       not d(pr=PR(labels=[{"name": "funding-to-colleges"}]))[0]
-      and not d(files=[{"filename": "cpl_funding_public.html", "status": "modified", "patch": "+x"}])[0]
-      and not d(files=[{"filename": "funding-model/index.html", "status": "modified", "patch": "+x"}])[0])
+      and "wait for Sam" in d(pr=PR(labels=[{"name": "funding-to-colleges"}]))[1])
+# Sam, 2026-12-11: only the label waits for Sam. The public funding pages are high-risk code: they wait for COBIx's
+# No blockers on the head, never for Sam.
+for name in ("cpl_funding_public.html", "funding-model/index.html"):
+    fs = [{"filename": name, "status": "modified", "patch": "+x"}]
+    check("tier: %s is high-risk, holds on a Ready line alone, and merges on COBIx's No blockers (no Sam hold)" % name,
+          M.tier(PR(), fs)[0] and not d(files=fs, comments=[R(H)])[0]
+          and "wait for Sam" not in d(files=fs, comments=[R(H)])[1] and d(files=fs, comments=[R(H), C(V(H))])[0],
+          (M.tier(PR(), fs), d(files=fs, comments=[R(H)]), d(files=fs, comments=[R(H), C(V(H))])))
 check("merges: a removed harvested file or receipt (no longer a hold)",
       d(files=[{"filename": "kb/receipts/a.json", "status": "removed"}], comments=[R(H)])[0])
 check("holds: a reviewer's latest review requests changes; a later approval clears it",
@@ -135,11 +142,11 @@ FAKE = {
     "repos/R/pulls/7": dict(PR(), head={"sha": HEADX, "repo": {"full_name": "R"}}, base={"ref": "main", "repo": {"full_name": "R"}}),
     "repos/R/commits/%s/check-runs?per_page=100" % HEADX: {"check_runs": [{"name": "test", "conclusion": "success", "app": {"slug": "github-actions"}}]
                                                              + [dict(c, app={"slug": "github-actions"}) for c in LINT(range(1, 7))]},
-    "repos/R/issues/7/comments?per_page=100&page=1": [R(HEADX)],      # low-risk (kb/x.json): the Ready line clears it
+    "repos/R/issues/7/comments?per_page=100&page=1": [],      # low-risk (kb/x.json): green `test`, no comment needed
     "repos/R/pulls/7/reviews?per_page=100&page=1": [],
     "repos/R/pulls/7/files?per_page=100&page=1": [{"filename": "kb/x.json", "status": "added", "patch": "+{}"}],
     "repos/R/pulls/7/commits?per_page=100&page=1": [{"sha": HEADX}],
-    "repos/R/actions/workflows/js-tests.yml/runs?branch=main&status=completed&per_page=10": {"workflow_runs": [{"event": "push", "conclusion": "success"}]},
+    "repos/R/actions/workflows/js-tests.yml/runs?branch=main&per_page=30": {"workflow_runs": [{"event": "push", "conclusion": "success"}]},
 }
 calls = []
 M.gh = lambda *a: (calls.append(a), FAKE.get(a[-1]) if a[0] != "-X" else {"merged": True})[1]
@@ -207,7 +214,8 @@ with tempfile.TemporaryDirectory() as tmp:
     FAKE["repos/R/pulls/8"] = dict(FAKE["repos/R/pulls/7"], number=8)
     for k in ("issues/%d/comments", "pulls/%d/reviews", "pulls/%d/commits"):
         FAKE["repos/R/" + (k % 8) + "?per_page=100&page=1"] = FAKE["repos/R/" + (k % 7) + "?per_page=100&page=1"]
-    FAKE["repos/R/pulls/8/files?per_page=100&page=1"] = [{"filename": "cpl_funding_public.html", "status": "modified", "patch": "+x"}]
+    FAKE["repos/R/pulls/8"] = dict(FAKE["repos/R/pulls/8"], labels=[{"name": "funding-to-colleges"}])
+    FAKE["repos/R/pulls/8/files?per_page=100&page=1"] = FAKE["repos/R/pulls/7/files?per_page=100&page=1"]
     json.dump(FAKE, open(fx, "w"))
     gh_bin = os.path.join(tmp, "gh")
     with open(gh_bin, "w") as g:
@@ -223,31 +231,26 @@ with tempfile.TemporaryDirectory() as tmp:
     r = subprocess.run([sys.executable, os.path.join(HERE, "..", "scripts", "cobix_merge.py"), "R", "--dry"],
                        capture_output=True, text=True, env=env)
     sent = [json.loads(l) for l in open(log)] if os.path.exists(log) else []
-    check("the script runs end to end as a subprocess, dry: #7 would merge, #8 (funding for colleges) is left for Sam",
+    check("the script runs end to end as a subprocess, dry: #7 would merge, #8 (labeled funding-to-colleges) is left for Sam",
           r.returncode == 0 and "#7 would merge" in r.stdout and "#8 left alone" in r.stdout and "wait for Sam" in r.stdout
           and "not decided" not in r.stdout, (r.returncode, r.stdout, r.stderr[-300:]))
     check("the dry run sends no write: every gh call is a GET", sent and not any("-X" in a for a in sent), sent[-3:])
 
 # ---- The tiered gate (Sam, 2026-12-10, about 3:10 PM PT, S791) ----
 LOW = [{"filename": "docs/x.md", "status": "modified", "patch": "+x"}, {"filename": "kb/x.py", "status": "modified"}]
-got = d(files=LOW, comments=[R(H)])
-check("tier: a low-risk PR merges on green `test` and the session's Ready line, with no COBIx comment",
-      got[0] and "Ready on" in got[1], got)
-check("tier: `Ready to merge on <sha>` is the other explicit Ready line",
-      d(files=LOW, comments=[C("Ready to merge on %s." % H, who="samueltlee")])[0])
-check("tier: a low-risk PR with no Ready line waits, even with green `test`", not d(files=LOW, comments=[])[0])
-check("tier: COBIx's verdict alone does not stand in for a low-risk PR's Ready line",
-      not d(files=LOW, comments=OK)[0])
-check("tier: a low-risk Ready line naming another head the PR's own change moved past waits; a carried one merges",
-      not d(files=LOW, comments=[R(OLD)])[0] and d(files=LOW, comments=[R(OLD)], carried=lambda s: s == OLD)[0]
-      and not d(files=LOW, comments=[R("c" * 40)], carried=lambda s: True)[0])
-check("tier: a Ready line from another login, a Bot, an edited one, a fenced one, or a short SHA does not count",
-      not any(d(files=LOW, comments=[c])[0] for c in (
-          R(H, who="someone"), R(H, kind="Bot"), R(H, edited=True),
-          C("```\nReady for COBIx review on %s\n```" % H, who="samueltlee"),
-          C("Ready for COBIx review on %s" % H[:8], who="samueltlee"),
-          C("Not Ready for COBIx review on %s" % H, who="samueltlee"))))
-# COBIx on #4549 (item 2): a fresh Ready line never clears COBIx's Blockers on the same head, whatever the order.
+# Sam, 2026-12-10, 5:02 PM PT: "for low-risk PRs, a non-draft PR with a green test on its current head counts as ready;
+# drop the separate Ready comment requirement ... A COBIx Blockers still holds. Keep draft as the way to say 'not done yet'."
+got = d(files=LOW, comments=[])
+check("tier: a low-risk non-draft PR with green `test` on its head and no Blockers merges, with no Ready line or COBIx comment",
+      got[0] and "low-risk" in got[1], got)
+check("tier: a low-risk draft holds, green `test` or not", not d(pr=PR(draft=True), files=LOW, comments=[])[0])
+check("tier: a low-risk PR without green `test` on its head holds", not d(files=LOW, comments=[], test=False)[0])
+check("tier: a low-risk PR with COBIx's Blockers on its head holds, with no Ready line",
+      not d(files=LOW, comments=[C("<!-- cobix -->\nReviewed on head %s.\n1. Blocker.\n\nVerdict: Blockers\n" % H)])[0])
+check("tier: a high-risk PR without COBIx's No blockers holds, green `test` or a Ready line notwithstanding",
+      not d(files=HI, comments=[])[0] and not d(files=HI, comments=[R(H)])[0] and not d(files=HI, comments=[C(V(OLD))])[0])
+check("tier: the Ready line is gone from the script", not hasattr(M, "ready_line") and not hasattr(M, "READY"))
+# COBIx on #4549 (item 2): a Ready comment never clears COBIx's Blockers on the same head, whatever the order.
 BLK = lambda sha=None: C("<!-- cobix -->\n%s1. Blocker.\n\nVerdict: Blockers\n"  # noqa: E731
                          % ("Reviewed on head %s.\n" % sha if sha else ""))
 check("tier: COBIx's Blockers on the head holds a low-risk PR whether the Ready line comes before or after it",
@@ -267,6 +270,8 @@ HIGH = {
     "funding/": "funding/_build_funding_ess.py",
     "cpl_funding*.js": "cpl_funding_performance.js",
     "edit_page.js": "funding-model/edit_page.js",
+    "the public funding page": "cpl_funding_public.html",
+    "funding-model/": "funding-model/index.html",
     "a kb/*_apply/ plan": "kb/subj4_apply/plan.json",
     "an *_apply.py writer": "kb/_subj4_apply.py",
     "Sierra's Edge Function": "chatbox/supabase/functions/cpl-chat/index.ts",
@@ -283,9 +288,8 @@ for label, name in HIGH.items():
     fs = [{"filename": name, "status": "modified"}] + LOW
     waits = d(files=fs, comments=[R(H)])
     check("tier: %s (%s) is high-risk and waits for COBIx despite green `test` and a Ready line" % (label, name),
-          M.tier(PR(), fs)[0] and not waits[0] and ("COBIx" in waits[1] or "wait for Sam" in waits[1]), waits)
-    if not name.startswith("funding-model/"):        # funding-model/ also waits for Sam (funding figures for colleges)
-        check("tier: %s merges once COBIx posts No blockers on its head" % label, d(files=fs, comments=[R(H), C(V(H))])[0])
+          M.tier(PR(), fs)[0] and not waits[0] and "COBIx" in waits[1], waits)
+    check("tier: %s merges once COBIx posts No blockers on its head" % label, d(files=fs, comments=[R(H), C(V(H))])[0])
 # COBIx's blocker on #4549: the files a database-writing workflow triggers on or runs are derived, never hand-listed.
 for name, wf in (("chatbox/sync_program_courses.py", "coci-offerings-sync.yml"),
                  ("tmc/source_data/coci_program_export_2026.csv", "coci-offerings-sync.yml"),
@@ -344,14 +348,13 @@ check("tier: the `cobix-review` label opts a low-risk PR in: it waits for COBIx,
       not d(pr=PR(labels=[{"name": "cobix-review"}]), files=LOW, comments=[R(H)])[0]
       and d(pr=PR(labels=[{"name": "cobix-review"}]), files=LOW, comments=[R(H), C(V(H))])[0])
 for name in ("docs/funding/notes.md", "kb/migrations_notes.md", "kb/x_apply.json", "tests/cobix_merge_test.py",
-             "docs/reference/branch_policy.md", "cpl_funding_public.html", "kb/apply/x.json", "sql/readme.md",
+             "docs/reference/branch_policy.md", "funding_public_notes.html", "kb/apply/x.json", "sql/readme.md",
              "chatbox/README.md", "docs/team_phrase_expansion_plan.md", "cobi_identity.js"):
     check("tier: %s is low-risk (a near miss stays off the list)" % name, not M.tier(PR(), [name])[0], M.tier(PR(), [name]))
 check("tier: the matched path and pattern are named", M.tier(PR(), [HIGH["a migration"]])[1] == "tier high-risk: kb/migrations/2026_12_10_x.sql matches kb/migrations/**")
 # Every existing hold still holds a low-risk PR that carries a Ready line.
 for label, kw in (("the hold label", {"pr": PR(labels=[{"name": "hold"}])}),
                   ("the funding-to-colleges label", {"pr": PR(labels=[{"name": "funding-to-colleges"}])}),
-                  ("the public funding page", {"files": LOW + [{"filename": "cpl_funding_public.html"}]}),
                   ("a red main", {"red": True}),
                   ("a red main with fixes-main but no full-mode test", {"pr": PR(labels=[{"name": "fixes-main"}]), "red": True}),
                   ("a review requesting changes", {"reviews": [{"user": {"login": "u"}, "state": "CHANGES_REQUESTED"}]}),
@@ -416,6 +419,82 @@ check("it squash-merges pinned to the head SHA, after reading comments and revie
       'merge_method=squash' in open(os.path.join(HERE, "..", "scripts", "cobix_merge.py")).read()
       and '"sha=" + head' in open(os.path.join(HERE, "..", "scripts", "cobix_merge.py")).read()
       and "/reviews" in open(os.path.join(HERE, "..", "scripts", "cobix_merge.py")).read())
+
+# Superseded main runs (Sam, 2026-12-10, 5:38 PM PT): main pushes share one concurrency group, so a newer push
+# replaces a waiting main run and it ends `cancelled`. main_is_red() reads the newest FINISHED FULL main run: it passes
+# over a run still queued or in progress and a canceled run a newer main run superseded; pull-request runs never count.
+_RUNS_KEY = "repos/R/actions/workflows/js-tests.yml/runs?branch=main&per_page=30"
+
+
+def _red(runs):
+    keep = M.gh
+    M.gh = lambda *a: {"workflow_runs": runs} if a[-1] == _RUNS_KEY else None
+    try:
+        return M.main_is_red("R")
+    finally:
+        M.gh = keep
+
+
+def _run(event="push", status="completed", conclusion=None):
+    return {"event": event, "status": status, "conclusion": conclusion}
+
+
+check("main green: the newest finished main run was canceled (superseded) and the older full run succeeded",
+      _red([_run(status="in_progress"), _run(conclusion="cancelled"), _run(conclusion="success")]) is False)
+check("main green: an older canceled run under a newer success, and two superseded canceled runs above one",
+      _red([_run(conclusion="success"), _run(conclusion="cancelled")]) is False
+      and _red([_run(status="queued"), _run(conclusion="cancelled"), _run(conclusion="cancelled"),
+                _run(conclusion="success")]) is False)
+check("main red: the newest finished full run failed",
+      _red([_run(status="queued"), _run(conclusion="failure"), _run(conclusion="success")]) is True
+      and _red([_run(conclusion="failure"), _run(conclusion="success")]) is True)
+check("main in progress: the newest finished run decides (success green, failure red)",
+      _red([_run(status="in_progress"), _run(conclusion="success"), _run(conclusion="failure")]) is False
+      and _red([_run(status="in_progress"), _run(conclusion="failure"), _run(conclusion="success")]) is True)
+check("a canceled run that is main's newest is not green, nor a timed-out run (COBIx on #4043)",
+      _red([_run(conclusion="cancelled"), _run(conclusion="success")]) is True
+      and _red([_run(conclusion="timed_out"), _run(conclusion="success")]) is True)
+check("pull-request runs never count, and no finished main run reads red",
+      _red([_run(event="pull_request", conclusion="failure"), _run(conclusion="success")]) is False
+      and _red([_run(event="pull_request", conclusion="success")]) is True
+      and _red([_run(status="in_progress")]) is True)
+check("main_is_red reads every status (no status=completed filter), so it sees the run that superseded a cancel",
+      "status=completed" not in open(os.path.join(HERE, "..", "scripts", "cobix_merge.py")).read().split(
+          "def main_is_red", 1)[1].split("\ndef ", 1)[0])
+
+# Freshening a stale, cleared PR (Sam, 2026-12-11, relayed by S793; worked case #4552).
+f = lambda pr=None, failed=True, comments=OK, files=HI, red=False, carried=never, commits=(H, OLD): \
+    M.freshen(pr or PR(mergeable_state="behind"), failed, comments, list(files), red, carried, [], list(commits))  # noqa: E731
+check("freshens: behind main, `test` failed, cleared on the head", f()[0], f())
+check("freshens: a carried clearance (the head only merged main since)", f(comments=[C(V(OLD))], carried=lambda s: True)[0])
+check("holds: not behind (clean or unstable)", not f(pr=PR(mergeable_state="unstable"))[0])
+check("holds: `test` has not failed (still running or green)", not f(failed=False)[0])
+check("holds: main is red", not f(red=True)[0])
+check("holds: no clearance on a high-risk PR", not f(comments=[])[0])
+check("holds: labeled hold", not f(pr=PR(mergeable_state="behind", labels=[{"name": "hold"}]))[0])
+check("holds: a draft", not f(pr=PR(mergeable_state="behind", draft=True))[0])
+_src = open(os.path.join(HERE, "..", "scripts", "cobix_merge.py")).read()
+check("it freshens through update-branch pinned to the head, never a merge of the PR",
+      '"repos/%s/pulls/%d/update-branch"' in _src and '"expected_head_sha=" + head' in _src)
+
+# Carry only across clean merges of main (Sam, 2026-12-11).
+_K = lambda sha, *parents: {"sha": sha, "parents": [{"sha": p} for p in parents]}  # noqa: E731
+_MAINP, _FEAT = "m" * 40, "f" * 40
+_on_main = lambda p: p == _MAINP  # noqa: E731
+_files = {"e" * 40: ["scripts/x.py"], "g" * 40: ["kb/status/commons_data.json"]}
+_fo = lambda c: _files.get(c, [])  # noqa: E731
+check("carries: the only commit since the cleared SHA is a merge of main",
+      M.only_main_merges([_K(OLD), _K(H, OLD, _MAINP)], OLD, _on_main, _fo))
+check("holds: a PR edit pushed on top of the merge of main",
+      not M.only_main_merges([_K(OLD), _K(H, OLD, _MAINP), _K("e" * 40, H)], OLD, _on_main, _fo))
+check("holds: a merge whose second parent is not on main",
+      not M.only_main_merges([_K(OLD), _K(H, OLD, _FEAT)], OLD, _on_main, _fo))
+check("carries: a commit that only rebuilt a generated status file (Sam, 2026-12-03)",
+      M.only_main_merges([_K(OLD), _K("g" * 40, OLD)], OLD, _on_main, _fo))
+check("holds: the cleared SHA is not one of the PR's commits",
+      not M.only_main_merges([_K(H)], OLD, _on_main, _fo))
+check("run() carries only when both the commits and the own diff say so",
+      "only_main_merges(full, sha, on_main, files_of)" in open(os.path.join(HERE, "..", "scripts", "cobix_merge.py")).read())
 
 print("cobix_merge_test.py: %d/%d checks passed" % (sum(results), len(results)))
 sys.exit(0 if all(results) else 1)

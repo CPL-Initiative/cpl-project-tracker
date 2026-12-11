@@ -1,7 +1,7 @@
 ---
 title: "CER procedures and the simpler CER tab — lane state"
 created: 2026-10-18
-updated: 2026-12-07
+updated: 2026-12-11
 tags: [reference, roadmap-lane, cer, exhibit-canonicalization]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -42,7 +42,9 @@ rows retired at their recheck, every title holding a subject (worklist `no_subje
 
 **The Credentials area cleanup (S766):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S776 checkpoint)*.
 
-**The classifier's HTTP 413 (2026-11-07 to #2925, S604) and the procedures report's Pages fix (#2924):** `docs/exhibit_canonicalization_lessons.md`, *Moved from the lane (S640)*. Read each nightly report's `classifier_run.answered` and `errors`.
+**The classifier's HTTP 413 (2026-11-07 to #2925, S604) and the procedures report's Pages fix (#2924):** `docs/exhibit_canonicalization_lessons.md`, *Moved from the lane (S640)*. **#4597 (open, COBIx cleared, carried to `b31a832d`):** `classifier_run` is written on every run (answered, error counts and a reason); a night with nothing to ask had left it null. Read each nightly report's `classifier_run.answered`, `errors` and `reason`.
+
+**`classifier_run` is written on every run (S794, 2026-12-11):** it read null on the Dec 9 and Dec 10 runs because all 18 waiting titles already held an answer under the night's procedures and hints, so the run asked nothing and wrote null, which also stood for "did not run". `classifier_record` in `kb/_cer_procedures.py` now always writes `ran`, `reason`, `at`, `offered`, `asked`, `answered` (calls), `titles_answered`, `error_count`, `first_error` and `errors`; a run whose every call fails ends red (`classifier_failed`). Guarded in `tests/cer_procedures_test.py`.
 
 ## Titles that have left MAP (S678, 2026-11-17; nightly, Rename and Combine, the guard, S679)
 
@@ -76,8 +78,7 @@ precedence) moved verbatim to `docs/exhibit_canonicalization_lessons.md`, *Moved
   carries ASE's official titles, and `ASE_SERIES_CIP` places MIL and A6/A7/T6/T7 in automotive (#3118; Sam: *"so the
   hvac mil should be in auto not hvac subj"*).
 - **A slash joining words is written "and" (Sam, S679, 2026-11-18; `kb/slash_titles.py`, its `--check` in `scripts/check_generated.sh`, applied by run 44227947795):** verbatim in `docs/exhibit_canonicalization_lessons_archive.md`, *Moved from the lane (S774 checkpoint)*. **NEEDS A PERSON:** the 7 held whole-name titles (`held_for_a_person`), held by Sam.
-- **Moved verbatim to `docs/exhibit_canonicalization_lessons_archive.md`:** the CER decision-plan applier (#3118, #3120; *Moved from the lane (S678 checkpoint)*), and in *Moved from the lane (S679 checkpoint)* the fold's one issuer (#3116, `kb/fold_issuer.py`, `effective_issuer`), readers ignoring a saved row on an emptied title (**DECIDED** Sky and COBIx, 2026-11-11, #3110), the exhibit subject fill (#3119; `kb/exhibit_subject_out/worklist.json`), a person's save never returning (`d-person-saved-never-returns-s666`), the *(ASE <code> standards)* title rule, and a decided Review card staying decided (`d-exhibits-review-reads-saved-titles-s649`, `d-review-builder-anon-read-s649`). All stand.
-- **Moved verbatim to `docs/exhibit_canonicalization_lessons.md`, *Moved from the lane (S642)*:** the applier's retry-safe undo (S639, #3123; `tests/cer_decision_apply_retry_test.py`), the family live on 25 titles under `credential-family-s638@bot` (undo `credential-family-apply.yml` `mode=rollback`), Sheet 181's four rulings (all carried out; `d-sheet-181-replies-2026-11-11`) and the S639 conductor's two titles left for a person.
+- **Two pointer bullets (the S678 and S679 applier and fold records; the S642 undo, family and Sheet 181 records):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S794 checkpoint)*. All stand.
 - **A credential family is a field, never a fold (#3117; the write, S639)** moved verbatim to `docs/exhibit_canonicalization_lessons_archive.md`, *Moved from the lane (S648 checkpoint)*. It stands: `kb/reference/credential_families.json` declares the family, `credential-family-apply.yml` writes it under `credential-family-s638@bot` (undo `mode=rollback`), and Sam's 31 fold rows stay beside the tags.
 - **Moved verbatim to `docs/cer_v2_redesign_lessons.md`, *Moved from the lane (S647)*:** Sierra's ghost-row delete (Sheet 183 card 6) and the S642 ghost-delete DECIDED line, the S640 and S641 read-time resolution decisions (D1 to D3), and the S643 returned-titles list.
 - **The Exhibits fixes of #3223 and #3228 (S647, #3233)** moved verbatim to `docs/exhibit_canonicalization_lessons.md`, *Moved from the lane (S649 checkpoint)*, with **DECIDED** `d-exhibits-course-title-gate-s647`; all stand.
@@ -125,7 +126,7 @@ Sheet 148's rulings (the Credential Catalog's name and links, the CER and EACR t
 
 **IB and CLEP on the AP pattern (SkyInkberry and SkyTeaberry, 2026-11-01; Sam kept both, Sheet 150 cards 1 and 2)** moved verbatim to `docs/cer_v2_redesign_lessons.md` (*Moved from the lane, SkyBeacon, 2026-11-06*).
 
-**NEXT:** (0) After each of Sam's runs through *Another look*, read the next fold's `credential_moves` and
+**Sam's Dec 10 *Another look* rulings (#4516) are #4598 (open, COBIx cleared, carried to `a1145c48`):** 12 `kb_curation` rows (6 inserts, 6 updates, one overwriting his own Nov 22 save on *Completion of ESLN 310C* to *ESL Multiple Skills 1*, backed up), the live Agriculture Safety credential, and the ESL Foundations sweep rule. **NEXT:** (00) after #4598 merges, give the carve-out `ahead_of_fold = {"Agriculture Safety"}` in `tests/credential_catalog_issuer_key_test.py` an end date (2026-12-14) or remove it once the fold carries the title. (0) After each of Sam's runs through *Another look*, read the next fold's `credential_moves` and
 `credential_retires` and move the panel rows they list (receipts `kb/receipts/credential_panel_move_*.json`; a row
 that cannot fan in, or whose rename the fold carried out, stays under its old key, named in the receipt).
 Sheet 161, applied 16:08Z 2026-11-03: lessons. (1) The Catalog's *Courses that may align*,

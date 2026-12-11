@@ -35,7 +35,7 @@ const OUT = { ncLane: "outcomes", ncOutcomes: { "1": [
     metric: "Exhibits in MAP built or adopted", metric_src: "nc_exh", target_rule: { kind: "fixed", n: 2 },
     strategies: ["Build a credit-by-exam exhibit", "Build a portfolio exhibit"] },
   { key: "course", title: "Noncredit Career Exploration and CPL Portfolio course", share: 0.5, goals: ["A"],
-    unit_word: "courses", metric: "A course", metric_src: "nc_course", target_rule: { kind: "fixed", n: 1 },
+    unit_word: "courses", metric: "A course", metric_src: "nc_transition", target_rule: { kind: "fixed", n: 1 },
     strategies: ["Develop the course"] }
 ] } };
 const clone = (o) => JSON.parse(JSON.stringify(o));

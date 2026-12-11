@@ -21,7 +21,7 @@ const OUTCOMES = {
       description: "Create or adopt exhibits for at least 5% of the program's CDCP courses.",
       strategies: ["Adopt a statewide exhibit for a course the program mirrors"] },
     { key: "course", title: "Noncredit CPL portfolio-development course", share: 0.5, goals: ["A"], unit_word: "courses",
-      metric: "A noncredit CPL portfolio-development course chaptered in a CDCP program.", metric_src: "nc_course",
+      metric: "A noncredit CPL portfolio-development course chaptered in a CDCP program.", metric_src: "nc_transition",
       target_rule: { kind: "fixed", n: 1 }, description: "The program's own course." }
   ] },
   ncReported: [{ key: "students", title: "Former noncredit students awarded CPL credit",

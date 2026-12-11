@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-10T16:04:25Z",
-  "session": 789,
-  "moniker": "SkyKestrel",
+  "written_at": "2026-12-11T16:46:07Z",
+  "session": 794,
+  "moniker": "SkyWren",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_790_handoff.md",
+  "handoff": "docs/session_795_handoff.md",
   "next_step": {
-    "title": "Read outlines at Cuyamaca, Sierra and San Mateo",
-    "text": "The readers from pull request 4449 sample five courses at each of the three colleges first, then read and load the rest; the follow-ups from pull requests 4471 and 4472 and the spec's items 3 to 6 from issue 4455 come next."
+    "title": "Fix the merge workflow's stale-branch check",
+    "text": "One small pull request moves the merge workflow's freshen step from GitHub's behind state, which this repository never reports, to the compare count of commits behind main. Then apply Calbright's catalog records and record Chaffey's load count."
   },
   "round": {
     "_what": "The Programs job's current round of Sam's rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,14 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-11T16:45:00Z",
+      "text": "Sam's session 794 fixed the red main after Chaffey's outlines loaded at 12:19Z (pull request 4591), landed the merge workflow's freshen and carry rule (4595), and fixed the sign-in code box (4599). Calbright's catalog records are not yet applied."
+    },
+    {
+      "at": "2026-12-11T05:35:00Z",
+      "text": "Sam's session 793 merged Chaffey's outline reader (pull request 4570; its five-course trial read the SLOs right and found a course title fix, 4582) and Calbright's 2026-27 catalog (4571: 50 program outcomes, clock hours, Data Analysis 42338; the IT Support Program pairs with 38573). COR wave w2a loaded and w2b was dispatched."
+    },
     {
       "at": "2026-12-10T15:45:00Z",
       "text": "Sam's session 789 worked on Sierra's privacy and the Library; the harvest's tables did not move. Sierra's stored chats were scrubbed of contact emails, and the Library now takes uploaded files only."
@@ -1526,15 +1534,23 @@
       "colleges": 118,
       "gaps_noted": 2208,
       "set_aside": 161
+    },
+    {
+      "day": "2026-12-11",
+      "active": 20282,
+      "complete": 15789,
+      "colleges": 118,
+      "gaps_noted": 2208,
+      "set_aside": 163
     }
   ],
   "next_run": {
     "name": "CPL Queue",
     "every_hours": 1,
-    "at": "2026-12-11T06:12:00Z"
+    "at": "2026-12-12T06:12:00Z"
   },
   "harvest": {
-    "day": "2026-12-10",
+    "day": "2026-12-11",
     "gaps": 2931,
     "parts": {
       "links": {
@@ -1561,7 +1577,7 @@
       ],
       "outcomes": {
         "slo": [
-          49355,
+          57776,
           88736
         ],
         "plo": [

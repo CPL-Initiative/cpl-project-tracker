@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Merge a tracker pull request once its `test` passed and its tier's clearance is posted (S759, 2026-12-01; tiers
-S791, 2026-12-10).
+"""Merge a tracker pull request once its `test` passed and, for a high-risk PR, COBIx's clearance is posted (S759,
+2026-12-01; tiers S791, 2026-12-10; no Ready line for a low-risk PR, S792).
 
 The tiers (Sam, 2026-12-10, about 3:10 PM PT, in session: "yes, go ahead with the procedure changes and if you can
 think of anything else to be more aggressive on iteration speed, add it as well"). The tier comes from the PR's
@@ -8,7 +8,7 @@ changed files (the REST files endpoint, new and old names) and its labels; the s
 path on every line.
   - HIGH-RISK when any changed file matches HIGH_RISK_PATHS: kb/migrations/** (`.apply` included) and *.sql; the
     funding figures and text colleges see, kb/funding_config_edits_out/**, funding/**, funding-model/**,
-    cpl_funding*.js and edit_page.js; a data-write plan or apply path, kb/*_apply/** and *_apply.py; security (auth,
+    cpl_funding*.js, cpl_funding_public.html and edit_page.js; a data-write plan or apply path, kb/*_apply/** and *_apply.py; security (auth,
     RLS, sign-in and reviewer-list checks; COBIx relaying Sam's 2:41 PM PT review-by-risk ruling), the Edge Functions
     with Sierra's and their auth helpers, chatbox/supabase/functions/**, the sign-in and session code, cpl_session.js,
     reviewer_signin.js and team_phrase*.js, and the Worker, cloudflare-worker-proxy.js (an RLS policy is *.sql); the
@@ -18,13 +18,13 @@ path on every line.
     DATABASE_URL, service_role), each `paths:` entry and each script a `run:` step calls is high-risk, unless it is on
     ADD_ONLY, the add-only loads, each listed with its undo (db_write_paths()). It needs COBIx's
     anchored verdict, exactly as before (below).
-  - LOW-RISK, everything else. In place of COBIx's verdict it needs a session's Ready line: one anchored line
-    `Ready for COBIx review on <40-hex>` (or `Ready to merge on <40-hex>`) in a samueltlee comment (a User, never
-    edited, outside a code fence) naming the head, or one of the PR's commits the head only merged main into (the same
-    carry-over). While COBIx's newest verdict is `Verdict: Blockers` on the head or a commit it carries over to (a
-    Blockers comment that names no SHA counts as the head's), the PR holds, whatever its order with the Ready line.
-    Otherwise COBIx reviews a low-risk PR after the merge, and a finding then becomes a follow-up PR or a revert,
-    never a hold.
+  - LOW-RISK, everything else. It needs no clearance line: a non-draft PR with `test` green on its current head is
+    ready (Sam, 2026-12-10, 5:02 PM PT: "for low-risk PRs, a non-draft PR with a green test on its current head counts
+    as ready; drop the separate Ready comment requirement in scripts/cobix_merge.py and stop posting Ready lines on
+    low-risk PRs. A COBIx Blockers still holds. Keep draft as the way to say 'not done yet'."). A draft is not done
+    yet. While COBIx's newest verdict is `Verdict: Blockers` on the head or a commit it carries over to (a Blockers
+    comment that names no SHA counts as the head's), the PR holds. Otherwise COBIx reviews a low-risk PR after the
+    merge, and a finding then becomes a follow-up PR or a revert, never a hold.
 Every other rule below holds for both tiers.
 
 The ask, in session 2026-12-01: "When a PR has green required checks and a cobi-cto 'No blockers' comment on its
@@ -37,17 +37,19 @@ A PR merges (squash, pinned to its head SHA) when every one of these holds:
   - it is open, not a draft, based on main, and GitHub reads it `clean`, `unstable` or `behind` (never `dirty` or
     `blocked`); GitHub refuses a merge that really conflicts, and CI on main after each merge catches anything else;
   - the `test` check succeeded on its head;
-  - (high-risk; a low-risk PR reads the Ready line above) the newest `cobi-cto` (a User) `<!-- cobix -->` comment,
+  - (high-risk only; a low-risk PR needs no clearance, above) the newest `cobi-cto` (a User) `<!-- cobix -->` comment,
     never edited, carries one line
     `Verdict: No blockers on <40-hex>` naming the head, or one of the PR's commits whose own change equals the head's
     (the newer head only merged main or rebuilt the generated status files; scripts/pr_change_same.py);
   - its head is in this repository; no reviewer's latest review requests changes;
-  - no funding figures published to colleges (the funding-to-colleges label, or the public funding pages), the one
-    act that waits for Sam (2026-12-01, 5:17 AM PT); no `hold` label;
+  - no `funding-to-colleges` label (funding figures published to colleges), the one act that waits for Sam
+    (2026-12-01, 5:17 AM PT; narrowed to the label alone, Sam, 2026-12-11: the public funding pages are high-risk
+    code, cleared by COBIx); no `hold` label;
   - a PR that touches kb/migrations/ (the `.apply` pointer included) merges like any other once COBIx's review has
     read the SQL and posted No blockers on its head (Sam, 2026-12-03, 12:59 PM PT, replacing S760's hand merge). The
     bot reads no SQL: COBIx does, and the safety nets run at apply, in scripts/supabase_migrate.py (#4045);
-  - main's last full `JS tests` run succeeded (cancelled or timed out is not green), or the PR carries `fixes-main`
+  - main's newest finished full `JS tests` run succeeded (a superseded canceled run is passed over; Sam, 2026-12-10,
+    5:38 PM PT; a timed-out run, or a canceled one that is main's newest, is not green), or the PR carries `fixes-main`
     and a full-mode `test` (all six lints shards) passed on its head.
 Anything else leaves the PR alone and says why. It reads every comment page before it decides.
 
@@ -72,7 +74,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from pr_change_same import compare, same  # noqa: E402
+from pr_change_same import compare, generated, same  # noqa: E402
 
 COBIX = "cobi-cto"
 MARK = "<!-- cobix -->"
@@ -86,8 +88,9 @@ MERGEABLE = {"clean", "unstable", "behind"}
 # Sam, 2026-12-01, 5:17 AM PT (r-only-funding-waits-for-sam-sam-2026-12-01): only funding figures published to
 # colleges wait for him. A migration apply and a delete of college- or person-entered data merge on the check like
 # everything else, behind the safety nets (docs/reference/branch_policy.md, *Data writes: the safety nets*).
+# Sam, 2026-12-11: only the label holds. The public funding pages (cpl_funding_public.html, funding-model/) are
+# high-risk paths that COBIx clears, never a Sam hold read from file names.
 FUNDING_LABEL = "funding-to-colleges"
-FUNDING_PUBLIC = ("cpl_funding_public.html", "funding-model/")
 # Sam, 2026-12-03, 12:59 PM PT (relayed by COBIx): the workflow merges a PR that touches kb/migrations/ (the `.apply`
 # pointer included) once COBIx's review has read the SQL and posted No blockers on its head. No person or session
 # merges it. This replaces S760's "a session merges a migration PR by hand". The bot still reads no SQL; the safety
@@ -97,7 +100,7 @@ FUNDING_PUBLIC = ("cpl_funding_public.html", "funding-model/")
 # its head. The count is js-tests.yml's lints matrix (tests/cobix_merge_test.py pins the two together).
 LINT_SHARDS = 6
 # The tiered gate (Sam, 2026-12-10, about 3:10 PM PT). The one list: a PR with a changed file matching any of these,
-# by its new or old name, is high-risk and waits for COBIx's verdict; every other PR merges on `test` and a Ready line.
+# by its new or old name, is high-risk and waits for COBIx's verdict; every other PR merges on a green `test` on its head.
 # (the pattern the sweep logs, the regex a whole path must match)
 HIGH_RISK_PATHS = (
     ("kb/migrations/**", r"kb/migrations/.+"),                        # SQL and the `.apply` pointer
@@ -106,6 +109,7 @@ HIGH_RISK_PATHS = (
     ("funding/**", r"funding/.+"),
     ("funding-model/**", r"funding-model/.+"),
     ("cpl_funding*.js", r"(?:.+/)?cpl_funding[^/]*\.js"),
+    ("cpl_funding_public.html", r"cpl_funding_public\.html"),
     ("edit_page.js", r"(?:.+/)?edit_page\.js"),
     ("kb/*_apply/**", r"kb/[^/]+_apply/.+"),                           # data-write plans and apply paths
     ("*_apply.py", r"(?:.+/)?[^/]+_apply\.py"),
@@ -136,9 +140,6 @@ ADD_ONLY = {
     "kb/reference/area_hunt_seeds.json": "revert the hunt row",
 }
 WORKFLOWS = os.path.join(HERE, "..", ".github", "workflows")
-# A session's Ready line (cobix-merge.yml starts a sweep on it): one anchored line naming a full 40-hex SHA.
-READY_LOGINS = ("samueltlee",)
-READY = re.compile(r"^Ready (?:for COBIx review|to merge) on ([0-9a-f]{40})\.?[ \t]*$", re.M)
 # GitHub's lazy mergeability (merge-delay audit, Sam's session, 2026-12-03): re-read every UNKNOWN_WAIT seconds, at
 # most UNKNOWN_TRIES times, while an open, ready PR reads `unknown` or `mergeable` null.
 UNKNOWN_TRIES = 8
@@ -283,32 +284,13 @@ def tier(pr: dict, files: list) -> tuple[bool, str]:
     return False, "tier low-risk: no changed file on the high-risk list"
 
 
-def _plain(c: dict, logins) -> bool:
-    u = c.get("user") or {}
-    if u.get("login") not in logins or u.get("type") != "User":
-        return False
-    return not (c.get("updated_at") and c.get("created_at") and c["updated_at"] != c["created_at"])
-
-
-def ready_line(comments: list[dict]) -> tuple[str | None, int, str]:
-    """(the SHA the newest Ready line names, its comment's index, why). Only an unedited User comment from
-    READY_LOGINS counts, and only its one anchored Ready line outside a code fence."""
-    for i in range(len(comments) - 1, -1, -1):
-        if not _plain(comments[i], READY_LOGINS):
-            continue
-        found = READY.findall(FENCE.sub("", comments[i].get("body") or ""))
-        if len(found) == 1:
-            return found[0], i, "Ready on %s" % found[0][:8]
-    return None, -1, "no session Ready line naming a SHA"
-
-
 SHA = re.compile(r"\b[0-9a-f]{40}\b")
 
 
 def blockers_standing(comments: list[dict], head: str, commits, carried) -> bool:
     """COBIx's newest marked comment with a verdict line says Blockers, and it is about the head: it names the head,
-    or a PR commit the head only carried over from, or no SHA at all. A Ready line never clears it; a new COBIx
-    verdict, or a fix that moves the PR's own change past the named SHA, does (COBIx on #4549)."""
+    or a PR commit the head only carried over from, or no SHA at all. Only a new COBIx
+    verdict, or a fix that moves the PR's own change past the named SHA, clears it (COBIx on #4549)."""
     for c in reversed(comments):
         if (c.get("user") or {}).get("login") != COBIX or MARK not in (c.get("body") or ""):
             continue
@@ -321,18 +303,6 @@ def blockers_standing(comments: list[dict], head: str, commits, carried) -> bool
         named = set(SHA.findall(body))
         return not named or head in named or any(s in set(commits) and carried(s) for s in named)
     return False
-
-
-def held_path(files: list[dict]) -> str | None:
-    """Why the bot leaves the PR to Sam, read from file names alone: funding figures for colleges, his one hold. A
-    migration PR is not held (Sam, 2026-12-03, 12:59 PM PT)."""
-    for f in files:
-        for name in (f.get("filename") or "", f.get("previous_filename") or ""):
-            if not name:
-                continue
-            if name.startswith(FUNDING_PUBLIC) or name in FUNDING_PUBLIC:
-                return "it changes %s, funding figures published to colleges, which wait for Sam" % name
-    return None
 
 
 def changes_requested(reviews: list[dict]) -> str | None:
@@ -364,9 +334,6 @@ def decide(pr: dict, test_ok: bool, comments: list[dict], files: list, main_red:
         return False, "labeled hold"
     if FUNDING_LABEL in labels:
         return False, "labeled %s: funding figures published to colleges wait for Sam" % FUNDING_LABEL
-    held = held_path(files)
-    if held:
-        return False, held
     asked = changes_requested(list(reviews))
     if asked:
         return False, "changes requested by " + asked
@@ -376,12 +343,12 @@ def decide(pr: dict, test_ok: bool, comments: list[dict], files: list, main_red:
         return False, "main is red and this fixes-main PR has no full-mode `test` on its head"
     if not test_ok:
         return False, "`test` has not succeeded on the head"
-    if tier(pr, files)[0]:
-        sha, why = cobix_verdict(comments)
-    else:
-        sha, at, why = ready_line(comments)
-        if sha and blockers_standing(comments, (pr.get("head") or {}).get("sha"), commits, carried):
+    if not tier(pr, files)[0]:
+        # Low-risk (Sam, 2026-12-10, 5:02 PM PT): non-draft and green `test` on the head is ready; no Ready line.
+        if blockers_standing(comments, (pr.get("head") or {}).get("sha"), commits, carried):
             return False, "COBIx's newest verdict on this head is Blockers"
+        return True, "low-risk: not a draft, `test` green on the head"
+    sha, why = cobix_verdict(comments)
     if not sha:
         return False, why
     head = (pr.get("head") or {}).get("sha")
@@ -394,6 +361,48 @@ def decide(pr: dict, test_ok: bool, comments: list[dict], files: list, main_red:
     return False, why + ", and the head changed the PR's own files since"
 
 
+def freshen(pr: dict, test_failed: bool, comments: list[dict], files: list, main_red: bool, carried,
+            reviews: list[dict] = (), commits: list[str] = ()) -> tuple[bool, str]:
+    """Whether the workflow brings a stale, cleared PR up to main (Sam, 2026-12-11, "yes, please", relayed by S793).
+    A PR that is `behind` main and whose `test` failed is freshened by GitHub's update-branch (a merge of main, pinned
+    to the head) when everything else in decide() would merge it: green main, the clearance on the head or carried,
+    no hold. The new head only merged main, so the clearance carries (pr_change_same.py) and it merges once `test`
+    goes green. A real failure costs one CI run per main commit, never a merge: decide() still needs a green `test`.
+    The worked case is #4552 (57 behind; the receipt gate, commons status build and exhibit pairs checks read a main
+    it no longer matched)."""
+    if pr.get("mergeable_state") != "behind":
+        return False, "not behind main"
+    if not test_failed:
+        return False, "`test` has not failed on the head"
+    if main_red:
+        return False, "main is red: freshening would bring in the failure"
+    ok, why = decide(pr, True, comments, files, False, carried, reviews, commits, True)
+    if not ok:
+        return False, why
+    return True, why
+
+
+def only_main_merges(commits: list[dict], sha: str, on_main, files_of) -> bool:
+    """Every commit after the cleared `sha` is a clean merge of main, so no PR edit was pushed on top (Sam, 2026-12-11:
+    "carry COBIx's verdict across update-branch merges only when the only commits added since the cleared SHA are
+    clean merges of main"). A merge commit counts when its second parent is on main (`on_main(sha)`). A plain commit
+    counts only when it touches nothing but the generated status files main builds (Sam, 2026-12-03). `commits` are
+    pulls/N/commits entries in order; `files_of(sha)` lists a commit's file names. A doubt reads as an edit."""
+    shas = [c.get("sha") for c in commits]
+    if sha not in shas:
+        return False
+    for c in commits[shas.index(sha) + 1:]:
+        parents = [p.get("sha") for p in c.get("parents") or []]
+        if len(parents) == 2:
+            if not on_main(parents[1]):
+                return False
+        else:
+            names = files_of(c.get("sha"))
+            if not names or not all(generated(n) for n in names):
+                return False
+    return True
+
+
 def lints_all_green(runs: list[dict]) -> bool:
     """Every one of the six `lints (N)` shards succeeded on the head (a full-mode run). One green shard, or five, is
     not the full set (COBIx's note on 7642af79)."""
@@ -401,11 +410,24 @@ def lints_all_green(runs: list[dict]) -> bool:
     return all("lints (%d)" % i in green for i in range(1, LINT_SHARDS + 1))
 
 
+MAIN_EVENTS = ("push", "workflow_dispatch", "schedule", "workflow_run", "merge_group")   # full-mode runs on main
+
+
 def main_is_red(repo: str) -> bool:
-    runs = gh("repos/%s/actions/workflows/js-tests.yml/runs?branch=main&status=completed&per_page=10" % repo)
-    for r in (runs or {}).get("workflow_runs", []):
-        if r.get("event") in ("push", "workflow_dispatch", "schedule", "workflow_run", "merge_group"):
-            return r.get("conclusion") != "success"      # cancelled or timed out is not green (COBIx on #4043)
+    """main's newest FINISHED FULL `JS tests` run is not a success. Main pushes share one concurrency group (Sam,
+    2026-12-10, 5:38 PM PT): a newer push replaces the waiting run, which ends `cancelled`. So a run still queued or
+    in progress is passed over, and so is a canceled run with a newer main run after it (superseded); a canceled
+    run that is main's newest, or a timed-out run, is not green (COBIx on #4043). Pull-request runs never count."""
+    runs = gh("repos/%s/actions/workflows/js-tests.yml/runs?branch=main&per_page=30" % repo)
+    newer = False                                         # a newer main run (any state) has been seen
+    for r in (runs or {}).get("workflow_runs", []):       # newest first
+        if r.get("event") not in MAIN_EVENTS:
+            continue
+        unfinished = r.get("status") not in (None, "completed")          # queued or in progress
+        superseded = r.get("conclusion") == "cancelled" and newer        # replaced by a newer main run
+        if not (unfinished or superseded):
+            return r.get("conclusion") != "success"
+        newer = True
     return True
 
 
@@ -441,11 +463,23 @@ def run(repo: str, number: int, dry: bool, sleep=time.sleep) -> str:
     comments = pages("repos/%s/issues/%d/comments" % (repo, number))
     reviews = pages("repos/%s/pulls/%d/reviews" % (repo, number))   # read to the last page before any merge
     files = pages("repos/%s/pulls/%d/files" % (repo, number))
-    commits = [c["sha"] for c in pages("repos/%s/pulls/%d/commits" % (repo, number))]
-    carried = lambda sha: same(compare(repo, "main", sha), compare(repo, "main", head))  # noqa: E731
-    ok, why = decide(pr, test_ok, comments, files, main_is_red(repo), carried, reviews, commits, full_ok)
+    full = pages("repos/%s/pulls/%d/commits" % (repo, number))
+    commits = [c["sha"] for c in full]
+    on_main = lambda p: (gh("repos/%s/compare/%s...main" % (repo, p)) or {}).get("status") in ("ahead", "identical")  # noqa: E731
+    files_of = lambda c: [f.get("filename") for f in (gh("repos/%s/commits/%s" % (repo, c)) or {}).get("files") or []]  # noqa: E731
+    carried = lambda sha: (only_main_merges(full, sha, on_main, files_of)                       # noqa: E731
+                           and same(compare(repo, "main", sha), compare(repo, "main", head)))
+    red = main_is_red(repo)
+    ok, why = decide(pr, test_ok, comments, files, red, carried, reviews, commits, full_ok)
     note += " [%s]" % tier(pr, files)[1]                              # the tier and the matched path, every line
     if not ok:
+        test_failed = any(c.get("name") == "test" and c.get("conclusion") == "failure" for c in ours)
+        fresh, fwhy = freshen(pr, test_failed, comments, files, red, carried, reviews, commits)
+        if fresh:
+            if dry:
+                return "#%d would be brought up to main: %s%s" % (number, fwhy, note)
+            gh("-X", "PUT", "repos/%s/pulls/%d/update-branch" % (repo, number), "-f", "expected_head_sha=" + head)
+            return "#%d brought up to main from %s (behind, `test` failed): %s%s" % (number, head[:8], fwhy, note)
         return "#%d left alone: %s%s" % (number, why, note)
     if dry:
         return "#%d would merge: %s%s" % (number, why, note)

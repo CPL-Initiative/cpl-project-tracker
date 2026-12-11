@@ -8,7 +8,9 @@ number left in (only the college's own course, never OSHA 10), and the fold (twi
 courses at one college, a family's level word). Plus a sixth check his own saves surfaced: a local
 title whose level (1A) differs from its canonical's (1B). And the guards: an industry credential and
 an exam keep their names, a title waiting in Review is left there, a proposal a person kept never comes
-back, and a rerun with nothing new keeps its time stamp.
+back, and a rerun with nothing new keeps its time stamp. Sam's ESL foundations rule (2026-12-10, #4516): a
+foundations proposal becomes ESL Multiple Skills at its level, drops when that is the current title, and is marked
+new when no live credential names the level.
 
 Runs on a temporary repo; no network. Run from repo root:
     python3 tests/exhibits_sweep_build_test.py
@@ -66,6 +68,9 @@ TITLES = {
     "Watercolor I": ("Watercolor I", JULY),
     "Beginning Automotive Painting I - Credit by Exam": ("Beginning Automotive Painting 1", SAM),
     "Intermediate Automotive Painting I - Credit by Exam": ("Automotive Painting 1 Intermediate", JULY),
+    # ESL foundations go under ESL Multiple Skills (Sam, 2026-12-10, #4516): two courses at one college under one title.
+    "ESLN 309A": ("ESL Multiple Skills 1", JULY),
+    "ESLN 320": ("ESL Multiple Skills 1", JULY),
 }
 ISSUER = {"ASE A1 — Engine Repair": "National Institute for Automotive Service Excellence (ASE)",
           "OSHA 10 Card": "Occupational Safety and Health Administration (OSHA)",
@@ -80,6 +85,8 @@ COURSES = {   # raw: (college, code, credit line)
     "Noncredit for AUTO SMOG": (LPC, "AUTO SMOG", "5.5 units in AUTO SMOG Smog Level One and Level Two"),
     "AP Calculus AB (Score of 3)": ("Glendale Community College", "MATH 101", "4 units in College Algebra for STEM"),
     "AP Calculus AB (Score of 4 or 5)": ("Glendale Community College", "MATH 103", "5 units in Calculus 1"),
+    "ESLN 309A": ("College of the Desert", "ESLN 309A", "0 hours in ESL - Foundations"),
+    "ESLN 320": ("College of the Desert", "ESLN 320", "0 hours in ESOL Foundations II"),
 }
 
 
@@ -171,6 +178,21 @@ try:
           "AP Calculus AB (Score of 3)" not in by_local)
     check("a family follows the level placement a person chose most recently",
           proposed("Intermediate Automotive Painting I - Credit by Exam") == "Intermediate Automotive Painting 1")
+    # ESL foundations (Sam, 2026-12-10, 7:18 AM PT: "i want all the esl foundations to be multiple skills"; #4516 ask 6)
+    check("ESLN 309A under ESL Multiple Skills 1, its credit line ESL - Foundations, makes no card",
+          "ESLN 309A" not in by_local and not any(sw.esl_foundations_level(c["proposed"]) for c in d["cards"]),
+          by_local.get("ESLN 309A"))
+    c = by_local.get("ESLN 320") or {}
+    check("a foundations level no live credential names is still proposed as ESL Multiple Skills, marked new",
+          c.get("proposed") == "ESL Multiple Skills 2" and c.get("new_level") is True
+          and any("new level" in w for w in c.get("why", [])), c)
+    check("every foundations variant reads its level, else 1, ignoring case and punctuation",
+          [sw.esl_foundations_level(t) for t in ("ESL - Foundations", "ESL: Foundations", "esl foundations",
+                                                 "ESL Foundations 3", "English as a Second Language: Foundations",
+                                                 "English as a Second Language Foundations", "ESOL Foundations",
+                                                 "ESL Foundations II", "ESL Multiple Skills 1", "ESL Foundations of Writing")]
+          == [1, 1, 1, 3, 1, 1, 1, 2, None, None])
+    check("no other card carries the new-level mark", all("new_level" not in x for x in d["cards"] if x is not c))
     # guards
     check("a proposal a person kept never comes back", "Guitar I" not in by_local)
     check("a title waiting in Review is left to Review", "Watercolor I" not in by_local)
