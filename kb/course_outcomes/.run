@@ -1,4 +1,3 @@
-index=kb/course_outline_index/index_48523095129.json
-slugs=san_jose_city
-parts=1
-run=2026-12-10T10:33Z S788n San Jose City College full read (#4474 ask 4, hunt-courses-sjcc-clovis-outline-leads): report 352 for each of the 603 courses the program records name, one page every 3 seconds or slower in one part. Trial 48525417151 read five pages with the SLO cut: 4, 5, 3, 5 and 4 outcomes, each count read by eye off the filed page; the report prints no objectives
+catalog=chaffey
+trial=5
+run=2026-12-11T09:30Z S794n Chaffey College trial rerun after the title fix #4582 (#4411, #4570): report 225 by plain GETs, report 1225 as the fallback, five courses, stop on any 403; confirm title equals title_printed
