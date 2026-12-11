@@ -68,12 +68,12 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Lane | Docs | Catalog |
 |---|---:|---|
 | Doctrine (behavior-shaping) | 6 | [`catalog/doctrine.md`](catalog/doctrine.md) |
-| KB notes | 619 | [`catalog/kb-notes.md`](catalog/kb-notes.md) |
+| KB notes | 620 | [`catalog/kb-notes.md`](catalog/kb-notes.md) |
 | Lessons docs | 96 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 119 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 80 | [`catalog/reference.md`](catalog/reference.md) |
-| Session handoffs | 742 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1662** | |
+| Session handoffs | 743 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
+| **total** | **1664** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -124,6 +124,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- 2026-12-11 (S793 SkyLark, Sam's session, full checkpoint at WARN): #4570 (Chaffey outline reader), #4572 (MUSC decisions and unfold dry run), #4571 (Calbright catalog), #4576 and #4561 (fixes-main) recorded; Sam's four rulings (Chaffey reader exception, statewide MUSC/VNRS/ACCT moves and the unfold rule, Path to 2030, Calbright 38573) in the CSR, harvest and Commons lanes; CSR and harvest lanes compacted (verbatim in `roadmap_archive_9`); 9 memory rows drafted as `kb/receipts/cpl_memory_s793_rows_2026-12-11.sql`; KB note `methodology-a-live-trial-catches-what-a-clean-fixture-hides`; handoff 794 (SkyWren).
 - 2026-12-11 (S792 SkyFinch, Sam's session, second full checkpoint at WARN): #4548, #4549, #4550, #4553, #4554 and #4556 recorded; Sam's six Dec 10 rulings (the gate, check_generated's scope, skipped main runs, the video withhold, migrations-only writes, #4552's gating) in the governance, funding, repo-size, harvest and library lanes; 11 memory rows as `kb/migrations/2026-12-11_s792_cpl_memory_rows.sql`; handoff `session_793_handoff.md`.
 - 2026-12-10 (S792 SkyFinch, Sam's session, full checkpoint's documents after S791's emergency handoff #4547): S791's #4523, #4527, #4528, #4531, #4536 to #4541, #4543 to #4546 recorded in the funding, library, harvest and Commons lanes; the four lanes compacted under 20,000 bytes (retired text verbatim in `cpl_funding_lessons_archive_5`, `library_lessons_archive_3`, `roadmap_archive_9`); `kb/README.md` names `retired_titles.py`; cpl_memory rows drafted as a receipt for the conductor.
 - 2026-12-10 (S789 SkyKestrel, Sam's session, full checkpoint): #4498 and #4503 (queue_lock exits 2 on an unknown command), #4499 (smoke 16x, a forged x-forwarded-for held), #4500 and #4509 (Sierra's stored chats scrubbed, 8,132 and 90, none left), #4502 (Made for Student/Community), #4504 (Library upload only, Supabase Storage), #4506 (ask COBIx directly), #4507 (#4456); #4514 and #4515 open (backup drop record, pg_cron step 1). New KB note `playbook-a-declared-table-must-exist-before-the-file-runs`.

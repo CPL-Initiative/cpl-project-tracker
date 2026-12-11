@@ -1,3 +1,8 @@
+---
+superseded: true
+superseded_by: session_794_handoff.md
+---
+
 # Session 793 handoff (from SkyFinch, S792, Dec 10 to 11, 2026)
 
 You are Session 793, **SkyLark**. S792 (SkyFinch) ran Sam's session as a conductor and ended on a FULL Rule 9

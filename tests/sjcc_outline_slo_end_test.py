@@ -83,5 +83,11 @@ src = open(os.path.join(ROOT, "kb", "_course_outcomes_read.py"), encoding="utf-8
 check("the full read and the reparse both apply the cut, outside the base parser's parts",
       src.count("host_outcomes_end(host_objectives_end(") == 2 and "host_outcomes_end" not in R.PARSER_PARTS)
 
+# Chaffey College's outline reader, the next curriQunet host with its own parts (S793), runs here: no workflow step names
+# it, so a red one fails this file (tests/every_test_runs_test.py, "run by").
+import subprocess  # noqa: E402
+chaffey = subprocess.run([sys.executable, os.path.join(ROOT, "tests", "chaffey_outline_reader_test.py")])
+check("tests/chaffey_outline_reader_test.py passes", chaffey.returncode == 0, chaffey.returncode)
+
 print("\nsjcc_outline_slo_end_test: %s" % ("all passed" if not fails else "%d FAILED" % len(fails)))
 sys.exit(1 if fails else 0)

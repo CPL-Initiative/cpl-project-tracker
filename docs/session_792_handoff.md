@@ -1,6 +1,6 @@
 ---
 superseded: true
-superseded_by: session_793_handoff.md
+superseded_by: session_794_handoff.md
 ---
 
 # Session 792 handoff (from SkyWren, S791, Dec 10, 2026)

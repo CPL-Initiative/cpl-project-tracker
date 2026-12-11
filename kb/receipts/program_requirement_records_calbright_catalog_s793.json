@@ -1,0 +1,1222 @@
+{
+ "session": "S793",
+ "college": "Calbright College Credit",
+ "table": "public.program_requirement_records",
+ "migration": "kb/migrations/2026-12-11_s793_calbright_catalog_records.sql",
+ "preread": "kb/migrations/2026-12-11_s793_calbright_catalog_records_preread.sql",
+ "rollback": "kb/migrations/2026-12-11_s793_calbright_catalog_records_rollback.sql",
+ "flag": "source_handover_calbright_catalog_2026_27",
+ "confidence": 90,
+ "source": {
+  "url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf",
+  "sha256": "2667bbe54b42479edc282bc64af057c13f777579929a7a779f50ed2780962d5f",
+  "catalog_year": "2026-2027"
+ },
+ "counts": {
+  "updated": 10,
+  "inserted": 1,
+  "program_outcomes": 50,
+  "active_programs": 10,
+  "active_outcomes": 45,
+  "units_to_hours": [
+   "38571",
+   "44618"
+  ],
+  "left_out": 1
+ },
+ "pairing": {
+  "catalog_program": "Information Technology Support Program",
+  "paired_with": "38573",
+  "not": "46480",
+  "why": "The catalog program is noncredit (a Certificate of Competency); 38573 is the Active noncredit program. 46480 has the same title but is an Approved credit Certificate of Achievement, and its record is left as filed."
+ },
+ "possibly_coci_only": "kb/reference/programs/calbright_catalog_round_2026-12-11.json",
+ "left_out": [
+  {
+   "catalog_program": "Career Readiness",
+   "why": "no COCI program (not a program record): its 2 learning outcomes stay in career_readiness.json"
+  }
+ ],
+ "rows": [
+  {
+   "control_number": "38571",
+   "action": "update",
+   "before": {
+    "program": {
+     "measure": "units",
+     "total_units": {
+      "min": null,
+      "max": null
+     },
+     "outcomes": []
+    },
+    "block_units": [
+     [
+      null,
+      null
+     ]
+    ],
+    "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=15",
+    "catalog_year": null,
+    "score": {
+     "measure": "units",
+     "coverage": {
+      "placed": 2,
+      "listed": 2,
+      "share": 1.0,
+      "missing": [],
+      "unexplained": [],
+      "none_placed": false,
+      "pass": true
+     },
+     "invented": {
+      "count": 0,
+      "codes": [],
+      "flagged": [],
+      "pass": true
+     },
+     "arithmetic": {
+      "pass": true,
+      "status": "unstated",
+      "computed": null,
+      "stated": null,
+      "against": null,
+      "why": [
+       "the catalog prints no total, no hours and no units"
+      ]
+     },
+     "repeated": {
+      "codes": [],
+      "pass": true
+     },
+     "outcomes": {
+      "program": 0,
+      "courses": 0,
+      "count": 0,
+      "not_verbatim": [],
+      "why": [],
+      "heading_printed": false,
+      "heading_without_outcomes": false,
+      "pass": true
+     },
+     "careers": {
+      "count": 0,
+      "not_verbatim": [],
+      "pass": true
+     },
+     "degree": {
+      "status": "n/a"
+     },
+     "pass": true
+    },
+    "extracted_run": "39006334571"
+   },
+   "after": {
+    "measure": "hours",
+    "total_min": 280,
+    "total_max": 280,
+    "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=23",
+    "outcomes": 6,
+    "course_hours": [
+     [
+      "HC510",
+      80
+     ],
+     [
+      "MC500",
+      200
+     ]
+    ],
+    "checks": {
+     "coverage": true,
+     "invented": true,
+     "arithmetic": "equal",
+     "placed": 2,
+     "listed": 2,
+     "confidence_bar": {
+      "value": 80,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 100,
+       "source": 80,
+       "unit_arithmetic": 100
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": []
+    },
+    "extracted_run": "39006334571"
+   }
+  },
+  {
+   "control_number": "38572",
+   "action": "update",
+   "before": {
+    "program": {
+     "measure": "hours",
+     "total_units": {
+      "min": null,
+      "max": null
+     },
+     "outcomes": []
+    },
+    "block_units": [
+     [
+      null,
+      null
+     ]
+    ],
+    "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=16",
+    "catalog_year": null,
+    "score": {
+     "measure": "hours",
+     "coverage": {
+      "placed": 2,
+      "listed": 2,
+      "share": 1.0,
+      "missing": [],
+      "unexplained": [],
+      "none_placed": false,
+      "pass": true
+     },
+     "invented": {
+      "count": 0,
+      "codes": [],
+      "flagged": [],
+      "pass": true
+     },
+     "arithmetic": {
+      "pass": true,
+      "status": "unstated",
+      "computed": null,
+      "stated": null,
+      "against": null,
+      "why": [
+       "the catalog prints no total, no hours and no units"
+      ]
+     },
+     "repeated": {
+      "codes": [],
+      "pass": true
+     },
+     "outcomes": {
+      "program": 0,
+      "courses": 0,
+      "count": 0,
+      "not_verbatim": [],
+      "why": [],
+      "heading_printed": false,
+      "heading_without_outcomes": false,
+      "pass": true
+     },
+     "careers": {
+      "count": 0,
+      "not_verbatim": [],
+      "pass": true
+     },
+     "degree": {
+      "status": "n/a"
+     },
+     "pass": true
+    },
+    "extracted_run": "39006334571"
+   },
+   "after": {
+    "measure": "hours",
+    "total_min": 320,
+    "total_max": 320,
+    "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=31",
+    "outcomes": 5,
+    "course_hours": [
+     [
+      "IT510",
+      160
+     ],
+     [
+      "IT511",
+      160
+     ]
+    ],
+    "checks": {
+     "coverage": true,
+     "invented": true,
+     "arithmetic": "equal",
+     "placed": 2,
+     "listed": 2,
+     "confidence_bar": {
+      "value": 80,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 100,
+       "source": 80,
+       "unit_arithmetic": 100
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": []
+    },
+    "extracted_run": "39006334571"
+   }
+  },
+  {
+   "control_number": "38573",
+   "action": "update",
+   "before": {
+    "program": {
+     "measure": "hours",
+     "total_units": {
+      "min": null,
+      "max": null
+     },
+     "outcomes": []
+    },
+    "block_units": [
+     [
+      null,
+      null
+     ]
+    ],
+    "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=16",
+    "catalog_year": null,
+    "score": {
+     "measure": "hours",
+     "coverage": {
+      "placed": 2,
+      "listed": 3,
+      "share": 0.667,
+      "missing": [
+       "ITF500"
+      ],
+      "unexplained": [],
+      "none_placed": false,
+      "pass": true
+     },
+     "invented": {
+      "count": 0,
+      "codes": [],
+      "flagged": [],
+      "pass": true
+     },
+     "arithmetic": {
+      "pass": true,
+      "status": "unstated",
+      "computed": null,
+      "stated": null,
+      "against": null,
+      "why": [
+       "the catalog prints no total, no hours and no units"
+      ]
+     },
+     "repeated": {
+      "codes": [],
+      "pass": true
+     },
+     "outcomes": {
+      "program": 0,
+      "courses": 0,
+      "count": 0,
+      "not_verbatim": [],
+      "why": [],
+      "heading_printed": false,
+      "heading_without_outcomes": false,
+      "pass": true
+     },
+     "careers": {
+      "count": 0,
+      "not_verbatim": [],
+      "pass": true
+     },
+     "degree": {
+      "status": "n/a"
+     },
+     "pass": true
+    },
+    "extracted_run": "39006334571"
+   },
+   "after": {
+    "measure": "hours",
+    "total_min": 300,
+    "total_max": 300,
+    "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=26",
+    "outcomes": 5,
+    "course_hours": [
+     [
+      "IT501",
+      150
+     ],
+     [
+      "IT502",
+      150
+     ]
+    ],
+    "checks": {
+     "coverage": true,
+     "invented": true,
+     "arithmetic": "equal",
+     "placed": 2,
+     "listed": 3,
+     "confidence_bar": {
+      "value": 67,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 67,
+       "source": 80,
+       "unit_arithmetic": 100
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": []
+    },
+    "extracted_run": "39006334571"
+   }
+  },
+  {
+   "control_number": "41516",
+   "action": "update",
+   "before": {
+    "program": {
+     "measure": "hours",
+     "total_units": {
+      "min": null,
+      "max": null
+     },
+     "outcomes": []
+    },
+    "block_units": [
+     [
+      null,
+      null
+     ]
+    ],
+    "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=16",
+    "catalog_year": null,
+    "score": {
+     "measure": "hours",
+     "coverage": {
+      "placed": 2,
+      "listed": 2,
+      "share": 1.0,
+      "missing": [],
+      "unexplained": [],
+      "none_placed": false,
+      "pass": true
+     },
+     "invented": {
+      "count": 0,
+      "codes": [],
+      "flagged": [],
+      "pass": true
+     },
+     "arithmetic": {
+      "pass": true,
+      "status": "unstated",
+      "computed": null,
+      "stated": null,
+      "against": null,
+      "why": [
+       "the catalog prints no total, no hours and no units"
+      ]
+     },
+     "repeated": {
+      "codes": [],
+      "pass": true
+     },
+     "outcomes": {
+      "program": 0,
+      "courses": 0,
+      "count": 0,
+      "not_verbatim": [],
+      "why": [],
+      "heading_printed": false,
+      "heading_without_outcomes": false,
+      "pass": true
+     },
+     "careers": {
+      "count": 0,
+      "not_verbatim": [],
+      "pass": true
+     },
+     "degree": {
+      "status": "n/a"
+     },
+     "pass": true
+    },
+    "extracted_run": "39006334571"
+   },
+   "after": {
+    "measure": "hours",
+    "total_min": 280,
+    "total_max": 280,
+    "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=28",
+    "outcomes": 4,
+    "course_hours": [
+     [
+      "IT532",
+      140
+     ],
+     [
+      "IT533",
+      140
+     ]
+    ],
+    "checks": {
+     "coverage": true,
+     "invented": true,
+     "arithmetic": "equal",
+     "placed": 2,
+     "listed": 2,
+     "confidence_bar": {
+      "value": 80,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 100,
+       "source": 80,
+       "unit_arithmetic": 100
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": []
+    },
+    "extracted_run": "39006334571"
+   }
+  },
+  {
+   "control_number": "42338",
+   "action": "insert",
+   "before": null,
+   "after": {
+    "measure": "hours",
+    "total_min": 160,
+    "total_max": 160,
+    "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=39",
+    "outcomes": 4,
+    "course_hours": [
+     [
+      "BUS500",
+      60
+     ],
+     [
+      "BUS501",
+      100
+     ]
+    ],
+    "checks": {
+     "coverage": true,
+     "invented": true,
+     "arithmetic": "equal",
+     "placed": 2,
+     "listed": 2,
+     "confidence_bar": {
+      "value": 80,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 100,
+       "source": 80,
+       "unit_arithmetic": 100
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": []
+    },
+    "extracted_run": "20261211"
+   }
+  },
+  {
+   "control_number": "43231",
+   "action": "update",
+   "before": {
+    "program": {
+     "measure": "hours",
+     "total_units": {
+      "min": null,
+      "max": null
+     },
+     "outcomes": []
+    },
+    "block_units": [
+     [
+      null,
+      null,
+      null
+     ]
+    ],
+    "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=17",
+    "catalog_year": null,
+    "score": {
+     "measure": "hours",
+     "coverage": {
+      "placed": 3,
+      "listed": 3,
+      "share": 1.0,
+      "missing": [],
+      "unexplained": [],
+      "none_placed": false,
+      "pass": true
+     },
+     "invented": {
+      "count": 0,
+      "codes": [],
+      "flagged": [],
+      "pass": true
+     },
+     "arithmetic": {
+      "pass": true,
+      "status": "unstated",
+      "computed": null,
+      "stated": null,
+      "against": null,
+      "why": [
+       "the catalog prints no total, no hours and no units"
+      ]
+     },
+     "repeated": {
+      "codes": [],
+      "pass": true
+     },
+     "outcomes": {
+      "program": 0,
+      "courses": 0,
+      "count": 0,
+      "not_verbatim": [],
+      "why": [],
+      "heading_printed": false,
+      "heading_without_outcomes": false,
+      "pass": true
+     },
+     "careers": {
+      "count": 0,
+      "not_verbatim": [],
+      "pass": true
+     },
+     "degree": {
+      "status": "n/a"
+     },
+     "pass": true
+    },
+    "extracted_run": "39006334571"
+   },
+   "after": {
+    "measure": "hours",
+    "total_min": 260,
+    "total_max": 260,
+    "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=47",
+    "outcomes": 4,
+    "course_hours": [
+     [
+      "BUS520",
+      80
+     ],
+     [
+      "BUS521",
+      100
+     ],
+     [
+      "BUS522",
+      80
+     ]
+    ],
+    "checks": {
+     "coverage": true,
+     "invented": true,
+     "arithmetic": "equal",
+     "placed": 3,
+     "listed": 3,
+     "confidence_bar": {
+      "value": 80,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 100,
+       "source": 80,
+       "unit_arithmetic": 100
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": []
+    },
+    "extracted_run": "39006334571"
+   }
+  },
+  {
+   "control_number": "43528",
+   "action": "update",
+   "before": {
+    "program": {
+     "measure": "hours",
+     "total_units": {
+      "min": null,
+      "max": null
+     },
+     "outcomes": []
+    },
+    "block_units": [
+     [
+      null,
+      null
+     ]
+    ],
+    "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=17",
+    "catalog_year": null,
+    "score": {
+     "measure": "hours",
+     "coverage": {
+      "placed": 2,
+      "listed": 2,
+      "share": 1.0,
+      "missing": [],
+      "unexplained": [],
+      "none_placed": false,
+      "pass": true
+     },
+     "invented": {
+      "count": 0,
+      "codes": [],
+      "flagged": [],
+      "pass": true
+     },
+     "arithmetic": {
+      "pass": true,
+      "status": "unstated",
+      "computed": null,
+      "stated": null,
+      "against": null,
+      "why": [
+       "the catalog prints no total, no hours and no units"
+      ]
+     },
+     "repeated": {
+      "codes": [],
+      "pass": true
+     },
+     "outcomes": {
+      "program": 0,
+      "courses": 0,
+      "count": 0,
+      "not_verbatim": [],
+      "why": [],
+      "heading_printed": false,
+      "heading_without_outcomes": false,
+      "pass": true
+     },
+     "careers": {
+      "count": 0,
+      "not_verbatim": [],
+      "pass": true
+     },
+     "degree": {
+      "status": "n/a"
+     },
+     "pass": true
+    },
+    "extracted_run": "39006334571"
+   },
+   "after": {
+    "measure": "hours",
+    "total_min": 180,
+    "total_max": 180,
+    "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=44",
+    "outcomes": 4,
+    "course_hours": [
+     [
+      "BUS510",
+      100
+     ],
+     [
+      "BUS511",
+      80
+     ]
+    ],
+    "checks": {
+     "coverage": true,
+     "invented": true,
+     "arithmetic": "equal",
+     "placed": 2,
+     "listed": 2,
+     "confidence_bar": {
+      "value": 80,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 100,
+       "source": 80,
+       "unit_arithmetic": 100
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": []
+    },
+    "extracted_run": "39006334571"
+   }
+  },
+  {
+   "control_number": "43529",
+   "action": "update",
+   "before": {
+    "program": {
+     "measure": "hours",
+     "total_units": {
+      "min": null,
+      "max": null
+     },
+     "outcomes": []
+    },
+    "block_units": [
+     [
+      null,
+      null
+     ]
+    ],
+    "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=17",
+    "catalog_year": null,
+    "score": {
+     "measure": "hours",
+     "coverage": {
+      "placed": 2,
+      "listed": 2,
+      "share": 1.0,
+      "missing": [],
+      "unexplained": [],
+      "none_placed": false,
+      "pass": true
+     },
+     "invented": {
+      "count": 0,
+      "codes": [],
+      "flagged": [],
+      "pass": true
+     },
+     "arithmetic": {
+      "pass": true,
+      "status": "unstated",
+      "computed": null,
+      "stated": null,
+      "against": null,
+      "why": [
+       "the catalog prints no total, no hours and no units"
+      ]
+     },
+     "repeated": {
+      "codes": [],
+      "pass": true
+     },
+     "outcomes": {
+      "program": 0,
+      "courses": 0,
+      "count": 0,
+      "not_verbatim": [],
+      "why": [],
+      "heading_printed": false,
+      "heading_without_outcomes": false,
+      "pass": true
+     },
+     "careers": {
+      "count": 0,
+      "not_verbatim": [],
+      "pass": true
+     },
+     "degree": {
+      "status": "n/a"
+     },
+     "pass": true
+    },
+    "extracted_run": "39006334571"
+   },
+   "after": {
+    "measure": "hours",
+    "total_min": 200,
+    "total_max": 200,
+    "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=41",
+    "outcomes": 5,
+    "course_hours": [
+     [
+      "BUS515",
+      100
+     ],
+     [
+      "BUS516",
+      100
+     ]
+    ],
+    "checks": {
+     "coverage": true,
+     "invented": true,
+     "arithmetic": "equal",
+     "placed": 2,
+     "listed": 2,
+     "confidence_bar": {
+      "value": 80,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 100,
+       "source": 80,
+       "unit_arithmetic": 100
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": []
+    },
+    "extracted_run": "39006334571"
+   }
+  },
+  {
+   "control_number": "44618",
+   "action": "update",
+   "before": {
+    "program": {
+     "measure": "units",
+     "total_units": {
+      "min": null,
+      "max": null
+     },
+     "outcomes": []
+    },
+    "block_units": [
+     [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=15",
+    "catalog_year": null,
+    "score": {
+     "measure": "units",
+     "coverage": {
+      "placed": 6,
+      "listed": 6,
+      "share": 1.0,
+      "missing": [],
+      "unexplained": [],
+      "none_placed": false,
+      "pass": true
+     },
+     "invented": {
+      "count": 0,
+      "codes": [],
+      "flagged": [],
+      "pass": true
+     },
+     "arithmetic": {
+      "pass": true,
+      "status": "unstated",
+      "computed": null,
+      "stated": null,
+      "against": null,
+      "why": [
+       "the catalog prints no total, no hours and no units"
+      ]
+     },
+     "repeated": {
+      "codes": [],
+      "pass": true
+     },
+     "outcomes": {
+      "program": 0,
+      "courses": 0,
+      "count": 0,
+      "not_verbatim": [],
+      "why": [],
+      "heading_printed": false,
+      "heading_without_outcomes": false,
+      "pass": true
+     },
+     "careers": {
+      "count": 0,
+      "not_verbatim": [],
+      "pass": true
+     },
+     "degree": {
+      "status": "n/a"
+     },
+     "pass": true
+    },
+    "extracted_run": "39006334571"
+   },
+   "after": {
+    "measure": "hours",
+    "total_min": 600,
+    "total_max": 600,
+    "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=20",
+    "outcomes": 5,
+    "course_hours": [
+     [
+      "CHW501",
+      100
+     ],
+     [
+      "CHW502",
+      100
+     ],
+     [
+      "CHW503",
+      100
+     ],
+     [
+      "CHW504",
+      100
+     ],
+     [
+      "CHW505",
+      100
+     ],
+     [
+      "CHW506",
+      100
+     ]
+    ],
+    "checks": {
+     "coverage": true,
+     "invented": true,
+     "arithmetic": "equal",
+     "placed": 6,
+     "listed": 6,
+     "confidence_bar": {
+      "value": 80,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 100,
+       "source": 80,
+       "unit_arithmetic": 100
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": []
+    },
+    "extracted_run": "39006334571"
+   }
+  },
+  {
+   "control_number": "44851",
+   "action": "update",
+   "before": {
+    "program": {
+     "measure": "hours",
+     "total_units": {
+      "min": null,
+      "max": null
+     },
+     "outcomes": []
+    },
+    "block_units": [
+     [
+      null,
+      null
+     ]
+    ],
+    "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=16",
+    "catalog_year": null,
+    "score": {
+     "measure": "hours",
+     "coverage": {
+      "placed": 2,
+      "listed": 2,
+      "share": 1.0,
+      "missing": [],
+      "unexplained": [],
+      "none_placed": false,
+      "pass": true
+     },
+     "invented": {
+      "count": 0,
+      "codes": [],
+      "flagged": [],
+      "pass": true
+     },
+     "arithmetic": {
+      "pass": true,
+      "status": "unstated",
+      "computed": null,
+      "stated": null,
+      "against": null,
+      "why": [
+       "the catalog prints no total, no hours and no units"
+      ]
+     },
+     "repeated": {
+      "codes": [],
+      "pass": true
+     },
+     "outcomes": {
+      "program": 0,
+      "courses": 0,
+      "count": 0,
+      "not_verbatim": [],
+      "why": [],
+      "heading_printed": false,
+      "heading_without_outcomes": false,
+      "pass": true
+     },
+     "careers": {
+      "count": 0,
+      "not_verbatim": [],
+      "pass": true
+     },
+     "degree": {
+      "status": "n/a"
+     },
+     "pass": true
+    },
+    "extracted_run": "39006334571"
+   },
+   "after": {
+    "measure": "hours",
+    "total_min": 320,
+    "total_max": 320,
+    "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=34",
+    "outcomes": 5,
+    "course_hours": [
+     [
+      "IT510",
+      160
+     ],
+     [
+      "IT512",
+      160
+     ]
+    ],
+    "checks": {
+     "coverage": true,
+     "invented": true,
+     "arithmetic": "equal",
+     "placed": 2,
+     "listed": 2,
+     "confidence_bar": {
+      "value": 80,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 100,
+       "source": 80,
+       "unit_arithmetic": 100
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": []
+    },
+    "extracted_run": "39006334571"
+   }
+  },
+  {
+   "control_number": "46233",
+   "action": "update",
+   "before": {
+    "program": {
+     "measure": "hours",
+     "total_units": {
+      "min": null,
+      "max": null
+     },
+     "outcomes": []
+    },
+    "block_units": [
+     [
+      null,
+      null
+     ]
+    ],
+    "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=16",
+    "catalog_year": null,
+    "score": {
+     "measure": "hours",
+     "coverage": {
+      "placed": 2,
+      "listed": 2,
+      "share": 1.0,
+      "missing": [],
+      "unexplained": [],
+      "none_placed": false,
+      "pass": true
+     },
+     "invented": {
+      "count": 0,
+      "codes": [],
+      "flagged": [],
+      "pass": true
+     },
+     "arithmetic": {
+      "pass": true,
+      "status": "unstated",
+      "computed": null,
+      "stated": null,
+      "against": null,
+      "why": [
+       "the catalog prints no total, no hours and no units"
+      ]
+     },
+     "repeated": {
+      "codes": [],
+      "pass": true
+     },
+     "outcomes": {
+      "program": 0,
+      "courses": 0,
+      "count": 0,
+      "not_verbatim": [],
+      "why": [],
+      "heading_printed": false,
+      "heading_without_outcomes": false,
+      "pass": true
+     },
+     "careers": {
+      "count": 0,
+      "not_verbatim": [],
+      "pass": true
+     },
+     "degree": {
+      "status": "n/a"
+     },
+     "pass": true
+    },
+    "extracted_run": "39006334571"
+   },
+   "after": {
+    "measure": "hours",
+    "total_min": 220,
+    "total_max": 220,
+    "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=37",
+    "outcomes": 3,
+    "course_hours": [
+     [
+      "BUS530",
+      100
+     ],
+     [
+      "BUS531",
+      120
+     ]
+    ],
+    "checks": {
+     "coverage": true,
+     "invented": true,
+     "arithmetic": "equal",
+     "placed": 2,
+     "listed": 2,
+     "confidence_bar": {
+      "value": 80,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 100,
+       "source": 80,
+       "unit_arithmetic": 100
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": []
+    },
+    "extracted_run": "39006334571"
+   }
+  }
+ ],
+ "undo": "kb/migrations/2026-12-11_s793_calbright_catalog_records_rollback.sql, VERSION from the apply's migrate receipt; or restore from program_requirement_records_backup_m<version> and delete 42338 at run 20261211"
+}

@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-10_cobix_4478_cpl_memory_rows.sql
-name=cobix_4478_cpl_memory_rows
+file=kb/migrations/2026-12-11_s793_subjects_musc_moves.sql
+name=s793_subjects_musc_moves

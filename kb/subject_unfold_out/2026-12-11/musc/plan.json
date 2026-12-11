@@ -1,0 +1,5678 @@
+{
+ "_what": "The MUSC unfold dry run (S793): not applied.",
+ "_rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+ "subject": "MUSC",
+ "summary": {
+  "codes_moved": 16,
+  "credit_courses_under_them": 217,
+  "courses_in_folds_of_another_discipline": 68,
+  "fates": {
+   "stays": 149,
+   "exempt": 31,
+   "unfold": 24,
+   "held": 13
+  },
+  "reasons": {
+   "exempt: C-ID/CCN on the fold": 30,
+   "exempt: pinned ready": 1,
+   "held: WEXP hold: work experience stays under WEXP": 8,
+   "held: top-500 unknown: 11 colleges, not on the known list": 1,
+   "held: top-500 unknown: 6 colleges, not on the known list": 1,
+   "held: top-500 unknown: 8 colleges, not on the known list": 3,
+   "stays: fold is already Commercial Music": 45,
+   "stays: no M-ID": 26,
+   "stays: singleton: not in a fold": 78
+  },
+  "unfold_ops": {
+   "whole fold move": 6,
+   "split": 13,
+   "whole move": 3
+  },
+  "merge_pointers_to_drop": 3,
+  "folds_moved_whole": 3,
+  "folds_retired": 0,
+  "folds_left_smaller": 16,
+  "references_on_touched_ids": {
+   "articulations": 0,
+   "kb_curation_fields": 10,
+   "merged_into_it": 10,
+   "promotions": 0,
+   "pattern_folds": 0,
+   "blast_radius": 1,
+   "pinned": 0
+  },
+  "gates": {
+   "V2_new_ids_unique_and_free": true,
+   "V3_prefix_is_the_new_code": true,
+   "V5_one_member_one_fate": true,
+   "V6_no_exempt_fold_touched": true,
+   "V7_local_codes_unchanged": true
+  }
+ },
+ "courses": [
+  {
+   "college": "American River College",
+   "slug": "american_river",
+   "code": "MUSM",
+   "number": "120",
+   "title": "Contemporary Songwriting I",
+   "control": "CCC000623978",
+   "cid_or_ccn": "CMUS 150 X",
+   "fate": "stays",
+   "why": "no M-ID"
+  },
+  {
+   "college": "American River College",
+   "slug": "american_river",
+   "code": "MUSM",
+   "number": "121",
+   "title": "Contemporary Songwriting II",
+   "control": "CCC000319509",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10CY",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10CY",
+    "MUSI M1437"
+   ],
+   "root": "MUSI M1437",
+   "fold_ids": 9,
+   "fold_members": 19,
+   "fold_colleges": 17,
+   "fold_discipline": "Music",
+   "fate": "exempt",
+   "why": "C-ID/CCN on the fold (cid_pattern_folds.json: MUSI M1437)",
+   "all_reasons": [
+    "C-ID/CCN on the fold (cid_pattern_folds.json: MUSI M1437)",
+    "top-500 (MUSI M1437)"
+   ]
+  },
+  {
+   "college": "American River College",
+   "slug": "american_river",
+   "code": "MUSM",
+   "number": "140",
+   "title": "Concert Sound Reinforcement",
+   "control": "CCC000573286",
+   "cid_or_ccn": "CMUS 120 X",
+   "fate": "stays",
+   "why": "no M-ID"
+  },
+  {
+   "college": "American River College",
+   "slug": "american_river",
+   "code": "MUSM",
+   "number": "295",
+   "title": "Independent Studies in Music Specializations in Music",
+   "control": "CCC000078319",
+   "cid_or_ccn": "",
+   "fate": "stays",
+   "why": "no M-ID"
+  },
+  {
+   "college": "American River College",
+   "slug": "american_river",
+   "code": "MUSM",
+   "number": "299",
+   "title": "Experimental Offering in Music Specializations in Music",
+   "control": "CCC000640008",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M1017",
+   "other_ids": [],
+   "chain": [
+    "MUSC M1017"
+   ],
+   "root": "MUSC M1017",
+   "fold_ids": 1,
+   "fold_members": 3,
+   "fold_colleges": 2,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "American River College",
+   "slug": "american_river",
+   "code": "MUSM",
+   "number": "306",
+   "title": "Live Sound Reinforcement",
+   "control": "CCC000650128",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M1026",
+   "other_ids": [],
+   "chain": [
+    "MUSC M1026"
+   ],
+   "root": "MUSC M1026",
+   "fold_ids": 1,
+   "fold_members": 9,
+   "fold_colleges": 9,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "American River College",
+   "slug": "american_river",
+   "code": "MUSM",
+   "number": "311",
+   "title": "Introduction to Music Business",
+   "control": "CCC000623977",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1158",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1158"
+   ],
+   "root": "MUSI M1158",
+   "fold_ids": 1,
+   "fold_members": 8,
+   "fold_colleges": 8,
+   "fold_discipline": "Music",
+   "fate": "exempt",
+   "why": "C-ID/CCN on the fold (promotions.json: MUSI M1158)",
+   "all_reasons": [
+    "C-ID/CCN on the fold (promotions.json: MUSI M1158)",
+    "top-500 unknown: 8 colleges, not on the known list"
+   ]
+  },
+  {
+   "college": "American River College",
+   "slug": "american_river",
+   "code": "MUSM",
+   "number": "312",
+   "title": "Advanced Music Business",
+   "control": "CCC000271431",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1010",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1010"
+   ],
+   "root": "MUSI M1010",
+   "fold_ids": 1,
+   "fold_members": 2,
+   "fold_colleges": 2,
+   "fold_discipline": "Music",
+   "fate": "unfold",
+   "why": "fold is Music, the move makes it Commercial Music"
+  },
+  {
+   "college": "American River College",
+   "slug": "american_river",
+   "code": "MUSM",
+   "number": "313",
+   "title": "The Business of Music Management",
+   "control": "CCC000269572",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10CH",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10CH"
+   ],
+   "root": "MUSC M10CH",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "American River College",
+   "slug": "american_river",
+   "code": "MUSM",
+   "number": "314",
+   "title": "The Business of Music Marketing",
+   "control": "CCC000313001",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10CI",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10CI"
+   ],
+   "root": "MUSC M10CI",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "American River College",
+   "slug": "american_river",
+   "code": "MUSM",
+   "number": "334",
+   "title": "Introduction to Musical Instrument Digital Interface (MIDI)",
+   "control": "CCC000573418",
+   "cid_or_ccn": "CMUS 100 X",
+   "fate": "stays",
+   "why": "no M-ID"
+  },
+  {
+   "college": "American River College",
+   "slug": "american_river",
+   "code": "MUSM",
+   "number": "335",
+   "title": "Intermediate Musical Instrument Digital Interface (MIDI)",
+   "control": "CCC000573646",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10DM",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10DM",
+    "MUSC M1038"
+   ],
+   "root": "MUSC M1038",
+   "fold_ids": 3,
+   "fold_members": 2,
+   "fold_colleges": 2,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "American River College",
+   "slug": "american_river",
+   "code": "MUSM",
+   "number": "342",
+   "title": "Recording Studio Techniques I",
+   "control": "CCC000573285",
+   "cid_or_ccn": "CMUS 130 X",
+   "fate": "stays",
+   "why": "no M-ID"
+  },
+  {
+   "college": "American River College",
+   "slug": "american_river",
+   "code": "MUSM",
+   "number": "344",
+   "title": "Recording Studio Techniques II",
+   "control": "CCC000265843",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M1022",
+   "other_ids": [],
+   "chain": [
+    "MUSC M1022"
+   ],
+   "root": "MUSC M1022",
+   "fold_ids": 2,
+   "fold_members": 6,
+   "fold_colleges": 6,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "American River College",
+   "slug": "american_river",
+   "code": "MUSM",
+   "number": "350",
+   "title": "Recording Studio Techniques III",
+   "control": "CCC000256717",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M1024",
+   "other_ids": [],
+   "chain": [
+    "MUSC M1024"
+   ],
+   "root": "MUSC M1024",
+   "fold_ids": 1,
+   "fold_members": 2,
+   "fold_colleges": 2,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "American River College",
+   "slug": "american_river",
+   "code": "MUSM",
+   "number": "352",
+   "title": "Recording Studio Techniques IV",
+   "control": "CCC000531048",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10EX",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10EX"
+   ],
+   "root": "MUSC M10EX",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "American River College",
+   "slug": "american_river",
+   "code": "MUSM",
+   "number": "356",
+   "title": "Pro Tools 101, Introduction to Pro Tools",
+   "control": "CCC000458193",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M1001",
+   "other_ids": [],
+   "chain": [
+    "MUSC M1001",
+    "MUSC M1002"
+   ],
+   "root": "MUSC M1002",
+   "fold_ids": 10,
+   "fold_members": 13,
+   "fold_colleges": 6,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "American River College",
+   "slug": "american_river",
+   "code": "MUSM",
+   "number": "357",
+   "title": "Pro Tools 110 Intermediate Pro Tools",
+   "control": "CCC000468836",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M1002",
+   "other_ids": [],
+   "chain": [
+    "MUSC M1002"
+   ],
+   "root": "MUSC M1002",
+   "fold_ids": 10,
+   "fold_members": 13,
+   "fold_colleges": 6,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "American River College",
+   "slug": "american_river",
+   "code": "MUSM",
+   "number": "361",
+   "title": "Advanced Studio Sessions",
+   "control": "CCC000633842",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M1005",
+   "other_ids": [],
+   "chain": [
+    "MUSC M1005"
+   ],
+   "root": "MUSC M1005",
+   "fold_ids": 1,
+   "fold_members": 2,
+   "fold_colleges": 2,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "American River College",
+   "slug": "american_river",
+   "code": "MUSM",
+   "number": "362",
+   "title": "Mixing and Mastering Music Projects",
+   "control": "CCC000633843",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M1028",
+   "other_ids": [],
+   "chain": [
+    "MUSC M1028"
+   ],
+   "root": "MUSC M1028",
+   "fold_ids": 2,
+   "fold_members": 3,
+   "fold_colleges": 3,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "American River College",
+   "slug": "american_river",
+   "code": "MUSM",
+   "number": "366",
+   "title": "Pro Tools 201, Advanced Pro Tools",
+   "control": "CCC000498168",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M1003",
+   "other_ids": [],
+   "chain": [
+    "MUSC M1003"
+   ],
+   "root": "MUSC M1003",
+   "fold_ids": 2,
+   "fold_members": 3,
+   "fold_colleges": 3,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "American River College",
+   "slug": "american_river",
+   "code": "MUSM",
+   "number": "367",
+   "title": "Audio for Video Post Production",
+   "control": "CCC000633844",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M1011",
+   "other_ids": [],
+   "chain": [
+    "MUSC M1011"
+   ],
+   "root": "MUSC M1011",
+   "fold_ids": 2,
+   "fold_members": 3,
+   "fold_colleges": 3,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "American River College",
+   "slug": "american_river",
+   "code": "MUSM",
+   "number": "495",
+   "title": "Independent Studies in Music Specializations",
+   "control": "CCC000176476",
+   "cid_or_ccn": "",
+   "fate": "stays",
+   "why": "no M-ID"
+  },
+  {
+   "college": "American River College",
+   "slug": "american_river",
+   "code": "MUSM",
+   "number": "499",
+   "title": "Experimental Offering in Music Specializations in Music",
+   "control": "CCC000236778",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M1017",
+   "other_ids": [],
+   "chain": [
+    "MUSC M1017"
+   ],
+   "root": "MUSC M1017",
+   "fold_ids": 1,
+   "fold_members": 3,
+   "fold_colleges": 2,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "Antelope Valley College",
+   "slug": "antelope_valley",
+   "code": "MUSC",
+   "number": "100",
+   "title": "Introduction to Music Technology",
+   "control": "CCC000641009",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1485",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1485"
+   ],
+   "root": "MUSI M1485",
+   "fold_ids": 1,
+   "fold_members": 29,
+   "fold_colleges": 27,
+   "fold_discipline": "Music",
+   "fate": "exempt",
+   "why": "C-ID/CCN on the fold (promotions.json: MUSI M1485)",
+   "all_reasons": [
+    "C-ID/CCN on the fold (promotions.json: MUSI M1485)",
+    "top-500 unknown: 27 colleges, not on the known list"
+   ]
+  },
+  {
+   "college": "Antelope Valley College",
+   "slug": "antelope_valley",
+   "code": "MUSC",
+   "number": "102",
+   "title": "History of Jazz",
+   "control": "CCC000503897",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1363",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1363"
+   ],
+   "root": "MUSI M1363",
+   "fold_ids": 1,
+   "fold_members": 37,
+   "fold_colleges": 37,
+   "fold_discipline": "Music",
+   "fate": "exempt",
+   "why": "pinned ready (MUSI M1363)",
+   "all_reasons": [
+    "pinned ready (MUSI M1363)",
+    "top-500 unknown: 37 colleges, not on the known list"
+   ]
+  },
+  {
+   "college": "Antelope Valley College",
+   "slug": "antelope_valley",
+   "code": "MUSC",
+   "number": "103",
+   "title": "History of Rock 'n Roll",
+   "control": "CCC000503898",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1372",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1372"
+   ],
+   "root": "MUSI M1372",
+   "fold_ids": 1,
+   "fold_members": 18,
+   "fold_colleges": 18,
+   "fold_discipline": "Music",
+   "fate": "exempt",
+   "why": "C-ID/CCN on the fold (cid_pattern_folds.json: MUSI M1372)",
+   "all_reasons": [
+    "C-ID/CCN on the fold (cid_pattern_folds.json: MUSI M1372)",
+    "pinned ready (MUSI M1372)",
+    "top-500 unknown: 18 colleges, not on the known list"
+   ]
+  },
+  {
+   "college": "Antelope Valley College",
+   "slug": "antelope_valley",
+   "code": "MUSC",
+   "number": "104",
+   "title": "The Music Industry",
+   "control": "CCC000503899",
+   "cid_or_ccn": "CMUS 140 X",
+   "fate": "stays",
+   "why": "no M-ID"
+  },
+  {
+   "college": "Antelope Valley College",
+   "slug": "antelope_valley",
+   "code": "MUSC",
+   "number": "107",
+   "title": "History of Women in Rock Music",
+   "control": "CCC000503900",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M12BZ",
+   "other_ids": [],
+   "chain": [
+    "MUSI M12BZ"
+   ],
+   "root": "MUSI M12BZ",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Antelope Valley College",
+   "slug": "antelope_valley",
+   "code": "MUSC",
+   "number": "108",
+   "title": "History of Hip Hop",
+   "control": "CCC000589303",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1360",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1360"
+   ],
+   "root": "MUSI M1360",
+   "fold_ids": 1,
+   "fold_members": 2,
+   "fold_colleges": 2,
+   "fold_discipline": "Music",
+   "fate": "unfold",
+   "why": "fold is Music, the move makes it Commercial Music"
+  },
+  {
+   "college": "Antelope Valley College",
+   "slug": "antelope_valley",
+   "code": "MUSC",
+   "number": "109",
+   "title": "History of Motown Music",
+   "control": "CCC000629788",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M12BT",
+   "other_ids": [],
+   "chain": [
+    "MUSI M12BT"
+   ],
+   "root": "MUSI M12BT",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Antelope Valley College",
+   "slug": "antelope_valley",
+   "code": "MUSC",
+   "number": "113",
+   "title": "Songwriting",
+   "control": "CCC000503901",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1545",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1545"
+   ],
+   "root": "MUSI M1545",
+   "fold_ids": 1,
+   "fold_members": 17,
+   "fold_colleges": 16,
+   "fold_discipline": "Music",
+   "fate": "exempt",
+   "why": "C-ID/CCN on the fold (promotions.json: MUSI M1545)",
+   "all_reasons": [
+    "C-ID/CCN on the fold (promotions.json: MUSI M1545)",
+    "C-ID/CCN on the fold (cid_pattern_folds.json: MUSI M1545)",
+    "top-500 unknown: 16 colleges, not on the known list"
+   ]
+  },
+  {
+   "college": "Antelope Valley College",
+   "slug": "antelope_valley",
+   "code": "MUSC",
+   "number": "122",
+   "title": "Stage Voice",
+   "control": "CCC000546767",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M12SH",
+   "other_ids": [],
+   "chain": [
+    "MUSI M12SH"
+   ],
+   "root": "MUSI M12SH",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Antelope Valley College",
+   "slug": "antelope_valley",
+   "code": "MUSC",
+   "number": "124A",
+   "title": "Jazz Improvisation",
+   "control": "CCC000583131",
+   "cid_or_ccn": "MUS 185",
+   "fate": "stays",
+   "why": "no M-ID"
+  },
+  {
+   "college": "Antelope Valley College",
+   "slug": "antelope_valley",
+   "code": "MUSC",
+   "number": "134",
+   "title": "Music Production I",
+   "control": "CCC000602013",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1394",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1394"
+   ],
+   "root": "MUSI M1394",
+   "fold_ids": 1,
+   "fold_members": 3,
+   "fold_colleges": 3,
+   "fold_discipline": "Music",
+   "fate": "unfold",
+   "why": "fold is Music, the move makes it Commercial Music"
+  },
+  {
+   "college": "Antelope Valley College",
+   "slug": "antelope_valley",
+   "code": "MUSC",
+   "number": "136",
+   "title": "Media Scoring",
+   "control": "CCC000629789",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M12OK",
+   "other_ids": [],
+   "chain": [
+    "MUSI M12OK",
+    "MUSC M1018"
+   ],
+   "root": "MUSC M1018",
+   "fold_ids": 2,
+   "fold_members": 3,
+   "fold_colleges": 2,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "Antelope Valley College",
+   "slug": "antelope_valley",
+   "code": "MUSC",
+   "number": "141",
+   "title": "Concert Management",
+   "control": "CCC000583583",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M11NU",
+   "other_ids": [],
+   "chain": [
+    "MUSI M11NU"
+   ],
+   "root": "MUSI M11NU",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Antelope Valley College",
+   "slug": "antelope_valley",
+   "code": "MUSC",
+   "number": "142",
+   "title": "Musical Theatre Workshop",
+   "control": "CCC000634145",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1531",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1531"
+   ],
+   "root": "MUSI M1531",
+   "fold_ids": 1,
+   "fold_members": 10,
+   "fold_colleges": 7,
+   "fold_discipline": "Music",
+   "fate": "exempt",
+   "why": "C-ID/CCN on the fold (promotions.json: MUSI M1531)",
+   "all_reasons": [
+    "C-ID/CCN on the fold (promotions.json: MUSI M1531)",
+    "top-500 unknown: 7 colleges, not on the known list"
+   ]
+  },
+  {
+   "college": "Antelope Valley College",
+   "slug": "antelope_valley",
+   "code": "MUSC",
+   "number": "143A",
+   "title": "Live Sound",
+   "control": "CCC000287599",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M1512",
+   "other_ids": [],
+   "chain": [
+    "MUSC M1512"
+   ],
+   "root": "MUSC M1512",
+   "fold_ids": 1,
+   "fold_members": 5,
+   "fold_colleges": 5,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "Antelope Valley College",
+   "slug": "antelope_valley",
+   "code": "MUSC",
+   "number": "150C",
+   "title": "Music Notation & Composition: Sibelius Fundamentals",
+   "control": "CCC000641010",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M11MU",
+   "other_ids": [],
+   "chain": [
+    "MUSI M11MU",
+    "MUSI M1620"
+   ],
+   "root": "MUSI M1620",
+   "fold_ids": 3,
+   "fold_members": 2,
+   "fold_colleges": 2,
+   "fold_discipline": "Music",
+   "fate": "unfold",
+   "why": "fold is Music, the move makes it Commercial Music"
+  },
+  {
+   "college": "Antelope Valley College",
+   "slug": "antelope_valley",
+   "code": "MUSC",
+   "number": "170A",
+   "title": "Marching Marauders",
+   "control": "CCC000626168",
+   "cid_or_ccn": "MUS 180, MUS 185",
+   "fate": "stays",
+   "why": "no M-ID"
+  },
+  {
+   "college": "Antelope Valley College",
+   "slug": "antelope_valley",
+   "code": "MUSC",
+   "number": "173",
+   "title": "Jazz Ensemble B (Beginning)",
+   "control": "CCC000546865",
+   "cid_or_ccn": "MUS 180",
+   "fate": "stays",
+   "why": "no M-ID"
+  },
+  {
+   "college": "Antelope Valley College",
+   "slug": "antelope_valley",
+   "code": "MUSC",
+   "number": "199",
+   "title": "Work Experience Education",
+   "control": "CCC000643041",
+   "cid_or_ccn": "",
+   "own_id": "WEXP M1001",
+   "other_ids": [],
+   "chain": [
+    "WEXP M1001"
+   ],
+   "root": "WEXP M1001",
+   "fold_ids": 1,
+   "fold_members": 2190,
+   "fold_colleges": 106,
+   "fold_discipline": "Work Experience Instructors",
+   "fate": "held",
+   "why": "WEXP hold: work experience stays under WEXP",
+   "all_reasons": [
+    "WEXP hold: work experience stays under WEXP",
+    "C-ID/CCN on the fold (a member carries ADS 200 X, COMM C1000H, ECE 210, JOUR 100, THTR 192)",
+    "top-500 (WEXP M1001)"
+   ]
+  },
+  {
+   "college": "Antelope Valley College",
+   "slug": "antelope_valley",
+   "code": "MUSC",
+   "number": "220A",
+   "title": "Popular Music Ensemble (Test Flight)",
+   "control": "CCC000640899",
+   "cid_or_ccn": "MUS 185",
+   "fate": "stays",
+   "why": "no M-ID"
+  },
+  {
+   "college": "Antelope Valley College",
+   "slug": "antelope_valley",
+   "code": "MUSC",
+   "number": "233",
+   "title": "Music Production II",
+   "control": "CCC000602015",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1426",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1426"
+   ],
+   "root": "MUSI M1426",
+   "fold_ids": 1,
+   "fold_members": 3,
+   "fold_colleges": 3,
+   "fold_discipline": "Music",
+   "fate": "unfold",
+   "why": "fold is Music, the move makes it Commercial Music"
+  },
+  {
+   "college": "Antelope Valley College",
+   "slug": "antelope_valley",
+   "code": "MUSC",
+   "number": "273",
+   "title": "Jazz Ensemble A (Advanced)",
+   "control": "CCC000630256",
+   "cid_or_ccn": "MUS 180",
+   "fate": "stays",
+   "why": "no M-ID"
+  },
+  {
+   "college": "Chabot College",
+   "slug": "chabot",
+   "code": "MURT",
+   "number": "20",
+   "title": "Introduction to Music Technology",
+   "control": "CCC000570919",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1485",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1485"
+   ],
+   "root": "MUSI M1485",
+   "fold_ids": 1,
+   "fold_members": 29,
+   "fold_colleges": 27,
+   "fold_discipline": "Music",
+   "fate": "exempt",
+   "why": "C-ID/CCN on the fold (promotions.json: MUSI M1485)",
+   "all_reasons": [
+    "C-ID/CCN on the fold (promotions.json: MUSI M1485)",
+    "top-500 unknown: 27 colleges, not on the known list"
+   ]
+  },
+  {
+   "college": "Chabot College",
+   "slug": "chabot",
+   "code": "MURT",
+   "number": "21",
+   "title": "Audio Recording I",
+   "control": "CCC000529997",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10BR",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10BR"
+   ],
+   "root": "MUSC M10BR",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Chabot College",
+   "slug": "chabot",
+   "code": "MURT",
+   "number": "22A",
+   "title": "Electronic Music I",
+   "control": "CCC000521994",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1269",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1269"
+   ],
+   "root": "MUSI M1269",
+   "fold_ids": 1,
+   "fold_members": 11,
+   "fold_colleges": 11,
+   "fold_discipline": "Music",
+   "fate": "exempt",
+   "why": "C-ID/CCN on the fold (promotions.json: MUSI M1269)",
+   "all_reasons": [
+    "C-ID/CCN on the fold (promotions.json: MUSI M1269)",
+    "top-500 unknown: 11 colleges, not on the known list"
+   ]
+  },
+  {
+   "college": "Chabot College",
+   "slug": "chabot",
+   "code": "MURT",
+   "number": "22B",
+   "title": "Electronic Music II",
+   "control": "CCC000522178",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1270",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1270"
+   ],
+   "root": "MUSI M1270",
+   "fold_ids": 2,
+   "fold_members": 9,
+   "fold_colleges": 8,
+   "fold_discipline": "Music",
+   "fate": "exempt",
+   "why": "C-ID/CCN on the fold (cid_pattern_folds.json: MUSI M1270)",
+   "all_reasons": [
+    "C-ID/CCN on the fold (cid_pattern_folds.json: MUSI M1270)",
+    "top-500 unknown: 8 colleges, not on the known list"
+   ]
+  },
+  {
+   "college": "Chabot College",
+   "slug": "chabot",
+   "code": "MURT",
+   "number": "23",
+   "title": "Audio Recording II",
+   "control": "CCC000529999",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10BT",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10BT"
+   ],
+   "root": "MUSC M10BT",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Chabot College",
+   "slug": "chabot",
+   "code": "MURT",
+   "number": "24",
+   "title": "Advanced Mixing Techniques",
+   "control": "CCC000530000",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10AV",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10AV",
+    "MUSC M1031"
+   ],
+   "root": "MUSC M1031",
+   "fold_ids": 3,
+   "fold_members": 2,
+   "fold_colleges": 2,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "Chabot College",
+   "slug": "chabot",
+   "code": "MURT",
+   "number": "25",
+   "title": "Live Concert Sound",
+   "control": "CCC000521540",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1246",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1246",
+    "MUSC M1027"
+   ],
+   "root": "MUSC M1027",
+   "fold_ids": 10,
+   "fold_members": 14,
+   "fold_colleges": 12,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "Chabot College",
+   "slug": "chabot",
+   "code": "MURT",
+   "number": "26",
+   "title": "Music Business",
+   "control": "CCC000503701",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1160",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1160"
+   ],
+   "root": "MUSI M1160",
+   "fold_ids": 1,
+   "fold_members": 24,
+   "fold_colleges": 23,
+   "fold_discipline": "Music",
+   "fate": "exempt",
+   "why": "C-ID/CCN on the fold (promotions.json: MUSI M1160)",
+   "all_reasons": [
+    "C-ID/CCN on the fold (promotions.json: MUSI M1160)",
+    "top-500 unknown: 23 colleges, not on the known list"
+   ]
+  },
+  {
+   "college": "Chabot College",
+   "slug": "chabot",
+   "code": "MURT",
+   "number": "31",
+   "title": "Sound Design",
+   "control": "CCC000570775",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M1015",
+   "other_ids": [],
+   "chain": [
+    "MUSC M1015"
+   ],
+   "root": "MUSC M1015",
+   "fold_ids": 1,
+   "fold_members": 3,
+   "fold_colleges": 3,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "Chabot College",
+   "slug": "chabot",
+   "code": "MURT",
+   "number": "32A",
+   "title": "Game Audio Design I",
+   "control": "CCC000570774",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10BI",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10BI"
+   ],
+   "root": "MUSC M10BI",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Chabot College",
+   "slug": "chabot",
+   "code": "MURT",
+   "number": "32B",
+   "title": "Game Audio Design II",
+   "control": "CCC000570773",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10BK",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10BK"
+   ],
+   "root": "MUSC M10BK",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Chabot College",
+   "slug": "chabot",
+   "code": "MURT",
+   "number": "50",
+   "title": "Music Industry Internship",
+   "control": "CCC000582194",
+   "cid_or_ccn": "",
+   "fate": "stays",
+   "why": "no M-ID"
+  },
+  {
+   "college": "College of the Siskiyous",
+   "slug": "college_of_the_siskiyous",
+   "code": "MUSI",
+   "number": "1010",
+   "title": "Computer Music Technology I",
+   "control": "CCC000513628",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M11NF",
+   "other_ids": [],
+   "chain": [
+    "MUSI M11NF"
+   ],
+   "root": "MUSI M11NF",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "College of the Siskiyous",
+   "slug": "college_of_the_siskiyous",
+   "code": "MUSI",
+   "number": "1011",
+   "title": "Live Audio I",
+   "control": "CCC000513629",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M10SC",
+   "other_ids": [],
+   "chain": [
+    "MUSI M10SC"
+   ],
+   "root": "MUSI M10SC",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "College of the Siskiyous",
+   "slug": "college_of_the_siskiyous",
+   "code": "MUSI",
+   "number": "1510",
+   "title": "Computer Music Tech II",
+   "control": "CCC000520818",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M11NH",
+   "other_ids": [],
+   "chain": [
+    "MUSI M11NH"
+   ],
+   "root": "MUSI M11NH",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "College of the Siskiyous",
+   "slug": "college_of_the_siskiyous",
+   "code": "MUSI",
+   "number": "2010",
+   "title": "Computer Music Tech III",
+   "control": "CCC000520820",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M11NI",
+   "other_ids": [],
+   "chain": [
+    "MUSI M11NI"
+   ],
+   "root": "MUSI M11NI",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "College of the Siskiyous",
+   "slug": "college_of_the_siskiyous",
+   "code": "MUSI",
+   "number": "2431",
+   "title": "Practicum in Live Audio",
+   "control": "CCC000520821",
+   "cid_or_ccn": "",
+   "fate": "stays",
+   "why": "no M-ID"
+  },
+  {
+   "college": "College of the Siskiyous",
+   "slug": "college_of_the_siskiyous",
+   "code": "MUSI",
+   "number": "2941",
+   "title": "Practicum in Studio Recording",
+   "control": "CCC000520822",
+   "cid_or_ccn": "",
+   "fate": "stays",
+   "why": "no M-ID"
+  },
+  {
+   "college": "Cosumnes River College",
+   "slug": "cosumnes_river",
+   "code": "MUSM",
+   "number": "110",
+   "title": "The Business of Music",
+   "control": "CCC000604206",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1160",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1160"
+   ],
+   "root": "MUSI M1160",
+   "fold_ids": 1,
+   "fold_members": 24,
+   "fold_colleges": 23,
+   "fold_discipline": "Music",
+   "fate": "exempt",
+   "why": "C-ID/CCN on the fold (promotions.json: MUSI M1160)",
+   "all_reasons": [
+    "C-ID/CCN on the fold (promotions.json: MUSI M1160)",
+    "top-500 unknown: 23 colleges, not on the known list"
+   ]
+  },
+  {
+   "college": "Cosumnes River College",
+   "slug": "cosumnes_river",
+   "code": "MUSM",
+   "number": "320",
+   "title": "Contemporary Songwriting",
+   "control": "CCC000650956",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M1014",
+   "other_ids": [],
+   "chain": [
+    "MUSC M1014"
+   ],
+   "root": "MUSC M1014",
+   "fold_ids": 1,
+   "fold_members": 4,
+   "fold_colleges": 3,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "Cosumnes River College",
+   "slug": "cosumnes_river",
+   "code": "MUSM",
+   "number": "334",
+   "title": "Introduction to MIDI",
+   "control": "CCC000298915",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10EU",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10EU",
+    "MUSI M1626"
+   ],
+   "root": "MUSI M1626",
+   "fold_ids": 9,
+   "fold_members": 8,
+   "fold_colleges": 8,
+   "fold_discipline": "Music",
+   "fate": "held",
+   "why": "top-500 unknown: 8 colleges, not on the known list",
+   "all_reasons": [
+    "top-500 unknown: 8 colleges, not on the known list"
+   ]
+  },
+  {
+   "college": "Cosumnes River College",
+   "slug": "cosumnes_river",
+   "code": "MUSM",
+   "number": "346",
+   "title": "Audio and Music Production I",
+   "control": "CCC000603845",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10BQ",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10BQ"
+   ],
+   "root": "MUSC M10BQ",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Cosumnes River College",
+   "slug": "cosumnes_river",
+   "code": "MUSM",
+   "number": "347",
+   "title": "Audio and Music Production II",
+   "control": "CCC000632966",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10BS",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10BS"
+   ],
+   "root": "MUSC M10BS",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Cosumnes River College",
+   "slug": "cosumnes_river",
+   "code": "MUSM",
+   "number": "348",
+   "title": "Audio and Music Production III (ProTools 101)",
+   "control": "CCC000624264",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10AB",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10AB"
+   ],
+   "root": "MUSC M10AB",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Cosumnes River College",
+   "slug": "cosumnes_river",
+   "code": "MUSM",
+   "number": "349",
+   "title": "Audio and Music Production IV (ProTools 110)",
+   "control": "CCC000624362",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10AD",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10AD"
+   ],
+   "root": "MUSC M10AD",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Cosumnes River College",
+   "slug": "cosumnes_river",
+   "code": "MUSM",
+   "number": "370",
+   "title": "Music For Children",
+   "control": "CCC000269493",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M1012",
+   "other_ids": [],
+   "chain": [
+    "MUSC M1012"
+   ],
+   "root": "MUSC M1012",
+   "fold_ids": 2,
+   "fold_members": 3,
+   "fold_colleges": 3,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "Cosumnes River College",
+   "slug": "cosumnes_river",
+   "code": "MUSM",
+   "number": "498",
+   "title": "Work Experience in Music Specializations",
+   "control": "CCC000632967",
+   "cid_or_ccn": "",
+   "own_id": "WEXP M1001",
+   "other_ids": [],
+   "chain": [
+    "WEXP M1001"
+   ],
+   "root": "WEXP M1001",
+   "fold_ids": 1,
+   "fold_members": 2190,
+   "fold_colleges": 106,
+   "fold_discipline": "Work Experience Instructors",
+   "fate": "held",
+   "why": "WEXP hold: work experience stays under WEXP",
+   "all_reasons": [
+    "WEXP hold: work experience stays under WEXP",
+    "C-ID/CCN on the fold (a member carries ADS 200 X, COMM C1000H, ECE 210, JOUR 100, THTR 192)",
+    "top-500 (WEXP M1001)"
+   ]
+  },
+  {
+   "college": "Cosumnes River College",
+   "slug": "cosumnes_river",
+   "code": "MUSM",
+   "number": "499 75",
+   "title": "Exp Offering In MUSM",
+   "control": "CCC000225186",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10EB",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10EB"
+   ],
+   "root": "MUSC M10EB",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "code": "MUSX",
+   "number": "100",
+   "title": "Audio and Visual Technology",
+   "control": "CCC000589675",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10BZ",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10BZ"
+   ],
+   "root": "MUSC M10BZ",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "code": "MUSX",
+   "number": "101",
+   "title": "Audio and Visual Production",
+   "control": "CCC000609094",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10BY",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10BY"
+   ],
+   "root": "MUSC M10BY",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "code": "MUSX",
+   "number": "110",
+   "title": "History of Electronic Music",
+   "control": "CCC000587656",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1268",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1268"
+   ],
+   "root": "MUSI M1268",
+   "fold_ids": 1,
+   "fold_members": 3,
+   "fold_colleges": 3,
+   "fold_discipline": "Music",
+   "fate": "unfold",
+   "why": "fold is Music, the move makes it Commercial Music"
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "code": "MUSX",
+   "number": "120",
+   "title": "Live Sound",
+   "control": "CCC000574149",
+   "cid_or_ccn": "CMUS 120 X",
+   "fate": "stays",
+   "why": "no M-ID"
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "code": "MUSX",
+   "number": "124",
+   "title": "Introduction to Music Production and Multi-Track Recording",
+   "control": "CCC000290240",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10EV",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10EV"
+   ],
+   "root": "MUSC M10EV",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "code": "MUSX",
+   "number": "125",
+   "title": "Advanced Music Production and Multi-Track Recording",
+   "control": "CCC000121340",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10AW",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10AW"
+   ],
+   "root": "MUSC M10AW",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "code": "MUSX",
+   "number": "150",
+   "title": "Topics in Music Industry Studies",
+   "control": "CCC000562264",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10EP",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10EP"
+   ],
+   "root": "MUSC M10EP",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "code": "MUSX",
+   "number": "150LS",
+   "title": "Live Sound Production",
+   "control": "CCC000627314",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1511",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1511",
+    "MUSC M1027"
+   ],
+   "root": "MUSC M1027",
+   "fold_ids": 10,
+   "fold_members": 14,
+   "fold_colleges": 12,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "code": "MUSX",
+   "number": "150MM",
+   "title": "Making Music with Computers",
+   "control": "CCC000612459",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10CW",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10CW"
+   ],
+   "root": "MUSC M10CW",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "code": "MUSX",
+   "number": "172",
+   "title": "Introduction to Electronic Music and MIDI",
+   "control": "CCC000446870",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10DU",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10DU"
+   ],
+   "root": "MUSC M10DU",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "code": "MUSX",
+   "number": "173",
+   "title": "Advanced Electronic Music",
+   "control": "CCC000191015",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10AT",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10AT"
+   ],
+   "root": "MUSC M10AT",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "code": "MUSX",
+   "number": "174",
+   "title": "Introduction to Music Technology and Pro Tools",
+   "control": "CCC000273691",
+   "cid_or_ccn": "CMUS 100 X",
+   "fate": "stays",
+   "why": "no M-ID"
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "code": "MUSX",
+   "number": "175",
+   "title": "Advanced Pro Tools",
+   "control": "CCC000073971",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1031",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1031"
+   ],
+   "root": "MUSI M1031",
+   "fold_ids": 1,
+   "fold_members": 2,
+   "fold_colleges": 2,
+   "fold_discipline": "Music",
+   "fate": "unfold",
+   "why": "fold is Music, the move makes it Commercial Music"
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "code": "MUSX",
+   "number": "176",
+   "title": "Introduction to Ableton Live",
+   "control": "CCC000575592",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10AK",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10AK",
+    "MUSC M1030"
+   ],
+   "root": "MUSC M1030",
+   "fold_ids": 3,
+   "fold_members": 2,
+   "fold_colleges": 2,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "code": "MUSX",
+   "number": "177",
+   "title": "Logic Pro",
+   "control": "CCC000205487",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10FB",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10FB"
+   ],
+   "root": "MUSC M10FB",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "code": "MUSX",
+   "number": "178",
+   "title": "Music and Sound for Film, Games, and Digital Media",
+   "control": "CCC000529678",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10DK",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10DK",
+    "MUSC M1037"
+   ],
+   "root": "MUSC M1037",
+   "fold_ids": 4,
+   "fold_members": 3,
+   "fold_colleges": 3,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "code": "MUSX",
+   "number": "181",
+   "title": "Introduction to the Music Industry",
+   "control": "CCC000529670",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1467",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1467"
+   ],
+   "root": "MUSI M1467",
+   "fold_ids": 1,
+   "fold_members": 6,
+   "fold_colleges": 6,
+   "fold_discipline": "Music",
+   "fate": "held",
+   "why": "top-500 unknown: 6 colleges, not on the known list",
+   "all_reasons": [
+    "top-500 unknown: 6 colleges, not on the known list"
+   ]
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "code": "MUSX",
+   "number": "182",
+   "title": "Songwriting I",
+   "control": "CCC000125229",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1405",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1405"
+   ],
+   "root": "MUSI M1405",
+   "fold_ids": 1,
+   "fold_members": 7,
+   "fold_colleges": 7,
+   "fold_discipline": "Music",
+   "fate": "exempt",
+   "why": "C-ID/CCN on the fold (cid_pattern_folds.json: MUSI M1405)",
+   "all_reasons": [
+    "C-ID/CCN on the fold (cid_pattern_folds.json: MUSI M1405)",
+    "pinned ready (MUSI M1405)"
+   ]
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "code": "MUSX",
+   "number": "183",
+   "title": "Artist Development in the Music Industry",
+   "control": "CCC000562356",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10AZ",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10AZ"
+   ],
+   "root": "MUSC M10AZ",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "code": "MUSX",
+   "number": "221",
+   "title": "Orchestration and Arranging for Digital Instruments",
+   "control": "CCC000589690",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M10QL",
+   "other_ids": [],
+   "chain": [
+    "MUSI M10QL",
+    "MUSI M1590"
+   ],
+   "root": "MUSI M1590",
+   "fold_ids": 5,
+   "fold_members": 4,
+   "fold_colleges": 4,
+   "fold_discipline": "Music",
+   "fate": "unfold",
+   "why": "fold is Music, the move makes it Commercial Music"
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "code": "MUSX",
+   "number": "270",
+   "title": "Advanced Digital Audio Techniques",
+   "control": "CCC000527023",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10AO",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10AO"
+   ],
+   "root": "MUSC M10AO",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "code": "MUSX",
+   "number": "282",
+   "title": "Songwriting II",
+   "control": "CCC000573379",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1437",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1437"
+   ],
+   "root": "MUSI M1437",
+   "fold_ids": 9,
+   "fold_members": 19,
+   "fold_colleges": 17,
+   "fold_discipline": "Music",
+   "fate": "exempt",
+   "why": "C-ID/CCN on the fold (cid_pattern_folds.json: MUSI M1437)",
+   "all_reasons": [
+    "C-ID/CCN on the fold (cid_pattern_folds.json: MUSI M1437)",
+    "top-500 (MUSI M1437)"
+   ]
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "code": "MUSX",
+   "number": "295",
+   "title": "Work Experience Education in MUSX",
+   "control": "CCC000647497",
+   "cid_or_ccn": "",
+   "own_id": "WEXP M1001",
+   "other_ids": [],
+   "chain": [
+    "WEXP M1001"
+   ],
+   "root": "WEXP M1001",
+   "fold_ids": 1,
+   "fold_members": 2190,
+   "fold_colleges": 106,
+   "fold_discipline": "Work Experience Instructors",
+   "fate": "held",
+   "why": "WEXP hold: work experience stays under WEXP",
+   "all_reasons": [
+    "WEXP hold: work experience stays under WEXP",
+    "C-ID/CCN on the fold (a member carries ADS 200 X, COMM C1000H, ECE 210, JOUR 100, THTR 192)",
+    "top-500 (WEXP M1001)"
+   ]
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "code": "MUSX",
+   "number": "296",
+   "title": "Internship in Work Experience Education in MUSX",
+   "control": "CCC000647498",
+   "cid_or_ccn": "",
+   "own_id": "WEXP M1001",
+   "other_ids": [],
+   "chain": [
+    "WEXP M1001"
+   ],
+   "root": "WEXP M1001",
+   "fold_ids": 1,
+   "fold_members": 2190,
+   "fold_colleges": 106,
+   "fold_discipline": "Work Experience Instructors",
+   "fate": "held",
+   "why": "WEXP hold: work experience stays under WEXP",
+   "all_reasons": [
+    "WEXP hold: work experience stays under WEXP",
+    "C-ID/CCN on the fold (a member carries ADS 200 X, COMM C1000H, ECE 210, JOUR 100, THTR 192)",
+    "top-500 (WEXP M1001)"
+   ]
+  },
+  {
+   "college": "Folsom Lake College",
+   "slug": "folsom_lake",
+   "code": "MUSM",
+   "number": "110",
+   "title": "The Business of Music",
+   "control": "CCC000458257",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1160",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1160"
+   ],
+   "root": "MUSI M1160",
+   "fold_ids": 1,
+   "fold_members": 24,
+   "fold_colleges": 23,
+   "fold_discipline": "Music",
+   "fate": "exempt",
+   "why": "C-ID/CCN on the fold (promotions.json: MUSI M1160)",
+   "all_reasons": [
+    "C-ID/CCN on the fold (promotions.json: MUSI M1160)",
+    "top-500 unknown: 23 colleges, not on the known list"
+   ]
+  },
+  {
+   "college": "Folsom Lake College",
+   "slug": "folsom_lake",
+   "code": "MUSM",
+   "number": "111",
+   "title": "The Business of Music",
+   "control": "CCC000499462",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1160",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1160"
+   ],
+   "root": "MUSI M1160",
+   "fold_ids": 1,
+   "fold_members": 24,
+   "fold_colleges": 23,
+   "fold_discipline": "Music",
+   "fate": "exempt",
+   "why": "C-ID/CCN on the fold (promotions.json: MUSI M1160)",
+   "all_reasons": [
+    "C-ID/CCN on the fold (promotions.json: MUSI M1160)",
+    "top-500 unknown: 23 colleges, not on the known list"
+   ]
+  },
+  {
+   "college": "Folsom Lake College",
+   "slug": "folsom_lake",
+   "code": "MUSM",
+   "number": "306",
+   "title": "Live Sound Reinforcement",
+   "control": "CCC000628335",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M1026",
+   "other_ids": [],
+   "chain": [
+    "MUSC M1026"
+   ],
+   "root": "MUSC M1026",
+   "fold_ids": 1,
+   "fold_members": 9,
+   "fold_colleges": 9,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "Folsom Lake College",
+   "slug": "folsom_lake",
+   "code": "MUSM",
+   "number": "320",
+   "title": "Contemporary Songwriting",
+   "control": "CCC000458258",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M1014",
+   "other_ids": [],
+   "chain": [
+    "MUSC M1014"
+   ],
+   "root": "MUSC M1014",
+   "fold_ids": 1,
+   "fold_members": 4,
+   "fold_colleges": 3,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "Folsom Lake College",
+   "slug": "folsom_lake",
+   "code": "MUSM",
+   "number": "334",
+   "title": "Introduction to Musical Instrument Digital Interface (MIDI)",
+   "control": "CCC000344346",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10DO",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10DO"
+   ],
+   "root": "MUSC M10DO",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Folsom Lake College",
+   "slug": "folsom_lake",
+   "code": "MUSM",
+   "number": "356",
+   "title": "Pro Tools 101, Introduction to Pro Tools",
+   "control": "CCC000499465",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M1001",
+   "other_ids": [],
+   "chain": [
+    "MUSC M1001",
+    "MUSC M1002"
+   ],
+   "root": "MUSC M1002",
+   "fold_ids": 10,
+   "fold_members": 13,
+   "fold_colleges": 6,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "Folsom Lake College",
+   "slug": "folsom_lake",
+   "code": "MUSM",
+   "number": "370",
+   "title": "Music for Children",
+   "control": "CCC000499466",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M1012",
+   "other_ids": [],
+   "chain": [
+    "MUSC M1012"
+   ],
+   "root": "MUSC M1012",
+   "fold_ids": 2,
+   "fold_members": 3,
+   "fold_colleges": 3,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "Folsom Lake College",
+   "slug": "folsom_lake",
+   "code": "MUSM",
+   "number": "495",
+   "title": "Independent Studies in Music Specializations",
+   "control": "CCC000499467",
+   "cid_or_ccn": "",
+   "fate": "stays",
+   "why": "no M-ID"
+  },
+  {
+   "college": "Folsom Lake College",
+   "slug": "folsom_lake",
+   "code": "MUSM",
+   "number": "498",
+   "title": "Work Experience in Music Specializations",
+   "control": "CCC000632677",
+   "cid_or_ccn": "",
+   "own_id": "WEXP M1001",
+   "other_ids": [],
+   "chain": [
+    "WEXP M1001"
+   ],
+   "root": "WEXP M1001",
+   "fold_ids": 1,
+   "fold_members": 2190,
+   "fold_colleges": 106,
+   "fold_discipline": "Work Experience Instructors",
+   "fate": "held",
+   "why": "WEXP hold: work experience stays under WEXP",
+   "all_reasons": [
+    "WEXP hold: work experience stays under WEXP",
+    "C-ID/CCN on the fold (a member carries ADS 200 X, COMM C1000H, ECE 210, JOUR 100, THTR 192)",
+    "top-500 (WEXP M1001)"
+   ]
+  },
+  {
+   "college": "Folsom Lake College",
+   "slug": "folsom_lake",
+   "code": "MUSM",
+   "number": "499",
+   "title": "Experimental Offering in Music Specializations in Music",
+   "control": "CCC000499468",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M1017",
+   "other_ids": [],
+   "chain": [
+    "MUSC M1017"
+   ],
+   "root": "MUSC M1017",
+   "fold_ids": 1,
+   "fold_members": 3,
+   "fold_colleges": 2,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "Lake Tahoe Community College",
+   "slug": "lake_tahoe_community",
+   "code": "CMU",
+   "number": "131A",
+   "title": "Special Topics: Beginning Audio Editing",
+   "control": "CCC000644103",
+   "cid_or_ccn": "",
+   "fate": "stays",
+   "why": "no M-ID"
+  },
+  {
+   "college": "Laney College",
+   "slug": "laney",
+   "code": "MUSIC-CM",
+   "number": "001A",
+   "title": "Beginning MIDI and Electronic Music",
+   "control": "CCC000636053",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10CB",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10CB",
+    "MUSC M1034"
+   ],
+   "root": "MUSC M1034",
+   "fold_ids": 3,
+   "fold_members": 2,
+   "fold_colleges": 2,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "Laney College",
+   "slug": "laney",
+   "code": "MUSIC-CM",
+   "number": "001B",
+   "title": "Intermediate MIDI and Electronic Music",
+   "control": "CCC000636054",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10DT",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10DT",
+    "MUSC M1039"
+   ],
+   "root": "MUSC M1039",
+   "fold_ids": 3,
+   "fold_members": 2,
+   "fold_colleges": 2,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "Laney College",
+   "slug": "laney",
+   "code": "MUSIC-CM",
+   "number": "001C",
+   "title": "Advanced MIDI and Electronic Music",
+   "control": "CCC000636055",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10AS",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10AS",
+    "MUSI M1626"
+   ],
+   "root": "MUSI M1626",
+   "fold_ids": 9,
+   "fold_members": 8,
+   "fold_colleges": 8,
+   "fold_discipline": "Music",
+   "fate": "held",
+   "why": "top-500 unknown: 8 colleges, not on the known list",
+   "all_reasons": [
+    "top-500 unknown: 8 colleges, not on the known list"
+   ]
+  },
+  {
+   "college": "Laney College",
+   "slug": "laney",
+   "code": "MUSIC-CM",
+   "number": "002A",
+   "title": "Introduction to Songwriting",
+   "control": "CCC000636056",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10EW",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10EW"
+   ],
+   "root": "MUSC M10EW",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Laney College",
+   "slug": "laney",
+   "code": "MUSIC-CM",
+   "number": "002B",
+   "title": "Intermediate Songwriting",
+   "control": "CCC000636057",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10ER",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10ER",
+    "MUSI M1437"
+   ],
+   "root": "MUSI M1437",
+   "fold_ids": 9,
+   "fold_members": 19,
+   "fold_colleges": 17,
+   "fold_discipline": "Music",
+   "fate": "exempt",
+   "why": "C-ID/CCN on the fold (cid_pattern_folds.json: MUSI M1437)",
+   "all_reasons": [
+    "C-ID/CCN on the fold (cid_pattern_folds.json: MUSI M1437)",
+    "top-500 (MUSI M1437)"
+   ]
+  },
+  {
+   "college": "Laney College",
+   "slug": "laney",
+   "code": "MUSIC-CM",
+   "number": "003A",
+   "title": "Introduction to Live Sound Systems",
+   "control": "CCC000636058",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10ET",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10ET",
+    "MUSC M1027"
+   ],
+   "root": "MUSC M1027",
+   "fold_ids": 10,
+   "fold_members": 14,
+   "fold_colleges": 12,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "Laney College",
+   "slug": "laney",
+   "code": "MUSIC-CM",
+   "number": "003B",
+   "title": "Intermediate Sound Systems",
+   "control": "CCC000636059",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10ES",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10ES"
+   ],
+   "root": "MUSC M10ES",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Laney College",
+   "slug": "laney",
+   "code": "MUSIC-CM",
+   "number": "004A",
+   "title": "Introduction to Music Business",
+   "control": "CCC000636060",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1158",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1158"
+   ],
+   "root": "MUSI M1158",
+   "fold_ids": 1,
+   "fold_members": 8,
+   "fold_colleges": 8,
+   "fold_discipline": "Music",
+   "fate": "exempt",
+   "why": "C-ID/CCN on the fold (promotions.json: MUSI M1158)",
+   "all_reasons": [
+    "C-ID/CCN on the fold (promotions.json: MUSI M1158)",
+    "top-500 unknown: 8 colleges, not on the known list"
+   ]
+  },
+  {
+   "college": "Laney College",
+   "slug": "laney",
+   "code": "MUSIC-CM",
+   "number": "004B",
+   "title": "Intermediate Music Business",
+   "control": "CCC000636061",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10CG",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10CG"
+   ],
+   "root": "MUSC M10CG",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Laney College",
+   "slug": "laney",
+   "code": "MUSIC-CM",
+   "number": "460",
+   "title": "Work Experience in Commercial Music",
+   "control": "CCC000629361",
+   "cid_or_ccn": "",
+   "own_id": "WEXP M1001",
+   "other_ids": [],
+   "chain": [
+    "WEXP M1001"
+   ],
+   "root": "WEXP M1001",
+   "fold_ids": 1,
+   "fold_members": 2190,
+   "fold_colleges": 106,
+   "fold_discipline": "Work Experience Instructors",
+   "fate": "held",
+   "why": "WEXP hold: work experience stays under WEXP",
+   "all_reasons": [
+    "WEXP hold: work experience stays under WEXP",
+    "C-ID/CCN on the fold (a member carries ADS 200 X, COMM C1000H, ECE 210, JOUR 100, THTR 192)",
+    "top-500 (WEXP M1001)"
+   ]
+  },
+  {
+   "college": "Long Beach City College",
+   "slug": "long_beach_city",
+   "code": "CMUSIC",
+   "number": "18",
+   "title": "Techniques of Jazz & Commercial Vocalist",
+   "control": "CCC000629607",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M11MD",
+   "other_ids": [],
+   "chain": [
+    "MUSI M11MD"
+   ],
+   "root": "MUSI M11MD",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Long Beach City College",
+   "slug": "long_beach_city",
+   "code": "CMUSIC",
+   "number": "29",
+   "title": "Jazz and Commercial Theory",
+   "control": "CCC000629520",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M11ME",
+   "other_ids": [],
+   "chain": [
+    "MUSI M11ME"
+   ],
+   "root": "MUSI M11ME",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Long Beach City College",
+   "slug": "long_beach_city",
+   "code": "CMUSIC",
+   "number": "200",
+   "title": "Introduction to Music Technology",
+   "control": "CCC000629514",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1485",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1485"
+   ],
+   "root": "MUSI M1485",
+   "fold_ids": 1,
+   "fold_members": 29,
+   "fold_colleges": 27,
+   "fold_discipline": "Music",
+   "fate": "exempt",
+   "why": "C-ID/CCN on the fold (promotions.json: MUSI M1485)",
+   "all_reasons": [
+    "C-ID/CCN on the fold (promotions.json: MUSI M1485)",
+    "top-500 unknown: 27 colleges, not on the known list"
+   ]
+  },
+  {
+   "college": "Long Beach City College",
+   "slug": "long_beach_city",
+   "code": "CMUSIC",
+   "number": "210",
+   "title": "Electronic and Acoustic Music Production",
+   "control": "CCC000629515",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M1004",
+   "other_ids": [],
+   "chain": [
+    "MUSC M1004"
+   ],
+   "root": "MUSC M1004",
+   "fold_ids": 1,
+   "fold_members": 2,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "Long Beach City College",
+   "slug": "long_beach_city",
+   "code": "CMUSIC",
+   "number": "220",
+   "title": "Live Sound Techniques",
+   "control": "CCC000629516",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M1027",
+   "other_ids": [],
+   "chain": [
+    "MUSC M1027"
+   ],
+   "root": "MUSC M1027",
+   "fold_ids": 10,
+   "fold_members": 14,
+   "fold_colleges": 12,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "Long Beach City College",
+   "slug": "long_beach_city",
+   "code": "CMUSIC",
+   "number": "230",
+   "title": "Recording Techniques I",
+   "control": "CCC000629517",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M1021",
+   "other_ids": [],
+   "chain": [
+    "MUSC M1021"
+   ],
+   "root": "MUSC M1021",
+   "fold_ids": 1,
+   "fold_members": 3,
+   "fold_colleges": 2,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "Long Beach City College",
+   "slug": "long_beach_city",
+   "code": "CMUSIC",
+   "number": "231",
+   "title": "Recording Techniques II",
+   "control": "CCC000642690",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M1023",
+   "other_ids": [],
+   "chain": [
+    "MUSC M1023"
+   ],
+   "root": "MUSC M1023",
+   "fold_ids": 1,
+   "fold_members": 2,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "Long Beach City College",
+   "slug": "long_beach_city",
+   "code": "CMUSIC",
+   "number": "240",
+   "title": "Music Industry and Entrepreneurship",
+   "control": "CCC000629518",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M1016",
+   "other_ids": [],
+   "chain": [
+    "MUSC M1016"
+   ],
+   "root": "MUSC M1016",
+   "fold_ids": 1,
+   "fold_members": 2,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "Long Beach City College",
+   "slug": "long_beach_city",
+   "code": "CMUSIC",
+   "number": "250",
+   "title": "Songwriting",
+   "control": "CCC000629519",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1545",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1545"
+   ],
+   "root": "MUSI M1545",
+   "fold_ids": 1,
+   "fold_members": 17,
+   "fold_colleges": 16,
+   "fold_discipline": "Music",
+   "fate": "exempt",
+   "why": "C-ID/CCN on the fold (promotions.json: MUSI M1545)",
+   "all_reasons": [
+    "C-ID/CCN on the fold (promotions.json: MUSI M1545)",
+    "C-ID/CCN on the fold (cid_pattern_folds.json: MUSI M1545)",
+    "top-500 unknown: 16 colleges, not on the known list"
+   ]
+  },
+  {
+   "college": "Monterey Peninsula College",
+   "slug": "monterey_peninsula",
+   "code": "MUSC",
+   "number": "13",
+   "title": "Music Technology and Sequencing",
+   "control": "CCC000612803",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M12PK",
+   "other_ids": [],
+   "chain": [
+    "MUSI M12PK",
+    "MUSI M1626"
+   ],
+   "root": "MUSI M1626",
+   "fold_ids": 9,
+   "fold_members": 8,
+   "fold_colleges": 8,
+   "fold_discipline": "Music",
+   "fate": "held",
+   "why": "top-500 unknown: 8 colleges, not on the known list",
+   "all_reasons": [
+    "top-500 unknown: 8 colleges, not on the known list"
+   ]
+  },
+  {
+   "college": "Monterey Peninsula College",
+   "slug": "monterey_peninsula",
+   "code": "MUSC",
+   "number": "14A",
+   "title": "Recording Arts I",
+   "control": "CCC000036582",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M10QW",
+   "other_ids": [],
+   "chain": [
+    "MUSI M10QW"
+   ],
+   "root": "MUSI M10QW",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Monterey Peninsula College",
+   "slug": "monterey_peninsula",
+   "code": "MUSC",
+   "number": "14B",
+   "title": "Recording Arts II",
+   "control": "CCC000168167",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M1081",
+   "other_ids": [],
+   "chain": [
+    "MUSC M1081"
+   ],
+   "root": "MUSC M1081",
+   "fold_ids": 1,
+   "fold_members": 6,
+   "fold_colleges": 6,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "code": "MUSA",
+   "number": "100",
+   "title": "Fundamentals of Audio Technology",
+   "control": "CCC000593423",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1090",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1090"
+   ],
+   "root": "MUSI M1090",
+   "fold_ids": 1,
+   "fold_members": 2,
+   "fold_colleges": 2,
+   "fold_discipline": "Music",
+   "fate": "unfold",
+   "why": "fold is Music, the move makes it Commercial Music"
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "code": "MUSA",
+   "number": "110",
+   "title": "Acoustics for Audio Production",
+   "control": "CCC000593424",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M10GH",
+   "other_ids": [],
+   "chain": [
+    "MUSI M10GH"
+   ],
+   "root": "MUSI M10GH",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "code": "MUSA",
+   "number": "120",
+   "title": "Introduction to Music Production",
+   "control": "CCC000593425",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1483",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1483"
+   ],
+   "root": "MUSI M1483",
+   "fold_ids": 1,
+   "fold_members": 2,
+   "fold_colleges": 2,
+   "fold_discipline": "Music",
+   "fate": "unfold",
+   "why": "fold is Music, the move makes it Commercial Music"
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "code": "MUSA",
+   "number": "130",
+   "title": "Business of Audio Production",
+   "control": "CCC000595510",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M10RH",
+   "other_ids": [],
+   "chain": [
+    "MUSI M10RH"
+   ],
+   "root": "MUSI M10RH",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "code": "MUSA",
+   "number": "150",
+   "title": "Audio Recording",
+   "control": "CCC000637428",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1096",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1096"
+   ],
+   "root": "MUSI M1096",
+   "fold_ids": 1,
+   "fold_members": 2,
+   "fold_colleges": 2,
+   "fold_discipline": "Music",
+   "fate": "unfold",
+   "why": "fold is Music, the move makes it Commercial Music"
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "code": "MUSA",
+   "number": "160",
+   "title": "Live Sound Engineering",
+   "control": "CCC000627552",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M11TY",
+   "other_ids": [],
+   "chain": [
+    "MUSI M11TY"
+   ],
+   "root": "MUSI M11TY",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "code": "MUSA",
+   "number": "200",
+   "title": "Audio Production",
+   "control": "CCC000595513",
+   "cid_or_ccn": "",
+   "own_id": "FMED M1167",
+   "other_ids": [],
+   "chain": [
+    "FMED M1167"
+   ],
+   "root": "FMED M1167",
+   "fold_ids": 1,
+   "fold_members": 8,
+   "fold_colleges": 8,
+   "fold_discipline": "Media Production",
+   "fate": "exempt",
+   "why": "C-ID/CCN on the fold (promotions.json: FMED M1167)",
+   "all_reasons": [
+    "C-ID/CCN on the fold (promotions.json: FMED M1167)",
+    "top-500 unknown: 8 colleges, not on the known list"
+   ]
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "code": "MUSA",
+   "number": "210",
+   "title": "Audio for Multimedia",
+   "control": "CCC000595514",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M10SK",
+   "other_ids": [],
+   "chain": [
+    "MUSI M10SK"
+   ],
+   "root": "MUSI M10SK",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "code": "MUSA",
+   "number": "220",
+   "title": "Sound Performance and Synthesis",
+   "control": "CCC000595515",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M12QZ",
+   "other_ids": [],
+   "chain": [
+    "MUSI M12QZ"
+   ],
+   "root": "MUSI M12QZ",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "code": "MUSA",
+   "number": "230",
+   "title": "Songwriting",
+   "control": "CCC000595516",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1545",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1545"
+   ],
+   "root": "MUSI M1545",
+   "fold_ids": 1,
+   "fold_members": 17,
+   "fold_colleges": 16,
+   "fold_discipline": "Music",
+   "fate": "exempt",
+   "why": "C-ID/CCN on the fold (promotions.json: MUSI M1545)",
+   "all_reasons": [
+    "C-ID/CCN on the fold (promotions.json: MUSI M1545)",
+    "C-ID/CCN on the fold (cid_pattern_folds.json: MUSI M1545)",
+    "top-500 unknown: 16 colleges, not on the known list"
+   ]
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "code": "MUSA",
+   "number": "250",
+   "title": "Audio Capstone",
+   "control": "CCC000595517",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M10RI",
+   "other_ids": [],
+   "chain": [
+    "MUSI M10RI"
+   ],
+   "root": "MUSI M10RI",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "code": "MUSA",
+   "number": "299",
+   "title": "Work Experience in Audio Arts",
+   "control": "CCC000595518",
+   "cid_or_ccn": "",
+   "own_id": "WEXP M1001",
+   "other_ids": [],
+   "chain": [
+    "WEXP M1001"
+   ],
+   "root": "WEXP M1001",
+   "fold_ids": 1,
+   "fold_members": 2190,
+   "fold_colleges": 106,
+   "fold_discipline": "Work Experience Instructors",
+   "fate": "held",
+   "why": "WEXP hold: work experience stays under WEXP",
+   "all_reasons": [
+    "WEXP hold: work experience stays under WEXP",
+    "C-ID/CCN on the fold (a member carries ADS 200 X, COMM C1000H, ECE 210, JOUR 100, THTR 192)",
+    "top-500 (WEXP M1001)"
+   ]
+  },
+  {
+   "college": "Norco College",
+   "slug": "norco",
+   "code": "MIS",
+   "number": "1A",
+   "title": "Beginning Performance Techniques For Studio Recording",
+   "control": "CCC000574391",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10CC",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10CC"
+   ],
+   "root": "MUSC M10CC",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Norco College",
+   "slug": "norco",
+   "code": "MIS",
+   "number": "1B",
+   "title": "Intermediate Performance Techniques For Studio Recording",
+   "control": "CCC000574392",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10EQ",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10EQ"
+   ],
+   "root": "MUSC M10EQ",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Norco College",
+   "slug": "norco",
+   "code": "MIS",
+   "number": "1C",
+   "title": "Advanced Performance Techniques For Studio Recording",
+   "control": "CCC000574393",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10AX",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10AX"
+   ],
+   "root": "MUSC M10AX",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Norco College",
+   "slug": "norco",
+   "code": "MIS",
+   "number": "2",
+   "title": "Songwriting",
+   "control": "CCC000574384",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1545",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1545"
+   ],
+   "root": "MUSI M1545",
+   "fold_ids": 1,
+   "fold_members": 17,
+   "fold_colleges": 16,
+   "fold_discipline": "Music",
+   "fate": "exempt",
+   "why": "C-ID/CCN on the fold (promotions.json: MUSI M1545)",
+   "all_reasons": [
+    "C-ID/CCN on the fold (promotions.json: MUSI M1545)",
+    "C-ID/CCN on the fold (cid_pattern_folds.json: MUSI M1545)",
+    "top-500 unknown: 16 colleges, not on the known list"
+   ]
+  },
+  {
+   "college": "Norco College",
+   "slug": "norco",
+   "code": "MIS",
+   "number": "3",
+   "title": "Digital Audio Production 1",
+   "control": "CCC000574385",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10AA",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10AA"
+   ],
+   "root": "MUSC M10AA",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Norco College",
+   "slug": "norco",
+   "code": "MIS",
+   "number": "4",
+   "title": "Digital Audio Production 2",
+   "control": "CCC000574386",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10AF",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10AF",
+    "MUSC M1009"
+   ],
+   "root": "MUSC M1009",
+   "fold_ids": 2,
+   "fold_members": 3,
+   "fold_colleges": 3,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "Norco College",
+   "slug": "norco",
+   "code": "MIS",
+   "number": "7",
+   "title": "Introduction to Music Technology",
+   "control": "CCC000523220",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1485",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1485"
+   ],
+   "root": "MUSI M1485",
+   "fold_ids": 1,
+   "fold_members": 29,
+   "fold_colleges": 27,
+   "fold_discipline": "Music",
+   "fate": "exempt",
+   "why": "C-ID/CCN on the fold (promotions.json: MUSI M1485)",
+   "all_reasons": [
+    "C-ID/CCN on the fold (promotions.json: MUSI M1485)",
+    "top-500 unknown: 27 colleges, not on the known list"
+   ]
+  },
+  {
+   "college": "Norco College",
+   "slug": "norco",
+   "code": "MIS",
+   "number": "10A",
+   "title": "Norco Choir I",
+   "control": "CCC000574387",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M11FF",
+   "other_ids": [],
+   "chain": [
+    "MUSI M11FF"
+   ],
+   "root": "MUSI M11FF",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Norco College",
+   "slug": "norco",
+   "code": "MIS",
+   "number": "10B",
+   "title": "Norco Choir II",
+   "control": "CCC000573398",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M11FH",
+   "other_ids": [],
+   "chain": [
+    "MUSI M11FH"
+   ],
+   "root": "MUSI M11FH",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Norco College",
+   "slug": "norco",
+   "code": "MIS",
+   "number": "11A",
+   "title": "Studio Arts Ensemble I",
+   "control": "CCC000574388",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10BA",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10BA"
+   ],
+   "root": "MUSC M10BA",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Norco College",
+   "slug": "norco",
+   "code": "MIS",
+   "number": "11B",
+   "title": "Studio Arts ensemble II",
+   "control": "CCC000573399",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10BB",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10BB"
+   ],
+   "root": "MUSC M10BB",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Norco College",
+   "slug": "norco",
+   "code": "MIS",
+   "number": "12",
+   "title": "Live Sound Reinforcement",
+   "control": "CCC000574389",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M1026",
+   "other_ids": [],
+   "chain": [
+    "MUSC M1026"
+   ],
+   "root": "MUSC M1026",
+   "fold_ids": 1,
+   "fold_members": 9,
+   "fold_colleges": 9,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "Norco College",
+   "slug": "norco",
+   "code": "MIS",
+   "number": "13",
+   "title": "Recording Studio Workshop I",
+   "control": "CCC000574390",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M1020",
+   "other_ids": [],
+   "chain": [
+    "MUSC M1020"
+   ],
+   "root": "MUSC M1020",
+   "fold_ids": 1,
+   "fold_members": 2,
+   "fold_colleges": 2,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "Norco College",
+   "slug": "norco",
+   "code": "MIS",
+   "number": "200",
+   "title": "MIS Music Industry Studies Work Experience",
+   "control": "CCC000583693",
+   "cid_or_ccn": "",
+   "own_id": "WEXP M1001",
+   "other_ids": [],
+   "chain": [
+    "WEXP M1001"
+   ],
+   "root": "WEXP M1001",
+   "fold_ids": 1,
+   "fold_members": 2190,
+   "fold_colleges": 106,
+   "fold_discipline": "Work Experience Instructors",
+   "fate": "held",
+   "why": "WEXP hold: work experience stays under WEXP",
+   "all_reasons": [
+    "WEXP hold: work experience stays under WEXP",
+    "C-ID/CCN on the fold (a member carries ADS 200 X, COMM C1000H, ECE 210, JOUR 100, THTR 192)",
+    "top-500 (WEXP M1001)"
+   ]
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "100",
+   "title": "Pro Tools Fundamentals I",
+   "control": "CCC000637560",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1339",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1339"
+   ],
+   "root": "MUSI M1339",
+   "fold_ids": 1,
+   "fold_members": 3,
+   "fold_colleges": 3,
+   "fold_discipline": "Music",
+   "fate": "unfold",
+   "why": "fold is Music, the move makes it Commercial Music"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "101",
+   "title": "Introduction to Music Technology",
+   "control": "CCC000591515",
+   "cid_or_ccn": "CMUS 100 X",
+   "fate": "stays",
+   "why": "no M-ID"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "105",
+   "title": "Introduction to the Music Business",
+   "control": "CCC000609391",
+   "cid_or_ccn": "CMUS 140 X",
+   "fate": "stays",
+   "why": "no M-ID"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "110",
+   "title": "Pro Tools Fundamentals II",
+   "control": "CCC000637561",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1340",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1340"
+   ],
+   "root": "MUSI M1340",
+   "fold_ids": 1,
+   "fold_members": 3,
+   "fold_colleges": 3,
+   "fold_discipline": "Music",
+   "fate": "unfold",
+   "why": "fold is Music, the move makes it Commercial Music"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "111",
+   "title": "Theory and Musicianship for Electronic Music",
+   "control": "CCC000645529",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M11TH",
+   "other_ids": [],
+   "chain": [
+    "MUSI M11TH",
+    "MUSI M1564"
+   ],
+   "root": "MUSI M1564",
+   "fold_ids": 3,
+   "fold_members": 2,
+   "fold_colleges": 1,
+   "fold_discipline": "Music",
+   "fate": "exempt",
+   "why": "C-ID/CCN on the fold (cid_pattern_folds.json: MUSI M1564)",
+   "all_reasons": [
+    "C-ID/CCN on the fold (cid_pattern_folds.json: MUSI M1564)"
+   ]
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "112",
+   "title": "Theory and Musicianship for Electronic Music II",
+   "control": "CCC000645530",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M11TB",
+   "other_ids": [],
+   "chain": [
+    "MUSI M11TB",
+    "MUSI M1564"
+   ],
+   "root": "MUSI M1564",
+   "fold_ids": 3,
+   "fold_members": 2,
+   "fold_colleges": 1,
+   "fold_discipline": "Music",
+   "fate": "exempt",
+   "why": "C-ID/CCN on the fold (cid_pattern_folds.json: MUSI M1564)",
+   "all_reasons": [
+    "C-ID/CCN on the fold (cid_pattern_folds.json: MUSI M1564)"
+   ]
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "115",
+   "title": "Songwriting and Arranging I",
+   "control": "CCC000591526",
+   "cid_or_ccn": "CMUS 150 X",
+   "fate": "stays",
+   "why": "no M-ID"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "116",
+   "title": "Songwriting and Arranging II",
+   "control": "CCC000592861",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10AY",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10AY",
+    "MUSI M1437"
+   ],
+   "root": "MUSI M1437",
+   "fold_ids": 9,
+   "fold_members": 19,
+   "fold_colleges": 17,
+   "fold_discipline": "Music",
+   "fate": "exempt",
+   "why": "C-ID/CCN on the fold (cid_pattern_folds.json: MUSI M1437)",
+   "all_reasons": [
+    "C-ID/CCN on the fold (cid_pattern_folds.json: MUSI M1437)",
+    "top-500 (MUSI M1437)"
+   ]
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "121",
+   "title": "Electronic Music I",
+   "control": "CCC000591507",
+   "cid_or_ccn": "CMUS 110 X",
+   "fate": "stays",
+   "why": "no M-ID"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "122",
+   "title": "Electronic Music II",
+   "control": "CCC000591508",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1270",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1270"
+   ],
+   "root": "MUSI M1270",
+   "fold_ids": 2,
+   "fold_members": 9,
+   "fold_colleges": 8,
+   "fold_discipline": "Music",
+   "fate": "exempt",
+   "why": "C-ID/CCN on the fold (cid_pattern_folds.json: MUSI M1270)",
+   "all_reasons": [
+    "C-ID/CCN on the fold (cid_pattern_folds.json: MUSI M1270)",
+    "top-500 unknown: 8 colleges, not on the known list"
+   ]
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "123",
+   "title": "Electronic Music III",
+   "control": "CCC000591509",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10DR",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10DR"
+   ],
+   "root": "MUSC M10DR",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "125",
+   "title": "Sound Design I: Music, Media, and Game Audio",
+   "control": "CCC000612061",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10BJ",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10BJ"
+   ],
+   "root": "MUSC M10BJ",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "126",
+   "title": "Sound Design II",
+   "control": "CCC000612062",
+   "cid_or_ccn": "",
+   "own_id": "FMED M1111",
+   "other_ids": [],
+   "chain": [
+    "FMED M1111"
+   ],
+   "root": "FMED M1111",
+   "fold_ids": 1,
+   "fold_members": 2,
+   "fold_colleges": 2,
+   "fold_discipline": "Media Production",
+   "fate": "unfold",
+   "why": "fold is Media Production, the move makes it Commercial Music"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "130",
+   "title": "Pro tools for Game Audio",
+   "control": "CCC000637562",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1091",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1091"
+   ],
+   "root": "MUSI M1091",
+   "fold_ids": 1,
+   "fold_members": 2,
+   "fold_colleges": 2,
+   "fold_discipline": "Music",
+   "fate": "unfold",
+   "why": "fold is Music, the move makes it Commercial Music"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "141",
+   "title": "Recording Studio I",
+   "control": "CCC000591522",
+   "cid_or_ccn": "CMUS 130 X",
+   "fate": "stays",
+   "why": "no M-ID"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "142",
+   "title": "Recording Studio II",
+   "control": "CCC000591523",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M12GY",
+   "other_ids": [],
+   "chain": [
+    "MUSI M12GY",
+    "MUSI M1435"
+   ],
+   "root": "MUSI M1435",
+   "fold_ids": 2,
+   "fold_members": 3,
+   "fold_colleges": 3,
+   "fold_discipline": "Music",
+   "fate": "unfold",
+   "why": "fold is Music, the move makes it Commercial Music"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "145",
+   "title": "Live Sound Reinforcement I",
+   "control": "CCC000591518",
+   "cid_or_ccn": "CMUS 120 X",
+   "fate": "stays",
+   "why": "no M-ID"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "146",
+   "title": "Live Sound Reinforcement II",
+   "control": "CCC000592862",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1422",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1422",
+    "THTR M1291"
+   ],
+   "root": "THTR M1291",
+   "fold_ids": 10,
+   "fold_members": 14,
+   "fold_colleges": 13,
+   "fold_discipline": "Drama/Theater Arts",
+   "fate": "exempt",
+   "why": "C-ID/CCN on the fold (cid_pattern_folds.json: THTR M1291)",
+   "all_reasons": [
+    "C-ID/CCN on the fold (cid_pattern_folds.json: THTR M1291)",
+    "pinned ready (THTR M1291)",
+    "top-500 unknown: 13 colleges, not on the known list"
+   ]
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "151",
+   "title": "History of Electronic Music",
+   "control": "CCC000591512",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1268",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1268"
+   ],
+   "root": "MUSI M1268",
+   "fold_ids": 1,
+   "fold_members": 3,
+   "fold_colleges": 3,
+   "fold_discipline": "Music",
+   "fate": "unfold",
+   "why": "fold is Music, the move makes it Commercial Music"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "152",
+   "title": "History of Hip Hop",
+   "control": "CCC000576335",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1360",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1360"
+   ],
+   "root": "MUSI M1360",
+   "fold_ids": 1,
+   "fold_members": 2,
+   "fold_colleges": 2,
+   "fold_discipline": "Music",
+   "fate": "unfold",
+   "why": "fold is Music, the move makes it Commercial Music"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "161",
+   "title": "Crossroads Electronic Digital Instrument Pop Collective",
+   "control": "CCC000645531",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M1013",
+   "other_ids": [],
+   "chain": [
+    "MUSC M1013"
+   ],
+   "root": "MUSC M1013",
+   "fold_ids": 1,
+   "fold_members": 2,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "191A",
+   "title": "Music and Integrated Technology Capstone - Recording",
+   "control": "CCC000612063",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10CK",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10CK"
+   ],
+   "root": "MUSC M10CK",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "191B",
+   "title": "Music and Integrated Technology Capstone - Production",
+   "control": "CCC000612064",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10CJ",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10CJ"
+   ],
+   "root": "MUSC M10CJ",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "200A",
+   "title": "Electronic Digital Instrument (EDI) Controllers I",
+   "control": "CCC000645532",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10CZ",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10CZ"
+   ],
+   "root": "MUSC M10CZ",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "200B",
+   "title": "Electronic Digital Instrument (EDI) Controllers II",
+   "control": "CCC000645533",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10DA",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10DA"
+   ],
+   "root": "MUSC M10DA",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "201",
+   "title": "Pro Tools Production I",
+   "control": "CCC000637619",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10EG",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10EG"
+   ],
+   "root": "MUSC M10EG",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "300A",
+   "title": "Electronic Digital Instrument Practices I",
+   "control": "CCC000640922",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10DF",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10DF"
+   ],
+   "root": "MUSC M10DF",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "300B",
+   "title": "Electronic Digital Instrument Practices II",
+   "control": "CCC000640923",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10DG",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10DG"
+   ],
+   "root": "MUSC M10DG",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "305",
+   "title": "Critical Listening for the Electronic Musician",
+   "control": "CCC000640924",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10DB",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10DB"
+   ],
+   "root": "MUSC M10DB",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "312",
+   "title": "Styles and Structures of Electronic Music",
+   "control": "CCC000643684",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10DX",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10DX"
+   ],
+   "root": "MUSC M10DX",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "316",
+   "title": "Songwriting and Demo Production in Electronic Music",
+   "control": "CCC000641786",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10DD",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10DD"
+   ],
+   "root": "MUSC M10DD",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "351",
+   "title": "History and Evolution of Electronic and Computer Music",
+   "control": "CCC000641787",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10CV",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10CV"
+   ],
+   "root": "MUSC M10CV",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "361",
+   "title": "Crossroads Electronic Digital Instrument Pop Collective",
+   "control": "CCC000643685",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M1013",
+   "other_ids": [],
+   "chain": [
+    "MUSC M1013"
+   ],
+   "root": "MUSC M1013",
+   "fold_ids": 1,
+   "fold_members": 2,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "365",
+   "title": "Electronic Digital instrument Experimental",
+   "control": "CCC000643686",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10DE",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10DE"
+   ],
+   "root": "MUSC M10DE",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "397",
+   "title": "Production Companies and Independent Record Labels",
+   "control": "CCC000641788",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10CN",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10CN"
+   ],
+   "root": "MUSC M10CN",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "398",
+   "title": "Music Sales and Promotion: From Branding to Marketing",
+   "control": "CCC000641789",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10CD",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10CD",
+    "MUSC M1035"
+   ],
+   "root": "MUSC M1035",
+   "fold_ids": 4,
+   "fold_members": 3,
+   "fold_colleges": 3,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "400A",
+   "title": "Electronic Digital Instrument Practices III",
+   "control": "CCC000640925",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10DH",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10DH"
+   ],
+   "root": "MUSC M10DH",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "400B",
+   "title": "Electronic Digital Instrument Practices IV",
+   "control": "CCC000640926",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10DI",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10DI"
+   ],
+   "root": "MUSC M10DI",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "421",
+   "title": "Samples and Sound Libraries in Electronic Popular Music",
+   "control": "CCC000641790",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10DW",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10DW"
+   ],
+   "root": "MUSC M10DW",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "422",
+   "title": "Live Interaction in Electronic Music",
+   "control": "CCC000641791",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10DS",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10DS"
+   ],
+   "root": "MUSC M10DS",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "441",
+   "title": "Advanced Production Techniques in Electronic Music",
+   "control": "CCC000641792",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10AU",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10AU"
+   ],
+   "root": "MUSC M10AU",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "497",
+   "title": "Senior Electronic Digital Instrument Project",
+   "control": "CCC000640927",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10DJ",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10DJ",
+    "MUSC M1036"
+   ],
+   "root": "MUSC M1036",
+   "fold_ids": 3,
+   "fold_members": 2,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "code": "MUST",
+   "number": "498",
+   "title": "Senior Electronic Digital Instrument Concert",
+   "control": "CCC000640928",
+   "cid_or_ccn": "",
+   "own_id": "MUSC M10CX",
+   "other_ids": [],
+   "chain": [
+    "MUSC M10CX",
+    "MUSC M1036"
+   ],
+   "root": "MUSC M1036",
+   "fold_ids": 3,
+   "fold_members": 2,
+   "fold_colleges": 1,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "code": "MUSC",
+   "number": "104",
+   "title": "Composition Technology",
+   "control": "CCC000626763",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M11ND",
+   "other_ids": [],
+   "chain": [
+    "MUSI M11ND"
+   ],
+   "root": "MUSI M11ND",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "code": "MUSC",
+   "number": "118",
+   "title": "Music Entrepreneurship",
+   "control": "CCC000626764",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1330",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1330"
+   ],
+   "root": "MUSI M1330",
+   "fold_ids": 1,
+   "fold_members": 2,
+   "fold_colleges": 2,
+   "fold_discipline": "Music",
+   "fate": "unfold",
+   "why": "fold is Music, the move makes it Commercial Music"
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "code": "MUSC",
+   "number": "152",
+   "title": "Sound Design and Digital Audio Post Production",
+   "control": "CCC000602031",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1089",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1089"
+   ],
+   "root": "MUSI M1089",
+   "fold_ids": 1,
+   "fold_members": 2,
+   "fold_colleges": 1,
+   "fold_discipline": "Music",
+   "fate": "unfold",
+   "why": "fold is Music, the move makes it Commercial Music"
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "code": "MUSC",
+   "number": "160",
+   "title": "Introduction to Electro-Acoustic Music",
+   "control": "CCC000626765",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M10GE",
+   "other_ids": [],
+   "chain": [
+    "MUSI M10GE",
+    "MUSI M1576"
+   ],
+   "root": "MUSI M1576",
+   "fold_ids": 4,
+   "fold_members": 3,
+   "fold_colleges": 1,
+   "fold_discipline": "Music",
+   "fate": "unfold",
+   "why": "fold is Music, the move makes it Commercial Music"
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "code": "MUSC",
+   "number": "162",
+   "title": "Introduction to Recording and Sound Reinforcement",
+   "control": "CCC000623020",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M12LQ",
+   "other_ids": [],
+   "chain": [
+    "MUSI M12LQ",
+    "THTR M1291"
+   ],
+   "root": "THTR M1291",
+   "fold_ids": 10,
+   "fold_members": 14,
+   "fold_colleges": 13,
+   "fold_discipline": "Drama/Theater Arts",
+   "fate": "exempt",
+   "why": "C-ID/CCN on the fold (cid_pattern_folds.json: THTR M1291)",
+   "all_reasons": [
+    "C-ID/CCN on the fold (cid_pattern_folds.json: THTR M1291)",
+    "pinned ready (THTR M1291)",
+    "top-500 unknown: 13 colleges, not on the known list"
+   ]
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "code": "MUSC",
+   "number": "170A",
+   "title": "Electro-Acoustic Ensemble I",
+   "control": "CCC000626766",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M10GA",
+   "other_ids": [],
+   "chain": [
+    "MUSI M10GA",
+    "MUSI M1576"
+   ],
+   "root": "MUSI M1576",
+   "fold_ids": 4,
+   "fold_members": 3,
+   "fold_colleges": 1,
+   "fold_discipline": "Music",
+   "fate": "unfold",
+   "why": "fold is Music, the move makes it Commercial Music"
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "code": "MUSC",
+   "number": "170B",
+   "title": "Electro-Acoustic Ensemble II",
+   "control": "CCC000636554",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M10GB",
+   "other_ids": [],
+   "chain": [
+    "MUSI M10GB"
+   ],
+   "root": "MUSI M10GB",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "code": "MUSC",
+   "number": "170C",
+   "title": "Electro-Acoustic Ensemble III",
+   "control": "CCC000626768",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M10GC",
+   "other_ids": [],
+   "chain": [
+    "MUSI M10GC"
+   ],
+   "root": "MUSI M10GC",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "code": "MUSC",
+   "number": "170D",
+   "title": "Electro-Acoustic Ensemble IV",
+   "control": "CCC000626769",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M10GD",
+   "other_ids": [],
+   "chain": [
+    "MUSI M10GD"
+   ],
+   "root": "MUSI M10GD",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "code": "MUSC",
+   "number": "220A",
+   "title": "Music Marketing and Promotion I",
+   "control": "CCC000623021",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M12DL",
+   "other_ids": [],
+   "chain": [
+    "MUSI M12DL",
+    "PHO M1003"
+   ],
+   "root": "PHO M1003",
+   "fold_ids": 8,
+   "fold_members": 13,
+   "fold_colleges": 11,
+   "fold_discipline": null,
+   "fate": "held",
+   "why": "top-500 unknown: 11 colleges, not on the known list",
+   "all_reasons": [
+    "top-500 unknown: 11 colleges, not on the known list"
+   ]
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "code": "MUSC",
+   "number": "220B",
+   "title": "Music Marketing and Promotion II",
+   "control": "CCC000623022",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M12FY",
+   "other_ids": [],
+   "chain": [
+    "MUSI M12FY",
+    "MUSC M1035"
+   ],
+   "root": "MUSC M1035",
+   "fold_ids": 4,
+   "fold_members": 3,
+   "fold_colleges": 3,
+   "fold_discipline": "Commercial Music",
+   "fate": "stays",
+   "why": "fold is already Commercial Music"
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "code": "MUSC",
+   "number": "220C",
+   "title": "Music Marketing and Promotion III",
+   "control": "CCC000623023",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M12HX",
+   "other_ids": [],
+   "chain": [
+    "MUSI M12HX"
+   ],
+   "root": "MUSI M12HX",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "code": "MUSC",
+   "number": "220D",
+   "title": "Music Marketing and Promotion IV",
+   "control": "CCC000623024",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M12MD",
+   "other_ids": [],
+   "chain": [
+    "MUSI M12MD"
+   ],
+   "root": "MUSI M12MD",
+   "fold_ids": 1,
+   "fold_members": 1,
+   "fold_colleges": 1,
+   "fold_discipline": "Music",
+   "fate": "stays",
+   "why": "singleton: not in a fold (id unchanged until the full re-mint)"
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "code": "MUSC",
+   "number": "252",
+   "title": "Sound Design and Digital Audio Post Production",
+   "control": "CCC000626770",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M1089",
+   "other_ids": [],
+   "chain": [
+    "MUSI M1089"
+   ],
+   "root": "MUSI M1089",
+   "fold_ids": 1,
+   "fold_members": 2,
+   "fold_colleges": 1,
+   "fold_discipline": "Music",
+   "fate": "unfold",
+   "why": "fold is Music, the move makes it Commercial Music"
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "code": "MUSC",
+   "number": "260",
+   "title": "Electro-Acoustic Music Composition",
+   "control": "CCC000626771",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M10FZ",
+   "other_ids": [],
+   "chain": [
+    "MUSI M10FZ",
+    "MUSI M1576"
+   ],
+   "root": "MUSI M1576",
+   "fold_ids": 4,
+   "fold_members": 3,
+   "fold_colleges": 1,
+   "fold_discipline": "Music",
+   "fate": "unfold",
+   "why": "fold is Music, the move makes it Commercial Music"
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "code": "MUSC",
+   "number": "262",
+   "title": "Intermediate Recording and Sound Reinforcement",
+   "control": "CCC000626772",
+   "cid_or_ccn": "",
+   "own_id": "MUSI M12KO",
+   "other_ids": [],
+   "chain": [
+    "MUSI M12KO",
+    "THTR M1291"
+   ],
+   "root": "THTR M1291",
+   "fold_ids": 10,
+   "fold_members": 14,
+   "fold_colleges": 13,
+   "fold_discipline": "Drama/Theater Arts",
+   "fate": "exempt",
+   "why": "C-ID/CCN on the fold (cid_pattern_folds.json: THTR M1291)",
+   "all_reasons": [
+    "C-ID/CCN on the fold (cid_pattern_folds.json: THTR M1291)",
+    "pinned ready (THTR M1291)",
+    "top-500 unknown: 13 colleges, not on the known list"
+   ]
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "code": "MUSC",
+   "number": "290",
+   "title": "Independent Study",
+   "control": "CCC000603042",
+   "cid_or_ccn": "",
+   "fate": "stays",
+   "why": "no M-ID"
+  }
+ ],
+ "unfold": {
+  "ops": [
+   {
+    "op": "whole fold move",
+    "id": "MUSI M1089",
+    "new_id": "MUSC M1089",
+    "how": "kept number",
+    "fold": "MUSI M1089",
+    "members": [
+     "San Diego City College MUSC 152",
+     "San Diego City College MUSC 252"
+    ],
+    "awaiting_remint": {
+     "since": "2026-12-11",
+     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+     "scope": "subjects-musc-s793",
+     "from_mid": "MUSI M1089",
+     "from_fold": "MUSI M1089"
+    }
+   },
+   {
+    "op": "whole fold move",
+    "id": "MUSI M1360",
+    "new_id": "MUSC M1360",
+    "how": "kept number",
+    "fold": "MUSI M1360",
+    "members": [
+     "Antelope Valley College MUSC 108",
+     "Rio Hondo College MUST 152"
+    ],
+    "awaiting_remint": {
+     "since": "2026-12-11",
+     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+     "scope": "subjects-musc-s793",
+     "from_mid": "MUSI M1360",
+     "from_fold": "MUSI M1360"
+    }
+   },
+   {
+    "op": "whole fold move",
+    "id": "MUSI M10FZ",
+    "new_id": "MUSC M10JL",
+    "how": "gap-filled",
+    "fold": "MUSI M1576",
+    "members": [
+     "San Diego City College MUSC 260"
+    ],
+    "awaiting_remint": {
+     "since": "2026-12-11",
+     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+     "scope": "subjects-musc-s793",
+     "from_mid": "MUSI M10FZ",
+     "from_fold": "MUSI M1576"
+    }
+   },
+   {
+    "op": "whole fold move",
+    "id": "MUSI M10GA",
+    "new_id": "MUSC M10JM",
+    "how": "gap-filled",
+    "fold": "MUSI M1576",
+    "members": [
+     "San Diego City College MUSC 170A"
+    ],
+    "awaiting_remint": {
+     "since": "2026-12-11",
+     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+     "scope": "subjects-musc-s793",
+     "from_mid": "MUSI M10GA",
+     "from_fold": "MUSI M1576"
+    }
+   },
+   {
+    "op": "whole fold move",
+    "id": "MUSI M10GE",
+    "new_id": "MUSC M10JN",
+    "how": "gap-filled",
+    "fold": "MUSI M1576",
+    "members": [
+     "San Diego City College MUSC 160"
+    ],
+    "awaiting_remint": {
+     "since": "2026-12-11",
+     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+     "scope": "subjects-musc-s793",
+     "from_mid": "MUSI M10GE",
+     "from_fold": "MUSI M1576"
+    }
+   },
+   {
+    "op": "whole fold move",
+    "id": "MUSI M1576",
+    "new_id": "MUSC M1576",
+    "how": "kept number",
+    "fold": "MUSI M1576",
+    "members": [],
+    "awaiting_remint": null
+   },
+   {
+    "op": "split",
+    "id": "FMED M1111",
+    "new_id": "MUSC M1111",
+    "how": "kept number",
+    "members": [
+     "Rio Hondo College MUST 126"
+    ],
+    "left_on_old_id": 1,
+    "hanging_cards": 0,
+    "awaiting_remint": {
+     "since": "2026-12-11",
+     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+     "scope": "subjects-musc-s793",
+     "from_mid": "FMED M1111",
+     "from_fold": "FMED M1111"
+    }
+   },
+   {
+    "op": "split",
+    "id": "MUSI M1010",
+    "new_id": "MUSC M1040",
+    "how": "gap-filled",
+    "members": [
+     "American River College MUSM 312"
+    ],
+    "left_on_old_id": 1,
+    "hanging_cards": 0,
+    "awaiting_remint": {
+     "since": "2026-12-11",
+     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+     "scope": "subjects-musc-s793",
+     "from_mid": "MUSI M1010",
+     "from_fold": "MUSI M1010"
+    }
+   },
+   {
+    "op": "split",
+    "id": "MUSI M1031",
+    "new_id": "MUSC M1041",
+    "how": "gap-filled",
+    "members": [
+     "Diablo Valley College MUSX 175"
+    ],
+    "left_on_old_id": 1,
+    "hanging_cards": 0,
+    "awaiting_remint": {
+     "since": "2026-12-11",
+     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+     "scope": "subjects-musc-s793",
+     "from_mid": "MUSI M1031",
+     "from_fold": "MUSI M1031"
+    }
+   },
+   {
+    "op": "split",
+    "id": "MUSI M1090",
+    "new_id": "MUSC M1090",
+    "how": "kept number",
+    "members": [
+     "Mt. San Antonio College MUSA 100"
+    ],
+    "left_on_old_id": 1,
+    "hanging_cards": 0,
+    "awaiting_remint": {
+     "since": "2026-12-11",
+     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+     "scope": "subjects-musc-s793",
+     "from_mid": "MUSI M1090",
+     "from_fold": "MUSI M1090"
+    }
+   },
+   {
+    "op": "split",
+    "id": "MUSI M1091",
+    "new_id": "MUSC M1091",
+    "how": "kept number",
+    "members": [
+     "Rio Hondo College MUST 130"
+    ],
+    "left_on_old_id": 1,
+    "hanging_cards": 0,
+    "awaiting_remint": {
+     "since": "2026-12-11",
+     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+     "scope": "subjects-musc-s793",
+     "from_mid": "MUSI M1091",
+     "from_fold": "MUSI M1091"
+    }
+   },
+   {
+    "op": "split",
+    "id": "MUSI M1096",
+    "new_id": "MUSC M1096",
+    "how": "kept number",
+    "members": [
+     "Mt. San Antonio College MUSA 150"
+    ],
+    "left_on_old_id": 1,
+    "hanging_cards": 0,
+    "awaiting_remint": {
+     "since": "2026-12-11",
+     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+     "scope": "subjects-musc-s793",
+     "from_mid": "MUSI M1096",
+     "from_fold": "MUSI M1096"
+    }
+   },
+   {
+    "op": "whole move",
+    "id": "MUSI M10QL",
+    "new_id": "MUSC M10QL",
+    "how": "kept number",
+    "members": [
+     "Diablo Valley College MUSX 221"
+    ],
+    "awaiting_remint": {
+     "since": "2026-12-11",
+     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+     "scope": "subjects-musc-s793",
+     "from_mid": "MUSI M10QL",
+     "from_fold": "MUSI M1590"
+    }
+   },
+   {
+    "op": "whole move",
+    "id": "MUSI M11MU",
+    "new_id": "MUSC M11MU",
+    "how": "kept number",
+    "members": [
+     "Antelope Valley College MUSC 150C"
+    ],
+    "awaiting_remint": {
+     "since": "2026-12-11",
+     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+     "scope": "subjects-musc-s793",
+     "from_mid": "MUSI M11MU",
+     "from_fold": "MUSI M1620"
+    }
+   },
+   {
+    "op": "split",
+    "id": "MUSI M1268",
+    "new_id": "MUSC M1268",
+    "how": "kept number",
+    "members": [
+     "Diablo Valley College MUSX 110",
+     "Rio Hondo College MUST 151"
+    ],
+    "left_on_old_id": 1,
+    "hanging_cards": 0,
+    "awaiting_remint": {
+     "since": "2026-12-11",
+     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+     "scope": "subjects-musc-s793",
+     "from_mid": "MUSI M1268",
+     "from_fold": "MUSI M1268"
+    }
+   },
+   {
+    "op": "whole move",
+    "id": "MUSI M12GY",
+    "new_id": "MUSC M12GY",
+    "how": "kept number",
+    "members": [
+     "Rio Hondo College MUST 142"
+    ],
+    "awaiting_remint": {
+     "since": "2026-12-11",
+     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+     "scope": "subjects-musc-s793",
+     "from_mid": "MUSI M12GY",
+     "from_fold": "MUSI M1435"
+    }
+   },
+   {
+    "op": "split",
+    "id": "MUSI M1330",
+    "new_id": "MUSC M1330",
+    "how": "kept number",
+    "members": [
+     "San Diego City College MUSC 118"
+    ],
+    "left_on_old_id": 1,
+    "hanging_cards": 0,
+    "awaiting_remint": {
+     "since": "2026-12-11",
+     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+     "scope": "subjects-musc-s793",
+     "from_mid": "MUSI M1330",
+     "from_fold": "MUSI M1330"
+    }
+   },
+   {
+    "op": "split",
+    "id": "MUSI M1339",
+    "new_id": "MUSC M1339",
+    "how": "kept number",
+    "members": [
+     "Rio Hondo College MUST 100"
+    ],
+    "left_on_old_id": 2,
+    "hanging_cards": 0,
+    "awaiting_remint": {
+     "since": "2026-12-11",
+     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+     "scope": "subjects-musc-s793",
+     "from_mid": "MUSI M1339",
+     "from_fold": "MUSI M1339"
+    }
+   },
+   {
+    "op": "split",
+    "id": "MUSI M1340",
+    "new_id": "MUSC M1340",
+    "how": "kept number",
+    "members": [
+     "Rio Hondo College MUST 110"
+    ],
+    "left_on_old_id": 2,
+    "hanging_cards": 0,
+    "awaiting_remint": {
+     "since": "2026-12-11",
+     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+     "scope": "subjects-musc-s793",
+     "from_mid": "MUSI M1340",
+     "from_fold": "MUSI M1340"
+    }
+   },
+   {
+    "op": "split",
+    "id": "MUSI M1394",
+    "new_id": "MUSC M1394",
+    "how": "kept number",
+    "members": [
+     "Antelope Valley College MUSC 134"
+    ],
+    "left_on_old_id": 2,
+    "hanging_cards": 0,
+    "awaiting_remint": {
+     "since": "2026-12-11",
+     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+     "scope": "subjects-musc-s793",
+     "from_mid": "MUSI M1394",
+     "from_fold": "MUSI M1394"
+    }
+   },
+   {
+    "op": "split",
+    "id": "MUSI M1426",
+    "new_id": "MUSC M1426",
+    "how": "kept number",
+    "members": [
+     "Antelope Valley College MUSC 233"
+    ],
+    "left_on_old_id": 2,
+    "hanging_cards": 0,
+    "awaiting_remint": {
+     "since": "2026-12-11",
+     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+     "scope": "subjects-musc-s793",
+     "from_mid": "MUSI M1426",
+     "from_fold": "MUSI M1426"
+    }
+   },
+   {
+    "op": "split",
+    "id": "MUSI M1483",
+    "new_id": "MUSC M1483",
+    "how": "kept number",
+    "members": [
+     "Mt. San Antonio College MUSA 120"
+    ],
+    "left_on_old_id": 1,
+    "hanging_cards": 0,
+    "awaiting_remint": {
+     "since": "2026-12-11",
+     "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+     "scope": "subjects-musc-s793",
+     "from_mid": "MUSI M1483",
+     "from_fold": "MUSI M1483"
+    }
+   }
+  ],
+  "merge_pointers_to_drop": [
+   {
+    "course_id": "MUSI M10QL",
+    "field": "merge_into",
+    "value": "MUSI M1590",
+    "reviewed_by": "automerge-titlelane-v1@bot"
+   },
+   {
+    "course_id": "MUSI M11MU",
+    "field": "merge_into",
+    "value": "MUSI M1620",
+    "reviewed_by": "automerge-titlelane-v1@bot"
+   },
+   {
+    "course_id": "MUSI M12GY",
+    "field": "merge_into",
+    "value": "MUSI M1435",
+    "reviewed_by": "automerge-v1@bot"
+   }
+  ],
+  "alias": {
+   "MUSI M1089": {
+    "new_id": "MUSC M1089",
+    "route": "MUSC",
+    "how": "kept number",
+    "retired": true
+   },
+   "MUSI M1360": {
+    "new_id": "MUSC M1360",
+    "route": "MUSC",
+    "how": "kept number",
+    "retired": true
+   },
+   "MUSI M10FZ": {
+    "new_id": "MUSC M10JL",
+    "route": "MUSC",
+    "how": "gap-filled",
+    "retired": true
+   },
+   "MUSI M10GA": {
+    "new_id": "MUSC M10JM",
+    "route": "MUSC",
+    "how": "gap-filled",
+    "retired": true
+   },
+   "MUSI M10GE": {
+    "new_id": "MUSC M10JN",
+    "route": "MUSC",
+    "how": "gap-filled",
+    "retired": true
+   },
+   "MUSI M1576": {
+    "new_id": "MUSC M1576",
+    "route": "MUSC",
+    "how": "kept number",
+    "retired": true
+   },
+   "FMED M1111": {
+    "new_id": "FMED M1111",
+    "splits": [
+     {
+      "new_id": "FMED M1111",
+      "part": "stays",
+      "is_plurality": true
+     },
+     {
+      "new_id": "MUSC M1111",
+      "part": "MUSC",
+      "how": "kept number",
+      "members": [
+       "CCC000612062"
+      ]
+     }
+    ]
+   },
+   "MUSI M1010": {
+    "new_id": "MUSI M1010",
+    "splits": [
+     {
+      "new_id": "MUSI M1010",
+      "part": "stays",
+      "is_plurality": true
+     },
+     {
+      "new_id": "MUSC M1040",
+      "part": "MUSC",
+      "how": "gap-filled",
+      "members": [
+       "CCC000271431"
+      ]
+     }
+    ]
+   },
+   "MUSI M1031": {
+    "new_id": "MUSI M1031",
+    "splits": [
+     {
+      "new_id": "MUSI M1031",
+      "part": "stays",
+      "is_plurality": true
+     },
+     {
+      "new_id": "MUSC M1041",
+      "part": "MUSC",
+      "how": "gap-filled",
+      "members": [
+       "CCC000073971"
+      ]
+     }
+    ]
+   },
+   "MUSI M1090": {
+    "new_id": "MUSI M1090",
+    "splits": [
+     {
+      "new_id": "MUSI M1090",
+      "part": "stays",
+      "is_plurality": true
+     },
+     {
+      "new_id": "MUSC M1090",
+      "part": "MUSC",
+      "how": "kept number",
+      "members": [
+       "CCC000593423"
+      ]
+     }
+    ]
+   },
+   "MUSI M1091": {
+    "new_id": "MUSI M1091",
+    "splits": [
+     {
+      "new_id": "MUSI M1091",
+      "part": "stays",
+      "is_plurality": true
+     },
+     {
+      "new_id": "MUSC M1091",
+      "part": "MUSC",
+      "how": "kept number",
+      "members": [
+       "CCC000637562"
+      ]
+     }
+    ]
+   },
+   "MUSI M1096": {
+    "new_id": "MUSI M1096",
+    "splits": [
+     {
+      "new_id": "MUSI M1096",
+      "part": "stays",
+      "is_plurality": true
+     },
+     {
+      "new_id": "MUSC M1096",
+      "part": "MUSC",
+      "how": "kept number",
+      "members": [
+       "CCC000637428"
+      ]
+     }
+    ]
+   },
+   "MUSI M10QL": {
+    "new_id": "MUSC M10QL",
+    "route": "MUSC",
+    "how": "kept number",
+    "retired": true
+   },
+   "MUSI M11MU": {
+    "new_id": "MUSC M11MU",
+    "route": "MUSC",
+    "how": "kept number",
+    "retired": true
+   },
+   "MUSI M1268": {
+    "new_id": "MUSI M1268",
+    "splits": [
+     {
+      "new_id": "MUSI M1268",
+      "part": "stays",
+      "is_plurality": true
+     },
+     {
+      "new_id": "MUSC M1268",
+      "part": "MUSC",
+      "how": "kept number",
+      "members": [
+       "CCC000587656",
+       "CCC000591512"
+      ]
+     }
+    ]
+   },
+   "MUSI M12GY": {
+    "new_id": "MUSC M12GY",
+    "route": "MUSC",
+    "how": "kept number",
+    "retired": true
+   },
+   "MUSI M1330": {
+    "new_id": "MUSI M1330",
+    "splits": [
+     {
+      "new_id": "MUSI M1330",
+      "part": "stays",
+      "is_plurality": true
+     },
+     {
+      "new_id": "MUSC M1330",
+      "part": "MUSC",
+      "how": "kept number",
+      "members": [
+       "CCC000626764"
+      ]
+     }
+    ]
+   },
+   "MUSI M1339": {
+    "new_id": "MUSI M1339",
+    "splits": [
+     {
+      "new_id": "MUSI M1339",
+      "part": "stays",
+      "is_plurality": true
+     },
+     {
+      "new_id": "MUSC M1339",
+      "part": "MUSC",
+      "how": "kept number",
+      "members": [
+       "CCC000637560"
+      ]
+     }
+    ]
+   },
+   "MUSI M1340": {
+    "new_id": "MUSI M1340",
+    "splits": [
+     {
+      "new_id": "MUSI M1340",
+      "part": "stays",
+      "is_plurality": true
+     },
+     {
+      "new_id": "MUSC M1340",
+      "part": "MUSC",
+      "how": "kept number",
+      "members": [
+       "CCC000637561"
+      ]
+     }
+    ]
+   },
+   "MUSI M1394": {
+    "new_id": "MUSI M1394",
+    "splits": [
+     {
+      "new_id": "MUSI M1394",
+      "part": "stays",
+      "is_plurality": true
+     },
+     {
+      "new_id": "MUSC M1394",
+      "part": "MUSC",
+      "how": "kept number",
+      "members": [
+       "CCC000602013"
+      ]
+     }
+    ]
+   },
+   "MUSI M1426": {
+    "new_id": "MUSI M1426",
+    "splits": [
+     {
+      "new_id": "MUSI M1426",
+      "part": "stays",
+      "is_plurality": true
+     },
+     {
+      "new_id": "MUSC M1426",
+      "part": "MUSC",
+      "how": "kept number",
+      "members": [
+       "CCC000602015"
+      ]
+     }
+    ]
+   },
+   "MUSI M1483": {
+    "new_id": "MUSI M1483",
+    "splits": [
+     {
+      "new_id": "MUSI M1483",
+      "part": "stays",
+      "is_plurality": true
+     },
+     {
+      "new_id": "MUSC M1483",
+      "part": "MUSC",
+      "how": "kept number",
+      "members": [
+       "CCC000593425"
+      ]
+     }
+    ]
+   }
+  },
+  "folds": [
+   {
+    "root": "FMED M1111",
+    "members_before": 2,
+    "members_after": 1,
+    "fate": "left smaller"
+   },
+   {
+    "root": "MUSI M1010",
+    "members_before": 2,
+    "members_after": 1,
+    "fate": "left smaller"
+   },
+   {
+    "root": "MUSI M1031",
+    "members_before": 2,
+    "members_after": 1,
+    "fate": "left smaller"
+   },
+   {
+    "root": "MUSI M1089",
+    "members_before": 2,
+    "members_after": 0,
+    "fate": "moved whole"
+   },
+   {
+    "root": "MUSI M1090",
+    "members_before": 2,
+    "members_after": 1,
+    "fate": "left smaller"
+   },
+   {
+    "root": "MUSI M1091",
+    "members_before": 2,
+    "members_after": 1,
+    "fate": "left smaller"
+   },
+   {
+    "root": "MUSI M1096",
+    "members_before": 2,
+    "members_after": 1,
+    "fate": "left smaller"
+   },
+   {
+    "root": "MUSI M1268",
+    "members_before": 3,
+    "members_after": 1,
+    "fate": "left smaller"
+   },
+   {
+    "root": "MUSI M1330",
+    "members_before": 2,
+    "members_after": 1,
+    "fate": "left smaller"
+   },
+   {
+    "root": "MUSI M1339",
+    "members_before": 3,
+    "members_after": 2,
+    "fate": "left smaller"
+   },
+   {
+    "root": "MUSI M1340",
+    "members_before": 3,
+    "members_after": 2,
+    "fate": "left smaller"
+   },
+   {
+    "root": "MUSI M1360",
+    "members_before": 2,
+    "members_after": 0,
+    "fate": "moved whole"
+   },
+   {
+    "root": "MUSI M1394",
+    "members_before": 3,
+    "members_after": 2,
+    "fate": "left smaller"
+   },
+   {
+    "root": "MUSI M1426",
+    "members_before": 3,
+    "members_after": 2,
+    "fate": "left smaller"
+   },
+   {
+    "root": "MUSI M1435",
+    "members_before": 3,
+    "members_after": 2,
+    "fate": "left smaller"
+   },
+   {
+    "root": "MUSI M1483",
+    "members_before": 2,
+    "members_after": 1,
+    "fate": "left smaller"
+   },
+   {
+    "root": "MUSI M1576",
+    "members_before": 3,
+    "members_after": 0,
+    "fate": "moved whole"
+   },
+   {
+    "root": "MUSI M1590",
+    "members_before": 4,
+    "members_after": 3,
+    "fate": "left smaller"
+   },
+   {
+    "root": "MUSI M1620",
+    "members_before": 2,
+    "members_after": 1,
+    "fate": "left smaller"
+   }
+  ],
+  "references": {
+   "FMED M1111": {
+    "articulations": 0,
+    "kb_curation_fields": [],
+    "merged_into_it": 0,
+    "promotions": 0,
+    "pattern_folds": 0,
+    "blast_radius": 0,
+    "pinned": 0
+   },
+   "MUSI M1010": {
+    "articulations": 0,
+    "kb_curation_fields": [],
+    "merged_into_it": 0,
+    "promotions": 0,
+    "pattern_folds": 0,
+    "blast_radius": 0,
+    "pinned": 0
+   },
+   "MUSI M1031": {
+    "articulations": 0,
+    "kb_curation_fields": [],
+    "merged_into_it": 0,
+    "promotions": 0,
+    "pattern_folds": 0,
+    "blast_radius": 0,
+    "pinned": 0
+   },
+   "MUSI M1089": {
+    "articulations": 0,
+    "kb_curation_fields": [],
+    "merged_into_it": 0,
+    "promotions": 0,
+    "pattern_folds": 0,
+    "blast_radius": 0,
+    "pinned": 0
+   },
+   "MUSI M1090": {
+    "articulations": 0,
+    "kb_curation_fields": [],
+    "merged_into_it": 0,
+    "promotions": 0,
+    "pattern_folds": 0,
+    "blast_radius": 0,
+    "pinned": 0
+   },
+   "MUSI M1091": {
+    "articulations": 0,
+    "kb_curation_fields": [],
+    "merged_into_it": 0,
+    "promotions": 0,
+    "pattern_folds": 0,
+    "blast_radius": 0,
+    "pinned": 0
+   },
+   "MUSI M1096": {
+    "articulations": 0,
+    "kb_curation_fields": [],
+    "merged_into_it": 0,
+    "promotions": 0,
+    "pattern_folds": 0,
+    "blast_radius": 0,
+    "pinned": 0
+   },
+   "MUSI M10FZ": {
+    "articulations": 0,
+    "kb_curation_fields": [
+     "merge_into"
+    ],
+    "merged_into_it": 0,
+    "promotions": 0,
+    "pattern_folds": 0,
+    "blast_radius": 0,
+    "pinned": 0
+   },
+   "MUSI M10GA": {
+    "articulations": 0,
+    "kb_curation_fields": [
+     "merge_into"
+    ],
+    "merged_into_it": 0,
+    "promotions": 0,
+    "pattern_folds": 0,
+    "blast_radius": 0,
+    "pinned": 0
+   },
+   "MUSI M10GE": {
+    "articulations": 0,
+    "kb_curation_fields": [
+     "merge_into"
+    ],
+    "merged_into_it": 0,
+    "promotions": 0,
+    "pattern_folds": 0,
+    "blast_radius": 0,
+    "pinned": 0
+   },
+   "MUSI M10QL": {
+    "articulations": 0,
+    "kb_curation_fields": [
+     "merge_into"
+    ],
+    "merged_into_it": 0,
+    "promotions": 0,
+    "pattern_folds": 0,
+    "blast_radius": 0,
+    "pinned": 0
+   },
+   "MUSI M11MU": {
+    "articulations": 0,
+    "kb_curation_fields": [
+     "merge_into"
+    ],
+    "merged_into_it": 0,
+    "promotions": 0,
+    "pattern_folds": 0,
+    "blast_radius": 0,
+    "pinned": 0
+   },
+   "MUSI M1268": {
+    "articulations": 0,
+    "kb_curation_fields": [],
+    "merged_into_it": 0,
+    "promotions": 0,
+    "pattern_folds": 0,
+    "blast_radius": 0,
+    "pinned": 0
+   },
+   "MUSI M12GY": {
+    "articulations": 0,
+    "kb_curation_fields": [
+     "merge_into"
+    ],
+    "merged_into_it": 0,
+    "promotions": 0,
+    "pattern_folds": 0,
+    "blast_radius": 0,
+    "pinned": 0
+   },
+   "MUSI M1330": {
+    "articulations": 0,
+    "kb_curation_fields": [],
+    "merged_into_it": 0,
+    "promotions": 0,
+    "pattern_folds": 0,
+    "blast_radius": 0,
+    "pinned": 0
+   },
+   "MUSI M1339": {
+    "articulations": 0,
+    "kb_curation_fields": [],
+    "merged_into_it": 0,
+    "promotions": 0,
+    "pattern_folds": 0,
+    "blast_radius": 0,
+    "pinned": 0
+   },
+   "MUSI M1340": {
+    "articulations": 0,
+    "kb_curation_fields": [],
+    "merged_into_it": 0,
+    "promotions": 0,
+    "pattern_folds": 0,
+    "blast_radius": 0,
+    "pinned": 0
+   },
+   "MUSI M1360": {
+    "articulations": 0,
+    "kb_curation_fields": [],
+    "merged_into_it": 0,
+    "promotions": 0,
+    "pattern_folds": 0,
+    "blast_radius": 0,
+    "pinned": 0
+   },
+   "MUSI M1394": {
+    "articulations": 0,
+    "kb_curation_fields": [],
+    "merged_into_it": 0,
+    "promotions": 0,
+    "pattern_folds": 0,
+    "blast_radius": 0,
+    "pinned": 0
+   },
+   "MUSI M1426": {
+    "articulations": 0,
+    "kb_curation_fields": [],
+    "merged_into_it": 0,
+    "promotions": 0,
+    "pattern_folds": 0,
+    "blast_radius": 0,
+    "pinned": 0
+   },
+   "MUSI M1435": {
+    "articulations": 0,
+    "kb_curation_fields": [
+     "unified_title"
+    ],
+    "merged_into_it": 1,
+    "promotions": 0,
+    "pattern_folds": 0,
+    "blast_radius": 1,
+    "pinned": 0
+   },
+   "MUSI M1483": {
+    "articulations": 0,
+    "kb_curation_fields": [],
+    "merged_into_it": 0,
+    "promotions": 0,
+    "pattern_folds": 0,
+    "blast_radius": 0,
+    "pinned": 0
+   },
+   "MUSI M1576": {
+    "articulations": 0,
+    "kb_curation_fields": [
+     "unified_title"
+    ],
+    "merged_into_it": 3,
+    "promotions": 0,
+    "pattern_folds": 0,
+    "blast_radius": 0,
+    "pinned": 0
+   },
+   "MUSI M1590": {
+    "articulations": 0,
+    "kb_curation_fields": [
+     "unified_title"
+    ],
+    "merged_into_it": 4,
+    "promotions": 0,
+    "pattern_folds": 0,
+    "blast_radius": 0,
+    "pinned": 0
+   },
+   "MUSI M1620": {
+    "articulations": 0,
+    "kb_curation_fields": [
+     "unified_title"
+    ],
+    "merged_into_it": 2,
+    "promotions": 0,
+    "pattern_folds": 0,
+    "blast_radius": 0,
+    "pinned": 0
+   }
+  },
+  "gapfilled": [
+   {
+    "old_id": "MUSI M10FZ",
+    "wanted": "MUSC M10FZ",
+    "new_id": "MUSC M10JL",
+    "why": "MUSI M10FZ -> MUSC (unfold)"
+   },
+   {
+    "old_id": "MUSI M10GA",
+    "wanted": "MUSC M10GA",
+    "new_id": "MUSC M10JM",
+    "why": "MUSI M10GA -> MUSC (unfold)"
+   },
+   {
+    "old_id": "MUSI M10GE",
+    "wanted": "MUSC M10GE",
+    "new_id": "MUSC M10JN",
+    "why": "MUSI M10GE -> MUSC (unfold)"
+   },
+   {
+    "old_id": "MUSI M1010",
+    "wanted": "MUSC M1010",
+    "new_id": "MUSC M1040",
+    "why": "MUSI M1010 -> MUSC (unfold)"
+   },
+   {
+    "old_id": "MUSI M1031",
+    "wanted": "MUSC M1031",
+    "new_id": "MUSC M1041",
+    "why": "MUSI M1031 -> MUSC (unfold)"
+   }
+  ],
+  "gates": {
+   "V2_new_ids_unique_and_free": {
+    "pass": true
+   },
+   "V3_prefix_is_the_new_code": {
+    "pass": true
+   },
+   "V5_one_member_one_fate": {
+    "pass": true
+   },
+   "V6_no_exempt_fold_touched": {
+    "pass": true
+   },
+   "V7_local_codes_unchanged": {
+    "pass": true,
+    "note": "the plan writes common codes and ids only"
+   }
+  }
+ }
+}
