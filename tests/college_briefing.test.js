@@ -1135,8 +1135,14 @@ T._state.data = {
 const tierRoot = wt.document.getElementById("college-briefing-root");
 T.render(tierRoot);
 const tierTxt = tierRoot.textContent.replace(/\s+/g, " ");
-check("(O) the tier and the fraction both render as prose",
-  /Advancing — you meet 2 of the 5 criteria/.test(tierTxt));
+// The tier and the count come from live_metrics.json, never a pin: the daily scrape moves a college between tiers
+// (City College of San Francisco read Advancing, 2 of 5, until the Dec 11 scrape put it in Leading).
+const tsCcsf = M._tierStanding(LIVE, "City College of San Francisco");
+const tierWant = tsCcsf && (tsCcsf.met_list.length
+  ? tsCcsf.label + " — you meet " + tsCcsf.met + " of the " + tsCcsf.total + " criteria"
+  : tsCcsf.label + " — you do not yet meet any of the five");
+check("(O) the tier and the fraction both render as prose, as live_metrics.json states them",
+  tsCcsf && tsCcsf.tier !== "inactive" && tierTxt.indexOf(tierWant) >= 0);
 check("(O) it is prose, not a row list", tierRoot.querySelectorAll(".cb-tlist li").length === 0 &&
   tierRoot.querySelectorAll(".cb-tier p").length >= 2);
 // ⚠ Read the expected figures OUT of live_metrics.json rather than pinning
