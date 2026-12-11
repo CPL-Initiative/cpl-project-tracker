@@ -4,7 +4,7 @@
  "shape": "noncredit",
  "title": "Community Health Worker",
  "award": "Noncredit program",
- "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=15",
+ "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=20",
  "record_shape": 6,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
@@ -44,7 +44,7 @@
  "parts": null,
  "error": null,
  "score": {
-  "measure": "units",
+  "measure": "hours",
   "coverage": {
    "placed": 6,
    "listed": 6,
@@ -62,25 +62,29 @@
   },
   "arithmetic": {
    "pass": true,
-   "status": "unstated",
-   "computed": null,
-   "stated": null,
-   "against": null,
-   "why": [
-    "the catalog prints no total, no hours and no units"
-   ]
+   "status": "equal",
+   "computed": [
+    600.0,
+    600.0
+   ],
+   "stated": [
+    600.0,
+    600.0
+   ],
+   "against": "program",
+   "why": []
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 0,
+   "program": 5,
    "courses": 0,
-   "count": 0,
+   "count": 5,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": false,
+   "heading_printed": true,
    "heading_without_outcomes": false,
    "pass": true
   },
@@ -97,10 +101,10 @@
  "record": {
   "program": {
    "section_heading": "Community Health Worker (CHW) Program",
-   "measure": "units",
+   "measure": "hours",
    "total_units": {
-    "min": null,
-    "max": null
+    "min": 600,
+    "max": 600
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -117,7 +121,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply foundational knowledge of health equity, social determinants of health, and CHW roles and skills to real-world scenarios.",
+    "Utilize core CHW competencies—including client services and health system navigation—to support diverse communities.",
+    "Engage in community health outreach and advocacy, demonstrating skills in health education and system navigation.",
+    "Incorporate ethical considerations and basic research methods in client-centered community health work that advances social justice.",
+    "Successfully complete a CHW internship, demonstrating readiness for employment through application of program knowledge and skills in a health or community setting."
+   ],
    "careers": []
   },
   "blocks": [
@@ -133,42 +143,42 @@
     "courses": [
      {
       "code": "CHW501",
-      "units": null,
+      "units": 100,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
       "code": "CHW502",
-      "units": null,
+      "units": 100,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
       "code": "CHW503",
-      "units": null,
+      "units": 100,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
       "code": "CHW504",
-      "units": null,
+      "units": 100,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
       "code": "CHW505",
-      "units": null,
+      "units": 100,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
       "code": "CHW506",
-      "units": null,
+      "units": 100,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
@@ -186,5 +196,101 @@
    "The text notes the CHW Program meets the California Department of Health Care Services certificate training for California Community Health Worker Certification; no careers or outcomes are printed."
   ]
  },
- "extracted_run": "39006334571"
+ "extracted_run": "39006334571",
+ "catalog_year": "2026-2027",
+ "catalog_handover": {
+  "session": "S793",
+  "ruling": "Sam, in session, 2026-12-11",
+  "source": {
+   "document": "Calbright College Academic Catalog 2026-2027, effective July 1, 2026",
+   "url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf",
+   "sha256": "2667bbe54b42479edc282bc64af057c13f777579929a7a779f50ed2780962d5f",
+   "pdf_pages": [
+    20,
+    23
+   ],
+   "outcome_pages": [
+    21
+   ],
+   "handover": "kb/program_requirements_handover/calbright_credit_2026-27/"
+  },
+  "flag": "source_handover_calbright_catalog_2026_27",
+  "confidence": 90,
+  "coci_status": "Active",
+  "action": "outcomes_hours_measure",
+  "before": {
+   "program": {
+    "measure": "units",
+    "total_units": {
+     "min": null,
+     "max": null
+    },
+    "outcomes": []
+   },
+   "block_units": [
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ],
+   "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=15",
+   "catalog_year": null,
+   "score": {
+    "measure": "units",
+    "coverage": {
+     "placed": 6,
+     "listed": 6,
+     "share": 1.0,
+     "missing": [],
+     "unexplained": [],
+     "none_placed": false,
+     "pass": true
+    },
+    "invented": {
+     "count": 0,
+     "codes": [],
+     "flagged": [],
+     "pass": true
+    },
+    "arithmetic": {
+     "pass": true,
+     "status": "unstated",
+     "computed": null,
+     "stated": null,
+     "against": null,
+     "why": [
+      "the catalog prints no total, no hours and no units"
+     ]
+    },
+    "repeated": {
+     "codes": [],
+     "pass": true
+    },
+    "outcomes": {
+     "program": 0,
+     "courses": 0,
+     "count": 0,
+     "not_verbatim": [],
+     "why": [],
+     "heading_printed": false,
+     "heading_without_outcomes": false,
+     "pass": true
+    },
+    "careers": {
+     "count": 0,
+     "not_verbatim": [],
+     "pass": true
+    },
+    "degree": {
+     "status": "n/a"
+    },
+    "pass": true
+   },
+   "extracted_run": "39006334571"
+  }
+ }
 }

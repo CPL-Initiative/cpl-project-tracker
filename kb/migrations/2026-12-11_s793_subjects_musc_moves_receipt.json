@@ -1,0 +1,248 @@
+{
+ "_what": "Sam's statewide MUSC common-code move (S793): one subject_decision row per approved college and local code, and the unfold dry run it starts.",
+ "migration": "kb/migrations/2026-12-11_s793_subjects_musc_moves.sql",
+ "rollback": "kb/migrations/2026-12-11_s793_subjects_musc_moves_rollback.sql",
+ "filer": "kb/_subject_unfold.py --subject MUSC",
+ "source_csv": "kb/reference/subjects_statewide_acct_vnrs_musc_2026-12-10.csv",
+ "table": "public.kb_curation",
+ "fields": {
+  "subject_decision": 16
+ },
+ "shape": "INSERT-only cohort, ON CONFLICT (course_id, field) DO NOTHING",
+ "cohort_reviewer_email": "subjects-s793@bot",
+ "decided_by": "Sam",
+ "decided_at": "2026-12-11",
+ "approval": "Sam, 2026-12-10 5:54 PM PT (CLEAR) and 5:59 PM PT (named MIXED), relayed by the Subjects bot; confirmed by Sam himself in session S793, 2026-12-11 (his own words, quoted in the filer)",
+ "status": "not applied",
+ "rows": 16,
+ "rows_md5": "d7d2e433f6f8f80fd2583b39e1896fab",
+ "rows_md5_rule": "md5 of each row's course_id, a tab and its value, joined by newline, in course_id order",
+ "before_value": "None: INSERT only. No key had a college decision on main's kb/status/subject_decisions.json; the code read the statewide filing or a COBI pick (each row's value.was). A key a person saves first keeps their row and is named as skipped on the apply receipt.",
+ "moves": [
+  {
+   "key": "SUBJ:american_river|MUSM|credit",
+   "college": "American River College",
+   "code": "MUSM",
+   "printed_name": "Music – Specializations in Music",
+   "class": "MIXED",
+   "was": "MUSI",
+   "now": "MUSC",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:antelope_valley|MUSC|credit",
+   "college": "Antelope Valley College",
+   "code": "MUSC",
+   "printed_name": "Commercial Music",
+   "class": "CLEAR",
+   "was": "MUSI",
+   "now": "MUSC",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 1
+  },
+  {
+   "key": "SUBJ:chabot|MURT|credit",
+   "college": "Chabot College",
+   "code": "MURT",
+   "printed_name": "Music Recording Technology",
+   "class": "MIXED",
+   "was": "MUSI",
+   "now": "MUSC",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:college_of_the_siskiyous|MUSI|credit",
+   "college": "College of the Siskiyous",
+   "code": "MUSI",
+   "printed_name": "Music Industry",
+   "class": "MIXED",
+   "was": "MUSI",
+   "now": "MUSC",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:cosumnes_river|MUSM|credit",
+   "college": "Cosumnes River College",
+   "code": "MUSM",
+   "printed_name": "Music - Specializations in Music",
+   "class": "MIXED",
+   "was": "MUSI",
+   "now": "MUSC",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:diablo_valley|MUSX|credit",
+   "college": "Diablo Valley College",
+   "code": "MUSX",
+   "printed_name": "Music Industry Studies",
+   "class": "MIXED",
+   "was": "MUSI",
+   "now": "MUSC",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:folsom_lake|MUSM|credit",
+   "college": "Folsom Lake College",
+   "code": "MUSM",
+   "printed_name": "Music - Specializations in Music",
+   "class": "MIXED",
+   "was": "MUSI",
+   "now": "MUSC",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:lake_tahoe_community|CMU|credit",
+   "college": "Lake Tahoe Community College",
+   "code": "CMU",
+   "printed_name": "Commercial Music",
+   "class": "CLEAR",
+   "was": "MUSI",
+   "now": "MUSC",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:laney|MUSIC-CM|credit",
+   "college": "Laney College",
+   "code": "MUSIC-CM",
+   "printed_name": "Commercial Music",
+   "class": "CLEAR",
+   "was": null,
+   "now": "MUSC",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:long_beach_city|CMUSIC|credit",
+   "college": "Long Beach City College",
+   "code": "CMUSIC",
+   "printed_name": "Music, Commercial",
+   "class": "CLEAR",
+   "was": "MUSI",
+   "now": "MUSC",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 7
+  },
+  {
+   "key": "SUBJ:monterey_peninsula|MUSC|credit",
+   "college": "Monterey Peninsula College",
+   "code": "MUSC",
+   "printed_name": "Commercial Music",
+   "class": "CLEAR",
+   "was": "MUSI",
+   "now": "MUSC",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:moreno_valley|MIS|whole",
+   "college": "Moreno Valley College",
+   "code": "MIS",
+   "printed_name": "Commercial Music (Music Industry Studies)",
+   "class": "CLEAR",
+   "was": "MUSI",
+   "now": "MUSC",
+   "band": "whole",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:mt_san_antonio|MUSA|credit",
+   "college": "Mt. San Antonio College",
+   "code": "MUSA",
+   "printed_name": "Music Audio",
+   "class": "MIXED",
+   "was": "MUSI",
+   "now": "MUSC",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:norco|MIS|credit",
+   "college": "Norco College",
+   "code": "MIS",
+   "printed_name": "Music Industry Studies",
+   "class": "MIXED",
+   "was": "MUSI",
+   "now": "MUSC",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:rio_hondo|MUST|credit",
+   "college": "Rio Hondo College",
+   "code": "MUST",
+   "printed_name": "Music and Integrated Technology",
+   "class": "MIXED",
+   "was": "MUSI",
+   "now": "MUSC",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:san_diego_city|MUSC|credit",
+   "college": "San Diego City College",
+   "code": "MUSC",
+   "printed_name": "Music Commercial",
+   "class": "CLEAR",
+   "was": "MUSI",
+   "now": "MUSC",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  }
+ ],
+ "undo_all": "kb/migrations/2026-12-11_s793_subjects_musc_moves_rollback.sql deletes the cohort's MUSC subject_decision rows and nothing else.",
+ "proof": "select count(*) from public.kb_curation where reviewer_email = 'subjects-s793@bot' and value::jsonb->>'common_code' = 'MUSC'; then kb/_sync_subject_decisions.py carries them into kb/status/subject_decisions.json.",
+ "unfold_dry_run": {
+  "codes_moved": 16,
+  "credit_courses_under_them": 217,
+  "courses_in_folds_of_another_discipline": 68,
+  "fates": {
+   "stays": 149,
+   "exempt": 31,
+   "unfold": 24,
+   "held": 13
+  },
+  "reasons": {
+   "exempt: C-ID/CCN on the fold": 30,
+   "exempt: pinned ready": 1,
+   "held: WEXP hold: work experience stays under WEXP": 8,
+   "held: top-500 unknown: 11 colleges, not on the known list": 1,
+   "held: top-500 unknown: 6 colleges, not on the known list": 1,
+   "held: top-500 unknown: 8 colleges, not on the known list": 3,
+   "stays: fold is already Commercial Music": 45,
+   "stays: no M-ID": 26,
+   "stays: singleton: not in a fold": 78
+  },
+  "unfold_ops": {
+   "whole fold move": 6,
+   "split": 13,
+   "whole move": 3
+  },
+  "merge_pointers_to_drop": 3,
+  "folds_moved_whole": 3,
+  "folds_retired": 0,
+  "folds_left_smaller": 16,
+  "references_on_touched_ids": {
+   "articulations": 0,
+   "kb_curation_fields": 10,
+   "merged_into_it": 10,
+   "promotions": 0,
+   "pattern_folds": 0,
+   "blast_radius": 1,
+   "pinned": 0
+  },
+  "gates": {
+   "V2_new_ids_unique_and_free": true,
+   "V3_prefix_is_the_new_code": true,
+   "V5_one_member_one_fate": true,
+   "V6_no_exempt_fold_touched": true,
+   "V7_local_codes_unchanged": true
+  }
+ }
+}

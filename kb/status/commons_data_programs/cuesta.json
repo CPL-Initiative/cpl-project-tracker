@@ -1,4 +1,4 @@
-{"schema":1,"college":"Cuesta College","slug":"cuesta","basis":"live","census_at":"2026-12-10 23:57Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Cuesta College","slug":"cuesta","basis":"live","census_at":"2026-12-11 08:45Z","correction_rules":true,"programs":[
 {"cn":"41555","title":"FITNESS AND HEALTH","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"38410","title":"NONCREDIT COMPUTER AND DEVICE FUNDAMENTALS","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"38409","title":"NONCREDIT COMPUTER TECHNICIAN INTERNSHIP PREPARATION","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},

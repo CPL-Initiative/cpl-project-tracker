@@ -11,11 +11,14 @@ import json
 import os
 
 
-def retired(root, exact=False):
+def retired(root, exact=False, through=None):
     """The set of old titles that a committed retire receipt removed: whitespace-trimmed, or as unified_titles.json held
-    them (stray spaces and all) with exact=True."""
+    them (stray spaces and all) with exact=True. With through="YYYY-MM-DD", only the receipts dated on or before that
+    day (the date in the receipt's file name), so a dated reading can allow for the titles retired by then."""
     out = set()
     for path in sorted(glob.glob(os.path.join(root, "kb", "stale_title_retires", "receipt_*.json"))):
+        if through is not None and os.path.basename(path)[len("receipt_"):len("receipt_") + 10] > through:
+            continue
         with open(path, encoding="utf-8") as f:
             out.update(k if exact else k.strip() for k in (json.load(f).get("removed") or {}))
     return out

@@ -103,19 +103,48 @@ check("Exhibits: the universe is the larger of the reference's titles and the au
       and ex_["pair"][0]["of"] == max(_f["titles"], (_audit.get("total_raw_titles") or 0) + _f["backlog"]),
       (_f.get("titles"), _f.get("backlog"), ex_["pair"][0]["of"]))
 import re as _re
-_hist = json.load(open(os.path.join(ROOT, "kb", "status", "commons_history.json"), encoding="utf-8")).get("pairs", {})
-_bad = []
-for _d, _x in sorted(_hist.items()):
-    _md = os.path.join(ROOT, "kb", "exhibit_audit", _d + ".md")
-    if not _x.get("exhibit") or not os.path.exists(_md):
-        continue
-    _t = open(_md, encoding="utf-8").read()
-    _k = _re.search(r"\*\*(\d+)\*\* raw exhibit titles in KB", _t)
-    _m = _re.search(r"\*\*(\d+)\*\* raw titles in current MAP", _t)
-    # Titles never leave the reference, so a day's universe is at least that day's report: its titles plus its backlog.
-    if _k and _m and _x["exhibit"][1] < int(_k.group(1)) + int(_m.group(1)):
-        _bad.append(_d)
-check("Exhibits: every day of the pairs series counts at least that day's titles plus its unclassified backlog", not _bad, _bad)
+sys.path.insert(0, os.path.join(ROOT, "kb")); import retired_titles as _RT  # noqa: E402,E702
+
+
+def _pairs_floor_breaches(root):
+    """The days whose exhibit universe in kb/status/commons_history.json falls below that day's audit report (its titles
+    plus its backlog) less the titles a committed retire receipt had removed by that day. A title leaves the reference
+    only through a retire receipt (#4519/#4544, read through kb/retired_titles.py), so a universe that shrinks any other
+    way is a lost read."""
+    hist = json.load(open(os.path.join(root, "kb", "status", "commons_history.json"), encoding="utf-8")).get("pairs", {})
+    bad = []
+    for d, x in sorted(hist.items()):
+        md = os.path.join(root, "kb", "exhibit_audit", d + ".md")
+        if not x.get("exhibit") or not os.path.exists(md):
+            continue
+        t = open(md, encoding="utf-8").read()
+        k = _re.search(r"\*\*(\d+)\*\* raw exhibit titles in KB", t)
+        m = _re.search(r"\*\*(\d+)\*\* raw titles in current MAP", t)
+        if k and m and x["exhibit"][1] < int(k.group(1)) + int(m.group(1)) - len(_RT.retired(root, through=d)):
+            bad.append(d)
+    return bad
+
+
+_bad = _pairs_floor_breaches(ROOT)
+check("Exhibits: every day of the pairs series counts at least that day's titles plus its unclassified backlog, "
+      "less the titles retired by a receipt on or before that day", not _bad, _bad)
+# The guard on a fixture: a report of 100 titles and 5 backlog, a universe of 95. With no receipt the shrink is a lost
+# read; a receipt dated that day removing 10 titles allows it; the same receipt dated the next day does not.
+with tempfile.TemporaryDirectory() as _fx:
+    for _sub in ("status", "exhibit_audit", "stale_title_retires"):
+        os.makedirs(os.path.join(_fx, "kb", _sub))
+    json.dump({"pairs": {"2026-12-10": {"exhibit": [50, 95, None]}}}, open(os.path.join(_fx, "kb", "status", "commons_history.json"), "w"))
+    open(os.path.join(_fx, "kb", "exhibit_audit", "2026-12-10.md"), "w").write(
+        "- **100** raw exhibit titles in KB\n- **5** raw titles in current MAP data but **NOT** in KB\n")
+    _no_receipt = _pairs_floor_breaches(_fx)
+    _rc = {"removed": {"old %d" % k: {} for k in range(10)}}
+    json.dump(_rc, open(os.path.join(_fx, "kb", "stale_title_retires", "receipt_2026-12-10.json"), "w"))
+    _same_day = _pairs_floor_breaches(_fx)
+    os.rename(os.path.join(_fx, "kb", "stale_title_retires", "receipt_2026-12-10.json"),
+              os.path.join(_fx, "kb", "stale_title_retires", "receipt_2026-12-11.json"))
+    _next_day = _pairs_floor_breaches(_fx)
+check("Exhibits: a universe that shrinks with no retire receipt by that day fails the pairs floor; one a receipt explains passes",
+      _no_receipt == ["2026-12-10"] and _same_day == [] and _next_day == ["2026-12-10"], (_no_receipt, _same_day, _next_day))
 check("Exhibits: the card and its counts open the List; held titles and conflicts keep Review; the procedures open Rules, never the retired CER",
       _ex["links"][0]["href"] == "#exhibits/list" and all(p_["open"] == "#exhibits/list" for p_ in _ex["pair"])
       # S574: the titles that have left MAP open their own List filter, never the retired CER's whole list.
