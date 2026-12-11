@@ -39,3 +39,10 @@ The gh/, src/ and tree files were left out because they're copies of main at 1e9
 | Box path | Branch path |
 |---|---|
 | /workspace/programs/calbright_catalog_20261210/ (minus pages/) | handoffs/20261210/programs/calbright_catalog_20261210/ (start with summary.md) |
+
+## Added 6:58 PM PT: Clarity patch 0004 (seven dash tables plus the Path to 2030 chart)
+| Box path | Branch path |
+|---|---|
+| /workspace/commons-clarity/pr-ready/0004-dash-seven-tables-and-path-chart.patch (2 commits, git am; applies on main 1e9b4d78e) | handoffs/20261210/clarity-dash-patch-0004/0004-dash-seven-tables-and-path-chart.patch |
+| /workspace/commons-clarity/pr-ready/0004-PR-body.md | handoffs/20261210/clarity-dash-patch-0004/0004-PR-body.md |
+| /workspace/commons-clarity/pr-ready/screenshots/t7p-* | handoffs/20261210/clarity-dash-patch-0004/screenshots/ |
