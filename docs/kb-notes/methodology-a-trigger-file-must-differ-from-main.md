@@ -1,10 +1,9 @@
 ---
 title: "A trigger file must differ from main's before its workflow runs"
-type: methodology
 kb-status: published
 created: 2026-10-13
 updated: 2026-10-13
-tags: [ci, github-actions, workflows, program-requirements-harvest]
+tags: [methodology, ci, github-actions, workflows, program-requirements-harvest]
 related: [program_requirements_harvest_lessons]
 ---
 

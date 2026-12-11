@@ -672,17 +672,9 @@ the Trust-Card auditor and the CID/CIDx pathway: [`mid_lifecycle`](docs/referenc
 
 ### Roadmap
 
-> **This table is a pointer index, not the state itself (2026-08-28, S206).**
-> Each lane's detail lives in [`docs/reference/lanes/<lane>.md`](docs/reference/lanes/);
-> the row carries only what a session **cannot know to ask for** — that the lane
-> exists, what it is, whether it is live, whether anything waits.
->
-> **At checkpoint, update the lane file, not the row.** Touch the row only when
-> the lane's *state* changes. **Do not re-inflate a cell** — that is how §11
-> became 90 KB of a 151 KB always-loaded file.
->
-> **A lane file states current truth, not a log;** `stacked_roadmap_cell` guards both surfaces, and
-> `lane_retirement_signal` names the lanes to retire: [`lanes/README.md`](docs/reference/lanes/README.md).
+> **A pointer index, not the state (S206):** each lane's state lives in [`lanes/`](docs/reference/lanes/); update the
+> lane file at checkpoint and touch a row only when its state changes, never re-inflating a cell; the rules and
+> `stacked_roadmap_cell`: [`lanes/README.md`](docs/reference/lanes/README.md).
 
 > **Anything waiting on Sam is a card on the standing sheet**
 > ([Sheet 200](https://claude.ai/artifact/5ShC7pGgNuz9bJUhkdsc8Y), 2026-11-15; one card waits on Sam). An answer
