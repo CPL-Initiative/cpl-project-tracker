@@ -57,6 +57,8 @@ UNRUN = {
         "a helper, not a test: the stated receipt fields the pile tests import (tests/no_hard_gates_guard_test.py runs it)",
     "program_piles_s739_common.py":
         "run by tests/program_piles_s739_arc_test.py",
+    "chaffey_outline_reader_test.py":
+        "run by tests/sjcc_outline_slo_end_test.py",
 }
 
 RUN_LINE = re.compile(r"\b(?:python3?|node)\s+(?:-\S+\s+)*tests/([\w.\-]+\.(?:py|js))\b")
