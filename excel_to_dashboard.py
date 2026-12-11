@@ -3911,6 +3911,49 @@ def render_awg_projects_section_html(work_projects):
     )
 
 
+# The "Path to 2030" chart's three tracks, keyed by workplan_goals activity_id
+# (ruled 2026-12-10, memory r-dash-path-to-2030-goal-rows-by-activity-sam-2026-12-10).
+# Never match a name substring: "apprentice" also hits 4.2.1 AI Apprenticeship
+# CPL Tools (ladder 2, 4), which dropped the Apprentice track from 970 to 6, and
+# 3.1.2 "Veterans & Service Members" never contains "military", so that track
+# drew the hardcoded defaults.
+PATH_TO_2030_ROWS = {
+    "military": "3.1.2",    # Veterans & Service Members
+    "workforce": "3.1.1",   # Working Adults
+    "apprentice": "3.1.3",  # Apprentices and Journey Workers
+}
+
+
+def pick_path_to_2030_rows(workplan_goals):
+    """Return the (military, workforce, apprentice) workplan_goals entries, each
+    picked by its `id` (the activity_id) in PATH_TO_2030_ROWS. A missing or
+    ladderless (all-zero) row comes back as {} so the chart draws its default."""
+    def _num(v):
+        try:
+            return float(v or 0)
+        except (TypeError, ValueError):
+            return 0.0
+    wanted = set(PATH_TO_2030_ROWS.values())
+    by_id = {}
+    for wg in (workplan_goals or []):
+        aid = str(wg.get("id", "")).strip()
+        if aid in wanted and any(_num(v) for v in (wg.get("goal") or [])):
+            by_id[aid] = wg
+    return tuple(by_id.get(PATH_TO_2030_ROWS[k], {})
+                 for k in ("military", "workforce", "apprentice"))
+
+
+def path_to_2030_last(ladder):
+    """The 2030 value of a cumulative ladder: its last non-zero rung."""
+    for v in reversed(list(ladder or [])):
+        try:
+            if float(v or 0):
+                return float(v)
+        except (TypeError, ValueError):
+            continue
+    return 0.0
+
+
 def render_workplan_charts_html(current_students, sub_pops=None, workplan_goals=None, config_overrides=None):
     """
     Render two side-by-side canvas-based trend charts:
@@ -3939,38 +3982,21 @@ def render_workplan_charts_html(current_students, sub_pops=None, workplan_goals=
     BASE_WF  = int(cfg.get("BASE_WF", 9181))
     BASE_APP = int(cfg.get("BASE_APP", 196))
 
-    # ── Look up workplan goal entries by name ──
-    def _num(v):
-        try:
-            return float(v or 0)
-        except (TypeError, ValueError):
-            return 0.0
-    mil_wg, wf_wg, app_wg = {}, {}, {}
-    for wg in (workplan_goals or []):
-        name_l = wg.get("name", "").lower()
-        # A ladderless row (all zeros) never names a series: once 1.1.2 moved to
-        # 4.2.1 it sorted after the apprentice rows and the chart divided by zero
-        # (run 585, S377).
-        if not any(_num(v) for v in (wg.get("goal") or [])):
-            continue
-        if "military" in name_l:
-            mil_wg = wg
-        elif "apprentice" in name_l:
-            app_wg = wg
-        elif "working" in name_l or "workforce" in name_l:
-            wf_wg = wg
+    # ── Pick the three population rows by activity_id (ruled 2026-12-10) ──
+    mil_wg, wf_wg, app_wg = pick_path_to_2030_rows(workplan_goals)
 
     def get_wg(wg_dict, def_goal, def_stretch, def_gt, def_st):
-        return (
-            wg_dict.get("goal", def_goal),
-            wg_dict.get("stretch", def_stretch),
-            int(wg_dict.get("goal_total", def_gt)),
-            int(wg_dict.get("stretch_total", def_st)),
-        )
+        # The ladders are cumulative, so a track's target is its 2030 value (the
+        # last rung), never the ladder's sum (ruled 2026-12-10).
+        if not wg_dict:
+            return def_goal, def_stretch, def_gt, def_st
+        goal = list(wg_dict.get("goal") or def_goal)
+        stretch = list(wg_dict.get("stretch") or def_stretch)
+        return goal, stretch, int(path_to_2030_last(goal)), int(path_to_2030_last(stretch))
 
     mil_goal, mil_str, mil_gt, mil_st = get_wg(mil_wg, [30000]*5, [30000]*5, 70000, 100000)
-    wf_goal, wf_str, wf_gt, wf_st = get_wg(wf_wg, [5000]*5, [10000]*5, 150000, 320000)
-    app_goal, app_str, app_gt, app_st = get_wg(app_wg, [500]*5, [1000]*5, 20000, 80000)
+    wf_goal, wf_str, wf_gt, wf_st = get_wg(wf_wg, [5000]*5, [10000]*5, 160000, 360000)
+    app_goal, app_str, app_gt, app_st = get_wg(app_wg, [500]*5, [1000]*5, 20000, 40000)
 
     def build_trajectory(baseline, annual_vals, endpoint):
         pts = [(2024, baseline)]
