@@ -23,7 +23,7 @@ A worker that writes shared data or changes an apply runs at high effort (pass `
 
 `worker`: never merges and holds no Supabase tools (SQL comes back as one SELECT returning one JSON value); no
 dispatch, paid run, subscription, empty commit, force-push or comment unless the brief says so; fetch by name; no repository copies and
-scratch in a scratchpad subfolder with `python3 -I`; `git add` then `check_generated.sh` and its last line; merge
+scratch in a scratchpad subfolder with `python3 -I`; `git add`, then `check_generated.sh` only when the push changes `kb/*.py`, a generator script or `kb/status/`, `kb/_build_docs_index.py --check` for a docs-only change, else CI's lints job; merge
 `main` only on a real conflict, pushed once, never into a cleared PR, and never commit a generated status file (Sam,
 2026-12-03); a new test's workflow and floor; the Pages allowlist line; `date -u` before
 a time; never print a receipt whole; American spelling and plain active prose; the trailer lines and PR footer; a
