@@ -6,7 +6,7 @@
 //   - Find a document: its label, its placeholder, Browse to attach inside it, and Drop to add a document;
 //   - the List's six columns, None for a piece in no group, the Public tag on the title (never in Status), Video for film;
 //   - the Cards count the List's rows: every piece draws a card;
-//   - Open puts a piece in the bottom bar; Copy link copies the view's own address (the viewFromHash form) and says
+//   - Open puts a piece in the bottom bar; Copy link copies the piece's own address (#library/piece/<id>) and says
 //     "Link copied to clipboard" for about two seconds; the team note shows until the piece is published;
 //   - the Publish step's safety box in its exact words; Replace with a new version opens its panel for the piece clicked
 //     (S782: the real step, with Now and New side by side) and writes nothing until it is sent (tests/library_replace.test.js
@@ -141,8 +141,9 @@ function load(hash, opts) {
   const copy = bar.querySelector("[data-barcopy]");
   click(m.w, copy);
   await settle();
-  check("⭐ Copy link copies the view's own address, the form viewFromHash reads",
-    m.copied[0] === "https://example.org/cpl-project-tracker/#library" && m.copied[0] === m.M._pageLink(), JSON.stringify(m.copied));
+  // Sam, 2026-12-10: the link names the piece, so a teammate lands on it (tests/library_piece_address.test.js).
+  check("⭐ Copy link copies the piece's own address, #library/piece/<id>",
+    m.copied[0] === "https://example.org/cpl-project-tracker/#library/piece/k3" && m.copied[0] === m.M._pageLink({ id: "k3" }), JSON.stringify(m.copied));
   const toast = bar.querySelector(".lib-toast");
   check("⭐ and says Link copied to clipboard, in a status region", !!toast && toast.textContent === "Link copied to clipboard" && toast.getAttribute("role") === "status");
   check("the toast clears after about two seconds", /toastTimer = setTimeout\(function \(\) \{ toast\.textContent = ""; \}, 2000\)/.test(SRC));

@@ -32,9 +32,9 @@ const TABS = [
   ["nc-learning-partners", ["nc_learning_partners.js"]], ["gr-priorities", ["gr_priorities.js"]], ["commons", ["commons.js"]],
   ["map-data-quality", ["map_data_quality.js", "map_cleanup_views.js"]], ["admin", ["admin.js"]],
   ["activities-projects", ["dashboard_filters.js"]], ["contracts", ["contracts.js"]], ["map-queue", ["map_team_queue.js"]],
-  ["first-light", ["first_light_tab.js"]]
+  ["first-light", ["first_light_tab.js"]], ["library", ["library.js"]]
 ];
-const READS_OWN_ROUTE = { "exhibits": 1, "cr-reference": 1, "program-requirements": 1, "credential-reference": 1, "canonical-subj4": 1, "coci-lookup": 1, "letters": 1 };
+const READS_OWN_ROUTE = { "exhibits": 1, "cr-reference": 1, "program-requirements": 1, "credential-reference": 1, "canonical-subj4": 1, "coci-lookup": 1, "letters": 1, "library": 1 };
 
 (function () {
   // ── (A) the keeper ───────────────────────────────────────────────────────
@@ -64,6 +64,11 @@ const READS_OWN_ROUTE = { "exhibits": 1, "cr-reference": 1, "program-requirement
     check("(D) " + id + " keeps no view in browser storage for the return",
       !/(local|session)Storage\.setItem\([^)]*(?:view_?addr|return_?view|cpl_view)/i.test(all));
   });
+  // (E) a Library piece (Sam, 2026-12-10): #library/piece/<id> opens the List with the piece in the bar, and the tab
+  // reports it while the piece is open. The round trip is in tests/library_piece_address.test.js.
+  const LIB = fs.readFileSync("library.js", "utf8");
+  check("(E) ⭐ library/piece/<id> opens from its address and reports itself",
+    /h\[1\] !== "piece"/.test(LIB) && /state\.arrivePiece = pieceFromHash\(\);/.test(LIB) && /return \(r \? pieceHash\(r\) : viewHash\(state\.view\)\)\.replace/.test(LIB));
   // (E) the Commons' sub-views (#commons/ase, #collect, #3215): commons.js opens each from its arrival and
   // reports its address; the round trip itself is in tests/commons_ase.test.js and tests/commons_data.test.js.
   const COMMONS = fs.readFileSync("commons.js", "utf8");
