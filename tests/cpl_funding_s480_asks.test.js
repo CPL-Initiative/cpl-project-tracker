@@ -29,14 +29,14 @@ const OUTCOMES = {
       metric: "Exhibits in MAP built or adopted", metric_src: "nc_exh",
       target_rule: { kind: "pct_floor_cap", of: "nc_cdcp", pct: 0.05, floor: 2, cap: 10 } },
     { key: "course", title: "Noncredit CPL portfolio-development course", share: 0.5, goals: ["A", "B", "C"], unit_word: "courses",
-      metric: "A noncredit CPL portfolio-development course", metric_src: "nc_course", target_rule: { kind: "fixed", n: 1 } }
+      metric: "A noncredit CPL portfolio-development course", metric_src: "nc_transition", target_rule: { kind: "fixed", n: 1 } }
   ] },
   reportedCards: ["C", "D"],
   reportedTitles: { D: "Innovation Projects" }
 };
 const PERF = { as_of: "2026-10-25", suppress_below: 10,
-  statewide: { pa_u: 10, nc_exh: 5, nc_cdcp: 196, nc_course: 0 },
-  colleges: { "Mt San Antonio": { pa_u: 100, nc_exh: 5, nc_cdcp: 196, nc_course: 0 } },
+  statewide: { pa_u: 10, nc_exh: 5, nc_cdcp: 196, nc_transition: 0 },
+  colleges: { "Mt San Antonio": { pa_u: 100, nc_exh: 5, nc_cdcp: 196, nc_transition: 0 } },
   feeders: {}, unmatched: {}, vet_star: {}, origination: { in_scope: {} } };
 const COLLEGE = "Mt San Antonio";
 function session() {

@@ -304,7 +304,7 @@ function buildNote(cfg, savedAt, pub) {
   parts.push("");
   parts.push("In each section, P1 is Access (applied CPL units available to students in MAP) and P2 is Completion " +
     "(transcribed CPL units), each in FTES; the noncredit P1 counts exhibits built or adopted for the noncredit program's " +
-    "learning and the noncredit P2 a Noncredit Career Exploration and CPL Portfolio course. A target is what the share " +
+    "learning and the noncredit P2 a completed Noncredit to Credit CPL Transition Support commitment. A target is what the share " +
     "asks and an actual is what MAP shows today.");
   rows.forEach((r) => { parts.push.apply(parts, standing(w, r)); });
   return parts.join("\n").replace(/\n{3,}/g, "\n\n") + "\n";

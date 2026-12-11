@@ -183,7 +183,7 @@ const hasHowAfter = (el) => !!(el.nextElementSibling && el.nextElementSibling.ma
   });
   const byKey = {};
   cards.forEach((c) => { byKey[c.key] = c; });
-  check("S5a: five cards, in his order", cards.map((c) => c.key).join(",") === "all,part,coord,jst,nc");
+  check("S5a: six cards, in his order, Priority 2's transition support last (#4510 PR 3)", cards.map((c) => c.key).join(",") === "all,part,coord,jst,nc,nct");
   check("S5b: every card's count and its of equal the model's per-institution conditions (" +
     ["all", "part", "coord", "jst"].map((k) => k + " " + byKey[k].n + "/" + byKey[k].of).join(", ") + ")",
     ["all", "part", "coord", "jst"].every((k) => byKey[k].n === exp[k][0] && byKey[k].of === exp[k][1]) &&
@@ -192,7 +192,7 @@ const hasHowAfter = (el) => !!(el.nextElementSibling && el.nextElementSibling.ma
   const cardEls = Array.from(doc.querySelectorAll("#svCards .sv-card"));
   const allEl = doc.querySelector('#svCards .sv-card[data-card="all"]');
   check("S5d: the page paints the cards under the title, in place of the gold rule",
-    cardEls.length === 5 && doc.getElementById("svCards").closest(".mh-text") === doc.querySelector("#page-title").parentNode &&
+    cardEls.length === 6 && doc.getElementById("svCards").closest(".mh-text") === doc.querySelector("#page-title").parentNode &&
     doc.body.classList.contains("sv-pkg") && /body\.sv-pkg \.title-accent\{display:none\}/.test(css));
   check("S5e: each card reads its number, of N, and its label; the summary card is tinted",
     cardEls.every((b, i) => b.querySelector(".sv-n").textContent === String(cards[i].n) &&
@@ -233,7 +233,7 @@ const hasHowAfter = (el) => !!(el.nextElementSibling && el.nextElementSibling.ma
   const { doc, T, SV } = page({ shared: { simpleViewLive: true } });
   check("S7a: anonymous, with Simple view on the public page set On, the package shows, on by default",
     T.simpleViewLive() && SV.shown() && SV.isOn() && !doc.getElementById("svCenter").hidden &&
-    doc.querySelectorAll("#svCards .sv-card").length === 5 && doc.getElementById("x-scenario-no").textContent === "2");
+    doc.querySelectorAll("#svCards .sv-card").length === 6 && doc.getElementById("x-scenario-no").textContent === "2");
 }
 {
   const { window } = H.freshDom();

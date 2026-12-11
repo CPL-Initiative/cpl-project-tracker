@@ -117,6 +117,11 @@ a:hover{text-decoration-thickness:2px}
    page, for a reader who cannot curate) needs its own rule. */
 .btn[hidden]{display:none}
 .btn.primary:hover{background:var(--cobalt); border-color:var(--cobalt)}
+/* Priority 2's "Report transition support" (#4510 PR 3): filled, as the spec asks, in this page's own tokens
+   (--seal-blue is scoped away from the cards). White on cobalt reads above 4.5:1. */
+.btn.nct-go{background:var(--cobalt); border-color:var(--cobalt); color:var(--surface-opaque); min-height:32px; padding:4px 14px}
+.btn.nct-go:hover{background:var(--cobalt); text-decoration:underline}
+.nct-chip{display:inline-block; border:1px solid var(--cobalt); border-radius:4px; padding:1px 6px; margin:0 4px 4px 0; font-size:.8rem}
 
 /* ── the public header (the library's): the CPL Initiative lockup to the
    Chancellor's Office CPL page, and the way out to the public CPL pages ── */
@@ -1673,6 +1678,34 @@ window.CPL_PAINT_EXPLAINER = function (D) {
         : "Progress: MAP records demonstrate " + (pr.under ? "less than " : "") + money(pr.demonstrated) +
           " of the " + money(pr.totalPossible) + " Total Possible (" + (pr.under ? "under " : "") + pct2(pr.pct) + ").";
       el.appendChild(pl);
+      // Priority 2's transition support (#4510 PR 3): the kinds, the window, the target, how many institutions have
+      // reported, the privacy note, and the filled word that opens an institution's row with the form. Counts and
+      // kinds only: the payload carries no name, no course and no role detail.
+      if (p.transition) {
+        var tr = p.transition;
+        var chips = document.createElement("p"); chips.className = "aim";
+        (tr.kinds || []).filter(function (k) { return k.letter !== "D"; }).forEach(function (k) {
+          var c = document.createElement("span"); c.className = "nct-chip"; c.textContent = k.letter + ". " + k.label;
+          chips.appendChild(c);
+        });
+        el.appendChild(chips);
+        var lines = [
+          "Measured as: one completed noncredit to credit CPL transition commitment, reported by the college, within the funding period, " +
+            tr.window + ". Other support counts once CPL Initiative staff confirm it.",
+          "Target: " + pint(tr.of) + " institutions statewide; each is 1 completed commitment.",
+          "Progress: " + (tr.n == null ? "TBA" : pint(tr.n)) + " of " + pint(tr.of) + " institutions have reported" +
+            (tr.n ? " (by kind: " + (tr.kinds || []).map(function (k) { return k.letter + " " + pint(k.n || 0); }).join(", ") + ")" : "") + ".",
+          "No staff names are collected or shown: a designated role is reported by its role and position title alone."
+        ];
+        lines.forEach(function (t) { var q = document.createElement("p"); q.className = "aim prog"; q.textContent = t; el.appendChild(q); });
+        var bp = document.createElement("p");
+        var go = document.createElement("button"); go.type = "button"; go.className = "btn nct-go"; go.textContent = "Report transition support";
+        go.addEventListener("click", function () {
+          var TT = window.CPL_FUNDING_TAB;
+          if (TT && typeof TT.openNcTransition === "function") TT.openNcTransition("");
+        });
+        bp.appendChild(go); el.appendChild(bp);
+      }
       // The strategies in the credit cards' own shape (Sam, 2026-10-26: "The
       // bullets on some sections of the public page are larger size that what
       // is used elsewhere and should be uniform"). A bare <ul> took the body's

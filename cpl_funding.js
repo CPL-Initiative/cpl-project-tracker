@@ -80,6 +80,33 @@
   // and title alone. kb/supabase_cpl_funding_nc_attestation.sql.
   var NC_ATTEST_TABLE_URL = SUPABASE_URL + "/rest/v1/cpl_funding_nc_attestation";
   var NC_ATTEST_REVIEW_RPC = SUPABASE_URL + "/rest/v1/rpc/cpl_funding_nc_attestation_review";
+  // PRIORITY 2 (NONCREDIT): TRANSITION-SUPPORT COMMITMENTS (#4510; Sam approved COBIx's plan 2026-12-10, 6:36 AM PT,
+  // and the go-ahead at 9:19 AM PT). A college reports a completed noncredit-to-credit CPL transition commitment on
+  // the public page with no college login. The table takes a write it cannot read back; the published view carries
+  // college, kind and status alone; the reviewer RPC (a signed-in funding reviewer or the team phrase) reads the rest.
+  // kb/migrations/2026-12-10_s791_funding_nc_transition.sql.
+  var NC_TRANS_TABLE_URL = SUPABASE_URL + "/rest/v1/cpl_funding_nc_transition";
+  var NC_TRANS_PUB_URL = SUPABASE_URL + "/rest/v1/cpl_funding_nc_transition_pub?select=college,kind,status";
+  var NC_TRANS_REVIEW_RPC = SUPABASE_URL + "/rest/v1/rpc/cpl_funding_nc_transition_review";
+  // The funding period (Sam, 2026-12-10: "the start date would be more accurately stated Dec. 1, 2026"). One constant
+  // here; the database holds the same window once, in cpl_funding_nc_transition_window(), and checks every date.
+  var NC_TRANS_WINDOW = { start: "2026-12-01", end: "2028-06-30", words: "December 1, 2026 to June 30, 2028" };
+  // The four kinds, in Sam's order. A, B and C count once a college reports one; D counts once a reviewer confirms it.
+  var NC_TRANS_KINDS = [
+    { val: "course", letter: "A", label: "A noncredit CPL course" },
+    { val: "counseling_course", letter: "B", label: "A college and career exploration counseling course" },
+    { val: "role", letter: "C", label: "A designated noncredit counselor or transition staff member" },
+    { val: "other", letter: "D", label: "Other transition support" }];
+  // C names a role and a position title, never a person. Mirrors nothing in the database (role is free text there).
+  var NC_TRANS_ROLES = ["Noncredit counselor", "Noncredit transition staff member", "Noncredit CPL Lead",
+    "Other noncredit staff role"];
+  // Every column the form may write: the table's own, never requested_at or a review field (the database stamps them).
+  var NC_TRANS_COLUMNS = ["college", "kind", "status", "source", "control_number", "course_title",
+    "includes_exploration", "includes_documentation", "commitment_date", "exhibit_id", "role", "position_title",
+    "role_develops", "role_facilitates", "detail", "attestor_name", "attestor_title", "attestor_title_text",
+    "attestor_email"];
+  // The measures the Priority 2 card reads: the new key, and the retired one the stored config names until #4510 PR 4.
+  var NC_TRANS_SRCS = ["nc_transition", "nc_course"];
   // Who sent each request, read beside it (Sam, 2026-10-31): the requester's
   // MAP role and landing-page listing, and the named Lead's. A signed-in
   // reviewer alone; the RPC answers anyone else with no rows
@@ -586,6 +613,12 @@
     ".cplfund-pdfask-row { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }",
     ".cplfund-pdfask-go { font: inherit; font-weight: 700; color: var(--surface-opaque); background: var(--seal-blue-text, var(--cobalt)); border: 0; border-radius: 4px; min-height: 44px; padding: 8px 18px; cursor: pointer; }",
     ".cplfund-pdfask-go[disabled] { background: var(--surface-muted); color: var(--text-body); cursor: not-allowed; }",
+    // Priority 2's "Report transition support" (#4510 PR 3): a filled word, as the spec asks, in the PDF ask's colors.
+    ".cplfund-nctrans-go { font: inherit; font-size: .8rem; font-weight: 700; color: var(--surface-opaque); background: var(--seal-blue-text, var(--cobalt)); border: 0; border-radius: 4px; min-height: 28px; padding: 4px 12px; margin-left: 6px; cursor: pointer; }",
+    ".cplfund-nctrans-go:focus-visible { outline: 2px solid var(--seal-blue-text, var(--cobalt)); outline-offset: 2px; }",
+    ".cplfund-nctrans-card .cplfund-nctrans-go { margin-left: 0; }",
+    ".cplfund-nctrans-chip { display: inline-block; border: 1px solid var(--border-strong); border-radius: 4px; padding: 1px 6px; margin: 0 4px 4px 0; font-size: .75rem; color: var(--navy-primary); }",
+    ".cplfund-nctrans-ctl .cplfund-corow { display: block; margin-top: 4px; }",
     ".cplfund-pdfask button:focus-visible, .cplfund-pdfask select:focus-visible { outline: 3px solid var(--gold-accent); outline-offset: 2px; }",
     // How to meet it (Sam, 2026-10-15, call 5): underlined words after each
     // condition, and the dialog they open, drawn like the PDF prompt.
@@ -2286,7 +2319,7 @@
   // outcome whose measure the daily feed does not carry yet reads TBA and $0,
   // exactly as the origination sources do (N2 b).
   var NC_OUTCOMES_RULE = "The noncredit share releases on the noncredit outcomes: exhibits articulating the noncredit " +
-    "program's CDCP courses, and a noncredit Career Exploration and CPL Portfolio course.";
+    "program's CDCP courses, and a completed noncredit to credit CPL transition-support commitment.";
   var NC_COORD_REQ = "Noncredit CPL Lead named and published";
   var NC_TEAM_REQ = "Strike-team attestation on file for the year";
   function ncLaneMode() {
@@ -5775,7 +5808,9 @@
     "data-ncattestreject", "data-ncattestconfirm", "data-ncattestremove",
     // 2026-10-27: a MAP team reviewer's Accept and Deny on a waiting request.
     "data-optinaccept", "data-optindeny", "data-ncattestaccept", "data-ncattestdeny",
-    "data-optinmail", "data-ncattestmail"];
+    "data-optinmail", "data-ncattestmail",
+    // 2026-12-10 (#4510 PR 3): the CO's confirm, reject and remove on a transition-support commitment.
+    "data-nctransset"];
   var CURATE_IDS = ["cplFundReqAdd", "cplFundTimingAdd", "cplFundReset",
     "cplFundPromote", "cplFundProjSel", "cplFundProjAdd", "cplFundProjArea",
     "cplFundProjCancel", "cplFundProjCreate", "cplFundProjName",
@@ -5785,7 +5820,8 @@
   var REVIEW_ATTRS = ["data-note", "data-notesave",
     "data-optinconfirm", "data-optinrevoke", "data-optinremove",
     "data-ncattestreject", "data-ncattestconfirm", "data-ncattestremove",
-    "data-optinaccept", "data-optindeny", "data-ncattestaccept", "data-ncattestdeny", "data-optinmail", "data-ncattestmail"];
+    "data-optinaccept", "data-optindeny", "data-ncattestaccept", "data-ncattestdeny", "data-optinmail", "data-ncattestmail",
+    "data-nctransset"];
   // A closed model (a door sign-in): every model control leaves, by the same registry the public view sweeps, and
   // the review controls stay. The emitters already skip most; the sweep is the backstop, as it is for the public view.
   function stripModelAffordances(root) {
@@ -6050,6 +6086,9 @@
     // The noncredit attestation COBI takes (Scenario 4): the latest row an
     // institution, from the published view; ncAttestOk once it has been read.
     ncAttestOk: false, ncAttest: {}, ncAttestReview: [],
+    // Priority 2's transition-support commitments: { kind, status } rows by institution, from the published view;
+    // ncTransOk once it has been read. ncTransReview: every field, for a reviewer, from the review RPC.
+    ncTransOk: false, ncTrans: {}, ncTransReview: [],
     // Requester context by "kind|key[|fy]" (kind part, nc or lead); null until read.
     reqCtx: null };
   // WHO STANDS BEHIND THE FIRST CONDITION (Sam, 2026-09-29): "The condition is
@@ -6217,6 +6256,13 @@
       (!publicMode() && reviewing()
         ? fetch(REQ_CONTEXT_RPC, { method: "POST", body: "{}", headers: rh })
             .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+        : Promise.resolve(null)),
+      // Priority 2's commitments (#4510): college, kind and status, for everyone. Fail-soft: TBA until it answers.
+      fetch(NC_TRANS_PUB_URL, { headers: h }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+      // Their details, for a reviewer on the tab alone; the RPC answers anyone else with no rows.
+      (!publicMode() && reviewing()
+        ? fetch(NC_TRANS_REVIEW_RPC, { method: "POST", body: "{}", headers: rh })
+            .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
         : Promise.resolve(null))
     ]).then(ingestElig);
   }
@@ -6229,6 +6275,15 @@
       var roster = rosterByShortName();
       var coord = res[0], part = res[1], review = res[2], contacts = res[3], attest = res[4], ncReview = res[5];
       if (Array.isArray(res[6])) ELIG.reqCtx = ingestReqCtx(res[6], roster);
+      if (Array.isArray(res[7])) { ELIG.ncTrans = ingestNcTrans(res[7], roster); ELIG.ncTransOk = true; }
+      if (Array.isArray(res[8])) {
+        ELIG.ncTransReview = res[8].map(function (row) {
+          var r = {};
+          Object.keys(row).forEach(function (k) { r[k] = row[k]; });
+          r.key = roster[shortName(row.college)] || row.college;
+          return r;
+        });
+      }
       if (Array.isArray(contacts)) ELIG.contact = ingestContacts(contacts, roster);
       if (Array.isArray(attest)) {
         ELIG.ncAttest = {};
@@ -6614,6 +6669,8 @@
       return '<div class="cplfund-optin-ack" role="status"><p>' + esc(ui.email) +
         (kind === "nc"
           ? " may attest for " + nm + "&#39;s noncredit share. Once CPL Initiative staff approve the attestation, the Noncredit CPL Lead shows as complete on this dashboard."
+          : kind === "nct"
+          ? " may report " + nm + "&#39;s transition support. A course or a designated role counts toward Priority 2 once reported; other support counts once CPL Initiative staff confirm it."
           : " may confirm " + nm + "&#39;s participation. Once CPL Initiative staff approve the request, the confirmation shows as complete on this dashboard.") +
         '</p><button type="button" class="cplfund-optbtn" data-' + pre + 'emailchange="' + esc(college) + '">Use a different address</button></div>';
     }
@@ -7464,7 +7521,7 @@
     // institution's: a credit college with a noncredit share meets these for
     // that share alone; a standalone's list above already is this list.
     var ncItems = (!c.nco && ncOutcomesMode() && (c.nc_award || 0) > 0.5) ? ncCondList(college).map(one) : [], ncRow = "";
-    var ncOpen = ncAttestShown(c) ? ncAttestOpenHtml(c) : "";
+    var ncOpen = (ncAttestShown(c) ? ncAttestOpenHtml(c) : "") + ncTransOpenHtml(c);
     var ncCtl = ncAttestShown(c) ? ncAttestCtlHtml(college) : "";
     if (ncItems.length) {
       // Its own row of the grid, so its label and boxes line up under the institution's (Sam, 2026-10-26), and
@@ -7555,6 +7612,344 @@
       "Office and are <strong>not shown publicly</strong>. CPL Initiative staff review each request and email a confirmation " +
       "once they approve it. Opting in makes the college eligible for funding; it moves no funding by itself and is reversible.</div>" +
       supportHtml() + "</div>";
+  }
+
+  // ── PRIORITY 2 (NONCREDIT): TRANSITION SUPPORT (#4510 PR 3) ───────────────
+  // Sam's wording (2026-12-10): "Confirm commitment of Noncredit to Credit CPL transition support completed within
+  // the funding period". A college reports each completed commitment once; it stays on file across the funding
+  // period and is not renewed each year. A, B and C count once reported; D counts once a reviewer confirms it; a
+  // reviewer's reject or remove drops it. The form is offered whether or not the Noncredit CPL Lead shows in MAP:
+  // the role stands in for the Lead attestation (ncLeadInMap), never for this commitment.
+  // PRIVACY: the page reads college, kind and status alone (cpl_funding_nc_transition_pub). The attestor, the
+  // course details, the position title and the D text go to the Chancellor's Office through a write the page cannot
+  // read back, and reach a signed-in reviewer through the review RPC. No staff name is collected.
+  var NCTRANS_UI = {};
+  function ingestNcTrans(rows, roster) {
+    var out = {};
+    (rows || []).forEach(function (row) {
+      if (!row || !row.college) return;
+      var key = (roster && roster[shortName(row.college)]) || row.college;
+      (out[key] = out[key] || []).push({ kind: String(row.kind || ""), status: String(row.status || "") });
+    });
+    return out;
+  }
+  // One commitment, as the builder counts it (funding/_build_funding_performance.py nc_transition_counts_row).
+  function ncTransRowCounts(r) {
+    if (!r) return false;
+    if (r.kind === "course" || r.kind === "counseling_course" || r.kind === "role") {
+      return r.status === "self_attested" || r.status === "confirmed";
+    }
+    return r.kind === "other" && r.status === "confirmed";
+  }
+  function ncTransRowsOf(college) { return (ELIG.ncTrans && ELIG.ncTrans[college]) || []; }
+  function ncTransReported(college) { return ncTransRowsOf(college).some(ncTransRowCounts); }
+  // An institution with a noncredit share under the outcomes lane: the 111 the KPI counts over.
+  function ncTransShown(c) { return !!c && ncOutcomesMode() && (!!c.nco || ncAwardOf(c) > 0.5); }
+  function ncTransKind(val) {
+    for (var i = 0; i < NC_TRANS_KINDS.length; i++) if (NC_TRANS_KINDS[i].val === val) return NC_TRANS_KINDS[i];
+    return null;
+  }
+  function ncTransIsP2(p) { return !!p && NC_TRANS_SRCS.indexOf(p.metric_src) >= 0; }
+  // The count the KPI chip and the card read: institutions with a counting commitment, of those with a noncredit
+  // share, and how many have each kind standing. n is null until the view has answered (TBA, never a false zero).
+  function ncTransTally() {
+    var t = { n: 0, of: 0, names: [], kinds: { course: 0, counseling_course: 0, role: 0, other: 0 } };
+    oneRoster().forEach(function (c) {
+      if (!ncTransShown(c)) return;
+      t.of++;
+      var rows = ncTransRowsOf(c.college);
+      if (rows.some(ncTransRowCounts)) { t.n++; t.names.push(dispName(c.college)); }
+      Object.keys(t.kinds).forEach(function (k) {
+        if (rows.some(function (r) { return r.kind === k && ncTransRowCounts(r); })) t.kinds[k]++;
+      });
+    });
+    t.names.sort(function (a, b) { return a.localeCompare(b); });
+    if (!ELIG.ncTransOk) t.n = null;
+    return t;
+  }
+  function ncTransDateOk(d) {
+    d = String(d || "");
+    return /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= NC_TRANS_WINDOW.start && d <= NC_TRANS_WINDOW.end;
+  }
+  var NC_TRANS_DATE_ASK = "Please enter a date from " + NC_TRANS_WINDOW.words + ".";
+  // The form's fields into a record, or the first thing wrong with them, in the order the form asks; the same
+  // checks as cnt_insert_self and cnt_shape_chk, so a refused insert is never the first a reader hears of it.
+  function ncTransFormRead(get) {
+    var t = function (k) { return String(get(k) == null ? "" : get(k)).trim(); };
+    var on = function (k) { return !!get(k); };
+    var kinds = (get("kinds") || []).filter(function (v) { return !!ncTransKind(v); });
+    var form = { kinds: kinds, items: {}, name: t("name"), title: t("title"), email: t("email"),
+      titleText: t("title") === "Other" ? t("titleText").slice(0, 80) : "" };
+    if (!kinds.length) return { error: "Please check at least one commitment the college has completed." };
+    for (var i = 0; i < kinds.length; i++) {
+      var k = kinds[i], it;
+      if (k === "course" || k === "counseling_course") {
+        it = { control_number: t("cn_" + k).slice(0, 40), course_title: t("title_" + k).slice(0, 200),
+          includes_exploration: on("explore_" + k), includes_documentation: on("doc_" + k),
+          commitment_date: t("date_" + k), exhibit_id: t("exhibit_" + k).slice(0, 60) };
+        var which = ncTransKind(k).letter;
+        if (!it.control_number) return { error: "Please enter the course's control number (" + which + ")." };
+        if (!it.course_title) return { error: "Please enter the course's title (" + which + ")." };
+        if (!it.includes_exploration && !it.includes_documentation) {
+          return { error: "Please check CPL exploration, CPL documentation or both (" + which + ")." };
+        }
+        if (!ncTransDateOk(it.commitment_date)) return { error: "Curriculum approval date (" + which + "): " + NC_TRANS_DATE_ASK };
+      } else if (k === "role") {
+        it = { role: t("role").slice(0, 60), position_title: t("position").slice(0, 80),
+          role_develops: on("develops"), role_facilitates: on("facilitates"), commitment_date: t("date_role") };
+        if (NC_TRANS_ROLES.indexOf(it.role) === -1) return { error: "Please choose the role (C)." };
+        if (!it.position_title) return { error: "Please enter the position title, never a person's name (C)." };
+        if (!it.role_develops && !it.role_facilitates) return { error: "Please check develops, facilitates or both (C)." };
+        if (!ncTransDateOk(it.commitment_date)) return { error: "Designation date (C): " + NC_TRANS_DATE_ASK };
+      } else {
+        it = { detail: t("detail").slice(0, 300) };
+        if (!it.detail) return { error: "Please describe the other transition support in up to 300 characters (D)." };
+      }
+      form.items[k] = it;
+    }
+    if (!form.name) return { error: "Please enter your name." };
+    if (NC_ATTEST_TITLES.map(function (o) { return o.val; }).indexOf(form.title) === -1) return { error: "Please choose your title." };
+    if (form.title === "Other" && !form.titleText) return { error: OTHER_TITLE_ASK };
+    if (!OPTIN_EMAIL_RE.test(form.email)) return { error: "Please enter a valid college email address (name@college.edu)." };
+    return { form: form };
+  }
+  // One row per checked kind, every row carrying every column the form may write (PostgREST takes a batch with one
+  // key set), each column the table's own; a field another kind owns is null, as cnt_shape_chk requires.
+  function ncTransRecords(college, form) {
+    return form.kinds.map(function (k) {
+      var rec = {};
+      NC_TRANS_COLUMNS.forEach(function (col) { rec[col] = null; });
+      rec.college = college; rec.kind = k; rec.status = "self_attested"; rec.source = "self";
+      rec.attestor_name = form.name; rec.attestor_title = form.title; rec.attestor_email = form.email;
+      if (form.title === "Other" && form.titleText) rec.attestor_title_text = form.titleText;
+      var it = form.items[k] || {};
+      Object.keys(it).forEach(function (f) {
+        if (NC_TRANS_COLUMNS.indexOf(f) >= 0) rec[f] = it[f] === "" ? null : it[f];
+      });
+      return rec;
+    });
+  }
+  // Public write: return=minimal, because anon cannot read back what it wrote; the re-read of the view confirms it.
+  function submitNcTrans(college, form) {
+    var recs = ncTransRecords(college, form);
+    var keep = function (o) { o.open = true; o.email = form.email; o.verified = true; return o; };
+    NCTRANS_UI[college] = keep({ submitting: true });
+    if (!remoteEnabled()) {
+      ELIG.ncTrans[college] = ncTransRowsOf(college).concat(recs.map(function (r) { return { kind: r.kind, status: r.status }; }));
+      ELIG.ncTransOk = true;
+      NCTRANS_UI[college] = { done: true, email: form.email, kinds: form.kinds.slice() };
+      render(); return recs;
+    }
+    refreshTable();
+    fetch(NC_TRANS_TABLE_URL, { method: "POST", headers: SELF_HEADERS, body: JSON.stringify(recs) })
+      .then(function (r) {
+        NCTRANS_UI[college] = r.ok ? { done: true, email: form.email, kinds: form.kinds.slice() } : keep({ error: true });
+        loadEligibility();
+        render();
+      }).catch(function () { NCTRANS_UI[college] = keep({ error: true }); render(); });
+    return recs;
+  }
+  // The filled word on a college's row and on the Priority 2 card (#4510: "filled 'Report transition support'
+  // button"). Offered to every institution with a noncredit share, its Lead in MAP or not.
+  function ncTransOpenHtml(c) {
+    if (!ncTransShown(c)) return "";
+    var ui = NCTRANS_UI[c.college] || {};
+    if (ui.done) return "";
+    return '<button type="button" class="cplfund-nctrans-go" data-nctransopen="' + esc(c.college) +
+      '" aria-expanded="' + (ui.open ? "true" : "false") + '">Report transition support</button>';
+  }
+  // What the college has on file, in kinds and statuses alone: what the published view carries.
+  function ncTransStatusHtml(c) {
+    if (!ncTransShown(c) || !ELIG.ncTransOk) return "";
+    var rows = ncTransRowsOf(c.college).filter(function (r) { return r.status !== "removed"; });
+    if (!rows.length) return "";
+    var words = NC_TRANS_KINDS.map(function (k) {
+      var mine = rows.filter(function (r) { return r.kind === k.val; });
+      if (!mine.length) return "";
+      var st = mine.some(function (r) { return r.status === "confirmed"; }) ? "confirmed"
+        : mine.some(function (r) { return r.status === "self_attested"; })
+          ? (k.val === "other" ? "awaiting CPL Initiative confirmation" : "reported")
+          : "not accepted";
+      return "(" + k.letter + ") " + k.label + ": " + st;
+    }).filter(Boolean);
+    return '<div class="cplfund-optin cplfund-optin-note cplfund-nctrans-status">Transition support on file' +
+      (ncTransReported(c.college) ? " (counts toward Priority 2)" : "") + ": " + esc(words.join("; ")) + ".</div>";
+  }
+  function ncTransFormHtml(c) {
+    var college = c.college;
+    if (!ncTransShown(c)) return "";
+    var ui = NCTRANS_UI[college] || {};
+    if (ui.done) {
+      return '<div class="cplfund-optin cplfund-optin-done" role="status">Thank you. The transition support for ' +
+        esc(dispName(college)) + " is on file and counts toward Priority 2" +
+        ((ui.kinds || []).indexOf("other") >= 0 ? " (other support counts once CPL Initiative staff confirm it)" : "") +
+        ". CPL Initiative staff review each commitment and write to the address you gave if they have a question.</div>";
+    }
+    if (!ui.open) return "";
+    var nm = dispName(college);
+    var w = function (key, label, attrs, cls) {
+      return '<label' + (cls ? ' class="' + cls + '"' : "") + ">" + label + "<input " + attrs + ' data-nctransfield="' + key + '"></label>';
+    };
+    var box = function (key, label) {
+      return '<label class="cplfund-ncattest-check"><input type="checkbox" data-nctransfield="' + key + '"> ' + label + "</label>";
+    };
+    var dateAttrs = 'type="date" min="' + NC_TRANS_WINDOW.start + '" max="' + NC_TRANS_WINDOW.end + '"';
+    var head = '<div class="cplfund-optin-head">Noncredit to credit CPL transition support for ' + esc(nm) + "</div>";
+    var err = '<div class="cplfund-optin-err" data-nctranserr="' + esc(college) + '" role="alert"></div>';
+    var cancel = '<button type="button" class="cplfund-optbtn" data-nctranscancel="' + esc(college) + '">Cancel</button>';
+    var wrap = function (inner) {
+      return '<div class="cplfund-optin cplfund-optin-form cplfund-ncattest cplfund-nctrans" data-nctranswrap="' + esc(college) + '">' +
+        head + inner + supportHtml() + "</div>";
+    };
+    // The address first (Sam, 2026-10-28), as both other public forms; the commitments open once it is on the domain.
+    if (!ui.verified) {
+      return wrap(emailStepHtml(college, "nctrans", "nct", ui) + err + '<div class="cplfund-optin-actions">' + cancel + "</div>");
+    }
+    var course = function (k) {
+      return '<fieldset class="cplfund-ncattest-set" data-nctranspart="' + k + '" hidden><legend>' + esc(ncTransKind(k).letter + ". " + ncTransKind(k).label) +
+        '</legend><div class="cplfund-ncattest-grid">' +
+        w("cn_" + k, "Course control number", 'type="text" maxlength="40" autocomplete="off" placeholder="CCC000612345"') +
+        w("title_" + k, "Course title", 'type="text" maxlength="200" autocomplete="off"') +
+        '<fieldset class="cplfund-ncattest-wide cplfund-ncattest-types"><legend>The course includes</legend>' +
+        box("explore_" + k, "CPL exploration") + box("doc_" + k, "CPL documentation") + "</fieldset>" +
+        w("date_" + k, "Curriculum approval date", dateAttrs) +
+        w("exhibit_" + k, "MAP exhibit ID (optional)", 'type="text" maxlength="60" autocomplete="off"') +
+        "</div></fieldset>";
+    };
+    var roleOpts = '<option value="">Choose a role</option>' + NC_TRANS_ROLES.map(function (r) {
+      return '<option value="' + esc(r) + '">' + esc(r) + "</option>";
+    }).join("");
+    var titleOpts = NC_ATTEST_TITLES.map(function (o) { return '<option value="' + esc(o.val) + '">' + esc(o.label) + "</option>"; }).join("");
+    return wrap(emailStepHtml(college, "nctrans", "nct", ui) +
+      '<p class="cplfund-optin-note cplfund-nctrans-intro">Confirm each noncredit to credit CPL transition commitment the college completed from ' +
+      esc(NC_TRANS_WINDOW.words) + ". Check every one that applies. A commitment stays on file for the whole funding period.</p>" +
+      '<fieldset class="cplfund-ncattest-set cplfund-nctrans-kinds"><legend>Commitments completed</legend>' +
+      NC_TRANS_KINDS.map(function (k) {
+        return '<label class="cplfund-ncattest-check"><input type="checkbox" data-nctranskind="' + esc(k.val) + '"> ' +
+          esc(k.letter + ". " + k.label) + (k.val === "other" ? " (counts once CPL Initiative staff confirm it)" : "") + "</label>";
+      }).join("") + "</fieldset>" +
+      course("course") + course("counseling_course") +
+      '<fieldset class="cplfund-ncattest-set" data-nctranspart="role" hidden><legend>' + esc("C. " + ncTransKind("role").label) +
+        '</legend><div class="cplfund-ncattest-grid">' +
+        '<label>Role<select data-nctransfield="role">' + roleOpts + "</select></label>" +
+        w("position", "Position title", 'type="text" maxlength="80" autocomplete="off" placeholder="For example: Noncredit Transition Counselor"') +
+        '<fieldset class="cplfund-ncattest-wide cplfund-ncattest-types"><legend>Works with the CPL Lead to</legend>' +
+        box("develops", "develop CPL petitions and requests") + box("facilitates", "facilitate CPL petitions and requests") + "</fieldset>" +
+        w("date_role", "Designation date", dateAttrs) +
+        '<p class="cplfund-optin-note cplfund-ncattest-wide">A role and position title only. No person&#39;s name is collected or shown.</p>' +
+      "</div></fieldset>" +
+      '<fieldset class="cplfund-ncattest-set" data-nctranspart="other" hidden><legend>' + esc("D. " + ncTransKind("other").label) + "</legend>" +
+        '<label class="cplfund-ncattest-wide">Describe it in up to 300 characters<textarea rows="3" maxlength="300" data-nctransfield="detail"></textarea></label>' +
+      "</fieldset>" +
+      '<fieldset class="cplfund-ncattest-set"><legend>You, attesting for the college</legend><div class="cplfund-ncattest-grid">' +
+        w("name", "Your name", 'type="text" maxlength="120" autocomplete="name" placeholder="First Last"') +
+        "<label>Your title<select data-nctransfield=\"title\" data-titlepick>" + titleOpts + "</select></label>" +
+        '<label class="cplfund-titletext" data-titletext hidden>Your title at the college<input type="text" data-nctransfield="titleText" autocomplete="organization-title" maxlength="80" placeholder="For example: Dean of Instruction"></label>' +
+      "</div></fieldset>" + err +
+      '<div class="cplfund-optin-actions">' +
+      '<button type="button" class="cplfund-optbtn cplfund-optin-submit" data-nctranssubmit="' + esc(college) + '"' +
+      (ui.submitting ? " disabled" : "") + ">" + (ui.submitting ? "Submitting…" : "Report") + "</button>" + cancel +
+      (ui.error ? ' <span class="cplfund-warn-text">The commitment was not recorded. Please try again, or email ' + SUPPORT_EMAIL + " for technical support.</span>" : "") +
+      "</div>" +
+      '<div class="cplfund-optin-note">By reporting, you attest that you are an administrator of ' + esc(nm) +
+      " and that each commitment checked above was completed within the funding period. The page shows only which kinds of " +
+      "support the college has on file. Your name, your email and the course and role details go to the Chancellor&#39;s Office alone.</div>");
+  }
+  // The CO's view of the commitments on a college's drill-in: a signed-in reviewer only, never the public preview.
+  function ncTransCtlHtml(college) {
+    if (!reviewing() || publicMode()) return "";
+    var rows = (ELIG.ncTransReview || []).filter(function (r) { return r.key === college; });
+    if (!rows.length) return "";
+    return '<div class="cplfund-nctrans-ctl">' + rows.map(function (r) {
+      var k = ncTransKind(r.kind) || { letter: "?", label: r.kind };
+      var what = r.kind === "role" ? [r.role, r.position_title] : r.kind === "other" ? [r.detail]
+        : [r.control_number, r.course_title, r.exhibit_id ? "exhibit " + r.exhibit_id : ""];
+      var id = esc(r.id || "");
+      var btns = (r.status === "confirmed" ? "" : '<button type="button" class="cplfund-optbtn cplfund-colane-ok" data-nctransset="' + id + '" data-nctransto="confirmed">Confirm</button>') +
+        (r.status === "rejected" ? "" : '<button type="button" class="cplfund-optbtn cplfund-colane-no" data-nctransset="' + id + '" data-nctransto="rejected">Reject</button>') +
+        (r.status === "removed" ? "" : '<button type="button" class="cplfund-optbtn" data-nctransset="' + id + '" data-nctransto="removed">Remove</button>');
+      return '<span class="cplfund-corow"><span class="dk">(' + esc(k.letter) + ") " + esc(what.filter(Boolean).join(" · ")) +
+        (r.commitment_date ? " · " + esc(isoMdy(r.commitment_date)) : "") + " · " + esc(r.status || "") + " · " +
+        esc(r.attestor_name || "") + (r.attestor_email ? " &lt;" + esc(r.attestor_email) + "&gt;" : "") + "</span> " + btns + "</span>";
+    }).join("") + "</div>";
+  }
+  // A reviewer's confirm, reject or remove, by the row's id. RLS answers a refused write with 2xx and no change, so
+  // the re-read confirms it (#598).
+  function ncTransSetStatus(id, status) {
+    if (!id || ["confirmed", "rejected", "removed"].indexOf(status) < 0) return null;
+    if (!remoteEnabled()) {
+      (ELIG.ncTransReview || []).forEach(function (r) { if (r.id === id) r.status = status; });
+      render(); return null;
+    }
+    var headers = { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON, Prefer: "return=minimal",
+      "Content-Type": "application/json" };
+    applyWriteAuth(headers);
+    return fetch(NC_TRANS_TABLE_URL + "?id=eq." + encodeURIComponent(id),
+      { method: "PATCH", headers: headers, body: JSON.stringify({ status: status }) })
+      .then(writeResult)
+      .then(function () { return loadEligibility(); })
+      .catch(function () { return loadEligibility(); });
+  }
+  // The Priority 2 card's transition block (#4510 PR 3, item 4): the kinds, what is measured and when, the target,
+  // the progress and the privacy note, and the filled word. Counts and kinds only.
+  function ncTransCardHtml() {
+    var t = ncTransTally();
+    var chips = NC_TRANS_KINDS.filter(function (k) { return k.val !== "other"; }).map(function (k) {
+      return '<span class="cplfund-nctrans-chip">' + esc(k.letter + ". " + k.label) + "</span>";
+    }).join(" ");
+    var byKind = NC_TRANS_KINDS.map(function (k) { return k.letter + " " + fmtInt(t.kinds[k.val]); }).join(", ");
+    return '<div class="cplfund-nctrans-card">' +
+      '<p class="cplfund-nctrans-chips">' + chips + "</p>" +
+      '<p class="nums">Measured as: one completed noncredit to credit CPL transition commitment, reported by the college, within the funding period, ' +
+        esc(NC_TRANS_WINDOW.words) + ". Other support (D) counts once CPL Initiative staff confirm it.</p>" +
+      '<p class="nums">Target: ' + fmtInt(t.of) + " institutions statewide; each is 1 completed commitment.</p>" +
+      '<p class="nums">Progress: ' + (t.n == null ? "TBA" : fmtInt(t.n)) + " of " + fmtInt(t.of) + " institutions have reported" +
+        (t.n ? " (by kind: " + esc(byKind) + ")" : "") + ".</p>" +
+      '<p class="nums dk">No staff names are collected or shown: a designated role is reported by its role and position title alone.</p>' +
+      '<p><button type="button" class="cplfund-nctrans-go" data-nctranscard="1">Report transition support</button></p></div>';
+  }
+  // The same block as data, for the public page's painter (funding-model/index.html).
+  function ncTransPublic() {
+    var t = ncTransTally();
+    return { window: NC_TRANS_WINDOW.words, n: t.n, of: t.of,
+      kinds: NC_TRANS_KINDS.map(function (k) { return { letter: k.letter, label: k.label, n: t.kinds[k.val] }; }) };
+  }
+  // The card's word asks for the institution first, then opens its row with the form open (openInstitutionRow).
+  function openNcTransition(college) {
+    if (college) {
+      NCTRANS_UI[college] = { open: true };
+      openInstitutionRow(college);
+      return;
+    }
+    var dlg = document.getElementById("cplFundNcTransAsk");
+    if (!dlg) {
+      dlg = document.createElement("dialog");
+      dlg.id = "cplFundNcTransAsk";
+      dlg.className = "cplfund-pdfask";
+      dlg.setAttribute("aria-labelledby", "cplFundNcTransAskH");
+      document.body.appendChild(dlg);
+    }
+    var opts = oneRoster().filter(ncTransShown).sort(function (a, b) {
+      return dispName(a.college).localeCompare(dispName(b.college));
+    }).map(function (c) { return '<option value="' + esc(c.college) + '">' + esc(dispName(c.college)) + "</option>"; }).join("");
+    dlg.innerHTML = '<div class="cplfund-pdfask-in"><h2 id="cplFundNcTransAskH">Report transition support</h2>' +
+      "<p>Choose the institution. Its row opens with the form.</p>" +
+      '<label for="cplFundNcTransPick">Institution</label>' +
+      '<select id="cplFundNcTransPick"><option value="">Choose an institution</option>' + opts + "</select>" +
+      '<div class="cplfund-pdfask-row">' +
+      '<button type="button" class="cplfund-pdfask-go" id="cplFundNcTransGo" disabled>Continue</button>' +
+      '<button type="button" class="cplfund-textbtn" id="cplFundNcTransCancel">Cancel</button></div></div>';
+    var close = function () {
+      if (typeof dlg.close === "function") { try { dlg.close(); } catch (e) {} }
+      dlg.removeAttribute("open");
+    };
+    var pick = dlg.querySelector("#cplFundNcTransPick"), go = dlg.querySelector("#cplFundNcTransGo");
+    pick.addEventListener("change", function () { go.disabled = !pick.value; });
+    go.addEventListener("click", function () { var v = pick.value; close(); if (v) openNcTransition(v); });
+    dlg.querySelector("#cplFundNcTransCancel").addEventListener("click", close);
+    if (typeof dlg.showModal === "function") { try { dlg.showModal(); } catch (e) { dlg.setAttribute("open", ""); } }
+    else dlg.setAttribute("open", "");
+    try { pick.focus(); } catch (e) {}
   }
 
   // The noncredit attestation's form, under the Minimum Conditions line, for an
@@ -10706,12 +11101,16 @@
   // so a count can never be pinned to a credit unit or to the denominator.
   function ncOutcomeSources() {
     var reg = (typeof METRIC_SOURCES === "object" && METRIC_SOURCES) || {};
-    return Object.keys(reg).filter(function (k) { return reg[k] && reg[k].lane === "nc" && reg[k].outcome === true; });
+    return Object.keys(reg).filter(function (k) { return reg[k] && reg[k].lane === "nc" && reg[k].outcome === true && !reg[k].retired; });
   }
-  var NC_UNIT_WORDS = { exhibit: "exhibits", course: "courses" };
+  var NC_UNIT_WORDS = { exhibit: "exhibits", course: "courses", transition: "commitments" };
   function ncSrcPickHtml(slot, i, p) {
     var reg = (typeof METRIC_SOURCES === "object" && METRIC_SOURCES) || {};
     var keys = ncOutcomeSources();
+    // A retired key the stored config still names stays selected, so the picker never reads Not set over a measure.
+    if (keys.indexOf(p.metric_src) < 0 && reg[p.metric_src] && reg[p.metric_src].lane === "nc" && reg[p.metric_src].outcome) {
+      keys = keys.concat([p.metric_src]);
+    }
     var known = keys.indexOf(p.metric_src) >= 0;
     return '<p class="nums">Measured from <select class="cplfund-ed-sel" data-edit="nc-src" data-slot="' + esc(slot) +
       '" data-idx="' + i + '" aria-label="' + esc(p.label + " measure") + '">' +
@@ -10821,6 +11220,7 @@
               "Demonstrated: <strong>" + fmtMoney(q.ncEarned) + "</strong> of " + fmtMoney(q.ncCap) +
               (frontloaded() ? " full-window" : "") + " Total Possible <strong>(" + fmtPctTrim(q.ncEarned / q.ncCap) + ")</strong></p>"
             : "")) +
+        (ncTransIsP2(p) ? ncTransCardHtml() : "") +
         strat +
         "</div>";
     });
@@ -12054,8 +12454,14 @@
     // prioGoals() reads the outcome's own stored goals instead.
     nc_exh:    { label: "Exhibits built or adopted for the noncredit program", unit: "count", lane: "nc", milestone: "exhibit", outcome: true,
                  basis: "MAP exhibits credited to the institution's noncredit program: MAP lists its mode of learning as Noncredit and types it Credit By Exam, Industry Certification or Portfolio Review; or, of any type, the exhibit names a noncredit course, its target course mirrors a noncredit course, its credential is one the program's courses name, or the college lists it on its noncredit attestation; an adopted statewide exhibit counts" },
-    nc_course: { label: "Noncredit CPL portfolio-development course", unit: "count", lane: "nc", milestone: "course", outcome: true,
-                 basis: "a noncredit CPL portfolio-development course chaptered in a CDCP program in COCI (the college attests its control number; the COCI sync confirms it)" },
+    // Priority 2 (#4510 PR 3; Sam approved COBIx's plan 2026-12-10): a completed noncredit to credit CPL transition
+    // commitment, reported on the public page (cpl_funding_nc_transition). The builder emits it per institution,
+    // absent while the table cannot be read; the stored config points the card here in #4510 PR 4.
+    nc_transition: { label: "Noncredit to credit CPL transition support", unit: "count", lane: "nc", milestone: "transition", outcome: true,
+                 basis: "a completed noncredit to credit CPL transition commitment the institution reports within the funding period: a noncredit CPL course, a college and career exploration counseling course, or a designated noncredit counselor or transition staff member, each counting once reported; other support counts once CPL Initiative staff confirm it" },
+    // RETIRED (#4510 PR 3): readable for an older artifact or config, offered by no picker, card, CSV or test.
+    nc_course: { label: "Noncredit CPL portfolio-development course (retired)", unit: "count", lane: "nc", milestone: "course", outcome: true, retired: true,
+                 basis: "a noncredit CPL portfolio-development course chaptered in a CDCP program in COCI (retired: Priority 2 now counts transition-support commitments)" },
     // The denominator of NC-1's target rule, never a measure a priority pins.
     nc_cdcp:   { label: "CDCP noncredit courses in COCI", unit: "count", lane: "nc", denominator: true,
                  basis: "the institution's CDCP noncredit courses in COCI (enhanced funding: ESL, basic skills, short-term vocational, workforce preparation)" }
@@ -12647,7 +13053,7 @@
         "a noncredit share by the institution&#39;s own FTES split. College awards carry " + fmtMoney(ncFace) +
         " restricted to the noncredit measures, and the " + trioN + " noncredit-only institutions qualify for " +
         fmtMoney(trioHeld) + (ncOutcomesMode()
-          ? " on the noncredit outcomes: exhibits built or adopted for their learning, and a noncredit CPL portfolio-development course."
+          ? " on the noncredit outcomes: exhibits built or adopted for their learning, and a completed noncredit to credit CPL transition-support commitment."
           : " by origination: CPL from their programs that a credit college transcribes.");
     })();
     // Disbursement cadence — RESPONSIVE to the Even ⇄ Front-load toggle (Sam,
@@ -13554,7 +13960,10 @@
     { key: "part", label: "Confirmed participation", phrase: "have confirmed participation" },
     { key: "coord", label: "CPL Coordinator on file", phrase: "have a CPL Coordinator on file" },
     { key: "jst", label: "Veteran JSTs at", phrase: "have veteran JSTs at", star: true },
-    { key: "nc", label: "NC Lead attested", phrase: "have the Noncredit CPL Lead attested" }
+    { key: "nc", label: "NC Lead attested", phrase: "have the Noncredit CPL Lead attested" },
+    // Priority 2's KPI (#4510 PR 3): "Transition support reported: x of 111", the institutions with a noncredit
+    // share that have a counting commitment. An outcome, never a condition: "All conditions met" does not read it.
+    { key: "nct", label: "Transition support reported", phrase: "have reported noncredit to credit CPL transition support" }
   ];
   function cardPctWords() { return fmtPctTrim((perf() && perf().vet_star_threshold) || 0.75); }
   function cardLabel(d) { return d.key === "jst" ? d.label + " " + cardPctWords() : d.label; }
@@ -13564,6 +13973,11 @@
   // else whether it is met. `r` is a roster or table row.
   function condCardState(key, r) {
     var college = r.college;
+    if (key === "nct") {
+      if (!ncTransShown(r)) return null;
+      if (!ELIG.ncTransOk) return "pending";
+      return ncTransReported(college);
+    }
     if (key === "nc") {
       if (!ncAttestShown(r)) return null;
       if (!ELIG.ncAttestOk) return "pending";
@@ -14823,7 +15237,8 @@
     // are GONE (Sam, 2026-09-23, funding review item 3). Their figures ride
     // the row: the bound word's hover (boundWordHtml) and the CR FTES hover
     // (sizeCellTitle). The baseline is one line, with the CO's control on it.
-    var eligLine = baselineStatusHtml(c) + optinAffordanceHtml(c.college) + ncAttestAffordanceHtml(c);
+    var eligLine = baselineStatusHtml(c) + optinAffordanceHtml(c.college) + ncAttestAffordanceHtml(c) +
+      ncTransStatusHtml(c) + ncTransFormHtml(c) + ncTransCtlHtml(c.college);
     // CO Monitor's note — internal. cpl_funding_notes opens to a signed-in
     // reviewer alone (RLS is_allowed_reviewer(); the team phrase does not open
     // it), and the public preview shows none of it: a college never reads one.
@@ -18028,7 +18443,8 @@
     // institution's and its district's domains; a pass opens the rest of the
     // form with the acknowledgement, and a miss names the domains that pass.
     // Enter in the field is Continue. "Use a different address" goes back.
-    [["optin", OPTIN_UI, "data-optinwrap", "name"], ["ncattest", NCATTEST_UI, "data-ncattestwrap", "coordName"]].forEach(function (f) {
+    [["optin", OPTIN_UI, "data-optinwrap", "name"], ["ncattest", NCATTEST_UI, "data-ncattestwrap", "coordName"],
+     ["nctrans", NCTRANS_UI, "data-nctranswrap", "name"]].forEach(function (f) {
       var pre = f[0], UI = f[1], wrapAttr = f[2], firstField = f[3];
       var wrapOf = function (college) {
         var hit = null;
@@ -18083,7 +18499,7 @@
     // The sender's own title shows once they pick Other senior administrator (both forms).
     holder.querySelectorAll("[data-titlepick]").forEach(function (sel) {
       var sync = function () {
-        var w = sel.closest("[data-optinwrap],[data-ncattestwrap]"), l = w && w.querySelector("[data-titletext]");
+        var w = sel.closest("[data-optinwrap],[data-ncattestwrap],[data-nctranswrap]"), l = w && w.querySelector("[data-titletext]");
         if (l) l.hidden = sel.value !== "Other";
       };
       sel.addEventListener("change", sync); sync();
@@ -18166,6 +18582,74 @@
           if (!dc.ok) { if (errEl) errEl.textContent = domainErrText(college, dc.domains); return; }
           submitNcAttest(college, res.form);
         });
+      });
+    });
+    // Priority 2's transition support (#4510 PR 3): open, the kinds, cancel, submit, and the reviewer's status words.
+    holder.querySelectorAll("[data-nctranswrap]").forEach(function (w) {
+      w.addEventListener("click", function (e) { e.stopPropagation(); });
+      var sync = function () {
+        w.querySelectorAll("[data-nctranskind]").forEach(function (cb) {
+          var part = w.querySelector('[data-nctranspart="' + cb.getAttribute("data-nctranskind") + '"]');
+          if (part) part.hidden = !cb.checked;
+        });
+      };
+      w.querySelectorAll("[data-nctranskind]").forEach(function (cb) { cb.addEventListener("change", sync); });
+      sync();
+    });
+    holder.querySelectorAll("[data-nctransopen]").forEach(function (b) {
+      b.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var college = b.getAttribute("data-nctransopen");
+        var wasOpen = !!(NCTRANS_UI[college] || {}).open;
+        NCTRANS_UI[college] = wasOpen ? {} : { open: true };
+        refreshTable();
+        if (wasOpen) return;
+        holder.querySelectorAll("[data-nctranswrap]").forEach(function (w) {
+          if (w.getAttribute("data-nctranswrap") !== college) return;
+          var first = w.querySelector("input");
+          if (first) { try { first.focus(); } catch (e2) {} }
+        });
+      });
+    });
+    holder.querySelectorAll("[data-nctranscancel]").forEach(function (b) {
+      b.addEventListener("click", function (e) {
+        e.stopPropagation();
+        NCTRANS_UI[b.getAttribute("data-nctranscancel")] = {};
+        refreshTable();
+      });
+    });
+    holder.querySelectorAll("[data-nctranssubmit]").forEach(function (b) {
+      b.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var college = b.getAttribute("data-nctranssubmit");
+        var wrap = null;
+        holder.querySelectorAll("[data-nctranswrap]").forEach(function (w) {
+          if (w.getAttribute("data-nctranswrap") === college) wrap = w;
+        });
+        if (!wrap) return;
+        var res = ncTransFormRead(function (k) {
+          if (k === "kinds") {
+            return Array.prototype.map.call(wrap.querySelectorAll("[data-nctranskind]:checked"),
+              function (x) { return x.getAttribute("data-nctranskind"); });
+          }
+          if (k === "email") return (NCTRANS_UI[college] || {}).email || "";
+          var el = wrap.querySelector('[data-nctransfield="' + k + '"]');
+          if (!el) return "";
+          return el.type === "checkbox" ? el.checked : el.value;
+        });
+        var errEl = wrap.querySelector("[data-nctranserr]");
+        if (res.error) { if (errEl) errEl.textContent = res.error; return; }
+        if (errEl) errEl.textContent = "";
+        domainCheck(college, res.form.email, function (dc) {
+          if (!dc.ok) { if (errEl) errEl.textContent = domainErrText(college, dc.domains); return; }
+          submitNcTrans(college, res.form);
+        });
+      });
+    });
+    holder.querySelectorAll("[data-nctransset]").forEach(function (b) {
+      b.addEventListener("click", function (e) {
+        e.stopPropagation();
+        ncTransSetStatus(b.getAttribute("data-nctransset"), b.getAttribute("data-nctransto"));
       });
     });
     // Unit sources (Sam, 2026-09-30): open the panel under the priority row,
@@ -19415,6 +19899,10 @@
         if (rj2 >= 0 && rj2 < rl.length) { rl.splice(rj2, 1); setReportedStrategies(gk2, rl); render(); }
       });
     });
+    // Priority 2's card: Report transition support asks for the institution, then opens its row (#4510 PR 3).
+    document.querySelectorAll("#cplFundingMount [data-nctranscard]").forEach(function (b) {
+      b.addEventListener("click", function () { openNcTransition(""); });
+    });
     // The noncredit OUTCOME cards (Scenario 4): strategies and the outcomes
     // served, on the outcome's own row.
     document.querySelectorAll("#cplFundingMount [data-ncostratadd]").forEach(function (b) {
@@ -20279,6 +20767,10 @@
       ELIG.ncAttest = o.ncAttest || {};
       ELIG.ncAttestOk = !!(o.ncAttestOk || o.ncAttest);
       ELIG.ncAttestReview = o.ncAttestReview || [];
+      // Priority 2's commitments, as the published view returns them (college, kind, status), through the ingest.
+      ELIG.ncTrans = o.ncTrans ? ingestNcTrans(o.ncTrans, rosterByShortName()) : {};
+      ELIG.ncTransOk = !!(o.ncTransOk || o.ncTrans);
+      ELIG.ncTransReview = o.ncTransReview || [];
       // The Noncredit CPL Lead role in MAP, by institution key (coordRows sets these through the ingest).
       if (!o.coordRows) { ELIG.ncLead = o.ncLead || {}; ELIG.ncLeadNear = o.ncLeadNear || {}; }
       // Contacts as PostgREST returns them (the directory's rows or the
@@ -20335,7 +20827,9 @@
                  metric_src: p.metric_src, share: p.share, unit: prioUnitLabel(p), goals: p.goals.slice(),
                  target_rule: clone(p.target_rule), rule: countTargetWords(null, p),
                  strategies: (p.strategies || []).slice(),
-                 statewideTarget: countTargetPending(null, p) ? null : sysTarget(p, slot) };
+                 statewideTarget: countTargetPending(null, p) ? null : sysTarget(p, slot),
+                 // Priority 2's transition block for the public page (#4510 PR 3): counts and kinds, never a name.
+                 transition: ncTransIsP2(p) ? ncTransPublic() : null };
       });
     },
     _optinActive: function (c) { return optinActive(c); },
@@ -20353,6 +20847,14 @@
     _ncAttestFormRead: ncAttestFormRead,
     _submitNcAttest: function (c, form) { return submitNcAttest(c, form); },
     _rejectNcAttest: function (c) { return rejectNcAttest(c); },
-    _ncAttest: function (c) { return ncAttestOf(c); }
+    _ncAttest: function (c) { return ncAttestOf(c); },
+    // Priority 2's transition support (#4510 PR 3).
+    _ncTransFormRead: ncTransFormRead,
+    _ncTransRecords: ncTransRecords,
+    _submitNcTrans: function (c, form) { return submitNcTrans(c, form); },
+    _ncTransTally: ncTransTally,
+    _ncTransColumns: function () { return NC_TRANS_COLUMNS.slice(); },
+    _ncTransWindow: function () { return clone(NC_TRANS_WINDOW); },
+    openNcTransition: function (college) { openNcTransition(college || ""); }
   };
 })();
