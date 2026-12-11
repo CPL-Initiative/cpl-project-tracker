@@ -135,3 +135,13 @@ reads above.
 No Conductor settings block: conductor mode was retired on 2026-11-15 (checkpoint step 8).
 
 Next moniker: **SkyWren** (Session 794).
+
+## Emergency close (S793, ~06:00Z)
+
+S793 reached the EMERGENCY context threshold after this handoff was written. Done after it: the 9 `cpl_memory` rows (run, 9 present), and the vault note (samueltlee/CPLBrain#962, merged). NOT done:
+
+- **Step 12 headline and harvest:** `kb/status/program-requirements.json` carries the session fields, but not today's headline pair or the harvest row. Run `python3 scripts/queue_status.py --headline-sql` and `--harvest-sql` through the Supabase MCP, then `--stamp --next-run … --headline …` and `--harvest '<row>'`.
+- **Re-runs after #4584 merges (it fixes red main; COBIx cleared 39427dff):** re-run `test` once on #4579, #4580 and #4581 (all cleared, failing only on main's exhibits-review check). #4578 is cleared and green, and is held while main is red.
+- **#4582 (Chaffey title fix):** Ready line posted on 9eb29eb7. After it merges, rerun the 5-course Chaffey trial and confirm `title` equals `title_printed`.
+- **#4567:** main merged in at 942f2980 (allowlist conflict resolved, both sides kept), waiting on test.
+- **Watches to drop or keep:** PR subscriptions #4578, #4579, #4580, #4581, #4582, #4584 and #4585. The 05:49Z check-in has fired.

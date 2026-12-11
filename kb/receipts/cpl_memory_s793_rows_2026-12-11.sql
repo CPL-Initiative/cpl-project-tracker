@@ -1,4 +1,4 @@
--- DRAFTED, NOT RUN. The S793 conductor runs it through the Supabase MCP (one execute_sql call) and records the result on this line.
+-- RUN 2026-12-11 ~06:00Z by the S793 conductor through the Supabase MCP: 9 rows present after the insert (rows_present 9).
 -- cpl_memory rows for S793 (SkyLark, Sam's session, 2026-12-11), written at its checkpoint by the documents worker.
 -- INSERT ... ON CONFLICT (slug) DO NOTHING, then the cpl_memory_log append, then the verify (one call, three statements).
 -- 9 rows: four decisions Sam made (verified, verified_by Sam; his words as the conductor relayed them), three pitfalls, one fact, one milestone (proposed).
