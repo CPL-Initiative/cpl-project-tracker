@@ -132,30 +132,22 @@ function drill(window, doc, name) {
     T._fiscalYearOf(new Date("2026-10-25T12:00:00Z")) === "2026-27" && T._fiscalYearOf(new Date("2026-06-30T12:00:00Z")) === "2025-26" &&
     T._fiscalYearOf(new Date("2026-07-01T12:00:00Z")) === "2026-27" && T._fiscalYearOf(new Date("2099-12-31T12:00:00Z")) === "2099-00");
   const read = (o) => T._ncAttestFormRead((k) => o[k]);
-  const ok = { coordName: " Ana Ruiz ", coordTitle: "Noncredit CPL Coordinator", leadTypes: ["ft_faculty"],
-    assignment: " 20% release fall and spring ", meets: "every two weeks", name: "Ben Ko", title: "NCDEAN", email: "ben@college.edu" };
+  // Since Sam's mock (2026-12-11) the second step is Priority 2: a description, the attestor and a confirmation.
+  const ok = { describe: " We adopted a counseling course with CPL exploration. ", confirm: "yes",
+    name: "Ben Ko", title: "NCDEAN", email: "ben@college.edu" };
   const good = read(ok);
-  check("B2: a complete form reads into a record, trimmed, with the Lead's type, assignment and meetings and no count, course or exhibits (Sam, 2026-10-26)",
-    !good.error && good.form.coordName === "Ana Ruiz" && good.form.title === "NCDEAN" &&
-    good.form.leadTypes.join() === "ft_faculty" && good.form.assignment === "20% release fall and spring" &&
-    good.form.meets === "every two weeks" && !("count" in good.form) && !("course" in good.form) && !("exhibits" in good.form));
+  check("B2: a complete Priority 2 form reads into a record, trimmed, and asks nothing about a lead",
+    !good.error && good.form.describe === "We adopted a counseling course with CPL exploration." && good.form.title === "NCDEAN" &&
+    good.form.confirm === true && !("coordName" in good.form) && !("leadTypes" in good.form));
   check("B3: the form names the first missing field, in the order it asks",
-    /Noncredit CPL Lead's name/.test(read(Object.assign({}, ok, { coordName: "" })).error) &&
-    /Noncredit CPL Lead's title/.test(read(Object.assign({}, ok, { coordTitle: "" })).error) &&
-    /what kind of employee/.test(read(Object.assign({}, ok, { leadTypes: [] })).error) &&
-    /about the Lead's assignment/.test(read(Object.assign({}, ok, { assignment: " " })).error) &&
-    /how often the Lead meets/.test(read(Object.assign({}, ok, { meets: "" })).error) &&
+    /describe how the college/.test(read(Object.assign({}, ok, { describe: " " })).error) &&
     /your name/.test(read(Object.assign({}, ok, { name: "" })).error) &&
     /choose your title/.test(read(Object.assign({}, ok, { title: "Dean" })).error) &&
-    /valid college email/.test(read(Object.assign({}, ok, { email: "ben" })).error));
-  const many = read(Object.assign({}, ok, { leadTypes: ["staff", "dean", "administrator"] }));
-  check("B4: the Lead may be more than one type; a type the table refuses is dropped, and none left asks again",
-    many.form.leadTypes.join() === "staff,administrator" &&
-    /what kind of employee/.test(read(Object.assign({}, ok, { leadTypes: ["dean"] })).error));
-  const jsTypes = ((consumerSrc.match(/var NC_LEAD_TYPES = \[([\s\S]*?)\];/) || [])[1] || "").match(/val: "([^"]+)"/g) || [];
-  const sqlTypes = ((SQL.match(/lead_types <@ array\[([^\]]+)\]/) || [])[1] || "").split(",").map((x) => x.trim().replace(/'/g, ""));
-  check("B5: the form's employee types are the table's check, in lockstep",
-    sqlTypes.length === 4 && jsTypes.map((x) => x.slice(6, -1)).join(",") === sqlTypes.join(","));
+    /valid college email/.test(read(Object.assign({}, ok, { email: "ben" })).error) &&
+    /confirm the commitment/.test(read(Object.assign({}, ok, { confirm: "" })).error));
+  check("B4: the description fits lead_assignment's 300 characters",
+    read(Object.assign({}, ok, { describe: "x".repeat(400) })).form.describe.length === 300 &&
+    /lead_assignment is null or char_length\(lead_assignment\) <= 300/.test(SQL));
 }
 
 // ── C. a college attests from its drill-in ───────────────────────────────────
@@ -168,14 +160,15 @@ function drill(window, doc, name) {
   // aligned vertically under the confirmation check box") the word rides the noncredit row, after the Lead's words,
   // in the cell under the institution row's second box.
   const ncRow = det && det.querySelector(".cf-conds-nc");
-  check("C1: once the view answers and the college has not attested, its drill-in offers the attestation, and the noncredit share is held",
-    !!open && open.textContent === "Attest for the noncredit share" && before.nc_gate_blocked === true &&
-    /Noncredit CPL Lead not yet attested/.test(flat(ncRow)) && !/[Ss]trike/.test(flat(ncRow)) &&
+  check("C1: once the view answers and the college has not attested, the Priority 2 item offers the attestation, and the noncredit share is held",
+    !!open && open.textContent === "Attest for Priority 2" && before.nc_gate_blocked === true &&
+    /Noncredit Lead not yet on file/.test(flat(ncRow)) && /Noncredit Priority 2 attestation/.test(flat(ncRow)) &&
+    !/[Ss]trike/.test(flat(ncRow)) &&
     open.getAttribute("aria-expanded") === "false" && /Once each fiscal year; \d{4}-\d{2} is open\./.test(open.title));
-  check("C1b: the word sits in the noncredit row's second cell, after the Lead's box, and the row's first cell holds the Lead",
-    !!ncRow && open.parentNode === ncRow.querySelector(":scope > .cf-conds-items") &&
-    /Noncredit CPL Lead not yet attested/.test(flat(ncRow.querySelector(":scope > .cf-conds-first"))) &&
-    !!det.querySelector(".cf-conds > .cf-conds-first") && !det.querySelector(".cplfund-optin [data-ncattestopen]"));
+  check("C1b: the word sits in the Priority 2 item's box, and the row's first cell holds the Lead with no attest word",
+    !!ncRow && open.closest(".cf-item") && /Noncredit Priority 2 attestation/.test(flat(open.closest(".cf-item"))) &&
+    /Noncredit Lead not yet on file/.test(flat(ncRow.querySelector(":scope > .cf-conds-first"))) &&
+    !ncRow.querySelector(":scope > .cf-conds-first [data-ncattestopen]") && !det.querySelector(".cplfund-optin [data-ncattestopen]"));
   click(window, open);
   det = drill(window, doc, COLLEGE);
   let wrap = det && det.querySelector("[data-ncattestwrap]");
@@ -188,45 +181,31 @@ function drill(window, doc, name) {
   det = drill(window, doc, COLLEGE);
   wrap = det && det.querySelector("[data-ncattestwrap]");
   const ack = wrap && wrap.querySelector(".cplfund-optin-ack");
-  check("C1d: an allowed address is acknowledged: it may attest, and the Lead shows as complete once CPL Initiative staff approve",
-    !!ack && /ben@mtsac\.edu may attest for .+'s noncredit share\. Once CPL Initiative staff approve the attestation, the Noncredit CPL Lead shows as complete on this dashboard\./.test(flat(ack)));
+  check("C1d: an allowed address is acknowledged for Priority 2",
+    !!ack && /ben@mtsac\.edu may attest for .+'s Priority 2 transition commitment\. Once CPL Initiative staff approve the attestation, Priority 2 shows as attested on this dashboard\./.test(flat(ack)));
   const fields = wrap ? Array.from(wrap.querySelectorAll("[data-ncattestfield]")).map((el) => el.getAttribute("data-ncattestfield")) : [];
-  const types = wrap ? Array.from(wrap.querySelectorAll("[data-ncattestlead]")) : [];
-  check("C2: the form asks for the Lead (name, title, type, assignment, meetings) and the attestor, every control labeled; no count, course or exhibits",
-    fields.join(",") === "coordName,coordTitle,assignment,meets,name,title,titleText" &&
-    types.map((b) => b.closest("label").textContent.trim()).join("|") === "Staff|FT Faculty|PT Faculty|Administrator" &&
-    types.every((b) => b.type === "checkbox") &&
-    Array.from(wrap.querySelectorAll("fieldset > legend")).map((l) => l.textContent).join("|") === "The Noncredit CPL Lead|The Lead is|You, attesting for the college" &&
+  check("C2: the second step asks for the description, the attestor and the confirmation, every control labeled; no lead",
+    fields.join(",") === "describe,name,title,titleText,confirm" && !wrap.querySelector("[data-ncattestlead]") &&
     Array.from(wrap.querySelectorAll("input, select, textarea")).every((el) => !!el.closest("label")) &&
-    !/Reported this year|former noncredit students|portfolio course|Exhibits the college/i.test(flat(wrap)));
-  const head = wrap && wrap.querySelector(".cplfund-optin-head");
-  check("C3: Sam's words: the college in regular type, his intro, the same-person note; what is public and what goes to the CO alone",
-    !!head && !head.querySelector("strong, b") &&
-    flat(wrap.querySelector(".cplfund-ncattest-intro")) === "Complete the items below to qualify for noncredit CPL funding." &&
-    /Tell us briefly about the assignment/.test(flat(wrap)) &&
-    /How often does the Noncredit CPL Lead meet with credit CPL colleagues\?/.test(flat(wrap)) &&
-    /The CPL Coordinator and the Noncredit CPL Lead may be the same person\./.test(flat(wrap)) &&
-    /name and title appear publicly/.test(flat(wrap)) && /Your name, your email and the Lead's assignment go to the Chancellor's Office alone/.test(flat(wrap)));
+    !/The Noncredit CPL Lead/.test(flat(wrap)));
   click(window, wrap.querySelector("[data-ncattestsubmit]"));
   check("C4: an empty submit names the first missing field and records nothing",
-    /Noncredit CPL Lead's name/.test(flat(wrap.querySelector("[data-ncattesterr]"))) && !T._ncAttest(COLLEGE));
+    /describe how the college/.test(flat(wrap.querySelector("[data-ncattesterr]"))) && !T._ncAttest(COLLEGE));
   const set = (k, v) => { const el = wrap.querySelector('[data-ncattestfield="' + k + '"]'); el.value = v; };
-  set("coordName", "Ana Ruiz"); set("coordTitle", "Noncredit CPL Lead");
-  click(window, wrap.querySelector('[data-ncattestsubmit]'));
-  check("C4b: the Lead's type is asked next, before the attestor",
-    /what kind of employee/.test(flat(wrap.querySelector("[data-ncattesterr]"))) && !T._ncAttest(COLLEGE));
-  wrap.querySelector('[data-ncattestlead="pt_faculty"]').checked = true;
-  set("assignment", "OT 10 hours per week"); set("meets", "monthly");
-  set("name", "Ben Ko"); set("title", "NCDEAN");
+  set("describe", "A noncredit counselor works with the CPL Lead on petitions."); set("name", "Ben Ko"); set("title", "NCDEAN");
+  click(window, wrap.querySelector("[data-ncattestsubmit]"));
+  check("C4b: the confirmation box is asked last",
+    /confirm the commitment/.test(flat(wrap.querySelector("[data-ncattesterr]"))) && !T._ncAttest(COLLEGE));
+  wrap.querySelector('[data-ncattestfield="confirm"]').checked = true;
   click(window, wrap.querySelector("[data-ncattestsubmit]"));
   const att = T._ncAttest(COLLEGE), after = T._alloc(COLLEGE);
   det = drill(window, doc, COLLEGE);
-  // Since Sam's 2026-10-27 ruling the attestation waits for a MAP team reviewer.
-  check("C5: a complete submit waits for a MAP team reviewer: the share stays held, the line says so, a thank-you",
+  check("C5: a complete submit waits for a MAP team reviewer: the share stays held, the Priority 2 item says so, a thank-you",
     !!att && att.status === "self_attested" && att.fiscal_year === T._fiscalYearOf() && after.nc_gate_blocked === true &&
-    /Noncredit CPL Lead: Awaiting CPL Initiative Confirmation/.test(flat(det.querySelector(".cf-conds-nc"))) &&
-    /Thank you\. CPL Initiative staff will review the noncredit attestation for \d{4}-\d{2} and send a confirmation to ben@mtsac\.edu\. Once they approve it, the Noncredit CPL Lead shows as complete on this dashboard\./.test(flat(det)) &&
-    !/Ana Ruiz/.test(flat(det.querySelector(".cf-conds-nc"))));
+    att.coordinator_title === "Priority 2" &&
+    /Noncredit Priority 2 attestation: Awaiting CPL Initiative Confirmation/.test(flat(det.querySelector(".cf-conds-nc"))) &&
+    /Noncredit Lead not yet on file/.test(flat(det.querySelector(".cf-conds-nc"))) &&
+    /Thank you\. CPL Initiative staff will review the Priority 2 attestation for \d{4}-\d{2} and send a confirmation to ben@mtsac\.edu\. Once they approve it, Priority 2 shows as attested on this dashboard\./.test(flat(det)));
 }
 {
   const { window, doc } = setup({ elig: {} });
@@ -265,7 +244,7 @@ const REVIEW = [{ key: COLLEGE, college: COLLEGE, fiscal_year: FY, status: "conf
   det = drill(window, doc, COLLEGE);
   check("D0b: Accept confirms it: the Lead's condition met, the share released, and Reject offered",
     T._ncAttest(COLLEGE).status === "confirmed" && T._alloc(COLLEGE).nc_gate_blocked === false &&
-    /Noncredit CPL Lead published/.test(flat(det.querySelector(".cf-conds-nc"))) && !!det.querySelector("[data-ncattestreject]"));
+    /Noncredit Lead on file/.test(flat(det.querySelector(".cf-conds-nc"))) && !!det.querySelector("[data-ncattestreject]"));
   const dlg = doc.getElementById("cplfund-maildlg");
   check("D0c0: …and opens the response email for the attestation, signed by the CPL Initiative team",
     !!dlg && dlg.textContent.indexOf("noncredit attestation for " + FY + " accepted for ") >= 0 &&

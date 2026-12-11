@@ -205,7 +205,7 @@ check("D3: the hovers say how the target was reached and what remains",
 check("D4: the reported figure is not a row of the table",
   !d1.all.some((n) => /Reported, not funded/.test(flat(n))));
 check("D5: the conditions line shows the noncredit share's own, with the published Lead's name and title",
-  /Noncredit share:/.test(flat(d1.first)) && /Noncredit CPL Lead published/.test(flat(d1.first)) &&
+  /Noncredit share:/.test(flat(d1.first)) && /Noncredit Lead on file/.test(flat(d1.first)) &&
   /Noncredit CPL Lead: Jane Doe \(Dean\)/.test(flat(d1.first)) && !/[Ss]trike/.test(flat(d1.first)));
 const d2 = openDrill(win, doc, "c:Santa Barbara");
 const c2 = readCells(keys, d2.rows.filter((r) => r.classList.contains("cplfund-ncoutrow"))[0]);
@@ -214,7 +214,7 @@ check("D6: a held noncredit share reads gray in its Curr cells while the credit 
 const dn = openDrill(win, doc, "c:NOCE");
 check("D7: a standalone's expand is its noncredit outcomes under a band of their own, its conditions the noncredit lane's",
   /^Noncredit outcomes/.test(flat(dn.band)) && dn.rows.length === 2 && dn.rows.every((r) => r.classList.contains("cplfund-ncoutrow")) &&
-  /Confirmation not yet on file/.test(flat(dn.first)) && /Noncredit CPL Lead not yet attested/.test(flat(dn.first)) &&
+  /Confirmation not yet on file/.test(flat(dn.first)) && /Noncredit Lead not yet on file/.test(flat(dn.first)) &&
   !/[Ss]trike/.test(flat(dn.first)));
 const ds = openDrill(win, doc, "sys");
 const sysOut = ds.rows.filter((r) => r.classList.contains("cplfund-ncoutrow"));

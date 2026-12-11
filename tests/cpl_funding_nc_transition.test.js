@@ -101,8 +101,9 @@ check("3a: fixture: the migration's table has its 24 columns", tableCols.length 
     k.n === t.n && k.of === t.of);
   check("6e: the card names the privacy rule in words", /No staff names are collected or shown/.test(card.textContent));
   const det = drill(window, doc, "Laney");
-  check("1a: the college whose Lead shows in MAP gets no Attest word, and still gets Report transition support",
-    !!det && !det.querySelector("[data-ncattestopen]") && !!det.querySelector('[data-nctransopen="Laney"]') &&
+  // Since Sam's mock (2026-12-11) the attestation serves Priority 2, so the Lead in MAP no longer removes its word.
+  check("1a: the college whose Lead shows in MAP gets Attest for Priority 2, and still gets Report transition support",
+    !!det && !!det.querySelector("[data-ncattestopen]") && !!det.querySelector('[data-nctransopen="Laney"]') &&
     det.querySelector('[data-nctransopen="Laney"]').className.indexOf("cplfund-nctrans-go") >= 0);
   check("5a: no name or email from the database reaches the public DOM, review rows present",
     doc.body.innerHTML.indexOf(SECRET_NAME) < 0 && doc.body.innerHTML.indexOf(SECRET_EMAIL) < 0 &&

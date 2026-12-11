@@ -128,7 +128,7 @@ function hiddenKeys(doc) {
   const det = openDrill(window, doc, "c:" + COLLEGE).first;
   const nc = flat(det && det.querySelector(".cf-conds-nc"));
   check("2a ⭐ the noncredit share's condition names the Noncredit CPL Lead; the strike-team checkbox is gone",
-    /Noncredit CPL Lead not yet attested/.test(nc) && !/[Ss]trike/.test(nc) && !/coordinator/i.test(nc));
+    /Noncredit Lead not yet on file/.test(nc) && !/[Ss]trike/.test(nc) && !/coordinator/i.test(nc));
   check("2b one noncredit condition gates the share: the Lead",
     T._alloc(COLLEGE).nc_gate_blocked === true && /Noncredit CPL Lead named and published/.test(consumerSrc) &&
     !/Noncredit CPL coordinator/.test(consumerSrc));
@@ -137,8 +137,9 @@ function hiddenKeys(doc) {
   doc.querySelector('[data-ncattestwrap] [data-ncattestfield="email"]').value = "dean@college.edu";
   click(window, doc.querySelector("[data-ncattestwrap] [data-ncattestemailgo]"));
   const wrap = doc.querySelector("[data-ncattestwrap]");
-  check("2c the attestation names the Lead and has the Lead meet regularly with the CPL Coordinator",
-    /The Noncredit CPL Lead/.test(flat(wrap)) && /meets regularly with the college's CPL Coordinator/.test(flat(wrap)) &&
+  // Sam's mock, 2026-12-11: the attestation now serves Priority 2 and names no lead.
+  check("2c the attestation's second step is Priority 2 and names no lead",
+    /Priority 2 Attestation/.test(flat(wrap)) && !/The Noncredit CPL Lead/.test(flat(wrap)) &&
     !/strike team/i.test(flat(wrap)));
 }
 

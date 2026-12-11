@@ -320,6 +320,10 @@
     "@media (max-width: 560px) { .cf-conds { grid-template-columns: minmax(0, 1fr); } }",
     ".cf-conds-h { font-weight: 700; color: var(--text-strong); }",
     ".cf-cond { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; color: var(--text-strong); }",
+    // Each item, with its link, in a thin gray box (Sam's mock, 2026-12-11): a line, no fill, no bar.
+    ".cf-item { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; max-width: 100%; min-width: 0;" +
+      " box-sizing: border-box; border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; }",
+    ".cf-item .cf-cond { min-width: 0; }",
     ".cf-box { position: relative; flex: 0 0 auto; box-sizing: border-box; width: 14px; height: 14px;" +
       " border: 1.5px solid var(--text-body); border-radius: 2px; background: var(--surface-opaque);" +
       " -webkit-print-color-adjust: exact; print-color-adjust: exact; }",
@@ -1276,6 +1280,19 @@
     // The confirmation form fits the visible part of a table that scrolls sideways on a phone, as the attestation does (2026-10-28).
     ".cplfund-optin-form:not(.cplfund-ncattest) { max-width: min(640px, calc(100cqi - 44px)); position: sticky; left: 26px; box-sizing: border-box; }",
     ".cplfund-ncattest-intro { margin: 0 0 8px; }",
+    // The Priority 2 step (Sam's mock, 2026-12-11).
+    ".cplfund-ncp2 { margin: 8px 0; }",
+    ".cplfund-ncp2-h { margin: 0 0 4px; font-size: 1rem; font-weight: 700; color: var(--text-strong); }",
+    ".cplfund-ncp2-lede { margin: 0 0 6px; color: var(--text-body); }",
+    ".cplfund-ncp2-list { margin: 0 0 10px; padding-left: 22px; color: var(--text-body); }",
+    ".cplfund-ncp2-list li { margin: 4px 0; }",
+    ".cplfund-ncp2 > label { display: flex; flex-direction: column; gap: 3px; margin: 0 0 8px; font-size: .86rem; color: var(--text-body); }",
+    ".cplfund-ncp2 textarea { width: 100%; box-sizing: border-box; font-family: inherit; font-size: .86rem; color: var(--text-body);" +
+      " background: var(--surface-opaque); border: 1px solid var(--border-strong); border-radius: 6px; padding: 6px 8px; }",
+    ".cplfund-ncp2 textarea:focus { border-color: var(--gold-accent); }",
+    ".cplfund-ncp2 .cplfund-ncattest-grid { margin: 0 0 8px; }",
+    ".cplfund-ncp2 > .cplfund-ncp2-ok { flex-direction: row; align-items: flex-start; gap: 8px; }",
+    ".cplfund-ncp2-ok input { width: 20px; height: 20px; margin: 0; flex: 0 0 auto; }",
     ".cplfund-ncattest-set { border: 0; margin: 0 0 8px; padding: 0; min-width: 0; }",
     ".cplfund-ncattest-set legend { font-size: .8rem; font-weight: 600; color: var(--navy-secondary); padding: 0; margin-bottom: 4px; }",
     ".cplfund-ncattest-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 8px 12px; }",
@@ -2512,8 +2529,11 @@
     if (ncCoordShown()) {
       // TWO WAYS TO MEET IT (Sam, in session 2026-11-09): the attestation names the lead, or the Noncredit CPL Lead
       // role is on the college's MAP landing page, read live and written nowhere.
-      list.push({ kind: "nc_coord", met: inMap || (standing && !!String(att.coordinator_name || "").trim()),
-        pending: inMap ? false : pending, label: NC_COORD_REQ, auto: "nc", via: inMap ? "map" : "" });
+      // ON FILE, AS THE CPL COORDINATOR IS (Sam's mock, 2026-12-11): the Noncredit CPL Lead role in MAP. No new
+      // attestation names a lead; an accepted lead attestation from before the change still stands for its year.
+      var legacy = standing && !ncAttestIsP2(att) && !!String(att.coordinator_name || "").trim();
+      list.push({ kind: "nc_coord", met: inMap || legacy,
+        pending: inMap || legacy ? false : pending, label: NC_COORD_REQ, auto: "nc", via: inMap ? "map" : legacy ? "attest" : "" });
     }
     if (ncTeamShown()) list.push({ kind: "nc_team", met: inMap || standing, pending: inMap ? false : pending,
       label: NC_TEAM_REQ, auto: "nc", via: inMap ? "map" : "" });
@@ -5140,13 +5160,10 @@
     // both met by the one attestation (S470). S471's draft for Sam to curate.
     { key: "mc_how_nc_coord", how: "nc_coord", title: "Name and publish your Noncredit CPL Lead", rows: 8,
       where: "How to meet it: the Noncredit CPL Lead condition",
-      plain: "The noncredit share of the award asks the college to name a Noncredit CPL Lead, publish that person on " +
-        "its CPL landing page, and have the Lead meet regularly with the college's CPL Coordinator. Until MAP carries " +
-        "the role, the college names the Lead on its noncredit attestation, once each fiscal year.\n\n" +
-        "1. Publish the Lead's name on the college's CPL landing page.\n" +
-        "2. On the Implementation Funding page, open the college's row and press Attest for the noncredit share.\n" +
-        "3. Enter the Lead's name and title, and press Attest.\n\n" +
-        "The Lead's name and title then appear beside the college's conditions, and the condition shows as met." },
+      plain: "The noncredit share of the award asks the college to name a Noncredit CPL Lead and publish that person " +
+        "on its CPL landing page in MAP, as it does its CPL Coordinator. No attestation is needed.\n\n" +
+        "1. In MAP, give the Lead the Noncredit CPL Lead role on the college's CPL landing page.\n" +
+        "2. The condition shows as on file once MAP lists the Lead." },
     { key: "mc_how_nc_team", how: "nc_team", title: "Attest for your noncredit CPL strike team", rows: 10,
       where: "How to meet it: the strike-team attestation condition",
       plain: "An administrator attests once each fiscal year, July to June, that the Noncredit CPL Lead leads a " +
@@ -6442,11 +6459,20 @@
       if (optinPending(college)) return { text: "Awaiting CPL Initiative Confirmation" };
       return { text: (row && row.status === "revoked" ? "Confirmation withdrawn" : "Confirmation not yet on file") + due };
     }
+    // The Noncredit Lead reads as on file or not, as the CPL Coordinator does, and takes no attestation (Sam's
+    // mock, 2026-12-11: "Noncredit Lead not yet on file").
     if (r.kind === "nc_coord") {
-      if (r.via === "map") return { text: "Noncredit CPL Lead in MAP" };
-      if (r.pending) return { text: "Noncredit CPL Lead status pending", pending: true };
-      return { text: r.met ? "Noncredit CPL Lead published"
-        : ncAttestPending(ncAttestOf(college)) ? "Noncredit CPL Lead: Awaiting CPL Initiative Confirmation" : "Noncredit CPL Lead not yet attested" };
+      if (r.pending) return { text: "Noncredit Lead status pending", pending: true };
+      return { text: r.met ? "Noncredit Lead on file" : "Noncredit Lead not yet on file" };
+    }
+    // Priority 2, the noncredit to credit transition commitment, attested on the noncredit attestation (Sam's mock,
+    // 2026-12-11).
+    if (r.kind === "nc_p2") {
+      // The item's label is Sam's (2026-12-11): "Noncredit Priority 2 attestation".
+      if (r.pending) return { text: "Noncredit Priority 2 attestation status pending", pending: true };
+      if (r.met) return { text: "Noncredit Priority 2 attestation on file" };
+      return { text: r.waiting ? "Noncredit Priority 2 attestation: Awaiting CPL Initiative Confirmation"
+        : "Noncredit Priority 2 attestation" };
     }
     if (r.kind === "nc_team") {
       if (r.via === "map") return { text: "Noncredit CPL Lead in MAP" };
@@ -6670,7 +6696,7 @@
     if (ui.verified && ui.email) {
       return '<div class="cplfund-optin-ack" role="status"><p>' + esc(ui.email) +
         (kind === "nc"
-          ? " may attest for " + nm + "&#39;s noncredit share. Once CPL Initiative staff approve the attestation, the Noncredit CPL Lead shows as complete on this dashboard."
+          ? " may attest for " + nm + "&#39;s Priority 2 transition commitment. Once CPL Initiative staff approve the attestation, Priority 2 shows as attested on this dashboard."
           : kind === "nct"
           ? " may report " + nm + "&#39;s transition support. A course or a designated role counts toward Priority 2 once reported; other support counts once CPL Initiative staff confirm it."
           : " may confirm " + nm + "&#39;s participation. Once CPL Initiative staff approve the request, the confirmation shows as complete on this dashboard.") +
@@ -6818,6 +6844,19 @@
   }
   function ncAttestStanding(att) { return !!(att && att.status === "confirmed"); }
   function ncAttestPending(att) { return !!(att && att.status === "self_attested"); }
+  // THE NONCREDIT ATTESTATION NOW SERVES PRIORITY 2 (Sam's mock, 2026-12-11). The table's insert policy
+  // (cna_insert_self) still asks for a lead's name and title, and no column holds Priority 2 yet, so a Priority 2
+  // row carries these two fixed words in those columns: never a person, and the mark that tells it from a lead
+  // attestation filed before the change. The college's description rides lead_assignment (300 characters).
+  var NC_P2_MARK = { name: "Priority 2 transition commitment", title: "Priority 2" };
+  var NC_P2_REQ = "Noncredit Priority 2 attestation: noncredit to credit CPL transition support";
+  function ncAttestIsP2(att) { return !!(att && String(att.coordinator_title || "") === NC_P2_MARK.title); }
+  // The noncredit share's Priority 2 item: shown beside the Lead, never part of the share's gate (ncLaneGate).
+  function ncP2Item(college) {
+    var att = ncAttestOf(college), p2 = ncAttestIsP2(att);
+    return { kind: "nc_p2", label: NC_P2_REQ, pending: !ELIG.ncAttestOk,
+      met: p2 && ncAttestStanding(att), waiting: p2 && ncAttestPending(att) };
+  }
   // An institution whose award carries a noncredit share under the outcomes lane.
   // A table row carries its noncredit award (collegeAlloc's figures ride the shaped row). A ROSTER row does not, and
   // the CSM Workspace's snapshot and the Nudge both pass roster rows: read as given, a credit college's noncredit
@@ -6845,11 +6884,12 @@
   // wrote; the re-read of the published view is the honest confirmation.
   function submitNcAttest(college, form) {
     var fy = fiscalYearOf();
+    // Priority 2 (Sam's mock, 2026-12-11): the fixed mark in the lead columns the insert policy requires, and the
+    // college's description in lead_assignment, the one free-text column the existing payload carries.
     var rec = { college: college, fiscal_year: fy, status: "self_attested", source: "self",
-      coordinator_name: form.coordName, coordinator_title: form.coordTitle,
+      coordinator_name: NC_P2_MARK.name, coordinator_title: NC_P2_MARK.title,
       attestor_name: form.name, attestor_title: form.title, attestor_email: form.email,
-      lead_types: form.leadTypes && form.leadTypes.length ? form.leadTypes : null,
-      lead_assignment: form.assignment || null, lead_meets: form.meets || null };
+      lead_types: null, lead_assignment: form.describe || null, lead_meets: null };
     if (form.title === "Other" && form.titleText) rec.attestor_title_text = form.titleText;
     var keep = function (o) { o.open = true; o.email = form.email; o.verified = true; return o; };
     NCATTEST_UI[college] = keep({ submitting: true });
@@ -6873,23 +6913,18 @@
   // The form's fields into a record, or the first thing wrong with them, in the
   // order the form asks. The same checks as cna_insert_self, so a refused
   // insert is never the first a reader hears of a missing field.
+  // The Priority 2 step (Sam's mock, 2026-12-11): the description, your name and title, and the confirmation.
   function ncAttestFormRead(get) {
     var t = function (k) { return String(get(k) == null ? "" : get(k)).trim(); };
-    var form = { coordName: t("coordName"), coordTitle: t("coordTitle"),
+    var form = { describe: t("describe").slice(0, 300), confirm: !!t("confirm"),
       name: t("name"), title: t("title"), email: t("email"),
-      titleText: t("title") === "Other" ? t("titleText").slice(0, 120) : "",
-      leadTypes: (get("leadTypes") || []).filter(function (v) {
-        return NC_LEAD_TYPES.some(function (o) { return o.val === v; });
-      }), assignment: t("assignment"), meets: t("meets") };
-    if (!form.coordName) return { error: "Please enter the Noncredit CPL Lead's name." };
-    if (!form.coordTitle) return { error: "Please enter the Noncredit CPL Lead's title." };
-    if (!form.leadTypes.length) return { error: "Please check what kind of employee the Noncredit CPL Lead is." };
-    if (!form.assignment) return { error: "Please tell us briefly about the Lead's assignment." };
-    if (!form.meets) return { error: "Please say how often the Lead meets with credit CPL colleagues." };
+      titleText: t("title") === "Other" ? t("titleText").slice(0, 120) : "" };
+    if (!form.describe) return { error: "Please describe how the college has advanced its noncredit and credit CPL efforts." };
     if (!form.name) return { error: "Please enter your name." };
     if (NC_ATTEST_TITLES.map(function (o) { return o.val; }).indexOf(form.title) === -1) return { error: "Please choose your title." };
     if (form.title === "Other" && !form.titleText) return { error: OTHER_TITLE_ASK };
     if (!OPTIN_EMAIL_RE.test(form.email)) return { error: "Please enter a valid college email address (name@college.edu)." };
+    if (!form.confirm) return { error: "Please check the box to confirm the commitment." };
     return { form: form };
   }
   // The CO's writes: Reject, Re-confirm, Remove, keyed by the row's own college
@@ -7469,19 +7504,24 @@
   // hold says so. The primary contact reads from the directory alone, so a
   // public rendering (the explainer, and the tab's public preview) names the
   // coordinator and the page, as the published mirror does.
-  // The published noncredit CPL coordinator (name and title alone; the
-  // attestation's emails stay with the reviewer, as the directory's do).
+  // The Noncredit CPL Lead's line, as the CPL Coordinator's (Sam's mock, 2026-12-11: "Noncredit CPL Lead: none
+  // listed in MAP · CPL landing page"). MAP answers the role as a yes or no, never a name, so the line names a lead
+  // only from an accepted lead attestation filed before the change (name and title alone; its emails stay with the
+  // reviewer). Otherwise it says whether MAP lists one.
   function ncCoordWhoHtml(college) {
-    var att = ncAttestOf(college);
-    if (!att || !String(att.coordinator_name || "").trim()) return "";
-    return '<span class="cf-cond-who">Noncredit CPL Lead: ' + esc(att.coordinator_name) +
-      (att.coordinator_title ? " (" + esc(att.coordinator_title) + ")" : "") + "</span>";
+    var att = ncAttestOf(college), nm = "";
+    if (ncAttestStanding(att) && !ncAttestIsP2(att) && String(att.coordinator_name || "").trim()) {
+      nm = esc(att.coordinator_name) + (att.coordinator_title ? " (" + esc(att.coordinator_title) + ")" : "");
+    } else nm = ncLeadInMap(college) ? "listed in MAP" : "none listed in MAP";
+    return coordWhoHtml(college, "Noncredit CPL Lead: " + nm);
   }
-  function coordWhoHtml(college) {
+  // `lead` swaps the CPL Coordinator's words for the Noncredit CPL Lead's, beside the same landing page link.
+  function coordWhoHtml(college, lead) {
     var k = ELIG.contact[college];
-    if (!k) return "";
-    var parts = ["CPL Coordinator: " + esc(k.coord || "none listed in MAP")];
-    if (k.primaryKnown && !publicMode()) parts.push("Primary CPL contact: " + esc(k.primary || "none listed in MAP"));
+    if (!k && !lead) return "";
+    k = k || { coord: "", primary: "", url: "", primaryKnown: false };
+    var parts = [lead || "CPL Coordinator: " + esc(k.coord || "none listed in MAP")];
+    if (!lead && k.primaryKnown && !publicMode()) parts.push("Primary CPL contact: " + esc(k.primary || "none listed in MAP"));
     var url = httpsUrl(k.url);
     parts.push(url
       ? '<a href="' + esc(url) + '" target="_blank" rel="noopener" aria-label="' +
@@ -7495,12 +7535,13 @@
     var one = function (r) {
       var w = eligReqWords(r, college);
       var tip = ' title="' + esc(stripTags(r.label)) + '"';
-      if (w.pending) return '<span class="cf-cond cf-pending"' + tip + "><span>" + esc(w.text) + "</span></span>";
+      if (w.pending) return '<span class="cf-item"><span class="cf-cond cf-pending"' + tip + "><span>" + esc(w.text) + "</span></span></span>";
       // The coordinator line and the landing page link sit beside the condition
       // met or not (Sam, 2026-11-02: "Add a link to the college landing page next
       // to the CPL Coordinator condition on the college rows").
       var who = r.kind === "coord" && !w.pending ? coordWhoHtml(college)
-        : r.kind === "nc_coord" && r.met ? ncCoordWhoHtml(college) : "";
+        : r.kind === "nc_coord" && !w.pending ? ncCoordWhoHtml(college)
+        : r.kind === "nc_p2" ? '<span class="cf-cond-who">Noncredit to credit CPL transition support</span>' : "";
       // The veteran counts sit NEXT TO the condition, in the small muted type
       // of the coordinator's name, on the same line (his words: "next to").
       var vc = w.counts ? ' <span class="cf-cond-who cf-vetcount">' + esc(w.counts) + "</span>" : "";
@@ -7511,19 +7552,26 @@
       var how = !r.met && howToWordsOn() && HOW_BY_KIND[r.kind]
         ? '<button type="button" class="cplfund-howto-w" data-condhowto="' + esc(r.kind) + '" data-condhowtoc="' +
           esc(college) + '" aria-haspopup="dialog">How to meet it</button>' : "";
-      return '<span class="cf-cond' + (r.met ? " cf-met" : "") + (w.star ? " cf-vet" : "") + '"' + tip + ">" +
+      // Priority 2's word is the attestation's own (the email step, then the Priority 2 step), in its box.
+      if (r.kind === "nc_p2") how = ncP2Open;
+      // Each item sits in its own thin gray box, with its link (Sam's mock, 2026-12-11).
+      return '<span class="cf-item"><span class="cf-cond' + (r.met ? " cf-met" : "") + (w.star ? " cf-vet" : "") + '"' + tip + ">" +
         '<span class="cf-box" aria-hidden="true"></span>' +
         (who ? '<span class="cf-cond-txt"><span>' + esc(w.text) + "</span> " + who + "</span>"
              : "<span>" + esc(w.text) + "</span>") +
         (w.star ? '<span class="cplfund-vstar" role="img" aria-label="Veteran Star" title="Veteran Star">★</span>' : "") +
-        vc + "</span>" + how;
+        vc + "</span>" + how + "</span>";
     };
+    var ncP2Open = ncAttestShown(c) ? ncAttestOpenHtml(c) : "";
     var conds = eligReqList(college).map(one), items = conds.slice(1).join("");
     // The noncredit share's own conditions (Scenario 4), after the
     // institution's: a credit college with a noncredit share meets these for
     // that share alone; a standalone's list above already is this list.
     var ncItems = (!c.nco && ncOutcomesMode() && (c.nc_award || 0) > 0.5) ? ncCondList(college).map(one) : [], ncRow = "";
-    var ncOpen = (ncAttestShown(c) ? ncAttestOpenHtml(c) : "") + ncTransOpenHtml(c);
+    // Priority 2's item follows the noncredit conditions: in the noncredit row, or after a standalone's own list.
+    var p2 = ncAttestShown(c) ? one(ncP2Item(college)) : "";
+    if (ncItems.length) ncItems.push(p2); else items += p2;
+    var ncOpen = ncTransOpenHtml(c);
     var ncCtl = ncAttestShown(c) ? ncAttestCtlHtml(college) : "";
     if (ncItems.length) {
       // Its own row of the grid, so its label and boxes line up under the institution's (Sam, 2026-10-26), and
@@ -7967,6 +8015,16 @@
     { val: "staff", label: "Staff" }, { val: "ft_faculty", label: "FT Faculty" },
     { val: "pt_faculty", label: "PT Faculty" }, { val: "administrator", label: "Administrator" },
   ];
+  // The Priority 2 step's words, Sam's (mock, 2026-12-11). Keep them verbatim.
+  var NC_P2_FORM = {
+    heading: "Priority 2 Attestation",
+    lede: "Confirm commitment of noncredit to credit CPL transition support completed within the funding period, such as:",
+    examples: [
+      "Develop a noncredit CPL course to include CPL exploration and/or CPL documentation to transition students to for-credit pathways or from credit to noncredit certificate programs.",
+      "Adopt a college and career exploration counseling course to include CPL exploration and/or CPL documentation.",
+      "Designate a noncredit counselor or noncredit transition staff member to work directly with the CPL Lead to develop and/or facilitate CPL petitions and requests."],
+    describe: "Please describe how the college has advanced its efforts to create new opportunities through noncredit and credit CPL."
+  };
   // The Attest word rides the Minimum Conditions line, after the Lead's words
   // (Sam, 2026-10-28: "Move the NC attest link up next to the NC checkbox to the
   // right of the label text"). It opens the form below the line and, open,
@@ -7974,26 +8032,27 @@
   function ncAttestOpenHtml(c) {
     var college = c.college;
     if (!ELIG.ncAttestOk || !ncAttestShown(c) || ncAttestOf(college)) return "";
-    // The role in MAP stands in for the whole attestation (Sam, 2026-11-10): the college is offered no form.
-    if (ncLeadInMap(college)) return "";
+    // The attestation now serves Priority 2 (Sam's mock, 2026-12-11), so the Noncredit CPL Lead in MAP no longer
+    // stands in for it.
     var ui = NCATTEST_UI[college] || {};
     if (ui.done) return "";
     return '<button type="button" class="cplfund-optbtn cplfund-ncattest-open" data-ncattestopen="' + esc(college) +
       '" aria-expanded="' + (ui.open ? "true" : "false") + '" title="Once each fiscal year; ' + esc(fiscalYearOf()) +
-      ' is open.">Attest for the noncredit share</button>';
+      ' is open.">Attest for Priority 2</button>';
   }
   function ncAttestAffordanceHtml(c) {
     var college = c.college;
     if (!ELIG.ncAttestOk || !ncAttestShown(c)) return "";
     var att = ncAttestOf(college), ui = NCATTEST_UI[college] || {}, fy = fiscalYearOf();
     if (ui.done) {
-      return '<div class="cplfund-optin cplfund-optin-done" role="status">Thank you. CPL Initiative staff will review the noncredit attestation for ' +
+      return '<div class="cplfund-optin cplfund-optin-done" role="status">Thank you. CPL Initiative staff will review the Priority 2 attestation for ' +
         esc(fy) + " and send a confirmation to " + (ui.email ? esc(ui.email) : "the address you gave") +
-        ". Once they approve it, the Noncredit CPL Lead shows as complete on this dashboard.</div>";
+        ". Once they approve it, Priority 2 shows as attested on this dashboard.</div>";
     }
-    if (ncAttestStanding(att) || ncLeadInMap(college)) return "";
+    if (ncAttestStanding(att)) return "";
     if (ncAttestPending(att)) {
-      return '<div class="cplfund-optin cplfund-optin-note">The noncredit attestation for ' + esc(att.fiscal_year || fy) +
+      return '<div class="cplfund-optin cplfund-optin-note">The ' + (ncAttestIsP2(att) ? "Priority 2" : "noncredit") +
+        " attestation for " + esc(att.fiscal_year || fy) +
         (att.requested_at ? ", received " + esc(isoMdy(att.requested_at)) + "," : "") + " is awaiting CPL Initiative confirmation.</div>";
     }
     if (att) {
@@ -8017,38 +8076,32 @@
         emailStepHtml(college, "ncattest", "nc", ui) + err + '<div class="cplfund-optin-actions">' + cancel + "</div>" +
         supportHtml() + "</div>";
     }
+    // THE SECOND STEP IS PRIORITY 2 (Sam's mock, 2026-12-11; his words, verbatim). The email step above it is
+    // unchanged.
+    var hid = "cplfund-ncp2-h-" + esc(college).replace(/[^A-Za-z0-9_-]/g, "_");
     return '<div class="cplfund-optin cplfund-optin-form cplfund-ncattest" data-ncattestwrap="' + esc(college) + '">' + head +
       emailStepHtml(college, "ncattest", "nc", ui) +
-      // Sam, 2026-10-26 (S491): the intro is his sentence, and the Lead's employee type, assignment and
-      // meetings replace the optional counts, course and exhibits.
-      '<div class="cplfund-optin-note cplfund-ncattest-intro">Complete the items below to qualify for noncredit CPL funding.</div>' +
-      '<fieldset class="cplfund-ncattest-set"><legend>The Noncredit CPL Lead</legend><div class="cplfund-ncattest-grid">' +
-      f("coordName", "Name", 'type="text" maxlength="120" autocomplete="off" placeholder="First Last"') +
-      f("coordTitle", "Title", 'type="text" maxlength="80" autocomplete="off" placeholder="Noncredit CPL Lead"') +
-      '<fieldset class="cplfund-ncattest-wide cplfund-ncattest-types"><legend>The Lead is</legend>' +
-      NC_LEAD_TYPES.map(function (o) {
-        return '<label class="cplfund-ncattest-check"><input type="checkbox" data-ncattestlead="' + esc(o.val) + '"> ' + esc(o.label) + "</label>";
-      }).join("") + "</fieldset>" +
-      '<label class="cplfund-ncattest-wide">Tell us briefly about the assignment' +
-      '<input type="text" maxlength="300" autocomplete="off" placeholder="For example: OT 10 hours per week, or 20% release fall and spring" data-ncattestfield="assignment"></label>' +
-      '<label class="cplfund-ncattest-wide">How often does the Noncredit CPL Lead meet with credit CPL colleagues?' +
-      '<input type="text" maxlength="120" autocomplete="off" placeholder="For example: every two weeks" data-ncattestfield="meets"></label>' +
-      '<p class="cplfund-optin-note cplfund-ncattest-wide">The CPL Coordinator and the Noncredit CPL Lead may be the same person.</p>' +
-      "</div></fieldset>" +
-      '<fieldset class="cplfund-ncattest-set"><legend>You, attesting for the college</legend><div class="cplfund-ncattest-grid">' +
+      '<section class="cplfund-ncp2" aria-labelledby="' + hid + '"><h4 class="cplfund-ncp2-h" id="' + hid + '">' +
+      NC_P2_FORM.heading + "</h4>" +
+      '<p class="cplfund-ncp2-lede">' + esc(NC_P2_FORM.lede) + "</p>" +
+      '<ul class="cplfund-ncp2-list">' + NC_P2_FORM.examples.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+      '<label class="cplfund-ncattest-wide">' + esc(NC_P2_FORM.describe) +
+      '<textarea rows="4" maxlength="300" data-ncattestfield="describe"></textarea></label>' +
+      '<div class="cplfund-ncattest-grid">' +
       f("name", "Your name", 'type="text" maxlength="120" autocomplete="name" placeholder="First Last"') +
       "<label>Your title<select data-ncattestfield=\"title\" data-titlepick>" + titleOpts + "</select></label>" +
       '<label class="cplfund-titletext" data-titletext hidden>Your title at the college<input type="text" data-ncattestfield="titleText" autocomplete="organization-title" maxlength="120" placeholder="For example: Dean of Instruction"></label>' +
-      "</div></fieldset>" + err +
+      "</div>" +
+      '<label class="cplfund-ncattest-check cplfund-ncp2-ok"><input type="checkbox" data-ncattestfield="confirm"> I confirm ' +
+      esc(nm) + "&#39;s commitment to noncredit to credit CPL transition support, completed within the " + esc(fy) +
+      " funding period.</label></section>" + err +
       '<div class="cplfund-optin-actions">' +
       '<button type="button" class="cplfund-optbtn cplfund-optin-submit" data-ncattestsubmit="' + esc(college) + '"' +
-      (ui.submitting ? " disabled" : "") + ">" + (ui.submitting ? "Submitting…" : "Attest") + "</button>" + cancel +
+      (ui.submitting ? " disabled" : "") + ">" + (ui.submitting ? "Submitting…" : "Submit attestation") + "</button>" + cancel +
       (ui.error ? ' <span class="cplfund-warn-text">The attestation was not recorded. Please try again, or email ' + SUPPORT_EMAIL + " for technical support.</span>" : "") +
       "</div>" +
       '<div class="cplfund-optin-note">By submitting, you attest that you are an administrator of ' + esc(nm) +
-      ", that the Noncredit CPL Lead named above is published on the college&#39;s CPL landing page, and that the Lead " +
-      (ncTeamShown() ? "leads a strike team for noncredit CPL in " : "meets regularly with the college&#39;s CPL Coordinator in ") +
-      esc(fy) + ". The Lead&#39;s name and title appear publicly beside the college&#39;s conditions once the attestation is accepted. Your name, your email and the Lead&#39;s assignment go to the Chancellor&#39;s Office alone. CPL Initiative staff review each attestation and email a confirmation once they approve it.</div>" +
+      ". Your name, your email and the college&#39;s description go to the Chancellor&#39;s Office alone. CPL Initiative staff review each attestation and email a confirmation once they approve it.</div>" +
       supportHtml() + "</div>";
   }
   // The CO's view of the attestation, on the Minimum Conditions line: who
@@ -8060,7 +8113,8 @@
     if (!att) return "";
     var rev = ncAttestReviewOf(college), bits = [];
     if (rev) {
-      bits.push("Noncredit attestation " + esc(att.fiscal_year || "") + " by " +
+      var p2 = ncAttestIsP2(att);
+      bits.push((p2 ? "Priority 2 attestation " : "Noncredit attestation ") + esc(att.fiscal_year || "") + " by " +
         whoHtml("nc", college, att.fiscal_year, rev.attestor_name, rev.attestor_title, rev.attestor_email) +
         " &middot; " + esc(rev.attestor_email || ""));
       if (rev.requested_at) bits.push(esc(isoMdy(rev.requested_at)));
@@ -8070,9 +8124,9 @@
       if (rev.lead_types && rev.lead_types.length) bits.push("Lead: " + esc(rev.lead_types.map(function (v) {
         var o = NC_LEAD_TYPES.filter(function (x) { return x.val === v; })[0]; return o ? o.label : v; }).join(", ")));
       // The attestation says the Lead is published on the landing page; this checks it.
-      var leadCtx = reqCtxOf("lead", college, att.fiscal_year);
+      var leadCtx = p2 ? null : reqCtxOf("lead", college, att.fiscal_year);
       if (leadCtx) bits.push(landingWords(leadCtx, college, true));
-      if (rev.lead_assignment) bits.push("assignment: " + esc(rev.lead_assignment));
+      if (rev.lead_assignment) bits.push((p2 ? "description: " : "assignment: ") + esc(rev.lead_assignment));
       if (rev.lead_meets) bits.push("meets credit CPL colleagues " + esc(rev.lead_meets));
     }
     var k = esc(college);
@@ -18579,6 +18633,7 @@
           }
           if (k === "email") return (NCATTEST_UI[college] || {}).email || "";
           var el = wrap.querySelector('[data-ncattestfield="' + k + '"]');
+          if (el && el.type === "checkbox") return el.checked ? "yes" : "";
           return el ? el.value : "";
         });
         var errEl = wrap.querySelector("[data-ncattesterr]");
