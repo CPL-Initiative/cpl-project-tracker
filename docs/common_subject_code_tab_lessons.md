@@ -1151,3 +1151,10 @@ Riverside's Colleague is the only other schedule system on file; no other colleg
   drops the 110 pinned Citrus rows). `mid_mapped_readiness_test` check 9 had read a shadowed `keys`.
 - **The Ready-to-remint-as-mapped card (#4444):** counts eligible members only; only paired outlines count toward the
   bar. After the apply: ready 552, pool 2,622, needs text 1,243, held 827, 202 on the bar.
+
+## S793 (SkyLark, Sam's session, 2026-12-11): the statewide MUSC, VNRS and ACCT moves
+
+- **Sam confirmed the unfold rule himself** (it had only been relayed): unfold and await the re-mint, with the top-500, pinned-ready and C-ID/CCN exemptions; net out the Nov 28 re-mint; check WEXP members against the WEXP holds; never change a local subject code; never file by local code alone. One PR per subject, MUSC, then VNRS, then ACCT, each reviewed by COBIx.
+- **MUSC:** #4572 merged the 16 decisions and the dry run; #4578 (`.apply`) and #4581 (the unfold apply, 24 courses, alias map in `ALIAS_MAPS`, a 3-pointer delete) are open.
+- **Count to the root.** VNRS's dry run (#4579) finds 125 courses in other-discipline folds, not the 74 first counted, because `merge_into` is followed to the root; 80 unfold, 24 exempt, 21 held.
+- **ACCT waits** for VNRS and for COBIx's full 567-id top-500 list (asked on #4572).

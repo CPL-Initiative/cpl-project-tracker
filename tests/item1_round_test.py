@@ -123,7 +123,9 @@ if os.path.exists(I.OUT_B):
     check(B.NOT_IN_CATALOG.get("D") == ("coci_only_not_in_catalog", 20), "letter D is coci_only_not_in_catalog, bar 20")
     check(I.B_WORDS.lower() in B.FLAG_WORDS["coci_only_not_in_catalog"].lower(), "the flag reads as Sam's label")
     nic = B.not_in_catalog_round()
-    d = {k for k, v in nic.items() if v["recommendation"] == "D"}
+    # Less the Calbright catalog round's two D programs (S793), filed apart from bucket b.
+    calbright = {(e["slug"], e["cn"]) for e in json.load(open(B.CALBRIGHT_ROUND, encoding="utf-8"))["programs"]}
+    d = {k for k, v in nic.items() if v["recommendation"] == "D"} - calbright
     mine = {(e["slug"], e["cn"]) for e in b["programs"]}
     check(d == mine - {k for k, v in nic.items() if v["recommendation"] != "D"},
           "the census reads every bucket b program as letter D (%d), an earlier round's letter kept" % len(d))

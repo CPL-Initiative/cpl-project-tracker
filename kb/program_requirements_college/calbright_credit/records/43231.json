@@ -4,7 +4,7 @@
  "shape": "noncredit",
  "title": "Project Management",
  "award": "Noncredit program",
- "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=17",
+ "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=47",
  "record_shape": 6,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
@@ -62,25 +62,29 @@
   },
   "arithmetic": {
    "pass": true,
-   "status": "unstated",
-   "computed": null,
-   "stated": null,
-   "against": null,
-   "why": [
-    "the catalog prints no total, no hours and no units"
-   ]
+   "status": "equal",
+   "computed": [
+    260.0,
+    260.0
+   ],
+   "stated": [
+    260.0,
+    260.0
+   ],
+   "against": "program",
+   "why": []
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 0,
+   "program": 4,
    "courses": 0,
-   "count": 0,
+   "count": 4,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": false,
+   "heading_printed": true,
    "heading_without_outcomes": false,
    "pass": true
   },
@@ -99,8 +103,8 @@
    "section_heading": "Project Management",
    "measure": "hours",
    "total_units": {
-    "min": null,
-    "max": null
+    "min": 260,
+    "max": 260
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -117,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply project management methodologies, including project life cycle phases, key project documentation and the impact of organizational factors on project success.",
+    "Effectively manage project meetings, navigate project stakeholders, communicate within the project context and create detailed project reports and plans.",
+    "Apply project planning, including the ability to create project schedules and develop plans for resource allocation, risk management and quality control.",
+    "Analyze and manage key components of a project, including identifying areas that require attention, project scope, budget planning and project deliverables."
+   ],
    "careers": []
   },
   "blocks": [
@@ -133,21 +142,21 @@
     "courses": [
      {
       "code": "BUS520",
-      "units": null,
+      "units": 80,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
       "code": "BUS521",
-      "units": null,
+      "units": 100,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
       "code": "BUS522",
-      "units": null,
+      "units": 80,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
@@ -166,5 +175,99 @@
    "The Continuing Education Modules (Career Readiness micro-credentials) appear to be shared across Calbright programs, not specific to Project Management. They are not recorded."
   ]
  },
- "extracted_run": "39006334571"
+ "extracted_run": "39006334571",
+ "catalog_year": "2026-2027",
+ "catalog_handover": {
+  "session": "S793",
+  "ruling": "Sam, in session, 2026-12-11",
+  "source": {
+   "document": "Calbright College Academic Catalog 2026-2027, effective July 1, 2026",
+   "url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf",
+   "sha256": "2667bbe54b42479edc282bc64af057c13f777579929a7a779f50ed2780962d5f",
+   "pdf_pages": [
+    47,
+    50
+   ],
+   "outcome_pages": [
+    47,
+    48
+   ],
+   "handover": "kb/program_requirements_handover/calbright_credit_2026-27/"
+  },
+  "flag": "source_handover_calbright_catalog_2026_27",
+  "confidence": 90,
+  "coci_status": "Active",
+  "action": "outcomes_hours_measure",
+  "before": {
+   "program": {
+    "measure": "hours",
+    "total_units": {
+     "min": null,
+     "max": null
+    },
+    "outcomes": []
+   },
+   "block_units": [
+    [
+     null,
+     null,
+     null
+    ]
+   ],
+   "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=17",
+   "catalog_year": null,
+   "score": {
+    "measure": "hours",
+    "coverage": {
+     "placed": 3,
+     "listed": 3,
+     "share": 1.0,
+     "missing": [],
+     "unexplained": [],
+     "none_placed": false,
+     "pass": true
+    },
+    "invented": {
+     "count": 0,
+     "codes": [],
+     "flagged": [],
+     "pass": true
+    },
+    "arithmetic": {
+     "pass": true,
+     "status": "unstated",
+     "computed": null,
+     "stated": null,
+     "against": null,
+     "why": [
+      "the catalog prints no total, no hours and no units"
+     ]
+    },
+    "repeated": {
+     "codes": [],
+     "pass": true
+    },
+    "outcomes": {
+     "program": 0,
+     "courses": 0,
+     "count": 0,
+     "not_verbatim": [],
+     "why": [],
+     "heading_printed": false,
+     "heading_without_outcomes": false,
+     "pass": true
+    },
+    "careers": {
+     "count": 0,
+     "not_verbatim": [],
+     "pass": true
+    },
+    "degree": {
+     "status": "n/a"
+    },
+    "pass": true
+   },
+   "extracted_run": "39006334571"
+  }
+ }
 }

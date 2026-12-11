@@ -1,0 +1,161 @@
+{
+ "college": "Calbright College Credit",
+ "control_number": "42338",
+ "shape": "noncredit",
+ "title": "Data Analysis",
+ "award": "Noncredit program",
+ "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=39",
+ "record_shape": 6,
+ "model": null,
+ "stop_reason": null,
+ "usage": null,
+ "cost_usd": 0,
+ "ms": null,
+ "seconds": null,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 2,
+   "listed": 2,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    160.0,
+    160.0
+   ],
+   "stated": [
+    160.0,
+    160.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Data Analysis Program",
+   "measure": "hours",
+   "total_units": {
+    "min": 160,
+    "max": 160
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Apply basic computing, mathematical concepts, and data analysis techniques to work with diverse data sets",
+    "Organize and manage complex data using spreadsheets and SQL",
+    "Evaluate data sets within the domain context and assess their viability for associated projects",
+    "Create data visualizations to tell a story and apply ethical considerations to inform your decision-making processes within the real world"
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Core Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BUS500",
+      "units": 60,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS501",
+      "units": 100,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Filed by hand from the catalog's program page (the S793 hand-over), not a model read. The catalog prints a Core Courses table: every course is required."
+  ]
+ },
+ "extracted_run": "20261211",
+ "catalog_year": "2026-2027",
+ "catalog_handover": {
+  "session": "S793",
+  "ruling": "Sam, in session, 2026-12-11",
+  "source": {
+   "document": "Calbright College Academic Catalog 2026-2027, effective July 1, 2026",
+   "url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf",
+   "sha256": "2667bbe54b42479edc282bc64af057c13f777579929a7a779f50ed2780962d5f",
+   "pdf_pages": [
+    39,
+    41
+   ],
+   "outcome_pages": [
+    39
+   ],
+   "handover": "kb/program_requirements_handover/calbright_credit_2026-27/"
+  },
+  "flag": "source_handover_calbright_catalog_2026_27",
+  "confidence": 90,
+  "coci_status": "Active",
+  "action": "new_record",
+  "before": null
+ }
+}

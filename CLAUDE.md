@@ -147,7 +147,9 @@ already decided about files you read), **exhibit-canonicalization**
    `/checkpoint` above 6** — run it, never offer it (Sam, 2026-09-09):
 
        H=$(ls docs/session_*_handoff.md | sort -V | tail -1)
-       git rev-list --count $(git log -1 --format=%H -- "$H")..HEAD
+       git log --format=%an $(git log -1 --format=%H -- "$H")..HEAD | grep -vc 'github-actions'
+
+   Only human commits count (Sam, 2026-12-10): `github-actions` commits never trip it.
 
    **Run `/checkpoint`; do not improvise one from memory** — an improvised
    checkpoint names a few of its artifacts and still reads as complete. **The
@@ -473,28 +475,30 @@ against, and the toggle history are in
   artifacts; merge, then dispatch `daily-dashboard.yml` and let the runner
   publish. Generated-file conflicts are never resolvable by picking sides.
   Manual artifact commits only when the workflow itself is broken.
-- **Always watch PRs.** Subscribe to activity and follow through — fixing
-  small/clear issues, asking when ambiguous — until merged or closed.
+- **Watch PRs by need (Sam, 2026-12-10).** Subscribe only to a PR waiting on a COBIx verdict, and unsubscribe at
+  merge. Check every other PR once per turn with the search `commenter:cobi-cto updated:>=<today>`; fix small, clear
+  issues and ask when ambiguous, until merged or closed.
 - **The COBIx merge workflow merges; sessions do not (Sam, 2026-12-03, 11:30 AM PT, with `MERGE_BOT_TOKEN`).**
   `cobix-merge.yml` sweeps on each cobi-cto comment, each session Ready comment and each JS tests run, with a backstop
-  cron; never race it with a session merge. A session posts "Ready for COBIx review on <head SHA>" once `test` passes on its head, and names
-  to Sam any cleared PR the workflow holds (funding figures for colleges, `hold`); a migration PR merges on COBIx's No blockers (Sam, 12:59 PM PT).
+  cron; never race it with a session merge. On a high-risk PR a session posts "Ready for COBIx review on <head SHA>" once `test` passes on
+  its head; a low-risk PR needs no Ready line (Sam, 2026-12-10, 5:02 PM PT). It names to Sam any cleared PR the workflow holds (funding figures for colleges, `hold`); a migration PR merges on COBIx's No blockers (Sam, 12:59 PM PT).
 - **COBIx reviews only high-risk PRs (Sam, 2026-12-10).** High-risk: migrations and any `*.sql`, the funding figures
   and text colleges see, a data-write apply path, anything a database-secret workflow triggers on or runs (derived;
   add-only loads excepted), security (auth, RLS, sign-in, reviewer lists, Sierra's Edge Functions), the workflows and
   the gate, or the `cobix-review` label (the one list: `HIGH_RISK_PATHS` in
-  `scripts/cobix_merge.py`). Every other PR merges on green `test` and the Ready line;
+  `scripts/cobix_merge.py`). Every other PR merges once it is not a draft and `test` is green on its head, with no
+  Ready line (a draft means not done yet; COBIx's Blockers on the head still holds it);
   COBIx reviews it after the merge, and a finding becomes a follow-up PR or a `git revert`, never a hold. COBIx hands
   work over as a pushed `cobix/<topic>` branch or a patch comment with its sha256, never a path on its machine. Speed:
-  mark ready and post the Ready line once `test` passes; up to five workers on low-risk PRs with disjoint files; a
+  open a PR as a draft until it is done, then mark it ready; up to five workers on low-risk PRs with disjoint files; a
   follow-up never waits on a review; generated-file and doc-index refreshes are main's job
   ([tiers](docs/reference/branch_policy.md#the-tiered-merge-gate-sam-2026-12-10)).
 - **Every PR merges on its gates, as it stands; Sam's review is not a gate (2026-05-30; Sam, 2026-12-03).** A
   tracker PR merges, in arrival order, once `test` succeeded on its current head and, for a high-risk PR, the newest `cobi-cto` `<!-- cobix -->`
-  comment says "No blockers" and names the current head SHA (a low-risk PR: the Ready line), or a head whose later commits only merged `main` or rebuilt
+  comment says "No blockers" and names the current head SHA (a low-risk PR: not a draft, no Blockers), or a head whose later commits only merged `main` or rebuilt
   generated status files; never on silence, an older head's own change, or another login. It supersedes the signed-in
   Commons rule in scope for the merge. Merge on `clean`, `unstable` or `behind`; never merge `main` in first (only on a
-  real conflict, pushed once), never push to a cleared PR (a follow-up is a new small PR), and no PR commits a generated
+  real conflict, pushed once; the workflow freshens a cleared PR whose `test` failed behind main, Sam, 2026-12-11), never push to a cleared PR (a follow-up is a new small PR), and no PR commits a generated
   status file (`commons_data.json`, `priority_items.json`, `collect_hunts.json`: main builds them). A load runs after the
   merge. Squash; branches auto-delete (never `git push origin --delete`); never force-push `main`. Wording, the COR-wave
   rule, the fast set, the COBIx merge workflow: [`branch_policy`](docs/reference/branch_policy.md#every-tracker-pr-sam-2026-11-30), [Dec 3](docs/reference/branch_policy.md#ending-the-reviewmerge-loop-sam-2026-12-03).
@@ -623,7 +627,8 @@ Read that before a UI rework, a First Light artifact, or a table layout.
   Never a throwaway `/tmp` test — make it guard the *failure mode*. CI's
   `js-tests.yml` is **non-required** and never gates merge-on-green.
 - **Run `bash scripts/check_generated.sh` before a push only when it changes `kb/*.py`, a generator script or
-  `kb/status/` (Sam, 2026-12-10).** Otherwise push and let CI's lints job catch it; `npm test` covers neither.
+  `kb/status/` (Sam, 2026-12-10).** A docs-only push runs `python3 kb/_build_docs_index.py --check`. Otherwise push
+  and let CI's lints job catch it; `npm test` covers neither.
 - **New CSS uses `var(--token)`, never a raw hex.** Missing role → add a token,
   in **both** HTMLs (Rule 4). Derived tints get their own tokens.
 - **Prefer injecting tab CSS from the tab's JS** (the `ensureCerScopeCss()`

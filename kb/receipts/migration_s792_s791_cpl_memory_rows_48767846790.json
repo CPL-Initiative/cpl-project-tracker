@@ -1,0 +1,124 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-10_s792_s791_cpl_memory_rows.sql",
+ "name": "s792_s791_cpl_memory_rows",
+ "version": "20261211105959",
+ "sha256": "21db4dd84ef3d0a4b84e454d618bfe25abe916fb69eb0d91362a5fa774c449e3",
+ "run": "48767846790",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.cpl_memory": 11
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.cpl_memory": "public.cpl_memory_backup_m20261211105959"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source",
+  "declared_max": {
+   "public.cpl_memory": {
+    "max": 11,
+    "key": [
+     "slug"
+    ],
+    "literal_rows": 11
+   }
+  },
+  "max_note": "add-only: any count from 0 to the max loads; each skipped row is named with its reason under load.skipped; rows past the max went to public.load_overflow, never the live table, and are named under load.overflow"
+ },
+ "status": 201,
+ "response": "[{\"migrate_report\":{\"max\":{\"public.cpl_memory\":11},\"loaded\":{\"public.cpl_memory\":0},\"skipped\":[{\"key\":{\"slug\":\"d-funding-p2-phrase-opens-review-sam-2026-12-10\"},\"table\":\"public.cpl_memory\",\"reason\":\"key already present\"},{\"key\":{\"slug\":\"d-funding-confirmation-sentence-sam-2026-12-10\"},\"table\":\"public.cpl_memory\",\"reason\":\"key already present\"},{\"key\":{\"slug\":\"m-funding-text-update-applied-s791\"},\"table\":\"public.cpl_memory\",\"reason\":\"key already present\"},{\"key\":{\"slug\":\"p-funding-editor-must-name-its-reader-s791\"},\"table\":\"public.cpl_memory\",\"reason\":\"key already present\"},{\"key\":{\"slug\":\"f-funding-p1-mode-channel-qualifying-types-s791\"},\"table\":\"public.cpl_memory\",\"reason\":\"key already present\"},{\"key\":{\"slug\":\"q-funding-memo-redirect-or-noindex-s791\"},\"table\":\"public.cpl_memory\",\"reason\":\"key already present\"},{\"key\":{\"slug\":\"p-library-earlier-draft-routed-to-edit-s791\"},\"table\":\"public.cpl_memory\",\"reason\":\"key already present\"},{\"key\":{\"slug\":\"m-library-bucket-and-redesign-piece1-s791\"},\"table\":\"public.cpl_memory\",\"reason\":\"key already present\"},{\"key\":{\"slug\":\"m-pages-outage-fixed-s791\"},\"table\":\"public.cpl_memory\",\"reason\":\"key already present\"},{\"key\":{\"slug\":\"m-stale-exhibit-titles-retired-s791\"},\"table\":\"public.cpl_memory\",\"reason\":\"key already present\"},{\"key\":{\"slug\":\"f-cor-readers-cuyamaca-sierra-san-mateo-s791\"},\"table\":\"public.cpl_memory\",\"reason\":\"key already present\"}],\"inserted\":[],\"overflow\":[]}}]",
+ "load": {
+  "max": {
+   "public.cpl_memory": 11
+  },
+  "loaded": {
+   "public.cpl_memory": 0
+  },
+  "skipped": [
+   {
+    "key": {
+     "slug": "d-funding-p2-phrase-opens-review-sam-2026-12-10"
+    },
+    "table": "public.cpl_memory",
+    "reason": "key already present"
+   },
+   {
+    "key": {
+     "slug": "d-funding-confirmation-sentence-sam-2026-12-10"
+    },
+    "table": "public.cpl_memory",
+    "reason": "key already present"
+   },
+   {
+    "key": {
+     "slug": "m-funding-text-update-applied-s791"
+    },
+    "table": "public.cpl_memory",
+    "reason": "key already present"
+   },
+   {
+    "key": {
+     "slug": "p-funding-editor-must-name-its-reader-s791"
+    },
+    "table": "public.cpl_memory",
+    "reason": "key already present"
+   },
+   {
+    "key": {
+     "slug": "f-funding-p1-mode-channel-qualifying-types-s791"
+    },
+    "table": "public.cpl_memory",
+    "reason": "key already present"
+   },
+   {
+    "key": {
+     "slug": "q-funding-memo-redirect-or-noindex-s791"
+    },
+    "table": "public.cpl_memory",
+    "reason": "key already present"
+   },
+   {
+    "key": {
+     "slug": "p-library-earlier-draft-routed-to-edit-s791"
+    },
+    "table": "public.cpl_memory",
+    "reason": "key already present"
+   },
+   {
+    "key": {
+     "slug": "m-library-bucket-and-redesign-piece1-s791"
+    },
+    "table": "public.cpl_memory",
+    "reason": "key already present"
+   },
+   {
+    "key": {
+     "slug": "m-pages-outage-fixed-s791"
+    },
+    "table": "public.cpl_memory",
+    "reason": "key already present"
+   },
+   {
+    "key": {
+     "slug": "m-stale-exhibit-titles-retired-s791"
+    },
+    "table": "public.cpl_memory",
+    "reason": "key already present"
+   },
+   {
+    "key": {
+     "slug": "f-cor-readers-cuyamaca-sierra-san-mateo-s791"
+    },
+    "table": "public.cpl_memory",
+    "reason": "key already present"
+   }
+  ],
+  "inserted": [],
+  "overflow": []
+ },
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}
