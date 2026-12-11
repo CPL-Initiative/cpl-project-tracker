@@ -1,0 +1,299 @@
+{
+ "_status": "MUSC unfold old->new alias - DRY RUN, not applied",
+ "_at": "2026-12-11",
+ "_scope": "subjects-musc-s793",
+ "_rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+ "_stamp": "awaiting_remint",
+ "_count": 22,
+ "aliases": {
+  "MUSI M1089": {
+   "new_id": "MUSC M1089",
+   "route": "MUSC",
+   "how": "kept number",
+   "retired": true
+  },
+  "MUSI M1360": {
+   "new_id": "MUSC M1360",
+   "route": "MUSC",
+   "how": "kept number",
+   "retired": true
+  },
+  "MUSI M10FZ": {
+   "new_id": "MUSC M10JL",
+   "route": "MUSC",
+   "how": "gap-filled",
+   "retired": true
+  },
+  "MUSI M10GA": {
+   "new_id": "MUSC M10JM",
+   "route": "MUSC",
+   "how": "gap-filled",
+   "retired": true
+  },
+  "MUSI M10GE": {
+   "new_id": "MUSC M10JN",
+   "route": "MUSC",
+   "how": "gap-filled",
+   "retired": true
+  },
+  "MUSI M1576": {
+   "new_id": "MUSC M1576",
+   "route": "MUSC",
+   "how": "kept number",
+   "retired": true
+  },
+  "FMED M1111": {
+   "new_id": "FMED M1111",
+   "splits": [
+    {
+     "new_id": "FMED M1111",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "MUSC M1111",
+     "part": "MUSC",
+     "how": "kept number",
+     "members": [
+      "CCC000612062"
+     ]
+    }
+   ]
+  },
+  "MUSI M1010": {
+   "new_id": "MUSI M1010",
+   "splits": [
+    {
+     "new_id": "MUSI M1010",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "MUSC M1040",
+     "part": "MUSC",
+     "how": "gap-filled",
+     "members": [
+      "CCC000271431"
+     ]
+    }
+   ]
+  },
+  "MUSI M1031": {
+   "new_id": "MUSI M1031",
+   "splits": [
+    {
+     "new_id": "MUSI M1031",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "MUSC M1041",
+     "part": "MUSC",
+     "how": "gap-filled",
+     "members": [
+      "CCC000073971"
+     ]
+    }
+   ]
+  },
+  "MUSI M1090": {
+   "new_id": "MUSI M1090",
+   "splits": [
+    {
+     "new_id": "MUSI M1090",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "MUSC M1090",
+     "part": "MUSC",
+     "how": "kept number",
+     "members": [
+      "CCC000593423"
+     ]
+    }
+   ]
+  },
+  "MUSI M1091": {
+   "new_id": "MUSI M1091",
+   "splits": [
+    {
+     "new_id": "MUSI M1091",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "MUSC M1091",
+     "part": "MUSC",
+     "how": "kept number",
+     "members": [
+      "CCC000637562"
+     ]
+    }
+   ]
+  },
+  "MUSI M1096": {
+   "new_id": "MUSI M1096",
+   "splits": [
+    {
+     "new_id": "MUSI M1096",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "MUSC M1096",
+     "part": "MUSC",
+     "how": "kept number",
+     "members": [
+      "CCC000637428"
+     ]
+    }
+   ]
+  },
+  "MUSI M10QL": {
+   "new_id": "MUSC M10QL",
+   "route": "MUSC",
+   "how": "kept number",
+   "retired": true
+  },
+  "MUSI M11MU": {
+   "new_id": "MUSC M11MU",
+   "route": "MUSC",
+   "how": "kept number",
+   "retired": true
+  },
+  "MUSI M1268": {
+   "new_id": "MUSI M1268",
+   "splits": [
+    {
+     "new_id": "MUSI M1268",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "MUSC M1268",
+     "part": "MUSC",
+     "how": "kept number",
+     "members": [
+      "CCC000587656",
+      "CCC000591512"
+     ]
+    }
+   ]
+  },
+  "MUSI M12GY": {
+   "new_id": "MUSC M12GY",
+   "route": "MUSC",
+   "how": "kept number",
+   "retired": true
+  },
+  "MUSI M1330": {
+   "new_id": "MUSI M1330",
+   "splits": [
+    {
+     "new_id": "MUSI M1330",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "MUSC M1330",
+     "part": "MUSC",
+     "how": "kept number",
+     "members": [
+      "CCC000626764"
+     ]
+    }
+   ]
+  },
+  "MUSI M1339": {
+   "new_id": "MUSI M1339",
+   "splits": [
+    {
+     "new_id": "MUSI M1339",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "MUSC M1339",
+     "part": "MUSC",
+     "how": "kept number",
+     "members": [
+      "CCC000637560"
+     ]
+    }
+   ]
+  },
+  "MUSI M1340": {
+   "new_id": "MUSI M1340",
+   "splits": [
+    {
+     "new_id": "MUSI M1340",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "MUSC M1340",
+     "part": "MUSC",
+     "how": "kept number",
+     "members": [
+      "CCC000637561"
+     ]
+    }
+   ]
+  },
+  "MUSI M1394": {
+   "new_id": "MUSI M1394",
+   "splits": [
+    {
+     "new_id": "MUSI M1394",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "MUSC M1394",
+     "part": "MUSC",
+     "how": "kept number",
+     "members": [
+      "CCC000602013"
+     ]
+    }
+   ]
+  },
+  "MUSI M1426": {
+   "new_id": "MUSI M1426",
+   "splits": [
+    {
+     "new_id": "MUSI M1426",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "MUSC M1426",
+     "part": "MUSC",
+     "how": "kept number",
+     "members": [
+      "CCC000602015"
+     ]
+    }
+   ]
+  },
+  "MUSI M1483": {
+   "new_id": "MUSI M1483",
+   "splits": [
+    {
+     "new_id": "MUSI M1483",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "MUSC M1483",
+     "part": "MUSC",
+     "how": "kept number",
+     "members": [
+      "CCC000593425"
+     ]
+    }
+   ]
+  }
+ }
+}

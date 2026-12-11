@@ -1,4 +1,4 @@
-{"schema":1,"college":"Diablo Valley College","slug":"diablo_valley","basis":"live","census_at":"2026-12-10 23:57Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Diablo Valley College","slug":"diablo_valley","basis":"live","census_at":"2026-12-11 12:25Z","correction_rules":true,"programs":[
 {"cn":"19704","title":"Wealth Management","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"38349","title":"Workforce Preparation for People with Barriers to Employment","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"18918","title":"Art Digital Media","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},

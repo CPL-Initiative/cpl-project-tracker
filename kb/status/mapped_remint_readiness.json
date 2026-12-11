@@ -1,6 +1,6 @@
 {
  "_about": "Ready to remint as mapped (#4414; Sam's bar, Dec 8, 2026, 4:12 PM PT). Written by kb/_mid_mapped_readiness.py from unified_courses_members.js, the newest MID outcomes compare and the committed reads under kb/course_outcomes/; no-write. Counts are M-IDs; an M-ID's members are its eligible courses (credit, no C-ID or CCN). The remint runs on #4419's pinned list (kb/reference/mapped_mids.json), not on this file's ready set. held_by.split includes split_pending: Sam's ruled splits whose remint has not run.",
- "members_generated_at": "2026-12-10 00:22",
+ "members_generated_at": "2026-12-11 02:49",
  "compare": "kb/status/mid_outcomes_compare_2026-12-10.json.gz",
  "bar": {
   "districts": 3,

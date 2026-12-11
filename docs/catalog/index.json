@@ -72,7 +72,7 @@
   },
   {
    "blurb": "Distilled, durable, reusable knowledge \u2014 the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).",
-   "count": 619,
+   "count": 620,
    "docs": [
     {
      "created": "2026-08-14",
@@ -2702,6 +2702,25 @@
      "title": "A limit that bounds one side of a union lets the other side drown it",
      "type": "methodology",
      "updated": "2026-08-13"
+    },
+    {
+     "created": "2026-12-11",
+     "governs": [
+      "kb/_course_outcomes_read.py",
+      "tests/chaffey_outline_reader_test.py"
+     ],
+     "path": "docs/kb-notes/methodology-a-live-trial-catches-what-a-clean-fixture-hides.md",
+     "status": "published",
+     "tags": [
+      "methodology",
+      "testing",
+      "fixtures",
+      "readers",
+      "course-outcomes"
+     ],
+     "title": "A live five-record trial catches what a clean fixture hides",
+     "type": "methodology",
+     "updated": "2026-12-11"
     },
     {
      "created": "2026-08-15",
@@ -16996,7 +17015,7 @@
      ],
      "title": "Common Subjects Reference (CSR) \u2014 one Common SUBJ per MQ discipline \u2014 lane state",
      "type": null,
-     "updated": "2026-12-09"
+     "updated": "2026-12-11"
     },
     {
      "created": "2026-08-28",
@@ -17323,7 +17342,7 @@
      ],
      "title": "Program requirements harvest \u2014 lane state",
      "type": null,
-     "updated": "2026-12-10"
+     "updated": "2026-12-11"
     },
     {
      "created": "2026-08-28",
@@ -17465,7 +17484,7 @@
      ],
      "title": "The Commons \u2014 one tracking system for the common references, and a Commons dash \u2014 lane state",
      "type": null,
-     "updated": "2026-12-10"
+     "updated": "2026-12-11"
     },
     {
      "created": "2026-08-28",
@@ -18028,8 +18047,19 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 741,
+   "count": 742,
    "docs": [
+    {
+     "created": "",
+     "governs": [],
+     "n": 794,
+     "path": "docs/session_794_handoff.md",
+     "status": null,
+     "tags": [],
+     "title": "Session 794 handoff (from SkyLark, S793, Dec 11, 2026)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "",
      "governs": [],
@@ -30173,5 +30203,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1661
+ "total": 1663
 }
