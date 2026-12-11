@@ -512,6 +512,69 @@ try:
 except ValueError:
     check("--try on an unknown procedure stops", True)
 
+# ── classifier_run is written on every run (S794) ────────────────────────────
+# The nightly report's classifier_run read null on every run Dec 9 to 10: all 18 waiting titles already held an
+# answer, so run() never called the classifier and wrote null, which also meant "did not run". Each case below runs
+# the whole run hermetically (one queued title, a stand-in classifier) and reads the report.
+_classified, _assigned, _audit = cp.CLASSIFIED, cp.pre.load_assigned, cp.pre.AUDIT_PATH
+_tmp2 = tempfile.mkdtemp()
+cp.pre.load_assigned = lambda: set()
+cp.pre.AUDIT_PATH = os.path.join(_tmp2, "audit.json")
+Q = ["Zqx Widget Practicum Quux", "Zqx Gadget Seminar Quux", "Zqx Gizmo Lab Quux"]
+with open(cp.pre.AUDIT_PATH, "w", encoding="utf-8") as fh:
+    json.dump({"title_cards": [{"raw_title": t, "tags": ["unclassified_in_map"]} for t in Q]}, fh)
+ANS = {"unified_title": "Widget Practicum", "issuing_agency": CCC, "training_agency": None,
+       "confidence_title": 0.95, "confidence_issuer": 0.95, "confidence_trainer": 0.0, "procedures": [],
+       "_notes": ""}
+offered = []
+
+
+def answers(body, key):
+    offered.append(len(body["rows"]))
+    return {"model": "m", "usage": {"input_tokens": 10, "output_tokens": 10},
+            "records": [dict(ANS, raw_title=r["raw_title"]) for r in body["rows"]]}
+
+
+def refuses(body, key):
+    return {"error": "HTTP 500: the Edge Function is down"}
+
+
+def run_with(cache, **kw):
+    cp.CLASSIFIED = os.path.join(_tmp2, "cache.json")
+    with open(cp.CLASSIFIED, "w", encoding="utf-8") as fh:
+        json.dump({"records": cache}, fh)
+    with redirect_stdout(io.StringIO()):
+        return cp.run(dry_run=True, catalog=False, **kw)[0]["classifier_run"]
+
+
+try:
+    cr = run_with({}, classify_n=5, key="k", call=answers)
+    check("a run that offers N titles writes classifier_run with answered and errors",
+          isinstance(cr, dict) and cr["ran"] and cr["offered"] == 3 and cr["asked"] == 3 and cr["answered"] >= 1
+          and cr["titles_answered"] == 3 and cr["error_count"] == 0 and cr["errors"] == []
+          and cr["first_error"] is None and cr["reason"].startswith("ran") and cr["at"], cr)
+    done = {t: dict(ANS, raw_title=t) for t in Q}
+    cr = run_with(done, classify_n=5, key="k", call=answers)
+    check("a run with nothing to classify writes zeros and a reason, never null",
+          isinstance(cr, dict) and cr["ran"] is False and cr["offered"] == 0 and cr["answered"] == 0
+          and cr["error_count"] == 0 and cr["calls"] == 0 and cr["reason"].startswith("nothing to ask") and cr["at"],
+          cr)
+    cr = run_with({}, classify_n=0)
+    check("a run told to classify none says so, with the titles it could have asked",
+          isinstance(cr, dict) and cr["ran"] is False and cr["offered"] == 3 and cr["answered"] == 0
+          and "--classify 0" in cr["reason"], cr)
+    cr = run_with({}, classify_n=5, key="k", call=refuses)
+    check("a run whose every call fails records the error count and the first message",
+          isinstance(cr, dict) and cr["ran"] and cr["answered"] == 0 and cr["error_count"] == cr["calls"] >= 1
+          and cr["first_error"] == "HTTP 500: the Edge Function is down" and cr["reason"].startswith("failed")
+          and cr["errors"][0] == cr["first_error"], cr)
+finally:
+    cp.CLASSIFIED, cp.pre.load_assigned, cp.pre.AUDIT_PATH = _classified, _assigned, _audit
+    shutil.rmtree(_tmp2, ignore_errors=True)
+yml = open(os.path.join(ROOT, ".github", "workflows", "cer-procedures.yml"), encoding="utf-8").read()
+check("the workflow ends red when every classifier call failed",
+      "steps.procedures.outputs.classifier_failed == 'true'" in yml)
+
 # Step 7 of the scheduled sessions page tells the CPL queue routine how to work a request.
 sched = open(os.path.join(os.path.dirname(cp.HERE), "docs", "reference", "scheduled_sessions.md"), encoding="utf-8").read()
 check("the scheduled sessions page tells the routine how to work a request (step 7)",
