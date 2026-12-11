@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-11T18:02:22Z",
+ "written_at": "2026-12-11T18:15:23Z",
  "rows": [
   {
    "key": "requirements",
@@ -355,7 +355,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-10T19:17:50Z",
+    "at": "2026-12-10T21:33:47Z",
     "every_hours": null
    },
    "facts": {
@@ -1198,7 +1198,7 @@
   "source": "credential_reference_data.js"
  },
  "membership": {
-  "cards": 19568,
+  "cards": 19581,
   "missing": 4044,
   "sources": [
    "kb/coci_minted_courses.json",

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-11T18:02:11Z",
+ "written_at": "2026-12-11T18:14:54Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -25283,6 +25283,7 @@
      "words": "read on a branch, not merged (claude/s791-trial-cuyamaca, December 10, 2026)",
      "reads": [
       "kb/course_outcomes/cuyamaca/read_48629663598_p1of1.json",
+      "kb/course_outcomes/cuyamaca/read_48629663598_p1of1.json",
       "kb/course_outcomes/trial_48626250658/read.json"
      ],
      "branch": "claude/s791-trial-cuyamaca",
@@ -25301,9 +25302,11 @@
      "name": "Fullerton College"
     },
     "glendale_community": {
-     "why": "group",
-     "group": "elumen_trial",
-     "words": "eLumen, trial shells",
+     "why": "read_filed",
+     "words": "read filed December 11, 2026, not loaded",
+     "reads": [
+      "kb/course_outcomes/elumen_trial_glendale_s792-glendale/read.json"
+     ],
      "name": "Glendale Community College"
     },
     "hartnell": {
@@ -25331,9 +25334,11 @@
      "name": "Mendocino College"
     },
     "merced": {
-     "why": "group",
-     "group": "elumen_trial",
-     "words": "eLumen, trial shells",
+     "why": "read_filed",
+     "words": "read filed December 11, 2026, not loaded",
+     "reads": [
+      "kb/course_outcomes/elumen_trial_mccd_s792-mccd/read.json"
+     ],
      "name": "Merced College"
     },
     "miracosta": {
