@@ -23,3 +23,9 @@ The gh/, src/ and tree files were left out because they're copies of main at 1e9
 |---|---|
 | /workspace/commons-bots/courses/chaffey-slo-sources-2026-12-10.md | handoffs/20261210/courses/chaffey_slo/chaffey-slo-sources-2026-12-10.md |
 | /workspace/commons-bots/courses/evidence/chaffey_slo_2026-12-10/ (request log, fetch script, parse_report.py, report 225 and 1225 samples) | handoffs/20261210/courses/chaffey_slo/evidence/ |
+
+## Added 6:01 PM PT: Subjects statewide MUSC, VNRS, ACCT ruling
+| Box path | Branch path |
+|---|---|
+| /workspace/subjects/statewide_acct_vnrs_musc.{csv,json,md,py} | handoffs/20261210/subjects/statewide_acct_vnrs_musc/ |
+| (written by COBIx from Sam's 5:54 and 5:59 PM approvals) | handoffs/20261210/subjects/statewide_acct_vnrs_musc/APPROVED_MOVES.md |
