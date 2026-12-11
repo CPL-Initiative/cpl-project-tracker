@@ -1,0 +1,22 @@
+{
+ "_what": "Receipt for kb/migrations/2026-12-11_s793_subjects_musc_unfold_pointers.sql (S793): the MUSC unfold, three bot merge_into rows deleted so Diablo Valley MUSX 221, Antelope Valley MUSC 150C and Rio Hondo MUST 142 leave MUSI M1590, M1620 and M1435 and move whole under MUSC (Sam, in session S793, 2026-12-11; r-unfold-awaiting-remint-sam-2026-12-11; dry run #4572).",
+ "migration": "kb/migrations/2026-12-11_s793_subjects_musc_unfold_pointers.sql",
+ "rollback": "kb/migrations/2026-12-11_s793_subjects_musc_unfold_pointers_rollback.sql",
+ "apply_name": "s793_subjects_musc_unfold_pointers",
+ "table": "public.kb_curation",
+ "field": "merge_into",
+ "shape": "guarded DELETE of three bot rows, all or nothing; the runner backs the rows up first",
+ "declared_rows": "-- declared-rows: public.kb_curation 3 (exact)",
+ "before": {
+  "MUSI M10QL|merge_into": {"value": "MUSI M1590", "reviewer_email": "automerge-titlelane-v1@bot", "reviewed_at": "2026-06-13T17:47:56.243497+00:00"},
+  "MUSI M11MU|merge_into": {"value": "MUSI M1620", "reviewer_email": "automerge-titlelane-v1@bot", "reviewed_at": "2026-06-13T17:47:56.243497+00:00"},
+  "MUSI M12GY|merge_into": {"value": "MUSI M1435", "reviewer_email": "automerge-v1@bot", "reviewed_at": "2026-06-12T22:47:01.69179+00:00"}
+ },
+ "before_source": "value and reviewer_email from the live read kb/subject_unfold_out/2026-12-11/musc/live.json (2026-12-11, about 05:10Z); reviewed_at from the committed overlay kb/coci_curation.json at 3cb91775; the guard re-reads live at apply",
+ "untouched": ["MUSI M10QH, M10QN, M10QO merge_into MUSI M1590 (Golden West MUS G068, LA City MUSIC 231, Cuesta MUS 234 stay in Music)", "MUSI M11YX merge_into MUSI M1620 (East LA MUSIC 248 stays in Music)", "MUSI M10FZ, M10GA, M10GE merge_into MUSI M1576 (the fold moves whole; supabase-rekey.yml re-keys both ends)"],
+ "order": "apply this file first, then dispatch supabase-rekey.yml with alias_map_path=kb/subject_unfold_out/2026-12-11/musc/alias_map.json",
+ "expected_after": "the three courses sit on MUSC M10QL, MUSC M11MU and MUSC M12GY with no merge pointer after the re-key, the next curation sync and the daily build",
+ "undo": "kb/migrations/2026-12-11_s793_subjects_musc_unfold_pointers_rollback.sql, or restore from kb_curation_backup_m<version>",
+ "live_before_read": "kb/subject_unfold_out/2026-12-11/musc/live.json: 14 rows, all bot rows",
+ "live_after_read": "outcome not recorded"
+}

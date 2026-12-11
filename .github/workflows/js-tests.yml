@@ -706,6 +706,11 @@ jobs:
       - name: Subject moves and unfold dry run (S793, kb/_subject_unfold.py)
         if: matrix.shard == 5
         run: python3 tests/subject_unfold_s793_test.py
+      # The MUSC unfold applied (S793): pointers reconcile (drop, re-key with the fold, stay), the fresh read gates,
+      # no whole-moved id is left, the 24 pulled courses sit under MUSC with awaiting_remint, held and exempt never move.
+      - name: MUSC unfold apply (S793, kb/_subject_unfold_apply.py)
+        if: matrix.shard == 5
+        run: python3 tests/subject_unfold_apply_s793_test.py
       # Subjects job 6, Sam-approved 2026-12-03 (S771): 134 codes from the approved note, 131 filed and 3 held where a
       # fold would carry the save onto another code; the SQL rebuilds from the CSV and every row reads back. Pure stdlib.
       - name: Subjects job 6 saves (2026-12-03, kb/_file_subjects_job6_saves.py)
