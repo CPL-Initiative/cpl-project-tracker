@@ -2225,6 +2225,10 @@ def chaffey_outline_parse(page_html: str) -> dict:
     m = CHAFFEY_ENTITY_TITLE.match(_ws(title.text())) if title is not None else None
     out["code_printed"] = chaffey_code(m.group(1)) if m else None
     out["title_printed"] = m.group(2)[:160] if m else ""
+    if out["title_printed"]:
+        # The catalog list's entry text runs the title into its TOP-code and transfer lines (trial 48716654993
+        # filed "TOP Code: 050200 - Transfer Status: ..." as ACCTG 1A's title); the report prints the title alone.
+        out["title"] = out["title_printed"]
     out["sections_printed"] = [h for h in sec if h in (CHAFFEY_SLO_HEAD, CHAFFEY_OBJ_HEAD)]
     return out
 
@@ -2277,6 +2281,8 @@ def chaffey_pdf_parse(pages: list[str]) -> dict:
     m = CHAFFEY_ENTITY_TITLE.match(first)
     out["code_printed"] = chaffey_code(m.group(1)) if m else None
     out["title_printed"] = m.group(2)[:160] if m else ""
+    if out["title_printed"]:
+        out["title"] = out["title_printed"]
     return out
 
 
