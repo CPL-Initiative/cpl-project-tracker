@@ -415,42 +415,42 @@ ALGO_DESCRIPTIONS = {
 
     # ── MAP Articulation Analysis detail cards ────────────────────
     "exhibit-collaborative": {
-        "source":      "View_ArticulatedMAPExhibits (MAP Custom Reporting Module).",
+        "source":      "Articulation columns: View_ArticulatedMAPExhibits (MAP Custom Reporting Module). Student columns: View_StudentAggregatedValues_APIDataset (MAP Custom Reporting Module), one row per student and college, test students left out.",
         "formula":     "Group rows by Collaborative Type. Count distinct exhibits, rows (credit recs), colleges, and disciplines per group.",
         "assumptions": "Categories: Local (college-specific), CCC Collaborative (statewide faculty workgroup), Industry/Other (anything else).",
         "caveats":     "An exhibit has exactly one Collaborative Type. '%' is each group's share of total credit recs.",
         "last_modified": "2026-04-19",
     },
     "exhibit-by-cpl-type": {
-        "source":      "View_ArticulatedMAPExhibits.",
+        "source":      "Articulation columns: View_ArticulatedMAPExhibits. Student columns: View_StudentAggregatedValues_APIDataset (MAP Custom Reporting Module), one row per student and college, test students left out.",
         "formula":     "Group by CPL Type. Count distinct exhibits, rows (credit recs), and colleges per type.",
         "assumptions": "Six CPL types: Standardized Assessment, Industry Certification, Credit By Exam, Portfolio Review, Military, Other.",
         "caveats":     "Each exhibit belongs to exactly one CPL type.",
         "last_modified": "2026-04-19",
     },
     "exhibit-by-mol": {
-        "source":      "View_ArticulatedMAPExhibits.",
+        "source":      "Articulation columns: View_ArticulatedMAPExhibits. Student columns: View_StudentAggregatedValues_APIDataset (MAP Custom Reporting Module), one row per student and college, test students left out.",
         "formula":     "Group by Mode of Learning code (S/I/A/H/N/M/O/G/P/J). Count exhibits, rows, colleges.",
         "assumptions": "Mode taxonomy defined by CCCCO; each exhibit carries one MoL code.",
         "caveats":     "Codes with very low counts (e.g. Justice-involved learning) reflect limited adoption, not missing data.",
         "last_modified": "2026-04-19",
     },
     "exhibit-by-discipline": {
-        "source":      "View_ArticulatedMAPExhibits.",
+        "source":      "Articulation columns: View_ArticulatedMAPExhibits. Student columns: View_StudentAggregatedValues_APIDataset (MAP Custom Reporting Module), one row per student and college, test students left out.",
         "formula":     "Group by CCC Discipline. Count exhibits, rows (credit recs), courses, colleges, and CCC Collaborative adoptions.",
         "assumptions": "'Not Mapped' = exhibits without a discipline tag.",
-        "caveats":     "~31% of credit recs are Not Mapped — this flags a tagging backlog, not missing articulations.",
+        "caveats":     "Not Mapped (its share is in the table) flags a tagging backlog, not missing articulations.",
         "last_modified": "2026-04-19",
     },
     "exhibit-by-college": {
-        "source":      "View_ArticulatedMAPExhibits.",
+        "source":      "Articulation columns: View_ArticulatedMAPExhibits. Student columns: View_StudentAggregatedValues_APIDataset (MAP Custom Reporting Module), one row per student and college, test students left out.",
         "formula":     "Group rows by Articulation College. Count credit recs (rows), distinct exhibits, disciplines, CCC Collaborative rows, and Industry Certs.",
         "assumptions": "Each row represents one college-to-course articulation of one exhibit.",
         "caveats":     "Credit Recs > Exhibits is expected: one exhibit can articulate to multiple courses at the same college. Known inflation from duplicates in the raw export.",
         "last_modified": "2026-04-19",
     },
     "exhibit-top-50": {
-        "source":      "View_ArticulatedMAPExhibits.",
+        "source":      "Articulation columns: View_ArticulatedMAPExhibits. Student columns: View_StudentAggregatedValues_APIDataset (MAP Custom Reporting Module), one row per student and college, test students left out.",
         "formula":     "Group rows by ExhibitID, sum credit recommendations across all colleges, sort desc, take top 50.",
         "assumptions": "Ranking = total articulation count statewide.",
         "caveats":     "Ties broken by exhibit ID order. Counts reflect raw row counts and can include the known duplicate inflation.",
@@ -458,7 +458,7 @@ ALGO_DESCRIPTIONS = {
     },
 
     "articulations-by-course": {
-        "source":      "kb/coci_articulations.json — earned MAP articulations (View_ArticulatedMAPExhibits) resolved to the unified course-identity layer.",
+        "source":      "Articulation columns: kb/coci_articulations.json — earned MAP articulations (View_ArticulatedMAPExhibits) resolved to the unified course-identity layer. Student columns: not on file yet (see the card notes).",
         "formula":     "Group earned articulations by unified course identity (C-ID/CCN when the row carries a CID Number, else a minted M-ID; multi-M-ID rows disambiguated by local Course Title). Per identity: count colleges that earned it, the modal credit recommendation, linked credential(s), and adoption leverage = peer colleges teaching the same identity that have not yet earned the articulation.",
         "assumptions": "One identity = one common course across colleges. Adoption leverage is a candidate list, not a guarantee — title-consistent membership only.",
         "caveats":     "GE-area articulations are excluded (routed separately). Adoption leverage is suppressed (shown as flagged) for identities marked over_merged, since the cluster may conflate distinct courses and would yield bogus adoption targets.",
@@ -476,7 +476,8 @@ ALGO_DESCRIPTIONS = {
 }
 
 
-def render_algo_details(card_id, params=None, container_style=None):
+def render_algo_details(card_id, params=None, container_style=None,
+                        summary="How this is calculated"):
     """Return a collapsible <details> block with the algorithm description for a card.
     Returns empty string if no description is defined. Always collapsed by default.
 
@@ -526,7 +527,7 @@ def render_algo_details(card_id, params=None, container_style=None):
     style_attr = f' style="{container_style}"' if container_style else ""
     return (
         f'<details class="algo-details"{style_attr}>'
-        f'<summary>How this is calculated</summary>'
+        f'<summary>{summary}</summary>'
         f'<div class="algo-body">'
         + "".join(rows)
         + meta
@@ -4117,6 +4118,7 @@ def render_workplan_charts_html(current_students, sub_pops=None, workplan_goals=
         <script>
         (function() {{
             var D = {data_json};
+            window.CPL_PATH_D = D;  // path_chart.js draws the one combined chart from these series
             var COLORS = {{total:'#1C1C1A',military:'#8B6800',workforce:'#0047AB',apprentice:'#2C601A'}};
             var SERIES = ['total','military','workforce','apprentice'];
             var LABELS = {{total:'Total',military:'Military',workforce:'Workforce',apprentice:'Apprentice'}};
@@ -6656,6 +6658,192 @@ def _classify_exhibit(raw_title, unified_lookup=None, issuer_pick=None):
 
 
 
+# ── Students and units beside the CPL Analytics tables (Sam, 2026-12-10, "t7") ──
+# Each analytics card leads with Applied (Students / Units / Per student) and
+# Transcribed (Students / Units / Per student), then its articulation columns.
+# The only student source is View_StudentAggregatedValues_APIDataset: one row
+# per student and college, so a student is counted once per college, which is
+# how MAP's dash feed counts. NEVER a map_student_credit sum (it double-counts
+# credit recs, 438,113 against 295,093 applied units on 2026-12-07).
+#
+# The student record carries College, CPL Type Description and CPL Mode of
+# Learning. It carries no exhibit, collaborative type, discipline or course, so
+# those cards show "Not on file yet" until a per-student report with those
+# fields exists. Potential students stay in (the feed counts them); test
+# students and test colleges do not.
+#
+# Privacy: this repo and the page are PUBLIC. Suppression happens here, before
+# any HTML is written: a cell under STUDENT_CELL_K students reads "<10" and its
+# units read a dash, and when only one cell in a column is that small, the next
+# smallest is hidden too so it cannot be worked out from the total.
+STUDENT_CELL_K = 10
+STUDENT_MULTI_TYPE = "More than one type"
+STUDENT_MULTI_MODE = "More than one mode"
+STUDENT_NOT_RECORDED = "Not recorded"
+STUDENT_NOT_ON_FILE = "Not on file yet"
+
+
+def _student_yes(v):
+    return str(v if v is not None else "").strip().lower() in ("yes", "true", "1")
+
+
+def _student_float(v):
+    try:
+        return float(str(v if v is not None else "").replace(",", "").strip() or 0)
+    except ValueError:
+        return 0.0
+
+
+def _student_split(v):
+    """MAP joins several values with ' | '. Empty means not recorded."""
+    return {p.strip() for p in str(v or "").split("|") if p.strip()}
+
+
+_MODE_CODE_RE = re.compile(r"\(([A-Z])\)\s*$")
+
+
+def _mode_code(label):
+    """'Self-study, exam preparation, other (S)' -> 'S'; a bare code stays itself."""
+    s = str(label or "").strip()
+    m = _MODE_CODE_RE.search(s)
+    return m.group(1) if m else s
+
+
+def _student_agg():
+    return {"students": 0, "app_stu": 0, "app": 0.0, "tr_stu": 0, "tr": 0.0}
+
+
+def _student_add(a, s):
+    a["students"] += 1
+    if s["app"] > 0:
+        a["app_stu"] += 1
+        a["app"] += s["app"]
+    if s["tr"] > 0:
+        a["tr_stu"] += 1
+        a["tr"] += s["tr"]
+
+
+def _build_student_breakdowns(data):
+    """Aggregate View_StudentAggregatedValues_APIDataset into the student
+    columns of the CPL Analytics cards.
+
+    Returns {"all", "by_type", "by_mode", "by_college", "generated_at"} with raw
+    (unsuppressed) aggregates, or None when the view is missing, repeated or
+    lacks a column we read by name. Callers suppress with
+    _suppress_student_rows before rendering.
+    """
+    ds = None
+    for report in data or []:
+        if report.get("viewName") == "View_StudentAggregatedValues_APIDataset" and report.get("columnValue"):
+            if ds is not None:
+                # A repeated viewName cannot identify a dataset (2026-09-10): read neither.
+                print("  WARNING: student columns skipped — View_StudentAggregatedValues_APIDataset appears twice.")
+                return None
+            ds = report
+    if not ds:
+        return None
+    cm = {c: i for i, c in enumerate(ds.get("columnName", []))}
+    need = ("College", "MAP Internal StudentID", "Applied Credits", "Transcribed Credits")
+    if any(cm.get(n) is None for n in need):
+        print("  WARNING: student columns skipped — the student view lacks one of "
+              + ", ".join(need) + " under the names we read.")
+        return None
+    i_col, i_sid = cm["College"], cm["MAP Internal StudentID"]
+    i_app, i_tr = cm["Applied Credits"], cm["Transcribed Credits"]
+    i_type = cm.get("CPL Type Description")
+    i_mode = cm.get("CPL Mode of Learning")
+    i_test = cm.get("Test Student")
+
+    people = {}
+    for row in ds["columnValue"]:
+        college = str(row[i_col] or "").strip()
+        if not college or college in _TEST_COLLEGES:
+            continue
+        if i_test is not None and _student_yes(row[i_test]):
+            continue
+        sid = str(row[i_sid] or "").strip()
+        key = (college, sid) if sid else (college, id(row))
+        s = people.get(key)
+        if s is None:
+            s = people[key] = {"college": college, "app": 0.0, "tr": 0.0,
+                               "types": set(), "modes": set()}
+        s["app"] += _student_float(row[i_app])
+        s["tr"] += _student_float(row[i_tr])
+        if i_type is not None:
+            s["types"] |= _student_split(row[i_type])
+        if i_mode is not None:
+            s["modes"] |= {_mode_code(m) for m in _student_split(row[i_mode])}
+
+    out = {"all": _student_agg(), "by_type": {}, "by_mode": {}, "by_college": {},
+           "generated_at": ds.get("generatedAt", "")}
+    for s in people.values():
+        _student_add(out["all"], s)
+        _student_add(out["by_college"].setdefault(s["college"], _student_agg()), s)
+        t = (STUDENT_NOT_RECORDED if not s["types"] else
+             next(iter(s["types"])) if len(s["types"]) == 1 else STUDENT_MULTI_TYPE)
+        _student_add(out["by_type"].setdefault(t, _student_agg()), s)
+        m = (STUDENT_NOT_RECORDED if not s["modes"] else
+             next(iter(s["modes"])) if len(s["modes"]) == 1 else STUDENT_MULTI_MODE)
+        _student_add(out["by_mode"].setdefault(m, _student_agg()), s)
+    print(f"  Student columns: {out['all']['students']:,} students, "
+          f"{out['all']['app']:,.2f} applied units, {out['all']['tr']:,.2f} transcribed units")
+    return out
+
+
+def _suppress_student_rows(rows, k=STUDENT_CELL_K):
+    """Mark each row's applied and transcribed cells for k-suppression, in place.
+
+    rows: list of aggregate dicts (one table column set). A cell with 1..k-1
+    students is 'small'. When exactly one cell in a column is small, the next
+    smallest cell in that column is hidden too ('comp'), so the total cannot
+    give the small one away. Rows of None are skipped.
+    """
+    live = [r for r in rows if r]
+    for kind in ("app", "tr"):
+        stu, flag = kind + "_stu", "h_" + kind
+        for r in live:
+            r[flag] = None
+        small = [r for r in live if 0 < r[stu] < k]
+        for r in small:
+            r[flag] = "small"
+        if len(small) == 1:
+            rest = sorted((r for r in live if r[stu] >= k), key=lambda r: r[stu])
+            if rest:
+                rest[0][flag] = "comp"
+    return rows
+
+
+def _student_cells(a):
+    """Six display strings: applied students, units, per student; transcribed
+    students, units, per student. Suppression flags from _suppress_student_rows."""
+    out = []
+    for kind in ("app", "tr"):
+        n, units, flag = a[kind + "_stu"], a[kind], a.get("h_" + kind)
+        if flag == "small":
+            out += ["&lt;10", "—", "—"]
+        elif flag == "comp":
+            out += ["—", "—", "—"]
+        elif n == 0:
+            out += ["0", "—", "—"]
+        else:
+            out += [f"{n:,}", f"{units:,.0f}", f"{units / n:,.1f}"]
+    return out
+
+
+def _student_xlsx(a):
+    """The same six cells for the Excel export: numbers where shown, text where suppressed."""
+    out = []
+    for kind in ("app", "tr"):
+        n, units, flag = a[kind + "_stu"], a[kind], a.get("h_" + kind)
+        if flag == "small":
+            out += ["<10", None, None]
+        elif flag == "comp" or n == 0:
+            out += [None if flag == "comp" else 0, None, None]
+        else:
+            out += [n, round(units, 2), round(units / n, 1)]
+    return out
+
+
 def build_exhibit_analysis_tables(exhibit_data):
     """
     Compute analysis tables from the combined CustomReport JSON.
@@ -6857,6 +7045,11 @@ def build_exhibit_analysis_tables(exhibit_data):
     articulations_by_course = _build_articulations_by_course()
     if articulations_by_course:
         tables["articulations_by_course"] = articulations_by_course
+
+    # ── Students and units beside the articulation columns (t7, 2026-12-10) ──
+    students = _build_student_breakdowns(data)
+    if students:
+        tables["students"] = students
 
     print(f"  Built exhibit analysis tables: {len(tables['by_college'])} colleges, "
           f"{len(tables['by_discipline'])} disciplines, {len(tables['by_cpl_type'])} CPL types, "
@@ -11345,9 +11538,73 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
                 f'border-radius:4px;vertical-align:middle;margin-left:6px;">'
                 f'<div style="width:{w}%;height:100%;background:var(--gold-accent);border-radius:4px;"></div></div>')
 
+    # ── Student columns (t7, 2026-12-10): see _build_student_breakdowns ──
+    stu = tables.get("students")
+
+    def s_tds(cells):
+        return "".join(
+            f'<td class="exhibit-cell-num t7-s{" t7-gs" if i in (0, 3) else ""}">{c}</td>'
+            for i, c in enumerate(cells))
+
+    N_COUNT = ("Applied and transcribed columns count students from the MAP student record, "
+               "each student once per college. Articulation columns count credit "
+               "recommendations from the exhibit file.")
+    N_PER = "Per student is units divided by the students in that column who have units of that kind."
+    N_PRIV = ("Groups with fewer than 10 students show &lt;10, and their units show a dash. "
+              "Where only one group in a column is that small, one more group is hidden with "
+              "a dash so the small one cannot be worked out from the total.")
+
+    def n_nof(what):
+        return (f"Student columns read \u201cNot on file yet\u201d because the MAP student record "
+                f"does not carry {what}. A per-student MAP report with {what}, counting applied "
+                f"and transcribed units once per student, would fill them. The total row is real.")
+
+    def s_total():
+        if not stu:
+            return None, None
+        a = dict(stu["all"])
+        return _student_cells(a), _student_xlsx(a)
+
+    def s_grouped(rows, key_of, groups, n_art, label_of=lambda k: k):
+        """Student aggregates for rows keyed by key_of(row), plus extra rows for
+        keys on the student record that no articulation row carries (More than
+        one type, Not recorded, ...). Suppression runs over everything shown."""
+        norm = lambda k: str(k).strip().lower()
+        gkey = {norm(k): k for k in groups}
+        shown, matched = {}, set()
+        for r in rows:
+            gk = gkey.get(norm(key_of(r)))
+            shown[id(r)] = dict(groups[gk]) if gk is not None else _student_agg()
+            if gk is not None:
+                matched.add(gk)
+        extras = [(k, dict(v)) for k, v in sorted(
+            groups.items(), key=lambda kv: (kv[0] in (STUDENT_MULTI_TYPE, STUDENT_MULTI_MODE, STUDENT_NOT_RECORDED),
+                                            kv[0] == STUDENT_NOT_RECORDED, -kv[1]["students"]))
+            if k not in matched]
+        _suppress_student_rows(list(shown.values()) + [v for _, v in extras])
+        extra_html = "".join(
+            f'<tr class="t7-extra-row"><td class="exhibit-cell-name">{label_of(k)}</td>'
+            + s_tds(_student_cells(v)) + '<td class="exhibit-cell-num">—</td>' * n_art + '</tr>\n'
+            for k, v in extras)
+        extra_x = [[label_of(k)] + _student_xlsx(v) + [None] * n_art for k, v in extras]
+        return shown, extra_html, extra_x
+
+    def s_real(rows, key_of, groups, n_art, notes, lead=1):
+        shown, extra_html, extra_x = s_grouped(rows, key_of, groups, n_art)
+        tot, tot_x = s_total()
+        return {"lead": lead, "cells": lambda r: _student_cells(shown[id(r)]),
+                "xlsx": lambda r: _student_xlsx(shown[id(r)]),
+                "total": tot, "total_xlsx": tot_x, "extra_rows_html": extra_html,
+                "extra_xlsx": extra_x, "notes": notes}
+
+    def s_nof(reason, what, extra_notes=(), lead=1):
+        tot, tot_x = s_total()
+        return {"lead": lead, "nof": reason, "total": tot, "total_xlsx": tot_x,
+                "notes": [N_COUNT, n_nof(what), N_PER] + list(extra_notes)}
+
     # ── Card builder helper ──
     def table_card(card_id, title, subtitle, headers, rows_data, row_renderer,
-                   footer=None, totals_row_html=None, xlsx_rows=None):
+                   footer=None, totals_row_html=None, xlsx_rows=None, student=None):
         """xlsx_rows: optional flat list-of-lists used to pre-generate an
         Excel export at xlsx_export_dir/<card_id>.xlsx. If provided AND
         xlsx_export_dir is set, a download button is rendered in the header.
@@ -11355,13 +11612,83 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
         headers: list of either plain strings (no class — default left-align)
         OR (text, kind) tuples where kind is "num"/"pct"/"name". The kind
         attaches an exhibit-th-<kind> class so the header aligns with its
-        data cells (see CSC-G phase 2)."""
+        data cells (see CSC-G phase 2).
+
+        student (t7, 2026-12-10): optional dict that puts Applied and
+        Transcribed student columns after the first `lead` columns —
+          lead:  how many leading columns (rank, name) come first
+          cells: r -> six display strings (already suppressed), or None
+          nof:   reason text; when set, every body row gets one
+                 "Not on file yet" cell spanning the six columns
+          total: six display strings for the total row (or None)
+          extra_rows_html / extra_xlsx: rows placed before the total row
+          notes: list of small footnote sentences (never a college name)
+        The grouped header row reads Applied / Transcribed / Articulations."""
+        s_cols = ["Students", "Units", "Per student"]
+        if student:
+            lead = student["lead"]
+
+            def _s_tds(cells, total=False):
+                if cells is None:
+                    return (f'<td class="t7-nof" colspan="6">{STUDENT_NOT_ON_FILE}: '
+                            f'{student["nof"]}</td>')
+                return s_tds(cells)
+
+            def _inject(tr_html, cells):
+                # Put the six student cells after the first `lead` cells of a row.
+                pos = 0
+                for _ in range(lead):
+                    pos = tr_html.index("</td>", pos) + len("</td>")
+                return tr_html[:pos] + _s_tds(cells) + tr_html[pos:]
+
+            _base_renderer = row_renderer
+
+            def row_renderer(r):
+                return _inject(_base_renderer(r), None if student.get("nof") else student["cells"](r))
+
+            if totals_row_html and student.get("total") is not None:
+                totals_row_html = _inject(totals_row_html, student["total"])
+            if student.get("extra_rows_html"):
+                totals_row_html = student["extra_rows_html"] + (totals_row_html or "")
+            if xlsx_rows is not None:
+                s_x = [f"{g} {c.lower()}" for g in ("Applied", "Transcribed") for c in s_cols]
+                n_rows = len(rows_data)
+                new_x = []
+                for i, xr in enumerate(xlsx_rows):
+                    if student.get("nof"):
+                        vals = [STUDENT_NOT_ON_FILE] + [None] * 5
+                        if i >= n_rows and student.get("total_xlsx"):
+                            vals = student["total_xlsx"]
+                    elif i < n_rows:
+                        vals = student["xlsx"](rows_data[i])
+                    else:
+                        vals = student.get("total_xlsx") or [None] * 6
+                    new_x.append(list(xr[:lead]) + vals + list(xr[lead:]))
+                xlsx_rows = new_x[:n_rows] + list(student.get("extra_xlsx") or []) + new_x[n_rows:]
+            s_x = [f"{g} {c.lower()}" for g in ("Applied", "Transcribed") for c in s_cols]
+            headers = list(headers[:lead]) + [(h, "num") for h in s_x] + list(headers[lead:])
         def _th(h):
             if isinstance(h, tuple):
                 text, kind = h
                 return f'<th class="exhibit-th-{kind}">{text}</th>'
             return f'<th>{h}</th>'
         header_cells = "".join(_th(h) for h in headers)
+        thead_html = f'<tr>{header_cells}</tr>'
+        if student:
+            # The xlsx header names carry the group ("Applied students"); the page
+            # shows the group once, in the row above.
+            vis = list(headers)
+            for i in range(6):
+                vis[lead + i] = (s_cols[i % 3], "num")
+            n_art = len(vis) - lead - 6
+            thead_html = (
+                '<tr class="t7-groups">'
+                + (f'<th class="t7-grp t7-grp-blank" colspan="{lead}"><span class="t7-sr">Row</span></th>')
+                + '<th class="t7-grp" colspan="3" scope="colgroup">Applied</th>'
+                + '<th class="t7-grp" colspan="3" scope="colgroup">Transcribed</th>'
+                + f'<th class="t7-grp" colspan="{n_art}" scope="colgroup">Articulations</th></tr>'
+                + '<tr class="t7-cols">' + "".join(_th(h) for h in vis) + '</tr>'
+            )
         body_rows = "".join(row_renderer(r) for r in rows_data)
         if totals_row_html:
             body_rows += totals_row_html
@@ -11369,7 +11696,12 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
             f'  <div class="exhibit-card-footer">{footer}</div>\n'
             if footer else ""
         )
-        algo_html = render_algo_details(card_id, params=kpi_params)
+        notes_html = ""
+        if student and student.get("notes"):
+            notes_html = ('  <div class="t7-notes">'
+                          + "".join(f"<p>{n}</p>" for n in student["notes"]) + '</div>\n')
+        algo_html = render_algo_details(card_id, params=kpi_params,
+                                        summary="Calculation and source" if student else "How this is calculated")
         algo_block = f'  <div style="padding:0 1rem 0.8rem;">{algo_html}</div>\n' if algo_html else ""
 
         export_btn = ""
@@ -11391,7 +11723,7 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
                 )
 
         return (
-            f'<div class="exhibit-card" id="{card_id}">\n'
+            f'<div class="exhibit-card{" exhibit-card-t7" if student else ""}" id="{card_id}">\n'
             f'  <div class="exhibit-card-header">\n'
             f'    <div class="exhibit-card-title-row">\n'
             f'      <div>\n'
@@ -11403,11 +11735,12 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
             f'  </div>\n'
             f'  <div class="exhibit-card-body" tabindex="0" role="region" aria-labelledby="{card_id}-title">\n'
             f'    <table class="exhibit-table">\n'
-            f'      <thead><tr>{header_cells}</tr></thead>\n'
+            f'      <thead>{thead_html}</thead>\n'
             f'      <tbody>{body_rows}</tbody>\n'
             f'    </table>\n'
             f'  </div>\n'
             + footer_html
+            + notes_html
             + algo_block
             + f'</div>\n'
         )
@@ -11416,6 +11749,24 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
         """Render a <tr.exhibit-total-row> from a list of (text, css_class) tuples."""
         tds = "".join(f'<td class="{c}">{t}</td>' for t, c in cells)
         return f'<tr class="exhibit-total-row">{tds}</tr>\n'
+
+    def _s_college():
+        rows = tables["by_college"]
+        shown = {id(r): dict(stu["by_college"].get(r["college"]) or _student_agg()) for r in rows}
+        _suppress_student_rows(list(shown.values()))
+        tot, tot_x = s_total()
+        gap = sum(r["credit_recs"] for r in rows) != total_recs
+        notes = [N_COUNT,
+                 "The student total also counts students at colleges in the student record that "
+                 "have no articulations on file, so the rows can add to less than the total.",
+                 N_PER, N_PRIV]
+        if gap:
+            notes.insert(2, f"The credit recommendation rows add to "
+                            f"{sum(r['credit_recs'] for r in rows):,}, not the {total_recs:,} "
+                            f"statewide used for Share; the source does not say where the difference sits.")
+        return {"lead": 2, "cells": lambda r: _student_cells(shown[id(r)]),
+                "xlsx": lambda r: _student_xlsx(shown[id(r)]),
+                "total": tot, "total_xlsx": tot_x, "notes": notes}
 
     # ── 1. By College ──
     total_recs = tables['total_credit_recs']
@@ -11430,7 +11781,7 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
         "Credit Recommendations by College",
         f"{len(tables['by_college'])} articulating colleges | {fmt(total_recs)} total credit recs",
         ["#", ("College", "name"), ("Credit Recs", "num"), ("Exhibits", "num"),
-         ("Disciplines", "num"), ("CCC Collab", "num"), ("Industry Certs", "num"), ("%", "pct")],
+         ("Disciplines", "num"), ("CCC Collab", "num"), ("Industry Certs", "num"), ("Share", "pct")],
         tables["by_college"],
         lambda r: (f'<tr><td>{tables["by_college"].index(r)+1}</td>'
                    f'<td class="exhibit-cell-name">{r["college"]}</td>'
@@ -11439,8 +11790,8 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
                    f'<td class="exhibit-cell-num">{r["disciplines"]}</td>'
                    f'<td class="exhibit-cell-num">{fmt(r["ccc_collaborative"])}</td>'
                    f'<td class="exhibit-cell-num">{fmt(r["industry_certs"])}</td>'
-                   f'<td class="exhibit-cell-pct">{r["pct"]}%{pct_bar(r["pct"])}</td></tr>\n'),
-        footer=f'% = each college\'s share of the {fmt(total_recs)} total credit recommendations statewide',
+                   f'<td class="exhibit-cell-pct">{r["pct"]}%</td></tr>\n'),
+        footer=f'Share is each college\'s part of the {fmt(total_recs)} credit recommendations statewide.',
         totals_row_html=total_row([
             ("Total", ""),
             (f'{len(tables["by_college"])} colleges', "exhibit-cell-name"),
@@ -11458,6 +11809,7 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
         ] + [["Total", f'{len(tables["by_college"])} colleges',
               by_college_totals["credit_recs"], by_college_totals["exhibits"], None,
               by_college_totals["ccc_collaborative"], by_college_totals["industry_certs"], 100]],
+        student=(_s_college() if stu else None),
     )
 
     # ── 2. By Discipline ──
@@ -11472,7 +11824,7 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
         "Credit Recommendations by CCC Discipline",
         f"{len(tables['by_discipline'])} discipline areas",
         [("Discipline", "name"), ("Credit Recs", "num"), ("Exhibits", "num"),
-         ("Courses", "num"), ("Colleges", "num"), ("CCC Collab", "num"), ("%", "pct")],
+         ("Courses", "num"), ("Colleges", "num"), ("CCC Collab", "num"), ("Share", "pct")],
         tables["by_discipline"],
         lambda r: (f'<tr><td class="exhibit-cell-name">{r["discipline"]}</td>'
                    f'<td class="exhibit-cell-num">{fmt(r["credit_recs"])}</td>'
@@ -11480,7 +11832,11 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
                    f'<td class="exhibit-cell-num">{fmt(r["courses"])}</td>'
                    f'<td class="exhibit-cell-num">{r["colleges"]}</td>'
                    f'<td class="exhibit-cell-num">{fmt(r["ccc_collaborative"])}</td>'
-                   f'<td class="exhibit-cell-pct">{r["pct"]}%{pct_bar(r["pct"])}</td></tr>\n'),
+                   f'<td class="exhibit-cell-pct">{r["pct"]}%</td></tr>\n'),
+        student=(s_nof("discipline is not on the student record",
+                       "the discipline of the course each unit was applied to",
+                       ["Not Mapped is exhibits with no discipline tag, which points to a tagging "
+                        "backlog rather than missing articulations."]) if stu else None),
         totals_row_html=total_row([
             ("Total", "exhibit-cell-name"),
             (fmt(by_disc_totals["credit_recs"]), "exhibit-cell-num"),
@@ -11508,13 +11864,20 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
         "Credit Recommendations by CPL Type",
         f"{len(tables['by_cpl_type'])} CPL types",
         [("CPL Type", "name"), ("Credit Recs", "num"), ("Exhibits", "num"),
-         ("Colleges", "num"), ("%", "pct")],
+         ("Colleges", "num"), ("Share", "pct")],
         tables["by_cpl_type"],
         lambda r: (f'<tr><td class="exhibit-cell-name">{r["cpl_type"]}</td>'
                    f'<td class="exhibit-cell-num">{fmt(r["credit_recs"])}</td>'
                    f'<td class="exhibit-cell-num">{fmt(r["exhibits"])}</td>'
                    f'<td class="exhibit-cell-num">{r["colleges"]}</td>'
-                   f'<td class="exhibit-cell-pct">{r["pct"]}%{pct_bar(r["pct"])}</td></tr>\n'),
+                   f'<td class="exhibit-cell-pct">{r["pct"]}%</td></tr>\n'),
+        student=(s_real(tables["by_cpl_type"], lambda r: r["cpl_type"],
+                        stu["by_type"], 4,
+                        [N_COUNT,
+                         "Students sit in the row for the CPL type on their own record. A student "
+                         "with units of more than one type sits in \u201cMore than one type\u201d, so "
+                         "the rows add to the total. Credit recommendations are grouped by the "
+                         "exhibit\u2019s type instead.", N_PER, N_PRIV]) if stu else None),
         totals_row_html=total_row([
             ("Total", "exhibit-cell-name"),
             (fmt(by_cpl_totals["credit_recs"]), "exhibit-cell-num"),
@@ -11538,13 +11901,20 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
         "Credit Recommendations by Mode of Learning",
         f"{len(tables['by_mode_of_learning'])} modes",
         [("Mode of Learning", "name"), ("Credit Recs", "num"), ("Exhibits", "num"),
-         ("Colleges", "num"), ("%", "pct")],
+         ("Colleges", "num"), ("Share", "pct")],
         tables["by_mode_of_learning"],
         lambda r: (f'<tr><td class="exhibit-cell-name">{r["mode"]}</td>'
                    f'<td class="exhibit-cell-num">{fmt(r["credit_recs"])}</td>'
                    f'<td class="exhibit-cell-num">{fmt(r["exhibits"])}</td>'
                    f'<td class="exhibit-cell-num">{r["colleges"]}</td>'
-                   f'<td class="exhibit-cell-pct">{r["pct"]}%{pct_bar(r["pct"])}</td></tr>\n'),
+                   f'<td class="exhibit-cell-pct">{r["pct"]}%</td></tr>\n'),
+        student=(s_real(tables["by_mode_of_learning"], lambda r: _mode_code(r["mode"]),
+                        stu["by_mode"], 4,
+                        [N_COUNT,
+                         "Students sit in the row for the mode on their own record. A student with "
+                         "units from more than one mode sits in \u201cMore than one mode\u201d, so the "
+                         "rows add to the total. A mode no student record carries yet shows 0.",
+                         N_PER, N_PRIV]) if stu else None),
         totals_row_html=total_row([
             ("Total", "exhibit-cell-name"),
             (fmt(by_mol_totals["credit_recs"]), "exhibit-cell-num"),
@@ -11568,14 +11938,18 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
         "CCC Collaborative vs. Local Exhibits",
         "Statewide faculty workgroup articulations vs. individual college articulations",
         [("Category", "name"), ("Credit Recs", "num"), ("Exhibits", "num"),
-         ("Colleges", "num"), ("Disciplines", "num"), ("%", "pct")],
+         ("Colleges", "num"), ("Disciplines", "num"), ("Share", "pct")],
         tables["collaborative_analysis"],
         lambda r: (f'<tr><td class="exhibit-cell-name">{r["category"]}</td>'
                    f'<td class="exhibit-cell-num">{fmt(r["credit_recs"])}</td>'
                    f'<td class="exhibit-cell-num">{fmt(r["exhibits"])}</td>'
                    f'<td class="exhibit-cell-num">{r["colleges"]}</td>'
                    f'<td class="exhibit-cell-num">{r["disciplines"]}</td>'
-                   f'<td class="exhibit-cell-pct">{r["pct"]}%{pct_bar(r["pct"])}</td></tr>\n'),
+                   f'<td class="exhibit-cell-pct">{r["pct"]}%</td></tr>\n'),
+        student=(s_nof("collaborative type is not on the student record",
+                       "the collaborative type of the exhibit behind each unit",
+                       ["Each exhibit has one collaborative type. Share is each group\u2019s part "
+                        "of all credit recommendations."]) if stu else None),
         totals_row_html=total_row([
             ("Total", "exhibit-cell-name"),
             (fmt(by_collab_totals["credit_recs"]), "exhibit-cell-num"),
@@ -11605,6 +11979,11 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
                    f'<td class="exhibit-cell-num">{r["colleges"]}</td>'
                    f'<td>{r["cpl_type"]}</td>'
                    f'<td>{r["discipline"]}</td></tr>\n'),
+        student=(s_nof("exhibit is not on the student record",
+                       "the exhibit ID behind each unit",
+                       ["There is no total row, because students can appear under more than one "
+                        "of these exhibits and a count across the top 50 is not on file yet."],
+                       lead=2) if stu else None),
         xlsx_rows=[
             [i + 1, r["title"], r["credit_recs"], r["courses"], r["colleges"],
              r["cpl_type"], r["discipline"]]
@@ -11651,6 +12030,10 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
                        f'<td>{r["credit_rec"] or "—"}</td>'
                        f'<td>{_abc_cred(r)}</td>'
                        f'<td>{_abc_lev(r)}</td></tr>\n'),
+            student=(s_nof("course identity is not on the student record",
+                           "the unified course identity each unit was applied to",
+                           ["There is no total row, because a count of students across the top "
+                            "50 is not on file yet."], lead=2) if stu else None),
             footer=(f'Earned articulations grouped by unified course identity. '
                     f'Adoption leverage = peer colleges teaching the same course that have not yet earned it. '
                     f'{fmt(n_over)} over-merged identities show leverage as &#9888; flagged (withheld). '
@@ -11695,6 +12078,10 @@ def render_exhibit_analysis_html(tables, kpi_params=None, xlsx_export_dir=None,
         + (extra_bottom_html or '')
         + '    </div>\n'
         '</div>\n'
+        # t7 (2026-12-10): sortable, resizable student-first tables and the one
+        # combined Path to 2030 chart. Both inject their own CSS (tokens only).
+        '<script src="cpl_analytics_tables.js"></script>\n'
+        '<script src="path_chart.js"></script>\n'
     )
 
     return section
