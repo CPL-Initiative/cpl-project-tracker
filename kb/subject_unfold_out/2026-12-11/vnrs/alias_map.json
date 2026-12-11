@@ -1,0 +1,520 @@
+{
+ "_status": "VNRS unfold old->new alias - DRY RUN, not applied",
+ "_at": "2026-12-11",
+ "_scope": "subjects-vnrs-s793",
+ "_rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+ "_stamp": "awaiting_remint",
+ "_count": 43,
+ "aliases": {
+  "NRSR M1054": {
+   "new_id": "VNRS M1054",
+   "route": "VNRS",
+   "how": "kept number",
+   "retired": true
+  },
+  "NRSR M1107": {
+   "new_id": "VNRS M1107",
+   "route": "VNRS",
+   "how": "kept number",
+   "retired": true
+  },
+  "NRSR M1108": {
+   "new_id": "VNRS M1108",
+   "route": "VNRS",
+   "how": "kept number",
+   "retired": true
+  },
+  "NRSR M1109": {
+   "new_id": "VNRS M1109",
+   "route": "VNRS",
+   "how": "kept number",
+   "retired": true
+  },
+  "NRSR M10KM": {
+   "new_id": "VNRS M10KM",
+   "route": "VNRS",
+   "how": "kept number",
+   "retired": true
+  },
+  "NRSR M1229": {
+   "new_id": "VNRS M1229",
+   "route": "VNRS",
+   "how": "kept number",
+   "retired": true
+  },
+  "SURG M10AG": {
+   "new_id": "VNRS M10ER",
+   "route": "VNRS",
+   "how": "gap-filled",
+   "retired": true
+  },
+  "NRSR M10TD": {
+   "new_id": "VNRS M10TD",
+   "route": "VNRS",
+   "how": "kept number",
+   "retired": true
+  },
+  "NRSR M11QA": {
+   "new_id": "VNRS M11QA",
+   "route": "VNRS",
+   "how": "kept number",
+   "retired": true
+  },
+  "NRSR M1248": {
+   "new_id": "VNRS M1248",
+   "route": "VNRS",
+   "how": "kept number",
+   "retired": true
+  },
+  "SURG M1006": {
+   "new_id": "VNRS M1031",
+   "route": "VNRS",
+   "how": "gap-filled",
+   "retired": true
+  },
+  "SURG M10AW": {
+   "new_id": "VNRS M10ES",
+   "route": "VNRS",
+   "how": "gap-filled",
+   "retired": true
+  },
+  "SURG M10BB": {
+   "new_id": "VNRS M10ET",
+   "route": "VNRS",
+   "how": "gap-filled",
+   "retired": true
+  },
+  "DENT M1106": {
+   "new_id": "DENT M1106",
+   "splits": [
+    {
+     "new_id": "DENT M1106",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "VNRS M1106",
+     "part": "VNRS",
+     "how": "kept number",
+     "members": [
+      "CCC000547714"
+     ]
+    }
+   ]
+  },
+  "HLTH M1048": {
+   "new_id": "HLTH M1048",
+   "splits": [
+    {
+     "new_id": "HLTH M1048",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "VNRS M1048",
+     "part": "VNRS",
+     "how": "kept number",
+     "members": [
+      "CCC000345655",
+      "CCC000595815",
+      "CCC000615502"
+     ]
+    }
+   ]
+  },
+  "HTEC M1014": {
+   "new_id": "HTEC M1014",
+   "splits": [
+    {
+     "new_id": "HTEC M1014",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "VNRS M1032",
+     "part": "VNRS",
+     "how": "gap-filled",
+     "members": [
+      "CCC000452857"
+     ]
+    }
+   ]
+  },
+  "HTEC M1045": {
+   "new_id": "HTEC M1045",
+   "splits": [
+    {
+     "new_id": "HTEC M1045",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "VNRS M1045",
+     "part": "VNRS",
+     "how": "kept number",
+     "members": [
+      "CCC000626521"
+     ]
+    }
+   ]
+  },
+  "HTEC M10IP": {
+   "new_id": "VNRS M10IP",
+   "route": "VNRS",
+   "how": "kept number",
+   "retired": true
+  },
+  "NRSR M1021": {
+   "new_id": "NRSR M1021",
+   "splits": [
+    {
+     "new_id": "NRSR M1021",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "VNRS M1033",
+     "part": "VNRS",
+     "how": "gap-filled",
+     "members": [
+      "CCC000553943"
+     ]
+    }
+   ]
+  },
+  "NRSR M1041": {
+   "new_id": "NRSR M1041",
+   "splits": [
+    {
+     "new_id": "NRSR M1041",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "VNRS M1041",
+     "part": "VNRS",
+     "how": "kept number",
+     "members": [
+      "CCC000578209",
+      "CCC000644974"
+     ]
+    }
+   ]
+  },
+  "NRSR M1043": {
+   "new_id": "NRSR M1043",
+   "splits": [
+    {
+     "new_id": "NRSR M1043",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "VNRS M1043",
+     "part": "VNRS",
+     "how": "kept number",
+     "members": [
+      "CCC000501597"
+     ]
+    }
+   ]
+  },
+  "NRSR M1044": {
+   "new_id": "NRSR M1044",
+   "splits": [
+    {
+     "new_id": "NRSR M1044",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "VNRS M1044",
+     "part": "VNRS",
+     "how": "kept number",
+     "members": [
+      "CCC000330219"
+     ]
+    }
+   ]
+  },
+  "NRSR M1057": {
+   "new_id": "NRSR M1057",
+   "splits": [
+    {
+     "new_id": "NRSR M1057",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "VNRS M1057",
+     "part": "VNRS",
+     "how": "kept number",
+     "members": [
+      "CCC000553792"
+     ]
+    }
+   ]
+  },
+  "NRSR M10ET": {
+   "new_id": "VNRS M10EU",
+   "route": "VNRS",
+   "how": "gap-filled",
+   "retired": true
+  },
+  "NRSR M10EY": {
+   "new_id": "VNRS M10EY",
+   "route": "VNRS",
+   "how": "kept number",
+   "retired": true
+  },
+  "NRSR M10UE": {
+   "new_id": "VNRS M10UE",
+   "route": "VNRS",
+   "how": "kept number",
+   "retired": true
+  },
+  "NRSR M10UK": {
+   "new_id": "VNRS M10UK",
+   "route": "VNRS",
+   "how": "kept number",
+   "retired": true
+  },
+  "NRSR M10UM": {
+   "new_id": "VNRS M10UM",
+   "route": "VNRS",
+   "how": "kept number",
+   "retired": true
+  },
+  "NRSR M10UQ": {
+   "new_id": "VNRS M10UQ",
+   "route": "VNRS",
+   "how": "kept number",
+   "retired": true
+  },
+  "NRSR M1101": {
+   "new_id": "NRSR M1101",
+   "splits": [
+    {
+     "new_id": "NRSR M1101",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "VNRS M1101",
+     "part": "VNRS",
+     "how": "kept number",
+     "members": [
+      "CCC000650691"
+     ]
+    }
+   ]
+  },
+  "NRSR M1102": {
+   "new_id": "NRSR M1102",
+   "splits": [
+    {
+     "new_id": "NRSR M1102",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "VNRS M1102",
+     "part": "VNRS",
+     "how": "kept number",
+     "members": [
+      "CCC000210706",
+      "CCC000523152",
+      "CCC000602949",
+      "CCC000644973"
+     ]
+    }
+   ]
+  },
+  "NRSR M1103": {
+   "new_id": "NRSR M1103",
+   "splits": [
+    {
+     "new_id": "NRSR M1103",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "VNRS M1103",
+     "part": "VNRS",
+     "how": "kept number",
+     "members": [
+      "CCC000641077"
+     ]
+    }
+   ]
+  },
+  "NRSR M1105": {
+   "new_id": "NRSR M1105",
+   "splits": [
+    {
+     "new_id": "NRSR M1105",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "VNRS M1105",
+     "part": "VNRS",
+     "how": "kept number",
+     "members": [
+      "CCC000319433",
+      "CCC000578156"
+     ]
+    }
+   ]
+  },
+  "NRSR M1124": {
+   "new_id": "NRSR M1124",
+   "splits": [
+    {
+     "new_id": "NRSR M1124",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "VNRS M1124",
+     "part": "VNRS",
+     "how": "kept number",
+     "members": [
+      "CCC000569693"
+     ]
+    }
+   ]
+  },
+  "NRSR M1144": {
+   "new_id": "NRSR M1144",
+   "splits": [
+    {
+     "new_id": "NRSR M1144",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "VNRS M1144",
+     "part": "VNRS",
+     "how": "kept number",
+     "members": [
+      "CCC000550257"
+     ]
+    }
+   ]
+  },
+  "NRSR M1151": {
+   "new_id": "NRSR M1151",
+   "splits": [
+    {
+     "new_id": "NRSR M1151",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "VNRS M1151",
+     "part": "VNRS",
+     "how": "kept number",
+     "members": [
+      "CCC000646832"
+     ]
+    }
+   ]
+  },
+  "NRSR M1156": {
+   "new_id": "NRSR M1156",
+   "splits": [
+    {
+     "new_id": "NRSR M1156",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "VNRS M1156",
+     "part": "VNRS",
+     "how": "kept number",
+     "members": [
+      "CCC000532801",
+      "CCC000532802",
+      "CCC000532804",
+      "CCC000532805",
+      "CCC000643905",
+      "CCC000643908"
+     ]
+    }
+   ]
+  },
+  "NRSR M1173": {
+   "new_id": "NRSR M1173",
+   "splits": [
+    {
+     "new_id": "NRSR M1173",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "VNRS M1173",
+     "part": "VNRS",
+     "how": "kept number",
+     "members": [
+      "CCC000647179"
+     ]
+    }
+   ]
+  },
+  "NRSR M11EN": {
+   "new_id": "VNRS M11EN",
+   "route": "VNRS",
+   "how": "kept number",
+   "retired": true
+  },
+  "NRSR M11FA": {
+   "new_id": "VNRS M11FA",
+   "route": "VNRS",
+   "how": "kept number",
+   "retired": true
+  },
+  "NRSR M11FO": {
+   "new_id": "VNRS M11FO",
+   "route": "VNRS",
+   "how": "kept number",
+   "retired": true
+  },
+  "RADT M1001": {
+   "new_id": "RADT M1001",
+   "splits": [
+    {
+     "new_id": "RADT M1001",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "VNRS M1034",
+     "part": "VNRS",
+     "how": "gap-filled",
+     "members": [
+      "CCC000576860"
+     ]
+    }
+   ]
+  },
+  "VOCE M1001": {
+   "new_id": "VOCE M1001",
+   "splits": [
+    {
+     "new_id": "VOCE M1001",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "VNRS M1035",
+     "part": "VNRS",
+     "how": "gap-filled",
+     "members": [
+      "CCC000526936"
+     ]
+    }
+   ]
+  }
+ }
+}

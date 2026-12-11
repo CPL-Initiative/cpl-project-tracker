@@ -187,5 +187,28 @@ check(not any(m["college"] == "Citrus College" and m["code"] == "MUS" for m in r
       "Citrus College MUS stays held")
 check(sum(1 for m in rc["moves"] if m["class"] == "MIXED") == 9, "exactly the 9 named MIXED MUSC rows move")
 
+# ── the committed VNRS migration trio (the second PR) ───────────────────────────────────────────────────────────
+f = U.files_for("VNRS")
+with open(os.path.join(ROOT, f["forward"]), encoding="utf-8") as fh:
+    fwd = fh.read()
+with open(os.path.join(ROOT, f["rollback"]), encoding="utf-8") as fh:
+    rb = fh.read()
+with open(os.path.join(ROOT, f["receipt"]), encoding="utf-8") as fh:
+    rc = json.load(fh)
+check(M.count_lint(fwd) == [] and M.count_lint(rb) == [], "the VNRS forward file and its rollback pass the count lint")
+check(rc["rows"] == 25 and rc["rows_md5"] in fwd and rc["cohort_reviewer_email"] == U.COHORT,
+      "the VNRS receipt names 25 rows, the forward file's md5 and the S793 cohort")
+check("common_code' = 'VNRS'" in rb and "reviewer_email = 'subjects-s793@bot'" in rb,
+      "the VNRS rollback deletes only the cohort's VNRS rows")
+check(sum(1 for m in rc["moves"] if m["class"] == "CLEAR") == 24, "all 24 CLEAR VNRS rows move")
+check([(m["college"], m["code"]) for m in rc["moves"] if m["class"] == "MIXED"] == [("Modesto Junior College", "VOCNR")],
+      "the one named MIXED VNRS row (Modesto Junior VOCNR) moves and no other")
+stay = {("college_of_marin", "VOCN"), ("coalinga", "VNPT"), ("porterville", "PTVN"), ("merritt", "V/NUR")}
+check(not any(tuple(m["key"].split(":", 1)[1].split("|")[:2]) in stay for m in rc["moves"])
+      and "SUBJ:merritt|V/NUR" not in fwd and "SUBJ:college_of_marin|VOCN" not in fwd,
+      "the VNRS rows APPROVED_MOVES.md keeps in place get no row")
+check(fwd.count("|credit', 'subject_decision', '") + fwd.count("|whole', 'subject_decision', '") == 25 and fwd.count('"common_code":"VNRS"') == 25,
+      "the VNRS forward file lists 25 rows, each moving to VNRS")
+
 print("\n%d checks, %d failed" % (n[0], len(failures)))
 sys.exit(1 if failures else 0)

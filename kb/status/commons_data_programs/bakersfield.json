@@ -1,4 +1,4 @@
-{"schema":1,"college":"Bakersfield College","slug":"bakersfield","basis":"live","census_at":"2026-12-11 08:45Z","correction_rules":false,"programs":[
+{"schema":1,"college":"Bakersfield College","slug":"bakersfield","basis":"live","census_at":"2026-12-11 12:25Z","correction_rules":false,"programs":[
 {"cn":"09248","title":"Industrial Technology (General)","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"46263","title":"Basic First Aid and CPR","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"30711","title":"Communication","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null}

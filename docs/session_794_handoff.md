@@ -145,3 +145,57 @@ S793 reached the EMERGENCY context threshold after this handoff was written. Don
 - **#4582 (Chaffey title fix):** Ready line posted on 9eb29eb7. After it merges, rerun the 5-course Chaffey trial and confirm `title` equals `title_printed`.
 - **#4567:** main merged in at 942f2980 (allowlist conflict resolved, both sides kept), waiting on test.
 - **Watches to drop or keep:** PR subscriptions #4578, #4579, #4580, #4581, #4582, #4584 and #4585. The 05:49Z check-in has fired.
+
+## Night run (S794n), 2026-12-11
+
+**The 09:12Z firing.** Took the queue lock as `S794n 2026-12-11T09:12Z`, over a stale lock the 07:12Z firing
+(`S792n`) had held since 07:13Z and never released. That firing left no section, branch or comment: outcome not
+recorded (hunt row `hunt-queue-0712z-firing-left-no-record-2026-12-11`, owner Sam). No session was live: the newest
+PR update was 05:53Z and no run was in flight. The dashboard already had a good run on Dec 11 (48724526841). `main`
+was green (JS tests 48746901288 on `4b97e29a`).
+
+**The twelve cleared PRs.** #4552, #4557, #4558, #4559, #4562, #4563, #4564, #4566, #4567, #4579, #4580 and #4581
+each carry COBIx's No blockers on the head and a `test` that failed on what `main` held while it was red (the exhibit
+pairs floor, #4561; the exhibits review list, #4584). A re-run of the failed jobs repeats the old merge with `main`
+and fails the same way (probe: 48718848057 on #4580, attempt 2). So:
+- nine took a fresh run from the `cobix-review` label (each is COBIx-reviewed on its head; #4581's was taken off and
+  put back): 48754079968, 48754082106, 48754086872, 48754089080, 48754091788, 48754094474, 48754097528, 48754100373,
+  48754103276. The label also files each as high-risk; every one already holds its verdict.
+- three GitHub read as `dirty` took `main` once: #4559 (`.apply`, its own file kept, head `30de7782`), #4579 (the
+  lane paragraph, main's text kept, head `b3b53990`), #4566 (both INDEX bullets kept, handoffs 789 to 793 point at
+  794, docs index and audit rebuilt, head `52f3e056`). Each head adds only a merge of `main`.
+- The runs queue one behind another on the runners: at 09:40Z one was in progress and eleven queued. The merge
+  workflow lands each as it turns green; none had merged when this was written. Hunt row
+  `hunt-queue-cleared-prs-wait-on-fresh-test-s794n`.
+
+**Live reads (about 09:20Z).** MUSC moves: 16 rows, md5 `d7d2e433f6f8f80fd2583b39e1896fab`, as the migration's
+read-back expects (Supabase migrate 48740841335). Calbright's catalog records are not applied (10 rows, 0 with
+outcomes): its `.apply` PR follows #4559, which holds the pointer. `program_requirement_records` 19,393;
+`course_outcomes` 129,578. COR waves w2a and w2b both ended in success (48716583029, 48720928723); their receipts'
+live SELECTs were not read.
+
+**Chaffey.** The trial rerun after #4582 passed: run 48753616292 on `claude/s794n-chaffey-trial`, five pages, all
+HTTP 200, title equal to the printed title on each, 17 SLOs, 53 objectives, 5 ACES-ILO lines, 6 Historical entries
+skipped. The full read is run 48755220313 on `claude/s794n-chaffey-read` (883 courses, one part), queued behind the
+test runs at 09:36Z. Next: read its result, then the load with `host=chaffey` (dry run first), the receipt and its
+live SELECT, then the queue verdict fixes. Hunt row `hunt-courses-chaffey-full-read-load-owed`.
+
+**Not run this firing** (hunt row `hunt-collect-s794n-0912z-collection-steps-not-run`): the page finder and lookup,
+rereads, steps 6 to 10, the step-12 stamp, and 112 of the 113 hunt rows due (Calbright's eLumen guest row moved to
+Dec 14 with its Dec 9 result). Drafts left as they are: #4568 (after #4564), #4569 (Clarity's source), #4565, #4535.
+
+**For the next firing, in order:** (1) merged PRs: after #4559's apply runs, open Calbright's `.apply` PR; after
+#4581, its delete's `.apply`, then `supabase-rekey.yml` with the MUSC map; then VNRS. (2) Chaffey's read result and
+load. (3) Take `cobix-review` off any of the nine that is low-risk by its files only if the label holds it.
+
+Mode: single (12 cleared PRs to land, 1 outline host with 883 pages due, program lanes not counted; one session
+because the night's work was landing and one runner read). Serving model: not measured: no get_session; configured:
+claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 09:12-09:50 UTC. Collected: 0/0 rows; outline rows 0.
+Substantive PRs merged: 0. Waiting on COBIx: #4566 @ 52f3e056 (its merge of `main` also rebuilt the docs index and audit; posted on #3358); the
+other eleven hold a verdict and wait on `test`. Hunt rows added: 4.
+
+Memory: one row drafted and not run, `kb/receipts/cpl_memory_s794n_rows_2026-12-11.sql` (`m-collection-s794n-1`); the
+next checkpoint's memory-rows migration carries it. This section's PR is #4586 (ready; it needs its Ready line once
+`test` passes).
+
+Let go: no PR subscription, check-in or artifact watch was taken. The queue lock is released at the end.
