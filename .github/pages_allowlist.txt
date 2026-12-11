@@ -321,6 +321,7 @@ publish comms.js
 publish contracts.js
 publish course_top_consensus.json
 publish cpl-opportunity
+publish cpl_analytics_tables.js
 publish cpl_baccalaureates_data.js
 publish cpl_chat.js
 publish cpl_coci_course_keys.js
@@ -619,6 +620,7 @@ publish nc_learning_partners.js
 publish our_process.js
 publish package.json
 publish partners
+publish path_chart.js
 publish pipeline-diagram.html
 publish pipeline.js
 publish presentations
