@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1685,
-    "bytes": 19816505,
+    "bytes": 19816515,
     "over_budget": 6,
     "handoff_max": 796,
     "always_loaded_files": 1,
@@ -36,7 +36,7 @@
       },
       "lessons": {
         "files": 88,
-        "bytes": 2949238,
+        "bytes": 2949296,
         "over": 1
       },
       "kb_note": {
@@ -46,12 +46,12 @@
       },
       "roadmap_lane": {
         "files": 44,
-        "bytes": 562710,
+        "bytes": 562703,
         "over": 1
       },
       "handoff": {
         "files": 745,
-        "bytes": 6150796,
+        "bytes": 6150755,
         "over": 1
       }
     },
@@ -61,7 +61,7 @@
     },
     "vault": {
       "files": 33846,
-      "bytes": 1927511387,
+      "bytes": 1927511304,
       "heavy_bytes": 1372502465,
       "heavy_share": 0.712,
       "ignore_filters": [

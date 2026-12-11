@@ -1168,8 +1168,8 @@ Riverside's Colleague is the only other schedule system on file; no other colleg
   3 pointers moved from the old ids to the new ones).
 - **The re-key skips a split's kept id.** `kb/_rekey_kb_curation_supabase.py` takes only pairs where `new_id != old_id`,
   so a split that keeps its old id writes nothing for it; count pairs from the map's changed entries, not its length.
-- **An assertion waits for the rebuild.** Asserting Commercial Music's modal code as MUSC in
-  `tests/ccr_rules_g_m_test.py` failed before the re-key and the daily rebuild (the modal read `None`); it stays
-  `in (None, "MUSC")` until `daily-dashboard` rebuilds, then tightens.
+- **Read the helper before tightening a test.** Asserting Commercial Music's modal code as MUSC failed, and after
+  the re-key and the daily rebuild all 54 of its M-IDs read MUSC, so `_build_disc_to_modal_subj4` omits it (it reports
+  only disciplines spanning two or more codes). `None` is the clean state; `in (None, "MUSC")` stays.
 - **A migration header comes from its generator.** The VNRS header line on Crafton Hills VNUR/N (a noncredit code of
   its own, filed whole) went into `render_sql` in `kb/_subject_unfold.py` (#4608), never a hand edit of the SQL.

@@ -44,7 +44,7 @@ Merged: #4590, #4552, #4597, #4598, #4600, #4601, #4603 (Agriculture Safety exem
 `.apply`), #4608 (VNRS migration header from `kb/_subject_unfold.py`), #4609 (sign-in confirm), #4566 (S792
 checkpoint), #4568 (Pasadena). Live: `supabase-migrate` run 48852834554 (MUSC unfold; 0 pointers left on MUSI M10QL,
 M11MU, M12GY); `supabase-rekey.yml` run 48854123845 (9 pairs; 0 person rows). `daily-dashboard` run 48855776356 was
-still rebuilding at 19:45Z.
+passed at 19:48Z.
 
 ## Docs to read, in order
 
@@ -59,9 +59,9 @@ still rebuilding at 19:45Z.
 
 ## Priority workstreams (from the lanes' NEXT lines)
 
-1. **Subjects** (common-subjects-reference NEXT): (1) confirm `daily-dashboard` run 48855776356 ended green and
-   `main`'s lints stayed green; read Commercial Music's modal code, and when it reads MUSC change
-   `tests/ccr_rules_g_m_test.py:445-446` from `in (None, "MUSC")` to `== "MUSC"` (small PR); (2) a second MUSC apply
+1. **Subjects** (common-subjects-reference NEXT): `daily-dashboard` run 48855776356 passed after the re-key, and all
+   54 Commercial Music M-IDs read MUSC (the modal helper omits a one-code discipline, so
+   `tests/ccr_rules_g_m_test.py:445-446` stays as written). Next: (2) a second MUSC apply
    for #4594's 5 new unfolds on a fresh live read, with a hunt row and a recheck date; (3) VNRS's `.apply`
    (`kb/migrations/2026-12-11_s793_subjects_vnrs_moves.sql`), then its unfold (70, 0 held, 55 exempt); (4) ACCT's PR
    (191, 46 held, 249 exempt; its generated outputs were already behind on `main`). Also check whether
