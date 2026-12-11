@@ -309,8 +309,9 @@ jobs:
     # because one step reads 20 to 30% faster or slower from runner to runner. Six hold about 340 s of steps each,
     # assigned heaviest first to the lightest shard on each step's slower time of runs 45736957000 and 45743808292.
     # No step reads a file another writes (the two rebuild steps restore what they change), so a step runs alone on
-    # its shard. A new step names its shard (tests/lints_shards_test.py fails one that does not). The matrix's
-    # result is `success` only when every shard succeeds, so `test` reads needs.lints.result as before.
+    # its shard. A new step names its shard (tests/lints_shards_test.py fails one that does not).
+    # S792 (2026-12-10, COBIx's CI audit fix 3): six steps moved from shards 1 and 5 (medians 16.5, 16.1 min) to 2 and 3.
+    # The matrix's result is `success` only when every shard succeeds, so `test` reads needs.lints.result as before.
     strategy:
       fail-fast: false
       matrix:
@@ -1144,7 +1145,7 @@ jobs:
       # S713 at Clovis: a lecture and its lab as one option, a list taking an earlier list's unused courses, and
       # two courses renumbered; the self-recall, the blast radius at every college and the plan's 6 rows.
       - name: Cheap piles S713 at Clovis (lab pairs, earlier lists' courses, renumbers, the plan)
-        if: matrix.shard == 1 && (needs.gate.outputs.decision == 'run')
+        if: matrix.shard == 3 && (needs.gate.outputs.decision == 'run')
         run: python3 tests/program_piles_s713_clovis_test.py
       # S714 at East Los Angeles: the plan line, double counting, the high-unit waiver, a course taken twice, two
       # printed codes and one named gap, each on the catalog's own sections; the self-recall and the plan's rows.
@@ -1216,7 +1217,7 @@ jobs:
         run: python3 tests/program_piles_s720_ventura_test.py
       # S721 lane 1: one figure printed over several lists read as one pool; the self-recall and the plan s721p.
       - name: Pooled figures S721 (the reading, the self-recall, the plan)
-        if: matrix.shard == 1 && (needs.gate.outputs.decision == 'run')
+        if: matrix.shard == 3 && (needs.gate.outputs.decision == 'run')
         run: python3 tests/program_pooled_figure_s721_test.py
       # S727 lane 1: the rest of what the pooled reading opens at five colleges; the hand reading, the holds, the plan s727p.
       - name: Pooled figures S727 (the rows, the holds, the plan)
@@ -1329,7 +1330,7 @@ jobs:
       # S739 at Shasta: the 15 records s727c held, read again by key: 12 collected with named gaps (no new kind),
       # 3 held (another program's section, not collectable, a sum inside its printed range); the plan.
       - name: Cheap piles S739 at Shasta (the earlier holds, named gaps, the plan)
-        if: matrix.shard == 5
+        if: matrix.shard == 2
         run: python3 tests/program_piles_s739_shasta_test.py
       # S739 at College of the Canyons: the 14 records s727a held, read again by key: 7 passed by a rename their own
       # notes name (S721's rename at Porterville), 6 collected with named gaps (no new kind), 1 held; the plan.
@@ -1368,7 +1369,7 @@ jobs:
       # S739 at Cosumnes River: the census's 16 wording-rule records (33542 is lane 1's): 4 passed by a rename to a
       # fused state code, 7 collected with named gaps (no new kind), 5 held; the shared live-run reading; the plan.
       - name: Cheap piles S739 at Cosumnes River (the census's piles, renames, named gaps, the plan)
-        if: matrix.shard == 1
+        if: matrix.shard == 3
         run: python3 tests/program_piles_s739_cosumnes_test.py
       # S740 at Norco (lane 1, the census's reconcile_steps lever): 14 records, 2 collected with lists_not_closed,
       # 11 held for the flattened table (the curriQunet text loses where a 'Select one' group ends: a capture
@@ -1584,7 +1585,7 @@ jobs:
       # S742: a site_pages pin's heading reads a title word and its plural as one word (Coastline 43057: the state's
       # 'Communications Studies 2.0', the page's 'Communication Studies 2.0'), with its statewide self-recall.
       - name: Site pins, the plural reading (S742, Coastline 43057 and the statewide self-recall)
-        if: matrix.shard == 5
+        if: matrix.shard == 2
         run: python3 tests/program_requirements_pin_plural_s742_test.py
       # S748: where a college opts in, the capture files the catalog lookup's found page as a no-closed-list
       # program's source (off for every college today), with its self-recall against each passing record's page.
@@ -1714,7 +1715,7 @@ jobs:
       # records read by key. The guarded UPDATE is rebuilt from the receipts' before-images and the load's own
       # after-images and must be the file's; a dropped guard clause, a moved expect or a moved image fails it.
       - name: Cheap piles S748, batch g1 (Allan Hancock and Mt. San Antonio, the UPDATE rebuilt and mutated)
-        if: matrix.shard == 5
+        if: matrix.shard == 2
         run: python3 tests/program_piles_s748g1_test.py
       # S742 at East Los Angeles (s742b): 02456 under unit_line_not_read, on the row S742's reread (force
       # 45176404274, kept by keep-better's Academic Plan code) posted; 3 held.
@@ -3502,6 +3503,28 @@ jobs:
           CPL_VAULT_CHECKED_ELSEWHERE: 1
         run: bash scripts/check_generated.sh
 
+  pages_size:
+    # The Pages size check (COBIx's Dec 10 CI audit, fix 5; Sam, 2026-12-10): what GitHub Pages would publish from
+    # this commit, assembled by pages.yml's own allowlist export block (scripts/pages_size_check.sh reads it from
+    # between its markers), fails at 900 MB, before the merge rather than in the deploy. pages.yml itself fails over
+    # 1000 MB. It runs in fast and full mode and, like every other job, not in carry mode.
+    needs: gate
+    if: needs.gate.outputs.mode != 'carry'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # The suite's checkout: kb/receipts/ (no line of the Pages allowlist publishes it) is the bulk of the tree.
+      # The export reads only the tree's listing and the published files' contents, all inside this checkout.
+      - uses: actions/checkout@v7
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/kb/receipts/*
+      - name: What Pages would publish stays under 900 MB
+        run: bash scripts/pages_size_check.sh 900
+
   test:
     # The one check the merge doctrine polls (CLAUDE.md branch policy). It
     # needs every other job and runs on `!cancelled()` rather than the bare
@@ -3509,7 +3532,7 @@ jobs:
     # skipped by default, and a skipped required check never reports. The
     # only run it does not report on is a superseded commit the concurrency
     # group canceled — the same run the single job before it did not finish.
-    needs: [gate, suite, lints, fast]
+    needs: [gate, suite, lints, fast, pages_size]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
@@ -3521,10 +3544,15 @@ jobs:
           LINTS: ${{ needs.lints.result }}
           MODE: ${{ needs.gate.outputs.mode }}
           FAST: ${{ needs.fast.result }}
+          PAGES: ${{ needs.pages_size.result }}
         run: |
-          echo "gate=$GATE mode=$MODE decision=$DECISION suite=$SUITE lints=$LINTS fast=$FAST"
+          echo "gate=$GATE mode=$MODE decision=$DECISION suite=$SUITE lints=$LINTS fast=$FAST pages_size=$PAGES"
           ok=true
           [ "$GATE" = success ] || { echo "::error::the gate job did not succeed ($GATE)"; ok=false; }
+          # The Pages size check runs in fast and full mode (carry mode is checked below).
+          if [ "$MODE" != carry ]; then
+            [ "$PAGES" = success ] || { echo "::error::the Pages size check did not succeed ($PAGES)"; ok=false; }
+          fi
           # fast: the fast job alone; carry: nothing runs (a main-only merge onto a head whose test passed).
           case "$MODE" in
             fast)
@@ -3532,7 +3560,7 @@ jobs:
               [ "$LINTS:$SUITE" = skipped:skipped ] || { echo "::error::fast mode ran the full set ($LINTS, $SUITE)"; ok=false; }
               $ok; exit $? ;;
             carry)
-              [ "$LINTS:$SUITE:$FAST" = skipped:skipped:skipped ] || { echo "::error::carry mode ran a job"; ok=false; }
+              [ "$LINTS:$SUITE:$FAST:$PAGES" = skipped:skipped:skipped:skipped ] || { echo "::error::carry mode ran a job"; ok=false; }
               echo "carry: this head only merged main into a head whose test passed"; $ok; exit $? ;;
             full) ;;
             *) echo "::error::the gate named no mode ('$MODE')"; ok=false ;;
