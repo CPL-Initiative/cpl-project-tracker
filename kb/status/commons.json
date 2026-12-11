@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-11T02:59:02Z",
+ "written_at": "2026-12-11T03:15:16Z",
  "rows": [
   {
    "key": "requirements",
@@ -355,7 +355,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-04T06:33:26Z",
+    "at": "2026-12-10T13:55:38Z",
     "every_hours": null
    },
    "facts": {
@@ -529,7 +529,7 @@
    "facts": {
     "credentials": 7489,
     "issuers": 1503,
-    "in_map": 221,
+    "in_map": 220,
     "articulated": 171,
     "with_issuer_skills": 221,
     "tech_giant": 566,
