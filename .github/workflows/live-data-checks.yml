@@ -1,0 +1,95 @@
+name: Live data checks
+
+# Fix 1 (SkyLark's proposal; Sam, 2026-12-11: "yes on fixes"). Pull request and main test runs read the bot's data
+# as of refs/pins/status-green (scripts/pin_status_data.sh), so a data load never turns a code test red and stops
+# the queue. This workflow is where the live data meets the tests: the JS suite on main's head with no pin. When it
+# passes, the pin moves to that head. When it fails, the Workflow failure watch raises "Failing: Live data checks"
+# and the pin stays where it was, so every other run keeps going while a session fixes the test or the data.
+#
+# It never gates a merge: scripts/cobix_merge.py reads only js-tests.yml for a red main. Every four hours, plus a
+# manual run; it skips when the pin already names main's head.
+on:
+  schedule:
+    - cron: '23 1,5,9,13,17,21 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: live-data-checks
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+  CPL_LIVE_DATA: '1'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.d.outputs.run }}
+    steps:
+      - id: d
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pin=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/pins/status-green" --jq .object.sha 2>/dev/null || echo "")
+          if [ "$pin" = "$GITHUB_SHA" ]; then
+            echo "the pin already names main's head $GITHUB_SHA"; echo "run=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "pin ${pin:-none}, main $GITHUB_SHA: run"; echo "run=yes" >> "$GITHUB_OUTPUT"
+          fi
+
+  suite:
+    needs: check
+    if: needs.check.outputs.run == 'yes'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    steps:
+      # The same checkout as js-tests.yml's suite (tests/pin_status_data_test.py keeps the two lists equal).
+      - uses: actions/checkout@v7
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/kb/receipts/*
+            /kb/receipts/course_outcomes_*.json
+            /kb/receipts/program_requirement_records_load_2026-10-04.sql
+            /kb/receipts/search_college_programs_stored_vectors_2026-09-30.sql
+            /kb/receipts/cobi_nav_first_light_magic_link_2026-11-12_s642.sql
+            /kb/receipts/cpl_library_s647_how-to-confirm-and-qualify-for-cpl-funding-mwdvs6l1.sql
+            /kb/receipts/cpl_library_s647_how-to-confirm-and-qualify-for-cpl-funding-mwdvs6l1_proof.sql
+            /kb/receipts/cpl_library_s647_how-to-confirm-and-qualify-for-cpl-funding-mwdvs6l1_rollback.sql
+            /kb/receipts/migration_s643_first_light_marks_43310349633.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '20'
+      - run: npm install
+      - name: Build the Commons data from this tree
+        run: |
+          python3 kb/_build_commons_data_status.py --quiet
+          python3 kb/_collect_hunts.py
+      - run: node tests/run.js --shard ${{ matrix.shard }}/${{ strategy.job-total }}
+
+  move-pin:
+    needs: suite
+    if: needs.suite.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Move refs/pins/status-green to the head the live suite passed on
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/pins/status-green" >/dev/null 2>&1; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/pins/status-green" -f sha="$GITHUB_SHA" -F force=true >/dev/null
+          else
+            gh api -X POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref=refs/pins/status-green -f sha="$GITHUB_SHA" >/dev/null
+          fi
+          echo "refs/pins/status-green -> $GITHUB_SHA" | tee -a "$GITHUB_STEP_SUMMARY"

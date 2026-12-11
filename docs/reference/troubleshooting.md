@@ -214,3 +214,12 @@ SessionStart patch makes the hook count commits on NO remote ref, which is what
 `python3 scripts/patch_stop_hook.py`. The "Unverified `noreply@github.com`"
 variant is still a false positive — **do not amend, do not push**; amending
 rewrites `main` (Rule 5). Both are covered there with the confirming commands.
+
+## A data load turns a test red (Fix 1, Sam, 2026-12-11)
+
+The JS suite on pull requests and on main reads the bot's data as of `refs/pins/status-green`
+(`scripts/pin_status_data.sh`): every file that only `github-actions` commits changed since the pin is read at the pin.
+`live-data-checks.yml` runs the suite on main's head with no pin every four hours and moves the pin when it passes.
+A data load that breaks a test therefore shows up as the issue **Failing: Live data checks**, not as a red `main`,
+and the merge queue keeps moving. Fix the test or the data in a normal PR; the next live run moves the pin.
+The pin step fails open: with no pin or any doubt it leaves the tree alone. The lints and the `fast` job do not pin.
