@@ -354,9 +354,12 @@ try:
           [(r["title"], r["kind"]) for r in rl] == [("Kept Back", "brought back"), ("Put Back", "brought back, not acknowledged")]
           and "no record of who brought it back" in rl[1]["words"] and "a curator" in rl[0]["words"], rl)
     rep = ca.table(tmp7)["report"]
-    check("fixture: the table's report carries unacknowledged and the review list, and --check still ignores the report",
+    # --check compares the report too (S793): #4576 retired 9 keys, left the report stale, and the check passed it
+    # while kb/exhibits_review.json, built from the live resolver, disagreed on main.
+    check("fixture: the table's report carries unacknowledged and the review list, and --check compares the report",
           rep["unacknowledged"] == ["Put Back"] and len(rep["review_list"]) == 2
-          and ca._checked(json.dumps(ca.table(tmp7))) == ca._checked(json.dumps(dict(ca.table(tmp7), report={}))))
+          and ca._checked(json.dumps(ca.table(tmp7))) != ca._checked(json.dumps(dict(ca.table(tmp7), report={})))
+          and ca._checked(json.dumps(ca.table(tmp7))) == ca._checked(json.dumps(ca.table(tmp7))))
     os.remove(os.path.join(tmp7, ca.ACKNOWLEDGED))
     check("fixture: with no acknowledged file every returned title is unacknowledged",
           ca.unacknowledged(tmp7) == ["Kept Back", "Put Back"])
