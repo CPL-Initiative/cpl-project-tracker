@@ -57,6 +57,38 @@
   // team_phrase_header.js hit and documented.
   var mounts = [];
 
+  /* ── the pending code (Sam's live test, 2026-12-11) ───────────────────────────────────────────────────────────
+   * The code box once lived only on the mount record. A tab that re-renders builds a new host element (admin.js,
+   * commons.js, exhibits.js rebuild their panes), mountInto() then makes a fresh record with no codeFor, and the
+   * old one is pruned: the box vanished between a failed try and the next. The address the code went to and the
+   * time it was sent now sit in this browser tab's sessionStorage, so every render and every mount reads them.
+   * Only the address and the time, never the code or a token. Cleared on sign-in, on "Use a different email",
+   * and after PENDING_TTL_MS. A pending sign-in, not a remembered filter: it ends with the tab. */
+  var PENDING_KEY = "cpl_rsi_code_for";
+  var PENDING_TTL_MS = 15 * 60 * 1000;
+  var pendingMem = null;   // the same record when this browser refuses sessionStorage
+  function pendingClear() {
+    pendingMem = null;
+    try { sessionStorage.removeItem(PENDING_KEY); } catch (e) { /* ignore */ }
+  }
+  function pendingWrite(email) {
+    var rec = { email: String(email || "").trim(), at: Date.now() };
+    if (!rec.email) { pendingClear(); return; }
+    pendingMem = rec;
+    try { sessionStorage.setItem(PENDING_KEY, JSON.stringify(rec)); } catch (e) { /* the memory copy stands */ }
+  }
+  function pendingRead() {
+    var p = pendingMem;
+    try { var raw = sessionStorage.getItem(PENDING_KEY); p = raw ? JSON.parse(raw) : null; } catch (e) { /* memory copy */ }
+    if (!p) return null;
+    var age = Date.now() - p.at;
+    if (typeof p.email !== "string" || !p.email || typeof p.at !== "number" || !(age >= 0 && age < PENDING_TTL_MS)) {
+      pendingClear();
+      return null;
+    }
+    return p;
+  }
+
   function isValidJwt(t) {
     return typeof t === "string" && /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(t);
   }
@@ -106,7 +138,7 @@
   /* ── the email code (Sam, 2026-12-04) ──────────────────────────────────────────────────────────────────────────
    * Microsoft 365 Safe Links opens every link in a message before the person does: both of Terence's links that
    * morning were verified within seconds from Microsoft addresses, so his own clicks met spent links (a risk named
-   * in docs/session_8_handoff.md). The same email carries a 6-digit code when the Magic Link template includes
+   * in docs/session_8_handoff.md). The same email carries a sign-in code when the Magic Link template includes
    * {{ .Token }}; the person types it here and GoTrue's verify endpoint (type "email") answers with a session.
    * A scanner cannot type it. The session is stored through CPL_SESSION.adopt, the same store and announcement
    * the magic-link callback (consumeAuthHash) and the funding door use. */
@@ -271,6 +303,10 @@
     if (!m || !m.el || !m.el.isConnected && !m.el.ownerDocument) return;
     ensureCss();
     var sess = getSession();
+    if (sess) pendingClear();
+    var pend = sess ? null : pendingRead();
+    if ((pend ? pend.email : null) !== m.codeFor) m.code = "";
+    m.codeFor = pend ? pend.email : null;
     m.el.innerHTML = "";
     var box = document.createElement("div");
     box.className = "cobi-rsi";
@@ -370,6 +406,7 @@
         // address is KEPT here on failure instead of being cleared.
         if (r && r.ok) {
           // The code box opens for the address the mail went to (Sam, 2026-12-04): a mail scanner may spend the link.
+          pendingWrite(v);
           m.draft = ""; m.codeFor = v; m.code = "";
           m.msg = "Check your email. Enter the code from it here, or open its link in this browser."; m.msgKind = "ok";
           renderMount(m);
@@ -439,7 +476,7 @@
       var lab = document.createElement("label");
       lab.className = "cobi-rsi-lab";
       lab.setAttribute("for", codeId);
-      lab.textContent = "6-digit code from the email to " + m.codeFor;
+      lab.textContent = "Sign-in code from the email to " + m.codeFor;
       var codeIn = document.createElement("input");
       codeIn.type = "text";
       codeIn.id = codeId;
@@ -458,7 +495,12 @@
       verify.textContent = "Verify";
       var checkCode = function () {
         var code = String(m.code || codeIn.value || "").replace(/\s+/g, "");
-        if (!/^\d{6,10}$/.test(code)) { say("Enter the 6-digit code from the email.", "err"); return; }
+        if (!/^\d{6,10}$/.test(code)) { say("Enter the sign-in code from the email.", "err"); return; }
+        if (!pendingRead()) {
+          m.msg = "That code has expired. Send a new code to your address."; m.msgKind = "err";
+          renderMount(m);
+          return;
+        }
         var setBusy = function (on) { var live = m.el && m.el.querySelector("[data-rsi-verify]"); if (live) live.disabled = !!on; };
         setBusy(true);
         say("Checking the code.", "");
@@ -467,12 +509,17 @@
         }).then(function (t) {
           setBusy(false);
           if (t && storeSession(t)) {
+            pendingClear();
             m.codeFor = null; m.code = ""; m.msg = ""; m.msgKind = "";
             renderAll();
             refreshActiveTab();
             return;
           }
-          say("That code did not work. It may have expired or been used already. Check the newest email from the sign-in service, or send a new link.", "err");
+          // The box stays for the next try (Sam's live test, 2026-12-11); only the typed code goes.
+          m.code = "";
+          var liveIn = m.el && m.el.querySelector("[data-rsi-code]");
+          if (liveIn) { liveIn.value = ""; try { liveIn.focus(); } catch (e) { /* ignore */ } }
+          say("That code did not work. It may have expired or been used already. Check the newest email from the sign-in service, or send a new code.", "err");
         }).catch(function () {
           setBusy(false);
           say("Could not reach the sign-in service. Your code is still here. Try again.", "err");
@@ -487,6 +534,19 @@
       codeRow.appendChild(codeIn);
       codeRow.appendChild(verify);
       box.appendChild(codeRow);
+      var other = document.createElement("button");
+      other.type = "button";
+      other.className = "cobi-rsi-alt";
+      other.setAttribute("data-rsi-codecancel", "");
+      other.textContent = "Use a different email";
+      other.addEventListener("click", function () {
+        pendingClear();
+        m.codeFor = null; m.code = ""; m.draft = ""; m.msg = ""; m.msgKind = "";
+        renderAll();
+        var again = m.el && m.el.querySelector("[data-rsi-email]");
+        if (again) again.focus();
+      });
+      box.appendChild(other);
     }
     box.appendChild(out);
     if (m.door && door) {
@@ -501,7 +561,7 @@
   }
 
   /* ── the confirm page, #signin-confirm (Sam, 2026-12-04, 11:53 AM PT: "code plus a safer link") ──────────────────
-   * The Magic Link email carries the 6-digit code and a link to #signin-confirm?token_hash=…&type=email&email=…
+   * The Magic Link email carries the sign-in code and a link to #signin-confirm?token_hash=…&type=email&email=…
    * Opening that page spends nothing: it reads the address and shows the email and one Sign in control. A mail
    * scanner that opens the link (Safe Links, Terence's two spent links that morning) makes no auth call, so the token
    * is still good when the person clicks. The click makes the one call, CPL_SESSION.verifyTokenHash (the same keeper
@@ -585,7 +645,7 @@
       go.hidden = true;
       say(text, "err");
       mountInto(fallback, { title: "Sign in with the code", sendLabel: "Send a new code", codeFor: p.email || null,
-        blurb: "Enter the 6-digit code from the same email, or send a new code to your address." });
+        blurb: "Enter the sign-in code from the same email, or send a new code to your address." });
     }
     if (!p.token_hash) offerCode("This sign-in link is incomplete. Enter the code from the email, or send a new code.");
     go.addEventListener("click", function () {
@@ -630,7 +690,7 @@
     m.sendLabel = opts.sendLabel;
     // The confirm page's fallback opens with the address already known: the code box for it, and the address in the
     // send box, so "Send a new code" is one click.
-    if (opts.codeFor) { m.codeFor = opts.codeFor; m.draft = opts.codeFor; }
+    if (opts.codeFor) { pendingWrite(opts.codeFor); m.draft = opts.codeFor; }
     renderMount(m);
     return m;
   }
@@ -698,6 +758,9 @@
     _currentTab: currentTab,
     _mounts: function () { return mounts; },
     _prune: prune,
+    _pending: pendingRead,
+    PENDING_KEY: PENDING_KEY,
+    PENDING_TTL_MS: PENDING_TTL_MS,
     SESSION_KEY: SESSION_KEY,
     RETURN_KEY: RETURN_KEY
   };

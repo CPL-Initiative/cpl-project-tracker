@@ -1,4 +1,4 @@
-// The 6-digit email code beside the magic link — jsdom test.
+// The sign-in code from the email, beside the magic link — jsdom test.
 //
 // Sam, 2026-12-04: both of Terence's sign-in links that morning (9:07 and 9:26 AM PT) were verified within
 // seconds from Microsoft addresses. Safe Links opens every link in a message before the person does, so the
@@ -8,7 +8,7 @@
 // Guards:
 //  (a) after "Email me a link" succeeds, a code box appears: a label tied to its input, inputmode numeric,
 //      autocomplete one-time-code, a Verify control, and an aria-live status region;
-//  (b) a 6-digit code POSTs /auth/v1/verify with type "email" and the address the link went to;
+//  (b) a typed code POSTs /auth/v1/verify with type "email" and the address the link went to;
 //  (c) success stores the session the way the magic link does (cpl_session.js, the same keys and shape);
 //  (d) failure says so in plain words and stores nothing;
 //  (e) "Ask an approver" renders exactly as before;
@@ -91,7 +91,7 @@ async function enterCode(w, el, code) {
       /code/i.test(live.textContent) && !/[✓✔⚠]/u.test(live.textContent), live.textContent);
   }
 
-  // ── (b) a 6-digit code posts verify with type email ──
+  // ── (b) a typed code posts verify with type email ──
   {
     const w = win();
     const el = w.document.getElementById("m");
