@@ -4,28 +4,28 @@
 // pull. Aggregate, small-cell-suppressed counts ONLY (see
 // docs/kb-notes/adr-funding-priority-metrics-privacy.md). Do not hand-edit.
 window.CPL_FUNDING_PERF = {
- "as_of": "2026-12-10",
+ "as_of": "2026-12-11",
  "basis": "MAP View_StudentAggregatedValues_APIDataset — distinct students per college; Test students and test colleges excluded; P2 = transcribed CPL units >= 6, P3 = any transcribed CPL, PE = any eligible CPL units identified, PA = any APPLIED CPL units (the middle funnel rung: eligible -> applied -> transcribed; unlike eligible it does not carry the ACE/JST skill-level duplication, and unlike eligible it is an action the college took), PP = portal-origin (Potential Student = Yes) with any transcribed CPL (the CPL Student Portal / Landing Page metric; small & mostly test until launch), PPA = APPLIED units among those same portal-origin students — the measure the Access metric asks for, and NOT a subset of PA: pe/pa/p2/p3 all EXCLUDE Potential Student = Yes, so PA and PPA describe disjoint cohorts (per MAP). PAC/PTC = APPLIED/TRANSCRIBED units for students whose Counselor step is checked (Counselor_Verified), both cohorts; present only when the pull carries that column. NC_PE/NC_PA/NC_PT = the same three rungs among students whose LocID2 resolves to a known noncredit origin (present only when the pull carries LocID2; see the `origination` block for the per-origin scoped cuts). *_u keys are UNIT sums over exactly the same students as their count (first row per college+student, matching the count dedupe); statewide unit sums are the plain sum of the per-college sums, NOT sid-deduped, because units are awarded per college",
  "suppress_below": 10,
  "statewide": {
-  "pe": 56549,
-  "pa": 51079,
+  "pe": 56684,
+  "pa": 50552,
   "ppa": 123,
-  "p2": 5393,
-  "p3": 20647,
+  "p2": 5401,
+  "p3": 20770,
   "pp": 4,
   "ppe": 135,
-  "pac": 9034,
-  "ptc": 8318,
-  "pe_u": 1743205.75,
-  "pa_u": 313957.7,
+  "pac": 9155,
+  "ptc": 8435,
+  "pe_u": 1742382.25,
+  "pa_u": 304326.7,
   "ppa_u": 759.0,
   "ppe_u": 7394.0,
-  "pac_u": 72438.7,
-  "ptc_u": 65841.45,
-  "p3_u": 119709.65,
+  "pac_u": 72941.2,
+  "ptc_u": 66309.45,
+  "p3_u": 120242.65,
   "pp_u": 53.5,
-  "nc_exh": 723,
+  "nc_exh": 712,
   "nc_course": 0,
   "nc_cdcp": 7134
  },
@@ -147,10 +147,10 @@ window.CPL_FUNDING_PERF = {
    "nc_cdcp": 134
   },
   "Barstow": {
-   "pe": 155,
-   "pe_u": 5503.0,
-   "pa": 155,
-   "pa_u": 2136.0,
+   "pe": 184,
+   "pe_u": 6696.0,
+   "pa": 184,
+   "pa_u": 2410.0,
    "ppa": 0,
    "ppa_u": 0.0,
    "p2": 0,
@@ -193,8 +193,8 @@ window.CPL_FUNDING_PERF = {
    "nc_cdcp": 27
   },
   "Butte": {
-   "pe": 115,
-   "pe_u": 4411.0,
+   "pe": 152,
+   "pe_u": 5566.0,
    "pa": 0,
    "pa_u": 0.0,
    "ppa": 0,
@@ -216,23 +216,23 @@ window.CPL_FUNDING_PERF = {
    "nc_cdcp": 17
   },
   "Cabrillo": {
-   "pe": 2076,
-   "pe_u": 17706.5,
-   "pa": 2071,
-   "pa_u": 9872.75,
+   "pe": 2193,
+   "pe_u": 18174.5,
+   "pa": 2188,
+   "pa_u": 10340.75,
    "ppa": 0,
    "ppa_u": 0.0,
    "p2": 311,
-   "p3": 1694,
-   "p3_u": 7119.5,
+   "p3": 1811,
+   "p3_u": 7587.5,
    "pp": 0,
    "pp_u": 0.0,
    "ppe": 0,
    "ppe_u": 0.0,
-   "pac": 1914,
-   "pac_u": 8847.25,
-   "ptc": 1694,
-   "ptc_u": 7119.5,
+   "pac": 2031,
+   "pac_u": 9315.25,
+   "ptc": 1811,
+   "ptc_u": 7587.5,
    "nc_exh": 100,
    "nc_course": 0,
    "nc_cdcp": 166
@@ -355,10 +355,10 @@ window.CPL_FUNDING_PERF = {
    "nc_cdcp": 76
   },
   "Chaffey": {
-   "pe": 4106,
-   "pe_u": 52779.0,
-   "pa": 4101,
-   "pa_u": 36471.5,
+   "pe": 4105,
+   "pe_u": 52755.0,
+   "pa": 4100,
+   "pa_u": 36447.5,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 18.0,
@@ -425,10 +425,10 @@ window.CPL_FUNDING_PERF = {
    "nc_cdcp": 26
   },
   "Coastline": {
-   "pe": 1082,
-   "pe_u": 75457.0,
-   "pa": 605,
-   "pa_u": 3698.0,
+   "pe": 1078,
+   "pe_u": 75191.0,
+   "pa": 602,
+   "pa_u": 3675.0,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 10.0,
@@ -583,7 +583,7 @@ window.CPL_FUNDING_PERF = {
    "ptc": null,
    "ptc_suppressed": true,
    "ptc_u": 58.5,
-   "nc_exh": 6,
+   "nc_exh": 4,
    "nc_course": 0,
    "nc_cdcp": 121
   },
@@ -680,7 +680,7 @@ window.CPL_FUNDING_PERF = {
    "ptc": null,
    "ptc_suppressed": true,
    "ptc_u": 104.5,
-   "nc_exh": 5,
+   "nc_exh": 3,
    "nc_course": 0,
    "nc_cdcp": 188
   },
@@ -918,10 +918,10 @@ window.CPL_FUNDING_PERF = {
    "nc_cdcp": 128
   },
   "Golden West": {
-   "pe": 176,
-   "pe_u": 8764.0,
-   "pa": 176,
-   "pa_u": 979.0,
+   "pe": 177,
+   "pe_u": 8797.0,
+   "pa": 177,
+   "pa_u": 984.0,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 6.0,
@@ -937,7 +937,7 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 354.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 0,
+   "nc_exh": 5,
    "nc_course": 0,
    "nc_cdcp": 66
   },
@@ -1077,16 +1077,16 @@ window.CPL_FUNDING_PERF = {
    "nc_cdcp": 12
   },
   "LA Pierce": {
-   "pe": 2714,
-   "pe_u": 45292.0,
-   "pa": 2676,
-   "pa_u": 37789.0,
+   "pe": 2716,
+   "pe_u": 45354.0,
+   "pa": 2053,
+   "pa_u": 27157.0,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 9.0,
-   "p2": 26,
-   "p3": 279,
-   "p3_u": 1190.0,
+   "p2": 30,
+   "p3": 283,
+   "p3_u": 1233.0,
    "pp": 0,
    "pp_u": 0.0,
    "ppe": null,
@@ -1146,7 +1146,7 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 7,
+   "nc_exh": 8,
    "nc_course": 0,
    "nc_cdcp": 75
   },
@@ -1262,7 +1262,7 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 14,
+   "nc_exh": 11,
    "nc_course": 0,
    "nc_cdcp": 199
   },
@@ -1525,9 +1525,9 @@ window.CPL_FUNDING_PERF = {
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 58.5,
-   "p2": 530,
-   "p3": 2187,
-   "p3_u": 13162.5,
+   "p2": 531,
+   "p3": 2188,
+   "p3_u": 13168.5,
    "pp": null,
    "pp_suppressed": true,
    "pp_u": 38.5,
@@ -1678,10 +1678,10 @@ window.CPL_FUNDING_PERF = {
    "nc_cdcp": 110
   },
   "Oxnard": {
-   "pe": 168,
-   "pe_u": 8996.0,
-   "pa": 167,
-   "pa_u": 668.0,
+   "pe": 169,
+   "pe_u": 9019.0,
+   "pa": 168,
+   "pa_u": 672.0,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 4.0,
@@ -1885,10 +1885,10 @@ window.CPL_FUNDING_PERF = {
    "nc_cdcp": 0
   },
   "Saddleback": {
-   "pe": 598,
-   "pe_u": 29079.0,
-   "pa": 598,
-   "pa_u": 3588.0,
+   "pe": 599,
+   "pe_u": 29103.0,
+   "pa": 599,
+   "pa_u": 3594.0,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 12.0,
@@ -1909,8 +1909,8 @@ window.CPL_FUNDING_PERF = {
    "nc_cdcp": 139
   },
   "San Bernardino": {
-   "pe": 324,
-   "pe_u": 9760.0,
+   "pe": 325,
+   "pe_u": 9763.0,
    "pa": 319,
    "pa_u": 2720.0,
    "ppa": 0,
@@ -1932,15 +1932,15 @@ window.CPL_FUNDING_PERF = {
   },
   "San Diego City": {
    "pe": 4425,
-   "pe_u": 103242.5,
+   "pe_u": 102867.5,
    "pa": 4424,
-   "pa_u": 15622.0,
+   "pa_u": 15626.0,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 12.0,
-   "p2": 190,
-   "p3": 2837,
-   "p3_u": 9245.0,
+   "p2": 191,
+   "p3": 2838,
+   "p3_u": 9253.0,
    "pp": 0,
    "pp_u": 0.0,
    "ppe": null,
@@ -1955,10 +1955,10 @@ window.CPL_FUNDING_PERF = {
    "nc_cdcp": 0
   },
   "San Diego Mesa": {
-   "pe": 4780,
-   "pe_u": 111233.5,
-   "pa": 4780,
-   "pa_u": 16285.5,
+   "pe": 4763,
+   "pe_u": 110189.5,
+   "pa": 4763,
+   "pa_u": 16217.5,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 4.0,
@@ -1979,16 +1979,16 @@ window.CPL_FUNDING_PERF = {
    "nc_cdcp": 0
   },
   "San Diego Miramar": {
-   "pe": 3243,
-   "pe_u": 101114.2,
-   "pa": 3243,
-   "pa_u": 13284.7,
+   "pe": 3229,
+   "pe_u": 100432.2,
+   "pa": 3229,
+   "pa_u": 13236.7,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 8.0,
-   "p2": 178,
+   "p2": 180,
    "p3": 1502,
-   "p3_u": 6294.7,
+   "p3_u": 6302.7,
    "pp": 0,
    "pp_u": 0.0,
    "ppe": null,
@@ -2003,10 +2003,10 @@ window.CPL_FUNDING_PERF = {
    "nc_cdcp": 0
   },
   "San Francisco": {
-   "pe": 1904,
-   "pe_u": 85429.5,
-   "pa": 1902,
-   "pa_u": 14282.5,
+   "pe": 1908,
+   "pe_u": 85539.0,
+   "pa": 1906,
+   "pa_u": 14793.5,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 11.0,
@@ -2018,8 +2018,8 @@ window.CPL_FUNDING_PERF = {
    "ppe": null,
    "ppe_suppressed": true,
    "ppe_u": 27.0,
-   "pac": 68,
-   "pac_u": 581.0,
+   "pac": 69,
+   "pac_u": 604.5,
    "ptc": 35,
    "ptc_u": 249.0,
    "nc_exh": 4,
@@ -2111,8 +2111,8 @@ window.CPL_FUNDING_PERF = {
    "pp_u": 0.0,
    "ppe": 12,
    "ppe_u": 64.0,
-   "pac": 50,
-   "pac_u": 486.2,
+   "pac": 53,
+   "pac_u": 497.2,
    "ptc": 33,
    "ptc_u": 419.2,
    "nc_exh": 29,
@@ -2357,10 +2357,10 @@ window.CPL_FUNDING_PERF = {
    "nc_cdcp": 27
   },
   "Southwestern": {
-   "pe": 699,
-   "pe_u": 44505.0,
-   "pa": 680,
-   "pa_u": 3410.0,
+   "pe": 683,
+   "pe_u": 43352.0,
+   "pa": 664,
+   "pa_u": 3330.0,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 10.0,
@@ -2425,10 +2425,10 @@ window.CPL_FUNDING_PERF = {
    "nc_cdcp": 34
   },
   "Victor Valley": {
-   "pe": 346,
-   "pe_u": 13762.0,
-   "pa": 346,
-   "pa_u": 1038.0,
+   "pe": 332,
+   "pe_u": 13090.0,
+   "pa": 332,
+   "pa_u": 996.0,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 6.0,
@@ -2544,10 +2544,10 @@ window.CPL_FUNDING_PERF = {
    "nc_cdcp": 99
   },
   "Woodland": {
-   "pe": 28,
-   "pe_u": 727.0,
-   "pa": 28,
-   "pa_u": 58.0,
+   "pe": 36,
+   "pe_u": 1049.0,
+   "pa": 36,
+   "pa_u": 72.0,
    "ppa": 0,
    "ppa_u": 0.0,
    "p2": 0,
@@ -2561,7 +2561,7 @@ window.CPL_FUNDING_PERF = {
    "pac_u": 0.0,
    "ptc": 0,
    "ptc_u": 0.0,
-   "nc_exh": 2,
+   "nc_exh": 0,
    "nc_course": 0,
    "nc_cdcp": 4
   },
@@ -2683,8 +2683,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Barstow": {
    "Military": {
-    "pe": 155,
-    "pa": 155,
+    "pe": 184,
+    "pa": 184,
     "p3": 0
    }
   },
@@ -2697,16 +2697,16 @@ window.CPL_FUNDING_PERF = {
   },
   "Butte": {
    "Military": {
-    "pe": 115,
+    "pe": 152,
     "pa": 0,
     "p3": 0
    }
   },
   "Cabrillo": {
    "Credit By Exam": {
-    "pe": 1692,
-    "pa": 1692,
-    "p3": 1680
+    "pe": 1809,
+    "pa": 1809,
+    "p3": 1797
    },
    "Credit By Exam | Industry Certification": {
     "pe": null,
@@ -2825,9 +2825,9 @@ window.CPL_FUNDING_PERF = {
   },
   "Chaffey": {
    "Credit By Exam": {
-    "pe": 2488,
-    "pa": 2488,
-    "p3": 2488
+    "pe": 2487,
+    "pa": 2487,
+    "p3": 2487
    },
    "Credit By Exam | Industry Certification": {
     "pe": null,
@@ -2862,9 +2862,9 @@ window.CPL_FUNDING_PERF = {
     "p3_suppressed": true
    },
    "Credit By Exam | Standardized Assessment": {
-    "pe": 1134,
-    "pa": 1134,
-    "p3": 1134
+    "pe": 1135,
+    "pa": 1135,
+    "p3": 1135
    },
    "Industry Certification": {
     "pe": 30,
@@ -2901,8 +2901,8 @@ window.CPL_FUNDING_PERF = {
     "p3_suppressed": true
    },
    "Standardized Assessment": {
-    "pe": 14,
-    "pa": 14,
+    "pe": 13,
+    "pa": 13,
     "p3": null,
     "p3_suppressed": true
    }
@@ -2923,8 +2923,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Coastline": {
    "Military": {
-    "pe": 1082,
-    "pa": 605,
+    "pe": 1078,
+    "pa": 602,
     "p3": 0
    }
   },
@@ -3176,8 +3176,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Golden West": {
    "Military": {
-    "pe": 176,
-    "pa": 176,
+    "pe": 177,
+    "pa": 177,
     "p3": 0
    }
   },
@@ -3273,20 +3273,20 @@ window.CPL_FUNDING_PERF = {
    "Industry Certification": {
     "pe": null,
     "pa": null,
-    "p3": null,
+    "p3": 10,
     "pe_suppressed": true,
-    "pa_suppressed": true,
-    "p3_suppressed": true
+    "pa_suppressed": true
    },
    "Military": {
-    "pe": 210,
-    "pa": 172,
+    "pe": 212,
+    "pa": 174,
     "p3": 21
    },
    "Standardized Assessment": {
     "pe": 2239,
-    "pa": 2239,
-    "p3": 0
+    "pa": 1614,
+    "p3": null,
+    "p3_suppressed": true
    }
   },
   "LA Swest": {
@@ -3669,7 +3669,7 @@ window.CPL_FUNDING_PERF = {
    "Industry Certification": {
     "pe": 152,
     "pa": 151,
-    "p3": 136
+    "p3": 137
    },
    "Industry Certification | Military": {
     "pe": 17,
@@ -3854,8 +3854,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Oxnard": {
    "Military": {
-    "pe": 167,
-    "pa": 167,
+    "pe": 168,
+    "pa": 168,
     "p3": 0
    }
   },
@@ -3959,8 +3959,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Saddleback": {
    "Military": {
-    "pe": 598,
-    "pa": 598,
+    "pe": 599,
+    "pa": 599,
     "p3": 0
    }
   },
@@ -3979,7 +3979,7 @@ window.CPL_FUNDING_PERF = {
     "p3_suppressed": true
    },
    "Industry Certification": {
-    "pe": 30,
+    "pe": 31,
     "pa": 28,
     "p3": 12
    },
@@ -4022,15 +4022,13 @@ window.CPL_FUNDING_PERF = {
   },
   "San Diego City": {
    "Credit By Exam": {
-    "pe": 2830,
-    "pa": 2830,
-    "p3": 2823
+    "pe": 2829,
+    "pa": 2829,
+    "p3": 2822
    },
    "Credit By Exam | Military": {
-    "pe": null,
-    "pe_suppressed": true,
-    "pa": null,
-    "pa_suppressed": true,
+    "pe": 10,
+    "pa": 10,
     "p3": null,
     "p3_suppressed": true
    },
@@ -4051,8 +4049,8 @@ window.CPL_FUNDING_PERF = {
     "p3_suppressed": true
    },
    "Military": {
-    "pe": 1578,
-    "pa": 1578,
+    "pe": 1577,
+    "pa": 1577,
     "p3": 0
    },
    "Standardized Assessment": {
@@ -4087,9 +4085,9 @@ window.CPL_FUNDING_PERF = {
   },
   "San Diego Miramar": {
    "Credit By Exam": {
-    "pe": 1475,
-    "pa": 1475,
-    "p3": 1467
+    "pe": 1473,
+    "pa": 1473,
+    "p3": 1465
    },
    "Credit By Exam | Industry Certification": {
     "pe": null,
@@ -4113,8 +4111,8 @@ window.CPL_FUNDING_PERF = {
     "p3": 29
    },
    "Military": {
-    "pe": 1726,
-    "pa": 1726,
+    "pe": 1712,
+    "pa": 1712,
     "p3": 0
    }
   },
@@ -4149,8 +4147,8 @@ window.CPL_FUNDING_PERF = {
     "p3_suppressed": true
    },
    "Military": {
-    "pe": 1871,
-    "pa": 1870,
+    "pe": 1875,
+    "pa": 1874,
     "p3": 15
    },
    "Military | Standardized Assessment": {
@@ -4359,8 +4357,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Southwestern": {
    "Military": {
-    "pe": 680,
-    "pa": 680,
+    "pe": 664,
+    "pa": 664,
     "p3": 0
    }
   },
@@ -4380,8 +4378,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Victor Valley": {
    "Military": {
-    "pe": 346,
-    "pa": 346,
+    "pe": 332,
+    "pa": 332,
     "p3": 0
    }
   },
@@ -4464,8 +4462,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Woodland": {
    "Military": {
-    "pe": 28,
-    "pa": 28,
+    "pe": 36,
+    "pa": 36,
     "p3": 0
    }
   },
@@ -4480,9 +4478,9 @@ window.CPL_FUNDING_PERF = {
  },
  "cpl_types_statewide": {
   "Credit By Exam": {
-   "pe": 13925,
-   "pa": 13572,
-   "p3": 13050
+   "pe": 14038,
+   "pa": 13685,
+   "p3": 13163
   },
   "Credit By Exam | Industry Certification": {
    "pe": 50,
@@ -4529,9 +4527,9 @@ window.CPL_FUNDING_PERF = {
    "p3_suppressed": true
   },
   "Credit By Exam | Military": {
-   "pe": 29,
-   "pa": 29,
-   "p3": 22
+   "pe": 33,
+   "pa": 33,
+   "p3": 26
   },
   "Credit By Exam | Other": {
    "pe": null,
@@ -4558,14 +4556,14 @@ window.CPL_FUNDING_PERF = {
    "p3_suppressed": true
   },
   "Credit By Exam | Standardized Assessment": {
-   "pe": 1202,
-   "pa": 1201,
-   "p3": 1188
+   "pe": 1203,
+   "pa": 1202,
+   "p3": 1189
   },
   "Industry Certification": {
-   "pe": 1513,
+   "pe": 1514,
    "pa": 1489,
-   "p3": 1251
+   "p3": 1252
   },
   "Industry Certification | Military": {
    "pe": 66,
@@ -4618,8 +4616,8 @@ window.CPL_FUNDING_PERF = {
    "p3_suppressed": true
   },
   "Military": {
-   "pe": 33154,
-   "pa": 29461,
+   "pe": 33171,
+   "pa": 29442,
    "p3": 2753
   },
   "Military | Other": {
@@ -4665,9 +4663,9 @@ window.CPL_FUNDING_PERF = {
    "p3_suppressed": true
   },
   "Standardized Assessment": {
-   "pe": 5909,
-   "pa": 4554,
-   "p3": 2141
+   "pe": 5908,
+   "pa": 3928,
+   "p3": 2145
   }
  },
  "cpl_types_note": "Distinct-student counts per college per `CPL Type Description`, for the funnel rungs pe/pa/p3. COUNTS ONLY — no unit sums, because each source row carries the student's TOTAL credits rather than that type's portion, so a per-type unit sum would attribute the whole total to every type a student carries. A student holding two types counts once under each, so the types do NOT sum to the college's undifferentiated count. Batch Cx/AP/IB uploads arrive already-transcribed by construction (students already in the college SIS, surfaced in MAP), so read p3 by type before treating a transcribed figure as lifecycle work.",
@@ -4675,25 +4673,25 @@ window.CPL_FUNDING_PERF = {
   "source": "View_CreditDistributionByCollege_APIDataset",
   "note": "MAP's own per-college totals, which include Test/Potential rows we exclude — so a small positive gap is expected. A ratio near 2.0 would mean our per-student rows are partitions, not repeats, and the first-seen reducer is dropping units.",
   "ours": {
-   "pe_u": 1743205.75,
-   "pa_u": 313957.7,
-   "p3_u": 119709.65
+   "pe_u": 1742382.25,
+   "pa_u": 304326.7,
+   "p3_u": 120242.65
   },
   "map": {
-   "pe_u": 1750599.75,
-   "pa_u": 314716.7,
-   "p3_u": 119763.15
+   "pe_u": 1749776.25,
+   "pa_u": 305085.7,
+   "p3_u": 120296.15
   },
   "ratio": {
    "pe_u": 1.0042,
-   "pa_u": 1.0024,
+   "pa_u": 1.0025,
    "p3_u": 1.0004
   }
  },
  "vet_star": {
   "Chaffey": true,
-  "LA Pierce": false,
   "Santiago Canyon": true,
+  "LA Pierce": true,
   "San Francisco": true,
   "San Diego Mesa": true,
   "San Diego City": true,
@@ -4716,8 +4714,8 @@ window.CPL_FUNDING_PERF = {
   "San Bernardino": false,
   "Desert": true,
   "Modesto": true,
-  "Santa Ana": true,
   "Barstow": true,
+  "Santa Ana": true,
   "Mt. San Jacinto": true,
   "Cypress": true,
   "LA Valley": true,
@@ -4736,8 +4734,8 @@ window.CPL_FUNDING_PERF = {
   "Antelope Valley": true,
   "Cerro Coso": true,
   "Fullerton": true,
-  "Victor Valley": true,
   "Ventura": true,
+  "Victor Valley": true,
   "Golden West": true,
   "Las Positas": false,
   "Evergreen Valley": true,
@@ -4790,11 +4788,11 @@ window.CPL_FUNDING_PERF = {
   "MiraCosta": false,
   "Grossmont": true,
   "LA City": true,
+  "Butte": false,
   "Cuyamaca": true,
   "Gavilan": false,
   "Ohlone": true,
   "Sacramento City": false,
-  "Butte": false,
   "Santa Barbara": true,
   "Siskiyous": false,
   "Orange Coast": false,
@@ -4807,34 +4805,34 @@ window.CPL_FUNDING_PERF = {
   "Folsom Lake": false,
   "Cosumnes River": false
  },
- "vet_star_as_of": "2026-12-10",
+ "vet_star_as_of": "2026-12-11",
  "vet_star_threshold": 0.75,
- "vet_star_n": 83,
+ "vet_star_n": 84,
  "vet_jst": {
   "Chaffey": {
    "vets": 207,
    "jst": 439,
    "pct": 2.1208
   },
-  "LA Pierce": {
-   "vets": 286,
-   "jst": 213,
-   "pct": 0.7448
-  },
   "Santiago Canyon": {
    "vets": 232,
    "jst": 374,
    "pct": 1.6121
   },
+  "LA Pierce": {
+   "vets": 286,
+   "jst": 215,
+   "pct": 0.7517
+  },
   "San Francisco": {
    "vets": 1326,
-   "jst": 1878,
-   "pct": 1.4163
+   "jst": 1882,
+   "pct": 1.4193
   },
   "San Diego Mesa": {
    "vets": 1151,
-   "jst": 1692,
-   "pct": 1.47
+   "jst": 1675,
+   "pct": 1.4553
   },
   "San Diego City": {
    "vets": 810,
@@ -4848,8 +4846,8 @@ window.CPL_FUNDING_PERF = {
   },
   "San Diego Miramar": {
    "vets": 1172,
-   "jst": 1737,
-   "pct": 1.4821
+   "jst": 1725,
+   "pct": 1.4718
   },
   "Bakersfield": {
    "vets": 431,
@@ -4898,18 +4896,18 @@ window.CPL_FUNDING_PERF = {
   },
   "Coastline": {
    "vets": 188,
-   "jst": 1087,
-   "pct": 5.7819
+   "jst": 1083,
+   "pct": 5.7606
   },
   "Saddleback": {
    "vets": 807,
-   "jst": 613,
-   "pct": 0.7596
+   "jst": 614,
+   "pct": 0.7608
   },
   "Southwestern": {
    "vets": 675,
-   "jst": 973,
-   "pct": 1.4415
+   "jst": 957,
+   "pct": 1.4178
   },
   "Fresno City": {
    "vets": 709,
@@ -4936,15 +4934,15 @@ window.CPL_FUNDING_PERF = {
    "jst": 171,
    "pct": 0.7668
   },
+  "Barstow": {
+   "vets": 103,
+   "jst": 186,
+   "pct": 1.8058
+  },
   "Santa Ana": {
    "vets": 392,
    "jst": 399,
    "pct": 1.0179
-  },
-  "Barstow": {
-   "vets": 103,
-   "jst": 157,
-   "pct": 1.5243
   },
   "Mt. San Jacinto": {
    "vets": 639,
@@ -5036,20 +5034,20 @@ window.CPL_FUNDING_PERF = {
    "jst": 564,
    "pct": 1.8431
   },
-  "Victor Valley": {
-   "vets": 74,
-   "jst": 350,
-   "pct": 4.7297
-  },
   "Ventura": {
    "vets": 238,
    "jst": 203,
    "pct": 0.8529
   },
+  "Victor Valley": {
+   "vets": 74,
+   "jst": 336,
+   "pct": 4.5405
+  },
   "Golden West": {
    "vets": 227,
-   "jst": 178,
-   "pct": 0.7841
+   "jst": 179,
+   "pct": 0.7885
   },
   "Las Positas": {
    "vets": 234,
@@ -5098,8 +5096,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Oxnard": {
    "vets": 149,
-   "jst": 169,
-   "pct": 1.1342
+   "jst": 170,
+   "pct": 1.1409
   },
   "San Jose City": {
    "vets": 153,
@@ -5248,8 +5246,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Woodland": {
    "vets": 24,
-   "jst": 28,
-   "pct": 1.1667
+   "jst": 36,
+   "pct": 1.5
   },
   "Santa Monica": {
    "vets": 631,
@@ -5306,6 +5304,11 @@ window.CPL_FUNDING_PERF = {
    "jst": 259,
    "pct": 0.7848
   },
+  "Butte": {
+   "vets": 315,
+   "jst": 162,
+   "pct": 0.5143
+  },
   "Cuyamaca": {
    "vets": 144,
    "jst": 153,
@@ -5325,11 +5328,6 @@ window.CPL_FUNDING_PERF = {
    "vets": 233,
    "jst": 128,
    "pct": 0.5494
-  },
-  "Butte": {
-   "vets": 315,
-   "jst": 123,
-   "pct": 0.3905
   },
   "Santa Barbara": {
    "vets": 0,
@@ -5389,7 +5387,7 @@ window.CPL_FUNDING_PERF = {
  "origination": {
   "in_scope": {
    "Calbright": {
-    "nc_exh": 249,
+    "nc_exh": 241,
     "nc_course": 0
    },
    "NOCE": {
