@@ -3304,6 +3304,7 @@ jobs:
           python3 tests/gavilan_pdf_outline_test.py
           python3 tests/sequoias_pdf_outline_test.py
           python3 tests/outline_readers_s791_test.py
+          python3 tests/outline_read_state_test.py
           python3 tests/citrus_courseleaf_objectives_test.py
           python3 tests/sjcc_outline_slo_end_test.py
           test_group_end
