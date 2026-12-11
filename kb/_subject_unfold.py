@@ -252,6 +252,14 @@ def render_sql(subject, rows):
         "-- %d rows (CLEAR %d, MIXED %d), rows md5 %s. Local subject codes never change; only the common" % (
             n, cls.get("CLEAR", 0), cls.get("MIXED", 0), rows_md5(rows)),
         "-- code a college's code reads. A code's noncredit band is not written.",
+    ] + [
+        # A noncredit local code of its own (Crafton Hills VNUR/N) files whole: it has no common code to be a band of
+        # (COBIx's note on #4579, S794).
+        "-- %s %s (%s) is a noncredit local code of its own\n"
+        "-- (common code before: %s), so it files whole like any other code; it is not a band of %s." % (
+            r["college"], r["code"], r["printed_name"], r["was"] or "none", r["code"].split("/")[0])
+        for r in rows if r["band"] == "whole" and r["code"].endswith("/N")
+    ] + [
         "-- Rule 10: INSERT only, ON CONFLICT (course_id, field) DO NOTHING, under one cohort, reviewer_email %s." % COHORT,
         "-- An add-only load declares a max: any count from 0 to %d loads; a key a person saved first keeps their" % n,
         "-- row, and the runner's apply receipt names it as skipped. No M-ID changes here: the unfold is the dry run",

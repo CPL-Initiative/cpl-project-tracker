@@ -5,6 +5,8 @@
 -- Written by kb/_subject_unfold.py --subject VNRS from kb/reference/subjects_statewide_acct_vnrs_musc_2026-12-10.csv:
 -- 25 rows (CLEAR 24, MIXED 1), rows md5 b76d5b8d196c584a226da3cbea803470. Local subject codes never change; only the common
 -- code a college's code reads. A code's noncredit band is not written.
+-- Crafton Hills College VNUR/N (Vocational Nursing (Noncredit)) is a noncredit local code of its own
+-- (common code before: none), so it files whole like any other code; it is not a band of VNUR.
 -- Rule 10: INSERT only, ON CONFLICT (course_id, field) DO NOTHING, under one cohort, reviewer_email subjects-s793@bot.
 -- An add-only load declares a max: any count from 0 to 25 loads; a key a person saved first keeps their
 -- row, and the runner's apply receipt names it as skipped. No M-ID changes here: the unfold is the dry run
