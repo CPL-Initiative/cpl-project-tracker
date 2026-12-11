@@ -92,7 +92,7 @@
     {
      "n": 3069,
      "of": 6257,
-     "words": "titles carry a review stamp, counting 352 titles MAP carries with no entry yet; 2,868 credentials, 2,520 of 3,274 records stamped",
+     "words": "titles carry a review stamp, counting 352 titles MAP carries with no entry yet; 2,869 credentials, 2,521 of 3,275 records stamped",
      "open": "#exhibits/list"
     }
    ],
@@ -128,8 +128,8 @@
      "error": null
     },
     {
-     "n": 19,
-     "words": "renamed titles on the Exhibits review list (4 brought back, 13 dead ends, 2 dead retires); 0 unacknowledged returned titles (target 0)",
+     "n": 20,
+     "words": "renamed titles on the Exhibits review list (5 brought back, 13 dead ends, 2 dead retires); 0 unacknowledged returned titles (target 0)",
      "owner": "a curator (kb/credential_title_moves.json)",
      "carry": "keep_call",
      "open": "#exhibits/renamed",
@@ -161,10 +161,10 @@
     "stamped": 3069,
     "person": 1461,
     "cohort": 1608,
-    "credentials": 2868,
+    "credentials": 2869,
     "confirmed": 1461,
-    "records": 3274,
-    "records_stamped": 2520,
+    "records": 3275,
+    "records_stamped": 2521,
     "saved_at": "2026-12-08T19:51:55Z",
     "fold_at": "2026-12-11T02:48:36Z",
     "map_titles": 5883,
@@ -173,7 +173,7 @@
     "below_80": 1071,
     "below_60": 217,
     "no_subject": 3,
-    "review_list": 19,
+    "review_list": 20,
     "returned_unacknowledged": 0
    },
    "sources": [
@@ -788,8 +788,8 @@
      {
       "ref": "exhibit",
       "title": "Common Exhibit Reference",
-      "n": 19,
-      "words": "renamed titles on the Exhibits review list (4 brought back, 13 dead ends, 2 dead retires); 0 unacknowledged returned titles (target 0)",
+      "n": 20,
+      "words": "renamed titles on the Exhibits review list (5 brought back, 13 dead ends, 2 dead retires); 0 unacknowledged returned titles (target 0)",
       "owner": "a curator (kb/credential_title_moves.json)",
       "open": "#exhibits/renamed"
      }
