@@ -486,13 +486,14 @@ def _render(root):
 
 
 def _checked(text):
-    """What --check compares: everything but the report, which follows the live set."""
+    """What --check compares: the whole table, the report included. The report follows the live set
+    (kb/credentials.json), a committed file, so a PR that retires or adds a key rebuilds this table in the same PR;
+    left out, the report went stale unflagged when #4576 retired 9 keys, and kb/_build_exhibits_review.py (which reads
+    the resolver live) disagreed with it on main (S793)."""
     try:
-        doc = json.loads(text)
+        return json.loads(text)
     except (TypeError, ValueError):
         return None
-    doc.pop("report", None)
-    return doc
 
 
 def warn_unacknowledged(root, out=None):
@@ -510,7 +511,7 @@ def warn_unacknowledged(root, out=None):
 
 
 def main(argv=None):
-    """Write kb/credential_title_moves.json, or with --check exit 1 when its hops are stale."""
+    """Write kb/credential_title_moves.json, or with --check exit 1 when its hops or its report are stale."""
     argv = list(sys.argv[1:] if argv is None else argv)
     root = REPO
     path = os.path.join(root, TABLE)

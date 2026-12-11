@@ -2075,7 +2075,7 @@ OUTLINE_PATTERNS = ("CUY_PAGE_HEAD", "CUY_OBJ_HEAD", "CUY_SLO_HEAD", "CUY_HEAD",
 # A host that asks a read to stop at its first refusal (COBIx on #4474: stop at any 401, 403, 429 or challenge).
 # The three S791 outline readers stop the same way (COBIx's note 2 on #4527, before their first full read).
 STOP_AT_REFUSAL_HOSTS = {"www.cos.edu", "www.cuyamaca.edu", "catalog.sierracollege.edu", "collegeofsanmateo.edu",
-                         "www.collegeofsanmateo.edu"}
+                         "www.collegeofsanmateo.edu", "chaffey.curriqunet.com"}
 REFUSALS = (401, 403, 429)
 
 
@@ -2083,6 +2083,507 @@ def refused(row: dict) -> bool:
     netloc = urllib.parse.urlparse(row.get("report") or "").netloc.lower()
     return netloc in STOP_AT_REFUSAL_HOSTS and (row.get("status") in REFUSALS
                                                 or row.get("access") in ("blocked", "challenge", "robots_disallow"))
+
+
+# Chaffey College's course outlines (S793; Sam, 2026-12-11, in session: "build the Chaffey outline reader from #4411
+# ... Read report 225 (HTML) with report 1225 (PDF) as the fallback, plain GETs on chaffey.curriqunet.com with an
+# identifying user agent, and stop on any 403. Load both SLOs and objectives, flag the '(ACES-ILO: …)' lines as
+# institutional outcomes rather than course SLOs, and skip and note the 6 Historical entries."). Courses' source check
+# of 2026-12-10 (cobix/handoff-20261210, handoffs/20261210/courses/chaffey_slo/) found SLOs on 30 of 30 sampled Active
+# outlines; COBIx's plain GETs on #4411 found robots.txt answering 404 (no rules), 87 subject nodes and 889 catalog
+# entities, 883 Active and 6 Historical.
+#
+# The read makes plain GETs only (urllib, CHAFFEY_UA, the read's delay before each), never a browser, and stops the
+# whole read at the first 401, 403 or 429 from the host, filing what it read. The course list is the public catalog's:
+# the subject nodes under CHAFFEY_SUBJECTS, then each subject's page, whose course entries carry
+# data-presentation-entity-id (the CourseId) and data-presentation-entity-status-base. Every Active entry is read, not
+# only the codes the loaded program records name: a code no record names loads for the college under the loader's
+# not_in_program_records flag (college_from_file). A Historical entry, a second Active entry for one code (the newest
+# CourseId is read) and an entry whose code does not parse are never read; each is listed with its reason in the
+# read's not_read and printed.
+#
+# The parse (chaffey_outline_parse) reads report 225's HTML by its h3 sections: the objectives are the field labels
+# under "Course Objectives" (lettered sub-parts sit inside one entry, so entries are counted), the SLOs the list items
+# under "Student Learning Outcomes". When report 225 does not answer 200 or prints neither list, report 1225 (the same
+# outline as a PDF) is read in its place (chaffey_pdf_parse). A line that ends "(ACES-ILO: <outcome>)" aligns the
+# course to one of Chaffey's institutional outcomes (Academic, Community and Employability Skills); it is kept as
+# printed in institutional_outcomes, never among the course's SLOs, and the row carries CHAFFEY_ACES_FLAG.
+# course_outcomes.kind holds slo or objective alone and no column holds an institutional outcome, so those lines stay
+# in the filed read and load as no row (a kind for them is a schema decision). Each row carries the public-source flag
+# and its 0-100 confidence (Sam, 2026-12-01, "Load, don't hold"). These parts join Chaffey's fingerprint alone
+# (d-lan-parse-parts-in-lan-fingerprint-only-s703): the shared parser, its STOP list and REPORTS_WITHOUT_OBJECTIVES are
+# as they were.
+CHAFFEY_HOST = "chaffey.curriqunet.com"
+CHAFFEY_SLUG = "chaffey"
+CHAFFEY_COLLEGE = "Chaffey College"
+CHAFFEY_ROOT = "https://" + CHAFFEY_HOST
+CHAFFEY_CATALOG, CHAFFEY_SUBJECTS = 718, 20090
+CHAFFEY_NAV = CHAFFEY_ROOT + "/Catalog/_getNavigation?id=%d&parentId=%d"
+CHAFFEY_PAGE = CHAFFEY_ROOT + "/Catalog/_getPage?catalogId=%d&id=%d"
+CHAFFEY_REPORT = CHAFFEY_ROOT + "/DynamicReports/AllFieldsReportByEntity/%d?entityType=Course&reportId=225"
+CHAFFEY_PDF_REPORT = CHAFFEY_ROOT + "/DynamicReports/AllFieldsReportByEntity/%d?entityType=Course&reportId=1225"
+CHAFFEY_UA = "Mozilla/5.0 (compatible; %s)" % census.UA_SUFFIX
+CHAFFEY_FLAG, CHAFFEY_CONFIDENCE = "source_chaffey_outline_report", 90
+CHAFFEY_PDF_FLAG, CHAFFEY_PDF_CONFIDENCE = "source_chaffey_outline_pdf", 85
+CHAFFEY_ACES_FLAG = "aces_ilo_lines_split_out"
+CHAFFEY_SLO_HEAD, CHAFFEY_OBJ_HEAD = "Student Learning Outcomes", "Course Objectives"
+CHAFFEY_ACES = re.compile(r"\(\s*ACES[-\s]*ILO\s*:\s*([^()]*?)\s*\)\s*\.?\s*$", re.I)
+# The PDF's text (pypdf): the headings alone on their lines, each item "N. text" or "N.text", wrapped lines following.
+# pypdf can print a list's later items after the next heading (ACCTG 1B, id 8651: objectives 5 to 10 follow the SLOs),
+# so an item joins the list whose next number it is, the list the item before it joined first.
+CHAFFEY_PDF_ITEM = re.compile(r"^\s*(\d{1,2})\.\s*(?=\S)")
+CHAFFEY_PDF_END = re.compile(r"^\s*(?:Course Content|Methods of|Class Assignments|Course Materials|State Discipline|"
+                             r"Codes/Dates|DE Addendum)\b")
+CHAFFEY_ENTITY_TITLE = re.compile(r"^\s*(.+?)\s+-\s+(.+?)\s*$")
+# A code as Chaffey prints it at the start of an entry ("ACCTG 1A", "ENGL C1000", "IET 484ABCD": a repeatable course's
+# letters run past the three the shared norm_code takes, so its own pattern reads the code first).
+CHAFFEY_CODE = re.compile(r"^\s*([A-Z][A-Z&/]{0,9})[ \-]+([A-Z]?\d{1,4}[A-Z]{0,6}(?:\.\d{1,2})?)(?![A-Za-z0-9])")
+
+
+class ChaffeyRefused(Exception):
+    """The host answered 401, 403 or 429: the read stops."""
+
+
+def chaffey_code(text: str) -> str | None:
+    """The course code an entry or a report title opens with; else the code the shared pattern finds before the
+    entry's first " - " (never one from its units or hours); else None, and the entry is listed as not read."""
+    m = CHAFFEY_CODE.match((text or "").upper())
+    if m:
+        return "%s %s" % (m.group(1), m.group(2))
+    head = CHAFFEY_ENTITY_TITLE.match(text or "")
+    return index_mod.norm_code(head.group(1)) if head else None
+
+
+def chaffey_sections(page_html: str) -> dict:
+    """Each h3 heading the report prints, with the nodes its section holds after the heading's own row."""
+    tree = _Tree()
+    tree.feed(page_html or "")
+    out: dict = {}
+    for h in tree.root.find(lambda n: n.tag == "h3"):
+        box = h
+        while box is not None and not _has_class(box, "meta-section"):
+            box = box.parent
+        if box is None:
+            continue
+        body, seen = [], False
+        for k in box.kids:
+            if isinstance(k, str):
+                continue
+            if k is h or any(x is h for x in k.find(lambda n: n.tag == "h3")):
+                seen = True
+                continue
+            if seen:
+                body.append(k)
+        out.setdefault(_ws(h.text()), body)
+    return out
+
+
+def chaffey_split_aces(items: list[str]) -> tuple[list[str], list[dict]]:
+    """(the course's own SLOs, the institutional-outcome lines), each as printed and in order."""
+    own, ilo = [], []
+    for x in items:
+        m = CHAFFEY_ACES.search(x)
+        if m:
+            ilo.append({"text": x, "ilo": m.group(1).strip()})
+        else:
+            own.append(x)
+    return own, ilo
+
+
+def chaffey_fields(slos: list[str], objectives: list[str], heading_printed: bool, parsed_from: str) -> dict:
+    """The row fields the load reads, from the printed SLO lines and objectives."""
+    own, ilo = chaffey_split_aces(slos)
+    out = {"shape": "list" if len(own) > 1 else ("paragraph" if own else "none"),
+           "heading": CHAFFEY_SLO_HEAD if heading_printed else None, "lead": None, "outcomes": own, "maps_to": None,
+           "parsed_from": parsed_from, "fingerprint": fingerprint(own) if own else None,
+           "institutional_outcomes": ilo,
+           "objectives": objectives, "objectives_heading": CHAFFEY_OBJ_HEAD if objectives else None,
+           "objectives_lead": None, "objectives_fingerprint": fingerprint(objectives) if objectives else None}
+    if not own:
+        out[_no_slo_key(objectives)] = (
+            "every printed SLO line is an ACES-ILO institutional outcome" if ilo else
+            "the SLO heading printed no item" if heading_printed else
+            "the outline printed no Student Learning Outcomes heading")
+    return out
+
+
+def chaffey_outline_parse(page_html: str) -> dict:
+    """Report 225's SLOs and objectives from its HTML (the h3 sections), with the code and title the report prints."""
+    sec = chaffey_sections(page_html)
+    slos = []
+    for node in sec.get(CHAFFEY_SLO_HEAD) or []:
+        lst = next(iter(node.find(lambda n: n.tag in ("ol", "ul"))), None)
+        if lst is not None:
+            slos = [x for x in (_ws(k.text()) for k in lst.kids if not isinstance(k, str) and k.tag == "li") if x]
+            break
+    objectives = [x for node in sec.get(CHAFFEY_OBJ_HEAD) or []
+                  for x in (_ws(f.text()) for f in node.find(lambda n: _has_class(n, "field-label"))) if x]
+    out = chaffey_fields(slos, objectives, CHAFFEY_SLO_HEAD in sec, "html")
+    tree = _Tree()
+    tree.feed(page_html or "")
+    title = next(iter(tree.root.find(lambda n: _has_class(n, "report-entity-title"))), None)
+    m = CHAFFEY_ENTITY_TITLE.match(_ws(title.text())) if title is not None else None
+    out["code_printed"] = chaffey_code(m.group(1)) if m else None
+    out["title_printed"] = m.group(2)[:160] if m else ""
+    if out["title_printed"]:
+        # The catalog list's entry text runs the title into its TOP-code and transfer lines (trial 48716654993
+        # filed "TOP Code: 050200 - Transfer Status: ..." as ACCTG 1A's title); the report prints the title alone.
+        out["title"] = out["title_printed"]
+    out["sections_printed"] = [h for h in sec if h in (CHAFFEY_SLO_HEAD, CHAFFEY_OBJ_HEAD)]
+    return out
+
+
+def chaffey_pdf_items(lines: list[str]) -> tuple[list[str], list[str], bool]:
+    """(objectives, SLOs, whether the SLO heading printed) from report 1225's text: from "Course Objectives" to the
+    first heading after the SLOs, each numbered item joining the list whose next number it is, wrapped lines joined to
+    the item before them."""
+    lists: dict[str, list[str]] = {"obj": [], "slo": []}
+    where, cur, slo_head = None, None, False
+    for raw in lines:
+        s = raw.strip()
+        if not s:
+            continue
+        if s == CHAFFEY_OBJ_HEAD:
+            where, cur = "obj", None
+            continue
+        if s == CHAFFEY_SLO_HEAD:
+            where, cur, slo_head = "slo", None, True
+            continue
+        if where is None:
+            continue
+        if CHAFFEY_PDF_END.match(s):
+            if where == "slo":
+                break
+            where, cur = None, None
+            continue
+        m = CHAFFEY_PDF_ITEM.match(s)
+        if m:
+            n, text = int(m.group(1)), s[m.end():].strip()
+            # The list the item before it joined first, then the other: past the SLO heading, a number that only the
+            # objectives take next moves the read back to them (8651's objectives 5 to 10 after its six SLOs).
+            order = ((cur, "obj" if cur == "slo" else "slo") if cur else ("slo", "obj")) if where == "slo" else ("obj",)
+            kind = next((k for k in order if n == len(lists[k]) + 1), None)
+            if kind:
+                lists[kind].append(text)
+                cur = kind
+                continue
+        if cur:
+            lists[cur][-1] = (lists[cur][-1] + " " + s).strip()
+    return [_ws(x) for x in lists["obj"]], [_ws(x) for x in lists["slo"]], slo_head
+
+
+def chaffey_pdf_parse(pages: list[str]) -> dict:
+    """Report 1225's SLOs and objectives from its PDF text, in the fields chaffey_outline_parse files."""
+    text = "\n".join(pages or [])
+    objectives, slos, slo_head = chaffey_pdf_items(text.split("\n"))
+    out = chaffey_fields(slos, objectives, slo_head, "pdf")
+    first = next((ln.strip() for ln in text.split("\n")[1:4] if CHAFFEY_ENTITY_TITLE.match(ln.strip())), "")
+    m = CHAFFEY_ENTITY_TITLE.match(first)
+    out["code_printed"] = chaffey_code(m.group(1)) if m else None
+    out["title_printed"] = m.group(2)[:160] if m else ""
+    if out["title_printed"]:
+        out["title"] = out["title_printed"]
+    return out
+
+
+def chaffey_get(url: str, delay_ms: int = 3000) -> tuple[int, bytes, str]:
+    """One plain GET with the identifying user agent, after the read's delay: (status, body, content type). A 401, 403
+    or 429 raises ChaffeyRefused, so the read stops there."""
+    import time
+    import urllib.error
+    import urllib.request
+    time.sleep(delay_ms / 1000.0)
+    req = urllib.request.Request(url, headers={"User-Agent": CHAFFEY_UA})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            got = (resp.status, resp.read(), resp.headers.get("content-type", ""))
+    except urllib.error.HTTPError as exc:
+        got = (exc.code, b"", exc.headers.get("content-type", "") if exc.headers else "")
+    except Exception as exc:
+        return 0, str(exc).splitlines()[0][:200].encode(), "error"
+    if got[0] in REFUSALS:
+        raise ChaffeyRefused("%s answered %s" % (url, got[0]))
+    return got
+
+
+def chaffey_robots(get) -> object | None:
+    """The host's robots rules (None when robots.txt answers 404: no rules)."""
+    import urllib.robotparser
+    status, body, _ = get(CHAFFEY_ROOT + "/robots.txt")
+    if status != 200:
+        return None
+    rp = urllib.robotparser.RobotFileParser()
+    rp.parse(body.decode("utf-8", "replace").splitlines())
+    return rp
+
+
+def _json_strings(value) -> list[str]:
+    if isinstance(value, str):
+        return [value] if "data-presentation-entity-id" in value else []
+    if isinstance(value, dict):
+        return [s for v in value.values() for s in _json_strings(v)]
+    if isinstance(value, list):
+        return [s for v in value for s in _json_strings(v)]
+    return []
+
+
+def chaffey_page_entities(page: dict) -> list[dict]:
+    """Each course entry one subject page lists: its CourseId, its status, and the code and title its text prints."""
+    out, seen = [], set()
+    for block in _json_strings(page):
+        tree = _Tree()
+        tree.feed(block)
+        for node in tree.root.find(lambda n: "data-presentation-entity-id" in n.attrs):
+            try:
+                eid = int(node.attrs.get("data-presentation-entity-id") or "")
+            except ValueError:
+                continue
+            if eid in seen:
+                continue
+            seen.add(eid)
+            text = _ws(node.text())
+            code = chaffey_code(text)
+            m = CHAFFEY_ENTITY_TITLE.match(text)
+            out.append({"course_id": eid, "code": code, "title": (m.group(2) if m else text)[:160],
+                        "status": node.attrs.get("data-presentation-entity-status-base")
+                                  or node.attrs.get("data-status-base"),
+                        "entity_type_id": node.attrs.get("data-presentation-entity-type-id")})
+    return out
+
+
+def chaffey_courses(get, record_codes: set[str]) -> tuple[list[dict], list[dict], dict]:
+    """(the courses to read, the entries not read with each reason, the list's counts) from the public catalog."""
+    rp = chaffey_robots(get)
+    allowed = (lambda u: True) if rp is None else (lambda u: rp.can_fetch(census.UA_TOKEN, u))
+    nav_url = CHAFFEY_NAV % (CHAFFEY_CATALOG, CHAFFEY_SUBJECTS)
+    if not allowed(nav_url):
+        raise SystemExit("%s: robots.txt disallows the subject list" % CHAFFEY_HOST)
+    status, body, _ = get(nav_url)
+    if status != 200:
+        raise SystemExit("%s: the subject list answered %s" % (CHAFFEY_HOST, status))
+    navs = json.loads(body.decode("utf-8", "replace")).get("navs") or []
+    entities, failed = [], []
+    for nav in navs:
+        url = CHAFFEY_PAGE % (CHAFFEY_CATALOG, int(nav["id"]))
+        status, body, _ = get(url) if allowed(url) else (0, b"", "robots")
+        if status != 200:
+            failed.append({"subject": nav.get("text"), "node": nav.get("id"), "why": "subject page answered %s" % status})
+            continue
+        for e in chaffey_page_entities(json.loads(body.decode("utf-8", "replace"))):
+            entities.append({**e, "subject": nav.get("text"), "node": nav.get("id")})
+    if not entities:
+        raise SystemExit("%s: %d subject pages listed no course entry (data-presentation-entity-id); nothing is read"
+                         % (CHAFFEY_HOST, len(navs)))
+    by_id: dict[int, dict] = {}
+    for e in entities:
+        by_id.setdefault(e["course_id"], e)
+    active, not_read = {}, []
+    for e in sorted(by_id.values(), key=lambda x: -x["course_id"]):
+        if (e.get("status") or "").lower() != "active":
+            not_read.append({**e, "why": "catalog status %s" % (e.get("status") or "not printed")})
+        elif not e.get("code"):
+            not_read.append({**e, "why": "the catalog entry's text gives no course code"})
+        elif e["code"] in active:
+            not_read.append({**e, "why": "a second Active entry for %s; CourseId %d is read"
+                                         % (e["code"], active[e["code"]]["course_id"])})
+        else:
+            active[e["code"]] = e
+    courses = []
+    for code in sorted(active):
+        e = active[code]
+        url = CHAFFEY_REPORT % e["course_id"]
+        if not allowed(url):
+            not_read.append({**e, "why": "robots.txt disallows the outline"})
+            continue
+        courses.append({"code": code, "title": e.get("title"), "course_id": e["course_id"], "report": url,
+                        "named_by": [CHAFFEY_SLUG] if code in record_codes else [],
+                        "college_from_file": True, "college": CHAFFEY_COLLEGE})
+    counts = {"subjects": len(navs), "subject_pages_failed": failed, "entities": len(by_id),
+              "by_status": {s: sum(1 for e in by_id.values() if (e.get("status") or "not printed") == s)
+                            for s in sorted({e.get("status") or "not printed" for e in by_id.values()})},
+              "to_read": len(courses), "not_read": len(not_read),
+              "named_by_records": sum(1 for c in courses if c["named_by"])}
+    return courses, not_read, counts
+
+
+def chaffey_html_text(page_html: str) -> str:
+    """A report page's lines as a reader sees them, for a trial's page file."""
+    tree = _Tree()
+    tree.feed(re.sub(r"(?is)<(script|style)\b.*?</\1>", "", page_html or ""))
+    blocks = {"div", "p", "li", "h1", "h2", "h3", "h4", "tr", "br", "ol", "ul", "span"}
+    out: list[str] = []
+
+    def walk(node):
+        for k in node.kids:
+            if isinstance(k, str):
+                out.append(k)
+            else:
+                if k.tag in blocks:
+                    out.append("\n")
+                walk(k)
+                if k.tag in blocks:
+                    out.append("\n")
+    walk(tree.root)
+    lines = (_ws(x) for x in "".join(out).split("\n"))
+    return "\n".join(x for x in lines if x) + "\n"
+
+
+def chaffey_read_one(get, course: dict) -> tuple[dict, str, bytes]:
+    """One course: report 225's HTML parsed, or report 1225's PDF when 225 does not answer 200 or prints neither
+    list. Returns (the row, the HTML read, the PDF read)."""
+    status, body, ctype = get(course["report"])
+    page_html = body.decode("utf-8", "replace") if status == 200 else ""
+    row = {**course, "status": status, "final_url": course["report"], "access": "ok" if status == 200 else "unreachable",
+           "chars": len(page_html), "html_chars": len(page_html), "text_cut": False, "html_cut": False,
+           "offered_at": None}
+    if status == 200:
+        row.update(chaffey_outline_parse(page_html))
+    if status == 200 and (row.get("outcomes") or row.get("institutional_outcomes") or row.get("objectives")):
+        return {**row, "confidence": CHAFFEY_CONFIDENCE, "flags": chaffey_flags(row, CHAFFEY_FLAG)}, page_html, b""
+    pdf_url = CHAFFEY_PDF_REPORT % course["course_id"]
+    p_status, p_body, p_type = get(pdf_url)
+    first = {"report_first": course["report"], "status_first": status}
+    if p_status == 200 and p_body[:5] == b"%PDF-":
+        import io
+        from pypdf import PdfReader
+        try:
+            pages = [(p.extract_text() or "") for p in PdfReader(io.BytesIO(p_body)).pages]
+        except Exception as exc:
+            pages, first["error"] = [], str(exc).splitlines()[0][:200]
+        got = chaffey_pdf_parse(pages)
+        if got.get("outcomes") or got.get("institutional_outcomes") or got.get("objectives"):
+            row = {**{k: v for k, v in row.items() if k not in ("why_none", "no_slos_why")}, **first, **got,
+                   "report": pdf_url, "final_url": pdf_url, "status": 200, "access": "ok", "pdf_bytes": len(p_body),
+                   "pdf_pages": len(pages), "extractor": "pypdf"}
+            return ({**row, "confidence": CHAFFEY_PDF_CONFIDENCE, "flags": chaffey_flags(row, CHAFFEY_PDF_FLAG)},
+                    page_html, p_body)
+    row.update(first, pdf_status=p_status, shape=row.get("shape") or "none", outcomes=row.get("outcomes") or [],
+               objectives=row.get("objectives") or [], fingerprint=None)
+    row.pop("no_slos_why", None)
+    row["why_none"] = ("report 225 answered %s and report 1225 answered %s with no list" % (status, p_status)
+                       if status != 200 else
+                       "report 225 printed no SLOs or objectives, and report 1225 answered %s with none" % p_status)
+    return {**row, "confidence": CHAFFEY_CONFIDENCE, "flags": [CHAFFEY_FLAG]}, page_html, p_body
+
+
+def chaffey_flags(row: dict, source_flag: str) -> list[str]:
+    return [source_flag] + ([CHAFFEY_ACES_FLAG] if row.get("institutional_outcomes") else [])
+
+
+def chaffey_counts(rows: list[dict]) -> dict:
+    """What the read filed, every row counted once, each skip with its reason."""
+    out = {"rows": len(rows), "with_slos": 0, "objectives_only": 0, "no_list": 0, "from_pdf": 0,
+           "slo_lines": 0, "aces_ilo_lines": 0, "objectives": 0, "skips": {}}
+    for r in rows:
+        out["slo_lines"] += len(r.get("outcomes") or [])
+        out["aces_ilo_lines"] += len(r.get("institutional_outcomes") or [])
+        out["objectives"] += len(r.get("objectives") or [])
+        out["from_pdf"] += 1 if r.get("parsed_from") == "pdf" else 0
+        if r.get("outcomes"):
+            out["with_slos"] += 1
+        elif r.get("objectives"):
+            out["objectives_only"] += 1
+        else:
+            out["no_list"] += 1
+            why = r.get("why_none") or "no SLOs and no objectives"
+            out["skips"][why] = out["skips"].get(why, 0) + 1
+    return out
+
+
+CHAFFEY_PARTS = ("chaffey_code", "chaffey_sections", "chaffey_split_aces", "chaffey_fields", "chaffey_outline_parse",
+                 "chaffey_pdf_items", "chaffey_pdf_parse", "chaffey_page_entities", "chaffey_courses",
+                 "chaffey_read_one", "chaffey_flags")
+CHAFFEY_PATTERNS = ("CHAFFEY_ACES", "CHAFFEY_PDF_ITEM", "CHAFFEY_PDF_END", "CHAFFEY_ENTITY_TITLE", "CHAFFEY_CODE")
+
+
+def chaffey_main(a, get=None, record_codes: set[str] | None = None, out_root: str | None = None) -> int:
+    """The Chaffey read: the catalog's Active courses, a trial's spread or one part's slice, each filed as read."""
+    out_root = out_root or OUT_DIR
+    delay = a.delay
+    get = get or (lambda u: chaffey_get(u, delay))
+    if record_codes is None:
+        record_codes = set(index_mod.record_codes([CHAFFEY_SLUG])[CHAFFEY_SLUG])
+    run = os.environ.get("GITHUB_RUN_ID", "local")
+    out_dir = os.path.join(out_root, "trial_%s" % run) if a.trial else os.path.join(out_root, CHAFFEY_SLUG)
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "read.json" if a.trial else "read_%s_p%dof%d.json" % (run, a.part, a.of))
+    rows: list[dict] = []
+    head = {"run": run, "index": "catalog:" + CHAFFEY_SLUG, "host": CHAFFEY_ROOT + "/",
+            "system": page_system(CHAFFEY_ROOT + "/"), "source_kind": "course_outline", "slugs": CHAFFEY_SLUG,
+            "part": a.part, "of": a.of, "collects": list(COR_COLLECTS),
+            "objectives_printed": (OBJECTIVES_BY_SYSTEM.get(page_system(CHAFFEY_ROOT + "/")) or {}).get("printed"),
+            "parser_fingerprint": parser_fingerprint(CHAFFEY_ROOT + "/"), "user_agent": CHAFFEY_UA}
+
+    def save(done: bool):
+        out = {**head, "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "complete": done,
+               "summary": summarize(rows), "outline_counts": chaffey_counts(rows), "rows": rows}
+        with open(path, "w") as f:
+            json.dump(out, f, indent=1, ensure_ascii=False)
+
+    try:
+        courses, not_read, counts = chaffey_courses(get, record_codes)
+        for e in not_read:
+            print("  not read: %-12s CourseId %s (%s): %s" % (e.get("code") or "-", e.get("course_id"),
+                                                             e.get("subject"), e["why"]), flush=True)
+        print("catalog: %s" % json.dumps(counts), flush=True)
+        todo = spread(courses, a.trial) if a.trial else [c for i, c in enumerate(courses) if i % a.of == a.part - 1]
+        head.update(wanted=len(courses), slice=len(todo), catalog=counts, not_read=not_read)
+        print("wanted %d courses with an outline; this run reads %d" % (len(courses), len(todo)), flush=True)
+        for n, course in enumerate(todo, 1):
+            row, page_html, pdf = chaffey_read_one(get, course)
+            rows.append(row)
+            print("%4d %-12s %s %-9s %d slo %d aces-ilo %d obj%s" % (
+                n, course["code"], row["status"], row.get("shape"), len(row.get("outcomes") or []),
+                len(row.get("institutional_outcomes") or []), len(row.get("objectives") or []),
+                " (pdf)" if row.get("parsed_from") == "pdf" else ""), flush=True)
+            if a.trial:
+                stem = page_stem(course)
+                if page_html:
+                    with gzip.open(os.path.join(out_dir, stem + ".html.gz"), "wt") as f:
+                        f.write(page_html)
+                    with open(os.path.join(out_dir, stem + ".txt"), "w") as f:
+                        f.write(chaffey_html_text(page_html))
+                if pdf:
+                    with open(os.path.join(out_dir, stem + ".pdf"), "wb") as f:
+                        f.write(pdf)
+            if n % SAVE_EVERY == 0:
+                save(False)
+    except ChaffeyRefused as exc:
+        save(False)
+        raise SystemExit("%s: the read stops here, %d row(s) filed" % (exc, len(rows)))
+    save(True)
+    print("outline counts:", json.dumps(chaffey_counts(rows)))
+    print("wrote", os.path.relpath(path, os.path.dirname(HERE)))
+    return 0
+
+
+def reparse_chaffey(path: str, folder: str, d: dict) -> int:
+    """A Chaffey trial's rows parsed again from the pages it filed (report 225's HTML, or 1225's PDF where the row
+    came from it), stamped with the current parser's fingerprint."""
+    import io
+    for i, row in enumerate(d["rows"]):
+        stem = page_stem(row)
+        keep = {k: row[k] for k in ("code", "title", "course_id", "report", "named_by", "college_from_file",
+                                    "college", "status", "final_url", "access", "report_first", "status_first")
+                if k in row}
+        if row.get("parsed_from") == "pdf" and os.path.exists(os.path.join(folder, stem + ".pdf")):
+            from pypdf import PdfReader
+            pages = [(p.extract_text() or "") for p in PdfReader(io.BytesIO(open(os.path.join(folder, stem + ".pdf"),
+                                                                                   "rb").read())).pages]
+            got = chaffey_pdf_parse(pages)
+            flags = chaffey_flags(got, CHAFFEY_PDF_FLAG)
+            d["rows"][i] = {**keep, **got, "confidence": CHAFFEY_PDF_CONFIDENCE, "flags": flags}
+        elif os.path.exists(os.path.join(folder, stem + ".html.gz")):
+            got = chaffey_outline_parse(gzip.open(os.path.join(folder, stem + ".html.gz"), "rt").read())
+            d["rows"][i] = {**keep, **got, "confidence": CHAFFEY_CONFIDENCE, "flags": chaffey_flags(got, CHAFFEY_FLAG)}
+    d["summary"] = summarize(d["rows"])
+    d["outline_counts"] = chaffey_counts(d["rows"])
+    d["parser_fingerprint"] = parser_fingerprint(d.get("host"))
+    d["reparsed_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with open(path, "w") as f:
+        json.dump(d, f, indent=1, ensure_ascii=False)
+    print(json.dumps(d["outline_counts"], indent=1))
+    return 0
 
 
 def parser_fingerprint(host: str | None = None) -> str:
@@ -2119,6 +2620,11 @@ def parser_fingerprint(host: str | None = None) -> str:
     if netloc in SLO_END_BY_HOST:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in SLO_END_PARTS]
         parts.append("SLO_END=%r/%d" % (SLO_END_BY_HOST[netloc].pattern, SLO_END_BY_HOST[netloc].flags))
+    if netloc == CHAFFEY_HOST:
+        parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in CHAFFEY_PARTS]
+        parts += ["%s=%r/%d" % (n, g[n].pattern, g[n].flags) for n in CHAFFEY_PATTERNS]
+        parts.append("CHAFFEY=%r" % ((CHAFFEY_FLAG, CHAFFEY_CONFIDENCE, CHAFFEY_PDF_FLAG, CHAFFEY_PDF_CONFIDENCE,
+                                     CHAFFEY_ACES_FLAG, CHAFFEY_SLO_HEAD, CHAFFEY_OBJ_HEAD),))
     if netloc in SECTION_HOSTS:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in SECTION_PARTS]
         parts += ["%s=%r/%d" % (n, g[n].pattern, g[n].flags) for n in SECTION_PATTERNS]
@@ -2289,6 +2795,8 @@ def reparse(folder: str) -> int:
     read them."""
     path = os.path.join(folder, "read.json")
     d = json.load(open(path))
+    if urllib.parse.urlparse(d.get("host") or "").netloc.lower() == CHAFFEY_HOST:
+        return reparse_chaffey(path, folder, d)
     if pdf_host(d.get("host")):
         return reparse_pdf(path, folder, d)
     for i, row in enumerate(d["rows"]):
@@ -2354,6 +2862,9 @@ def main(argv=None) -> int:
         return 0
     if a.reparse:
         return reparse(a.reparse)
+    if a.catalog == CHAFFEY_SLUG:
+        # Plain GETs from the catalog's own course list, no index file and no browser (S793).
+        return chaffey_main(a)
     if a.catalog == MTSAC_SLUG and not a.trial:
         rc = mtsac_recall()
         if not rc["ok"]:

@@ -1,13 +1,13 @@
 {
  "schema": 1,
  "_what": "Which certifications each canonical exhibit title holds (or is aligned to), by the industry credential catalog's ids. Built by kb/_build_exhibit_cert_links.py; its docstring states the rules. Families: ASE, AP, CLEP, IB, CompTIA, Cisco, Microsoft, FAA, Autodesk, NCCER, ASME, PMI, ICC, CDPH, EMSA, AWS-Welding, Amazon.",
- "_reference_generated_at": "2026-12-10T00:22:59+00:00",
+ "_reference_generated_at": "2026-12-11T02:50:02+00:00",
  "counts": {
-  "certs_linked": 236,
-  "titles_linked": 278,
-  "holds": 260,
+  "certs_linked": 234,
+  "titles_linked": 271,
+  "holds": 259,
   "bundles": 47,
-  "aligned": 18,
+  "aligned": 12,
   "codes_not_in_catalog": [
    "G1"
   ]
@@ -544,13 +544,6 @@
    "issuer": "California Emergency Medical Services Authority",
    "family": "EMSA"
   },
-  "ITC3459": {
-   "code": null,
-   "name": "Emergency Medical Technician (EMT)",
-   "catalog_name": "Emergency Medical Technician (EMT)",
-   "issuer": "California Emergency Medical Services Authority",
-   "family": "EMSA"
-  },
   "ITC3987": {
    "code": null,
    "name": "Wildland Fire Chainsaws",
@@ -765,13 +758,6 @@
    "code": "T8",
    "name": "Preventive Maintenance Inspection",
    "catalog_name": "Medium-Heavy Truck Certification - T8 Preventive Maintenance Inspection",
-   "issuer": "National Institute for Automotive Service Excellence",
-   "family": "ASE"
-  },
-  "ITC4118": {
-   "code": "P1",
-   "name": "Medium/Heavy Truck Parts Specialist",
-   "catalog_name": "Parts Specialist Certification - P1 Medium-Heavy Truck Parts Specialist",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
@@ -2479,13 +2465,6 @@
     "ITC4091"
    ]
   },
-  "Advanced Engine Performance Specialist (ASE L1 standards)": {
-   "relation": "aligned",
-   "rule": "all",
-   "certs": [
-    "ITC4091"
-   ]
-  },
   "Autodesk Certified User": {
    "relation": "holds",
    "rule": "all",
@@ -2512,13 +2491,6 @@
    ]
   },
   "Automatic Transmission/Transaxle (ASE A2 Standards)": {
-   "relation": "aligned",
-   "rule": "all",
-   "certs": [
-    "ITC4095"
-   ]
-  },
-  "Automatic Transmission/Transaxle (ASE A2 standards)": {
    "relation": "aligned",
    "rule": "all",
    "certs": [
@@ -3010,13 +2982,6 @@
     "ITC4098"
    ]
   },
-  "Emergency Medical Technician (EMT) Certification": {
-   "relation": "holds",
-   "rule": "all",
-   "certs": [
-    "ITC3459"
-   ]
-  },
   "Engine Performance (ASE A8 Standards)": {
    "relation": "aligned",
    "rule": "all",
@@ -3306,21 +3271,7 @@
     "ITC4108"
    ]
   },
-  "Light Duty Hybrid/Electric Vehicle Specialist (ASE L3 standards)": {
-   "relation": "aligned",
-   "rule": "all",
-   "certs": [
-    "ITC4108"
-   ]
-  },
   "Light Vehicle Diesel Engines (ASE A9 Standards)": {
-   "relation": "aligned",
-   "rule": "all",
-   "certs": [
-    "ITC4101"
-   ]
-  },
-  "Light Vehicle Diesel Engines (ASE A9 standards)": {
    "relation": "aligned",
    "rule": "all",
    "certs": [
@@ -3334,25 +3285,11 @@
     "ITC4096"
    ]
   },
-  "Manual Drive Train and Axles (ASE A3 standards)": {
-   "relation": "aligned",
-   "rule": "all",
-   "certs": [
-    "ITC4096"
-   ]
-  },
   "Mechanical Plans Examiner": {
    "relation": "holds",
    "rule": "all",
    "certs": [
     "ITC5830"
-   ]
-  },
-  "Medium/Heavy Truck Parts Specialist (ASE P1 standards)": {
-   "relation": "aligned",
-   "rule": "all",
-   "certs": [
-    "ITC4118"
    ]
   },
   "Microsoft Certified Solutions Associate (MCSA): Windows Server": {

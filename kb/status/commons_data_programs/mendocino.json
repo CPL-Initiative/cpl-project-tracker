@@ -1,4 +1,4 @@
-{"schema":1,"college":"Mendocino College","slug":"mendocino","basis":"live","census_at":"2026-12-10 23:57Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Mendocino College","slug":"mendocino","basis":"live","census_at":"2026-12-11 12:25Z","correction_rules":true,"programs":[
 {"cn":"03438","title":"Automotive Technology","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"03441","title":"Music - Vocal","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"35224","title":"Art - Printmaking","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
