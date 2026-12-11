@@ -2319,7 +2319,7 @@
   // outcome whose measure the daily feed does not carry yet reads TBA and $0,
   // exactly as the origination sources do (N2 b).
   var NC_OUTCOMES_RULE = "The noncredit share releases on the noncredit outcomes: exhibits articulating the noncredit " +
-    "program's CDCP courses, and a completed noncredit to credit CPL transition-support commitment.";
+    "program's CDCP courses, and a noncredit Career Exploration and CPL Portfolio course.";
   var NC_COORD_REQ = "Noncredit CPL Lead named and published";
   var NC_TEAM_REQ = "Strike-team attestation on file for the year";
   function ncLaneMode() {
@@ -13053,7 +13053,7 @@
         "a noncredit share by the institution&#39;s own FTES split. College awards carry " + fmtMoney(ncFace) +
         " restricted to the noncredit measures, and the " + trioN + " noncredit-only institutions qualify for " +
         fmtMoney(trioHeld) + (ncOutcomesMode()
-          ? " on the noncredit outcomes: exhibits built or adopted for their learning, and a completed noncredit to credit CPL transition-support commitment."
+          ? " on the noncredit outcomes: exhibits built or adopted for their learning, and a noncredit CPL portfolio-development course."
           : " by origination: CPL from their programs that a credit college transcribes.");
     })();
     // Disbursement cadence — RESPONSIVE to the Even ⇄ Front-load toggle (Sam,
