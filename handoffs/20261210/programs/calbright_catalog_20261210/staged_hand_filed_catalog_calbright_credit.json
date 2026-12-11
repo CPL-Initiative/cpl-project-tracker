@@ -1,0 +1,13 @@
+{
+ "college": "Calbright College Credit",
+ "slug": "calbright_credit",
+ "url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf",
+ "fetched_by": "handed over as a file attachment on 2026-12-10; identical bytes served at the public address (plain request, robots.txt allows)",
+ "fetched_at": "2026-12-10",
+ "catalog_year": "2026-2027",
+ "file": "/workspace/programs/calbright_catalog_20261210/calbright_catalog_2026-27.pdf",
+ "sha256": "2667bbe54b42479edc282bc64af057c13f777579929a7a779f50ed2780962d5f",
+ "bytes": 16316124,
+ "pages": 102,
+ "note": "Staged only, not filed in the repo. The Oct 17 capture (kb/program_requirements_college/calbright_credit/capture.json) already read this same public PDF but only its program-options table (PDF pages 15-17)."
+}

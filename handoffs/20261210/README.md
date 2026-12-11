@@ -29,3 +29,8 @@ The gh/, src/ and tree files were left out because they're copies of main at 1e9
 |---|---|
 | /workspace/subjects/statewide_acct_vnrs_musc.{csv,json,md,py} | handoffs/20261210/subjects/statewide_acct_vnrs_musc/ |
 | (written by COBIx from Sam's 5:54 and 5:59 PM approvals) | handoffs/20261210/subjects/statewide_acct_vnrs_musc/APPROVED_MOVES.md |
+
+## Added 6:04 PM PT: Programs Calbright 2026-27 catalog
+| Box path | Branch path |
+|---|---|
+| /workspace/programs/calbright_catalog_20261210/ (minus pages/, which are page images) | handoffs/20261210/programs/calbright_catalog_20261210/ (start with summary.md) |

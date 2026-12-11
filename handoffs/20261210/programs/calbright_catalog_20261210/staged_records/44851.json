@@ -1,0 +1,263 @@
+{
+ "college": "Calbright College Credit",
+ "control_number": "44851",
+ "shape": "noncredit",
+ "title": "Offensive Cybersecurity",
+ "award": "Noncredit program",
+ "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=16",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6877,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 6877,
+    "output_tokens": 750,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 750,
+  "output_tokens_details": {
+   "thinking_tokens": 222
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.04251,
+ "ms": 7734,
+ "seconds": 8.1,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 2,
+   "listed": 2,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "unstated",
+   "computed": null,
+   "stated": null,
+   "against": null,
+   "why": [
+    "the catalog prints no total, no hours and no units"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Offensive Cybersecurity",
+   "measure": "hours",
+   "total_units": {
+    "min": 320,
+    "max": 320
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate ability to critically read and analyze documentation to offer problem-solving solutions.",
+    "Demonstrate and apply ethical behaviors to analytical and decision-making skills.",
+    "Describe key principles of information and risk management at the organizational level.",
+    "Analyze a wide variety of technical issues in Information Security from networking, operating systems, mobile devices to various technical systems.",
+    "Recommend and/or apply appropriate solutions at the policy, procedure communications, applications levels for hardware, software, and processes."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Offensive Cybersecurity",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "IT510",
+      "units": 160,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "IT512",
+      "units": 160,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The catalog lists the courses under the Offensive Cybersecurity heading without stating a rule; recorded as all required.",
+   "No hours, units or program total are printed for this noncredit program; measure set to hours because it is a noncredit program, and all unit fields are null.",
+   "Codes are printed without a space (IT510, IT512); they match closed-list IT 510 and IT 512.",
+   "Text extraction runs the next heading 'CRM Platform Administration' onto the IT512 line ('Penetration Testing CRM Platform Administration'); BUS530 and BUS531 belong to the CRM Platform Administration program and were excluded.",
+   "IT510 also appears under the Defensive Cybersecurity program on the same page.",
+   "A note says industry certification exams (CompTIA Security+) are administered by third parties."
+  ]
+ },
+ "extracted_run": "39006334571",
+ "staged_catalog_handover": {
+  "action": "add_outcomes_and_hours_to_existing_record",
+  "committed_record": "kb/program_requirements_college/calbright_credit/records/44851.json",
+  "committed": {
+   "courses": [
+    "IT510",
+    "IT512"
+   ],
+   "course_units_or_hours": [
+    null,
+    null
+   ],
+   "total_units": {
+    "min": null,
+    "max": null
+   },
+   "measure": "hours",
+   "outcomes": [],
+   "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=16",
+   "score_pass": true
+  },
+  "catalog": {
+   "measure": "hours",
+   "program_clock_hours": 320,
+   "courses": [
+    {
+     "code": "IT 510",
+     "code_printed": "IT510",
+     "title_printed": "Introduction to Cybersecurity",
+     "clock_hours": 160,
+     "pdf_page": 35
+    },
+    {
+     "code": "IT 512",
+     "code_printed": "IT512",
+     "title_printed": "Penetration Testing",
+     "clock_hours": 160,
+     "pdf_page": 36
+    }
+   ],
+   "entry_requirements_printed": [
+    "● Completion of the Calbright Network Technology program",
+    "● CompTIA Network+ certification",
+    "● One year of related job experience in any of the following areas, verified and",
+    "approved by the faculty review panel:",
+    "○ Network Administrator",
+    "○ Network Technician",
+    "○ Network Engineer",
+    "○ Security Analyst",
+    "Other qualifications may be considered on a case-by-case basis.",
+    "If you haven’t fulfilled one of these prerequisites, we encourage you to consider our",
+    "Network Technology or Information Technology (IT) Support programs."
+   ]
+  },
+  "catalog_outcomes": [
+   "Demonstrate ability to critically read and analyze documentation to offer problem-solving solutions.",
+   "Demonstrate and apply ethical behaviors to analytical and decision-making skills.",
+   "Describe key principles of information and risk management at the organizational level.",
+   "Analyze a wide variety of technical issues in Information Security from networking, operating systems, mobile devices to various technical systems.",
+   "Recommend and/or apply appropriate solutions at the policy, procedure communications, applications levels for hardware, software, and processes."
+  ],
+  "requirements_comparison": "same courses; course hours not recorded; program clock hours not recorded",
+  "state_course_list": [
+   "IT510",
+   "IT512"
+  ],
+  "state_listed_not_in_catalog": [],
+  "provenance": {
+   "source_document": "Calbright College Academic Catalog 2026-2027, effective July 1, 2026 (102 pages; PDF title \"Final Calbright College Academic Catalog 2026-2027 (September 18, 2026).docx\")",
+   "source_file": "/workspace/programs/calbright_catalog_20261210/calbright_catalog_2026-27.pdf",
+   "source_sha256": "2667bbe54b42479edc282bc64af057c13f777579929a7a779f50ed2780962d5f",
+   "text_file": "/workspace/programs/calbright_catalog_20261210/catalog.txt",
+   "text_sha256": "f91aae6a58aab7f36c1d65735482ba078872ca1d63d19d8e4a6f3c0baeef859d",
+   "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf",
+   "source_url_note": "handed over as a file; the same bytes (sha256 match) are served publicly at source_url, fetched with one plain request on 2026-12-10 (robots.txt allows it). This is the catalog the Oct 17 capture already read.",
+   "handed_over": "handed over as a file attachment, 2026-12-10",
+   "road": "handover",
+   "catalog_year": "2026-2027",
+   "flag": "source_handover_calbright_catalog_2026_27",
+   "confidence": 90,
+   "confidence_basis": "same bar as Delta's 2026-27 SLO book hand-over (S786, #4458) and the Delta PLO hand-over staging",
+   "parsed_by": "Programs bot, parse_catalog.py, 2026-12-10",
+   "page_note": "page = PDF page; the printed page number is one less",
+   "catalog_entry": {
+    "title_printed": "Offensive Cybersecurity Program",
+    "pdf_page": 34,
+    "printed_page": 33
+   },
+   "match_method": "title variant",
+   "match_note": "title variant: catalog adds \"Program\"; COCI status Approved (not Active)",
+   "coci_status": "Approved"
+  },
+  "note": "Staged copy of the committed record with the catalog program-page values filled in (outcomes, clock hours, measure). The committed record was read from the program-options table (PDF pages 15-17), which prints no hours or outcomes. Sky decides whether to load the filled copy or only the outcomes delta. COCI status Approved (not Active), so this is outside the Active count."
+ }
+}

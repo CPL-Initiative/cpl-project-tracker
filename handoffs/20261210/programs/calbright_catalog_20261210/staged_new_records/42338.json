@@ -1,0 +1,138 @@
+{
+ "college": "Calbright College Credit",
+ "control_number": "42338",
+ "shape": "noncredit",
+ "title": "Data Analysis",
+ "award": "Noncredit program",
+ "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=39",
+ "record_shape": 6,
+ "model": null,
+ "record": {
+  "program": {
+   "section_heading": "Data Analysis Program",
+   "measure": "hours",
+   "total_units": {
+    "min": 160,
+    "max": 160
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Apply basic computing, mathematical concepts, and data analysis techniques to work with diverse data sets",
+    "Organize and manage complex data using spreadsheets and SQL",
+    "Evaluate data sets within the domain context and assess their viability for associated projects",
+    "Create data visualizations to tell a story and apply ethical considerations to inform your decision-making processes within the real world"
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Data Analysis Program",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 160,
+     "max": 160
+    },
+    "courses": [
+     {
+      "code": "BUS 500",
+      "units": 60,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS 501",
+      "units": 100,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Built by hand from the catalog program page (hand-over). Not machine-scored.",
+   "The catalog lists the courses under \"Core Courses\" with no stated rule; recorded as all required, as the other Calbright records do.",
+   "Hours are clock hours as printed."
+  ]
+ },
+ "staged_catalog_handover": {
+  "action": "new_record_from_catalog",
+  "committed_record": null,
+  "catalog": {
+   "measure": "hours",
+   "program_clock_hours": 160,
+   "courses": [
+    {
+     "code": "BUS 500",
+     "code_printed": "BUS500",
+     "title_printed": "Introduction to Structured Data",
+     "clock_hours": 60,
+     "pdf_page": 40
+    },
+    {
+     "code": "BUS 501",
+     "code_printed": "BUS501",
+     "title_printed": "Application of Structured Data",
+     "clock_hours": 100,
+     "pdf_page": 40
+    }
+   ],
+   "entry_requirements_printed": null
+  },
+  "catalog_outcomes": [
+   "Apply basic computing, mathematical concepts, and data analysis techniques to work with diverse data sets",
+   "Organize and manage complex data using spreadsheets and SQL",
+   "Evaluate data sets within the domain context and assess their viability for associated projects",
+   "Create data visualizations to tell a story and apply ethical considerations to inform your decision-making processes within the real world"
+  ],
+  "state_course_list": [
+   "BUS500",
+   "BUS501"
+  ],
+  "provenance": {
+   "source_document": "Calbright College Academic Catalog 2026-2027, effective July 1, 2026 (102 pages; PDF title \"Final Calbright College Academic Catalog 2026-2027 (September 18, 2026).docx\")",
+   "source_file": "/workspace/programs/calbright_catalog_20261210/calbright_catalog_2026-27.pdf",
+   "source_sha256": "2667bbe54b42479edc282bc64af057c13f777579929a7a779f50ed2780962d5f",
+   "text_file": "/workspace/programs/calbright_catalog_20261210/catalog.txt",
+   "text_sha256": "f91aae6a58aab7f36c1d65735482ba078872ca1d63d19d8e4a6f3c0baeef859d",
+   "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf",
+   "source_url_note": "handed over as a file; the same bytes (sha256 match) are served publicly at source_url, fetched with one plain request on 2026-12-10 (robots.txt allows it). This is the catalog the Oct 17 capture already read.",
+   "handed_over": "handed over as a file attachment, 2026-12-10",
+   "road": "handover",
+   "catalog_year": "2026-2027",
+   "flag": "source_handover_calbright_catalog_2026_27",
+   "confidence": 90,
+   "confidence_basis": "same bar as Delta's 2026-27 SLO book hand-over (S786, #4458) and the Delta PLO hand-over staging",
+   "parsed_by": "Programs bot, parse_catalog.py, 2026-12-10",
+   "page_note": "page = PDF page; the printed page number is one less",
+   "catalog_entry": {
+    "title_printed": "Data Analysis Program",
+    "pdf_page": 39,
+    "printed_page": 38
+   },
+   "match_method": "title variant (award: catalog noncredit / Certificate of Competency = COCI Noncredit program)",
+   "match_note": "title variant: catalog adds \"Program\"",
+   "coci_status": "Active"
+  },
+  "note": "No committed record exists. The harvest marks 42338 no_closed_list (reason courses_all_retired, kb/status/harvest_no_closed_list.json), yet the state course file lists BUS500 and BUS501 with course status Revision and the 2026-27 catalog prints both. Sky decides whether this record can load, since the reader skipped it for having no closed list."
+ }
+}

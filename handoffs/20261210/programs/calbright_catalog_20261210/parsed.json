@@ -1,0 +1,623 @@
+[
+ {
+  "title_printed": "Community Health Worker (CHW) Program",
+  "pdf_page": 20,
+  "printed_page": 19,
+  "clock_hours": 600,
+  "outcomes_lead": null,
+  "outcomes": [
+   {
+    "text": "Apply foundational knowledge of health equity, social determinants of health, and CHW roles and skills to real-world scenarios.",
+    "page": 21
+   },
+   {
+    "text": "Utilize core CHW competencies—including client services and health system navigation—to support diverse communities.",
+    "page": 21
+   },
+   {
+    "text": "Engage in community health outreach and advocacy, demonstrating skills in health education and system navigation.",
+    "page": 21
+   },
+   {
+    "text": "Incorporate ethical considerations and basic research methods in client-centered community health work that advances social justice.",
+    "page": 21
+   },
+   {
+    "text": "Successfully complete a CHW internship, demonstrating readiness for employment through application of program knowledge and skills in a health or community setting.",
+    "page": 21
+   }
+  ],
+  "courses": [
+   {
+    "code": "CHW501",
+    "page": 21,
+    "desc": [],
+    "clock_hours": 100,
+    "title": "Introduction to Community Health Work",
+    "description": "Introduces the roles, history, and impact of Community Health Workers. Topics include evolution of the CHW field; public health systems; health equity and social determinants of health; networks and conferences; and policies such as the “triple aim” and Affordable Care Act that shape access and prevention services."
+   },
+   {
+    "code": "CHW502",
+    "page": 21,
+    "desc": [],
+    "clock_hours": 100,
+    "title": "Community Health Worker Core Roles",
+    "description": "Covers CHW core roles and guiding principles: cultural mediation and humility (including CLAS standards), health education, care coordination and documentation, client coaching, advocacy, capacity building, basic screenings and referrals, community assessments, outreach, and program evaluation."
+   },
+   {
+    "code": "CHW503",
+    "page": 21,
+    "desc": [],
+    "clock_hours": 100,
+    "title": "Community Health Worker Core Skills Competencies",
+    "description": "Develops practical competencies in communication; relationship-building; service coordination and navigation; coaching; advocacy; education and facilitation; assessment; outreach; professional ethics and conduct; evaluation and research (e.g., CBPR/PAR); and knowledge of U.S. health and social service systems."
+   },
+   {
+    "code": "CHW504",
+    "page": 22,
+    "desc": [],
+    "clock_hours": 100,
+    "title": "Key Health Issues Among Specific Populations",
+    "description": "Examines direct-service competencies for work with formerly incarcerated individuals; people living with common chronic diseases; older adults; and individuals and communities experiencing trauma and recovery. Includes chronic disease basics, medication and self-care support, nutrition and active living, weight-inclusive practices, and trauma-informed approaches."
+   },
+   {
+    "code": "CHW505",
+    "page": 22,
+    "desc": [],
+    "clock_hours": 100,
+    "title": "Community-Based Organizations and Internship Placement",
+    "description": "Prepares students to secure and begin a supervised internship. Topics include researching California community health workforce settings; understanding CHW history within public health; engaging institutional partners (e.g., faith-based, public housing); building a LinkedIn profile and portfolio; selecting a mentor; and submitting internship planning and progress documentation."
+   },
+   {
+    "code": "CHW506",
+    "page": 22,
+    "desc": [],
+    "clock_hours": 100,
+    "title": "Community Health Worker Internship Completion and Career Readiness",
+    "description": "Capstone internship and career preparation. Students demonstrate CHW roles and skills in practice; refine resumes, cover letters, biographical statements, and portfolios; strengthen networking and interviewing skills; and apply durable workplace skills, supervisor communication, and professional code-switching to support employment and retention."
+   }
+  ],
+  "entry_requirements": [],
+  "description": "(600 clock hours) This noncredit, competency-based education program prepares working adults for entry-level roles as Community Health Workers/Promotores/Representatives (CHW/P/R). The program aligns with the National Community Health Worker Core Consensus (C3) Project and meets California Department of Health Care Services (DHCS) training requirements for a state-issued CHW certificate. Through six courses, students build the knowledge, skills, and professional behaviors essential to CHW practice, including cultural humility, client-centered communication, health education, care coordination, and community outreach. Learners examine social determinants of health and health equity, apply trauma-informed and motivational interviewing approaches, and complete a supervised internship that emphasizes career readiness and job search skills. Upon completion, students will earn a Calbright College Certificate of Competency and meet the California training standards to apply for a Community Health Worker Certificate issued by DHCS. for employment in the healthcare field, students in this program will be required to pay for a background screening and to meet additional health requirements."
+ },
+ {
+  "title_printed": "Medical Coding Program",
+  "pdf_page": 23,
+  "printed_page": 22,
+  "clock_hours": 280,
+  "outcomes_lead": null,
+  "outcomes": [
+   {
+    "text": "Construct medical terms using prefixes, suffixes, word roots, and combining forms.",
+    "page": 23
+   },
+   {
+    "text": "Analyze and interpret anatomy, physiology, disease and disorders, surgical and diagnostic terms for each body system.",
+    "page": 24
+   },
+   {
+    "text": "Analyze and understand health care documentation as it relates to medical coding.",
+    "page": 24
+   },
+   {
+    "text": "Apply health information code of ethics to medical coding policies and procedures.",
+    "page": 24
+   },
+   {
+    "text": "Interpret medical documentation, medical terminology, diseases/disorders, procedures, and treatments to classify appropriate CPT®, ICD-10-CM Code Set, and HCPCS Level II codes.",
+    "page": 24
+   },
+   {
+    "text": "Utilize coding conventions and guidelines to accurately code from the CPT®, ICD-10-CM Code Set, and HCPCS Level II books.",
+    "page": 24
+   }
+  ],
+  "courses": [
+   {
+    "code": "HC510",
+    "page": 24,
+    "desc": [],
+    "clock_hours": 80,
+    "title": "Medical Terminology",
+    "description": "This non-credit, competency-based education course is designed to introduce students to medical terminology used in healthcare settings. Students will gain foundational skills in identifying, defining, constructing, and deconstructing medical terms using prefixes, suffixes, word roots, and combining forms. Students will learn basic anatomy and physiology of each body system, emphasizing disease conditions and diagnostic testing. Students will have opportunities for practical application of medical terminology and further development of skills in analyzing components of medical terms and building a medical vocabulary necessary for healthcare professionals."
+   },
+   {
+    "code": "MC500",
+    "page": 24,
+    "desc": [],
+    "clock_hours": 200,
+    "title": "Medical Coding for Physician Services",
+    "description": "This non-credit, competency-based education program prepares adult learners to start a career in the medical coding industry. Learners will progress through the program by mastering competencies in health information management and diagnostic and procedural modalities using the Current Procedural Terminology (CPT), International Classification of Diseases; 10th Revision; Clinical modifications (ICD-10-CM), and Healthcare Procedural Coding System (HCPCS) medical coding manual sets. Learners will apply accurate diagnostic and procedural coding by case-study-based medical documentation and assign the correct procedure and diagnosis codes for professional (physician) services. Upon program completion, learners will be prepared to sit for national medical coding certification exam and will be prepared for entry-level positions for physician coding in the health information management industry."
+   }
+  ],
+  "entry_requirements": [],
+  "description": "(280 clock hours) This skills-based, noncredit program prepares adult students for employment in the health information and medical coding industries. Students will progress through the program by mastering entry-level competencies in health information law and ethics as related to medical coding; medical terminology; anatomy and physiology for healthcare coding; disorders of the human body; diagnostic tests; and treatment modalities. Students are introduced to the following medical coding sets: CPT (Current Procedural Terminology), ICD-10-CM (International Classification of Diseases, Tenth Revision, Clinical Modification), and HCPCS (Healthcare Common Procedure Coding System) Level II coding. Students master skills in reviewing medical documentation and assigning the correct procedure and diagnosis codes for professional (physician) services. Upon completion, students will be prepared to take an industry-recognized national medical coding exam."
+ },
+ {
+  "title_printed": "Information Technology Support Program",
+  "pdf_page": 26,
+  "printed_page": 25,
+  "clock_hours": 300,
+  "outcomes_lead": null,
+  "outcomes": [
+   {
+    "text": "Demonstrate the ability to critically read and analyze documentation to offer problem-solving solutions.",
+    "page": 26
+   },
+   {
+    "text": "Demonstrate and apply ethical behaviors to analytical and decision-making skills.",
+    "page": 26
+   },
+   {
+    "text": "Demonstrate the ability to identify issues across a broad range of computing skills, both in software and hardware.",
+    "page": 26
+   },
+   {
+    "text": "Implement solutions to common problems and issues raised by customers.",
+    "page": 26
+   },
+   {
+    "text": "Apply a wide variety of skills in customer support and troubleshooting, ranging from installation and configuration to networking, operating systems, mobile devices and security.",
+    "page": 27
+   }
+  ],
+  "courses": [
+   {
+    "code": "IT501",
+    "page": 27,
+    "desc": [],
+    "clock_hours": 150,
+    "title": "Introduction to IT Support Core 1 (A+)",
+    "description": "This noncredit competency-based education course covers the basic installation, configuration, maintenance, and support of computing devices, operating systems, wired/wireless networks, and security. This course develops core skills such as identifying hardware, software, and connectivity issues using troubleshooting methodologies. Upon completing this course, learners are prepared for entry-level infrastructure support and help desk roles in various industries. Learners will be prepared for entry-level industry-recognized certification. Basic computer usage knowledge is recommended."
+   },
+   {
+    "code": "IT502",
+    "page": 27,
+    "desc": [],
+    "clock_hours": 150,
+    "title": "Introduction to IT Support Core 2 (A+)",
+    "description": "This non-credit competency-based education course focuses on advanced computer support concepts and practices for installing, configuring, and maintaining critical computing platforms while improving customer service skills. It is aligned with CompTIA's A+ Core 2 certification exam objectives and covers managing key operating systems, securing environments, resolving software errors, and providing infrastructure support. Upon passing the Core 2 certification exam, students will complete the globally industry-recognized A+ certification that validates essential IT support proficiencies employers desire for various technology roles."
+   }
+  ],
+  "entry_requirements": [],
+  "description": "(300 clock hours) This skills- based noncredit program prepares students for the CompTIA A+ certification (Core 1 – 220-1101 and Core 2 – 220-1102), a recognized credential for IT professionals. It emphasizes hands-on learning, exam preparation, and the application of IT support skills. Students will gain experience in various IT support topics, including hardware installation, mobile devices, operating systems (Windows, macOS, Linux, and Chrome OS), software troubleshooting, networking, and cybersecurity principles. The course addresses operational procedures, change management, safety protocols, professional communication, and best practices in IT documentation. Participants will learn to install, configure, maintain, and troubleshoot PCs, mobile devices, and printers, while also exploring cloud computing, virtualization, scripting, SOHO networking, and endpoint security. Through practice exams and real-world activities, students will develop the skills necessary to support diverse technologies and prepare for both the CompTIA A+ certification and IT professional roles."
+ },
+ {
+  "title_printed": "Network Technology Program",
+  "pdf_page": 28,
+  "printed_page": 27,
+  "clock_hours": 280,
+  "outcomes_lead": null,
+  "outcomes": [
+   {
+    "text": "Develop and maintain network systems, processes and documentation.",
+    "page": 29
+   },
+   {
+    "text": "Apply network communication protocols, limitations and best practices.",
+    "page": 29
+   },
+   {
+    "text": "Implement network security standards and protocols.",
+    "page": 29
+   },
+   {
+    "text": "Install, configure, troubleshoot and manage common network devices, computers, mobile devices and enterprise network resources.",
+    "page": 29
+   }
+  ],
+  "courses": [
+   {
+    "code": "IT532",
+    "page": 29,
+    "desc": [],
+    "clock_hours": 140,
+    "title": "Introduction to Networks",
+    "description": "This competency-based, noncredit course introduces the networking architectures, models, protocols and hardware elements that connect users, devices, applications and data through the internet and across modern computer networks. Students will learn to build out network infrastructure and troubleshoot, configure and manage common network devices. This course will help prepare students for an industry-recognized networking certification. Introduction to Networks serves as an entry point to necessary technical skills for students who want to move into careers as network technicians or those who want to work in other technical roles in IT."
+   },
+   {
+    "code": "IT533",
+    "page": 29,
+    "desc": [],
+    "clock_hours": 140,
+    "title": "Introduction to Networks Virtual Lab",
+    "description": "This competency-based, noncredit course is the lab component of IT532: Introduction to Networks, which provides an introduction to the technical skills necessary for students who want to pursue careers as network technicians or other technical IT roles. Students learn these skills through interactive exposure to networking architectures, models, protocols and hardware elements that connect users, devices, applications and data through the internet and across modern computer networks. Students who complete this course will be able to build out network infrastructure and troubleshoot, configure and manage common network devices. Students participate in hands-on, lab-based learning activities to become familiar with enterprise network components and communications systems. The course will help prepare students for the CompTIA Network+ certification exams (N10-009). Industry-recognized certification examinations are administered by a third party."
+   }
+  ],
+  "entry_requirements": [
+   "● Completion of the Calbright IT Support program",
+   "● CompTIA A+ (or higher-level) certification",
+   "● One year of related job experience in any of the following areas, verified and",
+   "approved by the faculty review panel:",
+   "○ Helpdesk",
+   "○ Desktop Technician",
+   "○ IT/Software Engineering",
+   "○ DevOps",
+   "○ Site Reliability Engineer",
+   "○ Networking",
+   "○ Telecom Networks",
+   "○ Outside Field Technician",
+   "Other qualifications may be considered on a case-by-case basis.",
+   "We recommend exploring our IT Support program for those who do not meet these",
+   "prerequisites."
+  ],
+  "description": "(280 clock hours) This noncredit skills-based program prepares students for the CompTIA Network+ certification exam (N10-008), a recognized credential in computer networking. The Network+ validates the knowledge needed to design, configure, manage, and troubleshoot wired and wireless networks in various business environments. Students will establish a solid foundation in network architecture, protocols, topologies, and devices, with a focus on securing and efficiently connecting users, data, and applications. The curriculum includes both theoretical instruction and hands-on labs on IP addressing, routing and switching, network security, cloud networking, virtualization, wireless technologies, and emerging infrastructure trends. By program completion, students will possess practical skills and technical knowledge to install, configure, secure, and troubleshoot wired and wireless networks. They will manage network hardware, virtual environments, and cloud infrastructure while applying industry-standard troubleshooting techniques. This program prepares students for in-demand roles like network technician, network support specialist, NOC technician, and junior network administrator, providing a pathway into the computer networking field."
+ },
+ {
+  "title_printed": "Defensive Cybersecurity Program",
+  "pdf_page": 31,
+  "printed_page": 30,
+  "clock_hours": 320,
+  "outcomes_lead": null,
+  "outcomes": [
+   {
+    "text": "Demonstrate the ability to critically read and analyze documentation to offer problem-solving solutions.",
+    "page": 32
+   },
+   {
+    "text": "Demonstrate and apply ethical behaviors to analytical and decision-making skills.",
+    "page": 32
+   },
+   {
+    "text": "Describe key principles of information and risk management at the organizational level.",
+    "page": 32
+   },
+   {
+    "text": "Analyze a wide variety of technical issues in Information Security, from networking, operating systems and mobile devices to various technical systems.",
+    "page": 32
+   },
+   {
+    "text": "Recommend and/or apply appropriate solutions at the policy, procedure communications and applications levels for hardware, software and processes.",
+    "page": 32
+   }
+  ],
+  "courses": [
+   {
+    "code": "IT510",
+    "page": 32,
+    "desc": [],
+    "clock_hours": 160,
+    "title": "Introduction to Cybersecurity",
+    "description": "This competency-based, non-credit course is designed to prepare students for employment in the Information Security field. Students progress through the program by mastering competencies in fundamental principles of information security and risk management, including hardware, software, processes, communication, applications, policy, and compliance relative to organizational cybersecurity and risk management. Students will prepare to earn the industry-recognized CompTIA Security+ certification."
+   },
+   {
+    "code": "IT511",
+    "page": 32,
+    "desc": [],
+    "clock_hours": 160,
+    "title": "Cybersecurity Analyst",
+    "description": "This competency-based, non-credit course is designed to prepare students for employment in the Information Security field. Students progress through the program by mastering competencies in fundamental principles of information security and risk management, including knowledge and skills required to detect and analyze indicators of malicious activity, implement policy, understand threat intelligence and threat management, respond to attacks and vulnerabilities, perform incident response, execute reporting, and communicate related activity. Students will prepare to earn the industry-recognized CompTIA CySA+ (Cybersecurity Analyst) certification exam."
+   }
+  ],
+  "entry_requirements": [
+   "● Completion of the Calbright Network Technology program",
+   "● CompTIA Network+ certification",
+   "● One year of related job experience in any of the following areas, verified and",
+   "approved by the faculty review panel:",
+   "○ Network Administrator",
+   "○ Network Technician",
+   "○ Network Engineer",
+   "○ Security Analyst",
+   "○ Cloud Engineer",
+   "○ Systems Administrator",
+   "Other qualifications may be considered on a case-by-case basis.",
+   "If you haven’t fulfilled one of these prerequisites, we encourage you to consider our",
+   "Network Technology or Information Technology (IT) Support programs."
+  ],
+  "description": "(320 clock hours) This skills-based, noncredit program prepares adult students for employment in the Information Security field. Students will progress through the program by mastering a working knowledge of the fundamental principles and topics of information security and risk management, and demonstrate appropriate diagnostic, risk management and solution application at the organizational level. This includes hardware, software, processes, communications, applications, and policies and procedures with respect to organizational cybersecurity. Cybersecurity professionals need to find system weaknesses before cybercriminals. In doing so, this program focuses on the defensive skills needed to protect a network such as successfully completing the CompTIA Security+ certification exam and CompTIA Cybersecurity Analyst certification exam , which are industry-recognized certifications administered by a third party."
+ },
+ {
+  "title_printed": "Offensive Cybersecurity Program",
+  "pdf_page": 34,
+  "printed_page": 33,
+  "clock_hours": 320,
+  "outcomes_lead": null,
+  "outcomes": [
+   {
+    "text": "Demonstrate ability to critically read and analyze documentation to offer problem-solving solutions.",
+    "page": 35
+   },
+   {
+    "text": "Demonstrate and apply ethical behaviors to analytical and decision-making skills.",
+    "page": 35
+   },
+   {
+    "text": "Describe key principles of information and risk management at the organizational level.",
+    "page": 35
+   },
+   {
+    "text": "Analyze a wide variety of technical issues in Information Security from networking, operating systems, mobile devices to various technical systems.",
+    "page": 35
+   },
+   {
+    "text": "Recommend and/or apply appropriate solutions at the policy, procedure communications, applications levels for hardware, software, and processes.",
+    "page": 35
+   }
+  ],
+  "courses": [
+   {
+    "code": "IT510",
+    "page": 35,
+    "desc": [],
+    "clock_hours": 160,
+    "title": "Introduction to Cybersecurity",
+    "description": "This competency-based, non-credit course is designed to prepare students for employment in the Information Security field. Students progress through the program by mastering competencies in fundamental principles of information security and risk management, including hardware, software, processes, communication, applications, policy, and compliance relative to organizational cybersecurity and risk management. Students will prepare to earn the industry-recognized CompTIA Security+ certification."
+   },
+   {
+    "code": "IT512",
+    "page": 36,
+    "desc": [],
+    "clock_hours": 160,
+    "title": "Penetration Testing",
+    "description": "This competency-based, non-credit course is designed to prepare students for employment in the Information Security field. Students progress through the program by mastering competencies in foundational penetration testing and vulnerability assessment skills through real-world infrastructure labs, executing staged attacks to evaluate organizational security. This course focuses on planning engagements, reconnaissance, exploitation, post-exploitation activities, and reporting, emphasizing ethics and legal considerations. Students will prepare to earn the industry-recognized CompTIA PenTest+ (Cybersecurity Penetration) certification."
+   }
+  ],
+  "entry_requirements": [
+   "● Completion of the Calbright Network Technology program",
+   "● CompTIA Network+ certification",
+   "● One year of related job experience in any of the following areas, verified and",
+   "approved by the faculty review panel:",
+   "○ Network Administrator",
+   "○ Network Technician",
+   "○ Network Engineer",
+   "○ Security Analyst",
+   "Other qualifications may be considered on a case-by-case basis.",
+   "If you haven’t fulfilled one of these prerequisites, we encourage you to consider our",
+   "Network Technology or Information Technology (IT) Support programs."
+  ],
+  "description": "(320 clock hours) This skills-based, noncredit program prepares adult students for employment in the Information Security field. Students will progress through the program by mastering a working knowledge of the fundamental principles and topics of information security and risk management including hardware, software, processes, communication, applications, policy, and compliance relative to organizational cybersecurity and risk management. After building a solid foundation, students will learn offensive cybersecurity, mastering foundational penetration testing and vulnerability assessment skills. Students will gain practical experience through real-world infrastructure labs, executing staged attacks to evaluate organizational security focused on planning engagements, reconnaissance, exploitation, post-exploitation activities, and reporting, emphasizing ethics and legal considerations. All students completing this program will be prepared to earn the industry-recognized CompTIA Security+ certification and the CompTIA PenTest+ certification which are industry-recognized certifications administered by a third party."
+ },
+ {
+  "title_printed": "CRM Platform Administration Program",
+  "pdf_page": 37,
+  "printed_page": 36,
+  "clock_hours": 220,
+  "outcomes_lead": null,
+  "outcomes": [
+   {
+    "text": "Demonstrate knowledge, skills, abilities and intellectual behaviors necessary for working as an individual contributor within a distributed team.",
+    "page": 38
+   },
+   {
+    "text": "Apply practical understanding of CRM platform functionality.",
+    "page": 38
+   },
+   {
+    "text": "Create basic CRM customizations and configurations.",
+    "page": 38
+   }
+  ],
+  "courses": [
+   {
+    "code": "BUS530",
+    "page": 38,
+    "desc": [],
+    "clock_hours": 100,
+    "title": "CRM Platform Fundamentals",
+    "description": "This first of two competency-based, non-credit courses in the CRM Platform Administration program will introduce learners to Customer Relationship Management (CRM) systems and their role in modern business environments. Students will explore key CRM terminology, compare major platforms, and learn how these tools support each stage of the customer lifecycle. Through hands-on activities, learners will practice navigating CRM interfaces, managing customer data, interpreting reports and dashboards, and identifying best practices in user management, security, and compliance. The course emphasizes how CRM technologies support business processes, drive sales, and improve customer engagement."
+   },
+   {
+    "code": "BUS531",
+    "page": 38,
+    "desc": [],
+    "clock_hours": 120,
+    "title": "CRM Business Applications",
+    "description": "This second course in the CRM Platform Administration program orients learners to a range of tools and strategies used in modern Customer Relationship Management (CRM) systems. Through scenario-based assignments, learners will apply foundational concepts from CRM Platform Fundamentals to configure organizational settings, manage user access, and design custom data structures to support customer focused business operations. Learners will also build automated workflows, generate reports and dashboards, and ensure data integrity. The course also covers essential practices in CRM security, compliance, and integration with third-party applications. By the end of the course, learners will be prepared to support CRM platform optimization and implementation in a variety of organizational settings."
+   }
+  ],
+  "entry_requirements": [],
+  "description": "(220 clock hours) This noncredit, competency-based education program is designed to prepare working adults with the skills needed to transition into a career in customer relationship management (CRM) platform administration. The program will cover concepts and skills commonly used by a CRM administrator in their day-to-day activities, as well as practical skills necessary for their transition into a new career upon program completion. In this program, students will learn how to use, configure, monitor, customize and secure the Salesforce CRM platform. Students will gain an in-depth understanding of the components and processes involved in customizing and administering the Salesforce CRM platform by working directly with scenarios and challenges in the Trailhead-based course modules. Students will also learn about Slack, Agentic AI (Agentforce), Marketing Cloud and Career Planning. In addition, students will learn best practices for working in a distributed team, effective communication skills for workplace interactions and techniques to navigate the job interview process. After completing the CRM Platform Administration program, you will receive a Calbright College Certificate of Competency and be eligible to earn an industry-recognized Salesforce Certified Administrator credential administered by Salesforce through the Trailhead Academy."
+ },
+ {
+  "title_printed": "Data Analysis Program",
+  "pdf_page": 39,
+  "printed_page": 38,
+  "clock_hours": 160,
+  "outcomes_lead": "Upon successful mastery of this course, students will be able to:",
+  "outcomes": [
+   {
+    "text": "Apply basic computing, mathematical concepts, and data analysis techniques to work with diverse data sets",
+    "page": 39
+   },
+   {
+    "text": "Organize and manage complex data using spreadsheets and SQL",
+    "page": 39
+   },
+   {
+    "text": "Evaluate data sets within the domain context and assess their viability for associated projects",
+    "page": 39
+   },
+   {
+    "text": "Create data visualizations to tell a story and apply ethical considerations to inform your decision-making processes within the real world",
+    "page": 39
+   }
+  ],
+  "courses": [
+   {
+    "code": "BUS500",
+    "page": 40,
+    "desc": [],
+    "clock_hours": 60,
+    "title": "Introduction to Structured Data",
+    "description": "Students will gain an understanding of basic methods and terminology used in data analysis and how data is generated and be able to organize and visualize data using spreadsheets and Structured Query Language (SQL). Students will begin preparing for the workplace by learning effective presentation and data storytelling techniques."
+   },
+   {
+    "code": "BUS501",
+    "page": 40,
+    "desc": [],
+    "clock_hours": 100,
+    "title": "Application of Structured Data",
+    "description": "This course is designed to be an authentic experience where students apply the knowledge, skills and abilities learned in BUS500 to a real-world data project. Students will manipulate data using Structured Query Language (SQL) to tell a story and present the interpretation of data findings from the real-world project."
+   }
+  ],
+  "entry_requirements": [],
+  "description": "(160 clock hours) This program will introduce students to data analytics and equip learners with some of the most in-demand skills in today’s economy. This noncredit, competency-based education program consists of two courses and is designed to prepare working adult learners with the skills necessary to transition into the data analytics field. The program covers introductory data analysis concepts such as terminology, spreadsheets, SQL and essential business communication skills. Optional project-based experiences help students apply their knowledge and gain the skills necessary to transition into entry-level roles in data analysis across any industry."
+ },
+ {
+  "title_printed": "Human Resources Learning and Development Program",
+  "pdf_page": 41,
+  "printed_page": 40,
+  "clock_hours": 200,
+  "outcomes_lead": "Upon successful mastery of this course, students will be able to:",
+  "outcomes": [
+   {
+    "text": "Design and implement diverse, scalable, personalized, and sustainable digital learning strategies that align with stakeholder and business needs.",
+    "page": 41
+   },
+   {
+    "text": "Effectively communicate and document the coaching process to support employee development and organizational improvement.",
+    "page": 41
+   },
+   {
+    "text": "Apply the principles of learning organizations to foster a culture of continuous improvement.",
+    "page": 42
+   },
+   {
+    "text": "Explain and implement learning strategies that positively impact key areas of the talent lifecycle, including attraction, inclusion, development, management, and retention.",
+    "page": 42
+   },
+   {
+    "text": "Assess the effectiveness of learning resources and platforms using learning analytics.",
+    "page": 42
+   }
+  ],
+  "courses": [
+   {
+    "code": "BUS515",
+    "page": 42,
+    "desc": [],
+    "clock_hours": 100,
+    "title": "Learning and Development Foundations",
+    "description": "This competency-based, noncredit course introduces students to the foundational principles of learning and development (L&D), focusing on practical skills such as creating diverse and effective digital learning strategies, documenting coaching processes, and fostering a culture of continuous improvement. You will also apply your knowledge through interactive activities and hands-on projects that develop your competencies. Through key topics like learning organizations, competencies for L&D, culture of learning, digital learning strategy, and coaching, students will gain the knowledge and skills needed to design scalable, personalized learning experiences, apply problem-solving and decision-making techniques, and implement best practices for employee motivation and development. This course emphasizes hands-on application and prepares students to contribute effectively to organizational growth."
+   },
+   {
+    "code": "BUS516",
+    "page": 42,
+    "desc": [],
+    "clock_hours": 100,
+    "title": "Learning and Development Planning",
+    "description": "This competency-based, noncredit course focuses on advanced strategies in learning and development (L&D), emphasizing practical application through hands-on projects and portfolio development. Students will explore content curation, gamification, and measuring the effectiveness of training programs while aligning L&D strategies with organizational goals. Through topics such as talent strategy, learning analytics, and learning technologies, students will design gamified learning experiences, curate content for diverse groups, and evaluate training effectiveness using metrics like return on investment (ROI) and key performance indicators (KPIs). By the end of the course, students will have built a professional portfolio demonstrating their ability to plan and execute effective L&D strategies, preparing them for success in L&D roles across industries."
+   }
+  ],
+  "entry_requirements": [],
+  "description": "(200 clock hours) This skills-based, noncredit program is designed to prepare students for a career in Human Resources with a focus on learning and development. Additionally, the program equips learners to successfully complete the HRCI® certification, an industry-recognized certification administered by a third party. Through this program, learners will acquire expertise in designing and implementing impactful learning strategies, fostering a culture of continuous improvement, and contributing to employee growth and development within organizations. The curriculum emphasizes practical skills, including designing scalable digital learning solutions, effective coaching practices, and the application of learning analytics to assess resource effectiveness. By mastering these competencies, learners will be well-equipped for various roles in the dynamic field of HR Learning & Development, from entry-level to advanced positions."
+ },
+ {
+  "title_printed": "Human Resources Talent Acquisition Program",
+  "pdf_page": 44,
+  "printed_page": 43,
+  "clock_hours": 180,
+  "outcomes_lead": "Upon successful mastery of this course, students will be able to:",
+  "outcomes": [
+   {
+    "text": "Demonstrate understanding of how to establish an effective inclusive recruitment plan based on organizational strategy, business needs, and input from key stakeholders",
+    "page": 45
+   },
+   {
+    "text": "Demonstrate understanding of budgeting and workforce planning",
+    "page": 45
+   },
+   {
+    "text": "Demonstrate ability to develop documentation and communicate with stakeholders during the selection process",
+    "page": 45
+   },
+   {
+    "text": "Demonstrate understanding of how to use technology and data to improve inclusion and diversity in hiring practices and support retention of underrepresented employees",
+    "page": 45
+   }
+  ],
+  "courses": [
+   {
+    "code": "BUS510",
+    "page": 45,
+    "desc": [],
+    "clock_hours": 100,
+    "title": "Talent Acquisition Fundamentals",
+    "description": "This competency-based, noncredit course introduces students to the core principles of strategic recruitment and workforce planning, emphasizing equity-centered and data-driven approaches. Students will build practical skills through hands-on projects and real-world scenarios that strengthen their ability to develop strategic budgets, align recruitment priorities, and design inclusive hiring processes. Key topics include workforce planning and budgeting, recruitment strategy, equity-centered design, recruitment technology, selection best practices, and recruitment analytics. By the end of the course, students will be equipped to implement effective recruitment systems, measure key performance indicators, and attract, evaluate, and onboard a diverse and high-quality workforce. This course emphasizes applied learning and prepares students to drive equitable and strategic talent acquisition efforts within their organizations."
+   },
+   {
+    "code": "BUS511",
+    "page": 45,
+    "desc": [],
+    "clock_hours": 80,
+    "title": "Talent Acquisition Planning",
+    "description": "This competency-based, noncredit course focuses on advanced strategies in recruitment and talent acquisition, emphasizing practical application through hands-on projects and recruitment portfolio development. Students will design employer branding strategies, map the candidate journey, and build recruitment scorecards to improve hiring outcomes and organizational reputation. Through key topics such as employer branding, recruitment planning, rewards strategy, employee experience, and recruitment dashboards, students will gain the skills to enhance candidate engagement, negotiate employee rewards, and implement inclusive onboarding practices. They will also learn to leverage recruitment technologies and analyze key data sources to support evidence-based decision-making. By the end of the course, students will have created a comprehensive recruitment strategy and dashboard that demonstrates their readiness to lead effective, inclusive, and data-informed talent acquisition initiatives."
+   }
+  ],
+  "entry_requirements": [],
+  "description": "(180 clock hours) This skills-based, noncredit program is designed to prepare students for a career in Human Resources with a focus on talent acquisition. Additionally, the program equips learners to successfully complete the HRCI® certification, an industry-recognized certification administered by a third party. This program is designed to prepare students for an entry-level position as a human resources (HR) talent acquisition specialist. Students will learn different recruitment phases, how to successfully build and implement recruiting strategies for diverse organizations, analyze and use data to streamline the recruitment process and make more informed hiring decisions. In addition, students will gain the knowledge, skills, and abilities needed to successfully design an effective rewards strategy, create the best candidate experience, define the employee experience, and analyze recruiting data to improve diverse recruitment practices. Students will create a scorecard for recruiting, as well as design and execute an employer branding strategy that focuses on inclusion, net promoter score and return on investment. By mastering these competencies, learners will be well-equipped for various roles in the dynamic field of HR Talent Acquisition, from entry-level to advanced positions."
+ },
+ {
+  "title_printed": "Project Management Program",
+  "pdf_page": 47,
+  "printed_page": 46,
+  "clock_hours": 260,
+  "outcomes_lead": null,
+  "outcomes": [
+   {
+    "text": "Apply project management methodologies, including project life cycle phases, key project documentation and the impact of organizational factors on project success.",
+    "page": 47
+   },
+   {
+    "text": "Effectively manage project meetings, navigate project stakeholders, communicate within the project context and create detailed project reports and plans.",
+    "page": 47
+   },
+   {
+    "text": "Apply project planning, including the ability to create project schedules and develop plans for resource allocation, risk management and quality control.",
+    "page": 48
+   },
+   {
+    "text": "Analyze and manage key components of a project, including identifying areas that require attention, project scope, budget planning and project deliverables.",
+    "page": 48
+   }
+  ],
+  "courses": [
+   {
+    "code": "BUS520",
+    "page": 48,
+    "desc": [],
+    "clock_hours": 80,
+    "title": "Project Management Foundations",
+    "description": "This competency-based, noncredit course introduces adult learners to the concepts and skills necessary to transition into project management-based careers. In this course, students will learn definitions and processes that contribute to the project management framework. The course will follow the project methodology of the Project Management Institute and explore the project life cycle, stakeholder management, how organizational culture affects project management, scope management and how a project is created. Students will prepare for the workplace by learning the foundations of project management and its critical role in all industries and work functions."
+   },
+   {
+    "code": "BUS521",
+    "page": 48,
+    "desc": [],
+    "clock_hours": 100,
+    "title": "Project Management Fundamentals",
+    "description": "This competency-based, noncredit course is designed to introduce adult learners to the concepts and skills necessary for their transition into project management-based careers. The course outlines the knowledge areas needed to successfully plan for a project, including project scheduling, resource planning, budget planning, procurement planning, quality planning, communications and risk management. In this course, students will learn how to document the many facets of projects. Students will learn how to manage project meetings and effectively collaborate with project stakeholders. Students will prepare for the workplace by learning the fundamentals of project management and its critical role in all industries and work functions."
+   },
+   {
+    "code": "BUS522",
+    "page": 48,
+    "desc": [],
+    "clock_hours": 80,
+    "title": "Project Plan Development",
+    "description": "This competency-based, noncredit course is designed to have students create a project plan and all of its components. Students will examine a practical project example, analyze the segments of the project and identify the key areas needed to manage the project. In this course, students will create a Business Case, Project Charter, Scope of Work (SOW), Work Breakdown Structure (WBS), Communications Plan, Risk Breakdown Structure (RBS), Budget Plan, Project Schedule, Change Log, and Closure Document."
+   }
+  ],
+  "entry_requirements": [],
+  "description": "(260 clock hours) This skills-based, noncredit program prepares adults with the essential concepts, skills and practical knowledge required for successful careers in project management. This program consists of three courses that progressively build upon each other, providing a holistic understanding of project management principles and practices. Upon completion of the project management program, students will possess a solid foundation in project management principles, methodologies and documentation. They will be equipped with the necessary skills to excel in project management-based careers across diverse industries, making valuable contributions to organizations through effective project planning, execution and control. By completing this certificate program, students will be well-positioned to pursue opportunities as project managers, coordinators or team members in both traditional and emerging fields."
+ },
+ {
+  "title_printed": "Career Readiness",
+  "pdf_page": 50,
+  "printed_page": 49,
+  "clock_hours": null,
+  "outcomes_lead": "Upon successful mastery, students will be able to:",
+  "outcomes": [
+   {
+    "text": "Apply relevant durable skills and foundational mindsets essential to success on the job",
+    "page": 51
+   },
+   {
+    "text": "Apply job search best practices to research employment opportunities, tailor application materials, and articulate transferable skills and experiences.",
+    "page": 51
+   }
+  ],
+  "courses": [],
+  "entry_requirements": [],
+  "description": "Calbright College Career Readiness Micro-Credentials in Durable Skills and Job Search help to expand economic mobility and ensure students develop the knowledge, skills, and attitudes needed to gain employment and succeed within the workplace. Durable skills (also known as soft skills) are transferable, long-lasting abilities that are valuable across industries and roles, regardless of technological or organizational changes. Calbright is dedicated to preparing students to gain both the technical knowledge and these in-demand durable skills employers are seeking, making them stand out as a uniquely well rounded candidate when they apply for new opportunities. Two to three carefully selected durable skills competencies are already integrated into each Calbright program, and students can also choose to complete Micro-Credentials to further enhance their career readiness and employability. Durable Skills and Job Search Micro-Credentials Calbright offers 10 Micro-Credentials: nine focused on individual durable skills, and one on job search. These non-credit, stand-alone learning experiences provide short, self-paced professional development opportunities to students. Upon completion of each Micro-Credential, students earn a digital badge that demonstrates their proficiency to employers and colleagues. Career Readiness Topics Offered (9 durable skills, 1 job search): ● Critical Thinking and Problem Solving ● Oral Communication ● Written Communication ● Collaboration ● Emotional Intelligence (EQ) ● Growth Mindset ● Intercultural Fluency ● Integrity and Reliability ● Digital Savvy ● Job Search – includes resume writing, cover letter development, networking strategies, LinkedIn usage, job search techniques, and interview preparation"
+ }
+]
