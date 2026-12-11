@@ -676,7 +676,10 @@ carries `"awaiting_remint": {"since", "rule", "scope", "from_mid", "from_fold"}`
 SLOs and objectives; the record key is the smallest field the model holds, and nothing else reads it yet (Clarity
 owns its display). Tool: `kb/_subject_unfold.py --subject <MUSC|VNRS|ACCT>` writes the code-move migration trio and
 the dry run under `kb/subject_unfold_out/<date>/<subject>/`; the apply is a follow-up PR per subject, after review and
-a fresh read, under the playbook above.
+a fresh read, under the playbook above. **MUSC applied (S793, 2026-12-11):** `--apply --fresh-read live.json`
+(`kb/_subject_unfold_apply.py`) re-keyed the 24 unfolds only (9 whole moves, 13 splits, stamp `_subject_unfold_from`),
+registered `kb/subject_unfold_out/2026-12-11/musc/alias_map.json` in ALIAS_MAPS, and drops the 3 bot pointers through
+`kb/migrations/2026-12-11_s793_subjects_musc_unfold_pointers.sql`, which applies BEFORE `supabase-rekey.yml`.
 
 
 ## Moved from CLAUDE.md (S760, 2026-12-01)

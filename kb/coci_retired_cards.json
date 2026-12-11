@@ -1,6 +1,6 @@
 {
 "_about":"Retired shared courses (the version 5 rule), kept for the record and out of every count, waiting pile, to-do and fetch plan (Sam, 2026-11-17). Built by kb/_build_retired_cards.py; read through kb/_flags.py. not_seen_this_term lists cards that stay counted and carry the Fall 2025 note.",
-"_ids_current_through":"kb/mapped_remint_out/2026-12-09/alias_map.json",
+"_ids_current_through":"kb/subject_unfold_out/2026-12-11/musc/alias_map.json",
 "_inputs":{
 "coci_courses":{
 "path":"coci_lookup_data.js",
@@ -8,7 +8,7 @@
 },
 "curation":{
 "path":"kb/coci_curation.json",
-"sha256":"3f19fb2c8967fc21cd8ebf56653a8d83475c91b30621e22beaff8b877e501ea4"
+"sha256":"12149acbe9b1a8ab73cc718dce72fca8e8ee19393bd9207d5b69699f077bf27e"
 },
 "fall_2025":{
 "path":"kb/reference/cb_course_basic_fall2025.csv",
@@ -16,7 +16,7 @@
 },
 "memberships":{
 "path":"kb/coci_minted_memberships.json",
-"sha256":"2317180234cc562e5dcdad5d07da3b41164fc0f1816311448afa20a355a09ad3"
+"sha256":"1d8cf8894cfbc903e9dc2247cc9b05f0cfb441c3bf9c3ed95976ecf2996e238e"
 },
 "status":{
 "path":"kb/reference/coci_program_course_file.csv.gz",
@@ -1722,8 +1722,11 @@
 "MULT M9032",
 "MUSC M1009",
 "MUSC M1018",
+"MUSC M1040",
+"MUSC M1096",
 "MUSI M1023",
 "MUSI M1027",
+"MUSI M1031",
 "MUSI M1079",
 "MUSI M1095",
 "MUSI M1098",
@@ -1734,7 +1737,9 @@
 "MUSI M1201",
 "MUSI M1233",
 "MUSI M1250",
+"MUSI M1268",
 "MUSI M1276",
+"MUSI M1330",
 "MUSI M1346",
 "MUSI M1349",
 "MUSI M1351",

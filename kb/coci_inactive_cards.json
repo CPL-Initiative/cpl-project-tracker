@@ -1,6 +1,6 @@
 {
 "_about":"Inactive shared courses, kept for the record and out of every count, waiting pile, to-do and fetch plan (Sam, 2026-11-17: flag the record, never delete it). Built by kb/_build_inactive_cards.py; read through kb/_flags.py.",
-"_ids_current_through":"kb/mapped_remint_out/2026-12-09/alias_map.json",
+"_ids_current_through":"kb/subject_unfold_out/2026-12-11/musc/alias_map.json",
 "_inputs":{
 "articulations":{
 "path":"kb/coci_articulations.json",
@@ -8,7 +8,7 @@
 },
 "cards":{
 "path":"kb/coci_minted_courses.json",
-"sha256":"47b56121975058e4716a375425a4d5f5a1248e2dd81a77a5fb262a6f92d05d1f"
+"sha256":"c9ea3eb556eb43a6e7309cf8860502e37aa2b5a073f05405a92202281e994526"
 },
 "credential_reference":{
 "path":"credential_reference_data.js",
@@ -16,7 +16,7 @@
 },
 "curation":{
 "path":"kb/coci_curation.json",
-"sha256":"3f19fb2c8967fc21cd8ebf56653a8d83475c91b30621e22beaff8b877e501ea4"
+"sha256":"12149acbe9b1a8ab73cc718dce72fca8e8ee19393bd9207d5b69699f077bf27e"
 },
 "list_members":{
 "path":"unified_courses_members.js",
@@ -24,11 +24,11 @@
 },
 "memberships":{
 "path":"kb/coci_minted_memberships.json",
-"sha256":"2317180234cc562e5dcdad5d07da3b41164fc0f1816311448afa20a355a09ad3"
+"sha256":"1d8cf8894cfbc903e9dc2247cc9b05f0cfb441c3bf9c3ed95976ecf2996e238e"
 },
 "one_course_cards":{
 "path":"kb/coci_minted_singletons.json",
-"sha256":"ce4f075ff190cd929969e20c50e36c8e22a9db26c3511e6bd73871f98e0f5fb6"
+"sha256":"e4ec1654fca4c4c4f43b644fe2876873541005b5fc32d805b8bc7a74f2fe776b"
 }
 },
 "_note":"Inactive: no college's course sits on this shared course any more, and no exhibit points to it. Kept for the record; nothing to do.",
@@ -53987,6 +53987,85 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
+"MUSC M1040":{
+"former_courses":[
+[
+"American River College",
+"CCC000271431",
+[
+"MUSI M1010"
+]
+]
+],
+"never_had_a_course":false
+},
+"MUSC M1041":{
+"former_courses":[
+[
+"Diablo Valley College",
+"CCC000073971",
+[
+"MUSI M1031"
+]
+]
+],
+"never_had_a_course":false
+},
+"MUSC M1089":{
+"former_courses":[
+[
+"San Diego City College",
+"CCC000602031",
+[
+"MUSI M1089"
+]
+],
+[
+"San Diego City College",
+"CCC000626770",
+[
+"MUSI M1089"
+]
+]
+],
+"never_had_a_course":false
+},
+"MUSC M1090":{
+"former_courses":[
+[
+"Mt. San Antonio College",
+"CCC000593423",
+[
+"CMUS 100 X"
+]
+]
+],
+"never_had_a_course":false
+},
+"MUSC M1091":{
+"former_courses":[
+[
+"Rio Hondo College",
+"CCC000637562",
+[
+"MUSI M1091"
+]
+]
+],
+"never_had_a_course":false
+},
+"MUSC M1096":{
+"former_courses":[
+[
+"Mt. San Antonio College",
+"CCC000637428",
+[
+"CMUS 130 X"
+]
+]
+],
+"never_had_a_course":false
+},
 "MUSC M10AA":{
 "former_courses":[
 [
@@ -54117,6 +54196,167 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
+"MUSC M10QL":{
+"former_courses":[
+[
+"Diablo Valley College",
+"CCC000589690",
+[
+"MUSI M1590"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"MUSC M1111":{
+"former_courses":[
+[
+"Rio Hondo College",
+"CCC000612062",
+[
+"FMED M1111"
+]
+]
+],
+"never_had_a_course":false
+},
+"MUSC M11MU":{
+"former_courses":[
+[
+"Antelope Valley College",
+"CCC000641010",
+[
+"MUSI M1620"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"MUSC M1268":{
+"former_courses":[
+[
+"Diablo Valley College",
+"CCC000587656",
+[
+"MUSI M1268"
+]
+],
+[
+"Rio Hondo College",
+"CCC000591512",
+[
+"MUSI M1268"
+]
+]
+],
+"never_had_a_course":false
+},
+"MUSC M12GY":{
+"former_courses":[
+[
+"Rio Hondo College",
+"CCC000591523",
+[
+"MUSI M1435"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"MUSC M1330":{
+"former_courses":[
+[
+"San Diego City College",
+"CCC000626764",
+[
+"MUSI M1330"
+]
+]
+],
+"never_had_a_course":false
+},
+"MUSC M1339":{
+"former_courses":[
+[
+"Rio Hondo College",
+"CCC000637560",
+[
+"MUSI M1339"
+]
+]
+],
+"never_had_a_course":false
+},
+"MUSC M1340":{
+"former_courses":[
+[
+"Rio Hondo College",
+"CCC000637561",
+[
+"MUSI M1340"
+]
+]
+],
+"never_had_a_course":false
+},
+"MUSC M1360":{
+"former_courses":[
+[
+"Antelope Valley College",
+"CCC000589303",
+[
+"MUSI M1360"
+]
+],
+[
+"Rio Hondo College",
+"CCC000576335",
+[
+"MUSI M1360"
+]
+]
+],
+"never_had_a_course":false
+},
+"MUSC M1394":{
+"former_courses":[
+[
+"Antelope Valley College",
+"CCC000602013",
+[
+"MUSI M1394"
+]
+]
+],
+"never_had_a_course":false
+},
+"MUSC M1426":{
+"former_courses":[
+[
+"Antelope Valley College",
+"CCC000602015",
+[
+"CMUS 130 X"
+]
+]
+],
+"never_had_a_course":false
+},
+"MUSC M1483":{
+"former_courses":[
+[
+"Mt. San Antonio College",
+"CCC000593425",
+[
+"CMUS 110 X"
+]
+]
+],
+"never_had_a_course":false
+},
 "MUSC M1512":{
 "former_courses":[
 [
@@ -54210,6 +54450,10 @@
 ]
 ],
 "never_had_a_course":false
+},
+"MUSC M1576":{
+"former_courses":[],
+"never_had_a_course":true
 },
 "MUSI M1003":{
 "former_courses":[
@@ -63297,13 +63541,6 @@
 },
 "MUSI M1483":{
 "former_courses":[
-[
-"Mt. San Antonio College",
-"CCC000593425",
-[
-"CMUS 110 X"
-]
-],
 [
 "West Valley College",
 "CCC000639919",
@@ -84498,7 +84735,7 @@
 "never_had_a_course":false
 }
 },
-"count":3450,
-"never_had_a_course":4,
-"one_course_cards":2335
+"count":3469,
+"never_had_a_course":5,
+"one_course_cards":2338
 }
