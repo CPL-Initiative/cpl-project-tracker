@@ -166,8 +166,14 @@ check("skip branch is conditioned on the gate decision (beside its lints shard s
 fanin = job_block("test")
 check("a job named `test` exists (the check the merge doctrine polls)",
       fanin is not None)
-check("`test` needs the gate, the shards, the lints and the fast set",
-      fanin is not None and re.search(r"needs:\s*\[gate, suite, lints, fast\]", fanin))
+check("`test` needs the gate, the shards, the lints, the fast set and the Pages size check",
+      fanin is not None and re.search(r"needs:\s*\[gate, suite, lints, fast, pages_size\]", fanin))
+# The Pages size check (COBIx's Dec 10 audit, fix 5): its own job, outside carry mode, and the fan-in reads it.
+pages_job = job_block("pages_size")
+check("a `pages_size` job runs scripts/pages_size_check.sh at 900 MB outside carry mode",
+      pages_job is not None and "if: needs.gate.outputs.mode != 'carry'" in pages_job
+      and "bash scripts/pages_size_check.sh 900" in pages_job)
+check("the fan-in reads the Pages size check's result", fanin is not None and "needs.pages_size.result" in fanin)
 # The fast/full split (S759, 2026-12-01): the lints and the shards run only in full mode, the `fast` job only in
 # fast mode, and nothing in carry mode (a head that only merged main into a head whose test passed). The fan-in
 # reads the mode, so a fast run never passes without its fast job and a full run never passes without its lints.
