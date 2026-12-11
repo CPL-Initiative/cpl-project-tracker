@@ -78,6 +78,44 @@ try:
 finally:
     shutil.rmtree(tmp)
 
+# COBIx on #4567: a branch with no merge base against main (no shared history, as a shallow checkout sees most claude/*
+# branches) still yields its reads. The scan reads the branch's own tree, not a three-dot diff.
+import subprocess  # noqa: E402
+
+
+def git(cwd, *a):
+    subprocess.run(["git", "-C", cwd, "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false"] + list(a),
+                   check=True, capture_output=True, text=True)
+
+
+gtmp = tempfile.mkdtemp()
+try:
+    src, root = os.path.join(gtmp, "src"), os.path.join(gtmp, "root")
+    os.makedirs(src)
+    git(src, "init", "-q", "-b", "main")
+    write(src, "kb/course_outcomes/h_main/read_1_p1of1.json", {"slugs": "onmain", "at": "2026-12-10T00:00:00Z"})
+    git(src, "add", "-A")
+    git(src, "commit", "-q", "-m", "main")
+    git(src, "checkout", "-q", "--orphan", "claude/no-shared-history")
+    write(src, "kb/course_outcomes/h_orphan/read_9_p1of1.json", {"slugs": "orphan", "at": "2026-12-11T00:00:00Z"})
+    write(src, "kb/course_outcomes/h_orphan/deep/read_x.json", {"slugs": "deep"})
+    git(src, "add", "-A")
+    git(src, "commit", "-q", "-m", "orphan")
+    git(src, "checkout", "-q", "main")
+    os.makedirs(root)
+    git(root, "init", "-q", "-b", "work")
+    git(root, "remote", "add", "origin", src)
+    sb = ORS.scan_branches(root, days=36500)
+    paths = {(e["branch"], e["path"]) for e in sb["entries"]}
+    check("FAILURE MODE: a branch with no shared history with main still yields its new read",
+          ("claude/no-shared-history", "kb/course_outcomes/h_orphan/read_9_p1of1.json") in paths, sb)
+    check("a read the branch shares with main is not listed",
+          not any(p == "kb/course_outcomes/h_main/read_1_p1of1.json" for _, p in paths), sorted(paths))
+    check("the read glob does not reach a deeper folder", not any("/deep/" in p for _, p in paths), sorted(paths))
+    check("nothing skipped on a clean scan, and `skipped` is always present", sb.get("skipped") == [], sb.get("skipped"))
+finally:
+    shutil.rmtree(gtmp)
+
 # The committed data, through kb/_cor_still_needed.py (the block commons_data.json carries as cor_needed.outline_reads).
 import _cor_still_needed as COR  # noqa: E402
 D = json.load(open(os.path.join(ROOT, "kb", "status", "commons_data.json")))
