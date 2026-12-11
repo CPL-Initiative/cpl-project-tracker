@@ -1,30 +1,30 @@
 #!/usr/bin/env python3
-"""Merge a tracker pull request once its `test` passed and its tier's clearance is posted (S759, 2026-12-01; tiers
-S791, 2026-12-10).
+"""Merge a tracker pull request once its `test` passed and, for a high-risk PR, COBIx's clearance is posted (S759,
+2026-12-01; tiers S791, 2026-12-10; no Ready line for a low-risk PR, S792).
 
 The tiers (Sam, 2026-12-10, about 3:10 PM PT, in session: "yes, go ahead with the procedure changes and if you can
 think of anything else to be more aggressive on iteration speed, add it as well"). The tier comes from the PR's
 changed files (the REST files endpoint, new and old names) and its labels; the sweep logs the tier and the matched
 path on every line.
-  - HIGH-RISK when any changed file matches HIGH_RISK_PATHS: kb/migrations/** (`.apply` included) and *.sql; the funding
-    figures and text colleges see, kb/funding_config_edits_out/**, funding/**, funding-model/**, cpl_funding*.js,
-    cpl_funding_public.html and edit_page.js; a data-write plan or apply path, kb/*_apply/** and *_apply.py; security
-    (auth, RLS, sign-in and reviewer-list checks; COBIx relaying Sam's 2:41 PM PT review-by-risk ruling), the Edge
-    Functions with Sierra's and their auth helpers, chatbox/supabase/functions/**, the sign-in and session code,
-    cpl_session.js, reviewer_signin.js and team_phrase*.js, and the Worker, cloudflare-worker-proxy.js (an RLS policy
-    is *.sql); the gate itself, .github/workflows/** and scripts/cobix_merge.py. Or when the PR carries the
-    `cobix-review` label. Or, derived and never hand-listed (COBIx's blocker on #4549): a file a database-writing
-    workflow triggers on or runs. In every workflow on main that names a database secret (DB_SECRET:
-    SUPABASE_SERVICE*, SUPABASE_DB*, DATABASE_URL, service_role), each `paths:` entry and each script a `run:` step
-    calls is high-risk, unless it is on ADD_ONLY, the add-only loads, each listed with its undo (db_write_paths()). It
-    needs COBIx's anchored verdict, exactly as before (below).
-  - LOW-RISK, everything else. In place of COBIx's verdict it needs a session's Ready line: one anchored line
-    `Ready for COBIx review on <40-hex>` (or `Ready to merge on <40-hex>`) in a samueltlee comment (a User, never
-    edited, outside a code fence) naming the head, or one of the PR's commits the head only merged main into (the same
-    carry-over). While COBIx's newest verdict is `Verdict: Blockers` on the head or a commit it carries over to (a
-    Blockers comment that names no SHA counts as the head's), the PR holds, whatever its order with the Ready line.
-    Otherwise COBIx reviews a low-risk PR after the merge, and a finding then becomes a follow-up PR or a revert,
-    never a hold.
+  - HIGH-RISK when any changed file matches HIGH_RISK_PATHS: kb/migrations/** (`.apply` included) and *.sql; the
+    funding figures and text colleges see, kb/funding_config_edits_out/**, funding/**, funding-model/**,
+    cpl_funding*.js, cpl_funding_public.html and edit_page.js; a data-write plan or apply path, kb/*_apply/** and *_apply.py; security (auth,
+    RLS, sign-in and reviewer-list checks; COBIx relaying Sam's 2:41 PM PT review-by-risk ruling), the Edge Functions
+    with Sierra's and their auth helpers, chatbox/supabase/functions/**, the sign-in and session code, cpl_session.js,
+    reviewer_signin.js and team_phrase*.js, and the Worker, cloudflare-worker-proxy.js (an RLS policy is *.sql); the
+    gate itself, .github/workflows/** and scripts/cobix_merge.py. Or when the PR carries the `cobix-review` label.
+    Or, derived and never hand-listed (COBIx's blocker on #4549): a file a database-writing workflow triggers on or
+    runs. In every workflow on main that names a database secret (DB_SECRET: SUPABASE_SERVICE*, SUPABASE_DB*,
+    DATABASE_URL, service_role), each `paths:` entry and each script a `run:` step calls is high-risk, unless it is on
+    ADD_ONLY, the add-only loads, each listed with its undo (db_write_paths()). It needs COBIx's
+    anchored verdict, exactly as before (below).
+  - LOW-RISK, everything else. It needs no clearance line: a non-draft PR with `test` green on its current head is
+    ready (Sam, 2026-12-10, 5:02 PM PT: "for low-risk PRs, a non-draft PR with a green test on its current head counts
+    as ready; drop the separate Ready comment requirement in scripts/cobix_merge.py and stop posting Ready lines on
+    low-risk PRs. A COBIx Blockers still holds. Keep draft as the way to say 'not done yet'."). A draft is not done
+    yet. While COBIx's newest verdict is `Verdict: Blockers` on the head or a commit it carries over to (a Blockers
+    comment that names no SHA counts as the head's), the PR holds. Otherwise COBIx reviews a low-risk PR after the
+    merge, and a finding then becomes a follow-up PR or a revert, never a hold.
 Every other rule below holds for both tiers.
 
 The ask, in session 2026-12-01: "When a PR has green required checks and a cobi-cto 'No blockers' comment on its
@@ -37,7 +37,7 @@ A PR merges (squash, pinned to its head SHA) when every one of these holds:
   - it is open, not a draft, based on main, and GitHub reads it `clean`, `unstable` or `behind` (never `dirty` or
     `blocked`); GitHub refuses a merge that really conflicts, and CI on main after each merge catches anything else;
   - the `test` check succeeded on its head;
-  - (high-risk; a low-risk PR reads the Ready line above) the newest `cobi-cto` (a User) `<!-- cobix -->` comment,
+  - (high-risk only; a low-risk PR needs no clearance, above) the newest `cobi-cto` (a User) `<!-- cobix -->` comment,
     never edited, carries one line
     `Verdict: No blockers on <40-hex>` naming the head, or one of the PR's commits whose own change equals the head's
     (the newer head only merged main or rebuilt the generated status files; scripts/pr_change_same.py);
@@ -99,7 +99,7 @@ FUNDING_LABEL = "funding-to-colleges"
 # its head. The count is js-tests.yml's lints matrix (tests/cobix_merge_test.py pins the two together).
 LINT_SHARDS = 6
 # The tiered gate (Sam, 2026-12-10, about 3:10 PM PT). The one list: a PR with a changed file matching any of these,
-# by its new or old name, is high-risk and waits for COBIx's verdict; every other PR merges on `test` and a Ready line.
+# by its new or old name, is high-risk and waits for COBIx's verdict; every other PR merges on a green `test` on its head.
 # (the pattern the sweep logs, the regex a whole path must match)
 HIGH_RISK_PATHS = (
     ("kb/migrations/**", r"kb/migrations/.+"),                        # SQL and the `.apply` pointer
@@ -139,9 +139,6 @@ ADD_ONLY = {
     "kb/reference/area_hunt_seeds.json": "revert the hunt row",
 }
 WORKFLOWS = os.path.join(HERE, "..", ".github", "workflows")
-# A session's Ready line (cobix-merge.yml starts a sweep on it): one anchored line naming a full 40-hex SHA.
-READY_LOGINS = ("samueltlee",)
-READY = re.compile(r"^Ready (?:for COBIx review|to merge) on ([0-9a-f]{40})\.?[ \t]*$", re.M)
 # GitHub's lazy mergeability (merge-delay audit, Sam's session, 2026-12-03): re-read every UNKNOWN_WAIT seconds, at
 # most UNKNOWN_TRIES times, while an open, ready PR reads `unknown` or `mergeable` null.
 UNKNOWN_TRIES = 8
@@ -286,32 +283,13 @@ def tier(pr: dict, files: list) -> tuple[bool, str]:
     return False, "tier low-risk: no changed file on the high-risk list"
 
 
-def _plain(c: dict, logins) -> bool:
-    u = c.get("user") or {}
-    if u.get("login") not in logins or u.get("type") != "User":
-        return False
-    return not (c.get("updated_at") and c.get("created_at") and c["updated_at"] != c["created_at"])
-
-
-def ready_line(comments: list[dict]) -> tuple[str | None, int, str]:
-    """(the SHA the newest Ready line names, its comment's index, why). Only an unedited User comment from
-    READY_LOGINS counts, and only its one anchored Ready line outside a code fence."""
-    for i in range(len(comments) - 1, -1, -1):
-        if not _plain(comments[i], READY_LOGINS):
-            continue
-        found = READY.findall(FENCE.sub("", comments[i].get("body") or ""))
-        if len(found) == 1:
-            return found[0], i, "Ready on %s" % found[0][:8]
-    return None, -1, "no session Ready line naming a SHA"
-
-
 SHA = re.compile(r"\b[0-9a-f]{40}\b")
 
 
 def blockers_standing(comments: list[dict], head: str, commits, carried) -> bool:
     """COBIx's newest marked comment with a verdict line says Blockers, and it is about the head: it names the head,
-    or a PR commit the head only carried over from, or no SHA at all. A Ready line never clears it; a new COBIx
-    verdict, or a fix that moves the PR's own change past the named SHA, does (COBIx on #4549)."""
+    or a PR commit the head only carried over from, or no SHA at all. Only a new COBIx
+    verdict, or a fix that moves the PR's own change past the named SHA, clears it (COBIx on #4549)."""
     for c in reversed(comments):
         if (c.get("user") or {}).get("login") != COBIX or MARK not in (c.get("body") or ""):
             continue
@@ -364,12 +342,12 @@ def decide(pr: dict, test_ok: bool, comments: list[dict], files: list, main_red:
         return False, "main is red and this fixes-main PR has no full-mode `test` on its head"
     if not test_ok:
         return False, "`test` has not succeeded on the head"
-    if tier(pr, files)[0]:
-        sha, why = cobix_verdict(comments)
-    else:
-        sha, at, why = ready_line(comments)
-        if sha and blockers_standing(comments, (pr.get("head") or {}).get("sha"), commits, carried):
+    if not tier(pr, files)[0]:
+        # Low-risk (Sam, 2026-12-10, 5:02 PM PT): non-draft and green `test` on the head is ready; no Ready line.
+        if blockers_standing(comments, (pr.get("head") or {}).get("sha"), commits, carried):
             return False, "COBIx's newest verdict on this head is Blockers"
+        return True, "low-risk: not a draft, `test` green on the head"
+    sha, why = cobix_verdict(comments)
     if not sha:
         return False, why
     head = (pr.get("head") or {}).get("sha")

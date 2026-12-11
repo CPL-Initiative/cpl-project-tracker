@@ -4,9 +4,9 @@
   "supabase_tables": 503,
   "rpcs": 73,
   "edge_functions": 16,
-  "file_datasets": 1656,
+  "file_datasets": 1668,
   "external_services": 214,
-  "consumers": 827,
+  "consumers": 830,
   "workflows": 83,
   "data_js_files": 71,
   "tabs": 41
@@ -3421,7 +3421,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2868,
+     "line": 2891,
      "tabs": [
       "library"
      ]
@@ -3826,6 +3826,13 @@
       "map-queue",
       "map-users"
      ]
+    },
+    {
+     "id": "script:kb/_calbright_catalog_s793.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "url",
+     "line": 63
     }
    ],
    "main_committers": []
@@ -6090,6 +6097,26 @@
    "served": false,
    "main_committers": []
   },
+  "file:calbright_catalog_round_<date>.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_calbright_catalog_s793.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 61
+    },
+    {
+     "id": "script:kb/_program_confidence_bar.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 166
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:canonical_subj4.js": {
    "consumers": [
     {
@@ -7644,7 +7671,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 4142,
+     "line": 4165,
      "tabs": [
       "library"
      ]
@@ -10744,7 +10771,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 182
+     "line": 186
     }
    ],
    "served": false,
@@ -10790,7 +10817,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 3484,
+     "line": 3507,
      "tabs": [
       "library"
      ]
@@ -10806,7 +10833,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2861,
+     "line": 2884,
      "tabs": [
       "library"
      ]
@@ -13157,6 +13184,13 @@
   "file:kb/alignment_remint_out/<date>/alias_map.json": {
    "consumers": [
     {
+     "id": "script:kb/_subject_unfold.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 81
+    },
+    {
      "id": "script:kb/alias_chain.py",
      "kind": "script",
      "direction": "read",
@@ -14054,6 +14088,13 @@
      "line": 45
     },
     {
+     "id": "script:kb/_subject_unfold.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 350
+    },
+    {
      "id": "script:kb/_sweep_exhibit_titles.py",
      "kind": "script",
      "direction": "read",
@@ -14602,6 +14643,13 @@
      "direction": "read",
      "how": "literal",
      "line": 43
+    },
+    {
+     "id": "script:kb/_subject_unfold.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 325
     },
     {
      "id": "script:kb/_title_consolidation_dryrun.py",
@@ -15307,6 +15355,13 @@
      "line": 35
     },
     {
+     "id": "script:kb/_subject_unfold.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 324
+    },
+    {
      "id": "script:kb/_sug_segment_dryrun.py",
      "kind": "script",
      "direction": "read",
@@ -15786,6 +15841,13 @@
      "direction": "read",
      "how": "literal",
      "line": 44
+    },
+    {
+     "id": "script:kb/_subject_unfold.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 322
     },
     {
      "id": "script:kb/_title_consolidation_dryrun.py",
@@ -16316,6 +16378,13 @@
      "direction": "read",
      "how": "literal",
      "line": 36
+    },
+    {
+     "id": "script:kb/_subject_unfold.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 323
     },
     {
      "id": "script:kb/_sug_segment_dryrun.py",
@@ -17317,7 +17386,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 2340
+     "line": 2848
     }
    ],
    "served": false,
@@ -18923,6 +18992,13 @@
      "direction": "read",
      "how": "literal",
      "line": 42
+    },
+    {
+     "id": "script:kb/_subject_unfold.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 155
     },
     {
      "id": "script:kb/_subjects_list_recode.py",
@@ -21456,6 +21532,71 @@
    "served": false,
    "main_committers": []
   },
+  "file:kb/program_requirements_handover/calbright_credit_2026-27/coci_not_in_catalog.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_calbright_catalog_s793.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 442
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/program_requirements_handover/calbright_credit_2026-27/course_rows.csv": {
+   "consumers": [
+    {
+     "id": "script:kb/_calbright_catalog_s793.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 105
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/program_requirements_handover/calbright_credit_2026-27/manifest.csv": {
+   "consumers": [
+    {
+     "id": "script:kb/_calbright_catalog_s793.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 104
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/program_requirements_handover/calbright_credit_2026-27/plo_rows.csv": {
+   "consumers": [
+    {
+     "id": "script:kb/_calbright_catalog_s793.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 105
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/program_requirements_handover/calbright_credit_2026-27/program_pages_20-51.txt": {
+   "consumers": [
+    {
+     "id": "script:kb/_calbright_catalog_s793.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 56
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:kb/program_requirements_maps_sample.json": {
    "consumers": [
     {
@@ -22015,6 +22156,13 @@
      "line": 100
     },
     {
+     "id": "script:kb/_subject_unfold.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 337
+    },
+    {
      "id": "script:kb/_title_consolidation_dryrun.py",
      "kind": "script",
      "direction": "read",
@@ -22273,6 +22421,19 @@
      "direction": "read",
      "how": "literal",
      "line": 97
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/receipts/program_requirement_records_calbright_catalog_s793.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_calbright_catalog_s793.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 60
     }
    ],
    "served": false,
@@ -23684,6 +23845,13 @@
      "line": 615
     },
     {
+     "id": "script:kb/_subject_unfold.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 338
+    },
+    {
      "id": "script:kb/cid_pattern_folds.py",
      "kind": "script",
      "direction": "read",
@@ -24645,6 +24813,13 @@
      "direction": "write",
      "how": "literal",
      "line": 86
+    },
+    {
+     "id": "script:kb/_subject_unfold.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 80
     }
    ],
    "served": false,
@@ -25271,6 +25446,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:kb/reference/subjects_statewide_acct_vnrs_musc_<date>.csv": {
+   "consumers": [
+    {
+     "id": "script:kb/_subject_unfold.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 78
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:kb/reference/swp_region_roster.json": {
    "consumers": [
     {
@@ -25310,6 +25498,19 @@
     }
    ],
    "served": true,
+   "main_committers": []
+  },
+  "file:kb/reference/top500_union_567_known_<date>.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_subject_unfold.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 79
+    }
+   ],
+   "served": false,
    "main_committers": []
   },
   "file:kb/reference/top_categories.json": {
@@ -26203,6 +26404,13 @@
      "direction": "read",
      "how": "literal",
      "line": 71
+    },
+    {
+     "id": "script:kb/_subject_unfold.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 145
     }
    ],
    "producers": [
@@ -26361,6 +26569,13 @@
      "direction": "read",
      "how": "literal",
      "line": 34
+    },
+    {
+     "id": "script:kb/_subject_unfold.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 135
     },
     {
      "id": "script:kb/subject_decisions.py",
@@ -26882,6 +27097,13 @@
      "direction": "read",
      "how": "literal",
      "line": 626
+    },
+    {
+     "id": "script:kb/_subject_unfold.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 170
     }
    ],
    "served": false,
@@ -26951,6 +27173,13 @@
      "direction": "read",
      "how": "literal",
      "line": 101
+    },
+    {
+     "id": "script:kb/_subject_unfold.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 150
     },
     {
      "id": "script:kb/subject_decisions.py",
@@ -28756,7 +28985,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 3100,
+     "line": 3123,
      "tabs": [
       "library"
      ]
@@ -29809,6 +30038,13 @@
      "direction": "read",
      "how": "literal",
      "line": 84
+    },
+    {
+     "id": "script:kb/_subject_unfold.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 351
     }
    ],
    "producers": [
@@ -30586,7 +30822,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 18
+     "line": 19
     }
    ],
    "served": false,
@@ -31659,7 +31895,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5496,
+     "line": 5524,
      "tabs": [
       "library"
      ]
@@ -31799,6 +32035,13 @@
      "direction": "read",
      "how": "markup",
      "line": 301
+    },
+    {
+     "id": "page:library/the-new-exhibit-module-training-guide-mxhsklz6/index.html",
+     "kind": "page",
+     "direction": "read",
+     "how": "markup",
+     "line": 278
     }
    ],
    "served": true,
@@ -32662,6 +32905,19 @@
    "main_committers": []
   },
   "file:tests/budget_section_first_light_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/calbright_catalog_s793_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -33730,6 +33986,19 @@
    "main_committers": []
   },
   "file:tests/cpl_funding_nc_transition_sql_proof.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/cpl_memory_insert_caps_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -39198,6 +39467,19 @@
    "main_committers": []
   },
   "file:tests/subject_state_label_title_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/subject_unfold_s793_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -52768,7 +53050,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 2024,
+     "line": 2047,
      "tabs": [
       "library"
      ]
@@ -52845,7 +53127,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 1823,
+     "line": 1846,
      "tabs": [
       "library"
      ]
@@ -90286,6 +90568,7 @@
     "kb/_collect_hunts.py",
     "tests/governance_docs_panel.test.js",
     "tests/migration_declared_rows_test.py",
+    "tests/cpl_memory_insert_caps_test.py",
     "tests/subject_state_label_title_test.py",
     "tests/coci_campus_letter_test.py",
     "tests/dash_headline_units_test.py",
@@ -90347,6 +90630,7 @@
     "tests/held_subject_codes_test.py",
     "tests/subject_decisions_honored_test.py",
     "tests/subjects_college_saves_s761_test.py",
+    "tests/subject_unfold_s793_test.py",
     "tests/subjects_job6_saves_test.py",
     "tests/subjects_job6_held_test.py",
     "tests/subject_common_picks_test.py",
@@ -90768,6 +91052,7 @@
     "tests/laccd_elumen_read_test.py",
     "tests/simple_syllabus_read_test.py",
     "tests/delta_handover_convert_test.py",
+    "tests/calbright_catalog_s793_test.py",
     "tests/elumen_campus_prefix_test.py",
     "tests/course_outcomes_objectives_standing_test.py",
     "tests/next_slo_colleges_test.py",
@@ -91797,6 +92082,7 @@
   "kb/noncredit_mirror_pairs.json",
   "kb/program_requirements_cheap_piles_s683.json",
   "kb/program_requirements_college",
+  "kb/program_requirements_handover",
   "kb/program_requirements_reread_plan_s680.json",
   "kb/program_requirements_reread_plan_s683.json",
   "kb/program_total_differs.json",
@@ -91849,6 +92135,8 @@
   "kb/reference/subjects_nc_saves_2026-11-30.csv",
   "kb/reference/subjects_nc_saves_2026-11-30_mid_flags.csv",
   "kb/reference/subjects_nc_splits_2026-12-01.csv",
+  "kb/reference/subjects_statewide_acct_vnrs_musc_2026-12-10.csv",
+  "kb/reference/top500_union_567_known_2026-12-10.json",
   "kb/reports",
   "kb/row_audit/*.md",
   "kb/stale_title_retires",
