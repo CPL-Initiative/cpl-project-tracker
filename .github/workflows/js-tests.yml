@@ -426,6 +426,14 @@ jobs:
       - name: Every-PR merge rule doctrine
         if: matrix.shard == 1
         run: python3 tests/every_pr_merge_rule_test.py
+      # CPL Analytics, student first (t7, S793): the generator side of the student columns and the Path to 2030 chart
+      # block. Both import excel_to_dashboard, so they run here after the openpyxl install, never in the suite job.
+      - name: CPL Analytics t7 generator checks
+        if: matrix.shard == 2
+        run: python3 tests/cpl_analytics_t7_test.py
+      - name: Path to 2030 chart series (generator)
+        if: matrix.shard == 2
+        run: python3 tests/dash_path_to_2030_test.py
       # Noncredit mirror pairs (S765, the Courses PR): the scorer's caps on synthetic courses, the pins on the
       # committed table (Cabrillo ACCT 151A/451A at 100, no AP 54/AP 454 pair), and its inputs unchanged. Pure stdlib.
       - name: Noncredit mirror pairs
