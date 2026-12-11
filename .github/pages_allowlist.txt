@@ -223,6 +223,16 @@ withhold *.py
 withhold kb/*.py
 # A folder that holds only a probe script.
 withhold statewide
+# Seven unlinked video drafts (Sam, 2026-12-10, 5:39 PM PT; COBIx's #4560 item 5): no published page or file links
+# them, and their Library records link github.com blob URLs at pinned commits, which Pages does not serve. The files
+# stay in the repo; the site drops about 87 MB.
+withhold prototype/funding_video/20260926_CPL_Funding_in_Motion_Scenario_2_v10.mp4
+withhold prototype/funding_video/20260926_CPL_Funding_in_Motion_Scenario_2_v11.mp4
+withhold prototype/funding_video/20260926_CPL_Funding_in_Motion_Scenario_2_v12.mp4
+withhold prototype/funding_video/20260930_CPL_Funding_in_Motion_Scenario_2_Narrated_Draft_3.mp4
+withhold prototype/funding_video/20260930_CPL_Funding_in_Motion_Scenario_2_Narrated_Draft_4.mp4
+withhold prototype/noncredit_video/20261005_Noncredit_Summit_in_Motion_v1.mp4
+withhold prototype/noncredit_video/20261005_Noncredit_Summit_in_Motion_Narrated_v1.mp4
 
 # ── publish ────────────────────────────────────────────────────────────────────────────────────
 publish .nojekyll
