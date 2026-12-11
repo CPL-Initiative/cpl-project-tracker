@@ -74,7 +74,9 @@
       // The line under the switch, in the header.
       ".sv-line:not([hidden]){display:block; margin:4px 0 0; text-align:center; font-size:.9rem; font-style:italic; color:var(--seal-blue)}",
       // The cards: 5, then 3, 2 and 1 across.
-      ".sv-cards:not([hidden]){display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; margin:14px 0 12px}",
+      ".sv-cards:not([hidden]){display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin:14px 0 12px}",
+      // A sixth card (Priority 2's transition support, once it is measured; #4510): six across on a wide screen.
+      "@media (min-width:1001px){ .sv-cards.sv-six:not([hidden]){grid-template-columns:repeat(6,minmax(0,1fr))} }",
       "@media (max-width:1000px){ .sv-cards:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))} }",
       "@media (max-width:760px){ .sv-cards:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))} }",
       "@media (max-width:420px){ .sv-cards:not([hidden]){grid-template-columns:minmax(0,1fr)} }",
@@ -177,6 +179,7 @@
       cards.textContent = "";
       list.forEach(function (c) { cards.appendChild(cardEl(c)); });
       cards.setAttribute("data-keys", keys);
+      cards.classList.toggle("sv-six", list.length > 5);
     }
     var cur = T.condFilter();
     list.forEach(function (c) {

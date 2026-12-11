@@ -105,8 +105,10 @@
     "includes_exploration", "includes_documentation", "commitment_date", "exhibit_id", "role", "position_title",
     "role_develops", "role_facilitates", "detail", "attestor_name", "attestor_title", "attestor_title_text",
     "attestor_email"];
-  // The measures the Priority 2 card reads: the new key, and the retired one the stored config names until #4510 PR 4.
-  var NC_TRANS_SRCS = ["nc_transition", "nc_course"];
+  // THE NEW PRIORITY 2 PIECES WAIT ON THE PUBLISHED MEASURE (Sam, 2026-12-10, on #4552): the transition lines, the
+  // Report transition support word, the form and the count card show only once a stored Priority 2 outcome measures
+  // nc_transition (#4510 PR 4's config receipt). While it measures nc_course, the page renders as it did before.
+  var NC_TRANS_SRC = "nc_transition";
   // Who sent each request, read beside it (Sam, 2026-10-31): the requester's
   // MAP role and landing-page listing, and the named Lead's. A signed-in
   // reviewer alone; the RPC answers anyone else with no rows
@@ -7644,12 +7646,15 @@
   function ncTransRowsOf(college) { return (ELIG.ncTrans && ELIG.ncTrans[college]) || []; }
   function ncTransReported(college) { return ncTransRowsOf(college).some(ncTransRowCounts); }
   // An institution with a noncredit share under the outcomes lane: the 111 the KPI counts over.
-  function ncTransShown(c) { return !!c && ncOutcomesMode() && (!!c.nco || ncAwardOf(c) > 0.5); }
+  function ncTransLive() {
+    return ncOutcomesMode() && ncOutcomes("1").some(function (p) { return p.metric_src === NC_TRANS_SRC; });
+  }
+  function ncTransShown(c) { return !!c && ncTransLive() && (!!c.nco || ncAwardOf(c) > 0.5); }
   function ncTransKind(val) {
     for (var i = 0; i < NC_TRANS_KINDS.length; i++) if (NC_TRANS_KINDS[i].val === val) return NC_TRANS_KINDS[i];
     return null;
   }
-  function ncTransIsP2(p) { return !!p && NC_TRANS_SRCS.indexOf(p.metric_src) >= 0; }
+  function ncTransIsP2(p) { return !!p && p.metric_src === NC_TRANS_SRC; }
   // The count the KPI chip and the card read: institutions with a counting commitment, of those with a noncredit
   // share, and how many have each kind standing. n is null until the view has answered (TBA, never a false zero).
   function ncTransTally() {
@@ -14002,7 +14007,8 @@
   }
   function condCards() {
     var roster = oneRoster();
-    return COND_CARDS.map(function (d) {
+    // The transition-support card joins the row only once Priority 2 measures it (ncTransLive).
+    return COND_CARDS.filter(function (d) { return d.key !== "nct" || ncTransLive(); }).map(function (d) {
       var n = 0, of = 0, waiting = 0, names = [];
       roster.forEach(function (c) {
         var st = condCardState(d.key, c);

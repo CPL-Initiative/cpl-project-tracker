@@ -210,6 +210,43 @@ check("3a: fixture: the migration's table has its 24 columns", tableCols.length 
   check("7a: no dollar moves with commitments on file (the measure is the nightly build's, never the page's)", demo() === before);
 }
 
+// ── 8. today's published config measures nc_course: the page renders as it did before (Sam, 2026-12-10, #4552) ──
+{
+  const TODAY = JSON.parse(JSON.stringify(OUTCOMES));
+  TODAY.ncOutcomes["1"][1] = { key: "course", title: "Noncredit Career Exploration and CPL Portfolio course", share: 0.5,
+    goals: ["A"], unit_word: "courses", metric: "A course", metric_src: "nc_course", target_rule: { kind: "fixed", n: 1 } };
+  const { window } = freshDom();
+  window.CPL_FUNDING_PUBLIC = true;
+  window.CPL_FUNDING_PERF = JSON.parse(JSON.stringify(PERF));
+  const doc = boot(window);
+  const T = window.CPL_FUNDING_TAB;
+  const shared = T._getShared();
+  T._setShared(Object.assign({}, shared, TODAY, { pool: Object.assign({}, shared.pool, { nc_portion_pct: 15 }) }));
+  T._setElig({ coordOk: true, ncAttestOk: true, ncAttest: {}, ncLead: { Laney: true }, optin: { Laney: { status: "confirmed" } },
+    ncTransOk: true, ncTrans: [{ college: "Laney", kind: "role", status: "confirmed" }] });
+  T.render();
+  const card = p2Card(doc);
+  check("8a: with nc_course published, the Priority 2 card carries no transition lines and no button",
+    !!card && !card.querySelector(".cplfund-nctrans-card, [data-nctranscard]") &&
+    !/Measured as: one completed|institutions have reported|No staff names are collected/.test(card.textContent));
+  const det = drill(window, doc, "Laney");
+  check("8b: …no Report transition support word, form or status on a row",
+    !!det && !doc.querySelector("[data-nctransopen], [data-nctranswrap], .cplfund-nctrans-status"));
+  check("8c: …the count cards are the five of today, with no transition-support card",
+    T.condCards().map((c) => c.key).join() === "all,part,coord,jst,nc");
+  check("8d: …and the public page's payload carries no transition block",
+    T._ncOutcomes("1").every((p) => p.transition === null));
+  // The same page, its Priority 2 measure moved to nc_transition (#4510 PR 4): the new pieces appear.
+  T._setShared(Object.assign({}, T._getShared(), JSON.parse(JSON.stringify(OUTCOMES))));
+  T.render();
+  const card2 = p2Card(doc);
+  drill(window, doc, "Laney");
+  check("8e: with nc_transition published, the transition lines, the button, the row word and the sixth card appear",
+    !!card2 && !!card2.querySelector("[data-nctranscard]") && !!doc.querySelector('[data-nctransopen="Laney"]') &&
+    T.condCards().map((c) => c.key).join() === "all,part,coord,jst,nc,nct" &&
+    T._ncOutcomes("1").some((p) => p.transition && p.transition.of > 0));
+}
+
 // ── the public explainer paints the block from the payload, counts and kinds only ───────────────────────────────
 check("6j: funding-model/index.html paints the kinds, the window, the target, the progress, the note and the filled word",
   /if \(p\.transition\) \{/.test(PAGE) && /"Report transition support"/.test(PAGE) && /btn nct-go/.test(PAGE) &&
