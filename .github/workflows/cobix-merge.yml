@@ -9,8 +9,9 @@ name: COBIx merge
 # The tiered gate (Sam, 2026-12-10, about 3:10 PM PT, S791): a high-risk PR (migrations and any .sql, the funding
 # figures and text colleges see, data-write apply paths, security (auth, RLS, sign-in, reviewer lists, the Edge
 # Functions), these workflows and the gate script, or the `cobix-review`
-# label; HIGH_RISK_PATHS in the script is the one list) still waits for COBIx's verdict; every other PR merges on a
-# green `test` and the session's Ready line naming its head. Each sweep line names the PR's tier and matched path.
+# label; HIGH_RISK_PATHS in the script is the one list) still waits for COBIx's verdict; every other PR merges once it
+# is not a draft and `test` is green on its head, with no Ready line (Sam, 2026-12-10, 5:02 PM PT). The JS tests run
+# finishing starts that sweep. Each sweep line names the PR's tier and matched path.
 #
 # It merges with secrets.MERGE_BOT_TOKEN only. A merge made with the built-in token starts no workflow, and about
 # thirty run on a push to main (the outcomes load and the migration apply among them), so without that secret the
@@ -24,8 +25,8 @@ name: COBIx merge
 # A sweep starts on:
 #   - a cobi-cto comment on a PR (its verdict);
 #   - a session's own Ready comment (samueltlee: "Ready for COBIx review on <head>" or "Ready to merge on <head>"), so
-#     a low-risk PR merges on it and a PR COBIx cleared as a draft merges once a session marks it ready and says
-#     so. This replaces the pull_request_target trigger on ready_for_review
+#     a PR COBIx cleared as a draft merges once a session marks it ready and says so (a low-risk PR needs none; a
+#     draft marked ready waits at most for the backstop cron). This replaces the pull_request_target trigger on ready_for_review
 #     (S770, #4134): GitHub's default policy restricts pull_request_target on public repositories, so all six of its
 #     runs ended in startup_failure (47221242743 first, 47229575816 last). The comment body is read in the job's `if`
 #     only, never in a shell step;
