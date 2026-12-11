@@ -191,7 +191,8 @@ load. (3) Take `cobix-review` off any of the nine that is low-risk by its files 
 Mode: single (12 cleared PRs to land, 1 outline host with 883 pages due, program lanes not counted; one session
 because the night's work was landing and one runner read). Serving model: not measured: no get_session; configured:
 claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 09:12-09:50 UTC. Collected: 0/0 rows; outline rows 0.
-Substantive PRs merged: 0. Waiting on COBIx: none (all twelve hold a verdict; they wait on `test`). Hunt rows added: 4.
+Substantive PRs merged: 0. Waiting on COBIx: #4566 @ 52f3e056 (its merge of `main` also rebuilt the docs index and audit; posted on #3358); the
+other eleven hold a verdict and wait on `test`. Hunt rows added: 4.
 
 Memory: one row drafted and not run, `kb/receipts/cpl_memory_s794n_rows_2026-12-11.sql` (`m-collection-s794n-1`); the
 next checkpoint's memory-rows migration carries it. This section's PR is #4586 (ready; it needs its Ready line once
