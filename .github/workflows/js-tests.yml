@@ -1922,6 +1922,11 @@ jobs:
       - name: Job rulings end themselves (close_job_rulings.py)
         if: matrix.shard == 4
         run: python3 tests/close_job_rulings_test.py
+      # Sam's Dec 9 outline export requests (COBIx on #4469) stay filed as cor job rulings, each waiting on its
+      # college's outline hunt row (S792). Pure-stdlib python.
+      - name: Dec 9 export requests wait on their hunt rows
+        if: matrix.shard == 4
+        run: python3 tests/cor_export_requests_dec9_test.py
       # The checkpoint's UI pass ledger (S347): every view a person reads, each
       # COBI nav tab and each page a11y.config.js measures. A tab added to the nav
       # and missing here would never be audited. Pure-stdlib python; same
