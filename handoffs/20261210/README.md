@@ -17,3 +17,9 @@ Reference only. Not for merging to main.
 | /workspace/commons-bots/courses/evidence/unfold_awaiting_remint_2026-12-10/ (summaries, CSVs, scripts) | handoffs/20261210/courses/unfold_rule/evidence/ |
 
 The gh/, src/ and tree files were left out because they're copies of main at 1e9b4d78eb.
+
+## Added 5:58 PM PT: Courses Chaffey SLO sources
+| Box path | Branch path |
+|---|---|
+| /workspace/commons-bots/courses/chaffey-slo-sources-2026-12-10.md | handoffs/20261210/courses/chaffey_slo/chaffey-slo-sources-2026-12-10.md |
+| /workspace/commons-bots/courses/evidence/chaffey_slo_2026-12-10/ (request log, fetch script, parse_report.py, report 225 and 1225 samples) | handoffs/20261210/courses/chaffey_slo/evidence/ |

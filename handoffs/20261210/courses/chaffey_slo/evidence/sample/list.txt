@@ -1,0 +1,30 @@
+6740 ASTRON-Astronomy
+8723 IET-Industrial Electrical Technology
+8553 ID-Interior Design
+6838 KINTM-Kinesiology: Team
+8296 ARTH-Art History
+7201 AMT-Aviation Maintenance Technology
+6938 HIST-History
+8758 RE-Real Estate
+8570 ASL-American Sign Language
+8375 SOC-Sociology
+6875 POLS & PS-Political Science
+7003 AUTOTEC-Automotive Technology
+6930 CDE-Child Development and Education
+8540 MUSIC-Music
+8637 FASHD-Fashion Design
+6871 POLS & PS-Political Science
+6821 KINTM-Kinesiology: Team
+8643 FASHD-Fashion Design
+6999 NURVN-Nursing: Vocational
+7051 KINLEC-Kinesiology: Lecture
+7900 NURAST-Nursing Assistant
+6844 KINTM-Kinesiology: Team
+6881 DENTAL-Dental
+8705 ENGL-English
+8735 BUS-Business
+8697 ECON-Economics
+7198 CJ-Criminal Justice
+8516 MUSIC-Music
+5709 CISGAME-Computer Information Systems: Game Development
+7926 MATH-Mathematics

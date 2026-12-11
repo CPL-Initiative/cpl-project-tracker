@@ -1,0 +1,120 @@
+2026-12-10 17:42:36 PST 200 39665 text/html; charset=UTF-8 https://www.chaffey.edu/outcomes/faq.php -> out_faq.body
+2026-12-10 17:42:39 PST 200 44925 text/html; charset=UTF-8 https://www.chaffey.edu/outcomes/aces-faqs.php -> out_aces-faqs.body
+2026-12-10 17:42:42 PST 200 39346 text/html; charset=UTF-8 https://www.chaffey.edu/outcomes/assessment.php -> out_assessment.body
+2026-12-10 17:42:44 PST 200 39665 text/html; charset=UTF-8 https://www.chaffey.edu/outcomes/slo-assessment.php -> out_slo-assessment.body
+2026-12-10 17:42:47 PST 200 52045 text/html; charset=UTF-8 https://www.chaffey.edu/outcomes/learning-outcomes.php -> out_learning-outcomes.body
+2026-12-10 17:42:50 PST 200 50096 text/html; charset=UTF-8 https://www.chaffey.edu/outcomes/student-outcomes.php -> out_student-outcomes.body
+2026-12-10 17:42:52 PST 200 41406 text/html; charset=UTF-8 https://www.chaffey.edu/outcomes/program-learning-outcomes.php -> out_program-learning-outcomes.body
+2026-12-10 17:42:55 PST 200 39665 text/html; charset=UTF-8 https://www.chaffey.edu/outcomes/taskstream.php -> out_taskstream.body
+2026-12-10 17:42:57 PST 200 33861 text/html; charset=UTF-8 https://www.chaffey.edu/outcomes/process.php -> out_process.body
+2026-12-10 17:43:00 PST 200 53157 text/html; charset=UTF-8 https://www.chaffey.edu/outcomes/dr-learning-outcomes.php -> out_dr-learning-outcomes.body
+2026-12-10 17:43:03 PST 200 30823 text/html; charset=UTF-8 https://www.chaffey.edu/outcomes/index.php -> out_index.body
+2026-12-10 17:43:24 PST 200 55949 text/html; charset=utf-8 https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8650?entityType=Course&reportId=225 -> r225_8650.body
+2026-12-10 17:43:37 PST 200 64678 text/html; charset=utf-8 https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7916?entityType=Course&reportId=225 -> r225_7916.body
+2026-12-10 17:43:48 PST 200 83762 application/pdf https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8651?entityType=Course&reportId=1225 -> r1225_8651.body
+2026-12-10 17:43:50 PST 200 83762 application/pdf https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8651?entityType=Course&reportId=1225 -> r1225_8651.body
+2026-12-10 17:44:00 PST 200 477920 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-b/acctgfinancialsvcs_psr2021_cohortb.pdf -> psr/acctgfinancialsvcs_psr2021_cohortb.body
+2026-12-10 17:44:03 PST 200 472831 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-b/arthistory_psr2021_cohortb.pdf -> psr/arthistory_psr2021_cohortb.body
+2026-12-10 17:44:06 PST 200 489869 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-b/asl_psr2022_cohortc_remediation.pdf -> psr/asl_psr2022_cohortc_remediation.body
+2026-12-10 17:44:10 PST 200 495771 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-b/astronomy_psr2021_cohortb.pdf -> psr/astronomy_psr2021_cohortb.body
+2026-12-10 17:44:12 PST 200 460738 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-b/autotech_psr2021_cohortb.pdf -> psr/autotech_psr2021_cohortb.body
+2026-12-10 17:44:15 PST 200 479530 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-b/bus_legalstudies_psr2021_cohortb.pdf -> psr/bus_legalstudies_psr2021_cohortb.body
+2026-12-10 17:44:18 PST 200 567528 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-b/bustech_psr2021_cohortb.pdf -> psr/bustech_psr2021_cohortb.body
+2026-12-10 17:44:21 PST 200 523134 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-b/earthsci_geol_psr2021_cohortb.pdf -> psr/earthsci_geol_psr2021_cohortb.body
+2026-12-10 17:44:24 PST 200 455892 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-b/economics_psr2021_cohortb.pdf -> psr/economics_psr2021_cohortb.body
+2026-12-10 17:44:27 PST 200 571091 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-b/firetech_psr2021_cohortb.pdf -> psr/firetech_psr2021_cohortb.body
+2026-12-10 17:44:30 PST 200 323989 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-b/fontanasuccessctr_psr2021_cohortb.pdf -> psr/fontanasuccessctr_psr2021_cohortb.body
+2026-12-10 17:44:33 PST 200 488878 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-b/geography_psr2021_cohortb.pdf -> psr/geography_psr2021_cohortb.body
+2026-12-10 17:44:36 PST 200 565790 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-b/gerontology_psr2021_cohortb.pdf -> psr/gerontology_psr2021_cohortb.body
+2026-12-10 17:44:39 PST 200 484676 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-b/hospitalitymgmt_psr2021_cohortb.pdf -> psr/hospitalitymgmt_psr2021_cohortb.body
+2026-12-10 17:44:42 PST 200 530297 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-b/industelectech_psr2021_cohortb.pdf -> psr/industelectech_psr2021_cohortb.body
+2026-12-10 17:44:45 PST 200 263610 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-b/mathsuccessctr_psr2021_cohortb.pdf -> psr/mathsuccessctr_psr2021_cohortb.body
+2026-12-10 17:44:48 PST 200 514931 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-b/music_psr2021_cohortb.pdf -> psr/music_psr2021_cohortb.body
+2026-12-10 17:44:52 PST 200 487918 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-b/nutritionfood_psr2021_cohortb.pdf -> psr/nutritionfood_psr2021_cohortb.body
+2026-12-10 17:44:55 PST 200 517154 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-b/psychology_psr2021_cohortb.pdf -> psr/psychology_psr2021_cohortb.body
+2026-12-10 17:44:58 PST 200 498728 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-b/socialsci_psr2021_cohortb.pdf -> psr/socialsci_psr2021_cohortb.body
+2026-12-10 17:45:01 PST 200 501394 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-b/sociology_psr2021_cohortb.pdf -> psr/sociology_psr2021_cohortb.body
+2026-12-10 17:45:04 PST 200 284981 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-b/studenthealthsvcs_psr2021_cohortb.pdf -> psr/studenthealthsvcs_psr2021_cohortb.body
+2026-12-10 17:45:07 PST 200 487930 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-b/theatrearts_psr2021_cohortb.pdf -> psr/theatrearts_psr2021_cohortb.body
+2026-12-10 17:45:10 PST 200 479175 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-c/arabic_psr2022_cohortc.pdf -> psr/arabic_psr2022_cohortc.body
+2026-12-10 17:45:13 PST 200 578774 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-c/art_psr2022_cohortc.pdf -> psr/art_psr2022_cohortc.body
+2026-12-10 17:45:17 PST 200 541294 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-c/businessgen_psr2022_cohortc.pdf -> psr/businessgen_psr2022_cohortc.body
+2026-12-10 17:45:20 PST 200 486002 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-c/chinese_psr2022_cohortc.pdf -> psr/chinese_psr2022_cohortc.body
+2026-12-10 17:45:23 PST 200 525083 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-c/cis_psr2022_cohortc.pdf -> psr/cis_psr2022_cohortc.body
+2026-12-10 17:45:26 PST 200 468588 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-c/cna_psr2022_cohortc.pdf -> psr/cna_psr2022_cohortc.body
+2026-12-10 17:45:29 PST 200 480713 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-c/compsci_psr2022_cohortc.pdf -> psr/compsci_psr2022_cohortc.body
+2026-12-10 17:45:32 PST 200 530380 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-c/dance_psr2022_cohortc.pdf -> psr/dance_psr2022_cohortc.body
+2026-12-10 17:45:35 PST 200 497700 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-c/digitalmedia_psr2022_cohortc.pdf -> psr/digitalmedia_psr2022_cohortc.body
+2026-12-10 17:45:38 PST 200 446076 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-c/dps_psr2022_cohortc.pdf -> psr/dps_psr2022_cohortc.body
+2026-12-10 17:45:42 PST 200 691751 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-c/draft_egtech_psr2022_cohortc.pdf -> psr/draft_egtech_psr2022_cohortc.body
+2026-12-10 17:45:45 PST 200 473101 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-c/education_psr2022_cohortc.pdf -> psr/education_psr2022_cohortc.body
+2026-12-10 17:45:48 PST 200 539942 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-c/emt_psr2022_cohortc.pdf -> psr/emt_psr2022_cohortc.body
+2026-12-10 17:45:51 PST 200 486918 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-c/french_psr2022_cohortc.pdf -> psr/french_psr2022_cohortc.body
+2026-12-10 17:45:54 PST 200 640222 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-c/honors_psr2022_cohortc.pdf -> psr/honors_psr2022_cohortc.body
+2026-12-10 17:45:58 PST 200 501303 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-c/hvacr_psr2022_cohortc.pdf -> psr/hvacr_psr2022_cohortc.body
+2026-12-10 17:46:01 PST 200 504781 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-c/journalism_psr2022_cohortc.pdf -> psr/journalism_psr2022_cohortc.body
+2026-12-10 17:46:04 PST 200 539544 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-c/kinesiology_psr2022_cohortc.pdf -> psr/kinesiology_psr2022_cohortc.body
+2026-12-10 17:46:07 PST 200 260824 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-c/languagesuccessctr_psr2022_cohortc.pdf -> psr/languagesuccessctr_psr2022_cohortc.body
+2026-12-10 17:46:10 PST 200 506247 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-c/math_psr2022_cohortc.pdf -> psr/math_psr2022_cohortc.body
+2026-12-10 17:46:13 PST 200 251368 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-c/multidiscsuccessctr_psr2022_cohortc.pdf -> psr/multidiscsuccessctr_psr2022_cohortc.body
+2026-12-10 17:46:16 PST 200 480745 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-c/photography_psr2022_cohortc.pdf -> psr/photography_psr2022_cohortc.body
+2026-12-10 17:46:19 PST 200 467256 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-c/physics_psr2022_cohortc.pdf -> psr/physics_psr2022_cohortc.body
+2026-12-10 17:46:22 PST 200 517917 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-c/politicalsci_psr2022_cohortc.pdf -> psr/politicalsci_psr2022_cohortc.body
+2026-12-10 17:46:25 PST 200 274051 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-c/readwritesuccessctr_psr2022_cohortc.pdf -> psr/readwritesuccessctr_psr2022_cohortc.body
+2026-12-10 17:46:28 PST 200 264099 application/pdf https://www.chaffey.edu/outcomes/docs/cohort-c/transferctr_psr2022_cohortc.pdf -> psr/transferctr_psr2022_cohortc.body
+2026-12-10 17:46:41 PST 200 44556 text/html; charset=UTF-8 https://www.chaffey.edu/catalogandschedule/schedule.php -> sched_page.body
+2026-12-10 17:46:44 PST 200 27775 text/html; charset=UTF-8 https://www.chaffey.edu/ir/outcomes.php -> ir_outcomes.body
+2026-12-10 17:46:46 PST 200 34299 text/html; charset=UTF-8 https://www.chaffey.edu/faculty-staff/committees/psr.php -> psr_page.body
+2026-12-10 17:46:49 PST 200 34058 text/html; charset=UTF-8 https://www.chaffey.edu/catalogandschedule/catalog.php -> catalog_page.body
+2026-12-10 17:46:55 PST 200 38212 text/html https://www.chaffey.edu/admin_systems/public_reports/index.html -> pubrep_index.body
+2026-12-10 17:46:58 PST 200 38065 text/html https://www.chaffey.edu/admin_systems/public_reports/offerings.html -> pubrep_off.body
+2026-12-10 17:47:09 PST 200 5865970 application/json https://www.chaffey.edu/admin_systems/public_reports/enrollment.json -> pubrep_enroll.body
+2026-12-10 17:47:18 PST 200 101157 text/html; charset=utf-8 https://chaffey.instructure.com/search/all_courses -> canvas_public_index.body
+2026-12-10 17:47:22 PST 200 101157 text/html; charset=utf-8 https://canvas.chaffey.edu/ -> canvas_root.body
+2026-12-10 17:48:14 PST 200 13943 application/json https://web.archive.org/cdx/search/cdx?url=chaffey.edu/outcomes/*&output=json&fl=original,timestamp,statuscode&collapse=urlkey&limit=400 -> wayback_outcomes_cdx.body
+2026-12-10 17:48:19 PST 200 13943 application/json https://web.archive.org/cdx/search/cdx?url=chaffey.edu/outcomes/*&output=json&fl=original,timestamp,statuscode&collapse=urlkey&limit=300 -> wayback_outcomes_cdx.body
+2026-12-10 17:48:24 PST 200 1094 text/plain; charset=utf-8 https://libguides.chaffey.edu/robots.txt -> libguides_robots.body
+2026-12-10 17:48:34 PST 200 63340 text/html; charset=UTF-8 https://web.archive.org/web/2020/https://www.chaffey.edu/outcomes/faq.php -> wb_faq_2020.body
+2026-12-10 17:50:36 PST 200 30558 application/json; charset=utf-8 https://chaffey.curriqunet.com/Catalog/_getPage?catalogId=718&id=18797 -> cat_acctg_page.body
+2026-12-10 17:51:02 PST 200 62699 text/html; charset=utf-8 https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6740?entityType=Course&reportId=225 -> sample/r225_6740.body
+2026-12-10 17:51:15 PST 200 47581 text/html; charset=utf-8 https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8723?entityType=Course&reportId=225 -> sample/r225_8723.body
+2026-12-10 17:51:23 PST 200 63462 text/html; charset=utf-8 https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8553?entityType=Course&reportId=225 -> sample/r225_8553.body
+2026-12-10 17:51:31 PST 200 51808 text/html; charset=utf-8 https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6838?entityType=Course&reportId=225 -> sample/r225_6838.body
+2026-12-10 17:51:39 PST 200 78756 text/html; charset=utf-8 https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8296?entityType=Course&reportId=225 -> sample/r225_8296.body
+2026-12-10 17:51:48 PST 200 37497 text/html; charset=utf-8 https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7201?entityType=Course&reportId=225 -> sample/r225_7201.body
+2026-12-10 17:51:51 PST 200 85482 text/html; charset=utf-8 https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6938?entityType=Course&reportId=225 -> sample/r225_6938.body
+2026-12-10 17:51:54 PST 200 57709 text/html; charset=utf-8 https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8758?entityType=Course&reportId=225 -> sample/r225_8758.body
+2026-12-10 17:51:57 PST 200 63519 text/html; charset=utf-8 https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8570?entityType=Course&reportId=225 -> sample/r225_8570.body
+2026-12-10 17:52:06 PST 200 103256 text/html; charset=utf-8 https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8375?entityType=Course&reportId=225 -> sample/r225_8375.body
+2026-12-10 17:52:15 PST 200 60798 text/html; charset=utf-8 https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6875?entityType=Course&reportId=225 -> sample/r225_6875.body
+2026-12-10 17:52:19 PST 200 57656 text/html; charset=utf-8 https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7003?entityType=Course&reportId=225 -> sample/r225_7003.body
+2026-12-10 17:52:27 PST 200 58061 text/html; charset=utf-8 https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6930?entityType=Course&reportId=225 -> sample/r225_6930.body
+2026-12-10 17:52:30 PST 200 59351 text/html; charset=utf-8 https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8540?entityType=Course&reportId=225 -> sample/r225_8540.body
+2026-12-10 17:52:33 PST 200 64929 text/html; charset=utf-8 https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8637?entityType=Course&reportId=225 -> sample/r225_8637.body
+2026-12-10 17:52:36 PST 200 76513 text/html; charset=utf-8 https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6871?entityType=Course&reportId=225 -> sample/r225_6871.body
+2026-12-10 17:52:39 PST 200 54312 text/html; charset=utf-8 https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6821?entityType=Course&reportId=225 -> sample/r225_6821.body
+2026-12-10 17:52:42 PST 200 55738 text/html; charset=utf-8 https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8643?entityType=Course&reportId=225 -> sample/r225_8643.body
+2026-12-10 17:52:45 PST 200 66650 text/html; charset=utf-8 https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6999?entityType=Course&reportId=225 -> sample/r225_6999.body
+2026-12-10 17:52:48 PST 200 58353 text/html; charset=utf-8 https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7051?entityType=Course&reportId=225 -> sample/r225_7051.body
+2026-12-10 17:52:51 PST 200 68027 text/html; charset=utf-8 https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7900?entityType=Course&reportId=225 -> sample/r225_7900.body
+2026-12-10 17:52:54 PST 200 48784 text/html; charset=utf-8 https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6844?entityType=Course&reportId=225 -> sample/r225_6844.body
+2026-12-10 17:52:57 PST 200 57983 text/html; charset=utf-8 https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6881?entityType=Course&reportId=225 -> sample/r225_6881.body
+2026-12-10 17:53:00 PST 200 70114 text/html; charset=utf-8 https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8705?entityType=Course&reportId=225 -> sample/r225_8705.body
+2026-12-10 17:53:03 PST 200 55176 text/html; charset=utf-8 https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8735?entityType=Course&reportId=225 -> sample/r225_8735.body
+2026-12-10 17:53:06 PST 200 111239 text/html; charset=utf-8 https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8697?entityType=Course&reportId=225 -> sample/r225_8697.body
+2026-12-10 17:53:09 PST 200 54199 text/html; charset=utf-8 https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7198?entityType=Course&reportId=225 -> sample/r225_7198.body
+2026-12-10 17:53:13 PST 200 61294 text/html; charset=utf-8 https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8516?entityType=Course&reportId=225 -> sample/r225_8516.body
+2026-12-10 17:53:15 PST 200 61910 text/html; charset=utf-8 https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5709?entityType=Course&reportId=225 -> sample/r225_5709.body
+2026-12-10 17:53:19 PST 200 52817 text/html; charset=utf-8 https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7926?entityType=Course&reportId=225 -> sample/r225_7926.body
+2026-12-10 17:53:26 PST 000 0  https://programmap.chaffey.edu/robots.txt -> pm_robots.body
+2026-12-10 17:53:29 PST 000 0  https://programmap.chaffey.edu/ -> pm_home.body
+2026-12-10 17:53:31 PST 200 2756 text/html https://chaffey.simplesyllabus.com/ -> ss_chaffey.body
+2026-12-10 17:53:33 PST 200 2756 text/html https://chaffeycollege.simplesyllabus.com/ -> ss_chaffeycollege.body
+2026-12-10 17:53:36 PST 200 2756 text/html https://chaffey-college.simplesyllabus.com/ -> ss_chaffey-college.body
+2026-12-10 17:53:38 PST 200 481914 text/html; charset=UTF-8 https://www.watermarkinsights.com/ -> wm_skip.body
+2026-12-10 17:53:40 PST 000 0  https://chaffey.taskstream.com/ -> ts_home.body
+2026-12-10 17:54:10 PST 200 40376 text/html; charset=UTF-8 https://www.chaffey.edu/programsacademics/online-education.php -> online_ed.body
+2026-12-10 17:54:32 PST 200 30107 text/html; charset=UTF-8 https://www.chaffey.edu/ir/aces.php -> ir_aces.body
+2026-12-10 17:54:45 PST 200 3 application/json https://web.archive.org/cdx/search/cdx?url=libguides.chaffey.edu/*&output=json&fl=original,timestamp,statuscode&collapse=urlkey&filter=original:.*syllab.*&limit=200 -> wb_libguides_syllab.body
+2026-12-10 17:54:58 PST 200 91019 application/json https://web.archive.org/cdx/search/cdx?url=chaffey.edu/about/accreditation/docs/accreditation_evidence/&matchType=prefix&output=json&fl=original,timestamp,statuscode,mimetype&collapse=urlkey&limit=5000 -> accred/wb_accred_cdx.body
+2026-12-10 17:55:05 PST 503 11832 text/html https://web.archive.org/cdx/search/cdx?url=chaffey.edu/&matchType=domain&output=json&fl=original,timestamp,statuscode,mimetype&collapse=urlkey&filter=original:.*(?i)syllab.*&limit=2000 -> wb_domain_syllab.body
