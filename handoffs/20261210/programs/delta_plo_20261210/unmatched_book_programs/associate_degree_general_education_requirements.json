@@ -1,0 +1,36 @@
+{
+ "college": "San Joaquin Delta College",
+ "control_number": null,
+ "title_printed": "Associate Degree General Education Requirements",
+ "award_printed": "Other Instructional Program",
+ "department": "GENERAL EDUCATION/INTERDISCIPLINARY STUDIES",
+ "page": 30,
+ "outcomes": [
+  "Area 7. Self Development and Discovery Students will demonstrate individual competencies and personal responsibility through exploration and analysis of their role in society.",
+  "Area 3. Arts and Humanities Students will be aware of the ways in which people throughout the ages and in different cultures have responded to themselves and the world around them in artistic and cultural forms.",
+  "Area 4. Social and Behavioral Science Students will demonstrate knowledge of the modes of inquiry and theories that are used to think critically about the ways people act and have acted in response to their societies.",
+  "Area 5. Natural Sciences Students will demonstrate an understanding of the scientific method and the relationship between science and human activities.",
+  "Area 2. Mathematical Concepts and Quantitative Reasoning Students will demonstrate the ability to use mathematical concepts and principles in real-world contexts.",
+  "Area 1. English Composition, Oral Communication, and Critical Thinking Group A. English Composition Students will demonstrate clear and precise written expression and critical evaluation of communication in the English language.",
+  "Area 1. English Composition, Oral Communication, and Critical Thinking Group B. Oral Communication and Critical Thinking Students will demonstrate clear and precise oral expression and critical evaluation of communication in the English language.",
+  "Area 8. American Institutions Students will demonstrate an understanding of the historical development of American institutions and ideals, the Constitution, and the representative forms of government that exist at the national, state and local level.",
+  "Area 6. Ethnic Studies Students will demonstrate a critical analysis and understanding of the cultural, economic, political, and social experiences of Native Americans, Chicana/o and Latina/o Americans, Black/African Americans, and/or Asian Americans in the United States."
+ ],
+ "note": "a general education pattern, not a COCI program",
+ "provenance": {
+  "source_document": "San Joaquin Delta College, Program Learning Outcomes, 2026-2027 Academic Year, Office of Instruction and Planning (43 pages)",
+  "source_file": "/workspace/commons-bots/courses/evidence/delta_plo/delta_program_learning_outcomes.pdf",
+  "source_sha256": "00b0f849fc55e1d1695a5dcbdb0e6cefff734e75e9fdb0424e2076b9133691b5",
+  "text_file": "/workspace/commons-bots/courses/evidence/delta_plo/dplo.txt",
+  "text_sha256": "b7e9b18677719fbe9590f29d1af66cda36b0784370dfd2586d19e35adce47d76",
+  "source_url": null,
+  "source_url_note": "handed over as a file; no public address recorded",
+  "handed_over": "handed to the Courses bot, saved 2026-12-09 06:46 PT",
+  "road": "handover",
+  "catalog_year": "2026-2027",
+  "flag": "source_handover_delta_plo_2026_27",
+  "confidence": 90,
+  "confidence_basis": "same bar as Delta's 2026-27 SLO book hand-over (S786, #4458)",
+  "parsed_by": "Programs bot, parse_delta_plo.py, 2026-12-10"
+ }
+}

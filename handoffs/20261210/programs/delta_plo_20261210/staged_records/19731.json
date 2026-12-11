@@ -1,0 +1,344 @@
+{
+ "college": "San Joaquin Delta College",
+ "control_number": "19731",
+ "shape": "certificate",
+ "title": "Radiologic Technology",
+ "award": "Certificate of Achievement requiring 60+S/90+Q units",
+ "source_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3195&print",
+ "record_shape": 5,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6965,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 6965,
+    "output_tokens": 1636,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1636,
+  "output_tokens_details": {
+   "thinking_tokens": 255
+  },
+  "service_tier": "standard",
+  "inference_geo": "global"
+ },
+ "cost_usd": 0.06058,
+ "ms": 12553,
+ "seconds": 13.1,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 21,
+   "listed": 21,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    83.5,
+    83.5
+   ],
+   "stated": [
+    83.5,
+    83.5
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 1,
+   "courses": 0,
+   "count": 1,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Radiologic Technology Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 83.5,
+    "max": 83.5
+   },
+   "open_elective_units": null,
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Take the state and national examination for registration in Medical Radiologic Technology. The course of study includes theory related to radiography, x-ray, radium physics, radiographic techniques, and application of theory in the clinical laboratory in a radiology department."
+   ],
+   "careers": [],
+   "total_units_minimum": true
+  },
+  "blocks": [
+   {
+    "name": "Core Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 83.5,
+     "max": 83.5
+    },
+    "courses": [
+     {
+      "code": "RAD 10",
+      "units": 3.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "RAD 10A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "RAD 10B",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "RAD 11",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "RAD 12",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "RAD 13",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "RAD 14",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "RAD 20",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "RAD 20A",
+      "units": 8,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "RAD 21",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "RAD 22",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "RAD 23",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "RAD 30",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "RAD 30A",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "RAD 30B",
+      "units": 10,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "RAD 31",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "RAD 32",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "RAD 40",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "RAD 40A",
+      "units": 9,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "RAD 41",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "RAD 43",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The single Program Learning Outcome is printed as one paragraph of two sentences; recorded as one entry exactly as printed (the second sentence repeats the program description).",
+   "Prerequisite courses in mathematics, anatomy, physiology, chemistry, and medical terminology are required before admission but no specific courses are named; none recorded.",
+   "Catalog states 'Complete all courses with a grade of “C” or better.'",
+   "No specific career or job title is named; the text mentions only eligibility for the state and national registration examination in Medical Radiologic Technology, so careers is left empty.",
+   "Catalog is labeled Summer 2026 - Summer 2027, consistent with the 2026-2027 catalog year."
+  ]
+ },
+ "extracted_run": 39217405432,
+ "read_run": 39116289105,
+ "reconciled": [
+  {
+   "field": "total_units_minimum",
+   "was": null,
+   "now": true,
+   "words": "Minimum Units Required: 83.5"
+  }
+ ],
+ "staged_plo_handover": {
+  "action": "keep_existing_same",
+  "comparison_with_committed_record": "same",
+  "committed_record": "kb/program_requirements_college/san_joaquin_delta/records/19731.json",
+  "committed_outcome_count": 1,
+  "book_outcome_count": 1,
+  "provenance": {
+   "source_document": "San Joaquin Delta College, Program Learning Outcomes, 2026-2027 Academic Year, Office of Instruction and Planning (43 pages)",
+   "source_file": "/workspace/commons-bots/courses/evidence/delta_plo/delta_program_learning_outcomes.pdf",
+   "source_sha256": "00b0f849fc55e1d1695a5dcbdb0e6cefff734e75e9fdb0424e2076b9133691b5",
+   "text_file": "/workspace/commons-bots/courses/evidence/delta_plo/dplo.txt",
+   "text_sha256": "b7e9b18677719fbe9590f29d1af66cda36b0784370dfd2586d19e35adce47d76",
+   "source_url": null,
+   "source_url_note": "handed over as a file; no public address recorded",
+   "handed_over": "handed to the Courses bot, saved 2026-12-09 06:46 PT",
+   "road": "handover",
+   "catalog_year": "2026-2027",
+   "flag": "source_handover_delta_plo_2026_27",
+   "confidence": 90,
+   "confidence_basis": "same bar as Delta's 2026-27 SLO book hand-over (S786, #4458)",
+   "parsed_by": "Programs bot, parse_delta_plo.py, 2026-12-10",
+   "book_entries": [
+    {
+     "department": "RADIOLOGIC TECHNOLOGY",
+     "title_printed": "Radiologic Technology",
+     "award_printed": "Certificate of Achievement",
+     "page": 41,
+     "outcomes": 1
+    }
+   ],
+   "match_method": "exact title+award",
+   "match_note": null,
+   "coci_status": "Active"
+  },
+  "book_outcomes": [
+   "Take the state and national examination for registration in Medical Radiologic Technology. The course of study includes theory related to radiography, x-ray, radium physics, radiographic techniques, and application of theory in the clinical laboratory in a radiology department."
+  ]
+ }
+}

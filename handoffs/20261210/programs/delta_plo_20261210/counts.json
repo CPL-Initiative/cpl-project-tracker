@@ -1,0 +1,29 @@
+{
+ "book_programs": 248,
+ "book_outcomes": 945,
+ "book_matched_to_active_coci_entries": 239,
+ "book_matched_to_active_coci_distinct": 238,
+ "book_matched_to_approved_coci": 6,
+ "book_no_coci_match": 3,
+ "active_coci": 245,
+ "active_coci_not_in_book": 7,
+ "actions": {
+  "keep_existing_same": 189,
+  "keep_existing_wording_differs": 34,
+  "outcomes_only_no_record_yet": 16,
+  "review_content_differs": 4,
+  "add_outcomes_to_existing_record": 1
+ },
+ "actions_active": {
+  "keep_existing_same": 185,
+  "keep_existing_wording_differs": 33,
+  "outcomes_only_no_record_yet": 15,
+  "review_content_differs": 4,
+  "add_outcomes_to_existing_record": 1
+ },
+ "match_methods": {
+  "exact title+award": 229,
+  "manual": 16,
+  "none": 3
+ }
+}

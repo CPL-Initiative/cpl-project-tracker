@@ -1,0 +1,298 @@
+{
+ "college": "San Joaquin Delta College",
+ "control_number": "44907",
+ "shape": "certificate",
+ "title": "Costume Technician",
+ "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+ "source_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3389&print",
+ "record_shape": 5,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6448,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 6448,
+    "output_tokens": 1000,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1000,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "service_tier": "standard",
+  "inference_geo": "global"
+ },
+ "cost_usd": 0.04579,
+ "ms": 7273,
+ "seconds": 7.7,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 11,
+   "listed": 11,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    24.0,
+    24.0
+   ],
+   "stated": [
+    24.0,
+    24.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 5,
+   "courses": 0,
+   "count": 5,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 4,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Costume Technician Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 24,
+    "max": 24
+   },
+   "open_elective_units": null,
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Exhibit professional behavior and work ethic.",
+    "Successfully perform production wardrobe crew duties for live theatrical productions.",
+    "Perform critical analysis of production documents and play scripts for the completion of theatrical costume elements.",
+    "Successfully follow industry practices in stage costuming.",
+    "Successfully create production ready costume elements."
+   ],
+   "careers": [
+    "stitcher",
+    "costume technician",
+    "dresser",
+    "wardrobe technician"
+   ],
+   "total_units_minimum": true
+  },
+  "blocks": [
+   {
+    "name": "Core Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 20,
+     "max": 20
+    },
+    "courses": [
+     {
+      "code": "DRAMA 19A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DRAMA 19B",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DRAMA 23A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DRAMA 23B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DRAMA 23C",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DRAMA 40A",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DRAMA 40B",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DRAMA 40C",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Restrictive Electives",
+    "rule": "choose_units",
+    "minimum": 4,
+    "option_group": null,
+    "stated": {
+     "min": 4,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "DRAMA 25B",
+      "units": 1,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DRAMA 44B",
+      "units": 1,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DRAMA 47B",
+      "units": 1,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Total recorded from 'Minimum Units Required: 24'.",
+   "The catalog header reads 'Summer 2026 - Summer 2027 College Catalog'.",
+   "All courses must be completed with a grade of 'C' or better.",
+   "The catalog titles DRAMA 23A 'Stage Costume: Costume Construction I'; the closed list titles it 'Stage Costume'."
+  ]
+ },
+ "extracted_run": 39217405432,
+ "read_run": 39116289105,
+ "reconciled": [
+  {
+   "field": "total_units_minimum",
+   "was": null,
+   "now": true,
+   "words": "Minimum Units Required: 24"
+  }
+ ],
+ "staged_plo_handover": {
+  "action": "keep_existing_wording_differs",
+  "comparison_with_committed_record": "wording_differs",
+  "committed_record": "kb/program_requirements_college/san_joaquin_delta/records/44907.json",
+  "committed_outcome_count": 5,
+  "book_outcome_count": 5,
+  "provenance": {
+   "source_document": "San Joaquin Delta College, Program Learning Outcomes, 2026-2027 Academic Year, Office of Instruction and Planning (43 pages)",
+   "source_file": "/workspace/commons-bots/courses/evidence/delta_plo/delta_program_learning_outcomes.pdf",
+   "source_sha256": "00b0f849fc55e1d1695a5dcbdb0e6cefff734e75e9fdb0424e2076b9133691b5",
+   "text_file": "/workspace/commons-bots/courses/evidence/delta_plo/dplo.txt",
+   "text_sha256": "b7e9b18677719fbe9590f29d1af66cda36b0784370dfd2586d19e35adce47d76",
+   "source_url": null,
+   "source_url_note": "handed over as a file; no public address recorded",
+   "handed_over": "handed to the Courses bot, saved 2026-12-09 06:46 PT",
+   "road": "handover",
+   "catalog_year": "2026-2027",
+   "flag": "source_handover_delta_plo_2026_27",
+   "confidence": 90,
+   "confidence_basis": "same bar as Delta's 2026-27 SLO book hand-over (S786, #4458)",
+   "parsed_by": "Programs bot, parse_delta_plo.py, 2026-12-10",
+   "book_entries": [
+    {
+     "department": "DRAMATIC ARTS",
+     "title_printed": "Costume Technician",
+     "award_printed": "Certificate of Achievement",
+     "page": 19,
+     "outcomes": 5
+    }
+   ],
+   "match_method": "exact title+award",
+   "match_note": null,
+   "coci_status": "Active"
+  },
+  "book_outcomes": [
+   "Exhibit professional behavior and work ethic.",
+   "Sucessfully perform production wardrobe crew duties for live theatrical productions.",
+   "Perform critical analysis of production documents and play scripts for the completion of theatrical costume elements.",
+   "Successfully follow industry practices in stage costuming.",
+   "Sucessfully create production ready costume elements."
+  ]
+ }
+}

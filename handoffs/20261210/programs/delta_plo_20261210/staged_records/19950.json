@@ -1,0 +1,374 @@
+{
+ "college": "San Joaquin Delta College",
+ "control_number": "19950",
+ "shape": "degree",
+ "title": "Apparel Design",
+ "award": "A.A. Degree",
+ "source_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3224&print",
+ "record_shape": 5,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6617,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 6617,
+    "output_tokens": 2097,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 2097,
+  "output_tokens_details": {
+   "thinking_tokens": 696
+  },
+  "service_tier": "standard",
+  "inference_geo": "global"
+ },
+ "cost_usd": 0.06841,
+ "ms": 17027,
+ "seconds": 19.1,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 3,
+   "listed": 3,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 11,
+   "codes": [
+    "FASHION10",
+    "FASHION2",
+    "FASHION21",
+    "FASHION30",
+    "FASHION31",
+    "FASHION4",
+    "FASHION51",
+    "FASHION52",
+    "FASHION6",
+    "FASHION8",
+    "FASHION9"
+   ],
+   "flagged": [
+    "FASHION10",
+    "FASHION2",
+    "FASHION21",
+    "FASHION30",
+    "FASHION31",
+    "FASHION4",
+    "FASHION51",
+    "FASHION52",
+    "FASHION6",
+    "FASHION8",
+    "FASHION9"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    32.0,
+    32.0
+   ],
+   "stated": [
+    32.0,
+    32.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     59.0,
+     66.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": [
+     27.0,
+     34.0
+    ],
+    "why": [],
+    "minimum": true,
+    "fill": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 8,
+   "courses": 0,
+   "count": 8,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 6,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Apparel Design, AA",
+   "measure": "units",
+   "total_units": {
+    "min": 32,
+    "max": 32
+   },
+   "open_elective_units": null,
+   "ge_pattern": "San Joaquin Delta College Associate Degree General Education Pattern or California General Education Transfer Curriculum (Cal-GETC)",
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": 27,
+    "max": 34
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Design and produce original garments and collections to industry standards.",
+    "Analyze and evaluate the effects of changing demographics and psychographics on consumer behavior in relation to fashion and related products in today’s market.",
+    "Analyze characteristics of various fibers and fabrics in relation to finished apparel goods.",
+    "Demonstrate an understanding of current fashion industry production techniques.",
+    "Demonstrate an understanding of the origins and history of textiles and fashion.",
+    "Demonstrate an understanding of the fashion design process, using flat pattern, custom clothing and industrial sewing techniques.",
+    "Demonstrate the skills and knowledge to use the tools and equipment used in apparel production in today’s industry.",
+    "Demonstrate an understanding of the relationship between current fashion trends and cultural, social, political, technological and environment issues."
+   ],
+   "careers": [
+    "industrial sewers",
+    "pattern makers",
+    "production room managers",
+    "fashion illustrators",
+    "designers",
+    "design assistants"
+   ],
+   "degree_total_minimum": true,
+   "total_units_minimum": true
+  },
+  "blocks": [
+   {
+    "name": "Major Requirements - Core",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 30,
+     "max": 30
+    },
+    "courses": [
+     {
+      "code": "FASHION 2",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FASHION 4",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FASHION 6",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ID 6",
+        "units": 3,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "FASHION 8",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FASHION 9",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FASHION 10",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FASHION 21",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ID 21",
+        "units": 3,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "FASHION 30",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FASHION 31",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FASHION 51",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Major Requirements - Restricted Electives",
+    "rule": "choose_units",
+    "minimum": 2,
+    "option_group": null,
+    "stated": {
+     "min": 2,
+     "max": 2
+    },
+    "courses": [
+     {
+      "code": "FASHION 37",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FASHION 52",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Restricted Electives says 'Complete 2 units selected from' but both listed courses are 3 units; recorded minimum 2 as printed. Core 30 units + 2 = 32 matches 'Minimum Major Units Required: 32'.",
+   "ID 21 is printed at 3 units in the catalog while the state file stores 2 units; recorded catalog's 3.",
+   "Students complete one of two GE patterns: SJDC Associate Degree GE (27 units) or Cal-GETC (34 units); ge_units recorded as range 27-34 spanning the two patterns.",
+   "Degree total recorded from 'Minimum Degree Units Required: 60' printed on this award's page.",
+   "All courses must be completed with a grade of 'C' or better."
+  ]
+ },
+ "extracted_run": 39217405432,
+ "read_run": 39128562020,
+ "reconciled": [
+  {
+   "field": "total_units_minimum",
+   "was": null,
+   "now": true,
+   "words": "Minimum Major Units Required: 32"
+  }
+ ],
+ "staged_plo_handover": {
+  "action": "keep_existing_wording_differs",
+  "comparison_with_committed_record": "wording_differs",
+  "committed_record": "kb/program_requirements_college/san_joaquin_delta/records/19950.json",
+  "committed_outcome_count": 8,
+  "book_outcome_count": 8,
+  "provenance": {
+   "source_document": "San Joaquin Delta College, Program Learning Outcomes, 2026-2027 Academic Year, Office of Instruction and Planning (43 pages)",
+   "source_file": "/workspace/commons-bots/courses/evidence/delta_plo/delta_program_learning_outcomes.pdf",
+   "source_sha256": "00b0f849fc55e1d1695a5dcbdb0e6cefff734e75e9fdb0424e2076b9133691b5",
+   "text_file": "/workspace/commons-bots/courses/evidence/delta_plo/dplo.txt",
+   "text_sha256": "b7e9b18677719fbe9590f29d1af66cda36b0784370dfd2586d19e35adce47d76",
+   "source_url": null,
+   "source_url_note": "handed over as a file; no public address recorded",
+   "handed_over": "handed to the Courses bot, saved 2026-12-09 06:46 PT",
+   "road": "handover",
+   "catalog_year": "2026-2027",
+   "flag": "source_handover_delta_plo_2026_27",
+   "confidence": 90,
+   "confidence_basis": "same bar as Delta's 2026-27 SLO book hand-over (S786, #4458)",
+   "parsed_by": "Programs bot, parse_delta_plo.py, 2026-12-10",
+   "book_entries": [
+    {
+     "department": "FASHION MERCHANDISING & DESIGN",
+     "title_printed": "Apparel Design",
+     "award_printed": "Associate in Arts Degree",
+     "page": 29,
+     "outcomes": 8
+    }
+   ],
+   "match_method": "exact title+award",
+   "match_note": null,
+   "coci_status": "Active"
+  },
+  "book_outcomes": [
+   "Design and produce original garments and collections to industry standards.",
+   "Analyze and evaluate the effects of changing demographics and psychographics on consumer behavior in relation to fashion and related products in today's market.",
+   "Analyze characteristics of various fibers and fabrics in relation to finished apparel goods.",
+   "Demonstrate an understanding of the relationship between current fashion trends and cultural, social, political, technological and environment issues.",
+   "Demonstrate an understanding of the origins and history of textiles and fashion.",
+   "Demonstrate and understanding of the fashion design process, using flat pattern, custom clothing and industrial sewing techniques.",
+   "Demonstrate the skills and knowledge to use the tools and equipment used in apparel production in today's industry.",
+   "Demonstrate an understanding of current fashion industry production techniques."
+  ]
+ }
+}

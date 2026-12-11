@@ -1,0 +1,276 @@
+{
+ "college": "San Joaquin Delta College",
+ "control_number": "22244",
+ "shape": "certificate",
+ "title": "Architectural Drafting",
+ "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+ "source_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3310&print",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6504,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 6504,
+    "output_tokens": 1201,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1201,
+  "output_tokens_details": {
+   "thinking_tokens": 348
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.05004,
+ "ms": 15487,
+ "seconds": 16.1,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 5,
+   "listed": 5,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 2,
+   "codes": [
+    "ARCH5",
+    "GRART3A"
+   ],
+   "flagged": [
+    "ARCH5",
+    "GRART3A"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    23.0,
+    23.0
+   ],
+   "stated": [
+    23.0,
+    23.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 5,
+   "courses": 0,
+   "count": 5,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Architectural Drafting Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 23,
+    "max": 23
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate a general understanding of the Architectural, Engineering, and Construction industry.",
+    "Demonstrate an understanding that drawings represent not only a graphic language, but also a way of technical thinking wherein designs created in someone’s mind are then transmitted via drawings to become a built structure.",
+    "Understand basic design theory.",
+    "Demonstrate a general understanding of the basic materials and methods of construction for single family residential dwellings.",
+    "Demonstrate a basic understanding of the state building code and analysis."
+   ],
+   "careers": [
+    "computer-aided drafter"
+   ],
+   "total_units_minimum": true
+  },
+  "blocks": [
+   {
+    "name": "Core Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 23,
+     "max": 23
+    },
+    "courses": [
+     {
+      "code": "ARCH 1",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARCH 5",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ARCH 6",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARCH 14",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARCH 20",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "GRART 3A",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARCH 78",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Associate Degree Math Requirement",
+    "rule": "choose_units",
+    "minimum": 4,
+    "option_group": null,
+    "stated": {
+     "min": 4,
+     "max": 4
+    },
+    "courses": []
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The Core Requirements list prints 'Associate Degree Math Requirement: Units 4' with no course code; the listed courses total 19 units, and with the 4-unit math requirement they reach the printed 23 units. The math requirement is not recorded as a course; a reviewer should check how it counts.",
+   "The block's stated 23 units is the printed 'Complete 23 units', which appears to include the 4-unit math requirement.",
+   "ARCH 5 and GRART 3A are not in the closed list and are marked as catalog additions.",
+   "The page links to a related Architectural Drafting AS, which is a separate award and was not read."
+  ]
+ },
+ "extracted_run": 40523400149,
+ "reconciled": [
+  {
+   "field": "blocks",
+   "was": null,
+   "now": "Associate Degree Math Requirement",
+   "words": "Associate Degree Math Requirement: Units 4"
+  }
+ ],
+ "read_run": "40517095981",
+ "staged_plo_handover": {
+  "action": "keep_existing_same",
+  "comparison_with_committed_record": "same",
+  "committed_record": "kb/program_requirements_college/san_joaquin_delta/records/22244.json",
+  "committed_outcome_count": 5,
+  "book_outcome_count": 5,
+  "provenance": {
+   "source_document": "San Joaquin Delta College, Program Learning Outcomes, 2026-2027 Academic Year, Office of Instruction and Planning (43 pages)",
+   "source_file": "/workspace/commons-bots/courses/evidence/delta_plo/delta_program_learning_outcomes.pdf",
+   "source_sha256": "00b0f849fc55e1d1695a5dcbdb0e6cefff734e75e9fdb0424e2076b9133691b5",
+   "text_file": "/workspace/commons-bots/courses/evidence/delta_plo/dplo.txt",
+   "text_sha256": "b7e9b18677719fbe9590f29d1af66cda36b0784370dfd2586d19e35adce47d76",
+   "source_url": null,
+   "source_url_note": "handed over as a file; no public address recorded",
+   "handed_over": "handed to the Courses bot, saved 2026-12-09 06:46 PT",
+   "road": "handover",
+   "catalog_year": "2026-2027",
+   "flag": "source_handover_delta_plo_2026_27",
+   "confidence": 90,
+   "confidence_basis": "same bar as Delta's 2026-27 SLO book hand-over (S786, #4458)",
+   "parsed_by": "Programs bot, parse_delta_plo.py, 2026-12-10",
+   "book_entries": [
+    {
+     "department": "ARCHITECTURAL DRAFTING",
+     "title_printed": "Architectural Drafting",
+     "award_printed": "Certificate of Achievement",
+     "page": 7,
+     "outcomes": 5
+    }
+   ],
+   "match_method": "exact title+award",
+   "match_note": null,
+   "coci_status": "Active"
+  },
+  "book_outcomes": [
+   "Demonstrate a general understanding of the Architectural, Engineering, and Construction industry.",
+   "Demonstrate an understanding that drawings represent not only a graphic language, but also a way of technical thinking wherein designs created in someone’s mind are then transmitted via drawings to become a built structure.",
+   "Understand basic design theory.",
+   "Demonstrate a general understanding of the basic materials and methods of construction for single family residential dwellings.",
+   "Demonstrate a basic understanding of the state building code and analysis."
+  ]
+ }
+}

@@ -1,0 +1,289 @@
+{
+ "college": "San Joaquin Delta College",
+ "control_number": "05581",
+ "shape": "certificate",
+ "title": "Agriculture Mechanics",
+ "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+ "source_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3309&print",
+ "record_shape": 5,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6153,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 6153,
+    "output_tokens": 1400,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1400,
+  "output_tokens_details": {
+   "thinking_tokens": 416
+  },
+  "service_tier": "standard",
+  "inference_geo": "global"
+ },
+ "cost_usd": 0.05261,
+ "ms": 11851,
+ "seconds": 12.5,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 5,
+   "listed": 5,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 3,
+   "codes": [
+    "AGEGR30C",
+    "CAT21",
+    "DIESL96"
+   ],
+   "flagged": [
+    "AGEGR30C",
+    "CAT21",
+    "DIESL96"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    16.5,
+    16.5
+   ],
+   "stated": [
+    16.5,
+    16.5
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 1,
+   "courses": 0,
+   "count": 1,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 3,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Agriculture Mechanics Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 16.5,
+    "max": 16.5
+   },
+   "open_elective_units": null,
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate the ability to understand, diagnose and repair agricultural equipment systems such hydraulics, diesel engine fuel systems and electrical systems."
+   ],
+   "careers": [
+    "equipment repair",
+    "equipment maintenance",
+    "equipment assembly"
+   ],
+   "total_units_minimum": true
+  },
+  "blocks": [
+   {
+    "name": "Core Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 11.5,
+     "max": 11.5
+    },
+    "courses": [
+     {
+      "code": "AGEGR 30C",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "INDUS 35",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "INDUS 94",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Restricted Electives: Area A",
+    "rule": "choose_units",
+    "minimum": 2,
+    "option_group": null,
+    "stated": {
+     "min": 2,
+     "max": 2
+    },
+    "courses": [
+     {
+      "code": "CAT 21",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WELDING 10",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Restricted Electives: Area B",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "AUTOMECH 73",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DIESL 96",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MACH 16",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "INDUS 94 is printed with 'or higher level mathematics course'; no specific alternative course is named, so no alternative is recorded.",
+   "Area A and Area B stated totals record the 'Complete N units selected from' figures printed for each area.",
+   "Catalog page is labeled Summer 2026 - Summer 2027, matching the 2026-2027 catalog year.",
+   "Careers recorded from the description phrase 'training for employment in equipment repair, equipment maintenance, and equipment assembly'; reviewer may judge whether these are career fields.",
+   "Catalog also notes the certificate prepares students for the Outdoor Power Equipment Certification Exams and requires a grade of C or better in all courses."
+  ]
+ },
+ "extracted_run": 39217405432,
+ "read_run": 39116289105,
+ "reconciled": [
+  {
+   "field": "total_units_minimum",
+   "was": null,
+   "now": true,
+   "words": "Minimum Units Required: 16.5"
+  }
+ ],
+ "staged_plo_handover": {
+  "action": "keep_existing_same",
+  "comparison_with_committed_record": "same",
+  "committed_record": "kb/program_requirements_college/san_joaquin_delta/records/05581.json",
+  "committed_outcome_count": 1,
+  "book_outcome_count": 1,
+  "provenance": {
+   "source_document": "San Joaquin Delta College, Program Learning Outcomes, 2026-2027 Academic Year, Office of Instruction and Planning (43 pages)",
+   "source_file": "/workspace/commons-bots/courses/evidence/delta_plo/delta_program_learning_outcomes.pdf",
+   "source_sha256": "00b0f849fc55e1d1695a5dcbdb0e6cefff734e75e9fdb0424e2076b9133691b5",
+   "text_file": "/workspace/commons-bots/courses/evidence/delta_plo/dplo.txt",
+   "text_sha256": "b7e9b18677719fbe9590f29d1af66cda36b0784370dfd2586d19e35adce47d76",
+   "source_url": null,
+   "source_url_note": "handed over as a file; no public address recorded",
+   "handed_over": "handed to the Courses bot, saved 2026-12-09 06:46 PT",
+   "road": "handover",
+   "catalog_year": "2026-2027",
+   "flag": "source_handover_delta_plo_2026_27",
+   "confidence": 90,
+   "confidence_basis": "same bar as Delta's 2026-27 SLO book hand-over (S786, #4458)",
+   "parsed_by": "Programs bot, parse_delta_plo.py, 2026-12-10",
+   "book_entries": [
+    {
+     "department": "AGRICULTURE ENGINEERING",
+     "title_printed": "Agriculture Mechanics",
+     "award_printed": "Certificate of Achievement",
+     "page": 7,
+     "outcomes": 1
+    }
+   ],
+   "match_method": "exact title+award",
+   "match_note": null,
+   "coci_status": "Active"
+  },
+  "book_outcomes": [
+   "Demonstrate the ability to understand, diagnose and repair agricultural equipment systems such hydraulics, diesel engine fuel systems and electrical systems."
+  ]
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "college": "San Joaquin Delta College",
+ "control_number": null,
+ "title_printed": "Biology AS-T",
+ "award_printed": "Associate in Science for Transfer (AS-T)",
+ "department": "BIOLOGY",
+ "page": 10,
+ "outcomes": [
+  "Demonstrate an understanding of scientific methods and their application.",
+  "Acquire foundational knowledge in biochemistry, cellular and molecular biology, evolution, zoology, botany, and ecology.",
+  "Exhibit proficiency in fundamental laboratory techniques commonly used in biological research.",
+  "Be well-prepared to transfer seamlessly to a four-year university as a biology major."
+ ],
+ "note": "listed in the 2026-27 catalog (Biology 2.0, AS-T) but not in the 2026-06-17 COCI export for Delta",
+ "provenance": {
+  "source_document": "San Joaquin Delta College, Program Learning Outcomes, 2026-2027 Academic Year, Office of Instruction and Planning (43 pages)",
+  "source_file": "/workspace/commons-bots/courses/evidence/delta_plo/delta_program_learning_outcomes.pdf",
+  "source_sha256": "00b0f849fc55e1d1695a5dcbdb0e6cefff734e75e9fdb0424e2076b9133691b5",
+  "text_file": "/workspace/commons-bots/courses/evidence/delta_plo/dplo.txt",
+  "text_sha256": "b7e9b18677719fbe9590f29d1af66cda36b0784370dfd2586d19e35adce47d76",
+  "source_url": null,
+  "source_url_note": "handed over as a file; no public address recorded",
+  "handed_over": "handed to the Courses bot, saved 2026-12-09 06:46 PT",
+  "road": "handover",
+  "catalog_year": "2026-2027",
+  "flag": "source_handover_delta_plo_2026_27",
+  "confidence": 90,
+  "confidence_basis": "same bar as Delta's 2026-27 SLO book hand-over (S786, #4458)",
+  "parsed_by": "Programs bot, parse_delta_plo.py, 2026-12-10"
+ }
+}

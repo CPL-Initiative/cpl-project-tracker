@@ -1,0 +1,53 @@
+{
+ "college": "San Joaquin Delta College",
+ "control_number": "05601",
+ "title": "Heating & Air Conditioning: Refrigeration",
+ "award": "A.S. Degree",
+ "source_url": null,
+ "record_shape": 5,
+ "record": {
+  "program": {
+   "section_heading": "Heating and Air Conditioning - Refrigeration — Associate in Science Degree",
+   "outcomes": [
+    "Communicate with customers in a professional manner.",
+    "Design, install, service, maintain and troubleshoot residential and commercial HVAC systems."
+   ]
+  }
+ },
+ "staged_plo_handover": {
+  "action": "outcomes_only_no_record_yet",
+  "comparison_with_committed_record": "no_outcomes_in_record",
+  "committed_record": null,
+  "committed_outcome_count": 0,
+  "book_outcome_count": 2,
+  "provenance": {
+   "source_document": "San Joaquin Delta College, Program Learning Outcomes, 2026-2027 Academic Year, Office of Instruction and Planning (43 pages)",
+   "source_file": "/workspace/commons-bots/courses/evidence/delta_plo/delta_program_learning_outcomes.pdf",
+   "source_sha256": "00b0f849fc55e1d1695a5dcbdb0e6cefff734e75e9fdb0424e2076b9133691b5",
+   "text_file": "/workspace/commons-bots/courses/evidence/delta_plo/dplo.txt",
+   "text_sha256": "b7e9b18677719fbe9590f29d1af66cda36b0784370dfd2586d19e35adce47d76",
+   "source_url": null,
+   "source_url_note": "handed over as a file; no public address recorded",
+   "handed_over": "handed to the Courses bot, saved 2026-12-09 06:46 PT",
+   "road": "handover",
+   "catalog_year": "2026-2027",
+   "flag": "source_handover_delta_plo_2026_27",
+   "confidence": 90,
+   "confidence_basis": "same bar as Delta's 2026-27 SLO book hand-over (S786, #4458)",
+   "parsed_by": "Programs bot, parse_delta_plo.py, 2026-12-10",
+   "book_entries": [
+    {
+     "department": "HEATING, VENTILATION, AIR CONDITIONING & REFRIGERATION",
+     "title_printed": "Heating and Air Conditioning - Refrigeration",
+     "award_printed": "Associate in Science Degree",
+     "page": 32,
+     "outcomes": 2
+    }
+   ],
+   "match_method": "exact title+award",
+   "match_note": null,
+   "coci_status": "Active"
+  },
+  "note": "Outcomes only. This program has no committed requirements record (it is one of Delta's programs with no closed course list or no page found), so there is no record to copy. Sky decides how an outcomes-only program is filed; do not load this as a full requirements record."
+ }
+}

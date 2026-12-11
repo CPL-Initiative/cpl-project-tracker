@@ -1,0 +1,343 @@
+{
+ "college": "San Joaquin Delta College",
+ "control_number": "35066",
+ "shape": "degree",
+ "title": "Machining Technology",
+ "award": "A.S. Degree",
+ "source_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3303&print",
+ "record_shape": 5,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 7007,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 7007,
+    "output_tokens": 2523,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 2523,
+  "output_tokens_details": {
+   "thinking_tokens": 878
+  },
+  "service_tier": "standard",
+  "inference_geo": "global"
+ },
+ "cost_usd": 0.07849,
+ "ms": 20145,
+ "seconds": 20.6,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 11,
+   "listed": 11,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 1,
+   "codes": [
+    "ETECH12"
+   ],
+   "flagged": [
+    "ETECH12"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    34.0,
+    34.0
+   ],
+   "stated": [
+    34.0,
+    34.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     61.0,
+     68.0
+    ],
+    "stated": [
+     61.0,
+     61.0
+    ],
+    "against": "degree",
+    "ge": [
+     27.0,
+     34.0
+    ],
+    "why": [],
+    "minimum": true,
+    "fill": null
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 8,
+   "courses": 0,
+   "count": 8,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 8,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Machining Technology A.S. Degree",
+   "measure": "units",
+   "total_units": {
+    "min": 34,
+    "max": 34
+   },
+   "open_elective_units": null,
+   "ge_pattern": "San Joaquin Delta College Associate Degree General Education Pattern or Cal-GETC",
+   "degree_total": {
+    "min": 61,
+    "max": 61
+   },
+   "ge_units": {
+    "min": 27,
+    "max": 34
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Transform information given from a mechanical drawing (print) into a Computer Numerically Controlled (CNC) program used to fabricate metal parts. The part will have these features: hole patterns, contours, and pockets.",
+    "Create a metal part by developing a Computer Numerically Controlled (CNC) program. The overall project will consist of four components: tooling selection, spindle speed and feed rate calculations, CNC program, and dimensional accuracy of the part.",
+    "Properly use inspection tools to dimensionally inspect fabricated metal parts.",
+    "Apply mathematics concepts to solve machining problems such as calculating machining feed rates and spindle speeds.",
+    "Machine a metal part using a milling machine and standard tooling. The part will have these features: a bolt hole pattern with drilled, reamed or tapped holes, a slot, and a pocket.",
+    "Machine a metal part using a lathe and standard tooling. The part will have these features: three diameters, a drilled hole, a taper, and a thread.",
+    "Demonstrate the application of engineering drafting standards for a variety of projects dealing primarily with orthographic projection and visualization.",
+    "Prepare engineering drawings consistent with industry standards."
+   ],
+   "careers": [
+    "Advanced Manufacturing industries",
+    "machine shops",
+    "metal fabrication shops",
+    "tool and die shops",
+    "mold making shops",
+    "research and development laboratories",
+    "industrial maintenance",
+    "millwright positions"
+   ],
+   "degree_total_minimum": true,
+   "total_units_minimum": true
+  },
+  "blocks": [
+   {
+    "name": "Major Requirements - Core",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 30,
+     "max": 30
+    },
+    "courses": [
+     {
+      "code": "E TECH 12",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "E TECH 22",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MACH 70A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MACH 70B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MACH 73A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MACH 73B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MACH 74A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MACH 74B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MACH 76A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MACH 76B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Major Requirements - Restricted Electives",
+    "rule": "choose_units",
+    "minimum": 4,
+    "option_group": null,
+    "stated": {
+     "min": 4,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "WELDING 10",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "WELDING 98",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The catalog text begins mid-sentence ('he Machining Technology Associate in Science degree...'); no section heading is printed, so the heading recorded is constructed from the program title and award.",
+   "ge_units records the two printed GE pattern totals as a range: San Joaquin Delta College Associate Degree GE Pattern 27 units, Cal-GETC 34 units; the student completes one.",
+   "Minimum Major Units Required: 34 recorded as total_units; Minimum Degree Units Required: 61 recorded as degree_total.",
+   "MACH 74A and MACH 74B are titled 'Computer Numerical Controlled Machining - Mill' and '- Lathe' in the catalog, versus 'Computer Numerical Controlled Machining I/II' in the state file; codes match.",
+   "E TECH 12 Computer-Aided Drafting is in the core but not in the closed list; marked catalog_addition.",
+   "Careers recorded from the description's list of Advanced Manufacturing settings for entry-level positions; 'apprenticeships in these fields' not recorded as a career. Reviewer may wish to confirm which listed workplaces count as career fields.",
+   "All courses must be completed with a grade of 'C' or better."
+  ]
+ },
+ "extracted_run": 39217405432,
+ "read_run": 39128562020,
+ "reconciled": [
+  {
+   "field": "total_units_minimum",
+   "was": null,
+   "now": true,
+   "words": "Minimum Major Units Required: 34"
+  }
+ ],
+ "staged_plo_handover": {
+  "action": "keep_existing_same",
+  "comparison_with_committed_record": "same",
+  "committed_record": "kb/program_requirements_college/san_joaquin_delta/records/35066.json",
+  "committed_outcome_count": 8,
+  "book_outcome_count": 8,
+  "provenance": {
+   "source_document": "San Joaquin Delta College, Program Learning Outcomes, 2026-2027 Academic Year, Office of Instruction and Planning (43 pages)",
+   "source_file": "/workspace/commons-bots/courses/evidence/delta_plo/delta_program_learning_outcomes.pdf",
+   "source_sha256": "00b0f849fc55e1d1695a5dcbdb0e6cefff734e75e9fdb0424e2076b9133691b5",
+   "text_file": "/workspace/commons-bots/courses/evidence/delta_plo/dplo.txt",
+   "text_sha256": "b7e9b18677719fbe9590f29d1af66cda36b0784370dfd2586d19e35adce47d76",
+   "source_url": null,
+   "source_url_note": "handed over as a file; no public address recorded",
+   "handed_over": "handed to the Courses bot, saved 2026-12-09 06:46 PT",
+   "road": "handover",
+   "catalog_year": "2026-2027",
+   "flag": "source_handover_delta_plo_2026_27",
+   "confidence": 90,
+   "confidence_basis": "same bar as Delta's 2026-27 SLO book hand-over (S786, #4458)",
+   "parsed_by": "Programs bot, parse_delta_plo.py, 2026-12-10",
+   "book_entries": [
+    {
+     "department": "MACHINING TECHNOLOGY",
+     "title_printed": "Machining Technology",
+     "award_printed": "Associate in Science Degree",
+     "page": 36,
+     "outcomes": 8
+    }
+   ],
+   "match_method": "exact title+award",
+   "match_note": null,
+   "coci_status": "Active"
+  },
+  "book_outcomes": [
+   "Prepare engineering drawings consistent with industry standards.",
+   "Demonstrate the application of engineering drafting standards for a variety of projects dealing primarily with orthographic projection and visualization.",
+   "Machine a metal part using a lathe and standard tooling. The part will have these features: three diameters, a drilled hole, a taper, and a thread.",
+   "Machine a metal part using a milling machine and standard tooling. The part will have these features: a bolt hole pattern with drilled, reamed or tapped holes, a slot, and a pocket.",
+   "Apply mathematics concepts to solve machining problems such as calculating machining feed rates and spindle speeds.",
+   "Properly use inspection tools to dimensionally inspect fabricated metal parts.",
+   "Create a metal part by developing a Computer Numerically Controlled (CNC) program. The overall project will consist of four components: tooling selection, spindle speed and feed rate calculations, CNC program, and dimensional accuracy of the part.",
+   "Transform information given from a mechanical drawing (print) into a Computer Numerically Controlled (CNC) program used to fabricate metal parts. The part will have these features: hole patterns, contours, and pockets."
+  ]
+ }
+}

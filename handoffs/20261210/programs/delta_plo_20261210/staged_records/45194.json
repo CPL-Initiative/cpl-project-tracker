@@ -1,0 +1,238 @@
+{
+ "college": "San Joaquin Delta College",
+ "control_number": "45194",
+ "shape": "noncredit",
+ "title": "Basic Electronics Technician",
+ "award": "Noncredit program",
+ "source_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3395&print",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6220,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 6220,
+    "output_tokens": 1247,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1247,
+  "output_tokens_details": {
+   "thinking_tokens": 479
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.04982,
+ "ms": 10926,
+ "seconds": 11.0,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 3,
+   "listed": 3,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "total_only": true,
+   "computed": null,
+   "stated": [
+    324.0,
+    324.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 2,
+   "courses": 0,
+   "count": 2,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Basic Electronics Technician Certificate of Completion",
+   "measure": "hours",
+   "total_units": {
+    "min": 324,
+    "max": 324
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Apply industry standard equipment to test basic electronics circuits.",
+    "Identify electronic components and understand their purpose in an electronic circuit."
+   ],
+   "careers": [],
+   "total_units_minimum": true
+  },
+  "blocks": [
+   {
+    "name": "Core Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ELECT 9011",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELECT 9012",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELECT 9013A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "ELECT 111",
+    "why": "not in the text; catalog lists noncredit ELECT 9011 (same title) instead"
+   },
+   {
+    "code": "ELECT 112",
+    "why": "not in the text; catalog lists noncredit ELECT 9012 (same title) instead"
+   },
+   {
+    "code": "ELECT 113A",
+    "why": "not in the text; catalog lists noncredit ELECT 9013A (same title) instead"
+   }
+  ],
+  "notes": [
+   "Noncredit certificate counted in hours: total_units records 'Total Contact Hours: 324'.",
+   "The catalog prints 'Units: 0' beside each course and no per-course hours, so course units (hours) are null.",
+   "The block's 'Minimum Units Required: 0' is in units, not hours, so the block's stated total is left null.",
+   "The catalog codes ELECT 9011, 9012, 9013A differ from the closed-list codes ELECT 111, 112, 113A but carry matching titles; reviewer should check whether the state file uses older or different codes.",
+   "No specific careers named; the description mentions only entry-level employment 'in fields where analyzing and testing electronic circuit devices is standard practice' and 'technical employment'.",
+   "All courses must be completed with a grade of 'P'."
+  ]
+ },
+ "extracted_run": 46313940813,
+ "catalog_year": "2026-2027",
+ "reconciled": [
+  {
+   "field": "total_units_minimum",
+   "was": null,
+   "now": true,
+   "words": "Minimum Units Required: 0"
+  }
+ ],
+ "read_run": "46297780396",
+ "staged_plo_handover": {
+  "action": "keep_existing_same",
+  "comparison_with_committed_record": "same",
+  "committed_record": "kb/program_requirements_college/san_joaquin_delta/records/45194.json",
+  "committed_outcome_count": 2,
+  "book_outcome_count": 2,
+  "provenance": {
+   "source_document": "San Joaquin Delta College, Program Learning Outcomes, 2026-2027 Academic Year, Office of Instruction and Planning (43 pages)",
+   "source_file": "/workspace/commons-bots/courses/evidence/delta_plo/delta_program_learning_outcomes.pdf",
+   "source_sha256": "00b0f849fc55e1d1695a5dcbdb0e6cefff734e75e9fdb0424e2076b9133691b5",
+   "text_file": "/workspace/commons-bots/courses/evidence/delta_plo/dplo.txt",
+   "text_sha256": "b7e9b18677719fbe9590f29d1af66cda36b0784370dfd2586d19e35adce47d76",
+   "source_url": null,
+   "source_url_note": "handed over as a file; no public address recorded",
+   "handed_over": "handed to the Courses bot, saved 2026-12-09 06:46 PT",
+   "road": "handover",
+   "catalog_year": "2026-2027",
+   "flag": "source_handover_delta_plo_2026_27",
+   "confidence": 90,
+   "confidence_basis": "same bar as Delta's 2026-27 SLO book hand-over (S786, #4458)",
+   "parsed_by": "Programs bot, parse_delta_plo.py, 2026-12-10",
+   "book_entries": [
+    {
+     "department": "ELECTRONICS TECHNOLOGY",
+     "title_printed": "Basic Electronics Technician",
+     "award_printed": "Certificate of Completion",
+     "page": 24,
+     "outcomes": 2
+    }
+   ],
+   "match_method": "exact title+award",
+   "match_note": null,
+   "coci_status": "Active"
+  },
+  "book_outcomes": [
+   "Apply industry standard equipment to test basic electronics circuits.",
+   "Identify electronic components and understand their purpose in an electronic circuit."
+  ]
+ }
+}

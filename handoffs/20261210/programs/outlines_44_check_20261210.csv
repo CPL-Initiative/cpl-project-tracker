@@ -1,0 +1,45 @@
+college,slug,active_program_courses,bucket,where_data_is,filed_slo_courses_main,filed_objective_courses_main,filed_slo_on_active_proxy_main,filed_slo_courses_branch,filed_slo_on_active_proxy_branch,cor_still_needed_group,note,live_slo_on_active,live_obj_on_active
+American River College,american_river,1549,collected but not loaded,on main: kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json,1543,0,1492,0,0,"Los Rios: program-page SLOs read, not loaded","COR wave w2a/w2b read filed Dec 10 (11:08 AM / 12:03 PM PT), no load receipt",0,0
+Barstow Community College,barstow_community,302,truly nothing collected,,0,0,0,0,0,"eLumen, possible views",,0,0
+Calbright College,calbright_credit,30,truly nothing collected,,0,0,0,0,0,"eLumen, trial shells","has 30 courses in Active programs, so applicable; eLumen trial shell, nothing read",0,0
+Cañada College,ca_ada,425,truly nothing collected,,0,0,0,0,0,No COR source found yet,,0,0
+Chaffey College,chaffey,887,truly nothing collected,,0,0,0,0,0,"COR source found, not loaded",queue verdict none: public reports print objectives only,0,0
+Clovis Community College,clovis_community,437,collected but not loaded,"unmerged branch origin/claude/slo-clovis_community: kb/course_outcomes/clovis/read_48546903287_p1of2.json and p2of2 (full read, Dec 10)",0,0,0,428,399,No COR source found yet,"full read of 428 courses, not on main",0,0
+Coalinga College,coalinga,271,truly nothing collected,,0,0,0,0,0,"eLumen, trial shells",,0,0
+College of San Mateo,college_of_san_mateo,632,collected but not loaded (trial sample only),unmerged branch origin/claude/s791-trial-san-mateo: 12-course trial read,0,0,0,12,11,"COR source found, not loaded",only a 12-course trial; full read queued behind other work,0,0
+College of the Canyons,college_of_the_canyons,1188,truly nothing collected,,0,0,0,0,0,No COR source found yet,,0,0
+Compton College,compton,491,truly nothing collected,,0,0,0,0,0,"eLumen, trial shells",,0,0
+Copper Mountain College,copper_mountain,192,truly nothing collected,,0,0,0,0,0,"Behind a sign-in, refused, or unreachable",,0,0
+Cosumnes River College,cosumnes_river,956,collected but not loaded,on main: kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json,900,0,847,0,0,"Los Rios: program-page SLOs read, not loaded","COR wave w2a/w2b read filed Dec 10 (11:08 AM / 12:03 PM PT), no load receipt",0,0
+Cuyamaca College,cuyamaca,717,collected but not loaded,"unmerged branch origin/claude/s791-trial-cuyamaca: kb/course_outcomes/cuyamaca/read_48629663598_p1of1.json (full read, Dec 10)",0,0,0,718,713,"COR source found, not loaded","full read of 721 outlines, not on main",0,0
+Cypress College,cypress,1070,truly nothing collected,,0,0,0,0,0,Sam is on these,,0,0
+El Camino College,el_camino,961,collected but not loaded,on main: kb/course_outcomes/grok_el_camino/read_20261210194601_p1of1.json,614,667,544,0,0,"COR source found, not loaded","COR wave w2a/w2b read filed Dec 10 (11:08 AM / 12:03 PM PT), no load receipt",0,0
+Folsom Lake College,folsom_lake,601,collected but not loaded,on main: kb/course_outcomes/grok_folsom_lake/read_20261210185101_p1of1.json,620,0,609,0,0,"Los Rios: program-page SLOs read, not loaded","COR wave w2a/w2b read filed Dec 10 (11:08 AM / 12:03 PM PT), no load receipt",0,0
+Fullerton College,fullerton,1409,truly nothing collected,,0,0,0,0,0,Sam is on these,,0,0
+Glendale Community College,glendale_community,1004,truly nothing collected,,0,0,0,0,0,"eLumen, trial shells",,0,0
+Grossmont College,grossmont,973,collected but not loaded,on main: kb/course_outcomes/grok_grossmont/read_20261210194601_p1of1.json,720,727,659,0,0,"COR source found, not loaded","COR wave w2a/w2b read filed Dec 10 (11:08 AM / 12:03 PM PT), no load receipt",0,0
+Hartnell College,hartnell,533,truly nothing collected,,0,0,0,0,0,"COR source known, no course SLOs on Active-program courses",,0,0
+Imperial Valley College,imperial_valley,560,truly nothing collected,,0,0,0,0,0,"COR source found, not loaded",,0,0
+Madera College,madera,471,truly nothing collected,,0,0,0,0,0,"COR source known, no course SLOs on Active-program courses",,0,0
+Mendocino College,mendocino,537,truly nothing collected,,0,0,0,0,0,"eLumen, possible views",,0,0
+Merced College,merced,618,truly nothing collected,,0,0,0,0,0,"eLumen, trial shells",,0,0
+MiraCosta College,miracosta,528,truly nothing collected,,0,0,0,0,0,No COR source found yet,,0,0
+Moorpark College,moorpark,845,truly nothing collected,,0,0,0,0,0,"COR source found, not loaded",,0,0
+Napa Valley College,napa_valley,445,truly nothing collected,,1,1,0,0,0,"Behind a sign-in, refused, or unreachable","one stray row in the LACCD read is tagged napa_valley but is an LA district newspaper course (flags tenant_college_differs, no_code_match); not Napa data",0,0
+North Orange Continuing Education,north_orange_continuing_education,309,truly nothing collected,,0,0,0,0,0,Sam is on these,,0,0
+Ohlone College,ohlone,739,truly nothing collected,,0,0,0,0,0,"Behind a sign-in, refused, or unreachable",,0,0
+Oxnard College,oxnard,510,truly nothing collected,,0,0,0,0,0,"COR source found, not loaded",,0,0
+Palo Verde College,palo_verde,342,"collected but not loaded (outside the repo, partial)","/workspace/commons-bots/courses/evidence/stuck_shortcuts/pv_slo_parsed.json (174 courses, 501 SLOs, counts and titles only, older codes)",0,0,0,0,0,"eLumen, public catalog: Palo Verde",about 106 match current Active courses by code; eLumen public view not read,0,0
+Pasadena City College,pasadena_city,1318,truly nothing collected,,0,0,0,0,0,"Behind a sign-in, refused, or unreachable",,0,0
+Sacramento City College,sacramento_city,1143,collected but not loaded,on main: kb/course_outcomes/grok_sacramento_city/read_20261210185101_p1of1.json,1104,0,1076,0,0,"Los Rios: program-page SLOs read, not loaded","COR wave w2a/w2b read filed Dec 10 (11:08 AM / 12:03 PM PT), no load receipt",0,0
+San Bernardino Valley College,san_bernardino_valley,968,collected but not loaded,on main: kb/course_outcomes/grok_san_bernardino_valley/read_20261210185101_p1of1.json,827,0,567,0,0,"COR source found, not loaded","COR wave w2a/w2b read filed Dec 10 (11:08 AM / 12:03 PM PT), no load receipt",0,0
+Santa Monica College,santa_monica,1343,truly nothing collected,,0,0,0,0,0,No COR source found yet,,0,0
+Santa Rosa Junior College,santa_rosa_junior,1540,collected but not loaded,on main: kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json,1116,1116,1081,0,0,"COR source found, not loaded","COR wave w2a/w2b read filed Dec 10 (11:08 AM / 12:03 PM PT), no load receipt",0,0
+Sierra College,sierra,597,collected but not loaded (trial sample only),unmerged branch origin/claude/s791-trial-sierra: 12-course trial read,0,0,0,11,10,"COR source found, not loaded",only a 12-course trial; full read queued behind other work,0,0
+Skyline College,skyline,266,truly nothing collected,,0,0,0,0,0,No COR source found yet,,0,0
+Southwestern College,southwestern,999,collected but not loaded,on main: kb/course_outcomes/grok_southwestern/read_20261210185101_p1of1.json,819,0,773,0,0,"COR source found, not loaded","COR wave w2a/w2b read filed Dec 10 (11:08 AM / 12:03 PM PT), no load receipt",0,0
+Taft College,taft,356,truly nothing collected,,0,0,0,0,0,No COR source found yet,,0,0
+Ventura College,ventura,867,truly nothing collected,,0,0,0,0,0,"COR source found, not loaded",,0,0
+Victor Valley College,victor_valley,842,truly nothing collected,,0,0,0,0,0,"COR source known, no course SLOs on Active-program courses",,0,0
+Woodland Community College,woodland_community,242,truly nothing collected,,0,0,0,0,0,"eLumen, possible views",,0,0
+Yuba College,yuba,443,truly nothing collected,,0,0,0,0,0,"eLumen, possible views",,0,0

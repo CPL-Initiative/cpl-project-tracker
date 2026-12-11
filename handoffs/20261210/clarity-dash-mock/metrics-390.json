@@ -1,0 +1,1428 @@
+{
+  "errors": [],
+  "m": {
+    "innerW": 390,
+    "scrollW": 390,
+    "scrollH": 9694,
+    "pageOverflow": false,
+    "tableCount": 9,
+    "tables": [
+      {
+        "i": 0,
+        "wrapW": 318,
+        "wrapH": 553,
+        "tableW": 1133,
+        "wrapScrollW": 1133,
+        "wrapClientW": 316,
+        "innerScroll": true,
+        "firstThLeft": "sticky",
+        "firstTdLeft": "sticky",
+        "firstTdBg": "rgb(255, 255, 255)",
+        "headerH": 36,
+        "headers": [
+          {
+            "text": "Metric",
+            "w": 195,
+            "h": 36,
+            "wrap": "normal",
+            "lines": 2,
+            "left": "sticky"
+          },
+          {
+            "text": "Today",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "1 day",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "7 days",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "30 days",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Quarter to date",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Since Apr 14",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "30-day trend",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          }
+        ],
+        "wrapOverflowX": "auto"
+      },
+      {
+        "i": 1,
+        "wrapW": 318,
+        "wrapH": 519,
+        "tableW": 1387,
+        "wrapScrollW": 1387,
+        "wrapClientW": 316,
+        "innerScroll": true,
+        "firstThLeft": "sticky",
+        "firstTdLeft": "sticky",
+        "firstTdBg": "rgb(255, 255, 255)",
+        "headerH": 61,
+        "headers": [
+          {
+            "text": "",
+            "w": 195,
+            "h": 25,
+            "wrap": "nowrap",
+            "lines": 1,
+            "left": "sticky"
+          },
+          {
+            "text": "Students and units",
+            "w": 834,
+            "h": 25,
+            "wrap": "nowrap",
+            "lines": 1,
+            "left": "static"
+          },
+          {
+            "text": "College details",
+            "w": 358,
+            "h": 25,
+            "wrap": "nowrap",
+            "lines": 1,
+            "left": "static"
+          },
+          {
+            "text": "College",
+            "w": 195,
+            "h": 36,
+            "wrap": "normal",
+            "lines": 2,
+            "left": "sticky"
+          },
+          {
+            "text": "Students",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Applied units",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Applied per student",
+            "w": 137,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Transcribed units",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Transcribed per student",
+            "w": 161,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Transcribed share",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Tier",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "District",
+            "w": 224,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          }
+        ],
+        "wrapOverflowX": "auto"
+      },
+      {
+        "i": 2,
+        "wrapW": 318,
+        "wrapH": 297,
+        "tableW": 1584,
+        "wrapScrollW": 1584,
+        "wrapClientW": 316,
+        "innerScroll": true,
+        "firstThLeft": "sticky",
+        "firstTdLeft": "sticky",
+        "firstTdBg": "rgb(255, 255, 255)",
+        "headerH": 61,
+        "headers": [
+          {
+            "text": "",
+            "w": 195,
+            "h": 25,
+            "wrap": "nowrap",
+            "lines": 1,
+            "left": "sticky"
+          },
+          {
+            "text": "Students and units",
+            "w": 853,
+            "h": 25,
+            "wrap": "nowrap",
+            "lines": 1,
+            "left": "static"
+          },
+          {
+            "text": "Articulations (supply)",
+            "w": 536,
+            "h": 25,
+            "wrap": "nowrap",
+            "lines": 1,
+            "left": "static"
+          },
+          {
+            "text": "Category",
+            "w": 195,
+            "h": 36,
+            "wrap": "normal",
+            "lines": 2,
+            "left": "sticky"
+          },
+          {
+            "text": "Students (applied)",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Applied units",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Applied per student",
+            "w": 137,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Students (transcribed)",
+            "w": 153,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Transcribed units",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Transcribed per student",
+            "w": 161,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Credit recs",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Exhibits",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Colleges",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Disciplines",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          }
+        ],
+        "wrapOverflowX": "auto"
+      },
+      {
+        "i": 3,
+        "wrapW": 318,
+        "wrapH": 314,
+        "tableW": 1584,
+        "wrapScrollW": 1584,
+        "wrapClientW": 316,
+        "innerScroll": true,
+        "firstThLeft": "sticky",
+        "firstTdLeft": "sticky",
+        "firstTdBg": "rgb(255, 255, 255)",
+        "headerH": 61,
+        "headers": [
+          {
+            "text": "",
+            "w": 195,
+            "h": 25,
+            "wrap": "nowrap",
+            "lines": 1,
+            "left": "sticky"
+          },
+          {
+            "text": "Students and units",
+            "w": 987,
+            "h": 25,
+            "wrap": "nowrap",
+            "lines": 1,
+            "left": "static"
+          },
+          {
+            "text": "Articulations (supply)",
+            "w": 402,
+            "h": 25,
+            "wrap": "nowrap",
+            "lines": 1,
+            "left": "static"
+          },
+          {
+            "text": "CPL type",
+            "w": 195,
+            "h": 36,
+            "wrap": "normal",
+            "lines": 2,
+            "left": "sticky"
+          },
+          {
+            "text": "Students (applied)",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Applied units",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Applied per student",
+            "w": 137,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Students (transcribed)",
+            "w": 153,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Transcribed units",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Transcribed per student",
+            "w": 161,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Transcribed share",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Credit recs",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Exhibits",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Colleges",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          }
+        ],
+        "wrapOverflowX": "auto"
+      },
+      {
+        "i": 4,
+        "wrapW": 318,
+        "wrapH": 625,
+        "tableW": 1584,
+        "wrapScrollW": 1584,
+        "wrapClientW": 316,
+        "innerScroll": true,
+        "firstThLeft": "sticky",
+        "firstTdLeft": "sticky",
+        "firstTdBg": "rgb(255, 255, 255)",
+        "headerH": 61,
+        "headers": [
+          {
+            "text": "",
+            "w": 195,
+            "h": 25,
+            "wrap": "nowrap",
+            "lines": 1,
+            "left": "sticky"
+          },
+          {
+            "text": "Students and units",
+            "w": 987,
+            "h": 25,
+            "wrap": "nowrap",
+            "lines": 1,
+            "left": "static"
+          },
+          {
+            "text": "Articulations (supply)",
+            "w": 402,
+            "h": 25,
+            "wrap": "nowrap",
+            "lines": 1,
+            "left": "static"
+          },
+          {
+            "text": "Mode of learning",
+            "w": 195,
+            "h": 36,
+            "wrap": "normal",
+            "lines": 2,
+            "left": "sticky"
+          },
+          {
+            "text": "Students (applied)",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Applied units",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Applied per student",
+            "w": 137,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Students (transcribed)",
+            "w": 153,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Transcribed units",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Transcribed per student",
+            "w": 161,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Transcribed share",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Credit recs",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Exhibits",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Colleges",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          }
+        ],
+        "wrapOverflowX": "auto"
+      },
+      {
+        "i": 5,
+        "wrapW": 318,
+        "wrapH": 1053,
+        "tableW": 1557,
+        "wrapScrollW": 1557,
+        "wrapClientW": 316,
+        "innerScroll": true,
+        "firstThLeft": "sticky",
+        "firstTdLeft": "sticky",
+        "firstTdBg": "rgb(255, 255, 255)",
+        "headerH": 61,
+        "headers": [
+          {
+            "text": "",
+            "w": 195,
+            "h": 25,
+            "wrap": "nowrap",
+            "lines": 1,
+            "left": "sticky"
+          },
+          {
+            "text": "Students and units",
+            "w": 692,
+            "h": 25,
+            "wrap": "nowrap",
+            "lines": 1,
+            "left": "static"
+          },
+          {
+            "text": "Articulations (supply)",
+            "w": 670,
+            "h": 25,
+            "wrap": "nowrap",
+            "lines": 1,
+            "left": "static"
+          },
+          {
+            "text": "Discipline",
+            "w": 195,
+            "h": 36,
+            "wrap": "normal",
+            "lines": 2,
+            "left": "sticky"
+          },
+          {
+            "text": "Students (applied)",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Applied units",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Applied per student",
+            "w": 137,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Students (transcribed)",
+            "w": 153,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Transcribed units",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Credit recs",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Exhibits",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Courses",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Colleges",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "CCC collab",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          }
+        ],
+        "wrapOverflowX": "auto"
+      },
+      {
+        "i": 6,
+        "wrapW": 318,
+        "wrapH": 519,
+        "tableW": 1267,
+        "wrapScrollW": 1267,
+        "wrapClientW": 316,
+        "innerScroll": true,
+        "firstThLeft": "sticky",
+        "firstTdLeft": "sticky",
+        "firstTdBg": "rgb(255, 255, 255)",
+        "headerH": 61,
+        "headers": [
+          {
+            "text": "",
+            "w": 195,
+            "h": 25,
+            "wrap": "nowrap",
+            "lines": 1,
+            "left": "sticky"
+          },
+          {
+            "text": "Students and units",
+            "w": 402,
+            "h": 25,
+            "wrap": "nowrap",
+            "lines": 1,
+            "left": "static"
+          },
+          {
+            "text": "Articulations (supply)",
+            "w": 670,
+            "h": 25,
+            "wrap": "nowrap",
+            "lines": 1,
+            "left": "static"
+          },
+          {
+            "text": "College",
+            "w": 195,
+            "h": 36,
+            "wrap": "normal",
+            "lines": 2,
+            "left": "sticky"
+          },
+          {
+            "text": "Students",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Applied units",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Transcribed units",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Credit recs",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Exhibits",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Disciplines",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "CCC collab",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Industry certs",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          }
+        ],
+        "wrapOverflowX": "auto"
+      },
+      {
+        "i": 7,
+        "wrapW": 318,
+        "wrapH": 372,
+        "tableW": 1671,
+        "wrapScrollW": 1671,
+        "wrapClientW": 316,
+        "innerScroll": true,
+        "firstThLeft": "sticky",
+        "firstTdLeft": "sticky",
+        "firstTdBg": "rgb(255, 255, 255)",
+        "headerH": 61,
+        "headers": [
+          {
+            "text": "",
+            "w": 195,
+            "h": 25,
+            "wrap": "nowrap",
+            "lines": 1,
+            "left": "sticky"
+          },
+          {
+            "text": "Students and units",
+            "w": 716,
+            "h": 25,
+            "wrap": "nowrap",
+            "lines": 1,
+            "left": "static"
+          },
+          {
+            "text": "Exhibit details",
+            "w": 358,
+            "h": 25,
+            "wrap": "nowrap",
+            "lines": 1,
+            "left": "static"
+          },
+          {
+            "text": "Articulations (supply)",
+            "w": 402,
+            "h": 25,
+            "wrap": "nowrap",
+            "lines": 1,
+            "left": "static"
+          },
+          {
+            "text": "Exhibit",
+            "w": 195,
+            "h": 36,
+            "wrap": "normal",
+            "lines": 2,
+            "left": "sticky"
+          },
+          {
+            "text": "Students (applied)",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Applied units",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Students (transcribed)",
+            "w": 153,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Transcribed units",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Transcribed per student",
+            "w": 161,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "CPL type",
+            "w": 224,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Discipline",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Credit recs",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Courses",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Colleges",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          }
+        ],
+        "wrapOverflowX": "auto"
+      },
+      {
+        "i": 8,
+        "wrapW": 318,
+        "wrapH": 883,
+        "tableW": 1179,
+        "wrapScrollW": 1179,
+        "wrapClientW": 316,
+        "innerScroll": true,
+        "firstThLeft": "sticky",
+        "firstTdLeft": "sticky",
+        "firstTdBg": "rgb(255, 255, 255)",
+        "headerH": 61,
+        "headers": [
+          {
+            "text": "",
+            "w": 195,
+            "h": 25,
+            "wrap": "nowrap",
+            "lines": 1,
+            "left": "sticky"
+          },
+          {
+            "text": "Students and units",
+            "w": 268,
+            "h": 25,
+            "wrap": "nowrap",
+            "lines": 1,
+            "left": "static"
+          },
+          {
+            "text": "Articulations (supply)",
+            "w": 716,
+            "h": 25,
+            "wrap": "nowrap",
+            "lines": 1,
+            "left": "static"
+          },
+          {
+            "text": "Unified course",
+            "w": 195,
+            "h": 36,
+            "wrap": "normal",
+            "lines": 2,
+            "left": "sticky"
+          },
+          {
+            "text": "Students (applied)",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Applied units",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Colleges earned",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Credit recommendation",
+            "w": 224,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Credential",
+            "w": 224,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          },
+          {
+            "text": "Adoption leverage",
+            "w": 134,
+            "h": 36,
+            "wrap": "nowrap",
+            "lines": 2,
+            "left": "static"
+          }
+        ],
+        "wrapOverflowX": "auto"
+      }
+    ],
+    "heads": [
+      {
+        "t": "Table 1 · KPI trends\nCalculation and source",
+        "top": 484
+      },
+      {
+        "t": "Table 1 · KPI trends",
+        "top": 484
+      },
+      {
+        "t": "Table 2 · College activity\nCalculation and source",
+        "top": 1577
+      },
+      {
+        "t": "Table 2 · College activity",
+        "top": 1577
+      },
+      {
+        "t": "Table 3 · CCC Collaborative and local exhibits\nCalculation and source",
+        "top": 2732
+      },
+      {
+        "t": "Table 3 · CCC Collaborative and local exhibits",
+        "top": 2732
+      },
+      {
+        "t": "Table 4 · CPL type\nCalculation and source",
+        "top": 3610
+      },
+      {
+        "t": "Table 4 · CPL type",
+        "top": 3610
+      },
+      {
+        "t": "Table 5 · Mode of learning\nCalculation and source",
+        "top": 4321
+      },
+      {
+        "t": "Table 5 · Mode of learning",
+        "top": 4321
+      },
+      {
+        "t": "Table 6 · CCC discipline\nCalculation and source",
+        "top": 5325
+      },
+      {
+        "t": "Table 6 · CCC discipline",
+        "top": 5325
+      },
+      {
+        "t": "Table 7 · Colleges, articulations and students\nCalculation and source",
+        "top": 6700
+      },
+      {
+        "t": "Table 7 · Colleges, articulations and students",
+        "top": 6700
+      },
+      {
+        "t": "Table 8 · Top exhibits by students\nCalculation and source",
+        "top": 7700
+      },
+      {
+        "t": "Table 8 · Top exhibits by students",
+        "top": 7700
+      },
+      {
+        "t": "Table 9 · Unified courses\nCalculation and source",
+        "top": 8515
+      },
+      {
+        "t": "Table 9 · Unified courses",
+        "top": 8515
+      }
+    ],
+    "styles": {
+      "title": {
+        "size": "32px",
+        "family": "\"Playfair Display\", Georgia, serif",
+        "w": "700",
+        "text": "COBI dashboard tables: students first (mock)"
+      },
+      "body": {
+        "size": "13px",
+        "family": "\"Source Sans 3\", Arial, sans-serif"
+      }
+    },
+    "blues": [
+      {
+        "tag": "BUTTON",
+        "text": "Calculation and source",
+        "dec": "underline",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Calculation and source",
+        "dec": "underline",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "College",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Students",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Applied units",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Applied per student",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Transcribed units",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Transcribed per student",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Transcribed share",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Tier",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "District",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Calculation and source",
+        "dec": "underline",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Category",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Students (applied)",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Applied units",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Applied per student",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Students (transcribed)",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Transcribed units",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Transcribed per student",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Credit recs",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Exhibits",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Colleges",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Disciplines",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Calculation and source",
+        "dec": "underline",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "CPL type",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Students (applied)",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Applied units",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Applied per student",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Students (transcribed)",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Transcribed units",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Transcribed per student",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Transcribed share",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Credit recs",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Exhibits",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Colleges",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Calculation and source",
+        "dec": "underline",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Mode of learning",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Students (applied)",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Applied units",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Applied per student",
+        "dec": "none",
+        "cursor": "pointer",
+        "click": true
+      }
+    ]
+  }
+}

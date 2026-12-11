@@ -1,0 +1,365 @@
+{
+ "college": "San Joaquin Delta College",
+ "control_number": "05623",
+ "shape": "degree",
+ "title": "Nursing R.N.",
+ "award": "A.S. Degree",
+ "source_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3191&print",
+ "record_shape": 5,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 7152,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 7152,
+    "output_tokens": 2619,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 2619,
+  "output_tokens_details": {
+   "thinking_tokens": 655
+  },
+  "service_tier": "standard",
+  "inference_geo": "global"
+ },
+ "cost_usd": 0.08099,
+ "ms": 20044,
+ "seconds": 20.6,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 13,
+   "listed": 13,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 3,
+   "codes": [
+    "FCS19",
+    "PSYCC1000",
+    "SOCIO1A"
+   ],
+   "flagged": [
+    "FCS19",
+    "PSYCC1000",
+    "SOCIO1A"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    59.5,
+    59.5
+   ],
+   "stated": [
+    59.5,
+    59.5
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     86.5,
+     93.5
+    ],
+    "stated": [
+     77.5,
+     77.5
+    ],
+    "against": "degree",
+    "ge": [
+     27.0,
+     34.0
+    ],
+    "why": [],
+    "minimum": true,
+    "fill": null
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 7,
+   "courses": 0,
+   "count": 7,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Nursing R.N. A.S. Degree",
+   "measure": "units",
+   "total_units": {
+    "min": 59.5,
+    "max": 59.5
+   },
+   "open_elective_units": null,
+   "ge_pattern": "San Joaquin Delta College Associate Degree General Education Pattern or California General Education Transfer Curriculum (Cal-GETC)",
+   "degree_total": {
+    "min": 77.5,
+    "max": 77.5
+   },
+   "ge_units": {
+    "min": 27,
+    "max": 34
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Through application of the nursing process, utilizing best practices across the life-span in a variety of settings, the graduate will facilitate optimum client outcomes through nursing care that incorporates professionalism, leadership, inter-professional collaboration, teamwork, and quality improvement.",
+    "Through application of the nursing process, utilizing best practices across the life-span in a variety of settings, the graduate will facilitate optimum client outcomes by managing care that promotes health maintenance through client advocacy and education.",
+    "Through application of the nursing process, utilizing best practices across the life-span in a variety of settings, the graduate will facilitate optimum client outcomes by providing therapeutic communication to clients, their families/significant others.",
+    "Through application of the nursing process, utilizing best practices across the life-span in a variety of settings, the graduate will facilitate optimum client outcomes by managing care that addresses the emotional, mental, social, and cultural needs of clients, their families/significant others.",
+    "Through application of the nursing process, utilizing best practices across the life-span in a variety of settings, the graduate will facilitate optimum client outcomes by managing (1) the activities of daily living for clients, (2) comfort measures of clients, and (3) safe and accurate medication administration and parenteral therapies to clients.",
+    "Through application of the nursing process, utilizing best practices across the life-span in a variety of settings, the graduate will facilitate optimum client outcomes which are based upon decisions and care that prevent and / or manage complications or health problems related to existing conditions, treatments, or procedures by providing evidence-based care to multiple clients with acute, chronic and/or life threatening physical conditions.",
+    "Through application of the nursing process, utilizing best practices across the life-span in a variety of settings, the graduate will facilitate optimum client outcomes by providing quality, effective nursing care in an environment that is safe for clients, their families/significant others and other health care personnel."
+   ],
+   "careers": [
+    "Registered Nurse"
+   ],
+   "degree_total_minimum": true,
+   "total_units_minimum": true
+  },
+  "blocks": [
+   {
+    "name": "Major Requirements - Core",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 55,
+     "max": 55
+    },
+    "courses": [
+     {
+      "code": "BIOL 31",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL 32",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "H S 19",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "FCS 19",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURSADN 1",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURSADN 2",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURSADN 4",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURSADN 5",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURSADN 6",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURSADN 7",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURSADN 8",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NURSADN 9",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYC C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOCIO 1A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Major Requirements - Restricted Electives",
+    "rule": "choose_units",
+    "minimum": 4.5,
+    "option_group": null,
+    "stated": {
+     "min": 4.5,
+     "max": 4.5
+    },
+    "courses": [
+     {
+      "code": "BIOL 22",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL 23",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The excerpt begins mid-description; the program heading itself is not printed in the text, so section_heading uses the program title and award.",
+   "Catalog prints the cross-listed code 'FCS /H S 19'; recorded as H S 19 with FCS 19 (not in closed list) as alternative.",
+   "BIOL 31 printed at 4.5 units in catalog versus 4 in the state file; BIOL 22 printed at 4.5 versus 4.",
+   "ge_units holds the range of the two GE options: local pattern 27 units or Cal-GETC 34 units.",
+   "Minimum Degree Units Required 77.5 recorded as degree_total; Minimum Major Units Required 59.5 recorded as total_units.",
+   "Note says BIOL 31 or BIOL 32, SOCIO 1A and FCS 19 or H S 19 may double count toward GE and major.",
+   "Career 'Registered Nurse' taken from the truncated description fragment 'within the scope of practice of the Registered Nurse'; reviewer may check the full description."
+  ]
+ },
+ "extracted_run": 39217405432,
+ "read_run": 39128562020,
+ "reconciled": [
+  {
+   "field": "total_units_minimum",
+   "was": null,
+   "now": true,
+   "words": "Minimum Major Units Required: 59.5"
+  }
+ ],
+ "staged_plo_handover": {
+  "action": "keep_existing_same",
+  "comparison_with_committed_record": "same",
+  "committed_record": "kb/program_requirements_college/san_joaquin_delta/records/05623.json",
+  "committed_outcome_count": 7,
+  "book_outcome_count": 7,
+  "provenance": {
+   "source_document": "San Joaquin Delta College, Program Learning Outcomes, 2026-2027 Academic Year, Office of Instruction and Planning (43 pages)",
+   "source_file": "/workspace/commons-bots/courses/evidence/delta_plo/delta_program_learning_outcomes.pdf",
+   "source_sha256": "00b0f849fc55e1d1695a5dcbdb0e6cefff734e75e9fdb0424e2076b9133691b5",
+   "text_file": "/workspace/commons-bots/courses/evidence/delta_plo/dplo.txt",
+   "text_sha256": "b7e9b18677719fbe9590f29d1af66cda36b0784370dfd2586d19e35adce47d76",
+   "source_url": null,
+   "source_url_note": "handed over as a file; no public address recorded",
+   "handed_over": "handed to the Courses bot, saved 2026-12-09 06:46 PT",
+   "road": "handover",
+   "catalog_year": "2026-2027",
+   "flag": "source_handover_delta_plo_2026_27",
+   "confidence": 90,
+   "confidence_basis": "same bar as Delta's 2026-27 SLO book hand-over (S786, #4458)",
+   "parsed_by": "Programs bot, parse_delta_plo.py, 2026-12-10",
+   "book_entries": [
+    {
+     "department": "NURSING",
+     "title_printed": "Nursing",
+     "award_printed": "Associate in Science Degree",
+     "page": 38,
+     "outcomes": 7
+    }
+   ],
+   "match_method": "manual",
+   "match_note": "title variant: COCI \"Nursing R.N.\" (A.S.)",
+   "coci_status": "Active"
+  },
+  "book_outcomes": [
+   "Through application of the nursing process, utilizing best practices across the life-span in a variety of settings, the graduate will facilitate optimum client outcomes by providing therapeutic communication to clients, their families/significant others.",
+   "Through application of the nursing process, utilizing best practices across the life-span in a variety of settings, the graduate will facilitate optimum client outcomes by managing care that promotes health maintenance through client advocacy and education.",
+   "Through application of the nursing process, utilizing best practices across the life-span in a variety of settings, the graduate will facilitate optimum client outcomes through nursing care that incorporates professionalism, leadership, inter-professional collaboration, teamwork, and quality improvement.",
+   "Through application of the nursing process, utilizing best practices across the life-span in a variety of settings, the graduate will facilitate optimum client outcomes by managing (1) the activities of daily living for clients, (2) comfort measures of clients, and (3) safe and accurate medication administration and parenteral therapies to clients.",
+   "Through application of the nursing process, utilizing best practices across the life-span in a variety of settings, the graduate will facilitate optimum client outcomes by managing care that addresses the emotional, mental, social, and cultural needs of clients, their families/significant others.",
+   "Through application of the nursing process, utilizing best practices across the life-span in a variety of settings, the graduate will facilitate optimum client outcomes by providing quality, effective nursing care in an environment that is safe for clients, their families/significant others and other health care personnel.",
+   "Through application of the nursing process, utilizing best practices across the life-span in a variety of settings, the graduate will facilitate optimum client outcomes which are based upon decisions and care that prevent and / or manage complications or health problems related to existing conditions, treatments, or procedures by providing evidence-based care to multiple clients with acute, chronic and/or life threatening physical conditions."
+  ]
+ }
+}
