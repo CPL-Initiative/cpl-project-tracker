@@ -674,3 +674,12 @@ person:** delete the never-merge branch `claude/priority-list-screens` (head 516
 ## Moved from docs/INDEX.md Update history (S792 checkpoint)
 
 - 2026-12-08 (S782 SkyWombat, Sam's session, light checkpoint at start): the web session took the S782 queue over from the phone session (which finishes #4369 and #4370); `main` red behind #4382. No lane moved; handoff 783.
+
+## Moved from lanes/cer-procedures.md (S794 checkpoint)
+
+- **Moved verbatim to `docs/exhibit_canonicalization_lessons_archive.md`:** the CER decision-plan applier (#3118, #3120; *Moved from the lane (S678 checkpoint)*), and in *Moved from the lane (S679 checkpoint)* the fold's one issuer (#3116, `kb/fold_issuer.py`, `effective_issuer`), readers ignoring a saved row on an emptied title (**DECIDED** Sky and COBIx, 2026-11-11, #3110), the exhibit subject fill (#3119; `kb/exhibit_subject_out/worklist.json`), a person's save never returning (`d-person-saved-never-returns-s666`), the *(ASE <code> standards)* title rule, and a decided Review card staying decided (`d-exhibits-review-reads-saved-titles-s649`, `d-review-builder-anon-read-s649`). All stand.
+- **Moved verbatim to `docs/exhibit_canonicalization_lessons.md`, *Moved from the lane (S642)*:** the applier's retry-safe undo (S639, #3123; `tests/cer_decision_apply_retry_test.py`), the family live on 25 titles under `credential-family-s638@bot` (undo `credential-family-apply.yml` `mode=rollback`), Sheet 181's four rulings (all carried out; `d-sheet-181-replies-2026-11-11`) and the S639 conductor's two titles left for a person.
+
+## Moved from docs/INDEX.md Update history (S794 checkpoint)
+
+- 2026-12-08 (S784 SkyTakahe, Sam's session, full checkpoint): #4400 (fixes-main, the WEXP pins read the synced state), #4401 (WEXP A2 dry run) and #4404 (applied: CRIM M10HY to WEXP M10HY; rekey run 48163732068, 0 rows live), #4402 (CPL Pathways Reading line, issue #4391), #4396 and #4397 (showcase); #4406 open; one KB note (a re-run tests the original merge); handoff 785 (SkyKiwi).

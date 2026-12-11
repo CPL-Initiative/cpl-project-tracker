@@ -1,8 +1,8 @@
 ---
 title: CI and merge machinery — Decisions & Lessons
 date: 2026-12-01
-updated: 2026-12-04
-prs: [4011, 4027, 4028, 4032, 4042, 4043, 4045, 4046, 4047, 4048, 4052, 4053, 4054, 4056, 4058, 4061, 4138, 4139, 4144, 4148, 4149, 4151, 4154, 4183, 4184, 4185, 4186, 4187, 4188, 4189, 4190]
+updated: 2026-12-11
+prs: [4011, 4027, 4028, 4032, 4042, 4043, 4045, 4046, 4047, 4048, 4052, 4053, 4054, 4056, 4058, 4061, 4138, 4139, 4144, 4148, 4149, 4151, 4154, 4183, 4184, 4185, 4186, 4187, 4188, 4189, 4190, 4591, 4595, 4596, 4599, 4600]
 tags: [lessons, ci, merge, branch-policy, cobix, testing, migrations]
 artifacts:
   - .github/workflows/js-tests.yml
@@ -290,3 +290,33 @@ its receipt), #4152 (the ESL monthly pass), and the carried #4122, #4120 and #41
   moved to the daily build (#4348), before the dashboard copy step, with the block count pinned 57 to 58.
 - **Done means live, on the receipt.** WEXP A2 (#4345) applied in supabase-migrate 48009079867; receipt `2afcf132`
   records the live SELECT (0 `merge_into` rows left, HORT M10KU kept, Feather River's 2 held).
+
+## S794 (SkyWren, 2026-12-11): a label re-run tests a stale merge, `behind` never comes, the gate stops growing
+
+- **A label re-run tests GitHub's cached merge ref.** The night run (S794n) gave nine cleared PRs a fresh `test` by
+  adding the `cobix-review` label. Each new run checked out the PR's merge ref as GitHub had last computed it, which
+  predated the morning's `main` fixes, and every one failed on the old red `main`. Only a real branch update
+  (update-branch, or merging `main` in) recomputes the merge. Note:
+  [`methodology-a-rerun-tests-the-original-merge`](kb-notes/methodology-a-rerun-tests-the-original-merge.md).
+- **GitHub never reported `mergeable_state` `behind` here.** #4595's `freshen()` (update-branch for a cleared PR whose
+  `test` failed behind `main`) keys on `behind`, yet #4590 at `behind_by` 4 read `unstable` and #4552 at `behind_by`
+  61 read `clean`: the repo has no require-up-to-date rule. Known bug; the follow-up keys on the compare API's
+  `behind_by > 0`. Note:
+  [`methodology-mergeable-state-behind-needs-the-up-to-date-rule`](kb-notes/methodology-mergeable-state-behind-needs-the-up-to-date-rule.md).
+- **Red `main` from a data load, fixed in the fixture.** Chaffey's outlines loaded at 12:19Z and hid a line
+  `tests/commons_clarity_units.test.js` expected; #4591 (13:48Z) deletes Chaffey's live outcomes inside the fixture,
+  so the test pins the logic, not the day's data.
+- **The carry rule (Sam, 2026-12-11):** *"carry COBIx's verdict across update-branch merges only when the only commits
+  added since the cleared SHA are clean merges of main (no new PR edits pushed on top)."* Built as
+  `only_main_merges()` in #4595 (15:02Z), with the standing allow rules in `.claude/settings.json`.
+- **Fail open, one gate change at a time.** Sam's worry, *"we stop all jobs to fix the fixes that stopped the jobs"*,
+  set the session's terms: a new guard fails open, one gate change lands before the next, and a fix that misbehaves is
+  reverted, never patched over. Fix 1 (#4596, draft, COBIx No blockers on `b5a3d344`) pins the JS suite's live data
+  at `refs/tags/ci-pin-status-green` and fails open; it waits until the wave drains and #4595 sweeps cleanly.
+- **Runner starvation is the real queue.** A PR starts about 15 jobs against about 20 concurrent runners on the free
+  plan, so 10 to 14 JS test runs queued most of the morning. Sam is moving the org to a Team plan through the
+  business office. The failure-watch workflow fires about 300 runs a day (most skipped, 10 to 20 s each); a trim was
+  offered, not approved.
+- **The auto-mode classifier refuses a combined command.** A cancel plus update-branch in one Bash call was denied
+  twice; the same update-branch calls one by one went through, and Sam later granted the combined command once.
+

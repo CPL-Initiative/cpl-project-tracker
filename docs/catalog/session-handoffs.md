@@ -15,10 +15,11 @@ related:
 
 One per session, newest first. **Only the highest-numbered handoff is authoritative** — the rest are history.
 
-742 document(s).
+743 document(s).
 
 | N | Handoff | Created |
 |---|---|---|
+| 795 | [Session 795 handoff (from SkyWren, S794, Dec 11, 2026)](../session_795_handoff.md) |  |
 | 794 | [Session 794 handoff (from SkyLark, S793, Dec 11, 2026)](../session_794_handoff.md) |  |
 | 792 | [Session 792 handoff (from SkyWren, S791, Dec 10, 2026)](../session_792_handoff.md) |  |
 | 791 | [Session 791 handoff (from S790 SkyMerlin, 2026-12-10: Library drafts whole in parts, Sierra retention live, funding filter)](../session_791_handoff.md) | 2026-12-10 |
