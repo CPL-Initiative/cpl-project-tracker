@@ -1,8 +1,8 @@
 # Harvest heading agreement
 
-A dated snapshot of main at commit 27ef43a6ba2e (2026-12-10; the newest capture it reads started 2026-12-09), written by `kb/_program_requirements_heading_agreement.py` from the files that commit holds. A dispatch of `harvest-gap-census.yml` rewrites it beside the gap census; nothing gates a PR on it, so it can trail the records. Each record's own heading against the program it is filed under (COCI title and award).
+A dated snapshot of main at commit 66793f1e6fae (2026-12-11; the newest capture it reads started 2026-12-09), written by `kb/_program_requirements_heading_agreement.py` from the files that commit holds. A dispatch of `harvest-gap-census.yml` rewrites it beside the gap census; nothing gates a PR on it, so it can trail the records. Each record's own heading against the program it is filed under (COCI title and award).
 
-All colleges: 19454 records, 16010 agree, 199 disagree (132 of them pass on the committed files), 3245 cannot tell (252 say the heading is not in their text; 75 name an award and none of the program's title words, 70 of them passing, set aside).
+All colleges: 19455 records, 16010 agree, 199 disagree (132 of them pass on the committed files), 3246 cannot tell (252 say the heading is not in their text; 75 name an award and none of the program's title words, 70 of them passing, set aside).
 
 The heading check (a heading that names another award type and some of the program's title) would fail 99 records that pass on the committed files (passes_live), 31 of them a transfer degree and a local degree crossed. It is in no pass rule.
 
@@ -31,7 +31,7 @@ A suspect record has a heading that disagrees with its program, or was read from
 | Porterville College | main | 79 | 45 | 2 | 1 | 32 | 0 (0) | 2 (1) | none seen | no number line |
 | Santa Monica College | main | 231 | 211 | 2 | 0 | 18 | 0 (0) | 2 (0) | none seen | no number line |
 | American River College | main | 358 | 350 | 1 | 0 | 7 | 0 (0) | 1 (0) | none seen | no number line |
-| Calbright College Credit | main | 12 | 0 | 1 | 0 | 11 | 0 (0) | 1 (0) | none seen | no openings kept |
+| Calbright College Credit | main | 13 | 0 | 1 | 0 | 12 | 0 (0) | 1 (0) | none seen | no openings kept |
 | Cosumnes River College | main | 217 | 200 | 1 | 0 | 16 | 0 (0) | 1 (0) | none seen | no number line |
 | Los Angeles Valley College | main | 223 | 114 | 1 | 0 | 108 | 0 (0) | 1 (0) | State Code 130 | under_heading |
 | Solano Community College | main | 156 | 137 | 1 | 1 | 18 | 0 (0) | 1 (1) | none seen | no number line |

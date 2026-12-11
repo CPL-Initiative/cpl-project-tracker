@@ -1,18 +1,18 @@
 {
  "_readme": "A dated snapshot of main at `commit` (as_of: the newest capture it reads), written by kb/_program_requirements_heading_agreement.py from the files the tree commits (git ls-files). Rewritten by a dispatch of harvest-gap-census.yml beside the gap census; nothing gates a PR on its freshness, so it can trail the records. Each record's own heading (program.section_heading) against the program it is filed under (sources.json: COCI title and award). check_would_fail_passing counts the records that pass on the committed files (passes_live) whose heading names another award type (heading_award_check, in no pass rule). award_not_program counts headings that name an award and none of the program's title words, set aside (Pasadena's one page for an A.S. and its certificate).",
  "commit": {
-  "sha": "27ef43a6ba2e341629b5bca9c6f4741732986bfd",
-  "date": "2026-12-10"
+  "sha": "66793f1e6faefca66e27b1768b14a46eceba1eca",
+  "date": "2026-12-11"
  },
  "as_of": "2026-12-09",
  "read_from": [
   "main"
  ],
  "totals": {
-  "records": 19454,
+  "records": 19455,
   "agree": 16010,
   "disagree": 199,
-  "cannot_tell": 3245,
+  "cannot_tell": 3246,
   "heading_absent": 252,
   "disagree_passing": 132,
   "disagree_loaded": 158,
@@ -554,11 +554,11 @@
    "college": "Calbright College Credit",
    "read_from": "main",
    "platform": "pdf",
-   "records": 12,
-   "pdf_records": 12,
+   "records": 13,
+   "pdf_records": 13,
    "agree": 0,
    "disagree": 1,
-   "cannot_tell": 11,
+   "cannot_tell": 12,
    "heading_absent": 0,
    "disagree_passing": 0,
    "disagree_loaded": 0,
@@ -567,7 +567,7 @@
    "pdf_suspect": 1,
    "pdf_suspect_passing": 0,
    "pdf_agree": 0,
-   "pdf_cannot_tell": 11,
+   "pdf_cannot_tell": 12,
    "by_reason": {
     "title": 1
    },
