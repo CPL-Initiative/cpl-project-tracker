@@ -5415,6 +5415,7 @@
      "path": "docs/kb-notes/methodology-a-trigger-file-must-differ-from-main.md",
      "status": "published",
      "tags": [
+      "methodology",
       "ci",
       "github-actions",
       "workflows",
@@ -17122,7 +17123,7 @@
      ],
      "title": "Governance & team enablement \u2014 lane state",
      "type": null,
-     "updated": "2026-11-17"
+     "updated": "2026-12-11"
     },
     {
      "created": "2026-08-28",
@@ -17148,7 +17149,7 @@
      ],
      "title": "Implementation Funding tab / the $35M model \u2014 lane state",
      "type": null,
-     "updated": "2026-12-10"
+     "updated": "2026-12-11"
     },
     {
      "created": "2026-10-23",
@@ -17180,7 +17181,7 @@
      ],
      "title": "Library / where decks, films and documents live \u2014 lane state",
      "type": null,
-     "updated": "2026-12-10"
+     "updated": "2026-12-11"
     },
     {
      "created": "2026-08-28",
@@ -17323,7 +17324,7 @@
      ],
      "title": "Program requirements harvest \u2014 lane state",
      "type": null,
-     "updated": "2026-12-10"
+     "updated": "2026-12-11"
     },
     {
      "created": "2026-08-28",
@@ -17352,7 +17353,7 @@
      ],
      "title": "Repo size \u2014 what lives in the tree, what lives in the bucket, and the limits \u2014 lane state",
      "type": null,
-     "updated": "2026-12-04"
+     "updated": "2026-12-11"
     },
     {
      "created": "2026-08-28",
@@ -17446,7 +17447,7 @@
      ],
      "title": "SkyView / the CCR curation interface \u2014 lane state",
      "type": null,
-     "updated": "2026-09-29"
+     "updated": "2026-12-11"
     },
     {
      "created": "2026-10-18",
@@ -17465,7 +17466,7 @@
      ],
      "title": "The Commons \u2014 one tracking system for the common references, and a Commons dash \u2014 lane state",
      "type": null,
-     "updated": "2026-12-10"
+     "updated": "2026-12-11"
     },
     {
      "created": "2026-08-28",
@@ -18028,8 +18029,19 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 741,
+   "count": 742,
    "docs": [
+    {
+     "created": "",
+     "governs": [],
+     "n": 793,
+     "path": "docs/session_793_handoff.md",
+     "status": null,
+     "tags": [],
+     "title": "Session 793 handoff (from SkyFinch, S792, Dec 10 to 11, 2026)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "",
      "governs": [],
@@ -30173,5 +30185,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1661
+ "total": 1662
 }

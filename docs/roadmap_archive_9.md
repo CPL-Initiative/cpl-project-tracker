@@ -632,3 +632,19 @@ person:** delete the never-merge branch `claude/priority-list-screens` (head 516
 ## Moved from docs/INDEX.md Update history (S792 checkpoint)
 
 - 2026-12-08 (S782 SkyWombat, Sam's session, light checkpoint at start): the web session took the S782 queue over from the phone session (which finishes #4369 and #4370); `main` red behind #4382. No lane moved; handoff 783.
+
+## Moved from lanes/program-requirements-harvest (S792 checkpoint 2, 2026-12-11)
+
+**S791 (2026-12-10).** **Outline readers for Cuyamaca, Sierra and San Mateo merged** (#4527, #4449; flags `source_cuyamaca_outline_pdf` 85, `source_sierra_outline_page` 70, `source_san_mateo_outline_pdf` 60), and they stop at the first refusal (#4528, COBIx's note 2). Their gap fixes (objectives and codes the trials missed) are draft #4535. **Queued by Sam behind COBI's work** (`d-outline-readers-queued-behind-cobi-s791`): #4535, the five C-ID pages, the Sierra and San Mateo re-trials, then the full reads and the loads. COR waves w2a and w2b filed their reads from the drops repo (#4530, #4534). **#4545 (#4478) merged:** the not-in-catalog letters A and D leave the targets as *set aside, college to confirm* (ruling below); harvest-gap-census run 48676109835 dispatched on `main` after it. **NEXT:** read that census (the set-aside count and the new targets), then the catalog-only census `r-catalog-only-programs-count-sam-2026-12-09` asks for.
+
+## Moved from lanes/program-requirements-harvest (S792 checkpoint 2, Collect by Jan 15)
+
+**Collect by Jan 15 (Sam's target; the plan on #4453, comment 7558313258, S786):** proposed weekly targets 300 programs, 8,000 SLO and objective courses, 900 PLOs. **#4471** runs harvest-gap-census after every "Course outcomes load"; COBIx's follow-up: check (8) also asserts live-counts' `if` is main-only. **Source found, not loaded (#4472):** `kb/reference/cor_source_found.json` (25 colleges) files group M `source_found`; **NEXT** COBIx's freshness spec on #4455, items 3 to 6 (a shared "source known" helper, `loaded()` on live SLOs for the SBCC misfiled receipt, an inputs freshness block, a PR-template line), and the record's own evidence string beside the note pointer. The paragraph as it stood, with S788's live counts and S788n's four outline loads (Butte, Sequoias, San Jose City, Santa Barbara City; Clovis's read 48546903287 next): [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/program-requirements-harvest (S792 checkpoint)*.
+
+## Moved from docs/INDEX.md Update history (S792 checkpoint 2)
+
+- 2026-12-08 (S783 SkyHeron, Sam's session, light checkpoint at start): a checkpoint of S782's afternoon: #4370 and #4386 (Citrus objectives, 972 rows live), #4384 (Library part B) with apply #4387, #4385 (List panel follow-up). Lanes `commons`, `library`; handoff 784.
+
+## Moved from lanes/commons.md (S792 checkpoint 2)
+
+**LIVE (S779 to S785): Gavilan's PDF outlines (1,014 rows), Citrus objectives (972 rows) and 29 common-number courses, and the Simple Syllabus reader (Cerritos 947, Fresno City 2,839):** each load's receipt carries its live SELECT; the block as it stood: [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S792 checkpoint)*. **Open from it:** `hunt-courses-gavilan-pdf-outlines-skipped` (recheck 2026-12-12); `hunt-courses-citrus-common-number-404s` (22 codes, recheck 2026-12-15) and `hunt-courses-citrus-outline-stubs`; Citrus SLOs wait on a CourseLeaf API (`hunt-courses-citrus-slos-wait-courseleaf-api`, recheck 2027-03-09). **Known, not addressed:** the nightly Commons click-through check has failed every night since Dec 1 (`#coci-lookup/list/nomid`, `#exhibits/list/nosubj`); a scheduled monitor, not the merge gate. **Needs a person:** delete the never-merge branch `claude/priority-list-screens` on GitHub.

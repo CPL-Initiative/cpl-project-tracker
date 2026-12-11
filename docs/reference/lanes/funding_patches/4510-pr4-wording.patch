@@ -1,0 +1,48 @@
+diff --git a/cpl_funding.js b/cpl_funding.js
+index 4fcedb18..f1456154 100644
+--- a/cpl_funding.js
++++ b/cpl_funding.js
+@@ -2319,7 +2319,7 @@
+   // outcome whose measure the daily feed does not carry yet reads TBA and $0,
+   // exactly as the origination sources do (N2 b).
+   var NC_OUTCOMES_RULE = "The noncredit share releases on the noncredit outcomes: exhibits articulating the noncredit " +
+-    "program's CDCP courses, and a noncredit Career Exploration and CPL Portfolio course.";
++    "program's CDCP courses, and a completed noncredit to credit CPL transition-support commitment.";
+   var NC_COORD_REQ = "Noncredit CPL Lead named and published";
+   var NC_TEAM_REQ = "Strike-team attestation on file for the year";
+   function ncLaneMode() {
+@@ -13053,7 +13053,7 @@
+         "a noncredit share by the institution&#39;s own FTES split. College awards carry " + fmtMoney(ncFace) +
+         " restricted to the noncredit measures, and the " + trioN + " noncredit-only institutions qualify for " +
+         fmtMoney(trioHeld) + (ncOutcomesMode()
+-          ? " on the noncredit outcomes: exhibits built or adopted for their learning, and a noncredit CPL portfolio-development course."
++          ? " on the noncredit outcomes: exhibits built or adopted for their learning, and a completed noncredit to credit CPL transition-support commitment."
+           : " by origination: CPL from their programs that a credit college transcribes.");
+     })();
+     // Disbursement cadence — RESPONSIVE to the Even ⇄ Front-load toggle (Sam,
+diff --git a/fact-sheet/index.html b/fact-sheet/index.html
+index 4f801187..8d196035 100644
+--- a/fact-sheet/index.html
++++ b/fact-sheet/index.html
+@@ -2004,7 +2004,7 @@ Trend
+       instruction, and the Chancellor's Office set noncredit's portion at 15 percent of the funding to institutions:
+       noncredit programs are generally strained for resources locally, and they hold great opportunity to expand CPL.
+       The share is restricted to noncredit outcomes, and two outcomes carry it, half each: exhibits built or adopted for
+-      the noncredit program's learning, and a Noncredit Career Exploration and CPL Portfolio course. An institution with a
++      the noncredit program's learning, and Noncredit to Credit CPL Transition Support. An institution with a
+       noncredit share attests each year that its Noncredit CPL Lead is assigned, is published on its CPL landing page, and
+       meets regularly with its CPL Coordinator.</p>
+     <p>MAP also builds CPL landing pages for learners outside a college's credit programs: noncredit campuses,
+diff --git a/scripts/funding_sierra_note.js b/scripts/funding_sierra_note.js
+index 307b22a8..bb31e90f 100644
+--- a/scripts/funding_sierra_note.js
++++ b/scripts/funding_sierra_note.js
+@@ -304,7 +304,7 @@ function buildNote(cfg, savedAt, pub) {
+   parts.push("");
+   parts.push("In each section, P1 is Access (applied CPL units available to students in MAP) and P2 is Completion " +
+     "(transcribed CPL units), each in FTES; the noncredit P1 counts exhibits built or adopted for the noncredit program's " +
+-    "learning and the noncredit P2 a Noncredit Career Exploration and CPL Portfolio course. A target is what the share " +
++    "learning and the noncredit P2 a completed Noncredit to Credit CPL Transition Support commitment. A target is what the share " +
+     "asks and an actual is what MAP shows today.");
+   rows.forEach((r) => { parts.push.apply(parts, standing(w, r)); });
+   return parts.join("\n").replace(/\n{3,}/g, "\n\n") + "\n";
