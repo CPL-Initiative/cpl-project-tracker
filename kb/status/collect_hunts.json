@@ -2,15 +2,15 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 296,
-  "frees": 39914,
+  "rows": 300,
+  "frees": 40797,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 6,
-   "courses": 39914,
+   "courses": 40797,
    "credentials": 881,
-   "other": 4707,
+   "other": 4724,
    "programs": 2197
   },
   "kinds": {
@@ -33,6 +33,10 @@
    "programs_source_stale": {
     "rows": 1,
     "frees": 1290
+   },
+   "unlanded_read": {
+    "rows": 2,
+    "frees": 885
    },
    "outline_verdict": {
     "rows": 2,
@@ -79,8 +83,8 @@
     "frees": 151
    },
    "rechecks_not_run": {
-    "rows": 1,
-    "frees": 151
+    "rows": 2,
+    "frees": 155
    },
    "programs_item1_pin_untried": {
     "rows": 4,
@@ -171,8 +175,8 @@
     "frees": 17
    },
    "unlanded_branch": {
-    "rows": 2,
-    "frees": 29
+    "rows": 3,
+    "frees": 41
    },
    "programs_item1_pin_no_text": {
     "rows": 3,
@@ -266,10 +270,6 @@
     "rows": 1,
     "frees": 2
    },
-   "unlanded_read": {
-    "rows": 1,
-    "frees": 2
-   },
    "programs_wrong_section": {
     "rows": 4,
     "frees": 7
@@ -303,6 +303,10 @@
     "frees": 1
    },
    "exhibit_subject_skipped_on_load": {
+    "rows": 1,
+    "frees": 1
+   },
+   "run_left_no_record": {
     "rows": 1,
     "frees": 1
    },
@@ -930,6 +934,35 @@
     "No source"
    ],
    "key": "outline_source_found|Ventura College"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-chaffey-full-read-load-owed",
+   "kind": "unlanded_read",
+   "college": "Chaffey College",
+   "source": "Course outcomes read 48755220313 on claude/s794n-chaffey-read (catalog=chaffey, parts=1); trial 48753616292 on claude/s794n-chaffey-trial",
+   "reason": "Chaffey's full outline read was started at the 09:12Z firing of 2026-12-11 after the title fix #4582 merged: report 225 by plain GETs for the 883 catalog courses not marked Historical, report 1225 as the fallback, one part, stop on any 403. The trial rerun (48753616292) read five pages, all HTTP 200, with the title equal to the printed title on each, 17 SLOs and 53 objectives. The read was still queued behind twelve test runs when the firing wrote this row, so nothing is loaded. It leaves when the read's result is read, the load with host=chaffey has run (dry run first), the receipt carries its live SELECT, and the queue verdict, the row outline_verdict|Chaffey College and chaffey in kb/course_outcomes/queue.json are corrected.",
+   "examples": [
+    "ACCTG 1A Financial Accounting: 3 SLOs, 17 objectives, 2 ACES-ILO lines (trial 48753616292)",
+    "HS 15 Exploration of Health Professions: 5 SLOs, 5 objectives",
+    "6 Historical entries skipped and listed in the read's not_read (JOUR 10, 11, 30, 31; ESL 603, 604)"
+   ],
+   "found_on": "2026-12-11",
+   "recheck_on": "2026-12-12",
+   "owner": "The CPL queue (nightly)",
+   "frees": {
+    "n": 883,
+    "what": "courses"
+   },
+   "key": "hunt-courses-chaffey-full-read-load-owed",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S794n night run, the 09:12Z firing of 2026-12-11"
   },
   {
    "kind": "outline_source_found",
@@ -2384,8 +2417,8 @@
     "hunt-programs-unlanded-item1-paid-read"
    ],
    "found_on": "2026-12-09",
-   "recheck_on": "2026-12-10",
-   "recheck_note": "S786n, 2026-12-09 (the 10:12Z firing): rechecked and retired three more (the De Anza re-key apply, the Exhibits-tab rule of Nov 19 and PR #4293's open handoff); Imperial Valley 38186 is read and stays as a reader item. 101 rows carried a recheck date of Dec 10 or earlier at this firing's start; the rest were not rechecked: outcome not recorded.",
+   "recheck_on": "2026-12-12",
+   "recheck_note": "S786n, 2026-12-09 (the 10:12Z firing): rechecked and retired three more (the De Anza re-key apply, the Exhibits-tab rule of Nov 19 and PR #4293's open handoff); Imperial Valley 38186 is read and stays as a reader item. 101 rows carried a recheck date of Dec 10 or earlier at this firing's start; the rest were not rechecked: outcome not recorded. S794n, 2026-12-11 (the 09:12Z firing): 113 rows carried a recheck date of Dec 11 or earlier at this firing's start (programs 56, courses 25, credentials 8, sierra 6, skyview 4, exhibits 4, library 4, subjects 3, common CRs 2, sign-in 1). It rechecked one (hunt-courses-elumen-guest-calbright, moved to Dec 14); the rest were not rechecked: outcome not recorded.",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 151,
@@ -3674,7 +3707,7 @@
    "source": "eLumen public view (trial shell), read with the guest sign-in as Sam's delegate",
    "reason": "An eLumen trial shell; Sky reads it with eLumen's guest sign-in as Sam's delegate (Sam, 2026-11-29, 6:10 AM PT; collection waited for the Nov 30 card move, Sam 2026-11-28). Nothing is sent to anyone; the eLumen API email stays unsent.",
    "found_on": "2026-11-28",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-14",
    "owner": "COBI, as Sam's eLumen delegate",
    "examples": [],
    "frees": {
@@ -3700,7 +3733,8 @@
     "Calbright: check"
    ],
    "note": "Hosts from cor-slo-lightning-round-for-sky-2026-11-28.md: calbright., westhillscoalinga., compton., glendale. (+ Merced) .elumenapp.com/public/",
-   "examples_note": "shell not read yet"
+   "examples_note": "shell not read yet",
+   "recheck_note": "S794n, 2026-12-11 (the 09:12Z firing): the Dec 9 recheck (run 48709371888, as S793's handoff records it) found 5 departments and 0 courses in the guest view; nothing to load. Next recheck 2026-12-14. Calbright's 2026-27 catalog came in by hand-over instead (#4571)."
   },
   {
    "kind": "outline_read_fault",
@@ -4861,6 +4895,35 @@
    "rank": null,
    "what_is_unreachable": null,
    "note": "suggested owner in the Programs check: Sky fix 4f (routed, not landed)"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-queue-cleared-prs-wait-on-fresh-test-s794n",
+   "kind": "unlanded_branch",
+   "college": "Statewide",
+   "source": "Open pull requests #4552, #4557, #4558, #4559, #4562, #4563, #4564, #4566, #4567, #4579, #4580, #4581 at 09:12Z on 2026-12-11",
+   "reason": "Twelve pull requests carry COBIx's No blockers on their heads and a failed test that came from main while main was red (the exhibit pairs floor fixed by #4561, the exhibits review list fixed by #4584). A re-run of the failed jobs tests the old merge with main and fails the same way (probe: run 48718848057 on #4580, attempt 2, exhibits_review_list.test.js). The firing started a fresh run on nine of them by adding the cobix-review label (each is COBIx-reviewed on its head; #4581 had the label taken off and put back), and merged main once into the three GitHub read as dirty: #4559 (the apply pointer, its own file kept, head 30de7782), #4579 (the lane paragraph, main's text kept, head b3b53990) and #4566 (S793's checkpoint landed first: both INDEX bullets kept, handoffs 789 to 793 point at 794, the docs index and audit rebuilt, head 52f3e056). The twelve runs queue one behind another on the runners. It leaves when each has merged on the merge workflow or is closed with a pointer.",
+   "examples": [
+    "#4580 Calbright rollback note: fresh run 48754100373",
+    "#4559 the S791 memory rows apply (inserts 0 on the live table): run 48754254135",
+    "#4581 the MUSC unfold apply: run 48754103276; after it merges, its delete applies, then supabase-rekey.yml with the MUSC alias map"
+   ],
+   "found_on": "2026-12-11",
+   "recheck_on": "2026-12-12",
+   "owner": "The CPL queue (nightly)",
+   "frees": {
+    "n": 12,
+    "what": "pull requests"
+   },
+   "key": "hunt-queue-cleared-prs-wait-on-fresh-test-s794n",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S794n night run, the 09:12Z firing of 2026-12-11"
   },
   {
    "area": "subjects",
@@ -6325,6 +6388,35 @@
    "pillar": "Build",
    "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
    "leaves_when": "each of the six captures is sent and kept-better, or closed with a recorded reason"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-collect-s794n-0912z-collection-steps-not-run",
+   "kind": "rechecks_not_run",
+   "college": "Statewide",
+   "source": "The CPL Queue routine's work order at the 09:12Z firing of 2026-12-11",
+   "reason": "The 09:12Z firing of 2026-12-11 spent its time on the twelve cleared pull requests and Chaffey's outline read. It did not run the page finder or the title-and-award lookup (work order 2), any reread by district (3), or the Library briefs, Exhibits-tab rules, re-analysis and credential requests (5, scheduled_sessions steps 6 to 10). The Calbright catalog apply (kb/migrations/2026-12-11_s793_calbright_catalog_records.sql) is not opened: it follows #4559, which holds the apply pointer; a live read at about 09:20Z shows 10 Calbright rows, 0 with outcomes, so it is not applied. The MUSC moves are live (16 rows, md5 d7d2e433f6f8f80fd2583b39e1896fab, read at about 09:20Z). The session fields of kb/status/program-requirements.json were not stamped (step 12). It leaves when a firing runs each step or names why not.",
+   "examples": [
+    "work order 2: COBIx's PR 6 (105 found pages the finder refused) is the next program load",
+    "the apply queue after #4559: Calbright's catalog records, then the MUSC unfold delete (#4581), then VNRS (#4579)",
+    "drafts left as they are: #4568 Pasadena (after #4564 merges), #4569 Path to 2030 (Clarity's source), #4565 Cuyamaca read, #4535 reader gap fixes"
+   ],
+   "found_on": "2026-12-11",
+   "recheck_on": "2026-12-12",
+   "owner": "The CPL queue (nightly)",
+   "frees": {
+    "n": 4,
+    "what": "work-order steps"
+   },
+   "key": "hunt-collect-s794n-0912z-collection-steps-not-run",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S794n night run, the 09:12Z firing of 2026-12-11"
   },
   {
    "area": "courses",
@@ -8555,6 +8647,35 @@
    "pillar": "Build",
    "from": "Sky, the S782n night run (2026-12-08)",
    "leaves_when": "the cause is named, or a second night passes with every firing releasing its lock"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-queue-0712z-firing-left-no-record-2026-12-11",
+   "kind": "run_left_no_record",
+   "college": "Statewide",
+   "source": "The branch claude/queue-lock (tip 185ae551 before the takeover) and the handoffs on main at 09:12Z on 2026-12-11",
+   "reason": "The 07:12Z firing of 2026-12-11 took the queue lock as S792n at 07:13:32Z and never released it. It left no night section in any handoff, no claude/s792n branch and no comment on issue #3358: outcome not recorded. The 09:12Z firing took the lock over as stale (older than 90 minutes). Whether the 06:12Z and 08:12Z firings ran is not recorded either. It leaves when Sam or COBIx reads that session's transcript, or rules it needs no look.",
+   "examples": [
+    "queue-lock held 2026-12-11T07:13:32+00:00 S792n 2026-12-11T07:12Z (commit 185ae551)",
+    "no '## Night run' heading in docs/session_792_handoff.md or docs/session_794_handoff.md on main at c764249e",
+    "main's merges at 07:37Z to 07:59Z (#4584, #4585, #4582, #4578) are the merge workflow's"
+   ],
+   "found_on": "2026-12-11",
+   "recheck_on": "2026-12-12",
+   "owner": "Sam",
+   "frees": {
+    "n": 1,
+    "what": "night run"
+   },
+   "key": "hunt-queue-0712z-firing-left-no-record-2026-12-11",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S794n night run, the 09:12Z firing of 2026-12-11"
   },
   {
    "area": "sierra",

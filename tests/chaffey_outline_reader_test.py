@@ -131,7 +131,7 @@ def catalog_page(*entries):
 NAV = json.dumps({"navs": [{"id": 18797, "text": "ACCTG-Accounting"}, {"id": 18800, "text": "MATH-Mathematics"},
                            {"id": 18900, "text": "IET-Industrial Electrical Technology"}]}).encode()
 PAGES = {
-    18797: catalog_page((8650, "Active", "ACCTG 1A - Financial Accounting"),
+    18797: catalog_page((8650, "Active", "ACCTG 1A Financial Accounting TOP Code: 050200 - Transfer Status: Transferable to both UC and CSU."),
                         (8651, "Active", "ACCTG 1B - Managerial Accounting"),
                         (2368, "Historical", "ACCTG 1A - Financial Accounting"),
                         (2400, "Active", "ACCTG 1A - Financial Accounting"),
@@ -270,8 +270,15 @@ try:
     check("main() reads Chaffey from the catalog road: a trial files each page's HTML and text, the PDF it fell back to",
           len(t["rows"]) == 4 and "ACCTG_1A.html.gz" in files and "ACCTG_1A.txt" in files and "ACCTG_1B.pdf" in files,
           files)
+    check("each read row's title is the one its outline prints, never the catalog list's TOP-code and transfer tail",
+          all(r.get("title") and r["title"] == r.get("title_printed") and "TOP Code" not in r["title"]
+              and "Transfer Status" not in r["title"] for r in t["rows"] if r.get("title_printed")),
+          [(r.get("code"), r.get("title")) for r in t["rows"]])
     R.reparse(trial)
     again = json.load(open(os.path.join(trial, "read.json")))
+    check("a reparse keeps the printed title",
+          all(r["title"] == r["title_printed"] for r in again["rows"] if r.get("title_printed")),
+          [(r.get("code"), r.get("title")) for r in again["rows"]])
     check("a reparse of the trial gives the same counts, stamped with Chaffey's fingerprint",
           again["outline_counts"] == before
           and again["parser_fingerprint"] == R.parser_fingerprint("https://chaffey.curriqunet.com/"),

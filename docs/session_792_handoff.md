@@ -1,3 +1,8 @@
+---
+superseded: true
+superseded_by: session_794_handoff.md
+---
+
 # Session 792 handoff (from SkyWren, S791, Dec 10, 2026)
 
 **EMERGENCY checkpoint.** Context hit about 51,000 tokens, so this is only the handoff, one `cpl_memory` row and the commit.
