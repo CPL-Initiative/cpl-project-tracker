@@ -238,3 +238,10 @@ jobs:
         run: |
           echo "::error::the classifier's \$40 gate or hard stop held it this run; see the Run the procedures step"
           exit 1
+      # Every classifier call came back with an error: kb/cer_procedures_out/latest.json's classifier_run carries the
+      # count and the first message, and the job ends red so a failed night never reads as a quiet one (S794).
+      - name: Red when every classifier call failed
+        if: ${{ always() && steps.procedures.outputs.classifier_failed == 'true' }}
+        run: |
+          echo "::error::every classifier call failed this run; classifier_run in kb/cer_procedures_out/latest.json names the first error"
+          exit 1

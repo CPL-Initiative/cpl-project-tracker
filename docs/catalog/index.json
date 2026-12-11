@@ -72,7 +72,7 @@
   },
   {
    "blurb": "Distilled, durable, reusable knowledge \u2014 the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).",
-   "count": 620,
+   "count": 621,
    "docs": [
     {
      "created": "2026-08-14",
@@ -3782,7 +3782,7 @@
      ],
      "title": "A re-run of a pull request's failed jobs tests the original merge, so it cannot pick up a fixed main",
      "type": "methodology",
-     "updated": "2026-12-08"
+     "updated": "2026-12-11"
     },
     {
      "created": "2026-10-03",
@@ -7163,6 +7163,24 @@
      "title": "Geometry is half an accessibility audit",
      "type": "methodology",
      "updated": "2026-10-27"
+    },
+    {
+     "created": "2026-12-11",
+     "governs": [
+      "scripts/cobix_merge.py"
+     ],
+     "path": "docs/kb-notes/methodology-mergeable-state-behind-needs-the-up-to-date-rule.md",
+     "status": "published",
+     "tags": [
+      "methodology",
+      "ci",
+      "github",
+      "pull-requests",
+      "merge-gate"
+     ],
+     "title": "GitHub reads a pull request \"behind\" only under the up-to-date rule, so measure staleness with behind_by",
+     "type": "methodology",
+     "updated": "2026-12-11"
     },
     {
      "created": "2026-07-17",
@@ -12612,7 +12630,7 @@
      ],
      "title": "CI and merge machinery \u2014 Decisions & Lessons",
      "type": null,
-     "updated": "2026-12-04"
+     "updated": "2026-12-11"
     },
     {
      "created": "2026-07-14",
@@ -16945,7 +16963,7 @@
      ],
      "title": "CER procedures and the simpler CER tab \u2014 lane state",
      "type": null,
-     "updated": "2026-12-07"
+     "updated": "2026-12-11"
     },
     {
      "created": "2026-09-08",
@@ -17385,7 +17403,7 @@
      ],
      "title": "Reviewer session lifetime & scope \u2014 lane state",
      "type": null,
-     "updated": "2026-11-10"
+     "updated": "2026-12-11"
     },
     {
      "created": "2026-09-09",
@@ -17917,7 +17935,7 @@
      ],
      "title": "Sam's rulings \u2014 one place to look up what he has ruled, in his words",
      "type": null,
-     "updated": "2026-12-03"
+     "updated": "2026-12-11"
     },
     {
      "created": "2026-10-04",
@@ -18048,8 +18066,19 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 743,
+   "count": 744,
    "docs": [
+    {
+     "created": "",
+     "governs": [],
+     "n": 795,
+     "path": "docs/session_795_handoff.md",
+     "status": null,
+     "tags": [],
+     "title": "Session 795 handoff (from SkyWren, S794, Dec 11, 2026)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "",
      "governs": [],
@@ -30215,5 +30244,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1664
+ "total": 1666
 }

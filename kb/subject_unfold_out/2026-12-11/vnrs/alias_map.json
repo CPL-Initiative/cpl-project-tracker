@@ -84,6 +84,24 @@
    "how": "gap-filled",
    "retired": true
   },
+  "BUSI M1381": {
+   "new_id": "BUSI M1381",
+   "splits": [
+    {
+     "new_id": "BUSI M1381",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "VNRS M1381",
+     "part": "VNRS",
+     "how": "kept number",
+     "members": [
+      "CCC000569691"
+     ]
+    }
+   ]
+  },
   "DENT M1106": {
    "new_id": "DENT M1106",
    "splits": [
@@ -102,25 +120,11 @@
     }
    ]
   },
-  "HLTH M1048": {
-   "new_id": "HLTH M1048",
-   "splits": [
-    {
-     "new_id": "HLTH M1048",
-     "part": "stays",
-     "is_plurality": true
-    },
-    {
-     "new_id": "VNRS M1048",
-     "part": "VNRS",
-     "how": "kept number",
-     "members": [
-      "CCC000345655",
-      "CCC000595815",
-      "CCC000615502"
-     ]
-    }
-   ]
+  "HLTH M10CK": {
+   "new_id": "VNRS M10EU",
+   "route": "VNRS",
+   "how": "gap-filled",
+   "retired": true
   },
   "HTEC M1014": {
    "new_id": "HTEC M1014",
@@ -219,50 +223,20 @@
     }
    ]
   },
-  "NRSR M1044": {
-   "new_id": "NRSR M1044",
-   "splits": [
-    {
-     "new_id": "NRSR M1044",
-     "part": "stays",
-     "is_plurality": true
-    },
-    {
-     "new_id": "VNRS M1044",
-     "part": "VNRS",
-     "how": "kept number",
-     "members": [
-      "CCC000330219"
-     ]
-    }
-   ]
-  },
-  "NRSR M1057": {
-   "new_id": "NRSR M1057",
-   "splits": [
-    {
-     "new_id": "NRSR M1057",
-     "part": "stays",
-     "is_plurality": true
-    },
-    {
-     "new_id": "VNRS M1057",
-     "part": "VNRS",
-     "how": "kept number",
-     "members": [
-      "CCC000553792"
-     ]
-    }
-   ]
-  },
   "NRSR M10ET": {
-   "new_id": "VNRS M10EU",
+   "new_id": "VNRS M10EV",
    "route": "VNRS",
    "how": "gap-filled",
    "retired": true
   },
   "NRSR M10EY": {
    "new_id": "VNRS M10EY",
+   "route": "VNRS",
+   "how": "kept number",
+   "retired": true
+  },
+  "NRSR M10FG": {
+   "new_id": "VNRS M10FG",
    "route": "VNRS",
    "how": "kept number",
    "retired": true
@@ -279,56 +253,17 @@
    "how": "kept number",
    "retired": true
   },
-  "NRSR M10UM": {
-   "new_id": "VNRS M10UM",
-   "route": "VNRS",
-   "how": "kept number",
-   "retired": true
-  },
   "NRSR M10UQ": {
    "new_id": "VNRS M10UQ",
    "route": "VNRS",
    "how": "kept number",
    "retired": true
   },
-  "NRSR M1101": {
-   "new_id": "NRSR M1101",
-   "splits": [
-    {
-     "new_id": "NRSR M1101",
-     "part": "stays",
-     "is_plurality": true
-    },
-    {
-     "new_id": "VNRS M1101",
-     "part": "VNRS",
-     "how": "kept number",
-     "members": [
-      "CCC000650691"
-     ]
-    }
-   ]
-  },
-  "NRSR M1102": {
-   "new_id": "NRSR M1102",
-   "splits": [
-    {
-     "new_id": "NRSR M1102",
-     "part": "stays",
-     "is_plurality": true
-    },
-    {
-     "new_id": "VNRS M1102",
-     "part": "VNRS",
-     "how": "kept number",
-     "members": [
-      "CCC000210706",
-      "CCC000523152",
-      "CCC000602949",
-      "CCC000644973"
-     ]
-    }
-   ]
+  "NRSR M10ZE": {
+   "new_id": "VNRS M10ZE",
+   "route": "VNRS",
+   "how": "kept number",
+   "retired": true
   },
   "NRSR M1103": {
    "new_id": "NRSR M1103",
@@ -385,6 +320,24 @@
     }
    ]
   },
+  "NRSR M1141": {
+   "new_id": "NRSR M1141",
+   "splits": [
+    {
+     "new_id": "NRSR M1141",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "VNRS M1141",
+     "part": "VNRS",
+     "how": "kept number",
+     "members": [
+      "CCC000105329"
+     ]
+    }
+   ]
+  },
   "NRSR M1144": {
    "new_id": "NRSR M1144",
    "splits": [
@@ -417,6 +370,24 @@
      "how": "kept number",
      "members": [
       "CCC000646832"
+     ]
+    }
+   ]
+  },
+  "NRSR M1155": {
+   "new_id": "NRSR M1155",
+   "splits": [
+    {
+     "new_id": "NRSR M1155",
+     "part": "stays",
+     "is_plurality": true
+    },
+    {
+     "new_id": "VNRS M1155",
+     "part": "VNRS",
+     "how": "kept number",
+     "members": [
+      "CCC000625188"
      ]
     }
    ]

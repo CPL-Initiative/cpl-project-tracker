@@ -1,8 +1,8 @@
 -- ============================================================================
 -- Implementation Funding, Priority 2 (noncredit): transition-support commitments
 -- Session S791 SkyWren, 2026-12-10. Issue #4510, PR 2 (database only). Applied through supabase-migrate.yml
--- (kb/migrations/.apply, set by the conductor after #4510 PR 1 applies). Re-runnable. Rollback:
--- kb/migrations/2026-12-10_s791_funding_nc_transition_rollback.sql.
+-- (kb/migrations/.apply, pointed here by #4538, before #4510 PR 1's cpl_type migration; nothing here depends on
+-- PR 1). Re-runnable. Rollback: kb/migrations/2026-12-10_s791_funding_nc_transition_rollback.sql.
 --
 -- WHAT THIS DOES
 --   Sam approved COBIx's plan on 2026-12-10 at 6:36 AM PT ("good on all!") and the go-ahead at 9:19 AM PT. A

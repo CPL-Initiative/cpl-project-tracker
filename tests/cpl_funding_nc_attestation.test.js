@@ -80,12 +80,12 @@ const OUTCOMES = {
       metric: "Exhibits in MAP built or adopted", metric_src: "nc_exh",
       target_rule: { kind: "pct_floor_cap", of: "nc_cdcp", pct: 0.05, floor: 2, cap: 10 } },
     { key: "course", title: "Noncredit CPL portfolio-development course", share: 0.5, goals: ["A"], unit_word: "courses",
-      metric: "A noncredit CPL portfolio-development course", metric_src: "nc_course", target_rule: { kind: "fixed", n: 1 } }
+      metric: "A noncredit CPL portfolio-development course", metric_src: "nc_transition", target_rule: { kind: "fixed", n: 1 } }
   ] }
 };
 const PERF = { as_of: "2026-10-25", suppress_below: 10,
-  statewide: { pa_u: 10, nc_exh: 5, nc_cdcp: 196, nc_course: 0 },
-  colleges: { "Mt San Antonio": { pa_u: 100, nc_exh: 5, nc_cdcp: 196, nc_course: 0 } },
+  statewide: { pa_u: 10, nc_exh: 5, nc_cdcp: 196, nc_transition: 0 },
+  colleges: { "Mt San Antonio": { pa_u: 100, nc_exh: 5, nc_cdcp: 196, nc_transition: 0 } },
   feeders: {}, unmatched: {}, vet_star: {}, origination: { in_scope: {} } };
 const COLLEGE = "Mt San Antonio";
 
@@ -429,12 +429,13 @@ const REVIEW = [{ key: COLLEGE, college: COLLEGE, fiscal_year: FY, status: "conf
 //    prompted (required) to add their title ... would save us this whole step") ─────────────────────────────────
 {
   const SRC = require("fs").readFileSync("cpl_funding.js", "utf8");
-  check("T1: both forms carry the title field, hidden until Other is picked",
-    (SRC.match(/data-titletext hidden>Your title at the college/g) || []).length === 2 && /l\.hidden = sel\.value !== "Other"/.test(SRC));
+  // Three forms since #4510 PR 3: the opt-in, the noncredit attestation and the transition-support report.
+  check("T1: every form carries the title field, hidden until Other is picked",
+    (SRC.match(/data-titletext hidden>Your title at the college/g) || []).length === 3 && /l\.hidden = sel\.value !== "Other"/.test(SRC));
   check("T2: Other without a title is refused in words, on both forms",
     /title === "Other" && !titleText\) err = OTHER_TITLE_ASK/.test(SRC) && /form\.title === "Other" && !form\.titleText\) return \{ error: OTHER_TITLE_ASK \}/.test(SRC));
-  check("T3: the title rides attestor_title_text only when the title is Other, on both writes",
-    (SRC.match(/if \(form\.title === "Other" && form\.titleText\) rec\.attestor_title_text = form\.titleText;/g) || []).length === 2);
+  check("T3: the title rides attestor_title_text only when the title is Other, on every write",
+    (SRC.match(/if \(form\.title === "Other" && form\.titleText\) rec\.attestor_title_text = form\.titleText;/g) || []).length === 3);
   check("T4: each write keeps its own fetch and URL at the call site, and selfPost resends without the field only on PGRST204",
     /fetch\(PART_URL, \{ method: "POST", headers: SELF_HEADERS/.test(SRC) && /fetch\(NC_ATTEST_TABLE_URL, \{ method: "POST", headers: SELF_HEADERS/.test(SRC) &&
     /e\.code !== "PGRST204"\) return r;/.test(SRC));

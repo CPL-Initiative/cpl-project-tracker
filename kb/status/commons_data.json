@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-11T12:26:28Z",
+ "written_at": "2026-12-11T18:02:11Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -23213,7 +23213,7 @@
   "title": "COR still needed",
   "term": "course outline of record (COR)",
   "source": "kb/cor_routes.json for the curated groups; the course outline census, each college's outcomes file and the live registry counts for the rest",
-  "updated": "2026-12-07",
+  "updated": "2026-12-10",
   "headline": {
    "slo_on_active": 57776,
    "obj_on_active": 45362,
@@ -23449,7 +23449,7 @@
     "id": "los_rios",
     "letter": "D",
     "title": "Los Rios: program-page SLOs read, not loaded",
-    "next": "Load the November 28 read. Its program pages are not official CORs and print no objectives, so each college still needs a COR for its objectives.",
+    "next": "Load the read filed on a date TBA. Its program pages are not official CORs and print no objectives, so each college still needs a COR for its objectives.",
     "url": null,
     "defined": "Named in kb/cor_routes.json (Sam, 2026-11-29 spec, D; read of November 28 (plain reads of program pages)).",
     "colleges": [],
@@ -25201,6 +25201,251 @@
    "source": "Sam, 2026-11-29, 6:10 AM PT (cpl_memory r-elumen-guest-access-as-delegate-sam-2026-11-29); the note that no email asks eLumen for an API still stands",
    "on": "2026-11-29"
   },
-  "problems": []
+  "problems": [],
+  "outline_reads": {
+   "about": "Why a college's course outlines are not loaded, and which reads cover only part (Sam, 2026-12-10). Computed by kb/_outline_read_state.py from the reads on main, the load receipts, kb/reference/outline_reads_on_branches.json and kb/reference/outline_partial.json.",
+   "sources": {
+    "reads": "kb/course_outcomes/*/read*.json",
+    "receipts": "kb/receipts/course_outcomes_*.json",
+    "branches": "kb/reference/outline_reads_on_branches.json",
+    "partial": "kb/reference/outline_partial.json"
+   },
+   "colleges": {
+    "barstow_community": {
+     "why": "group",
+     "group": "elumen_possible",
+     "words": "eLumen, possible views",
+     "name": "Barstow Community College"
+    },
+    "calbright_credit": {
+     "why": "group",
+     "group": "elumen_trial",
+     "words": "eLumen, trial shells",
+     "name": "Calbright College"
+    },
+    "ca_ada": {
+     "why": "group",
+     "group": "none_found",
+     "words": "No COR source found yet",
+     "name": "Cañada College"
+    },
+    "clovis_community": {
+     "why": "read_on_branch",
+     "words": "read on a branch, not merged (claude/slo-clovis_community, December 10, 2026)",
+     "reads": [
+      "kb/course_outcomes/clovis/read_48546903287_p1of2.json",
+      "kb/course_outcomes/clovis/read_48546903287_p2of2.json",
+      "kb/course_outcomes/trial_48545354818/read.json"
+     ],
+     "branch": "claude/slo-clovis_community",
+     "name": "Clovis Community College"
+    },
+    "coalinga": {
+     "why": "group",
+     "group": "elumen_trial",
+     "words": "eLumen, trial shells",
+     "name": "Coalinga College"
+    },
+    "college_of_san_mateo": {
+     "partial": {
+      "words": "partial: its outline PDFs cover about 325 to 330 of 632 Active-program courses",
+      "basis": "named",
+      "source": "Sam, 2026-12-10; kb/reference/college_collection_paths.json College of San Mateo course SLOs: upgrade_path \"About 325-330 of 632 courses; the rest need another source.\""
+     },
+     "why": "read_on_branch",
+     "words": "read on a branch, not merged (claude/s791-trial-san-mateo, December 10, 2026)",
+     "reads": [
+      "kb/course_outcomes/trial_48627858195/read.json"
+     ],
+     "branch": "claude/s791-trial-san-mateo",
+     "name": "College of San Mateo"
+    },
+    "college_of_the_canyons": {
+     "why": "group",
+     "group": "none_found",
+     "words": "No COR source found yet",
+     "name": "College of the Canyons"
+    },
+    "compton": {
+     "why": "group",
+     "group": "elumen_trial",
+     "words": "eLumen, trial shells",
+     "name": "Compton College"
+    },
+    "copper_mountain": {
+     "why": "group",
+     "group": "blocked",
+     "words": "Behind a sign-in, refused, or unreachable",
+     "name": "Copper Mountain College"
+    },
+    "cuyamaca": {
+     "why": "read_on_branch",
+     "words": "read on a branch, not merged (claude/s791-trial-cuyamaca, December 10, 2026)",
+     "reads": [
+      "kb/course_outcomes/cuyamaca/read_48629663598_p1of1.json",
+      "kb/course_outcomes/trial_48626250658/read.json"
+     ],
+     "branch": "claude/s791-trial-cuyamaca",
+     "name": "Cuyamaca College"
+    },
+    "cypress": {
+     "why": "group",
+     "group": "sam",
+     "words": "Sam is on these",
+     "name": "Cypress College"
+    },
+    "fullerton": {
+     "why": "group",
+     "group": "sam",
+     "words": "Sam is on these",
+     "name": "Fullerton College"
+    },
+    "glendale_community": {
+     "why": "group",
+     "group": "elumen_trial",
+     "words": "eLumen, trial shells",
+     "name": "Glendale Community College"
+    },
+    "hartnell": {
+     "why": "group",
+     "group": "no_slos_link",
+     "words": "COR source known, no course SLOs on Active-program courses",
+     "name": "Hartnell College"
+    },
+    "imperial_valley": {
+     "why": "group",
+     "group": "source_found",
+     "words": "COR source found, not loaded",
+     "name": "Imperial Valley College"
+    },
+    "madera": {
+     "why": "group",
+     "group": "no_slos_link",
+     "words": "COR source known, no course SLOs on Active-program courses",
+     "name": "Madera College"
+    },
+    "mendocino": {
+     "why": "group",
+     "group": "elumen_possible",
+     "words": "eLumen, possible views",
+     "name": "Mendocino College"
+    },
+    "merced": {
+     "why": "group",
+     "group": "elumen_trial",
+     "words": "eLumen, trial shells",
+     "name": "Merced College"
+    },
+    "miracosta": {
+     "why": "group",
+     "group": "none_found",
+     "words": "No COR source found yet",
+     "name": "MiraCosta College"
+    },
+    "moorpark": {
+     "why": "group",
+     "group": "source_found",
+     "words": "COR source found, not loaded",
+     "name": "Moorpark College"
+    },
+    "napa_valley": {
+     "why": "group",
+     "group": "blocked",
+     "words": "Behind a sign-in, refused, or unreachable",
+     "name": "Napa Valley College"
+    },
+    "north_orange_continuing_education": {
+     "why": "group",
+     "group": "sam",
+     "words": "Sam is on these",
+     "name": "North Orange Continuing Education"
+    },
+    "ohlone": {
+     "why": "group",
+     "group": "blocked",
+     "words": "Behind a sign-in, refused, or unreachable",
+     "name": "Ohlone College"
+    },
+    "oxnard": {
+     "why": "group",
+     "group": "source_found",
+     "words": "COR source found, not loaded",
+     "name": "Oxnard College"
+    },
+    "palo_verde": {
+     "partial": {
+      "words": "partial: its SLO page lists 174 courses under older codes, part of 342 Active-program courses",
+      "basis": "named",
+      "source": "Sam, 2026-12-10; kb/reference/college_collection_paths.json Palo Verde College course SLOs: www.paloverde.edu/accreditation/slo.html (174 courses, 501 SLOs, older course codes), blocker \"only part of the 362 proxy courses match\""
+     },
+     "why": "group",
+     "group": "elumen_palo_verde",
+     "words": "eLumen, public catalog: Palo Verde",
+     "name": "Palo Verde College"
+    },
+    "pasadena_city": {
+     "why": "group",
+     "group": "blocked",
+     "words": "Behind a sign-in, refused, or unreachable",
+     "name": "Pasadena City College"
+    },
+    "santa_monica": {
+     "why": "group",
+     "group": "none_found",
+     "words": "No COR source found yet",
+     "name": "Santa Monica College"
+    },
+    "sierra": {
+     "partial": {
+      "words": "partial: its outline pages cover about 420 of 597 Active-program courses",
+      "basis": "named",
+      "source": "Sam, 2026-12-10; kb/reference/college_collection_paths.json Sierra College course SLOs: upgrade_path \"About 420 of 597 courses.\", 4 of 24 sampled pages empty"
+     },
+     "why": "read_on_branch",
+     "words": "read on a branch, not merged (claude/s791-trial-sierra, December 10, 2026)",
+     "reads": [
+      "kb/course_outcomes/trial_48627014345/read.json"
+     ],
+     "branch": "claude/s791-trial-sierra",
+     "name": "Sierra College"
+    },
+    "skyline": {
+     "why": "group",
+     "group": "none_found",
+     "words": "No COR source found yet",
+     "name": "Skyline College"
+    },
+    "taft": {
+     "why": "group",
+     "group": "none_found",
+     "words": "No COR source found yet",
+     "name": "Taft College"
+    },
+    "ventura": {
+     "why": "group",
+     "group": "source_found",
+     "words": "COR source found, not loaded",
+     "name": "Ventura College"
+    },
+    "victor_valley": {
+     "why": "group",
+     "group": "no_slos_link",
+     "words": "COR source known, no course SLOs on Active-program courses",
+     "name": "Victor Valley College"
+    },
+    "woodland_community": {
+     "why": "group",
+     "group": "elumen_possible",
+     "words": "eLumen, possible views",
+     "name": "Woodland Community College"
+    },
+    "yuba": {
+     "why": "group",
+     "group": "elumen_possible",
+     "words": "eLumen, possible views",
+     "name": "Yuba College"
+    }
+   }
+  }
  }
 }

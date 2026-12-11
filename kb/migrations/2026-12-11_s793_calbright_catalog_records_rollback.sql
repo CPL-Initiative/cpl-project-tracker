@@ -2,8 +2,9 @@
 -- Rollback for kb/migrations/2026-12-11_s793_calbright_catalog_records.sql (S793), NOT applied. Before it runs, put the
 -- forward run's version (its migrate receipt, backup_tables) in place of VERSION below: the runner's backup table holds
 -- each of the 10 updated rows whole as it stood. The forward UPDATE's returned "before" holds the same values.
--- It restores a row only while it still holds what the forward run wrote (its run and the hand-over flag in
--- record->'program' outcomes) and no person checked it since, and it deletes 42338 only while it is unchecked at run
+-- It restores a row only while its extracted_run still equals its backup copy's (the forward run leaves that run
+-- unchanged, so this stops a restore over a later re-read, not over a later edit) and no person checked it since,
+-- and it deletes 42338 only while it is unchecked at run
 -- 20261211. It writes all 11 or raises.
 with r as (
 update public.program_requirement_records t

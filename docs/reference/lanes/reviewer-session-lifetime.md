@@ -1,7 +1,7 @@
 ---
 title: "Reviewer session lifetime & scope — lane state"
 created: 2026-08-28
-updated: 2026-11-10
+updated: 2026-12-11
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -20,6 +20,16 @@ related:
 **What this lane is:** What "signed in" means, how long it lasts, and which browser tab has it.
 
 ## Status
+
+**The sign-in code survives a failed try (SkyWren, S794, 2026-12-11; #4599 merged 16:28Z).** The box asks for the
+*sign-in code*, never a digit count. The pending email and its time sit in `sessionStorage` (`cpl_rsi_code_for`, 15
+minutes), so the box survives a wrong code and a re-mount, with *Use a different email* to start over. **NEXT:** (1)
+Sam tests it live: request a code, type a wrong one, the box stays. (2) COBIx's follow-up: the local 15 minutes can
+refuse a code Supabase still takes (GoTrue's default life is 3,600 s), so match the Auth setting or let the server
+decide; the confirm page's fallback restarts the clock when the page opens. **#4600 (open, COBIx No blockers on
+`f2fbffd7`):** `#signin-confirm` becomes a solid card on a new `--scrim` token (both HTMLs, light and dark), in Source
+Sans 3, with a filled `--cobalt` Sign in button. Sam asked for it (2026-12-11), a deliberate exception to underlined-word
+controls. Guards `tests/signin_confirm_card.test.js` (19). It needs its Ready line once `test` is green.
 
 **A sign-in lasts 30 days in the browser (SkyCartwheel, S622, 2026-11-09).** Sam, in session, on the funding door:
 *"how long with the reviewers access persist? hopefully for some time"*; then *"30 days sounds good"* and *"everyone if

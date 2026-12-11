@@ -269,7 +269,8 @@ the affected rows backed up first, and a rollback when the rows touched differ f
 migration drops or truncates a table. A migration that writes rows names each table and its count in a
 `-- declared-rows: <schema.table> <N>` line ([`data_write_rollback`](data_write_rollback.md)). COBIx's re-review of
 `7642af79` showed why: a diff scan cannot see the file `.apply` points at, nor a quoted, aliased or dynamic write. The
-bot still holds the funding pages (`cpl_funding_public.html`, `funding-model/`) and the `funding-to-colleges` label.
+bot still holds the `funding-to-colleges` label for Sam; since 2026-12-11 the funding pages (`cpl_funding_public.html`,
+`funding-model/`) are high-risk paths COBIx clears, never a Sam hold.
 
 ## The tiered merge gate (Sam, 2026-12-10)
 
@@ -287,7 +288,7 @@ this page or the script's docstring drops one of its patterns.
   included). A PR is high-risk when it changes any of:
   - `kb/migrations/**` (the `.apply` pointer included) or any other `*.sql`;
   - the funding figures and text colleges see: `kb/funding_config_edits_out/**`, `funding/**`, `funding-model/**`,
-    `cpl_funding*.js`, `edit_page.js`;
+    `cpl_funding*.js`, `cpl_funding_public.html`, `edit_page.js`;
   - a data-write plan or apply path: `kb/*_apply/**` or an `*_apply.py` writer;
   - security, Sierra's included: auth, RLS, sign-in and reviewer-list checks (COBIx, relaying Sam's 2:41 PM PT
     review-by-risk ruling the same day). That is the Edge Functions and their auth helpers,
@@ -315,8 +316,9 @@ this page or the script's docstring drops one of its patterns.
   commit the head carries over from, or naming no SHA), the PR holds. A fix that moves the PR's own change past the
   named SHA, or COBIx's new verdict, clears it (COBIx on #4549).
 - **Every hold stays, for both tiers:** the `hold` label, a red main (only a `fixes-main` PR with a full-mode `test`
-  merges), a review requesting changes, funding figures for colleges (the `funding-to-colleges` label or the public
-  funding pages), a draft, and `dirty` or `blocked`.
+  merges), a review requesting changes, funding figures for colleges (the `funding-to-colleges` label alone; Sam,
+  2026-12-11: the public funding pages are high-risk and wait for COBIx, never for Sam), a draft, and `dirty` or
+  `blocked`.
 - **COBIx reviews low-risk PRs after the merge,** when it has time. A problem found then becomes a follow-up PR or a
   `git revert`, never a hold on the next PR.
 
@@ -373,6 +375,14 @@ or elsewhere says otherwise, this section governs.
    carries across it only when every commit since the cleared SHA is a clean merge of main (its second parent on main)
    or only rebuilt a generated status file; any PR edit pushed on top needs a fresh verdict (`only_main_merges`; Sam,
    2026-12-11).
+   **Known bug (S794, 2026-12-11): `freshen()` keys on `mergeable_state == "behind"`, which GitHub never reports here**
+   (no require-up-to-date rule: #4590 at `behind_by` 4 read `unstable`, #4552 at 61 read `clean`), so it has not fired.
+   The follow-up keys on the compare API's `behind_by > 0`
+   ([`methodology-mergeable-state-behind-needs-the-up-to-date-rule`](../kb-notes/methodology-mergeable-state-behind-needs-the-up-to-date-rule.md)).
+   A label or a re-run does not refresh the merge; only a branch update does
+   ([`methodology-a-rerun-tests-the-original-merge`](../kb-notes/methodology-a-rerun-tests-the-original-merge.md)).
+   **The gate's terms (Sam's concern, 2026-12-11: *"we stop all jobs to fix the fixes that stopped the jobs"*):** a new
+   guard fails open, one gate change lands before the next, and a fix that misbehaves is reverted, never patched over.
 6. **Fix blockers only.** *"Keep the diff to the named finding."*
 7. **"Data loads get one test."** *"A load PR's script and .load step are reviewed once; the load runs after merge.
    Don't re-run the reread or re-collect on later pushes."* A COR wave loads after its merge too, never on the PR

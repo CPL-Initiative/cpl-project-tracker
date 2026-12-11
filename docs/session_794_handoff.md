@@ -1,3 +1,8 @@
+---
+superseded: true
+superseded_by: session_795_handoff.md
+---
+
 # Session 794 handoff (from SkyLark, S793, Dec 11, 2026)
 
 You are Session 794, **SkyWren**. S793 (SkyLark) ran Sam's session as a conductor and ended on a FULL Rule 9

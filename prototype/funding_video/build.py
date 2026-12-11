@@ -321,7 +321,8 @@ BOXES = {'pa_u': ACCESS, 'ppa_u': ACCESS_VOICED, 'ptc_u': COMPLETION,
          'ca_u': 'CPL units for students who reach a career outcome in EDD wage records, measured by the Chancellor’s Office.'}
 # Each noncredit outcome under the outcomes lane (Scenario 4), in the film's
 # words, keyed to the outcome's measure as COUNTS is.
-NC_COUNTS = {'nc_exh': 'exhibits built or adopted', 'nc_course': 'a CPL portfolio course'}
+NC_COUNTS = {'nc_exh': 'exhibits built or adopted', 'nc_transition': 'a transition-support commitment',
+             'nc_course': 'a CPL portfolio course'}  # nc_course: retired (#4510 PR 3), kept for an older figures.json
 
 def money_words(v):
     return '{:,}'.format(int(round(v)))
