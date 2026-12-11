@@ -1,0 +1,25 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-11_s793_subjects_musc_unfold_pointers.sql",
+ "name": "s793_subjects_musc_unfold_pointers",
+ "version": "20261211185922",
+ "sha256": "856f3db01263e4f5ff82cca2e643e6fce0d5a19b49ac2c71e5200649819e197e",
+ "run": "48852834554",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.kb_curation": 3
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.kb_curation": "public.kb_curation_backup_m20261211185922"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[{\"deleted\":[{\"field\":\"merge_into\",\"value\":\"MUSI M1590\",\"course_id\":\"MUSI M10QL\",\"reviewed_at\":\"2026-06-13T17:47:56.243497+00:00\",\"validated_at\":null,\"validated_by\":null,\"reviewer_email\":\"automerge-titlelane-v1@bot\",\"reviewer_label\":\"automerge-titlelane-v1@bot\"},{\"field\":\"merge_into\",\"value\":\"MUSI M1620\",\"course_id\":\"MUSI M11MU\",\"reviewed_at\":\"2026-06-13T17:47:56.243497+00:00\",\"validated_at\":null,\"validated_by\":null,\"reviewer_email\":\"automerge-titlelane-v1@bot\",\"reviewer_label\":\"automerge-titlelane-v1@bot\"},{\"field\":\"merge_into\",\"value\":\"MUSI M1435\",\"course_id\":\"MUSI M12GY\",\"reviewed_at\":\"2026-06-12T22:47:01.69179+00:00\",\"validated_at\":null,\"validated_by\":null,\"reviewer_email\":\"automerge-v1@bot\",\"reviewer_label\":\"automerge-v1@bot\"}]}]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}
