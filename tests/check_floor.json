@@ -444,6 +444,8 @@
     "library_publish_now.test.js": 43,
     "library_publishing_model.test.js": 75,
     "library_check_footer.test.js": 11,
+    "library_one_draft_bar.test.js": 10,
+    "library_piece_address.test.js": 18,
     "library_qualify_draft.test.js": 39,
     "group_queue.test.js": 36,
     "public_library.test.js": 138,

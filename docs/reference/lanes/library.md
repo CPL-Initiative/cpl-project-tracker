@@ -24,22 +24,21 @@ change except the replace step: the gold view tabs, one 13px size, Find a docume
 the Public tag, the bottom bar with Copy link, the Publish step on `cpl_library_set_public()`, and Ask a session to
 redraft. Replace with a new version opens a panel that says the step ships in PR B, which holds the database work.
 
-**LIVE (S780, #4332, #4334, #4337): the Innovation Showcase pages.** `library/cpl-innovation-showcase/` and `library/my-cpl-story/` (37 stories, Caladea self-hosted), built by `scripts/innovation_showcase/build.py` (`--check` in tests); figures read at build time, programs with CPL from `pathways_with_cpl.compute()` (2,663 of 20,352; Sam, Dec 7, after COBIx could not correct it on its side). Records `cpl-innovation-showcase` and `my-cpl-story` live in `cpl_library` (cohort `library-showcase-s780@bot`; v3 apply run 47968337220). #4396 and #4397 merged (Sam, Dec 8: star colleges, no *gold*; photos higher). **NEXT (Sam, Dec 8):** each trade shows its top program's units, blocked until `apprenticeship_launch_data.js` lands on `main`. **LIVE (S782, #4384): part B, Replace with a new version, Version history and Restore.** Part A (#4095) is in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S780 checkpoint)*. **Applied (#4387, `e16cf495`):** `supabase-migrate` 48120024046, its receipt reads replace and restore true. **NEXT (part B):** Sam presses Replace on CPL Funding in Motion (`8b406c1c-5834-4018-ab10-b7b54e363bf0`) with the n2 page link. No session makes that swap.
-
-**S789 (2026-12-10):** **Made for** offers Student/Community (Sam; #4502, migrate run 48569641857; the live constraint
-includes `community`). **#4507 merged** (`d2f0f1bc`, builds #4456): *Make the draft* works for suffixed slugs
-(`page_url.mjs`), a failed draft never goes to a session, one primary button per step, titles open the piece, *Open*
-reads *Details*, Replace wording. a11y on its head: every Library view passes. **NEXT:** dispatch `cpl-chat-deploy.yml`
-`function=library-revise-draft confirm=DEPLOY` (the function change is not live until then). **Build order (Sam,
-S789):** #4456 (done), the wash and buttons, full-width bottom sections, upload-only storage (Replace takes a dropped
-file), the hero (after COBIx's assets), topic chips (a new shared table, its governance entry first). COBIx's redesign
-is issue #4501; asked (comment 7589070598) for the per-photo framing table, two fill images and the mock boards.
-**NEXT (#4477, Sam's Dec 9 decision):** a Library web-page copy of Kristen's CPL Student Portal Guide 2027 (a
-SharePoint PDF the a11y check cannot read); Sam wants Kristen to remediate PDFs and PPTs from Google Drive into the
-Library. **Open from S786 and S787:** Sam's magic-link browser check (#4441); the Cerritos record's public summary and
-Publish (#4440); COBIx's non-blocking notes (a signed-in non-reviewer's lock naming sign-in, the README's screenshots
-line, library-publish's globs); the ELL record's `public_topics`, Sam's in the Library tab. The S786 paragraph as it
-stood: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S789 checkpoint)*.
+**S791 (2026-12-10).** **Merged:** #4523 (a new piece drafts whole, a part at a time, with a time-left bar; its
+deploy run by COBIx), #4543 (COBIx's #4523 note, fix 1: a new piece that names an earlier draft drafts in parts from
+the starter, never down the edit path) and #4531 (build step 1 below: the private `cpl-library` bucket, 50 MB, its
+read, add and change policies on the team phrase or a reviewer, no delete, home value `library`; applied through MCP).
+**NEXT:** dispatch `cpl-chat-deploy.yml` `function=library-revise-draft confirm=DEPLOY` for #4543 (S791's deploy was
+denied, so COBIx or Sam runs it), then Sam retries The New Exhibit Module Training Guide. **The redesign (#4501):**
+piece 1, the blue wash and one filled button per step on Add, merged 2026-12-10 23:51Z (#4546, `73f742be`; guard
+`tests/library_add_wash_buttons.test.js`); answer COBIx's question on #4523 (comment 7596691322) with it if not yet
+answered; then the next pieces in the issue's order (full-width bottom sections, the hero after COBIx's assets, topic chips with a new shared table and its
+governance entry first). **#4477 step (2):** the drop saves to the bucket. **Open from S786 to S789:** Sam's
+magic-link browser check (#4441); the Cerritos record's public summary and Publish (#4440); the ELL record's
+`public_topics`, Sam's in the Library tab; Kristen's Student Portal Guide 2027 as a Library web page (#4477). The
+S789 paragraph and the Showcase pages (LIVE S780; NEXT the trades' top-program units, blocked until
+`apprenticeship_launch_data.js` lands; part B's Replace press on CPL Funding in Motion is Sam's) as they stood:
+[`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S792 checkpoint)*.
 
 **The check run, the S735 pitfalls and the publish prefill (#3865):** the check-run paragraph as it stood, verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S765 checkpoint)*.
 
@@ -101,7 +100,7 @@ is a good call!"*, *"this will make the ui simpler as well"*. Capture: `CPLBrain
   reads and adds, nobody deletes from the page (a new version is a new object; `versions` keeps the history). A listed
   public piece keeps its Pages copy as today. Not git: the tracker is public and under the Nov 17 size ruling.
 - **Download** on every record saves the file anywhere (a person's own SharePoint folders, a desktop, an email).
-- **Build order:** (1) the bucket, its policies and the `library` home value (migration, governance map);
+- **Build order:** (1) the bucket, its policies and the `library` home value (migration, governance map; done, #4531);
   (2) the drop saves the file and files the record with home `library`; (3) Download; (4) the intake drops its link
   fields and keeps the one link kind left, a page the Library itself hosts (COBIx on #4504); (5) move the existing records' files that a session can reach (the 29 Google Drive and team rows wait on a
   person's download and drop). **Open:** a size limit for video (other buckets cap at 25 to 50 MB); whether Storage's
@@ -139,10 +138,7 @@ the copy is rerun and committed. The full record moved verbatim to [`docs/librar
   artifact you want to produce."* S790 proposed it to COBIx on #4477 (comment 7594162904): Add to the Library, every
   file remediated at intake, the choice web page (default), remediated file, or both. **NEXT:** COBIx's answer, then
   COBIx's option-1 file route, the single Add view inside the #4501 redesign, one path on every card.
-- **Long pieces draft whole (Sam, 2026-12-10):** *"i want short or long pieces to draft whole, so as long as we have the
-  progress bar showing how long it might take"*. #4523 (COBIx: No blockers on f902c2f7): plan, part and assemble steps;
-  the card's bar names the step and the time left. **NEXT:** merge, deploy `library-revise-draft`, Sam retries the
-  Exhibit Module guide. #4522 (merged, deployed) already says "ran long" in place of the JSON error.
+- **Long pieces draft whole (Sam, 2026-12-10):** live (#4523, #4543); NEXT above. The bullet as it stood: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S792 checkpoint)*.
 - **Library records for the S745 sketches (CPLBrain CLAUDE.md: an artifact made to share gets a record).** PPM
   https://claude.ai/artifact/4rRKYwJaeTwXmfiYQ6DW7v and ASSIST https://claude.ai/artifact/Vi6yN9NUH2cckKJYqt7KxQ, home
   `web`, sources in `CPLBrain/04-projects/cpl-initiative/connections/`, through a committed receipt; private until Sam
@@ -164,15 +160,9 @@ the copy is rerun and committed. The full record moved verbatim to [`docs/librar
 - **The Veteran map and the Fact Sheet's public header** (minor NEXT: the vault's `header.html` lacks `aria-current`): verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S745 checkpoint)*.
 - Five shipped records (Revise from the card, S577; the Catalog in the Share menu, #2826; ELL IET Version 5 public; Version 5 in the library look and the dated public cards; the card's quick
   revise, #2824) moved verbatim to [`docs/library_lessons.md`](../../library_lessons.md), *Moved from the lane (SkyLoop)*.
-- **Four open rows, each waiting on a person (S650; DECIDED `d-library-four-wait-on-people-s650`).** Ally Barker's
-  "How to confirm and qualify for CPL funding": Draft 2 (`b18c5759`, S647, #3216) is stored on `...mwdvs6l1`, her card,
-  and waits on her *Publish it*; `...mwdv9pl5` is its superseded duplicate, and retiring it is her press. Receipt
-  `kb/receipts/cpl_library_s647_how-to-confirm-and-qualify-for-cpl-funding-mwdvs6l1.sql` (its `_rollback.sql` restores
-  from `cpl_library_history`). "Adding CPL Coordinator & Noncredit Lead to MAP" (`...mwauxci5`) has ready draft
-  `7a26c199` (2026-11-12 18:04Z), which answers her note (the MAP login link, the two role names bold, *Open Ambassador
-  Module*, pictures 25% smaller); pictures 4, 5 and 14 show names or emails and need covering before it publishes. IACA's
-  `regen` (`iaca-mvpmcjyl`, Crystal Nasio) waits on her file, a SharePoint deck a session cannot read. ELL IET reads
-  33,971 of Sierra's 34,000 characters. The paragraph as it stood: lessons, *Moved from the lane (S650 checkpoint)*.
+- **Four open rows, each waiting on a person (S650; DECIDED `d-library-four-wait-on-people-s650`):** Ally Barker's
+  Draft 2 waits on her *Publish it*; the MAP roles guide's pictures 4, 5 and 14 need covering; IACA waits on Crystal
+  Nasio's file. The paragraph as it stood: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S792 checkpoint)*.
 - **The Microsoft 365 connector bullet** (superseded by upload only, S789): verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S789 checkpoint)*.
 - **PR 2, the move (call 5):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/library.md (S787 checkpoint)*.
 - The noncredit visual's bullet (published 2026-11-06) moved verbatim to [`docs/library_lessons.md`](../../library_lessons.md), *Moved from the lane (S605)*.

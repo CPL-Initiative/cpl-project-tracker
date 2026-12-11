@@ -51,8 +51,8 @@ before you commit, and print the lengths, not the rows. Hand the conductor the r
 
 ## Before the commit
 
-`python3 kb/_build_docs_index.py`; `git add -A`; `CPL_VAULT_ROOT=/home/user/CPLBrain bash scripts/check_generated.sh`
-and read its last line. End the commit message with the two trailer lines from the brief
+`python3 kb/_build_docs_index.py`; `git add -A`; `python3 kb/_build_docs_index.py --check` (a docs-only change).
+Run `CPL_VAULT_ROOT=/home/user/CPLBrain bash scripts/check_generated.sh` before a push only when the push changes `kb/*.py`, a generator script or `kb/status/`; for a docs-only change run `python3 kb/_build_docs_index.py --check`; otherwise push and let CI's lints job catch problems (Sam, 2026-12-10). Read the last line of whichever runs. End the commit message with the two trailer lines from the brief
 (`Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` and `Claude-Session: <the brief's link>`). Push with
 `-u origin`, open a draft PR whose body ends with the footer the brief gives.
 

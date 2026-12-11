@@ -147,7 +147,9 @@ already decided about files you read), **exhibit-canonicalization**
    `/checkpoint` above 6** — run it, never offer it (Sam, 2026-09-09):
 
        H=$(ls docs/session_*_handoff.md | sort -V | tail -1)
-       git rev-list --count $(git log -1 --format=%H -- "$H")..HEAD
+       git log --format=%an $(git log -1 --format=%H -- "$H")..HEAD | grep -vc 'github-actions'
+
+   Only human commits count (Sam, 2026-12-10): `github-actions` commits never trip it.
 
    **Run `/checkpoint`; do not improvise one from memory** — an improvised
    checkpoint names a few of its artifacts and still reads as complete. **The
@@ -473,8 +475,9 @@ against, and the toggle history are in
   artifacts; merge, then dispatch `daily-dashboard.yml` and let the runner
   publish. Generated-file conflicts are never resolvable by picking sides.
   Manual artifact commits only when the workflow itself is broken.
-- **Always watch PRs.** Subscribe to activity and follow through — fixing
-  small/clear issues, asking when ambiguous — until merged or closed.
+- **Watch PRs by need (Sam, 2026-12-10).** Subscribe only to a PR waiting on a COBIx verdict, and unsubscribe at
+  merge. Check every other PR once per turn with the search `commenter:cobi-cto updated:>=<today>`; fix small, clear
+  issues and ask when ambiguous, until merged or closed.
 - **The COBIx merge workflow merges; sessions do not (Sam, 2026-12-03, 11:30 AM PT, with `MERGE_BOT_TOKEN`).**
   `cobix-merge.yml` sweeps on each cobi-cto comment, each session Ready comment and each JS tests run, with a backstop
   cron; never race it with a session merge. A session posts "Ready for COBIx review on <head SHA>" once `test` passes on its head, and names
@@ -622,8 +625,9 @@ Read that before a UI rework, a First Light artifact, or a table layout.
   under `tests/` (`npm test`; `tests/run.js` auto-discovers `tests/*.test.js`).
   Never a throwaway `/tmp` test — make it guard the *failure mode*. CI's
   `js-tests.yml` is **non-required** and never gates merge-on-green.
-- **`git add`, then `bash scripts/check_generated.sh`, is the last thing before
-  a push** — `npm test` covers none of CI's generator `--check` steps.
+- **Run `bash scripts/check_generated.sh` before a push only when it changes `kb/*.py`, a generator script or
+  `kb/status/` (Sam, 2026-12-10).** A docs-only push runs `python3 kb/_build_docs_index.py --check`. Otherwise push
+  and let CI's lints job catch it; `npm test` covers neither.
 - **New CSS uses `var(--token)`, never a raw hex.** Missing role → add a token,
   in **both** HTMLs (Rule 4). Derived tints get their own tokens.
 - **Prefer injecting tab CSS from the tab's JS** (the `ensureCerScopeCss()`

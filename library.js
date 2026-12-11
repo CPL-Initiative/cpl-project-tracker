@@ -212,7 +212,9 @@
     bar: null, barH: null, full: false, pubDraft: null, pubFields: null, job: null, drafting: null, draftJob: null, cfilter: "all", pubOnly: false,
     // Replace with a new version (S782): the panel's draft ({ id, url, label, note, by, title, err }) and its settings
     // (kb/reference/library_replace_config.json; null until read, false when it could not be read).
-    rep: null, repCfg: null
+    rep: null, repCfg: null,
+    // A piece address (#library/piece/<id>) read as the tab opens, held until the list loads, then cleared: never stored.
+    arrivePiece: null
   };
 
   // ── storage + headers ───────────────────────────────────────────────────────
@@ -391,12 +393,32 @@
     return h[0] === "library" && h[1] === "cards" ? "cards" : "list";
   }
   function viewHash(v) { return v === "kb" ? KB_HASH : v === "cards" ? "#library/cards" : "#library"; }
+  // A piece has an address of its own, #library/piece/<id> (Sam, 2026-12-10: "i published the new exhibit guide view to
+  // the private library but don't see how to share a link with the team"). The record's id names it, since a slug can
+  // change with Edit details; a slug in the address opens the piece too. It opens the List with the piece in the bar.
+  function pieceFromHash() {
+    var h = (window.location.hash || "").replace(/^#/, "").split("/");
+    if (h[0] !== "library" || h[1] !== "piece" || !h[2]) return null;
+    try { return decodeURIComponent(h[2]); } catch (e) { return h[2]; }
+  }
+  function pieceHash(r) { return "#library/piece/" + encodeURIComponent(r.id); }
+  function openArrival() {
+    var key = state.arrivePiece;
+    if (!key || !state.rows) return;
+    state.arrivePiece = null;
+    var r = state.rows.filter(function (x) { return x.id === key || (x.slug && x.slug === key); })[0];
+    if (r) openBar(r.id, "view");
+    else say("The link names a piece that is not in the Library now; it may have been retired. The list below shows every piece.");
+  }
   function setView(v, writeHash) {
     state.view = v === "kb" || v === "cards" ? v : "list";
     if (writeHash) { try { window.history.replaceState(null, "", viewHash(state.view)); } catch (e) { /* a sandboxed frame */ } }
     render();
   }
-  if (window.CPL_SESSION && window.CPL_SESSION.viewAddress) window.CPL_SESSION.viewAddress("library", function () { return viewHash(state.view).replace(/^#/, ""); });
+  if (window.CPL_SESSION && window.CPL_SESSION.viewAddress) window.CPL_SESSION.viewAddress("library", function () {
+    var r = state.bar && byId(state.bar.id);
+    return (r ? pieceHash(r) : viewHash(state.view)).replace(/^#/, "");
+  });
   function collegeSlug(name) {
     return String(name || "").toLowerCase().replace(/\s+college$/, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "college";
   }
@@ -847,7 +869,7 @@
       state.rows = Array.isArray(rows) ? rows : [];
       return Promise.all([loadChecks(), loadReplaceConfig()]);
     }).then(function () {
-      state.loading = false; render();
+      state.loading = false; openArrival(); render();
     }).catch(function (e) {
       state.rows = null; state.loading = false;
       state.error = "The Library could not be read (" + (e && e.message ? e.message : "cpl_library") + "). Nothing is shown rather than a partial list.";
@@ -1590,7 +1612,8 @@
   }
   // The card's message line, and Try again under a draft that failed (Sam, #4456).
   function msgHtml(r) {
-    // A new piece drafting a part at a time shows its bar here, on the card, as well as in the bottom bar.
+    // A new piece drafting a part at a time shows one bar on the card, here under Make the draft (Sam, 2026-12-10: "Keep
+    // only the one under Make the draft."); the card opened in the bottom bar shows this same one and no second copy.
     if (state.draftJob && state.draftJob.id === r.id) return draftJobProgress(state.draftJob) +
       (state.msgFor === r.id && state.message ? '<p class="lib-msg" role="status">' + esc(state.message) + "</p>" : "");
     if (!(state.msgFor === r.id && state.message && !pubActive(r))) return "";
@@ -1606,7 +1629,7 @@
     rememberAuthor(by);
     var h = headers({ "Content-Type": "application/json" }), tok = reviewerToken();
     if (tok && !teamPhrase()) h.Authorization = "Bearer " + tok;
-    state.busy = true; state.drafting = id; state.retryFor = null; sayOn(id, (lead ? lead + " " : "") + (isNewPiece(r) ? "Claude is drafting " + r.title + " from its brief and documents." : "Claude is drafting the changes to " + r.title + ".") + " This takes about a minute."); render(); focusState(id);
+    state.busy = true; state.drafting = id; state.retryFor = null; sayOn(id, (lead ? lead + " " : "") + (isNewPiece(r) ? "Claude is drafting " + r.title + " from its brief and documents." : "Claude is drafting the changes to " + r.title + ". This takes about a minute.")); render(); focusState(id);
     var run = isNewPiece(r) ? draftInParts(id, by, h) : window.fetch(REVISE_DRAFT_URL, { method: "POST", headers: h, body: JSON.stringify({ id: id, by: by }) })
       .then(function (res) { return res.json().then(function (j) { return { ok: res.ok, j: j || {} }; }); });
     return run
@@ -4173,13 +4196,16 @@
   var FIND_PLACEHOLDER = "Find a document, or drop a file";
   var COPY_TOAST = "Link copied to clipboard";
   var TEAM_NOTE = "Team only until published. People need the phrase to open it.";
+  var SHARE_NOTE = "Copy link gives the team a link to this piece; they need the phrase.";
   var SAFE_WORDS = "I was careful and only the appropriate staff contact details were included and no student data is included.";
   var BAR_MIN = 160, BAR_STEP = 24;
   var toastTimer = null;
   function inBar(r) { return !!(r && state.bar && state.bar.id === r.id); }
-  function pageLink() {
+  // Copy link copies the piece's own address, public or team only, so the link opens that piece in the bar; a
+  // team-only piece asks for the phrase first, and sign-in returns to the same address.
+  function pageLink(r) {
     var l = window.location;
-    return l.origin + l.pathname + l.search + viewHash(state.view);
+    return l.origin + l.pathname + l.search + (r ? pieceHash(r) : viewHash(state.view));
   }
   function barWord(attr, id, label, title) {
     return '<button type="button" class="lib-word" ' + attr + '="' + esc(id) + '">' + esc(label) + (title ? '<span class="lib-vh"> ' + esc(title) + "</span>" : "") + "</button>";
@@ -4220,7 +4246,7 @@
       '<span class="lib-toast" role="status" id="lib-toast-' + where + '"></span></span>';
   }
   function barCopy(btn) {
-    var url = pageLink(), toast = btn.parentNode && btn.parentNode.querySelector(".lib-toast");
+    var url = pageLink(byId(btn.getAttribute("data-barcopy"))), toast = btn.parentNode && btn.parentNode.querySelector(".lib-toast");
     var done = function () {
       if (!toast) return;
       toast.textContent = "";
@@ -4273,7 +4299,9 @@
     return mine && j.err ? '<p class="lib-msg err" role="alert">' + esc(j.err) + "</p>" : progressHtml("publish", 1);
   }
   function redraftProgress(r) {
-    if (state.draftJob && state.draftJob.id === r.id) return draftJobProgress(state.draftJob);
+    // A part-at-a-time draft's bar sits on the card, under Make the draft (msgHtml), never a second copy up here (Sam,
+    // 2026-12-10). A new piece drafts in parts, so its message leaves the time to the bar.
+    if (state.draftJob && state.draftJob.id === r.id) return "";
     var rs = regenState(r);
     if (!rs) return "";
     if (rs === "ready" || rs === "approved") {
@@ -4634,7 +4662,7 @@
       '<div class="lib-bhead"><h3 class="lib-bt" id="lib-bar-t" tabindex="-1">' + esc(r.title) + publicTag(r) + "</h3>" +
         '<div class="lib-bacts">' + (r.url ? barWord("data-barfull", r.id, "Open full page", "of " + r.title) : "") + copyCtl(r, "bar") +
         barWord("data-barclose", r.id, "Close", "the bar for " + r.title) + "</div></div>" +
-      (r.public_listed ? "" : '<p class="lib-bnote">' + esc(TEAM_NOTE) + "</p>") +
+      (r.public_listed ? "" : '<p class="lib-bnote">' + esc(TEAM_NOTE + " " + SHARE_NOTE) + "</p>") +
       '<div class="lib-bbody">' + metaLine(r, true) + (words ? '<div class="lib-bwords">' + words + "</div>" : "") + own +
         publishProgress(r) + redraftProgress(r) +
         (mode === "publish" ? barPubForm(r) : mode === "replace" ? replacePanel(r) : "") +
@@ -4657,7 +4685,7 @@
     return '<section class="lib-fbar" id="lib-full" aria-labelledby="lib-full-t">' +
       '<div class="lib-bhead"><h3 class="lib-bt" id="lib-full-t" tabindex="-1">' + esc(r.title) + publicTag(r) + "</h3>" +
         '<div class="lib-bacts">' + copyCtl(r, "full") + barWord("data-fullclose", r.id, "Close", "the full page of " + r.title) + "</div></div>" +
-      (r.public_listed ? "" : '<p class="lib-bnote">' + esc(TEAM_NOTE) + "</p>") +
+      (r.public_listed ? "" : '<p class="lib-bnote">' + esc(TEAM_NOTE + " " + SHARE_NOTE) + "</p>") +
       '<div class="lib-bbody">' + metaLine(r, true) +
         (r.summary ? '<p class="lib-summary">' + esc(r.summary) + "</p>" : "") +
         (r.for_kind ? "<p>Made for: " + esc(forLine(r)) + "</p>" : "") +
@@ -5518,6 +5546,7 @@
     wire(root);
     ensureSierraBar();
     state.view = viewFromHash();
+    state.arrivePiece = pieceFromHash();
     return load();
   }
 
@@ -5552,7 +5581,7 @@
     _requestText: requestText,
     _sourcesText: sourcesText,
     _ensureSierraBar: ensureSierraBar,
-    _pageLink: pageLink, _safeWords: SAFE_WORDS, _copyToast: COPY_TOAST, _teamNote: TEAM_NOTE,
+    _pageLink: pageLink, _safeWords: SAFE_WORDS, _copyToast: COPY_TOAST, _teamNote: TEAM_NOTE, _shareNote: SHARE_NOTE,
     _replaceConfigUrl: REPLACE_CONFIG_URL, _currentVersion: currentVersion
   };
 })();

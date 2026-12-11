@@ -599,3 +599,36 @@ Deploying, Live (only once the page's own address answers), or Failed with the f
 ## Moved from docs/INDEX.md Update history (S789 checkpoint)
 
 - 2026-12-08 (S781 SkyPipit, Sam's session, full checkpoint): #4343 (hunt rows), #4345 (WEXP A2 applied, run 48009079867), #4346 (fixes-main, the ruled white background), #4347 (59 nosubj picks), #4348 (showcase rebuild in the daily build) merged; #4350 and #4351 cleared. Lane `common-subjects-reference`; Pipeline re-mint card; handoff 782.
+
+## Moved from lanes/program-requirements-harvest (S792 checkpoint)
+
+**Collect by Jan 15 (Sam's target; the plan on #4453, comment 7558313258, S786):** at the observed rates no type closes by Jan 15; proposed weekly targets 300 programs, 8,000 SLO and objective courses, 900 PLOs; seven night-run config follow-ups are listed on the comment. Headline 01:2xZ 2026-12-10: 20,282 Active, 15,789 complete, 118 colleges; slo_courses 46,810. S787's Delta and Monterey Peninsula loads (#4458, #4459) and the receipt-commit pitfall: [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/program-requirements-harvest (S788 checkpoint)*, and lessons, *S787*. **Live counts follow a load (S788):** MPC and Delta read SLOs 0 because live counts were read at 09:43Z, before their loads; harvest-gap-census run 48436830354 (`d6e5ac3d`) puts MPC at 928 and Delta at 874 SLO courses, group A. **#4471** (merged, `fdbf758a`) runs harvest-gap-census after every "Course outcomes load"; COBIx's follow-up, a small PR: check (8) also asserts live-counts' `if` is main-only. **Source found, not loaded (#4472, merged, `a6182499`):** COBIx's 472-record `college_collection_paths` registry in `kb/reference/`; `kb/_cor_source_found.py` builds `kb/reference/cor_source_found.json` (25 colleges); COR still needed files them as group M `source_found` (locally I `none_found` 22 to 8, M 0 to 17); Collect hunts kind `outline_source_found` (19 rows, owner "COBI (load PR)"). It is step 1 of COBIx's freshness spec on #4455; **NEXT** items 3 to 6 (a shared "source known" helper, `loaded()` on live SLOs for the SBCC misfiled receipt, an inputs freshness block, a PR-template line), and COBIx's follow-up: carry the record's own evidence string beside the note pointer. **NEXT:** #4449's readers for Cuyamaca, Sierra and San Mateo, five sampled courses per college first.
+
+**Outlines loaded Dec 10 (S788n):** Butte 1,238 rows, Sequoias 1,381, San Jose City 603, Santa Barbara City 2,713 (#4484, #4488, #4492, #4496); Clovis's read 48546903287 loads next ([night](../../session_788n_2026-12-10b.md)).
+
+From the lane's NEXT, item (0), as it stood:
+
+(0) Standing, each with its slug: lessons, *Moved from the lane (S750 checkpoint)*, *(S748 checkpoint)* and *(S742 checkpoint)*, NEXT (0), and [`conductor_mode`](../conductor_mode.md). The ones that bite first: never force a re-extraction blind (`d-rccd-pilot-no-blind-force-s671`) and never rerun a read or a load whose result is unexplained (`d-west-valley-no-blind-rerun-s727`); read a PR's whole thread before its merge or any apply of a file it carries (`p-apply-before-thread-read-s685`); since #4047 (S761) a PR never commits `commons_data.json` or its sidecars, main builds them; the conductor alone writes `.apply`, after an APPLY verdict and a clean pre-read, on its own apply branch (`d-conductor-owns-applies-s720`, `d-applies-on-own-branch-s742`); a paid read goes on a sibling branch (`p-paid-read-on-sibling-avoids-cancel-s742`); a worker's push counts once `git ls-remote` shows its head (`p-worker-push-proved-by-ls-remote-s731`). S748's and S750's standing lessons: there, too.
+
+## Moved from lanes/commons.md (S792 checkpoint)
+
+**LIVE (#4307, `4c8ee658`; #4323, `5c24b10e`; S779): Gavilan's PDF outlines loaded.** Read 47839879771, load run
+47919429196, receipt `kb/receipts/course_outcomes_gavilan_47919429196.json`: 1,014 inserted (545 SLO, 469 objective),
+13 skipped; a live SELECT (21:3xZ) finds 1,014 rows with that read run, all `pdf_outline_read` at confidence 90. The
+cut lives in `kb/_course_outcomes_pdf_cut.py`; `commons_cor_still_needed` accepts outlines that print none (Citrus).
+The 13 skips (11 C-numbered common courses, SPAN 23, PHIL 23 cut by `pdf_items_cut`) sit on
+`hunt-courses-gavilan-pdf-outlines-skipped` (recheck 2026-12-12). Undo:
+`select public.course_outcomes_delete_by_flag('pdf_outline_read', true)` (confirms 1,014 ids), then `false`.
+**Sam's ruling (Dec 7, 8:20 AM PT, relayed by COBIx on #4307):** Citrus
+SLOs on hold; objectives only, from its public CourseLeaf outlines. **LIVE (S782, #4370, #4386): Citrus objectives
+loaded,** 972 rows (6,967 objectives at 972 of 1,029 courses, 0 SLOs), load run 48100000869, receipt
+`kb/receipts/course_outcomes_citruscollege_48100000869.json` with its live SELECT (ids 116775 to 117746);
+`hunt-courses-citrus-objectives-load` retired. **LIVE (S783, #4389, #4390): 29 common-number courses** read from the catalog's C-less addresses, load run 48123222618, ids 117747 to 117775, live SELECT on the receipt; #4390 merged (`ecce8cd5`). **NEXT (Citrus):** 22 codes stay on `hunt-courses-citrus-common-number-404s` (recheck 2026-12-15) with reasons; `hunt-courses-citrus-outline-stubs` (6 pages).
+**MERGED (#4418, S785, issue #4409): the Simple Syllabus reader** (`kb/_simple_syllabus_read.py`), one syllabus per course (Sam, Dec 8 PM). Read 48193440338: Cerritos 930 courses (917 with SLOs, 30 with objectives; dry run 947 rows), Fresno City 1,424 (1,421 SLOs, 1,418 objectives; dry run 2,839 rows); person lines cut, `person_free` stops any. **LIVE (#4420 merged 06:30Z Dec 9; #4423 marks the failed run's rollback do-not-run):** Cerritos 947 rows (run 48207785293), Fresno City 2,839 (run 48208170496), live SELECT on each receipt; Cerritos left `queue.json`. `source_kind` admits only course_outline, catalog, other (test 12). Citrus SLOs wait on a CourseLeaf API (Sam, Dec 8, 2:15 PM PT): `hunt-courses-citrus-slos-wait-courseleaf-api`, recheck 2027-03-09.
+**Known, not addressed:** the nightly Commons click-through check has failed every night since Dec 1
+(`#coci-lookup/list/nomid`, `#exhibits/list/nosubj`); it is a scheduled monitor, not the merge gate. **Needs a
+person:** delete the never-merge branch `claude/priority-list-screens` (head 5165a8249) on GitHub.
+
+## Moved from docs/INDEX.md Update history (S792 checkpoint)
+
+- 2026-12-08 (S782 SkyWombat, Sam's session, light checkpoint at start): the web session took the S782 queue over from the phone session (which finishes #4369 and #4370); `main` red behind #4382. No lane moved; handoff 783.

@@ -595,3 +595,37 @@ costs.
 The S786 paragraph (S789 checkpoint):
 
 **S786 (2026-12-09):** #4441 (#4417): a reviewer's magic-link sign-in opens the Library without the team phrase; Sam's browser check is open. #4442: `scripts/library_check.py` reads a showcase record's page by its url, showcase folder only, 24px targets (#4415). #4440: Cerritos showcase Rev 52; Sam owes the Cerritos record's public summary and Publish. **DONE: #4457 merged (17:11Z):** the ELL Healthcare Pathways v2 draft at `library/ell-healthcare-pathways-cpl-starting-points-v2-draft/`; its receipt ran 17:11:56Z, 1 row. **NEXT (COBIx, non-blocking):** a signed-in non-reviewer's lock, its text naming sign-in; the README's screenshots line; library-publish's globs. **S787:** Sierra finds a hosted piece by its page text when no title matches (#4462, [Sierra lane](sierra-retrieval-corpus.md)); the guard refused a session's write of the ELL record's empty `public_topics`, so Sam adds them in the Library tab.
+
+## Moved from the lane (S792 checkpoint, 2026-12-10)
+
+**LIVE (S780, #4332, #4334, #4337): the Innovation Showcase pages.** `library/cpl-innovation-showcase/` and `library/my-cpl-story/` (37 stories, Caladea self-hosted), built by `scripts/innovation_showcase/build.py` (`--check` in tests); figures read at build time, programs with CPL from `pathways_with_cpl.compute()` (2,663 of 20,352; Sam, Dec 7, after COBIx could not correct it on its side). Records `cpl-innovation-showcase` and `my-cpl-story` live in `cpl_library` (cohort `library-showcase-s780@bot`; v3 apply run 47968337220). #4396 and #4397 merged (Sam, Dec 8: star colleges, no *gold*; photos higher). **NEXT (Sam, Dec 8):** each trade shows its top program's units, blocked until `apprenticeship_launch_data.js` lands on `main`. **LIVE (S782, #4384): part B, Replace with a new version, Version history and Restore.** Part A (#4095) is in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S780 checkpoint)*. **Applied (#4387, `e16cf495`):** `supabase-migrate` 48120024046, its receipt reads replace and restore true. **NEXT (part B):** Sam presses Replace on CPL Funding in Motion (`8b406c1c-5834-4018-ab10-b7b54e363bf0`) with the n2 page link. No session makes that swap.
+
+**S789 (2026-12-10):** **Made for** offers Student/Community (Sam; #4502, migrate run 48569641857; the live constraint
+includes `community`). **#4507 merged** (`d2f0f1bc`, builds #4456): *Make the draft* works for suffixed slugs
+(`page_url.mjs`), a failed draft never goes to a session, one primary button per step, titles open the piece, *Open*
+reads *Details*, Replace wording. a11y on its head: every Library view passes. **NEXT:** dispatch `cpl-chat-deploy.yml`
+`function=library-revise-draft confirm=DEPLOY` (the function change is not live until then). **Build order (Sam,
+S789):** #4456 (done), the wash and buttons, full-width bottom sections, upload-only storage (Replace takes a dropped
+file), the hero (after COBIx's assets), topic chips (a new shared table, its governance entry first). COBIx's redesign
+is issue #4501; asked (comment 7589070598) for the per-photo framing table, two fill images and the mock boards.
+**NEXT (#4477, Sam's Dec 9 decision):** a Library web-page copy of Kristen's CPL Student Portal Guide 2027 (a
+SharePoint PDF the a11y check cannot read); Sam wants Kristen to remediate PDFs and PPTs from Google Drive into the
+Library. **Open from S786 and S787:** Sam's magic-link browser check (#4441); the Cerritos record's public summary and
+Publish (#4440); COBIx's non-blocking notes (a signed-in non-reviewer's lock naming sign-in, the README's screenshots
+line, library-publish's globs); the ELL record's `public_topics`, Sam's in the Library tab. The S786 paragraph as it
+stood: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S789 checkpoint)*.
+
+- **Long pieces draft whole (Sam, 2026-12-10):** *"i want short or long pieces to draft whole, so as long as we have the
+  progress bar showing how long it might take"*. #4523 (COBIx: No blockers on f902c2f7): plan, part and assemble steps;
+  the card's bar names the step and the time left. **NEXT:** merge, deploy `library-revise-draft`, Sam retries the
+  Exhibit Module guide. #4522 (merged, deployed) already says "ran long" in place of the JSON error.
+
+- **Four open rows, each waiting on a person (S650; DECIDED `d-library-four-wait-on-people-s650`).** Ally Barker's
+  "How to confirm and qualify for CPL funding": Draft 2 (`b18c5759`, S647, #3216) is stored on `...mwdvs6l1`, her card,
+  and waits on her *Publish it*; `...mwdv9pl5` is its superseded duplicate, and retiring it is her press. Receipt
+  `kb/receipts/cpl_library_s647_how-to-confirm-and-qualify-for-cpl-funding-mwdvs6l1.sql` (its `_rollback.sql` restores
+  from `cpl_library_history`). "Adding CPL Coordinator & Noncredit Lead to MAP" (`...mwauxci5`) has ready draft
+  `7a26c199` (2026-11-12 18:04Z), which answers her note (the MAP login link, the two role names bold, *Open Ambassador
+  Module*, pictures 25% smaller); pictures 4, 5 and 14 show names or emails and need covering before it publishes. IACA's
+  `regen` (`iaca-mvpmcjyl`, Crystal Nasio) waits on her file, a SharePoint deck a session cannot read. ELL IET reads
+  33,971 of Sierra's 34,000 characters. The paragraph as it stood: lessons, *Moved from the lane (S650 checkpoint)*.

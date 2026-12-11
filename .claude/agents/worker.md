@@ -26,8 +26,8 @@ disagree, the brief wins only where it says so in words ("post a comment on #N")
   or `--depth=1` when history is not needed. Never a full clone.
 - **No repository copies.** Scratch files go in a new subfolder of the scratchpad; run Python that reads them with
   `python3 -I`.
-- **Before every commit:** `git add`, then `CPL_VAULT_ROOT=/home/user/CPLBrain bash scripts/check_generated.sh`, and
-  read its last line. A builder it names (`python3 kb/_build_docs_index.py` and others) runs, and its output joins
+- **Before every commit:** `git add`. Run `CPL_VAULT_ROOT=/home/user/CPLBrain bash scripts/check_generated.sh` before a push only when the push changes `kb/*.py`, a generator script or `kb/status/`; for a docs-only change run `python3 kb/_build_docs_index.py --check`; otherwise push and let CI's lints job catch problems (Sam, 2026-12-10). Read its last
+  line. A builder it names (`python3 kb/_build_docs_index.py` and others) runs, and its output joins
   the commit. The dependency map is the exception: do NOT run `kb/_build_dependency_map.py` or commit its output;
   one job on `main` rebuilds it after each merge (Sam, 2026-11-18).
 - **When `main` moves under an open PR, leave it (Sam, 2026-12-03).** A cleared PR merges as it stands; merge `main`

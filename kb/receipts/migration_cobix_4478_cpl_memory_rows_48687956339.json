@@ -1,0 +1,25 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-10_cobix_4478_cpl_memory_rows.sql",
+ "name": "cobix_4478_cpl_memory_rows",
+ "version": "20261211011617",
+ "sha256": "09744c4005eb14093572dc639e1cc56848d68741089d3e4a6fa376f58371e1f8",
+ "run": "48687956339",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.cpl_memory": 3
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.cpl_memory": "public.cpl_memory_backup_m20261211011617"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}
