@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-10T16:04:25Z",
-  "session": 789,
-  "moniker": "SkyKestrel",
+  "written_at": "2026-12-11T05:33:37Z",
+  "session": 793,
+  "moniker": "SkyLark",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_790_handoff.md",
+  "handoff": "docs/session_794_handoff.md",
   "next_step": {
-    "title": "Read outlines at Cuyamaca, Sierra and San Mateo",
-    "text": "The readers from pull request 4449 sample five courses at each of the three colleges first, then read and load the rest; the follow-ups from pull requests 4471 and 4472 and the spec's items 3 to 6 from issue 4455 come next."
+    "title": "Read and load Chaffey's outlines",
+    "text": "Once pull request 4582 (the course title fix) merges, rerun the five-course trial on a fresh branch, then read every Active outline and load it with a dry run first, a receipt and a live count; then apply Calbright's catalog records after the MUSC apply."
   },
   "round": {
     "_what": "The Programs job's current round of Sam's rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,10 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-11T05:35:00Z",
+      "text": "Sam's session 793 merged Chaffey's outline reader (pull request 4570; its five-course trial read the SLOs right and found a course title fix, 4582) and Calbright's 2026-27 catalog (4571: 50 program outcomes, clock hours, Data Analysis 42338; the IT Support Program pairs with 38573). COR wave w2a loaded and w2b was dispatched."
+    },
     {
       "at": "2026-12-10T15:45:00Z",
       "text": "Sam's session 789 worked on Sierra's privacy and the Library; the harvest's tables did not move. Sierra's stored chats were scrubbed of contact emails, and the Library now takes uploaded files only."
