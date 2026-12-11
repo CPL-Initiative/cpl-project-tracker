@@ -160,7 +160,11 @@ CATALOG_CHECK_ROUND = os.path.join(HERE, "college_reads", "blocked_catalog_120_2
 # The item 1 round's bucket b (S765, kb/_item1_round.py): the college's listing was read whole and printed nothing
 # for the program, letter D, read after the earlier rounds so their letter stands for a program both name.
 ITEM1_ROUND_B = os.path.join(HERE, "reference", "item1_round_b_2026-12-02.json")
-NOT_IN_CATALOG_ROUNDS = (NOT_IN_CATALOG_ROUND, CATALOG_CHECK_ROUND, ITEM1_ROUND_B)
+# The Calbright catalog hand-over (S793; Sam, 2026-12-11: "Flag 41215 and 42862 as possibly COCI-only"): the college's
+# whole 2026-27 catalog, read from a hand-over of the PDF, prints neither program, so each is letter D. It is read
+# first, so its letter replaces the Nov 28 round's C, which rested on no catalog to check (kb/_calbright_catalog_s793.py).
+CALBRIGHT_ROUND = os.path.join(HERE, "reference", "programs", "calbright_catalog_round_2026-12-11.json")
+NOT_IN_CATALOG_ROUNDS = (CALBRIGHT_ROUND, NOT_IN_CATALOG_ROUND, CATALOG_CHECK_ROUND, ITEM1_ROUND_B)
 NOT_IN_CATALOG = {"A": ("likely_discontinued", 10), "B": ("not_in_current_catalog", 25),
                   "C": ("not_in_current_catalog_verify", 15), "D": ("coci_only_not_in_catalog", 20)}
 # SET ASIDE, COLLEGE TO CONFIRM (Sam, 2026-12-09, 5:31 PM PT, #4478; amends r-not-in-catalog-abc-sam-2026-11-28): the
