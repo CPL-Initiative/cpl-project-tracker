@@ -2,7 +2,7 @@
 # Hold the bot's data at the last commit whose live checks passed, so a data load on main never turns code tests red
 # (SkyLark's Fix 1, approved by Sam on 2026-12-11: "yes on fixes").
 #
-# The pin is the git ref refs/pins/status-green. live-data-checks.yml moves it to main's head each time the full JS
+# The pin is the git ref refs/tags/ci-pin-status-green. live-data-checks.yml moves it to main's head each time the full JS
 # suite passes there with no pin. Before a test job reads the tree, this script finds every file changed since the
 # pin ONLY by github-actions commits (the data the loads and rebuilds commit) and restores its pinned copy. Files a
 # person changed since the pin, and every file the checked-out pull request changes, stay as they are.
@@ -16,7 +16,7 @@
 #        PIN_DRY=1 bash scripts/pin_status_data.sh         (lists what it would restore, writes nothing)
 set -u
 
-PIN_REF="refs/pins/status-green"
+PIN_REF="refs/tags/ci-pin-status-green"
 MAX_COMMITS="${PIN_MAX_COMMITS:-3000}"
 BOT_RE='^github-actions'
 

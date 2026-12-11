@@ -271,10 +271,14 @@ jobs:
       # kb/status/commons_data.json and its sidecars from this tree, uncommitted, before any test reads them. The
       # builder reads no kb/receipts/, which this checkout omits. commons-data-main.yml commits them on main.
       # Fix 1 (Sam, 2026-12-11): the bot's data is held at the last commit whose live checks passed
-      # (refs/pins/status-green, moved by live-data-checks.yml), so a data load on main never turns a code test red.
+      # (refs/tags/ci-pin-status-green, moved by live-data-checks.yml), so a data load on main never turns a code test red.
       # Fail-open: with no pin, or any doubt, it changes nothing and the shard reads the tree as checked out. The
       # suite only: the lints and the fast job read the tree as before (tests/pin_status_data_test.py).
+      # A pull request labeled live-data reads the live data instead (COBIx on #4596): the PR that fixes a test to
+      # expect newly loaded data must see that data, or it could never pass and the pin could never move.
       - name: Hold the bot's data at the live-green pin (fail-open)
+        env:
+          CPL_LIVE_DATA: ${{ contains(github.event.pull_request.labels.*.name, 'live-data') && '1' || '' }}
         run: bash scripts/pin_status_data.sh || true
       - name: Build the Commons data from this tree (main commits it; a PR never does)
         run: |

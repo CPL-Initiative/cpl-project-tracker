@@ -217,9 +217,12 @@ rewrites `main` (Rule 5). Both are covered there with the confirming commands.
 
 ## A data load turns a test red (Fix 1, Sam, 2026-12-11)
 
-The JS suite on pull requests and on main reads the bot's data as of `refs/pins/status-green`
+The JS suite on pull requests and on main reads the bot's data as of `refs/tags/ci-pin-status-green`
 (`scripts/pin_status_data.sh`): every file that only `github-actions` commits changed since the pin is read at the pin.
 `live-data-checks.yml` runs the suite on main's head with no pin every four hours and moves the pin when it passes.
 A data load that breaks a test therefore shows up as the issue **Failing: Live data checks**, not as a red `main`,
-and the merge queue keeps moving. Fix the test or the data in a normal PR; the next live run moves the pin.
+and the merge queue keeps moving. Fix the test or the data in a normal PR. **Label a PR that changes a test to expect
+the new data `live-data`:** its suite then reads the live data, so it can pass, merge, and let the next live run move
+the pin (COBIx on #4596). After merge, start one Live data checks run by hand and confirm the tag
+`ci-pin-status-green` appears and a later suite run logs "held the data at pin".
 The pin step fails open: with no pin or any doubt it leaves the tree alone. The lints and the `fast` job do not pin.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fix 1 (Sam, 2026-12-11): scripts/pin_status_data.sh holds the bot's data at refs/pins/status-green for the JS
+"""Fix 1 (Sam, 2026-12-11): scripts/pin_status_data.sh holds the bot's data at refs/tags/ci-pin-status-green for the JS
 suite, and live-data-checks.yml moves the pin. It must fail open, restore only bot-only files, and never gate a merge.
 Runs in a throwaway git sandbox; no network."""
 import os, re, subprocess, sys, tempfile
@@ -33,7 +33,7 @@ with tempfile.TemporaryDirectory() as t:
     for f, v in (("kb/status/data.json", "v1"), ("app.js", "code1"), ("mixed.json", "d1")):
         open(os.path.join(w, f), "w").write(v)
     commit(w, "samueltlee", "base")
-    sh("git push -q origin main && git push -q origin main:refs/pins/status-green", w)
+    sh("git push -q origin main && git push -q origin main:refs/tags/ci-pin-status-green", w)
     open(os.path.join(w, "kb/status/data.json"), "w").write("v2")
     open(os.path.join(w, "kb/status/newbot.json"), "w").write("new")
     commit(w, "github-actions[bot]", "load")
@@ -67,7 +67,7 @@ with tempfile.TemporaryDirectory() as t:
     check("the live check (CPL_LIVE_DATA=1) changes nothing",
           r.returncode == 0 and open(os.path.join(live, "kb/status/data.json")).read() == "v2")
 
-    sh("git push -q origin :refs/pins/status-green", w)
+    sh("git push -q origin :refs/tags/ci-pin-status-green", w)
     sh("git clone -q --depth=1 -b main file://%s/origin.git nopin" % t, t, check_rc=False)
     nopin = os.path.join(t, "nopin")
     r = sh("bash " + SCRIPT, nopin, {"GITHUB_STEP_SUMMARY": ""}, check_rc=False)
@@ -82,10 +82,13 @@ suite_at, lints_at = js.index("\n  suite:\n"), js.index("\n  lints:\n")
 check("js-tests.yml runs the pin in the suite job only, and a failure there never fails the shard",
       len(uses) == 1 and suite_at < uses[0] < lints_at and "bash scripts/pin_status_data.sh || true" in js)
 sparse = lambda s, at: s[s.index("sparse-checkout: |", at):s.index("- uses: actions/setup-node", s.index("sparse-checkout: |", at))]  # noqa: E731
+check("a pull request labeled live-data reads the live data (the fix for a test that expects new data can pass)",
+      "contains(github.event.pull_request.labels.*.name, 'live-data') && '1' || ''" in js[suite_at:lints_at]
+      and "CPL_LIVE_DATA:" in js[suite_at:lints_at])
 check("the live suite checks out exactly what the PR suite does",
       sparse(js, suite_at) == sparse(live_wf, live_wf.index("\n  suite:\n")))
 check("the live check moves the pin only after every shard passed",
-      "if: needs.suite.result == 'success'" in live_wf and "refs/pins/status-green" in live_wf)
+      "if: needs.suite.result == 'success'" in live_wf and "refs/tags/ci-pin-status-green" in live_wf)
 watch = open(os.path.join(ROOT, ".github", "workflows", "workflow-failure-watch.yml")).read()
 check("the Workflow failure watch raises an issue when the live check fails", '- "Live data checks"' in watch)
 merge = open(os.path.join(ROOT, "scripts", "cobix_merge.py")).read()

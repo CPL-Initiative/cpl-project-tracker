@@ -1,7 +1,7 @@
 name: Live data checks
 
 # Fix 1 (SkyLark's proposal; Sam, 2026-12-11: "yes on fixes"). Pull request and main test runs read the bot's data
-# as of refs/pins/status-green (scripts/pin_status_data.sh), so a data load never turns a code test red and stops
+# as of refs/tags/ci-pin-status-green (scripts/pin_status_data.sh), so a data load never turns a code test red and stops
 # the queue. This workflow is where the live data meets the tests: the JS suite on main's head with no pin. When it
 # passes, the pin moves to that head. When it fails, the Workflow failure watch raises "Failing: Live data checks"
 # and the pin stays where it was, so every other run keeps going while a session fixes the test or the data.
@@ -34,7 +34,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          pin=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/pins/status-green" --jq .object.sha 2>/dev/null || echo "")
+          pin=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/ci-pin-status-green" --jq .object.sha 2>/dev/null || echo "")
           if [ "$pin" = "$GITHUB_SHA" ]; then
             echo "the pin already names main's head $GITHUB_SHA"; echo "run=no" >> "$GITHUB_OUTPUT"
           else
@@ -83,13 +83,13 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Move refs/pins/status-green to the head the live suite passed on
+      - name: Move refs/tags/ci-pin-status-green to the head the live suite passed on
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh api "repos/$GITHUB_REPOSITORY/git/ref/pins/status-green" >/dev/null 2>&1; then
-            gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/pins/status-green" -f sha="$GITHUB_SHA" -F force=true >/dev/null
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/ci-pin-status-green" >/dev/null 2>&1; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/ci-pin-status-green" -f sha="$GITHUB_SHA" -F force=true >/dev/null
           else
-            gh api -X POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref=refs/pins/status-green -f sha="$GITHUB_SHA" >/dev/null
+            gh api -X POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref=refs/tags/ci-pin-status-green -f sha="$GITHUB_SHA" >/dev/null
           fi
-          echo "refs/pins/status-green -> $GITHUB_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "refs/tags/ci-pin-status-green -> $GITHUB_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
