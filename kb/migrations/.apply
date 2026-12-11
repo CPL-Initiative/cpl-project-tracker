@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-11_s793_subjects_musc_unfold_pointers.sql
-name=s793_subjects_musc_unfold_pointers
+file=kb/migrations/2026-12-11_s792_cpl_memory_rows.sql
+name=s792_cpl_memory_rows
