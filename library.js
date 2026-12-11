@@ -481,9 +481,11 @@
       // View tabs (Sam's mock, 2026-12-02): real tabs in the Chancellor's Office muted gold, the selected one deeper with
       // a cobalt top accent; dark blue words, normal weight, no underline.
       R + " .lib-views{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px;margin:0 0 12px;border-bottom:1px solid var(--border);}",
-      R + " .lib-views button{position:relative;margin:0 0 -1px;padding:6px 12px;min-height:24px;font:inherit;font-weight:400;color:var(--lib-tab-ink);text-decoration:none;cursor:pointer;" +
-        "background:var(--lib-tab-bg);border:1px solid var(--border);border-top:2px solid var(--border);border-radius:6px 6px 0 0;}",
-      R + " .lib-views button[aria-pressed='true']{background:var(--lib-tab-on);border-top-color:var(--cobalt);border-bottom-color:var(--lib-tab-on);}",
+      // The view tabs are plain words, no gold (Sam, 2026-12-11: "Yes lose the gold"): the resting ones underlined in the
+      // body ink, the selected one in seal-blue text, bold, with a cobalt bar under it and aria-pressed, so more than color shows it.
+      R + " .lib-views button{position:relative;margin:0 0 -1px;padding:6px 10px;min-height:24px;font:inherit;font-weight:400;color:var(--text-body);" +
+        "text-decoration:underline;text-underline-offset:3px;cursor:pointer;background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;}",
+      R + " .lib-views button[aria-pressed='true']{color:var(--seal-blue-text);font-weight:700;text-decoration:none;border-bottom-color:var(--cobalt);}",
       R + " .lib-views button:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;}",
       R + " .lib-memlink{align-self:center;display:inline-flex;align-items:center;min-height:24px;margin:0 0 4px 12px;color:var(--accent-link);text-decoration:none;}",
       R + " .lib-memlink:hover," + R + " .lib-memlink:focus-visible{text-decoration:underline;}",

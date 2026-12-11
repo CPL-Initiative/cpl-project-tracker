@@ -82,8 +82,12 @@ function load(hash, opts) {
   check("⭐ the three view tabs are buttons, List pressed and the others not",
     tabs.every(Boolean) && tabs[0].getAttribute("aria-pressed") === "true" && tabs[1].getAttribute("aria-pressed") === "false" && tabs[2].getAttribute("aria-pressed") === "false");
   const css = doc.getElementById("lib-css").textContent;
-  check("the tabs take the gold tokens, the pressed one the deeper gold",
-    /var\(--lib-tab-bg\)/.test(css) && /var\(--lib-tab-on\)/.test(css) && /var\(--lib-tab-ink\)/.test(css));
+  // Sam, 2026-12-11: "Yes lose the gold." The tabs are plain words; the pressed one bold with a cobalt bar.
+  const tabCss = (css.match(/\.lib-views button[^{]*\{[^}]*\}/g) || []).join(" ");
+  check("⭐ no gold on the view tabs, resting or pressed: no gold token and no raw hex",
+    !!tabCss && !/lib-tab-|gold|#[0-9A-Fa-f]{3,6}\b/i.test(tabCss) && !/--lib-tab-(bg|on|ink)\s*:/.test(DASH + INDEX), tabCss.slice(0, 300));
+  check("the pressed tab shows by more than color: bold, a bar under it, and aria-pressed",
+    /\.lib-views button\[aria-pressed='true'\]\{[^}]*font-weight:700[^}]*border-bottom-color:var\(--cobalt\)/.test(css));
   const mem = m.root.querySelector("a.lib-memlink");
   check("⭐ Memory is a link to the existing #memory tab, never a second Memory tab",
     !!mem && mem.getAttribute("href") === "#memory" && !m.root.querySelector('[data-view="memory"]'));
@@ -96,7 +100,7 @@ function load(hash, opts) {
     !/Your team.s Library/.test(doc.getElementById("lib-teamhero").textContent));
   check("⭐ the header strip is the pale cobalt token on the List and the versions table",
     /\.libl-table thead th\{[^}]*background:var\(--lib-head-bg\)/.test(css) && (css.match(/var\(--lib-head-bg\)/g) || []).length >= 2);
-  ["--lib-tab-bg", "--lib-tab-on", "--lib-tab-ink", "--lib-head-bg"].forEach(function (t) {
+  ["--lib-head-bg"].forEach(function (t) {
     const re = new RegExp(t + ":\\s*#[0-9A-Fa-f]{6}", "g");
     check("the token " + t + " is set in both HTMLs, light and dark", (INDEX.match(re) || []).length === 3 && (DASH.match(re) || []).length === 3);
   });

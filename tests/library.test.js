@@ -85,6 +85,8 @@ function loadModule(opts) {
   const w = dom.window;
   const calls = [];
   w.fetch = function (url, init) {
+    // The Team Library hero reads the public My CPL Story page for its photos; it is not a Library data read.
+    if (/my-cpl-story\/index\.html/.test(String(url))) return response(404, null);
     calls.push({ url: String(url), init: init || {} });
     return opts.fetch ? opts.fetch(String(url), init || {}) : response(200, ROWS);
   };
@@ -217,7 +219,7 @@ block("(3)", function () {
     check("(3) a not-filed piece offers File it and no Open",
       !!card("a1").querySelector("[data-file]") && !card("a1").querySelector("a.lib-word"));
     const open = card("a4").querySelector('[data-baropen="a4"]');
-    check("(3) a filed piece offers Details, which opens it in the bar below (Sam's mock, 2026-12-02; renamed from Open on issue 4456)", !!open && open.tagName === "BUTTON" && /^Details/.test(open.textContent));
+    check("(3) a filed piece offers Open, which opens its Details in the section below (the Team Library mock, 2026-12-11)", !!open && open.tagName === "BUTTON" && /^Open/.test(open.textContent));
     check("(3) a film shows its title frame", !!card("a2").querySelector('img[src="library/posters/noncredit-summit-in-motion.jpg"]'));
     check("(3) an unset status and audience say Not set in words", /Status: Not set/.test(card("a5").textContent) && /Seen by: Not set/.test(card("a5").textContent));
     const groups = Array.prototype.map.call(m.root.querySelectorAll(".lib-group h2"), function (h) { return h.textContent; });
@@ -897,9 +899,9 @@ block("(15)", function () {
     const cardOf = function (id) { return doc.getElementById("lib-t-" + id).closest("article"); };
     check("(15) each card says what it is Grouped with, and None when nothing",
       /Grouped with: ELL IET CPL/.test(cardOf("p1").textContent) && /Grouped with: ELL IET CPL/.test(cardOf("p2").textContent) && /Grouped with: Only me/.test(cardOf("p3").textContent));
-    check("(15) the listed piece carries the Public tag on its title and offers Unpublish; the other does not",
-      /· Public/.test(doc.getElementById("lib-t-p1").textContent) && !!cardOf("p1").querySelector('[data-unpub="p1"]') &&
-      !/· Public/.test(doc.getElementById("lib-t-p2").textContent) && !cardOf("p2").querySelector("[data-unpub]"));
+    check("(15) the listed piece carries In the Public Library and offers Take off the Public Library; the other reads Team only",
+      /In the Public Library/.test(doc.getElementById("lib-t-p1").textContent) && !!cardOf("p1").querySelector('[data-bartakeoff="p1"]') &&
+      /Team only/.test(doc.getElementById("lib-t-p2").textContent) && !cardOf("p2").querySelector("[data-bartakeoff],[data-unpub]"));
     check("(15) the piece with no file keeps File it", !!cardOf("p3").querySelector("[data-file]"));
     click(m.w, cardOf("p2").querySelector("[data-toggle]"));
     check("(15) Details opens under its own card", !doc.getElementById("lib-d-p2").hidden && doc.getElementById("lib-d-p2").closest("article") === cardOf("p2"));
