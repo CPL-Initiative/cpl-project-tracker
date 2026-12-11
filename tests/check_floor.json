@@ -296,6 +296,7 @@
     "report_session97.test.js": 26,
     "retheme_tokens.test.js": null,
     "reviewer_signin.test.js": 42,
+    "reviewer_signin_code_box_persists.test.js": 34,
     "reviewer_signin_email_code.test.js": 30,
     "runner_capture.test.js": 11,
     "session_one_refresher.test.js": 37,
