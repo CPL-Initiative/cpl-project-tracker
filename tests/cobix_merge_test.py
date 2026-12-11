@@ -86,10 +86,17 @@ for label, f in (("the .apply pointer alone", {"filename": "kb/migrations/.apply
           not d(files=[f], comments=[C(V(OLD))])[0])
 check("the bot reads no SQL: a statement outside kb/migrations/ is not its business",
       d(files=[SQL("scripts/x.sql", "drop table x;")])[0] and not hasattr(M, "HARD_STOP") and not hasattr(M, "held_write"))
-check("holds: funding figures published to colleges (the label, or the public funding pages)",
+check("holds: funding figures published to colleges (the funding-to-colleges label)",
       not d(pr=PR(labels=[{"name": "funding-to-colleges"}]))[0]
-      and not d(files=[{"filename": "cpl_funding_public.html", "status": "modified", "patch": "+x"}])[0]
-      and not d(files=[{"filename": "funding-model/index.html", "status": "modified", "patch": "+x"}])[0])
+      and "wait for Sam" in d(pr=PR(labels=[{"name": "funding-to-colleges"}]))[1])
+# Sam, 2026-12-11: only the label waits for Sam. The public funding pages are high-risk code: they wait for COBIx's
+# No blockers on the head, never for Sam.
+for name in ("cpl_funding_public.html", "funding-model/index.html"):
+    fs = [{"filename": name, "status": "modified", "patch": "+x"}]
+    check("tier: %s is high-risk, holds on a Ready line alone, and merges on COBIx's No blockers (no Sam hold)" % name,
+          M.tier(PR(), fs)[0] and not d(files=fs, comments=[R(H)])[0]
+          and "wait for Sam" not in d(files=fs, comments=[R(H)])[1] and d(files=fs, comments=[R(H), C(V(H))])[0],
+          (M.tier(PR(), fs), d(files=fs, comments=[R(H)]), d(files=fs, comments=[R(H), C(V(H))])))
 check("merges: a removed harvested file or receipt (no longer a hold)",
       d(files=[{"filename": "kb/receipts/a.json", "status": "removed"}], comments=[R(H)])[0])
 check("holds: a reviewer's latest review requests changes; a later approval clears it",
@@ -207,7 +214,8 @@ with tempfile.TemporaryDirectory() as tmp:
     FAKE["repos/R/pulls/8"] = dict(FAKE["repos/R/pulls/7"], number=8)
     for k in ("issues/%d/comments", "pulls/%d/reviews", "pulls/%d/commits"):
         FAKE["repos/R/" + (k % 8) + "?per_page=100&page=1"] = FAKE["repos/R/" + (k % 7) + "?per_page=100&page=1"]
-    FAKE["repos/R/pulls/8/files?per_page=100&page=1"] = [{"filename": "cpl_funding_public.html", "status": "modified", "patch": "+x"}]
+    FAKE["repos/R/pulls/8"] = dict(FAKE["repos/R/pulls/8"], labels=[{"name": "funding-to-colleges"}])
+    FAKE["repos/R/pulls/8/files?per_page=100&page=1"] = FAKE["repos/R/pulls/7/files?per_page=100&page=1"]
     json.dump(FAKE, open(fx, "w"))
     gh_bin = os.path.join(tmp, "gh")
     with open(gh_bin, "w") as g:
@@ -223,7 +231,7 @@ with tempfile.TemporaryDirectory() as tmp:
     r = subprocess.run([sys.executable, os.path.join(HERE, "..", "scripts", "cobix_merge.py"), "R", "--dry"],
                        capture_output=True, text=True, env=env)
     sent = [json.loads(l) for l in open(log)] if os.path.exists(log) else []
-    check("the script runs end to end as a subprocess, dry: #7 would merge, #8 (funding for colleges) is left for Sam",
+    check("the script runs end to end as a subprocess, dry: #7 would merge, #8 (labeled funding-to-colleges) is left for Sam",
           r.returncode == 0 and "#7 would merge" in r.stdout and "#8 left alone" in r.stdout and "wait for Sam" in r.stdout
           and "not decided" not in r.stdout, (r.returncode, r.stdout, r.stderr[-300:]))
     check("the dry run sends no write: every gh call is a GET", sent and not any("-X" in a for a in sent), sent[-3:])
@@ -267,6 +275,8 @@ HIGH = {
     "funding/": "funding/_build_funding_ess.py",
     "cpl_funding*.js": "cpl_funding_performance.js",
     "edit_page.js": "funding-model/edit_page.js",
+    "the public funding page": "cpl_funding_public.html",
+    "funding-model/": "funding-model/index.html",
     "a kb/*_apply/ plan": "kb/subj4_apply/plan.json",
     "an *_apply.py writer": "kb/_subj4_apply.py",
     "Sierra's Edge Function": "chatbox/supabase/functions/cpl-chat/index.ts",
@@ -283,9 +293,8 @@ for label, name in HIGH.items():
     fs = [{"filename": name, "status": "modified"}] + LOW
     waits = d(files=fs, comments=[R(H)])
     check("tier: %s (%s) is high-risk and waits for COBIx despite green `test` and a Ready line" % (label, name),
-          M.tier(PR(), fs)[0] and not waits[0] and ("COBIx" in waits[1] or "wait for Sam" in waits[1]), waits)
-    if not name.startswith("funding-model/"):        # funding-model/ also waits for Sam (funding figures for colleges)
-        check("tier: %s merges once COBIx posts No blockers on its head" % label, d(files=fs, comments=[R(H), C(V(H))])[0])
+          M.tier(PR(), fs)[0] and not waits[0] and "COBIx" in waits[1], waits)
+    check("tier: %s merges once COBIx posts No blockers on its head" % label, d(files=fs, comments=[R(H), C(V(H))])[0])
 # COBIx's blocker on #4549: the files a database-writing workflow triggers on or runs are derived, never hand-listed.
 for name, wf in (("chatbox/sync_program_courses.py", "coci-offerings-sync.yml"),
                  ("tmc/source_data/coci_program_export_2026.csv", "coci-offerings-sync.yml"),
@@ -344,14 +353,13 @@ check("tier: the `cobix-review` label opts a low-risk PR in: it waits for COBIx,
       not d(pr=PR(labels=[{"name": "cobix-review"}]), files=LOW, comments=[R(H)])[0]
       and d(pr=PR(labels=[{"name": "cobix-review"}]), files=LOW, comments=[R(H), C(V(H))])[0])
 for name in ("docs/funding/notes.md", "kb/migrations_notes.md", "kb/x_apply.json", "tests/cobix_merge_test.py",
-             "docs/reference/branch_policy.md", "cpl_funding_public.html", "kb/apply/x.json", "sql/readme.md",
+             "docs/reference/branch_policy.md", "funding_public_notes.html", "kb/apply/x.json", "sql/readme.md",
              "chatbox/README.md", "docs/team_phrase_expansion_plan.md", "cobi_identity.js"):
     check("tier: %s is low-risk (a near miss stays off the list)" % name, not M.tier(PR(), [name])[0], M.tier(PR(), [name]))
 check("tier: the matched path and pattern are named", M.tier(PR(), [HIGH["a migration"]])[1] == "tier high-risk: kb/migrations/2026_12_10_x.sql matches kb/migrations/**")
 # Every existing hold still holds a low-risk PR that carries a Ready line.
 for label, kw in (("the hold label", {"pr": PR(labels=[{"name": "hold"}])}),
                   ("the funding-to-colleges label", {"pr": PR(labels=[{"name": "funding-to-colleges"}])}),
-                  ("the public funding page", {"files": LOW + [{"filename": "cpl_funding_public.html"}]}),
                   ("a red main", {"red": True}),
                   ("a red main with fixes-main but no full-mode test", {"pr": PR(labels=[{"name": "fixes-main"}]), "red": True}),
                   ("a review requesting changes", {"reviews": [{"user": {"login": "u"}, "state": "CHANGES_REQUESTED"}]}),

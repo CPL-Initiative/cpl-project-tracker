@@ -6,18 +6,18 @@ The tiers (Sam, 2026-12-10, about 3:10 PM PT, in session: "yes, go ahead with th
 think of anything else to be more aggressive on iteration speed, add it as well"). The tier comes from the PR's
 changed files (the REST files endpoint, new and old names) and its labels; the sweep logs the tier and the matched
 path on every line.
-  - HIGH-RISK when any changed file matches HIGH_RISK_PATHS: kb/migrations/** (`.apply` included) and *.sql; the
-    funding figures and text colleges see, kb/funding_config_edits_out/**, funding/**, funding-model/**,
-    cpl_funding*.js and edit_page.js; a data-write plan or apply path, kb/*_apply/** and *_apply.py; security (auth,
-    RLS, sign-in and reviewer-list checks; COBIx relaying Sam's 2:41 PM PT review-by-risk ruling), the Edge Functions
-    with Sierra's and their auth helpers, chatbox/supabase/functions/**, the sign-in and session code, cpl_session.js,
-    reviewer_signin.js and team_phrase*.js, and the Worker, cloudflare-worker-proxy.js (an RLS policy is *.sql); the
-    gate itself, .github/workflows/** and scripts/cobix_merge.py. Or when the PR carries the `cobix-review` label.
-    Or, derived and never hand-listed (COBIx's blocker on #4549): a file a database-writing workflow triggers on or
-    runs. In every workflow on main that names a database secret (DB_SECRET: SUPABASE_SERVICE*, SUPABASE_DB*,
-    DATABASE_URL, service_role), each `paths:` entry and each script a `run:` step calls is high-risk, unless it is on
-    ADD_ONLY, the add-only loads, each listed with its undo (db_write_paths()). It needs COBIx's
-    anchored verdict, exactly as before (below).
+  - HIGH-RISK when any changed file matches HIGH_RISK_PATHS: kb/migrations/** (`.apply` included) and *.sql; the funding
+    figures and text colleges see, kb/funding_config_edits_out/**, funding/**, funding-model/**, cpl_funding*.js,
+    cpl_funding_public.html and edit_page.js; a data-write plan or apply path, kb/*_apply/** and *_apply.py; security
+    (auth, RLS, sign-in and reviewer-list checks; COBIx relaying Sam's 2:41 PM PT review-by-risk ruling), the Edge
+    Functions with Sierra's and their auth helpers, chatbox/supabase/functions/**, the sign-in and session code,
+    cpl_session.js, reviewer_signin.js and team_phrase*.js, and the Worker, cloudflare-worker-proxy.js (an RLS policy
+    is *.sql); the gate itself, .github/workflows/** and scripts/cobix_merge.py. Or when the PR carries the
+    `cobix-review` label. Or, derived and never hand-listed (COBIx's blocker on #4549): a file a database-writing
+    workflow triggers on or runs. In every workflow on main that names a database secret (DB_SECRET:
+    SUPABASE_SERVICE*, SUPABASE_DB*, DATABASE_URL, service_role), each `paths:` entry and each script a `run:` step
+    calls is high-risk, unless it is on ADD_ONLY, the add-only loads, each listed with its undo (db_write_paths()). It
+    needs COBIx's anchored verdict, exactly as before (below).
   - LOW-RISK, everything else. In place of COBIx's verdict it needs a session's Ready line: one anchored line
     `Ready for COBIx review on <40-hex>` (or `Ready to merge on <40-hex>`) in a samueltlee comment (a User, never
     edited, outside a code fence) naming the head, or one of the PR's commits the head only merged main into (the same
@@ -42,8 +42,9 @@ A PR merges (squash, pinned to its head SHA) when every one of these holds:
     `Verdict: No blockers on <40-hex>` naming the head, or one of the PR's commits whose own change equals the head's
     (the newer head only merged main or rebuilt the generated status files; scripts/pr_change_same.py);
   - its head is in this repository; no reviewer's latest review requests changes;
-  - no funding figures published to colleges (the funding-to-colleges label, or the public funding pages), the one
-    act that waits for Sam (2026-12-01, 5:17 AM PT); no `hold` label;
+  - no `funding-to-colleges` label (funding figures published to colleges), the one act that waits for Sam
+    (2026-12-01, 5:17 AM PT; narrowed to the label alone, Sam, 2026-12-11: the public funding pages are high-risk
+    code, cleared by COBIx); no `hold` label;
   - a PR that touches kb/migrations/ (the `.apply` pointer included) merges like any other once COBIx's review has
     read the SQL and posted No blockers on its head (Sam, 2026-12-03, 12:59 PM PT, replacing S760's hand merge). The
     bot reads no SQL: COBIx does, and the safety nets run at apply, in scripts/supabase_migrate.py (#4045);
@@ -86,8 +87,9 @@ MERGEABLE = {"clean", "unstable", "behind"}
 # Sam, 2026-12-01, 5:17 AM PT (r-only-funding-waits-for-sam-sam-2026-12-01): only funding figures published to
 # colleges wait for him. A migration apply and a delete of college- or person-entered data merge on the check like
 # everything else, behind the safety nets (docs/reference/branch_policy.md, *Data writes: the safety nets*).
+# Sam, 2026-12-11: only the label holds. The public funding pages (cpl_funding_public.html, funding-model/) are
+# high-risk paths that COBIx clears, never a Sam hold read from file names.
 FUNDING_LABEL = "funding-to-colleges"
-FUNDING_PUBLIC = ("cpl_funding_public.html", "funding-model/")
 # Sam, 2026-12-03, 12:59 PM PT (relayed by COBIx): the workflow merges a PR that touches kb/migrations/ (the `.apply`
 # pointer included) once COBIx's review has read the SQL and posted No blockers on its head. No person or session
 # merges it. This replaces S760's "a session merges a migration PR by hand". The bot still reads no SQL; the safety
@@ -106,6 +108,7 @@ HIGH_RISK_PATHS = (
     ("funding/**", r"funding/.+"),
     ("funding-model/**", r"funding-model/.+"),
     ("cpl_funding*.js", r"(?:.+/)?cpl_funding[^/]*\.js"),
+    ("cpl_funding_public.html", r"cpl_funding_public\.html"),
     ("edit_page.js", r"(?:.+/)?edit_page\.js"),
     ("kb/*_apply/**", r"kb/[^/]+_apply/.+"),                           # data-write plans and apply paths
     ("*_apply.py", r"(?:.+/)?[^/]+_apply\.py"),
@@ -323,18 +326,6 @@ def blockers_standing(comments: list[dict], head: str, commits, carried) -> bool
     return False
 
 
-def held_path(files: list[dict]) -> str | None:
-    """Why the bot leaves the PR to Sam, read from file names alone: funding figures for colleges, his one hold. A
-    migration PR is not held (Sam, 2026-12-03, 12:59 PM PT)."""
-    for f in files:
-        for name in (f.get("filename") or "", f.get("previous_filename") or ""):
-            if not name:
-                continue
-            if name.startswith(FUNDING_PUBLIC) or name in FUNDING_PUBLIC:
-                return "it changes %s, funding figures published to colleges, which wait for Sam" % name
-    return None
-
-
 def changes_requested(reviews: list[dict]) -> str | None:
     latest = {}
     for r in reviews:
@@ -364,9 +355,6 @@ def decide(pr: dict, test_ok: bool, comments: list[dict], files: list, main_red:
         return False, "labeled hold"
     if FUNDING_LABEL in labels:
         return False, "labeled %s: funding figures published to colleges wait for Sam" % FUNDING_LABEL
-    held = held_path(files)
-    if held:
-        return False, held
     asked = changes_requested(list(reviews))
     if asked:
         return False, "changes requested by " + asked
