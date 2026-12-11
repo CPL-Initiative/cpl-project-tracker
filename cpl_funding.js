@@ -2513,7 +2513,17 @@
   // Read from the attestation COBI takes (ELIG.ncAttest, one row an
   // institution, the latest standing one). Until the attestation surface
   // loads, both read pending — the noncredit share is held, never advanced.
-  function ncAttestOf(college) { return (ELIG.ncAttest && ELIG.ncAttest[college]) || null; }
+  // Since S795 (Sam's mock, 2026-12-11) a college may hold two rows a year, one per `kind`: the lead attestation
+  // (ELIG.ncAttest, rows filed before the change) and the Priority 2 attestation (ELIG.ncP2). A REF names one: the
+  // bare institution key for the lead row, "p2:" and the key for Priority 2. The CO's controls carry the ref.
+  var NC_P2_REF = "p2:";
+  function ncRefIsP2(ref) { return String(ref || "").indexOf(NC_P2_REF) === 0; }
+  function ncRefCollege(ref) { ref = String(ref || ""); return ncRefIsP2(ref) ? ref.slice(NC_P2_REF.length) : ref; }
+  function ncP2Ref(college) { return NC_P2_REF + college; }
+  function ncAttestOf(ref) {
+    var m = ncRefIsP2(ref) ? ELIG.ncP2 : ELIG.ncAttest;
+    return (m && m[ncRefCollege(ref)]) || null;
+  }
   function ncLeadInMap(college) { return !!(ELIG.ncLead && ELIG.ncLead[college]); }
   // A title on the landing page that names noncredit and is not the role: it meets nothing; a CSM asks for the role.
   function ncLeadNear(college) { return !ncLeadInMap(college) && !!(ELIG.ncLeadNear && ELIG.ncLeadNear[college]); }
@@ -2531,7 +2541,7 @@
       // role is on the college's MAP landing page, read live and written nowhere.
       // ON FILE, AS THE CPL COORDINATOR IS (Sam's mock, 2026-12-11): the Noncredit CPL Lead role in MAP. No new
       // attestation names a lead; an accepted lead attestation from before the change still stands for its year.
-      var legacy = standing && !ncAttestIsP2(att) && !!String(att.coordinator_name || "").trim();
+      var legacy = standing && !!String(att.coordinator_name || "").trim();
       list.push({ kind: "nc_coord", met: inMap || legacy,
         pending: inMap || legacy ? false : pending, label: NC_COORD_REQ, auto: "nc", via: inMap ? "map" : legacy ? "attest" : "" });
     }
@@ -6104,7 +6114,7 @@
     optin: {}, optinRow: {}, optinReview: [], asOf: null, contact: {},
     // The noncredit attestation COBI takes (Scenario 4): the latest row an
     // institution, from the published view; ncAttestOk once it has been read.
-    ncAttestOk: false, ncAttest: {}, ncAttestReview: [],
+    ncAttestOk: false, ncAttest: {}, ncP2: {}, ncAttestReview: [],
     // Priority 2's transition-support commitments: { kind, status } rows by institution, from the published view;
     // ncTransOk once it has been read. ncTransReview: every field, for a reviewer, from the review RPC.
     ncTransOk: false, ncTrans: {}, ncTransReview: [],
@@ -6124,8 +6134,10 @@
   // The noncredit attestation's published view (name and title, never an
   // email; the attestor rides the reviewer RPC, as the confirmation's does).
   var NC_ATTEST_URL = SUPABASE_URL + "/rest/v1/cpl_funding_nc_attestation_pub" +
-    "?select=college,fiscal_year,status,coordinator_name,coordinator_title,requested_at,revoked_at" +
+    "?select=college,fiscal_year,status,coordinator_name,coordinator_title,requested_at,revoked_at,kind" +
     "&order=fiscal_year.asc,requested_at.desc";
+  // Before the S795 migration adds `kind`, the view refuses it: the same read without it, every row a lead row.
+  var NC_ATTEST_URL_NOKIND = NC_ATTEST_URL.replace(",kind&", "&");
   // Directory text is hand-typed in MAP: runs of spaces, a trailing space, two
   // names on two lines. One line, single-spaced, comma-joined.
   function contactText(v) {
@@ -6266,7 +6278,10 @@
         }).catch(function () { return null; }),
       // The noncredit attestation (Scenario 4). Fail-soft: a view not yet
       // there leaves the noncredit conditions pending, the share held.
-      fetch(NC_ATTEST_URL, { headers: h }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+      fetch(NC_ATTEST_URL, { headers: h }).then(function (r) {
+        if (r.ok) return r.json();
+        return fetch(NC_ATTEST_URL_NOKIND, { headers: h }).then(function (r2) { return r2.ok ? r2.json() : null; });
+      }).catch(function () { return null; }),
       // Its names, emails and reported lists, for the CO alone (the RPC
       // returns [] to anyone else); last, so the earlier indexes stand.
       fetch(NC_ATTEST_REVIEW_RPC, { method: "POST", body: "{}", headers: rh })
@@ -6305,12 +6320,14 @@
       }
       if (Array.isArray(contacts)) ELIG.contact = ingestContacts(contacts, roster);
       if (Array.isArray(attest)) {
-        ELIG.ncAttest = {};
+        ELIG.ncAttest = {}; ELIG.ncP2 = {};
         attest.forEach(function (row) {
           var key = roster[shortName(row.college)] || row.college;
+          // One map per kind (S795): a row the view returns without a kind predates the column and is a lead row.
+          var m = row.kind === "p2" ? ELIG.ncP2 : ELIG.ncAttest;
           // The view holds this fiscal year and the next; this year's row
           // comes first (the order clause), so it is the one that stands.
-          if (!ELIG.ncAttest[key]) ELIG.ncAttest[key] = row;
+          if (!m[key]) m[key] = row;
         });
         ELIG.ncAttestOk = true;
       }
@@ -6844,18 +6861,14 @@
   }
   function ncAttestStanding(att) { return !!(att && att.status === "confirmed"); }
   function ncAttestPending(att) { return !!(att && att.status === "self_attested"); }
-  // THE NONCREDIT ATTESTATION NOW SERVES PRIORITY 2 (Sam's mock, 2026-12-11). The table's insert policy
-  // (cna_insert_self) still asks for a lead's name and title, and no column holds Priority 2 yet, so a Priority 2
-  // row carries these two fixed words in those columns: never a person, and the mark that tells it from a lead
-  // attestation filed before the change. The college's description rides lead_assignment (300 characters).
-  var NC_P2_MARK = { name: "Priority 2 transition commitment", title: "Priority 2" };
+  // THE NONCREDIT ATTESTATION NOW SERVES PRIORITY 2 (Sam's mock, 2026-12-11). Its rows carry kind 'p2' and the
+  // college's description in p2_description (kb/migrations/2026-12-11_s795_funding_nc_attestation_p2_kind.sql).
   var NC_P2_REQ = "Noncredit Priority 2 attestation: noncredit to credit CPL transition support";
-  function ncAttestIsP2(att) { return !!(att && String(att.coordinator_title || "") === NC_P2_MARK.title); }
   // The noncredit share's Priority 2 item: shown beside the Lead, never part of the share's gate (ncLaneGate).
   function ncP2Item(college) {
-    var att = ncAttestOf(college), p2 = ncAttestIsP2(att);
+    var att = ncAttestOf(ncP2Ref(college));
     return { kind: "nc_p2", label: NC_P2_REQ, pending: !ELIG.ncAttestOk,
-      met: p2 && ncAttestStanding(att), waiting: p2 && ncAttestPending(att) };
+      met: ncAttestStanding(att), waiting: ncAttestPending(att) };
   }
   // An institution whose award carries a noncredit share under the outcomes lane.
   // A table row carries its noncredit award (collegeAlloc's figures ride the shaped row). A ROSTER row does not, and
@@ -6872,11 +6885,12 @@
     return !!c && ncOutcomesMode() && (ncCoordShown() || ncTeamShown()) && (!!c.nco || ncAwardOf(c) > 0.5);
   }
   // The CO's copy of the row the published view shows (same college, same year).
-  function ncAttestReviewOf(college) {
-    var att = ncAttestOf(college), list = ELIG.ncAttestReview || [];
+  function ncAttestReviewOf(ref) {
+    var att = ncAttestOf(ref), list = ELIG.ncAttestReview || [], college = ncRefCollege(ref);
+    var kind = ncRefIsP2(ref) ? "p2" : "lead";
     if (!att) return null;
     for (var i = 0; i < list.length; i++) {
-      if (list[i].key === college && list[i].fiscal_year === att.fiscal_year) return list[i];
+      if (list[i].key === college && list[i].fiscal_year === att.fiscal_year && (list[i].kind || "lead") === kind) return list[i];
     }
     return null;
   }
@@ -6884,18 +6898,15 @@
   // wrote; the re-read of the published view is the honest confirmation.
   function submitNcAttest(college, form) {
     var fy = fiscalYearOf();
-    // Priority 2 (Sam's mock, 2026-12-11): the fixed mark in the lead columns the insert policy requires, and the
-    // college's description in lead_assignment, the one free-text column the existing payload carries.
-    var rec = { college: college, fiscal_year: fy, status: "self_attested", source: "self",
-      coordinator_name: NC_P2_MARK.name, coordinator_title: NC_P2_MARK.title,
-      attestor_name: form.name, attestor_title: form.title, attestor_email: form.email,
-      lead_types: null, lead_assignment: form.describe || null, lead_meets: null };
+    // Priority 2 (Sam's mock, 2026-12-11): a 'p2' row, no Lead, the description in its own column (cna_insert_self).
+    var rec = { college: college, fiscal_year: fy, status: "self_attested", source: "self", kind: "p2",
+      p2_description: form.describe, attestor_name: form.name, attestor_title: form.title, attestor_email: form.email };
     if (form.title === "Other" && form.titleText) rec.attestor_title_text = form.titleText;
     var keep = function (o) { o.open = true; o.email = form.email; o.verified = true; return o; };
     NCATTEST_UI[college] = keep({ submitting: true });
     if (!remoteEnabled()) {
-      ELIG.ncAttest[college] = { college: college, fiscal_year: fy, status: "self_attested",
-        coordinator_name: rec.coordinator_name, coordinator_title: rec.coordinator_title, requested_at: nowIso() };
+      ELIG.ncP2 = ELIG.ncP2 || {};
+      ELIG.ncP2[college] = { college: college, fiscal_year: fy, status: "self_attested", kind: "p2", requested_at: nowIso() };
       ELIG.ncAttestOk = true;
       NCATTEST_UI[college] = { done: true, email: form.email };
       render(); return;
@@ -6916,7 +6927,7 @@
   // The Priority 2 step (Sam's mock, 2026-12-11): the description, your name and title, and the confirmation.
   function ncAttestFormRead(get) {
     var t = function (k) { return String(get(k) == null ? "" : get(k)).trim(); };
-    var form = { describe: t("describe").slice(0, 300), confirm: !!t("confirm"),
+    var form = { describe: t("describe").slice(0, 2000), confirm: !!t("confirm"),
       name: t("name"), title: t("title"), email: t("email"),
       titleText: t("title") === "Other" ? t("titleText").slice(0, 120) : "" };
     if (!form.describe) return { error: "Please describe how the college has advanced its noncredit and credit CPL efforts." };
@@ -6930,11 +6941,11 @@
   // The CO's writes: Reject, Re-confirm, Remove, keyed by the row's own college
   // and year. RLS answers a refused write with 2xx and no change, so the
   // re-read, never the status, confirms it (#598).
-  function ncAttestWrite(college, method, body) {
-    var att = ncAttestOf(college);
+  function ncAttestWrite(ref, method, body) {
+    var att = ncAttestOf(ref);
     if (!att) return;
     if (!remoteEnabled()) {
-      if (method === "DELETE") delete ELIG.ncAttest[college];
+      if (method === "DELETE") delete (ncRefIsP2(ref) ? ELIG.ncP2 : ELIG.ncAttest)[ncRefCollege(ref)];
       else Object.keys(body).forEach(function (k) { att[k] = body[k]; });
       render(); return;
     }
@@ -6944,7 +6955,7 @@
     var opts = { method: method, headers: headers };
     if (body) opts.body = JSON.stringify(body);
     return fetch(NC_ATTEST_TABLE_URL + "?college=eq." + encodeURIComponent(att.college) +
-          "&fiscal_year=eq." + encodeURIComponent(att.fiscal_year), opts)
+          "&fiscal_year=eq." + encodeURIComponent(att.fiscal_year) + "&kind=eq." + (ncRefIsP2(ref) ? "p2" : "lead"), opts)
       .then(writeResult)
       .then(function () { return loadEligibility(); })
       .catch(function () { return loadEligibility(); });
@@ -6962,7 +6973,7 @@
   function mailNcAttest(college) {
     var rev = ncAttestReviewOf(college), att = ncAttestOf(college);
     if (rev && rev.attestor_email && ncAttestStanding(att)) {
-      openConfirmMail(college, { email: rev.attestor_email, name: rev.attestor_name, requested_at: rev.requested_at,
+      openConfirmMail(ncRefCollege(college), { email: rev.attestor_email, name: rev.attestor_name, requested_at: rev.requested_at,
         fiscal_year: att && att.fiscal_year }, "nc");
     }
   }
@@ -6970,7 +6981,7 @@
     var rev = ncAttestReviewOf(college), att = ncAttestOf(college);
     var done = function () {
       if (ncAttestStanding(ncAttestOf(college)) && rev && rev.attestor_email) {
-        openConfirmMail(college, { email: rev.attestor_email, name: rev.attestor_name, requested_at: rev.requested_at,
+        openConfirmMail(ncRefCollege(college), { email: rev.attestor_email, name: rev.attestor_name, requested_at: rev.requested_at,
           fiscal_year: att && att.fiscal_year }, "nc");
       }
     };
@@ -6985,8 +6996,8 @@
   function followNcAttest(college) {
     var rev = ncAttestReviewOf(college), att = ncAttestOf(college);
     if (!rev || !rev.attestor_email) return;
-    openConfirmMail(college, { email: rev.attestor_email, name: rev.attestor_name, requested_at: rev.requested_at,
-      fiscal_year: att && att.fiscal_year, note: noteFor(college) }, "nc", true);
+    openConfirmMail(ncRefCollege(college), { email: rev.attestor_email, name: rev.attestor_name, requested_at: rev.requested_at,
+      fiscal_year: att && att.fiscal_year, note: noteFor(ncRefCollege(college)) }, "nc", true);
   }
   function followOptIn(college) {
     var rev = optinReviewOf(college);
@@ -6995,7 +7006,7 @@
   }
   function followWord(attr, college, who) {
     return '<button type="button" class="cplfund-optbtn" ' + attr + '="' + esc(college) + '" aria-label="Follow up with ' +
-      esc(who || "the person who sent it") + " about " + esc(dispName(college)) + '">Follow up</button>';
+      esc(who || "the person who sent it") + " about " + esc(dispName(ncRefCollege(college))) + '">Follow up</button>';
   }
   // ── THE RESPONSE EMAIL (Sam, 2026-10-31: "Give me a place to revise the
   // response email once for both the confirmation and the attestation. Will want
@@ -7510,7 +7521,7 @@
   // reviewer). Otherwise it says whether MAP lists one.
   function ncCoordWhoHtml(college) {
     var att = ncAttestOf(college), nm = "";
-    if (ncAttestStanding(att) && !ncAttestIsP2(att) && String(att.coordinator_name || "").trim()) {
+    if (ncAttestStanding(att) && String(att.coordinator_name || "").trim()) {
       nm = esc(att.coordinator_name) + (att.coordinator_title ? " (" + esc(att.coordinator_title) + ")" : "");
     } else nm = ncLeadInMap(college) ? "listed in MAP" : "none listed in MAP";
     return coordWhoHtml(college, "Noncredit CPL Lead: " + nm);
@@ -7571,8 +7582,10 @@
     // Priority 2's item follows the noncredit conditions: in the noncredit row, or after a standalone's own list.
     var p2 = ncAttestShown(c) ? one(ncP2Item(college)) : "";
     if (ncItems.length) ncItems.push(p2); else items += p2;
-    var ncOpen = ncTransOpenHtml(c);
-    var ncCtl = ncAttestShown(c) ? ncAttestCtlHtml(college) : "";
+    // The Priority 2 attestation replaces the Report transition support word on the row (S795 default, Sam may
+    // reverse): ncTransOpenHtml stays, unrendered; the commitments on file and their reviewer view are untouched.
+    var ncOpen = "";
+    var ncCtl = ncAttestShown(c) ? ncAttestCtlHtml(college) + ncAttestCtlHtml(ncP2Ref(college)) : "";
     if (ncItems.length) {
       // Its own row of the grid, so its label and boxes line up under the institution's (Sam, 2026-10-26), and
       // the Attest word follows the Lead's words, under the second box (Sam, 2026-10-28). The attestation's
@@ -7959,7 +7972,9 @@
       '<p class="nums">Progress: ' + (t.n == null ? "TBA" : fmtInt(t.n)) + " of " + fmtInt(t.of) + " institutions have reported" +
         (t.n ? " (by kind: " + esc(byKind) + ")" : "") + ".</p>" +
       '<p class="nums dk">No staff names are collected or shown: a designated role is reported by its role and position title alone.</p>' +
-      '<p><button type="button" class="cplfund-nctrans-go" data-nctranscard="1">Report transition support</button></p></div>';
+      // The Report transition support word is gone (S795 default, Sam may reverse): a college attests Priority 2 on
+      // its row (Attest for Priority 2). The commitments on file still count, and the reviewer view stands.
+      "</div>";
   }
   // The same block as data, for the public page's painter (funding-model/index.html).
   function ncTransPublic() {
@@ -8031,7 +8046,7 @@
   // closes it. Shown while the college has nothing on file for the year.
   function ncAttestOpenHtml(c) {
     var college = c.college;
-    if (!ELIG.ncAttestOk || !ncAttestShown(c) || ncAttestOf(college)) return "";
+    if (!ELIG.ncAttestOk || !ncAttestShown(c) || ncAttestOf(ncP2Ref(college))) return "";
     // The attestation now serves Priority 2 (Sam's mock, 2026-12-11), so the Noncredit CPL Lead in MAP no longer
     // stands in for it.
     var ui = NCATTEST_UI[college] || {};
@@ -8043,7 +8058,7 @@
   function ncAttestAffordanceHtml(c) {
     var college = c.college;
     if (!ELIG.ncAttestOk || !ncAttestShown(c)) return "";
-    var att = ncAttestOf(college), ui = NCATTEST_UI[college] || {}, fy = fiscalYearOf();
+    var att = ncAttestOf(ncP2Ref(college)), ui = NCATTEST_UI[college] || {}, fy = fiscalYearOf();
     if (ui.done) {
       return '<div class="cplfund-optin cplfund-optin-done" role="status">Thank you. CPL Initiative staff will review the Priority 2 attestation for ' +
         esc(fy) + " and send a confirmation to " + (ui.email ? esc(ui.email) : "the address you gave") +
@@ -8051,12 +8066,11 @@
     }
     if (ncAttestStanding(att)) return "";
     if (ncAttestPending(att)) {
-      return '<div class="cplfund-optin cplfund-optin-note">The ' + (ncAttestIsP2(att) ? "Priority 2" : "noncredit") +
-        " attestation for " + esc(att.fiscal_year || fy) +
+      return '<div class="cplfund-optin cplfund-optin-note">The Priority 2 attestation for ' + esc(att.fiscal_year || fy) +
         (att.requested_at ? ", received " + esc(isoMdy(att.requested_at)) + "," : "") + " is awaiting CPL Initiative confirmation.</div>";
     }
     if (att) {
-      return '<div class="cplfund-optin cplfund-optin-note cplfund-warn-text">The Chancellor&#39;s Office rejected this college&#39;s noncredit attestation for ' +
+      return '<div class="cplfund-optin cplfund-optin-note cplfund-warn-text">The Chancellor&#39;s Office rejected this college&#39;s Priority 2 attestation for ' +
         esc(att.fiscal_year || fy) + ". Contact the CO to re-open it.</div>";
     }
     if (!ui.open) return "";
@@ -8086,7 +8100,7 @@
       '<p class="cplfund-ncp2-lede">' + esc(NC_P2_FORM.lede) + "</p>" +
       '<ul class="cplfund-ncp2-list">' + NC_P2_FORM.examples.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
       '<label class="cplfund-ncattest-wide">' + esc(NC_P2_FORM.describe) +
-      '<textarea rows="4" maxlength="300" data-ncattestfield="describe"></textarea></label>' +
+      '<textarea rows="4" maxlength="2000" data-ncattestfield="describe"></textarea></label>' +
       '<div class="cplfund-ncattest-grid">' +
       f("name", "Your name", 'type="text" maxlength="120" autocomplete="name" placeholder="First Last"') +
       "<label>Your title<select data-ncattestfield=\"title\" data-titlepick>" + titleOpts + "</select></label>" +
@@ -8107,14 +8121,14 @@
   // The CO's view of the attestation, on the Minimum Conditions line: who
   // attested, what the college reported, and Reject (or Re-confirm and Remove
   // once rejected). A signed-in reviewer only, never the public preview.
-  function ncAttestCtlHtml(college) {
+  // `ref` names the row (ncP2Ref for Priority 2); the label reads its kind.
+  function ncAttestCtlHtml(ref) {
     if (!reviewing() || publicMode()) return "";
-    var att = ncAttestOf(college);
+    var att = ncAttestOf(ref), college = ncRefCollege(ref);
     if (!att) return "";
-    var rev = ncAttestReviewOf(college), bits = [];
+    var rev = ncAttestReviewOf(ref), bits = [], p2 = ncRefIsP2(ref);
     if (rev) {
-      var p2 = ncAttestIsP2(att);
-      bits.push((p2 ? "Priority 2 attestation " : "Noncredit attestation ") + esc(att.fiscal_year || "") + " by " +
+      bits.push((p2 ? "Priority 2 attestation " : "Noncredit CPL Lead attestation ") + esc(att.fiscal_year || "") + " by " +
         whoHtml("nc", college, att.fiscal_year, rev.attestor_name, rev.attestor_title, rev.attestor_email) +
         " &middot; " + esc(rev.attestor_email || ""));
       if (rev.requested_at) bits.push(esc(isoMdy(rev.requested_at)));
@@ -8126,10 +8140,11 @@
       // The attestation says the Lead is published on the landing page; this checks it.
       var leadCtx = p2 ? null : reqCtxOf("lead", college, att.fiscal_year);
       if (leadCtx) bits.push(landingWords(leadCtx, college, true));
-      if (rev.lead_assignment) bits.push((p2 ? "description: " : "assignment: ") + esc(rev.lead_assignment));
+      if (rev.lead_assignment) bits.push("assignment: " + esc(rev.lead_assignment));
+      if (rev.p2_description) bits.push("description: " + esc(rev.p2_description));
       if (rev.lead_meets) bits.push("meets credit CPL colleagues " + esc(rev.lead_meets));
     }
-    var k = esc(college);
+    var k = esc(ref);
     var btns = ncAttestPending(att)
       ? '<button type="button" class="cplfund-optbtn cplfund-colane-ok" data-ncattestaccept="' + k + '">Accept</button>' +
         '<button type="button" class="cplfund-optbtn cplfund-colane-no" data-ncattestdeny="' + k + '">Deny</button>'
@@ -8140,7 +8155,7 @@
       : '<button type="button" class="cplfund-optbtn cplfund-colane-ok" data-ncattestconfirm="' + k + '">Re-confirm</button>' +
         '<button type="button" class="cplfund-optbtn" data-ncattestremove="' + k + '">Remove</button>';
     // Follow up rides a waiting request, beside Accept and Deny; a standing attestation still offers Reject alone.
-    if (ncAttestPending(att) && rev && rev.attestor_email) btns += followWord("data-ncattestfollow", college, personName(rev.attestor_name) || rev.attestor_email);
+    if (ncAttestPending(att) && rev && rev.attestor_email) btns += followWord("data-ncattestfollow", ref, personName(rev.attestor_name) || rev.attestor_email);
     return '<span class="cplfund-corow">' + (bits.length ? '<span class="dk">' + bits.join(" &middot; ") + "</span> " : "") + btns + "</span>";
   }
 
@@ -20825,7 +20840,11 @@
       ELIG.optinReview = o.optinReview || [];
       ELIG.asOf = o.asOf || null;
       // The noncredit attestation (Scenario 4): rows by institution key.
-      ELIG.ncAttest = o.ncAttest || {};
+      // A test may hand rows of both kinds in ncAttest; they split as the live read does.
+      ELIG.ncAttest = {}; ELIG.ncP2 = Object.assign({}, o.ncP2 || {});
+      Object.keys(o.ncAttest || {}).forEach(function (k) {
+        if (o.ncAttest[k] && o.ncAttest[k].kind === "p2") ELIG.ncP2[k] = o.ncAttest[k]; else ELIG.ncAttest[k] = o.ncAttest[k];
+      });
       ELIG.ncAttestOk = !!(o.ncAttestOk || o.ncAttest);
       ELIG.ncAttestReview = o.ncAttestReview || [];
       // Priority 2's commitments, as the published view returns them (college, kind, status), through the ingest.
@@ -20909,6 +20928,7 @@
     _submitNcAttest: function (c, form) { return submitNcAttest(c, form); },
     _rejectNcAttest: function (c) { return rejectNcAttest(c); },
     _ncAttest: function (c) { return ncAttestOf(c); },
+    _ncP2: function (c) { return ncAttestOf(ncP2Ref(c)); },
     // Priority 2's transition support (#4510 PR 3).
     _ncTransFormRead: ncTransFormRead,
     _ncTransRecords: ncTransRecords,

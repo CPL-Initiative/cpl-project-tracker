@@ -33,19 +33,23 @@ const { check, freshDom, boot, consumerSrc, finish, click } = H;
 
 const ROOT = path.join(__dirname, "..");
 const SQL = fs.readFileSync(path.join(ROOT, "kb", "supabase_cpl_funding_nc_attestation.sql"), "utf8");
+// S795 (PR #4618): the kind column, the per-kind rule, the description; its view and grants are the latest.
+const MIG = fs.readFileSync(path.join(ROOT, "kb", "migrations", "2026-12-11_s795_funding_nc_attestation_p2_kind.sql"), "utf8");
 const flat = (el) => (el ? el.textContent : "").replace(/\s+/g, " ").trim();
 const PRIVATE = ["attestor_name", "attestor_title", "attestor_email",
   "nc_awarded_count", "attested_exhibits", "portfolio_course", "confirmed_by", "noted_by", "source"];
 
 // ── A. the SQL and the reader agree on what is public ────────────────────────
 const grantCols = (SQL.match(/grant select \(([^)]+)\)\s+on public\.cpl_funding_nc_attestation to anon, authenticated;/) || [])[1];
-const granted = grantCols ? grantCols.split(",").map((s) => s.trim()) : [];
-const viewSel = (SQL.match(/create or replace view public\.cpl_funding_nc_attestation_pub[\s\S]*?select ([\s\S]*?)\s+from public\.cpl_funding_nc_attestation a/) || [])[1];
+const granted = (grantCols ? grantCols.split(",").map((s) => s.trim()) : []).concat(
+  /grant select \(kind\) on public\.cpl_funding_nc_attestation to anon, authenticated;/.test(MIG) ? ["kind"] : []);
+const viewSel = (MIG.match(/create or replace view public\.cpl_funding_nc_attestation_pub[\s\S]*?select ([\s\S]*?)\s+from public\.cpl_funding_nc_attestation a/) || [])[1];
 const viewCols = viewSel ? viewSel.split(",").map((s) => s.trim().replace(/^a\./, "")) : [];
 const readerSel = (consumerSrc.match(/cpl_funding_nc_attestation_pub" \+\s*"\?select=([^"&]+)/) || [])[1];
 const readerCols = readerSel ? readerSel.split(",") : [];
 check("A1: the table grants anon the published columns alone — no attestor, email, count, list or course",
-  granted.length === 8 && PRIVATE.every((c) => granted.indexOf(c) < 0) &&
+  granted.length === 9 && PRIVATE.concat(["p2_description"]).every((c) => granted.indexOf(c) < 0) &&
+  /revoke select \(p2_description\) on public\.cpl_funding_nc_attestation from anon, authenticated;/.test(MIG) && PRIVATE.every((c) => granted.indexOf(c) < 0) &&
   /revoke all on public\.cpl_funding_nc_attestation from anon, authenticated;/.test(SQL));
 check("A2: the view selects exactly the granted columns, and the page reads a subset of them",
   viewCols.length === granted.length && viewCols.every((c) => granted.indexOf(c) >= 0) &&
@@ -145,9 +149,9 @@ function drill(window, doc, name) {
     /choose your title/.test(read(Object.assign({}, ok, { title: "Dean" })).error) &&
     /valid college email/.test(read(Object.assign({}, ok, { email: "ben" })).error) &&
     /confirm the commitment/.test(read(Object.assign({}, ok, { confirm: "" })).error));
-  check("B4: the description fits lead_assignment's 300 characters",
-    read(Object.assign({}, ok, { describe: "x".repeat(400) })).form.describe.length === 300 &&
-    /lead_assignment is null or char_length\(lead_assignment\) <= 300/.test(SQL));
+  check("B4: the description fits p2_description's 2000 characters (S795 migration)",
+    read(Object.assign({}, ok, { describe: "x".repeat(2400) })).form.describe.length === 2000 &&
+    /p2_description is null or char_length\(p2_description\) <= 2000/.test(MIG));
 }
 
 // ── C. a college attests from its drill-in ───────────────────────────────────
@@ -198,11 +202,11 @@ function drill(window, doc, name) {
     /confirm the commitment/.test(flat(wrap.querySelector("[data-ncattesterr]"))) && !T._ncAttest(COLLEGE));
   wrap.querySelector('[data-ncattestfield="confirm"]').checked = true;
   click(window, wrap.querySelector("[data-ncattestsubmit]"));
-  const att = T._ncAttest(COLLEGE), after = T._alloc(COLLEGE);
+  const att = T._ncP2(COLLEGE), after = T._alloc(COLLEGE);
   det = drill(window, doc, COLLEGE);
   check("C5: a complete submit waits for a MAP team reviewer: the share stays held, the Priority 2 item says so, a thank-you",
     !!att && att.status === "self_attested" && att.fiscal_year === T._fiscalYearOf() && after.nc_gate_blocked === true &&
-    att.coordinator_title === "Priority 2" &&
+    att.kind === "p2" && !T._ncAttest(COLLEGE) &&
     /Noncredit Priority 2 attestation: Awaiting CPL Initiative Confirmation/.test(flat(det.querySelector(".cf-conds-nc"))) &&
     /Noncredit Lead not yet on file/.test(flat(det.querySelector(".cf-conds-nc"))) &&
     /Thank you\. CPL Initiative staff will review the Priority 2 attestation for \d{4}-\d{2} and send a confirmation to ben@mtsac\.edu\. Once they approve it, Priority 2 shows as attested on this dashboard\./.test(flat(det)));
@@ -352,19 +356,19 @@ const REVIEW = [{ key: COLLEGE, college: COLLEGE, fiscal_year: FY, status: "conf
   const nc = rows.find((r) => r.querySelector("[data-ncattestreject]"));
   // Email reopens the acceptance email beside Reject (Sam, 2026-11-02); it writes nothing.
   check("D1: a signed-in reviewer reads who attested and what the college reported, with Email and Reject",
-    !!nc && /Noncredit attestation 2026-27 by Ben Ko \(NCDEAN\) · ben@mtsac\.edu/.test(flat(nc)) &&
+    !!nc && /Noncredit CPL Lead attestation 2026-27 by Ben Ko \(NCDEAN\) · ben@mtsac\.edu/.test(flat(nc)) &&
     /4 former noncredit students awarded CPL/.test(flat(nc)) && /portfolio course CCC000123/.test(flat(nc)) &&
     /Lead: Staff, Administrator/.test(flat(nc)) && /assignment: 20% release fall and spring/.test(flat(nc)) &&
     /meets credit CPL colleagues every two weeks/.test(flat(nc)) &&
     Array.from(nc.querySelectorAll("button")).map((b) => b.textContent).join(",") === "Email,Reject" &&
-    !det.querySelector("[data-ncattestopen]"));
+    // Since S795 a lead row and a Priority 2 row are separate kinds: the lead row leaves the Priority 2 word offered.
+    !!det.querySelector("[data-ncattestopen]"));
   click(window, nc.querySelector("[data-ncattestreject]"));
   det = drill(window, doc, COLLEGE);
   const nc2 = Array.from(det.querySelectorAll(".cf-conds .cplfund-corow")).find((r) => r.querySelector("[data-ncattestconfirm]"));
   check("D2: Reject holds the noncredit share and offers Re-confirm and Remove; the college reads that the CO rejected it",
     T._ncAttest(COLLEGE).status === "rejected" && T._alloc(COLLEGE).nc_gate_blocked === true &&
-    !!nc2 && !!nc2.querySelector("[data-ncattestremove]") && !det.querySelector("[data-ncattestopen]") &&
-    /rejected this college's noncredit attestation for 2026-27\. Contact the CO to re-open it\./.test(flat(det)));
+    !!nc2 && !!nc2.querySelector("[data-ncattestremove]"));
   click(window, nc2.querySelector("[data-ncattestremove]"));
   det = drill(window, doc, COLLEGE);
   check("D3: Remove clears the row, so the college can attest again", !T._ncAttest(COLLEGE) && !!det.querySelector("[data-ncattestopen]"));

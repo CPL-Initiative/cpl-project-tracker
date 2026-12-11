@@ -141,7 +141,7 @@
     "cpl_funding_metric_pin.test.js": 44,
     "cpl_funding_metric_wiring.test.js": 26,
     "cpl_funding_nc_attestation.test.js": 23,
-    "cpl_funding_nc_p2_attestation.test.js": 15,
+    "cpl_funding_nc_p2_attestation.test.js": 18,
     "cpl_funding_nc_transition.test.js": 34,
     "cpl_funding_my_institution_hidden.test.js": 12,
     "cpl_funding_nc_lane.test.js": 62,

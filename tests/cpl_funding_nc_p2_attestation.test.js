@@ -126,10 +126,9 @@ const itemOf = (row, re) => Array.from(row.querySelectorAll(".cf-item")).find((b
   wrap.querySelector('[data-ncattestfield="title"]').value = "NCDEAN";
   wrap.querySelector('[data-ncattestfield="confirm"]').checked = true;
   click(window, wrap.querySelector("[data-ncattestsubmit]"));
-  const att = T._ncAttest(COLLEGE);
-  check("P7: the submit keeps the existing table and marks the row as Priority 2, never a person in the lead columns",
-    !!att && att.status === "self_attested" && att.coordinator_title === "Priority 2" &&
-    att.coordinator_name === "Priority 2 transition commitment");
+  const att = T._ncP2(COLLEGE);
+  check("P7: the submit files a kind 'p2' row in the same table, with no lead, and leaves the lead row alone",
+    !!att && att.status === "self_attested" && att.kind === "p2" && !att.coordinator_name && !T._ncAttest(COLLEGE));
   det = drill(window, doc);
   check("P8: while it waits, the Priority 2 item says so and the Lead still reads not yet on file",
     /Noncredit Priority 2 attestation: Awaiting CPL Initiative Confirmation/.test(flat(det.querySelector(".cf-conds-nc"))) &&
@@ -141,6 +140,50 @@ const itemOf = (row, re) => Array.from(row.querySelectorAll(".cf-item")).find((b
   check("P9: accepted, the Priority 2 box is checked and the Lead is still not on file (no attestation names a lead)",
     !!done && !!done.querySelector(".cf-cond.cf-met") && /Noncredit Priority 2 attestation on file/.test(flat(done)) &&
     /Noncredit Lead not yet on file/.test(flat(det.querySelector(".cf-conds-nc"))));
+}
+
+// ── 2b. what the submit sends, and what a reviewer reads ─────────────────────
+check("P10: the submit sends kind 'p2' and the description in p2_description, never a lead column",
+  /kind: "p2",\s*\n\s*p2_description: form\.describe, attestor_name: form\.name/.test(consumerSrc) &&
+  !/NC_P2_MARK/.test(consumerSrc) && /"&kind=eq\." \+ \(ncRefIsP2\(ref\) \? "p2" : "lead"\)/.test(consumerSrc));
+{
+  const { window } = freshDom();
+  window.CPL_SESSION = {
+    get: function () { return { access_token: "header.payload.sig", email: "co@cccco.edu" }; },
+    isFresh: function () { return true; },
+    authHeaders: function () { return { apikey: "anon", Authorization: "Bearer header.payload.sig" }; }
+  };
+  window.CPL_FUNDING_PERF = JSON.parse(JSON.stringify(PERF));
+  const doc = boot(window);
+  const T = window.CPL_FUNDING_TAB;
+  const shared = T._getShared();
+  T._setShared(Object.assign({}, shared, JSON.parse(JSON.stringify(OUTCOMES)),
+    { pool: Object.assign({}, shared.pool, { nc_portion_pct: 15 }) }));
+  const FY = "2026-27";
+  T._setElig({ coordOk: true, coord: { [COLLEGE]: true }, contacts: CONTACTS, optin: { [COLLEGE]: { status: "self_attested" } },
+    ncAttestOk: true,
+    ncAttest: {
+      [COLLEGE]: { college: COLLEGE, fiscal_year: FY, status: "confirmed", kind: "lead", coordinator_name: "Ana Ruiz", coordinator_title: "Dean" } },
+    ncP2: { [COLLEGE]: { college: COLLEGE, fiscal_year: FY, status: "self_attested", kind: "p2" } },
+    ncAttestReview: [
+      { key: COLLEGE, college: COLLEGE, fiscal_year: FY, status: "confirmed", kind: "lead", attestor_name: "Ben Ko",
+        attestor_title: "NCDEAN", attestor_email: "ben@mtsac.edu" },
+      { key: COLLEGE, college: COLLEGE, fiscal_year: FY, status: "self_attested", kind: "p2", attestor_name: "Cy Do",
+        attestor_title: "VPSS", attestor_email: "cy@mtsac.edu", p2_description: "A counseling course with CPL exploration." }] });
+  T.render();
+  const det = drill(window, doc);
+  const rows = det ? Array.from(det.querySelectorAll(".cf-conds-nc .cplfund-corow")) : [];
+  const p2row = rows.find((r) => /Priority 2 attestation/.test(flat(r)));
+  const leadRow = rows.find((r) => /Noncredit CPL Lead attestation/.test(flat(r)));
+  check("R1: a college holds a lead row and a Priority 2 row for one year; the reviewer reads each by its kind",
+    !!p2row && !!leadRow && /Priority 2 attestation 2026-27 by Cy Do/.test(flat(p2row)) &&
+    /description: A counseling course with CPL exploration\./.test(flat(p2row)) && !/Cy Do/.test(flat(leadRow)) &&
+    p2row.querySelector("[data-ncattestaccept]").getAttribute("data-ncattestaccept") === "p2:" + COLLEGE &&
+    leadRow.querySelector("[data-ncattestreject]").getAttribute("data-ncattestreject") === COLLEGE);
+  click(window, p2row.querySelector("[data-ncattestaccept]"));
+  check("R2: Accept on the Priority 2 row confirms that row alone",
+    T._ncP2(COLLEGE).status === "confirmed" && T._ncAttest(COLLEGE).status === "confirmed" &&
+    T._ncAttest(COLLEGE).kind === "lead");
 }
 
 // ── 3. the boxes ─────────────────────────────────────────────────────────────
