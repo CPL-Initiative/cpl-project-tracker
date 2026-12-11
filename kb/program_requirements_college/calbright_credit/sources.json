@@ -116,12 +116,38 @@
   "title": "Data Analysis",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
-  "listed": 0,
-  "text_chars": 0
+  "method": "pdf_pages",
+  "coverage": 1.0,
+  "codes_found": [
+   "BUS500",
+   "BUS501"
+  ],
+  "source": {
+   "url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=39",
+   "title": null,
+   "h1": null,
+   "text_from": "pdf_pages",
+   "label": null,
+   "pages": [
+    39,
+    40,
+    41
+   ],
+   "extractor": "hand-over (S793)"
+  },
+  "listed": 2,
+  "text_chars": 3579,
+  "handover_before": {
+   "title": "Data Analysis",
+   "award": "Noncredit program",
+   "shape": "noncredit",
+   "method": "no_closed_list",
+   "coverage": 0.0,
+   "codes_found": [],
+   "source": null,
+   "listed": 0,
+   "text_chars": 0
+  }
  },
  {
   "control_number": "42862",

@@ -1,4 +1,4 @@
-{"schema":1,"college":"Rio Hondo College","slug":"rio_hondo","basis":"live","census_at":"2026-12-10 23:57Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Rio Hondo College","slug":"rio_hondo","basis":"live","census_at":"2026-12-11 12:25Z","correction_rules":true,"programs":[
 {"cn":"37723","title":"American Sign Language","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"09144","title":"Computer Information Technology: Microcomputer Specialist","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"35820","title":"Heavy Equipment Diesel Engines Technician","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},

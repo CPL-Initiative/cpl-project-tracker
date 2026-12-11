@@ -1,0 +1,29 @@
+{
+ "college": "Calbright College Credit",
+ "control_number": null,
+ "title_printed": "Career Readiness",
+ "pdf_page": 50,
+ "outcomes": [
+  "Apply relevant durable skills and foundational mindsets essential to success on the job",
+  "Apply job search best practices to research employment opportunities, tailor application materials, and articulate transferable skills and experiences."
+ ],
+ "note": "continuing-education micro-credentials; no COCI program. Its 2 learning outcomes are staged here only; not a program record.",
+ "description": "Calbright College Career Readiness Micro-Credentials in Durable Skills and Job Search help to expand economic mobility and ensure students develop the knowledge, skills, and attitudes needed to gain employment and succeed within the workplace. Durable skills (also known as soft skills) are transferable, long-lasting abilities that are valuable across industries and roles, regardless of technological or organizational changes. Calbright is dedicated to preparing students to gain both the technical knowledge and these in-demand durable skills employers are seeking, making them stand out as a uniquely well rounded candidate when they apply for new opportunities. Two to three carefully selected durable skills competencies are already integrated into each Calbright program, and students can also choose to complete Micro-Credentials to further enhance their career readiness and employability. Durable Skills and Job Search Micro-Credentials Calbright offers 10 Micro-Credentials: nine focused on individual durable skills, and one on job search. These non-credit, stand-alone learning experiences provide short, self-paced professional development opportunities to students. Upon completion of each Micro-Credential, students earn a digital badge that demonstrates their proficiency to employers and colleagues. Career Readiness Topics Offered (9 durable skills, 1 job search): ● Critical Thinking and Problem Solving ● Oral Communication ● Written Communication ● Collaboration ● Emotional Intelligence (EQ) ● Growth Mindset ● Intercultural Fluency ● Integrity and Reliability ● Digital Savvy ● Job Search – includes resume writing, cover letter development, networking strategies, LinkedIn usage, job search techniques, and interview preparation",
+ "provenance": {
+  "source_document": "Calbright College Academic Catalog 2026-2027, effective July 1, 2026 (102 pages; PDF title \"Final Calbright College Academic Catalog 2026-2027 (September 18, 2026).docx\")",
+  "source_file": "/workspace/programs/calbright_catalog_20261210/calbright_catalog_2026-27.pdf",
+  "source_sha256": "2667bbe54b42479edc282bc64af057c13f777579929a7a779f50ed2780962d5f",
+  "text_file": "/workspace/programs/calbright_catalog_20261210/catalog.txt",
+  "text_sha256": "f91aae6a58aab7f36c1d65735482ba078872ca1d63d19d8e4a6f3c0baeef859d",
+  "source_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf",
+  "source_url_note": "handed over as a file; the same bytes (sha256 match) are served publicly at source_url, fetched with one plain request on 2026-12-10 (robots.txt allows it). This is the catalog the Oct 17 capture already read.",
+  "handed_over": "handed over as a file attachment, 2026-12-10",
+  "road": "handover",
+  "catalog_year": "2026-2027",
+  "flag": "source_handover_calbright_catalog_2026_27",
+  "confidence": 90,
+  "confidence_basis": "same bar as Delta's 2026-27 SLO book hand-over (S786, #4458) and the Delta PLO hand-over staging",
+  "parsed_by": "Programs bot, parse_catalog.py, 2026-12-10",
+  "page_note": "page = PDF page; the printed page number is one less"
+ }
+}

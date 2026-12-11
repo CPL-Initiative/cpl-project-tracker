@@ -1,0 +1,15 @@
+{
+ "catalog_programs": 11,
+ "catalog_plus_career_readiness": 12,
+ "catalog_program_outcomes": 50,
+ "career_readiness_outcomes": 2,
+ "catalog_matched_active": 10,
+ "catalog_matched_approved": 1,
+ "catalog_no_coci_match": 1,
+ "active_coci": 12,
+ "active_coci_not_in_catalog": 2,
+ "approved_coci": 8,
+ "distinct_catalog_courses": 26,
+ "course_level_outcomes_printed": 0,
+ "pdf_sha256": "2667bbe54b42479edc282bc64af057c13f777579929a7a779f50ed2780962d5f"
+}
