@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-11T01:33:14Z",
+ "written_at": "2026-12-11T04:33:49Z",
  "rows": [
   {
    "key": "requirements",
@@ -91,8 +91,8 @@
    "pair": [
     {
      "n": 3069,
-     "of": 5923,
-     "words": "titles carry a review stamp, counting 18 titles MAP carries with no entry yet; 2,877 credentials, 2,529 of 3,283 records stamped",
+     "of": 6257,
+     "words": "titles carry a review stamp, counting 352 titles MAP carries with no entry yet; 2,868 credentials, 2,520 of 3,274 records stamped",
      "open": "#exhibits/list"
     }
    ],
@@ -152,23 +152,23 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-10T00:21:33Z",
+    "at": "2026-12-11T02:48:36Z",
     "every_hours": 24
    },
    "facts": {
     "titles": 5905,
-    "backlog": 18,
+    "backlog": 352,
     "stamped": 3069,
     "person": 1461,
     "cohort": 1608,
-    "credentials": 2877,
+    "credentials": 2868,
     "confirmed": 1461,
-    "records": 3283,
-    "records_stamped": 2529,
+    "records": 3274,
+    "records_stamped": 2520,
     "saved_at": "2026-12-08T19:51:55Z",
-    "fold_at": "2026-12-10T00:21:33Z",
-    "map_titles": 5549,
-    "unclassified": 18,
+    "fold_at": "2026-12-11T02:48:36Z",
+    "map_titles": 5883,
+    "unclassified": 352,
     "left_map": 374,
     "below_80": 1071,
     "below_60": 217,
@@ -263,7 +263,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-10T00:28:34+00:00",
+    "at": "2026-12-11T02:55:53+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -355,7 +355,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-10T12:34:10Z",
+    "at": "2026-12-10T14:01:16Z",
     "every_hours": null
    },
    "facts": {
@@ -481,7 +481,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-10T00:21:29Z",
+    "at": "2026-12-11T02:48:31Z",
     "every_hours": 24
    },
    "facts": {
@@ -494,7 +494,7 @@
     "modal": 0,
     "shared": [],
     "missed_alignment": 0,
-    "scanned_at": "2026-12-10",
+    "scanned_at": "2026-12-11",
     "procedures_on": 6
    },
    "sources": [
@@ -529,7 +529,7 @@
    "facts": {
     "credentials": 7489,
     "issuers": 1503,
-    "in_map": 221,
+    "in_map": 220,
     "articulated": 171,
     "with_issuer_skills": 221,
     "tech_giant": 566,
@@ -1186,7 +1186,7 @@
   "at": "2026-12-08T21:47:33Z"
  },
  "credential_list": {
-  "of": 2877,
+  "of": 2868,
   "credit": 1576,
   "one": 1228,
   "two5": 252,
@@ -1194,7 +1194,7 @@
   "eleven": 40,
   "max": 32,
   "lines": 4228,
-  "at": "2026-12-10T00:22:59+00:00",
+  "at": "2026-12-11T02:50:02+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {

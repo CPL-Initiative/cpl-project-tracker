@@ -4819,5 +4819,33 @@
     "transcribed_units_workforce": 102551.1,
     "transcribed_units_apprentice": 6134.5,
     "pathways_with_cpl": 2663
+  },
+  {
+    "date": "2026-12-10",
+    "students": 62958,
+    "students_military": 34083,
+    "students_workforce": 29003,
+    "students_apprentice": 970,
+    "eligible_units": 305227,
+    "transcribed_units": 120382,
+    "savings_m": 435.5,
+    "year_impact_b": 1.76,
+    "active_colleges": 109,
+    "leading_colleges": 22,
+    "star_colleges": 84,
+    "credit_recs": 18150,
+    "common_titles": 2980,
+    "ccc_common_titles": 159,
+    "map_exhibits": 3374,
+    "ccc_exhibits": 159,
+    "ccc_collaborative": 69,
+    "articulating_colleges": 103,
+    "units_military": 156743.0,
+    "units_workforce": 158438.8,
+    "units_apprentice": 11880.7,
+    "transcribed_units_military": 17234.0,
+    "transcribed_units_workforce": 103145.1,
+    "transcribed_units_apprentice": 6134.5,
+    "pathways_with_cpl": 2663
   }
 ]

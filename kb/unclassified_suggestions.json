@@ -1,15 +1,400 @@
 {
  "_about": "Identity-anchored title suggestions for the CER unclassified-triage worklist (kb/_suggest_unclassified.py). Precedence per skill Rule 5c: CCN > C-ID > (M-ID once stable) > modal local course title; plus CareerOneStop authority matches when the registry is synced. One-click FILL chips — the curator always confirms; never auto-applied. `aligned` names each title's aligned course: the course its exhibit's credit recommendation names, as CCN > C-ID > M-ID > the college's course title (Sam, 2026-10-30); exam brands keep their names.",
- "_generated_at": "2026-12-08T21:47:22Z",
- "count": 0,
- "suggestions": {},
+ "_generated_at": "2026-12-11T02:56:33Z",
+ "count": 2,
+ "suggestions": {
+  "CULAR 90 Credit By Exam": [
+   {
+    "kind": "course",
+    "title": "Intro to Culinary Skills & Principles",
+    "code": "CULAR 90",
+    "share": 1.0,
+    "colleges": 1,
+    "scoped": true
+   }
+  ],
+  "WST 110 - Wastewater Treatment 1": [
+   {
+    "kind": "course",
+    "title": "Wastewater Treatment I",
+    "code": "WST 110",
+    "share": 1.0,
+    "colleges": 1,
+    "scoped": true
+   }
+  ]
+ },
  "aligned": {
+  "COMM C1000: Public Speaking - Credit by Exam (ACE CR)": {
+   "kind": "ccn",
+   "id": "COMM C1000",
+   "title": "Introduction to Public Speaking",
+   "code": "COMM C1000",
+   "college": "Moreno Valley College"
+  },
+  "HS Credit by Exam - Small Business Accounting": {
+   "kind": "mid",
+   "id": "BUSI M1024",
+   "title": "Accounting for Small Business",
+   "code": "ACC 023",
+   "college": "Mission College"
+  },
+  "HS Credit by Exam - Quickbooks Desktop Software": {
+   "kind": "mid",
+   "id": "BUSI M1340",
+   "title": "QuickBooks 2",
+   "code": "ACC 061",
+   "college": "Mission College"
+  },
+  "HS Credit by Exam - Introduction to Computer Science & Technology": {
+   "kind": "course",
+   "id": "ITIS M11KU",
+   "title": "Introduction to Computer Science and Technology",
+   "code": "CIS 001",
+   "college": "Mission College"
+  },
+  "HS Credit by Exam - Introduction to Microsoft Powerpoint": {
+   "kind": "cid",
+   "id": "BSOT 114 X",
+   "title": "MS PowerPoint I",
+   "code": "CAP 046D",
+   "college": "Mission College"
+  },
+  "HS Credit by Exam - An Introduction to Microsoft Excel": {
+   "kind": "cid",
+   "id": "BSOT 112 X",
+   "title": "MS Excel I",
+   "code": "CAP 062B",
+   "college": "Mission College"
+  },
+  "HS Credit by Exam - Small Business Startup and Management": {
+   "kind": "mid",
+   "id": "BUSI M1200",
+   "title": "Small Business Start Up and Management",
+   "code": "BUS 054",
+   "college": "Mission College"
+  },
+  "HS Credit by Exam - Introduction to Engineering": {
+   "kind": "cid",
+   "id": "ENGR 110",
+   "title": "Introduction to Engineering",
+   "code": "EGR 010",
+   "college": "Mission College"
+  },
   "Adult Nursing Laboratory Military CPL": {
    "kind": "course",
    "id": "NRSR M10IB",
    "title": "Adult Nursing Laboratory",
    "code": "ADN 221L",
    "college": "Southwestern College"
+  },
+  "HS Credit by Exam - Health Occupations Bootcamp": {
+   "kind": "mid",
+   "id": "HLTH M1087",
+   "title": "Computers in Health Occupations",
+   "code": "HOC 001A",
+   "college": "Mission College"
+  },
+  "HS Credit by Exam - Cardiopulmonary Resuscitation": {
+   "kind": "mid",
+   "id": "RSPT M1017",
+   "title": "Cardiopulmonary Resuscitation for Healthcare Providers",
+   "code": "HOC 002",
+   "college": "Mission College"
+  },
+  "HS Credit by Exam - Health and Lifestyle": {
+   "kind": "mid",
+   "id": "HLTH M1217",
+   "title": "Personal Health and Life Style",
+   "code": "HOC 006",
+   "college": "Mission College"
+  },
+  "HS Credit by Exam - Principles of Marketing": {
+   "kind": "mid",
+   "id": "BUSI M1420",
+   "title": "Marketing Principles",
+   "code": "BUS 056A",
+   "college": "Mission College"
+  },
+  "HS Credit by Exam - Routing and Switching Essentials (Cisco": {
+   "kind": "cid",
+   "id": "ITIS 151",
+   "title": "Switching, Routing and Wireless Essentials",
+   "code": "CIT 022",
+   "college": "Mission College"
+  },
+  "Credit by Exam - Introduction To Robotic Welding And Automation": {
+   "kind": "mid",
+   "id": "WELD M1093",
+   "title": "Tungsten Inert Gas Welding",
+   "code": "WELDG/E 251",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Welding Laboratory - Gas & Electric": {
+   "kind": "course",
+   "id": "WELD M10QP",
+   "title": "WELDING LABORATORY - GAS & ELECTRIC",
+   "code": "WELDG/E 020",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Welding Laboratory - Electric I": {
+   "kind": "course",
+   "id": "WELD M10QQ",
+   "title": "WELDING LABORATORY - ELECTRIC I",
+   "code": "WELDG/E 030",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Welding Laboratory - Electric II": {
+   "kind": "course",
+   "id": "WELD M10QS",
+   "title": "WELDING LABORATORY - ELECTRIC II",
+   "code": "WELDG/E 040",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Welding Laboratory - Electric III": {
+   "kind": "course",
+   "id": "WELD M10QU",
+   "title": "WELDING LABORATORY - ELECTRIC III",
+   "code": "WELDG/E 050",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Metal Sculpture I": {
+   "kind": "mid",
+   "id": "ARTS M1413",
+   "title": "Metal Sculpture 1",
+   "code": "WELDG/E 100",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Flux Cored Arc Welding": {
+   "kind": "mid",
+   "id": "WELD M1041",
+   "title": "Flux Cored Arc Welding",
+   "code": "WELDG/E 101",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Pipe Welding Horizontal(2G) and Uphill(5G)": {
+   "kind": "course",
+   "id": "WELD M10BR",
+   "title": "Pipe Welding Horizontal (2G) and Uphill (5G)",
+   "code": "WELDG/E 102",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Gas Tungsten Arc & Shielded Metal Arc Welding": {
+   "kind": "mid",
+   "id": "WELD M1060",
+   "title": "Shielded Metal Arc Welding on Pipe",
+   "code": "WELDG/E 104",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Acetylene Welding, Cutting And Brazing": {
+   "kind": "mid",
+   "id": "AUTO M1055",
+   "title": "Oxyacetylene-Arc Welding",
+   "code": "WELDG/E 111",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Welding Related Technical Instructions I": {
+   "kind": "course",
+   "id": "WELD M10UD",
+   "title": "WELDING RELATED TECHNICAL INSTRUCTIONS I",
+   "code": "WELDG/E 112",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Applied Mathematics I": {
+   "kind": "course",
+   "id": "WELD M10GD",
+   "title": "APPLIED MATHEMATICS I",
+   "code": "WELDG/E 113",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Electric Welding I": {
+   "kind": "course",
+   "id": "WELD M10QR",
+   "title": "ELECTRIC WELDING I",
+   "code": "WELDG/E 121",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Blueprint Reading I": {
+   "kind": "mid",
+   "id": "DRAF M1029",
+   "title": "Blueprint Reading 1",
+   "code": "WELDG/E 124",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Applied Mathematics II": {
+   "kind": "course",
+   "id": "INDT M10GP",
+   "title": "APPLIED MATHEMATICS II",
+   "code": "WELDG/E 125",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Electric Welding II": {
+   "kind": "course",
+   "id": "WELD M10QT",
+   "title": "ELECTRIC WELDING II",
+   "code": "WELDG/E 131",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Blueprint Reading II": {
+   "kind": "mid",
+   "id": "DRAF M1030",
+   "title": "Blueprint Reading 2",
+   "code": "WELDG/E 132",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Welding Related Technical Instruction III": {
+   "kind": "mid",
+   "id": "WELD M1128",
+   "title": "Welding Related Technical Instruction 3",
+   "code": "WELDG/E 133",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Electric Welding III": {
+   "kind": "course",
+   "id": "WELD M10QV",
+   "title": "ELECTRIC WELDING III",
+   "code": "WELDG/E 141",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Gas Tungsten Arc Welding (TIG) & Gas Metal Arc Welding (MIG)": {
+   "kind": "course",
+   "id": "WELD M10GP",
+   "title": "Gas Tungsten Arc Welding (TIG) & Gas Metal Arc Welding (MIG)",
+   "code": "WELDG/E 142",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Welding Related Technical Instruction IV": {
+   "kind": "course",
+   "id": "WELD M10VG",
+   "title": "Welding Related Technical Instruction IV",
+   "code": "WELDG/E 143",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Introduction To Robotic Welding And Automation 151": {
+   "kind": "mid",
+   "id": "WELD M1156",
+   "title": "Introduction to Robotic Welding and Automation",
+   "code": "WELDG/E 151",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Metal Sculpture II": {
+   "kind": "course",
+   "id": "INDT M10VI",
+   "title": "METAL SCUPTURE II",
+   "code": "WELDG/E 200",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Tungsten Arc Welding I": {
+   "kind": "mid",
+   "id": "WELD M1143",
+   "title": "Basic Pipe Welding - Gas Tungsten Arc Welding",
+   "code": "WELDG/E 201",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - WELDING-GAS AND ELECTRIC IA": {
+   "kind": "course",
+   "id": "WELD M10QO",
+   "title": "Welding – Gas and Electric IA",
+   "code": "WELDG/E 201A",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - WELDING-GAS AND ELECTRIC IB": {
+   "kind": "course",
+   "id": "WELD M10QN",
+   "title": "WELDING-GAS AND ELECTRIC I",
+   "code": "WELDG/E 201B",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Welding & Related Technical Information": {
+   "kind": "mid",
+   "id": "WELD M1128",
+   "title": "Welding Related Technical Instruction 3",
+   "code": "WELDG/E 203",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Introduction To Arc Welding": {
+   "kind": "mid",
+   "id": "WELD M1058",
+   "title": "Introduction to Arc Welding",
+   "code": "WELDG/E 204",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Metal Sculpting Laboratory": {
+   "kind": "course",
+   "id": "INDT M10XE",
+   "title": "METAL SCULPTING LABORATORY",
+   "code": "WELDG/E 210",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Metal Sculpture I": {
+   "kind": "mid",
+   "id": "ARTS M1413",
+   "title": "Metal Sculpture 1",
+   "code": "WELDG/E 100",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Metal Sculpture II": {
+   "kind": "course",
+   "id": "INDT M10VI",
+   "title": "METAL SCUPTURE II",
+   "code": "WELDG/E 200",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Tungsten Arc Welding I": {
+   "kind": "mid",
+   "id": "WELD M1143",
+   "title": "Basic Pipe Welding - Gas Tungsten Arc Welding",
+   "code": "WELDG/E 201",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - WELDING-GAS AND ELECTRIC IB": {
+   "kind": "course",
+   "id": "WELD M10QN",
+   "title": "WELDING-GAS AND ELECTRIC I",
+   "code": "WELDG/E 201B",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Welding & Related Technical Information": {
+   "kind": "mid",
+   "id": "WELD M1128",
+   "title": "Welding Related Technical Instruction 3",
+   "code": "WELDG/E 203",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "HS Credit by Exam - Software Development with JAVA": {
+   "kind": "course",
+   "id": "ITIS M11XF",
+   "title": "Software Development With Java",
+   "code": "CIS 043",
+   "college": "Mission College"
+  },
+  "HS Credit by Exam - Introduction to American Business": {
+   "kind": "cid",
+   "id": "BUS 110",
+   "title": "Introduction to Business",
+   "code": "BUS 051",
+   "college": "Mission College"
+  },
+  "HS Credit by Exam - Beginning Graphic Design": {
+   "kind": "mid",
+   "id": "GFCD M1300",
+   "title": "Graphic Design 1",
+   "code": "GDS 035",
+   "college": "Mission College"
+  },
+  "HS Credit by Exam - Introduction to Adobe Photoshop": {
+   "kind": "mid",
+   "id": "ITIS M1063",
+   "title": "Introduction to Adobe Photoshop",
+   "code": "GDS 064",
+   "college": "Mission College"
+  },
+  "HS Credit by Exam - User Experience, Interface, and Multimedia Design": {
+   "kind": "mid",
+   "id": "ARTS M1293",
+   "title": "User Experience Design (UX)",
+   "code": "GDS 070",
+   "college": "Mission College"
   },
   "Lighting for Photography": {
    "kind": "mid",
@@ -18,12 +403,1580 @@
    "code": "AP 47",
    "college": "Cabrillo College"
   },
+  "HS Credit by Exam - Digital Photography": {
+   "kind": "mid",
+   "id": "ARTS M1354",
+   "title": "Digital Photography",
+   "code": "GDS 073",
+   "college": "Mission College"
+  },
+  "HS Credit by Exam - Sustainable Operations for Hospitality Industry": {
+   "kind": "course",
+   "id": "RECR M10AQ",
+   "title": "Foundations for Sustainability in Hospitality, Tourism and Leisure Services",
+   "code": "FDR 085",
+   "college": "Mission College"
+  },
+  "WST 110 - Wastewater Treatment 1": {
+   "kind": "mid",
+   "id": "ENVS M1072",
+   "title": "Wastewater Treatment 1",
+   "code": "WST 110",
+   "college": "San Bernardino Valley College"
+  },
+  "Credit by Exam - Cadd For Sustainable Landscape Design": {
+   "kind": "mid",
+   "id": "CNST M1023",
+   "title": "CADD for Sustainable Landscape Design",
+   "code": "DRAFT   010",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - CAD For Architects": {
+   "kind": "course",
+   "id": "DRAF M10ES",
+   "title": "CAD FOR ARCHITECTS",
+   "code": "DRAFT   062",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Cadd For Building": {
+   "kind": "course",
+   "id": "DRAF M10GF",
+   "title": "CADD FOR BUILDING",
+   "code": "DRAFT   063",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Cadd Laboratory": {
+   "kind": "course",
+   "id": "DRAF M10HB",
+   "title": "CADD Laboratory",
+   "code": "DRAFT   064",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Cadd For Sustainable Landscape Design": {
+   "kind": "mid",
+   "id": "CNST M1023",
+   "title": "CADD for Sustainable Landscape Design",
+   "code": "DRAFT   010",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - CAD For Architects": {
+   "kind": "course",
+   "id": "DRAF M10ES",
+   "title": "CAD FOR ARCHITECTS",
+   "code": "DRAFT   062",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Cadd For Building": {
+   "kind": "course",
+   "id": "DRAF M10GF",
+   "title": "CADD FOR BUILDING",
+   "code": "DRAFT   063",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Cadd Laboratory": {
+   "kind": "course",
+   "id": "DRAF M10HB",
+   "title": "CADD Laboratory",
+   "code": "DRAFT   064",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "HS Credit by Exam - Web Design and Development 1": {
+   "kind": "course",
+   "id": "GFCD M10AC",
+   "title": "GDS045 : Web Design and Development 1",
+   "code": "GDS 045",
+   "college": "Mission College"
+  },
+  "Credit by Exam - History Of Architecture I": {
+   "kind": "mid",
+   "id": "ARCH M1063",
+   "title": "History of Architecture",
+   "code": "ARC 130",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - History Of Architecture II": {
+   "kind": "mid",
+   "id": "ARCH M1064",
+   "title": "History of Architecture 2",
+   "code": "ARC 131",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Materials Of Construction": {
+   "kind": "mid",
+   "id": "ARCH M1107",
+   "title": "Materials of Construction",
+   "code": "ARC 151",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Equipment Of Buildings": {
+   "kind": "mid",
+   "id": "ARCH M1089",
+   "title": "Equipment of Buildings",
+   "code": "ARC 152",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Computers For Designers": {
+   "kind": "mid",
+   "id": "ARCH M1103",
+   "title": "Computers for Designers",
+   "code": "ARC 160",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Architectural Drawing I": {
+   "kind": "mid",
+   "id": "ARCH M1039",
+   "title": "Architectural Drawing 1",
+   "code": "ARC 172",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Architectural Drawing II": {
+   "kind": "mid",
+   "id": "ARCH M1040",
+   "title": "Architectural Drawing 2",
+   "code": "ARC 173",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Architectural Design I": {
+   "kind": "mid",
+   "id": "ARCH M1034",
+   "title": "Architectural Design 1",
+   "code": "ARC 201",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Architectural Design II": {
+   "kind": "mid",
+   "id": "ARCH M1035",
+   "title": "Architectural Design 2",
+   "code": "ARC 202",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Computer-Aided Design For Architecture I": {
+   "kind": "mid",
+   "id": "ARCH M1017",
+   "title": "Computer-Aided Design for Architecture 1",
+   "code": "ARC 261",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Architectural Drawing III": {
+   "kind": "mid",
+   "id": "ARCH M1041",
+   "title": "Architectural Drawing 3",
+   "code": "ARC 271",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Architectural Drawing IV": {
+   "kind": "mid",
+   "id": "ARCH M1042",
+   "title": "Architectural Drawing 4",
+   "code": "ARC 272",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Gis Metropolitan Access Planning Systems I": {
+   "kind": "course",
+   "id": "ARCH M10CZ",
+   "title": "GIS METROPOLITAN ACCESS PLANNING SYSTEMS I",
+   "code": "ARC 341",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Foundations Of Design I": {
+   "kind": "mid",
+   "id": "ARCH M1114",
+   "title": "Foundations of Design 1",
+   "code": "ENV 101",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Residential Planning": {
+   "kind": "course",
+   "id": "ARCH M10QQ",
+   "title": "RESIDENTIAL PLANNING",
+   "code": "INT 200",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - History Of Architecture I": {
+   "kind": "mid",
+   "id": "ARCH M1063",
+   "title": "History of Architecture",
+   "code": "ARC 130",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - History Of Architecture II": {
+   "kind": "mid",
+   "id": "ARCH M1064",
+   "title": "History of Architecture 2",
+   "code": "ARC 131",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Materials Of Construction": {
+   "kind": "mid",
+   "id": "ARCH M1107",
+   "title": "Materials of Construction",
+   "code": "ARC 151",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Equipment Of Buildings": {
+   "kind": "mid",
+   "id": "ARCH M1089",
+   "title": "Equipment of Buildings",
+   "code": "ARC 152",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Computers For Designers": {
+   "kind": "mid",
+   "id": "ARCH M1103",
+   "title": "Computers for Designers",
+   "code": "ARC 160",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Architectural Drawing I": {
+   "kind": "mid",
+   "id": "ARCH M1039",
+   "title": "Architectural Drawing 1",
+   "code": "ARC 172",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Architectural Drawing II": {
+   "kind": "mid",
+   "id": "ARCH M1040",
+   "title": "Architectural Drawing 2",
+   "code": "ARC 173",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Architectural Design I": {
+   "kind": "mid",
+   "id": "ARCH M1034",
+   "title": "Architectural Design 1",
+   "code": "ARC 201",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Architectural Design II": {
+   "kind": "mid",
+   "id": "ARCH M1035",
+   "title": "Architectural Design 2",
+   "code": "ARC 202",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Computer-Aided Design For Architecture I": {
+   "kind": "mid",
+   "id": "ARCH M1017",
+   "title": "Computer-Aided Design for Architecture 1",
+   "code": "ARC 261",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Architectural Drawing III": {
+   "kind": "mid",
+   "id": "ARCH M1041",
+   "title": "Architectural Drawing 3",
+   "code": "ARC 271",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Architectural Drawing IV": {
+   "kind": "mid",
+   "id": "ARCH M1042",
+   "title": "Architectural Drawing 4",
+   "code": "ARC 272",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Gis Metropolitan Access Planning Systems I": {
+   "kind": "course",
+   "id": "ARCH M10CZ",
+   "title": "GIS METROPOLITAN ACCESS PLANNING SYSTEMS I",
+   "code": "ARC 341",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Foundations Of Design I": {
+   "kind": "mid",
+   "id": "ARCH M1114",
+   "title": "Foundations of Design 1",
+   "code": "ENV 101",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Residential Planning": {
+   "kind": "course",
+   "id": "ARCH M10QQ",
+   "title": "RESIDENTIAL PLANNING",
+   "code": "INT 200",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Pre-Employment -Applied Trades Calculations And Measurements": {
+   "kind": "mid",
+   "id": "MACH M1018",
+   "title": "Measurements and Calculations",
+   "code": "BLDGCTQ 002",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Weatherization - Practical Energy Efficiency Techniques": {
+   "kind": "mid",
+   "id": "CNST M1135",
+   "title": "Weatherization - Practical Energy Efficiency Techniques",
+   "code": "BLDGCTQ 007",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Weatherization-Energy Efficiency Practices": {
+   "kind": "mid",
+   "id": "CNST M1135",
+   "title": "Weatherization - Practical Energy Efficiency Techniques",
+   "code": "BLDGCTQ 008",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Energy Auditor - Residential": {
+   "kind": "mid",
+   "id": "CNST M1112",
+   "title": "Energy Auditor - Residential Practices",
+   "code": "BLDGCTQ 009",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Energy And Utility Industry Careers": {
+   "kind": "course",
+   "id": "CNST M10HL",
+   "title": "ENERGY AND UTILITY INDUSTRY CAREERS",
+   "code": "BLDGCTQ 010",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Cadd For Sustainable Landscape Design bldgctq": {
+   "kind": "mid",
+   "id": "CNST M1023",
+   "title": "CADD for Sustainable Landscape Design",
+   "code": "BLDGCTQ 011",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Energy Auditor - Residential Practices": {
+   "kind": "mid",
+   "id": "CNST M1112",
+   "title": "Energy Auditor - Residential Practices",
+   "code": "BLDGCTQ 012",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Carpentry And Construction For Renewable Energy Installers": {
+   "kind": "mid",
+   "id": "INDT M1073",
+   "title": "Intro to Renewable Energy",
+   "code": "BLDGCTQ 014",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Contract's License Law": {
+   "kind": "course",
+   "id": "CNST M10MT",
+   "title": "Contract's License Law",
+   "code": "BLDGCTQ 101",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - O.S.H.A. Based Safety Standards: Construction & Industry": {
+   "kind": "mid",
+   "id": "CNST M1113",
+   "title": "O.S.H.A Based Safety Standards: Construction & Industry",
+   "code": "BLDGCTQ 102",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Small Wind Energy Systems Principles And Practices Econ": {
+   "kind": "mid",
+   "id": "ENVS M1039",
+   "title": "Wind Energy Systems Design and Installation",
+   "code": "ECONMT 215",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Pre-Employment -Applied Trades Calculations And Measurements": {
+   "kind": "mid",
+   "id": "MACH M1018",
+   "title": "Measurements and Calculations",
+   "code": "BLDGCTQ 002",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Weatherization - Practical Energy Efficiency Techniques": {
+   "kind": "mid",
+   "id": "CNST M1135",
+   "title": "Weatherization - Practical Energy Efficiency Techniques",
+   "code": "BLDGCTQ 007",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Weatherization-Energy Efficiency Practices": {
+   "kind": "mid",
+   "id": "CNST M1135",
+   "title": "Weatherization - Practical Energy Efficiency Techniques",
+   "code": "BLDGCTQ 008",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Energy Auditor - Residential": {
+   "kind": "mid",
+   "id": "CNST M1112",
+   "title": "Energy Auditor - Residential Practices",
+   "code": "BLDGCTQ 009",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Energy And Utility Industry Careers": {
+   "kind": "course",
+   "id": "CNST M10HL",
+   "title": "ENERGY AND UTILITY INDUSTRY CAREERS",
+   "code": "BLDGCTQ 010",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Carpentry And Construction For Renewable Energy Installers": {
+   "kind": "mid",
+   "id": "INDT M1073",
+   "title": "Intro to Renewable Energy",
+   "code": "BLDGCTQ 014",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - O.S.H.A. Based Safety Standards: Construction & Industry": {
+   "kind": "mid",
+   "id": "CNST M1113",
+   "title": "O.S.H.A Based Safety Standards: Construction & Industry",
+   "code": "BLDGCTQ 102",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "HS Credit by Exam - Digital Video Production 1": {
+   "kind": "course",
+   "id": "GFCD M10AF",
+   "title": "Digital Video Production 1",
+   "code": "GDS 074",
+   "college": "Mission College"
+  },
   "Linux Operating System and Apache Web Server - CompTIA": {
    "kind": "mid",
    "id": "ITIS M1529",
    "title": "Linux Operating System and Apache Web Server",
    "code": "CIS 109",
    "college": "Southwestern College"
+  },
+  "Credit by Exam - Steam Plant Operation I": {
+   "kind": "course",
+   "id": "CNSM M10FO",
+   "title": "Steam Plant Operation I",
+   "code": "OPMAINT 228",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Steam Plant Operation II": {
+   "kind": "mid",
+   "id": "CNSM M1020",
+   "title": "Steam Plant Operation 2",
+   "code": "OPMAINT 229",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Street Maintenance (Applied Calculations In Public Works)": {
+   "kind": "mid",
+   "id": "CNSM M1026",
+   "title": "Street Maintenance (Applied Calculations in Public Works)",
+   "code": "ST MAIN103",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Survey Of Street Services": {
+   "kind": "course",
+   "id": "CNSM M10GK",
+   "title": "SURVEY OF STREET SERVICES",
+   "code": "ST MAIN200",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Street Maintenance I": {
+   "kind": "mid",
+   "id": "CNSM M1026",
+   "title": "Street Maintenance (Applied Calculations in Public Works)",
+   "code": "ST MAIN201",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Street Maintenance II": {
+   "kind": "course",
+   "id": "CNSM M10FP",
+   "title": "STREET MAINTENANCE II",
+   "code": "ST MAIN202",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Street Maintenance III": {
+   "kind": "course",
+   "id": "CNSM M10FR",
+   "title": "STREET MAINTENANCE III",
+   "code": "ST MAIN203",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Report Writing For Public Works": {
+   "kind": "mid",
+   "id": "CNSM M1037",
+   "title": "Public Works Inspection and Testing",
+   "code": "ST MAIN204",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Issues And Practices In Public Works": {
+   "kind": "mid",
+   "id": "CNSM M1039",
+   "title": "Introduction to Management in Public Works",
+   "code": "ST MAIN205",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Street Maintenance Vi": {
+   "kind": "course",
+   "id": "CNSM M10GA",
+   "title": "STREET MAINTENANCE VI",
+   "code": "ST MAIN206",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Street Maintenance Vii - Hazardous Materials Emergency Management": {
+   "kind": "course",
+   "id": "CNSM M10FF",
+   "title": "STREET MAINTENANCE VII (HAZARDOUR MATERIALS EMERGENCY MANAGE",
+   "code": "ST MAIN207",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Street Maintenance Technology": {
+   "kind": "mid",
+   "id": "CNSM M1026",
+   "title": "Street Maintenance (Applied Calculations in Public Works)",
+   "code": "ST MAIN208",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Drivers License Preparation (Class \"B\")": {
+   "kind": "mid",
+   "id": "CNSM M1007",
+   "title": "Drivers License Preparation (Class \"B\")",
+   "code": "ST MAIN209",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Motor Sweeper Operator": {
+   "kind": "course",
+   "id": "CNSM M10GD",
+   "title": "MOTOR SWEEPER OPERATOR",
+   "code": "ST MAIN210",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Introduction To Management In Public Works": {
+   "kind": "mid",
+   "id": "CNSM M1039",
+   "title": "Introduction to Management in Public Works",
+   "code": "ST MAIN 240",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Project Management in Public Works": {
+   "kind": "mid",
+   "id": "CNSM M1039",
+   "title": "Introduction to Management in Public Works",
+   "code": "ST MAIN 241",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Management In Public Works": {
+   "kind": "mid",
+   "id": "CNSM M1040",
+   "title": "Management in Public Works",
+   "code": "ST MAIN 242",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Leadership in Public Works": {
+   "kind": "mid",
+   "id": "CNSM M1039",
+   "title": "Introduction to Management in Public Works",
+   "code": "ST MAIN 245",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Management In Public Works II": {
+   "kind": "mid",
+   "id": "CNSM M1039",
+   "title": "Introduction to Management in Public Works",
+   "code": "ST MAIN 252",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Plan Interpretation and Cost Estimating": {
+   "kind": "mid",
+   "id": "CNST M1055",
+   "title": "Cost Estimating",
+   "code": "ST MAIN 253",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Inspection-Public Works": {
+   "kind": "mid",
+   "id": "CNSM M1038",
+   "title": "Public Works Inspection",
+   "code": "ST MAIN 254",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "HS Credit by Exam - Introduction to the Hospitality Industry": {
+   "kind": "cid",
+   "id": "HOSP 100",
+   "title": "Introduction to Hospitality Management",
+   "code": "FDR 050",
+   "college": "Mission College"
+  },
+  "HS Credit by Exam - Basic Food Preparation": {
+   "kind": "mid",
+   "id": "RMGT M1002",
+   "title": "Basic Food Preparation",
+   "code": "FDR 051A",
+   "college": "Mission College"
+  },
+  "HS Credit by Exam - Intermediate Food Preparation": {
+   "kind": "course",
+   "id": "RMGT M10BJ",
+   "title": "Intermediate Food Preparation",
+   "code": "FDR 051B",
+   "college": "Mission College"
+  },
+  "HS Credit by Exam - Sales and Marketing in the Hospitality Industry": {
+   "kind": "course",
+   "id": "RMGT M10BT",
+   "title": "Sales and Marketing in the Hospitality Industry",
+   "code": "FDR 076",
+   "college": "Mission College"
+  },
+  "HS Credit by Exam - Medical Terminology": {
+   "kind": "cid",
+   "id": "HIT 103 X",
+   "title": "Medical Terminology",
+   "code": "HOC 001",
+   "college": "Mission College"
+  },
+  "HS Credit by Exam - Nursing Assistant Fundamentals": {
+   "kind": "course",
+   "id": "NRSR M10NL",
+   "title": "Nursing Assistant Fundamentals",
+   "code": "HOC 019A",
+   "college": "Mission College"
+  },
+  "HS Credit by Exam - Nursing Assistant Fundamentals Laboratory": {
+   "kind": "course",
+   "id": "NRSR M10NK",
+   "title": "Nursing Assistant Fundamentals Laboratory",
+   "code": "HOC 019AL",
+   "college": "Mission College"
+  },
+  "HS Credit by Exam - Nursing Assistant Clinical Experience": {
+   "kind": "course",
+   "id": "NRSR M10NJ",
+   "title": "Nursing Assistant Clinical Experience",
+   "code": "HOC 019B",
+   "college": "Mission College"
+  },
+  "Credit by Exam - Small Wind Energy Systems Principles And Practices": {
+   "kind": "mid",
+   "id": "ENVS M1039",
+   "title": "Wind Energy Systems Design and Installation",
+   "code": "BLDGCTQ 215",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Resistive Circuit Electrical Fundamentals": {
+   "kind": "course",
+   "id": "ELMT M10AW",
+   "title": "Resistive Circuit Electrical Fundamentals",
+   "code": "ECONMT 001",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Security And Fire Alarm Technician Certification": {
+   "kind": "mid",
+   "id": "ELEC M1053",
+   "title": "Fire Alarm Systems, Emergency Communication Systems, Public Emergency Systems",
+   "code": "ECONMT 006",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Home Theater & Commercial Audio, Video Installation Theory": {
+   "kind": "course",
+   "id": "ELMT M10AJ",
+   "title": "HOME THEATER & COMMERCIAL AUDIO, VIDEO INSTALLATION THEORY AND PRACT",
+   "code": "ECONMT 007",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - (O.S.H.A.) Safety Standards: Construction & Industry": {
+   "kind": "mid",
+   "id": "VOCE M9050",
+   "title": "(O.S.H.A.) Safety Standards: Construction & Industry",
+   "code": "ECONMT 100",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Electrical Craft Helper": {
+   "kind": "course",
+   "id": "ELMT M10BL",
+   "title": "ELECTTRICAL CRAFT HELPER",
+   "code": "ECONMT 101",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Fundamentals Of Solar Electricity": {
+   "kind": "course",
+   "id": "ELMT M10BV",
+   "title": "FUNDAMENTALS OF SOLAR ELECTRICITY",
+   "code": "ECONMT 105",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Renewable Energy Systems": {
+   "kind": "mid",
+   "id": "INDT M1073",
+   "title": "Intro to Renewable Energy",
+   "code": "ECONMT 110",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Fundamentals Of D.C. Electricity": {
+   "kind": "course",
+   "id": "ELMT M10AQ",
+   "title": "FUNDAMENTALS OF D.C. ELECTRICITY",
+   "code": "ECONMT 115",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Handtools And Wiring Practices": {
+   "kind": "course",
+   "id": "ELMT M10BZ",
+   "title": "HANDTOOLS AND WIRING PRACTICES",
+   "code": "ECONMT 116",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Elementary Circuit Practices": {
+   "kind": "course",
+   "id": "ELMT M10AX",
+   "title": "ELEMENTARY CIRCUIT PRACTICES",
+   "code": "ECONMT 117",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Applied Calculations and Measurements": {
+   "kind": "mid",
+   "id": "MACH M1018",
+   "title": "Measurements and Calculations",
+   "code": "ECONMT 119",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Industrial Control Systems": {
+   "kind": "course",
+   "id": "ELMT M10BJ",
+   "title": "INDUSTRIAL CONTROL SYSTEMS",
+   "code": "ECONMT 120",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Industrial Control Systems Practices": {
+   "kind": "course",
+   "id": "ELMT M10BH",
+   "title": "INDUSTRIAL CONTROL SYSTEMS PRACTICES",
+   "code": "ECONMT 128",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Industrial Control Systems Practices A": {
+   "kind": "course",
+   "id": "ELMT M10BI",
+   "title": "INDUSTRIAL CONTROL SYSTEMS PRACTICES A",
+   "code": "ECONMT 128A",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Industrial Control Systems Practices B": {
+   "kind": "course",
+   "id": "ELMT M10AK",
+   "title": "INDUSTRIAL CONTROL SYSTEMS PRACTICES B",
+   "code": "ECONMT 128B",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Industrial Control Systems Practices C": {
+   "kind": "course",
+   "id": "ELMT M10AP",
+   "title": "INDUSTRIAL CONTROL SYSTEMS PRACTICES C",
+   "code": "ECONMT 128C",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Fundamentals Of Alternating Current": {
+   "kind": "mid",
+   "id": "ELCT M1002",
+   "title": "Alternating Current Circuits",
+   "code": "ECONMT 129",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Principles Of Industrial Electric Power": {
+   "kind": "course",
+   "id": "ELMT M10BM",
+   "title": "PRINCIPLES OF INDUSTRIAL ELECTRIC POWER",
+   "code": "ECONMT 130",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Industrial Power Applications": {
+   "kind": "course",
+   "id": "ELMT M10AH",
+   "title": "INDUSTRIAL POWER APPLICATIONS",
+   "code": "ECONMT 136",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Industrial Electronic Control Systems": {
+   "kind": "course",
+   "id": "ELMT M10BG",
+   "title": "INDUSTRIAL ELECTRONIC CONTROL SYSTEMS",
+   "code": "ECONMT 137",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Applications Of Electrical And Electronics Devices": {
+   "kind": "course",
+   "id": "ELMT M10AF",
+   "title": "APPLICATIONS OF ELECTRICAL AND ELECTRONICS DEVICES",
+   "code": "ECONMT 138",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Construction Wiring Principles And Practices": {
+   "kind": "course",
+   "id": "ELMT M10BD",
+   "title": "CONSTRUCTION WIRING PRINCIPLES AND PRACTICES",
+   "code": "ECONMT 140",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Basic Programmable Logic Controls (Plc)": {
+   "kind": "mid",
+   "id": "ELEC M1025",
+   "title": "Programmable Logic Controls (PLC)",
+   "code": "ECONMT 142",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Introduction To The Electrical Codes": {
+   "kind": "course",
+   "id": "ELMT M10BB",
+   "title": "INTRODUCTION TO THE ELECTRICAL CODES",
+   "code": "ECONMT 150",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Programmable Logic Controls (Plc)": {
+   "kind": "mid",
+   "id": "ELEC M1025",
+   "title": "Programmable Logic Controls (PLC)",
+   "code": "ECONMT 159",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Sustainable Lighting Principles & Practices": {
+   "kind": "course",
+   "id": "ELMT M10CB",
+   "title": "LIGHTING PRINCIPLES AND PRACTICES",
+   "code": "ECONMT 164",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Electrical Construction Wiring Techniques": {
+   "kind": "course",
+   "id": "ELMT M10BC",
+   "title": "ELECTRICAL CONSTRUCTION WIRING TECHNIQUES",
+   "code": "ECONMT 167",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Installation Of Electrical Wiring": {
+   "kind": "course",
+   "id": "ELMT M10BR",
+   "title": "INSTALLATION OF ELECTRICAL WIRING",
+   "code": "ECONMT 168",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Alternating Current Practices": {
+   "kind": "mid",
+   "id": "ELCT M1002",
+   "title": "Alternating Current Circuits",
+   "code": "ECONMT 169",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Electrical Codes And Ordinances I": {
+   "kind": "mid",
+   "id": "ELET M1028",
+   "title": "Electrical Codes and Ordinances",
+   "code": "ECONMT 171",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Electrical Codes And Ordinances II": {
+   "kind": "course",
+   "id": "ELMT M10BA",
+   "title": "ELECTRICAL CODES AND ORDINANCES II",
+   "code": "ECONMT 172",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Electrical Mathematics I": {
+   "kind": "course",
+   "id": "ELMT M10BO",
+   "title": "Electrical Mathematics I",
+   "code": "ECONMT 173",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Electrical Mathematics II": {
+   "kind": "course",
+   "id": "ELMT M10BP",
+   "title": "Electrical Mathematics II",
+   "code": "ECONMT 174",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Electric Motor Control I": {
+   "kind": "mid",
+   "id": "CNSM M1004",
+   "title": "Electric Motor Control I for Apprentices",
+   "code": "ECONMT 177",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Electric Motor Control II": {
+   "kind": "mid",
+   "id": "ELET M1036",
+   "title": "Industrial Motor Control",
+   "code": "ECONMT 178",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Basic Wiring Practices": {
+   "kind": "course",
+   "id": "ELMT M10AM",
+   "title": "Basic Wiring Practices",
+   "code": "ECONMT 181",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Basic Diagram And Circuit Practices": {
+   "kind": "course",
+   "id": "ELMT M10AL",
+   "title": "BASIC DIAGRAM AND CIRCUIT PRACTICES",
+   "code": "ECONMT 182",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Residential Electric Wiring": {
+   "kind": "course",
+   "id": "ELMT M10BN",
+   "title": "RESIDENTIAL ELECTRIC WIRING",
+   "code": "ECONMT 183",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Motor Control Principles And Practices": {
+   "kind": "mid",
+   "id": "ELET M1036",
+   "title": "Industrial Motor Control",
+   "code": "ECONMT 184",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Industrial Electrical Principles And Practices": {
+   "kind": "course",
+   "id": "ELMT M10BQ",
+   "title": "INDUSTRIAL ELECTRICAL PRINCIPLES AND PRACTICES",
+   "code": "ECONMT 186",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Advanced Programmable Controllers": {
+   "kind": "course",
+   "id": "ELMT M10AA",
+   "title": "ADVANCED PROGRAMMABLE CONTROLLERS",
+   "code": "ECONMT 187",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Electrical Code Calculations": {
+   "kind": "course",
+   "id": "ELMT M10AR",
+   "title": "ELECTRICAL CODE CALCULATIONS",
+   "code": "ECONMT 190",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Commercial Wiring And Practices": {
+   "kind": "course",
+   "id": "ELMT M10BT",
+   "title": "ELECTRICAL WIRING SYSTEMS",
+   "code": "ECONMT 191",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Residential Wiring And Practices": {
+   "kind": "course",
+   "id": "ELMT M10CC",
+   "title": "RESIDENTIAL WIRING AND PRACTICES",
+   "code": "ECONMT 192",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Conduit Bending And Calculations": {
+   "kind": "mid",
+   "id": "ELCT M1021",
+   "title": "Applied Electrical Systems: Circuits, Conduit Bending, and Construction Drawings",
+   "code": "ECONMT 193",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Conduit Bending Laboratory": {
+   "kind": "course",
+   "id": "ELMT M10AO",
+   "title": "CONDUIT BENDING LABORATORY",
+   "code": "ECONMT 193A",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Grounding: Fundamentals, Applications And Practices": {
+   "kind": "course",
+   "id": "ELMT M10AG",
+   "title": "GROUNDING: FUNDAMENTALS, APPLICATIONS AND PRACTICES",
+   "code": "ECONMT 195",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Infrastructure Wiring Practices": {
+   "kind": "course",
+   "id": "ELMT M10CA",
+   "title": "INFRASTRUCTURE WIRING PRACTICES",
+   "code": "ECONMT 196",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Low Voltage Electrical Practices": {
+   "kind": "mid",
+   "id": "DIES M1029",
+   "title": "Construction Systems - Introduction to Low Voltage Building Systems 1",
+   "code": "ECONMT 197",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Journeyman Electrican Exam Preparation": {
+   "kind": "course",
+   "id": "ELMT M10BU",
+   "title": "JOURNEYMAN ELECTRICAN EXAM PREPARATION",
+   "code": "ECONMT 199",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Solar Energy Installation & Maintenance Principles And Practices": {
+   "kind": "course",
+   "id": "ELMT M10BX",
+   "title": "Solar Energy Installation & Maintenance Principles and Practices",
+   "code": "ECONMT 205",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Significant Changes Nec - National Electrical Code": {
+   "kind": "course",
+   "id": "ELMT M10AT",
+   "title": "SIGNIFICANT CHANGES NEC - NATIONAL ELECTRICAL CODE",
+   "code": "ECONMT 212",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Air Conditioning Project Management": {
+   "kind": "course",
+   "id": "HVAC M10GU",
+   "title": "Air Conditioning Project Management",
+   "code": "REF A/C 100",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Refrigeration System Efficiency Factors": {
+   "kind": "course",
+   "id": "HVAC M10QJ",
+   "title": "Refrigeration System Efficiency Factors",
+   "code": "REF A/C 210",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Introduction To Solid Waste Management": {
+   "kind": "mid",
+   "id": "ELET M1091",
+   "title": "Solid Waste and Hazardous Waste Management",
+   "code": "SWM TEK101",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Collection Systems, Routing, And Management": {
+   "kind": "course",
+   "id": "ENVS M10GF",
+   "title": "REFUSE COLLECTION ROUTING",
+   "code": "SWM TEK102",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Wastewater Operations I": {
+   "kind": "course",
+   "id": "ENVS M10NO",
+   "title": "WASTEWATER OPERATIONS I",
+   "code": "WASTE 012",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Wastewater Operations II": {
+   "kind": "course",
+   "id": "ENVS M10NZ",
+   "title": "WASTEWATER OPERATIONS II",
+   "code": "WASTE 013",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Wastewater Operations III": {
+   "kind": "course",
+   "id": "ENVS M10OC",
+   "title": "WASTEWATER OPERATIONS III",
+   "code": "WASTE 014",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Wastewater Operations V": {
+   "kind": "course",
+   "id": "ENVS M10QE",
+   "title": "WASTEWATER OPERATIONS V",
+   "code": "WASTE 016",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Wastewater Operations Vi": {
+   "kind": "course",
+   "id": "ENVS M10QF",
+   "title": "WASTEWATER OPERATIONS VI",
+   "code": "WASTE 017",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Water And Wastewater Mathematics": {
+   "kind": "course",
+   "id": "ENVS M10PS",
+   "title": "WATER AND WASTEWATER MATHEMATICS",
+   "code": "WASTE 018",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Water Distribution I": {
+   "kind": "course",
+   "id": "ENVS M10NK",
+   "title": "MODERN WATER WORKS I",
+   "code": "WATER 001",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Water Distribution Ii": {
+   "kind": "course",
+   "id": "ENVS M10NU",
+   "title": "MODERN WATER WORKS II",
+   "code": "WATER 002",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Water Purification I (Potable Water)": {
+   "kind": "course",
+   "id": "ENVS M10NR",
+   "title": "WATER PURIFICATION I (POTABLE WATER)",
+   "code": "WATER 004",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Water Treatment Ii (Potable Water)": {
+   "kind": "course",
+   "id": "ENVS M10OB",
+   "title": "WATER PURIFICATION II (POTABLE WATER)",
+   "code": "WATER 005",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Introduction To Supply Water Technology": {
+   "kind": "mid",
+   "id": "PLMB M1030",
+   "title": "Water Supply Systems",
+   "code": "WATER 101",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Calculations And Measurement For Water Technology Programs": {
+   "kind": "course",
+   "id": "ENVS M10EV",
+   "title": "CALCULATIONS AND MEASUREMENT FOR WATER TECHNOLOGY PROGRAMS",
+   "code": "WATER 102",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "HS Credit by Exam - Math for Health Occupations": {
+   "kind": "mid",
+   "id": "HLTH M1087",
+   "title": "Computers in Health Occupations",
+   "code": "HOC 905",
+   "college": "Mission College"
+  },
+  "Credit by Exam - Calculations And Measurement For Woodworking Students I": {
+   "kind": "course",
+   "id": "CARP M10CD",
+   "title": "Calculations and Measurement for Woodworking Students I",
+   "code": "CRPNTRY 105",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Construction I": {
+   "kind": "course",
+   "id": "CARP M10CS",
+   "title": "Construction I",
+   "code": "CRPNTRY 111",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Construction Ia": {
+   "kind": "mid",
+   "id": "CARP M1072",
+   "title": "Construction Equipment Operator IA",
+   "code": "CRPNTRY 111A",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Construction Ib": {
+   "kind": "mid",
+   "id": "CARP M1073",
+   "title": "Construction Equipment Operator IB",
+   "code": "CRPNTRY 111B",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Construction Ic": {
+   "kind": "course",
+   "id": "CARP M10CV",
+   "title": "Construction IC",
+   "code": "CRPNTRY 111C",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Hand And Power Tool Application": {
+   "kind": "mid",
+   "id": "WWKC M1004",
+   "title": "Hand and Power Tool Application",
+   "code": "CRPNTRY 114",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Basic Blueprint Reading And Core Construction Skills": {
+   "kind": "course",
+   "id": "CARP M10BF",
+   "title": "Basic Blueprint Reading and Core Construction Skills",
+   "code": "CRPNTRY 115",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Construction Materials": {
+   "kind": "mid",
+   "id": "ARCH M1107",
+   "title": "Materials of Construction",
+   "code": "CRPNTRY 117",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Basic House Construction": {
+   "kind": "mid",
+   "id": "CARP M1066",
+   "title": "Basic House Construction",
+   "code": "CRPNTRY 123",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Blueprint Reading And Estimating I": {
+   "kind": "course",
+   "id": "CARP M10BM",
+   "title": "Blueprint Reading and Estimating I",
+   "code": "CRPNTRY 124",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Construction II": {
+   "kind": "course",
+   "id": "CARP M10CW",
+   "title": "Construction II",
+   "code": "CRPNTRY 126",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Calculations And Measurement For Woodworking Students II": {
+   "kind": "course",
+   "id": "CARP M10CE",
+   "title": "Calculations and Measurement for Woodworking Students II",
+   "code": "CRPNTRY 130",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Applied Blueprint Reading": {
+   "kind": "course",
+   "id": "CARP M10AS",
+   "title": "Applied Blueprint Reading",
+   "code": "CRPNTRY 132",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Advanced Residential Estimating": {
+   "kind": "course",
+   "id": "CARP M10AI",
+   "title": "Advanced Residential Estimating",
+   "code": "CRPNTRY 133",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Advanced Residential Construction": {
+   "kind": "course",
+   "id": "CARP M10AG",
+   "title": "Advanced Residential Construction",
+   "code": "CRPNTRY 134",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Concrete Construction": {
+   "kind": "mid",
+   "id": "CNMA M1001",
+   "title": "Masonry Construction",
+   "code": "CRPNTRY 135",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Residential Exterior Finish": {
+   "kind": "mid",
+   "id": "CNST M1065",
+   "title": "Exterior Finish",
+   "code": "CRPNTRY 144",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Residential Interior Finish": {
+   "kind": "mid",
+   "id": "CNST M1025",
+   "title": "Finish Carpentry",
+   "code": "CRPNTRY 145",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Computer Assisted Estimating I": {
+   "kind": "mid",
+   "id": "CARP M1062",
+   "title": "Computer-Assisted Drafting and Design 1",
+   "code": "CRPNTRY 148",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Computer Assisted Estimating II": {
+   "kind": "mid",
+   "id": "CARP M1064",
+   "title": "Computer-Assisted Drafting and Design 2",
+   "code": "CRPNTRY 149",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Introduction To Cnc Woodworking Machining And Programming": {
+   "kind": "mid",
+   "id": "MACH M1073",
+   "title": "Introduction to CNC Woodworking Machining and Programming",
+   "code": "CRPNTRY 170",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Building Construction Specialties": {
+   "kind": "mid",
+   "id": "PLMB M1013",
+   "title": "Plumbing Construction Specialties 2",
+   "code": "CRPNTRY 240",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Blueprint Reading And Estimating": {
+   "kind": "course",
+   "id": "CARP M10BN",
+   "title": "Blueprint Reading and Estimating",
+   "code": "CRPNTRY 241",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Building Estimating I": {
+   "kind": "course",
+   "id": "CARP M10BV",
+   "title": "Building Estimating I",
+   "code": "CRPNTRY 243",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Building Estimating II": {
+   "kind": "course",
+   "id": "CARP M10BW",
+   "title": "Building Estimating II",
+   "code": "CRPNTRY 247",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Building Codes I: International Residential Code (Irc)": {
+   "kind": "course",
+   "id": "CARP M10BS",
+   "title": "Building Codes I: International Residential Code (IRC)",
+   "code": "CRPNTRY 251",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Building Codes Ii: International Residential Code (Irc)": {
+   "kind": "course",
+   "id": "CARP M10BT",
+   "title": "Building Codes II: International Residential Code (IRC)",
+   "code": "CRPNTRY 252",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Calculations And Measurement For Woodworking Students I": {
+   "kind": "course",
+   "id": "CARP M10CD",
+   "title": "Calculations and Measurement for Woodworking Students I",
+   "code": "CRPNTRY 105",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Construction I": {
+   "kind": "course",
+   "id": "CARP M10CS",
+   "title": "Construction I",
+   "code": "CRPNTRY 111",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Construction Ia": {
+   "kind": "mid",
+   "id": "CARP M1072",
+   "title": "Construction Equipment Operator IA",
+   "code": "CRPNTRY 111A",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Construction Ib": {
+   "kind": "mid",
+   "id": "CARP M1073",
+   "title": "Construction Equipment Operator IB",
+   "code": "CRPNTRY 111B",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Construction Ic": {
+   "kind": "course",
+   "id": "CARP M10CV",
+   "title": "Construction IC",
+   "code": "CRPNTRY 111C",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Hand And Power Tool Application": {
+   "kind": "mid",
+   "id": "WWKC M1004",
+   "title": "Hand and Power Tool Application",
+   "code": "CRPNTRY 114",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Basic Blueprint Reading And Core Construction Skills": {
+   "kind": "course",
+   "id": "CARP M10BF",
+   "title": "Basic Blueprint Reading and Core Construction Skills",
+   "code": "CRPNTRY 115",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Construction Materials": {
+   "kind": "mid",
+   "id": "ARCH M1107",
+   "title": "Materials of Construction",
+   "code": "CRPNTRY 117",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Basic House Construction": {
+   "kind": "mid",
+   "id": "CARP M1066",
+   "title": "Basic House Construction",
+   "code": "CRPNTRY 123",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Blueprint Reading And Estimating I": {
+   "kind": "course",
+   "id": "CARP M10BM",
+   "title": "Blueprint Reading and Estimating I",
+   "code": "CRPNTRY 124",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Construction II": {
+   "kind": "course",
+   "id": "CARP M10CW",
+   "title": "Construction II",
+   "code": "CRPNTRY 126",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Calculations And Measurement For Woodworking Students II": {
+   "kind": "course",
+   "id": "CARP M10CE",
+   "title": "Calculations and Measurement for Woodworking Students II",
+   "code": "CRPNTRY 130",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Applied Blueprint Reading": {
+   "kind": "course",
+   "id": "CARP M10AS",
+   "title": "Applied Blueprint Reading",
+   "code": "CRPNTRY 132",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Advanced Residential Estimating": {
+   "kind": "course",
+   "id": "CARP M10AI",
+   "title": "Advanced Residential Estimating",
+   "code": "CRPNTRY 133",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Advanced Residential Construction": {
+   "kind": "course",
+   "id": "CARP M10AG",
+   "title": "Advanced Residential Construction",
+   "code": "CRPNTRY 134",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Concrete Construction": {
+   "kind": "mid",
+   "id": "CNMA M1001",
+   "title": "Masonry Construction",
+   "code": "CRPNTRY 135",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Residential Exterior Finish": {
+   "kind": "mid",
+   "id": "CNST M1065",
+   "title": "Exterior Finish",
+   "code": "CRPNTRY 144",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Residential Interior Finish": {
+   "kind": "mid",
+   "id": "CNST M1025",
+   "title": "Finish Carpentry",
+   "code": "CRPNTRY 145",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Plumbing Layout And Estimating I": {
+   "kind": "course",
+   "id": "PLMB M10CS",
+   "title": "Plumbing Layout and Estimating I",
+   "code": "PLUMBNG 026",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Plumbing Layout And Estimating II": {
+   "kind": "course",
+   "id": "PLMB M10CT",
+   "title": "Plumbing Layout and Estimating II",
+   "code": "PLUMBNG 027",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Plumbing Code I": {
+   "kind": "mid",
+   "id": "PLMB M1009",
+   "title": "Plumbing Code 1",
+   "code": "PLUMBNG 028",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Plumbing Code II": {
+   "kind": "mid",
+   "id": "PLMB M1010",
+   "title": "Plumbing Code 2",
+   "code": "PLUMBNG 029",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Backflow Prevention Devices": {
+   "kind": "mid",
+   "id": "ENVS M1017",
+   "title": "Backflow Prevention Devices",
+   "code": "PLUMBNG 031",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Plumbing Code III": {
+   "kind": "course",
+   "id": "PLMB M10BQ",
+   "title": "Plumbing Code III",
+   "code": "PLUMBNG 033",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Introduction To Plumbing": {
+   "kind": "mid",
+   "id": "PLMB M1028",
+   "title": "Introduction to Plumbing",
+   "code": "PLUMBNG 111",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Fundamentals Of Plumbing": {
+   "kind": "mid",
+   "id": "CNST M1077",
+   "title": "Plumbing Fundamentals",
+   "code": "PLUMBNG 112",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Basic Plumbing Principles And Practices": {
+   "kind": "course",
+   "id": "PLMB M10BF",
+   "title": "Basic Plumbing Principles and Practices",
+   "code": "PLUMBNG 113",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Working Drawings And Layout I": {
+   "kind": "course",
+   "id": "PLMB M10CP",
+   "title": "Working Drawings and Layout I",
+   "code": "PLUMBNG 121",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Plumbing Mathematics And Procedures II": {
+   "kind": "course",
+   "id": "PLMB M10DJ",
+   "title": "Plumbing Mathematics and Procedures II",
+   "code": "PLUMBNG 122",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Plumbing Practices And Installation": {
+   "kind": "course",
+   "id": "PLMB M10DN",
+   "title": "Plumbing Practices and Installation",
+   "code": "PLUMBNG 123",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Working Drawing II": {
+   "kind": "mid",
+   "id": "PLMB M1016",
+   "title": "Working Drawing 2",
+   "code": "PLUMBNG 131",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Plumbing Calculations And Procedures II": {
+   "kind": "course",
+   "id": "PLMB M10BN",
+   "title": "Plumbing Calculations and Procedures II",
+   "code": "PLUMBNG 132",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Installation and Plumbing Fixtures": {
+   "kind": "mid",
+   "id": "PLMB M1017",
+   "title": "Plumbing Fixtures",
+   "code": "PLUMBNG 133",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Advance Layout And Procedures": {
+   "kind": "course",
+   "id": "PLMB M10AE",
+   "title": "Advance Layout and Procedures",
+   "code": "PLUMBNG 141",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Servicing Of Plumbing Fixtures And Appliances": {
+   "kind": "mid",
+   "id": "INDT M1121",
+   "title": "Advanced Plan Reading, Fixtures and Appliances",
+   "code": "PLUMBNG 142",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Plumbing Code I - Buildings": {
+   "kind": "mid",
+   "id": "PLMB M1009",
+   "title": "Plumbing Code 1",
+   "code": "PLUMBNG 143",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Special Purposes Installation": {
+   "kind": "course",
+   "id": "PLMB M10DO",
+   "title": "Special Purposes Installation",
+   "code": "PLUMBNG 144",
+   "college": "Los Angeles Trade Technical College"
   },
   "Adult Nursing Military": {
    "kind": "course",
@@ -38,6 +1991,223 @@
    "title": "Human Anatomy and Physiology with Lab",
    "code": "BIOL 040A",
    "college": "Foothill College"
+  },
+  "Credit by Exam - Air Conditioning And Refrigeration Principles And Practices-First Semester": {
+   "kind": "course",
+   "id": "HVAC M10GB",
+   "title": "Air Conditioning and Refrigeration Principles and Practices-First Semester",
+   "code": "REF A/C 101",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Solar Water & Pool Heating System Practices": {
+   "kind": "course",
+   "id": "HVAC M10SS",
+   "title": "Solar Water & Pool Heating System Practices",
+   "code": "REF A/C 110",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Pipe And Tube Joining Processes": {
+   "kind": "course",
+   "id": "HVAC M10UI",
+   "title": "Pipe and Tube Joining Processes",
+   "code": "REF A/C 123",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Refrigeration Electrical Circuits And Controls": {
+   "kind": "course",
+   "id": "HVAC M10MN",
+   "title": "Refrigeration Electrical Circuits and Controls",
+   "code": "REF A/C 124",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Refrigeration System Components": {
+   "kind": "course",
+   "id": "HVAC M10NP",
+   "title": "Refrigeration System Components",
+   "code": "REF A/C 125",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Applied Refrigeration And Air Conditioning Principles": {
+   "kind": "course",
+   "id": "HVAC M10EP",
+   "title": "Applied Refrigeration and Air Conditioning Principles",
+   "code": "REF A/C 141",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Refrigeration Servicing Procedures II": {
+   "kind": "mid",
+   "id": "HVAC M1080",
+   "title": "Refrigeration Servicing Procedures 2",
+   "code": "REF A/C 143",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Air Conditioning And Refrigeration Mechanics": {
+   "kind": "course",
+   "id": "HVAC M10GW",
+   "title": "Air Conditioning and Refrigeration Mechanics",
+   "code": "REF A/C 145",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Principles And Practices Of Electrical Circuits And Controls": {
+   "kind": "course",
+   "id": "HVAC M10MM",
+   "title": "Principles and Practices of Electrical Circuits and Controls",
+   "code": "REF A/C 159",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Refrigeration System Principles And Practices": {
+   "kind": "course",
+   "id": "HVAC M10UZ",
+   "title": "Refrigeration System Principles and Practices",
+   "code": "REF A/C 160",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Air Conditioning System Principles And Practices": {
+   "kind": "course",
+   "id": "HVAC M10GZ",
+   "title": "Air Conditioning System Principles and Practices",
+   "code": "REF A/C 161",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Piping Principles And Practices": {
+   "kind": "course",
+   "id": "HVAC M10UT",
+   "title": "Piping Principles and Practices",
+   "code": "REF A/C 162",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Gas Heating Systems": {
+   "kind": "course",
+   "id": "HVAC M10SE",
+   "title": "Gas Heating Systems",
+   "code": "REF A/C 164",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Ice Storage Air Conditioning": {
+   "kind": "course",
+   "id": "HVAC M10GO",
+   "title": "Ice Storage Air Conditioning",
+   "code": "REF A/C 165",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Cooling Towers, Evaporative Condensers And Chemical Treatment": {
+   "kind": "course",
+   "id": "HVAC M10MJ",
+   "title": "Water Towers, Evaporative Condensers and Chemical Treatment",
+   "code": "REF A/C 166",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Heating And Air Conditioning I": {
+   "kind": "course",
+   "id": "HVAC M10GH",
+   "title": "Heating and Air Conditioning I",
+   "code": "REF A/C 176",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Servicing I": {
+   "kind": "course",
+   "id": "HVAC M10TO",
+   "title": "Servicing I",
+   "code": "REF A/C 187",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Servicing II": {
+   "kind": "mid",
+   "id": "HVAC M1080",
+   "title": "Refrigeration Servicing Procedures 2",
+   "code": "REF A/C 188",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Mechanical Code I -Hvacr": {
+   "kind": "mid",
+   "id": "HVAC M1067",
+   "title": "HVACR 1",
+   "code": "REF A/C 199",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Air Conditioning and Refrigeration Principles - Second Semester": {
+   "kind": "course",
+   "id": "HVAC M10HD",
+   "title": "Air Conditioning and Refrigeration Principles - Second Semester",
+   "code": "REF A/C 201",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Refrigeration Fundamentals": {
+   "kind": "mid",
+   "id": "HVAC M1059",
+   "title": "Fundamentals of Refrigeration",
+   "code": "REF A/C 202",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Refrigerant Management - Epa Section 608": {
+   "kind": "course",
+   "id": "HVAC M10DF",
+   "title": "Refrigerent Management - EPA Section 608 Certification",
+   "code": "REF A/C 208",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - North American Technician Excellence (Nate)-Air Conditioning Specialist Certification Preparation": {
+   "kind": "mid",
+   "id": "HVAC M1090",
+   "title": "NATE - Air Conditioning Specialist Certification Preparation",
+   "code": "REF A/C 209",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Indoor Air Quality": {
+   "kind": "mid",
+   "id": "HVAC M1014",
+   "title": "Indoor Air Quality",
+   "code": "REF A/C 250",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Credit by Exam - Air Conditioning and Refrigeration Principles and Practices - Third Semester": {
+   "kind": "course",
+   "id": "HVAC M10GY",
+   "title": "Air Conditioning and Refrigeration Principles and Practices-Third Semester",
+   "code": "REF A/C 301",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Air Conditioning And Refrigeration Principles And Practices-First Semester": {
+   "kind": "course",
+   "id": "HVAC M10GB",
+   "title": "Air Conditioning and Refrigeration Principles and Practices-First Semester",
+   "code": "REF A/C 101",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Applied Refrigeration And Air Conditioning Principles": {
+   "kind": "course",
+   "id": "HVAC M10EP",
+   "title": "Applied Refrigeration and Air Conditioning Principles",
+   "code": "REF A/C 141",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Refrigeration Servicing Procedures II": {
+   "kind": "mid",
+   "id": "HVAC M1080",
+   "title": "Refrigeration Servicing Procedures 2",
+   "code": "REF A/C 143",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Air Conditioning And Refrigeration Mechanics": {
+   "kind": "course",
+   "id": "HVAC M10GW",
+   "title": "Air Conditioning and Refrigeration Mechanics",
+   "code": "REF A/C 145",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Air Conditioning and Refrigeration Principles - Second Semester": {
+   "kind": "course",
+   "id": "HVAC M10HD",
+   "title": "Air Conditioning and Refrigeration Principles - Second Semester",
+   "code": "REF A/C 201",
+   "college": "Los Angeles Trade Technical College"
+  },
+  "Portfolio - Air Conditioning and Refrigeration Principles and Practices - Third Semester": {
+   "kind": "course",
+   "id": "HVAC M10GY",
+   "title": "Air Conditioning and Refrigeration Principles and Practices-Third Semester",
+   "code": "REF A/C 301",
+   "college": "Los Angeles Trade Technical College"
   }
  }
 }
