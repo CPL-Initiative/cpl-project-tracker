@@ -15,7 +15,7 @@ related:
 
 Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).
 
-619 document(s).
+620 document(s).
 
 | Title | Type | Status | Created | Updated |
 |---|---|---|---|---|
@@ -153,6 +153,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [A letter holds roles, never addresses](../kb-notes/methodology-a-letter-holds-roles-never-addresses.md) | methodology | internal | 2026-10-23 | 2026-10-23 |
 | [A limit nobody can see eats work, and a limit enforced twice drifts](../kb-notes/methodology-a-silent-cap-eats-work-and-a-paired-cap-drifts.md) | methodology | published | 2026-08-12 | 2026-08-12 |
 | [A limit that bounds one side of a union lets the other side drown it](../kb-notes/methodology-bound-both-sides-of-a-union.md) | methodology | published | 2026-08-13 | 2026-08-13 |
+| [A live five-record trial catches what a clean fixture hides](../kb-notes/methodology-a-live-trial-catches-what-a-clean-fixture-hides.md) | methodology | published | 2026-12-11 | 2026-12-11 |
 | [A live rename must be order-proof, because the database and the deploy cannot be simultaneous](../kb-notes/methodology-a-live-rename-must-be-order-proof.md) | methodology | published | 2026-08-15 | 2026-08-15 |
 | [A live-painted page still goes stale in its prose](../kb-notes/methodology-a-live-painted-page-still-goes-stale-in-its-prose.md) | methodology | published | 2026-09-01 | 2026-09-02 |
 | [A liveness set must be able to contain what it judges — or it condemns by construction](../kb-notes/methodology-a-liveness-set-must-be-able-to-contain-what-it-judges.md) | methodology | published | 2026-09-05 | 2026-10-05 |
