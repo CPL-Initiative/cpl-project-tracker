@@ -278,7 +278,7 @@
       ".cobi-rsi-msg{font-size:.72rem;margin-top:.4rem;min-height:1em;line-height:1.4;}" +
       ".cobi-rsi-coderow{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-top:.45rem;}" +
       ".cobi-rsi-lab{font-size:.75rem;color:var(--text-body);}" +
-      ".cobi-rsi-code{width:9ch;min-height:24px;padding:4px 8px;border:1px solid var(--border);border-radius:4px;" +
+      ".cobi-rsi-code{width:13ch;min-height:24px;padding:4px 8px;border:1px solid var(--border);border-radius:4px;" +
         "background:transparent;color:inherit;font-size:.9rem;font-family:inherit;letter-spacing:.15em;font-variant-numeric:tabular-nums;}" +
       ".cobi-rsi-verify{min-height:24px;padding:0 2px;border:0;background:none;color:inherit;font-size:.78rem;font-weight:700;" +
         "font-family:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}" +
@@ -290,7 +290,7 @@
       ".cobi-rsi-confirm{position:fixed;inset:0;z-index:10000;overflow:auto;background:var(--scrim,rgba(20,20,30,.55));" +
         "display:flex;align-items:center;justify-content:center;padding:clamp(1rem,6vh,4rem) 1rem;" +
         "font-family:'Source Sans 3',Arial,sans-serif;}" +
-      ".cobi-rsi-confirm-box{box-sizing:border-box;width:100%;max-width:28rem;margin:auto;padding:clamp(1.25rem,4vw,2rem);" +
+      ".cobi-rsi-confirm-box{position:relative;box-sizing:border-box;width:100%;max-width:28rem;margin:auto;padding:clamp(1.25rem,4vw,2rem);" +
         "background:var(--surface-opaque,#fff);color:var(--text-body,#3A3A36);border:1px solid var(--border-strong,rgba(28,28,26,.3));" +
         "border-radius:12px;box-shadow:0 12px 40px rgba(20,20,30,.28);font-family:inherit;line-height:1.45;}" +
       ".cobi-rsi-confirm-h{font-size:clamp(1.15rem,3vw,1.45rem);font-weight:700;margin:0 0 .5rem;color:var(--text-strong,inherit);}" +
@@ -300,6 +300,12 @@
         "color:var(--on-accent,#fff);font-size:1rem;font-weight:700;font-family:inherit;text-decoration:none;cursor:pointer;}" +
       ".cobi-rsi-confirm-go:hover:not([disabled]){filter:brightness(1.08);}" +
       ".cobi-rsi-confirm-go[disabled]{opacity:.6;cursor:default;}" +
+      // `hidden` must win over display:inline-flex, or the dead Sign in stays on screen beside the code fallback.
+      ".cobi-rsi-confirm-go[hidden]{display:none;}" +
+      // Close is an underlined word in the card's corner, so a failed link never traps the person.
+      ".cobi-rsi-confirm-close{position:absolute;top:.6rem;right:.75rem;min-height:24px;padding:0 2px;border:0;background:none;" +
+        "color:inherit;font-size:.9rem;font-family:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}" +
+      ".cobi-rsi-confirm-close:focus-visible{outline:2px solid var(--focus-ring,#0047AB);outline-offset:2px;}" +
       ".cobi-rsi-confirm-go:focus-visible{outline:2px solid var(--focus-ring,#0047AB);outline-offset:3px;}" +
       ".cobi-rsi-msg.ok{color:var(--success-text,#2A7D4F);}";
     document.head.appendChild(st);
@@ -590,9 +596,11 @@
     var email = String(p.email || "").trim();
     return { token_hash: p.token_hash || "", type: p.type || "email", email: /^[^\s@]+@[^\s@]+$/.test(email) ? email : "" };
   }
+  var confirmKey = null;
   function closeConfirm(back) {
     if (confirmEl && confirmEl.parentNode) confirmEl.parentNode.removeChild(confirmEl);
     confirmEl = null;
+    if (confirmKey) { document.removeEventListener("keydown", confirmKey); confirmKey = null; }
     try {
       if (back) location.replace("#" + back);
       else history.replaceState(null, "", location.pathname + location.search);
@@ -620,6 +628,15 @@
     wrap.setAttribute("aria-labelledby", "cobi-rsi-confirm-h");
     var box = document.createElement("div");
     box.className = "cobi-rsi-confirm-box";
+    // Close (and Escape, and a click on the scrim) leaves the page without signing in, so a link that fails is never
+    // a dead end. It spends nothing.
+    var close = document.createElement("button");
+    close.type = "button";
+    close.className = "cobi-rsi-confirm-close";
+    close.setAttribute("data-rsi-confirm-close", "");
+    close.textContent = "Close";
+    close.addEventListener("click", function () { closeConfirm(); });
+    box.appendChild(close);
     var hd = document.createElement("h1");
     hd.id = "cobi-rsi-confirm-h";
     hd.className = "cobi-rsi-confirm-h";
@@ -673,6 +690,10 @@
       });
     });
     wrap.appendChild(box);
+    wrap.addEventListener("click", function (e) { if (e.target === wrap) closeConfirm(); });
+    if (confirmKey) document.removeEventListener("keydown", confirmKey);
+    confirmKey = function (e) { if ((e.key === "Escape" || e.key === "Esc") && confirmEl === wrap) closeConfirm(); };
+    document.addEventListener("keydown", confirmKey);
     document.body.appendChild(wrap);
     confirmEl = wrap;
     try { go.focus(); } catch (e) { /* ignore */ }
