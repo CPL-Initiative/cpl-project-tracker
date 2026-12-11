@@ -14,7 +14,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import close_job_rulings  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WANT = ["MiraCosta College", "Ohlone College", "Cañada College", "Skyline College", "Hartnell College"]
+WANT = ["MiraCosta College", "Ohlone College", "Cañada College", "Skyline College", "Hartnell College",
+        "Pasadena City College"]
 
 rulings = json.load(open(os.path.join(ROOT, "kb", "reference", "rulings_waiting.json"), encoding="utf-8"))["rulings"]
 hunts = json.load(open(os.path.join(ROOT, "kb", "status", "collect_hunts.json"), encoding="utf-8"))["rows"]

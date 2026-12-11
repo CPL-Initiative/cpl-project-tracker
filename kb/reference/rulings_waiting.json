@@ -903,6 +903,25 @@
    "slug": "hartnell",
    "found_in": "COBIx on #4469: \"Sam confirmed that he also sent course outline export requests himself to Ohlone, the San Mateo district (Cañada and Skyline) and Hartnell.\"",
    "filed_by": "S792 worker (claude/s792-outcomes-sidebar), 2026-12-11"
+  },
+  {
+   "job": "cor",
+   "item_key": "JOB:cor|Pasadena City College",
+   "field": "job_ruling",
+   "date": "2026-12-09",
+   "who": "Sam",
+   "words": null,
+   "what": "sent Pasadena City College a request for an export of its course outlines himself, after his Dec 7 request for access to its curriculum system",
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4564#issuecomment-7606975971",
+   "said_in": "Sam, Dec 9, 2026, relayed by COBIx on #4564 (11 Dec 01:52Z, 5:52 PM PT Dec 10); the Dec 7 access request is in COBIx's #4469 addendum (comment 7572608474)",
+   "applies_in": "Pasadena City College's reply to Sam's export request (hunt key outline_source|Pasadena City College)",
+   "done_at": null,
+   "done_in": null,
+   "replaces": null,
+   "college": "Pasadena City College",
+   "slug": "pasadena_city",
+   "found_in": "COBIx on #4564: \"Sam also told me on Dec 9 that he had sent Pasadena an outline export request. Please file a sixth JOB:cor|Pasadena City College ruling that waits on outline_source|Pasadena City College.\"",
+   "filed_by": "S793 worker (claude/s793-pasadena-cor-job), 2026-12-11"
   }
  ]
 }
