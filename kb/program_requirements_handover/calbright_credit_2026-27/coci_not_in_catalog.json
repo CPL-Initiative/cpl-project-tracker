@@ -1,0 +1,173 @@
+[
+ {
+  "control_number": "40597",
+  "status": "Inactive",
+  "title": "CRM Platform Administration",
+  "award": "Noncredit program",
+  "state_course_list": [
+   "IT520",
+   "IT525"
+  ],
+  "has_committed_record": false,
+  "flag": "Inactive; not in the current catalog"
+ },
+ {
+  "control_number": "41215",
+  "status": "Active",
+  "title": "Transition to Technology: IT Help Desk Technician",
+  "award": "Noncredit program",
+  "state_course_list": [
+   "IT530",
+   "IT531"
+  ],
+  "has_committed_record": false,
+  "flag": "active on the Chancellor's Office curriculum inventory but not in the current college catalog (possible COCI-only program; not a gap)"
+ },
+ {
+  "control_number": "41214",
+  "status": "Inactive",
+  "title": "Upskilling for Equitable Health Impacts Diversity, Equity and Inclusion",
+  "award": "Noncredit program",
+  "state_course_list": [
+   "HC501",
+   "HC502"
+  ],
+  "has_committed_record": false,
+  "flag": "Inactive; not in the current catalog"
+ },
+ {
+  "control_number": "41213",
+  "status": "Inactive",
+  "title": "Upskilling for Equitable Health Impacts: Interpersonal Skills",
+  "award": "Noncredit program",
+  "state_course_list": [
+   "HC500",
+   "HC502"
+  ],
+  "has_committed_record": false,
+  "flag": "Inactive; not in the current catalog"
+ },
+ {
+  "control_number": "42862",
+  "status": "Active",
+  "title": "Licensed Vocational Nursing (LVN) Program",
+  "award": "Noncredit program",
+  "state_course_list": [
+   "LVN501",
+   "LVN502",
+   "LVN503",
+   "LVN504"
+  ],
+  "has_committed_record": false,
+  "flag": "active on the Chancellor's Office curriculum inventory but not in the current college catalog (possible COCI-only program; not a gap)"
+ },
+ {
+  "control_number": "43232",
+  "status": "Approved",
+  "title": "Junior Developer",
+  "award": "Noncredit program",
+  "state_course_list": [
+   "BUS520",
+   "CIS500",
+   "CIS510",
+   "CIS511",
+   "CIS512",
+   "CIS513",
+   "CIS514",
+   "DM513"
+  ],
+  "has_committed_record": false,
+  "flag": "Approved (not Active) on the Chancellor's Office curriculum inventory and not in the current college catalog"
+ },
+ {
+  "control_number": "43233",
+  "status": "Approved",
+  "title": "User Experience/User Interface",
+  "award": "Noncredit program",
+  "state_course_list": [
+   "DM512",
+   "DM513",
+   "DM514",
+   "DM515"
+  ],
+  "has_committed_record": false,
+  "flag": "Approved (not Active) on the Chancellor's Office curriculum inventory and not in the current college catalog"
+ },
+ {
+  "control_number": "44719",
+  "status": "Approved",
+  "title": "Medical Billing",
+  "award": "Noncredit program",
+  "state_course_list": [
+   "HC510",
+   "MB500"
+  ],
+  "has_committed_record": true,
+  "flag": "Approved (not Active) on the Chancellor's Office curriculum inventory and not in the current college catalog",
+  "committed_record_note": "committed record read from the program-options table; places no courses"
+ },
+ {
+  "control_number": "44230",
+  "status": "Approved",
+  "title": "3D Animation and Game Design",
+  "award": "Noncredit program",
+  "state_course_list": [
+   "DM550",
+   "DM551",
+   "DM552",
+   "DM553"
+  ],
+  "has_committed_record": false,
+  "flag": "Approved (not Active) on the Chancellor's Office curriculum inventory and not in the current college catalog"
+ },
+ {
+  "control_number": "46535",
+  "status": "Approved",
+  "title": "Generative AI for Career Productivity",
+  "award": "Noncredit program",
+  "state_course_list": [
+   "BUS570",
+   "BUS571"
+  ],
+  "has_committed_record": false,
+  "flag": "Approved (not Active) on the Chancellor's Office curriculum inventory and not in the current college catalog"
+ },
+ {
+  "control_number": "46534",
+  "status": "Approved",
+  "title": "Nonprofit Management and Leadership",
+  "award": "Noncredit program",
+  "state_course_list": [
+   "BUS560",
+   "BUS561"
+  ],
+  "has_committed_record": false,
+  "flag": "Approved (not Active) on the Chancellor's Office curriculum inventory and not in the current college catalog"
+ },
+ {
+  "control_number": "46009",
+  "status": "Draft",
+  "title": "Information Technology Support Program",
+  "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+  "state_course_list": [
+   "IT501",
+   "IT502"
+  ],
+  "has_committed_record": false,
+  "flag": "Draft; not in the current catalog"
+ },
+ {
+  "control_number": "46480",
+  "status": "Approved",
+  "title": "Information Technology Support Program",
+  "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+  "state_course_list": [
+   "IT501",
+   "IT502",
+   "ITF500"
+  ],
+  "has_committed_record": true,
+  "flag": "Approved (not Active) on the Chancellor's Office curriculum inventory and not in the current college catalog",
+  "committed_record_note": "committed record read from the program-options table; copies the Information Technology Support courses"
+ }
+]
