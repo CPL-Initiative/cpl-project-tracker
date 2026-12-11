@@ -1,0 +1,9279 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "grok_american_river",
+ "load_run": "48716583029",
+ "reads": [
+  "kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "posted": 1543,
+ "inserted": 1543,
+ "kept": 0,
+ "skipped": 0,
+ "skipped_rows": [],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 133072,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ACCT 101"
+  },
+  {
+   "id": 133073,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ACCT 103"
+  },
+  {
+   "id": 133074,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ACCT 104"
+  },
+  {
+   "id": 133075,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ACCT 107"
+  },
+  {
+   "id": 133076,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ACCT 111"
+  },
+  {
+   "id": 133077,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ACCT 121"
+  },
+  {
+   "id": 133078,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ACCT 123"
+  },
+  {
+   "id": 133079,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ACCT 125"
+  },
+  {
+   "id": 133080,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ACCT 128"
+  },
+  {
+   "id": 133081,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ACCT 153"
+  },
+  {
+   "id": 133082,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ACCT 301"
+  },
+  {
+   "id": 133083,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ACCT 311"
+  },
+  {
+   "id": 133084,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ACCT 341"
+  },
+  {
+   "id": 133085,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ACCT 343"
+  },
+  {
+   "id": 133086,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ACCT 361"
+  },
+  {
+   "id": 133087,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ACCT 498"
+  },
+  {
+   "id": 133088,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ACT 100"
+  },
+  {
+   "id": 133089,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ACT 110"
+  },
+  {
+   "id": 133090,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ACT 120"
+  },
+  {
+   "id": 133091,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ACT 130"
+  },
+  {
+   "id": 133092,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ACT 131"
+  },
+  {
+   "id": 133093,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ACT 140"
+  },
+  {
+   "id": 133094,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ACT 161"
+  },
+  {
+   "id": 133095,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ACT 298"
+  },
+  {
+   "id": 133096,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ADAPT 310"
+  },
+  {
+   "id": 133097,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ADAPT 314"
+  },
+  {
+   "id": 133098,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ADAPT 324"
+  },
+  {
+   "id": 133099,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ADAPT 330"
+  },
+  {
+   "id": 133100,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ADAPT 332"
+  },
+  {
+   "id": 133101,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ADAPT 335"
+  },
+  {
+   "id": 133102,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ADAPT 337"
+  },
+  {
+   "id": 133103,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ADAPT 338"
+  },
+  {
+   "id": 133104,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ADMJ 300"
+  },
+  {
+   "id": 133105,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ADMJ 301"
+  },
+  {
+   "id": 133106,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ADMJ 302"
+  },
+  {
+   "id": 133107,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ADMJ 304"
+  },
+  {
+   "id": 133108,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ADMJ 320"
+  },
+  {
+   "id": 133109,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ADMJ 322"
+  },
+  {
+   "id": 133110,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ADMJ 323"
+  },
+  {
+   "id": 133111,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ADMJ 330"
+  },
+  {
+   "id": 133112,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ADMJ 331"
+  },
+  {
+   "id": 133113,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ADMJ 340"
+  },
+  {
+   "id": 133114,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AH 112"
+  },
+  {
+   "id": 133115,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AH 311"
+  },
+  {
+   "id": 133116,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ANTH 300"
+  },
+  {
+   "id": 133117,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ANTH 301"
+  },
+  {
+   "id": 133118,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ANTH 303"
+  },
+  {
+   "id": 133119,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ANTH 310"
+  },
+  {
+   "id": 133120,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ANTH 320"
+  },
+  {
+   "id": 133121,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ANTH 321"
+  },
+  {
+   "id": 133122,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ANTH 330"
+  },
+  {
+   "id": 133123,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ANTH 333"
+  },
+  {
+   "id": 133124,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ANTH 334"
+  },
+  {
+   "id": 133125,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ANTH 335"
+  },
+  {
+   "id": 133126,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ANTH 336"
+  },
+  {
+   "id": 133127,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ANTH 337"
+  },
+  {
+   "id": 133128,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ANTH 341"
+  },
+  {
+   "id": 133129,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ANTH 370"
+  },
+  {
+   "id": 133130,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ANTH 480"
+  },
+  {
+   "id": 133131,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ANTH 481"
+  },
+  {
+   "id": 133132,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "APPRT 298"
+  },
+  {
+   "id": 133133,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "APPRT 498"
+  },
+  {
+   "id": 133134,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 101"
+  },
+  {
+   "id": 133135,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 300"
+  },
+  {
+   "id": 133136,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 302"
+  },
+  {
+   "id": 133137,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 304"
+  },
+  {
+   "id": 133138,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 305"
+  },
+  {
+   "id": 133139,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 306"
+  },
+  {
+   "id": 133140,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 312"
+  },
+  {
+   "id": 133141,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 317"
+  },
+  {
+   "id": 133142,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 320"
+  },
+  {
+   "id": 133143,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 323"
+  },
+  {
+   "id": 133144,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 324"
+  },
+  {
+   "id": 133145,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 327"
+  },
+  {
+   "id": 133146,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 328"
+  },
+  {
+   "id": 133147,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 329"
+  },
+  {
+   "id": 133148,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 330"
+  },
+  {
+   "id": 133149,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 336"
+  },
+  {
+   "id": 133150,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 337"
+  },
+  {
+   "id": 133151,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 339"
+  },
+  {
+   "id": 133152,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 361"
+  },
+  {
+   "id": 133153,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 370"
+  },
+  {
+   "id": 133154,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 372"
+  },
+  {
+   "id": 133155,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 373"
+  },
+  {
+   "id": 133156,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 375"
+  },
+  {
+   "id": 133157,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 376"
+  },
+  {
+   "id": 133158,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 390"
+  },
+  {
+   "id": 133159,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 391"
+  },
+  {
+   "id": 133160,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 397"
+  },
+  {
+   "id": 133161,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 398"
+  },
+  {
+   "id": 133162,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 430"
+  },
+  {
+   "id": 133163,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 440"
+  },
+  {
+   "id": 133164,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 442"
+  },
+  {
+   "id": 133165,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 443"
+  },
+  {
+   "id": 133166,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 444"
+  },
+  {
+   "id": 133167,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 445"
+  },
+  {
+   "id": 133168,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 498"
+  },
+  {
+   "id": 133169,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTH 300"
+  },
+  {
+   "id": 133170,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTH 308"
+  },
+  {
+   "id": 133171,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTH 310"
+  },
+  {
+   "id": 133172,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTH 318"
+  },
+  {
+   "id": 133173,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTH 322"
+  },
+  {
+   "id": 133174,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTH 333"
+  },
+  {
+   "id": 133175,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTH 334"
+  },
+  {
+   "id": 133176,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTH 335"
+  },
+  {
+   "id": 133177,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 133178,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTNM 302"
+  },
+  {
+   "id": 133179,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTNM 303"
+  },
+  {
+   "id": 133180,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTNM 305"
+  },
+  {
+   "id": 133181,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTNM 320"
+  },
+  {
+   "id": 133182,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTNM 322"
+  },
+  {
+   "id": 133183,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTNM 324"
+  },
+  {
+   "id": 133184,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTNM 325"
+  },
+  {
+   "id": 133185,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTNM 326"
+  },
+  {
+   "id": 133186,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTNM 328"
+  },
+  {
+   "id": 133187,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTNM 330"
+  },
+  {
+   "id": 133188,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTNM 332"
+  },
+  {
+   "id": 133189,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTNM 352"
+  },
+  {
+   "id": 133190,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTNM 354"
+  },
+  {
+   "id": 133191,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTNM 358"
+  },
+  {
+   "id": 133192,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTNM 359"
+  },
+  {
+   "id": 133193,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTNM 370"
+  },
+  {
+   "id": 133194,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTNM 371"
+  },
+  {
+   "id": 133195,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTNM 372"
+  },
+  {
+   "id": 133196,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTNM 373"
+  },
+  {
+   "id": 133197,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTNM 401"
+  },
+  {
+   "id": 133198,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTNM 402"
+  },
+  {
+   "id": 133199,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTNM 404"
+  },
+  {
+   "id": 133200,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTNM 405"
+  },
+  {
+   "id": 133201,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTNM 406"
+  },
+  {
+   "id": 133202,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTNM 420"
+  },
+  {
+   "id": 133203,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTNM 421"
+  },
+  {
+   "id": 133204,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTNM 422"
+  },
+  {
+   "id": 133205,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTNM 423"
+  },
+  {
+   "id": 133206,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTNM 429"
+  },
+  {
+   "id": 133207,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTNM 431"
+  },
+  {
+   "id": 133208,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTNM 450"
+  },
+  {
+   "id": 133209,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTNM 498"
+  },
+  {
+   "id": 133210,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTPH 300"
+  },
+  {
+   "id": 133211,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTPH 305"
+  },
+  {
+   "id": 133212,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTPH 310"
+  },
+  {
+   "id": 133213,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTPH 315"
+  },
+  {
+   "id": 133214,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTPH 322"
+  },
+  {
+   "id": 133215,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTPH 340"
+  },
+  {
+   "id": 133216,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTPH 345"
+  },
+  {
+   "id": 133217,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTPH 350"
+  },
+  {
+   "id": 133218,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTPH 360"
+  },
+  {
+   "id": 133219,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTPH 370"
+  },
+  {
+   "id": 133220,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTPH 375"
+  },
+  {
+   "id": 133221,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTPH 376"
+  },
+  {
+   "id": 133222,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ARTPH 498"
+  },
+  {
+   "id": 133223,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ASTR 310"
+  },
+  {
+   "id": 133224,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ASTR 320"
+  },
+  {
+   "id": 133225,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ASTR 330"
+  },
+  {
+   "id": 133226,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ASTR 481"
+  },
+  {
+   "id": 133227,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ASTR C1001"
+  },
+  {
+   "id": 133228,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ASTR C1001L"
+  },
+  {
+   "id": 133229,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 100"
+  },
+  {
+   "id": 133230,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 103"
+  },
+  {
+   "id": 133231,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 105"
+  },
+  {
+   "id": 133232,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 106"
+  },
+  {
+   "id": 133233,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 107"
+  },
+  {
+   "id": 133234,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 110"
+  },
+  {
+   "id": 133235,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 130"
+  },
+  {
+   "id": 133236,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 140"
+  },
+  {
+   "id": 133237,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 143"
+  },
+  {
+   "id": 133238,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 145"
+  },
+  {
+   "id": 133239,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 146"
+  },
+  {
+   "id": 133240,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 180"
+  },
+  {
+   "id": 133241,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 181"
+  },
+  {
+   "id": 133242,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 188"
+  },
+  {
+   "id": 133243,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 189"
+  },
+  {
+   "id": 133244,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 298"
+  },
+  {
+   "id": 133245,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 301"
+  },
+  {
+   "id": 133246,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 310"
+  },
+  {
+   "id": 133247,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 311"
+  },
+  {
+   "id": 133248,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 313"
+  },
+  {
+   "id": 133249,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 314"
+  },
+  {
+   "id": 133250,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 316"
+  },
+  {
+   "id": 133251,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 317"
+  },
+  {
+   "id": 133252,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 325"
+  },
+  {
+   "id": 133253,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 327"
+  },
+  {
+   "id": 133254,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 330"
+  },
+  {
+   "id": 133255,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 331"
+  },
+  {
+   "id": 133256,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 332"
+  },
+  {
+   "id": 133257,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 333"
+  },
+  {
+   "id": 133258,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 334"
+  },
+  {
+   "id": 133259,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 341"
+  },
+  {
+   "id": 133260,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 343"
+  },
+  {
+   "id": 133261,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 345"
+  },
+  {
+   "id": 133262,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 347"
+  },
+  {
+   "id": 133263,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "AT 350"
+  },
+  {
+   "id": 133264,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BIOL 130"
+  },
+  {
+   "id": 133265,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BIOL 300"
+  },
+  {
+   "id": 133266,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BIOL 301"
+  },
+  {
+   "id": 133267,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BIOL 304"
+  },
+  {
+   "id": 133268,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BIOL 305"
+  },
+  {
+   "id": 133269,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BIOL 310"
+  },
+  {
+   "id": 133270,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BIOL 322"
+  },
+  {
+   "id": 133271,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BIOL 332"
+  },
+  {
+   "id": 133272,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BIOL 342"
+  },
+  {
+   "id": 133273,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BIOL 352"
+  },
+  {
+   "id": 133274,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BIOL 370"
+  },
+  {
+   "id": 133275,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BIOL 375"
+  },
+  {
+   "id": 133276,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BIOL 390"
+  },
+  {
+   "id": 133277,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BIOL 400"
+  },
+  {
+   "id": 133278,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BIOL 410"
+  },
+  {
+   "id": 133279,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BIOL 415"
+  },
+  {
+   "id": 133280,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BIOL 420"
+  },
+  {
+   "id": 133281,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BIOL 430"
+  },
+  {
+   "id": 133282,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BIOL 431"
+  },
+  {
+   "id": 133283,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BIOL 440"
+  },
+  {
+   "id": 133284,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BIOL 442"
+  },
+  {
+   "id": 133285,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BIOL 482"
+  },
+  {
+   "id": 133286,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BIOL C1000"
+  },
+  {
+   "id": 133287,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BIOT 301"
+  },
+  {
+   "id": 133288,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BIOT 305"
+  },
+  {
+   "id": 133289,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BIOT 307"
+  },
+  {
+   "id": 133290,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BIOT 311"
+  },
+  {
+   "id": 133291,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BIOT 312"
+  },
+  {
+   "id": 133292,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BIOT 498"
+  },
+  {
+   "id": 133293,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BMET 260"
+  },
+  {
+   "id": 133294,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BMET 261"
+  },
+  {
+   "id": 133295,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BMET 262"
+  },
+  {
+   "id": 133296,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BMET 263"
+  },
+  {
+   "id": 133297,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BMET 425"
+  },
+  {
+   "id": 133298,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BMET 426"
+  },
+  {
+   "id": 133299,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BUS 100"
+  },
+  {
+   "id": 133300,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BUS 105"
+  },
+  {
+   "id": 133301,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BUS 110"
+  },
+  {
+   "id": 133302,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BUS 210"
+  },
+  {
+   "id": 133303,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BUS 212"
+  },
+  {
+   "id": 133304,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BUS 214"
+  },
+  {
+   "id": 133305,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BUS 216"
+  },
+  {
+   "id": 133306,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BUS 218"
+  },
+  {
+   "id": 133307,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BUS 220"
+  },
+  {
+   "id": 133308,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BUS 224"
+  },
+  {
+   "id": 133309,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BUS 228"
+  },
+  {
+   "id": 133310,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BUS 300"
+  },
+  {
+   "id": 133311,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BUS 310"
+  },
+  {
+   "id": 133312,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BUS 312"
+  },
+  {
+   "id": 133313,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BUS 317"
+  },
+  {
+   "id": 133314,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BUS 320"
+  },
+  {
+   "id": 133315,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BUS 330"
+  },
+  {
+   "id": 133316,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BUS 332"
+  },
+  {
+   "id": 133317,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BUS 340"
+  },
+  {
+   "id": 133318,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BUS 350"
+  },
+  {
+   "id": 133319,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BUS 498"
+  },
+  {
+   "id": 133320,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BUSTEC 100"
+  },
+  {
+   "id": 133321,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BUSTEC 101"
+  },
+  {
+   "id": 133322,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BUSTEC 126"
+  },
+  {
+   "id": 133323,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BUSTEC 127"
+  },
+  {
+   "id": 133324,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BUSTEC 298"
+  },
+  {
+   "id": 133325,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BUSTEC 305"
+  },
+  {
+   "id": 133326,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BUSTEC 310"
+  },
+  {
+   "id": 133327,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BUSTEC 332"
+  },
+  {
+   "id": 133328,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BUSTEC 370"
+  },
+  {
+   "id": 133329,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "BUSTEC 498"
+  },
+  {
+   "id": 133330,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 101"
+  },
+  {
+   "id": 133331,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 106"
+  },
+  {
+   "id": 133332,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 107"
+  },
+  {
+   "id": 133333,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 108"
+  },
+  {
+   "id": 133334,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 109"
+  },
+  {
+   "id": 133335,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 110"
+  },
+  {
+   "id": 133336,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 111"
+  },
+  {
+   "id": 133337,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 112"
+  },
+  {
+   "id": 133338,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 114"
+  },
+  {
+   "id": 133339,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 115"
+  },
+  {
+   "id": 133340,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 120"
+  },
+  {
+   "id": 133341,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 122"
+  },
+  {
+   "id": 133342,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 125"
+  },
+  {
+   "id": 133343,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 130"
+  },
+  {
+   "id": 133344,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 137"
+  },
+  {
+   "id": 133345,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 138"
+  },
+  {
+   "id": 133346,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 140"
+  },
+  {
+   "id": 133347,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 141"
+  },
+  {
+   "id": 133348,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 142"
+  },
+  {
+   "id": 133349,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 143"
+  },
+  {
+   "id": 133350,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 144"
+  },
+  {
+   "id": 133351,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 145"
+  },
+  {
+   "id": 133352,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 146"
+  },
+  {
+   "id": 133353,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 147"
+  },
+  {
+   "id": 133354,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 148"
+  },
+  {
+   "id": 133355,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 150"
+  },
+  {
+   "id": 133356,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 155"
+  },
+  {
+   "id": 133357,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 160"
+  },
+  {
+   "id": 133358,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 161"
+  },
+  {
+   "id": 133359,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 162"
+  },
+  {
+   "id": 133360,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 163"
+  },
+  {
+   "id": 133361,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 164"
+  },
+  {
+   "id": 133362,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 166"
+  },
+  {
+   "id": 133363,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 180"
+  },
+  {
+   "id": 133364,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 190"
+  },
+  {
+   "id": 133365,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 210"
+  },
+  {
+   "id": 133366,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 211"
+  },
+  {
+   "id": 133367,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 213"
+  },
+  {
+   "id": 133368,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 214"
+  },
+  {
+   "id": 133369,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 215"
+  },
+  {
+   "id": 133370,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 220"
+  },
+  {
+   "id": 133371,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 221"
+  },
+  {
+   "id": 133372,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 222"
+  },
+  {
+   "id": 133373,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 223"
+  },
+  {
+   "id": 133374,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 224"
+  },
+  {
+   "id": 133375,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 225"
+  },
+  {
+   "id": 133376,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 226"
+  },
+  {
+   "id": 133377,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 227"
+  },
+  {
+   "id": 133378,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 228"
+  },
+  {
+   "id": 133379,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 229"
+  },
+  {
+   "id": 133380,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 230"
+  },
+  {
+   "id": 133381,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 231"
+  },
+  {
+   "id": 133382,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 232"
+  },
+  {
+   "id": 133383,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 233"
+  },
+  {
+   "id": 133384,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 234"
+  },
+  {
+   "id": 133385,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 235"
+  },
+  {
+   "id": 133386,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 236"
+  },
+  {
+   "id": 133387,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 237"
+  },
+  {
+   "id": 133388,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 240"
+  },
+  {
+   "id": 133389,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 241"
+  },
+  {
+   "id": 133390,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 242"
+  },
+  {
+   "id": 133391,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 243"
+  },
+  {
+   "id": 133392,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 244"
+  },
+  {
+   "id": 133393,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 245"
+  },
+  {
+   "id": 133394,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 246"
+  },
+  {
+   "id": 133395,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 247"
+  },
+  {
+   "id": 133396,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 248"
+  },
+  {
+   "id": 133397,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 250"
+  },
+  {
+   "id": 133398,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 251"
+  },
+  {
+   "id": 133399,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 252"
+  },
+  {
+   "id": 133400,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 253"
+  },
+  {
+   "id": 133401,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 254"
+  },
+  {
+   "id": 133402,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 255"
+  },
+  {
+   "id": 133403,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 257"
+  },
+  {
+   "id": 133404,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 270"
+  },
+  {
+   "id": 133405,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 271"
+  },
+  {
+   "id": 133406,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 272"
+  },
+  {
+   "id": 133407,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 273"
+  },
+  {
+   "id": 133408,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 274"
+  },
+  {
+   "id": 133409,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 275"
+  },
+  {
+   "id": 133410,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 276"
+  },
+  {
+   "id": 133411,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 277"
+  },
+  {
+   "id": 133412,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 278"
+  },
+  {
+   "id": 133413,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 279"
+  },
+  {
+   "id": 133414,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 280"
+  },
+  {
+   "id": 133415,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 281"
+  },
+  {
+   "id": 133416,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 282"
+  },
+  {
+   "id": 133417,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 283"
+  },
+  {
+   "id": 133418,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 284"
+  },
+  {
+   "id": 133419,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 285"
+  },
+  {
+   "id": 133420,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 298"
+  },
+  {
+   "id": 133421,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CARPT 498"
+  },
+  {
+   "id": 133422,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CHEM 130"
+  },
+  {
+   "id": 133423,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CHEM 305"
+  },
+  {
+   "id": 133424,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CHEM 306"
+  },
+  {
+   "id": 133425,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CHEM 309"
+  },
+  {
+   "id": 133426,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CHEM 310"
+  },
+  {
+   "id": 133427,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CHEM 338"
+  },
+  {
+   "id": 133428,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CHEM 400"
+  },
+  {
+   "id": 133429,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CHEM 401"
+  },
+  {
+   "id": 133430,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CHEM 420"
+  },
+  {
+   "id": 133431,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CHEM 421"
+  },
+  {
+   "id": 133432,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CHEM 423"
+  },
+  {
+   "id": 133433,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISA 126"
+  },
+  {
+   "id": 133434,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISA 127"
+  },
+  {
+   "id": 133435,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISA 160"
+  },
+  {
+   "id": 133436,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISA 305"
+  },
+  {
+   "id": 133437,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISA 306"
+  },
+  {
+   "id": 133438,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISA 315"
+  },
+  {
+   "id": 133439,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISA 316"
+  },
+  {
+   "id": 133440,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISA 320"
+  },
+  {
+   "id": 133441,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISA 322"
+  },
+  {
+   "id": 133442,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISA 330"
+  },
+  {
+   "id": 133443,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISA 331"
+  },
+  {
+   "id": 133444,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISA 340"
+  },
+  {
+   "id": 133445,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISA 345"
+  },
+  {
+   "id": 133446,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISA 346"
+  },
+  {
+   "id": 133447,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISC 100"
+  },
+  {
+   "id": 133448,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISC 300"
+  },
+  {
+   "id": 133449,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISC 305"
+  },
+  {
+   "id": 133450,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISC 306"
+  },
+  {
+   "id": 133451,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISC 310"
+  },
+  {
+   "id": 133452,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISC 320"
+  },
+  {
+   "id": 133453,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISC 323"
+  },
+  {
+   "id": 133454,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISC 324"
+  },
+  {
+   "id": 133455,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISC 330"
+  },
+  {
+   "id": 133456,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISC 331"
+  },
+  {
+   "id": 133457,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISC 332"
+  },
+  {
+   "id": 133458,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISC 333"
+  },
+  {
+   "id": 133459,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISC 350"
+  },
+  {
+   "id": 133460,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISC 351"
+  },
+  {
+   "id": 133461,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISC 361"
+  },
+  {
+   "id": 133462,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISC 362"
+  },
+  {
+   "id": 133463,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISC 363"
+  },
+  {
+   "id": 133464,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISN 110"
+  },
+  {
+   "id": 133465,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISN 111"
+  },
+  {
+   "id": 133466,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISN 300"
+  },
+  {
+   "id": 133467,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISN 307"
+  },
+  {
+   "id": 133468,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISN 340"
+  },
+  {
+   "id": 133469,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISN 341"
+  },
+  {
+   "id": 133470,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISN 342"
+  },
+  {
+   "id": 133471,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISP 300"
+  },
+  {
+   "id": 133472,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISP 310"
+  },
+  {
+   "id": 133473,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISP 332"
+  },
+  {
+   "id": 133474,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISP 350"
+  },
+  {
+   "id": 133475,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISP 360"
+  },
+  {
+   "id": 133476,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISP 370"
+  },
+  {
+   "id": 133477,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISP 400"
+  },
+  {
+   "id": 133478,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISP 401"
+  },
+  {
+   "id": 133479,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISP 430"
+  },
+  {
+   "id": 133480,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISP 440"
+  },
+  {
+   "id": 133481,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISP 455"
+  },
+  {
+   "id": 133482,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISP 480"
+  },
+  {
+   "id": 133483,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISS 300"
+  },
+  {
+   "id": 133484,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISS 310"
+  },
+  {
+   "id": 133485,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISS 315"
+  },
+  {
+   "id": 133486,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISS 316"
+  },
+  {
+   "id": 133487,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISS 321"
+  },
+  {
+   "id": 133488,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISS 330"
+  },
+  {
+   "id": 133489,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISS 341"
+  },
+  {
+   "id": 133490,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISS 342"
+  },
+  {
+   "id": 133491,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISS 350"
+  },
+  {
+   "id": 133492,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISS 352"
+  },
+  {
+   "id": 133493,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISS 354"
+  },
+  {
+   "id": 133494,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISS 358"
+  },
+  {
+   "id": 133495,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISS 360"
+  },
+  {
+   "id": 133496,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISS 362"
+  },
+  {
+   "id": 133497,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISW 300"
+  },
+  {
+   "id": 133498,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISW 304"
+  },
+  {
+   "id": 133499,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISW 310"
+  },
+  {
+   "id": 133500,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISW 321"
+  },
+  {
+   "id": 133501,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISW 350"
+  },
+  {
+   "id": 133502,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISW 355"
+  },
+  {
+   "id": 133503,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISW 370"
+  },
+  {
+   "id": 133504,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISW 400"
+  },
+  {
+   "id": 133505,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "CISW 410"
+  },
+  {
+   "id": 133506,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "COMM 302"
+  },
+  {
+   "id": 133507,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "COMM 311"
+  },
+  {
+   "id": 133508,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "COMM 325"
+  },
+  {
+   "id": 133509,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "COMM 331"
+  },
+  {
+   "id": 133510,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "COMM 361"
+  },
+  {
+   "id": 133511,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "COMM 362"
+  },
+  {
+   "id": 133512,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 133513,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 133514,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 300"
+  },
+  {
+   "id": 133515,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 301"
+  },
+  {
+   "id": 133516,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 302"
+  },
+  {
+   "id": 133517,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 304"
+  },
+  {
+   "id": 133518,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 305"
+  },
+  {
+   "id": 133519,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 306"
+  },
+  {
+   "id": 133520,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 307"
+  },
+  {
+   "id": 133521,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 310"
+  },
+  {
+   "id": 133522,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 312"
+  },
+  {
+   "id": 133523,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 313"
+  },
+  {
+   "id": 133524,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 314"
+  },
+  {
+   "id": 133525,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 315"
+  },
+  {
+   "id": 133526,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 320"
+  },
+  {
+   "id": 133527,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 321"
+  },
+  {
+   "id": 133528,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 322"
+  },
+  {
+   "id": 133529,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 323"
+  },
+  {
+   "id": 133530,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 324"
+  },
+  {
+   "id": 133531,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 326"
+  },
+  {
+   "id": 133532,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 330"
+  },
+  {
+   "id": 133533,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 332"
+  },
+  {
+   "id": 133534,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 333"
+  },
+  {
+   "id": 133535,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 334"
+  },
+  {
+   "id": 133536,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 335"
+  },
+  {
+   "id": 133537,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 340"
+  },
+  {
+   "id": 133538,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 341"
+  },
+  {
+   "id": 133539,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 342"
+  },
+  {
+   "id": 133540,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 343"
+  },
+  {
+   "id": 133541,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 344"
+  },
+  {
+   "id": 133542,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 345"
+  },
+  {
+   "id": 133543,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 348"
+  },
+  {
+   "id": 133544,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 351"
+  },
+  {
+   "id": 133545,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 352"
+  },
+  {
+   "id": 133546,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 353"
+  },
+  {
+   "id": 133547,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 360"
+  },
+  {
+   "id": 133548,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 361"
+  },
+  {
+   "id": 133549,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 362"
+  },
+  {
+   "id": 133550,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 363"
+  },
+  {
+   "id": 133551,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 377"
+  },
+  {
+   "id": 133552,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 390"
+  },
+  {
+   "id": 133553,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 401"
+  },
+  {
+   "id": 133554,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 403"
+  },
+  {
+   "id": 133555,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 415"
+  },
+  {
+   "id": 133556,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 416"
+  },
+  {
+   "id": 133557,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 417"
+  },
+  {
+   "id": 133558,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 430"
+  },
+  {
+   "id": 133559,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 431"
+  },
+  {
+   "id": 133560,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DANCE 432"
+  },
+  {
+   "id": 133561,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DCDT 100"
+  },
+  {
+   "id": 133562,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DCDT 101"
+  },
+  {
+   "id": 133563,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DCDT 102"
+  },
+  {
+   "id": 133564,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DCDT 103"
+  },
+  {
+   "id": 133565,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DCDT 104"
+  },
+  {
+   "id": 133566,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DCDT 107"
+  },
+  {
+   "id": 133567,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DCDT 108"
+  },
+  {
+   "id": 133568,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DCDT 109"
+  },
+  {
+   "id": 133569,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DCDT 110"
+  },
+  {
+   "id": 133570,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DCDT 111"
+  },
+  {
+   "id": 133571,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DCDT 112"
+  },
+  {
+   "id": 133572,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DCDT 113"
+  },
+  {
+   "id": 133573,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DCDT 120"
+  },
+  {
+   "id": 133574,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DCDT 130"
+  },
+  {
+   "id": 133575,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DCDT 140"
+  },
+  {
+   "id": 133576,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DCDT 150"
+  },
+  {
+   "id": 133577,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DCDT 162"
+  },
+  {
+   "id": 133578,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DCDT 163"
+  },
+  {
+   "id": 133579,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DEAF 310"
+  },
+  {
+   "id": 133580,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DEAF 312"
+  },
+  {
+   "id": 133581,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DEAF 314"
+  },
+  {
+   "id": 133582,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DEAF 316"
+  },
+  {
+   "id": 133583,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DEAF 318"
+  },
+  {
+   "id": 133584,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DEAF 320"
+  },
+  {
+   "id": 133585,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DEAF 351"
+  },
+  {
+   "id": 133586,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DEAF 352"
+  },
+  {
+   "id": 133587,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DEAF 355"
+  },
+  {
+   "id": 133588,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DEAF 370"
+  },
+  {
+   "id": 133589,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DEAF 380"
+  },
+  {
+   "id": 133590,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DESGN 300"
+  },
+  {
+   "id": 133591,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DESGN 301"
+  },
+  {
+   "id": 133592,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DESGN 302"
+  },
+  {
+   "id": 133593,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DESGN 303"
+  },
+  {
+   "id": 133594,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DESGN 304"
+  },
+  {
+   "id": 133595,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DESGN 310"
+  },
+  {
+   "id": 133596,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DESGN 320"
+  },
+  {
+   "id": 133597,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DESGN 325"
+  },
+  {
+   "id": 133598,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DESGN 328"
+  },
+  {
+   "id": 133599,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DESGN 331"
+  },
+  {
+   "id": 133600,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DESGN 340"
+  },
+  {
+   "id": 133601,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DESGN 351"
+  },
+  {
+   "id": 133602,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DESGN 352"
+  },
+  {
+   "id": 133603,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DESGN 360"
+  },
+  {
+   "id": 133604,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DESGN 361"
+  },
+  {
+   "id": 133605,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DRLTH 100"
+  },
+  {
+   "id": 133606,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DRLTH 102"
+  },
+  {
+   "id": 133607,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DRLTH 104"
+  },
+  {
+   "id": 133608,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DRLTH 112"
+  },
+  {
+   "id": 133609,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DRLTH 120"
+  },
+  {
+   "id": 133610,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DRLTH 121"
+  },
+  {
+   "id": 133611,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DRLTH 122"
+  },
+  {
+   "id": 133612,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DRLTH 130"
+  },
+  {
+   "id": 133613,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DRLTH 131"
+  },
+  {
+   "id": 133614,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DRLTH 140"
+  },
+  {
+   "id": 133615,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DRLTH 141"
+  },
+  {
+   "id": 133616,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DRLTH 142"
+  },
+  {
+   "id": 133617,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DRLTH 150"
+  },
+  {
+   "id": 133618,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DRLTH 160"
+  },
+  {
+   "id": 133619,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DRLTH 162"
+  },
+  {
+   "id": 133620,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DRLTH 170"
+  },
+  {
+   "id": 133621,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "DRLTH 298"
+  },
+  {
+   "id": 133622,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ECE 300"
+  },
+  {
+   "id": 133623,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ECE 312"
+  },
+  {
+   "id": 133624,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ECE 314"
+  },
+  {
+   "id": 133625,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ECE 320"
+  },
+  {
+   "id": 133626,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ECE 321"
+  },
+  {
+   "id": 133627,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ECE 325"
+  },
+  {
+   "id": 133628,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ECE 326"
+  },
+  {
+   "id": 133629,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ECE 330"
+  },
+  {
+   "id": 133630,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ECE 331"
+  },
+  {
+   "id": 133631,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ECE 342"
+  },
+  {
+   "id": 133632,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ECE 343"
+  },
+  {
+   "id": 133633,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ECE 350"
+  },
+  {
+   "id": 133634,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ECE 361"
+  },
+  {
+   "id": 133635,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ECE 363"
+  },
+  {
+   "id": 133636,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ECE 401"
+  },
+  {
+   "id": 133637,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ECE 404"
+  },
+  {
+   "id": 133638,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ECE 415"
+  },
+  {
+   "id": 133639,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ECE 420"
+  },
+  {
+   "id": 133640,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ECE 422"
+  },
+  {
+   "id": 133641,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ECE 424"
+  },
+  {
+   "id": 133642,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ECE 430"
+  },
+  {
+   "id": 133643,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ECON 310"
+  },
+  {
+   "id": 133644,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ECON 320"
+  },
+  {
+   "id": 133645,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 133646,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 133647,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ELECT 110"
+  },
+  {
+   "id": 133648,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ELECT 111"
+  },
+  {
+   "id": 133649,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ELECT 120"
+  },
+  {
+   "id": 133650,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ELECT 121"
+  },
+  {
+   "id": 133651,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ELECT 130"
+  },
+  {
+   "id": 133652,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ELECT 131"
+  },
+  {
+   "id": 133653,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ELECT 140"
+  },
+  {
+   "id": 133654,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ELECT 141"
+  },
+  {
+   "id": 133655,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ELECT 150"
+  },
+  {
+   "id": 133656,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ELECT 151"
+  },
+  {
+   "id": 133657,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ELECT 298"
+  },
+  {
+   "id": 133658,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ELEVA 101"
+  },
+  {
+   "id": 133659,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ELEVA 102"
+  },
+  {
+   "id": 133660,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ELEVA 103"
+  },
+  {
+   "id": 133661,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ELEVA 104"
+  },
+  {
+   "id": 133662,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ELEVA 105"
+  },
+  {
+   "id": 133663,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ELEVA 106"
+  },
+  {
+   "id": 133664,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ELEVA 107"
+  },
+  {
+   "id": 133665,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ELEVA 108"
+  },
+  {
+   "id": 133666,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ELEVA 298"
+  },
+  {
+   "id": 133667,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ELTRN 110"
+  },
+  {
+   "id": 133668,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ELTRN 111"
+  },
+  {
+   "id": 133669,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ELTRN 120"
+  },
+  {
+   "id": 133670,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ELTRN 121"
+  },
+  {
+   "id": 133671,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ELTRN 130"
+  },
+  {
+   "id": 133672,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ELTRN 131"
+  },
+  {
+   "id": 133673,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ELTRN 180"
+  },
+  {
+   "id": 133674,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "EMT 110"
+  },
+  {
+   "id": 133675,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "EMT 111"
+  },
+  {
+   "id": 133676,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGCW 400"
+  },
+  {
+   "id": 133677,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGCW 410"
+  },
+  {
+   "id": 133678,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGCW 415"
+  },
+  {
+   "id": 133679,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGCW 420"
+  },
+  {
+   "id": 133680,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGCW 430"
+  },
+  {
+   "id": 133681,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGCW 441"
+  },
+  {
+   "id": 133682,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGCW 450"
+  },
+  {
+   "id": 133683,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGED 305"
+  },
+  {
+   "id": 133684,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGED 320"
+  },
+  {
+   "id": 133685,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGED 324"
+  },
+  {
+   "id": 133686,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGL 301"
+  },
+  {
+   "id": 133687,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGL 481"
+  },
+  {
+   "id": 133688,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGL 95"
+  },
+  {
+   "id": 133689,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 133690,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGL C1000H"
+  },
+  {
+   "id": 133691,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 133692,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGL C1001H"
+  },
+  {
+   "id": 133693,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGL C1003"
+  },
+  {
+   "id": 133694,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGLT 300"
+  },
+  {
+   "id": 133695,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGLT 304"
+  },
+  {
+   "id": 133696,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGLT 308"
+  },
+  {
+   "id": 133697,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGLT 310"
+  },
+  {
+   "id": 133698,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGLT 311"
+  },
+  {
+   "id": 133699,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGLT 320"
+  },
+  {
+   "id": 133700,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGLT 321"
+  },
+  {
+   "id": 133701,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGLT 327"
+  },
+  {
+   "id": 133702,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGLT 330"
+  },
+  {
+   "id": 133703,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGLT 334"
+  },
+  {
+   "id": 133704,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGLT 335"
+  },
+  {
+   "id": 133705,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGLT 338"
+  },
+  {
+   "id": 133706,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGLT 340"
+  },
+  {
+   "id": 133707,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGLT 341"
+  },
+  {
+   "id": 133708,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGLT 345"
+  },
+  {
+   "id": 133709,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGLT 360"
+  },
+  {
+   "id": 133710,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGLT 365"
+  },
+  {
+   "id": 133711,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGLT 370"
+  },
+  {
+   "id": 133712,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGLT 378"
+  },
+  {
+   "id": 133713,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGLT 380"
+  },
+  {
+   "id": 133714,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGLT 382"
+  },
+  {
+   "id": 133715,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGLT 392"
+  },
+  {
+   "id": 133716,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGLT 403"
+  },
+  {
+   "id": 133717,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGLT 486"
+  },
+  {
+   "id": 133718,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGR 300"
+  },
+  {
+   "id": 133719,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGR 310"
+  },
+  {
+   "id": 133720,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGR 312"
+  },
+  {
+   "id": 133721,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGR 401"
+  },
+  {
+   "id": 133722,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGR 412"
+  },
+  {
+   "id": 133723,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGR 420"
+  },
+  {
+   "id": 133724,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ENGRD 315"
+  },
+  {
+   "id": 133725,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ESL 315"
+  },
+  {
+   "id": 133726,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ESL 325"
+  },
+  {
+   "id": 133727,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ESL 350"
+  },
+  {
+   "id": 133728,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ESLG 320"
+  },
+  {
+   "id": 133729,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ESLL 320"
+  },
+  {
+   "id": 133730,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ESLW 340"
+  },
+  {
+   "id": 133731,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ET 115"
+  },
+  {
+   "id": 133732,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ET 193"
+  },
+  {
+   "id": 133733,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ET 197"
+  },
+  {
+   "id": 133734,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ET 253"
+  },
+  {
+   "id": 133735,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ET 260"
+  },
+  {
+   "id": 133736,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ET 261"
+  },
+  {
+   "id": 133737,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ET 262"
+  },
+  {
+   "id": 133738,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ET 263"
+  },
+  {
+   "id": 133739,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ET 298"
+  },
+  {
+   "id": 133740,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ET 302"
+  },
+  {
+   "id": 133741,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ET 308"
+  },
+  {
+   "id": 133742,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ET 312"
+  },
+  {
+   "id": 133743,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ET 322"
+  },
+  {
+   "id": 133744,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ET 335"
+  },
+  {
+   "id": 133745,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ET 380"
+  },
+  {
+   "id": 133746,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ET 381"
+  },
+  {
+   "id": 133747,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ET 385"
+  },
+  {
+   "id": 133748,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ET 388"
+  },
+  {
+   "id": 133749,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ET 420"
+  },
+  {
+   "id": 133750,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ET 425"
+  },
+  {
+   "id": 133751,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ET 426"
+  },
+  {
+   "id": 133752,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ETHNS 300"
+  },
+  {
+   "id": 133753,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ETHNS 320"
+  },
+  {
+   "id": 133754,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ETHNS 330"
+  },
+  {
+   "id": 133755,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ETHNS 350"
+  },
+  {
+   "id": 133756,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ETHNS 360"
+  },
+  {
+   "id": 133757,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FASHN 300"
+  },
+  {
+   "id": 133758,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FASHN 310"
+  },
+  {
+   "id": 133759,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FASHN 320"
+  },
+  {
+   "id": 133760,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FASHN 330"
+  },
+  {
+   "id": 133761,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FASHN 334"
+  },
+  {
+   "id": 133762,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FASHN 342"
+  },
+  {
+   "id": 133763,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FASHN 344"
+  },
+  {
+   "id": 133764,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FASHN 357"
+  },
+  {
+   "id": 133765,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FASHN 358"
+  },
+  {
+   "id": 133766,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FASHN 359"
+  },
+  {
+   "id": 133767,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FASHN 362"
+  },
+  {
+   "id": 133768,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FASHN 363"
+  },
+  {
+   "id": 133769,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FASHN 374"
+  },
+  {
+   "id": 133770,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FASHN 378"
+  },
+  {
+   "id": 133771,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FASHN 379"
+  },
+  {
+   "id": 133772,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FASHN 380"
+  },
+  {
+   "id": 133773,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FASHN 381"
+  },
+  {
+   "id": 133774,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FASHN 382"
+  },
+  {
+   "id": 133775,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FASHN 393"
+  },
+  {
+   "id": 133776,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FASHN 395"
+  },
+  {
+   "id": 133777,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FASHN 397"
+  },
+  {
+   "id": 133778,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FASHN 398"
+  },
+  {
+   "id": 133779,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FIRE 1500"
+  },
+  {
+   "id": 133780,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FITNS 302"
+  },
+  {
+   "id": 133781,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FITNS 303"
+  },
+  {
+   "id": 133782,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FITNS 304"
+  },
+  {
+   "id": 133783,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FITNS 306"
+  },
+  {
+   "id": 133784,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FITNS 307"
+  },
+  {
+   "id": 133785,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FITNS 308"
+  },
+  {
+   "id": 133786,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FITNS 310"
+  },
+  {
+   "id": 133787,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FITNS 314"
+  },
+  {
+   "id": 133788,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FITNS 316"
+  },
+  {
+   "id": 133789,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FITNS 321"
+  },
+  {
+   "id": 133790,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FITNS 324"
+  },
+  {
+   "id": 133791,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FITNS 325"
+  },
+  {
+   "id": 133792,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FITNS 326"
+  },
+  {
+   "id": 133793,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FITNS 331"
+  },
+  {
+   "id": 133794,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FITNS 343"
+  },
+  {
+   "id": 133795,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FITNS 344"
+  },
+  {
+   "id": 133796,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FITNS 345"
+  },
+  {
+   "id": 133797,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FITNS 380"
+  },
+  {
+   "id": 133798,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FITNS 381"
+  },
+  {
+   "id": 133799,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FITNS 385"
+  },
+  {
+   "id": 133800,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FITNS 392"
+  },
+  {
+   "id": 133801,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FITNS 393"
+  },
+  {
+   "id": 133802,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FITNS 395"
+  },
+  {
+   "id": 133803,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FITNS 400"
+  },
+  {
+   "id": 133804,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FITNS 414"
+  },
+  {
+   "id": 133805,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FITNS 440"
+  },
+  {
+   "id": 133806,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FITNS 441"
+  },
+  {
+   "id": 133807,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FITNS 442"
+  },
+  {
+   "id": 133808,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FITNS 443"
+  },
+  {
+   "id": 133809,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FITNS 450"
+  },
+  {
+   "id": 133810,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FSE 297"
+  },
+  {
+   "id": 133811,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FSE 300"
+  },
+  {
+   "id": 133812,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FSE 310"
+  },
+  {
+   "id": 133813,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FSE 312"
+  },
+  {
+   "id": 133814,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FSE 320"
+  },
+  {
+   "id": 133815,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FSE 330"
+  },
+  {
+   "id": 133816,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FSE 335"
+  },
+  {
+   "id": 133817,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FSE 340"
+  },
+  {
+   "id": 133818,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FSE 350"
+  },
+  {
+   "id": 133819,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FSE 360"
+  },
+  {
+   "id": 133820,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FSE 365"
+  },
+  {
+   "id": 133821,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FSE 370"
+  },
+  {
+   "id": 133822,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FT 100"
+  },
+  {
+   "id": 133823,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FT 110"
+  },
+  {
+   "id": 133824,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FT 130"
+  },
+  {
+   "id": 133825,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FT 141"
+  },
+  {
+   "id": 133826,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FT 170"
+  },
+  {
+   "id": 133827,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FT 180"
+  },
+  {
+   "id": 133828,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FT 190"
+  },
+  {
+   "id": 133829,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FT 192"
+  },
+  {
+   "id": 133830,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FT 215"
+  },
+  {
+   "id": 133831,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FT 216"
+  },
+  {
+   "id": 133832,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FT 217"
+  },
+  {
+   "id": 133833,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FT 218"
+  },
+  {
+   "id": 133834,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FT 219"
+  },
+  {
+   "id": 133835,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FT 300"
+  },
+  {
+   "id": 133836,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FT 301"
+  },
+  {
+   "id": 133837,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FT 302"
+  },
+  {
+   "id": 133838,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FT 303"
+  },
+  {
+   "id": 133839,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FT 304"
+  },
+  {
+   "id": 133840,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FT 305"
+  },
+  {
+   "id": 133841,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FT 310"
+  },
+  {
+   "id": 133842,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "FT 320"
+  },
+  {
+   "id": 133843,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOG 300"
+  },
+  {
+   "id": 133844,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOG 301"
+  },
+  {
+   "id": 133845,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOG 305"
+  },
+  {
+   "id": 133846,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOG 306"
+  },
+  {
+   "id": 133847,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOG 307"
+  },
+  {
+   "id": 133848,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOG 308"
+  },
+  {
+   "id": 133849,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOG 309"
+  },
+  {
+   "id": 133850,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOG 310"
+  },
+  {
+   "id": 133851,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOG 320"
+  },
+  {
+   "id": 133852,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOG 322"
+  },
+  {
+   "id": 133853,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOG 330"
+  },
+  {
+   "id": 133854,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOG 331"
+  },
+  {
+   "id": 133855,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOG 334"
+  },
+  {
+   "id": 133856,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOG 340"
+  },
+  {
+   "id": 133857,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOG 342"
+  },
+  {
+   "id": 133858,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOG 344"
+  },
+  {
+   "id": 133859,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOG 350"
+  },
+  {
+   "id": 133860,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOG 360"
+  },
+  {
+   "id": 133861,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOG 362"
+  },
+  {
+   "id": 133862,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOG 375"
+  },
+  {
+   "id": 133863,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOG 385"
+  },
+  {
+   "id": 133864,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOG 391"
+  },
+  {
+   "id": 133865,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOG 392"
+  },
+  {
+   "id": 133866,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOG 393"
+  },
+  {
+   "id": 133867,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOG 394"
+  },
+  {
+   "id": 133868,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOG 498"
+  },
+  {
+   "id": 133869,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOG 499"
+  },
+  {
+   "id": 133870,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOL 300"
+  },
+  {
+   "id": 133871,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOL 301"
+  },
+  {
+   "id": 133872,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOL 305"
+  },
+  {
+   "id": 133873,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOL 306"
+  },
+  {
+   "id": 133874,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOL 310"
+  },
+  {
+   "id": 133875,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOL 311"
+  },
+  {
+   "id": 133876,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOL 320"
+  },
+  {
+   "id": 133877,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOL 325"
+  },
+  {
+   "id": 133878,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOL 330"
+  },
+  {
+   "id": 133879,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOL 331"
+  },
+  {
+   "id": 133880,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOL 345"
+  },
+  {
+   "id": 133881,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOL 392"
+  },
+  {
+   "id": 133882,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOL 393"
+  },
+  {
+   "id": 133883,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GEOL 394"
+  },
+  {
+   "id": 133884,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GERM 401"
+  },
+  {
+   "id": 133885,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GERM 402"
+  },
+  {
+   "id": 133886,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GERM 411"
+  },
+  {
+   "id": 133887,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GERM 412"
+  },
+  {
+   "id": 133888,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GERON 303"
+  },
+  {
+   "id": 133889,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GERON 305"
+  },
+  {
+   "id": 133890,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GERON 306"
+  },
+  {
+   "id": 133891,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GERON 490"
+  },
+  {
+   "id": 133892,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GERON 498"
+  },
+  {
+   "id": 133893,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GLST 301"
+  },
+  {
+   "id": 133894,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "GLST 302"
+  },
+  {
+   "id": 133895,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HCD 390"
+  },
+  {
+   "id": 133896,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HCI 300"
+  },
+  {
+   "id": 133897,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HCI 310"
+  },
+  {
+   "id": 133898,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HCI 320"
+  },
+  {
+   "id": 133899,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HCI 330"
+  },
+  {
+   "id": 133900,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HCI 340"
+  },
+  {
+   "id": 133901,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HCI 350"
+  },
+  {
+   "id": 133902,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HEED 300"
+  },
+  {
+   "id": 133903,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HEED 308"
+  },
+  {
+   "id": 133904,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HEED 310"
+  },
+  {
+   "id": 133905,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HEED 311"
+  },
+  {
+   "id": 133906,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HIST 300"
+  },
+  {
+   "id": 133907,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HIST 302"
+  },
+  {
+   "id": 133908,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HIST 305"
+  },
+  {
+   "id": 133909,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HIST 307"
+  },
+  {
+   "id": 133910,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HIST 308"
+  },
+  {
+   "id": 133911,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HIST 318"
+  },
+  {
+   "id": 133912,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HIST 320"
+  },
+  {
+   "id": 133913,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HIST 321"
+  },
+  {
+   "id": 133914,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HIST 323"
+  },
+  {
+   "id": 133915,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HIST 325"
+  },
+  {
+   "id": 133916,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HIST 327"
+  },
+  {
+   "id": 133917,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HIST 330"
+  },
+  {
+   "id": 133918,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HIST 332"
+  },
+  {
+   "id": 133919,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HIST 333"
+  },
+  {
+   "id": 133920,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HIST 340"
+  },
+  {
+   "id": 133921,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HIST 341"
+  },
+  {
+   "id": 133922,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HIST 353"
+  },
+  {
+   "id": 133923,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HIST 364"
+  },
+  {
+   "id": 133924,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HIST 365"
+  },
+  {
+   "id": 133925,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HIST 367"
+  },
+  {
+   "id": 133926,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HIST 373"
+  },
+  {
+   "id": 133927,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HIST 374"
+  },
+  {
+   "id": 133928,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HIST 375"
+  },
+  {
+   "id": 133929,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HIST 480"
+  },
+  {
+   "id": 133930,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HIST 481"
+  },
+  {
+   "id": 133931,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 133932,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HIST C1001H"
+  },
+  {
+   "id": 133933,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 133934,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HIST C1002H"
+  },
+  {
+   "id": 133935,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HM 100"
+  },
+  {
+   "id": 133936,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HM 101"
+  },
+  {
+   "id": 133937,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HM 110"
+  },
+  {
+   "id": 133938,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HM 115"
+  },
+  {
+   "id": 133939,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HM 120"
+  },
+  {
+   "id": 133940,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HM 150"
+  },
+  {
+   "id": 133941,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HM 155"
+  },
+  {
+   "id": 133942,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HM 165"
+  },
+  {
+   "id": 133943,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HM 180"
+  },
+  {
+   "id": 133944,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HM 300"
+  },
+  {
+   "id": 133945,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HM 310"
+  },
+  {
+   "id": 133946,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HM 315"
+  },
+  {
+   "id": 133947,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HM 320"
+  },
+  {
+   "id": 133948,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HM 325"
+  },
+  {
+   "id": 133949,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HM 326"
+  },
+  {
+   "id": 133950,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HM 328"
+  },
+  {
+   "id": 133951,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HM 330"
+  },
+  {
+   "id": 133952,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HM 340"
+  },
+  {
+   "id": 133953,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HM 360"
+  },
+  {
+   "id": 133954,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HM 370"
+  },
+  {
+   "id": 133955,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HM 375"
+  },
+  {
+   "id": 133956,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HM 380"
+  },
+  {
+   "id": 133957,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HM 498"
+  },
+  {
+   "id": 133958,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HORT 100"
+  },
+  {
+   "id": 133959,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HORT 105"
+  },
+  {
+   "id": 133960,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HORT 110"
+  },
+  {
+   "id": 133961,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HORT 143"
+  },
+  {
+   "id": 133962,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HORT 200"
+  },
+  {
+   "id": 133963,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HORT 298"
+  },
+  {
+   "id": 133964,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HORT 300"
+  },
+  {
+   "id": 133965,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HORT 302"
+  },
+  {
+   "id": 133966,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HORT 305"
+  },
+  {
+   "id": 133967,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HORT 306"
+  },
+  {
+   "id": 133968,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HORT 308"
+  },
+  {
+   "id": 133969,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HORT 309"
+  },
+  {
+   "id": 133970,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HORT 312"
+  },
+  {
+   "id": 133971,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HORT 316"
+  },
+  {
+   "id": 133972,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HORT 320"
+  },
+  {
+   "id": 133973,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HORT 321"
+  },
+  {
+   "id": 133974,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HORT 322"
+  },
+  {
+   "id": 133975,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HORT 324"
+  },
+  {
+   "id": 133976,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HORT 326"
+  },
+  {
+   "id": 133977,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HORT 327"
+  },
+  {
+   "id": 133978,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HORT 329"
+  },
+  {
+   "id": 133979,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HORT 330"
+  },
+  {
+   "id": 133980,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HUM 300"
+  },
+  {
+   "id": 133981,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HUM 301"
+  },
+  {
+   "id": 133982,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HUM 310"
+  },
+  {
+   "id": 133983,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HUM 320"
+  },
+  {
+   "id": 133984,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HUM 326"
+  },
+  {
+   "id": 133985,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HUM 330"
+  },
+  {
+   "id": 133986,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HVACR 101"
+  },
+  {
+   "id": 133987,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HVACR 102"
+  },
+  {
+   "id": 133988,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HVACR 110"
+  },
+  {
+   "id": 133989,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HVACR 111"
+  },
+  {
+   "id": 133990,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HVACR 120"
+  },
+  {
+   "id": 133991,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HVACR 122"
+  },
+  {
+   "id": 133992,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HVACR 130"
+  },
+  {
+   "id": 133993,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HVACR 132"
+  },
+  {
+   "id": 133994,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HVACR 140"
+  },
+  {
+   "id": 133995,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HVACR 142"
+  },
+  {
+   "id": 133996,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HVACR 144"
+  },
+  {
+   "id": 133997,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HVACR 146"
+  },
+  {
+   "id": 133998,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HVACR 152"
+  },
+  {
+   "id": 133999,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HVACR 160"
+  },
+  {
+   "id": 134000,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HVACR 161"
+  },
+  {
+   "id": 134001,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HVACR 165"
+  },
+  {
+   "id": 134002,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HVACR 170"
+  },
+  {
+   "id": 134003,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HVACR 171"
+  },
+  {
+   "id": 134004,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HVACR 173"
+  },
+  {
+   "id": 134005,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HVACR 174"
+  },
+  {
+   "id": 134006,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HVACR 176"
+  },
+  {
+   "id": 134007,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "HVACR 298"
+  },
+  {
+   "id": 134008,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IDES 110"
+  },
+  {
+   "id": 134009,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IDES 300"
+  },
+  {
+   "id": 134010,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IDES 310"
+  },
+  {
+   "id": 134011,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IDES 312"
+  },
+  {
+   "id": 134012,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IDES 322"
+  },
+  {
+   "id": 134013,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IDES 324"
+  },
+  {
+   "id": 134014,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IDES 326"
+  },
+  {
+   "id": 134015,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IDES 330"
+  },
+  {
+   "id": 134016,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IDES 332"
+  },
+  {
+   "id": 134017,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IDES 334"
+  },
+  {
+   "id": 134018,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IDES 340"
+  },
+  {
+   "id": 134019,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IDES 341"
+  },
+  {
+   "id": 134020,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IDES 350"
+  },
+  {
+   "id": 134021,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IDES 351"
+  },
+  {
+   "id": 134022,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INSTL 100"
+  },
+  {
+   "id": 134023,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INSTL 102"
+  },
+  {
+   "id": 134024,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INSTL 103"
+  },
+  {
+   "id": 134025,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INSTL 104"
+  },
+  {
+   "id": 134026,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INSTL 105"
+  },
+  {
+   "id": 134027,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INSTL 106"
+  },
+  {
+   "id": 134028,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INSTL 107"
+  },
+  {
+   "id": 134029,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INSTL 110"
+  },
+  {
+   "id": 134030,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INSTL 111"
+  },
+  {
+   "id": 134031,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INSTL 112"
+  },
+  {
+   "id": 134032,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INSTL 113"
+  },
+  {
+   "id": 134033,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INSTL 114"
+  },
+  {
+   "id": 134034,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INSTL 115"
+  },
+  {
+   "id": 134035,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INSTL 120"
+  },
+  {
+   "id": 134036,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INSTL 121"
+  },
+  {
+   "id": 134037,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INSTL 122"
+  },
+  {
+   "id": 134038,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INSTL 123"
+  },
+  {
+   "id": 134039,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INSTL 124"
+  },
+  {
+   "id": 134040,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INSTL 125"
+  },
+  {
+   "id": 134041,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INSTL 126"
+  },
+  {
+   "id": 134042,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INSTL 298"
+  },
+  {
+   "id": 134043,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INSUL 120"
+  },
+  {
+   "id": 134044,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INSUL 124"
+  },
+  {
+   "id": 134045,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INSUL 161"
+  },
+  {
+   "id": 134046,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INSUL 163"
+  },
+  {
+   "id": 134047,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INSUL 165"
+  },
+  {
+   "id": 134048,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INSUL 181"
+  },
+  {
+   "id": 134049,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INSUL 183"
+  },
+  {
+   "id": 134050,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INSUL 191"
+  },
+  {
+   "id": 134051,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INSUL 193"
+  },
+  {
+   "id": 134052,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INSUL 195"
+  },
+  {
+   "id": 134053,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INSUL 298"
+  },
+  {
+   "id": 134054,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INTRP 300"
+  },
+  {
+   "id": 134055,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INTRP 301"
+  },
+  {
+   "id": 134056,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INTRP 303"
+  },
+  {
+   "id": 134057,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INTRP 305"
+  },
+  {
+   "id": 134058,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INTRP 307"
+  },
+  {
+   "id": 134059,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INTRP 310"
+  },
+  {
+   "id": 134060,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INTRP 312"
+  },
+  {
+   "id": 134061,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INTRP 314"
+  },
+  {
+   "id": 134062,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INTRP 320"
+  },
+  {
+   "id": 134063,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INTRP 325"
+  },
+  {
+   "id": 134064,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INTRP 330"
+  },
+  {
+   "id": 134065,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INTRP 332"
+  },
+  {
+   "id": 134066,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INTRP 334"
+  },
+  {
+   "id": 134067,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INTRP 336"
+  },
+  {
+   "id": 134068,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INTRP 338"
+  },
+  {
+   "id": 134069,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INTRP 340"
+  },
+  {
+   "id": 134070,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INTRP 342"
+  },
+  {
+   "id": 134071,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INTRP 344"
+  },
+  {
+   "id": 134072,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INTRP 349"
+  },
+  {
+   "id": 134073,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INTRP 350"
+  },
+  {
+   "id": 134074,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INTRP 352"
+  },
+  {
+   "id": 134075,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INTRP 354"
+  },
+  {
+   "id": 134076,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "INTRP 356"
+  },
+  {
+   "id": 134077,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IS 305"
+  },
+  {
+   "id": 134078,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IS 310"
+  },
+  {
+   "id": 134079,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IS 312"
+  },
+  {
+   "id": 134080,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ITAL 401"
+  },
+  {
+   "id": 134081,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ITAL 402"
+  },
+  {
+   "id": 134082,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ITAL 411"
+  },
+  {
+   "id": 134083,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ITAL 412"
+  },
+  {
+   "id": 134084,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IW 100"
+  },
+  {
+   "id": 134085,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IW 101"
+  },
+  {
+   "id": 134086,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IW 110"
+  },
+  {
+   "id": 134087,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IW 120"
+  },
+  {
+   "id": 134088,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IW 130"
+  },
+  {
+   "id": 134089,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IW 131"
+  },
+  {
+   "id": 134090,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IW 140"
+  },
+  {
+   "id": 134091,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IW 150"
+  },
+  {
+   "id": 134092,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IW 151"
+  },
+  {
+   "id": 134093,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IW 152"
+  },
+  {
+   "id": 134094,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IW 158"
+  },
+  {
+   "id": 134095,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IW 160"
+  },
+  {
+   "id": 134096,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IW 170"
+  },
+  {
+   "id": 134097,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IW 171"
+  },
+  {
+   "id": 134098,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IW 180"
+  },
+  {
+   "id": 134099,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IW 183"
+  },
+  {
+   "id": 134100,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IW 186"
+  },
+  {
+   "id": 134101,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "IW 298"
+  },
+  {
+   "id": 134102,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "JOUR 300"
+  },
+  {
+   "id": 134103,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "JOUR 301"
+  },
+  {
+   "id": 134104,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "JOUR 310"
+  },
+  {
+   "id": 134105,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "JOUR 320"
+  },
+  {
+   "id": 134106,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "JOUR 350"
+  },
+  {
+   "id": 134107,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "JOUR 351"
+  },
+  {
+   "id": 134108,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "JOUR 360"
+  },
+  {
+   "id": 134109,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "JOUR 361"
+  },
+  {
+   "id": 134110,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "JOUR 404"
+  },
+  {
+   "id": 134111,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "JOUR 410"
+  },
+  {
+   "id": 134112,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "JOUR 411"
+  },
+  {
+   "id": 134113,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "JOUR 412"
+  },
+  {
+   "id": 134114,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "JOUR 420"
+  },
+  {
+   "id": 134115,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "JOUR 421"
+  },
+  {
+   "id": 134116,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "KINES 300"
+  },
+  {
+   "id": 134117,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "KINES 307"
+  },
+  {
+   "id": 134118,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "KINES 330"
+  },
+  {
+   "id": 134119,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "KINES 334"
+  },
+  {
+   "id": 134120,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MATH 300"
+  },
+  {
+   "id": 134121,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MATH 309"
+  },
+  {
+   "id": 134122,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MATH 310"
+  },
+  {
+   "id": 134123,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MATH 320"
+  },
+  {
+   "id": 134124,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MATH 333"
+  },
+  {
+   "id": 134125,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MATH 341"
+  },
+  {
+   "id": 134126,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MATH 342"
+  },
+  {
+   "id": 134127,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MATH 355"
+  },
+  {
+   "id": 134128,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MATH 356"
+  },
+  {
+   "id": 134129,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MATH 372"
+  },
+  {
+   "id": 134130,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MATH 373"
+  },
+  {
+   "id": 134131,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MATH 375"
+  },
+  {
+   "id": 134132,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MATH 383"
+  },
+  {
+   "id": 134133,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MATH 400"
+  },
+  {
+   "id": 134134,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MATH 401"
+  },
+  {
+   "id": 134135,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MATH 402"
+  },
+  {
+   "id": 134136,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MATH 410"
+  },
+  {
+   "id": 134137,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MATH 420"
+  },
+  {
+   "id": 134138,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MATH 480"
+  },
+  {
+   "id": 134139,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MGMT 142"
+  },
+  {
+   "id": 134140,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MGMT 300"
+  },
+  {
+   "id": 134141,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MGMT 304"
+  },
+  {
+   "id": 134142,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MGMT 308"
+  },
+  {
+   "id": 134143,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MGMT 360"
+  },
+  {
+   "id": 134144,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MGMT 362"
+  },
+  {
+   "id": 134145,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MGMT 372"
+  },
+  {
+   "id": 134146,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MKT 300"
+  },
+  {
+   "id": 134147,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MKT 310"
+  },
+  {
+   "id": 134148,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MKT 312"
+  },
+  {
+   "id": 134149,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MKT 314"
+  },
+  {
+   "id": 134150,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MKT 330"
+  },
+  {
+   "id": 134151,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUFHL 300"
+  },
+  {
+   "id": 134152,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUFHL 308"
+  },
+  {
+   "id": 134153,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUFHL 310"
+  },
+  {
+   "id": 134154,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUFHL 311"
+  },
+  {
+   "id": 134155,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUFHL 315"
+  },
+  {
+   "id": 134156,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUFHL 321"
+  },
+  {
+   "id": 134157,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUFHL 330"
+  },
+  {
+   "id": 134158,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUFHL 400"
+  },
+  {
+   "id": 134159,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUFHL 401"
+  },
+  {
+   "id": 134160,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUFHL 410"
+  },
+  {
+   "id": 134161,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUFHL 411"
+  },
+  {
+   "id": 134162,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUFHL 420"
+  },
+  {
+   "id": 134163,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUIVI 310"
+  },
+  {
+   "id": 134164,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUIVI 340"
+  },
+  {
+   "id": 134165,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUIVI 341"
+  },
+  {
+   "id": 134166,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUIVI 350"
+  },
+  {
+   "id": 134167,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUIVI 385"
+  },
+  {
+   "id": 134168,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUIVI 390"
+  },
+  {
+   "id": 134169,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUIVI 400"
+  },
+  {
+   "id": 134170,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUIVI 411"
+  },
+  {
+   "id": 134171,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUIVI 420"
+  },
+  {
+   "id": 134172,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUIVI 421"
+  },
+  {
+   "id": 134173,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUIVI 422"
+  },
+  {
+   "id": 134174,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUIVI 423"
+  },
+  {
+   "id": 134175,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUIVI 425"
+  },
+  {
+   "id": 134176,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUIVI 426"
+  },
+  {
+   "id": 134177,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUP 310"
+  },
+  {
+   "id": 134178,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUP 311"
+  },
+  {
+   "id": 134179,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUP 320"
+  },
+  {
+   "id": 134180,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUP 321"
+  },
+  {
+   "id": 134181,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUP 323"
+  },
+  {
+   "id": 134182,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUP 324"
+  },
+  {
+   "id": 134183,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUP 327"
+  },
+  {
+   "id": 134184,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUP 328"
+  },
+  {
+   "id": 134185,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUP 330"
+  },
+  {
+   "id": 134186,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUP 331"
+  },
+  {
+   "id": 134187,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUP 340"
+  },
+  {
+   "id": 134188,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUP 341"
+  },
+  {
+   "id": 134189,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUP 350"
+  },
+  {
+   "id": 134190,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUP 352"
+  },
+  {
+   "id": 134191,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUP 360"
+  },
+  {
+   "id": 134192,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUP 361"
+  },
+  {
+   "id": 134193,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUP 370"
+  },
+  {
+   "id": 134194,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUP 400"
+  },
+  {
+   "id": 134195,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUP 401"
+  },
+  {
+   "id": 134196,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUP 420"
+  },
+  {
+   "id": 134197,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUP 428"
+  },
+  {
+   "id": 134198,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUSM 306"
+  },
+  {
+   "id": 134199,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUSM 311"
+  },
+  {
+   "id": 134200,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUSM 312"
+  },
+  {
+   "id": 134201,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUSM 313"
+  },
+  {
+   "id": 134202,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUSM 314"
+  },
+  {
+   "id": 134203,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUSM 320"
+  },
+  {
+   "id": 134204,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUSM 334"
+  },
+  {
+   "id": 134205,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUSM 342"
+  },
+  {
+   "id": 134206,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUSM 344"
+  },
+  {
+   "id": 134207,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUSM 350"
+  },
+  {
+   "id": 134208,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUSM 356"
+  },
+  {
+   "id": 134209,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUSM 357"
+  },
+  {
+   "id": 134210,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUSM 361"
+  },
+  {
+   "id": 134211,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUSM 362"
+  },
+  {
+   "id": 134212,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUSM 366"
+  },
+  {
+   "id": 134213,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "MUSM 367"
+  },
+  {
+   "id": 134214,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NATR 300"
+  },
+  {
+   "id": 134215,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NATR 301"
+  },
+  {
+   "id": 134216,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NATR 302"
+  },
+  {
+   "id": 134217,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NATR 303"
+  },
+  {
+   "id": 134218,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NATR 304"
+  },
+  {
+   "id": 134219,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NATR 305"
+  },
+  {
+   "id": 134220,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NATR 306"
+  },
+  {
+   "id": 134221,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NATR 307"
+  },
+  {
+   "id": 134222,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NATR 310"
+  },
+  {
+   "id": 134223,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NATR 320"
+  },
+  {
+   "id": 134224,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NATR 322"
+  },
+  {
+   "id": 134225,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NATR 324"
+  },
+  {
+   "id": 134226,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NATR 330"
+  },
+  {
+   "id": 134227,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NATR 332"
+  },
+  {
+   "id": 134228,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NATR 346"
+  },
+  {
+   "id": 134229,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NATR 498"
+  },
+  {
+   "id": 134230,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NURSE 100"
+  },
+  {
+   "id": 134231,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NURSE 305"
+  },
+  {
+   "id": 134232,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NURSE 400"
+  },
+  {
+   "id": 134233,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NURSE 410"
+  },
+  {
+   "id": 134234,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NURSE 420"
+  },
+  {
+   "id": 134235,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NURSE 430"
+  },
+  {
+   "id": 134236,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NUTRI 130"
+  },
+  {
+   "id": 134237,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NUTRI 132"
+  },
+  {
+   "id": 134238,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NUTRI 133"
+  },
+  {
+   "id": 134239,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NUTRI 134"
+  },
+  {
+   "id": 134240,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NUTRI 135"
+  },
+  {
+   "id": 134241,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NUTRI 300"
+  },
+  {
+   "id": 134242,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NUTRI 302"
+  },
+  {
+   "id": 134243,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NUTRI 310"
+  },
+  {
+   "id": 134244,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NUTRI 320"
+  },
+  {
+   "id": 134245,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NUTRI 324"
+  },
+  {
+   "id": 134246,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "NUTRI 481"
+  },
+  {
+   "id": 134247,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PACT 300"
+  },
+  {
+   "id": 134248,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PACT 310"
+  },
+  {
+   "id": 134249,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PACT 311"
+  },
+  {
+   "id": 134250,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PACT 350"
+  },
+  {
+   "id": 134251,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PACT 351"
+  },
+  {
+   "id": 134252,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PACT 390"
+  },
+  {
+   "id": 134253,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PACT 391"
+  },
+  {
+   "id": 134254,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PACT 393"
+  },
+  {
+   "id": 134255,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PHIL 300"
+  },
+  {
+   "id": 134256,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PHIL 310"
+  },
+  {
+   "id": 134257,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PHIL 315"
+  },
+  {
+   "id": 134258,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PHIL 320"
+  },
+  {
+   "id": 134259,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PHIL 324"
+  },
+  {
+   "id": 134260,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PHIL 330"
+  },
+  {
+   "id": 134261,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PHIL 331"
+  },
+  {
+   "id": 134262,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PHIL 350"
+  },
+  {
+   "id": 134263,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PHIL 360"
+  },
+  {
+   "id": 134264,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PHYS 310"
+  },
+  {
+   "id": 134265,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PHYS 311"
+  },
+  {
+   "id": 134266,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PHYS 312"
+  },
+  {
+   "id": 134267,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PHYS 350"
+  },
+  {
+   "id": 134268,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PHYS 360"
+  },
+  {
+   "id": 134269,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PHYS 410"
+  },
+  {
+   "id": 134270,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PHYS 421"
+  },
+  {
+   "id": 134271,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PHYS 431"
+  },
+  {
+   "id": 134272,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLGL 300"
+  },
+  {
+   "id": 134273,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLGL 310"
+  },
+  {
+   "id": 134274,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLGL 312"
+  },
+  {
+   "id": 134275,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLGL 314"
+  },
+  {
+   "id": 134276,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLGL 320"
+  },
+  {
+   "id": 134277,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLGL 321"
+  },
+  {
+   "id": 134278,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLGL 322"
+  },
+  {
+   "id": 134279,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLGL 324"
+  },
+  {
+   "id": 134280,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLGL 330"
+  },
+  {
+   "id": 134281,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLGL 332"
+  },
+  {
+   "id": 134282,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLGL 334"
+  },
+  {
+   "id": 134283,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLGL 336"
+  },
+  {
+   "id": 134284,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLGL 342"
+  },
+  {
+   "id": 134285,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLGL 344"
+  },
+  {
+   "id": 134286,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLGL 350"
+  },
+  {
+   "id": 134287,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLGL 352"
+  },
+  {
+   "id": 134288,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLGL 360"
+  },
+  {
+   "id": 134289,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLGL 361"
+  },
+  {
+   "id": 134290,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLGL 362"
+  },
+  {
+   "id": 134291,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLGL 364"
+  },
+  {
+   "id": 134292,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLGL 366"
+  },
+  {
+   "id": 134293,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLGL 368"
+  },
+  {
+   "id": 134294,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLGL 498"
+  },
+  {
+   "id": 134295,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 100"
+  },
+  {
+   "id": 134296,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 101"
+  },
+  {
+   "id": 134297,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 110"
+  },
+  {
+   "id": 134298,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 111"
+  },
+  {
+   "id": 134299,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 120"
+  },
+  {
+   "id": 134300,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 121"
+  },
+  {
+   "id": 134301,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 122"
+  },
+  {
+   "id": 134302,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 130"
+  },
+  {
+   "id": 134303,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 131"
+  },
+  {
+   "id": 134304,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 140"
+  },
+  {
+   "id": 134305,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 141"
+  },
+  {
+   "id": 134306,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 150"
+  },
+  {
+   "id": 134307,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 160"
+  },
+  {
+   "id": 134308,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 161"
+  },
+  {
+   "id": 134309,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 162"
+  },
+  {
+   "id": 134310,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 163"
+  },
+  {
+   "id": 134311,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 164"
+  },
+  {
+   "id": 134312,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 166"
+  },
+  {
+   "id": 134313,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 168"
+  },
+  {
+   "id": 134314,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 169"
+  },
+  {
+   "id": 134315,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 170"
+  },
+  {
+   "id": 134316,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 171"
+  },
+  {
+   "id": 134317,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 180"
+  },
+  {
+   "id": 134318,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 181"
+  },
+  {
+   "id": 134319,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 182"
+  },
+  {
+   "id": 134320,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 190"
+  },
+  {
+   "id": 134321,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 191"
+  },
+  {
+   "id": 134322,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 192"
+  },
+  {
+   "id": 134323,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 200"
+  },
+  {
+   "id": 134324,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 201"
+  },
+  {
+   "id": 134325,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 202"
+  },
+  {
+   "id": 134326,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 210"
+  },
+  {
+   "id": 134327,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 211"
+  },
+  {
+   "id": 134328,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 212"
+  },
+  {
+   "id": 134329,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 240"
+  },
+  {
+   "id": 134330,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 241"
+  },
+  {
+   "id": 134331,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PLUMB 298"
+  },
+  {
+   "id": 134332,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PMED 114"
+  },
+  {
+   "id": 134333,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PMED 115"
+  },
+  {
+   "id": 134334,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PMED 121"
+  },
+  {
+   "id": 134335,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PMED 131"
+  },
+  {
+   "id": 134336,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "POLS 302"
+  },
+  {
+   "id": 134337,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "POLS 304"
+  },
+  {
+   "id": 134338,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "POLS 310"
+  },
+  {
+   "id": 134339,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "POLS 320"
+  },
+  {
+   "id": 134340,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "POLS 330"
+  },
+  {
+   "id": 134341,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "POLS 342"
+  },
+  {
+   "id": 134342,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "POLS 480"
+  },
+  {
+   "id": 134343,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 134344,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "POLS C1000H"
+  },
+  {
+   "id": 134345,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PROPTX 310"
+  },
+  {
+   "id": 134346,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PROPTX 311"
+  },
+  {
+   "id": 134347,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PSYC 305"
+  },
+  {
+   "id": 134348,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PSYC 310"
+  },
+  {
+   "id": 134349,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PSYC 311"
+  },
+  {
+   "id": 134350,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PSYC 320"
+  },
+  {
+   "id": 134351,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PSYC 330"
+  },
+  {
+   "id": 134352,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PSYC 335"
+  },
+  {
+   "id": 134353,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PSYC 340"
+  },
+  {
+   "id": 134354,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PSYC 342"
+  },
+  {
+   "id": 134355,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PSYC 354"
+  },
+  {
+   "id": 134356,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PSYC 356"
+  },
+  {
+   "id": 134357,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PSYC 359"
+  },
+  {
+   "id": 134358,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PSYC 361"
+  },
+  {
+   "id": 134359,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PSYC 365"
+  },
+  {
+   "id": 134360,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PSYC 370"
+  },
+  {
+   "id": 134361,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PSYC 373"
+  },
+  {
+   "id": 134362,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PSYC 375"
+  },
+  {
+   "id": 134363,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PSYC 390"
+  },
+  {
+   "id": 134364,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PSYC 400"
+  },
+  {
+   "id": 134365,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PSYC 401"
+  },
+  {
+   "id": 134366,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PSYC 402"
+  },
+  {
+   "id": 134367,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PSYC 481"
+  },
+  {
+   "id": 134368,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 134369,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PSYC C1000H"
+  },
+  {
+   "id": 134370,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "RC 110"
+  },
+  {
+   "id": 134371,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "RC 111"
+  },
+  {
+   "id": 134372,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "RC 121"
+  },
+  {
+   "id": 134373,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "RC 122"
+  },
+  {
+   "id": 134374,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "RC 123"
+  },
+  {
+   "id": 134375,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "RC 124"
+  },
+  {
+   "id": 134376,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "RC 130"
+  },
+  {
+   "id": 134377,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "RC 131"
+  },
+  {
+   "id": 134378,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "RC 132"
+  },
+  {
+   "id": 134379,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "RC 140"
+  },
+  {
+   "id": 134380,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "RC 142"
+  },
+  {
+   "id": 134381,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "RE 300"
+  },
+  {
+   "id": 134382,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "RE 310"
+  },
+  {
+   "id": 134383,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "RE 320"
+  },
+  {
+   "id": 134384,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "RE 330"
+  },
+  {
+   "id": 134385,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "RE 342"
+  },
+  {
+   "id": 134386,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "RE 360"
+  },
+  {
+   "id": 134387,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "RECR 300"
+  },
+  {
+   "id": 134388,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "RECR 310"
+  },
+  {
+   "id": 134389,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "RECR 320"
+  },
+  {
+   "id": 134390,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "RECR 498"
+  },
+  {
+   "id": 134391,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "RLST 301"
+  },
+  {
+   "id": 134392,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "RLST 302"
+  },
+  {
+   "id": 134393,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "RLST 310"
+  },
+  {
+   "id": 134394,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "RLST 311"
+  },
+  {
+   "id": 134395,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "RLST 313"
+  },
+  {
+   "id": 134396,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "RUSS 401"
+  },
+  {
+   "id": 134397,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "RUSS 402"
+  },
+  {
+   "id": 134398,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "RUSS 411"
+  },
+  {
+   "id": 134399,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "RUSS 412"
+  },
+  {
+   "id": 134400,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "RUSS 413"
+  },
+  {
+   "id": 134401,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "RUSS 415"
+  },
+  {
+   "id": 134402,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SCFLD 101"
+  },
+  {
+   "id": 134403,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SCFLD 102"
+  },
+  {
+   "id": 134404,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SCFLD 107"
+  },
+  {
+   "id": 134405,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SCFLD 110"
+  },
+  {
+   "id": 134406,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SCFLD 111"
+  },
+  {
+   "id": 134407,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SCFLD 112"
+  },
+  {
+   "id": 134408,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SCFLD 113"
+  },
+  {
+   "id": 134409,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SCFLD 114"
+  },
+  {
+   "id": 134410,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SCFLD 115"
+  },
+  {
+   "id": 134411,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SCFLD 116"
+  },
+  {
+   "id": 134412,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SCFLD 120"
+  },
+  {
+   "id": 134413,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SCFLD 161"
+  },
+  {
+   "id": 134414,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SCFLD 163"
+  },
+  {
+   "id": 134415,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SCFLD 165"
+  },
+  {
+   "id": 134416,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SHME 100"
+  },
+  {
+   "id": 134417,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SHME 101"
+  },
+  {
+   "id": 134418,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SHME 110"
+  },
+  {
+   "id": 134419,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SHME 111"
+  },
+  {
+   "id": 134420,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SHME 120"
+  },
+  {
+   "id": 134421,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SHME 121"
+  },
+  {
+   "id": 134422,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SHME 130"
+  },
+  {
+   "id": 134423,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SHME 131"
+  },
+  {
+   "id": 134424,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SHME 140"
+  },
+  {
+   "id": 134425,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SHME 141"
+  },
+  {
+   "id": 134426,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SHME 150"
+  },
+  {
+   "id": 134427,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SHME 151"
+  },
+  {
+   "id": 134428,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SHME 298"
+  },
+  {
+   "id": 134429,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SJS 300"
+  },
+  {
+   "id": 134430,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SJS 310"
+  },
+  {
+   "id": 134431,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SLPA 105"
+  },
+  {
+   "id": 134432,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SLPA 110"
+  },
+  {
+   "id": 134433,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SLPA 115"
+  },
+  {
+   "id": 134434,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SLPA 116"
+  },
+  {
+   "id": 134435,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SLPA 117"
+  },
+  {
+   "id": 134436,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SLPA 118"
+  },
+  {
+   "id": 134437,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SLPA 120"
+  },
+  {
+   "id": 134438,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SLPA 121"
+  },
+  {
+   "id": 134439,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SLPA 126"
+  },
+  {
+   "id": 134440,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SLPA 127"
+  },
+  {
+   "id": 134441,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SLPA 300"
+  },
+  {
+   "id": 134442,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SMTEC 100"
+  },
+  {
+   "id": 134443,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SMTEC 101"
+  },
+  {
+   "id": 134444,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SMTEC 110"
+  },
+  {
+   "id": 134445,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SMTEC 111"
+  },
+  {
+   "id": 134446,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SMTEC 120"
+  },
+  {
+   "id": 134447,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SMTEC 121"
+  },
+  {
+   "id": 134448,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SMTEC 130"
+  },
+  {
+   "id": 134449,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SMTEC 131"
+  },
+  {
+   "id": 134450,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SMTEC 140"
+  },
+  {
+   "id": 134451,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SMTEC 141"
+  },
+  {
+   "id": 134452,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SOC 300"
+  },
+  {
+   "id": 134453,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SOC 301"
+  },
+  {
+   "id": 134454,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SOC 302"
+  },
+  {
+   "id": 134455,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SOC 309"
+  },
+  {
+   "id": 134456,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SOC 318"
+  },
+  {
+   "id": 134457,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SOC 321"
+  },
+  {
+   "id": 134458,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SOC 325"
+  },
+  {
+   "id": 134459,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SOC 335"
+  },
+  {
+   "id": 134460,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SOC 342"
+  },
+  {
+   "id": 134461,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SOC 350"
+  },
+  {
+   "id": 134462,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SOC 480"
+  },
+  {
+   "id": 134463,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SPAN 361"
+  },
+  {
+   "id": 134464,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SPAN 362"
+  },
+  {
+   "id": 134465,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SPAN 401"
+  },
+  {
+   "id": 134466,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SPAN 402"
+  },
+  {
+   "id": 134467,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SPAN 411"
+  },
+  {
+   "id": 134468,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SPAN 412"
+  },
+  {
+   "id": 134469,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SPAN 413"
+  },
+  {
+   "id": 134470,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SPAN 415"
+  },
+  {
+   "id": 134471,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SPAN 427"
+  },
+  {
+   "id": 134472,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "STAT 309"
+  },
+  {
+   "id": 134473,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 134474,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "STAT C1000H"
+  },
+  {
+   "id": 134475,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "STMFT 100"
+  },
+  {
+   "id": 134476,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "STMFT 101"
+  },
+  {
+   "id": 134477,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "STMFT 103"
+  },
+  {
+   "id": 134478,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "STMFT 104"
+  },
+  {
+   "id": 134479,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "STMFT 105"
+  },
+  {
+   "id": 134480,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "STMFT 109"
+  },
+  {
+   "id": 134481,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "STMFT 110"
+  },
+  {
+   "id": 134482,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "STMFT 111"
+  },
+  {
+   "id": 134483,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "STMFT 113"
+  },
+  {
+   "id": 134484,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "STMFT 114"
+  },
+  {
+   "id": 134485,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "STMFT 120"
+  },
+  {
+   "id": 134486,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "STMFT 130"
+  },
+  {
+   "id": 134487,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "STMFT 131"
+  },
+  {
+   "id": 134488,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "STMFT 132"
+  },
+  {
+   "id": 134489,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "STMFT 140"
+  },
+  {
+   "id": 134490,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "STMFT 141"
+  },
+  {
+   "id": 134491,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "STMFT 145"
+  },
+  {
+   "id": 134492,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "STMFT 150"
+  },
+  {
+   "id": 134493,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "STMFT 151"
+  },
+  {
+   "id": 134494,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "STMFT 152"
+  },
+  {
+   "id": 134495,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "STMFT 153"
+  },
+  {
+   "id": 134496,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "STMFT 160"
+  },
+  {
+   "id": 134497,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "STMFT 161"
+  },
+  {
+   "id": 134498,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "STMFT 164"
+  },
+  {
+   "id": 134499,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "STMFT 298"
+  },
+  {
+   "id": 134500,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SWCD 300"
+  },
+  {
+   "id": 134501,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SWCD 310"
+  },
+  {
+   "id": 134502,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SWCD 330"
+  },
+  {
+   "id": 134503,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SWCD 340"
+  },
+  {
+   "id": 134504,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SWCD 341"
+  },
+  {
+   "id": 134505,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SWCD 342"
+  },
+  {
+   "id": 134506,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SWCD 360"
+  },
+  {
+   "id": 134507,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SWCD 362"
+  },
+  {
+   "id": 134508,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SWCD 365"
+  },
+  {
+   "id": 134509,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "SWCD 498"
+  },
+  {
+   "id": 134510,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TA 300"
+  },
+  {
+   "id": 134511,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TA 302"
+  },
+  {
+   "id": 134512,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TA 303"
+  },
+  {
+   "id": 134513,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TA 306"
+  },
+  {
+   "id": 134514,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TA 344"
+  },
+  {
+   "id": 134515,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TA 350"
+  },
+  {
+   "id": 134516,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TA 351"
+  },
+  {
+   "id": 134517,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TA 356"
+  },
+  {
+   "id": 134518,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TA 357"
+  },
+  {
+   "id": 134519,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TA 362"
+  },
+  {
+   "id": 134520,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TA 366"
+  },
+  {
+   "id": 134521,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TA 370"
+  },
+  {
+   "id": 134522,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TA 375"
+  },
+  {
+   "id": 134523,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TA 377"
+  },
+  {
+   "id": 134524,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TA 390"
+  },
+  {
+   "id": 134525,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TA 395"
+  },
+  {
+   "id": 134526,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TA 400"
+  },
+  {
+   "id": 134527,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TA 404"
+  },
+  {
+   "id": 134528,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TA 406"
+  },
+  {
+   "id": 134529,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TA 420"
+  },
+  {
+   "id": 134530,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TA 422"
+  },
+  {
+   "id": 134531,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TA 424"
+  },
+  {
+   "id": 134532,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TA 430"
+  },
+  {
+   "id": 134533,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TA 433"
+  },
+  {
+   "id": 134534,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TA 434"
+  },
+  {
+   "id": 134535,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TA 435"
+  },
+  {
+   "id": 134536,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TA 437"
+  },
+  {
+   "id": 134537,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TA 440"
+  },
+  {
+   "id": 134538,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TA 466"
+  },
+  {
+   "id": 134539,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAFILM 300"
+  },
+  {
+   "id": 134540,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAFILM 302"
+  },
+  {
+   "id": 134541,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAFILM 303"
+  },
+  {
+   "id": 134542,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAFILM 304"
+  },
+  {
+   "id": 134543,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAFILM 307"
+  },
+  {
+   "id": 134544,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAFILM 320"
+  },
+  {
+   "id": 134545,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 300"
+  },
+  {
+   "id": 134546,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 301"
+  },
+  {
+   "id": 134547,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 302"
+  },
+  {
+   "id": 134548,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 303"
+  },
+  {
+   "id": 134549,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 310"
+  },
+  {
+   "id": 134550,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 311"
+  },
+  {
+   "id": 134551,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 312"
+  },
+  {
+   "id": 134552,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 313"
+  },
+  {
+   "id": 134553,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 320"
+  },
+  {
+   "id": 134554,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 321"
+  },
+  {
+   "id": 134555,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 322"
+  },
+  {
+   "id": 134556,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 323"
+  },
+  {
+   "id": 134557,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 330"
+  },
+  {
+   "id": 134558,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 331"
+  },
+  {
+   "id": 134559,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 332"
+  },
+  {
+   "id": 134560,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 333"
+  },
+  {
+   "id": 134561,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 340"
+  },
+  {
+   "id": 134562,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 341"
+  },
+  {
+   "id": 134563,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 342"
+  },
+  {
+   "id": 134564,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 343"
+  },
+  {
+   "id": 134565,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 350"
+  },
+  {
+   "id": 134566,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 351"
+  },
+  {
+   "id": 134567,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 352"
+  },
+  {
+   "id": 134568,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 353"
+  },
+  {
+   "id": 134569,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 360"
+  },
+  {
+   "id": 134570,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 361"
+  },
+  {
+   "id": 134571,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 362"
+  },
+  {
+   "id": 134572,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 363"
+  },
+  {
+   "id": 134573,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 370"
+  },
+  {
+   "id": 134574,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 371"
+  },
+  {
+   "id": 134575,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 372"
+  },
+  {
+   "id": 134576,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 373"
+  },
+  {
+   "id": 134577,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 380"
+  },
+  {
+   "id": 134578,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 381"
+  },
+  {
+   "id": 134579,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 382"
+  },
+  {
+   "id": 134580,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 383"
+  },
+  {
+   "id": 134581,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 390"
+  },
+  {
+   "id": 134582,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 391"
+  },
+  {
+   "id": 134583,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 392"
+  },
+  {
+   "id": 134584,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TAP 393"
+  },
+  {
+   "id": 134585,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TMACT 300"
+  },
+  {
+   "id": 134586,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TMACT 301"
+  },
+  {
+   "id": 134587,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TMACT 302"
+  },
+  {
+   "id": 134588,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TMACT 303"
+  },
+  {
+   "id": 134589,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TMACT 304"
+  },
+  {
+   "id": 134590,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TMACT 320"
+  },
+  {
+   "id": 134591,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TMACT 330"
+  },
+  {
+   "id": 134592,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TMACT 331"
+  },
+  {
+   "id": 134593,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TMACT 333"
+  },
+  {
+   "id": 134594,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "TMACT 340"
+  },
+  {
+   "id": 134595,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "WELD 115"
+  },
+  {
+   "id": 134596,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "WELD 117"
+  },
+  {
+   "id": 134597,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "WELD 118"
+  },
+  {
+   "id": 134598,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "WELD 140"
+  },
+  {
+   "id": 134599,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "WELD 155"
+  },
+  {
+   "id": 134600,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "WELD 298"
+  },
+  {
+   "id": 134601,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "WELD 300"
+  },
+  {
+   "id": 134602,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "WELD 301"
+  },
+  {
+   "id": 134603,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "WELD 302"
+  },
+  {
+   "id": 134604,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "WELD 316"
+  },
+  {
+   "id": 134605,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "WELD 320"
+  },
+  {
+   "id": 134606,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "WELD 322"
+  },
+  {
+   "id": 134607,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "WELD 330"
+  },
+  {
+   "id": 134608,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "WELD 332"
+  },
+  {
+   "id": 134609,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "WELD 333"
+  },
+  {
+   "id": 134610,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "WELD 334"
+  },
+  {
+   "id": 134611,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "WELD 335"
+  },
+  {
+   "id": 134612,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "WELD 342"
+  },
+  {
+   "id": 134613,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "WEXP 298"
+  },
+  {
+   "id": 134614,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "WEXP 498"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (133072, 133073, 133074, 133075, 133076, 133077, 133078, 133079, 133080, 133081, 133082, 133083, 133084, 133085, 133086, 133087, 133088, 133089, 133090, 133091, 133092, 133093, 133094, 133095, 133096, 133097, 133098, 133099, 133100, 133101, 133102, 133103, 133104, 133105, 133106, 133107, 133108, 133109, 133110, 133111, 133112, 133113, 133114, 133115, 133116, 133117, 133118, 133119, 133120, 133121, 133122, 133123, 133124, 133125, 133126, 133127, 133128, 133129, 133130, 133131, 133132, 133133, 133134, 133135, 133136, 133137, 133138, 133139, 133140, 133141, 133142, 133143, 133144, 133145, 133146, 133147, 133148, 133149, 133150, 133151, 133152, 133153, 133154, 133155, 133156, 133157, 133158, 133159, 133160, 133161, 133162, 133163, 133164, 133165, 133166, 133167, 133168, 133169, 133170, 133171, 133172, 133173, 133174, 133175, 133176, 133177, 133178, 133179, 133180, 133181, 133182, 133183, 133184, 133185, 133186, 133187, 133188, 133189, 133190, 133191, 133192, 133193, 133194, 133195, 133196, 133197, 133198, 133199, 133200, 133201, 133202, 133203, 133204, 133205, 133206, 133207, 133208, 133209, 133210, 133211, 133212, 133213, 133214, 133215, 133216, 133217, 133218, 133219, 133220, 133221, 133222, 133223, 133224, 133225, 133226, 133227, 133228, 133229, 133230, 133231, 133232, 133233, 133234, 133235, 133236, 133237, 133238, 133239, 133240, 133241, 133242, 133243, 133244, 133245, 133246, 133247, 133248, 133249, 133250, 133251, 133252, 133253, 133254, 133255, 133256, 133257, 133258, 133259, 133260, 133261, 133262, 133263, 133264, 133265, 133266, 133267, 133268, 133269, 133270, 133271, 133272, 133273, 133274, 133275, 133276, 133277, 133278, 133279, 133280, 133281, 133282, 133283, 133284, 133285, 133286, 133287, 133288, 133289, 133290, 133291, 133292, 133293, 133294, 133295, 133296, 133297, 133298, 133299, 133300, 133301, 133302, 133303, 133304, 133305, 133306, 133307, 133308, 133309, 133310, 133311, 133312, 133313, 133314, 133315, 133316, 133317, 133318, 133319, 133320, 133321, 133322, 133323, 133324, 133325, 133326, 133327, 133328, 133329, 133330, 133331, 133332, 133333, 133334, 133335, 133336, 133337, 133338, 133339, 133340, 133341, 133342, 133343, 133344, 133345, 133346, 133347, 133348, 133349, 133350, 133351, 133352, 133353, 133354, 133355, 133356, 133357, 133358, 133359, 133360, 133361, 133362, 133363, 133364, 133365, 133366, 133367, 133368, 133369, 133370, 133371, 133372, 133373, 133374, 133375, 133376, 133377, 133378, 133379, 133380, 133381, 133382, 133383, 133384, 133385, 133386, 133387, 133388, 133389, 133390, 133391, 133392, 133393, 133394, 133395, 133396, 133397, 133398, 133399, 133400, 133401, 133402, 133403, 133404, 133405, 133406, 133407, 133408, 133409, 133410, 133411, 133412, 133413, 133414, 133415, 133416, 133417, 133418, 133419, 133420, 133421, 133422, 133423, 133424, 133425, 133426, 133427, 133428, 133429, 133430, 133431, 133432, 133433, 133434, 133435, 133436, 133437, 133438, 133439, 133440, 133441, 133442, 133443, 133444, 133445, 133446, 133447, 133448, 133449, 133450, 133451, 133452, 133453, 133454, 133455, 133456, 133457, 133458, 133459, 133460, 133461, 133462, 133463, 133464, 133465, 133466, 133467, 133468, 133469, 133470, 133471, 133472, 133473, 133474, 133475, 133476, 133477, 133478, 133479, 133480, 133481, 133482, 133483, 133484, 133485, 133486, 133487, 133488, 133489, 133490, 133491, 133492, 133493, 133494, 133495, 133496, 133497, 133498, 133499, 133500, 133501, 133502, 133503, 133504, 133505, 133506, 133507, 133508, 133509, 133510, 133511, 133512, 133513, 133514, 133515, 133516, 133517, 133518, 133519, 133520, 133521, 133522, 133523, 133524, 133525, 133526, 133527, 133528, 133529, 133530, 133531, 133532, 133533, 133534, 133535, 133536, 133537, 133538, 133539, 133540, 133541, 133542, 133543, 133544, 133545, 133546, 133547, 133548, 133549, 133550, 133551, 133552, 133553, 133554, 133555, 133556, 133557, 133558, 133559, 133560, 133561, 133562, 133563, 133564, 133565, 133566, 133567, 133568, 133569, 133570, 133571, 133572, 133573, 133574, 133575, 133576, 133577, 133578, 133579, 133580, 133581, 133582, 133583, 133584, 133585, 133586, 133587, 133588, 133589, 133590, 133591, 133592, 133593, 133594, 133595, 133596, 133597, 133598, 133599, 133600, 133601, 133602, 133603, 133604, 133605, 133606, 133607, 133608, 133609, 133610, 133611, 133612, 133613, 133614, 133615, 133616, 133617, 133618, 133619, 133620, 133621, 133622, 133623, 133624, 133625, 133626, 133627, 133628, 133629, 133630, 133631, 133632, 133633, 133634, 133635, 133636, 133637, 133638, 133639, 133640, 133641, 133642, 133643, 133644, 133645, 133646, 133647, 133648, 133649, 133650, 133651, 133652, 133653, 133654, 133655, 133656, 133657, 133658, 133659, 133660, 133661, 133662, 133663, 133664, 133665, 133666, 133667, 133668, 133669, 133670, 133671, 133672, 133673, 133674, 133675, 133676, 133677, 133678, 133679, 133680, 133681, 133682, 133683, 133684, 133685, 133686, 133687, 133688, 133689, 133690, 133691, 133692, 133693, 133694, 133695, 133696, 133697, 133698, 133699, 133700, 133701, 133702, 133703, 133704, 133705, 133706, 133707, 133708, 133709, 133710, 133711, 133712, 133713, 133714, 133715, 133716, 133717, 133718, 133719, 133720, 133721, 133722, 133723, 133724, 133725, 133726, 133727, 133728, 133729, 133730, 133731, 133732, 133733, 133734, 133735, 133736, 133737, 133738, 133739, 133740, 133741, 133742, 133743, 133744, 133745, 133746, 133747, 133748, 133749, 133750, 133751, 133752, 133753, 133754, 133755, 133756, 133757, 133758, 133759, 133760, 133761, 133762, 133763, 133764, 133765, 133766, 133767, 133768, 133769, 133770, 133771, 133772, 133773, 133774, 133775, 133776, 133777, 133778, 133779, 133780, 133781, 133782, 133783, 133784, 133785, 133786, 133787, 133788, 133789, 133790, 133791, 133792, 133793, 133794, 133795, 133796, 133797, 133798, 133799, 133800, 133801, 133802, 133803, 133804, 133805, 133806, 133807, 133808, 133809, 133810, 133811, 133812, 133813, 133814, 133815, 133816, 133817, 133818, 133819, 133820, 133821, 133822, 133823, 133824, 133825, 133826, 133827, 133828, 133829, 133830, 133831, 133832, 133833, 133834, 133835, 133836, 133837, 133838, 133839, 133840, 133841, 133842, 133843, 133844, 133845, 133846, 133847, 133848, 133849, 133850, 133851, 133852, 133853, 133854, 133855, 133856, 133857, 133858, 133859, 133860, 133861, 133862, 133863, 133864, 133865, 133866, 133867, 133868, 133869, 133870, 133871, 133872, 133873, 133874, 133875, 133876, 133877, 133878, 133879, 133880, 133881, 133882, 133883, 133884, 133885, 133886, 133887, 133888, 133889, 133890, 133891, 133892, 133893, 133894, 133895, 133896, 133897, 133898, 133899, 133900, 133901, 133902, 133903, 133904, 133905, 133906, 133907, 133908, 133909, 133910, 133911, 133912, 133913, 133914, 133915, 133916, 133917, 133918, 133919, 133920, 133921, 133922, 133923, 133924, 133925, 133926, 133927, 133928, 133929, 133930, 133931, 133932, 133933, 133934, 133935, 133936, 133937, 133938, 133939, 133940, 133941, 133942, 133943, 133944, 133945, 133946, 133947, 133948, 133949, 133950, 133951, 133952, 133953, 133954, 133955, 133956, 133957, 133958, 133959, 133960, 133961, 133962, 133963, 133964, 133965, 133966, 133967, 133968, 133969, 133970, 133971, 133972, 133973, 133974, 133975, 133976, 133977, 133978, 133979, 133980, 133981, 133982, 133983, 133984, 133985, 133986, 133987, 133988, 133989, 133990, 133991, 133992, 133993, 133994, 133995, 133996, 133997, 133998, 133999, 134000, 134001, 134002, 134003, 134004, 134005, 134006, 134007, 134008, 134009, 134010, 134011, 134012, 134013, 134014, 134015, 134016, 134017, 134018, 134019, 134020, 134021, 134022, 134023, 134024, 134025, 134026, 134027, 134028, 134029, 134030, 134031, 134032, 134033, 134034, 134035, 134036, 134037, 134038, 134039, 134040, 134041, 134042, 134043, 134044, 134045, 134046, 134047, 134048, 134049, 134050, 134051, 134052, 134053, 134054, 134055, 134056, 134057, 134058, 134059, 134060, 134061, 134062, 134063, 134064, 134065, 134066, 134067, 134068, 134069, 134070, 134071, 134072, 134073, 134074, 134075, 134076, 134077, 134078, 134079, 134080, 134081, 134082, 134083, 134084, 134085, 134086, 134087, 134088, 134089, 134090, 134091, 134092, 134093, 134094, 134095, 134096, 134097, 134098, 134099, 134100, 134101, 134102, 134103, 134104, 134105, 134106, 134107, 134108, 134109, 134110, 134111, 134112, 134113, 134114, 134115, 134116, 134117, 134118, 134119, 134120, 134121, 134122, 134123, 134124, 134125, 134126, 134127, 134128, 134129, 134130, 134131, 134132, 134133, 134134, 134135, 134136, 134137, 134138, 134139, 134140, 134141, 134142, 134143, 134144, 134145, 134146, 134147, 134148, 134149, 134150, 134151, 134152, 134153, 134154, 134155, 134156, 134157, 134158, 134159, 134160, 134161, 134162, 134163, 134164, 134165, 134166, 134167, 134168, 134169, 134170, 134171, 134172, 134173, 134174, 134175, 134176, 134177, 134178, 134179, 134180, 134181, 134182, 134183, 134184, 134185, 134186, 134187, 134188, 134189, 134190, 134191, 134192, 134193, 134194, 134195, 134196, 134197, 134198, 134199, 134200, 134201, 134202, 134203, 134204, 134205, 134206, 134207, 134208, 134209, 134210, 134211, 134212, 134213, 134214, 134215, 134216, 134217, 134218, 134219, 134220, 134221, 134222, 134223, 134224, 134225, 134226, 134227, 134228, 134229, 134230, 134231, 134232, 134233, 134234, 134235, 134236, 134237, 134238, 134239, 134240, 134241, 134242, 134243, 134244, 134245, 134246, 134247, 134248, 134249, 134250, 134251, 134252, 134253, 134254, 134255, 134256, 134257, 134258, 134259, 134260, 134261, 134262, 134263, 134264, 134265, 134266, 134267, 134268, 134269, 134270, 134271, 134272, 134273, 134274, 134275, 134276, 134277, 134278, 134279, 134280, 134281, 134282, 134283, 134284, 134285, 134286, 134287, 134288, 134289, 134290, 134291, 134292, 134293, 134294, 134295, 134296, 134297, 134298, 134299, 134300, 134301, 134302, 134303, 134304, 134305, 134306, 134307, 134308, 134309, 134310, 134311, 134312, 134313, 134314, 134315, 134316, 134317, 134318, 134319, 134320, 134321, 134322, 134323, 134324, 134325, 134326, 134327, 134328, 134329, 134330, 134331, 134332, 134333, 134334, 134335, 134336, 134337, 134338, 134339, 134340, 134341, 134342, 134343, 134344, 134345, 134346, 134347, 134348, 134349, 134350, 134351, 134352, 134353, 134354, 134355, 134356, 134357, 134358, 134359, 134360, 134361, 134362, 134363, 134364, 134365, 134366, 134367, 134368, 134369, 134370, 134371, 134372, 134373, 134374, 134375, 134376, 134377, 134378, 134379, 134380, 134381, 134382, 134383, 134384, 134385, 134386, 134387, 134388, 134389, 134390, 134391, 134392, 134393, 134394, 134395, 134396, 134397, 134398, 134399, 134400, 134401, 134402, 134403, 134404, 134405, 134406, 134407, 134408, 134409, 134410, 134411, 134412, 134413, 134414, 134415, 134416, 134417, 134418, 134419, 134420, 134421, 134422, 134423, 134424, 134425, 134426, 134427, 134428, 134429, 134430, 134431, 134432, 134433, 134434, 134435, 134436, 134437, 134438, 134439, 134440, 134441, 134442, 134443, 134444, 134445, 134446, 134447, 134448, 134449, 134450, 134451, 134452, 134453, 134454, 134455, 134456, 134457, 134458, 134459, 134460, 134461, 134462, 134463, 134464, 134465, 134466, 134467, 134468, 134469, 134470, 134471, 134472, 134473, 134474, 134475, 134476, 134477, 134478, 134479, 134480, 134481, 134482, 134483, 134484, 134485, 134486, 134487, 134488, 134489, 134490, 134491, 134492, 134493, 134494, 134495, 134496, 134497, 134498, 134499, 134500, 134501, 134502, 134503, 134504, 134505, 134506, 134507, 134508, 134509, 134510, 134511, 134512, 134513, 134514, 134515, 134516, 134517, 134518, 134519, 134520, 134521, 134522, 134523, 134524, 134525, 134526, 134527, 134528, 134529, 134530, 134531, 134532, 134533, 134534, 134535, 134536, 134537, 134538, 134539, 134540, 134541, 134542, 134543, 134544, 134545, 134546, 134547, 134548, 134549, 134550, 134551, 134552, 134553, 134554, 134555, 134556, 134557, 134558, 134559, 134560, 134561, 134562, 134563, 134564, 134565, 134566, 134567, 134568, 134569, 134570, 134571, 134572, 134573, 134574, 134575, 134576, 134577, 134578, 134579, 134580, 134581, 134582, 134583, 134584, 134585, 134586, 134587, 134588, 134589, 134590, 134591, 134592, 134593, 134594, 134595, 134596, 134597, 134598, 134599, 134600, 134601, 134602, 134603, 134604, 134605, 134606, 134607, 134608, 134609, 134610, 134611, 134612, 134613, 134614);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
