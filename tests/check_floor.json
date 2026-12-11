@@ -300,6 +300,7 @@
     "runner_capture.test.js": 11,
     "session_one_refresher.test.js": 37,
     "shard.test.js": 14,
+    "signin_confirm_card.test.js": 19,
     "sierra_adopter_landing_pages.test.js": 20,
     "sierra_adopter_names.test.js": 19,
     "sierra_alignment.test.js": 26,

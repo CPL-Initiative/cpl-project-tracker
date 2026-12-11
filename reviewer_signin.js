@@ -253,15 +253,22 @@
       ".cobi-rsi-verify[disabled]{opacity:.6;cursor:default;}" +
       ".cobi-rsi-code:focus-visible,.cobi-rsi-verify:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;}" +
       ".cobi-rsi-msg.err{color:var(--danger-text,#c00);}" +
-      ".cobi-rsi-confirm{position:fixed;inset:0;z-index:10000;overflow:auto;background:var(--surface,#fff);color:var(--text-body,#3A3A36);" +
-        "display:flex;align-items:flex-start;justify-content:center;padding:clamp(1rem,8vh,5rem) 1rem 1rem;font-family:inherit;}" +
-      ".cobi-rsi-confirm-box{width:100%;max-width:28rem;}" +
-      ".cobi-rsi-confirm-h{font-size:clamp(1.1rem,3vw,1.4rem);margin:0 0 .5rem;}" +
-      ".cobi-rsi-confirm-who{font-size:1rem;margin:0 0 1rem;word-break:break-all;}" +
-      ".cobi-rsi-confirm-go{min-height:24px;padding:0 2px;border:0;background:none;color:inherit;font-size:1rem;font-weight:700;" +
-        "font-family:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}" +
+      // The confirm page is a card on a scrim (Sam, 2026-12-11): a solid surface, never the glass --surface, so the
+      // page behind cannot wash through the text. Sam asked for a filled Sign in button here, the one filled control.
+      ".cobi-rsi-confirm{position:fixed;inset:0;z-index:10000;overflow:auto;background:var(--scrim,rgba(20,20,30,.55));" +
+        "display:flex;align-items:center;justify-content:center;padding:clamp(1rem,6vh,4rem) 1rem;" +
+        "font-family:'Source Sans 3',Arial,sans-serif;}" +
+      ".cobi-rsi-confirm-box{box-sizing:border-box;width:100%;max-width:28rem;margin:auto;padding:clamp(1.25rem,4vw,2rem);" +
+        "background:var(--surface-opaque,#fff);color:var(--text-body,#3A3A36);border:1px solid var(--border-strong,rgba(28,28,26,.3));" +
+        "border-radius:12px;box-shadow:0 12px 40px rgba(20,20,30,.28);font-family:inherit;line-height:1.45;}" +
+      ".cobi-rsi-confirm-h{font-size:clamp(1.15rem,3vw,1.45rem);font-weight:700;margin:0 0 .5rem;color:var(--text-strong,inherit);}" +
+      ".cobi-rsi-confirm-who{font-size:1rem;margin:0 0 1.25rem;word-break:break-all;}" +
+      ".cobi-rsi-confirm-go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:8rem;" +
+        "padding:.55rem 1.4rem;border:1px solid var(--cobalt,#0047AB);border-radius:8px;background:var(--cobalt,#0047AB);" +
+        "color:var(--on-accent,#fff);font-size:1rem;font-weight:700;font-family:inherit;text-decoration:none;cursor:pointer;}" +
+      ".cobi-rsi-confirm-go:hover:not([disabled]){filter:brightness(1.08);}" +
       ".cobi-rsi-confirm-go[disabled]{opacity:.6;cursor:default;}" +
-      ".cobi-rsi-confirm-go:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;}" +
+      ".cobi-rsi-confirm-go:focus-visible{outline:2px solid var(--focus-ring,#0047AB);outline-offset:3px;}" +
       ".cobi-rsi-msg.ok{color:var(--success-text,#2A7D4F);}";
     document.head.appendChild(st);
   }
