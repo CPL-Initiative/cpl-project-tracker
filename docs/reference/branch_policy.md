@@ -1,7 +1,7 @@
 ---
 title: "Branch policy — the full record (CLAUDE.md offload)"
 created: 2026-08-28
-updated: 2026-12-03
+updated: 2026-12-10
 tags: [reference, branch-policy, auto-merge, ci, claude-md-offload]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference
@@ -271,6 +271,70 @@ migration drops or truncates a table. A migration that writes rows names each ta
 `7642af79` showed why: a diff scan cannot see the file `.apply` points at, nor a quoted, aliased or dynamic write. The
 bot still holds the funding pages (`cpl_funding_public.html`, `funding-model/`) and the `funding-to-colleges` label.
 
+## The tiered merge gate (Sam, 2026-12-10)
+
+Sam, in session, 2026-12-10, about 3:10 PM PT (S791), asked whether to stop having COBIx check every PR because it was
+slowing the work. Sky proposed a tiered gate, and Sam answered: *"yes, go ahead with the procedure changes and if you
+can think of anything else to be more aggressive on iteration speed, add it as well."* This section governs the
+clearance a PR needs; where an older passage on this page says every PR waits for COBIx's verdict, this one wins.
+
+**The tiers.** `scripts/cobix_merge.py` reads the PR's changed files from the REST files endpoint (new and old names)
+and its labels, and every sweep line names the tier and the matched path (`[tier high-risk: kb/migrations/x.sql
+matches kb/migrations/**]`). `HIGH_RISK_PATHS` in that script is the one list; `tests/cobix_merge_test.py` fails when
+this page or the script's docstring drops one of its patterns.
+
+- **High-risk** PRs still need COBIx's anchored `Verdict: No blockers on <head>`, exactly as before (carry-over
+  included). A PR is high-risk when it changes any of:
+  - `kb/migrations/**` (the `.apply` pointer included) or any other `*.sql`;
+  - the funding figures and text colleges see: `kb/funding_config_edits_out/**`, `funding/**`, `funding-model/**`,
+    `cpl_funding*.js`, `edit_page.js`;
+  - a data-write plan or apply path: `kb/*_apply/**` or an `*_apply.py` writer;
+  - security, Sierra's included: auth, RLS, sign-in and reviewer-list checks (COBIx, relaying Sam's 2:41 PM PT
+    review-by-risk ruling the same day). That is the Edge Functions and their auth helpers,
+    `chatbox/supabase/functions/**` (Sierra's `cpl-chat` among them); the sign-in, session and team-phrase code,
+    `cpl_session.js`, `reviewer_signin.js` and `team_phrase*.js`; the Worker, `cloudflare-worker-proxy.js`; and any RLS
+    policy or `is_allowed_reviewer`/`team_pass` function, which lives in a `*.sql` file;
+  - the gate itself: `.github/workflows/**` or `scripts/cobix_merge.py`;
+  - anything a database-writing workflow triggers on or runs, **derived, never hand-listed** (COBIx's blocker on
+    #4549, from Sam's 2:41 PM PT ruling that "anything touching the database or migrations" stays under COBIx). In
+    every workflow on main that names a database secret (`SUPABASE_SERVICE*`, `SUPABASE_DB*`, `DATABASE_URL`,
+    `service_role`), each `paths:` entry and each script a `run:` step calls is high-risk: for example
+    `chatbox/sync_program_courses.py` (it prunes rows) and the COCI files `coci-offerings-sync.yml` triggers on,
+    `kb/course_outline_census/.run`, the harvest records `harvest-gap-census.yml` triggers on, and every dispatch
+    apply's script. The sweep checks out main's `.github/workflows` to derive the set. The one exception is
+    `ADD_ONLY` in the script, the add-only loads, each with a comment naming its undo: `kb/course_outcomes/.load`
+    (INSERT-only; the receipt's rollback deletes the inserted ids) and `kb/reference/area_hunt_seeds.json` (hunt
+    rows, no write of their own). `tests/cobix_merge_test.py` reads every database-secret workflow on its own and
+    fails when a trigger path or called script is neither high-risk nor on `ADD_ONLY`, so a new loader cannot slip in;
+  - or it carries the label `cobix-review`, which lets anyone opt a PR in.
+- **Low-risk** is every other PR. It merges once `test` succeeded on its current head and the session posted its Ready
+  line: one anchored line `Ready for COBIx review on <40-hex>` (or `Ready to merge on <40-hex>`) in a samueltlee
+  comment, never edited, outside a code fence, naming the head or a commit the head only merged main into. It needs
+  no COBIx comment. While COBIx's newest verdict is `Verdict: Blockers` on the head (or on a commit the head carries
+  over from, or naming no SHA), the PR holds, whatever its order with the Ready line: a new Ready line never clears
+  it. A fix that moves the PR's own change past the named SHA, or COBIx's new verdict, does (COBIx on #4549).
+- **Every hold stays, for both tiers:** the `hold` label, a red main (only a `fixes-main` PR with a full-mode `test`
+  merges), a review requesting changes, funding figures for colleges (the `funding-to-colleges` label or the public
+  funding pages), a draft, and `dirty` or `blocked`.
+- **COBIx reviews low-risk PRs after the merge,** when it has time. A problem found then becomes a follow-up PR or a
+  `git revert`, never a hold on the next PR.
+
+**COBIx hands work over as a pushed branch.** A patch or a project from COBIx arrives as a `cobix/<topic>` branch
+pushed to origin, or as a patch comment carrying its sha256, never as a path on COBIx's own machine. On 2026-12-10 the
+patch for #4478 was stranded that way: the comment named a file only COBIx's machine holds.
+
+**Speed extras (the "anything else" in Sam's answer).**
+- A worker marks its PR ready as soon as `test` passes on its head, and the session posts the Ready line in the same
+  step.
+- Low-risk PRs that touch disjoint files run in parallel; a session may run up to five workers at once.
+- A follow-up never waits on a review of the PR before it: it branches from `main` once its predecessor merges, or
+  stands alone when it touches other files.
+- Generated-file and doc-index refreshes are main's job: no PR blocks on them. A PR's own builder output still
+  joins it when `scripts/check_generated.sh` names it.
+
+The PR that carried this rule changes the gate itself, so it was high-risk and waited for COBIx under both the old and
+the new rules.
+
 ## Ending the review/merge loop (Sam, 2026-12-03)
 
 Two rulings, relayed by COBIx: 5:23 AM PT (`r-generated-status-on-main-and-carryover-sam-2026-12-03`) and 5:30 AM PT
@@ -318,6 +382,9 @@ Other generated files checked on 2026-12-03: `library/adopt/adopt_data.json`, `a
 generated file that starts appearing in most PRs joins this list the same way.
 
 ## Fast set, full set and the COBIx merge (in session, 2026-12-01)
+
+*Since 2026-12-10 only a high-risk PR waits for COBIx's verdict; a low-risk PR clears on the session's Ready line
+([the tiered merge gate](#the-tiered-merge-gate-sam-2026-12-10)).*
 
 **Live since 2026-12-03, 11:30 AM PT: the workflow merges, sessions do not.** Sam added `MERGE_BOT_TOKEN` then, and
 `cobix-merge.yml` ran live at 11:31 (`HAS_BOT` true). It sweeps after each cobi-cto comment, each session's "Ready for
