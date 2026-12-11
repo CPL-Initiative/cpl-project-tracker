@@ -126,11 +126,37 @@ Spend: not available; 2026-12-10T23:33Z to 2026-12-11T01:46Z.
      committed at `docs/reference/lanes/funding_patches/4510-pr4-wording.patch`.
    - Then a `.apply` PR for `kb/migrations/2026-12-10_s792_funding_nc_transition_pin_requested_at.sql`.
    - Also open: #4513 PR 3 and PR 5, and Sam's memo-redirect question.
-2. **Harvest, COR loads.** Nine merged w2a and w2b reads have no load receipt, and Clovis's and Cuyamaca's reads sit
-   on branches. Loading them takes Outlines from 44 to about 33.
-   - Also in this lane: the Outlines card states, the outcomes sidebar's five export requests into
-     `rulings_waiting.json`, and the Ventura district reader.
-   - Then read harvest-gap-census run 48676109835 and build the catalog-only census.
+2. **Harvest, COR loads** (Sam asked on Dec 10). They are held only because `main` is red: run them once #4561
+   merges and `main` is green.
+   - **(a) The w2a and w2b loads.** The load mode has no red-main check, so the session must hold it until `main` is
+     green. Then dispatch, one after the other:
+     - `gh workflow run cor-wave-intake.yml --ref main -f wave=w2a -f mode=load -f head_sha=5b980b166a0727bea32998510632052aa96a2a4e`
+     - the same with `-f wave=w2b -f head_sha=96d8f43a9242831f38037554c37be95db478ce18`
+
+     The dry-run rows total 10,808:
+
+     | College | Rows |
+     |---|---:|
+     | San Bernardino Valley | 827 |
+     | Southwestern | 819 |
+     | American River | 1,543 |
+     | Sacramento City | 1,104 |
+     | Cosumnes River | 900 |
+     | Folsom Lake | 620 |
+     | Santa Rosa | 2,256 |
+     | Grossmont | 1,457 |
+     | El Camino | 1,282 |
+   - **(b) Cuyamaca, #4565 (draft).** It adds the read: 721 outlines, 1,434 rows.
+     - After it merges and `main` is green, commit `kb/course_outcomes/.load` set to `host=cuyamaca` on `main`.
+     - That triggers `course-outcomes-load.yml`, a live write whose receipt names the ids and the delete.
+     - Recreate that commit: S792's local copy died with its container.
+   - **(c) Clovis is blocked.** Its read on `claude/slo-clovis_community` fails the standing test's check 11.
+     - The pages print *Objectives: In the process of completing this course, students will:*, but only 2 of 428
+       rows got objectives.
+     - It needs the reader to take that heading, then a paid reread.
+   - **The Outlines count** goes from 44 to 35 after (a), then 34 after (b).
+   - Then the Outlines card states (#4564 is the sidebar), and read harvest-gap-census run 48676109835 and build the
+     catalog-only census.
 3. **Speed.** #4563, the JS-tests concurrency change, and #4562, the Pages withhold, with its two follow-ups.
    - Then COBIx #4560 item 1: refresh `tests/durations.json` and the stale comment at `js-tests.yml` lines 281-282.
      Do item 2 only with timing proof, and not item 3.

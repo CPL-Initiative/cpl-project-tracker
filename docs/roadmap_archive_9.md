@@ -648,3 +648,7 @@ person:** delete the never-merge branch `claude/priority-list-screens` (head 516
 ## Moved from lanes/commons.md (S792 checkpoint 2)
 
 **LIVE (S779 to S785): Gavilan's PDF outlines (1,014 rows), Citrus objectives (972 rows) and 29 common-number courses, and the Simple Syllabus reader (Cerritos 947, Fresno City 2,839):** each load's receipt carries its live SELECT; the block as it stood: [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S792 checkpoint)*. **Open from it:** `hunt-courses-gavilan-pdf-outlines-skipped` (recheck 2026-12-12); `hunt-courses-citrus-common-number-404s` (22 codes, recheck 2026-12-15) and `hunt-courses-citrus-outline-stubs`; Citrus SLOs wait on a CourseLeaf API (`hunt-courses-citrus-slos-wait-courseleaf-api`, recheck 2027-03-09). **Known, not addressed:** the nightly Commons click-through check has failed every night since Dec 1 (`#coci-lookup/list/nomid`, `#exhibits/list/nosubj`); a scheduled monitor, not the merge gate. **Needs a person:** delete the never-merge branch `claude/priority-list-screens` on GitHub.
+
+## Moved from lanes/program-requirements-harvest (S792 checkpoint 2, display build)
+
+**Display build `ec5874a88566` is live** (S754, #3969; it carries `checks.confidence_bar` and `checks.flags` to every displayed program; the census of 2026-11-29 on `main`): verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *Moved from lanes/program-requirements-harvest (S758 checkpoint)*.
