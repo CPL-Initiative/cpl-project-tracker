@@ -12,11 +12,15 @@
 #                       A publish? line stays publish? after its path is tracked, by design: the workflow
 #                       may delete and recreate it, and the deploy must not stop in between.
 #   withhold <pattern>  Never published. A literal path or a shell pattern (* within one path segment, never
-#                       a leading dot), matched from the top as the old prune matched it. Withhold lines only
-#                       record a decision; the deploy reads publish lines alone, so a withhold line can never
-#                       put anything on the site. A publish line wins over a withhold pattern: that is how
-#                       kb/csr_out/latest.json is served from inside the withheld kb/*_out. A pattern carries a
-#                       fixed stem or folder: "*.js", "*.html", "*.json" alone would hide every future page.
+#                       a leading dot), matched from the top as the old prune matched it. A withhold line can
+#                       never put anything on the site. Outside a published folder it records a decision; the
+#                       deploy reads it in one case only: a LITERAL withhold line under a publish folder is an
+#                       exclusion, and the export leaves that file or folder out while the rest of the folder
+#                       publishes (git archive with a literal exclude pathspec; Sam, 2026-12-10, for seven video
+#                       drafts inside prototype/). A literal withhold on or over a publish line is refused by the
+#                       test. A publish line wins over a withhold PATTERN: that is how kb/csr_out/latest.json is
+#                       served from inside the withheld kb/*_out. A pattern carries a fixed stem or folder:
+#                       "*.js", "*.html", "*.json" alone would hide every future page.
 #
 # Every tracked file, and every path a workflow stages with git add, must be under a publish line or
 # matched by a withhold line, or tests/pages_allowlist.test.js fails: give a new path a line in the same
@@ -224,11 +228,22 @@ withhold kb/supabase_*.sql
 withhold map
 # Python scripts at the root and in kb/ (both already split): build and sync tooling, never fetched by a page.
 # Scripts inside a folder published whole (prototype/, presentations/ ...) stay published: splitting the folder
-# would make every new page there need its own line (conductor, on #3280).
+# would make every new page there need its own line (conductor, on #3280). To keep one file in such a folder off
+# the site, give it a literal withhold line (an exclusion), as the video drafts below do.
 withhold *.py
 withhold kb/*.py
 # A folder that holds only a probe script.
 withhold statewide
+# Seven unlinked video drafts (Sam, 2026-12-10, 5:39 PM PT; COBIx's #4560 item 5): no published page or file links
+# them, and their Library records link github.com blob URLs at pinned commits, which Pages does not serve. The files
+# stay in the repo; the site drops about 87 MB.
+withhold prototype/funding_video/20260926_CPL_Funding_in_Motion_Scenario_2_v10.mp4
+withhold prototype/funding_video/20260926_CPL_Funding_in_Motion_Scenario_2_v11.mp4
+withhold prototype/funding_video/20260926_CPL_Funding_in_Motion_Scenario_2_v12.mp4
+withhold prototype/funding_video/20260930_CPL_Funding_in_Motion_Scenario_2_Narrated_Draft_3.mp4
+withhold prototype/funding_video/20260930_CPL_Funding_in_Motion_Scenario_2_Narrated_Draft_4.mp4
+withhold prototype/noncredit_video/20261005_Noncredit_Summit_in_Motion_v1.mp4
+withhold prototype/noncredit_video/20261005_Noncredit_Summit_in_Motion_Narrated_v1.mp4
 
 # ── publish ────────────────────────────────────────────────────────────────────────────────────
 publish .nojekyll
