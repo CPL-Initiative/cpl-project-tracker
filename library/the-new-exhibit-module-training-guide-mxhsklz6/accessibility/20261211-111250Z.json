@@ -1,0 +1,10 @@
+{
+  "check_id": "794129c8-6daa-48b9-bd95-46f00c89ea10",
+  "library_id": "96ea8976-17da-491a-8494-76ea97c4225b",
+  "version_key": "version:1",
+  "url": "https://cpl-initiative.github.io/cpl-project-tracker/library/the-new-exhibit-module-training-guide-mxhsklz6/",
+  "result": "fail",
+  "sha256": "cc029a5db59fc6489f37f7ecfac684b502362b8a735710f709fd3fb271247902",
+  "report": "https://cpl-initiative.github.io/cpl-project-tracker/library/the-new-exhibit-module-training-guide-mxhsklz6/accessibility/20261211-111250Z.txt",
+  "_about": "The page this check saw: sha256 of library/the-new-exhibit-module-training-guide-mxhsklz6/index.html with the accessibility line taken out (scripts/library_check.py content_hash). The line prints this check's pass only while the page still has this hash."
+}

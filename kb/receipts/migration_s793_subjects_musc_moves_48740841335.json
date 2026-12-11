@@ -1,0 +1,160 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-11_s793_subjects_musc_moves.sql",
+ "name": "s793_subjects_musc_moves",
+ "version": "20261211080419",
+ "sha256": "7c4e2e406644081af58c90878c6905244b26f89d8423c20fa150a734cdf7a4b7",
+ "run": "48740841335",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.kb_curation": 16
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.kb_curation": "public.kb_curation_backup_m20261211080419"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source",
+  "declared_max": {
+   "public.kb_curation": {
+    "max": 16,
+    "key": [
+     "course_id",
+     "field"
+    ],
+    "literal_rows": 16
+   }
+  },
+  "max_note": "add-only: any count from 0 to the max loads; each skipped row is named with its reason under load.skipped; rows past the max went to public.load_overflow, never the live table, and are named under load.overflow"
+ },
+ "status": 201,
+ "response": "[{\"migrate_report\":{\"max\":{\"public.kb_curation\":16},\"loaded\":{\"public.kb_curation\":16},\"skipped\":[],\"inserted\":[{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:american_river|MUSM|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:antelope_valley|MUSC|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:chabot|MURT|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:college_of_the_siskiyous|MUSI|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:cosumnes_river|MUSM|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:diablo_valley|MUSX|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:folsom_lake|MUSM|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:lake_tahoe_community|CMU|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:laney|MUSIC-CM|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:long_beach_city|CMUSIC|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:monterey_peninsula|MUSC|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:moreno_valley|MIS|whole\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:mt_san_antonio|MUSA|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:norco|MIS|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:rio_hondo|MUST|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:san_diego_city|MUSC|credit\"},\"table\":\"public.kb_curation\"}],\"overflow\":[]}}]",
+ "load": {
+  "max": {
+   "public.kb_curation": 16
+  },
+  "loaded": {
+   "public.kb_curation": 16
+  },
+  "skipped": [],
+  "inserted": [
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:american_river|MUSM|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:antelope_valley|MUSC|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:chabot|MURT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:college_of_the_siskiyous|MUSI|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:cosumnes_river|MUSM|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:diablo_valley|MUSX|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:folsom_lake|MUSM|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:lake_tahoe_community|CMU|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:laney|MUSIC-CM|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:long_beach_city|CMUSIC|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:monterey_peninsula|MUSC|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:moreno_valley|MIS|whole"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:mt_san_antonio|MUSA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:norco|MIS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:rio_hondo|MUST|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:san_diego_city|MUSC|credit"
+    },
+    "table": "public.kb_curation"
+   }
+  ],
+  "overflow": []
+ },
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}

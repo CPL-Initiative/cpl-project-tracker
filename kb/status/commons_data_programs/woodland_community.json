@@ -1,4 +1,4 @@
-{"schema":1,"college":"Woodland Community College","slug":"woodland_community","basis":"live","census_at":"2026-12-11 05:28Z","correction_rules":false,"programs":[
+{"schema":1,"college":"Woodland Community College","slug":"woodland_community","basis":"live","census_at":"2026-12-11 12:25Z","correction_rules":false,"programs":[
 {"cn":"10993","title":"Arts and Humanities","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"19237","title":"Natural Sciences","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"10997","title":"Social and Behavioral Sciences","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null}

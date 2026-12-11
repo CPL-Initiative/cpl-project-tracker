@@ -1,4 +1,4 @@
-{"schema":1,"college":"Chaffey College","slug":"chaffey","basis":"live","census_at":"2026-12-11 05:28Z","correction_rules":false,"programs":[
+{"schema":1,"college":"Chaffey College","slug":"chaffey","basis":"live","census_at":"2026-12-11 12:25Z","correction_rules":false,"programs":[
 {"cn":"20697","title":"Computer Information Systems","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"36771","title":"Computer Support Technician (A+ Certification Preparation)","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"46302","title":"Electric Vehicle and Alternative Propulsion Technician","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
