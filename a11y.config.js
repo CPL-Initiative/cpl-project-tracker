@@ -1585,11 +1585,11 @@ async function seedFundingNcOutcomes(page, theme) {
     if (!T || !T._setShared) return;
     window.CPL_FUNDING_PERF = {
       as_of: "2026-10-22", suppress_below: 10,
-      statewide: { pe: 1, pa_u: 10, p3_u: 10, nc_exh: 12, nc_cdcp: 500, nc_course: 1 },
-      colleges: { "Mt San Antonio": { pa_u: 100, p3_u: 50, nc_exh: 5, nc_cdcp: 196, nc_course: 0 },
-        "Santa Barbara": { pa_u: 20, p3_u: 5, nc_exh: 7, nc_cdcp: 310, nc_course: 1 } },
+      statewide: { pe: 1, pa_u: 10, p3_u: 10, nc_exh: 12, nc_cdcp: 500, nc_transition: 1 },
+      colleges: { "Mt San Antonio": { pa_u: 100, p3_u: 50, nc_exh: 5, nc_cdcp: 196, nc_transition: 0 },
+        "Santa Barbara": { pa_u: 20, p3_u: 5, nc_exh: 7, nc_cdcp: 310, nc_transition: 1 } },
       feeders: {}, unmatched: {}, vet_star: {},
-      origination: { in_scope: { "NOCE": { nc_exh: 3, nc_cdcp: 120, nc_course: 0 } } }
+      origination: { in_scope: { "NOCE": { nc_exh: 3, nc_cdcp: 120, nc_transition: 0 } } }
     };
     const sh = T._getShared();
     T._setShared(Object.assign({}, sh, {
@@ -1602,7 +1602,7 @@ async function seedFundingNcOutcomes(page, theme) {
           description: "Standing CPL opportunities for what the noncredit program teaches.",
           strategies: ["Adopt a statewide exhibit for a course the program mirrors"] },
         { key: "course", title: "Noncredit CPL portfolio-development course", share: 0.5, goals: ["A"], unit_word: "courses",
-          metric: "A noncredit CPL portfolio-development course chaptered in a CDCP program", metric_src: "nc_course",
+          metric: "A noncredit CPL portfolio-development course chaptered in a CDCP program", metric_src: "nc_transition",
           target_rule: { kind: "fixed", n: 1 }, description: "The program's own course." }
       ] },
       ncReported: [{ key: "students", title: "Former noncredit students awarded CPL credit",

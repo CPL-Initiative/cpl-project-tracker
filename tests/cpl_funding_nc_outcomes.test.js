@@ -52,7 +52,8 @@ check("A4: the pay loop holds the noncredit lane on the noncredit share's own ga
   /if \(lane === "nc" \? ncGate\.blocked : gate\.blocked\)/.test(consumerSrc));
 check("A5: the count sources are declared on lane nc with unit count, and nc_cdcp is a denominator, never a measure",
   /nc_exh:\s*\{ label: "[^"]+", unit: "count", lane: "nc", milestone: "exhibit", outcome: true,/.test(consumerSrc) &&
-  /nc_course: \{ label: "[^"]+", unit: "count", lane: "nc", milestone: "course", outcome: true,/.test(consumerSrc) &&
+  /nc_transition: \{ label: "[^"]+", unit: "count", lane: "nc", milestone: "transition", outcome: true,/.test(consumerSrc) &&
+  /nc_course: \{ label: "[^"]+", unit: "count", lane: "nc", milestone: "course", outcome: true, retired: true,/.test(consumerSrc) &&
   /nc_cdcp:\s*\{ label: "[^"]+", unit: "count", lane: "nc", denominator: true,/.test(consumerSrc));
 check("A6: a count outcome whose denominator has not arrived is undelivered — never none, never met",
   /p && p\.unit === "count" && countTargetPending\(c, p\)\) return \{ f: 0, status: "undelivered", target: 0, meas: meas \};/.test(consumerSrc));
@@ -64,14 +65,14 @@ check("A7: the measure picker still offers units on the credit lane alone (no co
 // one standalone through its scoped record) and nothing for the rest.
 const PERF = {
   as_of: "2026-10-22", suppress_below: 10,
-  statewide: { pe: 1, pa_u: 10, p3_u: 10, nc_exh: 12, nc_cdcp: 500, nc_course: 1 },
+  statewide: { pe: 1, pa_u: 10, p3_u: 10, nc_exh: 12, nc_cdcp: 500, nc_transition: 1 },
   colleges: {
-    "Mt San Antonio": { pa_u: 100, p3_u: 50, nc_exh: 5, nc_cdcp: 196, nc_course: 0 },
-    "Alameda": { pa_u: 20, p3_u: 5, nc_exh: 0, nc_cdcp: 30, nc_course: 0 },
-    "Santa Barbara": { pa_u: 20, p3_u: 5, nc_exh: 7, nc_cdcp: 310, nc_course: 1 }
+    "Mt San Antonio": { pa_u: 100, p3_u: 50, nc_exh: 5, nc_cdcp: 196, nc_transition: 0 },
+    "Alameda": { pa_u: 20, p3_u: 5, nc_exh: 0, nc_cdcp: 30, nc_transition: 0 },
+    "Santa Barbara": { pa_u: 20, p3_u: 5, nc_exh: 7, nc_cdcp: 310, nc_transition: 1 }
   },
   feeders: {}, unmatched: {}, vet_star: {},
-  origination: { in_scope: { "NOCE": { nc_exh: 3, nc_cdcp: 120, nc_course: 0 } } }
+  origination: { in_scope: { "NOCE": { nc_exh: 3, nc_cdcp: 120, nc_transition: 0 } } }
 };
 const OUTCOMES = {
   ncLane: "outcomes",
@@ -82,7 +83,7 @@ const OUTCOMES = {
       description: "Standing CPL opportunities for what the noncredit program teaches.",
       strategies: ["Adopt a statewide exhibit for a course the program mirrors"] },
     { key: "course", title: "Noncredit CPL portfolio-development course", share: 0.5, goals: ["A"], unit_word: "courses",
-      metric: "A noncredit CPL portfolio-development course chaptered in a CDCP program", metric_src: "nc_course",
+      metric: "A noncredit CPL portfolio-development course chaptered in a CDCP program", metric_src: "nc_transition",
       target_rule: { kind: "fixed", n: 1 }, description: "The program's own course." }
   ] },
   ncReported: [{ key: "students", title: "Former noncredit students awarded CPL credit",
@@ -249,7 +250,7 @@ check("D8c: NC-1's card reads the same statewide label, its raw count in the hov
   const d3 = freshDom(), w3 = d3.window;
   const pf3 = JSON.parse(JSON.stringify(PERF));
   pf3.colleges.Alameda.nc_exh = 3;
-  pf3.origination.in_scope.Calbright = { nc_exh: 99, nc_course: 0 };
+  pf3.origination.in_scope.Calbright = { nc_exh: 99, nc_transition: 0 };
   w3.CPL_FUNDING_PERF = pf3;
   const doc3 = boot(w3), T3 = w3.CPL_FUNDING_TAB;
   const sh3 = T3._getShared();
@@ -349,11 +350,11 @@ fire(nc2('select[data-edit="nc-src"]'), "nc_exh");
 const asExh = { src: row(1).metric_src, w: row(1).unit_word };
 fire(nc2('select[data-edit="nc-src"]'), "nc_cdcp");
 check("E5: the measure offers the noncredit outcome sources alone; a pick carries its unit word; the denominator is refused",
-  opts.join(",") === "nc_exh,nc_course" && asExh.src === "nc_exh" && asExh.w === "exhibits" && row(1).metric_src === "nc_exh");
-fire(nc2('select[data-edit="nc-src"]'), "nc_course");
+  opts.join(",") === "nc_exh,nc_transition" && asExh.src === "nc_exh" && asExh.w === "exhibits" && row(1).metric_src === "nc_exh");
+fire(nc2('select[data-edit="nc-src"]'), "nc_transition");
 const box = q('[data-nccard="0"] [data-ncgoal][value="B"]');
 if (box) { box.checked = true; box.dispatchEvent(new win.Event("change", { bubbles: true })); }
-check("E6: the Serves boxes set the outcomes the card serves", JSON.stringify(row(0).goals) === '["A","B"]' && row(1).metric_src === "nc_course" && row(1).unit_word === "courses");
+check("E6: the Serves boxes set the outcomes the card serves", JSON.stringify(row(0).goals) === '["A","B"]' && row(1).metric_src === "nc_transition" && row(1).unit_word === "commitments");
 const addBtn = nc1("[data-ncostratadd]");
 if (addBtn) addBtn.click();
 const added = (row(0).strategies || []).length;

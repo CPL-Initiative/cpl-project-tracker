@@ -2655,6 +2655,13 @@ jobs:
       - name: Noncredit outcome counts (funding/_build_funding_performance.py)
         if: matrix.shard == 4
         run: python3 tests/funding_nc_counts_test.py
+      # Priority 2 (noncredit), #4510 PR 3: nc_transition stays ABSENT when the
+      # commitments table is unreadable; a self-attested A, B or C counts at once,
+      # rejected and removed do not, D only once confirmed; A and B are checked
+      # by control number for existence alone. Same non-required check.
+      - name: Noncredit transition support (funding/_build_funding_performance.py)
+        if: matrix.shard == 4
+        run: python3 tests/funding_nc_transition_test.py
       # The nightly refresh of Sierra's exhibit table (2026-11-12): it stood
       # unrefreshed from May, and Las Positas read 9 noncredit exhibits against
       # 47 in MAP. One row per college and title, the mode of learning on every

@@ -1007,7 +1007,7 @@ check("9g: the funding tab answers Accept and Deny with the re-read, never a bar
   const OUTCOMES = { ncLane: "outcomes", ncOutcomes: { "1": [
     { key: "exh", title: "Exhibits built or adopted", share: 0.5, goals: ["A"], unit_word: "exhibits", metric: "Exhibits", metric_src: "nc_exh",
       target_rule: { kind: "pct_floor_cap", of: "nc_cdcp", pct: 0.05, floor: 2, cap: 10 } },
-    { key: "course", title: "A noncredit CPL course", share: 0.5, goals: ["A"], unit_word: "courses", metric: "A course", metric_src: "nc_course",
+    { key: "course", title: "A noncredit CPL course", share: 0.5, goals: ["A"], unit_word: "courses", metric: "A course", metric_src: "nc_transition",
       target_rule: { kind: "fixed", n: 1 } }] } };
   const { window, T, W, root } = setup({ signedIn: true });
   T._setShared(OUTCOMES);
