@@ -1,4 +1,4 @@
-{"schema":1,"college":"Grossmont College","slug":"grossmont","basis":"live","census_at":"2026-12-11 05:28Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Grossmont College","slug":"grossmont","basis":"live","census_at":"2026-12-11 08:45Z","correction_rules":true,"programs":[
 {"cn":"17478","title":"American Sign Language","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"21377","title":"American Sign Language","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"14778","title":"Art: Digital Media","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
