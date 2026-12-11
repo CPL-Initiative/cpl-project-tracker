@@ -366,6 +366,14 @@ or elsewhere says otherwise, this section governs.
    follow-up fixes in a new small PR instead of adding commits to a cleared one."*
 5. **Merge main only on a real conflict.** *"If you must merge main (real conflict only), push once and wait for
    COBIx's carry-over comment, usually within minutes. Don't rebuild generated files in the PR."*
+   **The workflow freshens a stale PR (Sam, 2026-12-11, relayed by S793).** When a cleared PR is `behind` main and
+   its `test` failed, `scripts/cobix_merge.py` (`freshen`) calls GitHub's update-branch, pinned to the head, instead
+   of waiting on a session: a staleness check (the receipt gate, a status file rebuilt from the tree, a floor main
+   moved) then reads the main it merges into. The new head only merged main, so the clearance carries (item 3), and it
+   merges once `test` is green. It never freshens on a red `main`, a `hold`, or a PR with no clearance. The clearance
+   carries across it only when every commit since the cleared SHA is a clean merge of main (its second parent on main)
+   or only rebuilt a generated status file; any PR edit pushed on top needs a fresh verdict (`only_main_merges`; Sam,
+   2026-12-11).
 6. **Fix blockers only.** *"Keep the diff to the named finding."*
 7. **"Data loads get one test."** *"A load PR's script and .load step are reviewed once; the load runs after merge.
    Don't re-run the reread or re-collect on later pushes."* A COR wave loads after its merge too, never on the PR
