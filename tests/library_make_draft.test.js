@@ -217,15 +217,17 @@ const CASES = [
     const m = load(rows, null, { hash: "#library", list: true });
     await m.M.activate(); await settle();
     const rowOf = (title) => Array.prototype.filter.call(m.doc.querySelectorAll("#lib-list tbody tr"), (tr) => tr.textContent.indexOf(title) >= 0)[0];
-    const t1 = rowOf("ELL Healthcare") && rowOf("ELL Healthcare").querySelector('button.lib-tbtn[data-barpiece="l1"]');
+    // The Team Library mock (Sam, 2026-12-11): the title is bold text, and the row's Open opens Details in the section.
+    const t1 = rowOf("ELL Healthcare") && rowOf("ELL Healthcare").querySelector("td b.libl-tplain button");
     const d1 = rowOf("ELL Healthcare") && rowOf("ELL Healthcare").querySelector('[data-baropen="l1"]');
-    check("E: ⭐ the List's title is a button, and the row's Open reads Details", !!t1 && /^Details/.test(d1 ? d1.textContent : "") && !/^Open\b/.test(d1 ? d1.textContent : ""),
+    check("E: ⭐ the List's title is text, and the row's Open reads Open", !t1 && /^Open/.test(d1 ? d1.textContent : ""),
       rowOf("ELL Healthcare") ? rowOf("ELL Healthcare").textContent : "no row");
-    click(m.w, t1); await settle();
+    click(m.w, d1); await settle();
+    click(m.w, m.doc.querySelector('[data-barfull="l1"]')); await settle();
     const full = m.doc.getElementById("lib-full");
-    check("E: ⭐ the title opens the piece itself, in the bottom bar", !!full && !!full.querySelector('iframe.lib-doc[src="' + PAGES + FOLDER + '/"]') && !!m.doc.getElementById("lib-bar"));
+    check("E: ⭐ Open full page shows the piece itself, in a section", !!full && !!full.querySelector('iframe.lib-doc[src="' + PAGES + FOLDER + '/"]') && !!m.doc.getElementById("lib-bar"));
     click(m.w, m.doc.querySelector('[data-fullclose]')); click(m.w, m.doc.querySelector('[data-barclose]')); await settle();
-    click(m.w, rowOf("A memo").querySelector('button.lib-tbtn[data-barpiece="l2"]')); await settle();
+    click(m.w, rowOf("A memo").querySelector('[data-baropen="l2"]')); await settle();
     check("E: a piece with no file yet opens its Details instead", !m.doc.getElementById("lib-full") && !!m.doc.getElementById("lib-bar") &&
       /A memo/.test(m.doc.getElementById("lib-bar-t").textContent));
     click(m.w, m.doc.querySelector('[data-barclose]')); await settle();
