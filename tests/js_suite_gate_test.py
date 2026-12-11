@@ -220,12 +220,28 @@ gate = job_block("gate") or ""
 check("a scheduled or workflow_run run skips a head that already passed",
       "--commit \"$GITHUB_SHA\"" in gate and "--status success" in gate
       and "actions: read" in gate)
-check("a push to main is never canceled by a later one (concurrency keys main on the SHA)",
-      "cancel-in-progress: ${{ github.event_name == 'pull_request' }}" in yaml_only)
+# Superseded main runs (Sam, 2026-12-10, 5:38 PM PT): main pushes share one group, so a newer push replaces the
+# WAITING main run and only the newest waiting main commit runs; cancel-in-progress stays false for a push, so the
+# main run in progress always finishes. PR runs keep their per-PR group; every other event keeps a group per SHA.
+conc = re.search(r"^concurrency:\n((?:  .*\n)+)", yaml_only, re.M)
+conc = conc.group(1) if conc else ""
+grp = re.search(r"^  group: (.*)$", conc, re.M)
+grp = grp.group(1) if grp else ""
+check("the main run in progress is never canceled (cancel-in-progress only on a pull_request)",
+      "  cancel-in-progress: ${{ github.event_name == 'pull_request' }}\n" in conc)
+check("main pushes share one group (`-main`): a newer push replaces the waiting main run",
+      "(github.event_name == 'push' && github.ref == 'refs/heads/main') && 'main'" in grp)
+check("PR runs keep the per-PR group, and every other event a group per SHA",
+      "|| (github.event.pull_request.number || github.sha)" in grp and grp.startswith("${{ github.workflow }}-"))
+check("the header states the rule (newest waiting main commit, in-progress run kept)",
+      "Sam, 2026-12-10, 5:38 PM PT" in workflow_text and "its run has to finish" not in workflow_text)
 watch = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".github",
                           "workflows", "workflow-failure-watch.yml"), encoding="utf-8").read()
 check("a red run started by the nightly alerts (failure watch accepts workflow_run on main)",
       "github.event.workflow_run.event == 'workflow_run' && github.event.workflow_run.head_branch == 'main'" in watch)
+_alert = re.search(r"^ *(failure\|[^)]*)\)", watch, re.M)
+check("a superseded main run (`cancelled`) raises no failure alert",
+      _alert is not None and "cancelled" not in _alert.group(1))
 
 failed = 0
 for name, ok in results:

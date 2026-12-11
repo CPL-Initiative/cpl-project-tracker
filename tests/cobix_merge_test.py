@@ -139,7 +139,7 @@ FAKE = {
     "repos/R/pulls/7/reviews?per_page=100&page=1": [],
     "repos/R/pulls/7/files?per_page=100&page=1": [{"filename": "kb/x.json", "status": "added", "patch": "+{}"}],
     "repos/R/pulls/7/commits?per_page=100&page=1": [{"sha": HEADX}],
-    "repos/R/actions/workflows/js-tests.yml/runs?branch=main&status=completed&per_page=10": {"workflow_runs": [{"event": "push", "conclusion": "success"}]},
+    "repos/R/actions/workflows/js-tests.yml/runs?branch=main&per_page=30": {"workflow_runs": [{"event": "push", "conclusion": "success"}]},
 }
 calls = []
 M.gh = lambda *a: (calls.append(a), FAKE.get(a[-1]) if a[0] != "-X" else {"merged": True})[1]
@@ -416,6 +416,48 @@ check("it squash-merges pinned to the head SHA, after reading comments and revie
       'merge_method=squash' in open(os.path.join(HERE, "..", "scripts", "cobix_merge.py")).read()
       and '"sha=" + head' in open(os.path.join(HERE, "..", "scripts", "cobix_merge.py")).read()
       and "/reviews" in open(os.path.join(HERE, "..", "scripts", "cobix_merge.py")).read())
+
+# Superseded main runs (Sam, 2026-12-10, 5:38 PM PT): main pushes share one concurrency group, so a newer push
+# replaces a waiting main run and it ends `cancelled`. main_is_red() reads the newest FINISHED FULL main run: it passes
+# over a run still queued or in progress and a canceled run a newer main run superseded; pull-request runs never count.
+_RUNS_KEY = "repos/R/actions/workflows/js-tests.yml/runs?branch=main&per_page=30"
+
+
+def _red(runs):
+    keep = M.gh
+    M.gh = lambda *a: {"workflow_runs": runs} if a[-1] == _RUNS_KEY else None
+    try:
+        return M.main_is_red("R")
+    finally:
+        M.gh = keep
+
+
+def _run(event="push", status="completed", conclusion=None):
+    return {"event": event, "status": status, "conclusion": conclusion}
+
+
+check("main green: the newest finished main run was canceled (superseded) and the older full run succeeded",
+      _red([_run(status="in_progress"), _run(conclusion="cancelled"), _run(conclusion="success")]) is False)
+check("main green: an older canceled run under a newer success, and two superseded canceled runs above one",
+      _red([_run(conclusion="success"), _run(conclusion="cancelled")]) is False
+      and _red([_run(status="queued"), _run(conclusion="cancelled"), _run(conclusion="cancelled"),
+                _run(conclusion="success")]) is False)
+check("main red: the newest finished full run failed",
+      _red([_run(status="queued"), _run(conclusion="failure"), _run(conclusion="success")]) is True
+      and _red([_run(conclusion="failure"), _run(conclusion="success")]) is True)
+check("main in progress: the newest finished run decides (success green, failure red)",
+      _red([_run(status="in_progress"), _run(conclusion="success"), _run(conclusion="failure")]) is False
+      and _red([_run(status="in_progress"), _run(conclusion="failure"), _run(conclusion="success")]) is True)
+check("a canceled run that is main's newest is not green, nor a timed-out run (COBIx on #4043)",
+      _red([_run(conclusion="cancelled"), _run(conclusion="success")]) is True
+      and _red([_run(conclusion="timed_out"), _run(conclusion="success")]) is True)
+check("pull-request runs never count, and no finished main run reads red",
+      _red([_run(event="pull_request", conclusion="failure"), _run(conclusion="success")]) is False
+      and _red([_run(event="pull_request", conclusion="success")]) is True
+      and _red([_run(status="in_progress")]) is True)
+check("main_is_red reads every status (no status=completed filter), so it sees the run that superseded a cancel",
+      "status=completed" not in open(os.path.join(HERE, "..", "scripts", "cobix_merge.py")).read().split(
+          "def main_is_red", 1)[1].split("\ndef ", 1)[0])
 
 print("cobix_merge_test.py: %d/%d checks passed" % (sum(results), len(results)))
 sys.exit(0 if all(results) else 1)
