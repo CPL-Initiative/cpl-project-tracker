@@ -1,4 +1,4 @@
-{"schema":1,"college":"Lemoore College","slug":"lemoore","basis":"live","census_at":"2026-12-10 23:57Z","correction_rules":false,"programs":[
+{"schema":1,"college":"Lemoore College","slug":"lemoore","basis":"live","census_at":"2026-12-11 05:28Z","correction_rules":false,"programs":[
 {"cn":"20342","title":"Business: Business Management","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"15291","title":"Psychology","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"33017","title":"Studio Arts","award":"A.A- T Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},

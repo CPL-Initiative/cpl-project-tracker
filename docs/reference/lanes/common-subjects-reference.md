@@ -1,7 +1,7 @@
 ---
 title: "Common Subjects Reference (CSR) — one Common SUBJ per MQ discipline — lane state"
 created: 2026-10-19
-updated: 2026-12-09
+updated: 2026-12-11
 tags: [reference, roadmap-lane, csr, commons, subjects, mq-disciplines]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -98,6 +98,7 @@ Grossmont 42 vs 2), so no move is written until the Subjects bot commits it unde
 **DECIDED (S777) `d-wexp-a3-route-a-s777`:** A3's 50 mints (ARC FSE 297 goes to funeral service, not
 WEXP) take route (a), one course-move row per course in `kb_curation`, then a pile-mint run (a follow-up PR after #4300).
 
+**OPEN (S793): the statewide MUSC, VNRS and ACCT moves, MUSC first** (Sam in session, 2026-12-11, confirming the Dec 10 list and the unfold rule himself; `kb/reference/subjects_statewide_acct_vnrs_musc_2026-12-10.csv`). `kb/_subject_unfold.py --subject MUSC` files 16 college decisions (7 CLEAR, 9 named MIXED; Citrus MUS held; the plain-Music MUSC colleges stay) as `kb/migrations/2026-12-11_s793_subjects_musc_moves.sql` (cohort `subjects-s793@bot`) and writes the unfold dry run `kb/subject_unfold_out/2026-12-11/musc/`. **NEXT:** the MUSC apply PR (fresh read, then the rule in [`mid_lifecycle`](../mid_lifecycle.md)), then VNRS, then ACCT.
 **NEXT:** ECONMT and Electricity's adult-education codes, his refile in Local subjects; the Commons card's second count
 (local codes confirmed by a person) needs the confirms synced to a committed file.
 

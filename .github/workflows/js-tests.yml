@@ -679,6 +679,11 @@ jobs:
       - name: Subjects college saves (2026-12-01, kb/_file_subjects_college_saves.py)
         if: matrix.shard == 5
         run: python3 tests/subjects_college_saves_s761_test.py
+      # Sam's statewide MUSC, VNRS and ACCT moves and the unfold-and-await-re-mint dry run (S793): per-college filing,
+      # never by local code alone; the fates and exemptions; whole, split and unmerge mechanics; the MUSC trio.
+      - name: Subject moves and unfold dry run (S793, kb/_subject_unfold.py)
+        if: matrix.shard == 5
+        run: python3 tests/subject_unfold_s793_test.py
       # Subjects job 6, Sam-approved 2026-12-03 (S771): 134 codes from the approved note, 131 filed and 3 held where a
       # fold would carry the save onto another code; the SQL rebuilds from the CSV and every row reads back. Pure stdlib.
       - name: Subjects job 6 saves (2026-12-03, kb/_file_subjects_job6_saves.py)
@@ -3185,6 +3190,11 @@ jobs:
       - name: Delta SLO hand-over (converter, key, cross-listed codes, load rows)
         if: matrix.shard == 3
         run: python3 tests/delta_handover_convert_test.py
+      # Calbright's 2026-27 catalog hand-over (S793): the records, the migration trio, the receipt and the possibly
+      # COCI-only round match the hand-over; 50 outcomes verbatim, clock hours adding up, 38573 paired, not 46480.
+      - name: Calbright catalog hand-over (records, migration, round)
+        if: matrix.shard == 3
+        run: python3 tests/calbright_catalog_s793_test.py
       # De Anza's eLumen tenant prints a campus letter before the number (ACCT D001A for the records' ACCT 1A); the
       # join drops it for that college only and flags the row (S781n). Replays the filed read 46312672023 by code.
       - name: eLumen campus letter (De Anza's printed code joins the records' code)

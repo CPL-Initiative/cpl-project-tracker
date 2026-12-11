@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-11T03:15:16Z",
+ "written_at": "2026-12-11T05:41:01Z",
  "rows": [
   {
    "key": "requirements",
@@ -15,7 +15,7 @@
    "status_file": "kb/status/program-requirements.json",
    "pair": [
     {
-     "n": 15784,
+     "n": 15785,
      "of": 20282,
      "words": "complete at 118 colleges",
      "open": "#program-requirements/list"
@@ -33,7 +33,7 @@
      "open": "#program-requirements/list/fail"
     },
     {
-     "n": 2446,
+     "n": 2445,
      "words": "active programs with no record yet",
      "owner": "the harvest",
      "carry": "routine",
@@ -60,10 +60,10 @@
    },
    "facts": {
     "active": 20282,
-    "complete": 15784,
+    "complete": 15785,
     "failing": 2052,
-    "unread": 2446,
-    "records": 19451,
+    "unread": 2445,
+    "records": 19452,
     "colleges": 118,
     "outside_active": 1615,
     "confirmed": 33,
@@ -92,7 +92,7 @@
     {
      "n": 3069,
      "of": 6257,
-     "words": "titles carry a review stamp, counting 352 titles MAP carries with no entry yet; 2,877 credentials, 2,529 of 3,283 records stamped",
+     "words": "titles carry a review stamp, counting 352 titles MAP carries with no entry yet; 2,868 credentials, 2,520 of 3,274 records stamped",
      "open": "#exhibits/list"
     }
    ],
@@ -161,10 +161,10 @@
     "stamped": 3069,
     "person": 1461,
     "cohort": 1608,
-    "credentials": 2877,
+    "credentials": 2868,
     "confirmed": 1461,
-    "records": 3283,
-    "records_stamped": 2529,
+    "records": 3274,
+    "records_stamped": 2520,
     "saved_at": "2026-12-08T19:51:55Z",
     "fold_at": "2026-12-11T02:48:36Z",
     "map_titles": 5883,
@@ -355,7 +355,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-10T13:55:38Z",
+    "at": "2026-12-10T14:35:24Z",
     "every_hours": null
    },
    "facts": {
@@ -808,7 +808,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 2446,
+    "n": 2445,
     "words": "active programs with no record yet",
     "owner": "the harvest",
     "open": "#program-requirements/list/unread"
