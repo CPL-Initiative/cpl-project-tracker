@@ -15,7 +15,7 @@ related:
 
 Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).
 
-620 document(s).
+621 document(s).
 
 | Title | Type | Status | Created | Updated |
 |---|---|---|---|---|
@@ -209,7 +209,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [A provenance tier must encode what you could NOT check](../kb-notes/methodology-a-tier-must-encode-what-you-could-not-check.md) | methodology | published | 2026-08-09 | 2026-08-09 |
 | [A published asset with zero uptake is an outreach worklist, not a build backlog](../kb-notes/methodology-dormant-asset-worklist.md) | methodology | published | 2026-08-05 | 2026-08-05 |
 | [A ranking rule is a claim about where variance lives — re-derive it per corpus](../kb-notes/methodology-a-ranking-rule-is-a-claim-about-where-variance-lives.md) | methodology | internal | 2026-09-21 |  |
-| [A re-run of a pull request's failed jobs tests the original merge, so it cannot pick up a fixed main](../kb-notes/methodology-a-rerun-tests-the-original-merge.md) | methodology | published | 2026-12-08 | 2026-12-08 |
+| [A re-run of a pull request's failed jobs tests the original merge, so it cannot pick up a fixed main](../kb-notes/methodology-a-rerun-tests-the-original-merge.md) | methodology | published | 2026-12-08 | 2026-12-11 |
 | [A reader fix moves rows it was not aimed at, so compare each full read row by row](../kb-notes/methodology-a-reader-fix-moves-rows-it-was-not-aimed-at.md) | methodology | published | 2026-10-03 | 2026-11-25 |
 | [A reader keyed by canonical discipline drops folded alternates](../kb-notes/methodology-a-reader-keyed-by-canonical-discipline-drops-folded-alternates.md) | methodology | published | 2026-12-05 | 2026-12-05 |
 | [A rebuild runs the same build script, never an imitation of the runner](../kb-notes/methodology-a-rebuild-runs-the-same-build-script.md) | methodology | published | 2026-11-12 | 2026-11-12 |
@@ -383,6 +383,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [Forward-looking display for a curate-now / re-key-later split](../kb-notes/methodology-forward-looking-display-curate-now-rekey-later.md) | methodology | published | 2026-06-24 | 2026-06-24 |
 | [Funding is restricted by its earning rule, not by a label](../kb-notes/methodology-funding-is-restricted-by-its-earning-rule-not-by-a-label.md) | methodology | published | 2026-08-31 | 2026-08-31 |
 | [Geometry is half an accessibility audit](../kb-notes/methodology-geometry-is-half-an-accessibility-audit.md) | methodology | published | 2026-10-26 | 2026-10-27 |
+| [GitHub reads a pull request "behind" only under the up-to-date rule, so measure staleness with behind_by](../kb-notes/methodology-mergeable-state-behind-needs-the-up-to-date-rule.md) | methodology | published | 2026-12-11 | 2026-12-11 |
 | [Grounded lexical confidence: ranking a text against a taxonomy (finder-not-decider)](../kb-notes/methodology-grounded-lexical-cip-confidence.md) | methodology | published | 2026-07-17 |  |
 | [Group an audit by the decision, not by the symptom](../kb-notes/methodology-group-an-audit-by-the-decision-not-the-symptom.md) | methodology | published | 2026-09-09 | 2026-09-09 |
 | [Grouping a flat list into containers silently breaks every querySelector that assumed one](../kb-notes/methodology-grouping-a-flat-list-breaks-single-container-wiring.md) | methodology | published | 2026-09-01 | 2026-09-01 |

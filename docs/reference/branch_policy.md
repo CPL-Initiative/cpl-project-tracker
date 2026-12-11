@@ -373,6 +373,14 @@ or elsewhere says otherwise, this section governs.
    carries across it only when every commit since the cleared SHA is a clean merge of main (its second parent on main)
    or only rebuilt a generated status file; any PR edit pushed on top needs a fresh verdict (`only_main_merges`; Sam,
    2026-12-11).
+   **Known bug (S794, 2026-12-11): `freshen()` keys on `mergeable_state == "behind"`, which GitHub never reports here**
+   (no require-up-to-date rule: #4590 at `behind_by` 4 read `unstable`, #4552 at 61 read `clean`), so it has not fired.
+   The follow-up keys on the compare API's `behind_by > 0`
+   ([`methodology-mergeable-state-behind-needs-the-up-to-date-rule`](../kb-notes/methodology-mergeable-state-behind-needs-the-up-to-date-rule.md)).
+   A label or a re-run does not refresh the merge; only a branch update does
+   ([`methodology-a-rerun-tests-the-original-merge`](../kb-notes/methodology-a-rerun-tests-the-original-merge.md)).
+   **The gate's terms (Sam's concern, 2026-12-11: *"we stop all jobs to fix the fixes that stopped the jobs"*):** a new
+   guard fails open, one gate change lands before the next, and a fix that misbehaves is reverted, never patched over.
 6. **Fix blockers only.** *"Keep the diff to the named finding."*
 7. **"Data loads get one test."** *"A load PR's script and .load step are reviewed once; the load runs after merge.
    Don't re-run the reread or re-collect on later pushes."* A COR wave loads after its merge too, never on the PR
