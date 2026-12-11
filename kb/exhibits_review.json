@@ -26,11 +26,16 @@
   "saved_not_folded": 0,
   "settled_since_run": 0,
   "review_list": {
-   "n": 19,
+   "n": 20,
    "unacknowledged": 0
   }
  },
  "review_list": [
+  {
+   "title": "Agriculture Safety",
+   "kind": "brought back",
+   "words": "Renamed once and back in the reference, so it reads as itself. Brought back by Sam Lee, his Another look ruling on card 253b65d70237 (2026-12-10 7:17 AM PT, relayed by COBIx on issue #4516), filed by S794 as a live kb/credentials.json record on 2026-12-11."
+  },
   {
    "title": "Arc and Gas Welding",
    "kind": "brought back",
