@@ -267,7 +267,9 @@ def decide(sql):
     if re.search(r"\binto\b", clean):
         return "ask", "Contains INTO - may materialize a table. Confirm by hand."
 
-    if any(re.search(r"\b" + v + r"\b", clean) for v in TXN_VERBS):
+    # Transaction control counts only where a statement starts: `case ... end` and a column
+    # named `start` are read-only (S794, 2026-12-11: the harvest stamp query prompted on `end`).
+    if any(re.search(r"(^|;)\s*" + v + r"\b", clean) for v in TXN_VERBS):
         return "ask", "Contains transaction control - confirm by hand."
 
     first = re.match(r"\s*\(*\s*([a-z]+)", clean)
