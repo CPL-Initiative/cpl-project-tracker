@@ -145,7 +145,7 @@ const itemOf = (row, re) => Array.from(row.querySelectorAll(".cf-item")).find((b
 // ── 2b. what the submit sends, and what a reviewer reads ─────────────────────
 check("P10: the submit sends kind 'p2' and the description in p2_description, never a lead column",
   /kind: "p2",\s*\n\s*p2_description: form\.describe, attestor_name: form\.name/.test(consumerSrc) &&
-  !/NC_P2_MARK/.test(consumerSrc) && /"&kind=eq\." \+ \(ncRefIsP2\(ref\) \? "p2" : "lead"\)/.test(consumerSrc));
+  !/NC_P2_MARK/.test(consumerSrc) && /"&kind=eq\." \+ \(p2 \? "p2" : "lead"\)/.test(consumerSrc));
 {
   const { window } = freshDom();
   window.CPL_SESSION = {
@@ -186,6 +186,25 @@ check("P10: the submit sends kind 'p2' and the description in p2_description, ne
     T._ncAttest(COLLEGE).kind === "lead");
 }
 
+// ── 2c. the migration's kind-aware reads (S795) ─────────────────────────────
+{
+  const fs = require("fs"), path = require("path");
+  const MIG = fs.readFileSync(path.join(__dirname, "..", "kb", "migrations", "2026-12-11_s795_funding_nc_attestation_p2_kind.sql"), "utf8");
+  const RB = fs.readFileSync(path.join(__dirname, "..", "kb", "migrations", "2026-12-11_s795_funding_nc_attestation_p2_kind_rollback.sql"), "utf8");
+  check("M1: the requester context names a Priority 2 row 'ncp2' and draws no Lead from it; the rollback restores the one 'nc' answer",
+    /select case when a\.kind = 'p2' then 'ncp2' else 'nc' end, a\.college, a\.fiscal_year,/.test(MIG) &&
+    /select 'lead', a\.college[\s\S]*?where a\.kind = 'lead'/.test(MIG) &&
+    /create or replace function public\.cpl_funding_requester_context\(\)[\s\S]*?select 'nc', a\.college, a\.fiscal_year/.test(RB) &&
+    (MIG.match(/revoke all on function public\.cpl_funding_requester_context\(\) from public, anon, authenticated;/g) || []).length === 1);
+  check("M2: the sender titles name a Priority 2 row 'ncp2'; the rollback restores 'nc' for every row; both close PUBLIC",
+    /\(case when a\.kind = 'p2' then 'ncp2' else 'nc' end\)::text, a\.college/.test(MIG) && /select 'nc'::text, a\.college/.test(RB) &&
+    /revoke all on function public\.cpl_funding_sender_titles\(\) from public, anon, authenticated;/.test(MIG) &&
+    /revoke all on function public\.cpl_funding_sender_titles\(\) from public, anon, authenticated;/.test(RB));
+  check("M3: the page keys sender titles and the requester context by kind, and the CO's Priority 2 line asks for 'ncp2'",
+    /TITLES\.map\[kind \+ "\|" \+ college \+ \(kind === "part" \? "" : "\|" \+ \(fy \|\| ""\)\)\]/.test(consumerSrc) &&
+    /whoHtml\(p2 \? "ncp2" : "nc", college/.test(consumerSrc));
+}
+
 // ── 3. the boxes ─────────────────────────────────────────────────────────────
 {
   const { window, doc } = setup();
@@ -200,4 +219,59 @@ check("P10: the submit sends kind 'p2' and the description in p2_description, ne
     /border: 1px solid var\(--border\)/.test(css) && /border-radius: 6px/.test(css) && /padding: 4px 10px/.test(css) &&
     !/background|gold|#[0-9a-fA-F]{3,6}/.test(css));
 }
-finish();
+// ── 4. before the s795 migration applies (COBIx on #4618, 2026-12-11) ───────────
+// A 400 naming the kind column: a Priority 2 POST writes nothing and says so; a lead
+// PATCH retries without the kind filter; a Priority 2 PATCH never retries.
+const KIND_400 = '{"code":"PGRST204","message":"Could not find the \'kind\' column of \'cpl_funding_nc_attestation\' in the schema cache"}';
+function stubFetch(window, calls) {
+  const resp = (status, text) => {
+    const o = { ok: status >= 200 && status < 300, status,
+      text: () => Promise.resolve(text), json: () => Promise.resolve(text ? JSON.parse(text) : []) };
+    o.clone = () => o;
+    return o;
+  };
+  window.fetch = function (url, opts) {
+    const m = (opts && opts.method) || "GET";
+    calls.push({ url: String(url), method: m, body: opts && opts.body });
+    if (/cpl_funding_nc_attestation(\?|$)/.test(String(url)) && m !== "GET") {
+      return Promise.resolve(/kind=eq\.|"kind"/.test(String(url) + (opts.body || "")) ? resp(400, KIND_400) : resp(204, ""));
+    }
+    return Promise.resolve(resp(200, "[]"));
+  };
+}
+const tick = (n) => new Promise((r) => setTimeout(r, n || 30));
+const FY = "2026-27";
+(async () => {
+  {
+    const { window, doc, T } = setup();
+    const calls = []; stubFetch(window, calls); delete window.CPL_FUNDING_NO_REMOTE;
+    T._submitNcAttest(COLLEGE, { describe: "We built a course.", name: "Ana Ruiz", title: "Dean", email: "ana@mtsac.edu", confirm: true });
+    await tick(60);
+    const posts = calls.filter((c) => c.method === "POST" && /cpl_funding_nc_attestation$/.test(c.url));
+    const det = drill(window, doc);
+    check("K1: before the migration, a Priority 2 POST is never retried without kind (no lead row is written)",
+      posts.length >= 1 && posts.every((c) => JSON.parse(c.body).kind === "p2"));
+    check("K2: the form says Priority 2 attestation opens shortly, in Sam's plain words",
+      /Priority 2 attestation opens shortly; please try again in a few minutes\./.test(flat(det)) &&
+      !/The attestation was not recorded/.test(flat(det)));
+  }
+  {
+    const { window, T } = setup({ ncAttest: { [COLLEGE]: { college: COLLEGE, fiscal_year: FY, status: "self_attested" } } });
+    const calls = []; stubFetch(window, calls); delete window.CPL_FUNDING_NO_REMOTE;
+    T._rejectNcAttest(COLLEGE);
+    await tick(60);
+    const patches = calls.filter((c) => c.method === "PATCH");
+    check("K3: a lead PATCH on a 400 naming kind retries once without the kind filter",
+      patches.length === 2 && /kind=eq\.lead/.test(patches[0].url) && !/kind=/.test(patches[1].url));
+  }
+  {
+    const { window, T } = setup({ ncP2: { [COLLEGE]: { college: COLLEGE, fiscal_year: FY, status: "self_attested", kind: "p2" } } });
+    const calls = []; stubFetch(window, calls); delete window.CPL_FUNDING_NO_REMOTE;
+    T._rejectNcAttest("p2:" + COLLEGE);
+    await tick(60);
+    const patches = calls.filter((c) => c.method === "PATCH");
+    check("K4: a Priority 2 PATCH never retries without the kind filter",
+      patches.length === 1 && /kind=eq\.p2/.test(patches[0].url));
+  }
+  finish();
+})();

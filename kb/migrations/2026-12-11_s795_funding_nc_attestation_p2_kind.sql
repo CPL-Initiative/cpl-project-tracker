@@ -18,8 +18,9 @@
 --        attestor's name, title and an email on the college's or district's domain.
 --     5. The published view adds `kind` (anon reads it through a column grant, security_invoker).
 --     6. The review RPC returns `kind` and `p2_description` beside what it returned.
+--     7. cpl_funding_requester_context() and cpl_funding_sender_titles() name a Priority 2 row 'ncp2'.
 --
--- WRITES NO ROWS: schema, grants, a policy, a view and a function. No declared-rows header.
+-- WRITES NO ROWS: schema, grants, a policy, a view and three functions. No declared-rows header.
 --
 -- GOVERNANCE (Rule 10 a3): no new write surface. The public insert on this table already exists (DR-09, the
 --   implementation funding decision; kb/governance_surface_map.json maps the table). This narrows a lead row to what
@@ -137,6 +138,85 @@ $$;
 -- open them by name. The page calls it with the anon key (the team phrase rides it), so anon keeps EXECUTE, as before.
 revoke all on function public.cpl_funding_nc_attestation_review() from public, anon, authenticated;
 grant execute on function public.cpl_funding_nc_attestation_review() to anon, authenticated, service_role;
+
+-- 7. who sent each request, by kind (S795): the requester context and the sender titles name a Priority 2 row
+-- 'ncp2', so a college holding both kinds for a year shows each row its own sender. Same signatures; bodies only.
+create or replace function public.cpl_funding_requester_context()
+returns table(kind text, college text, fiscal_year text, map_users jsonb, landing jsonb)
+language plpgsql
+stable
+security definer
+set search_path to ''
+as $$
+begin
+  -- Anyone else gets zero rows, never a name or an email.
+  if not (public.is_funding_reviewer() or public.team_pass_ok()) then
+    return;
+  end if;
+  return query
+  with req as (
+    select 'part'::text as kind, p.college, null::text as fiscal_year,
+           lower(trim(p.attestor_email)) as em, p.attestor_name as nm,
+           split_part(lower(trim(p.attestor_email)), '@', 2) as dom
+    from public.cpl_funding_participation p
+    where p.source = 'self'
+    union all
+    -- S795: a Priority 2 row reads 'ncp2', so a college holding both kinds for a year keeps two answers.
+    select case when a.kind = 'p2' then 'ncp2' else 'nc' end, a.college, a.fiscal_year,
+           lower(trim(a.attestor_email)), a.attestor_name,
+           split_part(lower(trim(a.attestor_email)), '@', 2)
+    from public.cpl_funding_nc_attestation a
+    union all
+    -- The Lead the attestation names: no email, so the name at the attestor's domain. A Priority 2 row names none.
+    select 'lead', a.college, a.fiscal_year, null, a.coordinator_name,
+           split_part(lower(trim(a.attestor_email)), '@', 2)
+    from public.cpl_funding_nc_attestation a
+    where a.kind = 'lead'
+  ), r as materialized (
+    select q.*, public.cpl_funding_name_key(q.nm) as nk from req q
+  -- MATERIALIZED: each name key is computed once, not once per request row.
+  ), u as materialized (
+    select m.role_name, m.user_status, m.college,
+           lower(trim(coalesce(m.email, ''))) as em,
+           split_part(lower(trim(coalesce(m.email, ''))), '@', 2) as dom,
+           public.cpl_funding_name_key(coalesce(m.first_name, '') || ' ' || coalesce(m.last_name, '')) as nk
+    from public.map_college_users m
+  ), l as materialized (
+    select c.contact_title, c.college, lower(trim(coalesce(c.contact_email, ''))) as em,
+           public.cpl_funding_name_key(c.contact_name) as nk
+    from public.map_landing_contacts c
+  )
+  select r.kind, r.college, r.fiscal_year,
+    coalesce((select jsonb_agg(distinct jsonb_build_object('role', u.role_name, 'college', u.college,
+                'status', u.user_status))
+              from u
+              where (r.em is not null and r.em <> '' and u.em = r.em)
+                 or (r.nk is not null and r.dom <> '' and u.dom = r.dom and u.nk = r.nk)),
+             '[]'::jsonb),
+    coalesce((select jsonb_agg(distinct jsonb_build_object('title', l.contact_title, 'college', l.college))
+              from l
+              where (r.em is not null and r.em <> '' and l.em = r.em)
+                 or (r.nk is not null and l.nk = r.nk)),
+             '[]'::jsonb)
+  from r;
+end $$;
+-- Rule 10 (b2): the gate is inside; the team phrase arrives as anon, a reviewer as authenticated.
+revoke all on function public.cpl_funding_requester_context() from public, anon, authenticated;
+grant execute on function public.cpl_funding_requester_context() to anon, authenticated, service_role;
+
+create or replace function public.cpl_funding_sender_titles()
+returns table (kind text, college text, fiscal_year text, title_text text)
+language sql stable security definer set search_path = public as $$
+  select 'part'::text, p.college, null::text, p.attestor_title_text
+    from public.cpl_funding_participation p
+   where public.is_funding_reviewer() and p.attestor_title_text is not null
+  union all
+  select (case when a.kind = 'p2' then 'ncp2' else 'nc' end)::text, a.college, a.fiscal_year, a.attestor_title_text
+    from public.cpl_funding_nc_attestation a
+   where public.is_funding_reviewer() and a.attestor_title_text is not null;
+$$;
+revoke all on function public.cpl_funding_sender_titles() from public, anon, authenticated;
+grant execute on function public.cpl_funding_sender_titles() to authenticated, service_role;
 
 -- Read-back (the conductor's one SELECT after the apply):
 --   select json_build_object(

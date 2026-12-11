@@ -5171,7 +5171,7 @@
     { key: "mc_how_nc_coord", how: "nc_coord", title: "Name and publish your Noncredit CPL Lead", rows: 8,
       where: "How to meet it: the Noncredit CPL Lead condition",
       plain: "The noncredit share of the award asks the college to name a Noncredit CPL Lead and publish that person " +
-        "on its CPL landing page in MAP, as it does its CPL Coordinator. No attestation is needed.\n\n" +
+        "on its CPL landing page in MAP, as it does its CPL Coordinator.\n\n" +
         "1. In MAP, give the Lead the Noncredit CPL Lead role on the college's CPL landing page.\n" +
         "2. The condition shows as on file once MAP lists the Lead." },
     { key: "mc_how_nc_team", how: "nc_team", title: "Attest for your noncredit CPL strike team", rows: 10,
@@ -6849,7 +6849,7 @@
   // is published on its landing page and leads a strike team (Sam's Sheets 113
   // and 114, 2026-10-22). Attest-first, as the opt-in: the row stands on
   // submit, and the CO acts only to reject it. One row per college and year
-  // (cna_college_fy_uq), so a rejected one is removed before the college
+  // (cna_college_fy_kind_uq, one per kind since s795), so a rejected one is removed before the college
   // attests again. kb/supabase_cpl_funding_nc_attestation.sql.
   var NCATTEST_UI = {};
   // The fiscal year a date falls in, July to June ("2026-27"), as the SQL's
@@ -6894,6 +6894,15 @@
     }
     return null;
   }
+  // A 400 that names the kind column (or p2_description): the s795 migration has not applied yet. Lead writes retry
+  // without the kind filter; a Priority 2 POST never retries without kind, since that would store a lead row
+  // (COBIx on #4618, 2026-12-11).
+  var NC_P2_NOT_YET = "Priority 2 attestation opens shortly; please try again in a few minutes.";
+  function namesKindColumn(r) {
+    if (!r || r.status !== 400) return Promise.resolve(false);
+    var read = typeof r.clone === "function" ? r.clone().text() : (typeof r.text === "function" ? r.text() : Promise.resolve(""));
+    return read.then(function (t) { return /\bkind\b|p2_description/.test(String(t || "")); }, function () { return false; });
+  }
   // Public write: return=minimal, because anon cannot read back the columns it
   // wrote; the re-read of the published view is the honest confirmation.
   function submitNcAttest(college, form) {
@@ -6915,10 +6924,13 @@
     selfPost(function (body) {
       return fetch(NC_ATTEST_TABLE_URL, { method: "POST", headers: SELF_HEADERS, body: JSON.stringify(body) });
     }, rec).then(function (r) {
-      // 409: this college already attested for the year; the re-read shows it.
-      NCATTEST_UI[college] = (r.ok || r.status === 409) ? { done: true, email: form.email } : keep({ error: true });
-      loadEligibility();
-      render();
+      return namesKindColumn(r).then(function (notYet) {
+        // 409: this college already attested for the year; the re-read shows it.
+        NCATTEST_UI[college] = (r.ok || r.status === 409) ? { done: true, email: form.email } :
+          keep(notYet ? { notYet: true } : { error: true });
+        loadEligibility();
+        render();
+      });
     }).catch(function () { NCATTEST_UI[college] = keep({ error: true }); render(); });
   }
   // The form's fields into a record, or the first thing wrong with them, in the
@@ -6954,8 +6966,15 @@
     applyWriteAuth(headers);
     var opts = { method: method, headers: headers };
     if (body) opts.body = JSON.stringify(body);
-    return fetch(NC_ATTEST_TABLE_URL + "?college=eq." + encodeURIComponent(att.college) +
-          "&fiscal_year=eq." + encodeURIComponent(att.fiscal_year) + "&kind=eq." + (ncRefIsP2(ref) ? "p2" : "lead"), opts)
+    var url = NC_ATTEST_TABLE_URL + "?college=eq." + encodeURIComponent(att.college) +
+          "&fiscal_year=eq." + encodeURIComponent(att.fiscal_year);
+    var p2 = ncRefIsP2(ref);
+    return fetch(url + "&kind=eq." + (p2 ? "p2" : "lead"), opts)
+      .then(function (r) {
+        // Before the s795 migration a lead row is the only row: retry without the kind filter. A p2 write never does.
+        if (p2) return r;
+        return namesKindColumn(r).then(function (old) { return old ? fetch(url, opts) : r; });
+      })
       .then(writeResult)
       .then(function () { return loadEligibility(); })
       .catch(function () { return loadEligibility(); });
@@ -6974,7 +6993,7 @@
     var rev = ncAttestReviewOf(college), att = ncAttestOf(college);
     if (rev && rev.attestor_email && ncAttestStanding(att)) {
       openConfirmMail(ncRefCollege(college), { email: rev.attestor_email, name: rev.attestor_name, requested_at: rev.requested_at,
-        fiscal_year: att && att.fiscal_year }, "nc");
+        fiscal_year: att && att.fiscal_year }, ncRefIsP2(college) ? "ncp2" : "nc");
     }
   }
   function acceptNcAttest(college) {
@@ -6982,7 +7001,7 @@
     var done = function () {
       if (ncAttestStanding(ncAttestOf(college)) && rev && rev.attestor_email) {
         openConfirmMail(ncRefCollege(college), { email: rev.attestor_email, name: rev.attestor_name, requested_at: rev.requested_at,
-          fiscal_year: att && att.fiscal_year }, "nc");
+          fiscal_year: att && att.fiscal_year }, ncRefIsP2(college) ? "ncp2" : "nc");
       }
     };
     var p = reconfirmNcAttest(college);
@@ -6997,7 +7016,7 @@
     var rev = ncAttestReviewOf(college), att = ncAttestOf(college);
     if (!rev || !rev.attestor_email) return;
     openConfirmMail(ncRefCollege(college), { email: rev.attestor_email, name: rev.attestor_name, requested_at: rev.requested_at,
-      fiscal_year: att && att.fiscal_year, note: noteFor(ncRefCollege(college)) }, "nc", true);
+      fiscal_year: att && att.fiscal_year, note: noteFor(ncRefCollege(college)) }, ncRefIsP2(college) ? "ncp2" : "nc", true);
   }
   function followOptIn(college) {
     var rev = optinReviewOf(college);
@@ -7080,6 +7099,7 @@
       college: dispName(college),
       request: kind === "nc"
         ? "noncredit attestation" + (rev.fiscal_year ? " for " + rev.fiscal_year : "")
+        : kind === "ncp2" ? "Priority 2 attestation" + (rev.fiscal_year ? " for " + rev.fiscal_year : "")
         : "participation confirmation",
       date: longDate(rev.requested_at),
       note: rev.note || FOLLOWUP_NOTE_BLANK };
@@ -7232,6 +7252,9 @@
         // role in MAP, Sam 2026-11-09): the Nudge asks only a college that still owes a condition.
         var owes = ncCondList(c.college).some(function (r) { return !r.met; });
         if (!ncAttestStanding(att) && !ncAttestPending(att) && owes) missing.push("nc");
+        // Priority 2 is its own kind (S795): a college with no Priority 2 attestation on file or waiting is asked.
+        var p2 = ncAttestOf(ncP2Ref(c.college));
+        if (!ncAttestStanding(p2) && !ncAttestPending(p2)) missing.push("p2");
       }
       return { key: c.college, name: dispName(c.college), aliases: [c.short, c.name].filter(Boolean), missing: missing };
     }).filter(function (r) { return r.missing.length; });
@@ -7287,6 +7310,11 @@
           lead: ncLeadInMap(key), leadNear: ncLeadNear(key),
           fy: att ? att.fiscal_year || "" : "", at: att ? (att.requested_at || att.created_at || "") : "",
           confirmedAt: att ? att.confirmed_at || "" : "" } : null,
+        // The Priority 2 attestation, its own kind (S795), beside the lead's.
+        p2: ncOn ? (function (q) {
+          return { status: q ? q.status || "" : "", waiting: ncAttestPending(q), standing: ncAttestStanding(q),
+            fy: q ? q.fiscal_year || "" : "", at: q ? (q.requested_at || q.created_at || "") : "", confirmedAt: q ? q.confirmed_at || "" : "" };
+        })(ncAttestOf(ncP2Ref(key))) : null,
         landing: k ? httpsUrl(k.url) || "" : "",
         coordMissing: (ELIG.coordMissing || {})[key] || "", note: "", req: null, prios: csmPrioLines(c) };
       if (reviewer) {
@@ -7304,8 +7332,16 @@
         }
         loadSenderTitles();
         if (nr) nr.titleText = senderTitleText("nc", key, att && att.fiscal_year);
+        var p2att = ncAttestOf(ncP2Ref(key)), prev = ncOn ? ncAttestReviewOf(ncP2Ref(key)) : null, pr = null;
+        if (prev) {
+          pr = {};
+          Object.keys(prev).forEach(function (f) { pr[f] = prev[f]; });
+          pr.ctx = csmCtx("ncp2", key, p2att && p2att.fiscal_year);
+          pr.titleText = senderTitleText("ncp2", key, p2att && p2att.fiscal_year);
+        }
+        if (out.p2) out.p2.by = prev && prev.confirmed_by ? String(prev.confirmed_by) : "";
         out.req = { part: rev ? { name: rev.name || "", title: rev.title || "", titleText: senderTitleText("part", key), email: rev.email || "", at: rev.requested_at || "",
-          status: rev.status || "", ctx: csmCtx("part", key) } : null, nc: nr };
+          status: rev.status || "", ctx: csmCtx("part", key) } : null, nc: nr, p2: pr };
       }
       return out;
     });
@@ -7320,31 +7356,35 @@
   function partGone(key) {
     return !ELIG.optinRow[key] && !(ELIG.optinReview || []).some(function (r) { return r.college === key; });
   }
+  // kind "p2" (S795) acts on the college's Priority 2 row through the same functions, by its ref.
+  function csmRef(kind, key) { return kind === "p2" ? ncP2Ref(key) : key; }
   var CSM_ACT = {
     accept: function (kind, key) {
-      var p = kind === "nc" ? acceptNcAttest(key) : acceptOptIn(key);
+      var nc = kind === "nc" || kind === "p2", ref = csmRef(kind, key);
+      var p = nc ? acceptNcAttest(ref) : acceptOptIn(key);
       return Promise.resolve(p).then(function () {
-        return { ok: kind === "nc" ? ncAttestStanding(ncAttestOf(key)) : !!ELIG.optin[key] };
+        return { ok: nc ? ncAttestStanding(ncAttestOf(ref)) : !!ELIG.optin[key] };
       }, function () { return { ok: false }; });
     },
     deny: function (kind, key) {
-      var p = kind === "nc" ? denyNcAttest(key) : denyOptIn(key);
+      var nc = kind === "nc" || kind === "p2", ref = csmRef(kind, key);
+      var p = nc ? denyNcAttest(ref) : denyOptIn(key);
       return Promise.resolve(p).then(function () {
-        return { ok: kind === "nc" ? !ncAttestOf(key) : partGone(key) };
+        return { ok: nc ? !ncAttestOf(ref) : partGone(key) };
       }, function () { return { ok: false }; });
     },
-    follow: function (kind, key) { if (kind === "nc") followNcAttest(key); else followOptIn(key); return Promise.resolve({ ok: true }); },
-    mail: function (kind, key) { if (kind === "nc") mailNcAttest(key); else mailOptIn(key); return Promise.resolve({ ok: true }); }
+    follow: function (kind, key) { if (kind === "nc" || kind === "p2") followNcAttest(csmRef(kind, key)); else followOptIn(key); return Promise.resolve({ ok: true }); },
+    mail: function (kind, key) { if (kind === "nc" || kind === "p2") mailNcAttest(csmRef(kind, key)); else mailOptIn(key); return Promise.resolve({ ok: true }); }
   };
   // The acceptance email for the Ready to send queue (#2967 item 3): the review lane's own template (acceptEmail, the
   // text Accept opens), filled from the request on file, or, for a college confirmed before the review lane kept its
   // request, from the person the workspace names. Answers { to, subject, text } or null.
   function csmAcceptMail(kind, key, who) {
     if (!reviewing() || publicMode()) return null;
-    var rev = (kind === "nc" ? ncAttestReviewOf(key) : optinReviewOf(key)) || {}, w = who || {}, row = ELIG.optinRow[key] || {};
+    var rev = (kind === "nc" || kind === "p2" ? ncAttestReviewOf(csmRef(kind, key)) : optinReviewOf(key)) || {}, w = who || {}, row = ELIG.optinRow[key] || {};
     var fill = { name: rev.name || rev.attestor_name || w.name || "", email: rev.email || rev.attestor_email || w.email || "",
       requested_at: rev.requested_at || row.requested_at || "", note: rev.note || "", fiscal_year: rev.fiscal_year || "" };
-    var m = acceptEmail(key, fill, kind);
+    var m = acceptEmail(key, fill, kind === "p2" ? "ncp2" : kind);
     return { to: m.to, subject: m.subject, text: m.text };
   }
   function csmAct(action, kind, key) {
@@ -7489,13 +7529,14 @@
         var roster = rosterByShortName(), m = {};
         rows.forEach(function (x) {
           var key = roster[shortName(x.college)] || x.college;
-          m[x.kind + "|" + key + (x.kind === "nc" ? "|" + (x.fiscal_year || "") : "")] = String(x.title_text || "");
+          m[x.kind + "|" + key + (x.kind === "part" ? "" : "|" + (x.fiscal_year || ""))] = String(x.title_text || "");
         });
         TITLES.map = m;
         if (rows.length) render();
       }).catch(function () { /* the same: one ask per sign-in per page */ });
   }
-  function senderTitleText(kind, college, fy) { return TITLES.map[kind + "|" + college + (kind === "nc" ? "|" + (fy || "") : "")] || ""; }
+  // Keys by kind (S795): "part", "nc" (a lead row) and "ncp2" (a Priority 2 row) each answer for their own row.
+  function senderTitleText(kind, college, fy) { return TITLES.map[kind + "|" + college + (kind === "part" ? "" : "|" + (fy || ""))] || ""; }
   function optinReviewOf(college) {
     var list = ELIG.optinReview || [];
     for (var i = 0; i < list.length; i++) if (list[i].college === college) return list[i];
@@ -8113,6 +8154,7 @@
       '<button type="button" class="cplfund-optbtn cplfund-optin-submit" data-ncattestsubmit="' + esc(college) + '"' +
       (ui.submitting ? " disabled" : "") + ">" + (ui.submitting ? "Submitting…" : "Submit attestation") + "</button>" + cancel +
       (ui.error ? ' <span class="cplfund-warn-text">The attestation was not recorded. Please try again, or email ' + SUPPORT_EMAIL + " for technical support.</span>" : "") +
+      (ui.notYet ? ' <span class="cplfund-warn-text">' + NC_P2_NOT_YET + "</span>" : "") +
       "</div>" +
       '<div class="cplfund-optin-note">By submitting, you attest that you are an administrator of ' + esc(nm) +
       ". Your name, your email and the college&#39;s description go to the Chancellor&#39;s Office alone. CPL Initiative staff review each attestation and email a confirmation once they approve it.</div>" +
@@ -8129,7 +8171,7 @@
     var rev = ncAttestReviewOf(ref), bits = [], p2 = ncRefIsP2(ref);
     if (rev) {
       bits.push((p2 ? "Priority 2 attestation " : "Noncredit CPL Lead attestation ") + esc(att.fiscal_year || "") + " by " +
-        whoHtml("nc", college, att.fiscal_year, rev.attestor_name, rev.attestor_title, rev.attestor_email) +
+        whoHtml(p2 ? "ncp2" : "nc", college, att.fiscal_year, rev.attestor_name, rev.attestor_title, rev.attestor_email) +
         " &middot; " + esc(rev.attestor_email || ""));
       if (rev.requested_at) bits.push(esc(isoMdy(rev.requested_at)));
       if (rev.nc_awarded_count != null) bits.push(esc(fmtInt(rev.nc_awarded_count)) + " former noncredit students awarded CPL");
