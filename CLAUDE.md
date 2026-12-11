@@ -622,8 +622,8 @@ Read that before a UI rework, a First Light artifact, or a table layout.
   under `tests/` (`npm test`; `tests/run.js` auto-discovers `tests/*.test.js`).
   Never a throwaway `/tmp` test — make it guard the *failure mode*. CI's
   `js-tests.yml` is **non-required** and never gates merge-on-green.
-- **`git add`, then `bash scripts/check_generated.sh`, is the last thing before
-  a push** — `npm test` covers none of CI's generator `--check` steps.
+- **Run `bash scripts/check_generated.sh` before a push only when it changes `kb/*.py`, a generator script or
+  `kb/status/` (Sam, 2026-12-10).** Otherwise push and let CI's lints job catch it; `npm test` covers neither.
 - **New CSS uses `var(--token)`, never a raw hex.** Missing role → add a token,
   in **both** HTMLs (Rule 4). Derived tints get their own tokens.
 - **Prefer injecting tab CSS from the tab's JS** (the `ensureCerScopeCss()`
