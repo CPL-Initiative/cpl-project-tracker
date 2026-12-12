@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "built_from": {
-  "audit": "2026-12-11T19:41:39+00:00",
-  "unified_titles": 5905
+  "audit": "2026-12-12T02:39:49+00:00",
+  "unified_titles": 5969
  },
  "rule": {
   "graded": [
@@ -5306,6 +5306,10 @@
    "type": "Industry Certification",
    "group": "cert"
   },
+  "Acetylene Welding, Cutting and Brazing": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Acoustical Blueprint Reading": {
    "type": "Industry Certification",
    "group": "cert"
@@ -5562,6 +5566,18 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
+  "Air Conditioning Project Management": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Air Conditioning System Principles and Practices": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Air Conditioning and Refrigeration Mechanics": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Air, Moisture, and Thermal Barriers": {
    "type": "Portfolio Review",
    "group": "graded"
@@ -5589,6 +5605,10 @@
   "Algebra Intermediate": {
    "type": "Credit By Exam",
    "group": "graded"
+  },
+  "Alternating Current Practices": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "American College English Advanced": {
    "type": "CPL type not recorded",
@@ -5626,6 +5646,10 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
+  "Applications of Electrical and Electronics Devices": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Applied Accounting": {
    "type": "CPL type not recorded",
    "group": ""
@@ -5634,7 +5658,15 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
+  "Applied Blueprint Reading": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Applied Business E-Commerce": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Applied Calculations and Measurements": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -5646,11 +5678,23 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Applied Mathematics 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Applied Mathematics 2": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Applied Mathematics for Pharmacology": {
    "type": "CPL type not recorded",
    "group": ""
   },
   "Applied Music": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Applied Refrigeration and Air Conditioning Principles": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -5794,6 +5838,10 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Architectural Design 2": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Architectural Drafting for Interior Designers": {
    "type": "Credit By Exam",
    "group": "graded"
@@ -5801,6 +5849,18 @@
   "Architectural Drawing 1": {
    "type": "Credit By Exam",
    "group": "graded"
+  },
+  "Architectural Drawing 2": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Architectural Drawing 3": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Architectural Drawing 4": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Architecture and Green Design: Implementation Using AutoCAD": {
    "type": "Industry Certification",
@@ -6126,6 +6186,14 @@
    "type": "Industry Certification",
    "group": "cert"
   },
+  "Basic Blueprint Reading and Core Construction Skills": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Basic Blueprints and Drawings": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Basic Business Communication Technology": {
    "type": "Credit By Exam",
    "group": "graded"
@@ -6170,6 +6238,10 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
+  "Basic Diagram and Circuit Practices": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Basic Digital Photography": {
    "type": "Portfolio Review and Military (mixed)",
    "group": "mixed"
@@ -6213,6 +6285,10 @@
   "Basic Hand Finishing": {
    "type": "Portfolio Review",
    "group": "graded"
+  },
+  "Basic House Construction": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Basic Lathing": {
    "type": "Portfolio Review",
@@ -6266,6 +6342,10 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Basic Plumbing Principles and Practices": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Basic Power Saw Safety": {
    "type": "Industry Certification",
    "group": "cert"
@@ -6273,6 +6353,10 @@
   "Basic Principles of Machine Technology": {
    "type": "Credit By Exam",
    "group": "graded"
+  },
+  "Basic Programmable Logic Controls (PLC)": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Basic Refrigeration and AC Lab": {
    "type": "Credit By Exam",
@@ -6313,6 +6397,10 @@
   "Basic Wildland Firefighter (S-130/S-190 Bundle)": {
    "type": "Industry Certification",
    "group": "cert"
+  },
+  "Basic Wiring Practices": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Beam and Deck Forming": {
    "type": "Portfolio Review",
@@ -6426,6 +6514,10 @@
    "type": "Industry Certification",
    "group": "cert"
   },
+  "Blueprint Reading and Estimating": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Blueprint Reading for Electricians": {
    "type": "Portfolio Review",
    "group": "graded"
@@ -6490,13 +6582,33 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Building Codes 1: International Residential Code (IRC)": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Building Codes 2: International Residential Code (IRC)": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Building Codes for Residential Construct": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Building Construction Specialties": {
    "type": "CPL type not recorded",
    "group": ""
   },
   "Building Construction for Fire Protection": {
    "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
    "group": "mixed"
+  },
+  "Building Estimating 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Building Estimating 2": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Building Information Modeling (BIM)": {
    "type": "CPL type not recorded",
@@ -6630,6 +6742,10 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "CAD for Architects": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "CAD for Fabrication": {
    "type": "CPL type not recorded",
    "group": ""
@@ -6643,6 +6759,14 @@
    "group": ""
   },
   "CAD/CAM Engineering Advanced": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "CADD for Building": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "CADD for Sustainable Landscape Design": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -6881,6 +7005,18 @@
   "Cabinet Millwork and Assembly": {
    "type": "Portfolio Review",
    "group": "graded"
+  },
+  "Calculations and Measurement for Water Technology Programs": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Calculations and Measurement for Woodworking Students 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Calculations and Measurement for Woodworking Students 2": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Calculations in Water and Wastewater Technology": {
    "type": "Credit By Exam",
@@ -7234,6 +7370,10 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Carpentry and Construction for Renewable Energy Installers": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Carpentry: General Certificate of Achievement": {
    "type": "CPL type not recorded",
    "group": ""
@@ -7490,6 +7630,10 @@
    "type": "Portfolio Review",
    "group": "graded"
   },
+  "Collection Systems, Routing, and Management": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "College Algebra": {
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
@@ -7581,6 +7725,10 @@
   "Commercial Roof Framing": {
    "type": "Portfolio Review",
    "group": "graded"
+  },
+  "Commercial Wiring and Practices": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Commercial and Industrial Insulation and Aerial Lift": {
    "type": "Industry Certification",
@@ -7678,6 +7826,10 @@
    "type": "Industry Certification",
    "group": "cert"
   },
+  "Compression Systems of Refrigeration": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Computer Accounting for Small Businesses": {
    "type": "Credit By Exam",
    "group": "graded"
@@ -7689,6 +7841,14 @@
   "Computer Architecture and Organization": {
    "type": "Credit By Exam",
    "group": "graded"
+  },
+  "Computer Assisted Estimating 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Computer Assisted Estimating 2": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Computer Basics": {
    "type": "Credit By Exam and Portfolio Review (mixed)",
@@ -7750,6 +7910,10 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
+  "Computer-Aided Design for Architecture 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Computer-Aided Drafting 2": {
    "type": "CPL type not recorded",
    "group": ""
@@ -7757,6 +7921,10 @@
   "Computerized Accounting": {
    "type": "Credit By Exam",
    "group": "graded"
+  },
+  "Computers for Designers": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Concealed, Glue-Up, and Staple-Up Ceiling Systems": {
    "type": "Portfolio Review",
@@ -7791,6 +7959,14 @@
    "group": ""
   },
   "Conditioning and Alignment": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Conduit Bending Laboratory": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Conduit Bending and Calculations": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -7862,11 +8038,19 @@
    "type": "Industry Certification",
    "group": "cert"
   },
+  "Construction Materials": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Construction Trades": {
    "type": "Credit By Exam",
    "group": "graded"
   },
   "Construction Trades Pre-Apprenticeship": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Construction Wiring Principles and Practices": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -7885,6 +8069,10 @@
   "Conveyors for Millwrights": {
    "type": "Industry Certification",
    "group": "cert"
+  },
+  "Cooling Towers, Evaporative Condensers and Chemical Treatment": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Cooperative Education: Nursing (ADN)": {
    "type": "Credit By Exam",
@@ -8690,11 +8878,47 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Electric Motor Control 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Electric Motor Control 2": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Electric Motors and Controls": {
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Electric Welding 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Electric Welding 2": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Electric Welding 3": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Electrical Applications": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Electrical Code Calculations": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Electrical Codes and Ordinances 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Electrical Codes and Ordinances 2": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Electrical Construction Wiring Techniques": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -11171,6 +11395,10 @@
    "group": ""
   },
   "Introduction to Culinary Arts": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Introduction to Culinary Skills & Principles": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -14422,6 +14650,10 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Residential Construction Advanced": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Residential Construction Front End": {
    "type": "Portfolio Review",
    "group": "graded"
@@ -14431,6 +14663,10 @@
    "group": ""
   },
   "Residential Electrician Journeyman Certificate": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Residential Estimating Advanced": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -15859,6 +16095,10 @@
    "group": "graded"
   },
   "Wastewater Collection Systems": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Wastewater Treatment I": {
    "type": "CPL type not recorded",
    "group": ""
   },

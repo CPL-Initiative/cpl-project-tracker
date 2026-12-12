@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-12T01:31:21Z",
+ "written_at": "2026-12-12T02:42:15Z",
  "rows": [
   {
    "key": "requirements",
@@ -90,9 +90,9 @@
    "status_file": "kb/status/exhibit.json",
    "pair": [
     {
-     "n": 3069,
-     "of": 6257,
-     "words": "titles carry a review stamp, counting 352 titles MAP carries with no entry yet; 2,869 credentials, 2,521 of 3,275 records stamped",
+     "n": 3133,
+     "of": 6258,
+     "words": "titles carry a review stamp, counting 289 titles MAP carries with no entry yet; 2,929 credentials, 2,581 of 3,335 records stamped",
      "open": "#exhibits/list"
     }
    ],
@@ -152,23 +152,23 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-12T01:01:56Z",
+    "at": "2026-12-12T02:33:18Z",
     "every_hours": 24
    },
    "facts": {
-    "titles": 5905,
-    "backlog": 352,
-    "stamped": 3069,
+    "titles": 5969,
+    "backlog": 289,
+    "stamped": 3133,
     "person": 1463,
-    "cohort": 1606,
-    "credentials": 2869,
+    "cohort": 1670,
+    "credentials": 2929,
     "confirmed": 1463,
-    "records": 3275,
-    "records_stamped": 2521,
+    "records": 3335,
+    "records_stamped": 2581,
     "saved_at": "2026-12-12T01:01:56Z",
-    "fold_at": "2026-12-11T19:34:27Z",
-    "map_titles": 5883,
-    "unclassified": 352,
+    "fold_at": "2026-12-12T02:33:18Z",
+    "map_titles": 5884,
+    "unclassified": 289,
     "left_map": 374,
     "below_80": 1071,
     "below_60": 217,
@@ -263,7 +263,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-11T19:41:28+00:00",
+    "at": "2026-12-12T02:39:38+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -355,7 +355,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-11T05:11:20Z",
+    "at": "2026-12-04T06:33:26Z",
     "every_hours": null
    },
    "facts": {
@@ -481,7 +481,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-11T19:34:23Z",
+    "at": "2026-12-12T02:33:16Z",
     "every_hours": 24
    },
    "facts": {
@@ -494,7 +494,7 @@
     "modal": 0,
     "shared": [],
     "missed_alignment": 0,
-    "scanned_at": "2026-12-11",
+    "scanned_at": "2026-12-12",
     "procedures_on": 6
    },
    "sources": [
@@ -865,12 +865,12 @@
     {
      "name": "classifier",
      "placed": 1065,
-     "untouched": 830,
+     "untouched": 892,
      "kept": 3,
      "renamed": 48,
      "moved": 0,
      "by_procedure": 19,
-     "left": 165,
+     "left": 103,
      "looked": 51
     },
     {
@@ -887,12 +887,12 @@
     {
      "name": "course-identity",
      "placed": 209,
-     "untouched": 175,
+     "untouched": 177,
      "kept": 1,
      "renamed": 30,
      "moved": 0,
      "by_procedure": 0,
-     "left": 3,
+     "left": 1,
      "looked": 31
     },
     {
@@ -953,12 +953,12 @@
    ],
    "total": {
     "placed": 1658,
-    "untouched": 1355,
+    "untouched": 1419,
     "kept": 24,
     "renamed": 85,
     "moved": 0,
     "by_procedure": 24,
-    "left": 170,
+    "left": 106,
     "looked": 109
    }
   },
@@ -1059,16 +1059,38 @@
  "batches": [
   {
    "kind": "another-look",
-   "n": 2,
-   "of": 2,
+   "n": 5,
+   "of": 5,
    "open": "#exhibits/another-look/batch",
-   "title": "Another look at 2 exhibit titles",
+   "title": "Another look at 5 exhibit titles",
    "teaches": "Keep what works, correct what does not; each answer teaches the next nightly sweep.",
    "stop": "The batch ends when its cards are decided.",
    "rules": [
-    "fold"
+    "fold",
+    "numerals"
    ],
    "cards": [
+    {
+     "id": "01b0154a534c",
+     "current": "Wastewater Treatment I",
+     "keys": [
+      "_UNCLASSIFIED::WST 110 - Wastewater Treatment 1"
+     ]
+    },
+    {
+     "id": "6c2fcb3e3384",
+     "current": "Electrical Motors and Controls 1",
+     "keys": [
+      "_UNCLASSIFIED::Electrical Motors and Controls I"
+     ]
+    },
+    {
+     "id": "8b4c32c3f783",
+     "current": "Electrical Motors and Controls 2",
+     "keys": [
+      "_UNCLASSIFIED::Electrical Motors and Controls II"
+     ]
+    },
     {
      "id": "2b72851779aa",
      "current": "Introduction to Automotive Service",
@@ -1085,7 +1107,7 @@
      ]
     }
    ],
-   "at": "2026-12-11T19:42:19Z"
+   "at": "2026-12-12T02:40:24Z"
   },
   {
    "kind": "job",
@@ -1100,16 +1122,38 @@
  ],
  "next_batch": {
   "kind": "another-look",
-  "n": 2,
-  "of": 2,
+  "n": 5,
+  "of": 5,
   "open": "#exhibits/another-look/batch",
-  "title": "Another look at 2 exhibit titles",
+  "title": "Another look at 5 exhibit titles",
   "teaches": "Keep what works, correct what does not; each answer teaches the next nightly sweep.",
   "stop": "The batch ends when its cards are decided.",
   "rules": [
-   "fold"
+   "fold",
+   "numerals"
   ],
   "cards": [
+   {
+    "id": "01b0154a534c",
+    "current": "Wastewater Treatment I",
+    "keys": [
+     "_UNCLASSIFIED::WST 110 - Wastewater Treatment 1"
+    ]
+   },
+   {
+    "id": "6c2fcb3e3384",
+    "current": "Electrical Motors and Controls 1",
+    "keys": [
+     "_UNCLASSIFIED::Electrical Motors and Controls I"
+    ]
+   },
+   {
+    "id": "8b4c32c3f783",
+    "current": "Electrical Motors and Controls 2",
+    "keys": [
+     "_UNCLASSIFIED::Electrical Motors and Controls II"
+    ]
+   },
    {
     "id": "2b72851779aa",
     "current": "Introduction to Automotive Service",
@@ -1126,10 +1170,10 @@
     ]
    }
   ],
-  "at": "2026-12-11T19:42:19Z"
+  "at": "2026-12-12T02:40:24Z"
  },
  "credential_list": {
-  "of": 2869,
+  "of": 2929,
   "credit": 1576,
   "one": 1228,
   "two5": 252,
@@ -1137,7 +1181,7 @@
   "eleven": 40,
   "max": 32,
   "lines": 4228,
-  "at": "2026-12-11T19:35:53+00:00",
+  "at": "2026-12-12T02:34:40+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {

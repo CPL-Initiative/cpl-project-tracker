@@ -1,0 +1,915 @@
+{
+  "folded": [
+    {
+      "raw": "CULAR 90 Credit By Exam",
+      "assigned": "Introduction to Culinary Skills & Principles",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-course-identity@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Acetylene Welding, Cutting And Brazing",
+      "assigned": "Acetylene Welding, Cutting and Brazing",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Advanced Residential Construction",
+      "assigned": "Residential Construction Advanced",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Advanced Residential Estimating",
+      "assigned": "Residential Estimating Advanced",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Air Conditioning And Refrigeration Mechanics",
+      "assigned": "Air Conditioning and Refrigeration Mechanics",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Air Conditioning Project Management",
+      "assigned": "Air Conditioning Project Management",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Air Conditioning System Principles And Practices",
+      "assigned": "Air Conditioning System Principles and Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Alternating Current Practices",
+      "assigned": "Alternating Current Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Applications Of Electrical And Electronics Devices",
+      "assigned": "Applications of Electrical and Electronics Devices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Applied Blueprint Reading",
+      "assigned": "Applied Blueprint Reading",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Applied Calculations and Measurements",
+      "assigned": "Applied Calculations and Measurements",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Applied Mathematics I",
+      "assigned": "Applied Mathematics 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Applied Mathematics II",
+      "assigned": "Applied Mathematics 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Applied Refrigeration And Air Conditioning Principles",
+      "assigned": "Applied Refrigeration and Air Conditioning Principles",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Architectural Design I",
+      "assigned": "Architectural Design 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Architectural Design II",
+      "assigned": "Architectural Design 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Architectural Drawing I",
+      "assigned": "Architectural Drawing 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Architectural Drawing II",
+      "assigned": "Architectural Drawing 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Architectural Drawing III",
+      "assigned": "Architectural Drawing 3",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Architectural Drawing IV",
+      "assigned": "Architectural Drawing 4",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Basic Blueprint Reading And Core Construction Skills",
+      "assigned": "Basic Blueprint Reading and Core Construction Skills",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Basic Blueprints And Drawings",
+      "assigned": "Basic Blueprints and Drawings",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Basic Diagram And Circuit Practices",
+      "assigned": "Basic Diagram and Circuit Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Basic House Construction",
+      "assigned": "Basic House Construction",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Basic Plumbing Principles And Practices",
+      "assigned": "Basic Plumbing Principles and Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Basic Programmable Logic Controls (Plc)",
+      "assigned": "Basic Programmable Logic Controls (PLC)",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Basic Wiring Practices",
+      "assigned": "Basic Wiring Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Blueprint Reading And Estimating",
+      "assigned": "Blueprint Reading and Estimating",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Blueprint Reading I",
+      "assigned": "Blueprint Reading 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Building Codes I: International Residential Code (Irc)",
+      "assigned": "Building Codes 1: International Residential Code (IRC)",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Building Codes Ii: International Residential Code (Irc)",
+      "assigned": "Building Codes 2: International Residential Code (IRC)",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Building Construction Specialties",
+      "assigned": "Building Construction Specialties",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Building Estimating I",
+      "assigned": "Building Estimating 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Building Estimating II",
+      "assigned": "Building Estimating 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - CAD For Architects",
+      "assigned": "CAD for Architects",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Cadd For Building",
+      "assigned": "CADD for Building",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Cadd For Sustainable Landscape Design",
+      "assigned": "CADD for Sustainable Landscape Design",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Calculations And Measurement For Water Technology Programs",
+      "assigned": "Calculations and Measurement for Water Technology Programs",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Calculations And Measurement For Woodworking Students I",
+      "assigned": "Calculations and Measurement for Woodworking Students 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Calculations And Measurement For Woodworking Students II",
+      "assigned": "Calculations and Measurement for Woodworking Students 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Carpentry And Construction For Renewable Energy Installers",
+      "assigned": "Carpentry and Construction for Renewable Energy Installers",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Collection Systems, Routing, And Management",
+      "assigned": "Collection Systems, Routing, and Management",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Commercial Wiring And Practices",
+      "assigned": "Commercial Wiring and Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Compression Systems Of Refrigeration",
+      "assigned": "Compression Systems of Refrigeration",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Computer Assisted Estimating I",
+      "assigned": "Computer Assisted Estimating 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Computer Assisted Estimating II",
+      "assigned": "Computer Assisted Estimating 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Computer-Aided Design For Architecture I",
+      "assigned": "Computer-Aided Design for Architecture 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Computers For Designers",
+      "assigned": "Computers for Designers",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Concrete Construction",
+      "assigned": "Concrete Construction",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Conduit Bending And Calculations",
+      "assigned": "Conduit Bending and Calculations",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Conduit Bending Laboratory",
+      "assigned": "Conduit Bending Laboratory",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Construction Materials",
+      "assigned": "Construction Materials",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Construction Wiring Principles And Practices",
+      "assigned": "Construction Wiring Principles and Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Cooling Towers, Evaporative Condensers And Chemical Treatment",
+      "assigned": "Cooling Towers, Evaporative Condensers and Chemical Treatment",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Electric Motor Control I",
+      "assigned": "Electric Motor Control 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Electric Motor Control II",
+      "assigned": "Electric Motor Control 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Electric Welding I",
+      "assigned": "Electric Welding 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Electric Welding II",
+      "assigned": "Electric Welding 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Electric Welding III",
+      "assigned": "Electric Welding 3",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Electrical Code Calculations",
+      "assigned": "Electrical Code Calculations",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Electrical Codes And Ordinances I",
+      "assigned": "Electrical Codes and Ordinances 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Electrical Codes And Ordinances II",
+      "assigned": "Electrical Codes and Ordinances 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Electrical Construction Wiring Techniques",
+      "assigned": "Electrical Construction Wiring Techniques",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "WST 110 - Wastewater Treatment 1",
+      "assigned": "Wastewater Treatment I",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-course-identity@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    }
+  ],
+  "superseded": [],
+  "revised": [],
+  "credential_moved": [],
+  "credential_retired": [],
+  "held": [],
+  "credential_added": [
+    {
+      "raw": "CULAR 90 Credit By Exam",
+      "assigned": "Introduction to Culinary Skills & Principles",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-course-identity@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Acetylene Welding, Cutting And Brazing",
+      "assigned": "Acetylene Welding, Cutting and Brazing",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Advanced Residential Construction",
+      "assigned": "Residential Construction Advanced",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Advanced Residential Estimating",
+      "assigned": "Residential Estimating Advanced",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Air Conditioning And Refrigeration Mechanics",
+      "assigned": "Air Conditioning and Refrigeration Mechanics",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Air Conditioning Project Management",
+      "assigned": "Air Conditioning Project Management",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Air Conditioning System Principles And Practices",
+      "assigned": "Air Conditioning System Principles and Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Alternating Current Practices",
+      "assigned": "Alternating Current Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Applications Of Electrical And Electronics Devices",
+      "assigned": "Applications of Electrical and Electronics Devices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Applied Blueprint Reading",
+      "assigned": "Applied Blueprint Reading",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Applied Calculations and Measurements",
+      "assigned": "Applied Calculations and Measurements",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Applied Mathematics I",
+      "assigned": "Applied Mathematics 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Applied Mathematics II",
+      "assigned": "Applied Mathematics 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Applied Refrigeration And Air Conditioning Principles",
+      "assigned": "Applied Refrigeration and Air Conditioning Principles",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Architectural Design II",
+      "assigned": "Architectural Design 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Architectural Drawing II",
+      "assigned": "Architectural Drawing 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Architectural Drawing III",
+      "assigned": "Architectural Drawing 3",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Architectural Drawing IV",
+      "assigned": "Architectural Drawing 4",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Basic Blueprint Reading And Core Construction Skills",
+      "assigned": "Basic Blueprint Reading and Core Construction Skills",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Basic Blueprints And Drawings",
+      "assigned": "Basic Blueprints and Drawings",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Basic Diagram And Circuit Practices",
+      "assigned": "Basic Diagram and Circuit Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Basic House Construction",
+      "assigned": "Basic House Construction",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Basic Plumbing Principles And Practices",
+      "assigned": "Basic Plumbing Principles and Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Basic Programmable Logic Controls (Plc)",
+      "assigned": "Basic Programmable Logic Controls (PLC)",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Basic Wiring Practices",
+      "assigned": "Basic Wiring Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Blueprint Reading And Estimating",
+      "assigned": "Blueprint Reading and Estimating",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Building Codes I: International Residential Code (Irc)",
+      "assigned": "Building Codes 1: International Residential Code (IRC)",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Building Codes Ii: International Residential Code (Irc)",
+      "assigned": "Building Codes 2: International Residential Code (IRC)",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Building Construction Specialties",
+      "assigned": "Building Construction Specialties",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Building Estimating I",
+      "assigned": "Building Estimating 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Building Estimating II",
+      "assigned": "Building Estimating 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - CAD For Architects",
+      "assigned": "CAD for Architects",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Cadd For Building",
+      "assigned": "CADD for Building",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Cadd For Sustainable Landscape Design",
+      "assigned": "CADD for Sustainable Landscape Design",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Calculations And Measurement For Water Technology Programs",
+      "assigned": "Calculations and Measurement for Water Technology Programs",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Calculations And Measurement For Woodworking Students I",
+      "assigned": "Calculations and Measurement for Woodworking Students 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Calculations And Measurement For Woodworking Students II",
+      "assigned": "Calculations and Measurement for Woodworking Students 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Carpentry And Construction For Renewable Energy Installers",
+      "assigned": "Carpentry and Construction for Renewable Energy Installers",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Collection Systems, Routing, And Management",
+      "assigned": "Collection Systems, Routing, and Management",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Commercial Wiring And Practices",
+      "assigned": "Commercial Wiring and Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Compression Systems Of Refrigeration",
+      "assigned": "Compression Systems of Refrigeration",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Computer Assisted Estimating I",
+      "assigned": "Computer Assisted Estimating 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Computer Assisted Estimating II",
+      "assigned": "Computer Assisted Estimating 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Computer-Aided Design For Architecture I",
+      "assigned": "Computer-Aided Design for Architecture 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Computers For Designers",
+      "assigned": "Computers for Designers",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Conduit Bending And Calculations",
+      "assigned": "Conduit Bending and Calculations",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Conduit Bending Laboratory",
+      "assigned": "Conduit Bending Laboratory",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Construction Materials",
+      "assigned": "Construction Materials",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Construction Wiring Principles And Practices",
+      "assigned": "Construction Wiring Principles and Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Cooling Towers, Evaporative Condensers And Chemical Treatment",
+      "assigned": "Cooling Towers, Evaporative Condensers and Chemical Treatment",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Electric Motor Control I",
+      "assigned": "Electric Motor Control 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Electric Motor Control II",
+      "assigned": "Electric Motor Control 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Electric Welding I",
+      "assigned": "Electric Welding 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Electric Welding II",
+      "assigned": "Electric Welding 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Electric Welding III",
+      "assigned": "Electric Welding 3",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Electrical Code Calculations",
+      "assigned": "Electrical Code Calculations",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Electrical Codes And Ordinances I",
+      "assigned": "Electrical Codes and Ordinances 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Electrical Codes And Ordinances II",
+      "assigned": "Electrical Codes and Ordinances 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Electrical Construction Wiring Techniques",
+      "assigned": "Electrical Construction Wiring Techniques",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    },
+    {
+      "raw": "WST 110 - Wastewater Treatment 1",
+      "assigned": "Wastewater Treatment I",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-course-identity@bot",
+      "reviewed_at": "2026-12-12T01:01:56.903462+00:00"
+    }
+  ],
+  "credential_issuer_fills": [],
+  "credential_issuer_adds": [
+    {
+      "title": "Suspension and Steering (ASE A4 Standards)",
+      "issuer": "National Institute for Automotive Service Excellence (ASE)",
+      "raw": "Noncredit Course for AUTO A4",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-11-13T20:27:20.52957+00:00"
+    },
+    {
+      "title": "Brakes (ASE A5 Standards)",
+      "issuer": "National Institute for Automotive Service Excellence (ASE)",
+      "raw": "Noncredit Course for AUTO A5",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-11-13T20:27:21.99386+00:00"
+    },
+    {
+      "title": "Heating and Air Conditioning (ASE A7 Standards)",
+      "issuer": "National Institute for Automotive Service Excellence (ASE)",
+      "raw": "Noncredit Course for AUTO A7",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-11-13T20:27:24.243527+00:00"
+    },
+    {
+      "title": "Engine Performance (ASE A8 Standards)",
+      "issuer": "National Institute for Automotive Service Excellence (ASE)",
+      "raw": "Noncredit Course for AUTO A8",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-11-13T20:27:25.290928+00:00"
+    }
+  ],
+  "credential_pruned": [],
+  "articulations_repointed": 0,
+  "title_anchors_stamped": 0,
+  "audit_pruned": 64,
+  "unified_titles_count": 5969
+}

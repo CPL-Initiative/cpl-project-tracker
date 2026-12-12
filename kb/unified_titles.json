@@ -63531,5 +63531,517 @@
     "classified_by": "curator (CER unclassified-triage)",
     "reviewed_at": "2026-12-08T19:51:55.387707+00:00",
     "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "CULAR 90 Credit By Exam": {
+    "unified_title": "Introduction to Culinary Skills & Principles",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-course-identity@bot"
+  },
+  "Credit by Exam - Acetylene Welding, Cutting And Brazing": {
+    "unified_title": "Acetylene Welding, Cutting and Brazing",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Advanced Residential Construction": {
+    "unified_title": "Residential Construction Advanced",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Advanced Residential Estimating": {
+    "unified_title": "Residential Estimating Advanced",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Air Conditioning And Refrigeration Mechanics": {
+    "unified_title": "Air Conditioning and Refrigeration Mechanics",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Air Conditioning Project Management": {
+    "unified_title": "Air Conditioning Project Management",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Air Conditioning System Principles And Practices": {
+    "unified_title": "Air Conditioning System Principles and Practices",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Alternating Current Practices": {
+    "unified_title": "Alternating Current Practices",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Applications Of Electrical And Electronics Devices": {
+    "unified_title": "Applications of Electrical and Electronics Devices",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Applied Blueprint Reading": {
+    "unified_title": "Applied Blueprint Reading",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Applied Calculations and Measurements": {
+    "unified_title": "Applied Calculations and Measurements",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Applied Mathematics I": {
+    "unified_title": "Applied Mathematics 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Applied Mathematics II": {
+    "unified_title": "Applied Mathematics 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Applied Refrigeration And Air Conditioning Principles": {
+    "unified_title": "Applied Refrigeration and Air Conditioning Principles",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Architectural Design I": {
+    "unified_title": "Architectural Design 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Architectural Design II": {
+    "unified_title": "Architectural Design 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Architectural Drawing I": {
+    "unified_title": "Architectural Drawing 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Architectural Drawing II": {
+    "unified_title": "Architectural Drawing 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Architectural Drawing III": {
+    "unified_title": "Architectural Drawing 3",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Architectural Drawing IV": {
+    "unified_title": "Architectural Drawing 4",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Basic Blueprint Reading And Core Construction Skills": {
+    "unified_title": "Basic Blueprint Reading and Core Construction Skills",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Basic Blueprints And Drawings": {
+    "unified_title": "Basic Blueprints and Drawings",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Basic Diagram And Circuit Practices": {
+    "unified_title": "Basic Diagram and Circuit Practices",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Basic House Construction": {
+    "unified_title": "Basic House Construction",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Basic Plumbing Principles And Practices": {
+    "unified_title": "Basic Plumbing Principles and Practices",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Basic Programmable Logic Controls (Plc)": {
+    "unified_title": "Basic Programmable Logic Controls (PLC)",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Basic Wiring Practices": {
+    "unified_title": "Basic Wiring Practices",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Blueprint Reading And Estimating": {
+    "unified_title": "Blueprint Reading and Estimating",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Blueprint Reading I": {
+    "unified_title": "Blueprint Reading 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Building Codes I: International Residential Code (Irc)": {
+    "unified_title": "Building Codes 1: International Residential Code (IRC)",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Building Codes Ii: International Residential Code (Irc)": {
+    "unified_title": "Building Codes 2: International Residential Code (IRC)",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Building Construction Specialties": {
+    "unified_title": "Building Construction Specialties",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Building Estimating I": {
+    "unified_title": "Building Estimating 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Building Estimating II": {
+    "unified_title": "Building Estimating 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - CAD For Architects": {
+    "unified_title": "CAD for Architects",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Cadd For Building": {
+    "unified_title": "CADD for Building",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Cadd For Sustainable Landscape Design": {
+    "unified_title": "CADD for Sustainable Landscape Design",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Calculations And Measurement For Water Technology Programs": {
+    "unified_title": "Calculations and Measurement for Water Technology Programs",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Calculations And Measurement For Woodworking Students I": {
+    "unified_title": "Calculations and Measurement for Woodworking Students 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Calculations And Measurement For Woodworking Students II": {
+    "unified_title": "Calculations and Measurement for Woodworking Students 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Carpentry And Construction For Renewable Energy Installers": {
+    "unified_title": "Carpentry and Construction for Renewable Energy Installers",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Collection Systems, Routing, And Management": {
+    "unified_title": "Collection Systems, Routing, and Management",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Commercial Wiring And Practices": {
+    "unified_title": "Commercial Wiring and Practices",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Compression Systems Of Refrigeration": {
+    "unified_title": "Compression Systems of Refrigeration",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Computer Assisted Estimating I": {
+    "unified_title": "Computer Assisted Estimating 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Computer Assisted Estimating II": {
+    "unified_title": "Computer Assisted Estimating 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Computer-Aided Design For Architecture I": {
+    "unified_title": "Computer-Aided Design for Architecture 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Computers For Designers": {
+    "unified_title": "Computers for Designers",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Concrete Construction": {
+    "unified_title": "Concrete Construction",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Conduit Bending And Calculations": {
+    "unified_title": "Conduit Bending and Calculations",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Conduit Bending Laboratory": {
+    "unified_title": "Conduit Bending Laboratory",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Construction Materials": {
+    "unified_title": "Construction Materials",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Construction Wiring Principles And Practices": {
+    "unified_title": "Construction Wiring Principles and Practices",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Cooling Towers, Evaporative Condensers And Chemical Treatment": {
+    "unified_title": "Cooling Towers, Evaporative Condensers and Chemical Treatment",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Electric Motor Control I": {
+    "unified_title": "Electric Motor Control 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Electric Motor Control II": {
+    "unified_title": "Electric Motor Control 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Electric Welding I": {
+    "unified_title": "Electric Welding 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Electric Welding II": {
+    "unified_title": "Electric Welding 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Electric Welding III": {
+    "unified_title": "Electric Welding 3",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Electrical Code Calculations": {
+    "unified_title": "Electrical Code Calculations",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Electrical Codes And Ordinances I": {
+    "unified_title": "Electrical Codes and Ordinances 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Electrical Codes And Ordinances II": {
+    "unified_title": "Electrical Codes and Ordinances 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Electrical Construction Wiring Techniques": {
+    "unified_title": "Electrical Construction Wiring Techniques",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "WST 110 - Wastewater Treatment 1": {
+    "unified_title": "Wastewater Treatment I",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-12",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+    "reviewed_by": "cer-procedure-course-identity@bot"
   }
 }

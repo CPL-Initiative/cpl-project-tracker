@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-11T19:42:19Z",
+ "generated_at": "2026-12-12T02:40:24Z",
  "generated_by": "kb/_sweep_exhibit_titles.py",
  "rules": [
   {
@@ -54,14 +54,95 @@
  ],
  "counts": {
   "ase": 0,
-  "numerals": 0,
+  "numerals": 1,
   "language": 0,
   "course-code": 0,
   "level": 0,
-  "fold": 2
+  "fold": 4
  },
- "local_titles": 3,
+ "local_titles": 6,
  "cards": [
+  {
+   "current": "Wastewater Treatment I",
+   "proposed": "Wastewater Treatment 1",
+   "rules": [
+    "numerals"
+   ],
+   "why": [
+    "Roman numerals become Arabic"
+   ],
+   "locals": [
+    {
+     "raw": "WST 110 - Wastewater Treatment 1",
+     "colleges": [
+      "San Bernardino Valley College"
+     ],
+     "course": "WST 110",
+     "credit": "3 hours in Wastewater Treatment I"
+    }
+   ],
+   "id": "01b0154a534c",
+   "issuer": "California Community Colleges",
+   "proposed_exists": false,
+   "proposed_locals": 0,
+   "proposed_issuer": "",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Electrical Motors and Controls 1",
+   "proposed": "Electric Motor Control 1",
+   "rules": [
+    "fold"
+   ],
+   "why": [
+    "“Electrical Motors and Controls 1” and “Electric Motor Control 1” differ only in spelling; “Electric Motor Control 1” has 1 local title"
+   ],
+   "locals": [
+    {
+     "raw": "Electrical Motors and Controls I",
+     "colleges": [
+      "Chaffey College"
+     ],
+     "course": "IET 403A",
+     "credit": "2.5 hours in Electrical Motors and Controls I"
+    }
+   ],
+   "id": "6c2fcb3e3384",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 1,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Electrical Motors and Controls 2",
+   "proposed": "Electric Motor Control 2",
+   "rules": [
+    "fold"
+   ],
+   "why": [
+    "“Electrical Motors and Controls 2” and “Electric Motor Control 2” differ only in spelling; “Electric Motor Control 2” has 1 local title"
+   ],
+   "locals": [
+    {
+     "raw": "Electrical Motors and Controls II",
+     "colleges": [
+      "Chaffey College"
+     ],
+     "course": "IET 403B",
+     "credit": "2.5 hours in Electrical Motors and Controls II"
+    }
+   ],
+   "id": "8b4c32c3f783",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 1,
+   "proposed_issuer": "California Community Colleges",
+   "current_locals": 1,
+   "moves_all": true
+  },
   {
    "current": "Introduction to Automotive Service",
    "proposed": "Automotive Service and Introduction",
