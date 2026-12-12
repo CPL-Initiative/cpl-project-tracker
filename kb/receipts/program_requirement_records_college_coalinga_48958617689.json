@@ -80,5 +80,12 @@
   "46452",
   "46453",
   "46456"
- ]
+ ],
+ "live_select": {
+  "at": "2026-12-12T09:40Z",
+  "by": "S796n night run (Supabase MCP)",
+  "query": "select count(*), count(*) filter (where extracted_run = 48957742118), bool_or(checked) from program_requirement_records where college = 'Coalinga College'",
+  "result": "57 rows (55 before the load); 10 carry read 48957742118 (the 2 inserted, 07957 and 43642, and the 8 replaced: 19023, 32862, 32931, 41198, 41239, 41240, 42824, 44545); none is checked; units 07957 19-20, 19023 18, 32862 24, 32931 19, 41198 18, 41239 28, 41240 18, 42824 31-49, 43642 18, 44545 32-34"
+ },
+ "undo": "delete from public.program_requirement_records where college = 'Coalinga College' and checked = false and control_number in ('07957', '43642');"
 }

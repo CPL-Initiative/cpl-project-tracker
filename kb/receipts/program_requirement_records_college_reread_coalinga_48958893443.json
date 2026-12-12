@@ -1805,5 +1805,12 @@
    "program_title": "Law, Public Policy, and Society",
    "control_number": "44545"
   }
- ]
+ ],
+ "live_select": {
+  "at": "2026-12-12T09:40Z",
+  "by": "S796n night run (Supabase MCP)",
+  "query": "select count(*), count(*) filter (where extracted_run = 48957742118), bool_or(checked) from program_requirement_records where college = 'Coalinga College'",
+  "result": "57 rows (55 before the load); 10 carry read 48957742118 (the 2 inserted, 07957 and 43642, and the 8 replaced: 19023, 32862, 32931, 41198, 41239, 41240, 42824, 44545); none is checked; units 07957 19-20, 19023 18, 32862 24, 32931 19, 41198 18, 41239 28, 41240 18, 42824 31-49, 43642 18, 44545 32-34"
+ },
+ "undo": "update public.program_requirement_records r set program_title = b.program_title, award = b.award, catalog_year = b.catalog_year, source_url = b.source_url, measure = b.measure, total_min = b.total_min, total_max = b.total_max, record = b.record, checks = b.checks, extracted_run = b.extracted_run, checked = false, checked_by = null, checked_at = null from jsonb_to_recordset(<before>) as b(control_number text, program_title text, award text, catalog_year text, source_url text, measure text, total_min numeric, total_max numeric, record jsonb, checks jsonb, extracted_run bigint) where r.college = 'Coalinga College' and r.control_number = b.control_number and r.checked = false and r.extracted_run = 48957742118;  -- <before> is this receipt's before, as a jsonb literal"
 }
