@@ -205,5 +205,12 @@
   "45664",
   "45665",
   "45721"
- ]
+ ],
+ "live_select": {
+  "at": "2026-12-12T10:09Z",
+  "by": "S796n night run (Supabase MCP)",
+  "query": "select count(*), count(*) filter (where extracted_run = 48961000950 and checked = false) from program_requirement_records where college = 'San Diego City College'",
+  "result": "176 rows (172 before the load); the 4 are live, all from read 48961000950, unchecked; units 05238 27, 05286 21, 05287 18, 09476 33"
+ },
+ "undo": "delete from public.program_requirement_records where college = 'San Diego City College' and checked = false and control_number in ('05238', '05286', '05287', '09476');"
 }
