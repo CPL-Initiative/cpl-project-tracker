@@ -567,6 +567,9 @@
       R + " .lib-pic.out img{opacity:.35;}",
       R + " .lib-picwrap{position:relative;justify-self:start;max-width:100%;touch-action:none;}",
       R + " .lib-picwrap img{display:block;max-width:100%;height:auto;border:1px solid var(--border);}",
+      R + " .lib-picsize{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;}",
+      R + " .lib-picsize input{width:min(220px,100%);accent-color:var(--cobalt);}",
+      R + " .lib-picsize output{min-width:4ch;color:var(--text-muted);font-variant-numeric:tabular-nums;}",
       R + " .lib-picbox{position:absolute;border:2px dashed var(--cobalt);background:color-mix(in srgb,var(--cobalt) 18%,transparent);pointer-events:none;}",
       R + " .lib-picnums{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;}",
       R + " .lib-cbox,.lib-changed{padding:14px;border:1px solid var(--border);border-radius:8px;background:var(--surface-subtle);display:grid;gap:10px;}",
@@ -1825,7 +1828,7 @@
       .then(function (rows) {
         if (!rows || !rows[0] || !rows[0].library_id || !FIGURE_RE.test(rows[0].html || "")) { FIGURE_RE.lastIndex = 0; return rows; }
         FIGURE_RE.lastIndex = 0;
-        return window.fetch(PICS_URL + "?library_id=eq." + encodeURIComponent(rows[0].library_id) + "&select=n,mime,data,left_out", { headers: headers() })
+        return window.fetch(PICS_URL + "?library_id=eq." + encodeURIComponent(rows[0].library_id) + "&select=n,mime,data,left_out,width,height,shown_pct", { headers: headers() })
           .then(function (res) { return res.ok ? res.json() : []; }, function () { return []; })
           .then(function (pics) { rows[0].html = draftWithPictures(rows[0].html, pics); return rows; });
       })
@@ -1957,7 +1960,7 @@
     var have = state.picsFor[id];
     if (have && (have.loading || (have.list && (!withData || have.data)))) return;
     state.picsFor[id] = { loading: true, list: have && have.list };
-    window.fetch(PICS_URL + "?library_id=eq." + encodeURIComponent(id) + "&select=id,n,mime,width,height,page,source_title,left_out" + (withData ? ",data" : "") + "&order=n.asc", { headers: headers() })
+    window.fetch(PICS_URL + "?library_id=eq." + encodeURIComponent(id) + "&select=id,n,mime,width,height,page,source_title,left_out,shown_pct" + (withData ? ",data" : "") + "&order=n.asc", { headers: headers() })
       .then(function (res) { if (!res.ok) throw new Error("The pictures could not be read (" + res.status + ")."); return res.json(); })
       .then(function (rows) { state.picsFor[id] = { list: (Array.isArray(rows) ? rows : []).filter(function (x) { return x && typeof x.n === "number" && x.width > 0 && x.height > 0 && (x.mime === "image/webp" || x.mime === "image/png"); }), data: !!withData }; if (state.picsFor[id].list.length || withData) render(); })
       .catch(function (e) { state.picsFor[id] = { list: [], error: e.message }; });
@@ -1965,6 +1968,18 @@
   function picsOf(r) { var p = state.picsFor[r.id]; return p && p.list ? p.list : []; }
   function livePics(r) { return picsOf(r).filter(function (x) { return !x.left_out; }); }
   function picSrc(x) { return "data:" + x.mime + ";base64," + x.data; }
+  // A picture's size on the page (Sam, 2026-12-12, ask (d), then "build it" in S797): shown_pct is 25, 50, 75 or 100
+  // percent of the size it shows at by default, which is its own pixels capped at 760 wide and 560 tall (PICTURE_CSS
+  // in pictures.mjs). -> the width in pixels to show, or null for the default. scripts/library_publish.py holds the
+  // same sum (shown_width); tests/library_picture_size.test.js pins both to the same answers.
+  var PIC_SIZES = [25, 50, 75, 100];
+  function picPct(x) { var p = x ? parseInt(x.shown_pct, 10) : NaN; return PIC_SIZES.indexOf(p) >= 0 ? p : 100; }
+  function shownWidth(x) {
+    var p = picPct(x), w = parseInt(x && x.width, 10), h = parseInt(x && x.height, 10);
+    if (p === 100 || !(w > 0 && h > 0)) return null;
+    return Math.max(1, Math.round(Math.min(w, 760, Math.floor(w * 560 / h)) * p / 100));
+  }
+  function snapPct(v) { var n = parseFloat(v); return PIC_SIZES.reduce(function (b, p) { return Math.abs(p - n) < Math.abs(b - n) ? p : b; }, 100); }
   // The card's pictures: one line, and a panel that shows each picture whole with what can be done to it.
   function picsBlock(r) {
     if (!(isNewPiece(r) || regenState(r))) return "";
@@ -1982,7 +1997,8 @@
       var name = "Picture " + x.n, from = (x.source_title || "a document") + (x.page ? ", page " + x.page : "");
       var editing = ed && ed.n === x.n;
       return '<li class="lib-pic' + (x.left_out ? " out" : "") + '"><p><b>' + esc(name) + "</b> \u00b7 " + esc(from) + (x.left_out ? " \u00b7 Left out" : "") + "</p>" +
-        '<div class="lib-picwrap" data-picarea="' + esc(r.id + ":" + x.n) + '"><img src="' + esc(picSrc(x)) + '" alt="' + esc(name + ", from " + from) + '" width="' + x.width + '" height="' + x.height + '">' +
+        '<div class="lib-picwrap" data-picarea="' + esc(r.id + ":" + x.n) + '"><img src="' + esc(picSrc(x)) + '" alt="' + esc(name + ", from " + from) + '" width="' + x.width + '" height="' + x.height + '"' +
+          (!editing && shownWidth(x) ? ' style="width:' + shownWidth(x) + 'px"' : "") + ">" +
         (editing ? '<div class="lib-picbox" id="pb-' + esc(r.id) + '"></div>' : "") + "</div>" +
         (editing
           ? '<form class="lib-picform" data-picform="' + esc(r.id + ":" + x.n) + '"><p class="why">Drag across the picture, or type the part: each number is a percent of the picture.</p><div class="lib-picnums">' +
@@ -1990,10 +2006,31 @@
               return '<div class="lib-field"><label for="pe-' + f[0] + "-" + esc(r.id) + '">' + f[1] + '</label><input id="pe-' + f[0] + "-" + esc(r.id) + '" data-picnum="' + f[0] + '" type="number" min="0" max="100" step="1" value="' + Math.round(ed[f[0]]) + '"></div>';
             }).join("") + '</div><div class="lib-next"><button type="button" class="lib-word lead" data-piccover="' + esc(r.id + ":" + x.n) + '">Cover this part</button>' +
             '<button type="button" class="lib-word" data-piccrop="' + esc(r.id + ":" + x.n) + '">Keep only this part</button>' + word("data-piccancel", r.id, "Cancel") + "</div></form>"
-          : '<div class="lib-next">' + (x.left_out ? word("data-picback", r.id + ":" + x.n, "Put it back", false, name)
+          : (x.left_out ? "" : picSizeField(r, x, name)) + '<div class="lib-next">' + (x.left_out ? word("data-picback", r.id + ":" + x.n, "Put it back", false, name)
               : word("data-picedit", r.id + ":" + x.n, "Cover or crop", false, name) + word("data-picout", r.id + ":" + x.n, "Leave it out", false, name)) + "</div>") +
         "</li>";
     }).join("") + "</ul></div>";
+  }
+  // Size on the page: a slider that snaps to 25, 50, 75 and 100 percent; drag it or use the arrow keys, and the
+  // size is saved when it is let go. The panel shows the picture at that size, and so do the draft and the page.
+  function picSizeField(r, x, name) {
+    var key = r.id + ":" + x.n, fid = "ps-" + esc(r.id) + "-" + x.n, p = picPct(x);
+    return '<div class="lib-picsize"><label for="' + fid + '">Size on the page<span class="lib-vh"> of ' + esc(name) + '</span></label>' +
+      '<input id="' + fid + '" type="range" min="25" max="100" step="25" value="' + p + '" data-picsize="' + esc(key) + '" aria-valuetext="' + p + ' percent"' + (state.busy ? " disabled" : "") + ">" +
+      '<output for="' + fid + '" data-picsizeout="' + esc(key) + '">' + p + "%</output></div>";
+  }
+  function showPicSize(input) {
+    var key = input.getAttribute("data-picsize"), id = key.split(":")[0], n = parseInt(key.split(":")[1], 10), x = picRow(id, n);
+    var p = snapPct(input.value), root = document.getElementById(ROOT_ID) || document; input.value = p; input.setAttribute("aria-valuetext", p + " percent");
+    var out = root.querySelector('[data-picsizeout="' + key + '"]'); if (out) out.textContent = p + "%";
+    var im = root.querySelector('[data-picarea="' + key + '"] img'), w = x ? shownWidth({ width: x.width, height: x.height, shown_pct: p }) : null;
+    if (im) im.style.width = w ? w + "px" : "";
+    return { id: id, n: n, x: x, p: p };
+  }
+  function savePicSize(input) {
+    var s = showPicSize(input);
+    if (!s.x || picPct(s.x) === s.p) return;
+    patchPic(s.id, s.x, { shown_pct: s.p === 100 ? null : s.p }, "Picture " + s.n + " shows at " + s.p + "% on the page, in the draft and once published.");
   }
   function picRow(id, n) { var r = byId(id); return r ? picsOf(r).filter(function (x) { return x.n === n; })[0] : null; }
   function patchPic(id, x, body, done) {
@@ -2051,7 +2088,9 @@
     (pics || []).forEach(function (x) { if (!x.left_out && x.data) by[x.n] = x; });
     return String(html || "").replace(FIGURE_RE, function (fig, n) {
       var x = by[parseInt(n, 10)];
-      return x ? fig.replace(/ src="img\/[^"]*"/, function () { return ' src="' + picSrc(x) + '"'; }).replace(/ href="img\/[^"]*" target="_blank" rel="noopener"/, "") : "";
+      var sw = x ? shownWidth(x) : null;
+      return x ? fig.replace(/ src="img\/[^"]*"/, function () { return ' src="' + picSrc(x) + '"'; }).replace(/ href="img\/[^"]*" target="_blank" rel="noopener"/, "")
+        .replace(/ loading="lazy">/, sw ? ' loading="lazy" style="width:' + sw + 'px;max-height:none">' : ' loading="lazy">') : "";
     });
   }
 
@@ -5142,6 +5181,7 @@
     "data-piccover": "Covers the part you marked, so it never shows.",
     "data-piccrop": "Keeps only the part you marked.",
     "data-piccancel": "Closes the picture without changing it.",
+    "data-picsize": "Sets how big this picture shows on the page: 25, 50, 75 or 100 percent. Drag it or use the arrow keys.",
     "data-otherways": "Shows or hides the other ways to make this draft.",
     "data-srcadd": "Adds this document to the ones the drafter works from.",
     "data-srcdel": "Takes this document off the list the drafter works from.",
@@ -5738,6 +5778,7 @@
       if (pf) { syncPubForm(pf); return; }
       var rf = e.target.closest ? e.target.closest("form[data-repform]") : null;
       if (rf) { syncRepForm(rf); return; }
+      if (e.target.getAttribute && e.target.getAttribute("data-picsize")) { showPicSize(e.target); return; }
       if (e.target.getAttribute && e.target.getAttribute("data-picnum") && state.picEdit) { state.picEdit[e.target.getAttribute("data-picnum")] = parseFloat(e.target.value) || 0; clampPicEdit(); drawPicBox(); return; }
       if (e.target.id === "lib-q") { state.q = e.target.value; renderList(); }
       else if (e.target.id === "lc-piece") {
@@ -5768,6 +5809,7 @@
       if (e.target.closest && e.target.closest("form.lib-detform") && e.target.id !== "le-by" && e.target.id !== "le-kwadd") paintDirty();
       var pf2 = e.target.closest ? e.target.closest("form[data-barpubform]") : null;
       if (pf2) { syncPubForm(pf2); return; }
+      if (e.target.getAttribute && e.target.getAttribute("data-picsize")) { savePicSize(e.target); return; }
       // Browse to attach: the file goes to Create or remediate, read in this browser; nothing is uploaded.
       if (e.target.id === "lib-attach") {
         var af = e.target.files && e.target.files[0];
@@ -6146,6 +6188,7 @@
     _publishPoll: PUB_POLL, _livePoll: LIVE_POLL,
     _pictureBoxes: pictureBoxes,
     _draftWithPictures: draftWithPictures,
+    _shownWidth: shownWidth,
     _flagsOf: flagsOf,
     _collegePair: collegePair,
     _kindFromWords: kindFromWords,
