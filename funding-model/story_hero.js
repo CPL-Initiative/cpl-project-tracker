@@ -16,15 +16,15 @@
     valencia: { contain: true, ds: "1.2", d0: "100% 0%", bg: "black" },
     ismael: { dy: "62%", py: "55%" }, brody: { dy: "27%", py: "29%" }, luis: { dy: "20%", py: "22%" },
     christian: { dy: "30%", py: "30%" }, randy: { dy: "22%", py: "22%" }, matthewm: { dy: "9%", py: "16%" }, april: { dy: "60%", py: "40%" },
-    jorge: { dy: "30%", py: "30%" }, garet: { dy: "20%", py: "22%" }, corey: { dy: "30%", py: "32%" }, koa: { dy: "42%", py: "42%" },
+    jorge: { dy: "70%", py: "30%" }, garet: { dy: "70%", py: "22%" }, corey: { dy: "80%", py: "32%" }, koa: { dy: "42%", py: "42%" },
     santiagojr: { dy: "40%", py: "35%", ds: "1.65", ps: "1.65", d0: "56% 38%" }, santiagosr: { dy: "40%", py: "35%", ds: "1.65", ps: "1.65", d0: "28% 38%" },
     nadine: { dy: "12%", py: "15%" }, brandon: { dy: "55%", py: "52%" }, josias: { dy: "20%", py: "22%" }, haley: { dy: "75%", py: "70%" },
-    marth: { dy: "42%", py: "42%" }, matthewh: { dy: "22%", py: "16%" }, johnn: { dy: "55%", py: "55%", ds: "1.65", ps: "1.65", d0: "45% 55%" },
-    kevin: { contain: true, bg: "kevin" }, eric: { dy: "30%", py: "32%" }, connor: { dy: "40%", py: "28%" },
-    julio: { dy: "60%", py: "60%", ds: "1.65", ps: "1.65", d0: "50% 62%" }, david: { dy: "42%", py: "42%" }, joey: { dy: "30%", py: "12%" },
+    marth: { dy: "90%", py: "42%" }, matthewh: { dy: "22%", py: "16%" }, johnn: { dy: "55%", py: "55%", ds: "1.65", ps: "1.65", d0: "45% 55%" },
+    kevin: { contain: true, bg: "kevin" }, eric: { dy: "80%", py: "32%" }, connor: { dy: "90%", py: "28%" },
+    julio: { dy: "60%", py: "60%", ds: "1.65", ps: "1.65", d0: "50% 62%" }, david: { dy: "80%", py: "42%" }, joey: { dy: "30%", py: "12%" },
     darrell: { dy: "40%", py: "42%" }, mauricio: { dy: "40%", py: "40%" }, harold: { dy: "60%", py: "55%" }, johnr: { dy: "85%", py: "80%" },
     jason: { dy: "30%", py: "32%" }, rocio: { dy: "40%", py: "42%" }, juan: { dy: "30%", py: "30%" }, sierra: { dy: "75%", py: "70%" },
-    doron: { dy: "30%", py: "32%" }, perry: { dy: "75%", py: "70%" }
+    doron: { dy: "80%", py: "32%" }, perry: { dy: "75%", py: "70%" }
   };
   // The phone band's own vertical framing, where a face sits too low for the 180px band (Sam, 2026-12-12: "move david
   // up if possible"). Applied as --by on the slide; every other photo keeps its FRAME dy.
