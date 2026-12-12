@@ -1,0 +1,83 @@
+// The header row of a Library piece page (Sam, 2026-12-12: "all team library materials should have a back to team
+// library button and the cccco logo should be left aligned"). library/piece_header.js, loaded on a piece by
+// sierra/sidebar.js.
+//
+// Guards: the team sees Back to Team Library, an underlined word (no glyph) to the Library tab's address; the public
+// copy shows none and keeps its public header; the header row takes the page's content gutter, so the logo sits on
+// the content's outer edge; a page with no gutter of its own is left as it was; and sidebar.js loads the script on a
+// piece page only.
+//
+// Run from repo root: `npm test` (or `node tests/library_piece_header.test.js`).
+const fs = require("fs");
+const { JSDOM } = require("jsdom");
+
+const results = [];
+function check(name, cond, why) { results.push([name, !!cond, why]); }
+const SRC = fs.readFileSync("library/piece_header.js", "utf8");
+const BAR = fs.readFileSync("sierra/sidebar.js", "utf8");
+const PIECE = fs.readFileSync("library/the-new-exhibit-module-training-guide-mxhsklz6/index.html", "utf8")
+  .replace(/<script\b[\s\S]*?<\/script>/gi, "");
+const URL_ = "https://cpl-initiative.github.io/cpl-project-tracker/library/the-new-exhibit-module-training-guide-mxhsklz6/";
+
+// A page parsed here may still read "loading"; the script then waits for DOMContentLoaded, as in a browser.
+const settle = () => new Promise((r) => setTimeout(r, 0)).then(() => new Promise((r) => setTimeout(r, 0)));
+async function open(html, team) {
+  const dom = new JSDOM(html, { url: URL_, runScripts: "outside-only" });
+  const w = dom.window;
+  if (team) w.localStorage.setItem("cpl_team_pass", "phrase");
+  Object.defineProperty(w.document, "currentScript", { value: { src: "https://cpl-initiative.github.io/cpl-project-tracker/library/piece_header.js" } });
+  w.eval(SRC);
+  await settle();
+  return w;
+}
+
+(async function () {
+
+{
+  const w = await open(PIECE, true), d = w.document;
+  const back = d.querySelectorAll("header.cplh .cplh-back");
+  check("⭐ the team sees one Back to Team Library in the header row", back.length === 1 && back[0].textContent === "Back to Team Library");
+  check("⭐ it opens the Library tab's address", back[0] && back[0].href === "https://cpl-initiative.github.io/cpl-project-tracker/#library", back[0] && back[0].href);
+  check("it leads the header row's end, before Links", back[0] && back[0].parentNode.classList.contains("cplh-end") && back[0].nextElementSibling &&
+    back[0].nextElementSibling.classList.contains("cplh-links"));
+  check("it is a plain word, no glyph or arrow", back[0] && /^[A-Za-z ]+$/.test(back[0].textContent));
+  const css = (d.querySelector("style[data-piece-header]") || {}).textContent || "";
+  check("it is an underlined word in the header's link color, 25px tall, with a focus ring",
+    /\.cplh-back\{[^}]*color:var\(--cplh-link\);text-decoration:underline/.test(css) && /min-height:25px/.test(css) && /\.cplh-back:focus-visible\{outline/.test(css));
+  check("⭐ the header row takes the page's gutter, so the logo sits on the content's outer edge",
+    d.querySelector(".cplh-in").classList.contains("cplh-flush") && /\.cplh-in\.cplh-flush\{max-width:none;padding-left:var\(--gutter-l\);padding-right:var\(--gutter-r\)\}/.test(css));
+  check("the new CSS uses tokens, no raw hex", !/#[0-9a-fA-F]{3,6}\b/.test(css));
+  w.eval(SRC); await settle();
+  check("a second load adds nothing", d.querySelectorAll(".cplh-back").length === 1 && d.querySelectorAll("style[data-piece-header]").length === 1);
+}
+{
+  const w = await open(PIECE, false), d = w.document;
+  check("⭐ the public copy shows no Back to Team Library and keeps its public header", !d.querySelector(".cplh-back") && d.querySelector("[data-cplh-links]") &&
+    d.querySelector("[data-cplh-theme='dark']"));
+  check("the public copy's logo still takes the page's gutter", d.querySelector(".cplh-in").classList.contains("cplh-flush"));
+}
+{
+  const plain = PIECE.replace(/--gutter-l\s*:/g, "--x-l:");
+  const w = await open(plain, true);
+  check("a page with no gutter of its own keeps the header's centered column", !w.document.querySelector(".cplh-in").classList.contains("cplh-flush"));
+}
+{
+  const w = await open("<!doctype html><html><head></head><body><main>No header</main></body></html>", true);
+  check("a page with no public header is left alone", !w.document.querySelector(".cplh-back") && !w.document.querySelector("style[data-piece-header]"));
+}
+// sidebar.js loads it on a piece page and nowhere else.
+const rx = (BAR.match(/if \((\/\\\/library[^\n]*?\$\/)\.test\(location\.pathname\)/) || [])[1];
+const RE = rx ? eval(rx) : null;
+check("⭐ sidebar.js loads library/piece_header.js", /new URL\('\.\.\/library\/piece_header\.js', SIERRA_URL\)/.test(BAR) && !!RE);
+check("on a piece page", RE && RE.test("/cpl-project-tracker/library/the-new-exhibit-module-training-guide-mxhsklz6/") && RE.test("/cpl-project-tracker/library/adopt/index.html"));
+check("never on the public Library, Sierra, the Fact Sheet or COBI", RE && !RE.test("/cpl-project-tracker/library/") && !RE.test("/cpl-project-tracker/sierra/") &&
+  !RE.test("/cpl-project-tracker/fact-sheet/") && !RE.test("/cpl-project-tracker/") && !RE.test("/cpl-project-tracker/library/my-cpl-story/assets/x/"));
+
+let pass = 0;
+for (const [name, ok, why] of results) {
+  console.log((ok ? "  ok  " : "  FAIL  ") + name + (ok || why == null ? "" : "  -- " + why));
+  if (ok) pass++;
+}
+console.log("\nlibrary_piece_header.test.js: " + pass + "/" + results.length + " checks passed");
+process.exit(pass === results.length ? 0 : 1);
+})().catch(function (e) { console.error(e); process.exit(1); });

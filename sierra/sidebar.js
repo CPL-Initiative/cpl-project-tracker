@@ -55,6 +55,13 @@
 
   var script = document.currentScript;
   var SIERRA_URL = new URL('./', (script && script.src) || location.href).href;
+  // A Library piece (library/<slug>/) also takes library/piece_header.js: its logo on the page's left edge and, for
+  // the team, Back to Team Library (Sam, 2026-12-12). Every piece loads this script, so no published page is edited.
+  if (/\/library\/[a-z0-9]+(?:-[a-z0-9]+)*\/(?:index\.html)?$/.test(location.pathname) && !window.CPL_PIECE_HEADER) {
+    var piece = document.createElement('script');
+    piece.src = new URL('../library/piece_header.js', SIERRA_URL).href;
+    (document.head || document.documentElement).appendChild(piece);
+  }
   // Side by side from 1200px: below it the page would keep under ~780px beside
   // the bar, so she takes the screen instead.
   var WIDE = '(min-width: 1200px)';
