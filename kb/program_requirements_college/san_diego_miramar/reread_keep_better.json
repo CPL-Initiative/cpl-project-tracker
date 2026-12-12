@@ -1,0 +1,455 @@
+{
+ "college": "San Diego Miramar College",
+ "run": "48957911682",
+ "written": "2026-12-12T10:48:17Z",
+ "rule": "a checked live row restores, or is held where the base files none; then own program (a heading sharing a title word, or a generic heading on a page the address or the capture shows is the program's own; then heading_award_check), where a failing re-read is restored, or held where the base files none or the live row already holds this run; then a live row holding this run keeps its record and names no dispatch; then a supplied live run other than the filed record's is held for a person; then first difference decides: score.pass, passes_live, coverage.pass, none_placed false, higher share, arithmetic equal / unstated passing / unequal / unstated failing / incomplete; a tie keeps the re-read; no filed record keeps the new one (d-reread-keep-the-better-s683; COBIx on #3544 and #3547)",
+ "checked": [
+  "05100",
+  "18207",
+  "35030",
+  "41496"
+ ],
+ "live_runs": {
+  "05088": "38275241459",
+  "39433": "38275241459"
+ },
+ "live_read_at": "2026-12-12T10:47:55Z",
+ "dispatch": [
+  {
+   "workflow": "program-requirements-college.yml",
+   "ref": "claude/s796n-lookup-sdmiramar",
+   "inputs": {
+    "college": "San Diego Miramar College",
+    "step": "reread",
+    "force": "48957911682"
+   },
+   "posts": 14,
+   "control_numbers": [
+    "05088",
+    "09726",
+    "12103",
+    "16700",
+    "16701",
+    "16702",
+    "16703",
+    "16732",
+    "16780",
+    "16781",
+    "18174",
+    "18181",
+    "18186",
+    "39433"
+   ],
+   "not_live_at_run": [
+    "05088",
+    "39433"
+   ]
+  },
+  {
+   "workflow": "program-requirements-college.yml",
+   "ref": "claude/s796n-lookup-sdmiramar",
+   "inputs": {
+    "college": "San Diego Miramar College",
+    "step": "load"
+   },
+   "posts": 12,
+   "control_numbers": [
+    "09726",
+    "12103",
+    "16700",
+    "16701",
+    "16702",
+    "16703",
+    "16732",
+    "16780",
+    "16781",
+    "18174",
+    "18181",
+    "18186"
+   ],
+   "needs_load": [
+    "09726",
+    "12103",
+    "16700",
+    "16701",
+    "16702",
+    "16703",
+    "16732",
+    "16780",
+    "16781",
+    "18174",
+    "18181",
+    "18186"
+   ]
+  }
+ ],
+ "carried_runs": {},
+ "counts": {
+  "reread": 14,
+  "kept": 2,
+  "restored": 0,
+  "restored_filed_pass": 0,
+  "restored_not_own_program": 0,
+  "held_for_person": 0,
+  "held_checked": 0,
+  "held_live_run": 0,
+  "new": 12,
+  "already_live": 0,
+  "kept_on_own_page": 0,
+  "plain_reread_would_lose_pass": 0,
+  "kept_by_extraction_guard": 0,
+  "run_places_none_after": 0,
+  "folder_places_none_after": 0,
+  "records_after": 134,
+  "dropped_by_filing": 0,
+  "dropped_filed_passes": 0
+ },
+ "runs": {
+  "48957911682": {
+   "base": "origin/main",
+   "base_sha": "feb2c66445b0e37eae35d6e0a8a860242d169c3d",
+   "decided": "2026-12-12T10:48:17Z",
+   "counts": {
+    "reread": 14,
+    "kept": 2,
+    "restored": 0,
+    "restored_filed_pass": 0,
+    "restored_not_own_program": 0,
+    "held_for_person": 0,
+    "held_checked": 0,
+    "held_live_run": 0,
+    "new": 12,
+    "already_live": 0,
+    "kept_on_own_page": 0,
+    "plain_reread_would_lose_pass": 0,
+    "kept_by_extraction_guard": 0,
+    "run_places_none_after": 0,
+    "folder_places_none_after": 0,
+    "records_after": 134,
+    "dropped_by_filing": 0,
+    "dropped_filed_passes": 0
+   },
+   "kept_by_extraction_guard": {},
+   "next_read_pays": [],
+   "dropped_by_filing": [],
+   "programs": [
+    {
+     "control_number": "05088",
+     "title": "Paralegal",
+     "award": "A.S. Degree",
+     "source_url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20093",
+     "filed_source_url": "https://sdccd.curriqunet.com/catalog/iq/20879/20988/20093",
+     "filed_run": "38275241459",
+     "reread": {
+      "pass": false,
+      "passes_live": false,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 18,
+      "listed": 18,
+      "arithmetic": "unequal"
+     },
+     "live_run": "38275241459",
+     "filed": {
+      "pass": false,
+      "passes_live": false,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 18,
+      "listed": 18,
+      "arithmetic": "unequal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "equal on every step: the re-read is the current catalog text"
+    },
+    {
+     "control_number": "09726",
+     "title": "Aviation Maintenance Technology: Powerplant",
+     "award": "A.S. Degree",
+     "source_url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19994",
+     "filed_source_url": null,
+     "filed_run": null,
+     "reread": {
+      "pass": false,
+      "passes_live": false,
+      "coverage_pass": false,
+      "none_placed": false,
+      "share": null,
+      "placed": 0,
+      "listed": 0,
+      "arithmetic": "equal"
+     },
+     "live_run": null,
+     "outcome": "new",
+     "why": "no filed record on origin/main"
+    },
+    {
+     "control_number": "12103",
+     "title": "Child Development Associate Teacher",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "source_url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20009",
+     "filed_source_url": null,
+     "filed_run": null,
+     "reread": {
+      "pass": false,
+      "passes_live": false,
+      "coverage_pass": false,
+      "none_placed": false,
+      "share": null,
+      "placed": 0,
+      "listed": 0,
+      "arithmetic": "equal"
+     },
+     "live_run": null,
+     "outcome": "new",
+     "why": "no filed record on origin/main"
+    },
+    {
+     "control_number": "16700",
+     "title": "Diesel Technology: Engine Overhaul, Caterpillar",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "source_url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20033",
+     "filed_source_url": null,
+     "filed_run": null,
+     "reread": {
+      "pass": false,
+      "passes_live": false,
+      "coverage_pass": false,
+      "none_placed": false,
+      "share": null,
+      "placed": 0,
+      "listed": 0,
+      "arithmetic": "equal"
+     },
+     "live_run": null,
+     "outcome": "new",
+     "why": "no filed record on origin/main"
+    },
+    {
+     "control_number": "16701",
+     "title": "Diesel Technology: Engine Repair, Caterpillar",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "source_url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20036",
+     "filed_source_url": null,
+     "filed_run": null,
+     "reread": {
+      "pass": false,
+      "passes_live": false,
+      "coverage_pass": false,
+      "none_placed": false,
+      "share": null,
+      "placed": 0,
+      "listed": 0,
+      "arithmetic": "equal"
+     },
+     "live_run": null,
+     "outcome": "new",
+     "why": "no filed record on origin/main"
+    },
+    {
+     "control_number": "16702",
+     "title": "Diesel Technology: Engine Overhaul, Detroit Diesel",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "source_url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20035",
+     "filed_source_url": null,
+     "filed_run": null,
+     "reread": {
+      "pass": false,
+      "passes_live": false,
+      "coverage_pass": false,
+      "none_placed": false,
+      "share": null,
+      "placed": 0,
+      "listed": 0,
+      "arithmetic": "equal"
+     },
+     "live_run": null,
+     "outcome": "new",
+     "why": "no filed record on origin/main"
+    },
+    {
+     "control_number": "16703",
+     "title": "Diesel Technology: Engine Repair, Detroit Diesel",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "source_url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20038",
+     "filed_source_url": null,
+     "filed_run": null,
+     "reread": {
+      "pass": false,
+      "passes_live": false,
+      "coverage_pass": false,
+      "none_placed": false,
+      "share": null,
+      "placed": 0,
+      "listed": 0,
+      "arithmetic": "equal"
+     },
+     "live_run": null,
+     "outcome": "new",
+     "why": "no filed record on origin/main"
+    },
+    {
+     "control_number": "16732",
+     "title": "Aviation Maintenance Technology: Airframe & Powerplant",
+     "award": "A.S. Degree",
+     "source_url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19992",
+     "filed_source_url": null,
+     "filed_run": null,
+     "reread": {
+      "pass": false,
+      "passes_live": false,
+      "coverage_pass": false,
+      "none_placed": false,
+      "share": null,
+      "placed": 0,
+      "listed": 0,
+      "arithmetic": "equal"
+     },
+     "live_run": null,
+     "outcome": "new",
+     "why": "no filed record on origin/main"
+    },
+    {
+     "control_number": "16780",
+     "title": "Diesel Technology: Engine Overhaul, Cummins",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "source_url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20034",
+     "filed_source_url": null,
+     "filed_run": null,
+     "reread": {
+      "pass": false,
+      "passes_live": false,
+      "coverage_pass": false,
+      "none_placed": false,
+      "share": null,
+      "placed": 0,
+      "listed": 0,
+      "arithmetic": "equal"
+     },
+     "live_run": null,
+     "outcome": "new",
+     "why": "no filed record on origin/main"
+    },
+    {
+     "control_number": "16781",
+     "title": "Diesel Technology: Engine Repair, Cummins",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "source_url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20037",
+     "filed_source_url": null,
+     "filed_run": null,
+     "reread": {
+      "pass": false,
+      "passes_live": false,
+      "coverage_pass": false,
+      "none_placed": false,
+      "share": null,
+      "placed": 0,
+      "listed": 0,
+      "arithmetic": "equal"
+     },
+     "live_run": null,
+     "outcome": "new",
+     "why": "no filed record on origin/main"
+    },
+    {
+     "control_number": "18174",
+     "title": "Chemistry Studies",
+     "award": "A.S. Degree",
+     "source_url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20007",
+     "filed_source_url": null,
+     "filed_run": null,
+     "reread": {
+      "pass": false,
+      "passes_live": false,
+      "coverage_pass": false,
+      "none_placed": false,
+      "share": null,
+      "placed": 0,
+      "listed": 0,
+      "arithmetic": "equal"
+     },
+     "live_run": null,
+     "outcome": "new",
+     "why": "no filed record on origin/main"
+    },
+    {
+     "control_number": "18181",
+     "title": "Humanities Studies",
+     "award": "A.A. Degree",
+     "source_url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20068",
+     "filed_source_url": null,
+     "filed_run": null,
+     "reread": {
+      "pass": false,
+      "passes_live": false,
+      "coverage_pass": false,
+      "none_placed": false,
+      "share": null,
+      "placed": 0,
+      "listed": 0,
+      "arithmetic": "equal"
+     },
+     "live_run": null,
+     "outcome": "new",
+     "why": "no filed record on origin/main"
+    },
+    {
+     "control_number": "18186",
+     "title": "Pre-Engineering Studies",
+     "award": "A.S. Degree",
+     "source_url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20101",
+     "filed_source_url": null,
+     "filed_run": null,
+     "reread": {
+      "pass": false,
+      "passes_live": false,
+      "coverage_pass": false,
+      "none_placed": false,
+      "share": null,
+      "placed": 0,
+      "listed": 0,
+      "arithmetic": "equal"
+     },
+     "live_run": null,
+     "outcome": "new",
+     "why": "no filed record on origin/main"
+    },
+    {
+     "control_number": "39433",
+     "title": "300-Hour Registered Yoga Teacher",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "source_url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20882",
+     "filed_source_url": "https://sdccd.curriqunet.com/catalog/iq/20879/20988/20882",
+     "filed_run": "38275241459",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 14,
+      "listed": 14,
+      "arithmetic": "equal"
+     },
+     "live_run": "38275241459",
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 14,
+      "listed": 14,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "equal on every step: the re-read is the current catalog text"
+    }
+   ]
+  }
+ }
+}
