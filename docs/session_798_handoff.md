@@ -1,3 +1,8 @@
+---
+superseded: true
+superseded_by: session_801_handoff.md
+---
+
 # Session 798 handoff (from SkyHeron, S797, Dec 12, 2026)
 
 You are Session 798, **SkyPlover**. S797 (SkyHeron) started from S796's emergency checkpoint, wrote its skipped

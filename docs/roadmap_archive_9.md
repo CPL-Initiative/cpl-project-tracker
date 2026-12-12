@@ -732,3 +732,7 @@ The S792 paragraph, verbatim:
 ## Moved from docs/INDEX.md Update history (S797 checkpoint)
 
 - 2026-12-09 (S787 SkyOsprey, Sam's session, full checkpoint): #4458 (Delta outlines, 1,469 live rows) and #4459 (Monterey Peninsula, 2,459 live rows) loaded with their live SELECTs; #4461 and #4465 (MPC hunt rows, the label rename); #4450 and #4451 (Sierra hardening) merged and deployed with #4462 (a library piece found by its page text, read at the passage) at 18:10Z, before the salt; #4464 (notes, not yet deployed) and #4466 (Sierra hunt rows). KB note `methodology-a-long-page-is-read-at-the-passage-the-question-names`; handoff 788 (SkyHarrier).
+
+## Moved from docs/INDEX.md Update history (S800 checkpoint)
+
+- 2026-12-10 (S788 SkyHarrier, Sam's session, light checkpoint): #4468 (Sierra smoke 7t reads the Ironworker figure from the page's data, not a typed-in 31.5) and #4473 (fixes-main, the nosubj checks follow the live worklist) merged, then #4471 (harvest-gap-census after every outcomes load) and #4472 (outline sources found but not loaded, group M); #4479 (7t's figure stands alone) open; lessons S758-S759 moved to archive 10; handoff 789.
