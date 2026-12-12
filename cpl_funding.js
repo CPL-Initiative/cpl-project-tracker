@@ -4720,9 +4720,9 @@
     "<p>The Dashboard lists the potential funding and FTES for each institution. Max Funds is its " +
     "<strong>max award</strong>: maximum funding to be awarded based on measurable outcomes, credit and noncredit " +
     "together. Funds Qualified So Far shows what its CPL outcomes qualify for to date, in gray until it meets all " +
-    "three minimum conditions. Open an institution to see each priority " +
-    "and noncredit outcome on its own row. The numbered pie before each name shows which of the three minimum conditions the " +
-    "institution meets, and a star marks the third, the Veteran Star.</p>";
+    "its minimum conditions. Open an institution to see each priority " +
+    "and noncredit outcome on its own row. The numbered square before each name shows which of the four minimum conditions the " +
+    "institution meets, read like a page: 1 upper left, 2 upper right, 3 lower left, 4 lower right. A star marks the Veteran Star.</p>";
   function textDefaultHtml(key) {
     if (isRich(key)) return richPlainToHtml(richDefaultPlain(key), "tab");
     if (key === "about") return ABOUT_DEFAULT_HTML;
@@ -6623,35 +6623,67 @@
   // and its :root defines neither --green-progress nor --white, so a met slice
   // painted black with its number invisible (measured 2026-09-28; it predates
   // this port, and the pie now leads every row).
+  // THE SQUARE (Sam, 2026-12-12: "we really have 4 qualifications with the nc lead added later, and our pie glyph just
+  // 3 slices. show me a mock with a square glyph with 4 quadrants and the 1st in the upper left and 2 upper right and so
+  // on", then "looks perfect" on the mock, https://claude.ai/artifact/BWANFw78ckTq9GaYazYYwG). Four parts read like a
+  // page, each condition in its own place: 1 CPL Coordinator (upper left), 2 confirmation (upper right), 3 veteran JSTs,
+  // or a noncredit-only institution's certificates or strike team (lower left), 4 the Noncredit CPL Lead (lower right).
+  // A part that does not apply to the institution is drawn as an outline with no number. The fourth part reads the
+  // "NC Lead" count card (condCardState "nc"), so a square and its card always agree. The square only shows the
+  // conditions: what gates an award stays with baselineGate and ncLaneGate, which this does not touch.
+  // Each part answers for itself on hover (a <g> with its own <title>, in eligReqWords' words), and the part under the
+  // pointer is outlined. ⚠️ EVERY FILL CARRIES ITS FALLBACK: the public page's :root defines neither --green-progress
+  // nor --white (measured 2026-09-28).
+  var QUAD_AT = [[1, 1], [12.5, 1], [1, 12.5], [12.5, 12.5]];
+  function quadSlots(college) {
+    var slots = [null, null, null, null];
+    eligReqList(college).forEach(function (q) {
+      var at = q.kind === "coord" ? 0 : q.kind === "part" ? 1 : (q.kind === "vetstar" || q.kind === "exhibits" || q.kind === "nc_team") ? 2 : q.kind === "nc_coord" ? 3 : -1;
+      if (at >= 0 && !slots[at]) slots[at] = q;
+    });
+    if (!slots[3]) {
+      var row = null;
+      oneRoster().forEach(function (c) { if (c.college === college) row = c; });
+      var st = row ? condCardState("nc", row) : null;
+      if (st !== null) slots[3] = { kind: "nc_coord", met: st === true, pending: st === "pending", label: NC_COORD_REQ, auto: "nc" };
+    }
+    return slots;
+  }
   function eligGlyph(college) {
     if (!ELIG.coordOk) return '<span class="dk" title="eligibility pending — MAP coordinator data not loaded">—</span>';
-    var reqs = eligReqList(college);
-    var n = reqs.length;
-    if (!n) return '<span class="dk">—</span>';
-    var cx = 12, cy = 12, r = 10.5, parts = [];
-    for (var i = 0; i < n; i++) {
-      var met = reqs[i].met;
-      var w = eligReqWords(reqs[i], college);
-      var words = w.text + (w.star ? " (Veteran Star)" : "") + (w.counts ? ": " + w.counts : "");
-      var fill = met ? "var(--green-progress, #2C601A)" : "var(--surface-muted, #ECE9E2)";
-      var shape;
-      if (n === 1) {
-        shape = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + fill + '" stroke="var(--surface-opaque, #FFFFFF)" stroke-width="1"/>';
-      } else {
-        var a0 = (i / n) * 2 * Math.PI - Math.PI / 2, a1 = ((i + 1) / n) * 2 * Math.PI - Math.PI / 2;
-        var x0 = (cx + r * Math.cos(a0)).toFixed(2), y0 = (cy + r * Math.sin(a0)).toFixed(2);
-        var x1 = (cx + r * Math.cos(a1)).toFixed(2), y1 = (cy + r * Math.sin(a1)).toFixed(2);
-        var large = (a1 - a0) > Math.PI ? 1 : 0;
-        shape = '<path d="M' + cx + ',' + cy + ' L' + x0 + ',' + y0 + ' A' + r + ',' + r + ' 0 ' + large + ' 1 ' + x1 + ',' + y1 + ' Z" fill="' + fill + '" stroke="var(--surface-opaque, #FFFFFF)" stroke-width="1"/>';
+    var slots = quadSlots(college), shown = 0, met = 0, parts = [];
+    slots.forEach(function (q, i) {
+      var x = QUAD_AT[i][0], y = QUAD_AT[i][1];
+      if (!q) {
+        parts.push('<g class="cf-slice"><title>' + esc((i + 1) + ". Does not apply to this institution") + "</title>" +
+          '<rect x="' + (x + .4) + '" y="' + (y + .4) + '" width="9.7" height="9.7" rx="1.6" fill="none" stroke="var(--border-strong, #A9C8E5)" stroke-width=".7" stroke-dasharray="1.4 1.2"/></g>');
+        return;
       }
-      var am = n === 1 ? -Math.PI / 2 : (((i + 0.5) / n) * 2 * Math.PI - Math.PI / 2), nr = n === 1 ? 0 : r * 0.58;
-      var nx = (cx + nr * Math.cos(am)).toFixed(1), ny = (cy + nr * Math.sin(am)).toFixed(1);
-      parts.push('<g class="cf-slice"><title>' + esc((i + 1) + ". " + words) + "</title>" + shape +
-        '<text x="' + nx + '" y="' + ny + '" text-anchor="middle" dominant-baseline="central" font-size="7.5" font-weight="700" fill="' +
-        (met ? "var(--white, #FFFFFF)" : "var(--text-muted, #5C5C55)") + '">' + (i + 1) + "</text></g>");
-    }
-    return '<svg class="cf-eligpie" viewBox="0 0 24 24" width="28" height="28" role="img" aria-label="' +
-      eligParts(college).met + " of " + n + ' requirements met">' + parts.join("") + "</svg>";
+      shown++; if (q.met) met++;
+      var w = eligReqWords(q, college);
+      var words = w.text + (w.star ? " (Veteran Star)" : "") + (w.counts ? ": " + w.counts : "");
+      var fill = q.met ? "var(--green-progress, #2C601A)" : "var(--surface-muted, #EAF4FE)";
+      parts.push('<g class="cf-slice"><title>' + esc((i + 1) + ". " + words) + "</title>" +
+        '<rect x="' + x + '" y="' + y + '" width="10.5" height="10.5" rx="1.6" fill="' + fill + '"' +
+        (q.met ? "" : ' stroke="var(--text-muted, #58677D)" stroke-width=".6"') + "/>" +
+        '<text x="' + (x + 5.25) + '" y="' + (y + 5.6) + '" text-anchor="middle" dominant-baseline="central" font-size="7" font-weight="700" fill="' +
+        (q.met ? "var(--white, #FFFFFF)" : "var(--text-muted, #58677D)") + '">' + (i + 1) + "</text></g>");
+    });
+    if (!shown) return '<span class="dk">—</span>';
+    return '<svg class="cf-eligpie cf-quad" viewBox="0 0 24 24" width="30" height="30" role="img" aria-label="' +
+      met + " of " + shown + ' conditions met">' + parts.join("") + "</svg>";
+  }
+  // A card's square (simple_view.js): its own part filled, the rest outlined; "all" fills all four.
+  function quadKey(key) {
+    var at = { coord: 0, part: 1, jst: 2, nc: 3 }[key];
+    var parts = QUAD_AT.map(function (p, i) {
+      var on = key === "all" || i === at;
+      return '<rect x="' + p[0] + '" y="' + p[1] + '" width="10.5" height="10.5" rx="1.6" fill="' + (on ? "var(--green-progress, #2C601A)" : "none") +
+        '" stroke="' + (on ? "none" : "var(--text-muted, #58677D)") + '" stroke-width=".7"/>' +
+        '<text x="' + (p[0] + 5.25) + '" y="' + (p[1] + 5.6) + '" text-anchor="middle" dominant-baseline="central" font-size="7" font-weight="700" fill="' +
+        (on ? "var(--white, #FFFFFF)" : "var(--text-muted, #58677D)") + '">' + (i + 1) + "</text>";
+    }).join("");
+    return '<svg class="cf-quad" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">' + parts + "</svg>";
   }
   // ── self-service opt-in (the participation request) ───────────────────────
   // Sam, 2026-08-05: a college's VPAA / VPSS / CEO opts the institution in from
@@ -20291,7 +20323,7 @@
     simplePackageShown: simplePackageShown, simpleViewLive: simpleViewLive, setSimpleViewLive: setSimpleViewLive,
     isColHidden: isColHidden, maximizeInfo: maximizeInfo,
     simpleView: function () { return !!state.simpleView; }, setSimpleView: setSimpleView,
-    condCards: condCards, condFilter: function () { return state.condFilter || ""; }, setCondFilter: setCondFilter,
+    condCards: condCards, quadKey: quadKey, condFilter: function () { return state.condFilter || ""; }, setCondFilter: setCondFilter,
     setText: setText, textPlain: textPlain, textIsCustom: textIsCustom, textIsBlank: textIsBlank,
     // The minimum conditions' words (Sam, 2026-11-02), by the refs _requirements() hands the page.
     reqText: reqTextOf, setReqText: setReqText,

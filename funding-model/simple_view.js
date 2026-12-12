@@ -94,6 +94,26 @@
       ".sv-of{grid-column:3; font-size:.85rem; color:var(--text-muted); font-variant-numeric:tabular-nums}",
       ".sv-k{grid-column:1 / -1; font-size:.92rem; color:var(--text-body); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}",
       ".sv-star{margin-left:3px}",
+      ".sv-q{grid-column:1; grid-row:1; justify-self:end; align-self:center; line-height:0; margin-right:2px}",
+      // The institution table on a phone (Sam, 2026-12-12: "show me the college rows phone view and let's see if
+      // we can optimize that"). Simple view shows three columns, so below 560px the table drops its desktop
+      // minimum width and fits the screen: the name keeps its line, a Confirm by word drops under it, and both
+      // funding figures stay in sight with no sideways scroll.
+      "@media (max-width:560px){",
+      "  body.simple table.cplfund-coltable{min-width:0 !important; width:100%}",
+      "  body.simple table.cplfund-coltable col:first-child{width:50% !important}",
+      "  body.simple table.cplfund-coltable col:not(:first-child){width:25% !important}",
+      "  body.simple .cplfund-coltable td, body.simple .cplfund-coltable th{padding-left:4px; padding-right:4px}",
+      "  body.simple .cplfund-coltable td.c, body.simple .cplfund-coltable th.c{font-size:.84rem}",
+      "  body.simple .cplfund-coltable > thead th{font-size:.78rem; line-height:1.2}",
+      // The lead (open, the square, the star) hangs in a 76px gutter, so a long name, the NC only chip and
+      // the Confirm word all wrap under the name, never under the square.
+      "  body.simple td.cf-inst{padding-left:84px !important}",
+      "  body.simple td.cf-inst .cplfund-instname{white-space:normal}",
+      "  body.simple td.cf-inst .cf-lead{float:left; width:76px; margin:0 0 0 -80px}",
+      "  body.simple td.cf-inst .cplfund-optin-jump, body.simple td.cf-inst .cf-waits{float:none; display:flex; margin:2px 0 0; font-size:.84rem !important; white-space:normal; text-align:left}",
+      "  body.simple td.cf-inst .cplfund-optin-jump{display:inline-block; min-height:24px}",
+      "}",
       // The names behind a card, on hover and on keyboard focus; Escape puts it away.
       ".sv-tip{display:none; position:absolute; left:0; top:calc(100% + 6px); z-index:20; width:min(28rem,86vw);",
       "  max-height:16rem; overflow:auto; text-align:left; background:var(--surface-opaque); color:var(--text-body);",
@@ -153,7 +173,9 @@
     b.setAttribute("data-card", c.key);
     b.setAttribute("aria-pressed", "false");
     b.setAttribute("aria-describedby", "svTip-" + c.key);
-    b.innerHTML = '<span class="sv-n"></span><span class="sv-of"></span><span class="sv-k"></span>';
+    // Each card carries the square with its own part filled (Sam, 2026-12-12, the four-part square), "All" all four.
+    b.innerHTML = (typeof T.quadKey === "function" ? '<span class="sv-q">' + T.quadKey(c.key) + "</span>" : "") +
+      '<span class="sv-n"></span><span class="sv-of"></span><span class="sv-k"></span>';
     var tip = doc.createElement("span");
     tip.className = "sv-tip";
     tip.id = "svTip-" + c.key;
