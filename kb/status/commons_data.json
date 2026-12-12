@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-11T18:14:54Z",
+ "written_at": "2026-12-12T01:15:50Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -159,8 +159,8 @@
   "coe": "The regional labor market crosswalk is committed but not yet read per college here.",
   "loaded": "The load time is a column of the live program requirements table, which this file does not carry.",
   "owners": "The gap census names the change that would move each program, not who makes it; an owner joins each ask when the asks are filed with one.",
-  "slo": "Course SLO reads are committed for 64 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
-  "objectives": "Course objectives are committed for 50 hosts (butte, ccc, cccd, cerritos_simplesyllabus, chabot, citruscollege, cos, craftonhills, cuesta, elumen_avc, elumen_bakersfield, elumen_deanza, elumen_marin, elumen_porterville, elumen_sccollege, elumen_solano, elumen_westhillslemoore, elumen_westvalley, foothill, fresnocitycollege_simplesyllabus, gavilan, grok_cerro_coso_community, grok_college_of_the_desert, grok_el_camino, grok_evergreen_valley, grok_foothill, grok_grossmont, grok_lassen, grok_mt_san_jacinto, grok_santa_rosa_junior, hancockcollege, laccd, lan, laspositas, lbcc_public, monterey_peninsula_handover, msjc_crosslist, mtsac_webcms, palomar, rccd, redwoods, reedley, riohondo, sac, saddleback, sbcc, sdccd, shasta, siskiyous, sjcc) under kb/course_outcomes/<host>/, not yet read per college here."
+  "slo": "Course SLO reads are committed for 65 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
+  "objectives": "Course objectives are committed for 51 hosts (butte, ccc, cccd, cerritos_simplesyllabus, chabot, citruscollege, cos, craftonhills, cuesta, cuyamaca, elumen_avc, elumen_bakersfield, elumen_deanza, elumen_marin, elumen_porterville, elumen_sccollege, elumen_solano, elumen_westhillslemoore, elumen_westvalley, foothill, fresnocitycollege_simplesyllabus, gavilan, grok_cerro_coso_community, grok_college_of_the_desert, grok_el_camino, grok_evergreen_valley, grok_foothill, grok_grossmont, grok_lassen, grok_mt_san_jacinto, grok_santa_rosa_junior, hancockcollege, laccd, lan, laspositas, lbcc_public, monterey_peninsula_handover, msjc_crosslist, mtsac_webcms, palomar, rccd, redwoods, reedley, riohondo, sac, saddleback, sbcc, sdccd, shasta, siskiyous, sjcc) under kb/course_outcomes/<host>/, not yet read per college here."
  },
  "statewide": {
   "colleges": 118,
@@ -7119,7 +7119,9 @@
    },
    "programs_file": "kb/status/commons_data_programs/cuyamaca.json",
    "outcomes_file": "kb/status/commons_data_programs/cuyamaca.outcomes.json",
-   "outline_system": null,
+   "outline_system": [
+    "other"
+   ],
    "objectives_printed": null,
    "read_at": "2026-12-02T06:26:31Z",
    "read_kind": "capture",
@@ -7165,7 +7167,13 @@
      "cost_usd": 13.14,
      "platform": "courseleaf"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "48629663598",
+     "at": "2026-12-10T20:14:30Z",
+     "system": "other",
+     "source_kind": "course_outline",
+     "file": "kb/course_outcomes/cuyamaca/read_48629663598_p1of1.json"
+    },
     "plo_programs": 179,
     "ppm_member": null,
     "maps": {
@@ -25279,14 +25287,11 @@
      "name": "Copper Mountain College"
     },
     "cuyamaca": {
-     "why": "read_on_branch",
-     "words": "read on a branch, not merged (claude/s791-trial-cuyamaca, December 10, 2026)",
+     "why": "read_filed",
+     "words": "read filed December 10, 2026, not loaded",
      "reads": [
-      "kb/course_outcomes/cuyamaca/read_48629663598_p1of1.json",
-      "kb/course_outcomes/cuyamaca/read_48629663598_p1of1.json",
-      "kb/course_outcomes/trial_48626250658/read.json"
+      "kb/course_outcomes/cuyamaca/read_48629663598_p1of1.json"
      ],
-     "branch": "claude/s791-trial-cuyamaca",
      "name": "Cuyamaca College"
     },
     "cypress": {

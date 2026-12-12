@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 794,
-  "moniker": "SkyWren",
+  "session": 795,
+  "moniker": "SkyFinch",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_795_handoff.md",
+  "handoff": "docs/session_796_handoff.md",
   "calls": [
     {
       "title": "The noncredit subject title list",
@@ -62,13 +62,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-11T16:46:12Z",
+  "written_at": "2026-12-11T19:49:00Z",
   "project": "subjects",
   "next_step": {
-    "title": "The MUSC unfold, then VNRS and ACCT",
-    "text": "After pull request 4581 merges, apply the MUSC unfold delete and re-key with the MUSC alias map, then a second MUSC apply for five new unfolds on a fresh live read; then apply VNRS and its unfold, then ACCT."
+    "title": "A second MUSC apply, then VNRS and ACCT",
+    "text": "A second MUSC apply for five new unfolds on a fresh live read, then apply VNRS and its unfold, then ACCT."
   },
   "changes": [
+    {
+      "at": "2026-12-11T19:20:00Z",
+      "text": "Sam's session 795 applied the MUSC unfold (24 courses; 0 pointers left on the three MUSI ids) and re-keyed 9 pairs onto the new ids, touching no person's row."
+    },
     {
       "at": "2026-12-11T16:45:00Z",
       "text": "Sam's session 794: The 16 MUSC decisions are live (read back 16 rows) and VNRS's decisions merged (pull request 4579, not yet applied); 4594 carries the full 567-id top 500 list and the VNRS and ACCT dry runs."

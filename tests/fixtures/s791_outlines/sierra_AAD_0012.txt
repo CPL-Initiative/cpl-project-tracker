@@ -1,0 +1,55 @@
+# Sierra AAD_0012 (trial 48627014345): the page's first line, then Catalog Description to General Education Information, as the trial filed it
+{"id":"2"}
+Catalog Description
+
+Also known as COMM 12
+Hours: 54 lecture
+Description: Study of visual communication including design principles, aesthetics, visual perception, non-verbal messages, relationship to verbal communication, audience analysis, mass media and persuasion. Historical overview of visual media as well as current trends and technology. (C-ID JOUR 170) (CSU, UC)
+
+Course Student Learning Outcomes
+CSLO #1: Distinguish the influence of physical, biological, psychological, and cultural factors upon visual communication.
+CSLO #2: Critique visual messages from various theoretical perspectives including design principles.
+CSLO #3: Create and evaluate persuasive messages directed toward specific audiences.
+CSLO #4: Identify emerging technology as it relates to visual communication, including Artificial Intelligence. Examine the ethical concerns of emerging technology, including Copyright Law.
+Effective Term
+
+Fall 2025
+
+Course Type
+
+Credit - Degree-applicable
+
+Contact Hours
+
+54
+
+Outside of Class Hours
+
+108
+
+Total Student Learning Hours
+
+162
+
+Course Objectives
+
+Through written assignments, exams, student projects and class discussions students will:
+
+describe the unique characteristics of visual communication;
+survey non-verbal communication with particular emphasis on visual influences;
+analyze visual content from personal, cultural, technical, historical, ethical, design and critical perspectives;
+distinguish the aesthetic principles of design communication;
+identify the symbolic, expressive, and biologic influence of light;
+describe storytelling and implied narrative as communication tools in various media;
+explain the relationship between the eye and the brain and their perception of communication;
+analyze the influence of biological, psychological, and cultural factors upon visual perception;
+analyze visual content in terms of gestalt theory and semiotic codes;
+identify propaganda techniques in visual communication examples;
+compare and contrast the use of visual content in various mass media;
+explain the relationship between available technology and content in visual communication;
+define mass media and media convergence and other media relevant terms;
+compare the defining characteristics, historical development and cultural impact of various media;
+analyze a persuasive design directed toward a specific target audience; and
+respond to class projects and assignments through self-reflection and critical analysis.
+
+General Education Information

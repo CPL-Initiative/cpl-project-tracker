@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-12T00:26:50Z",
+ "written_at": "2026-12-12T01:16:14Z",
  "rows": [
   {
    "key": "requirements",
@@ -102,9 +102,9 @@
    ],
    "issues": [
     {
-     "n": 18,
+     "n": 46,
      "words": "titles held for a person",
-     "owner": "a curator (the classifier is unsure 14, the classifier's title has a course code left in 4)",
+     "owner": "a curator (the classifier is unsure 41, the classifier's title has a course code left in 4, a merge would join two issuers 1)",
      "carry": "unsure",
      "open": "#exhibits/held",
      "error": null
@@ -152,7 +152,7 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-11T19:34:27Z",
+    "at": "2026-12-12T01:01:56Z",
     "every_hours": 24
    },
    "facts": {
@@ -165,7 +165,7 @@
     "confirmed": 1463,
     "records": 3275,
     "records_stamped": 2521,
-    "saved_at": "2026-12-08T19:51:55Z",
+    "saved_at": "2026-12-12T01:01:56Z",
     "fold_at": "2026-12-11T19:34:27Z",
     "map_titles": 5883,
     "unclassified": 352,
@@ -355,7 +355,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-11T01:22:37Z",
+    "at": "2026-12-11T04:26:45Z",
     "every_hours": null
    },
    "facts": {
@@ -556,9 +556,9 @@
    ],
    "pair": [
     {
-     "n": 117702,
+     "n": 119979,
      "of": null,
-     "words": "outcomes read from 69,087 courses at 82 colleges",
+     "words": "outcomes read from 69,805 courses at 83 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -566,8 +566,8 @@
     "read from the public outline"
    ],
    "facts": {
-    "outcomes": 117702,
-    "courses": 69087,
+    "outcomes": 119979,
+    "courses": 69805,
     "colleges": [
      "allan_hancock",
      "american_river",
@@ -591,6 +591,7 @@
      "cosumnes_river",
      "crafton_hills",
      "cuesta",
+     "cuyamaca",
      "de_anza",
      "diablo_valley",
      "east_los_angeles",
@@ -652,11 +653,11 @@
      "west_los_angeles",
      "west_valley"
     ],
-    "reads": 150
+    "reads": 151
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-12-10T19:46:13Z",
+    "at": "2026-12-10T20:14:30Z",
     "every_hours": null
    },
    "sources": [
@@ -729,9 +730,9 @@
      {
       "ref": "exhibit",
       "title": "Common Exhibit Reference",
-      "n": 18,
+      "n": 46,
       "words": "titles held for a person",
-      "owner": "a curator (the classifier is unsure 14, the classifier's title has a course code left in 4)",
+      "owner": "a curator (the classifier is unsure 41, the classifier's title has a course code left in 4, a merge would join two issuers 1)",
       "open": "#exhibits/held"
      },
      {
@@ -863,13 +864,13 @@
    "procedures": [
     {
      "name": "classifier",
-     "placed": 1003,
+     "placed": 1065,
      "untouched": 830,
      "kept": 3,
      "renamed": 48,
      "moved": 0,
      "by_procedure": 19,
-     "left": 103,
+     "left": 165,
      "looked": 51
     },
     {
@@ -885,13 +886,13 @@
     },
     {
      "name": "course-identity",
-     "placed": 207,
+     "placed": 209,
      "untouched": 175,
      "kept": 1,
      "renamed": 30,
      "moved": 0,
      "by_procedure": 0,
-     "left": 1,
+     "left": 3,
      "looked": 31
     },
     {
@@ -951,13 +952,13 @@
     }
    ],
    "total": {
-    "placed": 1594,
+    "placed": 1658,
     "untouched": 1355,
     "kept": 24,
     "renamed": 85,
     "moved": 0,
     "by_procedure": 24,
-    "left": 106,
+    "left": 170,
     "looked": 109
    }
   },

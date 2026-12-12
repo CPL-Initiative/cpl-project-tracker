@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""Fix 1 (Sam, 2026-12-11): scripts/pin_status_data.sh holds the bot's data at refs/tags/ci-pin-status-green for the JS
+suite, and live-data-checks.yml moves the pin. It must fail open, restore only bot-only files, and never gate a merge.
+Runs in a throwaway git sandbox; no network."""
+import os, re, subprocess, sys, tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, "..")
+SCRIPT = os.path.join(ROOT, "scripts", "pin_status_data.sh")
+results = []
+
+
+def check(name, ok, extra=""):
+    results.append(bool(ok))
+    print(("PASS " if ok else "FAIL ") + name + ("" if ok else "  " + str(extra)))
+
+
+def sh(cmd, cwd, env=None, check_rc=True):
+    r = subprocess.run(cmd, cwd=cwd, shell=True, capture_output=True, text=True, env=dict(os.environ, **(env or {})))
+    if check_rc and r.returncode:
+        raise RuntimeError(cmd + "\n" + r.stderr)
+    return r
+
+
+def commit(cwd, who, msg):
+    sh("git add -A && git -c user.name='%s' -c user.email=x@y commit -q -m '%s'" % (who, msg), cwd)
+
+
+with tempfile.TemporaryDirectory() as t:
+    sh("git init -q --bare origin.git && git clone -q origin.git w", t, check_rc=False)
+    w = os.path.join(t, "w")
+    sh("git checkout -q -b main && mkdir -p kb/status", w)
+    for f, v in (("kb/status/data.json", "v1"), ("app.js", "code1"), ("mixed.json", "d1")):
+        open(os.path.join(w, f), "w").write(v)
+    commit(w, "samueltlee", "base")
+    sh("git push -q origin main && git push -q origin main:refs/tags/ci-pin-status-green", w)
+    open(os.path.join(w, "kb/status/data.json"), "w").write("v2")
+    open(os.path.join(w, "kb/status/newbot.json"), "w").write("new")
+    commit(w, "github-actions[bot]", "load")
+    open(os.path.join(w, "mixed.json"), "w").write("d2")
+    commit(w, "github-actions[bot]", "load2")
+    open(os.path.join(w, "mixed.json"), "w").write("d3")
+    open(os.path.join(w, "app.js"), "w").write("code2")
+    commit(w, "samueltlee", "human")
+    sh("git push -q origin main", w)
+    # A pull request that also edits the bot's data file (its own change is kept).
+    sh("git checkout -q -b pr HEAD~3", w)
+    open(os.path.join(w, "other.js"), "w").write("pr")
+    commit(w, "samueltlee", "pr")
+    sh("git checkout -q --detach main && git -c user.name=g -c user.email=x@y merge -q --no-ff pr -m merge "
+       "&& git push -q origin HEAD:refs/pull/1/merge", w)
+    sh("git clone -q --depth=1 file://%s/origin.git ci && cd ci && git fetch -q --depth=1 origin refs/pull/1/merge "
+       "&& git checkout -q --detach FETCH_HEAD" % t, t, check_rc=False)
+    ci = os.path.join(t, "ci")
+    r = sh("bash " + SCRIPT, ci, {"GITHUB_EVENT_NAME": "pull_request", "GITHUB_STEP_SUMMARY": ""}, check_rc=False)
+    read = lambda f: open(os.path.join(ci, f)).read() if os.path.exists(os.path.join(ci, f)) else None  # noqa: E731
+    check("exits 0", r.returncode == 0, r.stdout + r.stderr)
+    check("a file only the bot changed since the pin reads its pinned copy", read("kb/status/data.json") == "v1", r.stdout)
+    check("a file the bot added after the pin is set aside", read("kb/status/newbot.json") is None)
+    check("a file a person also changed since the pin is left as is", read("mixed.json") == "d3")
+    check("code a person changed is left as is", read("app.js") == "code2")
+    check("the pull request's own file is left as is", read("other.js") == "pr")
+
+    sh("git clone -q --depth=1 -b main file://%s/origin.git live" % t, t, check_rc=False)
+    live = os.path.join(t, "live")
+    r = sh("bash " + SCRIPT, live, {"CPL_LIVE_DATA": "1", "GITHUB_STEP_SUMMARY": ""}, check_rc=False)
+    check("the live check (CPL_LIVE_DATA=1) changes nothing",
+          r.returncode == 0 and open(os.path.join(live, "kb/status/data.json")).read() == "v2")
+
+    sh("git push -q origin :refs/tags/ci-pin-status-green", w)
+    sh("git clone -q --depth=1 -b main file://%s/origin.git nopin" % t, t, check_rc=False)
+    nopin = os.path.join(t, "nopin")
+    r = sh("bash " + SCRIPT, nopin, {"GITHUB_STEP_SUMMARY": ""}, check_rc=False)
+    st = sh("git status --porcelain", nopin).stdout
+    check("FAIL-OPEN: with no pin it exits 0, says so, and leaves the tree untouched",
+          r.returncode == 0 and "no status pin yet" in r.stdout and st == "", (r.stdout, st))
+
+js = open(os.path.join(ROOT, ".github", "workflows", "js-tests.yml")).read()
+live_wf = open(os.path.join(ROOT, ".github", "workflows", "live-data-checks.yml")).read()
+uses = [m.start() for m in re.finditer(r"scripts/pin_status_data\.sh", js)]
+suite_at, lints_at = js.index("\n  suite:\n"), js.index("\n  lints:\n")
+check("js-tests.yml runs the pin in the suite job only, and a failure there never fails the shard",
+      len(uses) == 1 and suite_at < uses[0] < lints_at and "bash scripts/pin_status_data.sh || true" in js)
+sparse = lambda s, at: s[s.index("sparse-checkout: |", at):s.index("- uses: actions/setup-node", s.index("sparse-checkout: |", at))]  # noqa: E731
+check("a pull request labeled live-data reads the live data (the fix for a test that expects new data can pass)",
+      "contains(github.event.pull_request.labels.*.name, 'live-data') && '1' || ''" in js[suite_at:lints_at]
+      and "CPL_LIVE_DATA:" in js[suite_at:lints_at])
+check("the live suite checks out exactly what the PR suite does",
+      sparse(js, suite_at) == sparse(live_wf, live_wf.index("\n  suite:\n")))
+check("the live check moves the pin only after every shard passed",
+      "if: needs.suite.result == 'success'" in live_wf and "refs/tags/ci-pin-status-green" in live_wf)
+watch = open(os.path.join(ROOT, ".github", "workflows", "workflow-failure-watch.yml")).read()
+check("the Workflow failure watch raises an issue when the live check fails", '- "Live data checks"' in watch)
+merge = open(os.path.join(ROOT, "scripts", "cobix_merge.py")).read()
+check("a red live check never gates a merge (cobix_merge reads js-tests.yml for a red main)",
+      "workflows/js-tests.yml/runs" in merge and "live-data-checks" not in merge)
+
+print("pin_status_data_test.py: %d/%d checks passed" % (sum(results), len(results)))
+sys.exit(0 if all(results) else 1)

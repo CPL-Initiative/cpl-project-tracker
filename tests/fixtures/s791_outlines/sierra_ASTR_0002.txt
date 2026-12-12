@@ -1,0 +1,48 @@
+# Sierra ASTR_0002 (trial 48627014345): the page's first line, then Catalog Description to General Education Information, as the trial filed it
+{"id":"1"}
+Catalog Description
+
+Hours: 54 lecture
+Description: General principles and fundamental facts of astronomy associated with planetary systems. Includes historical developments of planetary astronomy, basic principles of planetary system observations and analysis, and general concepts for interpreting the night sky with charts and almanacs. Particular detail given to the formation, evolution, and current condition of the Sun and Solar System, as well as current knowledge of other planetary systems. (CSU, UC)
+
+Course Student Learning Outcomes
+CSLO #1: Demonstrate knowledge and skill in Observational Astronomy, showing correlation between the observable sky to events in the cosmos.
+CSLO #2: Analyze basic science and core physics, to discover how they apply to astronomy.
+CSLO #3: Apply concepts from planetary astronomy to investigate the types of different planetary classes and other objects in the solar system.
+CSLO #4: Explain the basic concepts of solar physics - the sun's method of energy production, its anatomy, solar phenomena, and life history.
+Effective Term
+
+Fall 2025
+
+Course Type
+
+Credit - Degree-applicable
+
+Contact Hours
+
+54
+
+Outside of Class Hours
+
+108
+
+Total Student Learning Hours
+
+162
+
+Course Objectives
+
+I. Overview of Astronomy; Scales of the Universe
+II. Terminology, Seasons and the Motions of the Moon
+III. Historical Developments in Planetary Astronomy
+IV. Physical Principles Relevant to the Science of Planetary Systems
+V. Telescopes, Observatories, and Spacecraft
+VI. Overview of the Solar System and its Formation
+VII. The Geology and Atmospheres of the Terrestrial Planets
+VIII. The Jovian Giants and Their Satellites
+IX. Meteors, Asteroids, Comets, and Dwarf Planets
+X. Planets around other stars
+XI. The Sun
+XII. Life on other Planetary Objects
+
+General Education Information

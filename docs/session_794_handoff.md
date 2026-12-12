@@ -204,3 +204,106 @@ next checkpoint's memory-rows migration carries it. This section's PR is #4586 (
 `test` passes).
 
 Let go: no PR subscription, check-in or artifact watch was taken. The queue lock is released at the end.
+
+**The 10:13Z firing.** Took the queue lock as `S794n 2026-12-11T10:13Z` (the 09:12Z firing had released it). No
+session was live: the newest PR update was COBIx's verdict on #4586 at 09:45Z, and the runs in flight were the 09:12Z
+firing's own. The dashboard needed no dispatch (48724526841). `main` was green at `c764249e`.
+
+**The nine label runs cannot pass; they need `main` merged in, and the firing was refused that step.** Each PR's
+test-merge ref still joins the head to `main` as it stood when the head was pushed, before #4584 fixed `main`
+(#4564: `729ccc79` on `d20dbe4a` of 04:52Z; #4557: `517010d8` on `8e95b95f` of 00:59Z; #4580: `95bd6027` on
+`66793f1e`; #4552: `327a29a7` on `ed5e3a5f`). Reading the PR does not move the ref. Run 48754094474 on #4564 checked
+out `729ccc79` and failed `exhibits_review_list.test.js`; run 48754082106 on #4557 failed
+`commons_status_build_test.py` (164 of 165). #4564's head with `c764249e` merged in passes the exhibits test 22 of 22
+locally. The fix is one merge of `main` into #4552, #4557, #4558, #4562, #4563, #4564, #4567, #4580 and #4581; COBIx's
+verdict carries over a head that only merges `main`. The permission check refused it, so it was not done and not
+routed around. **For Sam's morning, once per number:**
+`gh api -X PUT repos/cpl-initiative/cpl-project-tracker/pulls/<n>/update-branch`, or the Update branch button. Sam has
+a notification; COBIx has issue #3358, comment 7617169964. The hunt row
+`hunt-queue-cleared-prs-wait-on-fresh-test-s794n` carries it, owner Sam. The seven stale runs still queued were left
+to run: this firing did not start them.
+
+**Where the others stand (10:19Z).** #4586 is cleared on `137ed38d`, green and `clean`; the merge workflow's run
+48761009414 was queued behind the test runs. #4559, #4579 and #4566 hold today's `main` and wait on runs 48754254135,
+48754283364 and 48754399594, last in the runner queue. Two runs work at a time and ten were queued. Drafts unchanged:
+#4568, #4569, #4565, #4535.
+
+**COR waves w2a and w2b, live SELECT (the handoff's priority 3).** Every id range on the nine receipts is whole in
+`public.course_outcomes`, one college to a range: w2a San Bernardino Valley 827, Southwestern 819, American River
+1,543, Sacramento City 1,104, Cosumnes River 900, Folsom Lake 620 (5,813); w2b Santa Rosa Junior 2,256, Grossmont
+1,457, El Camino 1,282 (4,995). 10,808 rows; the table holds 129,578. The receipts sit on
+`cor-wave-receipts/w2a-48716583029` and `cor-wave-receipts/w2b-48720928723` with no pull request (COBIx opens it), and
+El Camino's 137 and Grossmont's 15 skipped rows carry no reason: hunt row `hunt-courses-cor-wave-w2-receipts-no-pr`,
+owner COBIx.
+
+**Chaffey.** The full read, run 48755220313, was in progress at 10:19Z (its read job began at 09:57Z). Nothing is
+loaded. The next firing reads its result, then the dry-run load.
+
+**Not run.** The page finder and lookup, rereads, the Calbright `.apply` PR (it follows #4559), steps 6 to 10 and the
+step-12 stamp: with two runners working through thirteen queued runs, the firing started nothing behind them.
+
+**For the next firing, in order:** (1) if the nine branches now hold `main`, let the workflow land them; if not, they
+wait on Sam. (2) After #4586 merges, rebase this section's PR onto `main` and mark it ready. (3) Chaffey's read
+result and load. (4) After #4559's apply, Calbright's `.apply` PR.
+
+Mode: single (13 cleared PRs to land, 1 outline host with 883 pages in flight, 0 program captures started; one session
+because the night's work was landing and every runner was taken). Serving model: not measured: no get_session;
+configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 10:13-10:25 UTC by the sandbox clock.
+Collected: 0/0 rows; outline rows 0 (10,808 wave rows verified live). Substantive PRs merged: 0. Waiting on COBIx:
+none new (#4566 @ 52f3e056 stands from 09:12Z). Hunt rows added: 1, and 2 updated.
+
+Memory: one more row for the next checkpoint's memory-rows migration, beside `m-collection-s794n-1`:
+`m-collection-s794n-2`, "S794n night, 10:13Z firing of Dec 11: nine cleared PRs fail on stale test-merge refs and need
+main merged in (refused to the firing); COR waves w2a and w2b verified live, 10,808 rows."
+
+Let go: no PR subscription, check-in or artifact watch was taken. The queue lock is released at the end.
+
+**The 12:12Z firing.** Took the queue lock as `S794n 2026-12-11T12:12Z` (free; no 11:12Z firing left a record). No
+session was live at the start: the newest PR update was #4569 at 11:39Z and no run was in flight. A worker restart
+stopped this firing from about 12:20Z to 13:29Z; by then the day session was live (#4590 at 13:13Z, #4591 at 13:22Z),
+so the firing finished what it had in flight and started nothing new. The lock stayed held through the gap, so the
+13:12Z firing stood down.
+
+**Chaffey is loaded: 1,758 rows.** The full read (run 48755220313) answered HTTP 200 on 883 of 883 courses: 875 print
+SLOs, 8 BUSTEC courses print objectives only, 2,999 SLO lines, 8,228 objectives, 684 ACES-ILO lines split out, 6
+Historical entries skipped. Standing test 28 of 28, dry run 1,758 rows, 0 live rows before. Load run 48780886478
+inserted 1,758 (875 SLO, 883 objective; ids 142234 to 143991), kept 0. Live SELECT at 13:29Z: the same 1,758;
+`course_outcomes` holds 131,336. Undo: the receipt's `rollback`. The receipt, the read and the removal of the stale
+"objectives only" verdict from `kb/course_outcomes/queue.json` are draft **#4592**. The `.load` run line says the
+0-row read was at 12:33Z; it was about 12:16Z (a misread clock, corrected on the receipt).
+
+**The load turned `main` red.** `tests/commons_clarity_units.test.js` used Chaffey as its college with no outlines
+loaded; the Commons rebuild at 12:35Z (`7bc0195e`) picked up the load and check (1) fails. The day session's **#4591**
+(`fixes-main`) repairs the fixture. #4592 merges after it.
+
+**Calbright's apply is cleared and waits on a green `main`.** **#4588** repoints `kb/migrations/.apply` at
+`2026-12-11_s793_calbright_catalog_records.sql`. Fresh pre-read at about 12:16Z: all 10 rows match the guard, 42338
+absent. `test` passed; COBIx: No blockers on `22df0f8f`. It is left a draft because a red `main` stops a new data
+write: after #4591 merges, mark it ready, let the workflow merge it, read the migrate run and the post-apply SELECT.
+Then the MUSC unfold delete (after #4581) and VNRS's apply (#4579 merged at 11:01Z).
+
+**Open PRs.** #4587 (the 10:13Z section) is ported into this PR and closed with a pointer. The nine cleared PRs
+(#4552, #4557, #4558, #4562, #4563, #4564, #4567, #4580, #4581) still need `main` merged in; no one had updated a
+branch by 13:30Z (hunt row `hunt-queue-cleared-prs-wait-on-fresh-test-s794n`, owner Sam). #4566 holds COBIx's
+carry-over on `52f3e056` and a failed `test` (lints 3). #4569 and #4590 are the day session's. Drafts unchanged:
+#4568, #4565, #4535.
+
+**Step 12, live reads (13:25Z), not stamped:** headline 20,282 Active programs, 15,789 complete, 118 colleges. Harvest
+row: `{"colleges":118,"catalog_links":118,"cms_links":118,"ppm_links":112,"active_programs":20282,"roep_programs":17671,"coci_compared":17802,"plo_read":17802,"careers_read":16834,"program_courses":88736,"slo_courses":57776}`
+(read before Chaffey's rows counted in the census). The day session holds `kb/status`; it or the next firing stamps.
+
+**Not run:** the page finder and lookup, rereads, a preparation run, steps 6 to 10 (hunt row
+`hunt-collect-s794n-0912z-collection-steps-not-run`, updated). The outline queue's next full read is City College of
+San Francisco (4 parts); today's one full read was Chaffey's.
+
+Mode: single (2 PRs to land, 1 outline host with 883 pages read and due a load, 1 apply due; program lanes not
+counted; one session because the work was one load and one apply). Serving model: not measured: no get_session;
+configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 12:13-13:45 UTC (69 minutes lost to a restart).
+Collected: 1,758/0 rows; outline rows 1,758. Substantive PRs merged: 0. Waiting on COBIx: none (#4588 @ 22df0f8f is
+cleared; #4592 is low-risk data). Hunt rows added: 0, and 2 updated.
+
+Memory: a third row for the next checkpoint's migration, `m-collection-s794n-3`: "S794n night, 12:12Z firing of Dec
+11: Chaffey's outlines loaded, 1,758 rows (875 SLO, 883 objective), receipt course_outcomes_chaffey_48780886478; the
+load turned main red through a Clarity fixture (#4591); Calbright's apply #4588 cleared, waits on green main."
+
+Let go: no PR subscription, check-in or artifact watch was taken. The queue lock is released at the end.
