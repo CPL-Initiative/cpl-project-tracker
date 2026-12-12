@@ -209,7 +209,8 @@ class RetiredKeys(unittest.TestCase):
     def test_keys_are_the_reference_titles(self):
         creds = load("kb/credentials.json")
         cer = b.load_js_object(os.path.join(REPO, "credential_reference_data.js"))
-        self.assertEqual(set(creds), {u["ut"] for u in cer["unified_titles"]})
+        ref = {u["ut"] for u in cer["unified_titles"]}
+        self.assertEqual(set(creds), ref)
 
     def test_retired_file(self):
         ret = load("kb/credentials_retired.json")

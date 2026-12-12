@@ -1,7 +1,7 @@
 ---
 title: "SkyView / the CCR curation interface — lane state"
 created: 2026-08-28
-updated: 2026-09-29
+updated: 2026-12-11
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -68,15 +68,7 @@ Cañada's mojibake label is repaired for display only. "X Credit" folds into "X"
 - *Shared key.* `noteCourse` dedupes on `(code, collegeKey)`, so the 1,322 control numbers that only
   differed by a "Credit" label move again: refused keys fell from 1,761 to 439.
 
-**Swept end to end:** `npm run sweep` drives the served page through every reader
-and curator action — **230 of 231 as of 2026-09-19**. The one failure is
-INHERITED, not this lane's recent work: *"one finger after the pinch still turns
-the sky (the registry is clean)"* fails identically on the parent commit
-(226/227), so a pointer id survives a two-finger spread somewhere older.
-⚠️ **The sweep is not in `js-tests.yml`**, so CI has never gone red for it —
-which is how it stayed unnoticed. Filed as `s278-fable-skyview-pinch-registry`.
-What the sweep observed and did not change is
-[`skyview_backlog` ⑩](../../skyview_backlog.md).
+**Swept end to end** (`npm run sweep`; not in `js-tests.yml`): verbatim in [`ccr_atlas_lessons_archive_2`](../../ccr_atlas_lessons_archive_2.md), *Moved from the lane (S792 checkpoint 2)*.
 
 ⚠️ **`prototype/skyview.html` IS GENERATED — edit `ccr_universe.js` (behavior and
 markup) or `ccr_atlas_v1.html` (CSS), then `python3 prototype/build_ccr_atlas.py`.**
@@ -170,10 +162,9 @@ administration strip, placeholder text, and C-ID/CCN being unhandled. **Read the
 before touching the outline**; they are the kind of rule you only look up once you
 already suspect it, which is why the pointer is here.
 
-## Sam's three rulings of 2026-09-22 — DONE
+## The 2026-09-22 rulings and an emptied discipline
 
-All three built (the statewide ring, the `sierra_guidance` constraint, the phone opening at 65°, S301): verbatim in
-[`ccr_atlas_lessons_archive_2`](../../ccr_atlas_lessons_archive_2.md), *Moved from the lane (S768 checkpoint)*.
+Sam's three rulings of 2026-09-22 are built (S301): [`ccr_atlas_lessons_archive_2`](../../ccr_atlas_lessons_archive_2.md), *S768 checkpoint*.
 
 ⚠️ **"An emptied discipline stays DRAWN" is a BUILDER change, not a renderer
 tweak.** `build_islands()` walks `all_discs`, so an emptied discipline is absent
@@ -182,16 +173,9 @@ emit from, a radius, and a ghost lifetime. ⚠️ Do **not** "fix" it in `island
 — hiding an island whose points are all *filtered off* is deliberate and
 `healShow` depends on it. Two different empties; only one is Sam's.
 
-⚠️ The Pages deploy prunes `docs/`, so a sheet is handed over as an artifact
-link, never a github.io URL.
+⚠️ The Pages deploy prunes `docs/`: hand a sheet over as an artifact link.
 
-**UI pass (S351).** AA, targets and the keyboard hold at all 11 routes, and the sweep passes 233 of 233
-(with the description shards built: `python3 kb/_build_ccr_universe.py --shards-only`; without them its
-description check fails for that reason alone). First Light: the template's component rules carry no raw hex.
-The status chips read `--chip-<role>` and `--chip-<role>-edge` by day and at night, and text on a cobalt or
-seal-blue fill writes `var(--on-accent)`. White on the night canvas's `#7DA1D4` read 2.65:1 on the member-row
-hover, Put back's hover and the pressed Night word; no route reaches those states. Guard:
-`tests/ccr_skyview_first_light.test.js`.
+**UI pass (S351)** (guard `tests/ccr_skyview_first_light.test.js`): verbatim in [`ccr_atlas_lessons_archive_2`](../../ccr_atlas_lessons_archive_2.md), *Moved from the lane (S792 checkpoint 2)*.
 
 ## NEXT
 

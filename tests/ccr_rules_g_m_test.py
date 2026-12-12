@@ -440,8 +440,10 @@ with tempfile.TemporaryDirectory() as tmp:
     unguarded = json.loads(json.dumps(courses0))
     for c, r in md_all:
         unguarded[c]["discipline"] = r["discipline"]
-    check("(real) without the guard, M's moves would flip Commercial Music's most common code to MUSI",
-          cm_modal(courses0) in (None, "MUSC") and cm_modal(unguarded) == "MUSI", (cm_modal(courses0), cm_modal(unguarded)))
+    # Since the MUSC unfold (S793, 2026-12-11) put 22 Commercial Music records under MUSC, M's moves no longer flip
+    # the modal code on the real data; the check above still pins that the guard refuses them.
+    check("(real) Commercial Music's most common code is MUSC or unset, and M's moves leave it MUSC or MUSI",
+          cm_modal(courses0) in (None, "MUSC") and cm_modal(unguarded) in ("MUSI", "MUSC"), (cm_modal(courses0), cm_modal(unguarded)))
     with contextlib.redirect_stdout(io.StringIO()):
         okg = A.apply("G", gd, len(gd), "test", real, out2, True) == 0
         okm = A.apply("M", md, len(md), "test", real, out2, True) == 0

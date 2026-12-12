@@ -1,6 +1,6 @@
 {
  "_scanned_at": "2026-12-11",
- "_registry_synced_at": "2026-12-11T02:48:31Z",
+ "_registry_synced_at": "2026-12-11T19:34:23Z",
  "_disciplines": 247,
  "_official_ccn_prefixes": {
   "ANTH": 50,
@@ -30,7 +30,7 @@
   "SPAN": 0
  },
  "_mid_codes": {
-  "ids": 75506,
+  "ids": 75519,
   "codes": 253,
   "canonical": 151,
   "umbrella": 31,

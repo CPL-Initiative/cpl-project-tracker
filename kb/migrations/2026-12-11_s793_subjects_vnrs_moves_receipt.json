@@ -1,0 +1,344 @@
+{
+ "_what": "Sam's statewide VNRS common-code move (S793): one subject_decision row per approved college and local code, and the unfold dry run it starts.",
+ "migration": "kb/migrations/2026-12-11_s793_subjects_vnrs_moves.sql",
+ "rollback": "kb/migrations/2026-12-11_s793_subjects_vnrs_moves_rollback.sql",
+ "filer": "kb/_subject_unfold.py --subject VNRS",
+ "source_csv": "kb/reference/subjects_statewide_acct_vnrs_musc_2026-12-10.csv",
+ "table": "public.kb_curation",
+ "fields": {
+  "subject_decision": 25
+ },
+ "shape": "INSERT-only cohort, ON CONFLICT (course_id, field) DO NOTHING",
+ "cohort_reviewer_email": "subjects-s793@bot",
+ "decided_by": "Sam",
+ "decided_at": "2026-12-11",
+ "approval": "Sam, 2026-12-10 5:54 PM PT (CLEAR) and 5:59 PM PT (named MIXED), relayed by the Subjects bot; confirmed by Sam himself in session S793, 2026-12-11 (his own words, quoted in the filer)",
+ "status": "not applied",
+ "rows": 25,
+ "rows_md5": "b76d5b8d196c584a226da3cbea803470",
+ "rows_md5_rule": "md5 of each row's course_id, a tab and its value, joined by newline, in course_id order",
+ "before_value": "None: INSERT only. No key had a college decision on main's kb/status/subject_decisions.json; the code read the statewide filing or a COBI pick (each row's value.was). A key a person saves first keeps their row and is named as skipped on the apply receipt.",
+ "moves": [
+  {
+   "key": "SUBJ:antelope_valley|VN|credit",
+   "college": "Antelope Valley College",
+   "code": "VN",
+   "printed_name": "Vocational Nursing",
+   "class": "CLEAR",
+   "was": "NRSR",
+   "now": "VNRS",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:bakersfield|VNRS|credit",
+   "college": "Bakersfield College",
+   "code": "VNRS",
+   "printed_name": "Vocational Nursing",
+   "class": "CLEAR",
+   "was": "NRSR",
+   "now": "VNRS",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 1
+  },
+  {
+   "key": "SUBJ:chaffey|NURVN|credit",
+   "college": "Chaffey College",
+   "code": "NURVN",
+   "printed_name": "Nursing: Vocational",
+   "class": "CLEAR",
+   "was": "NRSR",
+   "now": "VNRS",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 2
+  },
+  {
+   "key": "SUBJ:city_of_san_francisco|VOCN|credit",
+   "college": "City College of San Francisco",
+   "code": "VOCN",
+   "printed_name": "Vocational Nursing - Licensed",
+   "class": "CLEAR",
+   "was": "NRSR",
+   "now": "VNRS",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:college_of_the_desert|NVN|credit",
+   "college": "College of the Desert",
+   "code": "NVN",
+   "printed_name": "Nursing, Vocational",
+   "class": "CLEAR",
+   "was": "NRSR",
+   "now": "VNRS",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:college_of_the_desert|VN|credit",
+   "college": "College of the Desert",
+   "code": "VN",
+   "printed_name": "Vocational Nursing",
+   "class": "CLEAR",
+   "was": "NRSR",
+   "now": "VNRS",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:copper_mountain|VN|credit",
+   "college": "Copper Mountain College",
+   "code": "VN",
+   "printed_name": "Vocational Nursing",
+   "class": "CLEAR",
+   "was": "NRSR",
+   "now": "VNRS",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:crafton_hills|VNUR/N|whole",
+   "college": "Crafton Hills College",
+   "code": "VNUR/N",
+   "printed_name": "Vocational Nursing (Noncredit)",
+   "class": "CLEAR",
+   "was": null,
+   "now": "VNRS",
+   "band": "whole",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:crafton_hills|VNUR|whole",
+   "college": "Crafton Hills College",
+   "code": "VNUR",
+   "printed_name": "Vocational Nursing",
+   "class": "CLEAR",
+   "was": null,
+   "now": "VNRS",
+   "band": "whole",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:cuesta|LVN|credit",
+   "college": "Cuesta College",
+   "code": "LVN",
+   "printed_name": "Licensed Vocational Nursing",
+   "class": "CLEAR",
+   "was": "NRSR",
+   "now": "VNRS",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:imperial_valley|VN|credit",
+   "college": "Imperial Valley College",
+   "code": "VN",
+   "printed_name": "Nursing: Vocational",
+   "class": "CLEAR",
+   "was": "NRSR",
+   "now": "VNRS",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:lassen|VN|credit",
+   "college": "Lassen College",
+   "code": "VN",
+   "printed_name": "Licensed Vocational Nursing",
+   "class": "CLEAR",
+   "was": "NRSR",
+   "now": "VNRS",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:long_beach_city|VN|credit",
+   "college": "Long Beach City College",
+   "code": "VN",
+   "printed_name": "Nursing, Vocational Nursing",
+   "class": "CLEAR",
+   "was": "NRSR",
+   "now": "VNRS",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:los_medanos|VONUR|credit",
+   "college": "Los Medanos College",
+   "code": "VONUR",
+   "printed_name": "Nursing - Vocational",
+   "class": "CLEAR",
+   "was": "NRSR",
+   "now": "VNRS",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:madera|LVN|credit",
+   "college": "Madera College",
+   "code": "LVN",
+   "printed_name": "Licensed Vocational Nursing",
+   "class": "CLEAR",
+   "was": "NRSR",
+   "now": "VNRS",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:mendocino|LVN|credit",
+   "college": "Mendocino College",
+   "code": "LVN",
+   "printed_name": "Licensed Vocational Nursing",
+   "class": "CLEAR",
+   "was": "NRSR",
+   "now": "VNRS",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:merced|VOCN|credit",
+   "college": "Merced College",
+   "code": "VOCN",
+   "printed_name": "Vocational Nursing",
+   "class": "CLEAR",
+   "was": "NRSR",
+   "now": "VNRS",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:modesto_junior|VOCNR|credit",
+   "college": "Modesto Junior College",
+   "code": "VOCNR",
+   "printed_name": "Nursing",
+   "class": "MIXED",
+   "was": "NRSR",
+   "now": "VNRS",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:porterville|VNRS|credit",
+   "college": "Porterville College",
+   "code": "VNRS",
+   "printed_name": "Vocational Nursing",
+   "class": "CLEAR",
+   "was": "NRSR",
+   "now": "VNRS",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:rio_hondo|VN|credit",
+   "college": "Rio Hondo College",
+   "code": "VN",
+   "printed_name": "Nursing-Vocational",
+   "class": "CLEAR",
+   "was": "NRSR",
+   "now": "VNRS",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:riverside_city|NVN|credit",
+   "college": "Riverside City College",
+   "code": "NVN",
+   "printed_name": "Nursing LVN",
+   "class": "CLEAR",
+   "was": "NRSR",
+   "now": "VNRS",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:sacramento_city|VN|credit",
+   "college": "Sacramento City College",
+   "code": "VN",
+   "printed_name": "Vocational Nursing",
+   "class": "CLEAR",
+   "was": "NRSR",
+   "now": "VNRS",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:santa_barbara_city|VN|credit",
+   "college": "Santa Barbara City College",
+   "code": "VN",
+   "printed_name": "Vocational Nursing",
+   "class": "CLEAR",
+   "was": "NRSR",
+   "now": "VNRS",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:shasta|VOCN|credit",
+   "college": "Shasta College",
+   "code": "VOCN",
+   "printed_name": "Vocational Nursing",
+   "class": "CLEAR",
+   "was": "NRSR",
+   "now": "VNRS",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  },
+  {
+   "key": "SUBJ:southwestern|VN|credit",
+   "college": "Southwestern College",
+   "code": "VN",
+   "printed_name": "Vocational Nursing",
+   "class": "CLEAR",
+   "was": "NRSR",
+   "now": "VNRS",
+   "band": "credit",
+   "noncredit_courses_left_on_their_band": 0
+  }
+ ],
+ "undo_all": "kb/migrations/2026-12-11_s793_subjects_vnrs_moves_rollback.sql deletes the cohort's VNRS subject_decision rows and nothing else.",
+ "proof": "select count(*) from public.kb_curation where reviewer_email = 'subjects-s793@bot' and value::jsonb->>'common_code' = 'VNRS'; then kb/_sync_subject_decisions.py carries them into kb/status/subject_decisions.json.",
+ "unfold_dry_run": {
+  "codes_moved": 25,
+  "credit_courses_under_them": 260,
+  "courses_in_folds_of_another_discipline": 125,
+  "fates": {
+   "unfold": 70,
+   "stays": 135,
+   "exempt": 55
+  },
+  "reasons": {
+   "exempt: C-ID/CCN on the fold": 6,
+   "exempt: pinned ready": 5,
+   "exempt: top-500": 44,
+   "stays: fold is already Licensed Vocational Nursing": 38,
+   "stays: no M-ID": 9,
+   "stays: singleton: not in a fold": 88
+  },
+  "unfold_ops": {
+   "whole fold move": 13,
+   "split": 18,
+   "whole move": 12,
+   "unmerge": 18
+  },
+  "merge_pointers_to_drop": 30,
+  "folds_moved_whole": 7,
+  "folds_retired": 0,
+  "folds_left_smaller": 41,
+  "references_on_touched_ids": {
+   "articulations": 6,
+   "kb_curation_fields": 65,
+   "merged_into_it": 92,
+   "promotions": 0,
+   "pattern_folds": 0,
+   "blast_radius": 10,
+   "pinned": 0
+  },
+  "gates": {
+   "V2_new_ids_unique_and_free": true,
+   "V3_prefix_is_the_new_code": true,
+   "V5_one_member_one_fate": true,
+   "V6_no_exempt_fold_touched": true,
+   "V7_local_codes_unchanged": true
+  }
+ }
+}

@@ -76,7 +76,7 @@ SESSION = "s793"
 COHORT = "subjects-%s@bot" % SESSION
 DECIDED_AT = "2026-12-11"
 MOVES_CSV = "kb/reference/subjects_statewide_acct_vnrs_musc_2026-12-10.csv"
-TOP567 = "kb/reference/top500_union_567_known_2026-12-10.json"
+TOP567 = "kb/reference/top500_union_567_full_2026-12-11.json"  # the full union (COBIx, cobix/top500-union-567 17eacf9b9)
 PINNED = "kb/reference/mapped_mids.json"
 NOV28 = "kb/alignment_remint_out/2026-11-28/alias_map.json"
 OUT_ROOT = "kb/subject_unfold_out"
@@ -252,6 +252,14 @@ def render_sql(subject, rows):
         "-- %d rows (CLEAR %d, MIXED %d), rows md5 %s. Local subject codes never change; only the common" % (
             n, cls.get("CLEAR", 0), cls.get("MIXED", 0), rows_md5(rows)),
         "-- code a college's code reads. A code's noncredit band is not written.",
+    ] + [
+        # A noncredit local code of its own (Crafton Hills VNUR/N) files whole: it has no common code to be a band of
+        # (COBIx's note on #4579, S794).
+        "-- %s %s (%s) is a noncredit local code of its own\n"
+        "-- (common code before: %s), so it files whole like any other code; it is not a band of %s." % (
+            r["college"], r["code"], r["printed_name"], r["was"] or "none", r["code"].split("/")[0])
+        for r in rows if r["band"] == "whole" and r["code"].endswith("/N")
+    ] + [
         "-- Rule 10: INSERT only, ON CONFLICT (course_id, field) DO NOTHING, under one cohort, reviewer_email %s." % COHORT,
         "-- An add-only load declares a max: any count from 0 to %d loads; a key a person saved first keeps their" % n,
         "-- row, and the runner's apply receipt names it as skipped. No M-ID changes here: the unfold is the dry run",
@@ -652,7 +660,9 @@ def outputs(subject):
                  "_stamp": "awaiting_remint", "_count": len(unfold["alias"]), "aliases": unfold["alias"]}
     return {
         f["forward"]: forward, f["rollback"]: rollback,
-        f["receipt"]: json.dumps(render_receipt(subject, rows, summ), indent=1, ensure_ascii=False) + "\n",
+        # once applied, the receipt keeps the reviewed dry run's summary (the catalog has moved on since)
+        f["receipt"]: json.dumps(render_receipt(subject, rows, read_json(out_dir + "/plan.json")["summary"]
+                                                if applied(out_dir) else summ), indent=1, ensure_ascii=False) + "\n",
         out_dir + "/plan.json": json.dumps(plan, indent=1, ensure_ascii=False) + "\n",
         out_dir + "/alias_map.json": json.dumps(alias_doc, indent=1, ensure_ascii=False) + "\n",
         out_dir + "/report.md": render_report(subject, rows, courses, unfold, summ),
@@ -660,12 +670,32 @@ def outputs(subject):
     }, summ
 
 
+def applied(out_dir):
+    try:
+        return bool(read_json(out_dir + "/alias_map.json").get("_applied_at"))
+    except OSError:
+        return False
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--subject", required=True, choices=("MUSC", "VNRS", "ACCT"))
     ap.add_argument("--check", action="store_true", help="exit 1 when a committed output differs")
+    ap.add_argument("--apply", action="store_true", help="apply the reviewed dry run (kb/_subject_unfold_apply.py)")
+    ap.add_argument("--fresh-read", help="with --apply: the live value of fresh_read.sql, saved as live.json")
     args = ap.parse_args(argv)
+    out_dir = "%s/%s/%s" % (OUT_ROOT, DECIDED_AT, tag(args.subject))
+    if args.apply:
+        import _subject_unfold_apply as A
+        if not args.fresh_read:
+            refuse("--apply needs --fresh-read")
+        counts = A.apply(args.subject, path(out_dir + "/alias_map.json"), args.fresh_read, sys.modules[__name__])[0]
+        print("APPLIED - %s. Next: register the receipt in kb/alias_chain.py ALIAS_MAPS, run kb/_post_apply_chain.py "
+              "and the era-keyed flag builders; after the merge, the pointer delete, then supabase-rekey.yml." % counts)
+        return 0
     files, summ = outputs(args.subject)
+    if applied(out_dir):   # an applied dry run is frozen: only the code-move trio is still rebuilt and checked
+        files = {k: v for k, v in files.items() if not k.startswith(out_dir + "/")}
     if args.check:
         stale = []
         for rel, text in files.items():

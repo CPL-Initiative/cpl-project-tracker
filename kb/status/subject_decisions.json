@@ -3,9 +3,9 @@
  "_rule": "A person's save wins over the catalog, the subject map and any recommendation (r-subject-save-path-kb-curation-sam-2026-11-22). Precedence for a college's code and band: its decision, then a statewide filing, then the subject map, then a recommendation. A credit decision reads the code's credit courses only; whole reads a code COCI lists no course under; nc:<slug> reads the code's noncredit courses in that COCI noncredit category only.",
  "statewide_read": true,
  "totals": {
-  "decisions": 636,
+  "decisions": 652,
   "by_band": {
-   "credit": 81,
+   "credit": 96,
    "nc:citizenship-for-immigrants": 16,
    "nc:courses-for-older-adults": 81,
    "nc:courses-for-persons-with-substantial-disabilities": 25,
@@ -16,9 +16,9 @@
    "nc:parenting": 14,
    "nc:short-term-vocational": 171,
    "nc:uncategorized": 1,
-   "whole": 4
+   "whole": 5
   },
-  "colleges": 99,
+  "colleges": 101,
   "statewide": 1320,
   "courses": 9,
   "unreadable": 0
@@ -157,6 +157,18 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:american_river|MUSM|credit",
+   "college": "american_river",
+   "code": "MUSM",
+   "band": "credit",
+   "local_title": "Music – Specializations in Music",
+   "common_code": "MUSC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-11"
+  },
+  {
    "key": "SUBJ:american_river|TAFILM|credit",
    "college": "american_river",
    "code": "TAFILM",
@@ -179,6 +191,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:antelope_valley|MUSC|credit",
+   "college": "antelope_valley",
+   "code": "MUSC",
+   "band": "credit",
+   "local_title": "Commercial Music",
+   "common_code": "MUSC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-11"
   },
   {
    "key": "SUBJ:antelope_valley|READ|nc:elementary-and-secondary-basic-skills",
@@ -971,6 +995,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:chabot|MURT|credit",
+   "college": "chabot",
+   "code": "MURT",
+   "band": "credit",
+   "local_title": "Music Recording Technology",
+   "common_code": "MUSC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-11"
   },
   {
    "key": "SUBJ:chabot|PEACBTC|credit",
@@ -1777,6 +1813,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:college_of_the_siskiyous|MUSI|credit",
+   "college": "college_of_the_siskiyous",
+   "code": "MUSI",
+   "band": "credit",
+   "local_title": "Music Industry",
+   "common_code": "MUSC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-11"
+  },
+  {
    "key": "SUBJ:columbia|SKLDV|nc:citizenship-for-immigrants",
    "college": "columbia",
    "code": "SKLDV",
@@ -1811,6 +1859,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:cosumnes_river|MUSM|credit",
+   "college": "cosumnes_river",
+   "code": "MUSM",
+   "band": "credit",
+   "local_title": "Music - Specializations in Music",
+   "common_code": "MUSC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-11"
   },
   {
    "key": "SUBJ:crafton_hills|CIS/N|nc:english-as-a-second-language-esl",
@@ -2017,6 +2077,18 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:diablo_valley|MUSX|credit",
+   "college": "diablo_valley",
+   "code": "MUSX",
+   "band": "credit",
+   "local_title": "Music Industry Studies",
+   "common_code": "MUSC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-11"
+  },
+  {
    "key": "SUBJ:east_los_angeles|ACAD PR|nc:elementary-and-secondary-basic-skills",
    "college": "east_los_angeles",
    "code": "ACAD PR",
@@ -2159,6 +2231,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:folsom_lake|MUSM|credit",
+   "college": "folsom_lake",
+   "code": "MUSM",
+   "band": "credit",
+   "local_title": "Music - Specializations in Music",
+   "common_code": "MUSC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-11"
   },
   {
    "key": "SUBJ:folsom_lake|TAFILM|credit",
@@ -2641,6 +2725,18 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:lake_tahoe_community|CMU|credit",
+   "college": "lake_tahoe_community",
+   "code": "CMU",
+   "band": "credit",
+   "local_title": "Commercial Music",
+   "common_code": "MUSC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-11"
+  },
+  {
    "key": "SUBJ:laney|LIS|nc:elementary-and-secondary-basic-skills",
    "college": "laney",
    "code": "LIS",
@@ -2651,6 +2747,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:laney|MUSIC-CM|credit",
+   "college": "laney",
+   "code": "MUSIC-CM",
+   "band": "credit",
+   "local_title": "Commercial Music",
+   "common_code": "MUSC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-11"
   },
   {
    "key": "SUBJ:las_positas|NENG|nc:elementary-and-secondary-basic-skills",
@@ -2795,6 +2903,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:long_beach_city|CMUSIC|credit",
+   "college": "long_beach_city",
+   "code": "CMUSIC",
+   "band": "credit",
+   "local_title": "Music, Commercial",
+   "common_code": "MUSC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-11"
   },
   {
    "key": "SUBJ:long_beach_city|ESLLC|nc:english-as-a-second-language-esl",
@@ -3985,6 +4105,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:monterey_peninsula|MUSC|credit",
+   "college": "monterey_peninsula",
+   "code": "MUSC",
+   "band": "credit",
+   "local_title": "Commercial Music",
+   "common_code": "MUSC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-11"
+  },
+  {
    "key": "SUBJ:moorpark|ESL|nc:english-as-a-second-language-esl",
    "college": "moorpark",
    "code": "ESL",
@@ -4045,6 +4177,18 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:moreno_valley|MIS|whole",
+   "college": "moreno_valley",
+   "code": "MIS",
+   "band": "whole",
+   "local_title": "Commercial Music (Music Industry Studies)",
+   "common_code": "MUSC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-11"
+  },
+  {
    "key": "SUBJ:moreno_valley|SCE|nc:courses-for-older-adults",
    "college": "moreno_valley",
    "code": "SCE",
@@ -4091,6 +4235,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:mt_san_antonio|MUSA|credit",
+   "college": "mt_san_antonio",
+   "code": "MUSA",
+   "band": "credit",
+   "local_title": "Music Audio",
+   "common_code": "MUSC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-11"
   },
   {
    "key": "SUBJ:mt_san_antonio|OAD|nc:courses-for-older-adults",
@@ -4295,6 +4451,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:norco|MIS|credit",
+   "college": "norco",
+   "code": "MIS",
+   "band": "credit",
+   "local_title": "Music Industry Studies",
+   "common_code": "MUSC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-11"
   },
   {
    "key": "SUBJ:north_orange_continuing_education|ACAR|nc:short-term-vocational",
@@ -5173,6 +5341,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:rio_hondo|MUST|credit",
+   "college": "rio_hondo",
+   "code": "MUST",
+   "band": "credit",
+   "local_title": "Music and Integrated Technology",
+   "common_code": "MUSC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-11"
+  },
+  {
    "key": "SUBJ:rio_hondo|NAJ|nc:short-term-vocational",
    "college": "rio_hondo",
    "code": "NAJ",
@@ -5651,6 +5831,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:san_diego_city|MUSC|credit",
+   "college": "san_diego_city",
+   "code": "MUSC",
+   "band": "credit",
+   "local_title": "Music Commercial",
+   "common_code": "MUSC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-11"
   },
   {
    "key": "SUBJ:san_diego_miramar|EDUC|nc:elementary-and-secondary-basic-skills",

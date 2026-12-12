@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 785,
-  "moniker": "SkyKiwi",
+  "session": 794,
+  "moniker": "SkyWren",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_786_handoff.md",
+  "handoff": "docs/session_795_handoff.md",
   "calls": [
     {
       "title": "Correct seven triage titles?",
@@ -87,13 +87,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-09T08:04:43Z",
+  "written_at": "2026-12-11T16:46:15Z",
   "project": "exhibit",
   "next_step": {
-    "title": "The exhibit subject recheck",
-    "text": "Recheck hunt-exhibits-g1346-subject-skip on 2026-12-10: a one-title follow-up filing with current code ENVS."
+    "title": "Sam's Another look rulings",
+    "text": "Pull request 4598 writes his 12 rulings, the Agriculture Safety credential and the ESL Foundations sweep rule; after it merges, give the Agriculture Safety test exception an end date or remove it."
   },
   "changes": [
+    {
+      "at": "2026-12-11T16:45:00Z",
+      "text": "Sam's session 794: Pull request 4597 writes the classifier's counts on every run, and 4598 carries Sam's December 10 Another look rulings; both are cleared and wait on their tests."
+    },
     {
       "at": "2026-12-09T08:05:00Z",
       "text": "Retired the UA Local 342 and Iron Workers no-signal hunt rows at their recheck (PR 4416): the subject-fill worklist reads no credential without a subject, and each title holds a subject live."

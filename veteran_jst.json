@@ -1,11 +1,11 @@
 {
-  "scraped_at": "2026-12-11T02:47:30.168239+00:00",
+  "scraped_at": "2026-12-11T19:22:16.501697+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
   "statewide": {
     "vets": 34565,
-    "jst": 34083,
+    "jst": 34099,
     "star_colleges": 84
   },
   "computed_star_colleges": 84,
@@ -27,7 +27,7 @@
     },
     "City College of San Francisco": {
       "vets": 1326,
-      "jst": 1882,
+      "jst": 1883,
       "star": true
     },
     "San Diego Mesa College": {
@@ -42,7 +42,7 @@
     },
     "Moreno Valley College": {
       "vets": 938,
-      "jst": 1092,
+      "jst": 1099,
       "star": true
     },
     "San Diego Miramar College": {
@@ -52,7 +52,7 @@
     },
     "Bakersfield College": {
       "vets": 431,
-      "jst": 626,
+      "jst": 627,
       "star": true
     },
     "Norco College": {
@@ -177,7 +177,7 @@
     },
     "College of the Canyons": {
       "vets": 413,
-      "jst": 537,
+      "jst": 538,
       "star": true
     },
     "East Los Angeles College": {
@@ -387,7 +387,7 @@
     },
     "Copper Mountain College": {
       "vets": 83,
-      "jst": 85,
+      "jst": 86,
       "star": true
     },
     "Foothill College": {
@@ -517,7 +517,7 @@
     },
     "Gavilan College": {
       "vets": 269,
-      "jst": 138,
+      "jst": 143,
       "star": false
     },
     "Ohlone College": {

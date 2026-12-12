@@ -96,6 +96,7 @@ ALIAS_MAPS = [
     "kb/wexp_remint_out/2026-12-07/alias_map.json",       # 2026-12-07 (WEXP cleanup A1, S777 dry run #4300, applied S779 SkyRosella — stamps: _wexp_remint_from; nine whole M-IDs to WEXP, each keeping its number: BUSI M1091 M10QJ, CDEV M10TB, ELET M10FR, FIRE M1320, ITIS M11PO, REAL M10DR M10DS, THTR M10RN; Sam, Dec 7 5:52 AM PT, Subjects' chat)
     "kb/wexp_remint_out/2026-12-08/alias_map.json",       # 2026-12-08 (WEXP cleanup A2, dry run #4401, applied S784 SkyTakahe — stamps: _wexp_remint_from; CRIM M10HY to WEXP M10HY, kept number, after the A2 unmerge #4345; Sam, Dec 7 5:52 AM PT, Subjects' chat)
     "kb/mapped_remint_out/2026-12-09/alias_map.json",     # 2026-12-09 (the mapped remint, S786, dry run #4443, work order #4419 — stamps: _mapped_remint_split_from; a split, so each id maps to itself: DENT M1105 keeps dental hygiene, nursing/LVN -> NRSR M1298, other -> PHMT M1105; COMP M1038 keeps C++, C -> COMP M1115, C# -> COMP M1116; Sam, Dec 8 5:25 PM PT, Courses chat)
+    "kb/subject_unfold_out/2026-12-11/musc/alias_map.json",  # 2026-12-11 (the MUSC unfold, S793, dry run #4572 — stamps: _subject_unfold_from, awaiting_remint; r-unfold-awaiting-remint-sam-2026-12-11: 9 whole moves MUSI/FMED -> MUSC, 13 splits each mapping to itself with its MUSC part in `splits`; Sam, in session S793, 2026-12-11)
 ]
 
 

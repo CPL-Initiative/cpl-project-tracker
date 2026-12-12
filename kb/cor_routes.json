@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "about": "The course outline of record (COR) routes a person chose, for the CPL Commons view at #collect/outlines-blocked (COR still needed). kb/_cor_still_needed.py reads this file beside the committed facts (the course outline census, each college's outcomes file and the live registry counts in kb/status/commons_data.json) and puts every college in exactly one group. Only the membership no committed file can show lives here: who is on a college, which eLumen tier it sits in, which routes a trial found. Each entry carries its source and date. Edit a group here and rebuild kb/status/commons_data.json (python3 kb/_build_commons_data_status.py).",
-  "updated": "2026-12-07",
+  "updated": "2026-12-10",
   "source": "Sam's spec of 2026-11-29 (session S755), section 3, groups B to G; cpl_memory r-cor-wording-and-cor-still-needed-sam-2026-11-29 and r-elumen-guest-access-as-delegate-sam-2026-11-29",
   "elumen_guest": { "page": "COBI may use eLumen's guest sign-in as Sam's delegate; no other bot may.",
     "source": "Sam, 2026-11-29, 6:10 AM PT (cpl_memory r-elumen-guest-access-as-delegate-sam-2026-11-29); the note that no email asks eLumen for an API still stands", "on": "2026-11-29" },
@@ -57,7 +57,7 @@
       "colleges": [
         { "college": "Palo Verde College", "url": "https://pvc.elumenapp.com/catalog/2025-2026/", "source": "Sam, 2026-11-29 spec, C", "on": "2026-11-29" } ] },
     { "id": "los_rios", "letter": "D", "title": "Los Rios: program-page SLOs read, not loaded",
-      "next": "Load the November 28 read. Its program pages are not official CORs and print no objectives, so each college still needs a COR for its objectives.",
+      "next": "Load the read filed {read_filed_on}. Its program pages are not official CORs and print no objectives, so each college still needs a COR for its objectives.",
       "colleges": [
         { "college": "American River College", "source": "Sam, 2026-11-29 spec, D; read of November 28 (plain reads of program pages)", "on": "2026-11-29" },
         { "college": "Sacramento City College", "source": "Sam, 2026-11-29 spec, D", "on": "2026-11-29" },

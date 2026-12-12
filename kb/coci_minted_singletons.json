@@ -863269,24 +863269,32 @@
       "_subj4_remint_from": "MUSC M10DD",
       "cte": true
     },
-    "MUSI M10GA": {
-      "course_id": "MUSI M10GA",
+    "MUSC M10JM": {
+      "course_id": "MUSC M10JM",
       "common_title": "Electro-Acoustic Ensemble 1",
       "subject": "MUSC",
-      "subject_4letter": "MUSI",
+      "subject_4letter": "MUSC",
       "course_number": "170A",
       "college": "San Diego City College",
       "control_number": "CCC000626766",
       "credit_status": "Credit",
       "typical_units": 1.0,
       "top_code": "1005.00",
-      "discipline": "Music",
+      "discipline": "Commercial Music",
       "discipline_source": null,
       "discipline_confidence": null,
       "discipline_inferred_at": null,
       "_remint_from": "M-ID MUSC 328",
       "_subj4_remint_from": "MUSC M10DE",
-      "cte": true
+      "cte": true,
+      "_subject_unfold_from": "MUSI M10GA",
+      "awaiting_remint": {
+        "since": "2026-12-11",
+        "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+        "scope": "subjects-musc-s793",
+        "from_mid": "MUSI M10GA",
+        "from_fold": "MUSI M1576"
+      }
     },
     "MUSI M10GB": {
       "course_id": "MUSI M10GB",
@@ -863345,24 +863353,32 @@
       "_subj4_remint_from": "MUSC M10DH",
       "cte": true
     },
-    "MUSI M10FZ": {
-      "course_id": "MUSI M10FZ",
+    "MUSC M10JL": {
+      "course_id": "MUSC M10JL",
       "common_title": "Electro-Acoustic Music Composition",
       "subject": "MUSC",
-      "subject_4letter": "MUSI",
+      "subject_4letter": "MUSC",
       "course_number": "260",
       "college": "San Diego City College",
       "control_number": "CCC000626771",
       "credit_status": "Credit",
       "typical_units": 3.0,
       "top_code": "1005.00",
-      "discipline": "Music",
+      "discipline": "Commercial Music",
       "discipline_source": null,
       "discipline_confidence": null,
       "discipline_inferred_at": null,
       "_remint_from": "M-ID MUSC 336",
       "_subj4_remint_from": "MUSC M10DI",
-      "cte": true
+      "cte": true,
+      "_subject_unfold_from": "MUSI M10FZ",
+      "awaiting_remint": {
+        "since": "2026-12-11",
+        "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+        "scope": "subjects-musc-s793",
+        "from_mid": "MUSI M10FZ",
+        "from_fold": "MUSI M1576"
+      }
     },
     "MUSI M10DB": {
       "course_id": "MUSI M10DB",
@@ -864029,24 +864045,32 @@
       "_subj4_remint_from": "MUSC M10ER",
       "cte": true
     },
-    "MUSI M10GE": {
-      "course_id": "MUSI M10GE",
+    "MUSC M10JN": {
+      "course_id": "MUSC M10JN",
       "common_title": "Introduction to Electro-Acoustic Music",
       "subject": "MUSC",
-      "subject_4letter": "MUSI",
+      "subject_4letter": "MUSC",
       "course_number": "160",
       "college": "San Diego City College",
       "control_number": "CCC000626765",
       "credit_status": "Credit",
       "typical_units": 3.0,
       "top_code": "1005.00",
-      "discipline": "Music",
+      "discipline": "Commercial Music",
       "discipline_source": null,
       "discipline_confidence": null,
       "discipline_inferred_at": null,
       "_remint_from": "M-ID MUSC 418",
       "_subj4_remint_from": "MUSC M10ES",
-      "cte": true
+      "cte": true,
+      "_subject_unfold_from": "MUSI M10GE",
+      "awaiting_remint": {
+        "since": "2026-12-11",
+        "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+        "scope": "subjects-musc-s793",
+        "from_mid": "MUSI M10GE",
+        "from_fold": "MUSI M1576"
+      }
     },
     "MUSI M12LQ": {
       "course_id": "MUSI M12LQ",
@@ -864846,24 +864870,32 @@
       "_subj4_remint_from": "MUSC M10GI",
       "cte": true
     },
-    "MUSI M11MU": {
-      "course_id": "MUSI M11MU",
+    "MUSC M11MU": {
+      "course_id": "MUSC M11MU",
       "common_title": "Music Notation & Composition: Sibelius Fundamentals",
       "subject": "MUSC",
-      "subject_4letter": "MUSI",
+      "subject_4letter": "MUSC",
       "course_number": "150C",
       "college": "Antelope Valley College",
       "control_number": "CCC000641010",
       "credit_status": "Credit",
       "typical_units": 3.0,
       "top_code": "1005.00",
-      "discipline": "Music",
+      "discipline": "Commercial Music",
       "discipline_source": null,
       "discipline_confidence": null,
       "discipline_inferred_at": null,
       "_remint_from": "M-ID MUSC 516",
       "_subj4_remint_from": "MUSC M10GJ",
-      "cte": true
+      "cte": true,
+      "_subject_unfold_from": "MUSI M11MU",
+      "awaiting_remint": {
+        "since": "2026-12-11",
+        "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+        "scope": "subjects-musc-s793",
+        "from_mid": "MUSI M11MU",
+        "from_fold": "MUSI M1620"
+      }
     },
     "MUSI M11XL": {
       "course_id": "MUSI M11XL",
@@ -879039,24 +879071,32 @@
       "_subj4_remint_from": "MUST M10AY",
       "cte": true
     },
-    "MUSI M12GY": {
-      "course_id": "MUSI M12GY",
+    "MUSC M12GY": {
+      "course_id": "MUSC M12GY",
       "common_title": "Recording Studio 2",
       "subject": "MUST",
-      "subject_4letter": "MUSI",
+      "subject_4letter": "MUSC",
       "course_number": "142",
       "college": "Rio Hondo College",
       "control_number": "CCC000591523",
       "credit_status": "Credit",
       "typical_units": 3.0,
       "top_code": "1004.00",
-      "discipline": "Music",
+      "discipline": "Commercial Music",
       "discipline_source": "top_code",
       "discipline_confidence": 0.5,
       "discipline_inferred_at": "2026-05-22",
       "_remint_from": "M-ID MUST 152",
       "_subj4_remint_from": "MUST M10AZ",
-      "cte": null
+      "cte": null,
+      "_subject_unfold_from": "MUSI M12GY",
+      "awaiting_remint": {
+        "since": "2026-12-11",
+        "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+        "scope": "subjects-musc-s793",
+        "from_mid": "MUSI M12GY",
+        "from_fold": "MUSI M1435"
+      }
     },
     "MUSC M10DW": {
       "course_id": "MUSC M10DW",
@@ -879496,24 +879536,32 @@
       "_subj4_remint_from": "MUSX M10AL",
       "cte": true
     },
-    "MUSI M10QL": {
-      "course_id": "MUSI M10QL",
+    "MUSC M10QL": {
+      "course_id": "MUSC M10QL",
       "common_title": "Orchestration and Arranging for Digital Instruments",
       "subject": "MUSX",
-      "subject_4letter": "MUSI",
+      "subject_4letter": "MUSC",
       "course_number": "221",
       "college": "Diablo Valley College",
       "control_number": "CCC000589690",
       "credit_status": "Credit",
       "typical_units": 3.0,
       "top_code": "1004.00",
-      "discipline": "Music",
+      "discipline": "Commercial Music",
       "discipline_source": "top_code",
       "discipline_confidence": 0.5,
       "discipline_inferred_at": "2026-05-22",
       "_remint_from": "M-ID MUSX 124",
       "_subj4_remint_from": "MUSX M10AM",
-      "cte": null
+      "cte": null,
+      "_subject_unfold_from": "MUSI M10QL",
+      "awaiting_remint": {
+        "since": "2026-12-11",
+        "rule": "r-unfold-awaiting-remint-sam-2026-12-11",
+        "scope": "subjects-musc-s793",
+        "from_mid": "MUSI M10QL",
+        "from_fold": "MUSI M1590"
+      }
     },
     "MUSC M10EP": {
       "course_id": "MUSC M10EP",

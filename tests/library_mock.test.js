@@ -82,18 +82,25 @@ function load(hash, opts) {
   check("⭐ the three view tabs are buttons, List pressed and the others not",
     tabs.every(Boolean) && tabs[0].getAttribute("aria-pressed") === "true" && tabs[1].getAttribute("aria-pressed") === "false" && tabs[2].getAttribute("aria-pressed") === "false");
   const css = doc.getElementById("lib-css").textContent;
-  check("the tabs take the gold tokens, the pressed one the deeper gold",
-    /var\(--lib-tab-bg\)/.test(css) && /var\(--lib-tab-on\)/.test(css) && /var\(--lib-tab-ink\)/.test(css));
+  // Sam, 2026-12-11: "Yes lose the gold." The tabs are plain words; the pressed one bold with a cobalt bar.
+  const tabCss = (css.match(/\.lib-views button[^{]*\{[^}]*\}/g) || []).join(" ");
+  check("⭐ no gold on the view tabs, resting or pressed: no gold token and no raw hex",
+    !!tabCss && !/lib-tab-|gold|#[0-9A-Fa-f]{3,6}\b/i.test(tabCss) && !/--lib-tab-(bg|on|ink)\s*:/.test(DASH + INDEX), tabCss.slice(0, 300));
+  check("the pressed tab shows by more than color: bold, a bar under it, and aria-pressed",
+    /\.lib-views button\[aria-pressed='true'\]\{[^}]*font-weight:700[^}]*border-bottom-color:var\(--cobalt\)/.test(css));
   const mem = m.root.querySelector("a.lib-memlink");
   check("⭐ Memory is a link to the existing #memory tab, never a second Memory tab",
     !!mem && mem.getAttribute("href") === "#memory" && !m.root.querySelector('[data-view="memory"]'));
 
   // ── One size, the title, the header strip ──
-  check("⭐ one 13px text size, and the title 32px", /--lib-fs:13px/.test(css) && /h2\.lib-h\.lib-top\{[^}]*font-size:32px/.test(css));
-  check("the title is the page's h2 with no line under it", !!m.root.querySelector("h2.lib-h.lib-top") && !/\.lib-top\{[^}]*border-bottom:\s*[1-9]/.test(css));
+  check("⭐ one 13px text size in the root", /--lib-fs:13px/.test(css));
+  const ht = doc.querySelector("#lib-teamhero h2.lib-hero-title");
+  check("the title is Team Library, in the hero above the root, with no gold rule and no welcome line (the Team Library mock, 2026-12-11)",
+    !!ht && ht.textContent === "Team Library" && !m.root.querySelector("h2.lib-h.lib-top") && !doc.querySelector("#lib-teamhero .title-accent") &&
+    !/Your team.s Library/.test(doc.getElementById("lib-teamhero").textContent));
   check("⭐ the header strip is the pale cobalt token on the List and the versions table",
     /\.libl-table thead th\{[^}]*background:var\(--lib-head-bg\)/.test(css) && (css.match(/var\(--lib-head-bg\)/g) || []).length >= 2);
-  ["--lib-tab-bg", "--lib-tab-on", "--lib-tab-ink", "--lib-head-bg"].forEach(function (t) {
+  ["--lib-head-bg"].forEach(function (t) {
     const re = new RegExp(t + ":\\s*#[0-9A-Fa-f]{6}", "g");
     check("the token " + t + " is set in both HTMLs, light and dark", (INDEX.match(re) || []).length === 3 && (DASH.match(re) || []).length === 3);
   });
@@ -111,18 +118,19 @@ function load(hash, opts) {
   check("the box highlights while a file is over it", /\.lib-find\.over/.test(css));
 
   // ── The List ──
-  const heads = Array.prototype.map.call(doc.querySelectorAll("#lib-list thead th"), function (th) { return th.textContent.replace(/\s*[↑↓].*$/, "").trim(); });
+  const heads = Array.prototype.map.call(doc.querySelectorAll("#lib-list thead th"), function (th) { const b = th.querySelector(".libl-sort"); return (b && b.firstChild ? b.firstChild.nodeValue : th.textContent).trim(); });
   check("⭐ the List's columns: Title, Grouped with, Kind, Made for, Status, Updated", heads.join("|") === "Title|Grouped with|Kind|Made for|Status|Updated", JSON.stringify(heads));
   const rowOf = function (t) { return Array.prototype.filter.call(doc.querySelectorAll("#lib-list tbody tr"), function (tr) { return tr.textContent.indexOf(t) >= 0; })[0]; };
   const cell = function (t, i) { return rowOf(t).querySelectorAll("td")[i].textContent.trim(); };
   check("⭐ a piece in no group reads None", cell("Summit film", 1) === "None" && cell("A memo", 1) === "ELL IET CPL");
   check("⭐ a film's Kind reads Video", cell("Summit film", 2) === "Video", cell("Summit film", 2));
-  check("⭐ Public is a tag on the title, never a Status", / · Public/.test(rowOf("Starting Points").querySelector("td").textContent) &&
-    !/Public/.test(cell("Starting Points", 4)) && !/Public/.test(rowOf("A memo").querySelector("td").textContent));
+  check("⭐ In the Public Library or Team only is a tag after the title, never a Status", /In the Public Library/.test(rowOf("Starting Points").querySelector("td .lib-pubtag").textContent) &&
+    !/Public/.test(cell("Starting Points", 4)) && rowOf("A memo").querySelector("td .lib-pubtag").textContent === "Team only");
   check("the title is bold text and no link", !!rowOf("A memo").querySelector("td b.libl-tplain") && !rowOf("A memo").querySelector("td a"));
-  check("row actions: Open, Publish or Unpublish, and Replace with a new version",
-    !!rowOf("A memo").querySelector('[data-baropen="k3"]') && !!rowOf("Starting Points").querySelector('[data-unpub="k1"]') &&
-    !!rowOf("A memo").querySelector('[data-barrep="k3"]'));
+  const words = function (t) { return Array.prototype.map.call(rowOf(t).querySelectorAll(".lib-rowacts > button"), function (b) { return b.firstChild.nodeValue; }).join("|"); };
+  check("row actions on one line: Open, Take off the Public Library or Publish, and Replace file",
+    /^Open\|Publish\|Replace file$/.test(words("A memo")) && /^Open\|Take off the Public Library/.test(words("Starting Points")) &&
+    !!rowOf("A memo").querySelector('[data-barrep="k3"]'), words("A memo") + " / " + words("Starting Points"));
   check("the list says no Not in a project band", !/Not in a project/.test(m.root.textContent));
   check("the quieter top: no count chips and no tool-link row", !m.root.querySelector(".lib-count .lib-chip") && !m.root.querySelector(".lib-tools"));
   check("Rules for the Library is one line that opens", !!m.root.querySelector("details.lib-rules > summary") && /Rules for the Library/.test(m.root.querySelector("details.lib-rules > summary").textContent));
@@ -133,8 +141,10 @@ function load(hash, opts) {
   click(m.w, rowOf("A memo").querySelector('[data-baropen="k3"]'));
   await settle();
   const bar = doc.getElementById("lib-bar");
-  check("⭐ Open puts the piece in the bottom bar", !!bar && /A memo/.test(doc.getElementById("lib-bar-t").textContent));
-  check("the bar's grip resizes it and says so", !!bar && bar.querySelector("[data-bargrip]").getAttribute("role") === "separator" && bar.querySelector("[data-bargrip]").getAttribute("tabindex") === "0");
+  check("⭐ Open puts the piece in the section under the list", !!bar && /A memo/.test(doc.getElementById("lib-bar-t").textContent));
+  check("the section has no grip and is never fixed over the list", !!bar && !bar.querySelector("[data-bargrip]") &&
+    /#library-root \.lib-bbar,#library-root \.lib-fbar\{position:static;/.test(css));
+  check("its head: Back to list, the step and the title, Close", !!bar.querySelector('.lib-bback [data-barback="k3"]') && /^Details/.test(doc.getElementById("lib-bar-t").textContent));
   check("⭐ an unpublished piece carries the team note", !!bar && /Team only until published\. People need the phrase to open it\./.test(bar.textContent));
   check("the bar offers Close, Open full page and Copy link", !!bar.querySelector('[data-barclose="k3"]') && !!bar.querySelector('[data-barfull="k3"]') && !!bar.querySelector("[data-barcopy]"));
   check("Copy link is blue with no underline", /\.lib-copy\{[^}]*text-decoration:none/.test(css));
@@ -148,7 +158,7 @@ function load(hash, opts) {
   check("⭐ and says Link copied to clipboard, in a status region", !!toast && toast.textContent === "Link copied to clipboard" && toast.getAttribute("role") === "status");
   check("the toast clears after about two seconds", /toastTimer = setTimeout\(function \(\) \{ toast\.textContent = ""; \}, 2000\)/.test(SRC));
   click(m.w, bar.querySelector('[data-barfull="k3"]'));
-  check("Open full page opens the taller bar on top", !!doc.getElementById("lib-full") && !!doc.getElementById("lib-bar"));
+  check("Open full page shows the piece in a section beside the details", !!doc.getElementById("lib-full") && !!doc.getElementById("lib-bar"));
   click(m.w, doc.getElementById("lib-full").querySelector("[data-fullclose]"));
   check("its Close returns to the bar", !doc.getElementById("lib-full") && !!doc.getElementById("lib-bar"));
 

@@ -1,0 +1,113 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-11_s792_cpl_memory_rows.sql",
+ "name": "s792_cpl_memory_rows",
+ "version": "20261211200216",
+ "sha256": "436f6b5ce5e94577439a64e6c567e962159358cf543b57f597e193b533d24c23",
+ "run": "48862975318",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.cpl_memory": 11
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.cpl_memory": "public.cpl_memory_backup_m20261211200216"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source",
+  "declared_max": {
+   "public.cpl_memory": {
+    "max": 11,
+    "key": [
+     "slug"
+    ],
+    "literal_rows": 11
+   }
+  },
+  "max_note": "add-only: any count from 0 to the max loads; each skipped row is named with its reason under load.skipped; rows past the max went to public.load_overflow, never the live table, and are named under load.overflow"
+ },
+ "status": 201,
+ "response": "[{\"migrate_report\":{\"max\":{\"public.cpl_memory\":11},\"loaded\":{\"public.cpl_memory\":11},\"skipped\":[],\"inserted\":[{\"key\":{\"slug\":\"r-check-generated-scope-sam-2026-12-10\"},\"table\":\"public.cpl_memory\"},{\"key\":{\"slug\":\"r-low-risk-pr-merges-on-green-no-ready-line-sam-2026-12-10\"},\"table\":\"public.cpl_memory\"},{\"key\":{\"slug\":\"r-skip-superseded-main-js-runs-sam-2026-12-10\"},\"table\":\"public.cpl_memory\"},{\"key\":{\"slug\":\"r-withhold-unlinked-video-drafts-sam-2026-12-10\"},\"table\":\"public.cpl_memory\"},{\"key\":{\"slug\":\"r-db-writes-through-migrations-only-sam-2026-12-10\"},\"table\":\"public.cpl_memory\"},{\"key\":{\"slug\":\"r-funding-p2-gated-on-published-measure-sam-2026-12-10\"},\"table\":\"public.cpl_memory\"},{\"key\":{\"slug\":\"r-commons-dash-clarity-redesign-sam-2026-12-10\"},\"table\":\"public.cpl_memory\"},{\"key\":{\"slug\":\"r-dash-path-to-2030-goal-rows-by-activity-sam-2026-12-10\"},\"table\":\"public.cpl_memory\"},{\"key\":{\"slug\":\"p-programs-machine-staged-files-unreachable-s792\"},\"table\":\"public.cpl_memory\"},{\"key\":{\"slug\":\"p-retired-titles-shrink-commons-floor-s792\"},\"table\":\"public.cpl_memory\"},{\"key\":{\"slug\":\"m-cpl-memory-insert-caps-test-s792\"},\"table\":\"public.cpl_memory\"}],\"overflow\":[]}}]",
+ "load": {
+  "max": {
+   "public.cpl_memory": 11
+  },
+  "loaded": {
+   "public.cpl_memory": 11
+  },
+  "skipped": [],
+  "inserted": [
+   {
+    "key": {
+     "slug": "r-check-generated-scope-sam-2026-12-10"
+    },
+    "table": "public.cpl_memory"
+   },
+   {
+    "key": {
+     "slug": "r-low-risk-pr-merges-on-green-no-ready-line-sam-2026-12-10"
+    },
+    "table": "public.cpl_memory"
+   },
+   {
+    "key": {
+     "slug": "r-skip-superseded-main-js-runs-sam-2026-12-10"
+    },
+    "table": "public.cpl_memory"
+   },
+   {
+    "key": {
+     "slug": "r-withhold-unlinked-video-drafts-sam-2026-12-10"
+    },
+    "table": "public.cpl_memory"
+   },
+   {
+    "key": {
+     "slug": "r-db-writes-through-migrations-only-sam-2026-12-10"
+    },
+    "table": "public.cpl_memory"
+   },
+   {
+    "key": {
+     "slug": "r-funding-p2-gated-on-published-measure-sam-2026-12-10"
+    },
+    "table": "public.cpl_memory"
+   },
+   {
+    "key": {
+     "slug": "r-commons-dash-clarity-redesign-sam-2026-12-10"
+    },
+    "table": "public.cpl_memory"
+   },
+   {
+    "key": {
+     "slug": "r-dash-path-to-2030-goal-rows-by-activity-sam-2026-12-10"
+    },
+    "table": "public.cpl_memory"
+   },
+   {
+    "key": {
+     "slug": "p-programs-machine-staged-files-unreachable-s792"
+    },
+    "table": "public.cpl_memory"
+   },
+   {
+    "key": {
+     "slug": "p-retired-titles-shrink-commons-floor-s792"
+    },
+    "table": "public.cpl_memory"
+   },
+   {
+    "key": {
+     "slug": "m-cpl-memory-insert-caps-test-s792"
+    },
+    "table": "public.cpl_memory"
+   }
+  ],
+  "overflow": []
+ },
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}

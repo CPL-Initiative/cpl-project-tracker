@@ -429,7 +429,7 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
       flat(R.querySelector("header h1")) === "Funding Follow-up Dashboard" && !/CSM Workspace/.test(flat(R)) && /#csm-workspace/.test(FUND));
     check("5f2: the Action center heading and the four-column board are gone; the metrics and the menu carry every count",
       !/Action center/.test(flat(R)) && !R.querySelector(".board") && !R.querySelector("[data-stage]") && !/Where the \d+ stand/.test(flat(R)) &&
-      R.querySelectorAll("header .metric").length === 7 && R.querySelectorAll("#cw-view option").length === 11);
+      R.querySelectorAll("header .metric").length === 7 && R.querySelectorAll("#cw-view option").length === 12);
     const open = () => R.querySelector('header [data-fund="open"]'), dr = () => R.querySelector("#cw-fund");
     check("5f3: Implementation Funding in the header is a word that opens a drawer, closed at first",
       !!open() && open().tagName === "BUTTON" && open().getAttribute("aria-expanded") === "false" && open().getAttribute("aria-controls") === "cw-fund" && dr().hidden);
@@ -716,7 +716,7 @@ check("9k: the noncredit attestation's review carries the same field and the sam
   /data-role="' \+ kind \+ '"/.test(SRC) && /\(state\.roles \|\| \{\}\)\[gid\(r\.key, kind\)\]/.test(SRC) &&
   /"Accepted the " \+ what \+ "; the acceptance email opened to copy\." \+ \(role \?/.test(SRC));
 check("9g: the funding tab answers Accept and Deny with the re-read, never a bare true",
-  /accept: function \(kind, key\) \{[\s\S]*?return Promise\.resolve\(p\)\.then\(function \(\) \{\s*return \{ ok: kind === "nc" \? ncAttestStanding\(ncAttestOf\(key\)\) : !!ELIG\.optin\[key\] \};/.test(FUND)
+  /accept: function \(kind, key\) \{[\s\S]*?return Promise\.resolve\(p\)\.then\(function \(\) \{\s*return \{ ok: nc \? ncAttestStanding\(ncAttestOf\(ref\)\) : !!ELIG\.optin\[key\] \};/.test(FUND)
   && /return CSM_ACT\[action\]\(kind, key\);/.test(FUND));
 
 // ── 10. The emails that are due (issue 2967, item 3): the email each college is due, and Sent drops it ─────────────────
@@ -939,7 +939,7 @@ check("9g: the funding tab answers Accept and Deny with the re-read, never a bar
   const pairs = keys.map((k) => { const m = /\((\d+)\)$/.exec(opt(k).textContent); pick(k);
     return { k, n: m ? parseInt(m[1], 10) : -1, got: parseInt(flat(root.querySelector(".showing b")), 10) }; });
   check("14a: ⭐ every label's count is the length of the list it opens (" + pairs.map((p) => p.k + " " + p.n + "/" + p.got).join("; ") + ")",
-    pairs.length === 11 && pairs.every((p) => p.n === p.got));
+    pairs.length === 12 && pairs.every((p) => p.n === p.got));
   const nOf = (k) => pairs.find((p) => p.k === k).n;
   check("14b: the counts are real figures here, not all zero", nOf("all") > 100 && nOf("emails") > 0 && nOf("notyet") > 0);
   // The lists are the seven stages (2026-11-13, after "the filters are many and the accuracy seems few"): these pin the divisions.
@@ -983,8 +983,9 @@ check("9g: the funding tab answers Accept and Deny with the re-read, never a bar
   check("14x-a: the menu has two groups: Stages, Look up",
     groups().map((g) => g.getAttribute("label").replace(/ \(.*$/, "")).join() === "Stages,Look up");
   check("14x-b: Stages holds Every stage and the seven in order", vals(groups()[0]) === "open,notyet,partreview,nolead,ncreview,held,ready,qual");
-  check("14x-c: Look up holds three lists and no other (Malone, 2026-11-13): the confirmed colleges missing a coordinator (Sam chases), the email record, all institutions; no Declined list",
-    vals(groups()[1]) === "coord,emails,all");
+  // S795 (PR #4618) adds the Priority 2 attestations to review, their own kind, before All institutions.
+  check("14x-c: Look up holds four lists and no other: the confirmed colleges missing a coordinator (Sam chases), the email record, the Priority 2 attestations to review (S795), all institutions; no Declined list",
+    vals(groups()[1]) === "coord,emails,p2,all");
   // Nothing reads a decline mark any more (S624): a row handed the old field stays owed its request.
   const anyKey = W._snapshot().rows.find((r) => !r.part.confirmed && !r.part.waiting && r.key !== COLLEGE).key;
   const before = W._readyOf(anyKey);
@@ -1007,7 +1008,7 @@ check("9g: the funding tab answers Accept and Deny with the re-read, never a bar
   const OUTCOMES = { ncLane: "outcomes", ncOutcomes: { "1": [
     { key: "exh", title: "Exhibits built or adopted", share: 0.5, goals: ["A"], unit_word: "exhibits", metric: "Exhibits", metric_src: "nc_exh",
       target_rule: { kind: "pct_floor_cap", of: "nc_cdcp", pct: 0.05, floor: 2, cap: 10 } },
-    { key: "course", title: "A noncredit CPL course", share: 0.5, goals: ["A"], unit_word: "courses", metric: "A course", metric_src: "nc_course",
+    { key: "course", title: "A noncredit CPL course", share: 0.5, goals: ["A"], unit_word: "courses", metric: "A course", metric_src: "nc_transition",
       target_rule: { kind: "fixed", n: 1 } }] } };
   const { window, T, W, root } = setup({ signedIn: true });
   T._setShared(OUTCOMES);
@@ -1117,6 +1118,56 @@ check("9g: the funding tab answers Accept and Deny with the re-read, never a bar
   W._access.asked = false; W.paint();
   await tick(); await tick(); await tick();
   check("13g: a reviewer who is not an approver sees no Access requests section", !root.querySelector('section[aria-labelledby="cw-acc-h"]'));
+}
+
+// ── 16. Priority 2 is its own kind (S795, PR #4618): counted, labeled and reviewed apart from the Lead ──────────
+{
+  const OUTCOMES = { ncLane: "outcomes", ncOutcomes: { "1": [
+    { key: "exh", title: "Exhibits built or adopted", share: 0.5, goals: ["A"], unit_word: "exhibits", metric: "Exhibits", metric_src: "nc_exh",
+      target_rule: { kind: "pct_floor_cap", of: "nc_cdcp", pct: 0.05, floor: 2, cap: 10 } },
+    { key: "course", title: "A noncredit CPL course", share: 0.5, goals: ["A"], unit_word: "courses", metric: "A course", metric_src: "nc_transition",
+      target_rule: { kind: "fixed", n: 1 } }] } };
+  const { window, T, W, root } = setup({ signedIn: true });
+  T._setShared(OUTCOMES);
+  T._setElig({ coordOk: true, coord: { [COLLEGE]: true, [OTHER]: true },
+    optin: { [OTHER]: true }, optinRow: { [OTHER]: { college: OTHER, status: "confirmed", requested_at: "2026-10-30T04:00:00Z" } },
+    ncAttestOk: true,
+    ncAttest: { [OTHER]: { college: OTHER, status: "confirmed", kind: "lead", fiscal_year: "2026-27", coordinator_name: "Ana Ruiz",
+      requested_at: "2026-11-01T04:00:00Z" } },
+    ncP2: { [OTHER]: { college: OTHER, status: "self_attested", kind: "p2", fiscal_year: "2026-27", requested_at: "2026-12-11T04:00:00Z" } },
+    ncAttestReview: [
+      { college: OTHER, fiscal_year: "2026-27", status: "confirmed", kind: "lead", attestor_name: "Ben Ko", attestor_title: "NCDEAN", attestor_email: "ben@pasadena.edu" },
+      { college: OTHER, fiscal_year: "2026-27", status: "self_attested", kind: "p2", attestor_name: "Cy Do", attestor_title: "VPSS",
+        attestor_email: "cy@pasadena.edu", p2_description: "A counseling course with CPL exploration." }].map((r) => Object.assign({ key: r.college }, r)),
+    reqCtx: [
+      { kind: "nc", college: OTHER, fiscal_year: "2026-27", map_users: [{ role: "Evaluator", college: OTHER }], landing: [] },
+      { kind: "ncp2", college: OTHER, fiscal_year: "2026-27", map_users: [{ role: "Dean", college: OTHER }], landing: [] }] });
+  T.render(); W.paint();
+  const pc = T.csm.snapshot().rows.find((r) => r.key === OTHER);
+  check("16a: the snapshot carries the Priority 2 attestation as its own kind, waiting, beside the accepted lead row",
+    !!pc.p2 && pc.p2.waiting === true && pc.p2.standing === false && pc.nc.standing === true &&
+    !!pc.req.p2 && pc.req.p2.attestor_name === "Cy Do" && pc.req.nc.attestor_name === "Ben Ko");
+  check("16b: the requester context is kind-aware: the Priority 2 sender's MAP role is the ncp2 row's, the lead sender's the nc row's",
+    !!pc.req.p2.ctx && pc.req.p2.ctx.map[0].role === "Dean" && !!pc.req.nc.ctx && pc.req.nc.ctx.map[0].role === "Evaluator");
+  const opt = root.querySelector('#cw-view option[value="p2"]');
+  check("16c: the queue counts Priority 2 attestations to review under their own label",
+    !!opt && opt.textContent === "Priority 2 attestations to review (1)");
+  check("16d: the row's pills and its review name Priority 2, and accepting it does not change the stage",
+    W._pillsOf(pc).some((x) => x[1] === "Priority 2 attestation waiting") &&
+    /^Priority 2 attestation, 2026-27$/.test(W._reviewItems(pc, "p2").kind) &&
+    W._reviewItems(pc, "p2").items.some((it) => /Given: A counseling course with CPL exploration\./.test(it.d)) &&
+    W._stageOf(pc) !== "ncreview");
+  const nudge = T._nudgeInstitutions();
+  const nOther = nudge.find((r) => r.key === OTHER), nMt = nudge.find((r) => r.key === COLLEGE);
+  check("16e: the Nudge counts Priority 2 as its own kind: asked of a college with none on file, not of one whose attestation waits",
+    !!nMt && nMt.missing.indexOf("p2") >= 0 && (!nOther || nOther.missing.indexOf("p2") < 0));
+  check("16f: the Nudge's words label it Priority 2",
+    /p2: "a Priority 2 attestation"/.test(fs.readFileSync(path.join(ROOT, "cpl_funding_nudge.js"), "utf8")) &&
+    /" a Priority 2 attestation\."/.test(fs.readFileSync(path.join(ROOT, "cpl_funding_nudge.js"), "utf8")));
+  const ok = T.csm.act("accept", "p2", OTHER);
+  await Promise.resolve(ok);
+  check("16g: Accept on kind p2 confirms the Priority 2 row alone",
+    T._ncP2(OTHER).status === "confirmed" && T._ncAttest(OTHER).kind === "lead");
 }
 
 check("10k: the fallback deadline is the published model's date", /\|\| "2026-12-31";/.test(FUND) && !/\|\| "2026-11-01";/.test(FUND));

@@ -45,6 +45,15 @@
    "why": "Sam's edit in the filing (kb/reference/exhibits_production_2026-12-04/title_changes.csv) renames 'Commercial & Industrial Wiring' to 'Commercial and Industrial Wiring', the title the 2026-07-08 snapshot had moved away from; kb/cred_rename_out/2026-12-05 merged it back.",
    "acknowledged_by": "S776 (SkyPotoroo)",
    "acknowledged_at": "2026-12-05T04:50:00Z"
+  },
+  {
+   "title": "Agriculture Safety",
+   "moved": "kb/cred_rename_out/2026-12-05 merged it into Agricultural Safety (Sam's Exhibits production filing, approved 2026-12-04 5:03 PM PT)",
+   "brought_back_by": "Sam Lee, his Another look ruling on card 253b65d70237 (2026-12-10 7:17 AM PT, relayed by COBIx on issue #4516), filed by S794 as a live kb/credentials.json record",
+   "brought_back_at": "2026-12-11",
+   "why": "Sam picked \"Use Agriculture Safety, the college's own wording\" for Lemoore College's \"ASF 003: Agriculture Safety\" alone. NC 193 stays under Agricultural Safety and the Dec 5 fold stands; the title must be live so the resolver keeps the saved assignment (kb/migrations/2026-12-11_s794_another_look_rulings.sql).",
+   "acknowledged_by": "S794 (worker), on COBIx's note #4516",
+   "acknowledged_at": "2026-12-11T14:51:40Z"
   }
  ]
 }

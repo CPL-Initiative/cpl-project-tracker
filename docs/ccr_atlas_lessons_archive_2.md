@@ -462,3 +462,23 @@ session note. Mechanics: [`skyview_invariants`](../skyview_invariants.md).
 center islands sit below `NODE_ZOOM` (the scale there is about half the
 desktop's), and the desktop cuts 6 of 34 names at 188°. The phone rules would
 apply to both unchanged; neither was in Sam's ruling.
+
+## Moved from the lane (S792 checkpoint 2, 2026-12-11)
+
+**Swept end to end:** `npm run sweep` drives the served page through every reader
+and curator action — **230 of 231 as of 2026-09-19**. The one failure is
+INHERITED, not this lane's recent work: *"one finger after the pinch still turns
+the sky (the registry is clean)"* fails identically on the parent commit
+(226/227), so a pointer id survives a two-finger spread somewhere older.
+⚠️ **The sweep is not in `js-tests.yml`**, so CI has never gone red for it —
+which is how it stayed unnoticed. Filed as `s278-fable-skyview-pinch-registry`.
+What the sweep observed and did not change is
+[`skyview_backlog` ⑩](../../skyview_backlog.md).
+
+**UI pass (S351).** AA, targets and the keyboard hold at all 11 routes, and the sweep passes 233 of 233
+(with the description shards built: `python3 kb/_build_ccr_universe.py --shards-only`; without them its
+description check fails for that reason alone). First Light: the template's component rules carry no raw hex.
+The status chips read `--chip-<role>` and `--chip-<role>-edge` by day and at night, and text on a cobalt or
+seal-blue fill writes `var(--on-accent)`. White on the night canvas's `#7DA1D4` read 2.65:1 on the member-row
+hover, Put back's hover and the pressed Night word; no route reaches those states. Guard:
+`tests/ccr_skyview_first_light.test.js`.
