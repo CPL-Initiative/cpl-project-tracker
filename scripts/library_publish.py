@@ -288,6 +288,48 @@ def place_pictures(page, pictures):
     return FIGURE.sub(one, page or ""), files
 
 
+# A picture's size on the page (Sam, 2026-12-12, ask (d), then "build it" in S797): the row's shown_pct (25, 50, 75 or
+# 100; null reads as 100) is a percent of the size the picture shows at by default, its own pixels capped at 760 wide
+# and 560 tall (PICTURE_CSS in pictures.mjs). library.js shownWidth holds the same sum. The size lives on the row, so
+# the figure stays the one fixed form: this script writes one rule per sized picture into a block of the page's first
+# style element, keyed by the figure's address, and rebuilds that block at every publish.
+SIZES_START = "/* library picture sizes */"
+SIZES_END = "/* end library picture sizes */"
+_SIZES_BLOCK = re.compile(re.escape(SIZES_START) + r"[\s\S]*?" + re.escape(SIZES_END) + r"\n?")
+
+
+def shown_width(row):
+    """The width in pixels a picture shows at, or None for its default size. Pure."""
+    try:
+        p = int(row.get("shown_pct")) if row.get("shown_pct") is not None else 100
+        w, h = int(row.get("width") or 0), int(row.get("height") or 0)
+    except (TypeError, ValueError):
+        return None
+    if p not in (25, 50, 75) or not (w > 0 and h > 0):
+        return None
+    base = min(w, 760, (w * 560) // h)
+    return max(1, int(base * p / 100 + 0.5))
+
+
+def size_pictures(page, pictures):
+    """The page with its picture-size block rebuilt from the rows: one rule per placed, sized picture. Pure."""
+    page = _SIZES_BLOCK.sub("", page or "")
+    by_n = {int(p["n"]): p for p in (pictures or []) if isinstance(p, dict) and not p.get("left_out")}
+    rules = []
+    for m in FIGURE.finditer(page):
+        n, ext = int(m.group(1)), m.group(2)
+        w = shown_width(by_n.get(n) or {})
+        if w:
+            rules.append(f'.shot a[href="img/{n}.{ext}"] img{{width:{w}px;max-height:none}}')
+    if not rules:
+        return page
+    at = re.search(r"</style>", page, re.I)
+    if not at:
+        return page
+    block = SIZES_START + "\n" + "\n".join(rules) + "\n" + SIZES_END + "\n"
+    return page[:at.start()] + block + page[at.start():]
+
+
 def pictures_checked(record):
     """True when the approval says who looked at the pictures (COBIx on #3095: the card's tick box was the only
     gate). A draft carrying figures is published only with it. Pure."""
@@ -394,8 +436,9 @@ def write_phase(today):
         d["html"] = unstamp(d.get("html") or "")
         files = {}
         if FIGURE.search(d.get("html") or ""):
-            pics = api(f"cpl_library_pictures?library_id=eq.{r['id']}&select=n,mime,data,width,height,left_out") or []
+            pics = api(f"cpl_library_pictures?library_id=eq.{r['id']}&select=n,mime,data,width,height,left_out,shown_pct") or []
             d["html"], files = place_pictures(d["html"], pics)
+            d["html"] = size_pictures(d["html"], pics)
             if files and not pictures_checked(r):
                 skipped.append(f"{r['slug']}: draft {d['id']} carries pictures and its approval does not say who checked them")
                 continue
