@@ -1,0 +1,8647 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "cuyamaca",
+ "load_run": "48985687496",
+ "reads": [
+  "kb/course_outcomes/cuyamaca/read_48629663598_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "posted": 1434,
+ "inserted": 1434,
+ "kept": 0,
+ "skipped": 3,
+ "skipped_rows": [
+  {
+   "course_code": "ASL 220",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ASL 221",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "CADD 131",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 143992,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ANTH 120"
+  },
+  {
+   "id": 143993,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ANTH 120"
+  },
+  {
+   "id": 143994,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ANTH 140"
+  },
+  {
+   "id": 143995,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ANTH 140"
+  },
+  {
+   "id": 143996,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ANTH C1001"
+  },
+  {
+   "id": 143997,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ANTH C1001"
+  },
+  {
+   "id": 143998,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ARAM 120"
+  },
+  {
+   "id": 143999,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ARAM 120"
+  },
+  {
+   "id": 144000,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ARAM 121"
+  },
+  {
+   "id": 144001,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ARAM 121"
+  },
+  {
+   "id": 144002,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ARAM 220"
+  },
+  {
+   "id": 144003,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ARAM 220"
+  },
+  {
+   "id": 144004,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ARBC 120"
+  },
+  {
+   "id": 144005,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ARBC 120"
+  },
+  {
+   "id": 144006,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ARBC 121"
+  },
+  {
+   "id": 144007,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ARBC 121"
+  },
+  {
+   "id": 144008,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ARBC 122"
+  },
+  {
+   "id": 144009,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ARBC 122"
+  },
+  {
+   "id": 144010,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ARBC 123"
+  },
+  {
+   "id": 144011,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ARBC 123"
+  },
+  {
+   "id": 144012,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ARBC 130"
+  },
+  {
+   "id": 144013,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ARBC 130"
+  },
+  {
+   "id": 144014,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ARBC 145"
+  },
+  {
+   "id": 144015,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ARBC 145"
+  },
+  {
+   "id": 144016,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ARBC 180"
+  },
+  {
+   "id": 144017,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ARBC 180"
+  },
+  {
+   "id": 144018,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ARBC 220"
+  },
+  {
+   "id": 144019,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ARBC 220"
+  },
+  {
+   "id": 144020,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ARBC 221"
+  },
+  {
+   "id": 144021,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ARBC 221"
+  },
+  {
+   "id": 144022,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ARBC 250"
+  },
+  {
+   "id": 144023,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ARBC 250"
+  },
+  {
+   "id": 144024,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ARBC 251"
+  },
+  {
+   "id": 144025,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ARBC 251"
+  },
+  {
+   "id": 144026,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ARBC 254"
+  },
+  {
+   "id": 144027,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ARBC 254"
+  },
+  {
+   "id": 144028,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ARBC 256"
+  },
+  {
+   "id": 144029,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ARBC 256"
+  },
+  {
+   "id": 144030,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ART 100"
+  },
+  {
+   "id": 144031,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ART 100"
+  },
+  {
+   "id": 144032,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ART 104"
+  },
+  {
+   "id": 144033,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ART 104"
+  },
+  {
+   "id": 144034,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ART 119"
+  },
+  {
+   "id": 144035,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ART 119"
+  },
+  {
+   "id": 144036,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ART 120"
+  },
+  {
+   "id": 144037,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ART 120"
+  },
+  {
+   "id": 144038,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ART 121"
+  },
+  {
+   "id": 144039,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ART 121"
+  },
+  {
+   "id": 144040,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ART 124"
+  },
+  {
+   "id": 144041,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ART 124"
+  },
+  {
+   "id": 144042,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ART 125"
+  },
+  {
+   "id": 144043,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ART 125"
+  },
+  {
+   "id": 144044,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ART 129"
+  },
+  {
+   "id": 144045,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ART 129"
+  },
+  {
+   "id": 144046,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ART 135"
+  },
+  {
+   "id": 144047,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ART 135"
+  },
+  {
+   "id": 144048,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ART 142"
+  },
+  {
+   "id": 144049,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ART 142"
+  },
+  {
+   "id": 144050,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ART 143"
+  },
+  {
+   "id": 144051,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ART 143"
+  },
+  {
+   "id": 144052,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ART 145"
+  },
+  {
+   "id": 144053,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ART 145"
+  },
+  {
+   "id": 144054,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ART 146"
+  },
+  {
+   "id": 144055,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ART 146"
+  },
+  {
+   "id": 144056,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ART 151"
+  },
+  {
+   "id": 144057,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ART 151"
+  },
+  {
+   "id": 144058,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ART 177"
+  },
+  {
+   "id": 144059,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ART 177"
+  },
+  {
+   "id": 144060,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ART 184"
+  },
+  {
+   "id": 144061,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ART 184"
+  },
+  {
+   "id": 144062,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ART 210"
+  },
+  {
+   "id": 144063,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ART 210"
+  },
+  {
+   "id": 144064,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ART 211"
+  },
+  {
+   "id": 144065,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ART 211"
+  },
+  {
+   "id": 144066,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ART 220"
+  },
+  {
+   "id": 144067,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ART 220"
+  },
+  {
+   "id": 144068,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ART 221"
+  },
+  {
+   "id": 144069,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ART 221"
+  },
+  {
+   "id": 144070,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ART 222"
+  },
+  {
+   "id": 144071,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ART 222"
+  },
+  {
+   "id": 144072,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ART 230"
+  },
+  {
+   "id": 144073,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ART 230"
+  },
+  {
+   "id": 144074,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ART 231"
+  },
+  {
+   "id": 144075,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ART 231"
+  },
+  {
+   "id": 144076,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ART 232"
+  },
+  {
+   "id": 144077,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ART 232"
+  },
+  {
+   "id": 144078,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ART 233"
+  },
+  {
+   "id": 144079,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ART 233"
+  },
+  {
+   "id": 144080,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ART 235"
+  },
+  {
+   "id": 144081,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ART 235"
+  },
+  {
+   "id": 144082,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ART 236"
+  },
+  {
+   "id": 144083,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ART 236"
+  },
+  {
+   "id": 144084,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ART 240"
+  },
+  {
+   "id": 144085,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ART 240"
+  },
+  {
+   "id": 144086,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ART 241"
+  },
+  {
+   "id": 144087,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ART 241"
+  },
+  {
+   "id": 144088,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ART 242"
+  },
+  {
+   "id": 144089,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ART 242"
+  },
+  {
+   "id": 144090,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ART 243"
+  },
+  {
+   "id": 144091,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ART 243"
+  },
+  {
+   "id": 144092,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 144093,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 144094,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 144095,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 144096,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ASL 120"
+  },
+  {
+   "id": 144097,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ASL 120"
+  },
+  {
+   "id": 144098,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ASL 121"
+  },
+  {
+   "id": 144099,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ASL 121"
+  },
+  {
+   "id": 144100,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ASL 125"
+  },
+  {
+   "id": 144101,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ASL 125"
+  },
+  {
+   "id": 144102,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ASL 126"
+  },
+  {
+   "id": 144103,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ASL 126"
+  },
+  {
+   "id": 144104,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ASL 130"
+  },
+  {
+   "id": 144105,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ASL 130"
+  },
+  {
+   "id": 144106,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ASL 140"
+  },
+  {
+   "id": 144107,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ASL 140"
+  },
+  {
+   "id": 144108,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ASL 220"
+  },
+  {
+   "id": 144109,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ASL 221"
+  },
+  {
+   "id": 144110,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ASTR C1001"
+  },
+  {
+   "id": 144111,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ASTR C1001"
+  },
+  {
+   "id": 144112,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ASTR C1001L"
+  },
+  {
+   "id": 144113,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ASTR C1001L"
+  },
+  {
+   "id": 144114,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 099"
+  },
+  {
+   "id": 144115,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 099"
+  },
+  {
+   "id": 144116,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 100L"
+  },
+  {
+   "id": 144117,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 100L"
+  },
+  {
+   "id": 144118,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 111"
+  },
+  {
+   "id": 144119,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 111"
+  },
+  {
+   "id": 144120,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 111L"
+  },
+  {
+   "id": 144121,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 111L"
+  },
+  {
+   "id": 144122,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 111T"
+  },
+  {
+   "id": 144123,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 111T"
+  },
+  {
+   "id": 144124,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 121"
+  },
+  {
+   "id": 144125,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 121"
+  },
+  {
+   "id": 144126,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 121L"
+  },
+  {
+   "id": 144127,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 121L"
+  },
+  {
+   "id": 144128,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 121T"
+  },
+  {
+   "id": 144129,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 121T"
+  },
+  {
+   "id": 144130,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 126"
+  },
+  {
+   "id": 144131,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 126"
+  },
+  {
+   "id": 144132,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 126L"
+  },
+  {
+   "id": 144133,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 126L"
+  },
+  {
+   "id": 144134,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 126T"
+  },
+  {
+   "id": 144135,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 126T"
+  },
+  {
+   "id": 144136,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 131"
+  },
+  {
+   "id": 144137,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 131"
+  },
+  {
+   "id": 144138,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 131L"
+  },
+  {
+   "id": 144139,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 131L"
+  },
+  {
+   "id": 144140,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 131T"
+  },
+  {
+   "id": 144141,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 131T"
+  },
+  {
+   "id": 144142,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 132"
+  },
+  {
+   "id": 144143,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 132"
+  },
+  {
+   "id": 144144,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 132L"
+  },
+  {
+   "id": 144145,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 132L"
+  },
+  {
+   "id": 144146,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 132T"
+  },
+  {
+   "id": 144147,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 132T"
+  },
+  {
+   "id": 144148,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 143"
+  },
+  {
+   "id": 144149,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 143"
+  },
+  {
+   "id": 144150,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 143L"
+  },
+  {
+   "id": 144151,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 143L"
+  },
+  {
+   "id": 144152,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 143T"
+  },
+  {
+   "id": 144153,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 143T"
+  },
+  {
+   "id": 144154,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 144"
+  },
+  {
+   "id": 144155,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 144"
+  },
+  {
+   "id": 144156,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 144L"
+  },
+  {
+   "id": 144157,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 144L"
+  },
+  {
+   "id": 144158,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 144T"
+  },
+  {
+   "id": 144159,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 144T"
+  },
+  {
+   "id": 144160,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 151"
+  },
+  {
+   "id": 144161,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 151"
+  },
+  {
+   "id": 144162,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 151L"
+  },
+  {
+   "id": 144163,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 151L"
+  },
+  {
+   "id": 144164,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 151T"
+  },
+  {
+   "id": 144165,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 151T"
+  },
+  {
+   "id": 144166,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 153"
+  },
+  {
+   "id": 144167,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 153"
+  },
+  {
+   "id": 144168,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 153L"
+  },
+  {
+   "id": 144169,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 153L"
+  },
+  {
+   "id": 144170,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 153T"
+  },
+  {
+   "id": 144171,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 153T"
+  },
+  {
+   "id": 144172,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 161"
+  },
+  {
+   "id": 144173,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 161"
+  },
+  {
+   "id": 144174,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 161L"
+  },
+  {
+   "id": 144175,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 161L"
+  },
+  {
+   "id": 144176,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 161T"
+  },
+  {
+   "id": 144177,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 161T"
+  },
+  {
+   "id": 144178,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 162"
+  },
+  {
+   "id": 144179,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 162"
+  },
+  {
+   "id": 144180,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 162L"
+  },
+  {
+   "id": 144181,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 162L"
+  },
+  {
+   "id": 144182,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 162T"
+  },
+  {
+   "id": 144183,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 162T"
+  },
+  {
+   "id": 144184,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 171"
+  },
+  {
+   "id": 144185,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 171"
+  },
+  {
+   "id": 144186,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 171L"
+  },
+  {
+   "id": 144187,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 171L"
+  },
+  {
+   "id": 144188,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 171T"
+  },
+  {
+   "id": 144189,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 171T"
+  },
+  {
+   "id": 144190,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 181"
+  },
+  {
+   "id": 144191,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 181"
+  },
+  {
+   "id": 144192,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 181L"
+  },
+  {
+   "id": 144193,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 181L"
+  },
+  {
+   "id": 144194,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 181T"
+  },
+  {
+   "id": 144195,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 181T"
+  },
+  {
+   "id": 144196,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 183"
+  },
+  {
+   "id": 144197,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 183"
+  },
+  {
+   "id": 144198,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 183L"
+  },
+  {
+   "id": 144199,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 183L"
+  },
+  {
+   "id": 144200,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 183T"
+  },
+  {
+   "id": 144201,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 183T"
+  },
+  {
+   "id": 144202,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 194"
+  },
+  {
+   "id": 144203,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 194"
+  },
+  {
+   "id": 144204,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 194L"
+  },
+  {
+   "id": 144205,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 194L"
+  },
+  {
+   "id": 144206,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 194T"
+  },
+  {
+   "id": 144207,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 194T"
+  },
+  {
+   "id": 144208,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 210"
+  },
+  {
+   "id": 144209,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 210"
+  },
+  {
+   "id": 144210,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 211"
+  },
+  {
+   "id": 144211,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 211"
+  },
+  {
+   "id": 144212,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 212"
+  },
+  {
+   "id": 144213,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 212"
+  },
+  {
+   "id": 144214,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 213"
+  },
+  {
+   "id": 144215,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 213"
+  },
+  {
+   "id": 144216,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 214"
+  },
+  {
+   "id": 144217,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 214"
+  },
+  {
+   "id": 144218,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 215"
+  },
+  {
+   "id": 144219,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 215"
+  },
+  {
+   "id": 144220,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 263"
+  },
+  {
+   "id": 144221,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 263"
+  },
+  {
+   "id": 144222,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 263L"
+  },
+  {
+   "id": 144223,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 263L"
+  },
+  {
+   "id": 144224,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 263T"
+  },
+  {
+   "id": 144225,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 263T"
+  },
+  {
+   "id": 144226,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 264"
+  },
+  {
+   "id": 144227,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 264"
+  },
+  {
+   "id": 144228,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 264L"
+  },
+  {
+   "id": 144229,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 264L"
+  },
+  {
+   "id": 144230,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 264T"
+  },
+  {
+   "id": 144231,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 264T"
+  },
+  {
+   "id": 144232,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 283"
+  },
+  {
+   "id": 144233,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 283"
+  },
+  {
+   "id": 144234,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 283L"
+  },
+  {
+   "id": 144235,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 283L"
+  },
+  {
+   "id": 144236,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 283T"
+  },
+  {
+   "id": 144237,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 283T"
+  },
+  {
+   "id": 144238,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 284"
+  },
+  {
+   "id": 144239,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 284"
+  },
+  {
+   "id": 144240,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 284L"
+  },
+  {
+   "id": 144241,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 284L"
+  },
+  {
+   "id": 144242,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 284T"
+  },
+  {
+   "id": 144243,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 284T"
+  },
+  {
+   "id": 144244,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 285"
+  },
+  {
+   "id": 144245,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 285"
+  },
+  {
+   "id": 144246,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 285L"
+  },
+  {
+   "id": 144247,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 285L"
+  },
+  {
+   "id": 144248,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 285T"
+  },
+  {
+   "id": 144249,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 285T"
+  },
+  {
+   "id": 144250,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 286T"
+  },
+  {
+   "id": 144251,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "AUTO 286T"
+  },
+  {
+   "id": 144252,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BIO 112"
+  },
+  {
+   "id": 144253,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BIO 112"
+  },
+  {
+   "id": 144254,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BIO 122"
+  },
+  {
+   "id": 144255,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BIO 122"
+  },
+  {
+   "id": 144256,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BIO 133"
+  },
+  {
+   "id": 144257,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BIO 133"
+  },
+  {
+   "id": 144258,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BIO 134"
+  },
+  {
+   "id": 144259,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BIO 134"
+  },
+  {
+   "id": 144260,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BIO 135"
+  },
+  {
+   "id": 144261,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BIO 135"
+  },
+  {
+   "id": 144262,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BIO 140"
+  },
+  {
+   "id": 144263,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BIO 140"
+  },
+  {
+   "id": 144264,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BIO 141"
+  },
+  {
+   "id": 144265,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BIO 141"
+  },
+  {
+   "id": 144266,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BIO 141L"
+  },
+  {
+   "id": 144267,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BIO 141L"
+  },
+  {
+   "id": 144268,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BIO 152"
+  },
+  {
+   "id": 144269,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BIO 152"
+  },
+  {
+   "id": 144270,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BIO 230"
+  },
+  {
+   "id": 144271,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BIO 230"
+  },
+  {
+   "id": 144272,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BIO 240"
+  },
+  {
+   "id": 144273,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BIO 240"
+  },
+  {
+   "id": 144274,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BIO 251"
+  },
+  {
+   "id": 144275,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BIO 251"
+  },
+  {
+   "id": 144276,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BIOL C1000"
+  },
+  {
+   "id": 144277,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BIOL C1000"
+  },
+  {
+   "id": 144278,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BIOL C1001"
+  },
+  {
+   "id": 144279,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BIOL C1001"
+  },
+  {
+   "id": 144280,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 100"
+  },
+  {
+   "id": 144281,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 100"
+  },
+  {
+   "id": 144282,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 101A"
+  },
+  {
+   "id": 144283,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 101A"
+  },
+  {
+   "id": 144284,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 101B"
+  },
+  {
+   "id": 144285,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 101B"
+  },
+  {
+   "id": 144286,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 102A"
+  },
+  {
+   "id": 144287,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 102A"
+  },
+  {
+   "id": 144288,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 102B"
+  },
+  {
+   "id": 144289,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 102B"
+  },
+  {
+   "id": 144290,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 103A"
+  },
+  {
+   "id": 144291,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 103A"
+  },
+  {
+   "id": 144292,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 103B"
+  },
+  {
+   "id": 144293,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 103B"
+  },
+  {
+   "id": 144294,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 103C"
+  },
+  {
+   "id": 144295,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 103C"
+  },
+  {
+   "id": 144296,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 104"
+  },
+  {
+   "id": 144297,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 104"
+  },
+  {
+   "id": 144298,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 106"
+  },
+  {
+   "id": 144299,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 106"
+  },
+  {
+   "id": 144300,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 107"
+  },
+  {
+   "id": 144301,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 107"
+  },
+  {
+   "id": 144302,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 114"
+  },
+  {
+   "id": 144303,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 114"
+  },
+  {
+   "id": 144304,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 115"
+  },
+  {
+   "id": 144305,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 115"
+  },
+  {
+   "id": 144306,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 116"
+  },
+  {
+   "id": 144307,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 116"
+  },
+  {
+   "id": 144308,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 117"
+  },
+  {
+   "id": 144309,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 117"
+  },
+  {
+   "id": 144310,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 118"
+  },
+  {
+   "id": 144311,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 118"
+  },
+  {
+   "id": 144312,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 119"
+  },
+  {
+   "id": 144313,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 119"
+  },
+  {
+   "id": 144314,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 120"
+  },
+  {
+   "id": 144315,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 120"
+  },
+  {
+   "id": 144316,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 121"
+  },
+  {
+   "id": 144317,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 121"
+  },
+  {
+   "id": 144318,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 122"
+  },
+  {
+   "id": 144319,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 122"
+  },
+  {
+   "id": 144320,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 123"
+  },
+  {
+   "id": 144321,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 123"
+  },
+  {
+   "id": 144322,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 124"
+  },
+  {
+   "id": 144323,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 124"
+  },
+  {
+   "id": 144324,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 125"
+  },
+  {
+   "id": 144325,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 125"
+  },
+  {
+   "id": 144326,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 126"
+  },
+  {
+   "id": 144327,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 126"
+  },
+  {
+   "id": 144328,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 127"
+  },
+  {
+   "id": 144329,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 127"
+  },
+  {
+   "id": 144330,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 128"
+  },
+  {
+   "id": 144331,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 128"
+  },
+  {
+   "id": 144332,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 129"
+  },
+  {
+   "id": 144333,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 129"
+  },
+  {
+   "id": 144334,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 130"
+  },
+  {
+   "id": 144335,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 130"
+  },
+  {
+   "id": 144336,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 132"
+  },
+  {
+   "id": 144337,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 132"
+  },
+  {
+   "id": 144338,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 133"
+  },
+  {
+   "id": 144339,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 133"
+  },
+  {
+   "id": 144340,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 150"
+  },
+  {
+   "id": 144341,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 150"
+  },
+  {
+   "id": 144342,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 151"
+  },
+  {
+   "id": 144343,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 151"
+  },
+  {
+   "id": 144344,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 174"
+  },
+  {
+   "id": 144345,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 174"
+  },
+  {
+   "id": 144346,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 180"
+  },
+  {
+   "id": 144347,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 180"
+  },
+  {
+   "id": 144348,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 223"
+  },
+  {
+   "id": 144349,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 223"
+  },
+  {
+   "id": 144350,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 224"
+  },
+  {
+   "id": 144351,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 224"
+  },
+  {
+   "id": 144352,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 225"
+  },
+  {
+   "id": 144353,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BOT 225"
+  },
+  {
+   "id": 144354,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 109"
+  },
+  {
+   "id": 144355,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 109"
+  },
+  {
+   "id": 144356,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 110"
+  },
+  {
+   "id": 144357,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 110"
+  },
+  {
+   "id": 144358,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 111"
+  },
+  {
+   "id": 144359,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 111"
+  },
+  {
+   "id": 144360,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 112"
+  },
+  {
+   "id": 144361,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 112"
+  },
+  {
+   "id": 144362,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 115"
+  },
+  {
+   "id": 144363,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 115"
+  },
+  {
+   "id": 144364,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 120"
+  },
+  {
+   "id": 144365,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 120"
+  },
+  {
+   "id": 144366,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 121"
+  },
+  {
+   "id": 144367,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 121"
+  },
+  {
+   "id": 144368,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 122"
+  },
+  {
+   "id": 144369,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 122"
+  },
+  {
+   "id": 144370,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 124"
+  },
+  {
+   "id": 144371,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 124"
+  },
+  {
+   "id": 144372,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 125"
+  },
+  {
+   "id": 144373,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 125"
+  },
+  {
+   "id": 144374,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 128"
+  },
+  {
+   "id": 144375,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 128"
+  },
+  {
+   "id": 144376,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 129"
+  },
+  {
+   "id": 144377,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 129"
+  },
+  {
+   "id": 144378,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 150"
+  },
+  {
+   "id": 144379,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 150"
+  },
+  {
+   "id": 144380,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 155"
+  },
+  {
+   "id": 144381,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 155"
+  },
+  {
+   "id": 144382,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 156"
+  },
+  {
+   "id": 144383,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 156"
+  },
+  {
+   "id": 144384,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 161"
+  },
+  {
+   "id": 144385,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 161"
+  },
+  {
+   "id": 144386,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 162"
+  },
+  {
+   "id": 144387,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 162"
+  },
+  {
+   "id": 144388,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 176"
+  },
+  {
+   "id": 144389,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 176"
+  },
+  {
+   "id": 144390,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 195"
+  },
+  {
+   "id": 144391,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "BUS 195"
+  },
+  {
+   "id": 144392,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CADD 115"
+  },
+  {
+   "id": 144393,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CADD 115"
+  },
+  {
+   "id": 144394,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CADD 119"
+  },
+  {
+   "id": 144395,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CADD 119"
+  },
+  {
+   "id": 144396,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CADD 125"
+  },
+  {
+   "id": 144397,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CADD 125"
+  },
+  {
+   "id": 144398,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CADD 127"
+  },
+  {
+   "id": 144399,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CADD 127"
+  },
+  {
+   "id": 144400,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CADD 128"
+  },
+  {
+   "id": 144401,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CADD 128"
+  },
+  {
+   "id": 144402,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CADD 129"
+  },
+  {
+   "id": 144403,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CADD 129"
+  },
+  {
+   "id": 144404,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CADD 131"
+  },
+  {
+   "id": 144405,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CADD 132"
+  },
+  {
+   "id": 144406,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CADD 132"
+  },
+  {
+   "id": 144407,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CADD 133"
+  },
+  {
+   "id": 144408,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CADD 133"
+  },
+  {
+   "id": 144409,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CADD 200"
+  },
+  {
+   "id": 144410,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CADD 200"
+  },
+  {
+   "id": 144411,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CADD 201"
+  },
+  {
+   "id": 144412,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CADD 201"
+  },
+  {
+   "id": 144413,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CD 106"
+  },
+  {
+   "id": 144414,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CD 106"
+  },
+  {
+   "id": 144415,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CD 115"
+  },
+  {
+   "id": 144416,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CD 115"
+  },
+  {
+   "id": 144417,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CD 123"
+  },
+  {
+   "id": 144418,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CD 123"
+  },
+  {
+   "id": 144419,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CD 124"
+  },
+  {
+   "id": 144420,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CD 124"
+  },
+  {
+   "id": 144421,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CD 126"
+  },
+  {
+   "id": 144422,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CD 126"
+  },
+  {
+   "id": 144423,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CD 127"
+  },
+  {
+   "id": 144424,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CD 127"
+  },
+  {
+   "id": 144425,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CD 128"
+  },
+  {
+   "id": 144426,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CD 128"
+  },
+  {
+   "id": 144427,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CD 129"
+  },
+  {
+   "id": 144428,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CD 129"
+  },
+  {
+   "id": 144429,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CD 130"
+  },
+  {
+   "id": 144430,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CD 130"
+  },
+  {
+   "id": 144431,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CD 131"
+  },
+  {
+   "id": 144432,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CD 131"
+  },
+  {
+   "id": 144433,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CD 132"
+  },
+  {
+   "id": 144434,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CD 132"
+  },
+  {
+   "id": 144435,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CD 133"
+  },
+  {
+   "id": 144436,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CD 133"
+  },
+  {
+   "id": 144437,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CD 134"
+  },
+  {
+   "id": 144438,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CD 134"
+  },
+  {
+   "id": 144439,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CD 136"
+  },
+  {
+   "id": 144440,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CD 136"
+  },
+  {
+   "id": 144441,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CD 141"
+  },
+  {
+   "id": 144442,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CD 141"
+  },
+  {
+   "id": 144443,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CD 143"
+  },
+  {
+   "id": 144444,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CD 143"
+  },
+  {
+   "id": 144445,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CD 145"
+  },
+  {
+   "id": 144446,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CD 145"
+  },
+  {
+   "id": 144447,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CD 153"
+  },
+  {
+   "id": 144448,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CD 153"
+  },
+  {
+   "id": 144449,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CD 170"
+  },
+  {
+   "id": 144450,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CD 170"
+  },
+  {
+   "id": 144451,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CD 210"
+  },
+  {
+   "id": 144452,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CD 210"
+  },
+  {
+   "id": 144453,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CD 212"
+  },
+  {
+   "id": 144454,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CD 212"
+  },
+  {
+   "id": 144455,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CD 213"
+  },
+  {
+   "id": 144456,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CD 213"
+  },
+  {
+   "id": 144457,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CDEV C1000"
+  },
+  {
+   "id": 144458,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CDEV C1000"
+  },
+  {
+   "id": 144459,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CHEM 102"
+  },
+  {
+   "id": 144460,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CHEM 102"
+  },
+  {
+   "id": 144461,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CHEM 120"
+  },
+  {
+   "id": 144462,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CHEM 120"
+  },
+  {
+   "id": 144463,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CHEM 141"
+  },
+  {
+   "id": 144464,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CHEM 141"
+  },
+  {
+   "id": 144465,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CHEM 142"
+  },
+  {
+   "id": 144466,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CHEM 142"
+  },
+  {
+   "id": 144467,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CHEM 231"
+  },
+  {
+   "id": 144468,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CHEM 231"
+  },
+  {
+   "id": 144469,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CHEM 232"
+  },
+  {
+   "id": 144470,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CHEM 232"
+  },
+  {
+   "id": 144471,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 101"
+  },
+  {
+   "id": 144472,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 101"
+  },
+  {
+   "id": 144473,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 110"
+  },
+  {
+   "id": 144474,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 110"
+  },
+  {
+   "id": 144475,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 120"
+  },
+  {
+   "id": 144476,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 120"
+  },
+  {
+   "id": 144477,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 121"
+  },
+  {
+   "id": 144478,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 121"
+  },
+  {
+   "id": 144479,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 125"
+  },
+  {
+   "id": 144480,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 125"
+  },
+  {
+   "id": 144481,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 140"
+  },
+  {
+   "id": 144482,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 140"
+  },
+  {
+   "id": 144483,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 162"
+  },
+  {
+   "id": 144484,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 162"
+  },
+  {
+   "id": 144485,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 170"
+  },
+  {
+   "id": 144486,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 170"
+  },
+  {
+   "id": 144487,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 172"
+  },
+  {
+   "id": 144488,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 172"
+  },
+  {
+   "id": 144489,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 190"
+  },
+  {
+   "id": 144490,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 190"
+  },
+  {
+   "id": 144491,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 191"
+  },
+  {
+   "id": 144492,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 191"
+  },
+  {
+   "id": 144493,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 201"
+  },
+  {
+   "id": 144494,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 201"
+  },
+  {
+   "id": 144495,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 202"
+  },
+  {
+   "id": 144496,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 202"
+  },
+  {
+   "id": 144497,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 203"
+  },
+  {
+   "id": 144498,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 203"
+  },
+  {
+   "id": 144499,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 209"
+  },
+  {
+   "id": 144500,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 209"
+  },
+  {
+   "id": 144501,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 210"
+  },
+  {
+   "id": 144502,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 210"
+  },
+  {
+   "id": 144503,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 211"
+  },
+  {
+   "id": 144504,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 211"
+  },
+  {
+   "id": 144505,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 213"
+  },
+  {
+   "id": 144506,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 213"
+  },
+  {
+   "id": 144507,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 215"
+  },
+  {
+   "id": 144508,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 215"
+  },
+  {
+   "id": 144509,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 219"
+  },
+  {
+   "id": 144510,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 219"
+  },
+  {
+   "id": 144511,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 220"
+  },
+  {
+   "id": 144512,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 220"
+  },
+  {
+   "id": 144513,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 225"
+  },
+  {
+   "id": 144514,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 225"
+  },
+  {
+   "id": 144515,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 261"
+  },
+  {
+   "id": 144516,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 261"
+  },
+  {
+   "id": 144517,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 263"
+  },
+  {
+   "id": 144518,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 263"
+  },
+  {
+   "id": 144519,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 264"
+  },
+  {
+   "id": 144520,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 264"
+  },
+  {
+   "id": 144521,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 265"
+  },
+  {
+   "id": 144522,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 265"
+  },
+  {
+   "id": 144523,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 267"
+  },
+  {
+   "id": 144524,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 267"
+  },
+  {
+   "id": 144525,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 271"
+  },
+  {
+   "id": 144526,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 271"
+  },
+  {
+   "id": 144527,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 272"
+  },
+  {
+   "id": 144528,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 272"
+  },
+  {
+   "id": 144529,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 290"
+  },
+  {
+   "id": 144530,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 290"
+  },
+  {
+   "id": 144531,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 291"
+  },
+  {
+   "id": 144532,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 291"
+  },
+  {
+   "id": 144533,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 293"
+  },
+  {
+   "id": 144534,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 293"
+  },
+  {
+   "id": 144535,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 294"
+  },
+  {
+   "id": 144536,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 294"
+  },
+  {
+   "id": 144537,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 295"
+  },
+  {
+   "id": 144538,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CIS 295"
+  },
+  {
+   "id": 144539,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "COMM 110"
+  },
+  {
+   "id": 144540,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "COMM 110"
+  },
+  {
+   "id": 144541,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "COMM 123"
+  },
+  {
+   "id": 144542,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "COMM 123"
+  },
+  {
+   "id": 144543,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "COMM 124"
+  },
+  {
+   "id": 144544,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "COMM 124"
+  },
+  {
+   "id": 144545,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "COMM 137"
+  },
+  {
+   "id": 144546,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "COMM 137"
+  },
+  {
+   "id": 144547,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "COMM 145"
+  },
+  {
+   "id": 144548,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "COMM 145"
+  },
+  {
+   "id": 144549,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 144550,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 144551,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 144552,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "COUN 110"
+  },
+  {
+   "id": 144553,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "COUN 110"
+  },
+  {
+   "id": 144554,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "COUN 120"
+  },
+  {
+   "id": 144555,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "COUN 120"
+  },
+  {
+   "id": 144556,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "COUN 125"
+  },
+  {
+   "id": 144557,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "COUN 125"
+  },
+  {
+   "id": 144558,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "COUN 130"
+  },
+  {
+   "id": 144559,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "COUN 130"
+  },
+  {
+   "id": 144560,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "COUN 135"
+  },
+  {
+   "id": 144561,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "COUN 135"
+  },
+  {
+   "id": 144562,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "COUN 140"
+  },
+  {
+   "id": 144563,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "COUN 140"
+  },
+  {
+   "id": 144564,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "COUN 150"
+  },
+  {
+   "id": 144565,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "COUN 150"
+  },
+  {
+   "id": 144566,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CS 119"
+  },
+  {
+   "id": 144567,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CS 119"
+  },
+  {
+   "id": 144568,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CS 119L"
+  },
+  {
+   "id": 144569,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CS 119L"
+  },
+  {
+   "id": 144570,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CS 165"
+  },
+  {
+   "id": 144571,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CS 165"
+  },
+  {
+   "id": 144572,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CS 181"
+  },
+  {
+   "id": 144573,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CS 181"
+  },
+  {
+   "id": 144574,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CS 182"
+  },
+  {
+   "id": 144575,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CS 182"
+  },
+  {
+   "id": 144576,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CS 240"
+  },
+  {
+   "id": 144577,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CS 240"
+  },
+  {
+   "id": 144578,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CS 281"
+  },
+  {
+   "id": 144579,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CS 281"
+  },
+  {
+   "id": 144580,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CS 282"
+  },
+  {
+   "id": 144581,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CS 282"
+  },
+  {
+   "id": 144582,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 100"
+  },
+  {
+   "id": 144583,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 100"
+  },
+  {
+   "id": 144584,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 101"
+  },
+  {
+   "id": 144585,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 101"
+  },
+  {
+   "id": 144586,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 102"
+  },
+  {
+   "id": 144587,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 102"
+  },
+  {
+   "id": 144588,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 103"
+  },
+  {
+   "id": 144589,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 103"
+  },
+  {
+   "id": 144590,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 105"
+  },
+  {
+   "id": 144591,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 105"
+  },
+  {
+   "id": 144592,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 106"
+  },
+  {
+   "id": 144593,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 106"
+  },
+  {
+   "id": 144594,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 107"
+  },
+  {
+   "id": 144595,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 107"
+  },
+  {
+   "id": 144596,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 110"
+  },
+  {
+   "id": 144597,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 110"
+  },
+  {
+   "id": 144598,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 112"
+  },
+  {
+   "id": 144599,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 112"
+  },
+  {
+   "id": 144600,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 114"
+  },
+  {
+   "id": 144601,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 114"
+  },
+  {
+   "id": 144602,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 115"
+  },
+  {
+   "id": 144603,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 115"
+  },
+  {
+   "id": 144604,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 116"
+  },
+  {
+   "id": 144605,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 116"
+  },
+  {
+   "id": 144606,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 130"
+  },
+  {
+   "id": 144607,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 130"
+  },
+  {
+   "id": 144608,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 132"
+  },
+  {
+   "id": 144609,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 132"
+  },
+  {
+   "id": 144610,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 134"
+  },
+  {
+   "id": 144611,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 134"
+  },
+  {
+   "id": 144612,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 204"
+  },
+  {
+   "id": 144613,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 204"
+  },
+  {
+   "id": 144614,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 206"
+  },
+  {
+   "id": 144615,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 206"
+  },
+  {
+   "id": 144616,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 207"
+  },
+  {
+   "id": 144617,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 207"
+  },
+  {
+   "id": 144618,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 210"
+  },
+  {
+   "id": 144619,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 210"
+  },
+  {
+   "id": 144620,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 212"
+  },
+  {
+   "id": 144621,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 212"
+  },
+  {
+   "id": 144622,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 214"
+  },
+  {
+   "id": 144623,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 214"
+  },
+  {
+   "id": 144624,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 216"
+  },
+  {
+   "id": 144625,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 216"
+  },
+  {
+   "id": 144626,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 230"
+  },
+  {
+   "id": 144627,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 230"
+  },
+  {
+   "id": 144628,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 232"
+  },
+  {
+   "id": 144629,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 232"
+  },
+  {
+   "id": 144630,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 268"
+  },
+  {
+   "id": 144631,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 268"
+  },
+  {
+   "id": 144632,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 270"
+  },
+  {
+   "id": 144633,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 270"
+  },
+  {
+   "id": 144634,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 280"
+  },
+  {
+   "id": 144635,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 280"
+  },
+  {
+   "id": 144636,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 282"
+  },
+  {
+   "id": 144637,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 282"
+  },
+  {
+   "id": 144638,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 284"
+  },
+  {
+   "id": 144639,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 284"
+  },
+  {
+   "id": 144640,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 290"
+  },
+  {
+   "id": 144641,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "CWS 290"
+  },
+  {
+   "id": 144642,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ECON 110"
+  },
+  {
+   "id": 144643,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ECON 110"
+  },
+  {
+   "id": 144644,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 144645,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 144646,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 144647,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 144648,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ED 200"
+  },
+  {
+   "id": 144649,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ED 200"
+  },
+  {
+   "id": 144650,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "EHSM 100"
+  },
+  {
+   "id": 144651,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "EHSM 100"
+  },
+  {
+   "id": 144652,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "EHSM 110"
+  },
+  {
+   "id": 144653,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "EHSM 110"
+  },
+  {
+   "id": 144654,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "EHSM 130"
+  },
+  {
+   "id": 144655,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "EHSM 130"
+  },
+  {
+   "id": 144656,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "EHSM 135"
+  },
+  {
+   "id": 144657,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "EHSM 135"
+  },
+  {
+   "id": 144658,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "EHSM 140"
+  },
+  {
+   "id": 144659,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "EHSM 140"
+  },
+  {
+   "id": 144660,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "EHSM 145"
+  },
+  {
+   "id": 144661,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "EHSM 145"
+  },
+  {
+   "id": 144662,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "EHSM 150"
+  },
+  {
+   "id": 144663,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "EHSM 150"
+  },
+  {
+   "id": 144664,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "EHSM 200"
+  },
+  {
+   "id": 144665,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "EHSM 200"
+  },
+  {
+   "id": 144666,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "EHSM 201"
+  },
+  {
+   "id": 144667,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "EHSM 201"
+  },
+  {
+   "id": 144668,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "EHSM 205"
+  },
+  {
+   "id": 144669,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "EHSM 205"
+  },
+  {
+   "id": 144670,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "EHSM 210"
+  },
+  {
+   "id": 144671,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "EHSM 210"
+  },
+  {
+   "id": 144672,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "EHSM 215"
+  },
+  {
+   "id": 144673,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "EHSM 215"
+  },
+  {
+   "id": 144674,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "EHSM 230"
+  },
+  {
+   "id": 144675,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "EHSM 230"
+  },
+  {
+   "id": 144676,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "EHSM 240"
+  },
+  {
+   "id": 144677,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "EHSM 240"
+  },
+  {
+   "id": 144678,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "EHSM 250"
+  },
+  {
+   "id": 144679,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "EHSM 250"
+  },
+  {
+   "id": 144680,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 126"
+  },
+  {
+   "id": 144681,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 126"
+  },
+  {
+   "id": 144682,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 130"
+  },
+  {
+   "id": 144683,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 130"
+  },
+  {
+   "id": 144684,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 131"
+  },
+  {
+   "id": 144685,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 131"
+  },
+  {
+   "id": 144686,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 132"
+  },
+  {
+   "id": 144687,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 132"
+  },
+  {
+   "id": 144688,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 133"
+  },
+  {
+   "id": 144689,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 133"
+  },
+  {
+   "id": 144690,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 140"
+  },
+  {
+   "id": 144691,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 140"
+  },
+  {
+   "id": 144692,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 141"
+  },
+  {
+   "id": 144693,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 141"
+  },
+  {
+   "id": 144694,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 142"
+  },
+  {
+   "id": 144695,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 142"
+  },
+  {
+   "id": 144696,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 143"
+  },
+  {
+   "id": 144697,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 143"
+  },
+  {
+   "id": 144698,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 200"
+  },
+  {
+   "id": 144699,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 200"
+  },
+  {
+   "id": 144700,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 201"
+  },
+  {
+   "id": 144701,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 201"
+  },
+  {
+   "id": 144702,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 202"
+  },
+  {
+   "id": 144703,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 202"
+  },
+  {
+   "id": 144704,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 217"
+  },
+  {
+   "id": 144705,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 217"
+  },
+  {
+   "id": 144706,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 221"
+  },
+  {
+   "id": 144707,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 221"
+  },
+  {
+   "id": 144708,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 222"
+  },
+  {
+   "id": 144709,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 222"
+  },
+  {
+   "id": 144710,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 231"
+  },
+  {
+   "id": 144711,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 231"
+  },
+  {
+   "id": 144712,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 232"
+  },
+  {
+   "id": 144713,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 232"
+  },
+  {
+   "id": 144714,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 236"
+  },
+  {
+   "id": 144715,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 236"
+  },
+  {
+   "id": 144716,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 238"
+  },
+  {
+   "id": 144717,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 238"
+  },
+  {
+   "id": 144718,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 271"
+  },
+  {
+   "id": 144719,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL 271"
+  },
+  {
+   "id": 144720,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 144721,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 144722,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 144723,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 144724,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 144725,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGR 100"
+  },
+  {
+   "id": 144726,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGR 100"
+  },
+  {
+   "id": 144727,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGR 119"
+  },
+  {
+   "id": 144728,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGR 119"
+  },
+  {
+   "id": 144729,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGR 120"
+  },
+  {
+   "id": 144730,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGR 120"
+  },
+  {
+   "id": 144731,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGR 125"
+  },
+  {
+   "id": 144732,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGR 125"
+  },
+  {
+   "id": 144733,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGR 129"
+  },
+  {
+   "id": 144734,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGR 129"
+  },
+  {
+   "id": 144735,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGR 182"
+  },
+  {
+   "id": 144736,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGR 182"
+  },
+  {
+   "id": 144737,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGR 200"
+  },
+  {
+   "id": 144738,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGR 200"
+  },
+  {
+   "id": 144739,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGR 210"
+  },
+  {
+   "id": 144740,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGR 210"
+  },
+  {
+   "id": 144741,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGR 218"
+  },
+  {
+   "id": 144742,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGR 218"
+  },
+  {
+   "id": 144743,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGR 220"
+  },
+  {
+   "id": 144744,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGR 220"
+  },
+  {
+   "id": 144745,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGR 225"
+  },
+  {
+   "id": 144746,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGR 225"
+  },
+  {
+   "id": 144747,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGR 230"
+  },
+  {
+   "id": 144748,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGR 230"
+  },
+  {
+   "id": 144749,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ENGR 270"
+  },
+  {
+   "id": 144750,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ENGR 270"
+  },
+  {
+   "id": 144751,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 001"
+  },
+  {
+   "id": 144752,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 001"
+  },
+  {
+   "id": 144753,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 009A"
+  },
+  {
+   "id": 144754,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 009A"
+  },
+  {
+   "id": 144755,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 009B"
+  },
+  {
+   "id": 144756,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 009B"
+  },
+  {
+   "id": 144757,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 009C"
+  },
+  {
+   "id": 144758,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 009C"
+  },
+  {
+   "id": 144759,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 014A"
+  },
+  {
+   "id": 144760,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 014A"
+  },
+  {
+   "id": 144761,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 014B"
+  },
+  {
+   "id": 144762,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 014B"
+  },
+  {
+   "id": 144763,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 014C"
+  },
+  {
+   "id": 144764,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 014C"
+  },
+  {
+   "id": 144765,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 019A"
+  },
+  {
+   "id": 144766,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 019A"
+  },
+  {
+   "id": 144767,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 019B"
+  },
+  {
+   "id": 144768,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 019B"
+  },
+  {
+   "id": 144769,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 019C"
+  },
+  {
+   "id": 144770,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 019C"
+  },
+  {
+   "id": 144771,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 028A"
+  },
+  {
+   "id": 144772,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 028A"
+  },
+  {
+   "id": 144773,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 028B"
+  },
+  {
+   "id": 144774,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 028B"
+  },
+  {
+   "id": 144775,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 028C"
+  },
+  {
+   "id": 144776,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 028C"
+  },
+  {
+   "id": 144777,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 060A"
+  },
+  {
+   "id": 144778,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 060A"
+  },
+  {
+   "id": 144779,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 060B"
+  },
+  {
+   "id": 144780,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 060B"
+  },
+  {
+   "id": 144781,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 060C"
+  },
+  {
+   "id": 144782,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 060C"
+  },
+  {
+   "id": 144783,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 061A"
+  },
+  {
+   "id": 144784,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 061A"
+  },
+  {
+   "id": 144785,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 061B"
+  },
+  {
+   "id": 144786,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 061B"
+  },
+  {
+   "id": 144787,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 061C"
+  },
+  {
+   "id": 144788,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 061C"
+  },
+  {
+   "id": 144789,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 076A"
+  },
+  {
+   "id": 144790,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 076A"
+  },
+  {
+   "id": 144791,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 076B"
+  },
+  {
+   "id": 144792,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 076B"
+  },
+  {
+   "id": 144793,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 076C"
+  },
+  {
+   "id": 144794,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 076C"
+  },
+  {
+   "id": 144795,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 121"
+  },
+  {
+   "id": 144796,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 121"
+  },
+  {
+   "id": 144797,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 155A"
+  },
+  {
+   "id": 144798,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 155A"
+  },
+  {
+   "id": 144799,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 155B"
+  },
+  {
+   "id": 144800,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 155B"
+  },
+  {
+   "id": 144801,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 155C"
+  },
+  {
+   "id": 144802,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 155C"
+  },
+  {
+   "id": 144803,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 170A"
+  },
+  {
+   "id": 144804,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 170A"
+  },
+  {
+   "id": 144805,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 170B"
+  },
+  {
+   "id": 144806,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 170B"
+  },
+  {
+   "id": 144807,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 170C"
+  },
+  {
+   "id": 144808,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 170C"
+  },
+  {
+   "id": 144809,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 175A"
+  },
+  {
+   "id": 144810,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 175A"
+  },
+  {
+   "id": 144811,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 175B"
+  },
+  {
+   "id": 144812,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 175B"
+  },
+  {
+   "id": 144813,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 175C"
+  },
+  {
+   "id": 144814,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 175C"
+  },
+  {
+   "id": 144815,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 206"
+  },
+  {
+   "id": 144816,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 206"
+  },
+  {
+   "id": 144817,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 209"
+  },
+  {
+   "id": 144818,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 209"
+  },
+  {
+   "id": 144819,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 213"
+  },
+  {
+   "id": 144820,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 213"
+  },
+  {
+   "id": 144821,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 218"
+  },
+  {
+   "id": 144822,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 218"
+  },
+  {
+   "id": 144823,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 224"
+  },
+  {
+   "id": 144824,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 224"
+  },
+  {
+   "id": 144825,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 227"
+  },
+  {
+   "id": 144826,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 227"
+  },
+  {
+   "id": 144827,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 230"
+  },
+  {
+   "id": 144828,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 230"
+  },
+  {
+   "id": 144829,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 248"
+  },
+  {
+   "id": 144830,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 248"
+  },
+  {
+   "id": 144831,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 249"
+  },
+  {
+   "id": 144832,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 249"
+  },
+  {
+   "id": 144833,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 250"
+  },
+  {
+   "id": 144834,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 250"
+  },
+  {
+   "id": 144835,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 253"
+  },
+  {
+   "id": 144836,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 253"
+  },
+  {
+   "id": 144837,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 255"
+  },
+  {
+   "id": 144838,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 255"
+  },
+  {
+   "id": 144839,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 271"
+  },
+  {
+   "id": 144840,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 271"
+  },
+  {
+   "id": 144841,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ES 272"
+  },
+  {
+   "id": 144842,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ES 272"
+  },
+  {
+   "id": 144843,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ESL 122"
+  },
+  {
+   "id": 144844,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ESL 122"
+  },
+  {
+   "id": 144845,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ESL 2"
+  },
+  {
+   "id": 144846,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ESL 2"
+  },
+  {
+   "id": 144847,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ET 110"
+  },
+  {
+   "id": 144848,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ET 110"
+  },
+  {
+   "id": 144849,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ETHN 107"
+  },
+  {
+   "id": 144850,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ETHN 107"
+  },
+  {
+   "id": 144851,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ETHN 114"
+  },
+  {
+   "id": 144852,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ETHN 114"
+  },
+  {
+   "id": 144853,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ETHN 120"
+  },
+  {
+   "id": 144854,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ETHN 120"
+  },
+  {
+   "id": 144855,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ETHN 128"
+  },
+  {
+   "id": 144856,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ETHN 128"
+  },
+  {
+   "id": 144857,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ETHN 130"
+  },
+  {
+   "id": 144858,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ETHN 130"
+  },
+  {
+   "id": 144859,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ETHN 131"
+  },
+  {
+   "id": 144860,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ETHN 131"
+  },
+  {
+   "id": 144861,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ETHN 145"
+  },
+  {
+   "id": 144862,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ETHN 145"
+  },
+  {
+   "id": 144863,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ETHN 162"
+  },
+  {
+   "id": 144864,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ETHN 162"
+  },
+  {
+   "id": 144865,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ETHN 236"
+  },
+  {
+   "id": 144866,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ETHN 236"
+  },
+  {
+   "id": 144867,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "ETHN 238"
+  },
+  {
+   "id": 144868,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "ETHN 238"
+  },
+  {
+   "id": 144869,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "GD 105"
+  },
+  {
+   "id": 144870,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "GD 105"
+  },
+  {
+   "id": 144871,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "GD 110"
+  },
+  {
+   "id": 144872,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "GD 110"
+  },
+  {
+   "id": 144873,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "GD 115"
+  },
+  {
+   "id": 144874,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "GD 115"
+  },
+  {
+   "id": 144875,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "GD 120"
+  },
+  {
+   "id": 144876,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "GD 120"
+  },
+  {
+   "id": 144877,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "GD 125"
+  },
+  {
+   "id": 144878,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "GD 125"
+  },
+  {
+   "id": 144879,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "GD 126"
+  },
+  {
+   "id": 144880,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "GD 126"
+  },
+  {
+   "id": 144881,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "GD 129"
+  },
+  {
+   "id": 144882,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "GD 129"
+  },
+  {
+   "id": 144883,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "GD 130"
+  },
+  {
+   "id": 144884,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "GD 130"
+  },
+  {
+   "id": 144885,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "GD 210"
+  },
+  {
+   "id": 144886,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "GD 210"
+  },
+  {
+   "id": 144887,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "GD 211"
+  },
+  {
+   "id": 144888,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "GD 211"
+  },
+  {
+   "id": 144889,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "GD 212"
+  },
+  {
+   "id": 144890,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "GD 212"
+  },
+  {
+   "id": 144891,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "GD 217"
+  },
+  {
+   "id": 144892,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "GD 217"
+  },
+  {
+   "id": 144893,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "GD 222"
+  },
+  {
+   "id": 144894,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "GD 222"
+  },
+  {
+   "id": 144895,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "GD 223"
+  },
+  {
+   "id": 144896,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "GD 223"
+  },
+  {
+   "id": 144897,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "GD 225"
+  },
+  {
+   "id": 144898,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "GD 225"
+  },
+  {
+   "id": 144899,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "GD 230"
+  },
+  {
+   "id": 144900,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "GD 230"
+  },
+  {
+   "id": 144901,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "GEND 116"
+  },
+  {
+   "id": 144902,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "GEND 116"
+  },
+  {
+   "id": 144903,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "GEND 117"
+  },
+  {
+   "id": 144904,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "GEND 117"
+  },
+  {
+   "id": 144905,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "GEND 119"
+  },
+  {
+   "id": 144906,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "GEND 119"
+  },
+  {
+   "id": 144907,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "GEOG 106"
+  },
+  {
+   "id": 144908,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "GEOG 106"
+  },
+  {
+   "id": 144909,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "GEOG 120"
+  },
+  {
+   "id": 144910,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "GEOG 120"
+  },
+  {
+   "id": 144911,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "GEOG 121"
+  },
+  {
+   "id": 144912,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "GEOG 121"
+  },
+  {
+   "id": 144913,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "GEOG 122"
+  },
+  {
+   "id": 144914,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "GEOG 122"
+  },
+  {
+   "id": 144915,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "GEOG 130"
+  },
+  {
+   "id": 144916,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "GEOG 130"
+  },
+  {
+   "id": 144917,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "GEOL 104"
+  },
+  {
+   "id": 144918,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "GEOL 104"
+  },
+  {
+   "id": 144919,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "GEOL 110"
+  },
+  {
+   "id": 144920,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "GEOL 110"
+  },
+  {
+   "id": 144921,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "GEOL 111"
+  },
+  {
+   "id": 144922,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "GEOL 111"
+  },
+  {
+   "id": 144923,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HED 105"
+  },
+  {
+   "id": 144924,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HED 105"
+  },
+  {
+   "id": 144925,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HED 120"
+  },
+  {
+   "id": 144926,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HED 120"
+  },
+  {
+   "id": 144927,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HED 201"
+  },
+  {
+   "id": 144928,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HED 201"
+  },
+  {
+   "id": 144929,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HED 202"
+  },
+  {
+   "id": 144930,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HED 202"
+  },
+  {
+   "id": 144931,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HED 203"
+  },
+  {
+   "id": 144932,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HED 203"
+  },
+  {
+   "id": 144933,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HED 204"
+  },
+  {
+   "id": 144934,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HED 204"
+  },
+  {
+   "id": 144935,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HED 251"
+  },
+  {
+   "id": 144936,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HED 251"
+  },
+  {
+   "id": 144937,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 100"
+  },
+  {
+   "id": 144938,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 100"
+  },
+  {
+   "id": 144939,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 101"
+  },
+  {
+   "id": 144940,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 101"
+  },
+  {
+   "id": 144941,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 105"
+  },
+  {
+   "id": 144942,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 105"
+  },
+  {
+   "id": 144943,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 106"
+  },
+  {
+   "id": 144944,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 106"
+  },
+  {
+   "id": 144945,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 107"
+  },
+  {
+   "id": 144946,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 107"
+  },
+  {
+   "id": 144947,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 114"
+  },
+  {
+   "id": 144948,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 114"
+  },
+  {
+   "id": 144949,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 115"
+  },
+  {
+   "id": 144950,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 115"
+  },
+  {
+   "id": 144951,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 118"
+  },
+  {
+   "id": 144952,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 118"
+  },
+  {
+   "id": 144953,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 119"
+  },
+  {
+   "id": 144954,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 119"
+  },
+  {
+   "id": 144955,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 122"
+  },
+  {
+   "id": 144956,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 122"
+  },
+  {
+   "id": 144957,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 123"
+  },
+  {
+   "id": 144958,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 123"
+  },
+  {
+   "id": 144959,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 124"
+  },
+  {
+   "id": 144960,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 124"
+  },
+  {
+   "id": 144961,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 128"
+  },
+  {
+   "id": 144962,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 128"
+  },
+  {
+   "id": 144963,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 129"
+  },
+  {
+   "id": 144964,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 129"
+  },
+  {
+   "id": 144965,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 130"
+  },
+  {
+   "id": 144966,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 130"
+  },
+  {
+   "id": 144967,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 131"
+  },
+  {
+   "id": 144968,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 131"
+  },
+  {
+   "id": 144969,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 148"
+  },
+  {
+   "id": 144970,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 148"
+  },
+  {
+   "id": 144971,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 157"
+  },
+  {
+   "id": 144972,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 157"
+  },
+  {
+   "id": 144973,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 180"
+  },
+  {
+   "id": 144974,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 180"
+  },
+  {
+   "id": 144975,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 181"
+  },
+  {
+   "id": 144976,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 181"
+  },
+  {
+   "id": 144977,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 275"
+  },
+  {
+   "id": 144978,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 275"
+  },
+  {
+   "id": 144979,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 276"
+  },
+  {
+   "id": 144980,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 276"
+  },
+  {
+   "id": 144981,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 277"
+  },
+  {
+   "id": 144982,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HIST 277"
+  },
+  {
+   "id": 144983,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 144984,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 144985,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 144986,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 144987,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HUM 110"
+  },
+  {
+   "id": 144988,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HUM 110"
+  },
+  {
+   "id": 144989,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HUM 111"
+  },
+  {
+   "id": 144990,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HUM 111"
+  },
+  {
+   "id": 144991,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HUM 115"
+  },
+  {
+   "id": 144992,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HUM 115"
+  },
+  {
+   "id": 144993,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HUM 116"
+  },
+  {
+   "id": 144994,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HUM 116"
+  },
+  {
+   "id": 144995,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HUM 117"
+  },
+  {
+   "id": 144996,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HUM 117"
+  },
+  {
+   "id": 144997,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HUM 118"
+  },
+  {
+   "id": 144998,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HUM 118"
+  },
+  {
+   "id": 144999,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HUM 140"
+  },
+  {
+   "id": 145000,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HUM 140"
+  },
+  {
+   "id": 145001,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "HUM 155"
+  },
+  {
+   "id": 145002,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "HUM 155"
+  },
+  {
+   "id": 145003,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "KUMY 116"
+  },
+  {
+   "id": 145004,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "KUMY 116"
+  },
+  {
+   "id": 145005,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "KUMY 117"
+  },
+  {
+   "id": 145006,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "KUMY 117"
+  },
+  {
+   "id": 145007,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "KUMY 118"
+  },
+  {
+   "id": 145008,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "KUMY 118"
+  },
+  {
+   "id": 145009,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "KUMY 120"
+  },
+  {
+   "id": 145010,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "KUMY 120"
+  },
+  {
+   "id": 145011,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "KUMY 121"
+  },
+  {
+   "id": 145012,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "KUMY 121"
+  },
+  {
+   "id": 145013,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "KUMY 128"
+  },
+  {
+   "id": 145014,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "KUMY 128"
+  },
+  {
+   "id": 145015,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "KUMY 129"
+  },
+  {
+   "id": 145016,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "KUMY 129"
+  },
+  {
+   "id": 145017,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "KUMY 133"
+  },
+  {
+   "id": 145018,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "KUMY 133"
+  },
+  {
+   "id": 145019,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "KUMY 134"
+  },
+  {
+   "id": 145020,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "KUMY 134"
+  },
+  {
+   "id": 145021,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "KUMY 135"
+  },
+  {
+   "id": 145022,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "KUMY 135"
+  },
+  {
+   "id": 145023,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "KUMY 150"
+  },
+  {
+   "id": 145024,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "KUMY 150"
+  },
+  {
+   "id": 145025,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "KUMY 160"
+  },
+  {
+   "id": 145026,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "KUMY 160"
+  },
+  {
+   "id": 145027,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "KUMY 166"
+  },
+  {
+   "id": 145028,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "KUMY 166"
+  },
+  {
+   "id": 145029,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "KUMY 170"
+  },
+  {
+   "id": 145030,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "KUMY 170"
+  },
+  {
+   "id": 145031,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "KUMY 220"
+  },
+  {
+   "id": 145032,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "KUMY 220"
+  },
+  {
+   "id": 145033,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MATH 120"
+  },
+  {
+   "id": 145034,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MATH 120"
+  },
+  {
+   "id": 145035,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MATH 125"
+  },
+  {
+   "id": 145036,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MATH 125"
+  },
+  {
+   "id": 145037,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MATH 126"
+  },
+  {
+   "id": 145038,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MATH 126"
+  },
+  {
+   "id": 145039,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MATH 128"
+  },
+  {
+   "id": 145040,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MATH 128"
+  },
+  {
+   "id": 145041,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MATH 170"
+  },
+  {
+   "id": 145042,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MATH 170"
+  },
+  {
+   "id": 145043,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MATH 175"
+  },
+  {
+   "id": 145044,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MATH 175"
+  },
+  {
+   "id": 145045,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MATH 176"
+  },
+  {
+   "id": 145046,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MATH 176"
+  },
+  {
+   "id": 145047,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MATH 178"
+  },
+  {
+   "id": 145048,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MATH 178"
+  },
+  {
+   "id": 145049,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MATH 245"
+  },
+  {
+   "id": 145050,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MATH 245"
+  },
+  {
+   "id": 145051,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MATH 281"
+  },
+  {
+   "id": 145052,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MATH 281"
+  },
+  {
+   "id": 145053,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MATH 284"
+  },
+  {
+   "id": 145054,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MATH 284"
+  },
+  {
+   "id": 145055,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MATH 285"
+  },
+  {
+   "id": 145056,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MATH 285"
+  },
+  {
+   "id": 145057,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MATH C2210"
+  },
+  {
+   "id": 145058,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MATH C2210"
+  },
+  {
+   "id": 145059,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MATH C2220"
+  },
+  {
+   "id": 145060,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MATH C2220"
+  },
+  {
+   "id": 145061,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 104"
+  },
+  {
+   "id": 145062,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 104"
+  },
+  {
+   "id": 145063,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 105"
+  },
+  {
+   "id": 145064,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 105"
+  },
+  {
+   "id": 145065,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 106"
+  },
+  {
+   "id": 145066,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 106"
+  },
+  {
+   "id": 145067,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 108"
+  },
+  {
+   "id": 145068,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 108"
+  },
+  {
+   "id": 145069,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 109"
+  },
+  {
+   "id": 145070,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 109"
+  },
+  {
+   "id": 145071,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 110"
+  },
+  {
+   "id": 145072,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 110"
+  },
+  {
+   "id": 145073,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 111"
+  },
+  {
+   "id": 145074,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 111"
+  },
+  {
+   "id": 145075,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 115"
+  },
+  {
+   "id": 145076,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 115"
+  },
+  {
+   "id": 145077,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 116"
+  },
+  {
+   "id": 145078,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 116"
+  },
+  {
+   "id": 145079,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 117"
+  },
+  {
+   "id": 145080,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 117"
+  },
+  {
+   "id": 145081,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 118"
+  },
+  {
+   "id": 145082,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 118"
+  },
+  {
+   "id": 145083,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 119"
+  },
+  {
+   "id": 145084,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 119"
+  },
+  {
+   "id": 145085,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 120"
+  },
+  {
+   "id": 145086,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 120"
+  },
+  {
+   "id": 145087,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 121"
+  },
+  {
+   "id": 145088,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 121"
+  },
+  {
+   "id": 145089,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 122"
+  },
+  {
+   "id": 145090,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 122"
+  },
+  {
+   "id": 145091,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 123"
+  },
+  {
+   "id": 145092,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 123"
+  },
+  {
+   "id": 145093,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 126"
+  },
+  {
+   "id": 145094,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 126"
+  },
+  {
+   "id": 145095,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 132"
+  },
+  {
+   "id": 145096,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 132"
+  },
+  {
+   "id": 145097,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 133"
+  },
+  {
+   "id": 145098,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 133"
+  },
+  {
+   "id": 145099,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 152"
+  },
+  {
+   "id": 145100,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 152"
+  },
+  {
+   "id": 145101,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 153"
+  },
+  {
+   "id": 145102,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 153"
+  },
+  {
+   "id": 145103,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 158"
+  },
+  {
+   "id": 145104,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 158"
+  },
+  {
+   "id": 145105,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 159"
+  },
+  {
+   "id": 145106,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 159"
+  },
+  {
+   "id": 145107,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 161"
+  },
+  {
+   "id": 145108,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 161"
+  },
+  {
+   "id": 145109,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 170"
+  },
+  {
+   "id": 145110,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 170"
+  },
+  {
+   "id": 145111,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 184"
+  },
+  {
+   "id": 145112,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 184"
+  },
+  {
+   "id": 145113,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 190"
+  },
+  {
+   "id": 145114,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 190"
+  },
+  {
+   "id": 145115,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 191"
+  },
+  {
+   "id": 145116,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 191"
+  },
+  {
+   "id": 145117,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 205"
+  },
+  {
+   "id": 145118,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 205"
+  },
+  {
+   "id": 145119,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 206"
+  },
+  {
+   "id": 145120,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 206"
+  },
+  {
+   "id": 145121,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 208"
+  },
+  {
+   "id": 145122,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 208"
+  },
+  {
+   "id": 145123,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 209"
+  },
+  {
+   "id": 145124,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 209"
+  },
+  {
+   "id": 145125,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 221"
+  },
+  {
+   "id": 145126,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 221"
+  },
+  {
+   "id": 145127,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 222"
+  },
+  {
+   "id": 145128,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 222"
+  },
+  {
+   "id": 145129,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 232"
+  },
+  {
+   "id": 145130,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 232"
+  },
+  {
+   "id": 145131,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 233"
+  },
+  {
+   "id": 145132,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 233"
+  },
+  {
+   "id": 145133,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 252"
+  },
+  {
+   "id": 145134,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 252"
+  },
+  {
+   "id": 145135,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 253"
+  },
+  {
+   "id": 145136,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 253"
+  },
+  {
+   "id": 145137,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 258"
+  },
+  {
+   "id": 145138,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 258"
+  },
+  {
+   "id": 145139,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 259"
+  },
+  {
+   "id": 145140,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 259"
+  },
+  {
+   "id": 145141,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 260"
+  },
+  {
+   "id": 145142,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 260"
+  },
+  {
+   "id": 145143,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 262"
+  },
+  {
+   "id": 145144,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 262"
+  },
+  {
+   "id": 145145,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 263"
+  },
+  {
+   "id": 145146,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 263"
+  },
+  {
+   "id": 145147,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 272"
+  },
+  {
+   "id": 145148,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 272"
+  },
+  {
+   "id": 145149,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 273"
+  },
+  {
+   "id": 145150,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 273"
+  },
+  {
+   "id": 145151,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 290"
+  },
+  {
+   "id": 145152,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 290"
+  },
+  {
+   "id": 145153,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 291"
+  },
+  {
+   "id": 145154,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 291"
+  },
+  {
+   "id": 145155,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 292A"
+  },
+  {
+   "id": 145156,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 292A"
+  },
+  {
+   "id": 145157,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 293A"
+  },
+  {
+   "id": 145158,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 293A"
+  },
+  {
+   "id": 145159,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 294A"
+  },
+  {
+   "id": 145160,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 294A"
+  },
+  {
+   "id": 145161,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 295A"
+  },
+  {
+   "id": 145162,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "MUS 295A"
+  },
+  {
+   "id": 145163,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "NUTR 155"
+  },
+  {
+   "id": 145164,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "NUTR 155"
+  },
+  {
+   "id": 145165,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "NUTR 158"
+  },
+  {
+   "id": 145166,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "NUTR 158"
+  },
+  {
+   "id": 145167,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "NUTR 255"
+  },
+  {
+   "id": 145168,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "NUTR 255"
+  },
+  {
+   "id": 145169,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OCEA 112"
+  },
+  {
+   "id": 145170,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OCEA 112"
+  },
+  {
+   "id": 145171,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OCEA 113"
+  },
+  {
+   "id": 145172,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OCEA 113"
+  },
+  {
+   "id": 145173,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 102"
+  },
+  {
+   "id": 145174,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 102"
+  },
+  {
+   "id": 145175,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 114"
+  },
+  {
+   "id": 145176,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 114"
+  },
+  {
+   "id": 145177,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 116"
+  },
+  {
+   "id": 145178,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 116"
+  },
+  {
+   "id": 145179,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 117"
+  },
+  {
+   "id": 145180,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 117"
+  },
+  {
+   "id": 145181,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 118"
+  },
+  {
+   "id": 145182,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 118"
+  },
+  {
+   "id": 145183,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 120"
+  },
+  {
+   "id": 145184,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 120"
+  },
+  {
+   "id": 145185,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 121"
+  },
+  {
+   "id": 145186,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 121"
+  },
+  {
+   "id": 145187,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 130"
+  },
+  {
+   "id": 145188,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 130"
+  },
+  {
+   "id": 145189,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 140"
+  },
+  {
+   "id": 145190,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 140"
+  },
+  {
+   "id": 145191,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 150"
+  },
+  {
+   "id": 145192,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 150"
+  },
+  {
+   "id": 145193,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 151"
+  },
+  {
+   "id": 145194,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 151"
+  },
+  {
+   "id": 145195,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 170"
+  },
+  {
+   "id": 145196,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 170"
+  },
+  {
+   "id": 145197,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 174"
+  },
+  {
+   "id": 145198,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 174"
+  },
+  {
+   "id": 145199,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 180"
+  },
+  {
+   "id": 145200,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 180"
+  },
+  {
+   "id": 145201,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 190"
+  },
+  {
+   "id": 145202,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 190"
+  },
+  {
+   "id": 145203,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 200"
+  },
+  {
+   "id": 145204,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 200"
+  },
+  {
+   "id": 145205,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 201"
+  },
+  {
+   "id": 145206,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 201"
+  },
+  {
+   "id": 145207,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 220"
+  },
+  {
+   "id": 145208,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 220"
+  },
+  {
+   "id": 145209,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 221"
+  },
+  {
+   "id": 145210,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 221"
+  },
+  {
+   "id": 145211,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 222"
+  },
+  {
+   "id": 145212,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 222"
+  },
+  {
+   "id": 145213,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 225"
+  },
+  {
+   "id": 145214,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 225"
+  },
+  {
+   "id": 145215,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 235"
+  },
+  {
+   "id": 145216,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 235"
+  },
+  {
+   "id": 145217,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 238"
+  },
+  {
+   "id": 145218,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 238"
+  },
+  {
+   "id": 145219,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 240"
+  },
+  {
+   "id": 145220,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 240"
+  },
+  {
+   "id": 145221,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 250"
+  },
+  {
+   "id": 145222,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 250"
+  },
+  {
+   "id": 145223,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 255"
+  },
+  {
+   "id": 145224,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 255"
+  },
+  {
+   "id": 145225,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 260"
+  },
+  {
+   "id": 145226,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 260"
+  },
+  {
+   "id": 145227,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 263"
+  },
+  {
+   "id": 145228,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 263"
+  },
+  {
+   "id": 145229,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 264"
+  },
+  {
+   "id": 145230,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 264"
+  },
+  {
+   "id": 145231,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 265"
+  },
+  {
+   "id": 145232,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 265"
+  },
+  {
+   "id": 145233,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 266"
+  },
+  {
+   "id": 145234,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 266"
+  },
+  {
+   "id": 145235,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 275"
+  },
+  {
+   "id": 145236,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 275"
+  },
+  {
+   "id": 145237,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "OH 290"
+  },
+  {
+   "id": 145238,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "OH 290"
+  },
+  {
+   "id": 145239,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 100"
+  },
+  {
+   "id": 145240,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 100"
+  },
+  {
+   "id": 145241,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 110"
+  },
+  {
+   "id": 145242,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 110"
+  },
+  {
+   "id": 145243,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 120"
+  },
+  {
+   "id": 145244,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 120"
+  },
+  {
+   "id": 145245,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 121"
+  },
+  {
+   "id": 145246,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 121"
+  },
+  {
+   "id": 145247,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 125"
+  },
+  {
+   "id": 145248,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 125"
+  },
+  {
+   "id": 145249,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 130"
+  },
+  {
+   "id": 145250,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 130"
+  },
+  {
+   "id": 145251,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 132"
+  },
+  {
+   "id": 145252,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 132"
+  },
+  {
+   "id": 145253,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 135"
+  },
+  {
+   "id": 145254,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 135"
+  },
+  {
+   "id": 145255,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 140"
+  },
+  {
+   "id": 145256,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 140"
+  },
+  {
+   "id": 145257,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 145"
+  },
+  {
+   "id": 145258,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 145"
+  },
+  {
+   "id": 145259,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 146"
+  },
+  {
+   "id": 145260,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 146"
+  },
+  {
+   "id": 145261,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 150"
+  },
+  {
+   "id": 145262,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 150"
+  },
+  {
+   "id": 145263,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 151"
+  },
+  {
+   "id": 145264,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 151"
+  },
+  {
+   "id": 145265,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 160"
+  },
+  {
+   "id": 145266,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 160"
+  },
+  {
+   "id": 145267,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 170"
+  },
+  {
+   "id": 145268,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 170"
+  },
+  {
+   "id": 145269,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 175"
+  },
+  {
+   "id": 145270,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 175"
+  },
+  {
+   "id": 145271,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 176"
+  },
+  {
+   "id": 145272,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 176"
+  },
+  {
+   "id": 145273,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 180"
+  },
+  {
+   "id": 145274,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 180"
+  },
+  {
+   "id": 145275,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 250"
+  },
+  {
+   "id": 145276,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 250"
+  },
+  {
+   "id": 145277,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 251"
+  },
+  {
+   "id": 145278,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PARA 251"
+  },
+  {
+   "id": 145279,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PHIL 110"
+  },
+  {
+   "id": 145280,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PHIL 110"
+  },
+  {
+   "id": 145281,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PHIL 115"
+  },
+  {
+   "id": 145282,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PHIL 115"
+  },
+  {
+   "id": 145283,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PHIL 117"
+  },
+  {
+   "id": 145284,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PHIL 117"
+  },
+  {
+   "id": 145285,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PHIL 125"
+  },
+  {
+   "id": 145286,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PHIL 125"
+  },
+  {
+   "id": 145287,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PHIL 130"
+  },
+  {
+   "id": 145288,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PHIL 130"
+  },
+  {
+   "id": 145289,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PHIL 140"
+  },
+  {
+   "id": 145290,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PHIL 140"
+  },
+  {
+   "id": 145291,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PHIL 141"
+  },
+  {
+   "id": 145292,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PHIL 141"
+  },
+  {
+   "id": 145293,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PHYC 110"
+  },
+  {
+   "id": 145294,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PHYC 110"
+  },
+  {
+   "id": 145295,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PHYC 130"
+  },
+  {
+   "id": 145296,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PHYC 130"
+  },
+  {
+   "id": 145297,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PHYC 131"
+  },
+  {
+   "id": 145298,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PHYC 131"
+  },
+  {
+   "id": 145299,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PHYC 201"
+  },
+  {
+   "id": 145300,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PHYC 201"
+  },
+  {
+   "id": 145301,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PHYC 202"
+  },
+  {
+   "id": 145302,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PHYC 202"
+  },
+  {
+   "id": 145303,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PHYC 203"
+  },
+  {
+   "id": 145304,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PHYC 203"
+  },
+  {
+   "id": 145305,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 145306,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "POSC 120"
+  },
+  {
+   "id": 145307,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "POSC 120"
+  },
+  {
+   "id": 145308,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "POSC 124"
+  },
+  {
+   "id": 145309,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "POSC 124"
+  },
+  {
+   "id": 145310,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "POSC 130"
+  },
+  {
+   "id": 145311,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "POSC 130"
+  },
+  {
+   "id": 145312,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "POSC 140"
+  },
+  {
+   "id": 145313,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "POSC 140"
+  },
+  {
+   "id": 145314,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "POSC 145"
+  },
+  {
+   "id": 145315,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "POSC 145"
+  },
+  {
+   "id": 145316,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "POSC 147"
+  },
+  {
+   "id": 145317,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "POSC 147"
+  },
+  {
+   "id": 145318,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "POSC 148"
+  },
+  {
+   "id": 145319,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "POSC 148"
+  },
+  {
+   "id": 145320,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "POSC 150"
+  },
+  {
+   "id": 145321,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "POSC 150"
+  },
+  {
+   "id": 145322,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "POSC 165"
+  },
+  {
+   "id": 145323,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "POSC 165"
+  },
+  {
+   "id": 145324,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "POSC 166"
+  },
+  {
+   "id": 145325,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "POSC 166"
+  },
+  {
+   "id": 145326,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "POSC 170"
+  },
+  {
+   "id": 145327,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "POSC 170"
+  },
+  {
+   "id": 145328,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "POSC 180"
+  },
+  {
+   "id": 145329,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "POSC 180"
+  },
+  {
+   "id": 145330,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PSY 119"
+  },
+  {
+   "id": 145331,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PSY 119"
+  },
+  {
+   "id": 145332,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PSY 121"
+  },
+  {
+   "id": 145333,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PSY 121"
+  },
+  {
+   "id": 145334,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PSY 125"
+  },
+  {
+   "id": 145335,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PSY 125"
+  },
+  {
+   "id": 145336,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PSY 132"
+  },
+  {
+   "id": 145337,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PSY 132"
+  },
+  {
+   "id": 145338,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PSY 134"
+  },
+  {
+   "id": 145339,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PSY 134"
+  },
+  {
+   "id": 145340,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PSY 138"
+  },
+  {
+   "id": 145341,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PSY 138"
+  },
+  {
+   "id": 145342,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PSY 140"
+  },
+  {
+   "id": 145343,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PSY 140"
+  },
+  {
+   "id": 145344,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PSY 150"
+  },
+  {
+   "id": 145345,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PSY 150"
+  },
+  {
+   "id": 145346,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PSY 170"
+  },
+  {
+   "id": 145347,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PSY 170"
+  },
+  {
+   "id": 145348,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PSY 201"
+  },
+  {
+   "id": 145349,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PSY 201"
+  },
+  {
+   "id": 145350,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PSY 205"
+  },
+  {
+   "id": 145351,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PSY 205"
+  },
+  {
+   "id": 145352,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PSY 211"
+  },
+  {
+   "id": 145353,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PSY 211"
+  },
+  {
+   "id": 145354,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PSY 215"
+  },
+  {
+   "id": 145355,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PSY 215"
+  },
+  {
+   "id": 145356,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "PSY 220"
+  },
+  {
+   "id": 145357,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PSY 220"
+  },
+  {
+   "id": 145358,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 145359,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "RE 191"
+  },
+  {
+   "id": 145360,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "RE 191"
+  },
+  {
+   "id": 145361,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "RE 192"
+  },
+  {
+   "id": 145362,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "RE 192"
+  },
+  {
+   "id": 145363,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "RE 193"
+  },
+  {
+   "id": 145364,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "RE 193"
+  },
+  {
+   "id": 145365,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "RE 194"
+  },
+  {
+   "id": 145366,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "RE 194"
+  },
+  {
+   "id": 145367,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "RE 197"
+  },
+  {
+   "id": 145368,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "RE 197"
+  },
+  {
+   "id": 145369,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "RE 201"
+  },
+  {
+   "id": 145370,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "RE 201"
+  },
+  {
+   "id": 145371,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "RE 250"
+  },
+  {
+   "id": 145372,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "RE 250"
+  },
+  {
+   "id": 145373,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "RELG 120"
+  },
+  {
+   "id": 145374,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "RELG 120"
+  },
+  {
+   "id": 145375,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "RELG 135"
+  },
+  {
+   "id": 145376,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "RELG 135"
+  },
+  {
+   "id": 145377,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "RELG 170"
+  },
+  {
+   "id": 145378,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "RELG 170"
+  },
+  {
+   "id": 145379,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "RELG 175"
+  },
+  {
+   "id": 145380,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "RELG 175"
+  },
+  {
+   "id": 145381,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "SOC 114"
+  },
+  {
+   "id": 145382,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "SOC 114"
+  },
+  {
+   "id": 145383,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "SOC 125"
+  },
+  {
+   "id": 145384,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "SOC 125"
+  },
+  {
+   "id": 145385,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "SOC 130"
+  },
+  {
+   "id": 145386,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "SOC 130"
+  },
+  {
+   "id": 145387,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "SOC 138"
+  },
+  {
+   "id": 145388,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "SOC 138"
+  },
+  {
+   "id": 145389,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "SOC 140"
+  },
+  {
+   "id": 145390,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "SOC 140"
+  },
+  {
+   "id": 145391,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "SOC 150"
+  },
+  {
+   "id": 145392,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "SOC 150"
+  },
+  {
+   "id": 145393,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "SOCI C1000"
+  },
+  {
+   "id": 145394,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "SOCI C1000"
+  },
+  {
+   "id": 145395,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "SPAN 120"
+  },
+  {
+   "id": 145396,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "SPAN 120"
+  },
+  {
+   "id": 145397,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "SPAN 121"
+  },
+  {
+   "id": 145398,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "SPAN 121"
+  },
+  {
+   "id": 145399,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "SPAN 220"
+  },
+  {
+   "id": 145400,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "SPAN 220"
+  },
+  {
+   "id": 145401,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "SPAN 221"
+  },
+  {
+   "id": 145402,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "SPAN 221"
+  },
+  {
+   "id": 145403,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "SPAN 250"
+  },
+  {
+   "id": 145404,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "SPAN 250"
+  },
+  {
+   "id": 145405,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "SPAN 251"
+  },
+  {
+   "id": 145406,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "SPAN 251"
+  },
+  {
+   "id": 145407,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 145408,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "SURV 127"
+  },
+  {
+   "id": 145409,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "SURV 127"
+  },
+  {
+   "id": 145410,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "SURV 218"
+  },
+  {
+   "id": 145411,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "SURV 218"
+  },
+  {
+   "id": 145412,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "SURV 220"
+  },
+  {
+   "id": 145413,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "SURV 220"
+  },
+  {
+   "id": 145414,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "SURV 240"
+  },
+  {
+   "id": 145415,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "SURV 240"
+  },
+  {
+   "id": 145416,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "SW 100"
+  },
+  {
+   "id": 145417,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "SW 100"
+  },
+  {
+   "id": 145418,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "SW 110"
+  },
+  {
+   "id": 145419,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "SW 110"
+  },
+  {
+   "id": 145420,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "SW 130"
+  },
+  {
+   "id": 145421,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "SW 130"
+  },
+  {
+   "id": 145422,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "SW 170"
+  },
+  {
+   "id": 145423,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "SW 170"
+  },
+  {
+   "id": 145424,
+   "kind": "objective",
+   "college": "Cuyamaca College",
+   "course_code": "THTR 110"
+  },
+  {
+   "id": 145425,
+   "kind": "slo",
+   "college": "Cuyamaca College",
+   "course_code": "THTR 110"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (143992, 143993, 143994, 143995, 143996, 143997, 143998, 143999, 144000, 144001, 144002, 144003, 144004, 144005, 144006, 144007, 144008, 144009, 144010, 144011, 144012, 144013, 144014, 144015, 144016, 144017, 144018, 144019, 144020, 144021, 144022, 144023, 144024, 144025, 144026, 144027, 144028, 144029, 144030, 144031, 144032, 144033, 144034, 144035, 144036, 144037, 144038, 144039, 144040, 144041, 144042, 144043, 144044, 144045, 144046, 144047, 144048, 144049, 144050, 144051, 144052, 144053, 144054, 144055, 144056, 144057, 144058, 144059, 144060, 144061, 144062, 144063, 144064, 144065, 144066, 144067, 144068, 144069, 144070, 144071, 144072, 144073, 144074, 144075, 144076, 144077, 144078, 144079, 144080, 144081, 144082, 144083, 144084, 144085, 144086, 144087, 144088, 144089, 144090, 144091, 144092, 144093, 144094, 144095, 144096, 144097, 144098, 144099, 144100, 144101, 144102, 144103, 144104, 144105, 144106, 144107, 144108, 144109, 144110, 144111, 144112, 144113, 144114, 144115, 144116, 144117, 144118, 144119, 144120, 144121, 144122, 144123, 144124, 144125, 144126, 144127, 144128, 144129, 144130, 144131, 144132, 144133, 144134, 144135, 144136, 144137, 144138, 144139, 144140, 144141, 144142, 144143, 144144, 144145, 144146, 144147, 144148, 144149, 144150, 144151, 144152, 144153, 144154, 144155, 144156, 144157, 144158, 144159, 144160, 144161, 144162, 144163, 144164, 144165, 144166, 144167, 144168, 144169, 144170, 144171, 144172, 144173, 144174, 144175, 144176, 144177, 144178, 144179, 144180, 144181, 144182, 144183, 144184, 144185, 144186, 144187, 144188, 144189, 144190, 144191, 144192, 144193, 144194, 144195, 144196, 144197, 144198, 144199, 144200, 144201, 144202, 144203, 144204, 144205, 144206, 144207, 144208, 144209, 144210, 144211, 144212, 144213, 144214, 144215, 144216, 144217, 144218, 144219, 144220, 144221, 144222, 144223, 144224, 144225, 144226, 144227, 144228, 144229, 144230, 144231, 144232, 144233, 144234, 144235, 144236, 144237, 144238, 144239, 144240, 144241, 144242, 144243, 144244, 144245, 144246, 144247, 144248, 144249, 144250, 144251, 144252, 144253, 144254, 144255, 144256, 144257, 144258, 144259, 144260, 144261, 144262, 144263, 144264, 144265, 144266, 144267, 144268, 144269, 144270, 144271, 144272, 144273, 144274, 144275, 144276, 144277, 144278, 144279, 144280, 144281, 144282, 144283, 144284, 144285, 144286, 144287, 144288, 144289, 144290, 144291, 144292, 144293, 144294, 144295, 144296, 144297, 144298, 144299, 144300, 144301, 144302, 144303, 144304, 144305, 144306, 144307, 144308, 144309, 144310, 144311, 144312, 144313, 144314, 144315, 144316, 144317, 144318, 144319, 144320, 144321, 144322, 144323, 144324, 144325, 144326, 144327, 144328, 144329, 144330, 144331, 144332, 144333, 144334, 144335, 144336, 144337, 144338, 144339, 144340, 144341, 144342, 144343, 144344, 144345, 144346, 144347, 144348, 144349, 144350, 144351, 144352, 144353, 144354, 144355, 144356, 144357, 144358, 144359, 144360, 144361, 144362, 144363, 144364, 144365, 144366, 144367, 144368, 144369, 144370, 144371, 144372, 144373, 144374, 144375, 144376, 144377, 144378, 144379, 144380, 144381, 144382, 144383, 144384, 144385, 144386, 144387, 144388, 144389, 144390, 144391, 144392, 144393, 144394, 144395, 144396, 144397, 144398, 144399, 144400, 144401, 144402, 144403, 144404, 144405, 144406, 144407, 144408, 144409, 144410, 144411, 144412, 144413, 144414, 144415, 144416, 144417, 144418, 144419, 144420, 144421, 144422, 144423, 144424, 144425, 144426, 144427, 144428, 144429, 144430, 144431, 144432, 144433, 144434, 144435, 144436, 144437, 144438, 144439, 144440, 144441, 144442, 144443, 144444, 144445, 144446, 144447, 144448, 144449, 144450, 144451, 144452, 144453, 144454, 144455, 144456, 144457, 144458, 144459, 144460, 144461, 144462, 144463, 144464, 144465, 144466, 144467, 144468, 144469, 144470, 144471, 144472, 144473, 144474, 144475, 144476, 144477, 144478, 144479, 144480, 144481, 144482, 144483, 144484, 144485, 144486, 144487, 144488, 144489, 144490, 144491, 144492, 144493, 144494, 144495, 144496, 144497, 144498, 144499, 144500, 144501, 144502, 144503, 144504, 144505, 144506, 144507, 144508, 144509, 144510, 144511, 144512, 144513, 144514, 144515, 144516, 144517, 144518, 144519, 144520, 144521, 144522, 144523, 144524, 144525, 144526, 144527, 144528, 144529, 144530, 144531, 144532, 144533, 144534, 144535, 144536, 144537, 144538, 144539, 144540, 144541, 144542, 144543, 144544, 144545, 144546, 144547, 144548, 144549, 144550, 144551, 144552, 144553, 144554, 144555, 144556, 144557, 144558, 144559, 144560, 144561, 144562, 144563, 144564, 144565, 144566, 144567, 144568, 144569, 144570, 144571, 144572, 144573, 144574, 144575, 144576, 144577, 144578, 144579, 144580, 144581, 144582, 144583, 144584, 144585, 144586, 144587, 144588, 144589, 144590, 144591, 144592, 144593, 144594, 144595, 144596, 144597, 144598, 144599, 144600, 144601, 144602, 144603, 144604, 144605, 144606, 144607, 144608, 144609, 144610, 144611, 144612, 144613, 144614, 144615, 144616, 144617, 144618, 144619, 144620, 144621, 144622, 144623, 144624, 144625, 144626, 144627, 144628, 144629, 144630, 144631, 144632, 144633, 144634, 144635, 144636, 144637, 144638, 144639, 144640, 144641, 144642, 144643, 144644, 144645, 144646, 144647, 144648, 144649, 144650, 144651, 144652, 144653, 144654, 144655, 144656, 144657, 144658, 144659, 144660, 144661, 144662, 144663, 144664, 144665, 144666, 144667, 144668, 144669, 144670, 144671, 144672, 144673, 144674, 144675, 144676, 144677, 144678, 144679, 144680, 144681, 144682, 144683, 144684, 144685, 144686, 144687, 144688, 144689, 144690, 144691, 144692, 144693, 144694, 144695, 144696, 144697, 144698, 144699, 144700, 144701, 144702, 144703, 144704, 144705, 144706, 144707, 144708, 144709, 144710, 144711, 144712, 144713, 144714, 144715, 144716, 144717, 144718, 144719, 144720, 144721, 144722, 144723, 144724, 144725, 144726, 144727, 144728, 144729, 144730, 144731, 144732, 144733, 144734, 144735, 144736, 144737, 144738, 144739, 144740, 144741, 144742, 144743, 144744, 144745, 144746, 144747, 144748, 144749, 144750, 144751, 144752, 144753, 144754, 144755, 144756, 144757, 144758, 144759, 144760, 144761, 144762, 144763, 144764, 144765, 144766, 144767, 144768, 144769, 144770, 144771, 144772, 144773, 144774, 144775, 144776, 144777, 144778, 144779, 144780, 144781, 144782, 144783, 144784, 144785, 144786, 144787, 144788, 144789, 144790, 144791, 144792, 144793, 144794, 144795, 144796, 144797, 144798, 144799, 144800, 144801, 144802, 144803, 144804, 144805, 144806, 144807, 144808, 144809, 144810, 144811, 144812, 144813, 144814, 144815, 144816, 144817, 144818, 144819, 144820, 144821, 144822, 144823, 144824, 144825, 144826, 144827, 144828, 144829, 144830, 144831, 144832, 144833, 144834, 144835, 144836, 144837, 144838, 144839, 144840, 144841, 144842, 144843, 144844, 144845, 144846, 144847, 144848, 144849, 144850, 144851, 144852, 144853, 144854, 144855, 144856, 144857, 144858, 144859, 144860, 144861, 144862, 144863, 144864, 144865, 144866, 144867, 144868, 144869, 144870, 144871, 144872, 144873, 144874, 144875, 144876, 144877, 144878, 144879, 144880, 144881, 144882, 144883, 144884, 144885, 144886, 144887, 144888, 144889, 144890, 144891, 144892, 144893, 144894, 144895, 144896, 144897, 144898, 144899, 144900, 144901, 144902, 144903, 144904, 144905, 144906, 144907, 144908, 144909, 144910, 144911, 144912, 144913, 144914, 144915, 144916, 144917, 144918, 144919, 144920, 144921, 144922, 144923, 144924, 144925, 144926, 144927, 144928, 144929, 144930, 144931, 144932, 144933, 144934, 144935, 144936, 144937, 144938, 144939, 144940, 144941, 144942, 144943, 144944, 144945, 144946, 144947, 144948, 144949, 144950, 144951, 144952, 144953, 144954, 144955, 144956, 144957, 144958, 144959, 144960, 144961, 144962, 144963, 144964, 144965, 144966, 144967, 144968, 144969, 144970, 144971, 144972, 144973, 144974, 144975, 144976, 144977, 144978, 144979, 144980, 144981, 144982, 144983, 144984, 144985, 144986, 144987, 144988, 144989, 144990, 144991, 144992, 144993, 144994, 144995, 144996, 144997, 144998, 144999, 145000, 145001, 145002, 145003, 145004, 145005, 145006, 145007, 145008, 145009, 145010, 145011, 145012, 145013, 145014, 145015, 145016, 145017, 145018, 145019, 145020, 145021, 145022, 145023, 145024, 145025, 145026, 145027, 145028, 145029, 145030, 145031, 145032, 145033, 145034, 145035, 145036, 145037, 145038, 145039, 145040, 145041, 145042, 145043, 145044, 145045, 145046, 145047, 145048, 145049, 145050, 145051, 145052, 145053, 145054, 145055, 145056, 145057, 145058, 145059, 145060, 145061, 145062, 145063, 145064, 145065, 145066, 145067, 145068, 145069, 145070, 145071, 145072, 145073, 145074, 145075, 145076, 145077, 145078, 145079, 145080, 145081, 145082, 145083, 145084, 145085, 145086, 145087, 145088, 145089, 145090, 145091, 145092, 145093, 145094, 145095, 145096, 145097, 145098, 145099, 145100, 145101, 145102, 145103, 145104, 145105, 145106, 145107, 145108, 145109, 145110, 145111, 145112, 145113, 145114, 145115, 145116, 145117, 145118, 145119, 145120, 145121, 145122, 145123, 145124, 145125, 145126, 145127, 145128, 145129, 145130, 145131, 145132, 145133, 145134, 145135, 145136, 145137, 145138, 145139, 145140, 145141, 145142, 145143, 145144, 145145, 145146, 145147, 145148, 145149, 145150, 145151, 145152, 145153, 145154, 145155, 145156, 145157, 145158, 145159, 145160, 145161, 145162, 145163, 145164, 145165, 145166, 145167, 145168, 145169, 145170, 145171, 145172, 145173, 145174, 145175, 145176, 145177, 145178, 145179, 145180, 145181, 145182, 145183, 145184, 145185, 145186, 145187, 145188, 145189, 145190, 145191, 145192, 145193, 145194, 145195, 145196, 145197, 145198, 145199, 145200, 145201, 145202, 145203, 145204, 145205, 145206, 145207, 145208, 145209, 145210, 145211, 145212, 145213, 145214, 145215, 145216, 145217, 145218, 145219, 145220, 145221, 145222, 145223, 145224, 145225, 145226, 145227, 145228, 145229, 145230, 145231, 145232, 145233, 145234, 145235, 145236, 145237, 145238, 145239, 145240, 145241, 145242, 145243, 145244, 145245, 145246, 145247, 145248, 145249, 145250, 145251, 145252, 145253, 145254, 145255, 145256, 145257, 145258, 145259, 145260, 145261, 145262, 145263, 145264, 145265, 145266, 145267, 145268, 145269, 145270, 145271, 145272, 145273, 145274, 145275, 145276, 145277, 145278, 145279, 145280, 145281, 145282, 145283, 145284, 145285, 145286, 145287, 145288, 145289, 145290, 145291, 145292, 145293, 145294, 145295, 145296, 145297, 145298, 145299, 145300, 145301, 145302, 145303, 145304, 145305, 145306, 145307, 145308, 145309, 145310, 145311, 145312, 145313, 145314, 145315, 145316, 145317, 145318, 145319, 145320, 145321, 145322, 145323, 145324, 145325, 145326, 145327, 145328, 145329, 145330, 145331, 145332, 145333, 145334, 145335, 145336, 145337, 145338, 145339, 145340, 145341, 145342, 145343, 145344, 145345, 145346, 145347, 145348, 145349, 145350, 145351, 145352, 145353, 145354, 145355, 145356, 145357, 145358, 145359, 145360, 145361, 145362, 145363, 145364, 145365, 145366, 145367, 145368, 145369, 145370, 145371, 145372, 145373, 145374, 145375, 145376, 145377, 145378, 145379, 145380, 145381, 145382, 145383, 145384, 145385, 145386, 145387, 145388, 145389, 145390, 145391, 145392, 145393, 145394, 145395, 145396, 145397, 145398, 145399, 145400, 145401, 145402, 145403, 145404, 145405, 145406, 145407, 145408, 145409, 145410, 145411, 145412, 145413, 145414, 145415, 145416, 145417, 145418, 145419, 145420, 145421, 145422, 145423, 145424, 145425);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
