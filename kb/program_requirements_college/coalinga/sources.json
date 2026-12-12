@@ -133,12 +133,36 @@
   "title": "Health Science: General",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/health-science-general.php",
+   "title": "Health Science (General)",
+   "h1": "Health Science (General)",
+   "text_from": "innerText",
+   "label": {
+    "award": 0,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 4071,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/health-science-general.php",
+    "title": "Health Science (General)",
+    "h1": "Health Science (General)",
+    "awards": [],
+    "award": "unprinted",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 87
+  }
  },
  {
   "control_number": "07958",
@@ -403,7 +427,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.909,
+  "coverage": 1.0,
   "codes_found": [
    "AGBUS40",
    "AOJ29",
@@ -417,9 +441,13 @@
    "COM5",
    "COM6",
    "CRPSCI19",
+   "ECON1A",
+   "ECON1B",
    "GEOG18",
    "GEOG2",
    "GEOG3",
+   "HIST17A",
+   "HIST17B",
    "HIST20",
    "HIST21",
    "HIST32",
@@ -456,11 +484,13 @@
     "title": 1.0,
     "section": null,
     "section_line": null,
-    "section_fit": 0.0
+    "section_fit": 0.0,
+    "exact": 0
    }
   },
   "listed": 44,
-  "text_chars": 5251
+  "text_chars": 5251,
+  "text_truncated": false
  },
  {
   "control_number": "20331",
@@ -784,10 +814,12 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.778,
+  "coverage": 1.0,
   "codes_found": [
    "ART13A",
    "ART15A",
+   "ART16A",
+   "ART16B",
    "ART2",
    "ART3",
    "ART5A",
@@ -804,11 +836,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "studio arts aa-t degree",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 9,
-  "text_chars": 3818
+  "text_chars": 3818,
+  "text_truncated": false
  },
  {
   "control_number": "32889",
@@ -881,11 +915,15 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.826,
+  "coverage": 1.0,
   "codes_found": [
    "CD5",
+   "ECON1A",
+   "ECON1B",
    "GEOG18",
    "GEOG3",
+   "HIST17A",
+   "HIST17B",
    "HIST4A",
    "HIST4B",
    "POLSC1000",
@@ -913,11 +951,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "political science political science aa-t degree",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 23,
-  "text_chars": 4625
+  "text_chars": 4625,
+  "text_truncated": false
  },
  {
   "control_number": "32945",
@@ -1311,10 +1351,12 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.875,
+  "coverage": 1.0,
   "codes_found": [
    "GEOG2",
    "GEOG3",
+   "HIST17A",
+   "HIST17B",
    "HIST20",
    "HIST21",
    "HIST32",
@@ -1338,11 +1380,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "history history aa-t degree",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 16,
-  "text_chars": 4202
+  "text_chars": 4344,
+  "text_truncated": false
  },
  {
   "control_number": "41239",
@@ -1350,12 +1394,14 @@
   "award": "A.S. T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.75,
+  "coverage": 1.0,
   "codes_found": [
    "BUS18",
    "BUS1A",
    "BUS1B",
    "BUS20",
+   "ECON1A",
+   "ECON1B",
    "MATH39",
    "STATC1000"
   ],
@@ -1369,11 +1415,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "business - administration 2.0 business administration 2.0 as-t",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 8,
-  "text_chars": 3721
+  "text_chars": 3721,
+  "text_truncated": false
  },
  {
   "control_number": "41240",
@@ -1381,10 +1429,11 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.909,
+  "coverage": 1.0,
   "codes_found": [
    "CD15",
    "COM2",
+   "ENG2",
    "ENG25",
    "ENG6",
    "ENG7",
@@ -1404,11 +1453,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "english english aa-t degree",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 11,
-  "text_chars": 4060
+  "text_chars": 4060,
+  "text_truncated": false
  },
  {
   "control_number": "42824",
@@ -1416,7 +1467,7 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.909,
+  "coverage": 1.0,
   "codes_found": [
    "ART42",
    "BIO10",
@@ -1425,11 +1476,13 @@
    "COMMC1000",
    "EDUC1",
    "EDUC5",
+   "ENG2",
    "ENGLC1000",
    "ENGLC1001",
    "ESCI2",
    "ESL1",
    "GEOG2",
+   "HIST17A",
    "HIST20",
    "LING11",
    "MATH10A",
@@ -1449,11 +1502,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "elementary teacher education elementary teacher education aa-t degree",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 22,
-  "text_chars": 4405
+  "text_chars": 4405,
+  "text_truncated": false
  },
  {
   "control_number": "43109",
@@ -1609,12 +1664,37 @@
   "title": "Communication Studies 2.0",
   "award": "A.A- T Degree",
   "shape": "adt",
-  "method": "page_claimed",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 1.0,
+  "codes_found": [
+   "COM2",
+   "COM3",
+   "COM4",
+   "COM5",
+   "COM6",
+   "COMMC1000",
+   "ENG2",
+   "ENGLC1001",
+   "PSYCC1000",
+   "SOC1"
+  ],
+  "source": {
+   "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/communication-studies2.0.php",
+   "title": "Communication Studies 2.0",
+   "h1": "Communication Studies 2.0",
+   "text_from": "innerText",
+   "label": {
+    "award": 0,
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "communication studies 2.0 communication studies 2.0 aa-t degree",
+    "section_fit": 1.0,
+    "exact": 0
+   }
+  },
   "listed": 10,
-  "text_chars": 0
+  "text_chars": 3968,
+  "text_truncated": false
  },
  {
   "control_number": "43680",
@@ -1776,7 +1856,7 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.857,
+  "coverage": 1.0,
   "codes_found": [
    "AOJ1",
    "AOJ20",
@@ -1786,6 +1866,8 @@
    "ENGLC1000",
    "ENGLC1001",
    "ESL1",
+   "HIST17A",
+   "HIST17B",
    "PHIL2",
    "PHIL3",
    "POLSC1000",
@@ -1801,11 +1883,13 @@
     "title": 1.0,
     "section": null,
     "section_line": null,
-    "section_fit": 0.0
+    "section_fit": 0.0,
+    "exact": 0
    }
   },
   "listed": 14,
-  "text_chars": 4112
+  "text_chars": 4112,
+  "text_truncated": false
  },
  {
   "control_number": "44548",

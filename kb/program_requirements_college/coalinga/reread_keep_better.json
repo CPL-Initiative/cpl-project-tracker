@@ -1,0 +1,374 @@
+{
+ "college": "Coalinga College",
+ "run": "48957742118",
+ "written": "2026-12-12T09:36:25Z",
+ "rule": "a checked live row restores, or is held where the base files none; then own program (a heading sharing a title word, or a generic heading on a page the address or the capture shows is the program's own; then heading_award_check), where a failing re-read is restored, or held where the base files none or the live row already holds this run; then a live row holding this run keeps its record and names no dispatch; then a supplied live run other than the filed record's is held for a person; then first difference decides: score.pass, passes_live, coverage.pass, none_placed false, higher share, arithmetic equal / unstated passing / unequal / unstated failing / incomplete; a tie keeps the re-read; no filed record keeps the new one (d-reread-keep-the-better-s683; COBIx on #3544 and #3547)",
+ "checked": [],
+ "live_runs": "not supplied",
+ "live_read_at": "2026-12-12T09:36:22Z",
+ "dispatch": [
+  {
+   "workflow": "program-requirements-college.yml",
+   "ref": "claude/s796n-lookup-coalinga",
+   "inputs": {
+    "college": "Coalinga College",
+    "step": "reread",
+    "force": "48957742118"
+   },
+   "posts": 10,
+   "control_numbers": [
+    "07957",
+    "19023",
+    "32862",
+    "32931",
+    "41198",
+    "41239",
+    "41240",
+    "42824",
+    "43642",
+    "44545"
+   ]
+  }
+ ],
+ "carried_runs": {},
+ "counts": {
+  "reread": 10,
+  "kept": 8,
+  "restored": 0,
+  "restored_filed_pass": 0,
+  "restored_not_own_program": 0,
+  "held_for_person": 0,
+  "held_checked": 0,
+  "held_live_run": 0,
+  "new": 2,
+  "already_live": 0,
+  "kept_on_own_page": 0,
+  "plain_reread_would_lose_pass": 0,
+  "kept_by_extraction_guard": 0,
+  "run_places_none_after": 0,
+  "folder_places_none_after": 1,
+  "records_after": 57,
+  "dropped_by_filing": 0,
+  "dropped_filed_passes": 0
+ },
+ "runs": {
+  "48957742118": {
+   "base": "origin/main",
+   "base_sha": "7020e3b68c1314b1dd16cb572ed568a621b1c07b",
+   "decided": "2026-12-12T09:36:25Z",
+   "counts": {
+    "reread": 10,
+    "kept": 8,
+    "restored": 0,
+    "restored_filed_pass": 0,
+    "restored_not_own_program": 0,
+    "held_for_person": 0,
+    "held_checked": 0,
+    "held_live_run": 0,
+    "new": 2,
+    "already_live": 0,
+    "kept_on_own_page": 0,
+    "plain_reread_would_lose_pass": 0,
+    "kept_by_extraction_guard": 0,
+    "run_places_none_after": 0,
+    "folder_places_none_after": 1,
+    "records_after": 57,
+    "dropped_by_filing": 0,
+    "dropped_filed_passes": 0
+   },
+   "kept_by_extraction_guard": {},
+   "next_read_pays": [],
+   "dropped_by_filing": [],
+   "programs": [
+    {
+     "control_number": "07957",
+     "title": "Health Science: General",
+     "award": "A.S. Degree",
+     "source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/health-science-general.php",
+     "filed_source_url": null,
+     "filed_run": null,
+     "reread": {
+      "pass": false,
+      "passes_live": false,
+      "coverage_pass": false,
+      "none_placed": false,
+      "share": null,
+      "placed": 0,
+      "listed": 0,
+      "arithmetic": "equal"
+     },
+     "outcome": "new",
+     "why": "no filed record on origin/main"
+    },
+    {
+     "control_number": "19023",
+     "title": "Liberal Arts: Social & Behavioral Science",
+     "award": "A.A. Degree",
+     "source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/liberal-arts-for-social-and-behavioral-science.php",
+     "filed_source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/liberal-arts-for-social-and-behavioral-science.php",
+     "filed_run": "39032865307",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 44,
+      "listed": 44,
+      "arithmetic": "equal"
+     },
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.909,
+      "placed": 40,
+      "listed": 44,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "the re-read covers more (share 1.0 against 0.909)"
+    },
+    {
+     "control_number": "32862",
+     "title": "Studio Arts",
+     "award": "A.A- T Degree",
+     "source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/studio-arts.php",
+     "filed_source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/studio-arts.php",
+     "filed_run": "39032865307",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 9,
+      "listed": 9,
+      "arithmetic": "equal"
+     },
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.778,
+      "placed": 7,
+      "listed": 9,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "the re-read covers more (share 1.0 against 0.778)"
+    },
+    {
+     "control_number": "32931",
+     "title": "Political Science",
+     "award": "A.A- T Degree",
+     "source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/political-science.php",
+     "filed_source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/political-science.php",
+     "filed_run": "39032865307",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 23,
+      "listed": 23,
+      "arithmetic": "equal"
+     },
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.826,
+      "placed": 19,
+      "listed": 23,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "the re-read covers more (share 1.0 against 0.826)"
+    },
+    {
+     "control_number": "41198",
+     "title": "History",
+     "award": "A.A- T Degree",
+     "source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/history.php",
+     "filed_source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/history.php",
+     "filed_run": "39032865307",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 16,
+      "listed": 16,
+      "arithmetic": "equal"
+     },
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.875,
+      "placed": 14,
+      "listed": 16,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "the re-read covers more (share 1.0 against 0.875)"
+    },
+    {
+     "control_number": "41239",
+     "title": "Business Administration 2.0",
+     "award": "A.S. T Degree",
+     "source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/business-administration2.0.php",
+     "filed_source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/business-administration2.0.php",
+     "filed_run": "39032865307",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 8,
+      "listed": 8,
+      "arithmetic": "equal"
+     },
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.75,
+      "placed": 6,
+      "listed": 8,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "the re-read covers more (share 1.0 against 0.75)"
+    },
+    {
+     "control_number": "41240",
+     "title": "English",
+     "award": "A.A- T Degree",
+     "source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/english.php",
+     "filed_source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/english.php",
+     "filed_run": "39032865307",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 11,
+      "listed": 11,
+      "arithmetic": "equal"
+     },
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.909,
+      "placed": 10,
+      "listed": 11,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "the re-read covers more (share 1.0 against 0.909)"
+    },
+    {
+     "control_number": "42824",
+     "title": "Elementary Teacher Education",
+     "award": "A.A- T Degree",
+     "source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/elementary-teacher-education.php",
+     "filed_source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/elementary-teacher-education.php",
+     "filed_run": "39032865307",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 22,
+      "listed": 22,
+      "arithmetic": "equal"
+     },
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.909,
+      "placed": 20,
+      "listed": 22,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "the re-read covers more (share 1.0 against 0.909)"
+    },
+    {
+     "control_number": "43642",
+     "title": "Communication Studies 2.0",
+     "award": "A.A- T Degree",
+     "source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/communication-studies2.0.php",
+     "filed_source_url": null,
+     "filed_run": null,
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 10,
+      "listed": 10,
+      "arithmetic": "equal"
+     },
+     "outcome": "new",
+     "why": "no filed record on origin/main"
+    },
+    {
+     "control_number": "44545",
+     "title": "Law, Public Policy, and Society",
+     "award": "A.A- T Degree",
+     "source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/law-public-policy-and-society.php",
+     "filed_source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/law-public-policy-and-society.php",
+     "filed_run": "39032865307",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 14,
+      "listed": 14,
+      "arithmetic": "equal"
+     },
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.857,
+      "placed": 12,
+      "listed": 14,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "the re-read covers more (share 1.0 against 0.857)"
+    }
+   ]
+  }
+ }
+}
