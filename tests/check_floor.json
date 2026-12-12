@@ -439,6 +439,7 @@
     "library.test.js": 294,
     "library_add_wash_buttons.test.js": 29,
     "library_any_file.test.js": 53,
+    "library_s801_fixes.test.js": 41,
     "library_piece_header.test.js": 15,
     "library_pictures.test.js": 44,
     "library_storage_bucket.test.js": 22,

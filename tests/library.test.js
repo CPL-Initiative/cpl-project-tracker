@@ -406,7 +406,7 @@ block("(9)", function () {
     const ta = m.w.document.getElementById("lib-b-b1");
     const bt = ta ? ta.value : "";
     check("(9) Copy the brief shows the whole paste", !!ta && ta.hasAttribute("readonly"));
-    check("(9) the brief names its record and what it must say", /record summit-table-sheet-x1/.test(bt) && /Kind: Spreadsheet/.test(bt) && /It must say: Each college's noncredit CPL awards/.test(bt) && /For: Colleges/.test(bt), bt);
+    check("(9) the brief names its record and what it must say", /record summit-table-sheet-x1/.test(bt) && /Kind: Spreadsheet/.test(bt) && /It must say: Each college's noncredit CPL awards/.test(bt) && /Seen by: The colleges it is made for/.test(bt), bt);
     check("(9) the brief hands the file over for the SharePoint folder and files it on this record",
       /Send me the file/.test(bt) && /SharePoint folder \(CPLLibrary\)/.test(bt) && /File it on record summit-table-sheet-x1/.test(bt) &&
       !/library_file\.py/.test(bt), bt);
@@ -798,7 +798,9 @@ block("(14)", function () {
       !!card("a4").querySelector('.lib-state .lib-other [data-request="a4"]') && !card("a4").querySelector('[data-draftnowform="a4"]') &&
       !card("a4").querySelector(".lib-flags"));
     check("(14) a ready draft leads with Open the draft and offers Replace the public copy and Ask for more changes",
-      card("a3").querySelector('a.lib-word.lead[href="https://claude.ai/artifact/DRAFT1"]') !== null &&
+      // One clear Open the draft button, never a link in a sentence (Sam, 2026-12-12, S801 item 7).
+      card("a3").querySelector('a.lib-btn.lib-opendraft[href="https://claude.ai/artifact/DRAFT1"]') !== null &&
+      card("a3").querySelectorAll(".lib-opendraft").length === 1 && !card("a3").querySelector('.lib-state p a[href="https://claude.ai/artifact/DRAFT1"]') &&
       !!card("a3").querySelector('[data-regenokform="a3"] button[type="submit"]') && /Ask for more changes/.test(card("a3").querySelector('[data-revise="a3"]').textContent));
     check("(14) a ready draft names its version, and the public one it would replace",
       /Version 3 is ready to review/.test(card("a3").querySelector(".lib-state").textContent) &&
@@ -903,8 +905,9 @@ block("(15)", function () {
     check("(15) ⭐ every piece draws its own card, so the Cards count the List's rows (Sam's mock, 2026-12-02)", cards.length === 3, cards.length);
     check("(15) no project card is left", !m.root.querySelector("article.lib-proj"));
     const cardOf = function (id) { return doc.getElementById("lib-t-" + id).closest("article"); };
-    check("(15) each card says what it is Grouped with, and None when nothing",
-      /Grouped with: ELL IET CPL/.test(cardOf("p1").textContent) && /Grouped with: ELL IET CPL/.test(cardOf("p2").textContent) && /Grouped with: Only me/.test(cardOf("p3").textContent));
+    // Group (Sam, 2026-12-12, S801 item 11), Grouped with until then.
+    check("(15) each card says its Group, and None when nothing",
+      /Group: ELL IET CPL/.test(cardOf("p1").textContent) && /Group: ELL IET CPL/.test(cardOf("p2").textContent) && /Group: Only me/.test(cardOf("p3").textContent));
     check("(15) the listed piece carries In the Public Library and offers Take off the Public Library; the other reads Team only",
       /In the Public Library/.test(doc.getElementById("lib-t-p1").textContent) && !!cardOf("p1").querySelector('[data-bartakeoff="p1"]') &&
       /Team only/.test(doc.getElementById("lib-t-p2").textContent) && !cardOf("p2").querySelector("[data-bartakeoff],[data-unpub]"));
@@ -913,7 +916,7 @@ block("(15)", function () {
     check("(15) Details opens under its own card", !doc.getElementById("lib-d-p2").hidden && doc.getElementById("lib-d-p2").closest("article") === cardOf("p2"));
     openEdit(m, "p2");
     const pf = doc.getElementById("le-project");
-    check("(15) Edit offers Grouped with, filled, with the known projects to pick from", !!pf && pf.value === "ELL IET CPL" && /Grouped with/.test((doc.querySelector('label[for="le-project"]') || {}).textContent || "") && /ELL IET CPL/.test((doc.getElementById("lib-projects") || {}).innerHTML || ""));
+    check("(15) Edit offers Group, filled, with the known groups to pick from", !!pf && pf.value === "ELL IET CPL" && /^Group$/.test((doc.querySelector('label[for="le-project"]') || {}).textContent || "") && /ELL IET CPL/.test((doc.getElementById("lib-projects") || {}).innerHTML || ""));
     pf.value = "";
     submit(m, 'form[data-editform="p2"]');
     return settle();

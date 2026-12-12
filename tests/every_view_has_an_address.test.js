@@ -68,7 +68,10 @@ const READS_OWN_ROUTE = { "exhibits": 1, "cr-reference": 1, "program-requirement
   // reports it while the piece is open. The round trip is in tests/library_piece_address.test.js.
   const LIB = fs.readFileSync("library.js", "utf8");
   check("(E) ⭐ library/piece/<id> opens from its address and reports itself",
-    /h\[1\] !== "piece"/.test(LIB) && /state\.arrivePiece = pieceFromHash\(\);/.test(LIB) && /return \(r \? pieceHash\(r\) : viewHash\(state\.view\)\)\.replace/.test(LIB));
+    /h\[1\] !== "piece"/.test(LIB) && /state\.arrivePiece = pieceFromHash\(\);/.test(LIB) && /return \(r \? \(inDraftView\(r\) \? draftHash\(r\) : pieceHash\(r\)\) : viewHash\(state\.view\)\)\.replace/.test(LIB));
+  // A piece's draft (Sam, 2026-12-12, S801 item 4): #library/piece/<id>/draft opens its newest draft in the section and
+  // reports itself; the round trip is in tests/library_s801_fixes.test.js.
+  check("(E) ⭐ library/piece/<id>/draft opens from its address", /state\.arriveDraft = draftFromHash\(\);/.test(LIB) && /function draftHash\(r\) \{ return pieceHash\(r\) \+ "\/draft"; \}/.test(LIB));
   // (E) the Commons' sub-views (#commons/ase, #collect, #3215): commons.js opens each from its arrival and
   // reports its address; the round trip itself is in tests/commons_ase.test.js and tests/commons_data.test.js.
   const COMMONS = fs.readFileSync("commons.js", "utf8");
