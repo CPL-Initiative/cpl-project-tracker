@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 7791,
-    "output_tokens": 3207,
+    "output_tokens": 3354,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,51 +30,60 @@
     "model": null
    }
   ],
-  "output_tokens": 3207,
+  "output_tokens": 3354,
   "output_tokens_details": {
-   "thinking_tokens": 1036
+   "thinking_tokens": 1211
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.0953,
- "ms": 25391,
- "seconds": 25.7,
+ "cost_usd": 0.09824,
+ "ms": 25495,
+ "seconds": 26.4,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 19,
+   "placed": 23,
    "listed": 23,
-   "share": 0.826,
-   "missing": [
-    "ECON1A",
-    "ECON1B",
-    "HIST17A",
-    "HIST17B"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "ECONC2001",
+     "listed": "ECON1B",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "ECONC2002",
+     "listed": "ECON1A",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "HISTC1001",
+     "listed": "HIST17A",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "HISTC1002",
+     "listed": "HIST17B",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 6,
+   "count": 2,
    "codes": [
     "AOJ1",
-    "ECONC2001",
-    "ECONC2002",
-    "HISTC1001",
-    "HISTC1002",
     "POLSCI2"
    ],
    "flagged": [
     "AOJ1",
-    "ECONC2001",
-    "ECONC2002",
-    "HISTC1001",
-    "HISTC1002",
     "POLSCI2"
    ],
    "pass": true
@@ -214,7 +223,7 @@
     ]
    },
    {
-    "name": "Plus 7 units from the courses listed below: Any Course not selected from Required Core Courses",
+    "name": "Plus 7 units from the courses listed below",
     "rule": "choose_units",
     "minimum": 7,
     "option_group": null,
@@ -240,7 +249,7 @@
     ]
    },
    {
-    "name": "Plus 3 units from the courses listed below: Any Course not selected from above",
+    "name": "Plus 3 units from the courses listed below",
     "rule": "choose_units",
     "minimum": 3,
     "option_group": null,
@@ -389,29 +398,31 @@
   "missing_explained": [
    {
     "code": "ECON 001A",
-    "why": "not in the text; catalog lists ECON C2001/C2002 instead"
+    "why": "not in the text; catalog lists ECON C2002 Principles of Macroeconomics instead"
    },
    {
     "code": "ECON 001B",
-    "why": "not in the text; catalog lists ECON C2001/C2002 instead"
+    "why": "not in the text; catalog lists ECON C2001 Principles of Microeconomics instead"
    },
    {
     "code": "HIST 017A",
-    "why": "not in the text; catalog lists HIST C1001 instead"
+    "why": "not in the text; catalog lists HIST C1001 United States History to 1877 instead"
    },
    {
     "code": "HIST 017B",
-    "why": "not in the text; catalog lists HIST C1002 instead"
+    "why": "not in the text; catalog lists HIST C1002 United States History Since 1865 instead"
    }
   ],
   "notes": [
-   "The core heading says 'Required 3 Core Courses (9 Units)' but lists four courses; recorded as choose 3 courses. The state TMC typically requires POLS C1000 plus two of the others; reviewer should check whether POLS C1000 is mandatory.",
-   "The 7-unit and 3-unit lists also allow any core course not selected above ('Any Course not selected from Required Core Courses' / 'from above'); those courses are recorded only in the core block.",
-   "Catalog codes with zero-padded numbers (POLSCI 004, POLSCI 005, POLSCI 010, POLSCI 020, CD 005, GEOG 003, GEOG 018, PSYCH 002/003/005, SOC 001/002/003, SW 020) were matched to the closed-list codes without padding (e.g., POLSCI 4, CD 5).",
-   "ECON C2001/C2002 and HIST C1001/C1002 (Common Course Numbering) are not on the closed list and are marked as catalog additions; they likely replace closed-list ECON 001A/001B and HIST 017A/017B.",
-   "Page prints Total Major Units 19, Cal-GETC 34, 12 units double-counted as GE, Elective Units 19, Total degree Units 60; elective units recorded as degree_elective_units.",
-   "Generic ADT text stating a minimum of 18 units in the major was not used as the total; the page's own Total Major Units 19 was used."
+   "Zero-padded catalog codes (CD 005, GEOG 003, GEOG 018, POLSCI 004/005/010/020, PSYCH 002/003/005, SOC 001/002/003, SW 020) were matched to the closed list's unpadded codes (CD 5, GEOG 3, etc.) and not flagged as additions.",
+   "POLSCI 002 Comparative Government is not in the closed list; recorded as a catalog addition.",
+   "The 7-unit list begins with 'Any Course not selected from Required Core Courses', so an unused core course (POLS C1000, POLSCI 002, 004, 005) may also count there; those courses are not repeated in that block.",
+   "The 3-unit list begins with 'Any Course not selected from above', so unused courses from the core and 7-unit lists may also count there.",
+   "Degree arithmetic: Total Major Units 19 + Cal-GETC 34 + Elective Units 19 = 72, less 12 units that may be double-counted as GE = 60 total degree units. Elective Units 19 recorded as degree_elective_units.",
+   "The 60-unit/18-unit statements in the ADT requirements paragraph are generic; the page also prints 'Total degree Units 60' for this award, recorded as degree_total.",
+   "Outcomes copied as printed, including typos ('withouth', 'beliers')."
   ]
  },
- "extracted_run": "39032865307"
+ "extracted_run": "48957742118",
+ "catalog_year": "2026-2027"
 }

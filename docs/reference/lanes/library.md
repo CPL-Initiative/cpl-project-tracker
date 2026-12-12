@@ -128,7 +128,7 @@ the copy is rerun and committed. The full record moved verbatim to [`docs/librar
 
 ## Next
 
-- **ELL Healthcare Pathways v3 draft (S796n, Dec 12):** Sam's two links, #4628; **NEXT:** `.apply` #4629's record migration (`hunt-library-ell-hp-v3-record-apply-owed`).
+- **ELL Healthcare Pathways v3 draft (S796n, Dec 12):** Sam's two links, #4628; #4636 applied it (48957921204); the record read ready at 09:32Z. Approving it is Sam's.
 - **One door, remediation built in (Sam, 2026-12-10, S790):** *"thinking that the remediation as a stan alone process
   should be eliminated and instead alway remediate everything put into the library and the choice is what type of
   artifact you want to produce."* S790 proposed it to COBIx on #4477 (comment 7594162904): Add to the Library, every

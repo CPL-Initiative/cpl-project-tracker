@@ -1,10 +1,6 @@
-{"schema":1,"college":"San Diego City College","slug":"san_diego_city","basis":"live","census_at":"2026-12-11 12:25Z","correction_rules":false,"programs":[
+{"schema":1,"college":"San Diego City College","slug":"san_diego_city","basis":"live","census_at":"2026-12-12 10:35Z","correction_rules":false,"programs":[
 {"cn":"22951","title":"Advanced Air Conditioning & Direct Digital Control","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"09443","title":"Applied Biology","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"05286","title":"Black Studies","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"05238","title":"Electronics","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"09476","title":"Geology","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"05287","title":"History","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"05232","title":"Labor Studies","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"05295","title":"Liberal Arts","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"15405","title":"Communications Technician Apprenticeship","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},

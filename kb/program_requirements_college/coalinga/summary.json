@@ -3,26 +3,58 @@
  "programs": 68,
  "with_closed_list": 62,
  "found": 55,
- "extracted": 55,
+ "extracted": 57,
  "errors": 0,
- "passed_machine_checks": 49,
+ "passed_machine_checks": 55,
  "failed": {
-  "coverage": 1,
+  "coverage": 2,
   "invented": 0,
-  "arithmetic": 6,
+  "arithmetic": 1,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd": 3.48,
+ "cost_usd_run": 0.78,
+ "cost_usd_filed": 3.61,
  "cost_per_program": 0.0633,
+ "extract_calls": 10,
+ "extract_failed": [],
  "not_found": [
+  {
+   "control_number": "07610",
+   "title": "Business: Bookkeeping",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/business-bookkeeping-cert.php",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText",
+    "coverage": 1.0,
+    "body": 1.0,
+    "content": 1.0,
+    "net": 9,
+    "listed": 9,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 3665,
+     "content": 16779,
+     "tabs": 0
+    },
+    "tab_panels": [],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
   {
    "control_number": "19009",
    "title": "CSU General Education-Breadth",
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "45288",
@@ -48,7 +80,8 @@
      "tabs": 0
     },
     "tab_panels": []
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "46574",
@@ -56,8 +89,9 @@
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Approved"
   }
  ],
- "run": "43355010411"
+ "run": "48957742118"
 }

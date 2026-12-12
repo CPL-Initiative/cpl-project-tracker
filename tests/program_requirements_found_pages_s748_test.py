@@ -140,9 +140,21 @@ BASE = os.path.join(ROOT, "kb", "program_requirements_college")
 # Peninsula joins the colleges searched (42 colleges), 5845 tested, 5085 right (87.0%); the one answer that differs
 # from its oracle is still Antelope Valley 16468. Rule A keeps 4936 of the 5085 (97.1%). The harder setting gains a
 # third, Monterey Peninsula 36656 (OPEN_WRONG below).
-PINNED = "2026-12-06, S776n land of Monterey Peninsula's fresh capture and three first reads"
-TESTED, RIGHT, BAND = 5845, 5085, 150
-FOUND_COLLEGES, FOUND_ACTIVE = 57, 520
+# Pinned again 2026-12-12 for the S796n land of San Diego Mesa's fresh capture and its 8 looked-up first reads
+# (claude/s796n-read-sdmesa, capture 48296571260, read 48946604660): the capture carries the lookup, where the one it
+# replaces (2026-10-12) did not, so San Diego Mesa joins the colleges searched (44 colleges; main read 43 colleges,
+# 5946 tested, 5175 right just before), 6119 tested, 5327 right (87.1%); the one answer that differs from its oracle
+# is still Antelope Valley 16468, and the harder setting's wrong answers are still 4. Rule A keeps 5177 of the 5327
+# (97.2%).
+# Pinned again 2026-12-12 for the S796n land of Coalinga's first capture with the lookup, its 2 looked-up first reads
+# and 8 rereads (claude/s796n-lookup-coalinga, capture 48956794219, read 48957742118): Coalinga joins the colleges
+# searched (45 colleges), 6174 tested, 5373 right (87.0%); the one answer that differs from its oracle in a capture is
+# still Antelope Valley 16468. With no page claimed two more differ, Coalinga 15643 and 20338, whose filed records sit
+# on each other's page (ORACLE_ON_SIBLING below). Rule A keeps 5180 of the 5373 (96.4%). 61 colleges hold 534 Active
+# no-closed-list programs with a found page (main read 60 and 532 just before).
+PINNED = "2026-12-12, S796n land of Coalinga's first capture with the lookup, 2 first reads and 8 rereads"
+TESTED, RIGHT, BAND = 6174, 5373, 150
+FOUND_COLLEGES, FOUND_ACTIVE = 61, 534
 
 
 def check(ok, what):
@@ -409,6 +421,19 @@ check(abs(tot["right"] - RIGHT) <= BAND and tot["right"] >= 0.8 * tot["tested"],
 ORACLE_ON_SIBLING = {("antelope_valley", "16468",
                       "https://avc.elumenapp.com/catalog/2026-27/program/professional-bookkeeping-as-fall-2026",
                       "https://avc.elumenapp.com/catalog/2026-27/program/professional-bookkeeping-cert-fall-2026")}
+# S796n (2026-12-12, the 10:12Z firing): two more, at Coalinga, which joins the colleges searched with its first
+# capture that carries the lookup (48956794219). Computer Information Systems (CIS): Microcomputer Applications
+# Specialist is an A.S. Degree (15643) and a Certificate of Achievement (20338) on two pages with one h1, and the
+# records filed in run 39032865307 sit on each other's page: 15643's record, read from the address ending -cert.php,
+# carries the section heading "... Certificate of Achievement", and 20338's, read from the other address, carries
+# "... AS Degree". With no page claimed the lookup gives each program the other page, which its record's own heading
+# says is its own; in a capture each page is claimed, so it is never given. Pinned by both addresses, as Antelope
+# Valley's is: any other answer for either, and any other program, still fails here. Hunt row
+# hunt-programs-coalinga-15643-20338-filed-on-each-others-page (owner Sky (Programs)): the page matcher takes the
+# address's -cert ending for the certificate, then a forced read of the two and a reread.
+_COALINGA_CIS = "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/computer-information-systems-cis-microcomputer-application-specialist"
+ORACLE_ON_SIBLING |= {("coalinga", "15643", _COALINGA_CIS + ".php", _COALINGA_CIS + "-cert.php"),
+                      ("coalinga", "20338", _COALINGA_CIS + "-cert.php", _COALINGA_CIS + ".php")}
 wrong_real = [w for w in wrong if (w[0], w[1], w[3], w[4]) not in ORACLE_ON_SIBLING]
 wrong_open_real = [w for w in wrong_open if (w[0], w[1], w[3], w[4]) not in ORACLE_ON_SIBLING]
 check(not wrong_real, "it finds another program's page for none (Antelope Valley 16468's own page aside, where the "
