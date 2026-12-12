@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11",
+  "generated": "2026-12-12",
   "thresholds": {
     "always_loaded": 60000,
     "kb_note": 40000,
@@ -10,10 +10,10 @@
     "other": 150000
   },
   "summary": {
-    "files": 1684,
-    "bytes": 19805030,
+    "files": 1685,
+    "bytes": 19827861,
     "over_budget": 7,
-    "handoff_max": 795,
+    "handoff_max": 796,
     "always_loaded_files": 1,
     "always_loaded_bytes": 61572,
     "superseded_files": 0,
@@ -26,17 +26,17 @@
       },
       "other": {
         "files": 183,
-        "bytes": 7054190,
+        "bytes": 7056173,
         "over": 2
       },
       "index": {
         "files": 1,
-        "bytes": 11761,
+        "bytes": 11270,
         "over": 0
       },
       "lessons": {
         "files": 88,
-        "bytes": 2946563,
+        "bytes": 2949296,
         "over": 1
       },
       "kb_note": {
@@ -46,12 +46,12 @@
       },
       "roadmap_lane": {
         "files": 44,
-        "bytes": 562389,
+        "bytes": 564383,
         "over": 2
       },
       "handoff": {
-        "files": 744,
-        "bytes": 6142766,
+        "files": 745,
+        "bytes": 6159378,
         "over": 1
       }
     },
@@ -61,10 +61,10 @@
       "checkpoint_overdue": 1
     },
     "vault": {
-      "files": 33845,
-      "bytes": 1927788787,
-      "heavy_bytes": 1372634318,
-      "heavy_share": 0.712,
+      "files": 33867,
+      "bytes": 1938835815,
+      "heavy_bytes": 1374241055,
+      "heavy_share": 0.709,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
         "cpl-project-tracker/kb/regional_cpl_out",
@@ -148,8 +148,8 @@
         "cpl-project-tracker/coci_lookup_desc_H.js",
         "cpl-project-tracker/kb/reference/cip_searchable_260715.xlsx",
         "cpl-project-tracker/kb/reference/cip_searchable_260708.xlsx",
-        "cpl-project-tracker/kb/status/statewide_subject_codes.json",
         "cpl-project-tracker/kb/exhibit_audit/latest.json",
+        "cpl-project-tracker/kb/status/statewide_subject_codes.json",
         "cpl-project-tracker/coci_lookup_desc_D.js",
         "cpl-project-tracker/prototype/noncredit_video/narration.mp3",
         "cpl-project-tracker/kb/course_outcomes/elumen_westvalley/read_46312672023_p1of1.json",
@@ -166,9 +166,10 @@
         "cpl-project-tracker/kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json",
         "cpl-project-tracker/kb/course_outcomes/mtsac_webcms/read_20261202215206_p1of3.json",
         "cpl-project-tracker/kb/cr_reference_worklist.json",
+        "cpl-project-tracker/kb/status/mid_outcomes_compare_2026-12-11.json.gz",
+        "cpl-project-tracker/kb/unified_titles.json",
         "cpl-project-tracker/coci_lookup_desc_F.js",
         "cpl-project-tracker/kb/course_outcomes/mtsac_webcms/read_20261202215206_p2of3.json",
-        "cpl-project-tracker/kb/unified_titles.json",
         "cpl-project-tracker/kb/course_outcomes/monterey_peninsula_handover/mpc_cor.csv",
         "cpl-project-tracker/kb/course_outcomes/elumen_deanza/read_46312672023_p2of2.json",
         "cpl-project-tracker/kb/receipts/program_requirement_records_named_gaps_2026-11-22_s703.json",
@@ -178,7 +179,6 @@
         "cpl-project-tracker/kb/course_outcomes/elumen_sccollege/read_47765423972_p2of2.json",
         "cpl-project-tracker/kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json",
         "cpl-project-tracker/kb/authority_recode_out/2026-09-03/alias_map.json",
-        "cpl-project-tracker/kb/status/mid_outcomes_compare_2026-12-10.json.gz",
         "cpl-project-tracker/kb/dependency_map.json",
         "cpl-project-tracker/coci_lookup_desc_K.js"
       ]
@@ -241,14 +241,14 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 20024,
+        "bytes": 21537,
         "limit": 20000,
         "lane": "roadmap_lane",
-        "over_by": 24,
-        "ratio": 1.0
+        "over_by": 1537,
+        "ratio": 1.08
       },
-      "message": "20,024 B is 1.0× the roadmap_lane budget (20,000 B) — candidate for compaction",
-      "path": "docs/reference/lanes/program-requirements-harvest.md"
+      "message": "21,537 B is 1.1× the roadmap_lane budget (20,000 B) — candidate for compaction",
+      "path": "docs/reference/lanes/implementation-funding.md"
     },
     {
       "rule": "oversized_doc",
@@ -301,10 +301,10 @@
       "fixable": false,
       "path": "kb/unclassified_fold",
       "detail": {
-        "bytes": 65266021,
+        "bytes": 66392614,
         "kind": "dir"
       },
-      "message": "directory totals 65,266,021 B inside the vault"
+      "message": "directory totals 66,392,614 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -351,10 +351,10 @@
       "fixable": false,
       "path": "tests",
       "detail": {
-        "bytes": 22739727,
+        "bytes": 22827545,
         "kind": "dir"
       },
-      "message": "directory totals 22,739,727 B inside the vault"
+      "message": "directory totals 22,827,545 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -371,10 +371,10 @@
       "fixable": false,
       "path": "kb/migrations",
       "detail": {
-        "bytes": 16438523,
+        "bytes": 16467363,
         "kind": "dir"
       },
-      "message": "directory totals 16,438,523 B inside the vault"
+      "message": "directory totals 16,467,363 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -421,10 +421,10 @@
       "fixable": false,
       "path": "kb/status/commons_data_programs",
       "detail": {
-        "bytes": 10172081,
+        "bytes": 10175902,
         "kind": "dir"
       },
-      "message": "directory totals 10,172,081 B inside the vault"
+      "message": "directory totals 10,175,902 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -631,10 +631,10 @@
       "fixable": false,
       "path": "statewide_data.js",
       "detail": {
-        "bytes": 13851870,
+        "bytes": 13845236,
         "kind": "file"
       },
-      "message": "13,851,870 B single file inside the vault"
+      "message": "13,845,236 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -821,10 +821,10 @@
       "fixable": false,
       "path": "exports/unified_courses.xlsx",
       "detail": {
-        "bytes": 6714236,
+        "bytes": 6714237,
         "kind": "file"
       },
-      "message": "6,714,236 B single file inside the vault"
+      "message": "6,714,237 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -981,10 +981,10 @@
       "fixable": false,
       "path": "credential_reference_data.js",
       "detail": {
-        "bytes": 3633631,
+        "bytes": 3671662,
         "kind": "file"
       },
-      "message": "3,633,631 B single file inside the vault"
+      "message": "3,671,662 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1099,22 +1099,22 @@
     {
       "rule": "vault_heavy_path",
       "fixable": false,
+      "path": "kb/exhibit_audit/latest.json",
+      "detail": {
+        "bytes": 2628535,
+        "kind": "file"
+      },
+      "message": "2,628,535 B single file inside the vault"
+    },
+    {
+      "rule": "vault_heavy_path",
+      "fixable": false,
       "path": "kb/status/statewide_subject_codes.json",
       "detail": {
         "bytes": 2620097,
         "kind": "file"
       },
       "message": "2,620,097 B single file inside the vault"
-    },
-    {
-      "rule": "vault_heavy_path",
-      "fixable": false,
-      "path": "kb/exhibit_audit/latest.json",
-      "detail": {
-        "bytes": 2610233,
-        "kind": "file"
-      },
-      "message": "2,610,233 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1279,6 +1279,26 @@
     {
       "rule": "vault_heavy_path",
       "fixable": false,
+      "path": "kb/status/mid_outcomes_compare_2026-12-11.json.gz",
+      "detail": {
+        "bytes": 2348539,
+        "kind": "file"
+      },
+      "message": "2,348,539 B single file inside the vault"
+    },
+    {
+      "rule": "vault_heavy_path",
+      "fixable": false,
+      "path": "kb/unified_titles.json",
+      "detail": {
+        "bytes": 2317620,
+        "kind": "file"
+      },
+      "message": "2,317,620 B single file inside the vault"
+    },
+    {
+      "rule": "vault_heavy_path",
+      "fixable": false,
       "path": "coci_lookup_desc_F.js",
       "detail": {
         "bytes": 2302831,
@@ -1295,16 +1315,6 @@
         "kind": "file"
       },
       "message": "2,297,550 B single file inside the vault"
-    },
-    {
-      "rule": "vault_heavy_path",
-      "fixable": false,
-      "path": "kb/unified_titles.json",
-      "detail": {
-        "bytes": 2295362,
-        "kind": "file"
-      },
-      "message": "2,295,362 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1399,16 +1409,6 @@
     {
       "rule": "vault_heavy_path",
       "fixable": false,
-      "path": "kb/status/mid_outcomes_compare_2026-12-10.json.gz",
-      "detail": {
-        "bytes": 2060832,
-        "kind": "file"
-      },
-      "message": "2,060,832 B single file inside the vault"
-    },
-    {
-      "rule": "vault_heavy_path",
-      "fixable": false,
       "path": "kb/dependency_map.json",
       "detail": {
         "bytes": 2051544,
@@ -1429,13 +1429,13 @@
     {
       "rule": "checkpoint_overdue",
       "fixable": false,
-      "path": "docs/session_795_handoff.md",
+      "path": "docs/session_796_handoff.md",
       "detail": {
-        "commits_since": 20,
+        "commits_since": 8,
         "budget": 6,
-        "handoff": "session_795_handoff.md"
+        "handoff": "session_796_handoff.md"
       },
-      "message": "20 commit(s) have landed since `docs/session_795_handoff.md` was last written (budget 6), which is Rule 9's trigger. Run `/checkpoint`: improvising one from memory is how nine of its thirteen artifacts go missing."
+      "message": "8 commit(s) have landed since `docs/session_796_handoff.md` was last written (budget 6), which is Rule 9's trigger. Run `/checkpoint`: improvising one from memory is how nine of its thirteen artifacts go missing."
     }
   ]
 }
