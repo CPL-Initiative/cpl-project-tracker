@@ -583,8 +583,15 @@ wrongs = [(s, w["control_number"]) for s, (_, g, _) in RECALLS.items() for w in 
 # S776n (2026-12-06): held by identity, not by a count of three. Monterey Peninsula joined the colleges searched with
 # its fresh capture (read 47643034868), and its 36656 Chemistry is the fourth: the lookup gives it the page chemistry-as,
 # which the capture files for 39344 (hunt row hunt-programs-mpc-36656-chemistry-two-pages). Any other pair fails here.
+# S796n (2026-12-12): two more, at Coalinga, which joined the colleges searched with its first capture that carries the
+# lookup (48956794219, #4637). 15643 (A.S. Degree) and 20338 (Certificate of Achievement), both Computer Information
+# Systems (CIS): Microcomputer Applications Specialist, are filed on each other's page: runner page read 48966504853
+# shows the address without -cert prints the degree (Total Degree Units 60) and the -cert.php address the certificate,
+# and each filed record's own section heading names the other award. The lookup gives each its own page, so the oracle
+# is the wrong one, as at Antelope Valley 16468. Hunt row hunt-programs-coalinga-15643-20338-filed-on-each-others-page
+# (owner Sky (Programs)). #4637 pinned the pair in the S748 test and missed this one, which turned main red at 11:10Z.
 KNOWN_WRONGS = {("san_bernardino_valley", "22830"), ("antelope_valley", "16468"), ("coastline_community", "20356"),
-                ("monterey_peninsula", "36656")}
+                ("monterey_peninsula", "36656"), ("coalinga", "15643"), ("coalinga", "20338")}
 check(0 < len(wrongs) and set(wrongs) <= KNOWN_WRONGS and len(wrongs) == len(set(wrongs))
       and ("san_bernardino_valley", "22830") in wrongs and not RECALLS["san_bernardino_valley"][1]["clears"],
       "IT REPORTS A WRONG ON FILED DATA: San Bernardino Valley 22830, given the page titled with its own title and "

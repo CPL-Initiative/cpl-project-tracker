@@ -1,4 +1,4 @@
-{"schema":1,"college":"City College of San Francisco","slug":"city_of_san_francisco","basis":"live","census_at":"2026-12-12 10:35Z","correction_rules":true,"programs":[
+{"schema":1,"college":"City College of San Francisco","slug":"city_of_san_francisco","basis":"live","census_at":"2026-12-12 11:14Z","correction_rules":true,"programs":[
 {"cn":"24451","title":"Advanced Word Processing","award":null,"cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"31405","title":"Automotive Engine Performance and Drivability","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"19584","title":"Automotive Mechanic","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},

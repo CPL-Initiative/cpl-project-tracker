@@ -3,12 +3,12 @@
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
   "rows": 304,
-  "frees": 31509,
+  "frees": 31510,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 6,
-   "courses": 31509,
+   "courses": 31510,
    "credentials": 881,
    "other": 4731,
    "programs": 2278
@@ -32,7 +32,7 @@
    },
    "outline_source_found": {
     "rows": 9,
-    "frees": 5842
+    "frees": 5843
    },
    "credentials_review": {
     "rows": 8,
@@ -1738,7 +1738,7 @@
    ],
    "found_on_basis": "census",
    "frees": {
-    "n": 290,
+    "n": 291,
     "what": "courses"
    },
    "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",

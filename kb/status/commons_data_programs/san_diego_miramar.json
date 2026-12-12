@@ -1,19 +1,7 @@
-{"schema":1,"college":"San Diego Miramar College","slug":"san_diego_miramar","basis":"live","census_at":"2026-12-12 10:35Z","correction_rules":false,"programs":[
-{"cn":"16732","title":"Aviation Maintenance Technology: Airframe & Powerplant","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"09726","title":"Aviation Maintenance Technology: Powerplant","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"18174","title":"Chemistry Studies","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"12103","title":"Child Development Associate Teacher","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"16700","title":"Diesel Technology: Engine Overhaul, Caterpillar","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"16780","title":"Diesel Technology: Engine Overhaul, Cummins","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"16702","title":"Diesel Technology: Engine Overhaul, Detroit Diesel","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"16701","title":"Diesel Technology: Engine Repair, Caterpillar","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"16781","title":"Diesel Technology: Engine Repair, Cummins","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"16703","title":"Diesel Technology: Engine Repair, Detroit Diesel","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
+{"schema":1,"college":"San Diego Miramar College","slug":"san_diego_miramar","basis":"live","census_at":"2026-12-12 11:14Z","correction_rules":false,"programs":[
 {"cn":"09719","title":"Heavy Duty Diesel and Advanced Transportation Technology (HDDAT)","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"05078","title":"Heavy Duty Transportation Technology (HDTT)","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"22287","title":"Heavy Duty Transportation Technology (HDTT)","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"18181","title":"Humanities Studies","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"18186","title":"Pre-Engineering Studies","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"30512","title":"Graphics","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"30532","title":"Graphics","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]}
 ]}
