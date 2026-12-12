@@ -19,8 +19,9 @@
 // here with every cause the checks read (units unequal at the database check, page not found, no closed list,
 // coverage, places none) and an SLO read with nothing loaded, then fed through the page's own render path. A real
 // college's load (Chaffey's outline read on #4592 took its SLO-read gap away, correctly) cannot break a wording check.
-// The committed data supplies only what no college owns (the rule's words, the live read's state); (7) picks any
-// committed college whose sidecar carries a units entry, by that property, never by name.
+// The committed data supplies only what no college owns (the rule's words, the live read's state). (7) reads the
+// committed file as committed: it always runs on a synthetic committed-style sample with a units mismatch (Sam,
+// 2026-12-12), and also on any committed sidecar carrying a units entry, picked by that property, never by name.
 //
 // Run from repo root: `node tests/commons_clarity_units.test.js`.
 const fs = require("fs");
@@ -179,23 +180,44 @@ async function settle() { for (let i = 0; i < 30; i++) await tick(); }
   check("(6) the program pane gives the award and the state's size band apart",
     /Award\s*Certificate of Achievement\s*The state's size band\s*The state sets this award's size band at 16 to fewer than 30 semester units/.test(pane2), pane2.slice(0, 600));
 
-  // ── (7) the committed data, once a rebuild carries a units entry: picked by that property, never by name ──
-  let hit = null;
+  // ── (7) the committed-data path: a college row in the committed file and its sidecar, read as committed (no rule
+  //    words laid over). It always runs on a synthetic committed-style sample with a units mismatch, and also on any
+  //    committed sidecar that carries a units entry, picked by that property, never by name. ──
+  const C7_NAME = "Sample Committed College", C7_SIDE = "kb/status/commons_data_programs/sample-committed.json";
+  const C7_ID = SAMPLE_ID + 1;
+  const C7_PROG = { cn: "51234", title: "Radiologic Technology", award: "A.S. Degree", cause: "units_unequal", lever: "reconcile_steps", url: U + "51234",
+    units: { sum: [61, 62.5], printed: [70, 70], status: "unequal", measure: "units", against: "program" } };
+  const C7_SIDE_BODY = { schema: 1, college: C7_NAME, slug: "sample-committed", basis: "live", census_at: CENSUS_AT, correction_rules: false, programs: [C7_PROG] };
+  const C7_ROW = Object.assign(JSON.parse(JSON.stringify(SAMPLE)), {
+    id: C7_ID, name: C7_NAME, slug: "sample-committed", programs_file: C7_SIDE, gap: 1, census_gap: 1,
+    passing: ACTIVE - 1, census_passing: ACTIVE - 1,
+    causes: { units_unequal: 1 }, census_causes: { units_unequal: 1 }, levers: { reconcile_steps: 1 }, census_levers: { reconcile_steps: 1 } });
+  const D7 = JSON.parse(JSON.stringify(DATA));
+  D7.colleges = (D7.colleges || []).concat([C7_ROW]);
+  D7.live = D7.live || {};
+  D7.live.colleges = Object.assign({}, D7.live.colleges || {}, { [String(C7_ID)]: Object.assign(JSON.parse(JSON.stringify(SAMPLE_LIVE)), { names: [C7_NAME] }) });
+  const samples7 = [{ data: D7, col: C7_ROW, side: C7_SIDE_BODY, r: C7_PROG }];
   for (const col of DATA.colleges || []) {
     if (!col || !col.programs_file || !fs.existsSync(col.programs_file)) continue;
     const side = JSON.parse(fs.readFileSync(col.programs_file, "utf8"));
     const r = (side.programs || []).find((x) => x && x.units && x.units.sum && x.units.printed && x.units.sum[0] != null && x.units.printed[0] != null);
-    if (r) { hit = { col, side, r }; break; }
+    if (r) { samples7.push({ data: DATA, col, side, r }); break; }
   }
-  if (hit) {
-    const amt = (p) => { const lo = p[0], hi = p[1] == null ? lo : p[1]; return String(lo) + (hi !== lo ? " to " + String(hi) : "") + " units"; };
-    const want = "Our lists add up to " + amt(hit.r.units.sum) + "; the catalog prints " + amt(hit.r.units.printed) + ".";
-    const slug = hit.col.name.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-    const d = load("#collect/college/" + slug + "/program/" + hit.r.cn, DATA, { [hit.col.programs_file]: hit.side });
+  check("(7) fixture: the committed-style sample is synthetic and carries a units mismatch",
+    !realIds.has(String(C7_ID)) && !realNames.has(C7_NAME) && !fs.existsSync(C7_SIDE)
+      && (C7_PROG.units.sum[0] !== C7_PROG.units.printed[0] || C7_PROG.units.sum[1] !== C7_PROG.units.printed[1]), [C7_ID, C7_NAME]);
+  const amt = (p) => { const lo = p[0], hi = p[1] == null ? lo : p[1]; return String(lo) + (hi !== lo ? " to " + String(hi) : "") + " units"; };
+  let ran7 = 0;
+  for (const s7 of samples7) {
+    const want = "Our lists add up to " + amt(s7.r.units.sum) + "; the catalog prints " + amt(s7.r.units.printed) + ".";
+    const slug = s7.col.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    const d = load("#collect/college/" + slug + "/program/" + s7.r.cn, s7.data, { [s7.col.programs_file]: s7.side });
     await d.M.boot(); await settle();
     const t7 = txt(d.d.querySelector("#cdd-panel"));
-    check("(7) a committed sidecar with a units entry shows both figures (" + hit.col.name + ", " + hit.r.cn + ")", t7.indexOf(want) >= 0, [want, t7.slice(0, 600)]);
+    check("(7) a committed-style sidecar with a units entry shows both figures (" + s7.col.name + ", " + s7.r.cn + ")", t7.indexOf(want) >= 0, [want, t7.slice(0, 600)]);
+    ran7++;
   }
+  check("(7) guard: the committed-data check read at least one sample", ran7 >= 1, ran7);
 
   let failed = 0;
   for (const [name, ok, detail] of results) {
