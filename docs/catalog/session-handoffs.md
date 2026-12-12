@@ -15,10 +15,11 @@ related:
 
 One per session, newest first. **Only the highest-numbered handoff is authoritative** — the rest are history.
 
-750 document(s).
+751 document(s).
 
 | N | Handoff | Created |
 |---|---|---|
+| 802 | [Session 802 handoff (from SkyHeron, S801, Dec 12, 2026)](../session_802_handoff.md) |  |
 | 801 | [Session 801 handoff (from SkyWren, S800, Dec 12, 2026)](../session_801_handoff.md) |  |
 | 800 | [Session 800 handoff (from SkyAvocet, S799) — EMERGENCY checkpoint](../session_800_handoff.md) |  |
 | 799 | [Session 799 handoff (from SkyPlover, S798, Dec 12, 2026)](../session_799_handoff.md) |  |

@@ -736,3 +736,7 @@ The S792 paragraph, verbatim:
 ## Moved from docs/INDEX.md Update history (S800 checkpoint)
 
 - 2026-12-10 (S788 SkyHarrier, Sam's session, light checkpoint): #4468 (Sierra smoke 7t reads the Ironworker figure from the page's data, not a typed-in 31.5) and #4473 (fixes-main, the nosubj checks follow the live worklist) merged, then #4471 (harvest-gap-census after every outcomes load) and #4472 (outline sources found but not loaded, group M); #4479 (7t's figure stands alone) open; lessons S758-S759 moved to archive 10; handoff 789.
+
+## Moved from docs/INDEX.md Update history (S801 checkpoint)
+
+- 2026-12-10 (S789 SkyKestrel, Sam's session, full checkpoint): #4498 and #4503 (queue_lock exits 2 on an unknown command), #4499 (smoke 16x, a forged x-forwarded-for held), #4500 and #4509 (Sierra's stored chats scrubbed, 8,132 and 90, none left), #4502 (Made for Student/Community), #4504 (Library upload only, Supabase Storage), #4506 (ask COBIx directly), #4507 (#4456); #4514 and #4515 open (backup drop record, pg_cron step 1). New KB note `playbook-a-declared-table-must-exist-before-the-file-runs`.

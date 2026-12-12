@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-12T21:15:15Z",
-  "session": 800,
-  "moniker": "SkyWren",
+  "written_at": "2026-12-12T23:39:38Z",
+  "session": 801,
+  "moniker": "SkyHeron",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_801_handoff.md",
+  "handoff": "docs/session_802_handoff.md",
   "next_step": {
-    "title": "Reopen collection and fix the Clovis reader",
-    "text": "Collection reopens Dec 13 UTC. Fix Clovis's objectives-heading reader so it passes check 11, then reread it, and run the guest read for Glendale and Merced in the outcomes sidebar."
+    "title": "Reopen collection and try the Clovis reader",
+    "text": "Collection reopens Dec 13 UTC. Clovis's host could not be reached from the sandbox, so try its objectives-heading reader after Dec 13 UTC, then reread it, and run the guest read for Glendale and Merced in the outcomes sidebar."
   },
   "round": {
     "_what": "The Programs job's current round of Sam's rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,10 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-12T23:39:00Z",
+      "text": "Sam's session 801 could not try the Clovis objectives reader: the college's host is unreachable from the sandbox. The trial waits until after Dec 13 UTC."
+    },
     {
       "at": "2026-12-11T19:45:00Z",
       "text": "Sam's session 795 fixed the merge workflow's stale-branch check (pull request 4606) and merged the Pasadena outline requests (4568). Calbright's catalog records are not yet applied."

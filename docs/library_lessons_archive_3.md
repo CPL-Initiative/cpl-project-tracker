@@ -677,3 +677,9 @@ reviewer sign-in, the service role's migration included (migrate run 45719960204
 needs the team phrase or a reviewer sign-in"*). The S735 summary migration was withdrawn from #3864, so
 `adult-ed-cpl-starting-points` holds `public_summary` NULL; a person signed in adds it from the card's *Publish to
 Public Library* form, which #3865 prefills from the internal summary.
+
+## Moved from the lane (S801 checkpoint, 2026-12-12)
+
+From `docs/reference/lanes/library.md`, *Status*, verbatim:
+
+**DECIDED (Sam, S795, 2026-12-11, in session): the hero with mini stories is the rule for every view with a hero.** *"Looks so great with the mini stories in the hero. Let's make that the rule for all the views with the hero"*: the My CPL Story photo cycling with the story (name, caption, quote) set tight against it and the signature on the photo's lower edge, as in the Team Library mock (https://claude.ai/artifact/En9d8rhoLNRJ8Ar4Z8HLQV; source `CPLBrain/decision-sheets/20261211_library_redesign_piece2_full_width_mock.html`). Read as settling the signature on the photo, replacing #4501 ruling 3 (*"always on the wash, never on a photo"*); Sam may revise. Each hero view converts at its build; **DONE (S798, #4664):** all 37 photos checked at desktop width for a face under the signature; eight framed higher (Jorge, Garet, Corey, Marth, Eric, Connor, David, Doron; `dy` 70 to 90% in `HERO_FRAME` and the funding `FRAME` copy). A new story photo gets the same check before it ships in a hero. Long-piece revise drafting works (Sam, 2026-12-11: *"the long piece is working now"*).
