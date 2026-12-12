@@ -1,0 +1,2694 @@
+{
+ "college": "Rio Hondo College",
+ "catalog_url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22177",
+ "platform": "curriqunet",
+ "catalog_year": "2026-2027",
+ "programs": 321,
+ "with_closed_list": 301,
+ "started": "2026-12-12T09:25:30Z",
+ "curriqunet": {
+  "catalog": 16,
+  "view_prefix": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/",
+  "errors": [
+   "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=23687: APIRequestContext.get: socket hang up (ECONNRESET) (tried again)"
+  ],
+  "sections": [
+   "7 - Degree & Certificate Guidelines",
+   "9 - Degree & Certificate Programs",
+   "10 - Bachelor of Science Degree Program",
+   "4 - Support Services & Special Academic Programs",
+   "11 - Learning Outcomes - Program & Institutional Level Outcomes",
+   "13 - Noncredit Programs and Courses"
+  ],
+  "nodes_read": 24,
+  "calls": 46,
+  "entries": 574,
+  "stopped_at_cap": false,
+  "same_title_entries": 246,
+  "group_ends": {
+   "pages": 111,
+   "lines": 246
+  },
+  "entries_read": 328,
+  "twin_ids": {
+   "24118": [
+    23303,
+    25585
+   ],
+   "24119": [
+    23305,
+    25586
+   ],
+   "24120": [
+    23307,
+    25587
+   ],
+   "24121": [
+    23309
+   ],
+   "24122": [
+    23311
+   ],
+   "24124": [
+    22626
+   ],
+   "24123": [
+    22624
+   ],
+   "24125": [
+    22628
+   ],
+   "24126": [
+    22630
+   ],
+   "24127": [
+    22632
+   ],
+   "24132": [
+    22906
+   ],
+   "24133": [
+    22908
+   ],
+   "24134": [
+    23388
+   ],
+   "24135": [
+    23390
+   ],
+   "24136": [
+    23392
+   ],
+   "24137": [
+    24046
+   ],
+   "24138": [
+    24047
+   ],
+   "24139": [
+    24048
+   ],
+   "23802": [
+    22501
+   ],
+   "24140": [
+    23131
+   ],
+   "24142": [
+    22910
+   ],
+   "24143": [
+    22912
+   ],
+   "24144": [
+    22914
+   ],
+   "24145": [
+    22916
+   ],
+   "24146": [
+    22918
+   ],
+   "23524": [
+    23578
+   ],
+   "23526": [
+    23580
+   ],
+   "24147": [
+    22920
+   ],
+   "24148": [
+    24049
+   ],
+   "24150": [
+    24051
+   ],
+   "24149": [
+    24050
+   ],
+   "23664": [
+    23698
+   ],
+   "23528": [
+    23582
+   ],
+   "24158": [
+    22922
+   ],
+   "24160": [
+    22926
+   ],
+   "24159": [
+    22924
+   ],
+   "24161": [
+    22928
+   ],
+   "24163": [
+    22932
+   ],
+   "24162": [
+    22930
+   ],
+   "24164": [
+    22934
+   ],
+   "24165": [
+    22936
+   ],
+   "24166": [
+    22938
+   ],
+   "24167": [
+    22940
+   ],
+   "24168": [
+    22942
+   ],
+   "24169": [
+    22944
+   ],
+   "24174": [
+    22468
+   ],
+   "24173": [
+    22466
+   ],
+   "24175": [
+    22470
+   ],
+   "23804": [
+    22481
+   ],
+   "24177": [
+    23313
+   ],
+   "24178": [
+    23315
+   ],
+   "24179": [
+    23317
+   ],
+   "24180": [
+    23319
+   ],
+   "24181": [
+    23321
+   ],
+   "24182": [
+    23323
+   ],
+   "24183": [
+    23325
+   ],
+   "24184": [
+    23327
+   ],
+   "24185": [
+    23329
+   ],
+   "24186": [
+    22946
+   ],
+   "24187": [
+    22948
+   ],
+   "24188": [
+    22950
+   ],
+   "24189": [
+    22952
+   ],
+   "24190": [
+    22954
+   ],
+   "24191": [
+    22956
+   ],
+   "23672": [
+    23688
+   ],
+   "23678": [
+    23690
+   ],
+   "23680": [
+    23684
+   ],
+   "24195": [
+    22472
+   ],
+   "24196": [
+    23133
+   ],
+   "24197": [
+    23135
+   ],
+   "24198": [
+    23137
+   ],
+   "24199": [
+    23139
+   ],
+   "24203": [
+    23147
+   ],
+   "24200": [
+    23141
+   ],
+   "24201": [
+    23143
+   ],
+   "24202": [
+    23145
+   ],
+   "24204": [
+    22958
+   ],
+   "24205": [
+    22960
+   ],
+   "24206": [
+    22962
+   ],
+   "24207": [
+    22964
+   ],
+   "25611": [
+    25620
+   ],
+   "24543": [
+    24562
+   ],
+   "24209": [
+    23331
+   ],
+   "24221": [
+    23361
+   ],
+   "24210": [
+    23333
+   ],
+   "24211": [
+    23335
+   ],
+   "24212": [
+    23337
+   ],
+   "24213": [
+    23339
+   ],
+   "24214": [
+    23341
+   ],
+   "24613": [
+    23343
+   ],
+   "24215": [
+    23345
+   ],
+   "24216": [
+    23347
+   ],
+   "24217": [
+    23349
+   ],
+   "24218": [
+    23351
+   ],
+   "24616": [
+    23353
+   ],
+   "24619": [
+    23355
+   ],
+   "24219": [
+    23357
+   ],
+   "24222": [
+    23363
+   ],
+   "24223": [
+    22966
+   ],
+   "24224": [
+    22636
+   ],
+   "24225": [
+    22634
+   ],
+   "24226": [
+    23394
+   ],
+   "24297": [
+    23420
+   ],
+   "22645": [
+    23396
+   ],
+   "22647": [
+    23398
+   ],
+   "24306": [
+    23400
+   ],
+   "24320": [
+    23402
+   ],
+   "24227": [
+    24779
+   ],
+   "24228": [
+    24780
+   ],
+   "25503": [
+    25531
+   ],
+   "25504": [
+    25532
+   ],
+   "24229": [
+    22968
+   ],
+   "23848": [
+    22465
+   ],
+   "24230": [
+    23149
+   ],
+   "24231": [
+    23151
+   ],
+   "24232": [
+    23153
+   ],
+   "24234": [
+    22970
+   ],
+   "24233": [
+    22972
+   ],
+   "25502": [
+    25529
+   ],
+   "24235": [
+    22974
+   ],
+   "24236": [
+    22976
+   ],
+   "24238": [
+    23157
+   ],
+   "24237": [
+    23155
+   ],
+   "23808": [
+    22549
+   ],
+   "24239": [
+    22638
+   ],
+   "24240": [
+    22474
+   ],
+   "24241": [
+    22978
+   ],
+   "24242": [
+    22980
+   ],
+   "24547": [
+    24531
+   ],
+   "24548": [
+    24532
+   ],
+   "24549": [
+    24533
+   ],
+   "23883": [
+    23404
+   ],
+   "24243": [
+    23406
+   ],
+   "24572": [
+    24527
+   ],
+   "24244": [
+    22476
+   ],
+   "24245": [
+    22478
+   ],
+   "24246": [
+    22480
+   ],
+   "23896": [
+    22482
+   ],
+   "23897": [
+    22484
+   ],
+   "23899": [
+    22488
+   ],
+   "24576": [
+    24563
+   ],
+   "24248": [
+    23365
+   ],
+   "24170": [
+    22640
+   ],
+   "24249": [
+    22642
+   ],
+   "24622": [
+    22644
+   ],
+   "24192": [
+    23408
+   ],
+   "24252": [
+    23159
+   ],
+   "24253": [
+    23161
+   ],
+   "24254": [
+    22982
+   ],
+   "24141": [
+    22984
+   ],
+   "24255": [
+    22492
+   ],
+   "25495": [
+    25486
+   ],
+   "24256": [
+    24053
+   ],
+   "24258": [
+    24055
+   ],
+   "24257": [
+    24054
+   ],
+   "24131": [
+    23007
+   ],
+   "24176": [
+    23009
+   ],
+   "23951": [
+    23011
+   ],
+   "24259": [
+    24056
+   ],
+   "23952": [
+    22986
+   ],
+   "23953": [
+    23013
+   ],
+   "25610": [
+    25621
+   ],
+   "24260": [
+    22494
+   ],
+   "24261": [
+    22988
+   ],
+   "24262": [
+    22990
+   ],
+   "24267": [
+    23000
+   ],
+   "24154": [
+    23163
+   ],
+   "24273": [
+    22646
+   ],
+   "24272": [
+    22648
+   ],
+   "24275": [
+    23008
+   ],
+   "24276": [
+    23010
+   ],
+   "24277": [
+    23012
+   ],
+   "24278": [
+    23014
+   ],
+   "24279": [
+    23016
+   ],
+   "24280": [
+    23018
+   ],
+   "25563": [
+    25603
+   ],
+   "24282": [
+    23369
+   ],
+   "24283": [
+    23371
+   ],
+   "24284": [
+    23410
+   ],
+   "24285": [
+    24781
+   ],
+   "24286": [
+    24782
+   ],
+   "24208": [
+    24783
+   ],
+   "22853": [
+    24784
+   ],
+   "24287": [
+    24785
+   ],
+   "22855": [
+    24786
+   ],
+   "22857": [
+    24787
+   ],
+   "22859": [
+    24788
+   ],
+   "22861": [
+    24789
+   ],
+   "22863": [
+    24790
+   ],
+   "24288": [
+    24586
+   ],
+   "22865": [
+    24791
+   ],
+   "22867": [
+    24792
+   ],
+   "24290": [
+    23375
+   ],
+   "24247": [
+    23412
+   ],
+   "24291": [
+    23414
+   ],
+   "24292": [
+    23416
+   ],
+   "24293": [
+    23418
+   ],
+   "24294": [
+    22496
+   ],
+   "23854": [
+    22553
+   ],
+   "24156": [
+    23015
+   ],
+   "24296": [
+    24058
+   ],
+   "24128": [
+    23017
+   ],
+   "24129": [
+    23019
+   ],
+   "24130": [
+    23021
+   ],
+   "22627": [
+    23023
+   ],
+   "22629": [
+    23025
+   ],
+   "22631": [
+    23027
+   ],
+   "22633": [
+    23029
+   ],
+   "22635": [
+    24060
+   ],
+   "22637": [
+    24063
+   ],
+   "22639": [
+    23031
+   ],
+   "24152": [
+    24747
+   ],
+   "24153": [
+    24750
+   ],
+   "23810": [
+    22533
+   ],
+   "24151": [
+    24752
+   ],
+   "22641": [
+    24753
+   ],
+   "22643": [
+    24754
+   ],
+   "24299": [
+    24755
+   ],
+   "24300": [
+    24756
+   ],
+   "24301": [
+    23165
+   ],
+   "24302": [
+    24059
+   ],
+   "24155": [
+    22498
+   ],
+   "24303": [
+    22652
+   ],
+   "23532": [
+    23604
+   ],
+   "24171": [
+    22654
+   ],
+   "24172": [
+    22656
+   ],
+   "24304": [
+    23167
+   ],
+   "24305": [
+    23169
+   ],
+   "23534": [
+    23606
+   ],
+   "24307": [
+    23171
+   ],
+   "24309": [
+    23175
+   ],
+   "24311": [
+    23179
+   ],
+   "24312": [
+    23181
+   ],
+   "24313": [
+    23422
+   ],
+   "24193": [
+    23424
+   ],
+   "24316": [
+    23020
+   ],
+   "24315": [
+    24062
+   ],
+   "24314": [
+    24061
+   ],
+   "24322": [
+    23022
+   ],
+   "22483": [
+    23024
+   ],
+   "22487": [
+    23026
+   ],
+   "24321": [
+    22658
+   ],
+   "24319": [
+    22660
+   ]
+  },
+  "failed_calls": 0
+ },
+ "pages_read": 328,
+ "pages_listed": 328,
+ "pages_answered": 328,
+ "listing_failed": 0,
+ "banner_h1": null,
+ "catalog_lookup": {
+  "self_test": {
+   "tested": 279,
+   "hits": 263,
+   "recall": 0.943,
+   "false": 0,
+   "false_off_own": 9,
+   "false_no_claims": 9,
+   "shared": 6,
+   "false_matches": [
+    {
+     "control_number": "19274",
+     "title": "General Studies in Arts and Human Expression",
+     "award": "A.A. Degree",
+     "page": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24034/24036/24052",
+     "h1": "GENERAL STUDIES WITH AN EMPHASIS IN ARTS AND HUMAN EXPRESSION - Associate of Arts Degree"
+    },
+    {
+     "control_number": "19275",
+     "title": "General Studies in Science and Mathematics",
+     "award": "A.S. Degree",
+     "page": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24034/24043/22490",
+     "h1": "GENERAL STUDIES WITH AN EMPHASIS IN SCIENCE AND MATHEMATICS - Associate of Science Degree"
+    },
+    {
+     "control_number": "35688",
+     "title": "Computerized Accounting Systems",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24034/25576/25588",
+     "h1": "ACCOUNTING/COMPUTERIZED ACCOUNTING SYSTEMS - Certificate of Acheivement"
+    },
+    {
+     "control_number": "38433",
+     "title": "Income Tax and Payroll",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24034/24036/23367",
+     "h1": "INCOME TAX AND PAYROLL - Certificate of Achievement"
+    },
+    {
+     "control_number": "40820",
+     "title": "Social Justice: LGBTQ Studies",
+     "award": "A.A- T Degree",
+     "page": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24034/24038/23173",
+     "h1": "SOCIAL JUSTICE STUDIES WITH AN EMPHASIS IN LGBTQ+ - Associate in Arts for Transfer"
+    },
+    {
+     "control_number": "42950",
+     "title": "Mat Pilates Instructor",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "page": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24034/24042/24570",
+     "h1": "KINESIOLOGY/MAT PILATES INSTRUCTOR - Certificate of Achievemeent"
+    },
+    {
+     "control_number": "44406",
+     "title": "Character Design for Games",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "page": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24034/24036/22505",
+     "h1": "CHARACTER DESIGN FOR GAMES - Certificate of Achievement"
+    },
+    {
+     "control_number": "44979",
+     "title": "Game Development Fundamentals",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24034/24038/25533",
+     "h1": "GAME DEVELOPMENT FUNDAMENTALS - Certificate of Achievement"
+    },
+    {
+     "control_number": "44980",
+     "title": "Game Development Production",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24034/24038/25534",
+     "h1": "GAME DEVELOPMENT PRODUCTION - Certificate of Achievement"
+    }
+   ],
+   "no_claims_matches": [
+    {
+     "control_number": "19274",
+     "title": "General Studies in Arts and Human Expression",
+     "award": "A.A. Degree",
+     "page": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24034/24036/24052",
+     "h1": "GENERAL STUDIES WITH AN EMPHASIS IN ARTS AND HUMAN EXPRESSION - Associate of Arts Degree"
+    },
+    {
+     "control_number": "19275",
+     "title": "General Studies in Science and Mathematics",
+     "award": "A.S. Degree",
+     "page": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24034/24043/22490",
+     "h1": "GENERAL STUDIES WITH AN EMPHASIS IN SCIENCE AND MATHEMATICS - Associate of Science Degree"
+    },
+    {
+     "control_number": "35688",
+     "title": "Computerized Accounting Systems",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24034/25576/25588",
+     "h1": "ACCOUNTING/COMPUTERIZED ACCOUNTING SYSTEMS - Certificate of Acheivement"
+    },
+    {
+     "control_number": "38433",
+     "title": "Income Tax and Payroll",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24034/24036/23367",
+     "h1": "INCOME TAX AND PAYROLL - Certificate of Achievement"
+    },
+    {
+     "control_number": "40820",
+     "title": "Social Justice: LGBTQ Studies",
+     "award": "A.A- T Degree",
+     "page": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24034/24038/23173",
+     "h1": "SOCIAL JUSTICE STUDIES WITH AN EMPHASIS IN LGBTQ+ - Associate in Arts for Transfer"
+    },
+    {
+     "control_number": "42950",
+     "title": "Mat Pilates Instructor",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "page": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24034/24042/24570",
+     "h1": "KINESIOLOGY/MAT PILATES INSTRUCTOR - Certificate of Achievemeent"
+    },
+    {
+     "control_number": "44406",
+     "title": "Character Design for Games",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "page": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24034/24036/22505",
+     "h1": "CHARACTER DESIGN FOR GAMES - Certificate of Achievement"
+    },
+    {
+     "control_number": "44979",
+     "title": "Game Development Fundamentals",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24034/24038/25533",
+     "h1": "GAME DEVELOPMENT FUNDAMENTALS - Certificate of Achievement"
+    },
+    {
+     "control_number": "44980",
+     "title": "Game Development Production",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24034/24038/25534",
+     "h1": "GAME DEVELOPMENT PRODUCTION - Certificate of Achievement"
+    }
+   ],
+   "searches": false,
+   "oracle_suspects": 2,
+   "oracle_suspect_matches": [
+    {
+     "control_number": "44103",
+     "title": "Ceramic Handbuilding",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "own_page": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23674",
+     "own_h1": "CERAMIC HANDBUILDING - Certificate of Achievment",
+     "found_page": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24034/24036/23686",
+     "found_h1": "CERAMIC HANDBUILDING - Certificate of Achievement",
+     "why": "the filed page names another program or award"
+    },
+    {
+     "control_number": "44107",
+     "title": "Advanced Ceramics with Ceramic History",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "own_page": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23676",
+     "own_h1": "CERAMICS/ADVANCED CERAMICS WITH CERAMIC ART HISTORY - Certificate of Achievement",
+     "found_page": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24034/24036/23682",
+     "found_h1": "CERAMICS/ADVANCED CERAMICS WITH CERAMIC HISTORY - Certificate of Achievement",
+     "why": "the filed page names another program or award"
+    }
+   ],
+   "score": 91,
+   "sample": 1.0,
+   "catalog_list": null
+  },
+  "programs": 20,
+  "by_result": {
+   "not_matched": 11,
+   "found": 9
+  },
+  "found": 9,
+  "found_active": 9,
+  "found_pages": 9,
+  "found_programs": [
+   {
+    "control_number": "36384",
+    "title": "Integrated Math II",
+    "award": "Noncredit program",
+    "status": "Active",
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24004",
+    "h1": "INTEGRATED MATH II - Noncredit Certificate of Competency",
+    "page_title": "INTEGRATED MATH II - Noncredit Certificate of Competency",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "36385",
+    "title": "Integrated Math III",
+    "award": "Noncredit program",
+    "status": "Active",
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24005",
+    "h1": "INTEGRATED MATH III - Noncredit Certificate of Competency",
+    "page_title": "INTEGRATED MATH III - Noncredit Certificate of Competency",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "36673",
+    "title": "Career Exploration: Graphic Design",
+    "award": "Noncredit program",
+    "status": "Active",
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/23994",
+    "h1": "CAREER EXPLORATION: GRAPHIC DESIGN - Noncredit Certificate of Completion",
+    "page_title": "CAREER EXPLORATION: GRAPHIC DESIGN - Noncredit Certificate of Completion",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "36860",
+    "title": "Real Estate Principles and Appraisal",
+    "award": "Noncredit program",
+    "status": "Active",
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24013",
+    "h1": "REAL ESTATE PRINCIPLES AND APPRAISAL - Noncredit Certificate of Completion",
+    "page_title": "REAL ESTATE PRINCIPLES AND APPRAISAL - Noncredit Certificate of Completion",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "36912",
+    "title": "Real Estate Practice and Finance",
+    "award": "Noncredit program",
+    "status": "Active",
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24012",
+    "h1": "REAL ESTATE PRACTICE AND FINANCE - Noncredit Certificate of Completion",
+    "page_title": "REAL ESTATE PRACTICE AND FINANCE - Noncredit Certificate of Completion",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "37723",
+    "title": "American Sign Language",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "status": "Active",
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24134",
+    "h1": "AMERICAN SIGN LANGUAGE - Certificate of Achievement",
+    "page_title": "AMERICAN SIGN LANGUAGE - Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
+   },
+   {
+    "control_number": "42007",
+    "title": "Public Safety I",
+    "award": "Noncredit program",
+    "status": "Active",
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24010",
+    "h1": "PUBLIC SAFETY I - Noncredit Certificate of Completion",
+    "page_title": "PUBLIC SAFETY I - Noncredit Certificate of Completion",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "42008",
+    "title": "Public Safety II",
+    "award": "Noncredit program",
+    "status": "Active",
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24011",
+    "h1": "PUBLIC SAFETY II - Noncredit Certificate of Completion",
+    "page_title": "PUBLIC SAFETY II - Noncredit Certificate of Completion",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "45099",
+    "title": "General Education/Cal-GETC",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "status": "Active",
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23850",
+    "h1": "GENERAL EDUCATION/Cal-GETC - Certificate of Achievement",
+    "page_title": "GENERAL EDUCATION/Cal-GETC - Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
+   }
+  ],
+  "other_programs": [
+   {
+    "control_number": "03197",
+    "title": "Operating Engineers Apprenticeship",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "03200",
+    "title": "Carpenter Apprenticeship Program",
+    "award": null,
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "09144",
+    "title": "Computer Information Technology: Microcomputer Specialist",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "24090",
+    "title": "California Conditional Real Estate License Certificate of Completion",
+    "award": null,
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "24350",
+    "title": "Welding Technology",
+    "award": null,
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "30038",
+    "title": "Heavy Equipment Technology",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "30039",
+    "title": "Heavy Equipment Service Technician",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "35820",
+    "title": "Heavy Equipment Diesel Engines Technician",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "35821",
+    "title": "Heavy Equipment Powertrains Technician",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "35823",
+    "title": "Heavy Equipment Hydraulics Technician",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "35824",
+    "title": "Heavy Equipment Electronics Technician",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  ],
+  "yields": [],
+  "yield_unjudged": 0,
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 278,
+   "right": 257,
+   "wrong": 2,
+   "not_found": 19,
+   "recall": 0.924,
+   "wrongs": [
+    {
+     "control_number": "44103",
+     "title": "Ceramic Handbuilding",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "found": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24034/24036/23686",
+     "read_from": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23674"
+    },
+    {
+     "control_number": "44107",
+     "title": "Advanced Ceramics with Ceramic History",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "found": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24034/24036/23682",
+     "read_from": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23676"
+    }
+   ],
+   "not_read": 1,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "44103",
+     "title": "Ceramic Handbuilding",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "found": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24034/24036/23686",
+     "read_from": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23674"
+    },
+    {
+     "control_number": "44107",
+     "title": "Advanced Ceramics with Ceramic History",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "found": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24034/24036/23682",
+     "read_from": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23676"
+    }
+   ],
+   "raw_wrong": 2,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 92,
+   "filed": 7,
+   "unfiled": {
+    "rule B": 2
+   }
+  }
+ },
+ "loads": 1644,
+ "seconds": 7461.0,
+ "found": 295,
+ "by_method": {
+  "catalog_lookup": 7,
+  "no_closed_list": 13,
+  "not_found": 9,
+  "page_claimed": 4,
+  "sitemap_page": 288
+ },
+ "shared_pages": {
+  "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24152": [
+   "03222",
+   "44300"
+  ],
+  "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24155": [
+   "32258",
+   "46471"
+  ],
+  "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24311": [
+   "33785",
+   "39982"
+  ]
+ },
+ "not_found": [
+  {
+   "control_number": "17757",
+   "title": "Civil Design Technology",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24204",
+    "label": {
+     "award": 1,
+     "title": 0.667
+    },
+    "field": "innerText",
+    "coverage": 0.714,
+    "body": 0.714,
+    "content": 0.714,
+    "net": 5,
+    "listed": 7,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 19200,
+     "content": 19200,
+     "tabs": 0
+    },
+    "tab_panels": [],
+    "page_checks": true
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "22709",
+   "title": "Computer Information Technology: Office Technologies",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "near_miss": {
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24209",
+    "label": {
+     "award": 1,
+     "title": 0.6
+    },
+    "field": "innerText",
+    "coverage": 0.167,
+    "body": 0.167,
+    "content": 0.167,
+    "net": 1,
+    "listed": 6,
+    "why": "coarse net: the page's code tokens name 1 of 6 listed courses",
+    "error": null,
+    "chars": {
+     "body": 9093,
+     "content": 9093,
+     "tabs": 0
+    },
+    "tab_panels": [],
+    "page_checks": true
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "30863",
+   "title": "Diesel Fuel and Emission Systems",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "near_miss": {
+    "why": "no page read names the program"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "31408",
+   "title": "Fuel Injection Systems",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "near_miss": {
+    "why": "no page read names the program"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "34004",
+   "title": "Automotive Technology",
+   "award": "Baccalaureate of Science (B.S.) Degree.",
+   "near_miss": {
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24158",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.0,
+    "net": 0,
+    "listed": 19,
+    "why": "coarse net: the page's code tokens name 0 of 19 listed courses",
+    "error": null,
+    "chars": {
+     "body": 9385,
+     "content": 9385,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "35257",
+   "title": "CSU General Education (CSU-GE-Breadth)",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "near_miss": {
+    "why": "no page read names the program"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "41785",
+   "title": "UCTP - Physics",
+   "award": "A.S. T Degree",
+   "near_miss": {
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24155",
+    "label": {
+     "award": 1,
+     "title": 0.5
+    },
+    "field": "innerText",
+    "coverage": 0.833,
+    "body": 0.833,
+    "content": 0.833,
+    "net": 10,
+    "listed": 12,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 9779,
+     "content": 9779,
+     "tabs": 0
+    },
+    "tab_panels": [],
+    "page_checks": true
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "42032",
+   "title": "Secondary Education Social Science II",
+   "award": "Noncredit program",
+   "near_miss": {
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24017",
+    "label": {
+     "award": 1,
+     "title": 0.8
+    },
+    "field": "innerText",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.0,
+    "net": 0,
+    "listed": 2,
+    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
+    "error": null,
+    "chars": {
+     "body": 879,
+     "content": 879,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "45631",
+   "title": "Electronic Digital Instrument",
+   "award": "Baccalaureate of Science (B.S.) Degree.",
+   "near_miss": {
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/25502",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText",
+    "coverage": 0.273,
+    "body": 0.273,
+    "content": 0.273,
+    "net": 12,
+    "listed": 44,
+    "why": "coarse net: the page's code tokens name 12 of 44 listed courses",
+    "error": null,
+    "chars": {
+     "body": 10064,
+     "content": 10064,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
+  }
+ ],
+ "page_claimed": [
+  {
+   "control_number": "33717",
+   "title": "Civil Design Technology",
+   "award": "A.S. Degree",
+   "pages": [
+    "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24142",
+    "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24146",
+    "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24223",
+    "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24143"
+   ],
+   "status": "Active"
+  },
+  {
+   "control_number": "35297",
+   "title": "Intersegmental General Education Transfer Curriculum (IGETC)",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "pages": [
+    "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24250"
+   ],
+   "status": "Active"
+  },
+  {
+   "control_number": "35825",
+   "title": "Heavy Equipment General Service Technician",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "pages": [
+    "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24267"
+   ],
+   "status": "Active"
+  },
+  {
+   "control_number": "36955",
+   "title": "Computer Information Technology: Office Technologies",
+   "award": "A.S. Degree",
+   "pages": [
+    "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24217",
+    "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24219",
+    "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24118",
+    "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24184",
+    "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24119",
+    "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24121",
+    "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24034/25576/25588",
+    "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24185",
+    "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24248"
+   ],
+   "status": "Active"
+  }
+ ],
+ "page_challenged": [],
+ "coverage_bands": {
+  "0.5-0.8": 2,
+  "0.8-1.0": 8,
+  "1.0": 278
+ },
+ "would_extract": {
+  "against": "kb/program_requirements_college/rio_hondo",
+  "kept": 294,
+  "kept_moved": 0,
+  "programs": 1,
+  "list": [
+   {
+    "control_number": "32258",
+    "title": "Physics",
+    "award": "A.S. T Degree",
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24155",
+    "coverage": 1.0,
+    "was_url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24155",
+    "was_coverage": 1.0,
+    "was_method": "sitemap_page"
+   }
+  ],
+  "held_worse_window": [],
+  "held_no_gain": [],
+  "held_opens_on_list": [],
+  "refused_passing": [],
+  "forced_unbound": []
+ },
+ "fingerprints": {
+  "03175": {
+   "sha256": "60db89ebe454347f3328039ab3f08952f791ff3f1d6453c9eb62913e1ec468f7",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24146"
+  },
+  "03178": {
+   "sha256": "cdf6fa6fc837c1d81d9e28a485d74269fb9e53f357c0b45ae878089166cda53d",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24177"
+  },
+  "03179": {
+   "sha256": "869b3b7d872cb33f3d2037ccf4270650dae2976b7baa76b71f15c41965da8a55",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24118"
+  },
+  "03180": {
+   "sha256": "ad3b270e2df1bc8dbe1dd73e9e9d317dd51d0f9ac62beef9a926c44aa9eff310",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24181"
+  },
+  "03188": {
+   "sha256": "06a9e3d4dc5307a9fa868052d58dc94cf25f8cf87ccceaf2e347cd321a539951",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24292"
+  },
+  "03190": {
+   "sha256": "ad3f07c3e436ae81b6a245dfe7867ddf0e1835e58a64539a2ac0a4a3edaf3925",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24221"
+  },
+  "03194": {
+   "sha256": "41be382e41777bfe3af367fb4c12d6716862ee8a1316b572ac873466d5ae4e4d",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24235"
+  },
+  "03198": {
+   "sha256": "673c3aa74a226e1b73ccb19f9e7a04f63534a2edbb17ed615c1dc0b5478efe95",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24158"
+  },
+  "03204": {
+   "sha256": "f89eb5e469baf3de0507ee1475deab6d359d15548ba7a5afb64af880e1fe7f1e",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24241"
+  },
+  "03207": {
+   "sha256": "1a62c4c93127ec89214fbaf230d31df5f5f9a27be4186fbff483559d35994844",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24322"
+  },
+  "03210": {
+   "sha256": "87cfd8053740192a521d1d8f689cfa2dac715874f7ad7700e865aa82882c7017",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24149"
+  },
+  "03211": {
+   "sha256": "9e59d64d5cfc9b60d869158d02735a75e08bbb5893f1972b7a6d31b4ae6673ca",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24295"
+  },
+  "03212": {
+   "sha256": "f76de2caa19f1055e47fc94621eea666e6ffa76d1ac7f1570170e3ee63fc00fe",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24314"
+  },
+  "03222": {
+   "sha256": "2ac3d4598fd093a688118e000ff30fa9b59c8f877d8dd3fddcf5e108e04cc5af",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24152"
+  },
+  "03223": {
+   "sha256": "01dafb353107d167aebd2093f3ffe4131b2dcfc7615d8a18c3ca1f66730b8832",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/22641"
+  },
+  "03226": {
+   "sha256": "fb600a27d541652a6f588d9518718fd3b0510dbbf4290004f651f2f3e5abdeb6",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24197"
+  },
+  "03238": {
+   "sha256": "28a6fab85c87fda1e89bfb9aa7ee28152d60ab6c1df10cfb473fa13c34bad41f",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24123"
+  },
+  "03239": {
+   "sha256": "5e926009aa30c6ba7833ef6cf8928941c561aa061ce761364de88f767423688b",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24224"
+  },
+  "03243": {
+   "sha256": "33f48a164f8af15e3c3e5d921a84579104a819d1fbd3c768ede051384c8b66b0",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24249"
+  },
+  "03250": {
+   "sha256": "9be5cd396ca546f26b17614bfc831189777e42f14107e9f2ec70cf253337ae23",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24247"
+  },
+  "03252": {
+   "sha256": "9b58de7a0681a429f9509a4fd474151a9d9c0a4e9d8c67f39a114370c8565599",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24245"
+  },
+  "09141": {
+   "sha256": "9599cc686ad1cfe7285671570eabf0a28cdc1cfa4ccc6eda6cba8a57737ef825",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24142"
+  },
+  "09142": {
+   "sha256": "39944dd91ef94ac33d596eab1d48fd4fead53a2e3a6402ba6eaaaf1b2e2d9360",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24184"
+  },
+  "09146": {
+   "sha256": "40c3951a6da1660efba125b9fa3a33074ad0ef644be76771915141fec8f542b0",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24242"
+  },
+  "12112": {
+   "sha256": "af034c4fc027d2b880382f4653a320ae2cf6685fd94bf3c69466885154799116",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24282"
+  },
+  "13872": {
+   "sha256": "728feb16110fac44b94527e6fd104ebf25eabf85794e2e644dd97bb668fafd23",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24230"
+  },
+  "14566": {
+   "sha256": "8362a9bb2cd0ffb86d65374a5b1c2471157cd2feb317c849257f782d08ead946",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24183"
+  },
+  "15148": {
+   "sha256": "8669bee048cbbe9bbf3bca84d6e9478ead9c2dbdff97385e5c9e9a1330ecb944",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24287"
+  },
+  "16252": {
+   "sha256": "913e6bd6db0386254faecde4d802c29d01ee32f1bee635fd9f5dbe74cbf69254",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24201"
+  },
+  "16662": {
+   "sha256": "7812b019271a51b3ed1bdecc957a10816804107e59ff2defebf44c0984db7db3",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24321"
+  },
+  "17655": {
+   "sha256": "6de3087b2802bdd3664e367800e174a7fc973c56d6c4aee7ba67e339c90c7e2c",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24196"
+  },
+  "18123": {
+   "sha256": "fb6d093c6b0586c828e234bdf1399f56dd554206490d376da676b361498c7836",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24207"
+  },
+  "18126": {
+   "sha256": "6beb4b2701bb731fc1c1dd446fb3f17a0b0ae004b4cfac7b00fbb2a9dc740a1b",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24205"
+  },
+  "18462": {
+   "sha256": "462180bcbc6b01793a8d557464911252b30b754ce61af903acf927701d709243",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24206"
+  },
+  "19274": {
+   "sha256": "c9230bc4ec948f93d39fb94a874d08eb5fb5f87be0b312beb15f46ce0a17ac3f",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24250"
+  },
+  "19275": {
+   "sha256": "8ff28aa2107d2cb3f17077f9eea89127fa8dd0e474c55e3bc5ddcbdb22e680c8",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24251"
+  },
+  "19276": {
+   "sha256": "60fdbbc9f096f0a5bb3df55766828ca0847781d92d8f0399f8409bf47cf474ba",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24252"
+  },
+  "19277": {
+   "sha256": "17463b1f5eeb012c5ede3b78732082167995bbdd6e4365178e406679e08ad370",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24253"
+  },
+  "19811": {
+   "sha256": "8a69fd18ae6878d5bf87a90cef22b39239757da981e2c808e3b277c4b897337c",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24166"
+  },
+  "22699": {
+   "sha256": "aecd5eeee445ec823544dea07b10887bfe8a64eb8bde2b13e0daedd18b6a6026",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24143"
+  },
+  "22700": {
+   "sha256": "3b18712ff12d3cf3fdeda330373ca0593fb4f4004251efc9eb379e7670d298b9",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24246"
+  },
+  "22701": {
+   "sha256": "5011707c5430ee29a3461179afb0caced49b8c265ee7e5808fc3893cb5f2cf7a",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24119"
+  },
+  "22702": {
+   "sha256": "71fc2f449490dc855dbd023ff44ee3f561f5a6cdd2a788a69f586d875de819a8",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24182"
+  },
+  "22703": {
+   "sha256": "0ee3c3ebb6c39a98413e953bd3a20af98656e264a1193b967edfc86f72ba26a3",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24185"
+  },
+  "22704": {
+   "sha256": "5550cdeedc7ba9dea0fcc4854a5c7b56f139893d8e8b0734fad1b0b86e252bd7",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24291"
+  },
+  "22705": {
+   "sha256": "894b4bfc1ba307d4edef7a4d5d65ae7a8cef45175efbdd60485c45c065d409cd",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24293"
+  },
+  "22708": {
+   "sha256": "d39e59c8ae8c4724f99f3e930ab55a6da22b5b7066e41a8ce070a38d2de9f13e",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24210"
+  },
+  "22710": {
+   "sha256": "b791101bb72bfacadfea15583c40b3428a67e46c0963e49c4ec2df9ea3907d3a",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24236"
+  },
+  "22712": {
+   "sha256": "872776c20fe78617e91e6bdb4f06a81b4e440fc02ea79fb438d093c739c7c2a5",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/22483"
+  },
+  "22713": {
+   "sha256": "45174522b57f7925e48c7de41057f949d1f667f5ad0235b75d13a072a0f87cff",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/22643"
+  },
+  "22714": {
+   "sha256": "c515a6d5726cd75244f6abce0b8edd769848a04e16dd48655de46f6ec405e308",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24198"
+  },
+  "22715": {
+   "sha256": "34a2750f4b08ab1f718b0b700d7a1c2dbf49f46f99cd8168d07a69cf20fba85b",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24231"
+  },
+  "22716": {
+   "sha256": "4fb59f81e55d62b96d460aafdac24980c35afbee9b7c134d61651ee766a993df",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24622"
+  },
+  "30036": {
+   "sha256": "4051bb53b3b6ad43a0fcf811c5d9511f52c96b4730dfbf1cd72f786ce89affd2",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24133"
+  },
+  "30287": {
+   "sha256": "2ef222b6a9a3e37464ae3eef0a3df1b3b47a29b8327dff15a2aaef6416c62b8b",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24173"
+  },
+  "30340": {
+   "sha256": "67a794adc83f3c12881725c7caebcd9fcdd8dd25207c246af57fef07a5d5c468",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24243"
+  },
+  "30489": {
+   "sha256": "c302af1c6ae372a6df26d69280a8502b7935732948d1a12988e6e5db34af6a0c",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24163"
+  },
+  "30490": {
+   "sha256": "1c4918d10b0ab0232b3fd8dcead26203ed1a9848db0c476d9cf9288ca5e436b8",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24162"
+  },
+  "30504": {
+   "sha256": "8322580d984b67e67f5c65c909fc013795fd28cb97863f9d67b4abb1ed561fdf",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24275"
+  },
+  "30510": {
+   "sha256": "be65e560dea4be439e6d0ce0dad08a68e16f9482ce5761cc4efbd39cd6afb8df",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24132"
+  },
+  "30530": {
+   "sha256": "0a9ab63283b9d2b5c5931218be2925b3aca6c0227f9f6379072cdb185f60ab0c",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24244"
+  },
+  "30648": {
+   "sha256": "3ecb5521137db1fcf8b8fca9e728908e214e85276a1fd5f8e4b3f1b42af38c06",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24312"
+  },
+  "30649": {
+   "sha256": "73a387c1c015a7d850893226fe3d9c68396e3ba9a0b3725fc76daee129b650ef",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24305"
+  },
+  "30753": {
+   "sha256": "ea473ef8c59cead1706304bfe0744ab989e8438fdceec4dbf4c155db75a2b65e",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24283"
+  },
+  "30843": {
+   "sha256": "6b9b641271c55e58c9ecc93ebdecd415cdb53b1af2dccecd7db84b8ad3a8b25a",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24290"
+  },
+  "30864": {
+   "sha256": "2607ee06cd38a029be1202b0e57bbe1bc01699eff8bd1042102adc8c74b36d9a",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24161"
+  },
+  "30865": {
+   "sha256": "29c7c4fdaadfbbcffb41f997a7b588efec3cba8a1956b7a3dc6fb91f05ecf4b2",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24159"
+  },
+  "30917": {
+   "sha256": "4a85d931abb18a88fb0878902e40e179975940869086a40541b33abd3a6618b0",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24294"
+  },
+  "30960": {
+   "sha256": "1a4013a5a2770fbc891adf039d19399fde5b5880d24dc4c549e359867acef7f4",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24160"
+  },
+  "30961": {
+   "sha256": "d4cc75cf90f2cf5b8cc6debb1b2b231ef61d6904cd7c8dbcddc2b7a558f8ec3d",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24137"
+  },
+  "31131": {
+   "sha256": "eafee381b756ea77801f1b3452e6eb5437d6485e2d2c09df7d4734b6ebe19b1c",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24179"
+  },
+  "31210": {
+   "sha256": "3e0b544da93a7c85b02560fc9645ffe35e8e599cf32e8d715fe2fce02d78ad31",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24289"
+  },
+  "31274": {
+   "sha256": "0caafaf42d362dc470189ba79ee743fde5bc6a789d362e185039f50cfe46c7ad",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24319"
+  },
+  "31400": {
+   "sha256": "bab169078b2a3aed71a7f1a1169efbfa0b47b3672b85827374f0036042e38ac0",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24164"
+  },
+  "31409": {
+   "sha256": "fda06f01f59fd90ad26989e282f0f2fdcb3ef07bb64ee0cf0b2b7ab4b6874042",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24165"
+  },
+  "31410": {
+   "sha256": "d8a2166af17f9c322c237ca711d63b3c60322caec0ad73d10da3765cb0e49d2f",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24169"
+  },
+  "31571": {
+   "sha256": "a478761a5d4db7a6300d200b6ea0ca1ae7b14bfd539a3f5959c7d0479ede3fa7",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24180"
+  },
+  "31985": {
+   "sha256": "1eee7e8c979f033927e4e4b10c1ba10ed4d52a7c3c66c5d13f048e9454e6394d",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24285"
+  },
+  "32243": {
+   "sha256": "c07bfe85569dd6c05a07d45f0a3778d457db4017b58128cdc7d6239f8cdde9d0",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23883"
+  },
+  "32256": {
+   "sha256": "6b4bcca9502ee8eaf40960b4dabc8dd1ead3d96bf02371ceb4114de711504c84",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24199"
+  },
+  "32258": {
+   "sha256": "5428cb1ef71e0bd5ca923297a251fb465606d5cec03f1b987f5469bfd48745cf",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24155"
+  },
+  "32316": {
+   "sha256": "e02b0c2d76dbd010b481bc5e963565c80770c9764b8f014ab360eeb92c66756f",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24254"
+  },
+  "32339": {
+   "sha256": "fd4b4687b4fe4517ee920d8f5a9c5fb1587b6c8c27f69bd1a37e54ba1984c389",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24168"
+  },
+  "32398": {
+   "sha256": "f9ddb101533859dc74fb683c505f9f7b539df34acb89826494ae37503ae778e2",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24148"
+  },
+  "32449": {
+   "sha256": "f5142072a1dc34eeeace2322cdffbc46fb7b8cd08a867febea49dd6b89c53c13",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24150"
+  },
+  "32466": {
+   "sha256": "72912c266992c6b303bc615f9934f08c3521a8cd3bf99911a0f10c2a4566342f",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24154"
+  },
+  "32506": {
+   "sha256": "1d202d967b0e612512926cf66fa22ca7cd860db46b55f98e4a1be2b758b7f022",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24140"
+  },
+  "32511": {
+   "sha256": "b29c86eb97d5cd219e82c670d0d8c2cbc72edd0c835068f80003f6fc4e590451",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24284"
+  },
+  "32516": {
+   "sha256": "6c1053071bd3c72429933706d6d1a472c25ccc45423ee363193cdc1f947ad0eb",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24313"
+  },
+  "32580": {
+   "sha256": "f4b26aa2f2d723c0506feddc1f411087ed33783a0cfecb376531f131b85ce2a0",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24315"
+  },
+  "32591": {
+   "sha256": "0dd2433335941df64460aba2cbf972c626e3741bc7da37b7dcbd3468d0a1cbb8",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24124"
+  },
+  "32618": {
+   "sha256": "372f8340cfea90f472f1385d4393a79852da3ef57c1ed8284556403818c9a63e",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24304"
+  },
+  "33242": {
+   "sha256": "04391152583309b2edd1a64d8f4d7bbf48435e085f838667343aaeabb2cf4800",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24278"
+  },
+  "33243": {
+   "sha256": "4edd7c1de563d4ee7cdfbe92b6e563cadcb447df726cb1edf72b68757d99b20d",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24279"
+  },
+  "33244": {
+   "sha256": "e60860ec3dd9ec8882574dba05a115d87488e8eca14f5dccc2f60b1280ac0091",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24276"
+  },
+  "33245": {
+   "sha256": "a77f22c5a04ed4273e6bd88ad25226321d708c8ec1487d308920c30ecd6cd2cf",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24277"
+  },
+  "33342": {
+   "sha256": "1e6533f3e7ee1085ec59947d36864f77cf2b26d906864f796f11e536cfe1e5b7",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24301"
+  },
+  "33394": {
+   "sha256": "732887a7ca33b72d39e8cea30639b36689f650e54d716d289d9765973c14259b",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24238"
+  },
+  "33628": {
+   "sha256": "27a5739ca6b83e7a7a9c80007125206806b26bd0770681707d34a689c007ce10",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24232"
+  },
+  "33700": {
+   "sha256": "82e0d051bc1686978bc016c9179357ce601b406c2fa83a42cf65241a13c85523",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24009"
+  },
+  "33701": {
+   "sha256": "9a4051252ef014305690a30d9b9c9a115abc4bfac0f53dd4d78d401cec5c2ef0",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/23992"
+  },
+  "33702": {
+   "sha256": "c080c8a78393c37c911be1f7bd7da23256d5ded78125798449f9b3b20a17cb51",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/23995"
+  },
+  "33785": {
+   "sha256": "588154bee70906d472e3528de5da4071cb4be80d9e169f431af39240c4ca6b6b",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24311"
+  },
+  "33839": {
+   "sha256": "013fa98d5094e9baed1c4a645d4e59690d3ce255ed4d338acbd8462863a2e8ea",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24227"
+  },
+  "33955": {
+   "sha256": "114f1ba21f3001828dd49fce9fe6043fe50e9324938187c59d9c146c128e2bc7",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24233"
+  },
+  "35071": {
+   "sha256": "743c7ea8d4ce02fdbc87cf63a29cd6d68228753008f6d647dc1822619040b473",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24240"
+  },
+  "35187": {
+   "sha256": "57083ac49b7364e4915bc43eaea3aad01bc3ff1d19f013070b7b1fdd53e05cda",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23896"
+  },
+  "35188": {
+   "sha256": "8b1d0e233c5b328c60be8535c949d15dca5658bc77484c56f5b1ba741315e834",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23897"
+  },
+  "35189": {
+   "sha256": "3e191b961d4de694829d321b542df68c85683d9967ee305b4209e21eb6516959",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23898"
+  },
+  "35190": {
+   "sha256": "db3725a24c94bc15ae0ed1cb83cfe426029d2ce5de072674861b63544feabd39",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23899"
+  },
+  "35352": {
+   "sha256": "23c3d8ae5ce992f3c4bb6c3588a48d7b9350e7d2c8c60811ae356ffc692a329d",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24286"
+  },
+  "35382": {
+   "sha256": "8fbc714586712037a7446133bc30f5a30e71f3f74d5dadf2745c650e8b3769c8",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24218"
+  },
+  "35396": {
+   "sha256": "14f7f1e4e8a0ba7c0dbcf53be7d754af0c41224fd1829d5650a4993627cac991",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24034/24036/23359"
+  },
+  "35399": {
+   "sha256": "4e9d9ad58c176d7cff9d92fd84f499e3110c68b9960573a9fa82bc6b01795acc",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24174"
+  },
+  "35536": {
+   "sha256": "2096a6a2aadb806f6b9168fc1c61ade567edc0e9ae80e23fe45c3a906ea4a8a8",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24258"
+  },
+  "35562": {
+   "sha256": "28edfdf41ad8eaad823a9feab14429ae47a8fc61dee3d43775d01fa4e79d1be3",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24217"
+  },
+  "35563": {
+   "sha256": "079ef8068873ca09cb0e3f7c8809bcd4cbfbcc7aff8ab02eeab68295c1de5329",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24219"
+  },
+  "35576": {
+   "sha256": "ce79e9c0cb969296a025ecf398e4c34fa565ee0149bb62a7465f1d5520ef8d42",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24195"
+  },
+  "35631": {
+   "sha256": "6403e717a6bd9b4458e559617fe7c3a4d12ca479c8cefeff0031cf999d35e029",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24307"
+  },
+  "35688": {
+   "sha256": "7b9b26e645b4dc675357d853d217494de52760ae140afb150a8096dfe9dde840",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24121"
+  },
+  "35702": {
+   "sha256": "baab455e34a7a087d5958590c3e74d28859ee71085412873d57ab2ff53a405d9",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24288"
+  },
+  "35765": {
+   "sha256": "f21fa0dcfaa789bc5f7b4754f84b4690c56c96659d5b2bfdeb5b5625499e814a",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24139"
+  },
+  "35766": {
+   "sha256": "c76940ff5a298a411a13eede53c5de8f41f7f4ae0c283ba7ac46d5756be7fadd",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24138"
+  },
+  "35799": {
+   "sha256": "9389f162649e27e86a9099a367cfddb28ada2004e7bae0bf52578a5ccfce4b6f",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24229"
+  },
+  "36175": {
+   "sha256": "ad19ed0b2b4ef3e9fba450630ece473a86ef4c84d00acc7b5353ab8ea5516990",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24280"
+  },
+  "36187": {
+   "sha256": "c48941df6e6f4e3aaebfdf1acb7bdaa0d3af1dacbaaecd662c79c7df87326aa9",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/23990"
+  },
+  "36233": {
+   "sha256": "cfa428a24fe03df7ba3cd44f7006e801ec6993c74622cbb22c468fe98ab4dea3",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24300"
+  },
+  "36267": {
+   "sha256": "62c0fb4a98d346a5c2826a1fbd63bcd1649e395af8cf2a26e6c8ff4cae5ed43d",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24299"
+  },
+  "36358": {
+   "sha256": "901f9115eebd9b04f01a7057f3e01c51af2dbe09ad5ffd5c0e72182b3e0ad3f2",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24261"
+  },
+  "36381": {
+   "sha256": "937c9db745c54eefebb1e221350cc260b981c5c5cefeba5d2d62562e95183f95",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/23991"
+  },
+  "36382": {
+   "sha256": "f04627d243ba18d611a90c35df5793fe3d86b16c0793df1c81d3e3c2f2b5f2a6",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24001"
+  },
+  "36383": {
+   "sha256": "b27cd4bf3d2fbc50394dcc5f1bf675a99a5be87ecbabfa68df24aa04ffabecdc",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24003"
+  },
+  "36384": {
+   "sha256": "282c09dfb770c8ad4e49166321ffdbce8fc9027b864fb9761241ef5e39a071d8",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24004"
+  },
+  "36385": {
+   "sha256": "00af052f8ffe833a8d17a623c26dfb23c199b9dec69c74e8c9dec1458651853e",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24005"
+  },
+  "36443": {
+   "sha256": "012d43d4858f1befce21982ecfd018e989833f33c0f594286c064fc684848eeb",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24234"
+  },
+  "36444": {
+   "sha256": "001ec91bc665c453e4e29046f587b4eed72032085605acbcce431401cf39a58a",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24167"
+  },
+  "36547": {
+   "sha256": "42870882b7d673fc030d3dfc66853843f27b14a0a7bba2e903aef4eac01c673f",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24186"
+  },
+  "36548": {
+   "sha256": "e626ed8ed870596f91dbf92f657fd0eb4b6edcbc2faaa8e707a557fe2cc6d243",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24190"
+  },
+  "36549": {
+   "sha256": "bcd16af3c4a56414af1e1023486186f21b22acd3ceacfe10ad4d8e2416c95fe5",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24191"
+  },
+  "36550": {
+   "sha256": "69194ead6ce3f40c7e8d822247019d6db1f1075a907e68a48bb69e2bb34cc25e",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24187"
+  },
+  "36551": {
+   "sha256": "9ce9ff4b5922dfc37924a71cb884c12826bfb231e45e5b7d04984c2af7fd8255",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24189"
+  },
+  "36552": {
+   "sha256": "03216a974a5f55e43e007e83aa7ca085a3c6d678fc8c161d32d1ea953027a8be",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24262"
+  },
+  "36553": {
+   "sha256": "75ab7b5645f1bc2c0b81335783704a8e6147960b064e4a7acb84c60042f8ca16",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24188"
+  },
+  "36591": {
+   "sha256": "4a9eb7002f2b4ee3fee97e8249c3dd63fc5d319907a06527493e6280dfb3dcbc",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24176"
+  },
+  "36592": {
+   "sha256": "98bf9bcb34c810254df450719b2e90f9f45ad2aa6c0803fbac6cbf02ababc0c0",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24131"
+  },
+  "36593": {
+   "sha256": "7b8514064cbb9ecacbef5d57314fb2495225b2ccf09899a4ab087c8fb98ec0bf",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23953"
+  },
+  "36594": {
+   "sha256": "bfd9265af1179c06e430914ba126e21177e8045348483e4ab921d4071dcdf4e1",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23952"
+  },
+  "36646": {
+   "sha256": "4122c1c5a0d47fd4795a3b556deb771fa1bdff1bb0e0e6d44ada7f929faaef2d",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24223"
+  },
+  "36673": {
+   "sha256": "8a5875e935c3df30189dbbdccf701ca96d0aba380529822d8600fcd2405bf2f0",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/23994"
+  },
+  "36734": {
+   "sha256": "c9abcd9ee094aa18e11c0cfea14c710551d9a6d61177575ac1949cd10778953d",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24255"
+  },
+  "36741": {
+   "sha256": "a4d4992d0c2d6be05290d918646183cbcde8bf1fd704b3e73a76010e69bd83f4",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24302"
+  },
+  "36812": {
+   "sha256": "d597f10c03b5bc5e16048b68bac24a50272359c34586baf6bb17810b37b9d331",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/23989"
+  },
+  "36815": {
+   "sha256": "595765eec0a8f6e3b8d5e6a466d8a423f5337627dfb40f7ce11971b200287658",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/23999"
+  },
+  "36816": {
+   "sha256": "bfe0ead5eb6b67137b763959eb95751f315664905d893dc103af5cafe8f2fbb5",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24006"
+  },
+  "36859": {
+   "sha256": "6d589693500f456568b9e931e0afbe0107aa65264837bfbd17e45dc709cbb720",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24000"
+  },
+  "36860": {
+   "sha256": "7a6ef1bca47d54dee88d6bc9dde2ba42c637997bc197904457cf036301f7b264",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24013"
+  },
+  "36912": {
+   "sha256": "647765cc3ff9ea376915615f05eda99b2e79b5401351beb5afc40d682a2a4689",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24012"
+  },
+  "36930": {
+   "sha256": "de1d1fdf1fcda8beb3cd2e4ddb801cc67a177faf1018ca4ff222a280cfe7686c",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24259"
+  },
+  "36956": {
+   "sha256": "a94d2f8b95d83e29f4466ff32784d5fbd3272e657a9a4963729dbf285ab01a64",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24272"
+  },
+  "36957": {
+   "sha256": "ed5cb487eeffdbfcbfc1e6f1b978aa50b41ecd6abeeffe057c7fcc70da4d140b",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24273"
+  },
+  "36977": {
+   "sha256": "84615e313511080c9b7c5d877f509bd82533cceeeff09ccb8cf71a74d1146af0",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24212"
+  },
+  "36989": {
+   "sha256": "1eb65b347070c151ad57f82872723c85924c01e08d3b86fc08cd2943eea90b42",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24211"
+  },
+  "36990": {
+   "sha256": "6e7b8d6852a0d73ca313f2e5dfe189f5a2c55202c11d40efd24f31a2cb947ff6",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24213"
+  },
+  "37019": {
+   "sha256": "c575d074e080a6795fbc8097f28e4a8a2b2bd7476de9958d40b62af1a422668d",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/22487"
+  },
+  "37020": {
+   "sha256": "049d7adb0d57625a89d7467c32d9045048d084364cdd2b32ab5361b627e4c629",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24256"
+  },
+  "37021": {
+   "sha256": "794d320532e70d7a8bcd499c63938e5edaa87b203b3ebc1ed417c0011d66ba5b",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24257"
+  },
+  "37022": {
+   "sha256": "4f3c8b9a88fffdd41280e3c4707cb7d62810ddeb4e76c0244aeb61015af260d6",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24214"
+  },
+  "37053": {
+   "sha256": "0cbb889568341f6e4af6c1544b463d4d0e50bdae0bd0caa6cce81f10d68dfe80",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24216"
+  },
+  "37056": {
+   "sha256": "e4daba1cabcd0834a4ef75631486a9bdb7957a0e36b848d3b8e0b541e5bd1302",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24208"
+  },
+  "37057": {
+   "sha256": "486137e8f53199cb4040f69f0a2c0d74d2f20ca8f1ea60ea72faf46764ad1dea",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/22867"
+  },
+  "37063": {
+   "sha256": "4c636fd873979b25ff0727c966638ae2d190bb4249c53de73f2045e0ee1274bc",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/22865"
+  },
+  "37066": {
+   "sha256": "9e990778f18444452fa006784722138800b840587981c8e30fdf83cc2786161f",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24237"
+  },
+  "37179": {
+   "sha256": "089734168ac3f9ee137aa3adc89e386759720f813987bf2589ee9b34e7968fa0",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24200"
+  },
+  "37180": {
+   "sha256": "9762e8633efc88924baae05b7f5e7b836b2fd83788ec0ee3001eb7dedf2ecfcd",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24203"
+  },
+  "37181": {
+   "sha256": "47e39414da3e5181312fba40cb2c3fbc30d41416567187c54cc7975a0ce2ed4e",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24202"
+  },
+  "37351": {
+   "sha256": "028979b972389e0aae05084fab55c2704911129dcaa5d29c27e92f88581b0790",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24316"
+  },
+  "37353": {
+   "sha256": "22091d053da493ceb2c7aaaf953bf7711f4ee112ddb821fd9af6bc865f5825e2",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23951"
+  },
+  "37356": {
+   "sha256": "37817589233dbbc6d01a96fadac24b93a3bd36d6c3b1adc25e265664ba907c04",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24222"
+  },
+  "37380": {
+   "sha256": "64d95f513f76eef35dd53b8e6539edcbd9d0bae93074cb085edce287fee32440",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24204"
+  },
+  "37727": {
+   "sha256": "1565079276a735b8553ebcd1389778ba64d586252ea91509602ddb1c2faebedf",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24156"
+  },
+  "37728": {
+   "sha256": "93d717d914befa48031a8d35381cbc2d23988e0267db94f1f24728fa4fecdeef",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24120"
+  },
+  "37740": {
+   "sha256": "4550180d8ab00671026ede41bb41f4aa269e58ef26456518bb3d8aef35b3a9b0",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24141"
+  },
+  "37758": {
+   "sha256": "4e4357f3409df13f3dc1ba6436cad2e15c76fad116da1acb2220976ff39a5a6f",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24209"
+  },
+  "37759": {
+   "sha256": "126225a0c4641e96fe64f7f8e40c1e618db08a42519a08ab0b4c9b8a29936e78",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24616"
+  },
+  "37768": {
+   "sha256": "ec67aa9a524d29a462b08a9f510a2c59874869c8c819801d89eb1a6672875ab3",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24228"
+  },
+  "37853": {
+   "sha256": "53e0d3a215a57236b7887fc3e963162837da24038e52c1d36251dde376e7d06d",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24135"
+  },
+  "37869": {
+   "sha256": "7840eb2b60af3b669f2f13217fb30d9dbbe91fcdff4dd4d2acea0cfe9f52391f",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24170"
+  },
+  "37955": {
+   "sha256": "48162ddb33992a093620f007b30f7cbad32762b75d993bea166d5acf3246b4ee",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24260"
+  },
+  "37977": {
+   "sha256": "135919eb3cf6cc352c097636e77a5718dcfe3fb4d349353293fc00908247be44",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24171"
+  },
+  "37978": {
+   "sha256": "289c880a9728b8c510fb691a28b6c7c8a6ef7913754801d112c868c9c86b088d",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24303"
+  },
+  "38073": {
+   "sha256": "0cfe09280dd72c10f23b93876aceac415abf43faca4463b2ebd22d76426a530d",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24136"
+  },
+  "38432": {
+   "sha256": "cd993e7cbb1d7cb815e364756c42b3eecf8710457b76f71bc3fb9c94c558f14b",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24248"
+  },
+  "38433": {
+   "sha256": "6d2497fa058d57c4d9f36b1e15d7129875dae70c8aa95caba93ac119e4b48995",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24281"
+  },
+  "38641": {
+   "sha256": "619788e03e907f3c204abff7f65b9be6a1f2f7cda5eabd6f49fb7140db688294",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24125"
+  },
+  "38792": {
+   "sha256": "8b3cc3c356d1d659f50dae900dd69b6f46799d6d1efa2cd5925f59cc6671b037",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24274"
+  },
+  "38969": {
+   "sha256": "92f3735985eb10f3faabad4c8d65c338d7b569933ce044ad41b59db368f0d733",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/22853"
+  },
+  "39069": {
+   "sha256": "b3fb4248c99eb58b2c70460233d4c0afc66315f81c3363dafd1502bf0485ab6d",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24296"
+  },
+  "39108": {
+   "sha256": "b0de87762ed72fa04b7bad58e2d30ae11f39b31b6ba0cb02aeb0bb83cf3b4f80",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/22629"
+  },
+  "39279": {
+   "sha256": "c933d37312e3199741979dea32fd038cbbe11a5796cb8e59167b4c961669c790",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/22627"
+  },
+  "39280": {
+   "sha256": "1db1dac7706ec610150b94e360e343e04d72b07682465a377e6260d62ed16352",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24128"
+  },
+  "39303": {
+   "sha256": "373d490878a1bd6e49ce8c60900f17562e8318922cae755918b3397e30cb95c3",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/22633"
+  },
+  "39393": {
+   "sha256": "c5a2cb4c3b4819655add0be59ffabc092f1bb3ace91818d55c6ad73ad3859d2e",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/22635"
+  },
+  "39395": {
+   "sha256": "e5b5f185e3f6e3122ebf764ea71600a7b7aa9f15d3e074f8bc31c9809dc095a8",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24226"
+  },
+  "39396": {
+   "sha256": "8223452378e81acf1de5726ebab23d036b4f57c7afa34d70f9684c198c941df6",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24297"
+  },
+  "39397": {
+   "sha256": "47b53c02e148080fd83e5b6411b4123500f3469161cc8b2d8ed9ccb7e304cf3b",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/22645"
+  },
+  "39398": {
+   "sha256": "c12ba5b2cff84b420cb6a879d059a9d8842aeb2c2a3ce7dc660e164d5c25a0aa",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/22647"
+  },
+  "39399": {
+   "sha256": "0dda1e655a39e18cc2f67d2596a20d437830f3874de6b72a2a6a99f91396b3a7",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24306"
+  },
+  "39400": {
+   "sha256": "93658f285b03e35c059363f6ebc9149d1e1225277788333a9c7f43139cfabb96",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24320"
+  },
+  "39417": {
+   "sha256": "ea7829b1748aff483ada68164008b180d15099e4cc987e9a2fadb45b2b60348a",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/22637"
+  },
+  "39420": {
+   "sha256": "295eae30b2d4b4eddd308467af77bdd682ae511b3e1d96581c04bd8ddf7d9e0d",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/22639"
+  },
+  "39421": {
+   "sha256": "d1d774aaf77858723103bb27807b94397b88b5942b10b8ca816e4918ae94d832",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/22631"
+  },
+  "39422": {
+   "sha256": "ceae3cb54b9c33e814fd77db55b91cb276c70c9e49cfc0596853535804a1e45c",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24130"
+  },
+  "39423": {
+   "sha256": "f85e2fac2cee30d6c1e6cc736312cbe5b71ec68ed7d7db04c61373369b76b166",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24129"
+  },
+  "39465": {
+   "sha256": "816744e987090a029efec29557472194d8d411323002f5cc92713339f2d8abe5",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24175"
+  },
+  "39467": {
+   "sha256": "4fe16a042ed392c241a3c053d64bab474b219c7c4d31e078fb822d9ec7856289",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24267"
+  },
+  "39565": {
+   "sha256": "33317055c08f02fda7ffacf60bda56257a1746ab5823fff2065c6912b4bfc73c",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24192"
+  },
+  "39566": {
+   "sha256": "78f564e828ff2973f489228fb7f2e82cd6b89d8eee6f5b7b4548e81bde1aa971",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24193"
+  },
+  "39937": {
+   "sha256": "d882a19596375b39a18fb741b1f68b2fad08950bb622b6f52af1ce24443ae02e",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24008"
+  },
+  "39938": {
+   "sha256": "284346b70562fa2dda109b2a80fc2d52acb53daf033f3c3eb6b789c64bb00581",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24007"
+  },
+  "39982": {
+   "sha256": "588154bee70906d472e3528de5da4071cb4be80d9e169f431af39240c4ca6b6b",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24311"
+  },
+  "40116": {
+   "sha256": "79363ecd5fa8a12eae88911ab24a4824e56a07ac5a8290c09687eacb796152a9",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24144"
+  },
+  "40133": {
+   "sha256": "62c85b89ed5ab0c5b73d83e142105bfcb35446b33832f400cbebd8e8172a9c5d",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24145"
+  },
+  "40134": {
+   "sha256": "d04f870faac18c044bfd7f2434000b8b9ddb789fd255173d0a41a668fbaee88f",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24147"
+  },
+  "40183": {
+   "sha256": "f4186bb011ac2b7811358018b34c047b6c4f6cf5dee9656baef71f15e2f86204",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24002"
+  },
+  "40381": {
+   "sha256": "b202a1f1c49af8c8b90534cda0b0c95d2698458ac43f9e57a7431f776b618191",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/23996"
+  },
+  "40792": {
+   "sha256": "9451a520f92c4b12f5f02f1fc6d103ec95e38d30749ec39d01fb7c3fa3771ea6",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/23997"
+  },
+  "40820": {
+   "sha256": "f485f774226d9ce38c879e58a34d5cb0ef19e8fe4ee5a4d227dad531de5b0e74",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24308"
+  },
+  "40849": {
+   "sha256": "f393db817f187f79df95d068eab88bc2d68380040405e8efe9186810818948fe",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/22855"
+  },
+  "40850": {
+   "sha256": "52d3780910ab09658a0ea65586b74b1094657af16cc842120f3454dbeb031f86",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/22859"
+  },
+  "40851": {
+   "sha256": "ff7c9912b4c8b276e2c95b23a453a57f7b1cfa2d74e2b1d04f7331b74eaf16c9",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/22863"
+  },
+  "40852": {
+   "sha256": "8196b0f8ef9b515332ccc0ae21b76033c5bcb50704eaa183a49ac04965433b66",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/22861"
+  },
+  "40853": {
+   "sha256": "4eae51bbe9f5a4f199284a2d4d411d72b8ba67e940d9c4f96a4fd968dcd0f801",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/22857"
+  },
+  "40993": {
+   "sha256": "542fbf7dcfe6180d92687876b0443a28c901a0e88d9c6cc974d763dafd551e5e",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24225"
+  },
+  "40994": {
+   "sha256": "a5f08bd15efc0ea1622fcfa1ddb3b6e9952e27c846b04f954e7dbb85f6c10c62",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24126"
+  },
+  "41004": {
+   "sha256": "727e66cb4f9ee76c4944d4bfbe07a3759358614ce40774a94aa96fda39ac6aca",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24127"
+  },
+  "41109": {
+   "sha256": "d1242d6ed2b67825969390f2423a72b8b5d45835347cc47fe9f73289a832b49b",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/23998"
+  },
+  "41347": {
+   "sha256": "4874298f5161648fe38e92203efce55dc9ee16f7d11e2dfa72bf2584144be371",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24178"
+  },
+  "41408": {
+   "sha256": "64ea9c82f38a4fab9d49063bc37ca76b24e37b4702df06c1aeb14f8fc6d13ecd",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24215"
+  },
+  "41592": {
+   "sha256": "2f3c3dae24fbaae8f5ac4897176e7fcd287a5fabc12b09e552873f8aef4d4bcf",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/23993"
+  },
+  "41737": {
+   "sha256": "bc2b8bd63dd174fcc1a07fc0c246473157d43bf7f659075819c740e0e14b82bb",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24317"
+  },
+  "41974": {
+   "sha256": "d1da3cc50643512a04857e5a727652768f3e03ebbe2100dd5ea7f3e68eb6f258",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24034/24038/23177"
+  },
+  "41983": {
+   "sha256": "9e8a9dc4b09b839268a2af48e1352899293fb5e045c5661a336806d5e522d811",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24309"
+  },
+  "42007": {
+   "sha256": "80eeb78f095149e4838391cff4a8be28deab0eeea0f35e73811142b61a214b6d",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24010"
+  },
+  "42008": {
+   "sha256": "8e25a6ef8aa5cb4bf53763e7e369675c39373d18e458c34c1d589a7abec42df7",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24011"
+  },
+  "42028": {
+   "sha256": "d34aaba739291565e572ecfd383174e75b1716fc485ee9b5abd60ed903545bf5",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24014"
+  },
+  "42029": {
+   "sha256": "d0c59b7997a62a8e18ef6e654194408c729f9c56b2b91b05a55e77fd21074e91",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24016"
+  },
+  "42030": {
+   "sha256": "555970d109b79528eef764f7bfdf21343ee9c489ea94d6ecdb73bc1c20c1fd88",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24015"
+  },
+  "42031": {
+   "sha256": "53f6e7ab8bdee1aa9e6068e9af08e10ea5d927b4435fa73e85404e5f0434615b",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24017"
+  },
+  "42362": {
+   "sha256": "58252e590f570820a3a6ad3051b50f64fcae0d9048b7a125f22ccbd9ac090ce2",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24559"
+  },
+  "42613": {
+   "sha256": "be45dba3a53870b79e81f21d01ee84f9d97ccd6e1694768104e203ee0783e6bb",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24547"
+  },
+  "42614": {
+   "sha256": "ba4f9033a72daa6ff2d01ce383710c5d25ce2c1d899c82ef2aef8faf9dd1f773",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24549"
+  },
+  "42615": {
+   "sha256": "0ce38dee868c7e6ca515e2e6bf7eca6024ebe7869dbf6dd484cf9b240b0dd98f",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24548"
+  },
+  "42915": {
+   "sha256": "a363c2c7a49cf664052c7c6de1eaf3dc36ae98c2d587fcd682f0e09e8a5fc6d5",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24572"
+  },
+  "42950": {
+   "sha256": "2abc047fbdcb0996578e50734dbe4e6b88056b7f03e8c1b50696618609289d1d",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24583"
+  },
+  "43054": {
+   "sha256": "aac1b10dcb3288f5a1bf6e133d94ca9a43a5b8c65f157d688bed1195a52c5c3d",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24543"
+  },
+  "43159": {
+   "sha256": "ef9ebd4059344f0ac1818d9e6b6561751d40d211aed4dfc7129de392b4e3e148",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24576"
+  },
+  "43278": {
+   "sha256": "b87974661d972f917890c26ea6112dcdc7bff0adbfb619b17dd6fdf308192be4",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24515"
+  },
+  "43334": {
+   "sha256": "28183df1063f9240bd459726d54f80e09847c90c173d8d3cfa66c0bdf2f55a28",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/23638"
+  },
+  "43335": {
+   "sha256": "4fbd6ba72fd0e8a3acc2d0d42b6984f629f26593b11cfb46574f2bea0029d076",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/23636"
+  },
+  "43391": {
+   "sha256": "4e2bb82aed5ac5f2ff1a3fc5c9f66c9af062903e4e4104d5d356117f1973966b",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/23632"
+  },
+  "43573": {
+   "sha256": "a3a210ec086b5b4b37d09b8aee173176e115e06e9d0cd137ffd37c61b846b09f",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23532"
+  },
+  "43574": {
+   "sha256": "2b835dc84a55766a4e5dbdfa7267717dc9a7b4e039522fed4e22e6b84ade2188",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23526"
+  },
+  "43575": {
+   "sha256": "c1af41f4c43f33de25cd2afd6c7c85874cd691bf7f02f7d8c78acfc73710f4a0",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23528"
+  },
+  "43603": {
+   "sha256": "d04741ec14e50d7531829cd115c21644bce434f544003ff8d928fbbc29924d9b",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/23634"
+  },
+  "43612": {
+   "sha256": "f8513db6ee8984ea58bab230944a9b2399209d9920df7c3ec42e9fb77fa3aa9e",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23534"
+  },
+  "43653": {
+   "sha256": "cfe4c7fbd567e7f6b09e84eece7008202396ff69a5c7d10b0756e219c2f5144a",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24034/24044/23602"
+  },
+  "43658": {
+   "sha256": "5d15ccdf913f57167d622803b3e62117aa6110175ab4c101c9099d5046dcfc85",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23524"
+  },
+  "44030": {
+   "sha256": "b805e3a45643193911a03768dfeb13459d95797f16d180c090795514a41e279d",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/23658"
+  },
+  "44103": {
+   "sha256": "e6d3f4c06de3be179aa7704e9bd63d123ac3fb6f1d431d7fce6fb66537f0eace",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23674"
+  },
+  "44106": {
+   "sha256": "7be091b02f5bf7ef1783d8fdba28911df447748db78a703f3d48645b4ea217c3",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23672"
+  },
+  "44107": {
+   "sha256": "a44609a439f2d6fbd81fe32c01c148a2be29f88bfe429bf776aedb4846d998f9",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23676"
+  },
+  "44109": {
+   "sha256": "d0afbbffc633431ccee307afec69408592a72fb5799ec9812f4d930e514abd7a",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23678"
+  },
+  "44112": {
+   "sha256": "53a3ddaa4f09e8fed627d3258712c8f4fd3d652377d256cfd97e2dcb189f67c9",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23680"
+  },
+  "44220": {
+   "sha256": "eec26b7943fc0456698e2f884776e517018659e62646bfca11765a89d3fe546b",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23664"
+  },
+  "44300": {
+   "sha256": "2ac3d4598fd093a688118e000ff30fa9b59c8f877d8dd3fddcf5e108e04cc5af",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24152"
+  },
+  "44400": {
+   "sha256": "562311f587dade13a8aede295c68bb35f34a740514ea86b734993f9528dec2c7",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23810"
+  },
+  "44405": {
+   "sha256": "131fbdb92a595a0c039589a00da168b83eb608bf0f7d4aa4044b533a1b9ef920",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23804"
+  },
+  "44406": {
+   "sha256": "81bf0708994a8a8d3f29310495c335ea06299cddeb5ddbbc37119f4529e150be",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23806"
+  },
+  "44407": {
+   "sha256": "9425610d9ab30c25ef53ae7758566e017d10998d232654273ea87eb0f7084f66",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23802"
+  },
+  "44408": {
+   "sha256": "225e15af5921c6c976837d8fa2b03718e43482f114dc7ddc2bff1a3bd67b1975",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23808"
+  },
+  "44482": {
+   "sha256": "332b2516b1bf6fe56c364ee62284155d33c35312f7c024badced32365c004eed",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/23786"
+  },
+  "44858": {
+   "sha256": "a92cdde68936222b284c2dc21d23f575b8061721157b338f2bb38c76571e7b0a",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/23784"
+  },
+  "44979": {
+   "sha256": "83c3e97d5968e4cf825df007c425cc5fb3593b9008aa7c22c20d7a46437e1d03",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/25505"
+  },
+  "44980": {
+   "sha256": "975245489ed4d47d446fa322aaac68a4eec612318e635ff618ae7ee2c6670c08",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/25506"
+  },
+  "45274": {
+   "sha256": "3f43953a7fe77b5ae0f4f9ccedb3a565d31d2579a0dc2ff6bf128154629ff52f",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23848"
+  },
+  "45383": {
+   "sha256": "77b5afc447bf1a0d8d2968e0307dba7938b763eeaca12fd1bf0bce497860235b",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23854"
+  },
+  "45675": {
+   "sha256": "1c94d1ea26353951119e5f0e01e06b2ef16f1cb8d8df8f25dbe5089d8600b5ac",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/25504"
+  },
+  "45706": {
+   "sha256": "794b86873005dd2428248bfc4d7d6cdc6ebe7746a3471d8db71afe0079488d1b",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/25503"
+  },
+  "45745": {
+   "sha256": "e17e066bb76d1f71e5fd8dae471eea6d6b0b517b86266018b4a8c64926d276c4",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/25495"
+  },
+  "45795": {
+   "sha256": "f5c2004ab146a893259bec6507cb54f50152158c0dd886eb75e2534fbc7af474",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/25502"
+  },
+  "46066": {
+   "sha256": "948b56a8f57e6b56e46bc41b179e9371d18b4687c3b888a91b2583e3567768a4",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/25563"
+  },
+  "46069": {
+   "sha256": "99ea0666a66d4ad128369d0ae59e1a4881a0a0e2e6dad019b3933483335fa7e0",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24034/24042/25569"
+  },
+  "46471": {
+   "sha256": "5428cb1ef71e0bd5ca923297a251fb465606d5cec03f1b987f5469bfd48745cf",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24155"
+  },
+  "46559": {
+   "sha256": "54483fa55286b02ceac8965180cbde61fbce1f1cf0bad2ef2639959b09b66b0b",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/25610"
+  },
+  "46560": {
+   "sha256": "00c5f8f6eba791e6cd6b7baed4f1abbbf43c6a3fe8ff99a25bcd5fda324d0ea6",
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/25611"
+  }
+ },
+ "run": "48956962026"
+}
