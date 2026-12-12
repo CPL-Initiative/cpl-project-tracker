@@ -693,3 +693,14 @@ Verbatim from `docs/reference/lanes/implementation-funding.md` (links rewritten 
 - **The live page can be drawn with live data from a cloud session.** Serve the repo locally and read the page's GETs and RPCs once through the Supabase MCP. The config needs only the published scenario, without its text blocks. Playwright's `page.route` then answers the page from those fixtures. The squares matched the live desktop page. Open a row with its arrow (`.cf-chev`), because the name links to the landing page.
 - **A specific phone rule outranks the general one.** `body.simple .cplfund-coltable td.c, th.c {font-size:.84rem}` was meant for the figures, but it beat both the header's `.78rem` and the drill-in band's `.8em`. Measure computed sizes at 390px before reading a screenshot by eye. Fixed in #4661; Sam asked for nothing else on the phone view.
 - Lane state: [`implementation-funding`](reference/lanes/implementation-funding.md).
+
+## Moved from the lane (S800)
+
+Verbatim from `docs/reference/lanes/implementation-funding.md`, superseded by the S800 Priority 2 line (2026-12-12).
+
+**LIVE (S791, 2026-12-10): the funding window's first pieces (#4510, #4513):** P1 counts only qualifying types on the mode-of-learning channel (#4539), the P2 table (#4536, #4538), the text audience words (#4537) and the one text update (#4540, applied 2026-12-10 22:44Z). The four bullets as they stood, with the P1 post-run check (Desert 3, Cuesta 4, Woodland 0; outcome not recorded): [`cpl_funding_lessons_archive_5`](../../cpl_funding_lessons_archive_5.md), *Moved from the lane (S797 checkpoint)*.
+- **#4552 (#4510 PR 3, merged in S795):** the P2 builder, form and card, gated on the published measure `nc_transition`; it needs `SUPABASE_SERVICE_KEY` in the builder workflow, else the measure reads TBA. The bullet as it stood, with PR 4's wording patch and the pin `.apply`: archive_5, *Moved from the lane (S796 checkpoint)*. **NEXT (unverified at S796):** PR 4, that `.apply`, #4513 PR 3 and PR 5.
+
+Superseded by the S795 change (#4618: the noncredit attestation now serves Priority 2), moved the same day:
+
+**The Noncredit CPL Lead in MAP stands in for the whole noncredit attestation (Sam, 2026-11-09 and 11-10):** the exact landing-page title, or since 2026-11-25 the College Contacts report's lead, answers `map_coordinator_summary().has_nc_cpl_lead`; no form. Guard `tests/cpl_funding_nc_lead_in_map.test.js`. The paragraph as it stood: [`cpl_funding_lessons_archive_5`](../../cpl_funding_lessons_archive_5.md), *Moved from the lane (S792 checkpoint)*.
