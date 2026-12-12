@@ -150,7 +150,12 @@
   var AGENCY_BUILDER = "CPLBrain/04-projects/cpl-initiative/agency-visual/build.py";
   var STATUS = { requested: "Requested", draft: "Draft", approved: "Approved", presented: "Presented" };
   var STEPS = ["requested", "draft", "approved", "presented"];
-  var SEEN = { team: "Team", colleges: "Colleges", "public": "Public" };
+  // Seen by (Sam, 2026-12-12, item 14: "All choice to list of Seen By: All Colleges"): all_colleges is every college;
+  // colleges stays the value a college's own pieces carry (its CPL Opportunity pair), so it reads as the colleges a
+  // piece is made for. all_colleges needs kb/migrations/2026-12-12_s801_library_seen_all_colleges_template_use.sql; the
+  // choice shows once that migration has applied (s801Ready()).
+  var SEEN = { team: "Team", colleges: "The colleges it is made for", all_colleges: "All Colleges", "public": "Public" };
+  var SEEN_ORDER = ["team", "colleges", "all_colleges", "public"];
   var HOME = {
     // `drive` is the stored value for the team's file home (cpl_library_home_ck);
     // the home itself moved to SharePoint on 2026-10-08, so the words follow the link.
@@ -214,7 +219,10 @@
     // (kb/reference/library_replace_config.json; null until read, false when it could not be read).
     rep: null, repCfg: null,
     // A piece address (#library/piece/<id>) read as the tab opens, held until the list loads, then cleared: never stored.
-    arrivePiece: null
+    arrivePiece: null, arriveDraft: false,
+    // The draft view (S801, Sam's items 1, 2 and 4, 2026-12-12): the draft shown in the bar, read once per visit by id
+    // ({ html, slug, check, err }); its address is #library/piece/<id>/draft.
+    draftView: {}, kwPick: true
   };
 
   // ── storage + headers ───────────────────────────────────────────────────────
@@ -355,6 +363,29 @@
   function sayPanel(text) { say(text, true); state.msgFor = PANEL_MSG; }
   function statusWord(r) { return r.status ? STATUS[r.status] || r.status : "Not set"; }
   function seenWord(r) { return r.seen_by ? SEEN[r.seen_by] || r.seen_by : "Not set"; }
+  // The S801 columns are there once a read row carries template_use (the migration adds it beside All Colleges); until
+  // then the new choices stay hidden, so nothing is sent that the table would refuse.
+  function s801Ready() {
+    return (state.rows || []).some(function (r) { return r && Object.prototype.hasOwnProperty.call(r, "template_use"); });
+  }
+  // The Seen by choices every form shares; All Colleges once the migration has applied, or on a record that holds it.
+  function seenChoices(cur) {
+    return SEEN_ORDER.filter(function (k) { return k !== "all_colleges" || s801Ready() || cur === k; })
+      .map(function (k) { return [k, SEEN[k]]; });
+  }
+  function seenOptions(cur, unsetWord) {
+    return (unsetWord ? opt("", unsetWord, cur || "") : "") + seenChoices(cur).map(function (x) { return opt(x[0], x[1], cur); }).join("");
+  }
+  // The newest draft of a piece (Sam, 2026-12-12, items 1 and 2: "the open new draft opened the old one and no other
+  // open draft buttons opened the new ver"; "clicking on library doc name should open the most recent draft"). One
+  // answer every open control reads: a draft on the record (ready or approved, not yet published) is newer than the
+  // page; while changes are being drafted, the draft they build on is; otherwise the page itself.
+  function newestDraft(r) {
+    var g = (r && r.regen) || {}, rs = regenState(r);
+    if ((rs === "ready" || rs === "approved") && (g.draft_id || g.draft_url)) return g.draft_id ? { draft: g.draft_id } : { url: g.draft_url };
+    if (rs === "waiting" && (g.based_on_draft || g.based_on_url)) return g.based_on_draft ? { draft: g.based_on_draft } : { url: g.based_on_url };
+    return r && r.url ? { url: r.url, page: true } : null;
+  }
   // Who a piece is made for, in words: the type (or the typed Other category) and the name.
   function forKindWord(r) { return r.for_kind === "other" ? (r.for_category || "Other") : (FOR_KIND[r.for_kind] || r.for_kind || ""); }
   function forLine(r) {
@@ -383,9 +414,10 @@
   function knowledgeFields(p, r) {
     var k = r && r.knowledge === true ? "yes" : r && r.knowledge === false ? "no" : "";
     return '<div class="lib-field"><label for="' + p + '-knowledge">Knowledge</label><select id="' + p + '-knowledge">' +
-      opt("", "Not set", k) + opt("yes", "Yes, its substance is knowledge", k) + opt("no", "No, a deck, video or data piece", k) + "</select></div>" +
+      opt("", "Not set", k) + opt("yes", "Yes, its substance is knowledge", k) + opt("no", "No, a deck, video or data piece", k) + "</select>" +
+      '<span class="lib-hint">' + esc(KB_WHY) + "</span></div>" +
       '<div class="lib-field wide"><label for="' + p + '-kbnote">KB note</label><input id="' + p + '-kbnote" type="text" maxlength="300" value="' + esc((r && r.kb_note) || "") +
-      '" placeholder="The note\'s path in cpl-knowledge-base, or its link"></div>';
+      '" placeholder="The note\'s path in cpl-knowledge-base, or its link"><span class="lib-hint">' + esc(KB_NOTE_WHY) + "</span></div>";
   }
   var KB_HASH = "#library/knowledge-base";
   // Three views, each with an address (every view has one, 2026-11-04): the List (#library, the default, as every Commons
@@ -399,6 +431,10 @@
   // A piece has an address of its own, #library/piece/<id> (Sam, 2026-12-10: "i published the new exhibit guide view to
   // the private library but don't see how to share a link with the team"). The record's id names it, since a slug can
   // change in its Details; a slug in the address opens the piece too. It opens the List with the piece in the bar.
+  function draftFromHash() {
+    var h = (window.location.hash || "").replace(/^#/, "").split("/");
+    return h[0] === "library" && h[1] === "piece" && !!h[2] && h[3] === "draft";
+  }
   function pieceFromHash() {
     var h = (window.location.hash || "").replace(/^#/, "").split("/");
     if (h[0] !== "library" || h[1] !== "piece" || !h[2]) return null;
@@ -410,6 +446,10 @@
     if (!key || !state.rows) return;
     state.arrivePiece = null;
     var r = state.rows.filter(function (x) { return x.id === key || (x.slug && x.slug === key); })[0];
+    // #library/piece/<id>/draft opens the piece's newest draft (item 4); a piece with no draft opens its Details.
+    var dr = state.arriveDraft && r ? newestDraft(r) : null;
+    state.arriveDraft = false;
+    if (r && dr && dr.draft) { openDraft(dr.draft, r.id); return; }
     if (r) openBar(r.id, "view");
     else say("The link names a piece that is not in the Library now; it may have been retired. The list below shows every piece.");
   }
@@ -420,7 +460,7 @@
   }
   if (window.CPL_SESSION && window.CPL_SESSION.viewAddress) window.CPL_SESSION.viewAddress("library", function () {
     var r = state.bar && byId(state.bar.id);
-    return (r ? pieceHash(r) : viewHash(state.view)).replace(/^#/, "");
+    return (r ? (inDraftView(r) ? draftHash(r) : pieceHash(r)) : viewHash(state.view)).replace(/^#/, "");
   });
   function collegeSlug(name) {
     return String(name || "").toLowerCase().replace(/\s+college$/, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "college";
@@ -955,6 +995,22 @@
       ".lib-tipbox{position:fixed;z-index:1000;max-width:min(280px,calc(100vw - 16px));padding:6px 10px;border-radius:6px;background:var(--lib-tip-bg);color:var(--lib-tip-fg);" +
         "font:13px/1.4 Inter,ui-sans-serif,system-ui,sans-serif;box-shadow:0 4px 14px color-mix(in srgb,var(--lib-tip-bg) 30%,transparent);pointer-events:none;}",
       ".lib-tipbox[hidden]{display:none;}",
+      // S801 (Sam, 2026-12-12). Item 3: while a section is open the List shrinks to a short window of rows that scrolls
+      // inside itself, so the section sits right under it (a newer word than the Dec 11 mock's list that grew in full).
+      R + ".lib-hasbar .libl-wrap," + R + ".lib-hasbar .libl-split > .libl-wrap{max-height:min(40vh,380px)!important;height:auto!important;overflow-y:auto;}",
+      // Item 2: the title is a control, an underlined word that keeps the title's weight.
+      R + " .lib-tbtn{display:inline-block;font-weight:600;color:inherit;padding:0;min-height:24px;line-height:inherit;white-space:normal;text-align:left;}",
+      // Item 7: the one Open the draft is a clear button with an edge, never a link; the step's own action (Publish,
+      // Replace the public copy) stays the one filled button (ruling 5 on issue 4501).
+      R + " .lib-btn.lib-opendraft," + R + " .lib-bbar .lib-btn.lib-opendraft," + R + " .lib-bpanel .lib-btn.lib-opendraft{display:inline-flex;align-items:center;min-height:40px;padding:8px 18px;" +
+        "border:1px solid var(--lib-primary-edge);border-radius:6px;background:var(--surface-opaque);color:var(--text-strong);font-weight:600;text-decoration:none;}",
+      R + " .lib-btn.lib-opendraft:hover{background:var(--lib-sel-bg);}",
+      // Item 4: the draft reads in the section, tall enough to read.
+      R + " .lib-draftframe{display:block;width:100%;height:75vh;min-height:320px;border:1px solid var(--border);border-radius:6px;background:var(--surface-opaque);}",
+      // Item 5: keywords other pieces use, offered as small chips to add.
+      R + " .lib-kwpick{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 6px;}",
+      R + " .lib-kwpick li{display:inline-flex;}",
+      R + " .lib-kwpick .lib-word{padding:0 8px;border:1px solid var(--border);border-radius:999px;color:var(--text-strong);}",
       "#lib-tips{display:none;}",
       "@media (prefers-reduced-motion:reduce){" + R + " *{transition:none!important;animation:none!important;}}"
     ].join("\n");
@@ -1431,6 +1487,34 @@
     if (f.for_kind === "other" && !f.for_category) return "Type the category for Other, so the filter can offer it again.";
     return "";
   }
+  // ── S801 fields (Sam, 2026-12-12) ──
+  // Made by (item 9): who made the material, cpl_library.made_by (300 characters). Made for and For stay: they name the
+  // audience, a different field.
+  function madeByInput(p, v) {
+    return '<input id="' + p + '-madeby" type="text" maxlength="300" autocomplete="off" value="' + esc(v || "") + '" placeholder="Who made it: a name, or a name and role" aria-describedby="' + p + '-madeby-h">' +
+      '<span class="lib-hint" id="' + p + '-madeby-h">Who made the material. No email or phone number.</span>';
+  }
+  // Group (item 11): cpl_library.project, offered from the groups already in use; a name typed that no piece has yet
+  // starts a new group (CPL Training Modules was the first asked for).
+  function groupInput(p, v) {
+    var names = projectNames();
+    return '<input id="' + p + '-project" type="text" list="lib-projects" maxlength="200" autocomplete="off" value="' + esc(v || "") + '" placeholder="CPL Training Modules" aria-describedby="' + p + '-project-h">' +
+      '<span class="lib-hint" id="' + p + '-project-h">Pick a group, or type a new name to start one. Pieces in one group show together in the List and the Cards' +
+      (names.length ? "; groups now: " + esc(names.slice(0, 8).join(", ")) + (names.length > 8 ? ", and " + (names.length - 8) + " more" : "") : "") + ".</span>";
+  }
+  // Template (item 10): when the box is ticked, what the template is for (cpl_library.template_use, 200 characters),
+  // shown once the S801 migration has applied.
+  var TPL_USE_MAX = 200;
+  function templateFields(p, r) {
+    var on = !!(r && r.template);
+    var box = '<label class="lib-check" for="' + p + '-template"><input type="checkbox" id="' + p + '-template" data-tplbox="' + p + '"' + (on ? " checked" : "") +
+      "> Template: a starting point for pieces with a similar purpose</label>";
+    if (!s801Ready()) return box;
+    return box + '<div class="lib-field lib-tpluse" id="' + p + '-tpluse-w"' + (on ? "" : " hidden") + '><label for="' + p + '-tpluse">What it is a template for</label>' +
+      '<input id="' + p + '-tpluse" type="text" maxlength="' + TPL_USE_MAX + '" value="' + esc((r && r.template_use) || "") + '" placeholder="CPL training modules; a college flyer; a board memo"></div>';
+  }
+  var KB_WHY = "Knowledge says whether what this piece teaches belongs in the public CPL Knowledge Base, the reading pages Sierra and the team draw on: yes for a guide, an explainer or training facts; no for a deck, a video or a data piece.";
+  var KB_NOTE_WHY = "Once a person curates the piece into cpl-knowledge-base, paste that note's path or link here, so the record points at it. The No KB note filter lists knowledge pieces still without one.";
   function projectNames() {
     var seen = {};
     (state.rows || []).forEach(function (r) { if (r.project) seen[r.project] = true; });
@@ -1450,18 +1534,19 @@
       '<div class="lib-grid">' +
       '<div class="lib-field"><label for="le-status">Status</label><select id="le-status">' +
       opt("", "Not set", r.status || "") + opt("requested", "Requested", r.status) + opt("draft", "Draft", r.status) + opt("approved", "Approved", r.status) + opt("presented", "Presented", r.status) + "</select></div>" +
-      '<div class="lib-field"><label for="le-seen">Seen by</label><select id="le-seen">' +
-      opt("", "Not set", r.seen_by || "") + opt("team", "Team", r.seen_by) + opt("colleges", "Colleges", r.seen_by) + opt("public", "Public", r.seen_by) + "</select></div>" +
+      '<div class="lib-field"><label for="le-seen">Seen by</label><select id="le-seen">' + seenOptions(r.seen_by || "", "Not set") + "</select></div>" +
       forFields("le", r) +
-      // Grouped with (Sam, 2026-12-02): the label for cpl_library.project, a free-text field; the column keeps its name.
-      '<div class="lib-field wide"><label for="le-project">Grouped with</label><input id="le-project" type="text" list="lib-projects" maxlength="200" value="' + esc(r.project || "") + '" placeholder="ELL IET CPL"><span class="lib-line">Pieces that share a name are grouped with each other: a visual and the document it was built from, a deck and its script. The List and the Cards show it as Grouped with.</span></div>' +
+      '<div class="lib-field"><label for="le-madeby">Made by</label>' + madeByInput("le", r.made_by || "") + "</div>" +
+      // Group (Sam, 2026-12-12, item 11; "Grouped with" since 2026-12-02): cpl_library.project; the column keeps its name.
+      '<div class="lib-field wide"><label for="le-project">Group</label>' + groupInput("le", r.project || "") + "</div>" +
       (r.url
         ? '<div class="lib-field wide"><label for="le-url">Link to the file</label><input id="le-url" type="url" readonly aria-describedby="le-url-h" value="' + esc(r.url) +
           '"><span class="lib-line" id="le-url-h">' + esc(RW("edit_link_note")) + "</span></div>"
+        : draftsOnCard(r) ? ""
         : '<div class="lib-field wide"><label for="le-url">Link to the file</label><input id="le-url" type="url" value="" placeholder="https://studentrcc.sharepoint.com/..."></div>') +
       knowledgeFields("le", r) +
-      (publishingReady() ? '<div class="lib-field wide"><label class="lib-check" for="le-template"><input type="checkbox" id="le-template"' + (r.template ? " checked" : "") +
-        "> Template</label><span class=\"lib-line\">A starting point for pieces with a similar purpose. Templates show first when someone starts a new draft.</span></div>" : "") +
+      (publishingReady() ? '<div class="lib-field wide"><span class="lib-seglabel">Template</span>' + templateFields("le", r) +
+        "<span class=\"lib-line\">Templates show first when someone starts a new draft.</span></div>" : "") +
       '<div class="lib-field"><label for="le-by">Your name</label><input id="le-by" type="text" required value="' + esc(storedAuthor()) + '"></div>' +
       "</div>" +
       '<div class="lib-actions-row"><button type="submit" class="lib-btn primary"' + (state.busy ? " disabled" : "") + ">Save</button>" +
@@ -1500,8 +1585,9 @@
       (r.home === "not_filed" ? "" : chip(homeOf(r).label));
     return '<article class="lib-item' + (r.poster ? " has-thumb" : "") + '" aria-labelledby="lib-t-' + esc(r.id) + '">' + (r.poster ? thumb(r) : "") +
       '<div class="lib-body"><p class="lib-kicker">' + esc(kicker.filter(Boolean).join(" · ")) + "</p>" +
-      '<h3 class="lib-title" id="lib-t-' + esc(r.id) + '">' + esc(r.title) + publicTag(r) + (size ? ' <span class="lib-size">' + esc(size) + "</span>" : "") + "</h3>" +
-      '<p class="lib-grouped">Grouped with: ' + esc(groupedWord(r)) + "</p>" +
+      '<h3 class="lib-title" id="lib-t-' + esc(r.id) + '"><button type="button" class="lib-word lib-tbtn" data-titleopen="' + esc(r.id) + '">' + esc(r.title) +
+        '<span class="lib-vh">: ' + esc(titleWhat(r)) + "</span></button>" + publicTag(r) + (size ? ' <span class="lib-size">' + esc(size) + "</span>" : "") + "</h3>" +
+      '<p class="lib-grouped">Group: ' + esc(groupedWord(r)) + "</p>" +
       (r.for_kind ? '<p class="lib-for">Made for <b>' + esc(forKindWord(r)) + "</b>" + (r.for_name ? " \u00b7 For <b>" + esc(r.for_name) + "</b>" : "") + "</p>" : "") +
       (r.summary ? '<p class="lib-summary">' + esc(r.summary) + "</p>" : "") +
       '<ul class="lib-chips" aria-label="Record">' + chips + "</ul>" + waitLine(r) +
@@ -1528,7 +1614,7 @@
         '<div class="lib-field"><label for="la-kind">Kind</label><select id="la-kind">' + opt("visual", "Visual (a page opened in a browser)", f.kind) + opt("deck", "Deck", f.kind) + opt("spreadsheet", "Spreadsheet", f.kind) + opt("film", "Video", f.kind) + opt("document", "Document (Word, PDF)", f.kind) + "</select></div>" +
         '<div class="lib-field"><label for="la-occasion">Occasion</label><input id="la-occasion" type="text" placeholder="Vision 2030 Noncredit Summit" value="' + esc(f.occasion || "") + '"></div>' +
         forFields("la", f) + knowledgeFields("la", f) +
-        '<div class="lib-field"><label for="la-seen">Seen by</label><select id="la-seen">' + opt("", "Not set", f.seen_by || "") + opt("team", "Team", f.seen_by) + opt("colleges", "Colleges", f.seen_by) + opt("public", "Public", f.seen_by) + "</select></div>" +
+        '<div class="lib-field"><label for="la-seen">Seen by</label><select id="la-seen">' + seenOptions(f.seen_by || "", "Not set") + "</select></div>" +
         '<div class="lib-field"><label for="la-status">Status</label><select id="la-status">' + opt("draft", "Draft", f.status || "draft") + opt("approved", "Approved", f.status) + opt("presented", "Presented", f.status) + "</select></div>") +
       '<div class="lib-field"><label for="la-by">Your name</label><input id="la-by" type="text" required value="' + esc(storedAuthor()) + '"></div>' +
       "</div>" +
@@ -1543,7 +1629,7 @@
     var b = r.brief || {};
     return "Start a new piece for the CPL Library: record " + r.slug + ".\n" +
       "Kind: " + (KIND[r.kind] || r.kind) + ". Working title: " + r.title + ".\n" +
-      "Occasion: " + (r.occasion || "none") + ". Needed by: " + (b.due || "not set") + ". For: " + seenWord(r) + ".\n" +
+      "Occasion: " + (r.occasion || "none") + ". Needed by: " + (b.due || "not set") + ". Seen by: " + seenWord(r) + ".\n" +
       "Made for: " + (r.for_kind ? forLine(r) : "no one entity") + ".\n" +
       "It must say: " + (b.say || "") + "\n" +
       "Data and sources: " + (b.sources || "your call; fetch live data first for any CPL figure") + "\n" +
@@ -1681,10 +1767,9 @@
       // the draft as missing; the number on the card is the public one, the draft is the next).
       var cur = r.version && /^\d+$/.test(r.version) ? parseInt(r.version, 10) : null;
       return (cur ? "Version " + (cur + 1) + " is ready to review" : "A draft is ready") +
-        (g.ready_at ? " (" + esc(stamp(g.ready_at)) + ")" : "") + ": " +
-        (g.draft_url ? '<a href="' + esc(g.draft_url) + '" target="_blank" rel="noopener">open the draft</a>'
-          : g.draft_id ? '<button type="button" class="lib-btn" data-draftopen="' + esc(g.draft_id) + '">Open the draft<span class="lib-vh"> of ' + esc(r.title) + "</span></button>"
-          : "its link is not recorded") +
+        (g.ready_at ? " (" + esc(stamp(g.ready_at)) + ")" : "") +
+        // The one Open the draft button sits on the card (item 7), so this line names no second way to it.
+        (g.draft_url || g.draft_id ? "" : ": its link is not recorded") +
         (cur ? ". Version " + cur + " stays public until you replace it." : ". The public copy stays as it is until you replace it.");
     }
     if (rs === "approved") {
@@ -1824,8 +1909,33 @@
     var base = '<base href="' + esc(PUBLIC_PAGE + (slug || "") + (slug ? "/" : "")) + '" target="_blank">';
     return /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, function (h) { return h + base; }) : base + html;
   }
-  function openDraft(draftId) {
-    var w = window.open("", "_blank");
+  // The draft opens in the bar on this page, at its own address (Sam, 2026-12-12, item 4: "the draft opens with no url,
+  // just About, so it is not shareable for input from team"; r-sbbar-views-sam-2026-12-03: a click that opens a new
+  // view opens it in a bar on the page). #library/piece/<id>/draft names the piece, and always opens its newest draft,
+  // so the link a teammate is sent still opens the draft to read after another round of changes. The draft keeps its
+  // sandbox (COBIx on #3077): a frame with no allow-same-origin, filled by srcdoc, so a draft's scripts reach neither
+  // this page nor its storage; a <base> points its relative links at its Pages folder.
+  function recordOfDraft(draftId) {
+    return (state.rows || []).filter(function (r) {
+      var g = r.regen || {};
+      return g.draft_id === draftId || g.based_on_draft === draftId ||
+        (Array.isArray(g.earlier) && g.earlier.some(function (x) { return x && x.draft_id === draftId; }));
+    })[0] || null;
+  }
+  function draftHash(r) { return pieceHash(r) + "/draft"; }
+  function writeHash(h) { try { window.history.replaceState(null, "", h); } catch (e) { /* a sandboxed frame */ } }
+  function inDraftView(r) { return !!(r && state.bar && state.bar.id === r.id && state.bar.mode === "draft"); }
+  function openDraft(draftId, recId) {
+    var r = byId(recId) || recordOfDraft(draftId);
+    if (!r) { say("The draft's record is not in the Library now.", true); render(); return Promise.resolve(); }
+    openBar(r.id, "draft");
+    state.bar.draft = draftId;
+    writeHash(draftHash(r));
+    say("");
+    var have = state.draftView[draftId];
+    if (have && have.html != null) { render(); showBar(); return Promise.resolve(); }
+    state.draftView[draftId] = { loading: true };
+    render(); showBar();
     return window.fetch(DRAFTS_URL + "?id=eq." + encodeURIComponent(draftId) + "&select=html,slug,library_id", { headers: headers() })
       .then(function (res) { if (!res.ok) throw new Error("The draft could not be read (" + res.status + ")."); return res.json(); })
       .then(function (rows) {
@@ -1837,17 +1947,79 @@
       })
       .then(function (rows) {
         if (!rows || !rows[0]) throw new Error("The draft is not there.");
-        if (!w) throw new Error("The browser blocked the new tab. Allow pop-ups for this site, then Open the draft again.");
-        var d = w.document;
-        d.open();
-        d.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Draft</title>' +
-          "<style>html,body{margin:0;height:100%;background:Canvas}iframe{border:0;width:100%;height:100%;display:block}</style></head>" +
-          '<body><iframe sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" title="The draft"></iframe></body></html>');
-        d.close();
-        d.title = "Draft: " + (rows[0].slug || "Library piece");
-        var rec = byId(rows[0].library_id);
-        d.querySelector("iframe").srcdoc = draftDoc(rows[0].html, (rec && pagesFolder(rec.url)) || rows[0].slug);
-      }).catch(function (e) { if (w) w.close(); say(e.message, true); render(); });
+        var v = state.draftView[draftId] = { html: String(rows[0].html || ""), slug: rows[0].slug || "", check: null };
+        render();
+        // The accessibility note at the foot of the draft (item 8) comes from this check, run on the draft as stored.
+        var known = state.drafts[draftId] && state.drafts[draftId].check;
+        return (known ? Promise.resolve(known) : checkDraft(v.html)).then(function (c) { v.check = c || { error: "not checked" }; render(); });
+      }).catch(function (e) { state.draftView[draftId] = { err: e.message || "The draft could not be read." }; render(); });
+  }
+  // The certification note at the foot of a Library draft (Sam, 2026-12-12, item 8: "add the accessibility
+  // certification note at the bottom of all materials created in library"). The published page carries the line
+  // scripts/library_check.py stamps from its own check record (#3560 part 2); a draft carries none until then
+  // (library-revise-draft's new_page.mjs strips the starter's), so the draft view stamps the same block from the
+  // Library's in-browser check of the draft: what was checked, the date and the standard, or what is left to fix.
+  // Shown only: the stored draft is never changed here, and the check run's stamp replaces this block on publish.
+  var CHECK_START = "<!-- cpl-library-check: one line from this piece's own accessibility check record (scripts/library_check.py) -->";
+  var CHECK_END = "<!-- /cpl-library-check -->";
+  var CHECK_STYLE = "<style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;" +
+    "font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}" +
+    ".cpl-check-line a{color:var(--cplh-link,inherit);text-decoration:underline}</style>";
+  function shortDate(d) { return MONTHS[d.getMonth()].slice(0, 3) + " " + d.getDate() + ", " + d.getFullYear(); }
+  function certLine(check, when) {
+    var day = shortDate(when || new Date());
+    if (!check || check.error) return "Accessibility: Not yet certified. The Library's check of this draft did not finish; it runs again when the page is published.";
+    if (check.fix && check.fix.length) return "Accessibility: Not yet certified. The Library's check of this draft on " + day + " found " +
+      check.fix.length + (check.fix.length === 1 ? " thing" : " things") + " to fix against WCAG 2.1 AA.";
+    return "Accessibility: WCAG 2.1 AA, checked " + day + " in the Team Library: color contrast, alt text, heading order, link and button names, " +
+      "target size, and the page's title and language.";
+  }
+  function withCertLine(html, check, when) {
+    var page = String(html || "");
+    // A page the check run already stamped keeps its own line from its check record.
+    if (/<!-- cpl-library-check:/.test(page)) return page;
+    var block = CHECK_START + "\n" + '<div class="cpl-check-line">' + CHECK_STYLE + "<p>" + esc(certLine(check, when)) + "</p></div>\n" + CHECK_END + "\n";
+    var marks = ["<!-- Ask Sierra:", "</body>"];
+    for (var k = 0; k < marks.length; k++) {
+      var i = page.lastIndexOf(marks[k]);
+      if (i >= 0) return page.slice(0, i) + (page.slice(0, i).slice(-1) === "\n" ? "" : "\n") + block + page.slice(i);
+    }
+    return page + "\n" + block;
+  }
+  function draftViewHtml(r) {
+    var id = state.bar && state.bar.draft, v = id && state.draftView[id];
+    var n = newestDraft(r), older = !!(n && n.draft && id && n.draft !== id);
+    var head = '<p class="lib-line">' + esc(isNewPiece(r) ? "Draft " + draftNumber(r) + " of " + r.title + ". Nothing is public until you publish it."
+      : publicVersion(r) ? "The draft of Version " + (publicVersion(r) + 1) + ". Version " + publicVersion(r) + " stays public until you replace it."
+      : "The draft. The public copy stays as it is until you replace it.") + " Copy link gives the team this draft's address; they need the phrase.</p>" +
+      (older ? '<p class="lib-pubwarn">A newer draft is on the record. ' + openDraftWord(r) + "</p>" : "") +
+      '<div class="lib-bwords">' + barWord("data-barmode", "view", "Details and next steps", "of " + r.title) + "</div>";
+    if (!v || v.loading) return head + '<p class="lib-line" role="status">Reading the draft&hellip;</p>';
+    if (v.err) return head + '<p class="lib-msg err" role="alert">' + esc(v.err) + "</p>";
+    return head + '<iframe class="lib-doc lib-draftframe" id="lib-draftframe" title="The draft of ' + esc(r.title) + '" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>' +
+      '<p class="lib-hint" id="lib-draftcert" role="status">' + esc(v.check ? certLine(v.check) : "Checking the draft's accessibility\u2026") + "</p>";
+  }
+  // Fill the draft frame after a paint; a frame whose page has not changed keeps it.
+  function fillDraftFrame() {
+    var f = document.getElementById("lib-draftframe"), r = state.bar && byId(state.bar.id), id = state.bar && state.bar.draft, v = id && state.draftView[id];
+    if (!f || !r || !v || v.html == null) return;
+    var rec = r;
+    var doc = draftDoc(v.check ? withCertLine(v.html, v.check) : v.html, (rec && pagesFolder(rec.url)) || v.slug);
+    if (f.srcdoc !== doc) f.srcdoc = doc;
+  }
+  // Open brings the section into view (Sam, 2026-12-12, item 3: "open button on rows does not shrink the listview and
+  // take user to bottom section so user doesn't know it's open way down on the bottom of the screen"): the List
+  // shrinks to a short window of rows while a section is open (the CSS on .lib-hasbar), its open row scrolled into that
+  // window, and the page scrolls to the section's head.
+  function showBar() {
+    var bar = document.getElementById("lib-bar");
+    if (!bar) return;
+    var wrap = document.querySelector("#" + ROOT_ID + " .libl-wrap"), row = wrap && wrap.querySelector('[data-baropen="' + state.bar.id + '"]');
+    var tr = row && row.closest ? row.closest("tr") : null;
+    if (wrap && tr) wrap.scrollTop = Math.max(0, tr.offsetTop - 8);
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (bar.scrollIntoView) { try { bar.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" }); } catch (e) { bar.scrollIntoView(); } }
+    focusBar();
   }
 
   // ── Pictures (Sam, 2026-11-11) ──────────────────────────────────────────────────────────────
@@ -2107,11 +2279,15 @@
     return a ? '<input type="hidden" id="' + prefix + id + '" value="' + esc(a) + '">'
       : '<label for="' + prefix + esc(id) + '">Your name</label><input id="' + prefix + esc(id) + '" type="text" required autocomplete="name">';
   }
-  function openDraftWord(r, lead) {
-    var g = r.regen || {};
-    if (g.draft_id) return word("data-draftopen", g.draft_id, "Open the draft", lead, "of " + r.title);
-    if (g.draft_url) return '<a class="lib-word' + (lead ? " lead" : "") + '" href="' + esc(g.draft_url) + '" target="_blank" rel="noopener">Open the draft<span class="lib-vh"> of ' + esc(r.title) + "</span></a>";
-    return "";
+  // One clear Open the draft button (Sam, 2026-12-12, item 7: "should be just clear one open the draft button (not the
+  // link form)"): a filled button, never an underlined word or a link in a sentence, and it opens the newest draft.
+  // A draft stored here opens in the bar at its own address; one known only by its link (a claude.ai page) opens there.
+  function openDraftWord(r) {
+    var n = newestDraft(r);
+    if (!n || n.page) return "";
+    if (n.draft) return '<button type="button" class="lib-btn lib-opendraft" data-draftopen="' + esc(n.draft) + '" data-draftfor="' + esc(r.id) + '"' +
+      (state.busy ? " disabled" : "") + '>Open the draft<span class="lib-vh"> of ' + esc(r.title) + "</span></button>";
+    return '<a class="lib-btn lib-opendraft" href="' + esc(n.url) + '" target="_blank" rel="noopener">Open the draft<span class="lib-vh"> of ' + esc(r.title) + "</span></a>";
   }
   function readyLine(r) {
     var g = r.regen || {}, pv = publicVersion(r);
@@ -2141,7 +2317,7 @@
         // 2026-11-18: "after the second draft, there was no way to try a new draft by adding more instructions").
         if (rs === "waiting") {
           next.push(word("data-change", r.id, "Change what you asked", false, "for " + r.title));
-          if (g.based_on_draft) next.push(openDraftWord({ regen: { draft_id: g.based_on_draft }, title: r.title }, false));
+          if (g.based_on_draft) next.push(openDraftWord(r));
         }
         why = "Make the draft makes the page right here, a part at a time, with a bar that shows the time left: Claude drafts it in the public library's look from the brief and the documents and checks its accessibility. Nothing is published until you press Publish to Internal Library or Publish to Public Library.";
       } else why = "Say what it must say (Edit record), or add a document to work from, and Claude drafts it here.";
@@ -2155,7 +2331,7 @@
       // The two publish buttons (#3560). Public opens its confirmation inside the same form, so the name and the
       // pictures box carry over; the form's one submit then publishes to the library the confirmation names.
       var ask = !!(state.pubAsk && state.pubAsk.id === r.id);
-      next.push(openDraftWord(r, true),
+      next.push(openDraftWord(r),
         word("data-revise", r.id, "Ask for changes", false, "to " + r.title),
         '<form data-regenokform="' + esc(r.id) + '">' + nameOrField("ro-by-", r.id) + picsGate(r, ask && state.pubAsk.pics) +
           (ask ? draftPublicConfirm(r)
@@ -2167,7 +2343,7 @@
       if (!pubActive(r)) line = esc((g.approved_by ? "Approved by " + g.approved_by + (g.approved_at ? ", " + stamp(g.approved_at) : "") : "Approved") +
         ". The next scheduled run puts it on its page (every three hours), in the Internal Library" +
         (r.publish_target === "public" ? "; the Public Library lists it once its accessibility check passes." : "."));
-      next.push(openDraftWord(r, false), publishNowWord(r));
+      next.push(openDraftWord(r), publishNowWord(r));
     }
     var msg = msgHtml(r);
     return '<div class="lib-state" id="lib-st-' + esc(r.id) + '" tabindex="-1" aria-label="Where ' + esc(r.title) + ' stands"' + (!rs || rs === "waiting" ? ' data-newdrop="' + esc(r.id) + '"' : "") + ">" +
@@ -2364,14 +2540,14 @@
       other = otherWaysHtml(r, here);
     } else if (rs === "ready") {
       line = esc(readyLine(r));
-      next.push(openDraftWord(r, true),
+      next.push(openDraftWord(r),
         '<form data-regenokform="' + esc(r.id) + '">' + nameOrField("ro-by-", r.id) + picsGate(r) +
           '<button type="submit" class="lib-btn primary"' + (state.busy ? " disabled" : "") + ">Replace the public copy</button></form>",
         word("data-revise", r.id, "Ask for more changes", false, r.title));
       extra = changedHtml(r);
     } else if (rs === "approved") {
       if (!pubActive(r)) line = regenWords(r);
-      next.push(openDraftWord(r, false), publishNowWord(r), word("data-keep", r.id, "Keep " + (publicVersion(r) ? "Version " + publicVersion(r) : "the public copy") + " instead"));
+      next.push(openDraftWord(r), publishNowWord(r), word("data-keep", r.id, "Keep " + (publicVersion(r) ? "Version " + publicVersion(r) : "the public copy") + " instead"));
     }
     var msg = msgHtml(r);
     return '<div class="lib-state" id="lib-st-' + esc(r.id) + '" tabindex="-1" aria-label="Where ' + esc(r.title) + ' stands">' +
@@ -3216,7 +3392,8 @@
     var t = (state.rows || []).filter(function (r) { return r.template && !r.retired_at; });
     if (!t.length) return "";
     return '<div class="lib-tpls" role="group" aria-labelledby="lib-tpls-h"><p class="lib-line" id="lib-tpls-h">Start from a template</p><div class="lib-next">' +
-      t.map(function (r) { return word("data-fromit", r.id, r.title, false, ": start something new from it"); }).join("") + "</div></div>";
+      // A template names what it is for, when it says (item 10).
+      t.map(function (r) { return word("data-fromit", r.id, r.title + (r.template_use ? " (for " + r.template_use + ")" : ""), false, ": start something new from it"); }).join("") + "</div></div>";
   }
   // One filled button per step of Add (#4501 piece 1, Sam's ruling 5): while a later step is open under the box (the
   // remediation report or the File form), that step's action is the filled one and Start reads as an underlined word.
@@ -4020,7 +4197,7 @@
     var instr = g("lc-instr"), pk = state.pick;
     var kind = g("ls-kind") || (instr ? kindFromWords(instr) : (pk && pk.kind) || "visual");
     var f = { kind: kind, title: g("ls-title"), occasion: g("ls-occasion"), due: g("ls-due"), seen_by: g("ls-seen") || "team",
-      say: instr, sources: g("ls-sources"), shape: g("ls-shape") || (pk && DECK_EXT[pk.ext] && kind === "deck" ? NOTES_BRIEF[state.notesMode || "keep"] : defaultShape(kind)), by: g("ls-by") };
+      say: instr, sources: g("ls-sources"), made_by: g("ls-madeby"), project: g("ls-project"), shape: g("ls-shape") || (pk && DECK_EXT[pk.ext] && kind === "deck" ? NOTES_BRIEF[state.notesMode || "keep"] : defaultShape(kind)), by: g("ls-by") };
     var madeFor = readFor("ls"), fp = forProblem(madeFor);
     // The system is the Chancellor's Office, never a college (Sam, 2026-12-12: "it's not for 1 college; it's for the
     // system so I picked CCCCO"): For typed under College as the CO or the system reads as Made for Chancellor's Office.
@@ -4066,6 +4243,8 @@
       slug: slugFor(f.title), title: f.title, kind: f.kind, occasion: f.occasion || null,
       status: "requested", seen_by: f.seen_by, home: "not_filed", url: null, added_by: f.by, brief: brief,
       for_kind: madeFor.for_kind, for_category: madeFor.for_category, for_name: madeFor.for_name,
+      // Made by (item 9) and Group (item 11): typed, or whoever asked for it as the maker.
+      made_by: (f.made_by || f.by).slice(0, 300), project: f.project ? f.project.slice(0, 200) : null,
       sources: state.src.ls || []
     } }).then(function (saved) {
       var row = Array.isArray(saved) ? saved[0] : saved;
@@ -4172,7 +4351,10 @@
       '<div class="lib-field"><label for="ls-occasion">Occasion</label><input id="ls-occasion" type="text" placeholder="Vision 2030 Noncredit Summit"></div>' +
       forFields("ls", {}) +
       '<div class="lib-field"><label for="ls-due">Needed by</label><input id="ls-due" type="text" placeholder="The week of the summit"></div>' +
-      '<div class="lib-field"><label for="ls-seen">For</label><select id="ls-seen">' + opt("team", "Team", "team") + opt("colleges", "Colleges", "") + opt("public", "Public", "") + "</select></div>" +
+      // Seen by (item 14), labeled for what it is: this box read For, beside Made for and For (item 9's confusion).
+      '<div class="lib-field"><label for="ls-seen">Seen by</label><select id="ls-seen">' + seenOptions("team") + "</select></div>" +
+      '<div class="lib-field"><label for="ls-madeby">Made by</label>' + madeByInput("ls", "") + "</div>" +
+      '<div class="lib-field wide"><label for="ls-project">Group</label>' + groupInput("ls", "") + "</div>" +
       '<div class="lib-field wide"><label for="ls-sources">Data and sources</label><input id="ls-sources" type="text" placeholder="live_metrics.json, the funding model, last year\'s deck"></div>' +
       '<div class="lib-field wide"><label for="ls-shape">Length, template or style</label><input id="ls-shape" type="text" placeholder="From the kind: a deck on the CO template with a speaker script; a memo in the CO styles"></div>' +
       sourcesFields("ls") + "</div></details>";
@@ -4206,12 +4388,15 @@
     var steps = STEPS.map(function (k, i) {
       return '<li class="' + (i < at ? "done" : i === at ? "now" : "") + '"' + (i === at ? ' aria-current="step"' : "") + ">" + STATUS[k] + "</li>";
     }).join("");
-    var kicker = [KIND[r.kind] || r.kind, "for " + seenWord(r)];
+    var kicker = [KIND[r.kind] || r.kind, "seen by " + seenWord(r)];
     if (b.due) kicker.push("needed " + b.due.charAt(0).toLowerCase() + b.due.slice(1));
     var shown = !!state.briefShown[r.id];
     var acts = '<button type="button" class="lib-btn primary" data-brief="' + esc(r.id) + '">' + (shown ? "Copy again" : "Copy the brief") + "</button>";
     // File it is the step the brief's paste names: it links the draft and moves the piece to Draft.
-    acts += r.url ? '<a class="lib-btn" href="' + esc(r.url) + '" target="_blank" rel="noopener">Open the draft</a>'
+    // Open the draft opens the newest draft (items 1 and 2), never the page a newer draft has passed.
+    var dn = newestDraft(r);
+    acts += dn && !dn.page ? openDraftWord(r)
+      : r.url ? '<a class="lib-btn" href="' + esc(r.url) + '" target="_blank" rel="noopener">Open the page</a>'
       : '<button type="button" class="lib-btn" data-file="' + esc(r.id) + '">File it</button>';
     acts += '<button type="button" class="lib-btn" data-edittop="' + esc(r.id) + '">Edit record</button>' + barOpenWord(r);
     if (r.status === "requested" && r.refresh_note) acts += requestBtn(r);
@@ -4280,8 +4465,11 @@
     return [
       // Sam's mock (2026-12-02): Title, Grouped with, Kind, Made for, Status, Updated. Status is the workflow state.
       // The Team Library mock (Sam, 2026-12-11): the title is bold text; Open, on the row's own line, opens Details.
-      { h: "Title", w: 34, v: function (r) { return r.title; } },
-      { h: "Grouped with", w: 14, v: groupedWord },
+      // The title opens the newest draft (Sam, 2026-12-12, item 2: "clicking on library doc name should open the most
+      // recent draft"), replacing the mock's bold title that was not a control: a button, an underlined word at rest.
+      { h: "Title", w: 34, v: function (r) { return r.title; }, cell: function (r) { return [titleButton(r)]; } },
+      // Group (Sam, 2026-12-12, item 11: "Need to be able to assign the material to a group"): cpl_library.project.
+      { h: "Group", w: 14, v: groupedWord },
       { h: "Kind", w: 8, v: kindWord },
       { h: "Made for", w: 18, v: function (r) { return r.for_kind ? forKindWord(r) + (r.for_name ? ": " + r.for_name : "") : ""; } },
       { h: "Status", w: 9, v: function (r) { return r.status ? statusWord(r) : "Not set"; } },
@@ -4290,6 +4478,18 @@
     ];
   }
   function updatedAt(r) { var x = Date.parse(modified(r)); return isFinite(x) ? x : null; }
+  function titleWhat(r) {
+    var n = newestDraft(r);
+    return n && !n.page ? "opens its newest draft" : n ? "opens its page" : "opens its details";
+  }
+  function titleButton(r) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "lib-word lib-tbtn"; b.setAttribute("data-titleopen", r.id);
+    b.textContent = r.title;
+    var vh = document.createElement("span"); vh.className = "lib-vh"; vh.textContent = ": " + titleWhat(r);
+    b.appendChild(vh);
+    return b;
+  }
   function listPass(r, L) {
     var f = L.f, rs = regenState(r);
     if (!f) return true;
@@ -4349,19 +4549,28 @@
     var k = r.knowledge === true ? "yes" : r.knowledge === false ? "no" : "";
     var fields =
       detRow("Status", "le-status", sel("le-status", [["", "Not set"], ["requested", "Requested"], ["draft", "Draft"], ["approved", "Approved"], ["presented", "Presented"]], r.status || "")) +
-      detRow("Seen by", "le-seen", sel("le-seen", [["", "Not set"], ["team", "Team"], ["colleges", "Colleges"], ["public", "Public"]], r.seen_by || "")) +
+      detRow("Seen by", "le-seen", '<select id="le-seen">' + seenOptions(r.seen_by || "", "Not set") + "</select>") +
       '<div class="lib-detrow wide lib-detfor"><dt class="lib-vh">Who it is made for</dt><dd>' + forFields("le", r) + "</dd></div>" +
-      detRow("Grouped with", "le-project", '<input id="le-project" type="text" list="lib-projects" maxlength="200" value="' + esc(r.project || "") + '" placeholder="ELL IET CPL">') +
+      // Made by (Sam, 2026-12-12, item 9: "change 'For' box to Made By, indicating who made the material"): its own field.
+      detRow("Made by", "le-madeby", madeByInput("le", r.made_by || "")) +
+      detRow("Group", "le-project", groupInput("le", r.project || ""), true) +
       detRow("Keywords Sierra finds it by", "le-kwadd", '<div id="le-kw">' + kwEditorHtml(r) + "</div>" +
-        '<input id="le-kwadd" type="text" autocomplete="off" maxlength="80" placeholder="Type a keyword, then press Enter" aria-describedby="le-kw-h">' +
-        '<span class="lib-hint" id="le-kw-h">Press Enter to add it, up to ' + KW_MAX + ". Sierra also matches the title and whom it was made for.</span>", true) +
+        '<input id="le-kwadd" type="text" autocomplete="off" maxlength="' + KW_BOX_MAX + '" placeholder="Type a keyword or phrase, or several separated by commas, then press Enter" aria-describedby="le-kw-h">' +
+        '<span class="lib-hint" id="le-kw-h">Press Enter to add, up to ' + KW_MAX + " keywords of up to " + KW_ONE_MAX + " characters each. Sierra also matches the title and whom it was made for.</span>" +
+        '<div id="le-kwpick">' + kwPickHtml(r) + "</div>", true) +
+      // Link to the file (Sam, 2026-12-12, item 15: "Do we need link to file box? ... we're relying on the drop box
+      // approach"): a piece Claude drafts on its card takes its address when it is published, so it shows no box; a
+      // piece made elsewhere keeps the box, since File it and this field are the only ways to record its link.
       (r.url
         ? detRow("Link to the file", "le-url", '<input id="le-url" type="url" readonly aria-describedby="le-url-h" value="' + esc(r.url) + '"><span class="lib-hint" id="le-url-h">' + esc(RW("edit_link_note")) + "</span>", true)
+        : draftsOnCard(r) ? ""
         : detRow("Link to the file", "le-url", '<input id="le-url" type="url" value="" placeholder="https://studentrcc.sharepoint.com/...">', true)) +
-      detRow("Knowledge", "le-knowledge", sel("le-knowledge", [["", "Not set"], ["yes", "Yes, its substance is knowledge"], ["no", "No, a deck, video or data piece"]], k)) +
-      detRow("KB note", "le-kbnote", '<input id="le-kbnote" type="text" maxlength="300" value="' + esc(r.kb_note || "") + '" placeholder="The note\'s path in cpl-knowledge-base, or its link">') +
-      (publishingReady() ? detRow("Template", null, '<label class="lib-check" for="le-template"><input type="checkbox" id="le-template"' + (r.template ? " checked" : "") +
-        "> A starting point for pieces with a similar purpose</label>") : "");
+      // The KB fields, explained (Sam, 2026-12-12, item 6: "KB box is unclear what it's for so should have a little explanation").
+      detRow("Knowledge", "le-knowledge", sel("le-knowledge", [["", "Not set"], ["yes", "Yes, its substance is knowledge"], ["no", "No, a deck, video or data piece"]], k) +
+        '<span class="lib-hint" id="le-knowledge-h">' + esc(KB_WHY) + "</span>") +
+      detRow("KB note", "le-kbnote", '<input id="le-kbnote" type="text" maxlength="300" aria-describedby="le-kbnote-h" value="' + esc(r.kb_note || "") + '" placeholder="The note\'s path in cpl-knowledge-base, or its link">' +
+        '<span class="lib-hint" id="le-kbnote-h">' + esc(KB_NOTE_WHY) + "</span>") +
+      (publishingReady() ? detRow("Template", null, templateFields("le", r)) : "");
     var acts = (r.public_listed ? barWord("data-bartakeoff", r.id, "Take off the Public Library", ": " + r.title) : canPublishNow(r) ? barWord("data-barpub", r.id, "Publish", r.title) : "") +
       (canReplace(r) ? barWord("data-barrep", r.id, "Replace with a new version", "of " + r.title) : "") +
       word("data-fromit", r.id, "Start something new from it") +
@@ -4387,15 +4596,21 @@
     var d = document.getElementById("le-dirty");
     if (d) d.hidden = !detDirty();
   }
+  // A keyword typed, or several separated by commas or semicolons; each is added once, up to KW_MAX.
+  function kwAddWords(r, text) {
+    var list = kwDraft(r);
+    String(text || "").split(/[,;\n]/).forEach(function (w) {
+      var v = w.trim().replace(/\s+/g, " ").slice(0, KW_ONE_MAX);
+      var have = list.some(function (x) { return x.toLowerCase() === v.toLowerCase(); });
+      if (v && !have && list.length < KW_MAX) list.push(v);
+    });
+  }
   function kwAdd(input) {
     var r = byId(state.kw && state.kw.id);
     if (!r) return;
-    var list = kwDraft(r), v = String(input.value || "").trim().replace(/\s+/g, " ").slice(0, 80);
-    var have = list.some(function (x) { return x.toLowerCase() === v.toLowerCase(); });
-    if (v && !have && list.length < KW_MAX) list.push(v);
+    kwAddWords(r, input.value);
     input.value = "";
-    var box = document.getElementById("le-kw"); if (box) box.innerHTML = kwEditorHtml(r);
-    paintDirty();
+    kwRepaint(r);
   }
   // The keywords, written through cpl_library_set_public() with the piece's listing unchanged (p_listed is what it is
   // now), so a team-only piece stays team only and a listed one stays listed.
@@ -4510,7 +4725,7 @@
   // team-only piece asks for the phrase first, and sign-in returns to the same address.
   function pageLink(r) {
     var l = window.location;
-    return l.origin + l.pathname + l.search + (r ? pieceHash(r) : viewHash(state.view));
+    return l.origin + l.pathname + l.search + (r ? (inDraftView(r) ? draftHash(r) : pieceHash(r)) : viewHash(state.view));
   }
   function barWord(attr, id, label, title) {
     return '<button type="button" class="lib-word" ' + attr + '="' + esc(id) + '">' + esc(label) + (title ? '<span class="lib-vh"> ' + esc(title) + "</span>" : "") + "</button>";
@@ -4531,6 +4746,41 @@
   // Sierra matches a piece on its title, whom it was made for and its topics (cpl_library.public_topics, at most 12);
   // the row shows the topics as chips, and Edit keywords opens Details at the keywords field.
   var KW_MAX = 12;
+  // The box takes a whole list (Sam, 2026-12-12, item 12: "the sierra read box needs to allow more characters. i got cut
+  // off and had to limit"). public_topics caps the count at 12 (cpl_library_public_ck) and not a keyword's length, so a
+  // keyword takes up to 200 characters (the cap For and Group carry) and the box twelve of them with their commas.
+  var KW_ONE_MAX = 200, KW_BOX_MAX = KW_MAX * (KW_ONE_MAX + 2);
+  // The keywords other pieces use (item 5: "the sierra read from box should show small chips of all the other used
+  // keywords or phases used by other library items so user can click on those to add or add new ones"): each distinct
+  // one once, the most used first, leaving out those this piece already has.
+  function otherKeywords(r) {
+    var mine = {}, seen = {}, out = [];
+    kwDraft(r).forEach(function (k) { mine[k.toLowerCase()] = true; });
+    (state.rows || []).forEach(function (x) {
+      if (!x || x.id === r.id || x.retired_at) return;
+      topicsOf(x).forEach(function (k) {
+        var t = String(k).trim().replace(/\s+/g, " "), key = t.toLowerCase();
+        if (!t || mine[key]) return;
+        if (!seen[key]) { seen[key] = { word: t, n: 0 }; out.push(seen[key]); }
+        seen[key].n += 1;
+      });
+    });
+    return out.sort(function (a, b) { return b.n - a.n || a.word.localeCompare(b.word); }).map(function (x) { return x.word; });
+  }
+  function kwPickHtml(r) {
+    var list = otherKeywords(r);
+    if (!list.length) return "";
+    var full = kwDraft(r).length >= KW_MAX;
+    return '<p class="lib-hint" id="le-kwpick-h">' + (full ? "This piece has " + KW_MAX + " keywords, the most it holds; remove one to add another." : "Used on other pieces; press one to add it:") + "</p>" +
+      '<ul class="lib-kwpick" aria-labelledby="le-kwpick-h">' + list.map(function (k) {
+        return '<li><button type="button" class="lib-word" data-kwpick="' + esc(k) + '"' + (full ? " disabled" : "") + ">" + esc(k) + '<span class="lib-vh">: add it</span></button></li>';
+      }).join("") + "</ul>";
+  }
+  function kwRepaint(r) {
+    var box = document.getElementById("le-kw"); if (box) box.innerHTML = kwEditorHtml(r);
+    var pk = document.getElementById("le-kwpick"); if (pk) pk.innerHTML = kwPickHtml(r);
+    paintDirty();
+  }
   function topicsOf(r) { return (Array.isArray(r && r.public_topics) ? r.public_topics : []).filter(function (x) { return String(x || "").trim(); }).slice(0, KW_MAX); }
   function kwLine(r) {
     var kw = topicsOf(r);
@@ -4542,15 +4792,21 @@
     return '<article class="' + cls + ' lib-compact" aria-labelledby="lib-tc-' + esc(r.id) + '"><div class="lib-body"><h3 class="lib-title" id="lib-tc-' + esc(r.id) + '">' +
       esc(r.title) + publicTag(r) + '</h3><p class="lib-line">Open in the bar below.</p></div></article>';
   }
+  // Leaving the draft view puts the address back to the view's own, so a later copy of the address names what shows.
+  function leaveDraftHash() {
+    if (state.bar && state.bar.mode === "draft" && /^#library\/piece\/[^/]+\/draft$/.test(window.location.hash || "")) writeHash(viewHash(state.view));
+  }
   function openBar(id, mode) {
     var r = byId(id);
     if (!r) return;
+    if (mode !== "draft") leaveDraftHash();
     if (!state.bar || state.bar.id !== id) { state.full = false; state.pubDraft = null; }
     state.bar = { id: id, mode: mode || "view" };
     if (mode === "publish") { state.pubDraft = pubDraftFor(r); state.pub = null; }
   }
   function closeBar() {
     var id = state.bar && state.bar.id;
+    leaveDraftHash();
     state.bar = null; state.full = false; state.pubDraft = null;
     if (state.edit === id) state.edit = null;
     if (state.cardBox && state.cardBox.id === id) state.cardBox = null;
@@ -4583,7 +4839,7 @@
     var parts = [kindWord(r), r.status ? statusWord(r) : "Status not set"];
     if (r.version) parts.push(/^\d+$/.test(r.version) ? "Version " + r.version : r.version);
     if (r.made_on) parts.push(fmtDate(r.made_on));
-    if (withGroup) parts.push("Grouped with: " + groupedWord(r));
+    if (withGroup) parts.push("Group: " + groupedWord(r));
     return '<p class="lib-bmeta">' + esc(parts.filter(Boolean).join(" · ")) + "</p>";
   }
   // Progress (Sam's mock): a percent and a step, driven by the record's real state. Publish: Checking (its
@@ -4620,9 +4876,8 @@
     var rs = regenState(r);
     if (!rs) return "";
     if (rs === "ready" || rs === "approved") {
-      var g = r.regen || {}, open = g.draft_id ? barWord("data-draftopen", g.draft_id, "Open the new version", "of " + r.title)
-        : g.draft_url ? '<a class="lib-word" href="' + esc(g.draft_url) + '" target="_blank" rel="noopener">Open the new version<span class="lib-vh"> of ' + esc(r.title) + "</span></a>" : "";
-      return progressHtml("redraft", 2, "<p>The new version is ready.</p>" + (open ? '<div class="lib-bwords">' + open + "</div>" : ""));
+      // The new version opens from the one Open the draft button below (Sam, 2026-12-12, item 7).
+      return progressHtml("redraft", 2, "<p>The new version is ready. Open the draft, below, to read it.</p>");
     }
     if (state.drafting === r.id) return progressHtml("redraft", 1, "<p>Claude is drafting it now; this takes about a minute.</p>");
     return progressHtml("redraft", 0, "<p>" + (canDraftHere(r) ? "Make the draft, below, makes it right here in about a minute."
@@ -4966,7 +5221,7 @@
   // The section under the list (Sam's ruling 1 on #4501, built from the Team Library mock of 2026-12-11): in the page
   // flow, full width, never fixed over the list and with no grip. Its head has Back to list at the top left, the step
   // and the piece's title, and Close at the top right; Details adds Copy link to this view and Open full page.
-  var SECTION_WORDS = { view: "Details", publish: "Publish", replace: "Replace with a new version", takeoff: "Take off the Public Library" };
+  var SECTION_WORDS = { view: "Details", publish: "Publish", replace: "Replace with a new version", takeoff: "Take off the Public Library", draft: "Draft" };
   function takeoffPanel(r) {
     return '<div class="lib-bpanel" data-takeoff="' + esc(r.id) + '"><p>This takes ' + esc(r.title) + " off the Public Library. The team keeps the record, and people need the phrase to open it.</p>" +
       '<div class="lib-bwords"><button type="button" class="lib-btn primary" data-unpub="' + esc(r.id) + '"' + (state.busy ? " disabled" : "") + ">Take off the Public Library</button>" +
@@ -4981,11 +5236,12 @@
     return '<section class="lib-bbar" id="lib-bar" aria-labelledby="lib-bar-t">' +
       '<div class="lib-bhead"><div class="lib-bback">' + barWord("data-barback", r.id, "Back to list") + "</div>" +
         '<h3 class="lib-bt" id="lib-bar-t" tabindex="-1"><span class="lib-kick">' + esc(SECTION_WORDS[mode] || "Details") + "</span>" + esc(r.title) + publicTag(r) + "</h3>" +
-        '<div class="lib-bacts">' + (mode === "view" ? copyCtl(r, "bar") + (r.url ? barWord("data-barfull", r.id, "Open full page", "of " + r.title) : "") : "") +
+        '<div class="lib-bacts">' + (mode === "view" ? copyCtl(r, "bar") + (r.url ? barWord("data-barfull", r.id, newestDraft(r) && !newestDraft(r).page ? "Open the published page" : "Open full page", "of " + r.title) : "")
+          : mode === "draft" ? copyCtl(r, "bar") : "") +
         '<span class="lib-closeword">' + barWord("data-barclose", r.id, "Close", "the section for " + r.title) + "</span></div></div>" +
       (r.public_listed ? "" : '<p class="lib-bnote">' + esc(TEAM_NOTE + " " + SHARE_NOTE) + "</p>") +
       '<div class="lib-bbody">' + metaLine(r, true) + own +
-        publishProgress(r) + redraftProgress(r) +
+        (mode === "draft" ? draftViewHtml(r) : publishProgress(r) + redraftProgress(r)) +
         (mode === "publish" ? barPubForm(r) : mode === "replace" ? replacePanel(r) : mode === "takeoff" ? takeoffPanel(r) : "") +
         (mode === "view" ? panelCard(r) : "") + "</div></section>";
   }
@@ -5225,7 +5481,9 @@
     "data-brief": "Copies the brief a new session needs to make this piece.",
     "data-revise": "Opens a box to say what should change, so Claude or a session redrafts the piece.",
     "data-request": "Opens the request this piece is waiting on.",
-    "data-draftopen": "Opens the draft in a new browser tab so you can read it before publishing.",
+    "data-draftopen": "Opens the newest draft in the section under the list, at an address you can copy for the team.",
+    "data-titleopen": "Opens this piece's newest draft, or its page when no draft is newer.",
+    "data-kwpick": "Adds this keyword, used on another piece, to this one.",
     "data-draftretry": "Tries the draft again from the same request.",
     "data-change": "Opens the request again, so you can change what you asked for.",
     "data-keep": "Keeps the public copy as it is and closes the draft.",
@@ -5428,8 +5686,8 @@
       '<div class="lib-field"><span class="lib-seglabel" id="lib-for-l">Made for</span><div class="lib-seg" role="group" aria-labelledby="lib-for-l">' +
       forBtn("all", "All") + FOR_ORDER.filter(function (k) { return k !== "other" || presentFor.other; }).map(function (k) { return forBtn(k, FOR_PLURAL[k]); }).join("") + "</div></div>" +
       '<div class="lib-field"><label for="lib-for">For</label><select id="lib-for">' + opt("all", "Anyone we made something for", state.forName) + nameOpts + "</select></div>" +
-      '<div class="lib-field"><label for="lib-seen">Seen by</label><select id="lib-seen">' + opt("all", "Anyone", state.seen) + opt("team", "Team", state.seen) +
-      opt("colleges", "Colleges", state.seen) + opt("public", "Public", state.seen) + opt("unset", "Not set", state.seen) + "</select></div>" +
+      '<div class="lib-field"><label for="lib-seen">Seen by</label><select id="lib-seen">' + opt("all", "Anyone", state.seen) +
+      seenChoices(state.seen).map(function (x) { return opt(x[0], x[1], state.seen); }).join("") + opt("unset", "Not set", state.seen) + "</select></div>" +
       '<div class="lib-field"><label for="lib-status">Status</label><select id="lib-status">' + opt("all", "Any", state.status) + opt("draft", "Draft", state.status) +
       opt("approved", "Approved", state.status) + opt("presented", "Presented", state.status) + opt("unset", "Not set", state.status) + "</select></div>" +
       // The Template filter (#3560): templates are starting points for pieces with a similar purpose.
@@ -5482,6 +5740,7 @@
     root.innerHTML = head + controls + list + barHtml() + fullHtml() + how;
     var lh = document.getElementById("lib-list"), E = lh && listEngine();
     if (E) { E.render(lh); decorateFind(lh); fitList(); }
+    fillDraftFrame();
     Object.keys(typed).forEach(function (id) {
       if ((id.indexOf("la-") === 0 && !sameAdd) || (id.indexOf("le-") === 0 && !sameEdit) || false) return;
       var n = document.getElementById(id); if (n) n.value = typed[id];
@@ -5647,11 +5906,16 @@
       for_kind: madeFor.for_kind, for_category: madeFor.for_category, for_name: madeFor.for_name,
       knowledge: knowledgeValue(g("le-knowledge"), g("le-kbnote")), kb_note: g("le-kbnote") || null,
       project: g("le-project") || null };
+    // Made by (item 9) when the form shows it.
+    if (document.getElementById("le-madeby")) body.made_by = g("le-madeby") || null;
     // A record with a link keeps it: the field is read-only, and Replace with a new version changes the file (S782).
+    // A piece with no box (it drafts on its card, item 15) sends no url at all.
     var lu = document.getElementById("le-url");
-    if (!(lu && lu.readOnly)) { body.url = url || null; body.home = url ? homeForUrl(url) : "not_filed"; }
+    if (lu && !lu.readOnly) { body.url = url || null; body.home = url ? homeForUrl(url) : "not_filed"; }
     var tpl = document.getElementById("le-template");
     if (tpl) body.template = !!tpl.checked;
+    // What a template is for (item 10), once the column exists; cleared when the box is not ticked.
+    if (tpl && document.getElementById("le-tpluse")) body.template_use = tpl.checked ? (g("le-tpluse").slice(0, TPL_USE_MAX) || null) : null;
     // A piece started as a brief has no date until it is made; one that moves past Requested
     // without one takes today's, so it sorts with its peers rather than last.
     var r = byId(id) || {};
@@ -5869,6 +6133,9 @@
       if (e.target && e.target.classList && e.target.classList.contains("lib-morefilters")) state.moreFilters = e.target.open;
     }, true);
     root.addEventListener("change", function (e) {
+      // Ticking Template shows the field that says what it is a template for (item 10).
+      var tb = e.target.getAttribute && e.target.getAttribute("data-tplbox");
+      if (tb) { var tw = document.getElementById(tb + "-tpluse-w"); if (tw) { tw.hidden = !e.target.checked; if (e.target.checked) { var tu = document.getElementById(tb + "-tpluse"); if (tu) tu.focus(); } } }
       if (e.target.closest && e.target.closest("form.lib-detform") && e.target.id !== "le-by" && e.target.id !== "le-kwadd") paintDirty();
       var pf2 = e.target.closest ? e.target.closest("form[data-barpubform]") : null;
       if (pf2) { syncPubForm(pf2); return; }
@@ -5982,7 +6249,19 @@
       var v;
       if ((v = b.getAttribute("data-baropen"))) {
         if (state.view === "list") openInList(v); else openBar(v, "view");
-        say(""); render(); focusBar();
+        say(""); render(); showBar();
+      }
+      // The title opens the piece's newest draft (Sam, 2026-12-12, item 2), or its page when no draft is newer, or its
+      // Details when it has neither yet.
+      else if ((v = b.getAttribute("data-titleopen"))) {
+        var tr0 = byId(v), tn = tr0 && newestDraft(tr0);
+        if (tn && tn.draft) { if (state.view === "list") { state.ls.f = ""; state.ls.q = ""; } openDraft(tn.draft, v); }
+        else if (tn && tn.url && !tn.page) window.open(tn.url, "_blank", "noopener");
+        else {
+          if (state.view === "list") openInList(v); else openBar(v, "view");
+          if (tn && tn.page) state.full = true;
+          say(""); render(); showBar();
+        }
       }
       // Edit keywords opens Details at the keywords field (the Team Library mock, 2026-12-11).
       else if ((v = b.getAttribute("data-barkw"))) {
@@ -5995,7 +6274,7 @@
         var CL0 = state.ls; CL0.f = ""; CL0.q = ""; CL0.limit = undefined; closeBar(); say(""); render();
         var qf = document.getElementById("libl-find"); if (qf) qf.focus();
       }
-      else if ((v = b.getAttribute("data-bartakeoff"))) { openBar(v, "takeoff"); say(""); render(); focusBar(); }
+      else if ((v = b.getAttribute("data-bartakeoff"))) { openBar(v, "takeoff"); say(""); render(); showBar(); }
       // Back to list: on a desktop it scrolls up to the row and leaves the section open; on a phone it closes the section.
       else if ((v = b.getAttribute("data-barback"))) {
         var phone = window.matchMedia && window.matchMedia("(max-width: 560px)").matches;
@@ -6007,15 +6286,19 @@
         var kr = byId(state.kw && state.kw.id);
         if (kr) {
           var kn = +v, kl = kwDraft(kr); kl.splice(kn, 1);
-          var kbox = document.getElementById("le-kw"); if (kbox) kbox.innerHTML = kwEditorHtml(kr);
-          paintDirty();
+          kwRepaint(kr);
           var nx = document.querySelector('[data-kwdel="' + Math.min(kn, kl.length - 1) + '"]') || document.getElementById("le-kwadd"); if (nx) nx.focus();
         }
       }
+      // A keyword another piece uses, added with one press (item 5); the box keeps the focus for the next.
+      else if ((v = b.getAttribute("data-kwpick"))) {
+        var pr0 = byId(state.kw && state.kw.id);
+        if (pr0) { kwAddWords(pr0, v); kwRepaint(pr0); var ki = document.getElementById("le-kwadd"); if (ki) { try { ki.focus({ preventScroll: true }); } catch (e4) { ki.focus(); } } }
+      }
       else if ((v = b.getAttribute("data-detcancel"))) { state.kw = null; state.retireAsk = null; state.detReset = true; delete state.forPick.le; render(); focusBar(); }
-      else if ((v = b.getAttribute("data-barpub"))) { openBar(v, "publish"); say(""); render(); var bt = document.getElementById("lb-title"); if (bt) bt.focus(); }
-      else if ((v = b.getAttribute("data-barrep"))) { openBar(v, "replace"); say(""); render(); var rp = document.querySelector('[data-replace="' + v + '"] .lib-jobstep'); focusBar(); if (rp && rp.scrollIntoView) rp.scrollIntoView({ block: "nearest" }); }
-      else if ((v = b.getAttribute("data-barmode"))) { if (state.bar) state.bar.mode = v; render(); focusBar(); }
+      else if ((v = b.getAttribute("data-barpub"))) { openBar(v, "publish"); say(""); render(); showBar(); var bt = document.getElementById("lb-title"); if (bt) { try { bt.focus({ preventScroll: true }); } catch (e3) { bt.focus(); } } }
+      else if ((v = b.getAttribute("data-barrep"))) { openBar(v, "replace"); say(""); render(); showBar(); }
+      else if ((v = b.getAttribute("data-barmode"))) { if (state.bar) { if (v !== "draft") leaveDraftHash(); state.bar.mode = v; } render(); focusBar(); }
       else if ((v = b.getAttribute("data-barclose"))) { var gone = closeBar(); render(); var back = gone && root.querySelector('[data-baropen="' + gone + '"]'); if (back) back.focus(); }
       else if ((v = b.getAttribute("data-barpiece"))) {
         var pr = byId(v);
@@ -6031,7 +6314,7 @@
       else if ((v = b.getAttribute("data-kind"))) { state.kind = v; render(); }
       else if ((v = b.getAttribute("data-madefor"))) { state.madeFor = v; render(); }
       else if ((v = b.getAttribute("data-flag"))) { state.flag = state.flag === v ? null : v; render(); }
-      else if ((v = b.getAttribute("data-draftopen"))) openDraft(v);
+      else if ((v = b.getAttribute("data-draftopen"))) openDraft(v, b.getAttribute("data-draftfor"));
       else if ((v = b.getAttribute("data-picsopen"))) { state.picOpen = state.picOpen === v ? null : v; state.picEdit = null; render(); }
       else if ((v = b.getAttribute("data-picout"))) setPicOut(v, true);
       else if ((v = b.getAttribute("data-picback"))) setPicOut(v, false);
@@ -6241,6 +6524,7 @@
     ensureSierraBar();
     state.view = viewFromHash();
     state.arrivePiece = pieceFromHash();
+    state.arriveDraft = draftFromHash();
     return load();
   }
 
@@ -6276,6 +6560,7 @@
     _requestText: requestText,
     _sourcesText: sourcesText,
     _ensureSierraBar: ensureSierraBar,
+    _newestDraft: newestDraft, _certLine: certLine, _withCertLine: withCertLine, _otherKeywords: otherKeywords, _kwBoxMax: function () { return KW_BOX_MAX; },
     _pageLink: pageLink, _safeWords: SAFE_WORDS, _copyToast: COPY_TOAST, _teamNote: TEAM_NOTE, _shareNote: SHARE_NOTE,
     _replaceConfigUrl: REPLACE_CONFIG_URL, _currentVersion: currentVersion,
     _hero: { show: heroShow, stop: heroStop, state: hero, frame: HERO_FRAME, caption: storyCaption, parse: parseStories }, _tipFor: tipFor

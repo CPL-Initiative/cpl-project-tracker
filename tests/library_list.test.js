@@ -82,16 +82,18 @@ function load(hash, withList) {
   const titles = rowsText().join(" | ");
   check("⭐ every piece is a row of the List", ROWS.every(function (r) { return titles.indexOf(r.title) >= 0; }), titles.slice(0, 400));
   const heads = Array.prototype.map.call(doc.querySelectorAll("#lib-list thead th"), function (th) { const b = th.querySelector(".libl-sort"); return (b && b.firstChild ? b.firstChild.nodeValue : th.textContent).trim(); });
-  check("⭐ six columns: Title, Grouped with, Kind, Made for, Status, Updated (Sam's mock, 2026-12-02)",
-    heads.join("|") === "Title|Grouped with|Kind|Made for|Status|Updated", JSON.stringify(heads));
+  // Group: Sam, 2026-12-12 (S801 item 11); Grouped with in the mock of 2026-12-02.
+  check("⭐ six columns: Title, Group, Kind, Made for, Status, Updated",
+    heads.join("|") === "Title|Group|Kind|Made for|Status|Updated", JSON.stringify(heads));
   check("every header is a th with scope col", Array.prototype.every.call(doc.querySelectorAll("#lib-list thead th"), function (th) { return th.getAttribute("scope") === "col"; }));
   check("no select column and no filter row in the quiet List", !doc.querySelector("#lib-list thead tr + tr") && !doc.querySelector('#lib-list input[type="checkbox"]'));
   const rowOf = function (title) { return Array.prototype.filter.call(doc.querySelectorAll("#lib-list tbody tr"), function (tr) { return tr.textContent.indexOf(title) >= 0; })[0]; };
   const cell = function (title, i) { const tr = rowOf(title); return tr ? tr.querySelectorAll("td")[i].textContent.trim() : ""; };
-  check("⭐ a piece in no group reads None in Grouped with, and no band is drawn", cell("Summit deck", 1) === "None" && cell("ELL IET CPL Ideas", 1) === "ELL IET CPL" &&
+  check("⭐ a piece in no group reads None in Group, and no band is drawn", cell("Summit deck", 1) === "None" && cell("ELL IET CPL Ideas", 1) === "ELL IET CPL" &&
     !/Not in a project/.test(doc.getElementById("lib-list").textContent), cell("Summit deck", 1));
-  check("the title is bold text (the Team Library mock, 2026-12-11), never a link out",
-    !!rowOf("Summit deck").querySelector("td b.libl-tplain") && !rowOf("Summit deck").querySelector("td b.libl-tplain button") && !rowOf("Summit deck").querySelector("td:first-child a"));
+  // The title opens the newest draft (Sam, 2026-12-12, S801 item 2), replacing the mock's title that was not a control.
+  check("the title is bold, a button that opens the piece's newest draft, never a link out",
+    !!rowOf("Summit deck").querySelector("td b.libl-tplain button[data-titleopen]") && !rowOf("Summit deck").querySelector("td:first-child a"));
   check("⭐ a listed piece carries In the Public Library after its title, a team piece Team only, never in Status",
     /In the Public Library/.test(rowOf("ELL IET CPL Starting Points").querySelector("td .lib-pubtag.on").textContent) && !/Public/.test(cell("ELL IET CPL Starting Points", 4)) &&
     rowOf("A memo").querySelector("td .lib-pubtag").textContent === "Team only");

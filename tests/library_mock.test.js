@@ -119,7 +119,7 @@ function load(hash, opts) {
 
   // ── The List ──
   const heads = Array.prototype.map.call(doc.querySelectorAll("#lib-list thead th"), function (th) { const b = th.querySelector(".libl-sort"); return (b && b.firstChild ? b.firstChild.nodeValue : th.textContent).trim(); });
-  check("⭐ the List's columns: Title, Grouped with, Kind, Made for, Status, Updated", heads.join("|") === "Title|Grouped with|Kind|Made for|Status|Updated", JSON.stringify(heads));
+  check("⭐ the List's columns: Title, Group, Kind, Made for, Status, Updated (Group: Sam, 2026-12-12)", heads.join("|") === "Title|Group|Kind|Made for|Status|Updated", JSON.stringify(heads));
   const rowOf = function (t) { return Array.prototype.filter.call(doc.querySelectorAll("#lib-list tbody tr"), function (tr) { return tr.textContent.indexOf(t) >= 0; })[0]; };
   const cell = function (t, i) { return rowOf(t).querySelectorAll("td")[i].textContent.trim(); };
   check("⭐ a piece in no group reads None", cell("Summit film", 1) === "None" && cell("A memo", 1) === "ELL IET CPL");
