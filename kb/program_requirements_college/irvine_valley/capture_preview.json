@@ -1,0 +1,2168 @@
+{
+ "college": "Irvine Valley College",
+ "catalog_url": "https://irvine.curriqunet.com/Catalog/iq/48953",
+ "platform": "curriqunet",
+ "catalog_year": "2026-2027",
+ "programs": 171,
+ "with_closed_list": 146,
+ "started": "2026-12-12T09:23:58Z",
+ "curriqunet": {
+  "catalog": 4690,
+  "view_prefix": "https://irvine.curriqunet.com/Catalog/iq/",
+  "errors": [
+   "https://irvine.curriqunet.com/Catalog/_getNavigation?id=4690&parentId=51636: APIRequestContext.get: socket hang up (ECONNRESET) (tried again)"
+  ],
+  "sections": [
+   "Degrees & Certificates"
+  ],
+  "nodes_read": 19,
+  "calls": 45,
+  "entries": 611,
+  "stopped_at_cap": false,
+  "same_title_entries": 374,
+  "group_ends": {
+   "pages": 93,
+   "lines": 182
+  },
+  "entries_read": 237,
+  "twin_ids": {
+   "51504": [
+    51297,
+    51114
+   ],
+   "51503": [
+    51296,
+    51046
+   ],
+   "51502": [
+    51522
+   ],
+   "51501": [
+    51179,
+    51113
+   ],
+   "51500": [
+    51178,
+    51044
+   ],
+   "51499": [
+    51177,
+    51112
+   ],
+   "51498": [
+    51176,
+    51042
+   ],
+   "51497": [
+    51295,
+    51111
+   ],
+   "51496": [
+    51294,
+    51040
+   ],
+   "51495": [
+    51200,
+    51510
+   ],
+   "51494": [
+    51215,
+    51509
+   ],
+   "51493": [
+    51214,
+    51508
+   ],
+   "51492": [
+    51249,
+    51147
+   ],
+   "51491": [
+    51213,
+    51146
+   ],
+   "51490": [
+    51212,
+    51038
+   ],
+   "51489": [
+    51298,
+    50972
+   ],
+   "51488": [
+    51329,
+    50970
+   ],
+   "51487": [
+    51175,
+    51145
+   ],
+   "51486": [
+    51174
+   ],
+   "51485": [
+    51328,
+    51144
+   ],
+   "51484": [
+    51327,
+    51143
+   ],
+   "51483": [
+    51326
+   ],
+   "51544": [
+    51548,
+    51552
+   ],
+   "51556": [
+    51560,
+    51564
+   ],
+   "51482": [
+    51199,
+    51110
+   ],
+   "51481": [
+    51198
+   ],
+   "51598": [
+    51602,
+    51606
+   ],
+   "51480": [
+    51197,
+    50968
+   ],
+   "51479": [
+    51196,
+    51036
+   ],
+   "51568": [
+    51576,
+    51581
+   ],
+   "51585": [
+    51577,
+    51593
+   ],
+   "51478": [
+    51293,
+    51142
+   ],
+   "51477": [
+    51292,
+    51539
+   ],
+   "51476": [
+    51291,
+    51034
+   ],
+   "51475": [
+    51290,
+    51109
+   ],
+   "51474": [
+    51289,
+    51032
+   ],
+   "51473": [
+    51211,
+    51507
+   ],
+   "51472": [
+    51288,
+    50966
+   ],
+   "51471": [
+    51186,
+    51108
+   ],
+   "50928": [
+    50926,
+    50916
+   ],
+   "50909": [
+    50910,
+    50887
+   ],
+   "51470": [
+    51173,
+    51107
+   ],
+   "51469": [
+    51172,
+    51030
+   ],
+   "51468": [
+    51171,
+    51106
+   ],
+   "51467": [
+    51170,
+    51028
+   ],
+   "51466": [
+    51169,
+    51105
+   ],
+   "51465": [
+    51168,
+    51026
+   ],
+   "51464": [
+    51210,
+    51141
+   ],
+   "51463": [
+    51209,
+    51024
+   ],
+   "51462": [
+    51287,
+    51022
+   ],
+   "51461": [
+    51223,
+    50964
+   ],
+   "51460": [
+    51222,
+    50962
+   ],
+   "51459": [
+    51325,
+    51020
+   ],
+   "51458": [
+    51324,
+    51140
+   ],
+   "51457": [
+    51323
+   ],
+   "51456": [
+    51286,
+    51104
+   ],
+   "51455": [
+    51285,
+    51018
+   ],
+   "51454": [
+    51187,
+    51103
+   ],
+   "51453": [
+    51192
+   ],
+   "51452": [
+    51237,
+    51102
+   ],
+   "51451": [
+    51236,
+    51016
+   ],
+   "51450": [
+    51284,
+    50960
+   ],
+   "51610": [
+    51615,
+    51619
+   ],
+   "50911": [
+    50908,
+    50907
+   ],
+   "51449": [
+    51322,
+    51139
+   ],
+   "51448": [
+    51321,
+    50958
+   ],
+   "51447": [
+    51191,
+    50956
+   ],
+   "51527": [
+    51529,
+    51536
+   ],
+   "51528": [
+    51530,
+    51537
+   ],
+   "51446": [
+    51235,
+    51101
+   ],
+   "51445": [
+    51234,
+    51014
+   ],
+   "51444": [
+    51320,
+    51100
+   ],
+   "51443": [
+    51319,
+    51012
+   ],
+   "51442": [
+    51318,
+    51099
+   ],
+   "51441": [
+    51317,
+    51010
+   ],
+   "51440": [
+    51167,
+    50954
+   ],
+   "51439": [
+    51166,
+    50952
+   ],
+   "51438": [
+    51165
+   ],
+   "51437": [
+    51164,
+    51138
+   ],
+   "51436": [
+    51163
+   ],
+   "51721": [
+    51725,
+    51729
+   ],
+   "51435": [
+    51233,
+    50950
+   ],
+   "51434": [
+    51232,
+    51098
+   ],
+   "51433": [
+    51231,
+    51008
+   ],
+   "51432": [
+    51230,
+    50948
+   ],
+   "51431": [
+    51162
+   ],
+   "51430": [
+    51283,
+    51097
+   ],
+   "51429": [
+    51248,
+    51137
+   ],
+   "51428": [
+    51250,
+    51136
+   ],
+   "51427": [
+    51185,
+    51096
+   ],
+   "51426": [
+    51161,
+    51135
+   ],
+   "51425": [
+    51316,
+    51134
+   ],
+   "51424": [
+    51229,
+    51006
+   ],
+   "51422": [
+    51227,
+    51095
+   ],
+   "51421": [
+    51247,
+    51133
+   ],
+   "51420": [
+    51246,
+    51132
+   ],
+   "51419": [
+    51208,
+    51506
+   ],
+   "51418": [
+    51207,
+    51505
+   ],
+   "51417": [
+    51245
+   ],
+   "51611": [
+    51628,
+    51632
+   ],
+   "51416": [
+    51282,
+    50944
+   ],
+   "51415": [
+    51281,
+    50942
+   ],
+   "51414": [
+    51195
+   ],
+   "50904": [
+    50903,
+    50902
+   ],
+   "51413": [
+    51244,
+    51131
+   ],
+   "51624": [
+    51639,
+    51643
+   ],
+   "51412": [
+    51243,
+    51130
+   ],
+   "51411": [
+    51280,
+    50940
+   ],
+   "51410": [
+    51279,
+    50938
+   ],
+   "51409": [
+    51315,
+    51129
+   ],
+   "51408": [
+    51221,
+    51004
+   ],
+   "51407": [
+    51206,
+    51128
+   ],
+   "50906": [
+    50905
+   ],
+   "51406": [
+    51314,
+    51094
+   ],
+   "51405": [
+    51313,
+    50936
+   ],
+   "51404": [
+    51312,
+    51002
+   ],
+   "51403": [
+    51160,
+    51127
+   ],
+   "51402": [
+    51159
+   ],
+   "51401": [
+    51184,
+    51093
+   ],
+   "51400": [
+    51183
+   ],
+   "51399": [
+    51158,
+    51126
+   ],
+   "51398": [
+    51157
+   ],
+   "51397": [
+    51194,
+    51092
+   ],
+   "51396": [
+    51242
+   ],
+   "51395": [
+    51241,
+    51125
+   ],
+   "51394": [
+    51278,
+    50934
+   ],
+   "51393": [
+    51311,
+    50931
+   ],
+   "51392": [
+    51310,
+    50927
+   ],
+   "51391": [
+    51277,
+    50923
+   ],
+   "51664": [
+    51668,
+    51673
+   ],
+   "51390": [
+    51276,
+    51091
+   ],
+   "51389": [
+    51275,
+    51000
+   ],
+   "51388": [
+    51274,
+    50998
+   ],
+   "50899": [
+    50900,
+    50896
+   ],
+   "51660": [
+    51273,
+    51521
+   ],
+   "51526": [
+    51531,
+    51538
+   ],
+   "51386": [
+    50919
+   ],
+   "51647": [
+    51651,
+    51655
+   ],
+   "51385": [
+    51205,
+    51124
+   ],
+   "51384": [
+    51204,
+    50996
+   ],
+   "51383": [
+    51220,
+    51123
+   ],
+   "51382": [
+    51219
+   ],
+   "51381": [
+    51272
+   ],
+   "51380": [
+    51309,
+    50994
+   ],
+   "51379": [
+    51271,
+    51090
+   ],
+   "51378": [
+    51270,
+    50992
+   ],
+   "51377": [
+    51190,
+    51089
+   ],
+   "51376": [
+    51189
+   ],
+   "51375": [
+    51226,
+    50915
+   ],
+   "51681": [
+    51682,
+    51686
+   ],
+   "51374": [
+    51308,
+    51520
+   ],
+   "51373": [
+    51307,
+    51122
+   ],
+   "51372": [
+    51306
+   ],
+   "51371": [
+    51269,
+    51519
+   ],
+   "51370": [
+    51268,
+    51088
+   ],
+   "51369": [
+    51267,
+    50990
+   ],
+   "51368": [
+    51266,
+    51518
+   ],
+   "51367": [
+    51240,
+    51121
+   ],
+   "51366": [
+    51239
+   ],
+   "51365": [
+    51182,
+    51087
+   ],
+   "51364": [
+    51181
+   ],
+   "51363": [
+    51305,
+    51517
+   ],
+   "50920": [
+    50914,
+    50912
+   ],
+   "51362": [
+    51156,
+    51120
+   ],
+   "51361": [
+    51155
+   ],
+   "50891": [
+    50888,
+    51523
+   ],
+   "51360": [
+    51225,
+    51516
+   ],
+   "51359": [
+    51154,
+    51119
+   ],
+   "51358": [
+    51153
+   ],
+   "51357": [
+    51218
+   ],
+   "51693": [
+    51697,
+    51701
+   ],
+   "51356": [
+    51265,
+    51086
+   ],
+   "51525": [
+    51533,
+    51534
+   ],
+   "51355": [
+    51264,
+    50988
+   ],
+   "51524": [
+    51532,
+    51535
+   ],
+   "51354": [
+    51263,
+    50986
+   ],
+   "51353": [
+    51262,
+    50984
+   ],
+   "51352": [
+    51217,
+    51118
+   ],
+   "51351": [
+    51152,
+    50982
+   ],
+   "51350": [
+    51261,
+    51515
+   ],
+   "51349": [
+    51260,
+    50980
+   ],
+   "51348": [
+    51151
+   ],
+   "51347": [
+    51150,
+    51117
+   ],
+   "51346": [
+    51149
+   ],
+   "51345": [
+    51203,
+    51116
+   ],
+   "51344": [
+    51202
+   ],
+   "50932": [
+    50922,
+    50924
+   ],
+   "51343": [
+    51259,
+    51514
+   ],
+   "51342": [
+    51304,
+    50978
+   ],
+   "51341": [
+    51303
+   ],
+   "51340": [
+    51258,
+    51085
+   ],
+   "51339": [
+    51257,
+    50976
+   ],
+   "51338": [
+    51148,
+    51513
+   ],
+   "51337": [
+    51302,
+    51084
+   ],
+   "51336": [
+    51301,
+    51115
+   ],
+   "51335": [
+    51300
+   ],
+   "51705": [
+    51709,
+    51713
+   ],
+   "51334": [
+    51256,
+    51512
+   ],
+   "51333": [
+    51255,
+    51083
+   ],
+   "51332": [
+    51254,
+    50974
+   ],
+   "51331": [
+    51253,
+    51511
+   ],
+   "50889": [
+    50892
+   ],
+   "50890": [
+    50893
+   ],
+   "51228": [
+    50946
+   ]
+  },
+  "failed_calls": 0
+ },
+ "pages_read": 237,
+ "pages_listed": 237,
+ "pages_answered": 237,
+ "listing_failed": 0,
+ "banner_h1": null,
+ "catalog_lookup": {
+  "self_test": {
+   "tested": 133,
+   "hits": 104,
+   "recall": 0.782,
+   "false": 0,
+   "false_off_own": 21,
+   "false_no_claims": 22,
+   "shared": 10,
+   "false_matches": [
+    {
+     "control_number": "31265",
+     "title": "Mathematics",
+     "award": "A.S. T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51061",
+     "h1": "Associate in Science in Mathematics - AS-T"
+    },
+    {
+     "control_number": "31359",
+     "title": "Theatre Arts",
+     "award": "A.A- T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51064",
+     "h1": "Theatre Arts - AA-T"
+    },
+    {
+     "control_number": "31975",
+     "title": "Physics",
+     "award": "A.S. T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51053",
+     "h1": "Associate of Science in Physics - AS-T"
+    },
+    {
+     "control_number": "31976",
+     "title": "Administration of Justice",
+     "award": "A.S. T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51057",
+     "h1": "Associate of Science in Administration of Justice - AS-T"
+    },
+    {
+     "control_number": "32082",
+     "title": "History",
+     "award": "A.A- T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51076",
+     "h1": "Associate of Arts in History - AA-T"
+    },
+    {
+     "control_number": "32094",
+     "title": "Geography",
+     "award": "A.A- T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51077",
+     "h1": "Associate of Arts in Geography - AA-T"
+    },
+    {
+     "control_number": "32116",
+     "title": "Political Science",
+     "award": "A.A- T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51075",
+     "h1": "Associate of Arts in Political Science - AA-T"
+    },
+    {
+     "control_number": "32875",
+     "title": "ART HISTORY",
+     "award": "A.A- T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51081",
+     "h1": "Art History - AA-T"
+    },
+    {
+     "control_number": "32876",
+     "title": "SPANISH",
+     "award": "A.A- T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51066",
+     "h1": "Spanish - AA-T"
+    },
+    {
+     "control_number": "33679",
+     "title": "ELEMENTARY TEACHER EDUCATION",
+     "award": "A.A- T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51078",
+     "h1": "Associate of Arts in Elementary Teacher Education - AA-T"
+    },
+    {
+     "control_number": "35501",
+     "title": "BIOLOGY",
+     "award": "A.S. T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51051",
+     "h1": "AS-T in Biology - AS-T"
+    },
+    {
+     "control_number": "36638",
+     "title": "GLOBAL STUDIES",
+     "award": "A.A- T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51072",
+     "h1": "Global Studies - AA-T"
+    },
+    {
+     "control_number": "39220",
+     "title": "Law, Public Policy, and Society",
+     "award": "A.A- T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51070",
+     "h1": "Law, Public Policy, and Society - AA-T"
+    },
+    {
+     "control_number": "39684",
+     "title": "Environmental Science",
+     "award": "A.S. T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51062",
+     "h1": "Associate in Science in Environmental Science - AS-T"
+    },
+    {
+     "control_number": "45743",
+     "title": "Music",
+     "award": "A.A- T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51069",
+     "h1": "Music - AA-T"
+    },
+    {
+     "control_number": "45860",
+     "title": "Geology",
+     "award": "A.S. T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51055",
+     "h1": "Associate of Science in Geology - AS-T"
+    },
+    {
+     "control_number": "45861",
+     "title": "COMPUTER SCIENCE",
+     "award": "A.S. T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51049",
+     "h1": "Computer Science - AS-T"
+    },
+    {
+     "control_number": "45863",
+     "title": "Early Childhood Education",
+     "award": "A.S. T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51063",
+     "h1": "Associate in Science in Early Childhood Education - AS-T"
+    },
+    {
+     "control_number": "45869",
+     "title": "Philosophy",
+     "award": "A.A- T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51068",
+     "h1": "Philosophy - AA-T"
+    },
+    {
+     "control_number": "45870",
+     "title": "Sociology",
+     "award": "A.A- T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51079",
+     "h1": "Associate in Arts in Sociology - AA-T"
+    }
+   ],
+   "no_claims_matches": [
+    {
+     "control_number": "31265",
+     "title": "Mathematics",
+     "award": "A.S. T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51061",
+     "h1": "Associate in Science in Mathematics - AS-T"
+    },
+    {
+     "control_number": "31359",
+     "title": "Theatre Arts",
+     "award": "A.A- T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51064",
+     "h1": "Theatre Arts - AA-T"
+    },
+    {
+     "control_number": "31975",
+     "title": "Physics",
+     "award": "A.S. T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51053",
+     "h1": "Associate of Science in Physics - AS-T"
+    },
+    {
+     "control_number": "31976",
+     "title": "Administration of Justice",
+     "award": "A.S. T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51057",
+     "h1": "Associate of Science in Administration of Justice - AS-T"
+    },
+    {
+     "control_number": "32082",
+     "title": "History",
+     "award": "A.A- T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51076",
+     "h1": "Associate of Arts in History - AA-T"
+    },
+    {
+     "control_number": "32094",
+     "title": "Geography",
+     "award": "A.A- T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51077",
+     "h1": "Associate of Arts in Geography - AA-T"
+    },
+    {
+     "control_number": "32116",
+     "title": "Political Science",
+     "award": "A.A- T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51075",
+     "h1": "Associate of Arts in Political Science - AA-T"
+    },
+    {
+     "control_number": "32875",
+     "title": "ART HISTORY",
+     "award": "A.A- T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51081",
+     "h1": "Art History - AA-T"
+    },
+    {
+     "control_number": "32876",
+     "title": "SPANISH",
+     "award": "A.A- T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51066",
+     "h1": "Spanish - AA-T"
+    },
+    {
+     "control_number": "33679",
+     "title": "ELEMENTARY TEACHER EDUCATION",
+     "award": "A.A- T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51078",
+     "h1": "Associate of Arts in Elementary Teacher Education - AA-T"
+    },
+    {
+     "control_number": "35501",
+     "title": "BIOLOGY",
+     "award": "A.S. T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51051",
+     "h1": "AS-T in Biology - AS-T"
+    },
+    {
+     "control_number": "36638",
+     "title": "GLOBAL STUDIES",
+     "award": "A.A- T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51072",
+     "h1": "Global Studies - AA-T"
+    },
+    {
+     "control_number": "39220",
+     "title": "Law, Public Policy, and Society",
+     "award": "A.A- T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51070",
+     "h1": "Law, Public Policy, and Society - AA-T"
+    },
+    {
+     "control_number": "39684",
+     "title": "Environmental Science",
+     "award": "A.S. T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51062",
+     "h1": "Associate in Science in Environmental Science - AS-T"
+    },
+    {
+     "control_number": "45743",
+     "title": "Music",
+     "award": "A.A- T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51069",
+     "h1": "Music - AA-T"
+    },
+    {
+     "control_number": "45860",
+     "title": "Geology",
+     "award": "A.S. T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51055",
+     "h1": "Associate of Science in Geology - AS-T"
+    },
+    {
+     "control_number": "45861",
+     "title": "COMPUTER SCIENCE",
+     "award": "A.S. T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51049",
+     "h1": "Computer Science - AS-T"
+    },
+    {
+     "control_number": "45862",
+     "title": "Studio Art",
+     "award": "A.A- T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51065",
+     "h1": "Studio Art - AA-T"
+    },
+    {
+     "control_number": "45863",
+     "title": "Early Childhood Education",
+     "award": "A.S. T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51063",
+     "h1": "Associate in Science in Early Childhood Education - AS-T"
+    },
+    {
+     "control_number": "45869",
+     "title": "Philosophy",
+     "award": "A.A- T Degree",
+     "page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51068",
+     "h1": "Philosophy - AA-T"
+    }
+   ],
+   "searches": false,
+   "oracle_suspects": 1,
+   "oracle_suspect_matches": [
+    {
+     "control_number": "10282",
+     "title": "Economics",
+     "award": "A.A. Degree",
+     "own_page": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51717",
+     "own_h1": "Economics - AA-T",
+     "found_page": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51437",
+     "found_h1": "Economics - A.A. Degree",
+     "why": "the filed page names another program or award"
+    }
+   ],
+   "score": 62,
+   "sample": 1.0,
+   "catalog_list": null
+  },
+  "programs": 25,
+  "by_result": {
+   "found": 11,
+   "not_matched": 14
+  },
+  "found": 11,
+  "found_active": 11,
+  "found_pages": 11,
+  "found_programs": [
+   {
+    "control_number": "04129",
+    "title": "Fine Arts",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51409",
+    "h1": "Fine Arts - A.A. Degree",
+    "page_title": "Fine Arts - A.A. Degree",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "04145",
+    "title": "American History",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51492",
+    "h1": "American History - A.A. Degree",
+    "page_title": "American History - A.A. Degree",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "04147",
+    "title": "Child Development",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51470",
+    "h1": "Child Development - A.S. Degree",
+    "page_title": "Child Development - A.S. Degree",
+    "awards": [
+     "as"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "04167",
+    "title": "Philosophy",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51367",
+    "h1": "Philosophy - A.A. Degree",
+    "page_title": "Philosophy - A.A. Degree",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "10287",
+    "title": "European History",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51413",
+    "h1": "European History - A.A. Degree",
+    "page_title": "European History - A.A. Degree",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "15520",
+    "title": "Design Model Making & Rapid Prototyping",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51446",
+    "h1": "Design Model Making and Rapid Prototyping - A.S. Degree",
+    "page_title": "Design Model Making and Rapid Prototyping - A.S. Degree",
+    "awards": [
+     "as"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "20838",
+    "title": "Design Model Making & Rapid Prototyping",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51445",
+    "h1": "Design Model Making and Rapid Prototyping - Certificate of Achievement",
+    "page_title": "Design Model Making and Rapid Prototyping - Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "20843",
+    "title": "Child Development",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51469",
+    "h1": "Child Development - Certificate of Achievement",
+    "page_title": "Child Development - Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "35143",
+    "title": "ADULT ENGLISH AS A SECOND LANGUAGE -BEGINNING",
+    "award": "Noncredit program",
+    "status": "Active",
+    "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51494",
+    "h1": "Adult English as a Second Language: Beginning - Certificate of Competency",
+    "page_title": "Adult English as a Second Language: Beginning - Certificate of Competency",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "35145",
+    "title": "ADULT ENGLISH AS A SECOND LANGUAGE - ADVANCED",
+    "award": "Noncredit program",
+    "status": "Active",
+    "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51495",
+    "h1": "Adult English as a Second Language: Advanced - Certificate of Competency",
+    "page_title": "Adult English as a Second Language: Advanced - Certificate of Competency",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "43580",
+    "title": "Intro to Computers",
+    "award": "Noncredit program",
+    "status": "Active",
+    "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51660",
+    "h1": "Intro to Computers - Certificate of Completion",
+    "page_title": "Intro to Computers - Certificate of Completion",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   }
+  ],
+  "other_programs": [
+   {
+    "control_number": "04149",
+    "title": "Humanities",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "two pages name it: https://irvine.curriqunet.com/Catalog/iq/48959/49229/51395, https://irvine.curriqunet.com/Catalog/iq/48959/49229/51429"
+   },
+   {
+    "control_number": "10280",
+    "title": "Infant/Toddler",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "10281",
+    "title": "School-Age Child",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "10292",
+    "title": "Acting",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "18029",
+    "title": "CSU General Education - Breadth",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "18030",
+    "title": "IGETC",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "title_has_no_words"
+   },
+   {
+    "control_number": "18480",
+    "title": "Teacher Education",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "20845",
+    "title": "School-Age Child",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "20847",
+    "title": "Infant/Toddler",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "38308",
+    "title": "Social Justices Studies",
+    "award": "A.A- T Degree",
+    "status": "Approved",
+    "result": "not_matched",
+    "why": "two pages name it: https://irvine.curriqunet.com/Catalog/iq/48959/49229/51348, https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51080"
+   },
+   {
+    "control_number": "44990",
+    "title": "Cal-GETC",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "title_has_no_words"
+   },
+   {
+    "control_number": "45859",
+    "title": "Business Administration 2.0",
+    "award": "A.S. T Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "its page went to closed-list 31974 (Business Administration)",
+    "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51477",
+    "h1": "Business Administration 2.0 for Transfer - AS-T",
+    "awards": [
+     "adt"
+    ]
+   },
+   {
+    "control_number": "45868",
+    "title": "Anthropology",
+    "award": "A.A- T Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "two pages name it: https://irvine.curriqunet.com/Catalog/iq/48959/49229/51486, https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51082"
+   },
+   {
+    "control_number": "45871",
+    "title": "Psychology",
+    "award": "A.A- T Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "two pages name it: https://irvine.curriqunet.com/Catalog/iq/48959/49229/51358, https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51067"
+   }
+  ],
+  "yields": [],
+  "yield_unjudged": 0,
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 132,
+   "right": 99,
+   "wrong": 2,
+   "not_found": 31,
+   "recall": 0.75,
+   "wrongs": [
+    {
+     "control_number": "10282",
+     "title": "Economics",
+     "award": "A.A. Degree",
+     "found": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51437",
+     "read_from": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51717"
+    },
+    {
+     "control_number": "46292",
+     "title": "Biotechnology Technician",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "found": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51585",
+     "read_from": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51598"
+    }
+   ],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "10282",
+     "title": "Economics",
+     "award": "A.A. Degree",
+     "found": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51437",
+     "read_from": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51717"
+    },
+    {
+     "control_number": "46292",
+     "title": "Biotechnology Technician",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "found": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51585",
+     "read_from": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51598"
+    }
+   ],
+   "raw_wrong": 2,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 75,
+   "filed": 11,
+   "unfiled": {}
+  }
+ },
+ "loads": 995,
+ "seconds": 4723.3,
+ "found": 155,
+ "by_method": {
+  "catalog_lookup": 11,
+  "no_closed_list": 14,
+  "not_found": 1,
+  "page_claimed": 1,
+  "sitemap_page": 144
+ },
+ "shared_pages": {
+  "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51442": [
+   "14048",
+   "45011"
+  ],
+  "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51457": [
+   "30627",
+   "43027"
+  ],
+  "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51477": [
+   "31974",
+   "41551"
+  ],
+  "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51436": [
+   "32863",
+   "45857"
+  ],
+  "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51598": [
+   "46291",
+   "46292"
+  ]
+ },
+ "not_found": [
+  {
+   "control_number": "32814",
+   "title": "ENGLISH",
+   "award": "A.A- T Degree",
+   "near_miss": {
+    "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51417",
+    "label": {
+     "award": 1,
+     "title": 1.0
+    },
+    "field": "innerText",
+    "coverage": 0.391,
+    "body": 0.391,
+    "content": 0.391,
+    "net": 9,
+    "listed": 23,
+    "why": "coarse net: the page's code tokens name 9 of 23 listed courses",
+    "error": null,
+    "chars": {
+     "body": 5362,
+     "content": 5362,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
+  }
+ ],
+ "page_claimed": [
+  {
+   "control_number": "04177",
+   "title": "Sociology",
+   "award": "A.A. Degree",
+   "pages": [
+    "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51426"
+   ],
+   "status": "Active"
+  }
+ ],
+ "page_challenged": [],
+ "coverage_bands": {
+  "0.5-0.8": 36,
+  "0.8-1.0": 40,
+  "1.0": 68
+ },
+ "would_extract": {
+  "against": "kb/program_requirements_college/irvine_valley",
+  "kept": 155,
+  "kept_moved": 0,
+  "programs": 0,
+  "list": [],
+  "held_worse_window": [],
+  "held_no_gain": [],
+  "held_opens_on_list": [],
+  "refused_passing": [],
+  "forced_unbound": []
+ },
+ "fingerprints": {
+  "04127": {
+   "sha256": "49f8f5ebec909549b1c65a6567a618eadddd7c536233e1f90bed813b93fd4937",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51420"
+  },
+  "04129": {
+   "sha256": "6bf653e2c688a1634314b6635331686445d8f4bb63afc6323fb8c0f17747a50f",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51409"
+  },
+  "04130": {
+   "sha256": "acd0e4b6067d3c9cbcf0ed5c1632fea0c140e720353fe3e4141f3ba09c34bd76",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51408"
+  },
+  "04143": {
+   "sha256": "abba0bfc06a10b603cc03394e3c93897e1a6642ee068e4b42c48eef439c0ac61",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51401"
+  },
+  "04145": {
+   "sha256": "86e30bbcb68afc0377437f89bedc6be1ed8a851df8d08d82fb7590fe5b49439d",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51492"
+  },
+  "04147": {
+   "sha256": "cb2fd4702e017c40c52640594ef6d5552f66760694e3279530577a1422421b50",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51470"
+  },
+  "04154": {
+   "sha256": "ff26afadb520bfdb944513dff23f529088ed92f884b0178c5bd0175c68523372",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51475"
+  },
+  "04157": {
+   "sha256": "a86b3e17c3b7f6e5301371fc64e5abcbf2d519d3a27e8a90929ea7cfb8e48207",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51340"
+  },
+  "04162": {
+   "sha256": "e5210388e46a5059c6fee8d05462aad4ed03a931060a121f4d77e14cbf39e47f",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51377"
+  },
+  "04164": {
+   "sha256": "64d51d5d4a40a563a27c6ae7139c60d0871a01bdfdd011eb7094edca02a3dc92",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51373"
+  },
+  "04167": {
+   "sha256": "df431ada3ea47267e5f8814d809892da0783ab532ca983a465cbbcd2d8d56095",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51367"
+  },
+  "04168": {
+   "sha256": "92b2ee1287f8b4a2623ea01ed17d77050abf3f769202d62ea4d6ba1e6a380795",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51449"
+  },
+  "04171": {
+   "sha256": "0c6e9ac64fe039c292b338a89951c13bf5229710fe33a5af0038733668cbcf75",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51365"
+  },
+  "04173": {
+   "sha256": "0d46d87d47c416ec40cbbc11bc473f90b5b22e8f2c75f46c58c621ab64b68b1c",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51362"
+  },
+  "04178": {
+   "sha256": "86dfbc2c7d44494b977b62bd6b41523b8a9892fb402390322b080281615ff90d",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51345"
+  },
+  "04179": {
+   "sha256": "5594e2e5eba94ff3f2029a7adbd87561a786fb864bad1e125ed7d5b278a33b3b",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51458"
+  },
+  "04180": {
+   "sha256": "f6909c94ec498cd9d99952d113e09e0ba697ee208f2647614b6a2a1e27b0f256",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51336"
+  },
+  "04181": {
+   "sha256": "42f546bdc70def0fbd8b06e08331051e0788e15ee107c8f50cf65023c7db452f",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51337"
+  },
+  "04182": {
+   "sha256": "374f04b576b5bcfd0408fed7de68cd992f31a0a5049a8a7332e6c4e4ff9cc6f4",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51359"
+  },
+  "10261": {
+   "sha256": "5d16432ee8c3a54bb1c2292a9d6c302151b9fe50289fd76bc7aa825983f90eae",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51504"
+  },
+  "10262": {
+   "sha256": "0aafcb0f721678ca6f5e00d3c885b51551ff6be296bb74608a86c42f84a569f1",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51501"
+  },
+  "10263": {
+   "sha256": "e24b596724a3e175e4854c06b736bf0fa11c1ac0e30776386c3b0ed57a1c81b3",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51499"
+  },
+  "10264": {
+   "sha256": "d98f526fb4ca8810f3cbdd0a1375b580825a9d617e1d5fc5c000b86899e22378",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51487"
+  },
+  "10265": {
+   "sha256": "cbb31e60ba5e7b8e41c42ebb32f3308bc9bbc8b8890efc0a90ee0f59a9e09d4b",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51485"
+  },
+  "10266": {
+   "sha256": "3b6c604475bbf510548368f5a1b3f849ecc4f4b02a2fdceeed93c3160d52887a",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51482"
+  },
+  "10269": {
+   "sha256": "0d62b13eb94dc0ed511da0fa0c9db78cecc7947e05d42166ae4ac83298fab9b3",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51471"
+  },
+  "10277": {
+   "sha256": "adbd86b2109f259838b2372205a5fcffe4a35ee5cacb9c23688c15d8a5b4d71f",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51452"
+  },
+  "10282": {
+   "sha256": "e636d9b51f69ad1345aea5247fc7a83f705fea829f0580eb02fe3cef2730ae92",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51717"
+  },
+  "10283": {
+   "sha256": "5f3f0a4a2fd7e3cbdc1e6d824f7405b2fcca34b34a505784e766d51141532a57",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51434"
+  },
+  "10285": {
+   "sha256": "8c5c681ad023859f8b2f64bfa03c115a5ea0aaa6a92d6ca9847a0f8af4be1ffd",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51421"
+  },
+  "10287": {
+   "sha256": "bac1d4feafc586911355dbfd65fe299f87b46ad6fc44b56ccd59bb06b701add9",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51413"
+  },
+  "10295": {
+   "sha256": "1d24b5a0cf1fd6e64eff58ac6b7ebc30004de511f9ff381b668a5bb645ea7188",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51397"
+  },
+  "10304": {
+   "sha256": "668af86e9d0b3f0d90205cac1aeb700de1ac7c28089be4a05c7e81a185c9a06b",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51478"
+  },
+  "12637": {
+   "sha256": "5619f3694caa42aec5e6f13b45b9df50a51144ff20c81eb4ab16140af517fed8",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51349"
+  },
+  "14048": {
+   "sha256": "e2da7d20689e9ac49f17ff1bd93654cffe5c1c3c0ba9b46c4e823276f241ee81",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51442"
+  },
+  "15520": {
+   "sha256": "5a3a841f4a022df4228dea9183f247fd7389971124c4bdaf4bbff4bd5129761b",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51446"
+  },
+  "16848": {
+   "sha256": "fd9c8f8ccc0a79ec84a355cc799d734b9b4f6af4907497ee6e2907fe566f2582",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51484"
+  },
+  "18362": {
+   "sha256": "145368e3cafb74e51f4a61f5c2dcbbd130053e37bf1fe66f631329394c660a11",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51425"
+  },
+  "18363": {
+   "sha256": "cb2c852cfe419b475e92d75dcb7e0b1eb98f6abd4c247a8b6c768a0a3f1bc6ba",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51429"
+  },
+  "18364": {
+   "sha256": "3f49c57b62f3f792aa43a3e5006387dc2b8ff0437f17c3585255258ce08b188d",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51427"
+  },
+  "18365": {
+   "sha256": "e9ff6b0c3060f4f929ef91aebb1ef43acbcb5d44153b310c8ffba62f7df26fa9",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51426"
+  },
+  "20818": {
+   "sha256": "aae7bfeff129b465b56df037ec04ab9653b0faf07aaf3e93a52805a21d07f1e9",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51503"
+  },
+  "20819": {
+   "sha256": "49068963e3cdc06dca4a1d0cc939991d0dd75d79f3ed7feb58708d649e51dde2",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51474"
+  },
+  "20822": {
+   "sha256": "73bf440e15eec74ea076639c268bd7f43fdb2ddd6bbccbd67f2e6ca18f580d57",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51339"
+  },
+  "20826": {
+   "sha256": "adf04a75432f21e899eecdbfb00cad7761107400ea6ca6f5b708c29fd38092e3",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51433"
+  },
+  "20838": {
+   "sha256": "6c33f114c3f2762fb0b6f117d7192db19549019490f48d3afc738243f40ce437",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51445"
+  },
+  "20843": {
+   "sha256": "49e1f80129a3cbcf93fe82f0e500591055dc7799ae7cddb0983356f3b3ab0d2c",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51469"
+  },
+  "20849": {
+   "sha256": "695786225d8eb5bac569f514a76c8113d4eb115e4418725b86ed69aa2e6d06e4",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51500"
+  },
+  "20851": {
+   "sha256": "073c0cb705e8b021b6fe5b81464bb9256da3358424031fca77436cd442b74a03",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51498"
+  },
+  "30257": {
+   "sha256": "4c7e5a962eddc540596679d29f2d7ae9b91bbee685ced086931e0e9bea0c6dde",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51370"
+  },
+  "30258": {
+   "sha256": "debc8a8bd72392541ff59ad469ba5c53609972cb7215ed616f961aa72930e33f",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51369"
+  },
+  "30627": {
+   "sha256": "d8c450c83cb1eb37684fef9e8a33c88dda69cb4403e730dc610053625f72c54b",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51457"
+  },
+  "30929": {
+   "sha256": "107be95268035b0a03eb58d19171fd95419b67aa91b01a3ba25a5d68ca67c412",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51351"
+  },
+  "31265": {
+   "sha256": "ef4c333fdf429acb590faae29230a5ff3cb00a864ec1648d3f3049019708fe65",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51376"
+  },
+  "31288": {
+   "sha256": "826fa7db93872826b978efe006396cf3c4ba770416aaccfb09f65af942c2ecf0",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51358"
+  },
+  "31359": {
+   "sha256": "7576c2bfbe64a312bd001a06a40238c40e530787aac61f3e02951216b9917d05",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51335"
+  },
+  "31974": {
+   "sha256": "31d6a59f9f4336a8952000dbd4c2a8f7d84f2cf42996bc1e69b99f673be7dedf",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51477"
+  },
+  "31975": {
+   "sha256": "2ba326fa323d581f06e15a04fbd268364d712433fe3ceda952b3dd24cd54c656",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51364"
+  },
+  "31976": {
+   "sha256": "4356dcca046a47fa59eaa1bc38382f607d7ecebee15c53d473c11bec4b2fd9d4",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51502"
+  },
+  "32082": {
+   "sha256": "c44e0afa2ed21f2e2faa398b0ddb72e17e98369e3c646b0221367318455ae43b",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51396"
+  },
+  "32094": {
+   "sha256": "c1a9d3c5eb1c9378a336ed87aa35bd9ed81c338bfedb7212689341e98f0af609",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51402"
+  },
+  "32116": {
+   "sha256": "9aab769363d13170acbf427371b5b412df9d0b9ef27b80aeab4a720167900432",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51361"
+  },
+  "32812": {
+   "sha256": "1ee854855b32a388cb08f0d6e3de786492bbf4aa0fd4a27f9a844abd0b1b4283",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51065"
+  },
+  "32863": {
+   "sha256": "d166ef133a4ba5550e72a2b4091783abc22982f57450563278c27e2bd2b55c1a",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51436"
+  },
+  "32865": {
+   "sha256": "8ce1a328dce2cccae9eeb2c804b855e9cec820dd5bcc71cdfc5466aa1e0e61d9",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51486"
+  },
+  "32875": {
+   "sha256": "d38afa5e2682988fa21ff108da30acbec3f1fa63c205a2627d414fe9bf3a6ffc",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51483"
+  },
+  "32876": {
+   "sha256": "91d0a5482f344eea1135c41e16602012cd4a5bf841e347c54179ca23c5cba16f",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51344"
+  },
+  "33679": {
+   "sha256": "3e15a189111e25dacef77d7b2f68aae60c60a4401957d058f4429d47d8b15625",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51431"
+  },
+  "33784": {
+   "sha256": "081e1e72eba6462931a623d4b6be4fdbcc1ff2083d497d1308a324412b8dce94",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51332"
+  },
+  "33817": {
+   "sha256": "82357abfc86ab29df0b0329dbbbe39a099d32b4e9cbdcfb1f74f0bbdbe59fe2b",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51333"
+  },
+  "33818": {
+   "sha256": "8da4bd2a85d077c34e8bd1ec5505de72dc7af75f363073dc20ef4e7129520ce6",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51496"
+  },
+  "33852": {
+   "sha256": "5d5735f5b5d36cd5871ce6bee3c6c302fda803a7fa26e7f33f073de6ce56638a",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51456"
+  },
+  "33853": {
+   "sha256": "d4d1f288b32da44fe952b4246bfdc788f36078e13028d84ffbdfdae6cfc1e8f2",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51497"
+  },
+  "33862": {
+   "sha256": "8b299b25f84c3b4621767dafed040da496221b6f55b6a0a748c6dfb21e0ba4ed",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51455"
+  },
+  "33863": {
+   "sha256": "92e0f0693b3d94c0e7c1d1105001b68d3ce2cdec20b8a00878ae472328397104",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51389"
+  },
+  "33864": {
+   "sha256": "6cc0cc7acb3ae09a7887b7ff518626c968bfe50b0b6887528db09e5a0cc623c2",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51454"
+  },
+  "33914": {
+   "sha256": "24063e5b02f5cbdc529122f424d9a4fe0387cc8c17e1684b32725fbd63935e7b",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51390"
+  },
+  "35068": {
+   "sha256": "2f22a0fa06da379c46e9cdae8eb6795e1398d6474f44567aaca65e46c57e1979",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51479"
+  },
+  "35143": {
+   "sha256": "05ffd3aaff3f964ce53a9c538bb49493b4f15f5ad53b7c17c3be33c849bde3b5",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51494"
+  },
+  "35144": {
+   "sha256": "b644644e217b15e6ce2171bb52e6388bbf9a7b13c5b5a913428a469ac38cfb37",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51493"
+  },
+  "35145": {
+   "sha256": "bbd1d352536a7e24ff7003bdb2a93c7c8cd621399bbec955fda93cca50d0f883",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51495"
+  },
+  "35184": {
+   "sha256": "4f1d222e030dfc0f39ddb019ef820d8d25d0c66fd5f9c1ae1e89293414799aac",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51399"
+  },
+  "35501": {
+   "sha256": "963b52db1c068bfe4b701bdaa8fdd0ac05686db00e66c2cd6f72f489f249019d",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51481"
+  },
+  "36064": {
+   "sha256": "384bea8cfafc0bb8e2daa915eb08d2ea2c9fd0aa8f6289e251e6967cdb4180c1",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51355"
+  },
+  "36141": {
+   "sha256": "798903f89781f49ee0743a3e2ba32b6713caa6b1837822a35db33067c74eeb50",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51356"
+  },
+  "36638": {
+   "sha256": "361a463d9e426e612c9ca724ce7725fba5dc21e578832c5cadfec49c57b7f176",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51398"
+  },
+  "36752": {
+   "sha256": "59f10350df403425c5782f2ddcef53004d0addd6958f4c75ca2dcf3752c0d97c",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51476"
+  },
+  "38237": {
+   "sha256": "792b559f36968fe6a5a2125fad60e525798e2df0ffb0e71f995010af9b9d06eb",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51412"
+  },
+  "38268": {
+   "sha256": "9a96e6392c717e5286a310aa1009b4558af53d6845fcc23c2a7448df899b638c",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51428"
+  },
+  "38329": {
+   "sha256": "a49d1a08f8716fedf190077c7eb2b0860120997445c9d96cef61951b0df04c47",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49233/49241/51059"
+  },
+  "38508": {
+   "sha256": "b90ead6209215bf6dcf94d77d57d14a7a53a9cd569217a77af0ea7c3b3be3442",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51353"
+  },
+  "38509": {
+   "sha256": "889544170c56510fe9e94875dffd79d685293356ae976d35dbfccfe5a829e1e7",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51354"
+  },
+  "38914": {
+   "sha256": "78e7a0af5648487746efed9fd42e3308e502d1e20d2fff0a69d81c4ae4a69df8",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51422"
+  },
+  "39220": {
+   "sha256": "f4bda3d5dd90f370697eefae5383897238d27080bf8838525b5d5e982dc65ef3",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51381"
+  },
+  "39684": {
+   "sha256": "57088d5323069c1f31f64ff74795cfca691b0e1b85643eea82efbce1afe6ff71",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51414"
+  },
+  "40115": {
+   "sha256": "bc418e498eb7ed808b3c138abecfc30e1cc0e56bbe456af81d8f5f15d371c30e",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51342"
+  },
+  "40563": {
+   "sha256": "91e617811ac4714a961903f3b142380be324721b0468ef6555e181498f9288b1",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51464"
+  },
+  "40836": {
+   "sha256": "cef77022f5106a51da612d942eacc508df3bf29ebda9e7c6d2e12775ab5d5c8a",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51430"
+  },
+  "41200": {
+   "sha256": "6066cb394cbf8a298674ecbaf20afc2096f23eea328e8b1068b1db60cb14a03b",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51380"
+  },
+  "41302": {
+   "sha256": "b487ab6d958cef97d5d5b10b910e9f475beacb09d7078444f104913ed02c61d5",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51403"
+  },
+  "41500": {
+   "sha256": "729391df4d160eeb38d1d4564aae7cde2fe0cd9490681eb2985bec0c4468667a",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51388"
+  },
+  "41551": {
+   "sha256": "31d6a59f9f4336a8952000dbd4c2a8f7d84f2cf42996bc1e69b99f673be7dedf",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51477"
+  },
+  "42445": {
+   "sha256": "0f45d179f009e93ad6c5e438c07420db26adfadfd44bf16ccc85aacab8da45b9",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51491"
+  },
+  "42470": {
+   "sha256": "8665a5885682b8130bf8af8ac9d30041422d844fcb2871ebecdb8f9949df6e07",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51462"
+  },
+  "42473": {
+   "sha256": "78a6490d308e14aee11dbb5214d36f91b65574ead3d9ac93a871d4db8021a2a9",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51490"
+  },
+  "42513": {
+   "sha256": "4e7ad1a62a806c049899fdfc45a3b7ed37b9e962731e0ce48593e6bc7bdbc835",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51721"
+  },
+  "42514": {
+   "sha256": "e3b921b1040f170acfbc6542975cdf89c51ac598a20a3cfecc383c6c052600e3",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51424"
+  },
+  "43027": {
+   "sha256": "99b40a0692c6e5954072f0a3bed8f86256be40b377a58426f793dad2d0aa76f9",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51457"
+  },
+  "43580": {
+   "sha256": "b4c59132a6d57b58b16354c283e71c93f619eaef004d296bfc1d2cbfe4807631",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51660"
+  },
+  "43818": {
+   "sha256": "4bdf36de32ccae7e4780189bb5e44774df2ff5baf5bb756d46547efba9d4f4e7",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51418"
+  },
+  "43819": {
+   "sha256": "c40267dedb5939c6ba374e3db2cbcd5f4a7225f2aa31bcb4d0a4aab660246b52",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51419"
+  },
+  "43839": {
+   "sha256": "1cdcc2062c66077280f97cecac0d4dd0c2a799f86e8b0dceca59ecb8799b635c",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51406"
+  },
+  "43910": {
+   "sha256": "1bd8b1c9b93f5b42d16b380ae1246fb46d56efe09d4cc7452ddfdb6999663352",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51404"
+  },
+  "43919": {
+   "sha256": "00969f5809d362b0705bc35015c2021cadf89ad1f23975227f98159453d0b2d2",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51463"
+  },
+  "43920": {
+   "sha256": "3eeccf9036725b973a36bdd54e141a0e9a8869261995117730d47afe9048ca5e",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51384"
+  },
+  "44218": {
+   "sha256": "f34d0ba705fad7ab18a7cb1997c9b098f6f39bc7ed12233f97e0ade6ad08c5a9",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51385"
+  },
+  "44219": {
+   "sha256": "3b85d9b90c59994a79c3ee0d588efecdacd0ebbd6400b62eb9afa20ec90a149a",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51407"
+  },
+  "44477": {
+   "sha256": "42160b22d4de61e9a57290a9373d4eee45aa84884caf4aad7af6a778c0de9c72",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/50928"
+  },
+  "44629": {
+   "sha256": "d5f9b355de9e122177d7230847c6f24367c199beb7dae0396ba18aa746ddf64f",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/50932"
+  },
+  "44743": {
+   "sha256": "f27f649b4b83f5c871e96246b64148fc1f91765789cb3fffe477652303659810",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/50920"
+  },
+  "44881": {
+   "sha256": "ca10dfc661353ba169fc613eff1df6295e2d158c036615d5409c251f3fa7900f",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/50891"
+  },
+  "44882": {
+   "sha256": "da80cea75225095a61cb5a827116aff6b2dd775401d581dfb98c88246057002d",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51525"
+  },
+  "44883": {
+   "sha256": "773eef43f1a2fb65de1ba5f858b7fb70038e9848e126fb6cb5de528613b94527",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51524"
+  },
+  "44922": {
+   "sha256": "e286f084bb33380f4f9560cae07904459feee03a08afac19a13b012047c4bec3",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51441"
+  },
+  "45011": {
+   "sha256": "e2da7d20689e9ac49f17ff1bd93654cffe5c1c3c0ba9b46c4e823276f241ee81",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51442"
+  },
+  "45463": {
+   "sha256": "f4820bf8378c1e5f09933e9f6bfadcb2738c4bf5a32de44394128bf8bb5fe0b4",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51473"
+  },
+  "45526": {
+   "sha256": "ed4d65b352e1e2e071f1774e923af9ce210b64ecc67a002b78f315478ad3c1a3",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51527"
+  },
+  "45530": {
+   "sha256": "6a06f5de536fabe8e4b5a451119bea9fa3bc673a1484277faa0c299272939863",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51528"
+  },
+  "45584": {
+   "sha256": "2e548b836e7fab10ebcf1ccd7cea9ac9e4cc09b23dcba5744e4251c8f29c9fc3",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49231/51299/50890"
+  },
+  "45586": {
+   "sha256": "7a8f52497a17f5b503ce1774177f790ef83d5121a98675e21caaf0869e080f4b",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49231/51299/50889"
+  },
+  "45590": {
+   "sha256": "e1f17e1e90348489f4462e76dcefca42ddb3750e4ad84495fe237678c761763e",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51526"
+  },
+  "45633": {
+   "sha256": "5b33738f1d0f1ca6e5c0934c26119ce40b6a34058a7367f1ec070dec7cdc0a4e",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51357"
+  },
+  "45743": {
+   "sha256": "7bff69ac58f0b2830ed9b3d37350548d9a9a8141ed9b18572f1b21ddd780b480",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51372"
+  },
+  "45857": {
+   "sha256": "d166ef133a4ba5550e72a2b4091783abc22982f57450563278c27e2bd2b55c1a",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51436"
+  },
+  "45860": {
+   "sha256": "fe421a71f54b7596f8b38e6d9578a417384b10028559792818942041af86cec2",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51400"
+  },
+  "45861": {
+   "sha256": "92f55b428624e7330d2b93feb86126e5a81267e7f5fd5bc3dd7b94e3daee00cf",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51453"
+  },
+  "45862": {
+   "sha256": "c91a59f687873301aa1a1cd6c9e8f9ccf05c5f133b75db3d251271ea53f92c44",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51341"
+  },
+  "45863": {
+   "sha256": "ce858c0bac096da8652153e6b1c325196906f49f2ee6633261562cb7b7a7f3a0",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51438"
+  },
+  "45864": {
+   "sha256": "c9de4ec4a9073b82fef4e688699f7d6b70879abd935b112bfe317e7d5e9d016d",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/50909"
+  },
+  "45869": {
+   "sha256": "342e1eed1a709143452a06c4fafdfa1d7c42ecbe2119e330d7a5c72d99ca1913",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51366"
+  },
+  "45870": {
+   "sha256": "522bb8965df2c7e694384ea05666aec689a17f0a3d23f24d17486caaafb20596",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51346"
+  },
+  "45901": {
+   "sha256": "72d2f3247aec26dc72717bf0b56a0cbe3cd68775c4678241aa75a750d6fb6e19",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51382"
+  },
+  "46041": {
+   "sha256": "0ab775aa284202534beaa60555e10ef638f6d33b70ea50a8070d661bfe2b2e37",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/50906"
+  },
+  "46044": {
+   "sha256": "37db0afe006940f01d598c11e10693719d132cebc7b878877c29fada529faf13",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/50911"
+  },
+  "46059": {
+   "sha256": "4b0da9124ea8de80e01de901a4ffb61357d0382cd4ef20fdf966768995e2a4b0",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/50904"
+  },
+  "46106": {
+   "sha256": "94e96bf2ba9a94f69d6a9d06f31398736a60f604eaadb7cee3a3dc41adaa0fcb",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/50899"
+  },
+  "46109": {
+   "sha256": "0caabca00360aa9d0abc9f8181c074dbc282d1e4c75312a89b5976101785c443",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/50898"
+  },
+  "46227": {
+   "sha256": "a03eea7c27206ea863136b89731e9833b1ee04104a3089b6b5b47956c639b3d6",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51417"
+  },
+  "46291": {
+   "sha256": "5e234f56c79218d8e53431b996eb4a59b243a664757c53812639637774fae2c9",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51598"
+  },
+  "46292": {
+   "sha256": "5e234f56c79218d8e53431b996eb4a59b243a664757c53812639637774fae2c9",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51598"
+  },
+  "46332": {
+   "sha256": "2457a018950103da4e81d1a5a6afb7eadd5d8bb8559a9504c96bda4ac96f78eb",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51568"
+  },
+  "46366": {
+   "sha256": "2d0dcbbcac76741042a6bca9936b1750bf0263b4d8b5d45405b0786dd861f3c0",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51383"
+  },
+  "46418": {
+   "sha256": "0cbc0302d4afa7929c05e92b98421f301bce0172ec84d565fefe67193a476d26",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51681"
+  },
+  "46566": {
+   "sha256": "162a6a1ac60309f4a18689617077f05e1589f2c412b244baea28bed5d1f41bad",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51451"
+  },
+  "46587": {
+   "sha256": "b33e808c6b8c78f76ca096fb14828d9332c928f57e1ee763ce84117ca4a181b5",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51705"
+  }
+ },
+ "run": "48956957008"
+}
