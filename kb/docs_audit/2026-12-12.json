@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1685,
-    "bytes": 19861110,
+    "bytes": 19861399,
     "over_budget": 7,
     "handoff_max": 796,
     "always_loaded_files": 1,
@@ -51,7 +51,7 @@
       },
       "handoff": {
         "files": 745,
-        "bytes": 6184998,
+        "bytes": 6185287,
         "over": 1
       }
     },
@@ -61,7 +61,7 @@
     },
     "vault": {
       "files": 33884,
-      "bytes": 1943242080,
+      "bytes": 1943242805,
       "heavy_bytes": 1376836852,
       "heavy_share": 0.709,
       "ignore_filters": [

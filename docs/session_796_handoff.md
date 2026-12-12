@@ -381,14 +381,15 @@ per-college script reads 70 of 77, so the lookup did not search; a hunt row); Al
 48956803294, Irvine Valley 48956957008 and Rio Hondo 48956962026, the curriQunet catalogs last captured before
 #4437, all in flight at the close. **San Diego City**'s capture 48951493431 finished at about 10:00Z (228 of 228
 pages; the lookup found 4 of 12: 05238 Electronics, 05286 Black Studies, 05287 History, 09476 Geology). Paid read
-48961000950 (`only=` the 4, `sources_from=48951493431`, about $0.25 on the estimate) was sent at 10:03Z and was in
-flight at the close.
+48961000950 (`only=` the 4, `sources_from=48951493431`) filed 4 with 0 errors for $0.31, and load 48961273500
+inserted 4 of 4 (it skipped 22333 with its reason). Live SELECT at 10:09Z: 176 rows (172 before), the 4 from the read,
+unchecked. **#4639** (draft) carries the records and the receipt; like #4637 it waits for #4634.
 
 **#4634 (San Diego Mesa's 8) did not merge.** Its test failed three times on what the 8 records move: three
 generated status files (rebuilt, `7bb5b98e`; COBIx carried its verdict), the found-pages recall pin (Mesa joins the
 colleges searched: 44 colleges, 6119 tested, 5327 right; `14d7196f`), then the lookup census's two Mesa yields
-(resolved by the filing) and the keep-better plural count (1863; `adb886fc`). COBIx cleared `7bb5b98e` and
-`14d7196f`; `adb886fc` waits on its re-review and a green test, and the merge workflow lands it. The other four lint
+(resolved by the filing) and the keep-better plural count (1863; `adb886fc`). COBIx cleared each head, `adb886fc`
+at 10:05Z; it waits on a green test there, and the merge workflow lands it. The other four lint
 shards and all six suite shards passed on `14d7196f`; shards 1 and 4 stop at their first failure, so a later test in
 either may still be pinned.
 
@@ -400,9 +401,9 @@ steps 7 to 10, the other hunt rechecks. Step 5: no to-do marked done since Dec 1
 
 | Row | What | Owner | Recheck |
 |---|---|---|---|
-| `hunt-programs-coalinga-land-waits-on-4634-s796n` (new) | #4637 takes `main` after #4634, pins the tests again, rebuilds three status files, then merges | The CPL queue (nightly) | Dec 13 |
+| `hunt-programs-coalinga-land-waits-on-4634-s796n` (new) | #4637 and #4639 (San Diego City) each take `main` after #4634, pin the tests again, rebuild three status files, then merge | The CPL queue (nightly) | Dec 13 |
 | `hunt-programs-noce-lookup-off-on-runner-s796n` (new) | the runner's self-test reads 1 of 78; the per-college script reads 70 of 77 | Sky (Programs) | Dec 13 |
-| `hunt-programs-s796n-lookup-captures-to-read` | Miramar's paid read 48957911682 to land; five captures to read | The CPL queue (nightly) | Dec 13 |
+| `hunt-programs-s796n-lookup-captures-to-read` | Miramar's paid read 48957911682 to land; four captures to read | The CPL queue (nightly) | Dec 13 |
 | `hunt-programs-sdmesa-lookup-found-rule-b` | #4634's pins | Sky (Programs) | Dec 13 |
 | `hunt-collect-s794n-0912z-collection-steps-not-run` | the first reread by oldest read (Coalinga); no counter ranks rereads | The CPL queue (nightly) | Dec 13 |
 | `hunt-library-ell-hp-v3-record-apply-owed` (closed) | the record reads the draft as ready | | |
@@ -412,13 +413,14 @@ Memory, for the next checkpoint's migration, beside the three earlier firings' r
 colleges the found-pages recall searches and moves three pinned tests and three status files; pin and rebuild in
 the land PR before its first push (#4634 took three test rounds)." `m-collection-s796n-4`: "S796n night, 09:12Z
 firing of Dec 12: the ELL Healthcare Pathways record applied (48957921204); Coalinga 2 inserted and 8 replaced
-($0.78, #4637); San Diego Miramar's read of 14 sent; five captures in flight."
+($0.78, #4637); San Diego City 4 inserted ($0.31, #4639); San Diego Miramar's read of 14 sent; four captures in
+flight."
 
 Mode: single (3 PRs to land, 2,471 programs with no record, 604 lookup candidates, 2 captures to read, 143 hunt
 rows due). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0.78
-in paid reads (Coalinga, 10 programs; Miramar's and San Diego City's reads, about $1.25 on the estimate, in flight);
-09:12-10:10 UTC. Collected: 2/8 rows; outline rows 0. Substantive PRs merged: 1 (#4636, applied by run 48957921204).
-Waiting on COBIx: #4634 @ adb886fc. Hunt rows added: 2, updated 3, closed 1.
++ $0.31 in paid reads (Coalinga, 10 programs; San Diego City, 4; Miramar's read, about $1 on the estimate, in
+flight); 09:12-10:12 UTC. Collected: 6/8 rows; outline rows 0. Substantive PRs merged: 1 (#4636, applied by run 48957921204).
+Waiting on COBIx: none (#4634 is cleared on adb886fc and waits on its test). Hunt rows added: 2, updated 3, closed 1.
 
 Let go: no PR subscription or check-in was taken; the one background watch on the pull requests and runs expired at
 09:47Z. The queue lock is released at the end.

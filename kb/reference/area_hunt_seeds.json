@@ -5667,7 +5667,7 @@
    "from": "S796n night run, the 08:13Z firing of 2026-12-12",
    "found_on": "2026-12-12",
    "recheck_on": "2026-12-13",
-   "recheck_note": "S796n, 2026-12-12 (the 09:12Z firing): San Diego Miramar's capture 48951489811 finished (171 of 171 pages, self-test 112 of 116, 0 false): the lookup found 14 of 22 programs and the preview lists 14 to read (12 found by lookup with no filed list, plus 05088 Paralegal and 39433 300-Hour Registered Yoga Teacher as rereads). Paid read 48957911682 was sent at 09:29Z on the same branch, only= the 14 (about $1 on the estimate); it captures afresh, about 70 minutes, and was in flight at the close. Next: read what it filed, run keep-better with a live read of checked rows, step=load only= the new ones, step=reread force= the run for the two rereads, then a land pull request (it will move the same pinned tests #4634 moved). San Diego City's capture 48951493431 finished at about 10:00Z (228 of 228 pages; the lookup found 4 of 12: 05238, 05286, 05287, 09476); paid read 48961000950 (only= the 4, sources_from=48951493431) was sent at 10:03Z and was in flight at the close. Six more free captures were sent at 09:16Z to 09:18Z, each on claude/s796n-lookup-<college>: Coalinga 48956794219 (read and landed, see hunt-programs-coalinga-land-waits-on-4634-s796n), North Orange Continuing Education 48956789559 (nothing to read, see hunt-programs-noce-lookup-off-on-runner-s796n), Allan Hancock 48956798867, Butte 48956803294, Irvine Valley 48956957008 and Rio Hondo 48956962026 (curriQunet catalogs last captured before #4437; in flight at the close). The next firing reads each preview's would_extract list."
+   "recheck_note": "S796n, 2026-12-12 (the 09:12Z firing): San Diego Miramar's capture 48951489811 finished (171 of 171 pages, self-test 112 of 116, 0 false): the lookup found 14 of 22 programs and the preview lists 14 to read (12 found by lookup with no filed list, plus 05088 Paralegal and 39433 300-Hour Registered Yoga Teacher as rereads). Paid read 48957911682 was sent at 09:29Z on the same branch, only= the 14 (about $1 on the estimate); it captures afresh, about 70 minutes, and was in flight at the close. Next: read what it filed, run keep-better with a live read of checked rows, step=load only= the new ones, step=reread force= the run for the two rereads, then a land pull request (it will move the same pinned tests #4634 moved). San Diego City's capture 48951493431 finished at about 10:00Z (228 of 228 pages; the lookup found 4 of 12: 05238, 05286, 05287, 09476); paid read 48961000950 (only= the 4, sources_from=48951493431, $0.31) filed 4 and load 48961273500 inserted 4 of 4 (176 rows live at 10:09Z); draft #4639 carries them (hunt-programs-coalinga-land-waits-on-4634-s796n). Six more free captures were sent at 09:16Z to 09:18Z, each on claude/s796n-lookup-<college>: Coalinga 48956794219 (read and landed, see hunt-programs-coalinga-land-waits-on-4634-s796n), North Orange Continuing Education 48956789559 (nothing to read, see hunt-programs-noce-lookup-off-on-runner-s796n), Allan Hancock 48956798867, Butte 48956803294, Irvine Valley 48956957008 and Rio Hondo 48956962026 (curriQunet catalogs last captured before #4437; in flight at the close). The next firing reads each preview's would_extract list."
   },
   {
    "actions": [
@@ -5685,8 +5685,8 @@
    "key": "hunt-programs-coalinga-land-waits-on-4634-s796n",
    "kind": "unlanded_branch",
    "college": "Coalinga College",
-   "source": "Draft pull request #4637 (claude/s796n-lookup-coalinga): capture 48956794219, paid read 48957742118 ($0.78), load 48958617689, reread 48958893443",
-   "reason": "Coalinga's rows are live (57 at 09:40Z on 2026-12-12: 07957 and 43642 inserted, 8 unchecked rows replaced by rereads keep-better kept), and the records and both receipts sit on a draft pull request. It is a draft because the capture carries the title-and-award lookup for the first time at Coalinga, so the pinned tests #4634 is moving (tests/program_requirements_found_pages_s748_test.py and its neighbors) will move again here, and two pull requests cannot both edit one pin. It leaves when #4634 has merged and this branch has taken main once, pinned the tests again, rebuilt kb/status/program_ladders/coalinga.json, kb/status/program_certs/coalinga.json and kb/status/local_subject_recommendations.json, gone green and merged.",
+   "source": "Draft pull request #4637 (claude/s796n-lookup-coalinga): capture 48956794219, paid read 48957742118 ($0.78), load 48958617689, reread 48958893443; draft pull request #4639 (San Diego City)",
+   "reason": "Coalinga's rows are live (57 at 09:40Z on 2026-12-12: 07957 and 43642 inserted, 8 unchecked rows replaced by rereads keep-better kept), and the records and both receipts sit on a draft pull request. It is a draft because the capture carries the title-and-award lookup for the first time at Coalinga, so the pinned tests #4634 is moving (tests/program_requirements_found_pages_s748_test.py and its neighbors) will move again here, and two pull requests cannot both edit one pin. It leaves when #4634 has merged and this branch has taken main once, pinned the tests again, rebuilt kb/status/program_ladders/coalinga.json, kb/status/program_certs/coalinga.json and kb/status/local_subject_recommendations.json, gone green and merged. San Diego City's draft #4639 (claude/s796n-lookup-sdcity: capture 48951493431, read 48961000950, load 48961273500, 4 inserted, 176 rows live at 10:09Z) waits the same way and leaves with it: after #4634 and #4637, take main once, pin again, rebuild san_diego_city's status files.",
    "examples": [
     "07957 Health Science: General (A.S.): found by the lookup, 19 to 20 units, live",
     "19023 Liberal Arts: Social & Behavioral Science: the reread covers its whole list (share 1.0 against 0.909)",
@@ -5694,10 +5694,10 @@
    ],
    "owner": "The CPL queue (nightly)",
    "frees": {
-    "n": 2,
+    "n": 6,
     "what": "programs"
    },
-   "leaves_when": "#4637 merges"
+   "leaves_when": "#4637 and #4639 merge"
   },
   {
    "actions": [
