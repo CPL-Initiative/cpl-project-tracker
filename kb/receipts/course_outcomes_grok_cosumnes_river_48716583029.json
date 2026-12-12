@@ -1,0 +1,5428 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "grok_cosumnes_river",
+ "load_run": "48716583029",
+ "reads": [
+  "kb/course_outcomes/grok_cosumnes_river/read_20261210185101_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "posted": 900,
+ "inserted": 900,
+ "kept": 0,
+ "skipped": 0,
+ "skipped_rows": [],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 135719,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ACCT 101"
+  },
+  {
+   "id": 135720,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ACCT 103"
+  },
+  {
+   "id": 135721,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ACCT 104"
+  },
+  {
+   "id": 135722,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ACCT 107"
+  },
+  {
+   "id": 135723,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ACCT 111"
+  },
+  {
+   "id": 135724,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ACCT 121"
+  },
+  {
+   "id": 135725,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ACCT 123"
+  },
+  {
+   "id": 135726,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ACCT 128"
+  },
+  {
+   "id": 135727,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ACCT 153"
+  },
+  {
+   "id": 135728,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ACCT 160"
+  },
+  {
+   "id": 135729,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ACCT 301"
+  },
+  {
+   "id": 135730,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ACCT 311"
+  },
+  {
+   "id": 135731,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ACCT 341"
+  },
+  {
+   "id": 135732,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ACCT 498"
+  },
+  {
+   "id": 135733,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ADT 300"
+  },
+  {
+   "id": 135734,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ADT 302"
+  },
+  {
+   "id": 135735,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ADT 310"
+  },
+  {
+   "id": 135736,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ADT 314"
+  },
+  {
+   "id": 135737,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ADT 320"
+  },
+  {
+   "id": 135738,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ADT 322"
+  },
+  {
+   "id": 135739,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ADT 324"
+  },
+  {
+   "id": 135740,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ADT 326"
+  },
+  {
+   "id": 135741,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AGB 300"
+  },
+  {
+   "id": 135742,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AGB 310"
+  },
+  {
+   "id": 135743,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AGB 320"
+  },
+  {
+   "id": 135744,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AGB 321"
+  },
+  {
+   "id": 135745,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AGB 330"
+  },
+  {
+   "id": 135746,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AGB 331"
+  },
+  {
+   "id": 135747,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AH 108"
+  },
+  {
+   "id": 135748,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AH 120"
+  },
+  {
+   "id": 135749,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AH 124"
+  },
+  {
+   "id": 135750,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AH 311"
+  },
+  {
+   "id": 135751,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AH 498"
+  },
+  {
+   "id": 135752,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 130"
+  },
+  {
+   "id": 135753,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 131"
+  },
+  {
+   "id": 135754,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 133"
+  },
+  {
+   "id": 135755,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 134"
+  },
+  {
+   "id": 135756,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 135"
+  },
+  {
+   "id": 135757,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 136"
+  },
+  {
+   "id": 135758,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 137"
+  },
+  {
+   "id": 135759,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 138"
+  },
+  {
+   "id": 135760,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 300"
+  },
+  {
+   "id": 135761,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 301"
+  },
+  {
+   "id": 135762,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 303"
+  },
+  {
+   "id": 135763,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 304"
+  },
+  {
+   "id": 135764,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 306"
+  },
+  {
+   "id": 135765,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 310"
+  },
+  {
+   "id": 135766,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 314"
+  },
+  {
+   "id": 135767,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 316"
+  },
+  {
+   "id": 135768,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 321"
+  },
+  {
+   "id": 135769,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 322"
+  },
+  {
+   "id": 135770,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 324"
+  },
+  {
+   "id": 135771,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 326"
+  },
+  {
+   "id": 135772,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 328"
+  },
+  {
+   "id": 135773,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 330"
+  },
+  {
+   "id": 135774,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 332"
+  },
+  {
+   "id": 135775,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 340"
+  },
+  {
+   "id": 135776,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 370"
+  },
+  {
+   "id": 135777,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 371"
+  },
+  {
+   "id": 135778,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 372"
+  },
+  {
+   "id": 135779,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 374"
+  },
+  {
+   "id": 135780,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 375"
+  },
+  {
+   "id": 135781,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 376"
+  },
+  {
+   "id": 135782,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 378"
+  },
+  {
+   "id": 135783,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 379"
+  },
+  {
+   "id": 135784,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 381"
+  },
+  {
+   "id": 135785,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 382"
+  },
+  {
+   "id": 135786,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 383"
+  },
+  {
+   "id": 135787,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 385"
+  },
+  {
+   "id": 135788,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "AMT 498"
+  },
+  {
+   "id": 135789,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ANSC 300"
+  },
+  {
+   "id": 135790,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ANSC 301"
+  },
+  {
+   "id": 135791,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ANSC 302"
+  },
+  {
+   "id": 135792,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ANSC 303"
+  },
+  {
+   "id": 135793,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ANSC 304"
+  },
+  {
+   "id": 135794,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ANSC 305"
+  },
+  {
+   "id": 135795,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ANSC 306"
+  },
+  {
+   "id": 135796,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ANSC 307"
+  },
+  {
+   "id": 135797,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ANSC 498"
+  },
+  {
+   "id": 135798,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ANTH 300"
+  },
+  {
+   "id": 135799,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ANTH 301"
+  },
+  {
+   "id": 135800,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ANTH 303"
+  },
+  {
+   "id": 135801,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ANTH 310"
+  },
+  {
+   "id": 135802,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ANTH 313"
+  },
+  {
+   "id": 135803,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ANTH 316"
+  },
+  {
+   "id": 135804,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ANTH 323"
+  },
+  {
+   "id": 135805,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ANTH 324"
+  },
+  {
+   "id": 135806,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ANTH 331"
+  },
+  {
+   "id": 135807,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ANTH 332"
+  },
+  {
+   "id": 135808,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ANTH 334"
+  },
+  {
+   "id": 135809,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ANTH 336"
+  },
+  {
+   "id": 135810,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ANTH 341"
+  },
+  {
+   "id": 135811,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ANTH 374"
+  },
+  {
+   "id": 135812,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ANTH 480"
+  },
+  {
+   "id": 135813,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ANTH 482"
+  },
+  {
+   "id": 135814,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ANTH 495"
+  },
+  {
+   "id": 135815,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ARCH 300"
+  },
+  {
+   "id": 135816,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ARCH 310"
+  },
+  {
+   "id": 135817,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ARCH 320"
+  },
+  {
+   "id": 135818,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ARCH 321"
+  },
+  {
+   "id": 135819,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ARCH 322"
+  },
+  {
+   "id": 135820,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ARCH 325"
+  },
+  {
+   "id": 135821,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ARCH 326"
+  },
+  {
+   "id": 135822,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ARCH 329"
+  },
+  {
+   "id": 135823,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ARCH 330"
+  },
+  {
+   "id": 135824,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ARCH 332"
+  },
+  {
+   "id": 135825,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ARCH 334"
+  },
+  {
+   "id": 135826,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ARCH 342"
+  },
+  {
+   "id": 135827,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ART 300"
+  },
+  {
+   "id": 135828,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ART 301"
+  },
+  {
+   "id": 135829,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ART 302"
+  },
+  {
+   "id": 135830,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ART 304"
+  },
+  {
+   "id": 135831,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ART 305"
+  },
+  {
+   "id": 135832,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ART 312"
+  },
+  {
+   "id": 135833,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ART 320"
+  },
+  {
+   "id": 135834,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ART 323"
+  },
+  {
+   "id": 135835,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ART 324"
+  },
+  {
+   "id": 135836,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ART 325"
+  },
+  {
+   "id": 135837,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ART 327"
+  },
+  {
+   "id": 135838,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ART 328"
+  },
+  {
+   "id": 135839,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ART 330"
+  },
+  {
+   "id": 135840,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ART 336"
+  },
+  {
+   "id": 135841,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ART 337"
+  },
+  {
+   "id": 135842,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ART 338"
+  },
+  {
+   "id": 135843,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ART 361"
+  },
+  {
+   "id": 135844,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ART 362"
+  },
+  {
+   "id": 135845,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ART 364"
+  },
+  {
+   "id": 135846,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ART 370"
+  },
+  {
+   "id": 135847,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ART 372"
+  },
+  {
+   "id": 135848,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ART 394"
+  },
+  {
+   "id": 135849,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ART 395"
+  },
+  {
+   "id": 135850,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ART 396"
+  },
+  {
+   "id": 135851,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ART 402"
+  },
+  {
+   "id": 135852,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ART 404"
+  },
+  {
+   "id": 135853,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ART 430"
+  },
+  {
+   "id": 135854,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ART 443"
+  },
+  {
+   "id": 135855,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ART 494"
+  },
+  {
+   "id": 135856,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ARTH 300"
+  },
+  {
+   "id": 135857,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ARTH 307"
+  },
+  {
+   "id": 135858,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ARTH 309"
+  },
+  {
+   "id": 135859,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ARTH 311"
+  },
+  {
+   "id": 135860,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ARTH 312"
+  },
+  {
+   "id": 135861,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ARTH 324"
+  },
+  {
+   "id": 135862,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ARTH 325"
+  },
+  {
+   "id": 135863,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ARTH 328"
+  },
+  {
+   "id": 135864,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ARTH 332"
+  },
+  {
+   "id": 135865,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ARTH 333"
+  },
+  {
+   "id": 135866,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 135867,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ARTNM 324"
+  },
+  {
+   "id": 135868,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ARTNM 420"
+  },
+  {
+   "id": 135869,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ASTR C1001"
+  },
+  {
+   "id": 135870,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ASTR C1001L"
+  },
+  {
+   "id": 135871,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BIOL 102"
+  },
+  {
+   "id": 135872,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BIOL 302"
+  },
+  {
+   "id": 135873,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BIOL 342"
+  },
+  {
+   "id": 135874,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BIOL 350"
+  },
+  {
+   "id": 135875,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BIOL 352"
+  },
+  {
+   "id": 135876,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BIOL 400"
+  },
+  {
+   "id": 135877,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BIOL 410"
+  },
+  {
+   "id": 135878,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BIOL 420"
+  },
+  {
+   "id": 135879,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BIOL 430"
+  },
+  {
+   "id": 135880,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BIOL 431"
+  },
+  {
+   "id": 135881,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BIOL 440"
+  },
+  {
+   "id": 135882,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BIOL 485"
+  },
+  {
+   "id": 135883,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BIOL C1001"
+  },
+  {
+   "id": 135884,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BIOL C1001L"
+  },
+  {
+   "id": 135885,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BIT 100"
+  },
+  {
+   "id": 135886,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BIT 101"
+  },
+  {
+   "id": 135887,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BIT 102"
+  },
+  {
+   "id": 135888,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BIT 104"
+  },
+  {
+   "id": 135889,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BIT 106"
+  },
+  {
+   "id": 135890,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BIT 112"
+  },
+  {
+   "id": 135891,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BIT 120"
+  },
+  {
+   "id": 135892,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BIT 121"
+  },
+  {
+   "id": 135893,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BIT 130"
+  },
+  {
+   "id": 135894,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BIT 140"
+  },
+  {
+   "id": 135895,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BIT 141"
+  },
+  {
+   "id": 135896,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BIT 150"
+  },
+  {
+   "id": 135897,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BIT 154"
+  },
+  {
+   "id": 135898,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BUS 100"
+  },
+  {
+   "id": 135899,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BUS 105"
+  },
+  {
+   "id": 135900,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BUS 215"
+  },
+  {
+   "id": 135901,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BUS 300"
+  },
+  {
+   "id": 135902,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BUS 310"
+  },
+  {
+   "id": 135903,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BUS 320"
+  },
+  {
+   "id": 135904,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BUS 330"
+  },
+  {
+   "id": 135905,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BUS 340"
+  },
+  {
+   "id": 135906,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BUS 345"
+  },
+  {
+   "id": 135907,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BUS 350"
+  },
+  {
+   "id": 135908,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BUS 495"
+  },
+  {
+   "id": 135909,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "BUS 498"
+  },
+  {
+   "id": 135910,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CAM 300"
+  },
+  {
+   "id": 135911,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CAM 301"
+  },
+  {
+   "id": 135912,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CAM 306"
+  },
+  {
+   "id": 135913,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CAM 310"
+  },
+  {
+   "id": 135914,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CAM 316"
+  },
+  {
+   "id": 135915,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CAM 321"
+  },
+  {
+   "id": 135916,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CAM 332"
+  },
+  {
+   "id": 135917,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CAM 498"
+  },
+  {
+   "id": 135918,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CHEM 300"
+  },
+  {
+   "id": 135919,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CHEM 305"
+  },
+  {
+   "id": 135920,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CHEM 306"
+  },
+  {
+   "id": 135921,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CHEM 309"
+  },
+  {
+   "id": 135922,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CHEM 400"
+  },
+  {
+   "id": 135923,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CHEM 401"
+  },
+  {
+   "id": 135924,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CHEM 420"
+  },
+  {
+   "id": 135925,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CHEM 421"
+  },
+  {
+   "id": 135926,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISA 126"
+  },
+  {
+   "id": 135927,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISA 305"
+  },
+  {
+   "id": 135928,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISA 306"
+  },
+  {
+   "id": 135929,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISA 315"
+  },
+  {
+   "id": 135930,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISA 316"
+  },
+  {
+   "id": 135931,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISA 320"
+  },
+  {
+   "id": 135932,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISA 321"
+  },
+  {
+   "id": 135933,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISA 340"
+  },
+  {
+   "id": 135934,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISC 302"
+  },
+  {
+   "id": 135935,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISC 305"
+  },
+  {
+   "id": 135936,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISC 306"
+  },
+  {
+   "id": 135937,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISC 308"
+  },
+  {
+   "id": 135938,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISC 310"
+  },
+  {
+   "id": 135939,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISC 323"
+  },
+  {
+   "id": 135940,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISC 324"
+  },
+  {
+   "id": 135941,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISC 356"
+  },
+  {
+   "id": 135942,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISC 360"
+  },
+  {
+   "id": 135943,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISC 498"
+  },
+  {
+   "id": 135944,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISN 300"
+  },
+  {
+   "id": 135945,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISN 301"
+  },
+  {
+   "id": 135946,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISN 303"
+  },
+  {
+   "id": 135947,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISN 304"
+  },
+  {
+   "id": 135948,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISN 341"
+  },
+  {
+   "id": 135949,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISN 342"
+  },
+  {
+   "id": 135950,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISN 490"
+  },
+  {
+   "id": 135951,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISP 300"
+  },
+  {
+   "id": 135952,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISP 310"
+  },
+  {
+   "id": 135953,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISP 350"
+  },
+  {
+   "id": 135954,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISP 351"
+  },
+  {
+   "id": 135955,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISP 352"
+  },
+  {
+   "id": 135956,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISP 353"
+  },
+  {
+   "id": 135957,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISP 354"
+  },
+  {
+   "id": 135958,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISP 356"
+  },
+  {
+   "id": 135959,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISP 360"
+  },
+  {
+   "id": 135960,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISP 370"
+  },
+  {
+   "id": 135961,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISP 400"
+  },
+  {
+   "id": 135962,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISP 401"
+  },
+  {
+   "id": 135963,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISP 402"
+  },
+  {
+   "id": 135964,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISP 405"
+  },
+  {
+   "id": 135965,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISP 430"
+  },
+  {
+   "id": 135966,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISP 440"
+  },
+  {
+   "id": 135967,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISS 300"
+  },
+  {
+   "id": 135968,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISS 310"
+  },
+  {
+   "id": 135969,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISS 315"
+  },
+  {
+   "id": 135970,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISS 316"
+  },
+  {
+   "id": 135971,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISS 321"
+  },
+  {
+   "id": 135972,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISS 327"
+  },
+  {
+   "id": 135973,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISS 350"
+  },
+  {
+   "id": 135974,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISS 353"
+  },
+  {
+   "id": 135975,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISS 360"
+  },
+  {
+   "id": 135976,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISW 300"
+  },
+  {
+   "id": 135977,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISW 304"
+  },
+  {
+   "id": 135978,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISW 308"
+  },
+  {
+   "id": 135979,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISW 310"
+  },
+  {
+   "id": 135980,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISW 321"
+  },
+  {
+   "id": 135981,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISW 350"
+  },
+  {
+   "id": 135982,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISW 355"
+  },
+  {
+   "id": 135983,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISW 375"
+  },
+  {
+   "id": 135984,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISW 400"
+  },
+  {
+   "id": 135985,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISW 402"
+  },
+  {
+   "id": 135986,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISW 410"
+  },
+  {
+   "id": 135987,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISW 440"
+  },
+  {
+   "id": 135988,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CMT 112"
+  },
+  {
+   "id": 135989,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CMT 120"
+  },
+  {
+   "id": 135990,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CMT 134"
+  },
+  {
+   "id": 135991,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CMT 136"
+  },
+  {
+   "id": 135992,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CMT 300"
+  },
+  {
+   "id": 135993,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CMT 310"
+  },
+  {
+   "id": 135994,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CMT 313"
+  },
+  {
+   "id": 135995,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "COMM 311"
+  },
+  {
+   "id": 135996,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "COMM 315"
+  },
+  {
+   "id": 135997,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "COMM 325"
+  },
+  {
+   "id": 135998,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "COMM 331"
+  },
+  {
+   "id": 135999,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "COMM 341"
+  },
+  {
+   "id": 136000,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "COMM 361"
+  },
+  {
+   "id": 136001,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "COMM 363"
+  },
+  {
+   "id": 136002,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "COMM 480"
+  },
+  {
+   "id": 136003,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "COMM 482"
+  },
+  {
+   "id": 136004,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 136005,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 136006,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CONST 102"
+  },
+  {
+   "id": 136007,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CONST 103"
+  },
+  {
+   "id": 136008,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CONST 105"
+  },
+  {
+   "id": 136009,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CONST 106"
+  },
+  {
+   "id": 136010,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CONST 107"
+  },
+  {
+   "id": 136011,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CONST 108"
+  },
+  {
+   "id": 136012,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CONST 143"
+  },
+  {
+   "id": 136013,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CONST 145"
+  },
+  {
+   "id": 136014,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "DANCE 310"
+  },
+  {
+   "id": 136015,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "DANCE 351"
+  },
+  {
+   "id": 136016,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "DANCE 386"
+  },
+  {
+   "id": 136017,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "DEAF 310"
+  },
+  {
+   "id": 136018,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "DEAF 311"
+  },
+  {
+   "id": 136019,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "DEAF 312"
+  },
+  {
+   "id": 136020,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "DEAF 314"
+  },
+  {
+   "id": 136021,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "DEAF 316"
+  },
+  {
+   "id": 136022,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "DEAF 351"
+  },
+  {
+   "id": 136023,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "DEAF 352"
+  },
+  {
+   "id": 136024,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "DEAF 354"
+  },
+  {
+   "id": 136025,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "DEAF 360"
+  },
+  {
+   "id": 136026,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "DEAF 380"
+  },
+  {
+   "id": 136027,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ECE 300"
+  },
+  {
+   "id": 136028,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ECE 307"
+  },
+  {
+   "id": 136029,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ECE 312"
+  },
+  {
+   "id": 136030,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ECE 314"
+  },
+  {
+   "id": 136031,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ECE 320"
+  },
+  {
+   "id": 136032,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ECE 321"
+  },
+  {
+   "id": 136033,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ECE 322"
+  },
+  {
+   "id": 136034,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ECE 326"
+  },
+  {
+   "id": 136035,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ECE 330"
+  },
+  {
+   "id": 136036,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ECE 331"
+  },
+  {
+   "id": 136037,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ECE 342"
+  },
+  {
+   "id": 136038,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ECE 343"
+  },
+  {
+   "id": 136039,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ECE 350"
+  },
+  {
+   "id": 136040,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ECE 356"
+  },
+  {
+   "id": 136041,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ECE 361"
+  },
+  {
+   "id": 136042,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ECE 365"
+  },
+  {
+   "id": 136043,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ECE 402"
+  },
+  {
+   "id": 136044,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ECE 404"
+  },
+  {
+   "id": 136045,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ECE 415"
+  },
+  {
+   "id": 136046,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ECE 420"
+  },
+  {
+   "id": 136047,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ECE 422"
+  },
+  {
+   "id": 136048,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ECE 424"
+  },
+  {
+   "id": 136049,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ECE 430"
+  },
+  {
+   "id": 136050,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ECON 100"
+  },
+  {
+   "id": 136051,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ECON 300"
+  },
+  {
+   "id": 136052,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ECON 306"
+  },
+  {
+   "id": 136053,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ECON 310"
+  },
+  {
+   "id": 136054,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ECON 320"
+  },
+  {
+   "id": 136055,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 136056,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 136057,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "EMT 109"
+  },
+  {
+   "id": 136058,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "EMT 115"
+  },
+  {
+   "id": 136059,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "EMT 116"
+  },
+  {
+   "id": 136060,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "EMT 117"
+  },
+  {
+   "id": 136061,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGCW 400"
+  },
+  {
+   "id": 136062,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGCW 410"
+  },
+  {
+   "id": 136063,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGCW 420"
+  },
+  {
+   "id": 136064,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGCW 430"
+  },
+  {
+   "id": 136065,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGCW 452"
+  },
+  {
+   "id": 136066,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGED 305"
+  },
+  {
+   "id": 136067,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGED 320"
+  },
+  {
+   "id": 136068,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGL 301"
+  },
+  {
+   "id": 136069,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGL 330"
+  },
+  {
+   "id": 136070,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGL 331"
+  },
+  {
+   "id": 136071,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGL 341"
+  },
+  {
+   "id": 136072,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 136073,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGL C1000H"
+  },
+  {
+   "id": 136074,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 136075,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGLT 303"
+  },
+  {
+   "id": 136076,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGLT 310"
+  },
+  {
+   "id": 136077,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGLT 311"
+  },
+  {
+   "id": 136078,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGLT 320"
+  },
+  {
+   "id": 136079,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGLT 321"
+  },
+  {
+   "id": 136080,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGLT 330"
+  },
+  {
+   "id": 136081,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGLT 335"
+  },
+  {
+   "id": 136082,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGLT 336"
+  },
+  {
+   "id": 136083,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGLT 340"
+  },
+  {
+   "id": 136084,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGLT 341"
+  },
+  {
+   "id": 136085,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGLT 343"
+  },
+  {
+   "id": 136086,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGLT 345"
+  },
+  {
+   "id": 136087,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGLT 360"
+  },
+  {
+   "id": 136088,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGLT 365"
+  },
+  {
+   "id": 136089,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGLT 370"
+  },
+  {
+   "id": 136090,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGLT 402"
+  },
+  {
+   "id": 136091,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGLT 488"
+  },
+  {
+   "id": 136092,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGR 304"
+  },
+  {
+   "id": 136093,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGR 312"
+  },
+  {
+   "id": 136094,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGR 400"
+  },
+  {
+   "id": 136095,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGR 412"
+  },
+  {
+   "id": 136096,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGR 420"
+  },
+  {
+   "id": 136097,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGRD 310"
+  },
+  {
+   "id": 136098,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ETHNS 300"
+  },
+  {
+   "id": 136099,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ETHNS 320"
+  },
+  {
+   "id": 136100,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ETHNS 330"
+  },
+  {
+   "id": 136101,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ETHNS 344"
+  },
+  {
+   "id": 136102,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ETHNS 350"
+  },
+  {
+   "id": 136103,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ETHNS 360"
+  },
+  {
+   "id": 136104,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FCS 324"
+  },
+  {
+   "id": 136105,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FFS 1541"
+  },
+  {
+   "id": 136106,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FIRE 1760"
+  },
+  {
+   "id": 136107,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FIRE 1809"
+  },
+  {
+   "id": 136108,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FIRE 1872"
+  },
+  {
+   "id": 136109,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FIRE 1885"
+  },
+  {
+   "id": 136110,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FITNS 306"
+  },
+  {
+   "id": 136111,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FITNS 320"
+  },
+  {
+   "id": 136112,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FITNS 324"
+  },
+  {
+   "id": 136113,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FITNS 326"
+  },
+  {
+   "id": 136114,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FITNS 328"
+  },
+  {
+   "id": 136115,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FITNS 331"
+  },
+  {
+   "id": 136116,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FITNS 348"
+  },
+  {
+   "id": 136117,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FITNS 352"
+  },
+  {
+   "id": 136118,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FITNS 380"
+  },
+  {
+   "id": 136119,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FITNS 381"
+  },
+  {
+   "id": 136120,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FITNS 384"
+  },
+  {
+   "id": 136121,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FITNS 390"
+  },
+  {
+   "id": 136122,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FITNS 393"
+  },
+  {
+   "id": 136123,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FITNS 401"
+  },
+  {
+   "id": 136124,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FITNS 406"
+  },
+  {
+   "id": 136125,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FITNS 407"
+  },
+  {
+   "id": 136126,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FITNS 440"
+  },
+  {
+   "id": 136127,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FITNS 441"
+  },
+  {
+   "id": 136128,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FITNS 444"
+  },
+  {
+   "id": 136129,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FMS 300"
+  },
+  {
+   "id": 136130,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FMS 305"
+  },
+  {
+   "id": 136131,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FMS 307"
+  },
+  {
+   "id": 136132,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FMS 310"
+  },
+  {
+   "id": 136133,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FMS 320"
+  },
+  {
+   "id": 136134,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FMS 321"
+  },
+  {
+   "id": 136135,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FMS 488"
+  },
+  {
+   "id": 136136,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FMS 489"
+  },
+  {
+   "id": 136137,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FT 110"
+  },
+  {
+   "id": 136138,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FT 130"
+  },
+  {
+   "id": 136139,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FT 170"
+  },
+  {
+   "id": 136140,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FT 180"
+  },
+  {
+   "id": 136141,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FT 190"
+  },
+  {
+   "id": 136142,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FT 210"
+  },
+  {
+   "id": 136143,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FT 211"
+  },
+  {
+   "id": 136144,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FT 212"
+  },
+  {
+   "id": 136145,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FT 300"
+  },
+  {
+   "id": 136146,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FT 301"
+  },
+  {
+   "id": 136147,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FT 302"
+  },
+  {
+   "id": 136148,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FT 303"
+  },
+  {
+   "id": 136149,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FT 304"
+  },
+  {
+   "id": 136150,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FT 305"
+  },
+  {
+   "id": 136151,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FT 320"
+  },
+  {
+   "id": 136152,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "FT 498"
+  },
+  {
+   "id": 136153,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "GEOG 300"
+  },
+  {
+   "id": 136154,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "GEOG 301"
+  },
+  {
+   "id": 136155,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "GEOG 302"
+  },
+  {
+   "id": 136156,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "GEOG 305"
+  },
+  {
+   "id": 136157,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "GEOG 306"
+  },
+  {
+   "id": 136158,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "GEOG 310"
+  },
+  {
+   "id": 136159,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "GEOG 320"
+  },
+  {
+   "id": 136160,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "GEOG 322"
+  },
+  {
+   "id": 136161,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "GEOG 331"
+  },
+  {
+   "id": 136162,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "GEOG 335"
+  },
+  {
+   "id": 136163,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "GEOG 391"
+  },
+  {
+   "id": 136164,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "GEOG 392"
+  },
+  {
+   "id": 136165,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "GEOG 393"
+  },
+  {
+   "id": 136166,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "GEOG 394"
+  },
+  {
+   "id": 136167,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "GEOL 300"
+  },
+  {
+   "id": 136168,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "GEOL 301"
+  },
+  {
+   "id": 136169,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "GEOL 305"
+  },
+  {
+   "id": 136170,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "GEOL 306"
+  },
+  {
+   "id": 136171,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "GEOL 310"
+  },
+  {
+   "id": 136172,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "GEOL 311"
+  },
+  {
+   "id": 136173,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "GEOL 330"
+  },
+  {
+   "id": 136174,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "GEOL 390"
+  },
+  {
+   "id": 136175,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HEED 300"
+  },
+  {
+   "id": 136176,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HIST 301"
+  },
+  {
+   "id": 136177,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HIST 302"
+  },
+  {
+   "id": 136178,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HIST 307"
+  },
+  {
+   "id": 136179,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HIST 308"
+  },
+  {
+   "id": 136180,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HIST 314"
+  },
+  {
+   "id": 136181,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HIST 320"
+  },
+  {
+   "id": 136182,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HIST 321"
+  },
+  {
+   "id": 136183,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HIST 331"
+  },
+  {
+   "id": 136184,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HIST 344"
+  },
+  {
+   "id": 136185,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HIST 360"
+  },
+  {
+   "id": 136186,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HIST 364"
+  },
+  {
+   "id": 136187,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HIST 365"
+  },
+  {
+   "id": 136188,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HIST 370"
+  },
+  {
+   "id": 136189,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HIST 371"
+  },
+  {
+   "id": 136190,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HIST 373"
+  },
+  {
+   "id": 136191,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HIST 380"
+  },
+  {
+   "id": 136192,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HIST 485"
+  },
+  {
+   "id": 136193,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 136194,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 136195,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HIT 100"
+  },
+  {
+   "id": 136196,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HIT 102"
+  },
+  {
+   "id": 136197,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HIT 110"
+  },
+  {
+   "id": 136198,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HIT 120"
+  },
+  {
+   "id": 136199,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HIT 122"
+  },
+  {
+   "id": 136200,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HIT 123"
+  },
+  {
+   "id": 136201,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HIT 140"
+  },
+  {
+   "id": 136202,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HIT 150"
+  },
+  {
+   "id": 136203,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HIT 160"
+  },
+  {
+   "id": 136204,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HIT 170"
+  },
+  {
+   "id": 136205,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HIT 176"
+  },
+  {
+   "id": 136206,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HORT 105"
+  },
+  {
+   "id": 136207,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HORT 300"
+  },
+  {
+   "id": 136208,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HORT 302"
+  },
+  {
+   "id": 136209,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HORT 303"
+  },
+  {
+   "id": 136210,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HORT 305"
+  },
+  {
+   "id": 136211,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HORT 306"
+  },
+  {
+   "id": 136212,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HORT 307"
+  },
+  {
+   "id": 136213,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HORT 312"
+  },
+  {
+   "id": 136214,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HORT 313"
+  },
+  {
+   "id": 136215,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HORT 320"
+  },
+  {
+   "id": 136216,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HORT 324"
+  },
+  {
+   "id": 136217,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HORT 340"
+  },
+  {
+   "id": 136218,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HORT 350"
+  },
+  {
+   "id": 136219,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HORT 351"
+  },
+  {
+   "id": 136220,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HORT 353"
+  },
+  {
+   "id": 136221,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HORT 360"
+  },
+  {
+   "id": 136222,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HORT 495"
+  },
+  {
+   "id": 136223,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HORT 498"
+  },
+  {
+   "id": 136224,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HSER 300"
+  },
+  {
+   "id": 136225,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HSER 302"
+  },
+  {
+   "id": 136226,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HSER 340"
+  },
+  {
+   "id": 136227,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HSER 341"
+  },
+  {
+   "id": 136228,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HSER 342"
+  },
+  {
+   "id": 136229,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HSER 350"
+  },
+  {
+   "id": 136230,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HSER 360"
+  },
+  {
+   "id": 136231,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HSER 362"
+  },
+  {
+   "id": 136232,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HSER 364"
+  },
+  {
+   "id": 136233,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HSER 498"
+  },
+  {
+   "id": 136234,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HUM 300"
+  },
+  {
+   "id": 136235,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HUM 301"
+  },
+  {
+   "id": 136236,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HUM 310"
+  },
+  {
+   "id": 136237,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HUM 320"
+  },
+  {
+   "id": 136238,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HUM 324"
+  },
+  {
+   "id": 136239,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HUM 331"
+  },
+  {
+   "id": 136240,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HUM 332"
+  },
+  {
+   "id": 136241,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HUM 339"
+  },
+  {
+   "id": 136242,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HUM 370"
+  },
+  {
+   "id": 136243,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "JOUR 300"
+  },
+  {
+   "id": 136244,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "JOUR 301"
+  },
+  {
+   "id": 136245,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "JOUR 310"
+  },
+  {
+   "id": 136246,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "JOUR 320"
+  },
+  {
+   "id": 136247,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "JOUR 340"
+  },
+  {
+   "id": 136248,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "JOUR 351"
+  },
+  {
+   "id": 136249,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "JOUR 404"
+  },
+  {
+   "id": 136250,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "JOUR 410"
+  },
+  {
+   "id": 136251,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "JOUR 411"
+  },
+  {
+   "id": 136252,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "KINES 300"
+  },
+  {
+   "id": 136253,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "KINES 301"
+  },
+  {
+   "id": 136254,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "KINES 304"
+  },
+  {
+   "id": 136255,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "KINES 308"
+  },
+  {
+   "id": 136256,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "KINES 416"
+  },
+  {
+   "id": 136257,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "KINES 455"
+  },
+  {
+   "id": 136258,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "KINES 460"
+  },
+  {
+   "id": 136259,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MAT 300"
+  },
+  {
+   "id": 136260,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MAT 301"
+  },
+  {
+   "id": 136261,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MATH 300"
+  },
+  {
+   "id": 136262,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MATH 310"
+  },
+  {
+   "id": 136263,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MATH 311"
+  },
+  {
+   "id": 136264,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MATH 333"
+  },
+  {
+   "id": 136265,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MATH 335"
+  },
+  {
+   "id": 136266,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MATH 341"
+  },
+  {
+   "id": 136267,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MATH 343"
+  },
+  {
+   "id": 136268,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MATH 355"
+  },
+  {
+   "id": 136269,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MATH 356"
+  },
+  {
+   "id": 136270,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MATH 370"
+  },
+  {
+   "id": 136271,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MATH 372"
+  },
+  {
+   "id": 136272,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MATH 373"
+  },
+  {
+   "id": 136273,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MATH 375"
+  },
+  {
+   "id": 136274,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MATH 384"
+  },
+  {
+   "id": 136275,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MATH 400"
+  },
+  {
+   "id": 136276,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MATH 401"
+  },
+  {
+   "id": 136277,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MATH 402"
+  },
+  {
+   "id": 136278,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MATH 410"
+  },
+  {
+   "id": 136279,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MATH 420"
+  },
+  {
+   "id": 136280,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MEDA 100"
+  },
+  {
+   "id": 136281,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MEDA 105"
+  },
+  {
+   "id": 136282,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MEDA 110"
+  },
+  {
+   "id": 136283,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MEDA 124"
+  },
+  {
+   "id": 136284,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MEDA 140"
+  },
+  {
+   "id": 136285,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MEDA 145"
+  },
+  {
+   "id": 136286,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MEDA 230"
+  },
+  {
+   "id": 136287,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MGMT 308"
+  },
+  {
+   "id": 136288,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MGMT 362"
+  },
+  {
+   "id": 136289,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MGMT 372"
+  },
+  {
+   "id": 136290,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MGMT 495"
+  },
+  {
+   "id": 136291,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MGMT 498"
+  },
+  {
+   "id": 136292,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MKT 300"
+  },
+  {
+   "id": 136293,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MKT 310"
+  },
+  {
+   "id": 136294,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MKT 312"
+  },
+  {
+   "id": 136295,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MKT 314"
+  },
+  {
+   "id": 136296,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MKT 330"
+  },
+  {
+   "id": 136297,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MKT 495"
+  },
+  {
+   "id": 136298,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MKT 498"
+  },
+  {
+   "id": 136299,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUFHL 300"
+  },
+  {
+   "id": 136300,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUFHL 308"
+  },
+  {
+   "id": 136301,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUFHL 310"
+  },
+  {
+   "id": 136302,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUFHL 311"
+  },
+  {
+   "id": 136303,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUFHL 315"
+  },
+  {
+   "id": 136304,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUFHL 321"
+  },
+  {
+   "id": 136305,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUFHL 330"
+  },
+  {
+   "id": 136306,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUFHL 400"
+  },
+  {
+   "id": 136307,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUFHL 404"
+  },
+  {
+   "id": 136308,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUFHL 405"
+  },
+  {
+   "id": 136309,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUFHL 412"
+  },
+  {
+   "id": 136310,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUFHL 413"
+  },
+  {
+   "id": 136311,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUFHL 414"
+  },
+  {
+   "id": 136312,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUFHL 415"
+  },
+  {
+   "id": 136313,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUFHL 416"
+  },
+  {
+   "id": 136314,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUIVI 310"
+  },
+  {
+   "id": 136315,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUIVI 311"
+  },
+  {
+   "id": 136316,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUIVI 320"
+  },
+  {
+   "id": 136317,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUIVI 321"
+  },
+  {
+   "id": 136318,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUIVI 340"
+  },
+  {
+   "id": 136319,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUIVI 341"
+  },
+  {
+   "id": 136320,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUIVI 350"
+  },
+  {
+   "id": 136321,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUIVI 351"
+  },
+  {
+   "id": 136322,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUIVI 370"
+  },
+  {
+   "id": 136323,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUIVI 371"
+  },
+  {
+   "id": 136324,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUIVI 410"
+  },
+  {
+   "id": 136325,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUIVI 495"
+  },
+  {
+   "id": 136326,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUP 310"
+  },
+  {
+   "id": 136327,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUP 311"
+  },
+  {
+   "id": 136328,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUP 320"
+  },
+  {
+   "id": 136329,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUP 321"
+  },
+  {
+   "id": 136330,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUP 330"
+  },
+  {
+   "id": 136331,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUP 331"
+  },
+  {
+   "id": 136332,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUP 350"
+  },
+  {
+   "id": 136333,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUP 353"
+  },
+  {
+   "id": 136334,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUP 357"
+  },
+  {
+   "id": 136335,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUP 360"
+  },
+  {
+   "id": 136336,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUP 423"
+  },
+  {
+   "id": 136337,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUP 424"
+  },
+  {
+   "id": 136338,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUSM 110"
+  },
+  {
+   "id": 136339,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUSM 346"
+  },
+  {
+   "id": 136340,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUSM 347"
+  },
+  {
+   "id": 136341,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUSM 370"
+  },
+  {
+   "id": 136342,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUSM 498"
+  },
+  {
+   "id": 136343,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "NUTRI 300"
+  },
+  {
+   "id": 136344,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "NUTRI 303"
+  },
+  {
+   "id": 136345,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "NUTRI 310"
+  },
+  {
+   "id": 136346,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "NUTRI 322"
+  },
+  {
+   "id": 136347,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "NUTRI 331"
+  },
+  {
+   "id": 136348,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "NUTRI 340"
+  },
+  {
+   "id": 136349,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "NUTRI 350"
+  },
+  {
+   "id": 136350,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "NUTRI 370"
+  },
+  {
+   "id": 136351,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PACT 310"
+  },
+  {
+   "id": 136352,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PACT 311"
+  },
+  {
+   "id": 136353,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PACT 381"
+  },
+  {
+   "id": 136354,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PACT 390"
+  },
+  {
+   "id": 136355,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PACT 391"
+  },
+  {
+   "id": 136356,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PACT 430"
+  },
+  {
+   "id": 136357,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PACT 431"
+  },
+  {
+   "id": 136358,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHARM 300"
+  },
+  {
+   "id": 136359,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHARM 315"
+  },
+  {
+   "id": 136360,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHARM 320"
+  },
+  {
+   "id": 136361,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHARM 350"
+  },
+  {
+   "id": 136362,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHARM 360"
+  },
+  {
+   "id": 136363,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHARM 370"
+  },
+  {
+   "id": 136364,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHARM 380"
+  },
+  {
+   "id": 136365,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHARM 400"
+  },
+  {
+   "id": 136366,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHARM 410"
+  },
+  {
+   "id": 136367,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHARM 420"
+  },
+  {
+   "id": 136368,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHIL 300"
+  },
+  {
+   "id": 136369,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHIL 304"
+  },
+  {
+   "id": 136370,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHIL 310"
+  },
+  {
+   "id": 136371,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHIL 315"
+  },
+  {
+   "id": 136372,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHIL 320"
+  },
+  {
+   "id": 136373,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHIL 325"
+  },
+  {
+   "id": 136374,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHIL 330"
+  },
+  {
+   "id": 136375,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHIL 331"
+  },
+  {
+   "id": 136376,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHIL 338"
+  },
+  {
+   "id": 136377,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHIL 350"
+  },
+  {
+   "id": 136378,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHIL 352"
+  },
+  {
+   "id": 136379,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHIL 356"
+  },
+  {
+   "id": 136380,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHIL 360"
+  },
+  {
+   "id": 136381,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHIL 485"
+  },
+  {
+   "id": 136382,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHIL 486"
+  },
+  {
+   "id": 136383,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHOTO 260"
+  },
+  {
+   "id": 136384,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHOTO 263"
+  },
+  {
+   "id": 136385,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHOTO 271"
+  },
+  {
+   "id": 136386,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHOTO 272"
+  },
+  {
+   "id": 136387,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHOTO 273"
+  },
+  {
+   "id": 136388,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHOTO 274"
+  },
+  {
+   "id": 136389,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHOTO 275"
+  },
+  {
+   "id": 136390,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHOTO 277"
+  },
+  {
+   "id": 136391,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHOTO 278"
+  },
+  {
+   "id": 136392,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHOTO 279"
+  },
+  {
+   "id": 136393,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHOTO 301"
+  },
+  {
+   "id": 136394,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHOTO 302"
+  },
+  {
+   "id": 136395,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHOTO 310"
+  },
+  {
+   "id": 136396,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHOTO 312"
+  },
+  {
+   "id": 136397,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHOTO 320"
+  },
+  {
+   "id": 136398,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHOTO 340"
+  },
+  {
+   "id": 136399,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHOTO 350"
+  },
+  {
+   "id": 136400,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHOTO 360"
+  },
+  {
+   "id": 136401,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHOTO 364"
+  },
+  {
+   "id": 136402,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHOTO 365"
+  },
+  {
+   "id": 136403,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHOTO 366"
+  },
+  {
+   "id": 136404,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHOTO 370"
+  },
+  {
+   "id": 136405,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHOTO 372"
+  },
+  {
+   "id": 136406,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHOTO 390"
+  },
+  {
+   "id": 136407,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHOTO 392"
+  },
+  {
+   "id": 136408,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHOTO 400"
+  },
+  {
+   "id": 136409,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHOTO 410"
+  },
+  {
+   "id": 136410,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHOTO 420"
+  },
+  {
+   "id": 136411,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHOTO 421"
+  },
+  {
+   "id": 136412,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHYS 310"
+  },
+  {
+   "id": 136413,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHYS 350"
+  },
+  {
+   "id": 136414,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHYS 360"
+  },
+  {
+   "id": 136415,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHYS 370"
+  },
+  {
+   "id": 136416,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHYS 380"
+  },
+  {
+   "id": 136417,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHYS 411"
+  },
+  {
+   "id": 136418,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHYS 421"
+  },
+  {
+   "id": 136419,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PHYS 431"
+  },
+  {
+   "id": 136420,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PLTS 300"
+  },
+  {
+   "id": 136421,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PLTS 310"
+  },
+  {
+   "id": 136422,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PLTS 332"
+  },
+  {
+   "id": 136423,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "POLS 302"
+  },
+  {
+   "id": 136424,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "POLS 304"
+  },
+  {
+   "id": 136425,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "POLS 310"
+  },
+  {
+   "id": 136426,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "POLS 312"
+  },
+  {
+   "id": 136427,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "POLS 313"
+  },
+  {
+   "id": 136428,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "POLS 314"
+  },
+  {
+   "id": 136429,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "POLS 315"
+  },
+  {
+   "id": 136430,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "POLS 317"
+  },
+  {
+   "id": 136431,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "POLS 318"
+  },
+  {
+   "id": 136432,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "POLS 319"
+  },
+  {
+   "id": 136433,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "POLS 320"
+  },
+  {
+   "id": 136434,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "POLS 324"
+  },
+  {
+   "id": 136435,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "POLS 382"
+  },
+  {
+   "id": 136436,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 136437,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "POLS C1000H"
+  },
+  {
+   "id": 136438,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PSYC 312"
+  },
+  {
+   "id": 136439,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PSYC 320"
+  },
+  {
+   "id": 136440,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PSYC 330"
+  },
+  {
+   "id": 136441,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PSYC 335"
+  },
+  {
+   "id": 136442,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PSYC 340"
+  },
+  {
+   "id": 136443,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PSYC 356"
+  },
+  {
+   "id": 136444,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PSYC 371"
+  },
+  {
+   "id": 136445,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 136446,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RE 110"
+  },
+  {
+   "id": 136447,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RE 120"
+  },
+  {
+   "id": 136448,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RE 130"
+  },
+  {
+   "id": 136449,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RE 150"
+  },
+  {
+   "id": 136450,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RE 190"
+  },
+  {
+   "id": 136451,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RE 296"
+  },
+  {
+   "id": 136452,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RE 300"
+  },
+  {
+   "id": 136453,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RE 342"
+  },
+  {
+   "id": 136454,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RLST 301"
+  },
+  {
+   "id": 136455,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RTVF 300"
+  },
+  {
+   "id": 136456,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RTVF 302"
+  },
+  {
+   "id": 136457,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RTVF 304"
+  },
+  {
+   "id": 136458,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RTVF 305"
+  },
+  {
+   "id": 136459,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RTVF 306"
+  },
+  {
+   "id": 136460,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RTVF 307"
+  },
+  {
+   "id": 136461,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RTVF 312"
+  },
+  {
+   "id": 136462,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RTVF 315"
+  },
+  {
+   "id": 136463,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RTVF 316"
+  },
+  {
+   "id": 136464,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RTVF 319"
+  },
+  {
+   "id": 136465,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RTVF 330"
+  },
+  {
+   "id": 136466,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RTVF 331"
+  },
+  {
+   "id": 136467,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RTVF 340"
+  },
+  {
+   "id": 136468,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RTVF 341"
+  },
+  {
+   "id": 136469,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RTVF 342"
+  },
+  {
+   "id": 136470,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RTVF 350"
+  },
+  {
+   "id": 136471,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RTVF 354"
+  },
+  {
+   "id": 136472,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RTVF 360"
+  },
+  {
+   "id": 136473,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RTVF 361"
+  },
+  {
+   "id": 136474,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RTVF 362"
+  },
+  {
+   "id": 136475,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RTVF 365"
+  },
+  {
+   "id": 136476,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RTVF 368"
+  },
+  {
+   "id": 136477,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RTVF 370"
+  },
+  {
+   "id": 136478,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RTVF 371"
+  },
+  {
+   "id": 136479,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RTVF 376"
+  },
+  {
+   "id": 136480,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RTVF 378"
+  },
+  {
+   "id": 136481,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RTVF 380"
+  },
+  {
+   "id": 136482,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "RTVF 498"
+  },
+  {
+   "id": 136483,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SGVT 315"
+  },
+  {
+   "id": 136484,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SJS 300"
+  },
+  {
+   "id": 136485,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SJS 310"
+  },
+  {
+   "id": 136486,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SOC 300"
+  },
+  {
+   "id": 136487,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SOC 301"
+  },
+  {
+   "id": 136488,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SOC 302"
+  },
+  {
+   "id": 136489,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SOC 305"
+  },
+  {
+   "id": 136490,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SOC 310"
+  },
+  {
+   "id": 136491,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SOC 321"
+  },
+  {
+   "id": 136492,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SOC 341"
+  },
+  {
+   "id": 136493,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SONOG 200"
+  },
+  {
+   "id": 136494,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SONOG 202"
+  },
+  {
+   "id": 136495,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SONOG 205"
+  },
+  {
+   "id": 136496,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SONOG 210"
+  },
+  {
+   "id": 136497,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SONOG 215"
+  },
+  {
+   "id": 136498,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SONOG 220"
+  },
+  {
+   "id": 136499,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SONOG 225"
+  },
+  {
+   "id": 136500,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SONOG 228"
+  },
+  {
+   "id": 136501,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SONOG 230"
+  },
+  {
+   "id": 136502,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SONOG 235"
+  },
+  {
+   "id": 136503,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SONOG 240"
+  },
+  {
+   "id": 136504,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SONOG 250"
+  },
+  {
+   "id": 136505,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SONOG 255"
+  },
+  {
+   "id": 136506,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SPAN 311"
+  },
+  {
+   "id": 136507,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SPAN 312"
+  },
+  {
+   "id": 136508,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SPAN 401"
+  },
+  {
+   "id": 136509,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SPAN 402"
+  },
+  {
+   "id": 136510,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SPAN 411"
+  },
+  {
+   "id": 136511,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SPAN 412"
+  },
+  {
+   "id": 136512,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SPAN 413"
+  },
+  {
+   "id": 136513,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SPAN 415"
+  },
+  {
+   "id": 136514,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SPAN 425"
+  },
+  {
+   "id": 136515,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SPAN 426"
+  },
+  {
+   "id": 136516,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SPAN 427"
+  },
+  {
+   "id": 136517,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SPAN 434"
+  },
+  {
+   "id": 136518,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "STAT C1000E"
+  },
+  {
+   "id": 136519,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "STAT C1000H"
+  },
+  {
+   "id": 136520,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SURG 100"
+  },
+  {
+   "id": 136521,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SURG 105"
+  },
+  {
+   "id": 136522,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SURG 110"
+  },
+  {
+   "id": 136523,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SURG 112"
+  },
+  {
+   "id": 136524,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SURG 115"
+  },
+  {
+   "id": 136525,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SURG 120"
+  },
+  {
+   "id": 136526,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SURG 122"
+  },
+  {
+   "id": 136527,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SWHS 300"
+  },
+  {
+   "id": 136528,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SWHS 302"
+  },
+  {
+   "id": 136529,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SWHS 350"
+  },
+  {
+   "id": 136530,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SWHS 360"
+  },
+  {
+   "id": 136531,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SWHS 364"
+  },
+  {
+   "id": 136532,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SWHS 367"
+  },
+  {
+   "id": 136533,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "SWHS 498"
+  },
+  {
+   "id": 136534,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TA 300"
+  },
+  {
+   "id": 136535,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TA 302"
+  },
+  {
+   "id": 136536,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TA 303"
+  },
+  {
+   "id": 136537,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TA 305"
+  },
+  {
+   "id": 136538,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TA 306"
+  },
+  {
+   "id": 136539,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TA 344"
+  },
+  {
+   "id": 136540,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TA 350"
+  },
+  {
+   "id": 136541,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TA 351"
+  },
+  {
+   "id": 136542,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TA 356"
+  },
+  {
+   "id": 136543,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TA 360"
+  },
+  {
+   "id": 136544,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TA 401"
+  },
+  {
+   "id": 136545,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TA 404"
+  },
+  {
+   "id": 136546,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TA 420"
+  },
+  {
+   "id": 136547,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TA 422"
+  },
+  {
+   "id": 136548,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TA 424"
+  },
+  {
+   "id": 136549,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TA 430"
+  },
+  {
+   "id": 136550,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TA 498"
+  },
+  {
+   "id": 136551,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TAP 300"
+  },
+  {
+   "id": 136552,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TAP 301"
+  },
+  {
+   "id": 136553,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TAP 302"
+  },
+  {
+   "id": 136554,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TAP 303"
+  },
+  {
+   "id": 136555,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TAP 310"
+  },
+  {
+   "id": 136556,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TAP 311"
+  },
+  {
+   "id": 136557,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TAP 312"
+  },
+  {
+   "id": 136558,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TAP 313"
+  },
+  {
+   "id": 136559,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TAP 320"
+  },
+  {
+   "id": 136560,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TAP 321"
+  },
+  {
+   "id": 136561,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TAP 322"
+  },
+  {
+   "id": 136562,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TAP 323"
+  },
+  {
+   "id": 136563,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TAP 330"
+  },
+  {
+   "id": 136564,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TAP 331"
+  },
+  {
+   "id": 136565,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TAP 332"
+  },
+  {
+   "id": 136566,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TAP 333"
+  },
+  {
+   "id": 136567,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TAP 340"
+  },
+  {
+   "id": 136568,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TAP 341"
+  },
+  {
+   "id": 136569,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TAP 342"
+  },
+  {
+   "id": 136570,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TAP 343"
+  },
+  {
+   "id": 136571,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TAP 350"
+  },
+  {
+   "id": 136572,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TAP 351"
+  },
+  {
+   "id": 136573,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TAP 352"
+  },
+  {
+   "id": 136574,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TAP 353"
+  },
+  {
+   "id": 136575,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TAP 360"
+  },
+  {
+   "id": 136576,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TAP 361"
+  },
+  {
+   "id": 136577,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TAP 362"
+  },
+  {
+   "id": 136578,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TAP 363"
+  },
+  {
+   "id": 136579,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TAP 370"
+  },
+  {
+   "id": 136580,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TAP 371"
+  },
+  {
+   "id": 136581,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TAP 372"
+  },
+  {
+   "id": 136582,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TAP 373"
+  },
+  {
+   "id": 136583,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TMACT 300"
+  },
+  {
+   "id": 136584,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TMACT 301"
+  },
+  {
+   "id": 136585,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TMACT 320"
+  },
+  {
+   "id": 136586,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TMACT 321"
+  },
+  {
+   "id": 136587,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TMACT 330"
+  },
+  {
+   "id": 136588,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TMACT 331"
+  },
+  {
+   "id": 136589,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "TMACT 333"
+  },
+  {
+   "id": 136590,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "VIET 401"
+  },
+  {
+   "id": 136591,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "VIET 402"
+  },
+  {
+   "id": 136592,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "VIET 411"
+  },
+  {
+   "id": 136593,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "VIET 412"
+  },
+  {
+   "id": 136594,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "VT 100"
+  },
+  {
+   "id": 136595,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "VT 110"
+  },
+  {
+   "id": 136596,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "VT 111"
+  },
+  {
+   "id": 136597,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "VT 113"
+  },
+  {
+   "id": 136598,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "VT 120"
+  },
+  {
+   "id": 136599,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "VT 122"
+  },
+  {
+   "id": 136600,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "VT 123"
+  },
+  {
+   "id": 136601,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "VT 126"
+  },
+  {
+   "id": 136602,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "VT 130"
+  },
+  {
+   "id": 136603,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "VT 131"
+  },
+  {
+   "id": 136604,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "VT 134"
+  },
+  {
+   "id": 136605,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "VT 152"
+  },
+  {
+   "id": 136606,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "VT 298"
+  },
+  {
+   "id": 136607,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "WELD 100"
+  },
+  {
+   "id": 136608,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "WELD 110"
+  },
+  {
+   "id": 136609,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "WELD 111"
+  },
+  {
+   "id": 136610,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "WELD 113"
+  },
+  {
+   "id": 136611,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "WELD 126"
+  },
+  {
+   "id": 136612,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "WELD 127"
+  },
+  {
+   "id": 136613,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "WELD 128"
+  },
+  {
+   "id": 136614,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "WELD 129"
+  },
+  {
+   "id": 136615,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "WELD 145"
+  },
+  {
+   "id": 136616,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "WELD 151"
+  },
+  {
+   "id": 136617,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "WELD 153"
+  },
+  {
+   "id": 136618,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "WEXP 498"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (135719, 135720, 135721, 135722, 135723, 135724, 135725, 135726, 135727, 135728, 135729, 135730, 135731, 135732, 135733, 135734, 135735, 135736, 135737, 135738, 135739, 135740, 135741, 135742, 135743, 135744, 135745, 135746, 135747, 135748, 135749, 135750, 135751, 135752, 135753, 135754, 135755, 135756, 135757, 135758, 135759, 135760, 135761, 135762, 135763, 135764, 135765, 135766, 135767, 135768, 135769, 135770, 135771, 135772, 135773, 135774, 135775, 135776, 135777, 135778, 135779, 135780, 135781, 135782, 135783, 135784, 135785, 135786, 135787, 135788, 135789, 135790, 135791, 135792, 135793, 135794, 135795, 135796, 135797, 135798, 135799, 135800, 135801, 135802, 135803, 135804, 135805, 135806, 135807, 135808, 135809, 135810, 135811, 135812, 135813, 135814, 135815, 135816, 135817, 135818, 135819, 135820, 135821, 135822, 135823, 135824, 135825, 135826, 135827, 135828, 135829, 135830, 135831, 135832, 135833, 135834, 135835, 135836, 135837, 135838, 135839, 135840, 135841, 135842, 135843, 135844, 135845, 135846, 135847, 135848, 135849, 135850, 135851, 135852, 135853, 135854, 135855, 135856, 135857, 135858, 135859, 135860, 135861, 135862, 135863, 135864, 135865, 135866, 135867, 135868, 135869, 135870, 135871, 135872, 135873, 135874, 135875, 135876, 135877, 135878, 135879, 135880, 135881, 135882, 135883, 135884, 135885, 135886, 135887, 135888, 135889, 135890, 135891, 135892, 135893, 135894, 135895, 135896, 135897, 135898, 135899, 135900, 135901, 135902, 135903, 135904, 135905, 135906, 135907, 135908, 135909, 135910, 135911, 135912, 135913, 135914, 135915, 135916, 135917, 135918, 135919, 135920, 135921, 135922, 135923, 135924, 135925, 135926, 135927, 135928, 135929, 135930, 135931, 135932, 135933, 135934, 135935, 135936, 135937, 135938, 135939, 135940, 135941, 135942, 135943, 135944, 135945, 135946, 135947, 135948, 135949, 135950, 135951, 135952, 135953, 135954, 135955, 135956, 135957, 135958, 135959, 135960, 135961, 135962, 135963, 135964, 135965, 135966, 135967, 135968, 135969, 135970, 135971, 135972, 135973, 135974, 135975, 135976, 135977, 135978, 135979, 135980, 135981, 135982, 135983, 135984, 135985, 135986, 135987, 135988, 135989, 135990, 135991, 135992, 135993, 135994, 135995, 135996, 135997, 135998, 135999, 136000, 136001, 136002, 136003, 136004, 136005, 136006, 136007, 136008, 136009, 136010, 136011, 136012, 136013, 136014, 136015, 136016, 136017, 136018, 136019, 136020, 136021, 136022, 136023, 136024, 136025, 136026, 136027, 136028, 136029, 136030, 136031, 136032, 136033, 136034, 136035, 136036, 136037, 136038, 136039, 136040, 136041, 136042, 136043, 136044, 136045, 136046, 136047, 136048, 136049, 136050, 136051, 136052, 136053, 136054, 136055, 136056, 136057, 136058, 136059, 136060, 136061, 136062, 136063, 136064, 136065, 136066, 136067, 136068, 136069, 136070, 136071, 136072, 136073, 136074, 136075, 136076, 136077, 136078, 136079, 136080, 136081, 136082, 136083, 136084, 136085, 136086, 136087, 136088, 136089, 136090, 136091, 136092, 136093, 136094, 136095, 136096, 136097, 136098, 136099, 136100, 136101, 136102, 136103, 136104, 136105, 136106, 136107, 136108, 136109, 136110, 136111, 136112, 136113, 136114, 136115, 136116, 136117, 136118, 136119, 136120, 136121, 136122, 136123, 136124, 136125, 136126, 136127, 136128, 136129, 136130, 136131, 136132, 136133, 136134, 136135, 136136, 136137, 136138, 136139, 136140, 136141, 136142, 136143, 136144, 136145, 136146, 136147, 136148, 136149, 136150, 136151, 136152, 136153, 136154, 136155, 136156, 136157, 136158, 136159, 136160, 136161, 136162, 136163, 136164, 136165, 136166, 136167, 136168, 136169, 136170, 136171, 136172, 136173, 136174, 136175, 136176, 136177, 136178, 136179, 136180, 136181, 136182, 136183, 136184, 136185, 136186, 136187, 136188, 136189, 136190, 136191, 136192, 136193, 136194, 136195, 136196, 136197, 136198, 136199, 136200, 136201, 136202, 136203, 136204, 136205, 136206, 136207, 136208, 136209, 136210, 136211, 136212, 136213, 136214, 136215, 136216, 136217, 136218, 136219, 136220, 136221, 136222, 136223, 136224, 136225, 136226, 136227, 136228, 136229, 136230, 136231, 136232, 136233, 136234, 136235, 136236, 136237, 136238, 136239, 136240, 136241, 136242, 136243, 136244, 136245, 136246, 136247, 136248, 136249, 136250, 136251, 136252, 136253, 136254, 136255, 136256, 136257, 136258, 136259, 136260, 136261, 136262, 136263, 136264, 136265, 136266, 136267, 136268, 136269, 136270, 136271, 136272, 136273, 136274, 136275, 136276, 136277, 136278, 136279, 136280, 136281, 136282, 136283, 136284, 136285, 136286, 136287, 136288, 136289, 136290, 136291, 136292, 136293, 136294, 136295, 136296, 136297, 136298, 136299, 136300, 136301, 136302, 136303, 136304, 136305, 136306, 136307, 136308, 136309, 136310, 136311, 136312, 136313, 136314, 136315, 136316, 136317, 136318, 136319, 136320, 136321, 136322, 136323, 136324, 136325, 136326, 136327, 136328, 136329, 136330, 136331, 136332, 136333, 136334, 136335, 136336, 136337, 136338, 136339, 136340, 136341, 136342, 136343, 136344, 136345, 136346, 136347, 136348, 136349, 136350, 136351, 136352, 136353, 136354, 136355, 136356, 136357, 136358, 136359, 136360, 136361, 136362, 136363, 136364, 136365, 136366, 136367, 136368, 136369, 136370, 136371, 136372, 136373, 136374, 136375, 136376, 136377, 136378, 136379, 136380, 136381, 136382, 136383, 136384, 136385, 136386, 136387, 136388, 136389, 136390, 136391, 136392, 136393, 136394, 136395, 136396, 136397, 136398, 136399, 136400, 136401, 136402, 136403, 136404, 136405, 136406, 136407, 136408, 136409, 136410, 136411, 136412, 136413, 136414, 136415, 136416, 136417, 136418, 136419, 136420, 136421, 136422, 136423, 136424, 136425, 136426, 136427, 136428, 136429, 136430, 136431, 136432, 136433, 136434, 136435, 136436, 136437, 136438, 136439, 136440, 136441, 136442, 136443, 136444, 136445, 136446, 136447, 136448, 136449, 136450, 136451, 136452, 136453, 136454, 136455, 136456, 136457, 136458, 136459, 136460, 136461, 136462, 136463, 136464, 136465, 136466, 136467, 136468, 136469, 136470, 136471, 136472, 136473, 136474, 136475, 136476, 136477, 136478, 136479, 136480, 136481, 136482, 136483, 136484, 136485, 136486, 136487, 136488, 136489, 136490, 136491, 136492, 136493, 136494, 136495, 136496, 136497, 136498, 136499, 136500, 136501, 136502, 136503, 136504, 136505, 136506, 136507, 136508, 136509, 136510, 136511, 136512, 136513, 136514, 136515, 136516, 136517, 136518, 136519, 136520, 136521, 136522, 136523, 136524, 136525, 136526, 136527, 136528, 136529, 136530, 136531, 136532, 136533, 136534, 136535, 136536, 136537, 136538, 136539, 136540, 136541, 136542, 136543, 136544, 136545, 136546, 136547, 136548, 136549, 136550, 136551, 136552, 136553, 136554, 136555, 136556, 136557, 136558, 136559, 136560, 136561, 136562, 136563, 136564, 136565, 136566, 136567, 136568, 136569, 136570, 136571, 136572, 136573, 136574, 136575, 136576, 136577, 136578, 136579, 136580, 136581, 136582, 136583, 136584, 136585, 136586, 136587, 136588, 136589, 136590, 136591, 136592, 136593, 136594, 136595, 136596, 136597, 136598, 136599, 136600, 136601, 136602, 136603, 136604, 136605, 136606, 136607, 136608, 136609, 136610, 136611, 136612, 136613, 136614, 136615, 136616, 136617, 136618);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "live_select": {
+  "at": "2026-12-12T06:21:27Z",
+  "query": "select count(*), min(college), count(distinct college), count(*) filter (where kind='slo'), count(*) filter (where kind='objective') from public.course_outcomes where id between 135719 and 136618",
+  "result": "Cosumnes River College: 900 rows live in ids 135719 to 136618 (900 slo, 0 objective), one college, the receipt's inserted count",
+  "by": "S796n"
+ },
+ "undo": "run this receipt's rollback (delete from public.course_outcomes where id in (the 900 inserted ids, 135719 to 136618))"
+}
