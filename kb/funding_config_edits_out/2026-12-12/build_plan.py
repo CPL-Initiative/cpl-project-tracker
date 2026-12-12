@@ -34,17 +34,16 @@ LIVE_MD5 = {  # md5(config #>> '{...,text,<key>}'), live, 2026-12-12 ~17:50Z (ro
     "x_faq": "fc6b6e0486f46d593545c58d0f95ad30",
 }
 
-# ── Sam's wording (Dec 10, 2026, #4510), set as one paragraph: the card's description renders as one <p> ──────────
+# ── Sam's wording (Dec 10, 2026, #4510, with the Dec 11 phrase NC_P2_FORM carries, #4618), set as one paragraph: the card's description renders as one <p> ──────────
 SAM_WORDS = ("Confirm commitment of Noncredit to Credit CPL transition support completed within the funding period, "
              "such as: develop a noncredit CPL course to include CPL exploration and/or CPL documentation to transition "
-             "students to for-credit pathways; adopt a college and career exploration counseling course to include CPL "
+             "students to for-credit pathways or from credit to noncredit certificate programs; adopt a college and career exploration counseling course to include CPL "
              "exploration and/or CPL documentation; or designate a noncredit counselor or noncredit transition staff "
              "member to work directly with the CPL Lead to develop and/or facilitate CPL petitions and requests.")
 NEW_TITLE = "Noncredit to Credit CPL Transition Support"
-NEW_METRIC = ("The college reports each completed commitment on the transition-support report, and it counts across "
-              "the funding period, December 1, 2026 to June 30, 2028. A course, a counseling course or a designated "
-              "role counts once reported; other transition support counts once a Chancellor's Office reviewer "
-              "confirms it. A completed commitment stays on file and is not renewed each year.")
+NEW_METRIC = ("The college attests on its row with Attest for Priority 2 (the Noncredit Priority 2 attestation), "
+              "describing a commitment completed within the funding period, December 1, 2026 to June 30, 2028. CPL "
+              "Initiative staff confirm each attestation.")
 NEW_STRATEGIES = [
     "Develop a noncredit CPL course, and build its final exam as a credit-by-exam exhibit in MAP so the course also "
     "counts toward Priority 1: noncredit courses carry no units, and the exam is what grants the credit.",
@@ -52,7 +51,7 @@ NEW_STRATEGIES = [
     "approved through local curriculum.",
     "Designate a noncredit counselor or transition staff member, by role and position title, to work with the CPL "
     "Lead on CPL petitions and requests.",
-    "Report each completed commitment on the transition-support report, with its dates.",
+    "Attest each completed commitment on the college's row with Attest for Priority 2, with its dates.",
 ]
 
 # ── The Priority 2 fields as live (read 2026-12-12 ~17:50Z) ──────────────────────────────────────────────────────
@@ -126,8 +125,8 @@ def build():
                       "after": s.replace(old, new)})
     return {
         "about": ("#4510 PR 4: the noncredit Priority 2 outcome becomes Noncredit to Credit CPL Transition Support. "
-                  "The stored outcome now measures nc_transition (commitments reported on the transition-support "
-                  "report, #4552), takes Sam's wording as its description, and gets four strategies; the noncredit "
+                  "The stored outcome now measures nc_transition (the college attests a completed commitment with "
+                  "Attest for Priority 2, #4618), takes Sam's wording as its description, and gets four strategies; the noncredit "
                   "rules, the My CPL Funding noncredit line and both FAQs name the new outcome. Key 'course', goals, "
                   "share and the fixed target of 1 are unchanged. No dollar moves: every institution's nc_transition "
                   "reads 0 until a college reports a commitment."),

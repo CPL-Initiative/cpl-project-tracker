@@ -1,5 +1,5 @@
 {
- "about": "#4510 PR 4: the noncredit Priority 2 outcome becomes Noncredit to Credit CPL Transition Support. The stored outcome now measures nc_transition (commitments reported on the transition-support report, #4552), takes Sam's wording as its description, and gets four strategies; the noncredit rules, the My CPL Funding noncredit line and both FAQs name the new outcome. Key 'course', goals, share and the fixed target of 1 are unchanged. No dollar moves: every institution's nc_transition reads 0 until a college reports a commitment.",
+ "about": "#4510 PR 4: the noncredit Priority 2 outcome becomes Noncredit to Credit CPL Transition Support. The stored outcome now measures nc_transition (the college attests a completed commitment with Attest for Priority 2, #4618), takes Sam's wording as its description, and gets four strategies; the noncredit rules, the My CPL Funding noncredit line and both FAQs name the new outcome. Key 'course', goals, share and the fixed target of 1 are unchanged. No dollar moves: every institution's nc_transition reads 0 until a college reports a commitment.",
  "ruling": "Sam Lee, Dec 10, 2026: approved the #4510 plan at 6:36 AM PT, with the exact Priority 2 wording (the description here, set as one paragraph); at 5:11 PM PT, via COBIx on #4552, ruled the new Priority 2 pieces show once the stored outcome measures nc_transition, and that this config receipt (PR 4) lands close behind #4552. cpl_memory r-funding-p2-gated-on-published-measure-sam-2026-12-10.",
  "row_id": "default",
  "cohort": "implementation-funding-s799@bot",
@@ -75,7 +75,7 @@
     "description"
    ],
    "before": "Develop, adapt, or document the process to create a noncredit Career Exploration and CPL Portfolio course designed to offer credit toward an academic pathway leading to career attainment.",
-   "after": "Confirm commitment of Noncredit to Credit CPL transition support completed within the funding period, such as: develop a noncredit CPL course to include CPL exploration and/or CPL documentation to transition students to for-credit pathways; adopt a college and career exploration counseling course to include CPL exploration and/or CPL documentation; or designate a noncredit counselor or noncredit transition staff member to work directly with the CPL Lead to develop and/or facilitate CPL petitions and requests."
+   "after": "Confirm commitment of Noncredit to Credit CPL transition support completed within the funding period, such as: develop a noncredit CPL course to include CPL exploration and/or CPL documentation to transition students to for-credit pathways or from credit to noncredit certificate programs; adopt a college and career exploration counseling course to include CPL exploration and/or CPL documentation; or designate a noncredit counselor or noncredit transition staff member to work directly with the CPL Lead to develop and/or facilitate CPL petitions and requests."
   },
   {
    "name": "Priority 2 (NC) metric",
@@ -90,7 +90,7 @@
     "metric"
    ],
    "before": "Reported annually by college and evidenced by the course MAP exhibit if approved by local curriculum process.",
-   "after": "The college reports each completed commitment on the transition-support report, and it counts across the funding period, December 1, 2026 to June 30, 2028. A course, a counseling course or a designated role counts once reported; other transition support counts once a Chancellor's Office reviewer confirms it. A completed commitment stays on file and is not renewed each year."
+   "after": "The college attests on its row with Attest for Priority 2 (the Noncredit Priority 2 attestation), describing a commitment completed within the funding period, December 1, 2026 to June 30, 2028. CPL Initiative staff confirm each attestation."
   },
   {
    "name": "Priority 2 (NC) strategies",
@@ -114,7 +114,7 @@
     "Develop a noncredit CPL course, and build its final exam as a credit-by-exam exhibit in MAP so the course also counts toward Priority 1: noncredit courses carry no units, and the exam is what grants the credit.",
     "Adopt a college and career exploration counseling course that includes CPL exploration or CPL documentation, approved through local curriculum.",
     "Designate a noncredit counselor or transition staff member, by role and position title, to work with the CPL Lead on CPL petitions and requests.",
-    "Report each completed commitment on the transition-support report, with its dates."
+    "Attest each completed commitment on the college's row with Attest for Priority 2, with its dates."
    ]
   },
   {
@@ -141,7 +141,7 @@
     "nc_rules"
    ],
    "before": "Outcomes (Conditions to receive funding):\n\n1. Assign a noncredit CPL coordinator who is also included in the college CPL Strike Team which meets regularly to support CPL procedures and students.\n2. In collaboration with college(s), create or adopt exhibits articulating at least 5% of the noncredit program's count of CDCP noncredit courses (minimum 2 exhibits and maximum of 10 required). Note: An exhibit counts when it is based on: 1) a noncredit course or certificate (credit by exam and/or mirrored course); 2) an industry credential; 3) a not-for-credit course or certificate; or 4) a portfolio.\n3. Develop, adapt, or document the development process for a noncredit Career Exploration and CPL Portfolio course designed to offer credit toward an academic pathway leading to career attainment.",
-   "after": "Outcomes (Conditions to receive funding):\n\n1. Assign a noncredit CPL coordinator who is also included in the college CPL Strike Team which meets regularly to support CPL procedures and students.\n2. In collaboration with college(s), create or adopt exhibits articulating at least 5% of the noncredit program's count of CDCP noncredit courses (minimum 2 exhibits and maximum of 10 required). Note: An exhibit counts when it is based on: 1) a noncredit course or certificate (credit by exam and/or mirrored course); 2) an industry credential; 3) a not-for-credit course or certificate; or 4) a portfolio.\n3. Confirm commitment of Noncredit to Credit CPL transition support completed within the funding period, such as: develop a noncredit CPL course to include CPL exploration and/or CPL documentation to transition students to for-credit pathways; adopt a college and career exploration counseling course to include CPL exploration and/or CPL documentation; or designate a noncredit counselor or noncredit transition staff member to work directly with the CPL Lead to develop and/or facilitate CPL petitions and requests."
+   "after": "Outcomes (Conditions to receive funding):\n\n1. Assign a noncredit CPL coordinator who is also included in the college CPL Strike Team which meets regularly to support CPL procedures and students.\n2. In collaboration with college(s), create or adopt exhibits articulating at least 5% of the noncredit program's count of CDCP noncredit courses (minimum 2 exhibits and maximum of 10 required). Note: An exhibit counts when it is based on: 1) a noncredit course or certificate (credit by exam and/or mirrored course); 2) an industry credential; 3) a not-for-credit course or certificate; or 4) a portfolio.\n3. Confirm commitment of Noncredit to Credit CPL transition support completed within the funding period, such as: develop a noncredit CPL course to include CPL exploration and/or CPL documentation to transition students to for-credit pathways or from credit to noncredit certificate programs; adopt a college and career exploration counseling course to include CPL exploration and/or CPL documentation; or designate a noncredit counselor or noncredit transition staff member to work directly with the CPL Lead to develop and/or facilitate CPL petitions and requests."
   },
   {
    "name": "Text faq: the Priority 2 outcome's words",
