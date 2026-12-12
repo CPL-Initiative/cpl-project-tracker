@@ -350,6 +350,9 @@
   function say(text, isErr) { state.message = text; state.msgErr = !!isErr; state.msgFor = null; state.retryFor = null; }
   // A card's own action answers on that card, where the person is looking (Sam, 2026-11-05).
   function sayOn(id, text, isErr) { say(text, isErr); state.msgFor = id; }
+  // What stops Start shows beside Start (Sam, 2026-12-12: his error showed at the foot of the page, by Find a document).
+  var PANEL_MSG = "lc-panel";
+  function sayPanel(text) { say(text, true); state.msgFor = PANEL_MSG; }
   function statusWord(r) { return r.status ? STATUS[r.status] || r.status : "Not set"; }
   function seenWord(r) { return r.seen_by ? SEEN[r.seen_by] || r.seen_by : "Not set"; }
   // Who a piece is made for, in words: the type (or the typed Other category) and the name.
@@ -2746,7 +2749,7 @@
       : '<p class="lib-hint">None yet.</p>';
     return '<fieldset class="lib-field wide lib-srcset"><legend>Documents to work from</legend>' + rows +
       '<div class="lib-grid">' +
-      '<div class="lib-field"><label for="' + p + '-stitle">Document title</label><input id="' + p + '-stitle" type="text" maxlength="200" placeholder="DDS DSPT Year 1 student guide"></div>' +
+      '<div class="lib-field"><label for="' + p + '-stitle">Document title</label><input id="' + p + '-stitle" type="text" maxlength="200" placeholder="DDS DSPT Year 1 student guide" value="' + esc(p === "ls" ? state.titleFill || "" : "") + '"></div>' +
       '<div class="lib-field"><label for="' + p + '-surl">Its link</label><input id="' + p + '-surl" type="url" placeholder="https://..."></div>' +
       '<div class="lib-field wide"><label for="' + p + '-stext">Or paste its text</label><textarea id="' + p + '-stext" rows="4" maxlength="' + SRC_TEXT_MAX + '" aria-describedby="' + p + '-stext-h"></textarea>' +
       '<p class="lib-hint" id="' + p + '-stext-h">A session reads a public link or the text pasted here. It cannot open SharePoint until RCCD approves the Microsoft 365 connector, so for a SharePoint file, paste its text. Never paste a student\'s record.</p></div>' +
@@ -2763,7 +2766,7 @@
   // Adds the typed document to the list; returns an error in words, or "".
   function takeSource(p, by) {
     var t = srcTyped(p);
-    if (!t.title && !t.url && !t.text) return "";
+    if (!t.url && !t.text && (!t.title || (p === "ls" && state.titleFill && t.title === state.titleFill))) return "";
     if (!t.title) return "Give the document a title, so the request can name it.";
     if (t.url && !/^https:\/\//.test(t.url)) return "A document's link must start with https://.";
     if (!t.url && !t.text) return "Add the document's link, or paste its text.";
@@ -2826,6 +2829,13 @@
   }
   var TEXT_EXT = { txt: true, md: true, csv: true, html: true, htm: true };
   function extOf(name) { var m = /\.([a-z0-9]{1,5})$/i.exec(String(name || "").split(/[?#]/)[0]); return m ? m[1].toLowerCase() : ""; }
+  // A file's name as its title: the extension off; a name with spaces stays as written ("Module 3.1 - Leads and
+  // Coordinators"), and one with none reads as titleFromName reads it (20261030_Webinar.pptx is Webinar).
+  function docTitle(name) {
+    var base = String(name || "").split(/[?#]/)[0].replace(/\/+$/, "").split("/").pop() || "";
+    var stem = base.replace(/\.[a-z0-9]{1,5}$/i, "").replace(/\s+/g, " ").trim();
+    return /\s/.test(stem) ? stem.slice(0, 200) : (titleFromName(name) || stem).slice(0, 200);
+  }
   function titleFromName(name) {
     var base = String(name || "").split(/[?#]/)[0].replace(/\/+$/, "").split("/").pop() || "";
     base = decodeURIComponent(base).replace(/\.[a-z0-9]{1,5}$/i, "").replace(/^\d{8}[_-]?/, "").replace(/[_-]+/g, " ").trim();
@@ -2854,7 +2864,21 @@
     pick.ext = ext;
     pick.kind = pick.link ? (EXT_KIND[ext] || "visual") : (EXT_KIND[ext] || "document");
     state.pick = pick;
-    state.use = pick.file && REMEDIABLE[ext] ? "remediate" : pick.link ? "asis" : "background";
+    // One door (Sam, 2026-12-12: "eliminate the stand alone remediate choice and have all materials remediated as a
+    // part of the procedure"): a file is background for something new by default, and the purpose a person picked for
+    // a file stays picked when the same file comes back on a retry (his came back on Remediate, not his choice).
+    var chosen = state.useChosen && state.useChosen.name === pick.name ? state.useChosen.use : null;
+    state.use = chosen === "asis" || (chosen === "background" && !pick.link) ? chosen : pick.link ? "asis" : "background";
+    // The titles come from the file's name (Sam, 2026-12-12: "the doc titles in both places it asks for it should be
+    // preloaded based on the doc name as uploaded"): a real value to edit, never written over what was typed.
+    if (pick.file) {
+      var fill = docTitle(pick.name);
+      ["ls-title", "ls-stitle"].forEach(function (id) {
+        var n = document.getElementById(id), v = n ? n.value.trim() : "";
+        if (n && (!v || (state.titleFill && v === state.titleFill))) n.value = fill;
+      });
+      state.titleFill = fill;
+    }
     state.autoDraft = true;
     state.notesMode = "keep";
     state.form = null; state.formFor = null; state.rem = null; say("");
@@ -2935,8 +2959,6 @@
       list.push({ title: (r.title + " (a piece in the Library, to work from)").slice(0, 200), url: link, text: null, added_by: storedAuthor() || null, added_on: today() });
       state.src.ls = list;
     }
-    // A file picked beside a piece to work from is background for the new piece, never a remediation.
-    if (state.pick && state.pick.file && state.use === "remediate") state.use = "background";
     state.moreOpen = true;
     say(r.title + " is already in the Library, so it is added as a document to work from for the new piece" +
       (state.pick ? ", beside " + state.pick.name : "") + ". It is listed under More about it. To revise " + r.title + " itself, find it by its title above.");
@@ -3208,7 +3230,6 @@
       ? '<p class="lib-line" id="lc-picked">' + (pk.file ? "File: " : "Link: ") + "<b>" + esc(pk.name) + "</b>" +
         ' <button type="button" class="lib-btn" data-unpick="1">Clear<span class="lib-vh"> ' + esc(pk.name) + "</span></button></p>" +
         '<fieldset class="lib-uses"><legend>' + esc(pk.name) + ": what is it for?</legend>" +
-        (pk.file && REMEDIABLE[pk.ext] ? useRow("remediate", "Remediate this file") : "") +
         useRow("background", "Use it as background for something new") + useRow("asis", "File it as is") + "</fieldset>" +
         (pk.file && !REMEDIABLE[pk.ext] ? '<p class="lib-hint" id="lc-whynot">' + esc(whyNot(pk.ext)) + "</p>" : "") +
         // Claude drafts every picture as the file is read (Sam, 2026-10-29: "Can you have it
@@ -3235,7 +3256,8 @@
         (pr.public_listed ? "; the public copy stays until you press Replace the public copy" : "") +
         ". A session reads a public link or a file's words read here, and cannot open SharePoint until RCCD approves the Microsoft 365 connector. Never add a student's record."
       : isNew ? "Start saves it in the Library as Requested" + (pu === "background" || pk ? ", with " + (pr ? pr.title : pk.name) + " as a document to work from" : "") +
-        ". Claude then drafts it on its card in the public library's look, a part at a time, with a bar that shows the time left; nothing is public until you publish it. A visual made for a college with no working title of its own writes its CPL Opportunity page and workbook at once; one with its own title is a separate piece."
+        ". Claude then drafts it on its card in the public library's look, a part at a time, with a bar that shows the time left, and checks its accessibility; nothing is public until you publish it. A visual made for a college from no document, with no working title of its own, writes its CPL Opportunity page and workbook at once; one with its own title or a document is a separate piece." +
+        (pk && pk.file && REMEDIABLE[pk.ext] ? " To keep " + pk.name + " as it is, made accessible, pick Kind: Keep the original file type under More about it. Remediation runs in this browser; with drafting on, each picture and the words around it go to Claude for its alt text, and nothing else leaves until you file it." : "")
       : "A deck starts on the Chancellor's Office template, with a speaker script in each slide's notes for you to edit; a memo or report starts in the Chancellor's Office styles. Remediation runs in this browser; with drafting on, each picture and the words around it go to Claude for its alt text, and nothing else leaves until you file it.";
     var asks = pu === "details" ? editForm(pr) : pu === "version" ? "" :
       (pr ? pieceDocsHtml() : "") +
@@ -3244,7 +3266,8 @@
       (isNew ? newFields() : "") +
       (isNew ? dupAskHtml() : "") +
       '<div class="lib-panelfoot"><p class="lib-line">' + esc(foot) + "</p>" +
-      '<button type="button" class="lib-btn' + (addLaterStep() ? "" : " primary") + '" id="lib-go"' + (state.busy ? " disabled" : "") + ">Start</button></div>";
+      '<button type="button" class="lib-btn' + (addLaterStep() ? "" : " primary") + '" id="lib-go"' + (state.busy ? " disabled" : "") + ">Start</button>" +
+      (state.msgFor === PANEL_MSG && state.message ? '<p class="lib-msg' + (state.msgErr ? " err" : "") + '" role="status" id="lc-msg">' + esc(state.message) + "</p>" : "") + "</div>";
     return '<section class="lib-panel" aria-labelledby="lib-panel-h"><h2 class="lib-h" id="lib-panel-h">Create or Remediate a Document</h2>' +
       '<div class="lib-drop" id="lib-drop">' +
       (pr ? pieceHtml(pr) : "") + inputs + chooser + (pr || pk ? "" : templatesHtml()) + picked + asks +
@@ -3921,7 +3944,7 @@
     var n = document.getElementById("lc-instr"), instr = n ? n.value.trim() : "";
     var ln = document.getElementById("lc-link"), link = ln ? ln.value.trim() : "";
     if (link && (!state.pick || state.pick.link !== link)) {
-      if (!/^https:\/\//.test(link)) { say("The link must start with https://.", true); render(); return; }
+      if (!/^https:\/\//.test(link)) { sayPanel("The link must start with https://."); render(); return; }
       var known = pieceByLink(link);
       if (known) { ln.value = ""; knownLink(known, link); return; }
       // A link given beside a file picked as background is a second document to work from; it never replaces the file.
@@ -3939,10 +3962,17 @@
     var pk = state.pick;
     var openBrief = function (src, note) { saveNew(src ? [src] : [], note || (src && isSharePoint(src.url) ? SP_INSTEAD : "")); };
     if (!pk) {
-      if (!instr) { say("Drop a file, paste a link, or say in Instructions what to make.", true); render(); return; }
+      if (!instr) { sayPanel("Drop a file, paste a link, or say in Instructions what to make."); render(); return; }
       openBrief(null); return;
     }
-    if (state.use === "remediate") { startRemediate(pk); return; }
+    // Keep the original file type (Sam, 2026-12-12: "if user wants to keep the current format and just remediate, they
+    // should be able to pick keep original file type"): the file comes back in its own format, made accessible.
+    var kindPick = document.getElementById("ls-kind");
+    if (state.use === "background" && kindPick && kindPick.value === "keep") {
+      if (pk.file && REMEDIABLE[pk.ext]) { startRemediate(pk); return; }
+      sayPanel(pk.file ? whyNot(pk.ext) : "Keep the original file type works on a file you drop or choose: a deck, document, workbook or PDF.");
+      render(); return;
+    }
     if (state.use === "asis") {
       state.formFor = null;
       state.form = { url: pk.link || "", title: titleFromName(pk.name), kind: pk.kind };
@@ -3954,7 +3984,7 @@
     if (pk.link) { openBrief({ title: titleFromName(pk.name) || pk.name.slice(0, 200), url: pk.link, text: null, added_by: storedAuthor() || null, added_on: today() }); return; }
     // The file's words go with the request, or nothing is saved (Sam, 2026-11-10: the PDF he dropped "apparently
     // didn't upload, but I wasn't aware"; the record was saved with no document and a note at the end of a long line).
-    var stop = function () { state.busy = false; say(unreadWords(pk.name, pk.ext) + " Nothing was saved.", true); render(); var g0 = document.getElementById("lib-go"); if (g0) g0.focus(); };
+    var stop = function () { state.busy = false; sayPanel(unreadWords(pk.name, pk.ext) + " Nothing was saved."); render(); var g0 = document.getElementById("lib-go"); if (g0) g0.focus(); };
     state.busy = true; say("Reading " + pk.name + "…"); render();
     readWords(pk.file).then(function (text) {
       state.busy = false;
@@ -3962,11 +3992,26 @@
       // The file's pictures wait here and are saved with the record when Start makes it.
       state.pics.ls = [];
       readPictures(pk.file).then(function (pics) { state.pics.ls = pics; });
-      openBrief({ title: (titleFromName(pk.name) || pk.name).slice(0, 200), url: null, text: String(text).slice(0, SRC_TEXT_MAX), added_by: storedAuthor() || null, added_on: today() },
+      openBrief({ title: (docTitle(pk.name) || pk.name).slice(0, 200), url: null, text: String(text).slice(0, SRC_TEXT_MAX), added_by: storedAuthor() || null, added_on: today() },
         "Read " + wordCount(text) + " words from " + pk.name + ".");
     }, stop);
   }
 
+  // The names that mean the whole system, typed in For.
+  function isSystemName(n) {
+    var t = String(n || "").toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ").trim();
+    return /^(the )?(california community colleges )?chancellor'?s office$/.test(t) || /^(the )?(cccco|ccc co|co|statewide|state|system|systemwide|the system)$/.test(t);
+  }
+  // Documents to work from on a new piece: the ones Start passes, the list under More about it, or one typed there.
+  function startDocs(srcs) {
+    var t = srcTyped("ls");
+    return !!((srcs && srcs.length) || (state.src.ls || []).length || t.url || t.text);
+  }
+  // The MAP college a name maps to; with MAP's list unread, the name as typed (makePair checks it again).
+  function pairCollege(name) {
+    if (!name) return null;
+    return state.names && state.names.length ? mapCollege(name) : name;
+  }
   /* Start, for a new piece: the record is saved as Requested from the panel, with the documents given (the link or
      file picked, a piece used as background, and any under More about it), and the page takes the person to its card
      with the brief open. A visual made for a college is its record pair at once (makePair). */
@@ -3977,18 +4022,33 @@
     var f = { kind: kind, title: g("ls-title"), occasion: g("ls-occasion"), due: g("ls-due"), seen_by: g("ls-seen") || "team",
       say: instr, sources: g("ls-sources"), shape: g("ls-shape") || (pk && DECK_EXT[pk.ext] && kind === "deck" ? NOTES_BRIEF[state.notesMode || "keep"] : defaultShape(kind)), by: g("ls-by") };
     var madeFor = readFor("ls"), fp = forProblem(madeFor);
+    // The system is the Chancellor's Office, never a college (Sam, 2026-12-12: "it's not for 1 college; it's for the
+    // system so I picked CCCCO"): For typed under College as the CO or the system reads as Made for Chancellor's Office.
+    if (madeFor.for_kind === "college" && isSystemName(madeFor.for_name)) {
+      madeFor = { for_kind: "co", for_category: null, for_name: madeFor.for_name };
+      state.forPick.ls = "co";
+      var fk = document.getElementById("ls-forkind"); if (fk) fk.value = "co";
+    }
     var focus = function (id) { render(); var n = document.getElementById(id); if (n) n.focus(); };
-    if (!f.by) { say("Add your name, so the request says who asked for it.", true); focus("ls-by"); return; }
-    if (fp) { say(fp, true); render(); return; }
+    if (!f.by) { sayPanel("Add your name, so the request says who asked for it."); focus("ls-by"); return; }
+    if (fp) { sayPanel(fp); render(); return; }
     // A college visual is its CPL Opportunity pair only when it carries no working title of its own, or the pair's
     // own title; a piece with its own title (Foothill's Sheet Metal CPL Opportunities, 2026-11-18) is a separate piece
     // under its own slug, and never touches the pair. A separate piece asked for over a duplicate takes the same road.
     var separate = state.dupOk === "go";
-    if (f.kind === "visual" && madeFor.for_kind === "college" && !separate && (!f.title || isPairTitle(f.title, madeFor.for_name))) {
+    if (f.kind === "keep") { sayPanel("Keep the original file type works on a file you drop or choose: a deck, document, workbook or PDF."); focus("ls-kind"); return; }
+    // The pair is for a college visual made from nothing but the data: with a document to work from (Sam's module,
+    // 2026-12-12) or a name MAP does not know, it is a piece of its own, which asks for its working title.
+    if (f.kind === "visual" && madeFor.for_kind === "college" && !separate && !startDocs(srcs) && pairCollege(madeFor.for_name) &&
+        (!f.title || isPairTitle(f.title, madeFor.for_name))) {
       rememberAuthor(f.by); makePair(madeFor.for_name, f.occasion, f.by); return;
     }
-    if (!f.title) { say("Add a working title.", true); focus("ls-title"); return; }
-    if (!f.say) { say("Say in Instructions what the piece must say.", true); focus("lc-instr"); return; }
+    if (!f.title && f.kind === "visual" && madeFor.for_kind === "college" && !separate && !startDocs(srcs) && !pairCollege(madeFor.for_name)) {
+      sayPanel("Pick the college from MAP's list (start typing its name) for its CPL Opportunity page and workbook, or give the piece a working title of its own.");
+      focus("ls-forname"); return;
+    }
+    if (!f.title) { sayPanel("Add a working title."); focus("ls-title"); return; }
+    if (!f.say) { sayPanel("Say in Instructions what the piece must say."); focus("lc-instr"); return; }
     var dup = separate ? null : duplicateOf(f.title, f.occasion);
     if (dup) { askDuplicate(dup); return; }
     state.dupOk = null; state.dupAsk = null;
@@ -3996,7 +4056,7 @@
     (srcs || []).forEach(function (x) { if (!have.some(function (y) { return (x.url && y.url === x.url) || (!x.url && y.title === x.title); })) have.unshift(x); });
     state.src.ls = have.slice(0, SRC_MAX);
     var srcErr = takeSource("ls", f.by);
-    if (srcErr) { say(srcErr, true); render(); return; }
+    if (srcErr) { sayPanel(srcErr); render(); return; }
     rememberAuthor(f.by);
     var brief = { say: f.say, requested_by: f.by, requested_on: today() };
     if (f.sources) brief.sources = f.sources;
@@ -4016,9 +4076,9 @@
       say("Requested: " + f.title + " (" + (KIND[f.kind] || f.kind) + "). " + (note ? note + " " : "") + "Claude starts drafting it on its card now; Copy the brief still hands it to a session.");
       // The panel empties for the next piece (render restores typed values, so the fields are cleared first).
       Array.prototype.forEach.call(document.querySelectorAll("[id^='ls-'], #lc-instr, #lc-link"), function (n) { if (n.tagName !== "DETAILS" && n.id !== "ls-by") n.value = n.tagName === "SELECT" ? (n.id === "ls-seen" ? "team" : "") : ""; });
-      state.pick = null; state.use = null; state.piece = null; state.pieceUse = null; delete state.forPick.ls; state.src.ls = []; state.moreOpen = false;
+      state.pick = null; state.use = null; state.useChosen = null; state.titleFill = null; state.piece = null; state.pieceUse = null; delete state.forPick.ls; state.src.ls = []; state.moreOpen = false;
       return load().then(function () { if (id) draftOnStart(id, f.by, note); });
-    }).catch(function (e) { state.busy = false; say(e.message, true); render(); });
+    }).catch(function (e) { state.busy = false; sayPanel(e.message); render(); });
   }
   // Start drafts at once (Sam, 2026-11-18: "there should be no reason to have to click on the doc in the list and
   // click draft it now in the side bar, it should just draft it once you click start and open the side bar to show
@@ -4103,11 +4163,12 @@
   function newFields() {
     var f = state.newMore || {};
     return '<div class="lib-grid">' +
-      '<div class="lib-field wide"><label for="ls-title">Working title</label><input id="ls-title" type="text" required placeholder="What colleges can expect from the 2026-27 funding"></div>' +
+      '<div class="lib-field wide"><label for="ls-title">Working title</label><input id="ls-title" type="text" required placeholder="What colleges can expect from the 2026-27 funding" value="' + esc(state.titleFill || "") + '"></div>' +
       '<div class="lib-field"><label for="ls-by">Your name</label><input id="ls-by" type="text" required value="' + esc(storedAuthor()) + '"></div></div>' +
       '<details class="lib-more" id="ls-more"' + (state.moreOpen || state.forPick.ls ? " open" : "") + '><summary>More about it (optional)</summary><div class="lib-grid">' +
       '<div class="lib-field"><label for="ls-kind">Kind</label><select id="ls-kind">' + opt("", "From the instructions", f.kind) + opt("visual", "Visual (a page opened in a browser)", f.kind) + opt("deck", "Deck", f.kind) +
-      opt("spreadsheet", "Spreadsheet", f.kind) + opt("film", "Video", f.kind) + opt("document", "Document (Word, PDF)", f.kind) + "</select></div>" +
+      opt("spreadsheet", "Spreadsheet", f.kind) + opt("film", "Video", f.kind) + opt("document", "Document (Word, PDF)", f.kind) +
+      (state.pick && state.pick.file ? opt("keep", "Keep the original file type", f.kind) : "") + "</select></div>" +
       '<div class="lib-field"><label for="ls-occasion">Occasion</label><input id="ls-occasion" type="text" placeholder="Vision 2030 Noncredit Summit"></div>' +
       forFields("ls", {}) +
       '<div class="lib-field"><label for="ls-due">Needed by</label><input id="ls-due" type="text" placeholder="The week of the summit"></div>' +
@@ -5403,7 +5464,7 @@
       "<p>The Library keeps one record per piece, and the file lives on the MAP team's SharePoint site: approved pieces in the " +
       '<a href="' + LIBRARY_FOLDER + '" target="_blank" rel="noopener">CPLLibrary folder</a>, drafts in its Drafts folder. ' +
       "The repos keep only the source that rebuilds each piece.</p>" +
-      "<p>Create or Remediate a Document saves a new piece as a Requested record when you press Start, or remediates a file in this browser. A PDF's pictures (the screens in a deck saved as PDF) come with its words: Claude places each under the steps it shows, and the card shows every picture to cover, crop or leave out before you publish. To change a piece already here, press " + REDRAFT + " on it: say what to change, and Claude drafts it on the card in about a minute (a web page with a public copy) or a session rebuilds it (a deck, a document, a file on SharePoint). The card then shows what changed and its accessibility check; Replace the public copy makes it public. Each new version is its own file, and the earlier ones stay.</p>" +
+      "<p>Create or Remediate a Document saves a new piece as a Requested record when you press Start, and Claude checks the accessibility of every piece it drafts; with Kind: Keep the original file type, it remediates the file itself in this browser. A PDF's pictures (the screens in a deck saved as PDF) come with its words: Claude places each under the steps it shows, and the card shows every picture to cover, crop or leave out before you publish. To change a piece already here, press " + REDRAFT + " on it: say what to change, and Claude drafts it on the card in about a minute (a web page with a public copy) or a session rebuilds it (a deck, a document, a file on SharePoint). The card then shows what changed and its accessibility check; Replace the public copy makes it public. Each new version is its own file, and the earlier ones stay.</p>" +
       "<p>Publish lists a piece in the Public Library, where anyone can find it and Sierra can link it, once a passing accessibility check record exists for that version; until then it stays team only, and people need the phrase to open it. Take off the Public Library takes it off the Public Library and leaves it in the Library. Mark a piece as a Template in its Details, and it shows first when someone starts a new draft.</p>" +
       "<p>A piece whose substance is knowledge (a training-facts page, a guide, an explainer's argument) gets a note in the public CPL Knowledge Base through its curation pipeline, and the record links it; a deck, a film or a data piece does not.</p></details></footer>";
 
@@ -5525,9 +5586,9 @@
 
   // A college's visual (Sam, Sheet 120 cards 1 and 4): its record pair is written at once.
   function makePair(name, occasion, by) {
-    if (!name) { say("Name the college the visual is for.", true); render(); return; }
+    if (!name) { sayPanel("Name the college the visual is for."); render(); return; }
     var college = state.names && state.names.length ? mapCollege(name) : name;
-    if (!college) { say("Pick the college from MAP's list (start typing its name), so the filter matches the CPL Pathways pick.", true); render(); return; }
+    if (!college) { sayPanel("Pick the college from MAP's list (start typing its name), so the filter matches the CPL Pathways pick."); render(); return; }
     var pair = collegePair(college, occasion, by);
     var have = (state.rows || []).filter(function (r) { return r.slug === pair[0].slug || r.slug === pair[1].slug; });
     // The pair's slugs are fixed, so a second pair would overwrite the first: the person chooses instead.
@@ -5539,7 +5600,7 @@
       say("Made. " + college + "'s CPL Opportunity page and its workbook are in the Library, Made for College. List the page publicly when it is ready.");
       delete state.forPick.ls; state.src.ls = [];
       return load();
-    }).catch(function (e) { state.busy = false; say(e.message, true); render(); });
+    }).catch(function (e) { state.busy = false; sayPanel(e.message); render(); });
   }
 
   function copyRequest(id) {
@@ -5854,7 +5915,7 @@
         var pu0 = document.getElementById("lc-pu-" + e.target.value); if (pu0) pu0.focus();
       }
       // The choice shows or hides a new piece's fields and changes what Start does, so the panel repaints (2026-11-06).
-      else if (e.target.name === "lc-use") { state.use = e.target.value; render(); }
+      else if (e.target.name === "lc-use") { state.use = e.target.value; state.useChosen = state.pick ? { name: state.pick.name, use: state.use } : null; render(); }
       else if (e.target.name === "lc-notes") { state.notesMode = e.target.value; }
       else if (e.target.id === "lc-autodraft") { state.autoDraft = e.target.checked; }
       else if (e.target.getAttribute && e.target.getAttribute("data-remoff") && state.rem) {
@@ -6000,7 +6061,9 @@
         var u3 = document.getElementById("la-url"); if (u3) u3.focus();
       }
       else if (b.getAttribute("data-unpick")) {
-        state.pick = null; state.use = null; state.rem = null; say(""); render();
+        // The titles the file filled go with it; a title the person typed stays.
+        ["ls-title", "ls-stitle"].forEach(function (id) { var n = document.getElementById(id); if (n && state.titleFill && n.value.trim() === state.titleFill) n.value = ""; });
+        state.pick = null; state.use = null; state.rem = null; state.titleFill = null; say(""); render();
         var lk = document.getElementById("lc-link"); if (lk) { lk.value = ""; lk.focus(); }
       }
       else if ((v = b.getAttribute("data-brief"))) copyBrief(v);
