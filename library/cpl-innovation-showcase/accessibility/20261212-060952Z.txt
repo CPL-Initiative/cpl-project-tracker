@@ -1,0 +1,23 @@
+Accessibility check of a CPL Library page
+
+Piece: CPL Innovation Showcase
+Page: https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-innovation-showcase/
+Version: version:1
+Standard: WCAG 2.1 AA and Section 508
+Reviewer or tool: axe-core automated check
+Engine: scripts/a11y.js, the same check npm run a11y runs: contrast of every painted pair, target size, headings, focus, reduced motion and sideways scroll at 320, 360, 390, 430, 560, 561, 768, 1024, 1440 px in Light and at 390 and 1280 px in Dark; and axe-core 4.10.2 with the rules tagged wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa.
+Checked: 2026-12-12 06:09 UTC
+Result: Did not pass
+Findings: 8
+Run: https://github.com/CPL-Initiative/cpl-project-tracker/actions/runs/48939969149/attempts/1
+
+What the check found:
+  Light: 768px  2 panel(s) dropped by a breakpoint: span.tag, div.qr
+  Light: 561px  2 panel(s) dropped by a breakpoint: span.tag, div.qr
+  Light: 560px  2 panel(s) dropped by a breakpoint: span.tag, div.qr
+  Light: 430px  2 panel(s) dropped by a breakpoint: span.tag, div.qr
+  Light: 390px  2 panel(s) dropped by a breakpoint: span.tag, div.qr
+  Light: 360px  2 panel(s) dropped by a breakpoint: span.tag, div.qr
+  Light: 320px  2 panel(s) dropped by a breakpoint: span.tag, div.qr
+  Dark: 390px  2 panel(s) dropped by a breakpoint: span.tag, div.qr
+Page content sha256 (the accessibility line taken out): 28f2781a72273f93a2859543a1e9ab68a706f11876fa98ed8f86e442b5c61a45
