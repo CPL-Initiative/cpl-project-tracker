@@ -1,2 +1,2 @@
-host=chaffey
-run=2026-12-11T12:35Z S794n Chaffey College, first outline load (#4411, #4570, #4582; Sam's Dec 11 ruling: load SLOs and objectives, ACES-ILO lines are institutional outcomes, the 6 Historical entries skipped and noted; read 48755220313, 1 part, 883 of 883 courses answered 200; report 225; dry run 1,758 rows: 875 SLO and 883 objective, 11,227 items; 684 ACES-ILO lines split out; 8 BUSTEC courses parsed no SLO and load their objectives only; standing test 28 of 28; insert-only; 0 live rows for the college at 12:33Z)
+host=cuyamaca
+run=2026-12-12T14:45Z S797 Cuyamaca College, first outline load (#4565; read 48629663598, 1 part, 721 of 721 outlines answered 200; dry run 1,434 rows, SLO and objective, 7,890 items; 3 skipped with no course id: ASL 220, ASL 221, CADD 131; insert-only; 0 live rows for the college at 14:40Z)
