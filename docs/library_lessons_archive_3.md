@@ -639,3 +639,8 @@ stood: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved
 **#3600 (S690, `9fc88a07`): the check line stays out of the reading text and out of new pieces** (the paragraph as it stood: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S736 checkpoint)*). **Not deployed:** `cpl-chat-deploy.yml` for `cpl-chat` and `library-revise-draft` waits for a plain session.
 
 **NEXT (#3560):** deploy #3600 (a plain session); read the failing piece's findings on its card; then part 4 (Publish all, Add existing, redraft and republish), then part 3 (the progress bar). A plain session's work; conductor runs stay on collection.
+
+## Moved from the lane (S796n night run, 2026-12-12)
+
+- **Publish now and one queue check (S642, S643, S648):** shipped and deployed; detail moved verbatim to
+  [`docs/library_lessons.md`](../../library_lessons.md), *Moved from the lane (S669)*.
