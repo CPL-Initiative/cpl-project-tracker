@@ -105,6 +105,17 @@ const FIG = (n) => '<figure class="shot"><a href="img/' + n + '.webp" target="_b
     check("A ⭐ no bracketed marker stays on the page", !/\[\[picture/.test(out.html), out.html);
     check("A the figure's look is added once, to the page's own style block", out.html.split(pm.PICTURE_CSS_MARK).length === 2 && out.html.indexOf(pm.PICTURE_CSS_MARK) < out.html.indexOf("</style>") &&
       pm.placePictures(out.html + "<p>[[picture 3: x]]</p>", [PIC(3)]).html.split(pm.PICTURE_CSS_MARK).length === 2);
+    // Sizing (Sam, 2026-12-12: "the doc generator makes some of the screenshots too big"): never wider than the picture's
+    // own pixels, never past a slide's size, and its shape kept. The width attribute must not set the shown width.
+    const imgRule = (pm.PICTURE_CSS.match(/\.shot img\{[^}]*\}/) || [""])[0];
+    check("A ⭐ a picture is never stretched past its own pixels (width and height auto, no width:100%)",
+      /width:auto/.test(imgRule) && /height:auto/.test(imgRule) && !/(^|[;{])width:\s*100%/.test(imgRule), imgRule);
+    check("A ⭐ a screen crop is capped at a slide's size, wide and tall, inside the column",
+      /max-width:min\(100%, 760px\)/.test(imgRule) && /max-height:min\(560px, 80vh\)/.test(imgRule), imgRule);
+    const v1 = "<html><head><style>.a{}" + pm.PICTURE_CSS_V1 + "</style></head><body><main id=\"main\">" + FIG(1) + "</main></body></html>";
+    const up = pm.placePictures(v1, [PIC(1)]).html;
+    check("A a later draft of a page with the old look swaps it for the sized one, once",
+      up.indexOf(pm.PICTURE_CSS_V1) < 0 && up.split(pm.PICTURE_CSS_MARK).length === 2 && up.indexOf(pm.PICTURE_CSS) > 0);
     check("A a picture left out is not placed", pm.placePictures("<p>[[picture 3: x]]</p>", [PIC(3, { left_out: true })]).placed.length === 0);
     check("A a marker whose alt carries a tag is not a marker, and is still removed", !/<figure/.test(pm.placePictures(page, [PIC(1)]).html.split("Users table")[0]) && !/\[\[picture/.test(pm.placePictures(page, [PIC(1)]).html));
     check("A stripFigures takes out exactly those figures", pm.stripFigures(out.html).indexOf("<figure") < 0 && pm.stripFigures("<p>a</p>" + FIG(1) + "<img src=\"x\">") === "<p>a</p><img src=\"x\">");
