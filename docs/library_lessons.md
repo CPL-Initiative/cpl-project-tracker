@@ -1112,3 +1112,9 @@ alone; renamed, they would work, which is worth passing to Pedro. Cerritos's lan
 - **The migration and the feature split into two PRs** (#4655 high-risk, #4656 low-risk), so the slider waited only for the column it reads, never for a second review.
 - **A frame table now has two readers.** `HERO_FRAME` in `library.js` (the four phone crops fixed in #4658: April 40%, Matthew H 16%, Connor 28%, Joey 12%) also frames the funding page's story hero (#4659), and `tests/funding_story_hero.test.js` fails when the two copies differ. Fix a crop in `library.js` first.
 - Lane state: [`library`](reference/lanes/library.md).
+
+## S798 SkyPlover (2026-12-12): every hero photo checked for a face under the mark
+
+- **Check each photo with the real page and the real mark, not by eye on a list.** The method: serve the funding page locally with reduced motion, make each slide active in turn at 1280px, screenshot the photo half of the hero, put the shots on contact sheets, then try three `dy` values on each photo that failed. Eight of 37 had a mouth or chin under the mark (#4664). Raising `dy` moves the face up in the curve; past about 90% the top of the head goes.
+- `HERO_FRAME` (Library) and `FRAME` (funding hero) change together. `tests/funding_story_hero.test.js` holds them equal.
+- Lane state: [`library`](reference/lanes/library.md).
