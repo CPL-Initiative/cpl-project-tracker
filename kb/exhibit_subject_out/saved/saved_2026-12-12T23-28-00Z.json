@@ -1,0 +1,1072 @@
+{
+ "table": "kb_curation",
+ "mode": "save",
+ "at": "2026-12-12T23-28-00Z",
+ "run_id": "49039836041",
+ "ruling": "Sam, in session 2026-11-11: fill the exhibits' missing subject as automatically as possible; a complete canonical ecosystem is a good one, even if imperfect; ASE MIL7 is automotive, not HVAC. Rule decided by SkyTamarind (Session 638): courses at several colleges, then one college, then the issuer family; title words, TOP and CIP never decide",
+ "rule": "A credential with no Common SUBJ takes the subject of the courses colleges credit for it (over half of them, several colleges first, then one), else its issuer family's; title words, TOP and CIP never decide; a family or certification link that names another subject holds it for a person; a subject already on the title always wins.",
+ "cohort": "exhibit-subject-s638@bot",
+ "undo": "python3 kb/_exhibit_subject_fill.py --undo (one DELETE by the cohort)",
+ "fills": [
+  {
+   "title": "Acetylene Welding, Cutting and Brazing",
+   "subject": "WELD",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Alternating Current Practices",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Applications of Electrical and Electronics Devices",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Applied Calculations and Measurements",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Applied Mathematics 1",
+   "subject": "WELD",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Applied Mathematics 2",
+   "subject": "WELD",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Architectural Design 2",
+   "subject": "ARCH",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Architectural Drawing 2",
+   "subject": "ARCH",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Architectural Drawing 3",
+   "subject": "ARCH",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Architectural Drawing 4",
+   "subject": "ARCH",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Basic Blueprints and Drawings",
+   "subject": "CARP",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Basic Diagram and Circuit Practices",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Basic Plumbing Principles and Practices",
+   "subject": "PLMB",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Basic Programmable Logic Controls (PLC)",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Basic Wiring Practices",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Calculations and Measurement for Water Technology Programs",
+   "subject": "ENVS",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Carpentry and Construction for Renewable Energy Installers",
+   "subject": "CARP",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Commercial Wiring and Practices",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Computer-Aided Design for Architecture 1",
+   "subject": "ARCH",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Computers for Designers",
+   "subject": "ARCH",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Conduit Bending Laboratory",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Conduit Bending and Calculations",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Construction Wiring Principles and Practices",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Electric Motor Control 1",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Electric Motor Control 2",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Electric Welding 1",
+   "subject": "WELD",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Electric Welding 2",
+   "subject": "WELD",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Electric Welding 3",
+   "subject": "WELD",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Electrical Code Calculations",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Electrical Codes and Ordinances 1",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Electrical Codes and Ordinances 2",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Electrical Construction Wiring Techniques",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Introduction to Culinary Skills & Principles",
+   "subject": "CULN",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Wastewater Treatment I",
+   "subject": "ENVS",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  }
+ ],
+ "rows": [
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Acetylene Welding, Cutting and Brazing",
+   "field": "subj_override",
+   "value": "WELD",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Acetylene Welding, Cutting and Brazing",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Alternating Current Practices",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Alternating Current Practices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Applications of Electrical and Electronics Devices",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Applications of Electrical and Electronics Devices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Applied Calculations and Measurements",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Applied Calculations and Measurements",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Applied Mathematics 1",
+   "field": "subj_override",
+   "value": "WELD",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Applied Mathematics 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Applied Mathematics 2",
+   "field": "subj_override",
+   "value": "WELD",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Applied Mathematics 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Architectural Design 2",
+   "field": "subj_override",
+   "value": "ARCH",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Architectural Design 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Architectural Drawing 2",
+   "field": "subj_override",
+   "value": "ARCH",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Architectural Drawing 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Architectural Drawing 3",
+   "field": "subj_override",
+   "value": "ARCH",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Architectural Drawing 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Architectural Drawing 4",
+   "field": "subj_override",
+   "value": "ARCH",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Architectural Drawing 4",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Basic Blueprints and Drawings",
+   "field": "subj_override",
+   "value": "CARP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Basic Blueprints and Drawings",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Basic Diagram and Circuit Practices",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Basic Diagram and Circuit Practices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Basic Plumbing Principles and Practices",
+   "field": "subj_override",
+   "value": "PLMB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Basic Plumbing Principles and Practices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Basic Programmable Logic Controls (PLC)",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Basic Programmable Logic Controls (PLC)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Basic Wiring Practices",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Basic Wiring Practices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Calculations and Measurement for Water Technology Programs",
+   "field": "subj_override",
+   "value": "ENVS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Calculations and Measurement for Water Technology Programs",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Carpentry and Construction for Renewable Energy Installers",
+   "field": "subj_override",
+   "value": "CARP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Carpentry and Construction for Renewable Energy Installers",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Commercial Wiring and Practices",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Commercial Wiring and Practices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Computer-Aided Design for Architecture 1",
+   "field": "subj_override",
+   "value": "ARCH",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Computer-Aided Design for Architecture 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Computers for Designers",
+   "field": "subj_override",
+   "value": "ARCH",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Computers for Designers",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Conduit Bending Laboratory",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Conduit Bending Laboratory",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Conduit Bending and Calculations",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Conduit Bending and Calculations",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Construction Wiring Principles and Practices",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Construction Wiring Principles and Practices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electric Motor Control 1",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electric Motor Control 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electric Motor Control 2",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electric Motor Control 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electric Welding 1",
+   "field": "subj_override",
+   "value": "WELD",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electric Welding 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electric Welding 2",
+   "field": "subj_override",
+   "value": "WELD",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electric Welding 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electric Welding 3",
+   "field": "subj_override",
+   "value": "WELD",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electric Welding 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electrical Code Calculations",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electrical Code Calculations",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electrical Codes and Ordinances 1",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electrical Codes and Ordinances 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electrical Codes and Ordinances 2",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electrical Codes and Ordinances 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electrical Construction Wiring Techniques",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electrical Construction Wiring Techniques",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Culinary Skills & Principles",
+   "field": "subj_override",
+   "value": "CULN",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Culinary Skills & Principles",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Wastewater Treatment I",
+   "field": "subj_override",
+   "value": "ENVS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Wastewater Treatment I",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  }
+ ],
+ "result": "written",
+ "inserted": [
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Acetylene Welding, Cutting and Brazing",
+   "field": "subj_override",
+   "value": "WELD",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Acetylene Welding, Cutting and Brazing",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Alternating Current Practices",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Alternating Current Practices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Applications of Electrical and Electronics Devices",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Applications of Electrical and Electronics Devices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Applied Calculations and Measurements",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Applied Calculations and Measurements",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Applied Mathematics 1",
+   "field": "subj_override",
+   "value": "WELD",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Applied Mathematics 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Applied Mathematics 2",
+   "field": "subj_override",
+   "value": "WELD",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Applied Mathematics 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Architectural Design 2",
+   "field": "subj_override",
+   "value": "ARCH",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Architectural Design 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Architectural Drawing 2",
+   "field": "subj_override",
+   "value": "ARCH",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Architectural Drawing 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Architectural Drawing 3",
+   "field": "subj_override",
+   "value": "ARCH",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Architectural Drawing 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Architectural Drawing 4",
+   "field": "subj_override",
+   "value": "ARCH",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Architectural Drawing 4",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Basic Blueprints and Drawings",
+   "field": "subj_override",
+   "value": "CARP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Basic Blueprints and Drawings",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Basic Diagram and Circuit Practices",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Basic Diagram and Circuit Practices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Basic Plumbing Principles and Practices",
+   "field": "subj_override",
+   "value": "PLMB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Basic Plumbing Principles and Practices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Basic Programmable Logic Controls (PLC)",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Basic Programmable Logic Controls (PLC)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Basic Wiring Practices",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Basic Wiring Practices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Calculations and Measurement for Water Technology Programs",
+   "field": "subj_override",
+   "value": "ENVS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Calculations and Measurement for Water Technology Programs",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Carpentry and Construction for Renewable Energy Installers",
+   "field": "subj_override",
+   "value": "CARP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Carpentry and Construction for Renewable Energy Installers",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Commercial Wiring and Practices",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Commercial Wiring and Practices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Computer-Aided Design for Architecture 1",
+   "field": "subj_override",
+   "value": "ARCH",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Computer-Aided Design for Architecture 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Computers for Designers",
+   "field": "subj_override",
+   "value": "ARCH",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Computers for Designers",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Conduit Bending Laboratory",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Conduit Bending Laboratory",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Conduit Bending and Calculations",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Conduit Bending and Calculations",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Construction Wiring Principles and Practices",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Construction Wiring Principles and Practices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electric Motor Control 1",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electric Motor Control 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electric Motor Control 2",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electric Motor Control 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electric Welding 1",
+   "field": "subj_override",
+   "value": "WELD",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electric Welding 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electric Welding 2",
+   "field": "subj_override",
+   "value": "WELD",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electric Welding 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electric Welding 3",
+   "field": "subj_override",
+   "value": "WELD",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electric Welding 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electrical Code Calculations",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electrical Code Calculations",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electrical Codes and Ordinances 1",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electrical Codes and Ordinances 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electrical Codes and Ordinances 2",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electrical Codes and Ordinances 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electrical Construction Wiring Techniques",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electrical Construction Wiring Techniques",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Culinary Skills & Principles",
+   "field": "subj_override",
+   "value": "CULN",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Culinary Skills & Principles",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Wastewater Treatment I",
+   "field": "subj_override",
+   "value": "ENVS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Wastewater Treatment I",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  }
+ ],
+ "skipped_as_duplicate": []
+}

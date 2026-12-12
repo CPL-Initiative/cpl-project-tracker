@@ -1,3 +1,8 @@
+---
+superseded: true
+superseded_by: session_801_handoff.md
+---
+
 # Session 800 handoff (from SkyAvocet, S799) — EMERGENCY checkpoint
 
 Emergency checkpoint at context limit. NOT refreshed: lane files, cpl_memory rows, INDEX, To-Do feed, pipeline tab, kb/README, README, lessons, kb-notes, vault session note, decision sheet.

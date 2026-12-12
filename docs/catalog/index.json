@@ -18085,8 +18085,19 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 749,
+   "count": 750,
    "docs": [
+    {
+     "created": "",
+     "governs": [],
+     "n": 801,
+     "path": "docs/session_801_handoff.md",
+     "status": null,
+     "tags": [],
+     "title": "Session 801 handoff (from SkyWren, S800, Dec 12, 2026)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "",
      "governs": [],
@@ -30318,5 +30329,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1672
+ "total": 1673
 }

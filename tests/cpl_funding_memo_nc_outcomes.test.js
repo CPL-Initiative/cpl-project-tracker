@@ -20,9 +20,9 @@ const OUTCOMES = {
       target_rule: { kind: "pct_floor_cap", of: "nc_cdcp", pct: 0.05, floor: 2, cap: 10 },
       description: "Create or adopt exhibits for at least 5% of the program's CDCP courses.",
       strategies: ["Adopt a statewide exhibit for a course the program mirrors"] },
-    { key: "course", title: "Noncredit CPL portfolio-development course", share: 0.5, goals: ["A"], unit_word: "courses",
-      metric: "A noncredit CPL portfolio-development course chaptered in a CDCP program.", metric_src: "nc_transition",
-      target_rule: { kind: "fixed", n: 1 }, description: "The program's own course." }
+    { key: "course", title: "Noncredit to Credit CPL Transition Support", share: 0.5, goals: ["A"], unit_word: "commitments",
+      metric: "The college attests on its row with Attest for Priority 2 (the Noncredit Priority 2 attestation), describing a commitment completed within the funding period.", metric_src: "nc_transition",
+      target_rule: { kind: "fixed", n: 1 }, description: "A completed noncredit to credit CPL transition commitment." }
   ] },
   ncReported: [{ key: "students", title: "Former noncredit students awarded CPL credit",
     text: "Reported on the annual attestation from the college's SIS." }]
@@ -47,10 +47,10 @@ check("B1: the memo carries the Noncredit Outcomes section, after the credit pri
   memo.indexOf("<h2>Noncredit Outcomes</h2>") < memo.indexOf("<h2>Recommended Strategies</h2>"));
 check("B2: each outcome is listed from the model with its label, title and part of the share",
   /<strong>NC-1: Exhibits built or adopted<\/strong> \(half of the noncredit share\)/.test(sec) &&
-  /<strong>NC-2: Noncredit CPL portfolio-development course<\/strong> \(half of the noncredit share\)/.test(sec));
+  /<strong>NC-2: Noncredit to Credit CPL Transition Support<\/strong> \(half of the noncredit share\)/.test(sec));
 check("B3: a metric gets one closing period, never two",
   sec.indexOf("noncredit program&#39;s learning.</em>") !== -1 || sec.indexOf("noncredit program's learning.</em>") !== -1);
-check("B3b: a metric that ends in a period keeps exactly one", sec.indexOf("CDCP program.</em>") !== -1 && sec.indexOf("..") === -1);
+check("B3b: a metric that ends in a period keeps exactly one", sec.indexOf("within the funding period.</em>") !== -1 && sec.indexOf("..") === -1);
 check("B4: the passage fills the conditions from the model, never braces left in",
   sec.indexOf("a Noncredit CPL Lead named and published") !== -1 &&
   sec.indexOf("strike-team") === -1 && sec.indexOf("{") === -1);

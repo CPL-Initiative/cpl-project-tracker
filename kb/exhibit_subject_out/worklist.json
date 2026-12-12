@@ -2,22 +2,138 @@
  "schema": 1,
  "_about": "Credentials with no Common SUBJ after the subject fill (kb/_exhibit_subject_fill.py), each with why, and a suggested subject from its title words where one exists. A suggestion is never a decision: title words were wrong on ASE MIL7 (Sam, 2026-11-11). The Commons' Exhibit card counts `no_subject`.",
  "rule": "A credential with no Common SUBJ takes the subject of the courses colleges credit for it (over half of them, several colleges first, then one), else its issuer family's; title words, TOP and CIP never decide; a family or certification link that names another subject holds it for a person; a subject already on the title always wins.",
- "written_at": "2026-12-12T01:01:57Z",
+ "written_at": "2026-12-12T23:28:00Z",
  "mode": "on",
  "live_read": true,
  "by_rung": {
   "courses, several colleges": 0,
-  "courses, one college": 2,
+  "courses, one college": 34,
   "issuer family": 0
  },
- "written": 2,
+ "written": 34,
  "not_yet_written": 0,
- "no_subject": 3,
- "left": 3,
- "left_exhibits": 4,
- "suggested": 0,
+ "no_subject": 29,
+ "left": 29,
+ "left_exhibits": 31,
+ "suggested": 8,
  "not_held": [],
  "items": [
+  {
+   "title": "Air Conditioning Project Management",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCxS-CBE-157-1-001"
+   ],
+   "suggested": "HVAC",
+   "suggested_from": "title words (a suggestion, never a decision)"
+  },
+  {
+   "title": "Air Conditioning System Principles and Practices",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCxS-CBE-169-1-001"
+   ]
+  },
+  {
+   "title": "Air Conditioning and Refrigeration Mechanics",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCxS-CBE-166-1-001"
+   ],
+   "suggested": "HVAC",
+   "suggested_from": "title words (a suggestion, never a decision)"
+  },
+  {
+   "title": "Applied Blueprint Reading",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCxS-CBE-59-1-001"
+   ]
+  },
+  {
+   "title": "Applied Refrigeration and Air Conditioning Principles",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCxS-CBE-164-1-001"
+   ],
+   "suggested": "HVAC",
+   "suggested_from": "title words (a suggestion, never a decision)"
+  },
+  {
+   "title": "Basic Blueprint Reading and Core Construction Skills",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCxS-CBE-53-1-001"
+   ],
+   "suggested": "RBSK",
+   "suggested_from": "title words (a suggestion, never a decision)"
+  },
+  {
+   "title": "Basic House Construction",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCxS-CBE-55-1-001"
+   ]
+  },
+  {
+   "title": "Blueprint Reading and Estimating",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCxS-CBE-69-1-001"
+   ]
+  },
+  {
+   "title": "Building Codes 1: International Residential Code (IRC)",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCxS-CBE-72-1-001"
+   ],
+   "suggested": "CBIT",
+   "suggested_from": "title words (a suggestion, never a decision)"
+  },
+  {
+   "title": "Building Codes 2: International Residential Code (IRC)",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCxS-CBE-73-1-001"
+   ],
+   "suggested": "CBIT",
+   "suggested_from": "title words (a suggestion, never a decision)"
+  },
+  {
+   "title": "Building Construction Specialties",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCxS-CBE-68-1-001"
+   ]
+  },
+  {
+   "title": "Building Estimating 1",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCxS-CBE-70-1-001"
+   ]
+  },
+  {
+   "title": "Building Estimating 2",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCxS-CBE-71-1-001"
+   ]
+  },
   {
    "title": "Building Information Modeling (BIM)",
    "why": "no signal",
@@ -28,11 +144,102 @@
    ]
   },
   {
+   "title": "CAD for Architects",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCxS-CBE-75-1-001"
+   ]
+  },
+  {
+   "title": "CADD for Building",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCxS-CBE-76-1-001"
+   ]
+  },
+  {
+   "title": "CADD for Sustainable Landscape Design",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCxS-CBE-74-1-001"
+   ]
+  },
+  {
+   "title": "Calculations and Measurement for Woodworking Students 1",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCxS-CBE-47-1-001"
+   ]
+  },
+  {
+   "title": "Calculations and Measurement for Woodworking Students 2",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCxS-CBE-58-1-001"
+   ]
+  },
+  {
+   "title": "Collection Systems, Routing, and Management",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCxS-CBE-209-1-001"
+   ],
+   "suggested": "UASY",
+   "suggested_from": "title words (a suggestion, never a decision)"
+  },
+  {
+   "title": "Compression Systems of Refrigeration",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCxS-CBE-181-1-001"
+   ]
+  },
+  {
+   "title": "Computer Assisted Estimating 1",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCxS-CBE-65-1-001"
+   ]
+  },
+  {
+   "title": "Computer Assisted Estimating 2",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCxS-CBE-66-1-001"
+   ]
+  },
+  {
    "title": "Concrete Construction",
    "why": "no signal",
    "issuer": "California Community Colleges",
    "exhibits": [
-    "MAPCXS-CC1-1-001"
+    "MAPCXS-CC1-1-001",
+    "MAPCxS-CBE-62-1-001"
+   ]
+  },
+  {
+   "title": "Construction Materials",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCxS-CBE-54-1-001"
+   ]
+  },
+  {
+   "title": "Cooling Towers, Evaporative Condensers and Chemical Treatment",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCxS-CBE-173-1-001"
    ]
   },
   {
@@ -42,6 +249,24 @@
    "exhibits": [
     "MAPCXS-PMFC-1-001"
    ]
+  },
+  {
+   "title": "Residential Construction Advanced",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCxS-CBE-61-1-001"
+   ]
+  },
+  {
+   "title": "Residential Estimating Advanced",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCxS-CBE-60-1-001"
+   ],
+   "suggested": "ESTM",
+   "suggested_from": "title words (a suggestion, never a decision)"
   }
  ]
 }
