@@ -26,10 +26,6 @@
     jason: { dy: "30%", py: "32%" }, rocio: { dy: "40%", py: "42%" }, juan: { dy: "30%", py: "30%" }, sierra: { dy: "75%", py: "70%" },
     doron: { dy: "30%", py: "32%" }, perry: { dy: "75%", py: "70%" }
   };
-  // On a phone the photo sits left and the story right, and a photo whose face sits right of center is pulled to the
-  // band's left edge, so the face stays clear of the fade (Sam, 2026-12-12, of Valencia: "keep her face to the ...
-  // left!").
-  var PHONE_LEFT = { valencia: true };
   function caption(p) {
     var lead = p.units ? p.units + " units of CPL" + (p.unitsNote ? " " + p.unitsNote : "") : (p.unitsLabel && p.unitsLabel.indexOf("TBD") < 0 ? p.unitsLabel : "");
     return lead ? lead + " at " + p.college : p.college;
@@ -96,18 +92,20 @@
         // every face stays whole. The photo keeps its desktop framing, which is cut for a portrait panel too.
         // Then "fade to white instead of black and make text co dark blue": the band and the fade take the hero's
         // own wash (white in light, the dark wash in dark) and the words keep the hero's CO blues.
+        // Then of Valencia, "keep her face to the ... left!", and "all pics tend to the left": every photo leans left
+        // in its box, so faces stay clear of the fade.
         ".fh-hero .head{grid-template-areas:'text' 'photo';grid-template-rows:auto 180px}" +
         ".fh-photo{min-height:180px;background:var(--fh-wash)}" +
         ".fh-slide{right:42%;clip-path:none}" +
         ".fh-slide::after{content:'';position:absolute;inset:0 0 0 auto;width:34%;background:linear-gradient(to left,var(--fh-wash),transparent)}" +
-        ".fh-slide img{object-position:50% var(--dy,30%);transform:scale(var(--ds,1))}" +
+        ".fh-slide img{object-position:30% var(--dy,30%);transform:scale(var(--ds,1));transform-origin:30% var(--dy,30%)}.fh-slide.contain img{object-position:0% 0%;transform-origin:0% 0%}" +
         ".fh-sig{grid-area:photo;z-index:3;align-self:stretch;justify-self:end;width:42%;box-sizing:border-box;align-content:end;text-align:left;" +
         "padding:12px 12px 12px 4px;gap:1px;background:none}" +
         ".fh-sig .nm{font-size:1.25rem}.fh-sig .cap{font-size:12.5px;line-height:1.3}" +
         ".fh-sig .hd{font-size:13px;line-height:1.3}" +
         ".fh-markwrap{z-index:4;top:8px;bottom:auto;left:58%;right:auto;filter:none}.fh-mark{width:clamp(120px,36vw,150px)}" +
         ".fh-pause{top:auto;bottom:8px;right:auto;left:8px}" +
-        ".fh-slide.fh-pl img{object-position:0% 0%;transform-origin:0% 0%}}",
+        "}",
       "@media (prefers-reduced-motion:reduce){.fh-slide{transition:none}.fh-pause{display:none}}",
       "@media print{.fh-photo,.fh-sig{display:none}.fh-hero .head{display:block;min-height:0}}"
     ].join("\n");
@@ -125,7 +123,7 @@
         var f = FRAME[p.k] || {}, v = [];
         if (f.dy) v.push("--dy:" + f.dy); if (f.py) v.push("--py:" + f.py); if (f.ds) v.push("--ds:" + f.ds);
         if (f.ps) v.push("--ps:" + f.ps); if (f.d0) v.push("--do:" + f.d0);
-        return '<div class="fh-slide' + (f.contain ? " contain" : "") + (PHONE_LEFT[p.k] ? " fh-pl" : "") + (f.bg ? " bg-" + f.bg : "") + (n ? "" : " on") + '"' +
+        return '<div class="fh-slide' + (f.contain ? " contain" : "") + (f.bg ? " bg-" + f.bg : "") + (n ? "" : " on") + '"' +
           (v.length ? ' style="' + v.join(";") + '"' : "") + '><img src="' + esc(DIR + p.photo) + '" alt="" decoding="async"' + (n ? ' loading="lazy"' : "") + "></div>";
       }).join("") +
       '<button type="button" class="fh-pause" id="fh-pause">Pause photos</button></div>' +
@@ -150,5 +148,5 @@
   }
   if (!window.fetch) return;
   window.fetch(DIR + "index.html").then(function (r) { return r.ok ? r.text() : ""; }).then(function (h) { build(parse(h)); }).catch(function () {});
-  window.CPL_FUNDING_HERO = { frame: FRAME, phoneLeft: PHONE_LEFT, parse: parse, caption: caption };
+  window.CPL_FUNDING_HERO = { frame: FRAME, parse: parse, caption: caption };
 })();
