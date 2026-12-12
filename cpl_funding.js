@@ -2338,7 +2338,7 @@
   // outcome whose measure the daily feed does not carry yet reads TBA and $0,
   // exactly as the origination sources do (N2 b).
   var NC_OUTCOMES_RULE = "The noncredit share releases on the noncredit outcomes: exhibits articulating the noncredit " +
-    "program's CDCP courses, and a noncredit Career Exploration and CPL Portfolio course.";
+    "program's CDCP courses, and a completed noncredit to credit CPL transition-support commitment.";
   var NC_COORD_REQ = "Noncredit CPL Lead named and published";
   var NC_TEAM_REQ = "Strike-team attestation on file for the year";
   function ncLaneMode() {
@@ -4345,7 +4345,7 @@
     "Two outcomes determine the credit share of each award, half each. Access counts applied (articulated) " +
       "CPL units available to students in MAP, and Completion counts transcribed CPL units, each measured in " +
       "FTES. Two outcomes determine the noncredit share, half each: exhibits built or adopted for the noncredit " +
-      "program's learning, and a Noncredit Career Exploration and CPL Portfolio course. Career Attainment and " +
+      "program's learning, and Noncredit to Credit CPL Transition Support. Career Attainment and " +
       "Innovation Projects are reported outcomes and carry no funding of their own.",
     "Q: How was the funding divided between credit and noncredit?",
     "Each award divides into a credit share and a noncredit share by the institution's own credit and " +
@@ -4704,9 +4704,9 @@
     ". COBI takes the attestation, once each fiscal year, until the MAP platform carries the role.</li>" +
     "<li><strong>Two outcomes release it, 50/50</strong>, each toward its target, the remainder rolling forward: " +
     "in collaboration with college(s), exhibits articulating at least 5% of the noncredit program&rsquo;s CDCP " +
-    "courses (the greater of 2 and 5%, capped at 10), and a noncredit Career Exploration and CPL Portfolio course " +
-    "developed, adapted or documented, designed to offer credit toward an academic pathway leading to career " +
-    "attainment.</li>" +
+    "courses (the greater of 2 and 5%, capped at 10), and a completed commitment of noncredit to credit CPL " +
+    "transition support within the funding period: a noncredit CPL course, a college and career exploration " +
+    "counseling course, or a noncredit counselor or transition staff member designated to work with the CPL Lead.</li>" +
     "<li>An exhibit counts when MAP lists its mode of learning as Noncredit and types it Credit By Exam, Industry " +
     "Certification or Portfolio Review. An exhibit of any type also counts when it mirrors a noncredit course (its " +
     "title, or the title of a credit course it targets, matches a CDCP course at the institution) or carries a " +
@@ -13201,7 +13201,7 @@
         "a noncredit share by the institution&#39;s own FTES split. College awards carry " + fmtMoney(ncFace) +
         " restricted to the noncredit measures, and the " + trioN + " noncredit-only institutions qualify for " +
         fmtMoney(trioHeld) + (ncOutcomesMode()
-          ? " on the noncredit outcomes: exhibits built or adopted for their learning, and a noncredit CPL portfolio-development course."
+          ? " on the noncredit outcomes: exhibits built or adopted for their learning, and a completed noncredit to credit CPL transition-support commitment."
           : " by origination: CPL from their programs that a credit college transcribes.");
     })();
     // Disbursement cadence — RESPONSIVE to the Even ⇄ Front-load toggle (Sam,
