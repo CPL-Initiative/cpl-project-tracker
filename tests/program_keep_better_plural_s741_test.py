@@ -139,6 +139,9 @@ EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1865,)
 # reads two fewer: the capture replaces the one of 2026-10-12 and files Mesa's pages anew. The two that left were not
 # traced one by one.
 EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1863,)
+# S796n (2026-12-12, the 10:12Z firing): Coalinga (#4637) and San Diego City (#4639) landed within three minutes, and
+# main read 1861 with both, where each pull request alone read 1862. Neither test run saw the other's records.
+EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1861,)
 WRONG =[("coastline_community", "43057", "33014"), ("grossmont", "19823", "19608")]
 # The 2.0 degree's page Coastline's reconcile entry pins for 43057 (site_pages), where paid read 46119872022 filed it.
 COAST_PIN = ("https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/communication-studies/"
