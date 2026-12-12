@@ -45,7 +45,7 @@
     st.textContent = [
       // The Library's hero tokens, scoped to the hero: light values, then the dark theme's.
       ".fh-hero{--fh-wash:#FFFFFF;--fh-page:var(--paper,#F5FAFF);--fh-end:#EAF4FB;--fh-glow:rgba(205,226,245,.45);--fh-glow0:rgba(205,226,245,0);" +
-        "--fh-chip:rgba(255,255,255,.94);--fh-name:#072C66;--fh-cap:#002F6D;--fh-head:#082B61;--fh-mark:#7A5A14;--fh-sigglow:rgba(255,255,255,.95);--fh-black:#000000}",
+        "--fh-chip:rgba(255,255,255,.94);--fh-name:#072C66;--fh-cap:#002F6D;--fh-head:#082B61;--fh-mark:#7A5A14;--fh-sigglow:rgba(255,255,255,.95);--fh-black:#000000;--fh-onphoto:#FFFFFF;--fh-scrim:rgba(0,0,0,.86);--fh-scrim2:rgba(0,0,0,.62);--fh-scrim0:rgba(0,0,0,0)}",
       ":root[data-theme=dark] .fh-hero{--fh-wash:#12233D;--fh-page:#0B1628;--fh-end:#10284A;--fh-glow:rgba(60,100,160,.25);--fh-glow0:rgba(60,100,160,0);" +
         "--fh-chip:rgba(18,35,61,.94);--fh-name:#E8F0FB;--fh-cap:#D5E3F7;--fh-head:#D5E3F7;--fh-mark:#F2B527;--fh-sigglow:rgba(11,22,40,.95)}",
       ".masthead.fh-hero{position:relative;z-index:1;background:radial-gradient(circle at 54% 55%,var(--fh-glow),var(--fh-glow0) 32%)," +
@@ -83,7 +83,16 @@
       "@media (max-width:760px){.fh-hero .head{grid-template-columns:minmax(0,1fr);grid-template-areas:'text' 'photo' 'sig';grid-template-rows:auto 200px auto;min-height:0}" +
         ".fh-hero .mh-text{padding:24px clamp(16px,4vw,40px) 18px}.fh-photo{min-height:200px}.fh-slide{clip-path:none}.fh-markwrap{left:16px;bottom:-18px}.fh-mark{width:190px}" +
         ".fh-sig{align-self:start;justify-self:stretch;text-align:left;margin:0;max-width:none;padding:24px clamp(16px,4vw,40px)}" +
-        ".fh-slide img{object-position:50% var(--py,var(--dy,30%));transform:scale(var(--ps,var(--ds,1)))}}",
+        ".fh-slide img{object-position:50% var(--py,var(--dy,30%));transform:scale(var(--ps,var(--ds,1)))}" +
+        // On a phone the story sits on the photo (Sam, 2026-12-12: "put it all in white font on the black background
+        // of the photo to save space"). Not every photo is dark, so a black scrim rises from the photo's foot under
+        // the words; white on it holds AA on any photo. The mark moves to the photo's top corner and Pause beside it.
+        ".fh-hero .head{grid-template-areas:'text' 'photo';grid-template-rows:auto 300px}.fh-photo{min-height:300px}" +
+        ".fh-sig{grid-area:photo;z-index:3;align-self:end;padding:56px 16px 14px;gap:2px;" +
+        "background:linear-gradient(to top,var(--fh-scrim) 0,var(--fh-scrim) 55%,var(--fh-scrim2) 78%,var(--fh-scrim0) 100%)}" +
+        ".fh-sig .nm,.fh-sig .cap,.fh-sig .hd{color:var(--fh-onphoto)}.fh-sig .nm{font-size:1.5rem}.fh-sig .cap{font-size:14px}.fh-sig .hd{font-size:15px}" +
+        ".fh-markwrap{top:10px;bottom:auto;left:12px;filter:drop-shadow(0 0 3px var(--fh-scrim)) drop-shadow(0 0 8px var(--fh-scrim2))}.fh-mark{width:150px;--fh-mark:#F2B527}" +
+        ".fh-pause{top:10px;bottom:auto;right:12px}}",
       "@media (prefers-reduced-motion:reduce){.fh-slide{transition:none}.fh-pause{display:none}}",
       "@media print{.fh-photo,.fh-sig{display:none}.fh-hero .head{display:block;min-height:0}}"
     ].join("\n");
