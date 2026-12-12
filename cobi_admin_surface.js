@@ -98,6 +98,7 @@ window.COBI_ADMIN_SURFACE = {
       ],
       "reads": [
         "budget_funding",
+        "cpl_funding_nc_attestation_pub",
         "csm_templates",
         "map_ace_exhibit_titles",
         "map_college_contacts",
@@ -108,7 +109,8 @@ window.COBI_ADMIN_SURFACE = {
       "writes": [
         "cpl_funding_config",
         "cpl_funding_nc_attestation",
-        "cpl_funding_nc_attestation_pub",
+        "cpl_funding_nc_transition",
+        "cpl_funding_nc_transition_pub",
         "cpl_funding_notes",
         "cpl_funding_participation",
         "cpl_funding_reports",
@@ -117,6 +119,7 @@ window.COBI_ADMIN_SURFACE = {
       "rpcs": [
         "cpl_funding_email_domains",
         "cpl_funding_nc_attestation_review",
+        "cpl_funding_nc_transition_review",
         "cpl_funding_optin_review",
         "cpl_funding_requester_context",
         "cpl_funding_sender_titles",
@@ -133,6 +136,7 @@ window.COBI_ADMIN_SURFACE = {
       ],
       "reads": [
         "budget_funding",
+        "cpl_funding_nc_attestation_pub",
         "csm_templates",
         "map_ace_exhibit_titles",
         "map_college_contacts",
@@ -143,7 +147,8 @@ window.COBI_ADMIN_SURFACE = {
       "writes": [
         "cpl_funding_config",
         "cpl_funding_nc_attestation",
-        "cpl_funding_nc_attestation_pub",
+        "cpl_funding_nc_transition",
+        "cpl_funding_nc_transition_pub",
         "cpl_funding_notes",
         "cpl_funding_participation",
         "cpl_funding_reports",
@@ -152,6 +157,7 @@ window.COBI_ADMIN_SURFACE = {
       "rpcs": [
         "cpl_funding_email_domains",
         "cpl_funding_nc_attestation_review",
+        "cpl_funding_nc_transition_review",
         "cpl_funding_optin_review",
         "cpl_funding_requester_context",
         "cpl_funding_sender_titles",
@@ -217,6 +223,7 @@ window.COBI_ADMIN_SURFACE = {
         "coci_college_programs",
         "coci_program_courses",
         "course_outcomes",
+        "cpl_funding_nc_attestation_pub",
         "csm_templates",
         "map_ace_exhibit_titles",
         "map_college_contacts",
@@ -236,7 +243,8 @@ window.COBI_ADMIN_SURFACE = {
       "writes": [
         "cpl_funding_config",
         "cpl_funding_nc_attestation",
-        "cpl_funding_nc_attestation_pub",
+        "cpl_funding_nc_transition",
+        "cpl_funding_nc_transition_pub",
         "cpl_funding_notes",
         "cpl_funding_participation",
         "cpl_funding_reports",
@@ -246,6 +254,7 @@ window.COBI_ADMIN_SURFACE = {
         "cpl_funding_email_domains",
         "cpl_funding_my_reports",
         "cpl_funding_nc_attestation_review",
+        "cpl_funding_nc_transition_review",
         "cpl_funding_optin_review",
         "cpl_funding_requester_context",
         "cpl_funding_sender_titles",
@@ -354,6 +363,7 @@ window.COBI_ADMIN_SURFACE = {
       "reads": [
         "budget_funding",
         "chatbox_credentials",
+        "cpl_funding_nc_attestation_pub",
         "csm_templates",
         "map_ace_exhibit_titles",
         "map_college_contacts",
@@ -373,7 +383,8 @@ window.COBI_ADMIN_SURFACE = {
       "writes": [
         "cpl_funding_config",
         "cpl_funding_nc_attestation",
-        "cpl_funding_nc_attestation_pub",
+        "cpl_funding_nc_transition",
+        "cpl_funding_nc_transition_pub",
         "cpl_funding_notes",
         "cpl_funding_participation",
         "cpl_funding_reports",
@@ -383,6 +394,7 @@ window.COBI_ADMIN_SURFACE = {
         "cpl_funding_email_domains",
         "cpl_funding_my_reports",
         "cpl_funding_nc_attestation_review",
+        "cpl_funding_nc_transition_review",
         "cpl_funding_optin_review",
         "cpl_funding_requester_context",
         "cpl_funding_sender_titles",
