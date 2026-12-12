@@ -1,7 +1,7 @@
 {
  "_readme": "A dated snapshot of main at `commit` (as_of: the newest capture it reads), written by kb/_program_requirements_heading_agreement.py from the files the tree commits (git ls-files). Rewritten by a dispatch of harvest-gap-census.yml beside the gap census; nothing gates a PR on its freshness, so it can trail the records. Each record's own heading (program.section_heading) against the program it is filed under (sources.json: COCI title and award). check_would_fail_passing counts the records that pass on the committed files (passes_live) whose heading names another award type (heading_award_check, in no pass rule). award_not_program counts headings that name an award and none of the program's title words, set aside (Pasadena's one page for an A.S. and its certificate).",
  "commit": {
-  "sha": "e0fc69f636ad391a3967d8794594b3bae48b3d17",
+  "sha": "f81372013ae15047cbdf29743d0bc59a4623699a",
   "date": "2026-12-12"
  },
  "as_of": "2026-12-12",
@@ -9,8 +9,8 @@
   "main"
  ],
  "totals": {
-  "records": 19465,
-  "agree": 16020,
+  "records": 19481,
+  "agree": 16036,
   "disagree": 199,
   "cannot_tell": 3246,
   "heading_absent": 252,
@@ -6300,9 +6300,9 @@
    "college": "San Diego City College",
    "read_from": "main",
    "platform": "curriqunet",
-   "records": 172,
+   "records": 176,
    "pdf_records": 0,
-   "agree": 140,
+   "agree": 144,
    "disagree": 3,
    "cannot_tell": 29,
    "heading_absent": 0,
@@ -6498,9 +6498,9 @@
    "college": "San Diego Miramar College",
    "read_from": "main",
    "platform": "curriqunet",
-   "records": 122,
+   "records": 134,
    "pdf_records": 0,
-   "agree": 110,
+   "agree": 122,
    "disagree": 0,
    "cannot_tell": 12,
    "heading_absent": 0,
