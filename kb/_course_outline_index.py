@@ -808,6 +808,32 @@ LINK_LIST_HOSTS = {
 }
 LINK_LIST_MAX_PAGES = 120
 REFUSED = (401, 403, 429)
+# A link's text as the code reader takes it (S791 trial index 48625416286): San Mateo prints a no-break space between
+# subject and number on 39 links ("ART\xa0105", "COMM\xa0110"), which CODE's [ -] does not read, and dots in some
+# subjects ("P.E. 101", "R.E. 100", "MUS. 130"). The dots of a subject printed before its number are dropped, so
+# "P.E. 101" reads PE 101.
+LINK_SUBJECT_DOTS = re.compile(r"^\s*((?:[A-Za-z]{1,4}\.){1,3})(?=\s*\d)")
+# A host whose catalog prints each course number in four digits (Sierra: AAD 0028) where a loaded record may print it
+# bare (AAD 28): S791 trial index 48624630623 missed 32 record codes that way, 11 of them courses no other spelling in
+# the records named. On these hosts a record's code that the index lacks is matched to its zero-padded spelling.
+PADDED_CODE_HOSTS = {"catalog.sierracollege.edu"}
+PADDED_CODE = re.compile(r"^(\S+) (\d{1,3})([A-Z]{0,3})$")
+
+
+def link_code(text: str) -> str | None:
+    """The course a link's text names: norm_code once a no-break space is a space and a subject's dots are gone."""
+    t = re.sub(r"[\u00a0\u202f\u2007]", " ", text or "")
+    return norm_code(LINK_SUBJECT_DOTS.sub(lambda m: m.group(1).replace(".", ""), t, count=1))
+
+
+def index_key(code: str, index: dict, url: str | None) -> str:
+    """The index's key for a record's code: the code itself, or on a PADDED_CODE_HOSTS host its zero-padded spelling
+    where only that is in the index (AAD 28 reads AAD 0028)."""
+    if code in index or urllib.parse.urlparse(url or "").netloc.lower() not in PADDED_CODE_HOSTS:
+        return code
+    m = PADDED_CODE.match(code or "")
+    padded = "%s %04d%s" % (m.group(1), int(m.group(2)), m.group(3)) if m else None
+    return padded if padded in index else code
 
 
 def _site(netloc: str) -> str:
@@ -843,7 +869,7 @@ def link_list_index(pages: list[dict], base: str) -> tuple[dict, list[dict]]:
     no_code = []
     for page in pages:
         for ln in link_list_links(page.get("links") or [], page.get("url") or base, spec["outline"]):
-            code = norm_code(ln["text"])
+            code = link_code(ln["text"])
             if not code:
                 no_code.append({"text": ln["text"], "href": ln["href"], "page": page.get("url")})
                 continue
@@ -888,6 +914,9 @@ def load_link_list(reader, url: str) -> dict:
 def write_link_list(url: str, listed: dict, wanted: dict, loads: int) -> int:
     netloc = urllib.parse.urlparse(url).netloc.lower()
     index, no_code = link_list_index(listed.get("pages") or [], url)
+    # Each record code under the index's key (index_key: Sierra's AAD 28 is AAD 0028), so a course two spellings name
+    # counts once and a bare spelling is not listed missing.
+    wanted = {slug: sorted({index_key(c, index, url) for c in codes}) for slug, codes in wanted.items()}
     union = set().union(*wanted.values()) if wanted else set()
     coverage = {slug: {"courses": len(codes), "with_outline": sum(1 for c in codes if c in index)}
                 for slug, codes in wanted.items()}
