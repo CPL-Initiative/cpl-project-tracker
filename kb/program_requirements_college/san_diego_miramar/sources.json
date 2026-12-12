@@ -157,17 +157,22 @@
    "PARA270"
   ],
   "source": {
-   "url": "https://sdccd.curriqunet.com/catalog/iq/20879/20988/20093",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20093",
    "title": "Paralegal - Associate of Science Degree: Miramar",
    "h1": "Paralegal - Associate of Science Degree: Miramar",
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "as",
+    "section_line": "paralegal - associate of science degree: miramar",
+    "section_fit": 0.5,
+    "exact": 0
    }
   },
   "listed": 18,
-  "text_chars": 16000
+  "text_chars": 16000,
+  "text_truncated": true
  },
  {
   "control_number": "05095",
@@ -646,12 +651,38 @@
   "title": "Aviation Maintenance Technology: Powerplant",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19994",
+   "title": "Aviation Maintenance Technology - Powerplant - Associate of Science Degree: Miramar",
+   "h1": "Aviation Maintenance Technology - Powerplant - Associate of Science Degree: Miramar",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 2736,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19994",
+    "title": "Aviation Maintenance Technology - Powerplant - Associate of Science Degree: Miramar",
+    "h1": "Aviation Maintenance Technology - Powerplant - Associate of Science Degree: Miramar",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 97
+  }
  },
  {
   "control_number": "09732",
@@ -791,12 +822,38 @@
   "title": "Child Development Associate Teacher",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20009",
+   "title": "Child Development Associate Teacher - Certificate of Achievement: Miramar",
+   "h1": "Child Development Associate Teacher - Certificate of Achievement: Miramar",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 16000,
+  "text_truncated": true,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20009",
+    "title": "Child Development Associate Teacher - Certificate of Achievement: Miramar",
+    "h1": "Child Development Associate Teacher - Certificate of Achievement: Miramar",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 97
+  }
  },
  {
   "control_number": "12104",
@@ -1134,48 +1191,152 @@
   "title": "Diesel Technology: Engine Overhaul, Caterpillar",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20033",
+   "title": "Diesel Technology: Engine Overhaul, Caterpillar - Certificate of Achievement: Miramar",
+   "h1": "Diesel Technology: Engine Overhaul, Caterpillar - Certificate of Achievement: Miramar",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 7824,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20033",
+    "title": "Diesel Technology: Engine Overhaul, Caterpillar - Certificate of Achievement: Miramar",
+    "h1": "Diesel Technology: Engine Overhaul, Caterpillar - Certificate of Achievement: Miramar",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 97
+  }
  },
  {
   "control_number": "16701",
   "title": "Diesel Technology: Engine Repair, Caterpillar",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20036",
+   "title": "Diesel Technology: Engine Repair, Caterpillar - Certificate of Achievement: Miramar",
+   "h1": "Diesel Technology: Engine Repair, Caterpillar - Certificate of Achievement: Miramar",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 8812,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20036",
+    "title": "Diesel Technology: Engine Repair, Caterpillar - Certificate of Achievement: Miramar",
+    "h1": "Diesel Technology: Engine Repair, Caterpillar - Certificate of Achievement: Miramar",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 97
+  }
  },
  {
   "control_number": "16702",
   "title": "Diesel Technology: Engine Overhaul, Detroit Diesel",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20035",
+   "title": "Diesel Technology: Engine Overhaul, Detroit Diesel - Certificate of Achievement: Miramar",
+   "h1": "Diesel Technology: Engine Overhaul, Detroit Diesel - Certificate of Achievement: Miramar",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 7825,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20035",
+    "title": "Diesel Technology: Engine Overhaul, Detroit Diesel - Certificate of Achievement: Miramar",
+    "h1": "Diesel Technology: Engine Overhaul, Detroit Diesel - Certificate of Achievement: Miramar",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 97
+  }
  },
  {
   "control_number": "16703",
   "title": "Diesel Technology: Engine Repair, Detroit Diesel",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20038",
+   "title": "Diesel Technology: Engine Repair, Detroit Diesel - Certificate of Achievement: Miramar",
+   "h1": "Diesel Technology: Engine Repair, Detroit Diesel - Certificate of Achievement: Miramar",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 8806,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20038",
+    "title": "Diesel Technology: Engine Repair, Detroit Diesel - Certificate of Achievement: Miramar",
+    "h1": "Diesel Technology: Engine Repair, Detroit Diesel - Certificate of Achievement: Miramar",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 97
+  }
  },
  {
   "control_number": "16731",
@@ -1212,12 +1373,38 @@
   "title": "Aviation Maintenance Technology: Airframe & Powerplant",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19992",
+   "title": "Aviation Maintenance Technology - Airframe & Powerplant - Associate of Science Degree: Miramar",
+   "h1": "Aviation Maintenance Technology - Airframe & Powerplant - Associate of Science Degree: Miramar",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 3709,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19992",
+    "title": "Aviation Maintenance Technology - Airframe & Powerplant - Associate of Science Degree: Miramar",
+    "h1": "Aviation Maintenance Technology - Airframe & Powerplant - Associate of Science Degree: Miramar",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 97
+  }
  },
  {
   "control_number": "16739",
@@ -1362,24 +1549,76 @@
   "title": "Diesel Technology: Engine Overhaul, Cummins",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20034",
+   "title": "Diesel Technology: Engine Overhaul, Cummins - Certificate of Achievement: Miramar",
+   "h1": "Diesel Technology: Engine Overhaul, Cummins - Certificate of Achievement: Miramar",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 7812,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20034",
+    "title": "Diesel Technology: Engine Overhaul, Cummins - Certificate of Achievement: Miramar",
+    "h1": "Diesel Technology: Engine Overhaul, Cummins - Certificate of Achievement: Miramar",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 97
+  }
  },
  {
   "control_number": "16781",
   "title": "Diesel Technology: Engine Repair, Cummins",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20037",
+   "title": "Diesel Technology: Engine Repair, Cummins - Certificate of Achievement: Miramar",
+   "h1": "Diesel Technology: Engine Repair, Cummins - Certificate of Achievement: Miramar",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 8784,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20037",
+    "title": "Diesel Technology: Engine Repair, Cummins - Certificate of Achievement: Miramar",
+    "h1": "Diesel Technology: Engine Repair, Cummins - Certificate of Achievement: Miramar",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 97
+  }
  },
  {
   "control_number": "16973",
@@ -1564,12 +1803,38 @@
   "title": "Chemistry Studies",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20007",
+   "title": "Chemistry Studies - Associate of Science Degree: Miramar",
+   "h1": "Chemistry Studies - Associate of Science Degree: Miramar",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 16000,
+  "text_truncated": true,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20007",
+    "title": "Chemistry Studies - Associate of Science Degree: Miramar",
+    "h1": "Chemistry Studies - Associate of Science Degree: Miramar",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 97
+  }
  },
  {
   "control_number": "18176",
@@ -1854,12 +2119,38 @@
   "title": "Humanities Studies",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20068",
+   "title": "Humanities Studies - Associate of Arts Degree: Miramar",
+   "h1": "Humanities Studies - Associate of Arts Degree: Miramar",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 16000,
+  "text_truncated": true,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20068",
+    "title": "Humanities Studies - Associate of Arts Degree: Miramar",
+    "h1": "Humanities Studies - Associate of Arts Degree: Miramar",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 97
+  }
  },
  {
   "control_number": "18182",
@@ -2068,12 +2359,38 @@
   "title": "Pre-Engineering Studies",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20101",
+   "title": "Pre-Engineering Studies - Associate of Science Degree: Miramar",
+   "h1": "Pre-Engineering Studies - Associate of Science Degree: Miramar",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 12263,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20101",
+    "title": "Pre-Engineering Studies - Associate of Science Degree: Miramar",
+    "h1": "Pre-Engineering Studies - Associate of Science Degree: Miramar",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 97
+  }
  },
  {
   "control_number": "18188",
@@ -4348,7 +4665,7 @@
   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.5,
+  "coverage": 1.0,
   "codes_found": [
    "BUSE129",
    "BUSE155",
@@ -4356,20 +4673,32 @@
    "EXSC145A",
    "EXSC145B",
    "EXSC145C",
-   "EXSC145D"
+   "EXSC145D",
+   "EXSC251",
+   "EXSC270",
+   "EXSC286",
+   "EXSC293A",
+   "EXSC293B",
+   "EXSC393A",
+   "HUMA201"
   ],
   "source": {
-   "url": "https://sdccd.curriqunet.com/catalog/iq/20879/20988/20070",
-   "title": "Independent Business Ownership - Certificate of Performance: Miramar",
-   "h1": "Independent Business Ownership - Certificate of Performance: Miramar",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20882",
+   "title": "300-Hour Registered Yoga Teacher - Certificate of Achievement: Miramar",
+   "h1": "300-Hour Registered Yoga Teacher - Certificate of Achievement: Miramar",
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 0.0
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "300-hour registered yoga teacher - certificate of achievement: miramar",
+    "section_fit": 0.833,
+    "exact": 0
    }
   },
   "listed": 14,
-  "text_chars": 16000
+  "text_chars": 16000,
+  "text_truncated": true
  },
  {
   "control_number": "40608",

@@ -5,11 +5,13 @@
  "catalog_year": "2026-2027",
  "programs": 146,
  "with_closed_list": 124,
- "started": "2026-11-29T07:14:26Z",
+ "started": "2026-12-12T09:30:59Z",
  "curriqunet": {
   "catalog": 71,
   "view_prefix": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/",
-  "errors": [],
+  "errors": [
+   "https://sdccd.curriqunet.com/Catalog/_getPage?catalogId=71&id=20537: APIRequestContext.get: socket hang up (ECONNRESET) (tried again)"
+  ],
   "sections": [
    "Degree Curricula and Certificate Programs"
   ],
@@ -31,6 +33,38 @@
  "pages_answered": 171,
  "listing_failed": 0,
  "banner_h1": null,
+ "site_pins": {
+  "05078": {
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/hdtt-day-assoc",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  },
+  "09719": {
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20057",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  },
+  "22287": {
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/hdtt-day-cert",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  }
+ },
  "catalog_lookup": {
   "self_test": {
    "tested": 116,
@@ -67,8 +101,7 @@
     "awards": [
      "as"
     ],
-    "filed": false,
-    "unfiled": "rule A: the page does not print the program's title with its award"
+    "filed": true
    },
    {
     "control_number": "12103",
@@ -81,8 +114,7 @@
     "awards": [
      "coa"
     ],
-    "filed": false,
-    "unfiled": "rule B: a course-descriptions or general-education page"
+    "filed": true
    },
    {
     "control_number": "16700",
@@ -95,8 +127,7 @@
     "awards": [
      "coa"
     ],
-    "filed": false,
-    "unfiled": "rule B: a course-descriptions or general-education page"
+    "filed": true
    },
    {
     "control_number": "16701",
@@ -109,8 +140,7 @@
     "awards": [
      "coa"
     ],
-    "filed": false,
-    "unfiled": "rule B: a course-descriptions or general-education page"
+    "filed": true
    },
    {
     "control_number": "16702",
@@ -123,8 +153,7 @@
     "awards": [
      "coa"
     ],
-    "filed": false,
-    "unfiled": "rule B: a course-descriptions or general-education page"
+    "filed": true
    },
    {
     "control_number": "16703",
@@ -137,8 +166,7 @@
     "awards": [
      "coa"
     ],
-    "filed": false,
-    "unfiled": "rule B: a course-descriptions or general-education page"
+    "filed": true
    },
    {
     "control_number": "16732",
@@ -151,8 +179,7 @@
     "awards": [
      "as"
     ],
-    "filed": false,
-    "unfiled": "rule A: the page does not print the program's title with its award"
+    "filed": true
    },
    {
     "control_number": "16780",
@@ -165,8 +192,7 @@
     "awards": [
      "coa"
     ],
-    "filed": false,
-    "unfiled": "rule B: a course-descriptions or general-education page"
+    "filed": true
    },
    {
     "control_number": "16781",
@@ -179,8 +205,7 @@
     "awards": [
      "coa"
     ],
-    "filed": false,
-    "unfiled": "rule B: a course-descriptions or general-education page"
+    "filed": true
    },
    {
     "control_number": "18174",
@@ -193,8 +218,7 @@
     "awards": [
      "as"
     ],
-    "filed": false,
-    "unfiled": "rule B: a course-descriptions or general-education page"
+    "filed": true
    },
    {
     "control_number": "18181",
@@ -207,8 +231,7 @@
     "awards": [
      "aa"
     ],
-    "filed": false,
-    "unfiled": "rule B: a course-descriptions or general-education page"
+    "filed": true
    },
    {
     "control_number": "18186",
@@ -221,8 +244,7 @@
     "awards": [
      "as"
     ],
-    "filed": false,
-    "unfiled": "rule B: a course-descriptions or general-education page"
+    "filed": true
    },
    {
     "control_number": "22273",
@@ -336,19 +358,16 @@
    "clears": false,
    "reads": true,
    "bar": 50,
-   "filed": 2,
-   "unfiled": {
-    "rule A": 2,
-    "rule B": 10
-   }
+   "filed": 14,
+   "unfiled": {}
   }
  },
- "loads": 895,
- "seconds": 4407.0,
- "found": 122,
+ "loads": 896,
+ "seconds": 4294.0,
+ "found": 134,
  "by_method": {
-  "catalog_lookup": 2,
-  "no_closed_list": 20,
+  "catalog_lookup": 14,
+  "no_closed_list": 8,
   "not_found": 3,
   "page_claimed": 1,
   "sitemap_page": 120
@@ -411,49 +430,149 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/san_diego_miramar",
-  "kept": 0,
+  "kept": 4,
   "kept_moved": 0,
-  "programs": 4,
+  "programs": 14,
   "list": [
    {
-    "control_number": "18184",
-    "title": "Occupational/Technical Studies",
+    "control_number": "05088",
+    "title": "Paralegal",
     "award": "A.S. Degree",
-    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20089",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20093",
     "coverage": 1.0,
-    "was_url": "https://sdccd.curriqunet.com/catalog/iq/20879/20988/20089",
+    "was_url": "https://sdccd.curriqunet.com/catalog/iq/20879/20988/20093",
     "was_coverage": 1.0,
     "was_method": "sitemap_page"
    },
    {
-    "control_number": "18232",
-    "title": "World Language Studies",
-    "award": "A.A. Degree",
-    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20129",
-    "coverage": 1.0,
-    "was_url": "https://sdccd.curriqunet.com/catalog/iq/20879/20988/20129",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "22273",
-    "title": "Professional Piloting",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20104",
+    "control_number": "09726",
+    "title": "Aviation Maintenance Technology: Powerplant",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19994",
     "coverage": 0.0,
     "was_url": null,
     "was_coverage": 0.0,
     "was_method": "no_closed_list"
    },
    {
-    "control_number": "22281",
-    "title": "Aviation Maintenance Technology-Powerplant",
+    "control_number": "12103",
+    "title": "Child Development Associate Teacher",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19995",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20009",
     "coverage": 0.0,
     "was_url": null,
     "was_coverage": 0.0,
     "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "16700",
+    "title": "Diesel Technology: Engine Overhaul, Caterpillar",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20033",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "16701",
+    "title": "Diesel Technology: Engine Repair, Caterpillar",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20036",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "16702",
+    "title": "Diesel Technology: Engine Overhaul, Detroit Diesel",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20035",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "16703",
+    "title": "Diesel Technology: Engine Repair, Detroit Diesel",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20038",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "16732",
+    "title": "Aviation Maintenance Technology: Airframe & Powerplant",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19992",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "16780",
+    "title": "Diesel Technology: Engine Overhaul, Cummins",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20034",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "16781",
+    "title": "Diesel Technology: Engine Repair, Cummins",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20037",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "18174",
+    "title": "Chemistry Studies",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20007",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "18181",
+    "title": "Humanities Studies",
+    "award": "A.A. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20068",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "18186",
+    "title": "Pre-Engineering Studies",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20101",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "39433",
+    "title": "300-Hour Registered Yoga Teacher",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20882",
+    "coverage": 1.0,
+    "was_url": "https://sdccd.curriqunet.com/catalog/iq/20879/20988/20070",
+    "was_coverage": 0.5,
+    "was_method": "sitemap_page"
    }
   ],
   "held_worse_window": [],
@@ -1389,33 +1508,22 @@
   ],
   "held_opens_on_list": [],
   "only": [
-   "18184",
-   "18232",
-   "22273",
-   "22281"
+   "05088",
+   "09726",
+   "12103",
+   "16700",
+   "16701",
+   "16702",
+   "16703",
+   "16732",
+   "16780",
+   "16781",
+   "18174",
+   "18181",
+   "18186",
+   "39433"
   ],
-  "not_named": [
-   {
-    "control_number": "05088",
-    "title": "Paralegal",
-    "award": "A.S. Degree",
-    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20093",
-    "coverage": 1.0,
-    "was_url": "https://sdccd.curriqunet.com/catalog/iq/20879/20988/20093",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "39433",
-    "title": "300-Hour Registered Yoga Teacher",
-    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20882",
-    "coverage": 1.0,
-    "was_url": "https://sdccd.curriqunet.com/catalog/iq/20879/20988/20070",
-    "was_coverage": 0.5,
-    "was_method": "sitemap_page"
-   }
-  ],
+  "not_named": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -1492,6 +1600,10 @@
    "sha256": "d9080a7407a68c0d783085a30359492f405526094353c06dc805e0f1fbcd4b8f",
    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19990"
   },
+  "09726": {
+   "sha256": "a323719062d8913002d9f28ebac6ef89cc328f628ad3ad11b0878d5e2e1f832a",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19994"
+  },
   "09732": {
    "sha256": "2b3420ebdbee107e02f7da23d645c25934d6e39443f0c845efe821714e4da3b4",
    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20011"
@@ -1507,6 +1619,10 @@
   "11728": {
    "sha256": "7e2817de5731925a3b201a18cfde096879994dc415ecaafda48e60c5b54af7ad",
    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19987"
+  },
+  "12103": {
+   "sha256": "a939d0e1b154611bb91eec8a178db06f20e253e26c876cb8e984085d0322a30d",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20009"
   },
   "12104": {
    "sha256": "b0bdcc486d2c626d4298ef32c2e1b83581743d65ae23cde702f0c9509d501db2",
@@ -1548,9 +1664,29 @@
    "sha256": "5461170bbdaf98c9e85816d040d220ba410ab0ad8af4470240678b8ace663986",
    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20014"
   },
+  "16700": {
+   "sha256": "e4b955a1757665a92e6cf816b782764dd9cc569e26f818f59e7993b270b39e17",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20033"
+  },
+  "16701": {
+   "sha256": "8ce1446cb2130a005b8b3fca248776af25d819c8f1c6cdf2b2758cd593e68eaa",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20036"
+  },
+  "16702": {
+   "sha256": "51e8c5cfc959b8e90ffd9f23206d567605955eb2d55e3e17762df45fcabb3337",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20035"
+  },
+  "16703": {
+   "sha256": "869a3eac17f9554adc180bcb6cc0890d14054d0633b82749b5cad02c49cdbf8b",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20038"
+  },
   "16731": {
    "sha256": "9ec7ccdb160d0070db7af7afd5c7216e3d04cb66c19b12b692d03da33cc74a9a",
    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19988"
+  },
+  "16732": {
+   "sha256": "af123f838c691ca97e7270f8b1905c3277af82b7b8db23a5fc5f4a539dd57f7f",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19992"
   },
   "16739": {
    "sha256": "1e68d2d19eaaa03af92b5365eb79b64e7a26822c54dec6b78ab8a993b21ed94b",
@@ -1568,6 +1704,14 @@
    "sha256": "3b290bdd6cf0b46acfa4ec641f28a5f6ce22e6108d17efa42161c63493edad32",
    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20103"
   },
+  "16780": {
+   "sha256": "e2a3aef03069ae93a5b99c441361de031a9a184d53a5ccdc1fc2c88f51beccef",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20034"
+  },
+  "16781": {
+   "sha256": "d451a76f31631d597963ff05e33425a8847dee5e3b71e1c048834eb7da7e0549",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20037"
+  },
   "16973": {
    "sha256": "8b64953e0b19a1c02a39577faa63ed37b53cb36eeb192b6dae8b2243c24ebe48",
    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20098"
@@ -1583,6 +1727,10 @@
   "18173": {
    "sha256": "d3dc6e05a1975ae7c3ac0b46ada5cff1055dc2b65cbd856e511f5d25f4ea3a40",
    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19999"
+  },
+  "18174": {
+   "sha256": "23c7c9bd037ec055c0c4abe2afbb4bb93260464bb56c0ea2cfd67dd20e9fa128",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20007"
   },
   "18176": {
    "sha256": "be9701693413605c5b4fade754f73c09024b1db000e400375b12df821196fff3",
@@ -1600,6 +1748,10 @@
    "sha256": "f85460e6060739b9ba2fe01c0bd18c4c1e35cc6f60713fc45edf4471ecc25fe9",
    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20067"
   },
+  "18181": {
+   "sha256": "c2199a081b9ec7fa8b5814d23590d959abb36833ed7edb1ae030f9a630cfb18a",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20068"
+  },
   "18182": {
    "sha256": "546adc6be5c8d1f675c2cf832ed7ff98fcd0a2090fd62710b5586c90f3e7d2ba",
    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20083"
@@ -1611,6 +1763,10 @@
   "18184": {
    "sha256": "d39ff6dbaf4faac48a80992e4262defcfe5b360bbeea368f7150324415d5f08d",
    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20089"
+  },
+  "18186": {
+   "sha256": "de28bd8594a778e835aab663796297b01a095b648ea6beb8fdf8c3991735ea7a",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20101"
   },
   "18188": {
    "sha256": "9e6a326bb2c4468ad11fcde926fafde176f298b98394fd352bb53166090239f8",
@@ -1909,10 +2065,5 @@
    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/22299"
   }
  },
- "staged_from": {
-  "run": "46236999150",
-  "proof": "text sha256 of 122 programs",
-  "pages_loaded": 0
- },
- "run": "46242834508"
+ "run": "48957911682"
 }
