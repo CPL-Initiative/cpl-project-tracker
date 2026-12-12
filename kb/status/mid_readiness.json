@@ -15,9 +15,9 @@
   "state_list": "coci_lookup_data.js (band and category where a catalog is not filed)",
   "outcomes_compare": "kb/status/mid_outcomes_compare_2026-12-11.json.gz",
   "outcomes_compare_rows": 131096,
-  "outcomes_reads_rows": 129095,
-  "outcomes_current": true,
-  "outcomes_stale_mids": 0
+  "outcomes_reads_rows": 130529,
+  "outcomes_current": false,
+  "outcomes_stale_mids": 1
  },
  "folds_not_applied": {
   "n": 3,
@@ -2755,15 +2755,13 @@
       "COUN": 1
      },
      "shape": "splits along code",
-     "outcomes": {
-      "class": "Split",
-      "level": "limited"
-     },
+     "outcomes": null,
      "reasons": [
       "19 college not read",
       "17 call below Confident",
       "2 category has no common code",
-      "110 no noncredit category"
+      "110 no noncredit category",
+      "the outcomes comparison has not run on the current reads (1 member read since)"
      ],
      "held": [
       [
