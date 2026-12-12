@@ -2,7 +2,7 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 304,
+  "rows": 309,
   "frees": 31510,
   "frees_by_unit": {
    "CR rows": 31055,
@@ -10,8 +10,8 @@
    "colleges": 6,
    "courses": 31510,
    "credentials": 881,
-   "other": 4731,
-   "programs": 2278
+   "other": 4749,
+   "programs": 2357
   },
   "kinds": {
    "cr_map_cr_id": {
@@ -115,20 +115,20 @@
     "frees": 50
    },
    "programs_tool_gap": {
-    "rows": 7,
-    "frees": 74
+    "rows": 9,
+    "frees": 118
    },
    "programs_filed_not_live": {
     "rows": 3,
     "frees": 77
    },
+   "unlanded_branch": {
+    "rows": 3,
+    "frees": 87
+   },
    "programs_item1_page_not_found": {
     "rows": 18,
     "frees": 159
-   },
-   "unlanded_branch": {
-    "rows": 3,
-    "frees": 53
    },
    "programs_finder_not_found": {
     "rows": 5,
@@ -173,6 +173,10 @@
    "programs_item1_short_listing": {
     "rows": 1,
     "frees": 18
+   },
+   "programs_capture_short": {
+    "rows": 1,
+    "frees": 17
    },
    "programs_named_holds": {
     "rows": 1,
@@ -295,6 +299,14 @@
     "frees": 2
    },
    "coci_cn_district_check": {
+    "rows": 1,
+    "frees": 1
+   },
+   "data_write_rollback": {
+    "rows": 1,
+    "frees": 1
+   },
+   "programs_read_refused": {
     "rows": 1,
     "frees": 1
    },
@@ -3417,6 +3429,36 @@
    "from": "S776n night run, the 09:12Z firing of 2026-12-06 (handoff 764, item 3d)"
   },
   {
+   "id": "hunt-programs-s796n-lookup-found-unfiled-by-rule",
+   "kind": "programs_tool_gap",
+   "college": "Statewide",
+   "pillar": "Build",
+   "source": "Free captures of 2026-12-12 with the title-and-award lookup on: Allan Hancock 48956798867 (claude/s796n-lookup-hancock), Butte 48956803294 (claude/s796n-lookup-butte), Rio Hondo 48956962026 (claude/s796n-lookup-riohondo), Pasadena City 48962218455 (claude/s796n-lookup-pasadena), San Jose City 48962228200 (claude/s796n-lookup-sanjosecity), College of Marin 48962213473 (claude/s796n-lookup-marin); each branch holds its capture_preview.json",
+   "reason": "The lookup found a page for 42 Active programs with no record on file, and rules A and B left every one unfiled, so no preview listed them to read. Rule B ('a course-descriptions or general-education page') set aside 17 at Allan Hancock, 11 at Butte, 3 at Pasadena City, 2 at Rio Hondo and 1 at College of Marin; each page's title names the program and its award (Butte: 'AS Degree in Agriculture Business'), which reads like the San Diego Mesa case #4437 fixed for curriQunet entries with tabs, at other page shapes. Rule A ('the page does not print the program's title with its award') set aside 7 at San Jose City, 1 at Butte and 1 at College of Marin; at San Jose City the state's title is 'Business Management 2' and the page prints 'Business: Management - Certificate of Achievement Level 2'. No page was read by a person or a runner tonight, so whether each rule is right on each page is not judged here. It leaves when a runner read of two or three pages at Allan Hancock, Butte, Pasadena City and San Jose City shows whether each is the program's own page, and either the rule is fixed (a test, a second reader) and a capture files them for a paid read with only=, or each program carries a recorded reason.",
+   "examples": [
+    "Butte 01301 Agriculture Business, A.S. Degree: https://butte.curriqunet.com/Catalog//iq/25398/28076/28184, page title 'AS Degree in Agriculture Business', unfiled under rule B",
+    "Pasadena City 19245 Music, A.A. Degree: https://curriculum.pasadena.edu/academic-programs/music/music-aa/, page title 'Music - Associate in Arts Degree', unfiled under rule B",
+    "San Jose City 13662 Business Management 2, Certificate of Achievement: .../degrees-certificates/business/management-certificate-achievement-level-2/, unfiled under rule A"
+   ],
+   "owner": "COBI (Programs)",
+   "frees": {
+    "n": 42,
+    "what": "programs with a found page and no record (Allan Hancock 17, Butte 12, San Jose City 7, Pasadena City 3, College of Marin 2, Rio Hondo 2)"
+   },
+   "leaves_when": "each of the 42 is read and loaded, or carries a recorded reason",
+   "key": "hunt-programs-s796n-lookup-found-unfiled-by-rule",
+   "area": "programs",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "from": "S796n night run, the 10:12Z firing of 2026-12-12",
+   "found_on": "2026-12-12",
+   "recheck_on": "2026-12-13"
+  },
+  {
    "kind": "outline_reread",
    "college": "Lassen College",
    "source": "Course outlines (SLOs and objectives)",
@@ -3451,6 +3493,36 @@
      "recheck_on": "2026-12-10"
     }
    ]
+  },
+  {
+   "id": "hunt-programs-hancock-read-filed-not-loaded-s796n",
+   "kind": "unlanded_branch",
+   "college": "Allan Hancock College",
+   "pillar": "Collect",
+   "source": "Free capture 48956798867 and paid read 48968299341 (2026-12-12, claude/s796n-lookup-hancock)",
+   "reason": "Allan Hancock's capture (256 of 256 pages) listed 40 programs to read: 39 with a record on file whose page now covers more of the list (35632 Computer Science 0.5 to 1.0, 05881 Mathematics: Computer Science 0.667 to 1.0) and one with no record, 19898 Environmental Health & Safety. Paid read 48968299341 (only= the 40, sources_from the capture) filed 40 with 0 errors for $3.48. Nothing is loaded: the firing stopped loads and rereads when Miramar 05088's reread had to be taken back (hunt-programs-miramar-05088-restore-owed-s796n). Keep-better has not run on this read. Two of the 39 filed records carry a named gap (12129 Mathematics: Physics and 30363 Recreation Management, noted_figures_differ), so their rereads are held unless the reread carries the gap too. A live read at 11:23Z: 169 rows, none checked, the 39 on run 38843474519, 19898 not live (kb/_program_reread_keep_better.py --checked takes those). It leaves when keep-better has run with that live read, the two named-gap rows are restored or shown to keep their gap, step=load only=19898 and step=reread have run, both receipts carry a live SELECT, and a pull request lands the records.",
+   "examples": [
+    "35632 Computer Science, A.S.-T: coverage 0.5 on file, 1.0 in the capture",
+    "19898 Environmental Health & Safety, Certificate of Achievement: page_claimed before, coverage 1.0 now, no record on file",
+    "12129 Mathematics: Physics: the filed record's score.gaps holds noted_figures_differ"
+   ],
+   "owner": "The CPL queue (nightly)",
+   "frees": {
+    "n": 40,
+    "what": "programs read and not loaded (39 rereads, 1 new)"
+   },
+   "leaves_when": "the 40 are loaded or held with a reason, with receipts",
+   "key": "hunt-programs-hancock-read-filed-not-loaded-s796n",
+   "area": "programs",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "from": "S796n night run, the 10:12Z firing of 2026-12-12",
+   "found_on": "2026-12-12",
+   "recheck_on": "2026-12-13"
   },
   {
    "area": "courses",
@@ -3625,7 +3697,7 @@
     "n": 32,
     "what": "programs"
    },
-   "leaves_when": "each San Diego preview is read and its found programs are read and loaded, or carry a recorded reason",
+   "leaves_when": "#4640 merges",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -3636,7 +3708,7 @@
    "from": "S796n night run, the 08:13Z firing of 2026-12-12",
    "found_on": "2026-12-12",
    "recheck_on": "2026-12-13",
-   "recheck_note": "S796n, 2026-12-12 (the 09:12Z firing): San Diego Miramar's capture 48951489811 finished (171 of 171 pages, self-test 112 of 116, 0 false): the lookup found 14 of 22 programs and the preview lists 14 to read (12 found by lookup with no filed list, plus 05088 Paralegal and 39433 300-Hour Registered Yoga Teacher as rereads). Paid read 48957911682 was sent at 09:29Z on the same branch, only= the 14 (about $1 on the estimate); it captures afresh, about 70 minutes, and was in flight at the close. Next: read what it filed, run keep-better with a live read of checked rows, step=load only= the new ones, step=reread force= the run for the two rereads, then a land pull request (it will move the same pinned tests #4634 moved). San Diego City's capture 48951493431 finished at about 10:00Z (228 of 228 pages; the lookup found 4 of 12: 05238, 05286, 05287, 09476); paid read 48961000950 (only= the 4, sources_from=48951493431, $0.31) filed 4 and load 48961273500 inserted 4 of 4 (176 rows live at 10:09Z); draft #4639 carries them (hunt-programs-coalinga-land-waits-on-4634-s796n). Six more free captures were sent at 09:16Z to 09:18Z, each on claude/s796n-lookup-<college>: Coalinga 48956794219 (read and landed, see hunt-programs-coalinga-land-waits-on-4634-s796n), North Orange Continuing Education 48956789559 (nothing to read, see hunt-programs-noce-lookup-off-on-runner-s796n), Allan Hancock 48956798867, Butte 48956803294, Irvine Valley 48956957008 and Rio Hondo 48956962026 (curriQunet catalogs last captured before #4437; in flight at the close). The next firing reads each preview's would_extract list."
+   "recheck_note": "S796n, 2026-12-12 (the 09:12Z firing): San Diego Miramar's capture 48951489811 finished (171 of 171 pages, self-test 112 of 116, 0 false): the lookup found 14 of 22 programs and the preview lists 14 to read (12 found by lookup with no filed list, plus 05088 Paralegal and 39433 300-Hour Registered Yoga Teacher as rereads). Paid read 48957911682 was sent at 09:29Z on the same branch, only= the 14 (about $1 on the estimate); it captures afresh, about 70 minutes, and was in flight at the close. Next: read what it filed, run keep-better with a live read of checked rows, step=load only= the new ones, step=reread force= the run for the two rereads, then a land pull request (it will move the same pinned tests #4634 moved). San Diego City's capture 48951493431 finished at about 10:00Z (228 of 228 pages; the lookup found 4 of 12: 05238, 05286, 05287, 09476); paid read 48961000950 (only= the 4, sources_from=48951493431, $0.31) filed 4 and load 48961273500 inserted 4 of 4 (176 rows live at 10:09Z); draft #4639 carries them (hunt-programs-coalinga-land-waits-on-4634-s796n). Six more free captures were sent at 09:16Z to 09:18Z, each on claude/s796n-lookup-<college>: Coalinga 48956794219 (read and landed, see hunt-programs-coalinga-land-waits-on-4634-s796n), North Orange Continuing Education 48956789559 (nothing to read, see hunt-programs-noce-lookup-off-on-runner-s796n), Allan Hancock 48956798867, Butte 48956803294, Irvine Valley 48956957008 and Rio Hondo 48956962026 (curriQunet catalogs last captured before #4437; in flight at the close). The next firing reads each preview's would_extract list. S796n, 2026-12-12 (the 10:12Z firing): San Diego Miramar is live: keep-better kept both rereads, load 48965131723 inserted 12 of 12, reread 48966027882 replaced 2, 134 rows at 11:00Z (122 before); draft #4640 carries the records and receipts and waits for #4637 before it pins the found-pages test. Irvine Valley 48956957008, Butte 48956803294, Grossmont 48962223194 and Pasadena City 48962218455 finished and listed nothing to read (the found programs with no record are hunt-programs-s796n-lookup-found-unfiled-by-rule). College of Marin and San Jose City have their own rows (hunt-programs-marin-capture-short-s796n, hunt-programs-sjcc-18738-only-refused-s796n). Allan Hancock 48956798867 listed 40 to read and has its own row (hunt-programs-hancock-read-filed-not-loaded-s796n). Rio Hondo 48956962026 listed one reread with no gain (32258 Physics, coverage 1.0 before and after), not read."
   },
   {
    "area": "programs",
@@ -4508,6 +4580,36 @@
    ],
    "pillar": "Build",
    "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
+  },
+  {
+   "id": "hunt-programs-marin-capture-short-s796n",
+   "kind": "programs_capture_short",
+   "college": "College of Marin",
+   "pillar": "Collect",
+   "source": "Free capture 48962213473 and staged read 48965149889 (2026-12-12, claude/s796n-lookup-marin) of marin.elumenapp.com",
+   "reason": "The capture answered 136 of 153 listed pages; eLumen's publish/content address returned HTTP 500 for the others (the capture of 2026-11-30 answered 143). Its preview listed 5 programs to read again (19789, 19790, 19791, 33075, 33824), each at the coverage it already holds, where only the page address changed form ('program/...' to 'program,...'). Read 48965149889 (only= the 5, sources_from the capture) priced them at $0.50, named the capture partial, extracted nothing and spent nothing; it filed the preview alone. Nothing was loaded and no row changed. It leaves when a capture answers every listed page, or the 17 pages each carry the status they return, and the 5 rereads are read or recorded as no gain.",
+   "examples": [
+    "capture_preview.json elumen.errors: https://api-prod.elumenapp.com/catalog/sites/publish/content/current,program,certificate-of-achievement-administration-of-justice-summer-2020-credit-noncredit?tenant=marin.elumenapp.com: HTTP 500",
+    "19789 Liberal Arts: Language and Communication Emphasis, A.A. Degree: coverage 0.972 before and after",
+    "run 48965149889's log: 'estimate $0.50 for 5 programs ...; partial capture: 136 of 153 pages answered'"
+   ],
+   "owner": "The CPL queue (nightly)",
+   "frees": {
+    "n": 17,
+    "what": "catalog pages not answered (and 5 rereads not read)"
+   },
+   "leaves_when": "a capture answers every listed page or records each page's status",
+   "key": "hunt-programs-marin-capture-short-s796n",
+   "area": "programs",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "from": "S796n night run, the 10:12Z firing of 2026-12-12",
+   "found_on": "2026-12-12",
+   "recheck_on": "2026-12-13"
   },
   {
    "area": "programs",
@@ -5587,36 +5689,6 @@
    "from": "S782, the Citrus full read"
   },
   {
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "S796n night run, the 09:12Z firing of 2026-12-12",
-   "found_on": "2026-12-12",
-   "recheck_on": "2026-12-13",
-   "area": "programs",
-   "id": "hunt-programs-coalinga-land-waits-on-4634-s796n",
-   "key": "hunt-programs-coalinga-land-waits-on-4634-s796n",
-   "kind": "unlanded_branch",
-   "college": "Coalinga College",
-   "source": "Draft pull request #4637 (claude/s796n-lookup-coalinga): capture 48956794219, paid read 48957742118 ($0.78), load 48958617689, reread 48958893443; draft pull request #4639 (San Diego City)",
-   "reason": "Coalinga's rows are live (57 at 09:40Z on 2026-12-12: 07957 and 43642 inserted, 8 unchecked rows replaced by rereads keep-better kept), and the records and both receipts sit on a draft pull request. It is a draft because the capture carries the title-and-award lookup for the first time at Coalinga, so the pinned tests #4634 is moving (tests/program_requirements_found_pages_s748_test.py and its neighbors) will move again here, and two pull requests cannot both edit one pin. It leaves when #4634 has merged and this branch has taken main once, pinned the tests again, rebuilt kb/status/program_ladders/coalinga.json, kb/status/program_certs/coalinga.json and kb/status/local_subject_recommendations.json, gone green and merged. San Diego City's draft #4639 (claude/s796n-lookup-sdcity: capture 48951493431, read 48961000950, load 48961273500, 4 inserted, 176 rows live at 10:09Z) waits the same way and leaves with it: after #4634 and #4637, take main once, pin again, rebuild san_diego_city's status files.",
-   "examples": [
-    "07957 Health Science: General (A.S.): found by the lookup, 19 to 20 units, live",
-    "19023 Liberal Arts: Social & Behavioral Science: the reread covers its whole list (share 1.0 against 0.909)",
-    "load receipt kb/receipts/program_requirement_records_college_coalinga_48958617689.json: inserted 2, undo line a delete of the 2 unchecked keys"
-   ],
-   "owner": "The CPL queue (nightly)",
-   "frees": {
-    "n": 6,
-    "what": "programs"
-   },
-   "leaves_when": "#4637 and #4639 merge"
-  },
-  {
    "area": "programs",
    "id": "hunt-programs-item1-east-los-angeles",
    "key": "programs_item1_page_not_found|east_los_angeles",
@@ -6468,7 +6540,7 @@
    ],
    "pillar": "Collect",
    "from": "S794n night run, the 09:12Z firing of 2026-12-11",
-   "recheck_note": "S796n, 2026-12-12 (the 08:13Z firing): programs due were counted for the first time: 2,479 Active programs hold no live record (40 colleges with 25 or more), and kb/_ncl_lookup_per_college.py on today's main reads 604 lookup candidates at colleges whose lookup is on. Work order 2 ran: four free captures (hunt-programs-s796n-lookup-captures-to-read). Rereads by district, an outline preparation run and steps 6 to 10 did not run at this firing. S796n, 2026-12-12 (the 09:12Z firing): 2,471 Active programs hold no live record (live count, 09:18Z; 40 colleges with 25 or more). Work order 2 ran (six more free captures, two paid reads). Work order 3 ran once: Coalinga, whose filed capture was the oldest at a college with the lookup on (2026-11-13), took 8 rereads by keep-better. No counter ranks rereads by district and oldest read; this firing ranked by the started date in each college's capture.json. An outline run and steps 7 to 10 did not run."
+   "recheck_note": "S796n, 2026-12-12 (the 08:13Z firing): programs due were counted for the first time: 2,479 Active programs hold no live record (40 colleges with 25 or more), and kb/_ncl_lookup_per_college.py on today's main reads 604 lookup candidates at colleges whose lookup is on. Work order 2 ran: four free captures (hunt-programs-s796n-lookup-captures-to-read). Rereads by district, an outline preparation run and steps 6 to 10 did not run at this firing. S796n, 2026-12-12 (the 09:12Z firing): 2,471 Active programs hold no live record (live count, 09:18Z; 40 colleges with 25 or more). Work order 2 ran (six more free captures, two paid reads). Work order 3 ran once: Coalinga, whose filed capture was the oldest at a college with the lookup on (2026-11-13), took 8 rereads by keep-better. No counter ranks rereads by district and oldest read; this firing ranked by the started date in each college's capture.json. An outline run and steps 7 to 10 did not run. S796n, 2026-12-12 (the 10:12Z firing): work order 2 ran (four more free captures, Miramar's load and reread); no reread by district beyond the previews' own, no outline run (the queue still offers only rereads that repeat a loaded read), steps 6 to 10 not run; 2,465 Active programs had no live record at 10:14Z."
   },
   {
    "area": "courses",
@@ -6941,6 +7013,36 @@
    "pillar": "Build",
    "from": "S776n night run, the 06:12Z firing, 2026-12-07",
    "leaves_when": "each program is pinned to its own section and reread, or closed with a recorded reason"
+  },
+  {
+   "id": "hunt-programs-coalinga-15643-20338-filed-on-each-others-page",
+   "kind": "programs_tool_gap",
+   "college": "Coalinga College",
+   "pillar": "Build",
+   "source": "Coalinga's filed records for 15643 and 20338 (extraction run 39032865307), free capture 48956794219 and runner page read 48966504853 (2026-12-12), read while pinning tests/program_requirements_found_pages_s748_test.py for #4637",
+   "reason": "Computer Information Systems (CIS): Microcomputer Applications Specialist is two programs at Coalinga, an A.S. Degree (15643) and a Certificate of Achievement (20338), on two catalog pages that share one h1. The filed records sit on each other's page: 15643's record was read from the address ending -cert.php and carries the section heading '... Certificate of Achievement'; 20338's was read from the other address and carries '... AS Degree'. Both read 18 units and the same six courses, so the live rows differ from the truth in the heading and the award's page, not the course list. The capture of 2026-12-12 still gives each program the other's page (method sitemap_page, title 1.0, award 0: nothing in the page text breaks the tie), so a forced read today would file the same swap. The lookup with no page claimed gives each program the page its record's own heading names. Runner read 48966504853 (plan kb/college_reads/coalinga_cis_microcomputer_two_pages.json on claude/s796n-page-reads) confirms it: the address without -cert prints the Associate Degree requirements, Total Major Units 18 and Total Degree Units 60; the -cert.php address prints '... Certificate of Achievement' and Total 18. So 15643's live row also lacks the degree total its own page prints. #4637 pins the pair by both addresses in ORACLE_ON_SIBLING, as Antelope Valley 16468 is. It leaves when the page matcher takes an address's -cert ending for the certificate (with a test and a second reader), a free capture gives each program its own page, a paid read with force= the two refiles them (about $0.16), step=reread replaces the two unchecked rows, and the pin is removed.",
+   "examples": [
+    "15643 A.S. Degree: source https://coalingacollege.edu/catalog/2026-2027/programs-of-study/computer-information-systems-cis-microcomputer-application-specialist-cert.php, record section_heading '... Microcomputer Applications Specialist Certificate of Achievement'",
+    "20338 Certificate of Achievement: source .../computer-information-systems-cis-microcomputer-application-specialist.php, record section_heading '... Microcomputer Applications Specialist AS Degree'",
+    "page read 48966504853: .../computer-information-systems-cis-microcomputer-application-specialist.php prints 'Total Degree Units 60'; the -cert.php page prints '... Certificate of Achievement', Total 18"
+   ],
+   "owner": "COBI (Programs)",
+   "frees": {
+    "n": 2,
+    "what": "programs filed on the other award's page"
+   },
+   "leaves_when": "each of the two holds a record read from its own page, live, and the ORACLE_ON_SIBLING pin is removed",
+   "key": "hunt-programs-coalinga-15643-20338-filed-on-each-others-page",
+   "area": "programs",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "from": "S796n night run, the 10:12Z firing of 2026-12-12",
+   "found_on": "2026-12-12",
+   "recheck_on": "2026-12-13"
   },
   {
    "kind": "outline_by_hand",
@@ -8355,6 +8457,36 @@
    "examples_note": "one item"
   },
   {
+   "id": "hunt-programs-miramar-05088-restore-owed-s796n",
+   "kind": "data_write_rollback",
+   "college": "San Diego Miramar College",
+   "pillar": "Collect",
+   "source": "Reread 48966027882 (2026-12-12 10:59Z, claude/s796n-lookup-sdmiramar, #4640) and migration PR #4643 (kb/migrations/2026-12-12_s796n_miramar_05088_restore.sql)",
+   "reason": "The reread replaced San Diego Miramar 05088 Paralegal with a record keep-better had kept as a tie, and the filed record carried the S681 named-gaps plan's checks.gaps ['catalog_figures_differ'] and its confidence. The live row lost the note (read 11:32Z: gaps null, confidence null, run 48957911682, unchecked); its course list and units are unchanged. The firing sent the reread on keep-better's 'equal on every step' without reading the filed record's checks, the hazard cpl_memory f-keep-better-tie-drops-later-work-s776n records. tests/program_named_gaps_test.py named it on #4640. #4643 restores the row from the reread receipt's before-values: one guarded UPDATE declared as 1 row (the guard matched 1 at 11:33Z). One row taken back is over the routine's stop line (a rollback of more than 1% of the day's rows), so the firing sent no further load or reread. It leaves when #4643 merges on COBIx's verdict, a one-line .apply names the file, its run applies, and a live SELECT reads 05088 with gaps ['catalog_figures_differ'] and run 38275241459. Before any later reread at any college: read each replaced row's filed checks, and hold a tied reread whose filed record carries gaps, confidence or confidence_notes.",
+   "examples": [
+    "live 05088 at 11:32Z: extracted_run 48957911682, checks.gaps null, confidence null",
+    "the reread receipt's before for 05088: checks.gaps ['catalog_figures_differ'], confidence unit_arithmetic 50, course_list_match 100, catalog_year 100, source 100, run 38275241459",
+    "the nine other rows tonight's rereads replaced (Coalinga 19023, 32862, 32931, 41198, 41239, 41240, 42824, 44545; Miramar 39433) carried no gaps and no confidence"
+   ],
+   "owner": "The CPL queue (nightly)",
+   "frees": {
+    "n": 1,
+    "what": "live row to restore"
+   },
+   "leaves_when": "#4643's apply has run and the live SELECT reads the named gap on 05088",
+   "key": "hunt-programs-miramar-05088-restore-owed-s796n",
+   "area": "programs",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "from": "S796n night run, the 10:12Z firing of 2026-12-12",
+   "found_on": "2026-12-12",
+   "recheck_on": "2026-12-13"
+  },
+  {
    "area": "exhibits",
    "id": "hunt-exhibits-nosig-ccc-san-jose-city-college",
    "kind": "exhibit_no_signal",
@@ -8384,6 +8516,36 @@
    "rank": 52,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
    "examples_note": "one item"
+  },
+  {
+   "id": "hunt-programs-sjcc-18738-only-refused-s796n",
+   "kind": "programs_read_refused",
+   "college": "San Jose City College",
+   "pillar": "Collect",
+   "source": "Free capture 48962228200 and read 48965148021 (2026-12-12, claude/s796n-lookup-sanjosecity) of catalog.sjcc.edu",
+   "reason": "The capture's preview listed one program to read: 18738 Residential Carpentry Technology, a certificate with no record, on the page residential-carpentry-technology-certificate-achievement-level-1 at coverage 0.25 (not found before). Read 48965148021 (only=18738, sources_from the capture) ended red at the pricing step: 'only= refused: 18738 has no text in the capture (not_found)'. It spent nothing and filed nothing. The preview and the staged capture disagree about 18738 and the difference was not traced, so the read was not sent again. The capture answered 214 of 226 listed pages. It leaves when the difference is explained and 18738 is read from its page and loaded, or carries a recorded reason.",
+   "examples": [
+    "capture_preview.json would_extract.list: 18738, url https://catalog.sjcc.edu/degrees-certificates/construction-technology/residential-carpentry-technology-certificate-achievement-level-1/, coverage 0.25, was_method not_found",
+    "run 48965148021: 'San Jose City College: estimate $0.00 for 0 programs ...; only= refused: 18738 has no text in the capture (not_found)'",
+    "pages_read 214 of pages_listed 226"
+   ],
+   "owner": "The CPL queue (nightly)",
+   "frees": {
+    "n": 1,
+    "what": "program"
+   },
+   "leaves_when": "18738 is read and loaded, or carries a recorded reason",
+   "key": "hunt-programs-sjcc-18738-only-refused-s796n",
+   "area": "programs",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "from": "S796n night run, the 10:12Z firing of 2026-12-12",
+   "found_on": "2026-12-12",
+   "recheck_on": "2026-12-13"
   },
   {
    "kind": "outline_by_hand",
