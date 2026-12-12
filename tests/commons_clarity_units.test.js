@@ -1,23 +1,26 @@
 // College Data Collection (commons_data.js): a college's unit problems read as program-requirement problems, with the
 // two figures they rest on, the day of the database check, who acts, and the state's award size band.
 //
-// WHAT THIS GUARDS (S678, Commons Clarity's units ride-along with Sam, #3461 "Page findings" 1 to 4 and 6, read on
-// Chaffey College's panel):
+// WHAT THIS GUARDS (S678, Commons Clarity's units ride-along with Sam, #3461 "Page findings" 1 to 4 and 6, first read
+// on Chaffey College's panel):
 //   (1) ⭐ the panel's known gaps name their dataset: a units cause reads "Program requirements, ..." and the SLO read
 //       reads "Course SLOs, ...", so a reader arriving from the "SLO read waiting" card cannot take one for the other;
 //       the cause table's caption says program requirements;
-//   (2) ⭐ "live" in the census's "live, units unequal" names the database check and its day (Nov 13, 2026), and the
-//       cause box says the check read our saved records, not the college's catalog;
-//   (3) ⭐ each units program shows "Our lists add up to A; the catalog prints B" (Chaffey's Physical Therapist
-//       Assistant, 56 against 65), in the cause list and in the program's own pane;
+//   (2) ⭐ "live" in the census's "live, units unequal" names the database check and its day, and the cause box says
+//       the check read our saved records, not the college's catalog;
+//   (3) ⭐ each units program shows "Our lists add up to A; the catalog prints B" (Physical Therapist Assistant, 56
+//       against 65), in the cause list and in the program's own pane;
 //   (4) ⭐ "What would move it" names who acts, and a college with no correction rules of its own says so; the census's
 //       new words replace "the pipeline's reconcile steps";
 //   (6) ⭐ the award reads "Certificate of Achievement", and the size band "16S/24Q to fewer than 30S/45Q" reads as the
 //       state's band in words, never as the program's units.
-// The sidecar is Chaffey's committed one with the builder's units entry and correction_rules flag laid over it (the
-// shape tests/commons_data_status_build_test.py (14b) pins), so the checks run before the nightly rebuild carries
-// them; once the committed sidecar carries them, (7) reads it as committed. Since S754 the fixture also lays in each
-// gap program the committed census no longer lists (GAP_ROWS), so the wording checks run on any census.
+//
+// The sample is synthetic (Sam, 2026-12-12, on #4592): a college row, its program sidecar and its live entry are built
+// here with every cause the checks read (units unequal at the database check, page not found, no closed list,
+// coverage, places none) and an SLO read with nothing loaded, then fed through the page's own render path. A real
+// college's load (Chaffey's outline read on #4592 took its SLO-read gap away, correctly) cannot break a wording check.
+// The committed data supplies only what no college owns (the rule's words, the live read's state); (7) picks any
+// committed college whose sidecar carries a units entry, by that property, never by name.
 //
 // Run from repo root: `node tests/commons_clarity_units.test.js`.
 const fs = require("fs");
@@ -33,92 +36,80 @@ const COMMONS = fs.readFileSync("commons.js", "utf8");
 const SRC = fs.readFileSync("commons_data.js", "utf8");
 const CENSUS = fs.readFileSync("kb/_harvest_gap_census.py", "utf8");
 const DATA = JSON.parse(fs.readFileSync("kb/status/commons_data.json", "utf8"));
-/* The database check's day as the page writes it, from the committed census basis (the live read moves daily). */
-const CHECK_DAY = (function () {
-  const c = (DATA.colleges || []).find((x) => x && x.census_basis && x.census_basis.basis === "live") || {};
-  const m = /^(\d{4}-\d{2}-\d{2})/.exec(String((c.census_basis || {}).at || ""));
-  return m ? new Date(m[1] + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) : "Nov 13, 2026";
-})();
-const CHECK_RE = CHECK_DAY.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const STATUS = fs.existsSync("kb/status/commons.json") ? JSON.parse(fs.readFileSync("kb/status/commons.json", "utf8")) : {};
-const SIDE = "kb/status/commons_data_programs/chaffey.json";
-const COMMITTED = JSON.parse(fs.readFileSync(SIDE, "utf8"));
 
-/* The builder's units entries for three of Chaffey's units programs, as its scratch build wrote them (S678). */
+/* ── the synthetic college ── */
+const NAME = "Sample Test College", SLUG = "sample-test-college";
+const SIDE = "kb/status/commons_data_programs/sample-test.json";
+/* An id above every committed one, so it names no real college. */
+const SAMPLE_ID = Math.max(0, ...(DATA.colleges || []).map((c) => Number(c && c.id) || 0)) + 1000;
+const CENSUS_AT = "2026-11-13 22:59Z";
+/* The database check's day as the page writes it, from the sample's census basis. */
+const CHECK_DAY = new Date(CENSUS_AT.slice(0, 10) + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+const CHECK_RE = CHECK_DAY.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const U = "https://catalog.example.edu/program/";
+/* The builder's units entries for the three units programs the checks read (as its S678 scratch build wrote them). */
 const UNITS = {
   "42987": { sum: [56, 56], printed: [65, 65], status: "unequal", measure: "units", against: "program" },
   "20677": { sum: [18, 19], printed: [18, 18], status: "unequal", measure: "units", against: "program" },
   "31891": { sum: [78, 78], printed: [18, 18], status: "unequal", measure: "units", against: "program" },
 };
-const CHAFFEY = JSON.parse(JSON.stringify(COMMITTED));
-const M2 = JSON.parse(JSON.stringify(DATA));
-/* S754: the fixture holds its own gap. The first census under the no-hard-gates rules (run 46239078438, 2026-11-29
-   07:45Z) collects a program with unequal units with its gap noted, so Chaffey's committed row and sidecar list page
-   not found alone and the panel says, correctly, that the census does not list 42987 as still to pass. The page's
-   wording for a units cause still has to be right wherever a census lists one, so each program below that the
-   committed sidecar lacks is laid in as the census of 2026-11-28 22:59Z listed it (Chaffey's gap of 17 less its seven
-   page-not-found programs, which are still committed), and the college's row counts each one laid in: its cause, its
-   lever, the gap, and one fewer passing. A program the sidecar already holds is left as committed, except that the
-   three in UNITS are held to the units cause the checks read. On a census that lists them all, nothing is laid in. */
-const GAP_ROWS = [
-  { cn: "20736", title: "Gerontology", award: "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units", cause: "coverage_fails", lever: "reconcile_steps", url: "https://chaffey.curriqunet.com/catalog/iq/19210/program_index/19056" },
+/* One program or more per cause the panel words, with the range case (Business, a Certificate of Achievement in the
+   16S/24Q band) beside a degree (Physical Therapist Assistant, 56 against 65). */
+const PROGRAMS = [
+  { cn: "20736", title: "Gerontology", award: "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units", cause: "coverage_fails", lever: "reconcile_steps", url: U + "20736" },
   { cn: "45032", title: "California General Education Transfer Curriculum (Cal-GETC)", award: "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units", cause: "no_closed_list", lever: "program_course_file_refresh", url: null },
   { cn: "30503", title: "CSU-GE", award: "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units", cause: "no_closed_list", lever: "program_course_file_refresh", url: null },
-  { cn: "30502", title: "IGETC: UC or CSU", award: "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units", cause: "no_closed_list", lever: "program_course_file_refresh", url: null },
-  { cn: "04779", title: "Commercial Music", award: "A.S. Degree", cause: "places_none", lever: "reader_page_assignment", url: "https://chaffey.curriqunet.com/catalog/iq/19210/program_index/musind" },
-  /* The range case, Business 20677 (a Certificate of Achievement in the 16S/24Q band), passed in the census of
-     2026-11-18 23:45Z (run 44421998189) and left the committed sidecar. Its row as of 2026-11-17 stands in for the
-     page's rendering checks. */
-  { cn: "20677", title: "Business", award: "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units", cause: "units_unequal", lever: "reconcile_steps",
-    url: "https://chaffey.curriqunet.com/catalog/iq/19210/program_index/20351" },
-  { cn: "31891", title: "History", award: "A.A- T Degree", cause: "units_unequal", lever: "reconcile_steps", url: "https://chaffey.curriqunet.com/catalog/iq/19210/program_index/18892" },
-  { cn: "33233", title: "Music", award: "A.A- T Degree", cause: "units_unequal", lever: "reconcile_steps", url: "https://chaffey.curriqunet.com/catalog/iq/19210/program_index/music",
+  { cn: "04779", title: "Commercial Music", award: "A.S. Degree", cause: "places_none", lever: "reader_page_assignment", url: U + "04779" },
+  { cn: "20697", title: "Computer Information Systems", award: "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units", cause: "page_not_found", lever: "reader_page_search", url: null },
+  { cn: "20698", title: "Computer Networking", award: "A.S. Degree", cause: "page_not_found", lever: "reader_page_search", url: null },
+  { cn: "20677", title: "Business", award: "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units", cause: "units_unequal", lever: "reconcile_steps", url: U + "20677" },
+  { cn: "31891", title: "History", award: "A.A- T Degree", cause: "units_unequal", lever: "reconcile_steps", url: U + "31891" },
+  { cn: "33233", title: "Music", award: "A.A- T Degree", cause: "units_unequal", lever: "reconcile_steps", url: U + "33233",
     units: { sum: [19.5, 21.5], printed: [21, 23], status: "unequal", measure: "units", against: "program" } },
-  { cn: "07384", title: "Nursing VN to RN", award: "A.S. Degree", cause: "units_unequal", lever: "reconcile_steps", url: "https://chaffey.curriqunet.com/catalog/iq/19210/program_index/19122",
-    units: { sum: [45, 45], printed: [54, 55], status: "unequal", measure: "units", against: "program" } },
-  { cn: "04788", title: "Nursing: ADN", award: "A.S. Degree", cause: "units_unequal", lever: "reconcile_steps", url: "https://chaffey.curriqunet.com/catalog/iq/19210/program_index/19126",
-    units: { sum: [63.5, 63.5], printed: [72.5, 73.5], status: "unequal", measure: "units", against: "program" } },
-  { cn: "42987", title: "Physical Therapist Assistant", award: "A.S. Degree", cause: "units_unequal", lever: "reconcile_steps", url: "https://chaffey.curriqunet.com/catalog/iq/19210/program_index/pta" },
+  { cn: "42987", title: "Physical Therapist Assistant", award: "A.S. Degree", cause: "units_unequal", lever: "reconcile_steps", url: U + "42987" },
 ];
-const ROW = (M2.colleges || []).find((c) => c && c.name === "Chaffey College") || {};
-const LAID = [];
-function count(key, name, by) { ROW[key] = ROW[key] || {}; ROW[key][name] = (ROW[key][name] || 0) + by; if (ROW[key][name] <= 0) delete ROW[key][name]; }
-GAP_ROWS.forEach((want) => {
-  const held = CHAFFEY.programs.find((r) => r.cn === want.cn);
-  if (!held) {
-    CHAFFEY.programs.push(JSON.parse(JSON.stringify(want)));
-    count("census_causes", want.cause, 1); count("census_levers", want.lever, 1);
-    ROW.census_gap = (ROW.census_gap || 0) + 1; ROW.census_passing = Math.max(0, (ROW.census_passing || 0) - 1);
-    LAID.push(want.cn);
-  } else if (UNITS[want.cn] && held.cause !== want.cause) {
-    count("census_causes", held.cause, -1); count("census_levers", held.lever, -1);
-    count("census_causes", want.cause, 1); count("census_levers", want.lever, 1);
-    held.cause = want.cause; held.lever = want.lever;
-    LAID.push(want.cn);
-  }
-});
-CHAFFEY.correction_rules = false;
-/* The SLO-read gap line draws only for a college with no outlines loaded. Chaffey's SLOs and objectives loaded on
-   2026-12-11 (12:19Z), which hid the line and turned main red at 7bc0195e; the fixture holds the college unloaded so
-   check (1) keeps a case to read. */
-{ const cid = String(((M2.colleges || []).find((c) => c && c.name === "Chaffey College") || {}).id);
-  const lv = ((M2.live || {}).colleges || {})[cid];
-  if (lv) delete lv.outcomes; }
-CHAFFEY.programs.forEach((r) => { if (UNITS[r.cn]) r.units = UNITS[r.cn]; });
-/* The census's new lever words, so the page draws what the rebuilt file will hold. */
+PROGRAMS.forEach((r) => { if (UNITS[r.cn]) r.units = UNITS[r.cn]; });
+const SAMPLE_SIDE = { schema: 1, college: NAME, slug: "sample-test", basis: "live", census_at: CENSUS_AT, correction_rules: false, programs: PROGRAMS };
+const tally = (k) => PROGRAMS.reduce((o, r) => { o[r[k]] = (o[r[k]] || 0) + 1; return o; }, {});
+const ACTIVE = 120;
+const SAMPLE = {
+  id: SAMPLE_ID, name: NAME, district: "Sample Test Community College District", kind: "college", harvested: true, slug: "sample-test",
+  programs: ACTIVE, passing: ACTIVE - PROGRAMS.length, gap: PROGRAMS.length, causes: tally("cause"), levers: tally("lever"),
+  census_causes: tally("cause"), census_levers: tally("lever"), census_basis: { basis: "live", at: CENSUS_AT },
+  census_programs: ACTIVE, census_gap: PROGRAMS.length, census_passing: ACTIVE - PROGRAMS.length,
+  programs_file: SIDE, outcomes_file: null, read_at: "2026-11-10T12:00:00Z", read_kind: "capture",
+  slo_queue: { state: "none", why: "the sample's public reports print objectives only", on: "2026-10-13", by: "test" },
+  slo_next: { state: "none", why: "the sample's public reports print objectives only", runnable: false },
+  scout: null, spot_check: null,
+};
+/* Its live entry: Active programs and their courses counted, no SLO or objective course loaded, so the SLO read's gap
+   line draws. */
+const SAMPLE_LIVE = {
+  names: [NAME], programs: { active: ACTIVE, teachout: 0, approved: 0 },
+  program_courses: { rows: 900, active_courses: 400, key_collisions: 0 },
+  outcomes: { slo_courses: 0, slo_courses_on_active: 0, objective_courses: 0, objective_courses_on_active: 0 },
+  registry: { row: true, catalog_link: true, course_outline_link: true },
+};
+const M2 = JSON.parse(JSON.stringify(DATA));
+M2.colleges = (M2.colleges || []).concat([SAMPLE]);
+M2.live = M2.live || {};
+M2.live.colleges = Object.assign({}, M2.live.colleges || {}, { [String(SAMPLE_ID)]: SAMPLE_LIVE });
+/* The census's lever words, so the page draws what the rebuilt file will hold. */
 const lw = /"reconcile_steps": \("free", "([^"]+)"\s*"([^"]+)"\)/.exec(CENSUS);
+M2.rule = M2.rule || {}; M2.rule.levers = M2.rule.levers || {};
 if (lw) M2.rule.levers.reconcile_steps = { kind: "free", what: lw[1] + lw[2] };
 
-function load(hash, data, side) {
+function load(hash, data, files) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="tab-commons"><div id="commons-root">Loading</div></div></body></html>',
     { url: "https://example.org/index.html" + (hash || ""), runScripts: "dangerously" });
   const w = dom.window;
   const bag = () => { const o = {}; return { getItem: (k) => (k in o ? o[k] : null), setItem: (k, v) => { o[k] = String(v); }, removeItem: (k) => { delete o[k]; } }; };
   Object.defineProperty(w, "localStorage", { value: bag(), configurable: true });
   Object.defineProperty(w, "sessionStorage", { value: bag(), configurable: true });
-  const files = { "kb/status/commons_data.json": data, "kb/status/commons.json": STATUS, [SIDE]: side };
+  const served = Object.assign({ "kb/status/commons_data.json": data, "kb/status/commons.json": STATUS }, files);
   w.fetch = function (url) {
-    const hit = files[String(url)];
+    const hit = served[String(url)];
     if (!hit) return Promise.resolve({ ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
     return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(hit))) });
   };
@@ -129,18 +120,20 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
 async function settle() { for (let i = 0; i < 30; i++) await tick(); }
 
 (async () => {
-  /* The row the page is given: the committed one, with each program the fixture laid in counted (S754). */
-  const chaffey = ROW;
-  check("fixture: Chaffey's row holds units causes and a live census basis",
-    chaffey && (chaffey.census_causes || {}).units_unequal > 0 && (chaffey.census_basis || {}).basis === "live" && chaffey.programs_file === SIDE, chaffey && chaffey.census_causes);
-  check("fixture: the sidecar lists the three units programs under the units cause, and the row counts them (" + LAID.length + " laid in)",
-    Object.keys(UNITS).every((cn) => CHAFFEY.programs.some((r) => r.cn === cn && r.cause === "units_unequal" && r.units))
-      && (chaffey.census_causes || {}).units_unequal >= Object.keys(UNITS).length
-      && chaffey.census_gap >= CHAFFEY.programs.filter((r) => LAID.indexOf(r.cn) >= 0).length,
-    [chaffey.census_causes, chaffey.census_gap, LAID]);
+  const realIds = new Set((DATA.colleges || []).map((c) => String(c && c.id)).concat(Object.keys((DATA.live || {}).colleges || {})));
+  const realNames = new Set((DATA.colleges || []).map((c) => c && c.name));
+  check("fixture: the sample is synthetic (its id and name match no committed college, live entry or sidecar)",
+    !realIds.has(String(SAMPLE_ID)) && !realNames.has(NAME) && !(DATA.colleges || []).some((c) => c && c.programs_file === SIDE) && !fs.existsSync(SIDE),
+    [SAMPLE_ID, NAME, SIDE]);
+  check("fixture: the sample row holds units causes and a live census basis",
+    SAMPLE.census_causes.units_unequal > 0 && SAMPLE.census_basis.basis === "live" && SAMPLE.programs_file === SIDE, SAMPLE.census_causes);
+  check("fixture: the sidecar lists the three units programs under the units cause, and the row counts every program",
+    Object.keys(UNITS).every((cn) => PROGRAMS.some((r) => r.cn === cn && r.cause === "units_unequal" && r.units))
+      && SAMPLE.census_causes.units_unequal >= Object.keys(UNITS).length && SAMPLE.census_gap === PROGRAMS.length,
+    [SAMPLE.census_causes, SAMPLE.census_gap]);
 
   // ── the panel at the units cause ──
-  const a = load("#collect/college/chaffey-college/cause/units_unequal", M2, CHAFFEY);
+  const a = load("#collect/college/" + SLUG + "/cause/units_unequal", M2, { [SIDE]: SAMPLE_SIDE });
   await a.M.boot(); await settle();
   const panel = a.d.querySelector("#cdd-panel");
   const gaps = Array.from(panel.querySelectorAll(".cdd-gaps li")).map(txt);
@@ -163,7 +156,7 @@ async function settle() { for (let i = 0; i < 30; i++) await tick(); }
   const mv = txt(pta && pta.querySelector("[data-lever]"));
   check("(4) ⭐ what would move it names who acts, in plain words",
     /^What would move it: a team session writes correction rules from the catalog's own wording, then rescores the saved record \(free\)\./.test(mv) && !/pipeline|reconcile/.test(mv), mv);
-  check("(4) ⭐ and says Chaffey has no correction rules of its own yet", /Chaffey College has no correction rules of its own on file yet\.$/.test(mv), mv);
+  check("(4) ⭐ and says the college has no correction rules of its own yet", /Sample Test College has no correction rules of its own on file yet\.$/.test(mv), mv);
   const busOf = txt(bus && bus.querySelector(".cdd-of"));
   check("(6) ⭐ the award reads alone, without the band", /^Certificate of Achievement; control number 20677$/.test(busOf), busOf);
   check("(6) ⭐ the band reads as the state's, in words",
@@ -172,25 +165,36 @@ async function settle() { for (let i = 0; i < 30; i++) await tick(); }
   check("(6) a degree carries no band line", !(pta && pta.querySelector("[data-band]")), txt(pta));
 
   // ── the program's own pane ──
-  const b = load("#collect/college/chaffey-college/program/42987", M2, CHAFFEY);
+  const b = load("#collect/college/" + SLUG + "/program/42987", M2, { [SIDE]: SAMPLE_SIDE });
   await b.M.boot(); await settle();
   const pane = txt(b.d.querySelector("#cdd-panel"));
   check("(3) ⭐ the program pane shows both figures", /Units\s*Our lists add up to 56 units; the catalog prints 65 units\./.test(pane), pane.slice(0, 600));
   check("(1) the program pane names the cause as a program requirement",
     new RegExp("Still to pass because\\s*Program requirements: units unequal at the database check of " + CHECK_RE).test(pane), pane.slice(0, 600));
   check("(4) the program pane's lever names who acts and the missing rules",
-    /What would move it\s*A team session writes correction rules/.test(pane) && /Chaffey College has no correction rules of its own on file yet/.test(pane), pane.slice(0, 900));
-  const c = load("#collect/college/chaffey-college/program/20677", M2, CHAFFEY);
+    /What would move it\s*A team session writes correction rules/.test(pane) && /Sample Test College has no correction rules of its own on file yet/.test(pane), pane.slice(0, 900));
+  const c = load("#collect/college/" + SLUG + "/program/20677", M2, { [SIDE]: SAMPLE_SIDE });
   await c.M.boot(); await settle();
   const pane2 = txt(c.d.querySelector("#cdd-panel"));
   check("(6) the program pane gives the award and the state's size band apart",
     /Award\s*Certificate of Achievement\s*The state's size band\s*The state sets this award's size band at 16 to fewer than 30 semester units/.test(pane2), pane2.slice(0, 600));
 
-  // ── (7) the committed sidecar, once the rebuild carries the figures ──
-  if (COMMITTED.programs.some((r) => r.units)) {
-    const d = load("#collect/college/chaffey-college/program/42987", DATA, COMMITTED);
+  // ── (7) the committed data, once a rebuild carries a units entry: picked by that property, never by name ──
+  let hit = null;
+  for (const col of DATA.colleges || []) {
+    if (!col || !col.programs_file || !fs.existsSync(col.programs_file)) continue;
+    const side = JSON.parse(fs.readFileSync(col.programs_file, "utf8"));
+    const r = (side.programs || []).find((x) => x && x.units && x.units.sum && x.units.printed && x.units.sum[0] != null && x.units.printed[0] != null);
+    if (r) { hit = { col, side, r }; break; }
+  }
+  if (hit) {
+    const amt = (p) => { const lo = p[0], hi = p[1] == null ? lo : p[1]; return String(lo) + (hi !== lo ? " to " + String(hi) : "") + " units"; };
+    const want = "Our lists add up to " + amt(hit.r.units.sum) + "; the catalog prints " + amt(hit.r.units.printed) + ".";
+    const slug = hit.col.name.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    const d = load("#collect/college/" + slug + "/program/" + hit.r.cn, DATA, { [hit.col.programs_file]: hit.side });
     await d.M.boot(); await settle();
-    check("(7) the committed Chaffey sidecar shows both figures", /Our lists add up to 56 units; the catalog prints 65 units\./.test(txt(d.d.querySelector("#cdd-panel"))));
+    const t7 = txt(d.d.querySelector("#cdd-panel"));
+    check("(7) a committed sidecar with a units entry shows both figures (" + hit.col.name + ", " + hit.r.cn + ")", t7.indexOf(want) >= 0, [want, t7.slice(0, 600)]);
   }
 
   let failed = 0;
