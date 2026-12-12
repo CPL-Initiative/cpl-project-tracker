@@ -25,3 +25,9 @@ set config = replace(replace(config::text,
       'The numbered pie before each name shows which of the three minimum conditions the institution meets, and a star marks whether the college has achieved Veteran Star status, which is one of the qualifying conditions.',
       'The numbered square before each name shows which of the four minimum conditions the institution meets, read like a page: 1 upper left, 2 upper right, 3 lower left, 4 lower right. A star marks the Veteran Star.')::jsonb
 where id = 'default' and updated_at = '2026-12-10 22:44:11.636058+00';
+-- APPLIED (S798 SkyPlover, 2026-12-12 16:06Z, after #4659 merged at 16:05Z). Pre-apply read: the three live strings equal
+-- the BEFORE strings above and updated_at was still 2026-12-10 22:44:11.636058+00; exactly three strings in the whole
+-- config held "numbered pie" (these three paths). The repo's Supabase guard refuses a statement containing replace(),
+-- so the apply wrote the same three new strings with jsonb_set at their paths, guarded on that updated_at and on each
+-- old sentence still being present. 1 row updated. Read back: all three end in the square sentence; no "numbered pie"
+-- left in the config. Post-apply updated_at: 2026-12-12 16:06:17.326217+00 (the ROLLBACK above guards on this value).
