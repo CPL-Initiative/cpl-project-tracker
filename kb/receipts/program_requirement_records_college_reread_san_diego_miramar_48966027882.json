@@ -473,5 +473,12 @@
    "program_title": "300-Hour Registered Yoga Teacher",
    "control_number": "39433"
   }
- ]
+ ],
+ "live_select": {
+  "at": "2026-12-12T11:00Z",
+  "by": "S796n night run (Supabase MCP)",
+  "query": "select count(*), count(*) filter (where extracted_run = 48957911682), count(*) filter (where extracted_run = 48957911682 and checked = false) from program_requirement_records where college = 'San Diego Miramar College'",
+  "result": "134 rows (122 before the load); 14 carry read 48957911682 (the 12 inserted: 09726, 12103, 16700, 16701, 16702, 16703, 16732, 16780, 16781, 18174, 18181, 18186; and the 2 replaced: 05088, 39433); none is checked; units 05088 30, 09726 52.5, 12103 18, 16700 18, 16701 19, 16702 18, 16703 19, 16732 78, 16780 18, 16781 19, 18174 18, 18181 18, 18186 23, 39433 12"
+ },
+ "undo": "update public.program_requirement_records r set program_title = b.program_title, award = b.award, catalog_year = b.catalog_year, source_url = b.source_url, measure = b.measure, total_min = b.total_min, total_max = b.total_max, record = b.record, checks = b.checks, extracted_run = b.extracted_run, checked = false, checked_by = null, checked_at = null from jsonb_to_recordset(<before>) as b(control_number text, program_title text, award text, catalog_year text, source_url text, measure text, total_min numeric, total_max numeric, record jsonb, checks jsonb, extracted_run bigint) where r.college = 'San Diego Miramar College' and r.control_number = b.control_number and r.checked = false and r.extracted_run = 48957911682;  -- <before> is this receipt's before, as a jsonb literal"
 }
