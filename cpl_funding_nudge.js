@@ -1,5 +1,5 @@
 /* cpl_funding_nudge.js — Nudge: the reviewer's list of institutions still missing a
- * participation confirmation or a noncredit attestation, with one recipient each.
+ * participation confirmation, the Noncredit CPL Lead role in MAP or a Priority 2 attestation, with one recipient each.
  *
  * Sam, 2026-10-31: "add a Nudge button at the top of the college rows internal
  * funding tab that allows me to send nudge emails to all the colleges who have not
@@ -70,7 +70,7 @@
     "let us update our records.\n\n" +
     "The CPL Initiative team";
   // p2 (S795): the Priority 2 attestation, its own kind, counted apart from the noncredit Lead.
-  var MISSING_TEXT = { part: "a participation confirmation", nc: "a noncredit attestation", p2: "a Priority 2 attestation" };
+  var MISSING_TEXT = { part: "a participation confirmation", nc: "the Noncredit CPL Lead role in MAP", p2: "a Priority 2 attestation" };
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
     "October", "November", "December"];
 
@@ -295,7 +295,7 @@
     var p2 = rows.filter(function (x) { return x.inst.missing.indexOf("p2") >= 0; }).length;
     var none = rows.filter(function (x) { return !x.recips.length; }).length;
     return n + (n === 1 ? " institution has" : " institutions have") + " not yet sent what the funding asks: " +
-      part + " a participation confirmation, " + nc + " a noncredit attestation, " + p2 + " a Priority 2 attestation." +
+      part + " a participation confirmation, " + nc + " the Noncredit CPL Lead role in MAP, " + p2 + " a Priority 2 attestation." +
       (none ? " " + none + " have no one on file for the checked roles." : "");
   }
   function countText(rows, checked) {

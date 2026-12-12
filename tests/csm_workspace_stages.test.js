@@ -89,9 +89,9 @@ function sample(g) {
   const ids = ["notyet", "partreview", "nolead", "ncreview", "held", "ready", "qual"];
   check("1a: ⭐ the seven stage lists hold every institution exactly once",
     rows.every((r) => ids.filter((id) => V[id].keep(r)).length === 1) && ids.reduce((n, id) => n + rows.filter(V[id].keep).length, 0) === rows.length);
-  check("1b: the menu is the seven stages in order under Every stage, then three look-up lists and no other",
-    Object.keys(V).join() === "open,notyet,partreview,nolead,ncreview,held,ready,qual,coord,emails,all" &&
-    ids.every((id, i) => V[id].label.indexOf((i + 1) + ". ") === 0 && V[id].g === "stage") && ["coord", "emails", "all"].every((id) => V[id].g === "look"));
+  check("1b: the menu is the seven stages in order under Every stage, then four look-up lists and no other",
+    Object.keys(V).join() === "open,notyet,partreview,nolead,ncreview,held,ready,qual,coord,emails,p2,all" &&
+    ids.every((id, i) => V[id].label.indexOf((i + 1) + ". ") === 0 && V[id].g === "stage") && ["coord", "emails", "p2", "all"].every((id) => V[id].g === "look"));
   check("1c: on the live roster too, every institution has one stage", (function () {
     const g2 = setup(), live = g2.T.csm.snapshot().rows;
     return live.length > 100 && live.every((r) => { const n = g2.W._stageNum(r); return n >= 1 && n <= 7; }) &&

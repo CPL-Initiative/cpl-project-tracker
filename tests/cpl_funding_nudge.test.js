@@ -74,7 +74,7 @@ const NUDGE_SRC = fs.readFileSync(path.join(__dirname, "..", "cpl_funding_nudge.
     N.recipients(inst[0], { dean: true }, data).length === 0);
   const m = N.fill(N.EMAIL_DEFAULT, { person: "Val VP", name: "B College", missing: ["part", "nc"] }, "2026-11-01");
   check("1k: the email fills the name, institution, both missing items and the deadline in words",
-    m.subject === "CPL Implementation Funding: a participation confirmation and a noncredit attestation for B College" &&
+    m.subject === "CPL Implementation Funding: a participation confirmation and the Noncredit CPL Lead role in MAP for B College" &&
       /^Dear Val VP,/.test(m.text) && /November 1, 2026/.test(m.text) && !/\{\w+\}/.test(m.text));
   check("1l: the module reads the directory and MAP's users and writes nothing: no POST, PATCH or DELETE, no send",
     /map_college_contacts\?select=college,cpl_coordinator,cpl_coordinator_email,/.test(N.CONTACTS_URL) && /vpss_email/.test(N.CONTACTS_URL) &&

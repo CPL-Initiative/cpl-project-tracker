@@ -10,9 +10,9 @@
 -- cna_p2_chk (p2_description only on a p2 row, at most 2000 characters) stay with the columns they guard, and so do
 -- the column grants `insert (kind, p2_description)` and `select (kind)` to anon, authenticated, and the
 -- `select (p2_description)` revoke. The restored insert policy (kind = 'lead' and p2_description is null) keeps
--- those grants inert for public writes. To remove them as well, after this file:
+-- those grants inert for public writes; the restored view filters on kind, so `select (kind)` stays granted. To
+-- remove the insert grant and the constraints as well, after this file:
 --   revoke insert (kind, p2_description) on public.cpl_funding_nc_attestation from anon, authenticated;
---   revoke select (kind) on public.cpl_funding_nc_attestation from anon, authenticated;
 --   alter table public.cpl_funding_nc_attestation drop constraint if exists cna_p2_chk, drop constraint if exists cna_kind_chk;
 
 drop policy if exists cna_insert_self on public.cpl_funding_nc_attestation;
@@ -44,7 +44,6 @@ create view public.cpl_funding_nc_attestation_pub
   where a.fiscal_year >= public.cpl_funding_fy(current_date) and a.kind = 'lead';
 revoke all on public.cpl_funding_nc_attestation_pub from public, anon, authenticated;
 grant select on public.cpl_funding_nc_attestation_pub to anon, authenticated, service_role;
-revoke select (kind) on public.cpl_funding_nc_attestation from anon, authenticated;
 
 drop function if exists public.cpl_funding_nc_attestation_review();
 create or replace function public.cpl_funding_nc_attestation_review()

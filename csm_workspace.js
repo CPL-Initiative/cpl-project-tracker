@@ -795,7 +795,7 @@
       items.push({ t: "The award carries a noncredit share", s: "meets", d: "Yes." });
       items.push({ t: "The college confirmed its commitment within the funding period", s: "form", d: "Required by the form." });
       items.push({ t: "The description shows noncredit to credit CPL transition support", s: "check",
-        d: b.p2_description ? "Given: " + b.p2_description : "Not given." });
+        d: b.p2_description ? "Given: " + b.p2_description : "Left blank." });
       return { kind: "Priority 2 attestation" + (r.p2 && r.p2.fy ? ", " + r.p2.fy : ""),
         low: "Priority 2 attestation" + (r.p2 && r.p2.fy ? ", " + r.p2.fy : ""), items: items };
     }
@@ -816,8 +816,8 @@
       ? { t: "The Lead is published on the college's CPL landing page", s: "fails", n: "the Noncredit CPL Lead is not yet published on the college's CPL landing page",
           d: "The landing page does not list the Lead by name." }
       : { t: "The Lead is published on the college's CPL landing page", s: "check", d: "Show the landing page here and match the Lead's name." });
-    items.push({ t: "The Lead's assignment gives time for the work", s: "check", d: a.lead_assignment ? "Given: " + a.lead_assignment + "." : "Not given." });
-    items.push({ t: "The Lead meets regularly with credit CPL colleagues", s: "check", d: a.lead_meets ? "Given: " + a.lead_meets + "." : "Not given." });
+    items.push({ t: "The Lead's assignment gives time for the work", s: "check", d: a.lead_assignment ? "Given: " + a.lead_assignment + "." : "Left blank." });
+    items.push({ t: "The Lead meets regularly with credit CPL colleagues", s: "check", d: a.lead_meets ? "Given: " + a.lead_meets + "." : "Left blank." });
     return { kind: "Noncredit CPL Lead attestation" + (r.nc && r.nc.fy ? ", " + r.nc.fy : ""),
       low: "Noncredit CPL Lead attestation" + (r.nc && r.nc.fy ? ", " + r.nc.fy : ""),
       note: r.part.confirmed ? "" : "The college has not yet confirmed participation; the noncredit share also waits on that confirmation.",
@@ -1071,7 +1071,7 @@
         stWord(ncMet(r), false, ncWaiting(r)), stepWord(ncMet(r), false, ncWaiting(r), true)) : "") +
       // Priority 2 (S795), its own row: attested on the funding page, reviewed here, holding no share.
       (r.p2 ? rowOfCond("Priority 2", r.p2.standing ? "Attested" + (r.p2.fy ? " for " + r.p2.fy : "") + "."
-          : p2Waiting(r) ? "The attestation has waited since " + (shortDate(r.p2.at) || "it was sent") + "." : "Not yet attested.",
+          : p2Waiting(r) ? "The attestation has waited since " + (shortDate(r.p2.at) || "it was sent") + "." : "Attestation pending.",
         stWord(!!r.p2.standing, false, p2Waiting(r)), stepWord(!!r.p2.standing, false, p2Waiting(r), true)) : "") +
       "</tbody></table></div>";
     var nc = "";

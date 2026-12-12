@@ -7238,7 +7238,7 @@
   function nudgeShown() { return reviewing() && !publicMode() && !publicSurface(); }
   function nudgeBtnHtml() {
     return nudgeShown() ? '<button type="button" class="cplfund-optbtn" id="cplFundNudge" title="List the institutions ' +
-      'still missing a participation confirmation or a noncredit attestation, with one recipient each, for a mail merge">Nudge</button>' +
+      'still missing a participation confirmation, the Noncredit CPL Lead role in MAP or a Priority 2 attestation, with one recipient each, for a mail merge">Nudge</button>' +
       // The team's queue over the same requests (Sam, 2026-11-02: "a tab linked from the internal view").
       '<a class="cplfund-csmlink" href="#csm-workspace">Funding Follow-up Dashboard</a>' : "";
   }
