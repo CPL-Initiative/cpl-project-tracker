@@ -304,9 +304,23 @@ for slug, holder, taker in RESOLVED_BY_FILING_S759:
 # Nursing 2.0 has no record. The page is 46464's, so the census yields it; it stays pinned until a filing moves it
 # (hunt row: Cabrillo 06362 Nursing A.S., owner Sky (Programs), recheck 2026-12-05).
 YIELDS_S768N = [("cabrillo", "06362", "46464")]
+# Filed in S796n (San Diego Mesa's looked-up first reads, 2026-12-12; capture 48296571260, read 48946604660, load
+# 48953963672): two more leave the yield the way S759's three did. 18271 and 18272 are each read from the page the
+# lookup found for them, with a record filed and live; the load skipped the holders 31695 and 18270 ("places none of
+# its listed courses (another program's page)").
+RESOLVED_BY_FILING_S796N = [("san_diego_mesa", "31695", "18271"), ("san_diego_mesa", "18270", "18272")]
+for slug, holder, taker in RESOLVED_BY_FILING_S796N:
+    folder = os.path.join(ROOT, "kb", "program_requirements_college", slug)
+    capj = json.load(open(os.path.join(folder, "capture.json")))
+    found = {p.get("control_number"): p for p in (capj.get("catalog_lookup") or {}).get("found_programs") or []}
+    rec = os.path.join(folder, "records", taker + ".json")
+    check(taker in found and os.path.exists(rec)
+          and found[taker].get("url") == json.load(open(rec)).get("source_url"),
+          "%s %s holds the page the lookup found for it, with its record filed from it, so %s no longer yields it "
+          "(S796n)" % (slug, taker, holder))
 expected = sorted((set(YIELDS_S668) | set(YIELDS_S753) | set(YIELDS_S768N)) - set(RESOLVED_BY_CLAIM_S676) - set(RESOLVED_BY_NOT_FOUND_S677)
                   - set(RESOLVED_BY_CLAIM_S754) - set(RESOLVED_BY_FILING_S757) - set(RESOLVED_BY_RETARGET_S758)
-                  - set(RESOLVED_BY_FILING_S759))
+                  - set(RESOLVED_BY_FILING_S759) - set(RESOLVED_BY_FILING_S796N))
 moved = sorted((y["college"], y["holder"], y["taker"]) for y in sw["yield_list"])
 check(moved == expected and sw["yields"] == len(expected) and sw["yields_passing_moved"] == 0,
       "the census yields exactly the 13 judged in S668 less the 3 resolved by a page claim in S676, Chaffey 18435 (S677) and the 2 resolved by a page claim in S754, plus the 4 judged in S753 less Marin's, filed in S757, and less "

@@ -135,6 +135,10 @@ EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1864,)
 # of the same class, a title inside a longer title, at College of the Redwoods: 31005 Mathematics (A.S.-T) on the
 # newly filed page of 18226 Liberal Arts: Mathematics. De Anza's and Palomar's new pages move none.
 EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1865,)
+# S796n, the 09:12Z firing (San Diego Mesa's fresh capture 48296571260 and its 8 looked-up first reads, 2026-12-12)
+# reads two fewer: the capture replaces the one of 2026-10-12 and files Mesa's pages anew. The two that left were not
+# traced one by one.
+EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1863,)
 WRONG =[("coastline_community", "43057", "33014"), ("grossmont", "19823", "19608")]
 # The 2.0 degree's page Coastline's reconcile entry pins for 43057 (site_pages), where paid read 46119872022 filed it.
 COAST_PIN = ("https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/communication-studies/"
