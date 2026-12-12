@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-12_s797_library_picture_shown_pct.sql
-name=s797_library_picture_shown_pct
+file=kb/migrations/2026-12-10_s792_funding_nc_transition_pin_requested_at.sql
+name=s792_funding_nc_transition_pin_requested_at
