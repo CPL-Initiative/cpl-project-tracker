@@ -17186,7 +17186,7 @@
      ],
      "title": "Implementation Funding tab / the $35M model \u2014 lane state",
      "type": null,
-     "updated": "2026-12-11"
+     "updated": "2026-12-12"
     },
     {
      "created": "2026-10-23",
@@ -17218,7 +17218,7 @@
      ],
      "title": "Library / where decks, films and documents live \u2014 lane state",
      "type": null,
-     "updated": "2026-12-11"
+     "updated": "2026-12-12"
     },
     {
      "created": "2026-08-28",
@@ -17503,7 +17503,7 @@
      ],
      "title": "The Commons \u2014 one tracking system for the common references, and a Commons dash \u2014 lane state",
      "type": null,
-     "updated": "2026-12-11"
+     "updated": "2026-12-12"
     },
     {
      "created": "2026-08-28",
@@ -18066,8 +18066,19 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 745,
+   "count": 746,
    "docs": [
+    {
+     "created": "",
+     "governs": [],
+     "n": 797,
+     "path": "docs/session_797_handoff.md",
+     "status": null,
+     "tags": [],
+     "title": "Session 797 handoff (from SkyBittern, S796, Dec 12, 2026)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "",
      "governs": [],
@@ -30255,5 +30266,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1667
+ "total": 1668
 }

@@ -712,3 +712,13 @@ person:** delete the never-merge branch `claude/priority-list-screens` (head 516
 ## Moved from lanes/program-requirements-harvest (S796n night, Chaffey)
 
 **S793 (2026-12-11).** **Chaffey's outline reader merged (#4570; Sam in session: a Chaffey-only exception to the Dec 10 reader hold `d-outline-readers-queued-behind-cobi-s791`):** report 225 by plain GETs, 1225 the PDF fallback, an identifying user agent, stop on any 403; it loads SLOs and objectives, files the "(ACES-ILO: ...)" lines as institutional outcomes, and skips and notes the 6 Historical entries. Trial run 48716654993 read 5 courses right (HS 15's 5 SLOs match the page; 883 Active) but filed "TOP Code: ... Transfer Status" as the course title; #4582 fixed it; S794n's trial rerun passed (run 48753616292); the full read (run 48755220313) loaded Chaffey's outlines at 12:19Z 2026-12-11 (the harvest gap census, run 48781335456, followed). #4592 merged (the receipt with its live SELECT, the verdict fix); its hunt row is closed. Live at 06:20Z Dec 12: 875 slo, 883 objective.
+
+## Moved from lanes/commons.md (S796 checkpoint, 2026-12-12)
+
+The pointer lines, verbatim.
+
+**Moved (S777):** S776's seven Commons items (#4270 to #4278), #4280 (a job leaves Sam's Priority List when nothing awaits him; `cplCommons.cardFold.v2.priority.cobiWorking`; **DECIDED** the link-blue Prompt Bot button stays, Sam, Dec 6 5:51 PM PT) and #4281 (the live-read-failed line): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S777 checkpoint)*.
+**Moved (S779):** the #4313 and #4307 OPEN lines as S778 left them: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S779 checkpoint)*.
+**Moved (S778):** #4297's paragraph (a ruled job waits on its PR), S777's Gavilan and Citrus IN PROGRESS block and COBIx's #4281 notes as they stood: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S778 checkpoint)*.
+**Moved (S785):** the #4336 and #4306 lines: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S785 checkpoint)*.
+**Moved (S783):** the #4326 and #4313 OPEN lines as S779 left them (#4326 merged): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S783 checkpoint)*.
