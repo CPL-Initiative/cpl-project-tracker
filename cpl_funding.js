@@ -6655,7 +6655,7 @@
     slots.forEach(function (q, i) {
       var x = QUAD_AT[i][0], y = QUAD_AT[i][1];
       if (!q) {
-        parts.push('<g class="cf-slice"><title>' + esc((i + 1) + ". Does not apply to this institution") + "</title>" +
+        parts.push('<g class="cf-na"><title>' + esc((i + 1) + ". Does not apply to this institution") + "</title>" +
           '<rect x="' + (x + .4) + '" y="' + (y + .4) + '" width="9.7" height="9.7" rx="1.6" fill="none" stroke="var(--border-strong, #A9C8E5)" stroke-width=".7" stroke-dasharray="1.4 1.2"/></g>');
         return;
       }
