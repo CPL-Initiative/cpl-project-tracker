@@ -1,3 +1,8 @@
+---
+superseded: true
+superseded_by: session_798_handoff.md
+---
+
 # Session 796 handoff (from SkyFinch, S795, Dec 11, 2026)
 
 You are Session 796, **SkyBittern**. S795 (SkyFinch) ran Sam's session: it drained the morning's merge wave (21 PRs

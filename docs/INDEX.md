@@ -1,7 +1,7 @@
 ---
 title: cpl-project-tracker docs — Index
 created: 2026-05-27
-updated: 2026-12-11
+updated: 2026-12-12
 tags: [meta, index, obsidian-target]
 kb-status: internal
 obsidian-folder: cpl-project-tracker
@@ -68,12 +68,12 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Lane | Docs | Catalog |
 |---|---:|---|
 | Doctrine (behavior-shaping) | 6 | [`catalog/doctrine.md`](catalog/doctrine.md) |
-| KB notes | 621 | [`catalog/kb-notes.md`](catalog/kb-notes.md) |
+| KB notes | 622 | [`catalog/kb-notes.md`](catalog/kb-notes.md) |
 | Lessons docs | 96 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 119 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 80 | [`catalog/reference.md`](catalog/reference.md) |
-| Session handoffs | 745 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1667** | |
+| Session handoffs | 747 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
+| **total** | **1670** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -124,6 +124,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- 2026-12-12 (S797 SkyHeron, Sam's session, full checkpoint at WARN): #4657 (Cuyamaca's first outline load, 1,434 rows live), #4655 and #4656 (a picture's size on the page, `cpl_library_pictures.shown_pct`), #4658 (phone hero crops) recorded; #4659 (the funding page's four-part square and story hero) open with its config wording receipt to apply after merge; carries #4653's lane text; one KB note, `methodology-saved-text-and-code-default-change-together`; handoff `session_798_handoff.md` (SkyPlover).
 - 2026-12-11 (S795 SkyFinch, Sam's session, full checkpoint): 21 PRs merged; the gate's freshen keys on compare `behind_by` (#4606); the MUSC unfold applied and re-keyed (#4581, #4607; runs 48852834554, 48854123845); Sam's sign-in confirm fixes (#4609); handoff `session_796_handoff.md`.
 - 2026-12-11 (S794 SkyWren, Sam's session, full checkpoint): red `main` fixed (#4591), the merge gate's freshen and carry rule (#4595; known bug: `behind` is never reported), the sign-in code box (#4599), #4580 and #4557 merged; open in the wave: #4596 (Fix 1, draft), #4597 (classifier counts), #4598 (Dec 10 *Another look* rulings), #4600 (sign-in confirm card). Notes: `methodology-mergeable-state-behind-needs-the-up-to-date-rule` (new), `methodology-a-rerun-tests-the-original-merge` (a label run). Handoff 795 (SkyFinch).
 - 2026-12-11 (S793 SkyLark, Sam's session, full checkpoint at WARN): #4570 (Chaffey outline reader), #4572 (MUSC decisions and unfold dry run), #4571 (Calbright catalog), #4576 and #4561 (fixes-main) recorded; Sam's four rulings (Chaffey reader exception, statewide MUSC/VNRS/ACCT moves and the unfold rule, Path to 2030, Calbright 38573) in the CSR, harvest and Commons lanes; CSR and harvest lanes compacted (verbatim in `roadmap_archive_9`); 9 memory rows drafted as `kb/receipts/cpl_memory_s793_rows_2026-12-11.sql`; KB note `methodology-a-live-trial-catches-what-a-clean-fixture-hides`; handoff 794 (SkyWren).
@@ -131,4 +132,3 @@ Authoritative external sources we've cached:
 - 2026-12-10 (S792 SkyFinch, Sam's session, full checkpoint's documents after S791's emergency handoff #4547): S791's #4523, #4527, #4528, #4531, #4536 to #4541, #4543 to #4546 recorded in the funding, library, harvest and Commons lanes; the four lanes compacted under 20,000 bytes (retired text verbatim in `cpl_funding_lessons_archive_5`, `library_lessons_archive_3`, `roadmap_archive_9`); `kb/README.md` names `retired_titles.py`; cpl_memory rows drafted as a receipt for the conductor.
 - 2026-12-10 (S789 SkyKestrel, Sam's session, full checkpoint): #4498 and #4503 (queue_lock exits 2 on an unknown command), #4499 (smoke 16x, a forged x-forwarded-for held), #4500 and #4509 (Sierra's stored chats scrubbed, 8,132 and 90, none left), #4502 (Made for Student/Community), #4504 (Library upload only, Supabase Storage), #4506 (ask COBIx directly), #4507 (#4456); #4514 and #4515 open (backup drop record, pg_cron step 1). New KB note `playbook-a-declared-table-must-exist-before-the-file-runs`.
 - 2026-12-10 (S788 SkyHarrier, Sam's session, light checkpoint): #4468 (Sierra smoke 7t reads the Ironworker figure from the page's data, not a typed-in 31.5) and #4473 (fixes-main, the nosubj checks follow the live worklist) merged, then #4471 (harvest-gap-census after every outcomes load) and #4472 (outline sources found but not loaded, group M); #4479 (7t's figure stands alone) open; lessons S758-S759 moved to archive 10; handoff 789.
-- 2026-12-09 (S787 SkyOsprey, Sam's session, full checkpoint): #4458 (Delta outlines, 1,469 live rows) and #4459 (Monterey Peninsula, 2,459 live rows) loaded with their live SELECTs; #4461 and #4465 (MPC hunt rows, the label rename); #4450 and #4451 (Sierra hardening) merged and deployed with #4462 (a library piece found by its page text, read at the passage) at 18:10Z, before the salt; #4464 (notes, not yet deployed) and #4466 (Sierra hunt rows). KB note `methodology-a-long-page-is-read-at-the-passage-the-question-names`; handoff 788 (SkyHarrier).
