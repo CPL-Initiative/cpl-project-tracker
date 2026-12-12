@@ -2,21 +2,21 @@
  "college": "San Diego City College",
  "programs": 203,
  "with_closed_list": 191,
- "found": 166,
- "extracted": 172,
+ "found": 170,
+ "extracted": 176,
  "errors": 0,
  "passed_machine_checks": 166,
  "failed": {
-  "coverage": 3,
+  "coverage": 7,
   "invented": 0,
-  "arithmetic": 6,
+  "arithmetic": 7,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.06,
- "cost_usd_filed": 12.95,
- "cost_per_program": 0.0753,
- "extract_calls": 1,
+ "cost_usd_run": 0.31,
+ "cost_usd_filed": 13.26,
+ "cost_per_program": 0.0754,
+ "extract_calls": 4,
  "extract_failed": [],
  "not_found": [
   {
@@ -221,7 +221,7 @@
    "status": "Active"
   }
  ],
- "run": "47108486457",
+ "run": "48961000950",
  "kept_no_read": [
   {
    "control_number": "09462",

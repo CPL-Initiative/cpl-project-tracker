@@ -308,7 +308,11 @@ YIELDS_S768N = [("cabrillo", "06362", "46464")]
 # 48953963672): two more leave the yield the way S759's three did. 18271 and 18272 are each read from the page the
 # lookup found for them, with a record filed and live; the load skipped the holders 31695 and 18270 ("places none of
 # its listed courses (another program's page)").
-RESOLVED_BY_FILING_S796N = [("san_diego_mesa", "31695", "18271"), ("san_diego_mesa", "18270", "18272")]
+# San Diego City joins them the same night (capture 48951493431, read 48961000950, load 48961273500): 05238
+# Electronics is read from the page the lookup found for it, with a record filed and live; the load skipped the
+# holder 22333 with the same reason.
+RESOLVED_BY_FILING_S796N = [("san_diego_mesa", "31695", "18271"), ("san_diego_mesa", "18270", "18272"),
+                            ("san_diego_city", "22333", "05238")]
 for slug, holder, taker in RESOLVED_BY_FILING_S796N:
     folder = os.path.join(ROOT, "kb", "program_requirements_college", slug)
     capj = json.load(open(os.path.join(folder, "capture.json")))

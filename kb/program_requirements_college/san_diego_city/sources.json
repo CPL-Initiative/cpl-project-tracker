@@ -179,12 +179,38 @@
   "title": "Electronics",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15651",
+   "title": "Electronics - Certificate of Achievement: City",
+   "h1": "Electronics - Certificate of Achievement: City",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 15230,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15651",
+    "title": "Electronics - Certificate of Achievement: City",
+    "h1": "Electronics - Certificate of Achievement: City",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98
+  }
  },
  {
   "control_number": "05241",
@@ -717,24 +743,76 @@
   "title": "Black Studies",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15620",
+   "title": "Black Studies - Associate of Arts Degree: City",
+   "h1": "Black Studies - Associate of Arts Degree: City",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 15662,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15620",
+    "title": "Black Studies - Associate of Arts Degree: City",
+    "h1": "Black Studies - Associate of Arts Degree: City",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98
+  }
  },
  {
   "control_number": "05287",
   "title": "History",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15685",
+   "title": "History - Associate of Arts Degree: City",
+   "h1": "History - Associate of Arts Degree: City",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 15937,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15685",
+    "title": "History - Associate of Arts Degree: City",
+    "h1": "History - Associate of Arts Degree: City",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98
+  }
  },
  {
   "control_number": "05288",
@@ -1532,12 +1610,38 @@
   "title": "Geology",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15675",
+   "title": "Geology - Associate of Science Degree: City",
+   "h1": "Geology - Associate of Science Degree: City",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 16000,
+  "text_truncated": true,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15675",
+    "title": "Geology - Associate of Science Degree: City",
+    "h1": "Geology - Associate of Science Degree: City",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98
+  }
  },
  {
   "control_number": "09486",

@@ -1,0 +1,334 @@
+{
+ "college": "San Diego City College",
+ "control_number": "05287",
+ "shape": "degree",
+ "title": "History",
+ "award": "A.A. Degree",
+ "source_url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15685",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 11633,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 11633,
+    "output_tokens": 1920,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1920,
+  "output_tokens_details": {
+   "thinking_tokens": 354
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.08493,
+ "ms": 14920,
+ "seconds": 16.1,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 11,
+   "codes": [
+    "HIST100",
+    "HIST101",
+    "HIST105",
+    "HIST106",
+    "HIST115A",
+    "HIST115B",
+    "HIST120",
+    "HIST121",
+    "HIST123",
+    "HISTC1001",
+    "HISTC1002"
+   ],
+   "flagged": [
+    "HIST100",
+    "HIST101",
+    "HIST105",
+    "HIST106",
+    "HIST115A",
+    "HIST115B",
+    "HIST120",
+    "HIST121",
+    "HIST123",
+    "HISTC1001",
+    "HISTC1002"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "unequal",
+   "computed": [
+    6.0,
+    6.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": [
+    "the blocks sum to 6.0-6.0; the catalog states 18.0-18.0"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 2,
+   "courses": 0,
+   "count": 2,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "History - Associate of Arts Degree: City",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Critically analyze primary and secondary sources in college-level essays, written assignments, and research papers.",
+    "Identify and describe historic periods, movements, trends, people, and events important in the study of World, U.S., Asian and Latin American history, and Western Civilization."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "COURSES REQUIRED FOR THE MAJOR: Sequence HIST 100 and HIST 101",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "6-unit course sequences",
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "HIST 100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "COURSES REQUIRED FOR THE MAJOR: Sequence HIST 105 and HIST 106",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "6-unit course sequences",
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "HIST 105",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 106",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "COURSES REQUIRED FOR THE MAJOR: Sequence HIST C1001 and HIST C1002",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "6-unit course sequences",
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "HIST C1001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST C1002",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "COURSES REQUIRED FOR THE MAJOR: Sequence HIST 115A and HIST 115B",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "6-unit course sequences",
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "HIST 115A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 115B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "COURSES REQUIRED FOR THE MAJOR: Sequence HIST 120 and HIST 121",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "6-unit course sequences",
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "HIST 120",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 121",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "COURSES REQUIRED FOR THE MAJOR: Sequence HIST C1001 and HIST 123",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "6-unit course sequences",
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "HIST C1001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 123",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The rule reads 'Select three of the 6-unit course sequences or 18 units': the student completes THREE of the six sequence blocks in option_group '6-unit course sequences', not just one. Reviewer should check how the option_group is interpreted.",
+   "The catalog prints no names for the individual sequences; block names were composed from the heading and the courses in each sequence.",
+   "HIST C1001 appears in two sequences (with HIST C1002 and with HIST 123); the catalog does not say whether a student may use both of those sequences, which would count HIST C1001 once.",
+   "Total Units: 18.0 recorded as total_units. The Award Note sentence that the Associate Degree requires a minimum of 60 degree applicable semester units is a generic statement, not recorded as degree_total. No GE pattern is named.",
+   "Closed list is empty; every course is recorded with catalog_addition true.",
+   "No careers are named in the text."
+  ]
+ },
+ "extracted_run": "48961000950",
+ "catalog_year": "2026-2027"
+}
