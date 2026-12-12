@@ -5009,19 +5009,21 @@
   // in the mock; the rest are measured on the photos (faces kept clear of the mark on the lower edge). The phone values
   // (py) of april, matthewh, connor and joey were re-measured in a 390 by 200 box in S797 (2026-12-12): the earlier
   // ones cut the top of the head; Connor's face fills the box, so the mark meets his left lens at every value.
+  // Desktop (dy), S798 (2026-12-12): all 37 photos checked at 1280px for a face under the mark; Jorge, Garet, Corey,
+  // Marth, Eric, Connor, David and Doron had a mouth or chin under it and were framed higher (dy 70 to 90%).
   var HERO_FRAME = {
     valencia: { contain: true, ds: "1.2", d0: "100% 0%", bg: "black" },
     ismael: { dy: "62%", py: "55%" }, brody: { dy: "27%", py: "29%" }, luis: { dy: "20%", py: "22%" },
     christian: { dy: "30%", py: "30%" }, randy: { dy: "22%", py: "22%" }, matthewm: { dy: "9%", py: "16%" }, april: { dy: "60%", py: "40%" },
-    jorge: { dy: "30%", py: "30%" }, garet: { dy: "20%", py: "22%" }, corey: { dy: "30%", py: "32%" }, koa: { dy: "42%", py: "42%" },
+    jorge: { dy: "70%", py: "30%" }, garet: { dy: "70%", py: "22%" }, corey: { dy: "80%", py: "32%" }, koa: { dy: "42%", py: "42%" },
     santiagojr: { dy: "40%", py: "35%", ds: "1.65", ps: "1.65", d0: "56% 38%" }, santiagosr: { dy: "40%", py: "35%", ds: "1.65", ps: "1.65", d0: "28% 38%" },
     nadine: { dy: "12%", py: "15%" }, brandon: { dy: "55%", py: "52%" }, josias: { dy: "20%", py: "22%" }, haley: { dy: "75%", py: "70%" },
-    marth: { dy: "42%", py: "42%" }, matthewh: { dy: "22%", py: "16%" }, johnn: { dy: "55%", py: "55%", ds: "1.65", ps: "1.65", d0: "45% 55%" },
-    kevin: { contain: true, bg: "kevin" }, eric: { dy: "30%", py: "32%" }, connor: { dy: "40%", py: "28%" },
-    julio: { dy: "60%", py: "60%", ds: "1.65", ps: "1.65", d0: "50% 62%" }, david: { dy: "42%", py: "42%" }, joey: { dy: "30%", py: "12%" },
+    marth: { dy: "90%", py: "42%" }, matthewh: { dy: "22%", py: "16%" }, johnn: { dy: "55%", py: "55%", ds: "1.65", ps: "1.65", d0: "45% 55%" },
+    kevin: { contain: true, bg: "kevin" }, eric: { dy: "80%", py: "32%" }, connor: { dy: "90%", py: "28%" },
+    julio: { dy: "60%", py: "60%", ds: "1.65", ps: "1.65", d0: "50% 62%" }, david: { dy: "80%", py: "42%" }, joey: { dy: "30%", py: "12%" },
     darrell: { dy: "40%", py: "42%" }, mauricio: { dy: "40%", py: "40%" }, harold: { dy: "60%", py: "55%" }, johnr: { dy: "85%", py: "80%" },
     jason: { dy: "30%", py: "32%" }, rocio: { dy: "40%", py: "42%" }, juan: { dy: "30%", py: "30%" }, sierra: { dy: "75%", py: "70%" },
-    doron: { dy: "30%", py: "32%" }, perry: { dy: "75%", py: "70%" }
+    doron: { dy: "80%", py: "32%" }, perry: { dy: "75%", py: "70%" }
   };
   var hero = { stories: null, i: 0, timer: null, paused: false, loading: false, failed: false };
   // The story view's caption (#college): the units and their note, then the college; with no unit count, the college.
