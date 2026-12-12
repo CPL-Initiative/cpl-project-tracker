@@ -984,9 +984,20 @@ def apply_nc_counts(payload, counts, scopes, metrics=("nc_exh", "nc_course", "nc
 # receipt line. The noncredit share's minimum conditions (ncLaneGate) still gate
 # the funding on the page; this is the measure, never the gate.
 #
-# ⚠️ ABSENT, NEVER ZERO, WHEN UNREADABLE: no key, or a failed read, leaves every
-# nc_transition key off the artifact, so the outcome reads TBA and $0.
+# The Priority 2 attestation counts too (Sam, 2026-12-12, S800): the college's
+# Attest for Priority 2 (cpl_funding_nc_attestation, kind 'p2', #4618) is the
+# path the stored outcome's measured-as line names. A 'p2' row counts 1 once CPL
+# Initiative staff confirm it (status 'confirmed'; the page's own line: "Once they
+# approve it, Priority 2 shows as attested"), in a fiscal year the funding period
+# touches (2026-27, 2027-28). Self-attested, rejected and revoked rows count
+# nothing; a 'lead' row is the Noncredit Lead, never Priority 2.
+#
+# ⚠️ ABSENT, NEVER ZERO, WHEN UNREADABLE: no key, or a failed read of either
+# table, leaves every nc_transition key off the artifact, so the outcome reads
+# TBA and $0.
 NC_TRANS_TABLE = "cpl_funding_nc_transition"
+NC_ATTEST_TABLE = "cpl_funding_nc_attestation"
+NC_P2_FISCAL_YEARS = frozenset({"2026-27", "2027-28"})
 NC_TRANS_STANDING = frozenset({"self_attested", "confirmed"})
 NC_TRANS_AT_ONCE = frozenset({"course", "counseling_course", "role"})
 NC_TRANS_COURSE_KINDS = frozenset({"course", "counseling_course"})
@@ -1002,6 +1013,13 @@ def nc_transition_counts_row(row):
     return False
 
 
+def nc_p2_attestation_counts(row):
+    """Does this one attestation count toward Priority 2? A staff-confirmed
+    'p2' row in a funding-period fiscal year, nothing else."""
+    return (row.get("kind") == "p2" and row.get("status") == "confirmed"
+            and str(row.get("fiscal_year") or "") in NC_P2_FISCAL_YEARS)
+
+
 def _rest_get(url, key, urlopen=None):
     import urllib.request
     urlopen = urlopen or urllib.request.urlopen
@@ -1011,9 +1029,11 @@ def _rest_get(url, key, urlopen=None):
 
 
 def fetch_nc_transitions(argv, urlopen=None):
-    """{'commitments': [...], 'coci': [...]} from `--nc-transitions FILE` (tests,
-    a local run), else the live table with SUPABASE_SERVICE_KEY, else None.
-    The service role reads the control number; nothing here reads a name."""
+    """{'commitments': [...], 'coci': [...], 'attestations': [...]} from
+    `--nc-transitions FILE` (tests, a local run), else the live tables with
+    SUPABASE_SERVICE_KEY, else None. The service role reads the control number
+    and the attestation's college, kind, status and fiscal year; nothing here
+    reads a name, an email or the description."""
     if "--nc-transitions" in argv:
         with open(argv[argv.index("--nc-transitions") + 1], encoding="utf-8") as f:
             return json.load(f)
@@ -1025,6 +1045,8 @@ def fetch_nc_transitions(argv, urlopen=None):
     base = os.environ.get("SUPABASE_URL", "https://hvuwhnbuahrtptokpqfh.supabase.co") + "/rest/v1/"
     try:
         rows = _rest_get(base + NC_TRANS_TABLE + "?select=college,kind,status,control_number", key, urlopen)
+        attests = _rest_get(base + NC_ATTEST_TABLE + "?select=college,kind,status,fiscal_year&kind=eq.p2",
+                            key, urlopen)
         cns = sorted({str(r.get("control_number") or "").strip() for r in rows
                       if r.get("kind") in NC_TRANS_COURSE_KINDS and str(r.get("control_number") or "").strip()})
         coci = []
@@ -1035,7 +1057,7 @@ def fetch_nc_transitions(argv, urlopen=None):
     except Exception as e:  # non-fatal: the outcome reads TBA, the rest of the artifact stands
         print(f"funding-performance: {NC_TRANS_TABLE} read failed ({e}); nc_transition stays absent (TBA).")
         return None
-    return {"commitments": rows, "coci": coci}
+    return {"commitments": rows, "coci": coci, "attestations": attests}
 
 
 def nc_transition_counts(data, resolve, feeder_resolve, keys=()):
@@ -1067,6 +1089,14 @@ def nc_transition_counts(data, resolve, feeder_resolve, keys=()):
             cn = str(r.get("control_number") or "").strip().upper()
             if cn and (k, cn) in held:
                 rec["nc_transition_coci"] += 1
+    for r in data.get("attestations") or []:
+        k = inst_key(r.get("college"))
+        if not k:
+            unmatched.append(r.get("college"))
+            continue
+        rec = out.setdefault(k, {"nc_transition": 0, "nc_transition_coci": 0})
+        if nc_p2_attestation_counts(r):
+            rec["nc_transition"] = 1
     return out, sorted({n for n in unmatched if n})
 
 
@@ -1754,7 +1784,9 @@ def main():
         apply_nc_counts(payload, nt, scopes, ("nc_transition", "nc_transition_coci"))
         sw = payload["statewide"]
         n_rows = len(nt_data.get("commitments") or [])
-        print(f"funding-performance: nc_transition for {len(nt)} institutions from {n_rows} commitment row(s): "
+        n_att = sum(1 for r in nt_data.get("attestations") or [] if nc_p2_attestation_counts(r))
+        print(f"funding-performance: nc_transition for {len(nt)} institutions from {n_rows} commitment row(s) "
+              f"and {n_att} confirmed Priority 2 attestation(s): "
               f"{sw['nc_transition']} institution(s) with a counting commitment, "
               f"{sw['nc_transition_coci']} A/B course(s) COCI holds by control number"
               + (f"; {len(nt_unmatched)} college name(s) unmatched: " + ", ".join(nt_unmatched)
