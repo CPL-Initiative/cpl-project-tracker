@@ -486,6 +486,7 @@
   "why": "the filed record carried the S681 named-gaps plan's work (checks.gaps catalog_figures_differ and its confidence); keep-better kept the reread as a tie and the live row lost the note",
   "migration": "kb/migrations/2026-12-12_s796n_miramar_05088_restore.sql (#4643): this receipt's rollback limited to 05088",
   "filed_record": "kb/program_requirements_college/san_diego_miramar/records/05088.json is main's (run 38275241459), the record the migration restores",
-  "live_until_applied": "05088 holds read 48957911682's record, unchecked, with no gap note (read 11:32Z Dec 12)"
+  "live_until_applied": "05088 holds read 48957911682's record, unchecked, with no gap note (read 11:32Z Dec 12)",
+  "applied": "supabase-migrate run 48979079470 (#4647's .apply, merged 13:20Z Dec 12); live SELECT at 14:15Z Dec 12: 05088 unchecked, extracted_run 38275241459, checks.gaps [catalog_figures_differ], checks.confidence present (unit_arithmetic 50, course_list_match 100); San Diego Miramar College holds 134 rows"
  }
 }
