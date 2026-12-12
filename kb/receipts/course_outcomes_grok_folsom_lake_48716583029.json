@@ -1,0 +1,3748 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "grok_folsom_lake",
+ "load_run": "48716583029",
+ "reads": [
+  "kb/course_outcomes/grok_folsom_lake/read_20261210185101_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "posted": 620,
+ "inserted": 620,
+ "kept": 0,
+ "skipped": 0,
+ "skipped_rows": [],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 136619,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ACCT 103"
+  },
+  {
+   "id": 136620,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ACCT 104"
+  },
+  {
+   "id": 136621,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ACCT 107"
+  },
+  {
+   "id": 136622,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ACCT 111"
+  },
+  {
+   "id": 136623,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ACCT 301"
+  },
+  {
+   "id": 136624,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ACCT 311"
+  },
+  {
+   "id": 136625,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ACCT 341"
+  },
+  {
+   "id": 136626,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ACCT 342"
+  },
+  {
+   "id": 136627,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ACCT 498"
+  },
+  {
+   "id": 136628,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ADMJ 300"
+  },
+  {
+   "id": 136629,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ADMJ 301"
+  },
+  {
+   "id": 136630,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ADMJ 302"
+  },
+  {
+   "id": 136631,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ADMJ 320"
+  },
+  {
+   "id": 136632,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ADMJ 322"
+  },
+  {
+   "id": 136633,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ADMJ 323"
+  },
+  {
+   "id": 136634,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ADMJ 330"
+  },
+  {
+   "id": 136635,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ADMJ 333"
+  },
+  {
+   "id": 136636,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ADMJ 498"
+  },
+  {
+   "id": 136637,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "AH 311"
+  },
+  {
+   "id": 136638,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "AI 300"
+  },
+  {
+   "id": 136639,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "AI 305"
+  },
+  {
+   "id": 136640,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "AI 310"
+  },
+  {
+   "id": 136641,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "AI 311"
+  },
+  {
+   "id": 136642,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "AI 312"
+  },
+  {
+   "id": 136643,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "AI 314"
+  },
+  {
+   "id": 136644,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ANTH 300"
+  },
+  {
+   "id": 136645,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ANTH 301"
+  },
+  {
+   "id": 136646,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ANTH 303"
+  },
+  {
+   "id": 136647,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ANTH 310"
+  },
+  {
+   "id": 136648,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ANTH 319"
+  },
+  {
+   "id": 136649,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ANTH 323"
+  },
+  {
+   "id": 136650,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ANTH 330"
+  },
+  {
+   "id": 136651,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ANTH 341"
+  },
+  {
+   "id": 136652,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ANTH 392"
+  },
+  {
+   "id": 136653,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ANTH 498"
+  },
+  {
+   "id": 136654,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ART 300"
+  },
+  {
+   "id": 136655,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ART 302"
+  },
+  {
+   "id": 136656,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ART 304"
+  },
+  {
+   "id": 136657,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ART 305"
+  },
+  {
+   "id": 136658,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ART 308"
+  },
+  {
+   "id": 136659,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ART 310"
+  },
+  {
+   "id": 136660,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ART 312"
+  },
+  {
+   "id": 136661,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ART 320"
+  },
+  {
+   "id": 136662,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ART 323"
+  },
+  {
+   "id": 136663,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ART 327"
+  },
+  {
+   "id": 136664,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ART 328"
+  },
+  {
+   "id": 136665,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ART 332"
+  },
+  {
+   "id": 136666,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ART 334"
+  },
+  {
+   "id": 136667,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ART 336"
+  },
+  {
+   "id": 136668,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ART 337"
+  },
+  {
+   "id": 136669,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ART 361"
+  },
+  {
+   "id": 136670,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ART 364"
+  },
+  {
+   "id": 136671,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ART 370"
+  },
+  {
+   "id": 136672,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ART 372"
+  },
+  {
+   "id": 136673,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ART 373"
+  },
+  {
+   "id": 136674,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ART 382"
+  },
+  {
+   "id": 136675,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ART 383"
+  },
+  {
+   "id": 136676,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ART 386"
+  },
+  {
+   "id": 136677,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ART 387"
+  },
+  {
+   "id": 136678,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ART 390"
+  },
+  {
+   "id": 136679,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ART 391"
+  },
+  {
+   "id": 136680,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ART 402"
+  },
+  {
+   "id": 136681,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ART 404"
+  },
+  {
+   "id": 136682,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ART 430"
+  },
+  {
+   "id": 136683,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ARTH 300"
+  },
+  {
+   "id": 136684,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ARTH 304"
+  },
+  {
+   "id": 136685,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ARTH 306"
+  },
+  {
+   "id": 136686,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ARTH 307"
+  },
+  {
+   "id": 136687,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ARTH 309"
+  },
+  {
+   "id": 136688,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ARTH 311"
+  },
+  {
+   "id": 136689,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ARTH 312"
+  },
+  {
+   "id": 136690,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ARTH 318"
+  },
+  {
+   "id": 136691,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ARTH 324"
+  },
+  {
+   "id": 136692,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ARTH 325"
+  },
+  {
+   "id": 136693,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ARTH 328"
+  },
+  {
+   "id": 136694,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ARTH 330"
+  },
+  {
+   "id": 136695,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ARTH 332"
+  },
+  {
+   "id": 136696,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ARTH 333"
+  },
+  {
+   "id": 136697,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 136698,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ASTR 310"
+  },
+  {
+   "id": 136699,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ASTR 320"
+  },
+  {
+   "id": 136700,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ASTR C1001"
+  },
+  {
+   "id": 136701,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ASTR C1001L"
+  },
+  {
+   "id": 136702,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BIOL 300"
+  },
+  {
+   "id": 136703,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BIOL 310"
+  },
+  {
+   "id": 136704,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BIOL 323"
+  },
+  {
+   "id": 136705,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BIOL 342"
+  },
+  {
+   "id": 136706,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BIOL 350"
+  },
+  {
+   "id": 136707,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BIOL 370"
+  },
+  {
+   "id": 136708,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BIOL 380"
+  },
+  {
+   "id": 136709,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BIOL 382"
+  },
+  {
+   "id": 136710,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BIOL 384"
+  },
+  {
+   "id": 136711,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BIOL 386"
+  },
+  {
+   "id": 136712,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BIOL 388"
+  },
+  {
+   "id": 136713,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BIOL 389"
+  },
+  {
+   "id": 136714,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BIOL 400"
+  },
+  {
+   "id": 136715,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BIOL 410"
+  },
+  {
+   "id": 136716,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BIOL 411"
+  },
+  {
+   "id": 136717,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BIOL 420"
+  },
+  {
+   "id": 136718,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BIOL 430"
+  },
+  {
+   "id": 136719,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BIOL 431"
+  },
+  {
+   "id": 136720,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BIOL 440"
+  },
+  {
+   "id": 136721,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BIOL 442"
+  },
+  {
+   "id": 136722,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BIOL 498"
+  },
+  {
+   "id": 136723,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BIOL C1000"
+  },
+  {
+   "id": 136724,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BUS 100"
+  },
+  {
+   "id": 136725,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BUS 300"
+  },
+  {
+   "id": 136726,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BUS 302"
+  },
+  {
+   "id": 136727,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BUS 303"
+  },
+  {
+   "id": 136728,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BUS 304"
+  },
+  {
+   "id": 136729,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BUS 310"
+  },
+  {
+   "id": 136730,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BUS 320"
+  },
+  {
+   "id": 136731,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BUS 330"
+  },
+  {
+   "id": 136732,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BUS 340"
+  },
+  {
+   "id": 136733,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BUS 345"
+  },
+  {
+   "id": 136734,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BUS 350"
+  },
+  {
+   "id": 136735,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BUS 355"
+  },
+  {
+   "id": 136736,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BUS 357"
+  },
+  {
+   "id": 136737,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BUS 498"
+  },
+  {
+   "id": 136738,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BUSTEC 126"
+  },
+  {
+   "id": 136739,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BUSTEC 305"
+  },
+  {
+   "id": 136740,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BUSTEC 307"
+  },
+  {
+   "id": 136741,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BUSTEC 309"
+  },
+  {
+   "id": 136742,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BUSTEC 332"
+  },
+  {
+   "id": 136743,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BUSTEC 360"
+  },
+  {
+   "id": 136744,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BUSTEC 362"
+  },
+  {
+   "id": 136745,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BUSTEC 366"
+  },
+  {
+   "id": 136746,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BUSTEC 367"
+  },
+  {
+   "id": 136747,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BUSTEC 370"
+  },
+  {
+   "id": 136748,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "BUSTEC 498"
+  },
+  {
+   "id": 136749,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "CHEM 300"
+  },
+  {
+   "id": 136750,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "CHEM 305"
+  },
+  {
+   "id": 136751,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "CHEM 337"
+  },
+  {
+   "id": 136752,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "CHEM 339"
+  },
+  {
+   "id": 136753,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "CHEM 400"
+  },
+  {
+   "id": 136754,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "CHEM 401"
+  },
+  {
+   "id": 136755,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "CHEM 410"
+  },
+  {
+   "id": 136756,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "CHEM 420"
+  },
+  {
+   "id": 136757,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "CHEM 421"
+  },
+  {
+   "id": 136758,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "CHEM 498"
+  },
+  {
+   "id": 136759,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "CISC 310"
+  },
+  {
+   "id": 136760,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "CISC 311"
+  },
+  {
+   "id": 136761,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "CISC 315"
+  },
+  {
+   "id": 136762,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "CISC 498"
+  },
+  {
+   "id": 136763,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "CISD 351"
+  },
+  {
+   "id": 136764,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "CISN 304"
+  },
+  {
+   "id": 136765,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "CISP 300"
+  },
+  {
+   "id": 136766,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "CISP 310"
+  },
+  {
+   "id": 136767,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "CISP 360"
+  },
+  {
+   "id": 136768,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "CISP 370"
+  },
+  {
+   "id": 136769,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "CISP 400"
+  },
+  {
+   "id": 136770,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "CISP 401"
+  },
+  {
+   "id": 136771,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "CISP 405"
+  },
+  {
+   "id": 136772,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "CISP 407"
+  },
+  {
+   "id": 136773,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "CISP 408"
+  },
+  {
+   "id": 136774,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "CISP 430"
+  },
+  {
+   "id": 136775,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "CISP 440"
+  },
+  {
+   "id": 136776,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "CISS 310"
+  },
+  {
+   "id": 136777,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "COMM 305"
+  },
+  {
+   "id": 136778,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "COMM 311"
+  },
+  {
+   "id": 136779,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "COMM 315"
+  },
+  {
+   "id": 136780,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "COMM 325"
+  },
+  {
+   "id": 136781,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "COMM 331"
+  },
+  {
+   "id": 136782,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "COMM 341"
+  },
+  {
+   "id": 136783,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "COMM 351"
+  },
+  {
+   "id": 136784,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "COMM 361"
+  },
+  {
+   "id": 136785,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "COMM 498"
+  },
+  {
+   "id": 136786,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 136787,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 136788,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "DANCE 309"
+  },
+  {
+   "id": 136789,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "DANCE 310"
+  },
+  {
+   "id": 136790,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "DANCE 312"
+  },
+  {
+   "id": 136791,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "DANCE 320"
+  },
+  {
+   "id": 136792,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "DANCE 321"
+  },
+  {
+   "id": 136793,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "DANCE 330"
+  },
+  {
+   "id": 136794,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "DANCE 332"
+  },
+  {
+   "id": 136795,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "DANCE 351"
+  },
+  {
+   "id": 136796,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "DANCE 352"
+  },
+  {
+   "id": 136797,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "DANCE 360"
+  },
+  {
+   "id": 136798,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "DANCE 377"
+  },
+  {
+   "id": 136799,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "DANCE 380"
+  },
+  {
+   "id": 136800,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "DANCE 381"
+  },
+  {
+   "id": 136801,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "DANCE 382"
+  },
+  {
+   "id": 136802,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "DANCE 383"
+  },
+  {
+   "id": 136803,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "DANCE 410"
+  },
+  {
+   "id": 136804,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "DANCE 440"
+  },
+  {
+   "id": 136805,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "DANCE 498"
+  },
+  {
+   "id": 136806,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ECE 300"
+  },
+  {
+   "id": 136807,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ECE 312"
+  },
+  {
+   "id": 136808,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ECE 314"
+  },
+  {
+   "id": 136809,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ECE 320"
+  },
+  {
+   "id": 136810,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ECE 321"
+  },
+  {
+   "id": 136811,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ECE 326"
+  },
+  {
+   "id": 136812,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ECE 330"
+  },
+  {
+   "id": 136813,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ECE 331"
+  },
+  {
+   "id": 136814,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ECE 342"
+  },
+  {
+   "id": 136815,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ECE 343"
+  },
+  {
+   "id": 136816,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ECE 361"
+  },
+  {
+   "id": 136817,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ECE 363"
+  },
+  {
+   "id": 136818,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ECE 404"
+  },
+  {
+   "id": 136819,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ECE 415"
+  },
+  {
+   "id": 136820,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ECE 420"
+  },
+  {
+   "id": 136821,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ECE 422"
+  },
+  {
+   "id": 136822,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ECE 424"
+  },
+  {
+   "id": 136823,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ECE 430"
+  },
+  {
+   "id": 136824,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ECE 498"
+  },
+  {
+   "id": 136825,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ECON 307"
+  },
+  {
+   "id": 136826,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ECON 310"
+  },
+  {
+   "id": 136827,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ECON 320"
+  },
+  {
+   "id": 136828,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 136829,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 136830,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "EMT 101"
+  },
+  {
+   "id": 136831,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "EMT 300"
+  },
+  {
+   "id": 136832,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGCW 400"
+  },
+  {
+   "id": 136833,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGCW 410"
+  },
+  {
+   "id": 136834,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGCW 420"
+  },
+  {
+   "id": 136835,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGCW 430"
+  },
+  {
+   "id": 136836,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGCW 452"
+  },
+  {
+   "id": 136837,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGED 305"
+  },
+  {
+   "id": 136838,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGED 320"
+  },
+  {
+   "id": 136839,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGL 301"
+  },
+  {
+   "id": 136840,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGL 481"
+  },
+  {
+   "id": 136841,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 136842,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGL C1000H"
+  },
+  {
+   "id": 136843,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 136844,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGL C1001H"
+  },
+  {
+   "id": 136845,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGLT 303"
+  },
+  {
+   "id": 136846,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGLT 305"
+  },
+  {
+   "id": 136847,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGLT 310"
+  },
+  {
+   "id": 136848,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGLT 311"
+  },
+  {
+   "id": 136849,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGLT 319"
+  },
+  {
+   "id": 136850,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGLT 320"
+  },
+  {
+   "id": 136851,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGLT 321"
+  },
+  {
+   "id": 136852,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGLT 330"
+  },
+  {
+   "id": 136853,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGLT 339"
+  },
+  {
+   "id": 136854,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGLT 340"
+  },
+  {
+   "id": 136855,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGLT 341"
+  },
+  {
+   "id": 136856,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGLT 345"
+  },
+  {
+   "id": 136857,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGLT 359"
+  },
+  {
+   "id": 136858,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGLT 360"
+  },
+  {
+   "id": 136859,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGLT 370"
+  },
+  {
+   "id": 136860,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGLT 402"
+  },
+  {
+   "id": 136861,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGR 303"
+  },
+  {
+   "id": 136862,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGR 312"
+  },
+  {
+   "id": 136863,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGR 400"
+  },
+  {
+   "id": 136864,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGR 420"
+  },
+  {
+   "id": 136865,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGRD 310"
+  },
+  {
+   "id": 136866,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENVT 351"
+  },
+  {
+   "id": 136867,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENVT 353"
+  },
+  {
+   "id": 136868,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENVT 354"
+  },
+  {
+   "id": 136869,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENVT 355"
+  },
+  {
+   "id": 136870,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENVT 380"
+  },
+  {
+   "id": 136871,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENVT 381"
+  },
+  {
+   "id": 136872,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENVT 382"
+  },
+  {
+   "id": 136873,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENVT 383"
+  },
+  {
+   "id": 136874,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENVT 498"
+  },
+  {
+   "id": 136875,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ESLW 340"
+  },
+  {
+   "id": 136876,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ETHNS 300"
+  },
+  {
+   "id": 136877,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ETHNS 320"
+  },
+  {
+   "id": 136878,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ETHNS 321"
+  },
+  {
+   "id": 136879,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ETHNS 330"
+  },
+  {
+   "id": 136880,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ETHNS 331"
+  },
+  {
+   "id": 136881,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ETHNS 350"
+  },
+  {
+   "id": 136882,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ETHNS 351"
+  },
+  {
+   "id": 136883,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ETHNS 360"
+  },
+  {
+   "id": 136884,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ETHNS 361"
+  },
+  {
+   "id": 136885,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "FITNS 304"
+  },
+  {
+   "id": 136886,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "FITNS 306"
+  },
+  {
+   "id": 136887,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "FITNS 324"
+  },
+  {
+   "id": 136888,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "FITNS 326"
+  },
+  {
+   "id": 136889,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "FITNS 380"
+  },
+  {
+   "id": 136890,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "FITNS 381"
+  },
+  {
+   "id": 136891,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "FITNS 387"
+  },
+  {
+   "id": 136892,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "FITNS 388"
+  },
+  {
+   "id": 136893,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "FITNS 390"
+  },
+  {
+   "id": 136894,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "FITNS 392"
+  },
+  {
+   "id": 136895,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "FITNS 395"
+  },
+  {
+   "id": 136896,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "FITNS 400"
+  },
+  {
+   "id": 136897,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "FITNS 414"
+  },
+  {
+   "id": 136898,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "FREN 401"
+  },
+  {
+   "id": 136899,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "FREN 402"
+  },
+  {
+   "id": 136900,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "FREN 411"
+  },
+  {
+   "id": 136901,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "FREN 412"
+  },
+  {
+   "id": 136902,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "FT 110"
+  },
+  {
+   "id": 136903,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "FT 130"
+  },
+  {
+   "id": 136904,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "FT 141"
+  },
+  {
+   "id": 136905,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "FT 170"
+  },
+  {
+   "id": 136906,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "FT 180"
+  },
+  {
+   "id": 136907,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "FT 190"
+  },
+  {
+   "id": 136908,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "FT 217"
+  },
+  {
+   "id": 136909,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "FT 218"
+  },
+  {
+   "id": 136910,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "FT 219"
+  },
+  {
+   "id": 136911,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "FT 300"
+  },
+  {
+   "id": 136912,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "FT 301"
+  },
+  {
+   "id": 136913,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "FT 302"
+  },
+  {
+   "id": 136914,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "FT 303"
+  },
+  {
+   "id": 136915,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "FT 304"
+  },
+  {
+   "id": 136916,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "FT 305"
+  },
+  {
+   "id": 136917,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "GEOG 300"
+  },
+  {
+   "id": 136918,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "GEOG 301"
+  },
+  {
+   "id": 136919,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "GEOG 306"
+  },
+  {
+   "id": 136920,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "GEOG 310"
+  },
+  {
+   "id": 136921,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "GEOG 322"
+  },
+  {
+   "id": 136922,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "GEOG 331"
+  },
+  {
+   "id": 136923,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "GEOG 334"
+  },
+  {
+   "id": 136924,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "GEOG 390"
+  },
+  {
+   "id": 136925,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "GEOL 300"
+  },
+  {
+   "id": 136926,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "GEOL 301"
+  },
+  {
+   "id": 136927,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "GEOL 302"
+  },
+  {
+   "id": 136928,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "GEOL 305"
+  },
+  {
+   "id": 136929,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "GEOL 306"
+  },
+  {
+   "id": 136930,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "GEOL 310"
+  },
+  {
+   "id": 136931,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "GEOL 311"
+  },
+  {
+   "id": 136932,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "GEOL 330"
+  },
+  {
+   "id": 136933,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "GEOL 345"
+  },
+  {
+   "id": 136934,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "HCD 310"
+  },
+  {
+   "id": 136935,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "HCD 330"
+  },
+  {
+   "id": 136936,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "HCD 345"
+  },
+  {
+   "id": 136937,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "HEED 300"
+  },
+  {
+   "id": 136938,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "HEED 302"
+  },
+  {
+   "id": 136939,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "HIST 301"
+  },
+  {
+   "id": 136940,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "HIST 302"
+  },
+  {
+   "id": 136941,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "HIST 307"
+  },
+  {
+   "id": 136942,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "HIST 308"
+  },
+  {
+   "id": 136943,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "HIST 314"
+  },
+  {
+   "id": 136944,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "HIST 319"
+  },
+  {
+   "id": 136945,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "HIST 331"
+  },
+  {
+   "id": 136946,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "HIST 344"
+  },
+  {
+   "id": 136947,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "HIST 368"
+  },
+  {
+   "id": 136948,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "HIST 498"
+  },
+  {
+   "id": 136949,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 136950,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 136951,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "HUM 300"
+  },
+  {
+   "id": 136952,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "HUM 301"
+  },
+  {
+   "id": 136953,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "HUM 310"
+  },
+  {
+   "id": 136954,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "HUM 320"
+  },
+  {
+   "id": 136955,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "HUM 325"
+  },
+  {
+   "id": 136956,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "HUM 332"
+  },
+  {
+   "id": 136957,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "HUM 370"
+  },
+  {
+   "id": 136958,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "IMAGE 320"
+  },
+  {
+   "id": 136959,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "IMAGE 321"
+  },
+  {
+   "id": 136960,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "IMAGE 331"
+  },
+  {
+   "id": 136961,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "IMAGE 340"
+  },
+  {
+   "id": 136962,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "IMAGE 341"
+  },
+  {
+   "id": 136963,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "IMAGE 351"
+  },
+  {
+   "id": 136964,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "INDIS 313"
+  },
+  {
+   "id": 136965,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "JOUR 310"
+  },
+  {
+   "id": 136966,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "KINES 300"
+  },
+  {
+   "id": 136967,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "KINES 308"
+  },
+  {
+   "id": 136968,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "KINES 309"
+  },
+  {
+   "id": 136969,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "KINES 416"
+  },
+  {
+   "id": 136970,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "KINES 498"
+  },
+  {
+   "id": 136971,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MAKR 100"
+  },
+  {
+   "id": 136972,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MAKR 101"
+  },
+  {
+   "id": 136973,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MAKR 110"
+  },
+  {
+   "id": 136974,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MAKR 111"
+  },
+  {
+   "id": 136975,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MAKR 290"
+  },
+  {
+   "id": 136976,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MATH 300"
+  },
+  {
+   "id": 136977,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MATH 310"
+  },
+  {
+   "id": 136978,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MATH 333"
+  },
+  {
+   "id": 136979,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MATH 341"
+  },
+  {
+   "id": 136980,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MATH 343"
+  },
+  {
+   "id": 136981,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MATH 355"
+  },
+  {
+   "id": 136982,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MATH 356"
+  },
+  {
+   "id": 136983,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MATH 372"
+  },
+  {
+   "id": 136984,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MATH 373"
+  },
+  {
+   "id": 136985,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MATH 375"
+  },
+  {
+   "id": 136986,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MATH 385"
+  },
+  {
+   "id": 136987,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MATH 400"
+  },
+  {
+   "id": 136988,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MATH 401"
+  },
+  {
+   "id": 136989,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MATH 402"
+  },
+  {
+   "id": 136990,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MATH 410"
+  },
+  {
+   "id": 136991,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MATH 420"
+  },
+  {
+   "id": 136992,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MEDTEC 310"
+  },
+  {
+   "id": 136993,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MEDTEC 311"
+  },
+  {
+   "id": 136994,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MEDTEC 312"
+  },
+  {
+   "id": 136995,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MEDTEC 323"
+  },
+  {
+   "id": 136996,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MEDTEC 324"
+  },
+  {
+   "id": 136997,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MEDTEC 325"
+  },
+  {
+   "id": 136998,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MEDTEC 330"
+  },
+  {
+   "id": 136999,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MEDTEC 340"
+  },
+  {
+   "id": 137000,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MEDTEC 350"
+  },
+  {
+   "id": 137001,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MEDTEC 360"
+  },
+  {
+   "id": 137002,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MEDTEC 361"
+  },
+  {
+   "id": 137003,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MEDTEC 362"
+  },
+  {
+   "id": 137004,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MEDTEC 363"
+  },
+  {
+   "id": 137005,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MGMT 310"
+  },
+  {
+   "id": 137006,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MGMT 315"
+  },
+  {
+   "id": 137007,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MGMT 362"
+  },
+  {
+   "id": 137008,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MGMT 372"
+  },
+  {
+   "id": 137009,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MGMT 498"
+  },
+  {
+   "id": 137010,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MITECH 300"
+  },
+  {
+   "id": 137011,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MITECH 301"
+  },
+  {
+   "id": 137012,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MITECH 302"
+  },
+  {
+   "id": 137013,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MITECH 303"
+  },
+  {
+   "id": 137014,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MITECH 310"
+  },
+  {
+   "id": 137015,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MITECH 311"
+  },
+  {
+   "id": 137016,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MITECH 312"
+  },
+  {
+   "id": 137017,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MITECH 313"
+  },
+  {
+   "id": 137018,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MITECH 320"
+  },
+  {
+   "id": 137019,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MITECH 321"
+  },
+  {
+   "id": 137020,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MITECH 322"
+  },
+  {
+   "id": 137021,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MKT 300"
+  },
+  {
+   "id": 137022,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MKT 498"
+  },
+  {
+   "id": 137023,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUFHL 300"
+  },
+  {
+   "id": 137024,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUFHL 308"
+  },
+  {
+   "id": 137025,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUFHL 310"
+  },
+  {
+   "id": 137026,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUFHL 311"
+  },
+  {
+   "id": 137027,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUFHL 315"
+  },
+  {
+   "id": 137028,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUFHL 321"
+  },
+  {
+   "id": 137029,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUFHL 330"
+  },
+  {
+   "id": 137030,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUFHL 400"
+  },
+  {
+   "id": 137031,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUFHL 401"
+  },
+  {
+   "id": 137032,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUFHL 410"
+  },
+  {
+   "id": 137033,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUFHL 411"
+  },
+  {
+   "id": 137034,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUIVI 310"
+  },
+  {
+   "id": 137035,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUIVI 345"
+  },
+  {
+   "id": 137036,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUIVI 370"
+  },
+  {
+   "id": 137037,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUIVI 380"
+  },
+  {
+   "id": 137038,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUIVI 381"
+  },
+  {
+   "id": 137039,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUIVI 420"
+  },
+  {
+   "id": 137040,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUP 310"
+  },
+  {
+   "id": 137041,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUP 311"
+  },
+  {
+   "id": 137042,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUP 320"
+  },
+  {
+   "id": 137043,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUP 350"
+  },
+  {
+   "id": 137044,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUP 357"
+  },
+  {
+   "id": 137045,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUP 360"
+  },
+  {
+   "id": 137046,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUP 400"
+  },
+  {
+   "id": 137047,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUP 422"
+  },
+  {
+   "id": 137048,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUP 424"
+  },
+  {
+   "id": 137049,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUP 426"
+  },
+  {
+   "id": 137050,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUSM 110"
+  },
+  {
+   "id": 137051,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUSM 111"
+  },
+  {
+   "id": 137052,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUSM 306"
+  },
+  {
+   "id": 137053,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUSM 320"
+  },
+  {
+   "id": 137054,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUSM 334"
+  },
+  {
+   "id": 137055,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUSM 356"
+  },
+  {
+   "id": 137056,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUSM 370"
+  },
+  {
+   "id": 137057,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "MUSM 498"
+  },
+  {
+   "id": 137058,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "NURSE 100"
+  },
+  {
+   "id": 137059,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "NUTRI 300"
+  },
+  {
+   "id": 137060,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "NUTRI 302"
+  },
+  {
+   "id": 137061,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "NUTRI 310"
+  },
+  {
+   "id": 137062,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "NUTRI 322"
+  },
+  {
+   "id": 137063,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "NUTRI 330"
+  },
+  {
+   "id": 137064,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "NUTRI 340"
+  },
+  {
+   "id": 137065,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "NUTRI 498"
+  },
+  {
+   "id": 137066,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PACT 300"
+  },
+  {
+   "id": 137067,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PACT 310"
+  },
+  {
+   "id": 137068,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PACT 311"
+  },
+  {
+   "id": 137069,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PACT 390"
+  },
+  {
+   "id": 137070,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PACT 391"
+  },
+  {
+   "id": 137071,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PHIL 300"
+  },
+  {
+   "id": 137072,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PHIL 310"
+  },
+  {
+   "id": 137073,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PHIL 320"
+  },
+  {
+   "id": 137074,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PHIL 325"
+  },
+  {
+   "id": 137075,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PHIL 330"
+  },
+  {
+   "id": 137076,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PHIL 331"
+  },
+  {
+   "id": 137077,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PHIL 350"
+  },
+  {
+   "id": 137078,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PHIL 352"
+  },
+  {
+   "id": 137079,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PHOTO 302"
+  },
+  {
+   "id": 137080,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PHOTO 420"
+  },
+  {
+   "id": 137081,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PHOTO 498"
+  },
+  {
+   "id": 137082,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PHYS 310"
+  },
+  {
+   "id": 137083,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PHYS 311"
+  },
+  {
+   "id": 137084,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PHYS 312"
+  },
+  {
+   "id": 137085,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PHYS 350"
+  },
+  {
+   "id": 137086,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PHYS 360"
+  },
+  {
+   "id": 137087,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PHYS 411"
+  },
+  {
+   "id": 137088,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PHYS 421"
+  },
+  {
+   "id": 137089,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PHYS 431"
+  },
+  {
+   "id": 137090,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "POLS 302"
+  },
+  {
+   "id": 137091,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "POLS 310"
+  },
+  {
+   "id": 137092,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "POLS 320"
+  },
+  {
+   "id": 137093,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 137094,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PRJMGT 300"
+  },
+  {
+   "id": 137095,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PRJMGT 310"
+  },
+  {
+   "id": 137096,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PRJMGT 320"
+  },
+  {
+   "id": 137097,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PRJMGT 330"
+  },
+  {
+   "id": 137098,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PRJMGT 340"
+  },
+  {
+   "id": 137099,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PRJMGT 350"
+  },
+  {
+   "id": 137100,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PS 302"
+  },
+  {
+   "id": 137101,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PSYC 312"
+  },
+  {
+   "id": 137102,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PSYC 320"
+  },
+  {
+   "id": 137103,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PSYC 330"
+  },
+  {
+   "id": 137104,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PSYC 335"
+  },
+  {
+   "id": 137105,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PSYC 340"
+  },
+  {
+   "id": 137106,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PSYC 356"
+  },
+  {
+   "id": 137107,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PSYC 368"
+  },
+  {
+   "id": 137108,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PSYC 370"
+  },
+  {
+   "id": 137109,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PSYC 390"
+  },
+  {
+   "id": 137110,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 137111,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "RADTEC 300"
+  },
+  {
+   "id": 137112,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "RADTEC 301"
+  },
+  {
+   "id": 137113,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "RADTEC 311"
+  },
+  {
+   "id": 137114,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "RADTEC 312"
+  },
+  {
+   "id": 137115,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "RADTEC 321"
+  },
+  {
+   "id": 137116,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "RADTEC 322"
+  },
+  {
+   "id": 137117,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "RADTEC 326"
+  },
+  {
+   "id": 137118,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "RADTEC 327"
+  },
+  {
+   "id": 137119,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "RADTEC 335"
+  },
+  {
+   "id": 137120,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "RADTEC 339"
+  },
+  {
+   "id": 137121,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "RADTEC 340"
+  },
+  {
+   "id": 137122,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "RADTEC 341"
+  },
+  {
+   "id": 137123,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "RADTEC 342"
+  },
+  {
+   "id": 137124,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "RADTEC 345"
+  },
+  {
+   "id": 137125,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "RADTEC 346"
+  },
+  {
+   "id": 137126,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "RADTEC 347"
+  },
+  {
+   "id": 137127,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "RADTEC 350"
+  },
+  {
+   "id": 137128,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "RADTEC 351"
+  },
+  {
+   "id": 137129,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "RADTEC 352"
+  },
+  {
+   "id": 137130,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "RADTEC 358"
+  },
+  {
+   "id": 137131,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "RADTEC 361"
+  },
+  {
+   "id": 137132,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "RADTEC 362"
+  },
+  {
+   "id": 137133,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "RADTEC 363"
+  },
+  {
+   "id": 137134,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "RADTEC 364"
+  },
+  {
+   "id": 137135,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "RADTEC 365"
+  },
+  {
+   "id": 137136,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "SILA 305"
+  },
+  {
+   "id": 137137,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "SILA 306"
+  },
+  {
+   "id": 137138,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "SILA 315"
+  },
+  {
+   "id": 137139,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "SILA 316"
+  },
+  {
+   "id": 137140,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "SJS 300"
+  },
+  {
+   "id": 137141,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "SOC 300"
+  },
+  {
+   "id": 137142,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "SOC 301"
+  },
+  {
+   "id": 137143,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "SOC 310"
+  },
+  {
+   "id": 137144,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "SOC 321"
+  },
+  {
+   "id": 137145,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "SOC 341"
+  },
+  {
+   "id": 137146,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "SOC 379"
+  },
+  {
+   "id": 137147,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "SOC 498"
+  },
+  {
+   "id": 137148,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "SPAN 401"
+  },
+  {
+   "id": 137149,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "SPAN 402"
+  },
+  {
+   "id": 137150,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "SPAN 411"
+  },
+  {
+   "id": 137151,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "SPAN 412"
+  },
+  {
+   "id": 137152,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 137153,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "SWHS 300"
+  },
+  {
+   "id": 137154,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "SWHS 302"
+  },
+  {
+   "id": 137155,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "SWHS 340"
+  },
+  {
+   "id": 137156,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "SWHS 350"
+  },
+  {
+   "id": 137157,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "SWHS 360"
+  },
+  {
+   "id": 137158,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "SWHS 365"
+  },
+  {
+   "id": 137159,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "SWHS 366"
+  },
+  {
+   "id": 137160,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "SWHS 367"
+  },
+  {
+   "id": 137161,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "SWHS 494"
+  },
+  {
+   "id": 137162,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "SWHS 498"
+  },
+  {
+   "id": 137163,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TA 300"
+  },
+  {
+   "id": 137164,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TA 302"
+  },
+  {
+   "id": 137165,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TA 303"
+  },
+  {
+   "id": 137166,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TA 304"
+  },
+  {
+   "id": 137167,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TA 308"
+  },
+  {
+   "id": 137168,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TA 340"
+  },
+  {
+   "id": 137169,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TA 350"
+  },
+  {
+   "id": 137170,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TA 351"
+  },
+  {
+   "id": 137171,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TA 420"
+  },
+  {
+   "id": 137172,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TA 422"
+  },
+  {
+   "id": 137173,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TA 423"
+  },
+  {
+   "id": 137174,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TA 424"
+  },
+  {
+   "id": 137175,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TA 426"
+  },
+  {
+   "id": 137176,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TA 430"
+  },
+  {
+   "id": 137177,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TA 498"
+  },
+  {
+   "id": 137178,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAFILM 300"
+  },
+  {
+   "id": 137179,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAFILM 303"
+  },
+  {
+   "id": 137180,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAFILM 304"
+  },
+  {
+   "id": 137181,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAFILM 307"
+  },
+  {
+   "id": 137182,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAFILM 320"
+  },
+  {
+   "id": 137183,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAFILM 330"
+  },
+  {
+   "id": 137184,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAFILM 360"
+  },
+  {
+   "id": 137185,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAFILM 480"
+  },
+  {
+   "id": 137186,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 300"
+  },
+  {
+   "id": 137187,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 301"
+  },
+  {
+   "id": 137188,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 302"
+  },
+  {
+   "id": 137189,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 303"
+  },
+  {
+   "id": 137190,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 310"
+  },
+  {
+   "id": 137191,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 311"
+  },
+  {
+   "id": 137192,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 312"
+  },
+  {
+   "id": 137193,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 313"
+  },
+  {
+   "id": 137194,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 320"
+  },
+  {
+   "id": 137195,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 321"
+  },
+  {
+   "id": 137196,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 322"
+  },
+  {
+   "id": 137197,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 323"
+  },
+  {
+   "id": 137198,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 330"
+  },
+  {
+   "id": 137199,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 331"
+  },
+  {
+   "id": 137200,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 332"
+  },
+  {
+   "id": 137201,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 333"
+  },
+  {
+   "id": 137202,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 340"
+  },
+  {
+   "id": 137203,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 341"
+  },
+  {
+   "id": 137204,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 342"
+  },
+  {
+   "id": 137205,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 343"
+  },
+  {
+   "id": 137206,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 350"
+  },
+  {
+   "id": 137207,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 351"
+  },
+  {
+   "id": 137208,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 352"
+  },
+  {
+   "id": 137209,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 353"
+  },
+  {
+   "id": 137210,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 360"
+  },
+  {
+   "id": 137211,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 361"
+  },
+  {
+   "id": 137212,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 362"
+  },
+  {
+   "id": 137213,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 363"
+  },
+  {
+   "id": 137214,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 370"
+  },
+  {
+   "id": 137215,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 371"
+  },
+  {
+   "id": 137216,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 372"
+  },
+  {
+   "id": 137217,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 373"
+  },
+  {
+   "id": 137218,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 380"
+  },
+  {
+   "id": 137219,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 381"
+  },
+  {
+   "id": 137220,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 382"
+  },
+  {
+   "id": 137221,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 383"
+  },
+  {
+   "id": 137222,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 390"
+  },
+  {
+   "id": 137223,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 391"
+  },
+  {
+   "id": 137224,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 392"
+  },
+  {
+   "id": 137225,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TAP 393"
+  },
+  {
+   "id": 137226,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TMACT 305"
+  },
+  {
+   "id": 137227,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TMACT 306"
+  },
+  {
+   "id": 137228,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TMACT 320"
+  },
+  {
+   "id": 137229,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "TMACT 321"
+  },
+  {
+   "id": 137230,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "VITI 300"
+  },
+  {
+   "id": 137231,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "VITI 301"
+  },
+  {
+   "id": 137232,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "VITI 303"
+  },
+  {
+   "id": 137233,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "VITI 304"
+  },
+  {
+   "id": 137234,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "VITI 305"
+  },
+  {
+   "id": 137235,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "VITI 306"
+  },
+  {
+   "id": 137236,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "VITI 307"
+  },
+  {
+   "id": 137237,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "VITI 308"
+  },
+  {
+   "id": 137238,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "WEXP 498"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (136619, 136620, 136621, 136622, 136623, 136624, 136625, 136626, 136627, 136628, 136629, 136630, 136631, 136632, 136633, 136634, 136635, 136636, 136637, 136638, 136639, 136640, 136641, 136642, 136643, 136644, 136645, 136646, 136647, 136648, 136649, 136650, 136651, 136652, 136653, 136654, 136655, 136656, 136657, 136658, 136659, 136660, 136661, 136662, 136663, 136664, 136665, 136666, 136667, 136668, 136669, 136670, 136671, 136672, 136673, 136674, 136675, 136676, 136677, 136678, 136679, 136680, 136681, 136682, 136683, 136684, 136685, 136686, 136687, 136688, 136689, 136690, 136691, 136692, 136693, 136694, 136695, 136696, 136697, 136698, 136699, 136700, 136701, 136702, 136703, 136704, 136705, 136706, 136707, 136708, 136709, 136710, 136711, 136712, 136713, 136714, 136715, 136716, 136717, 136718, 136719, 136720, 136721, 136722, 136723, 136724, 136725, 136726, 136727, 136728, 136729, 136730, 136731, 136732, 136733, 136734, 136735, 136736, 136737, 136738, 136739, 136740, 136741, 136742, 136743, 136744, 136745, 136746, 136747, 136748, 136749, 136750, 136751, 136752, 136753, 136754, 136755, 136756, 136757, 136758, 136759, 136760, 136761, 136762, 136763, 136764, 136765, 136766, 136767, 136768, 136769, 136770, 136771, 136772, 136773, 136774, 136775, 136776, 136777, 136778, 136779, 136780, 136781, 136782, 136783, 136784, 136785, 136786, 136787, 136788, 136789, 136790, 136791, 136792, 136793, 136794, 136795, 136796, 136797, 136798, 136799, 136800, 136801, 136802, 136803, 136804, 136805, 136806, 136807, 136808, 136809, 136810, 136811, 136812, 136813, 136814, 136815, 136816, 136817, 136818, 136819, 136820, 136821, 136822, 136823, 136824, 136825, 136826, 136827, 136828, 136829, 136830, 136831, 136832, 136833, 136834, 136835, 136836, 136837, 136838, 136839, 136840, 136841, 136842, 136843, 136844, 136845, 136846, 136847, 136848, 136849, 136850, 136851, 136852, 136853, 136854, 136855, 136856, 136857, 136858, 136859, 136860, 136861, 136862, 136863, 136864, 136865, 136866, 136867, 136868, 136869, 136870, 136871, 136872, 136873, 136874, 136875, 136876, 136877, 136878, 136879, 136880, 136881, 136882, 136883, 136884, 136885, 136886, 136887, 136888, 136889, 136890, 136891, 136892, 136893, 136894, 136895, 136896, 136897, 136898, 136899, 136900, 136901, 136902, 136903, 136904, 136905, 136906, 136907, 136908, 136909, 136910, 136911, 136912, 136913, 136914, 136915, 136916, 136917, 136918, 136919, 136920, 136921, 136922, 136923, 136924, 136925, 136926, 136927, 136928, 136929, 136930, 136931, 136932, 136933, 136934, 136935, 136936, 136937, 136938, 136939, 136940, 136941, 136942, 136943, 136944, 136945, 136946, 136947, 136948, 136949, 136950, 136951, 136952, 136953, 136954, 136955, 136956, 136957, 136958, 136959, 136960, 136961, 136962, 136963, 136964, 136965, 136966, 136967, 136968, 136969, 136970, 136971, 136972, 136973, 136974, 136975, 136976, 136977, 136978, 136979, 136980, 136981, 136982, 136983, 136984, 136985, 136986, 136987, 136988, 136989, 136990, 136991, 136992, 136993, 136994, 136995, 136996, 136997, 136998, 136999, 137000, 137001, 137002, 137003, 137004, 137005, 137006, 137007, 137008, 137009, 137010, 137011, 137012, 137013, 137014, 137015, 137016, 137017, 137018, 137019, 137020, 137021, 137022, 137023, 137024, 137025, 137026, 137027, 137028, 137029, 137030, 137031, 137032, 137033, 137034, 137035, 137036, 137037, 137038, 137039, 137040, 137041, 137042, 137043, 137044, 137045, 137046, 137047, 137048, 137049, 137050, 137051, 137052, 137053, 137054, 137055, 137056, 137057, 137058, 137059, 137060, 137061, 137062, 137063, 137064, 137065, 137066, 137067, 137068, 137069, 137070, 137071, 137072, 137073, 137074, 137075, 137076, 137077, 137078, 137079, 137080, 137081, 137082, 137083, 137084, 137085, 137086, 137087, 137088, 137089, 137090, 137091, 137092, 137093, 137094, 137095, 137096, 137097, 137098, 137099, 137100, 137101, 137102, 137103, 137104, 137105, 137106, 137107, 137108, 137109, 137110, 137111, 137112, 137113, 137114, 137115, 137116, 137117, 137118, 137119, 137120, 137121, 137122, 137123, 137124, 137125, 137126, 137127, 137128, 137129, 137130, 137131, 137132, 137133, 137134, 137135, 137136, 137137, 137138, 137139, 137140, 137141, 137142, 137143, 137144, 137145, 137146, 137147, 137148, 137149, 137150, 137151, 137152, 137153, 137154, 137155, 137156, 137157, 137158, 137159, 137160, 137161, 137162, 137163, 137164, 137165, 137166, 137167, 137168, 137169, 137170, 137171, 137172, 137173, 137174, 137175, 137176, 137177, 137178, 137179, 137180, 137181, 137182, 137183, 137184, 137185, 137186, 137187, 137188, 137189, 137190, 137191, 137192, 137193, 137194, 137195, 137196, 137197, 137198, 137199, 137200, 137201, 137202, 137203, 137204, 137205, 137206, 137207, 137208, 137209, 137210, 137211, 137212, 137213, 137214, 137215, 137216, 137217, 137218, 137219, 137220, 137221, 137222, 137223, 137224, 137225, 137226, 137227, 137228, 137229, 137230, 137231, 137232, 137233, 137234, 137235, 137236, 137237, 137238);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "live_select": {
+  "at": "2026-12-12T06:21:27Z",
+  "query": "select count(*), min(college), count(distinct college), count(*) filter (where kind='slo'), count(*) filter (where kind='objective') from public.course_outcomes where id between 136619 and 137238",
+  "result": "Folsom Lake College: 620 rows live in ids 136619 to 137238 (620 slo, 0 objective), one college, the receipt's inserted count",
+  "by": "S796n"
+ },
+ "undo": "run this receipt's rollback (delete from public.course_outcomes where id in (the 620 inserted ids, 136619 to 137238))"
+}
