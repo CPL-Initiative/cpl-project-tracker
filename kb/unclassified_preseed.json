@@ -1,13 +1,256 @@
 {
  "_about": "Pre-fills for the CER's unclassified titles, written each night by kb/_cer_procedures.py from the procedures in kb/cer_procedures.json and the classifier. credential_reference.js pre-fills each row. A pre-fill no reason holds is also saved to kb_curation under its procedure's cohort (Open Asks Sheet 94 card 2, 2026-10-18); a held one waits for the curator's Save. Rows with a saved assignment are never here.",
- "_generated_at": "2026-12-11T00:48:37Z",
- "_queue_count": 18,
+ "_generated_at": "2026-12-12T01:01:55Z",
+ "_queue_count": 352,
  "_counts": {
-  "staged": 14,
-  "needs_you": 18,
-  "not_yet_asked": 0
+  "staged": 106,
+  "needs_you": 46,
+  "not_yet_asked": 242
  },
- "_residual": [],
+ "_residual": [
+  "Credit by Exam - Electrical Craft Helper",
+  "Credit by Exam - Electrical Mathematics I",
+  "Credit by Exam - Electrical Mathematics II",
+  "Credit by Exam - Elementary Circuit Practices",
+  "Credit by Exam - Energy And Utility Industry Careers",
+  "Credit by Exam - Energy Auditor - Residential",
+  "Credit by Exam - Energy Auditor - Residential Practices",
+  "Credit by Exam - Energy Management",
+  "Credit by Exam - Equipment Of Buildings",
+  "Credit by Exam - Flux Cored Arc Welding",
+  "Credit by Exam - Foundations Of Design I",
+  "Credit by Exam - Fundamentals Of Alternating Current",
+  "Credit by Exam - Fundamentals Of D.C. Electricity",
+  "Credit by Exam - Fundamentals Of Plumbing",
+  "Credit by Exam - Fundamentals Of Solar Electricity",
+  "Credit by Exam - Gas Heating Systems",
+  "Credit by Exam - Gas Tungsten Arc & Shielded Metal Arc Welding",
+  "Credit by Exam - Gas Tungsten Arc Welding (TIG) & Gas Metal Arc Welding (MIG)",
+  "Credit by Exam - Gis Metropolitan Access Planning Systems I",
+  "Credit by Exam - Green Jobs for the AEC Industry Cluster",
+  "Credit by Exam - Grounding: Fundamentals, Applications And Practices",
+  "Credit by Exam - Hand And Power Tool Application",
+  "Credit by Exam - Handtools And Wiring Practices",
+  "Credit by Exam - Heating And Air Conditioning I",
+  "Credit by Exam - Heating And Air Conditioning II",
+  "Credit by Exam - History Of Architecture I",
+  "Credit by Exam - History Of Architecture II",
+  "Credit by Exam - Home Theater & Commercial Audio, Video Installation Theory",
+  "Credit by Exam - Ice Storage Air Conditioning",
+  "Credit by Exam - Indoor Air Quality",
+  "Credit by Exam - Industrial Control Systems",
+  "Credit by Exam - Industrial Control Systems Practices",
+  "Credit by Exam - Industrial Control Systems Practices A",
+  "Credit by Exam - Industrial Control Systems Practices B",
+  "Credit by Exam - Industrial Control Systems Practices C",
+  "Credit by Exam - Industrial Electrical Principles And Practices",
+  "Credit by Exam - Industrial Electronic Control Systems",
+  "Credit by Exam - Industrial Power Applications",
+  "Credit by Exam - Infrastructure Wiring Practices",
+  "Credit by Exam - Inspection-Public Works",
+  "Credit by Exam - Installation Of Electrical Wiring",
+  "Credit by Exam - Installation and Plumbing Fixtures",
+  "Credit by Exam - Introduction To Arc Welding",
+  "Credit by Exam - Introduction To Cnc Woodworking Machining And Programming",
+  "Credit by Exam - Introduction To Management In Public Works",
+  "Credit by Exam - Introduction To Plumbing",
+  "Credit by Exam - Introduction To Robotic Welding And Automation",
+  "Credit by Exam - Introduction To Robotic Welding And Automation 151",
+  "Credit by Exam - Introduction To Solid Waste Management",
+  "Credit by Exam - Introduction To Supply Water Technology",
+  "Credit by Exam - Introduction To The Electrical Codes",
+  "Credit by Exam - Issues And Practices In Public Works",
+  "Credit by Exam - Journeyman Electrican Exam Preparation",
+  "Credit by Exam - Leadership in Public Works",
+  "Credit by Exam - Low Voltage Electrical Practices",
+  "Credit by Exam - Management In Public Works",
+  "Credit by Exam - Management In Public Works II",
+  "Credit by Exam - Materials Of Construction",
+  "Credit by Exam - Mechanical Code I -Hvacr",
+  "Credit by Exam - Metal Sculpting Laboratory",
+  "Credit by Exam - Metal Sculpture I",
+  "Credit by Exam - Metal Sculpture II",
+  "Credit by Exam - Motor Control Principles And Practices",
+  "Credit by Exam - Motor Sweeper Operator",
+  "Credit by Exam - North American Technician Excellence (Nate)-Air Conditioning Specialist Certification Preparation",
+  "Credit by Exam - O.S.H.A. Based Safety Standards: Construction & Industry",
+  "Credit by Exam - Pipe And Tube Joining Processes",
+  "Credit by Exam - Pipe Welding Horizontal(2G) and Uphill(5G)",
+  "Credit by Exam - Piping Principles And Practices",
+  "Credit by Exam - Plan Interpretation and Cost Estimating",
+  "Credit by Exam - Plumbing Calculations And Procedures II",
+  "Credit by Exam - Plumbing Code I",
+  "Credit by Exam - Plumbing Code I - Buildings",
+  "Credit by Exam - Plumbing Code II",
+  "Credit by Exam - Plumbing Code III",
+  "Credit by Exam - Plumbing Layout And Estimating I",
+  "Credit by Exam - Plumbing Layout And Estimating II",
+  "Credit by Exam - Plumbing Mathematics And Procedures II",
+  "Credit by Exam - Plumbing Practices And Installation",
+  "Credit by Exam - Pre-Employment -Applied Trades Calculations And Measurements",
+  "Credit by Exam - Principles And Practices Of Electrical Circuits And Controls",
+  "Credit by Exam - Principles Of Industrial Electric Power",
+  "Credit by Exam - Programmable Logic Controls (Plc)",
+  "Credit by Exam - Project Management in Public Works",
+  "Credit by Exam - Refrigerant Management - Epa Section 608",
+  "Credit by Exam - Refrigeration Electrical Circuits And Controls",
+  "Credit by Exam - Refrigeration Fundamentals",
+  "Credit by Exam - Refrigeration Servicing Procedures II",
+  "Credit by Exam - Refrigeration System Components",
+  "Credit by Exam - Refrigeration System Efficiency Factors",
+  "Credit by Exam - Refrigeration System Principles And Practices",
+  "Credit by Exam - Renewable Energy Systems",
+  "Credit by Exam - Report Writing For Public Works",
+  "Credit by Exam - Residential Electric Wiring",
+  "Credit by Exam - Residential Exterior Finish",
+  "Credit by Exam - Residential Interior Finish",
+  "Credit by Exam - Residential Planning",
+  "Credit by Exam - Residential Wiring And Practices",
+  "Credit by Exam - Resistive Circuit Electrical Fundamentals",
+  "Credit by Exam - Security And Fire Alarm Technician Certification",
+  "Credit by Exam - Servicing I",
+  "Credit by Exam - Servicing II",
+  "Credit by Exam - Servicing Of Plumbing Fixtures And Appliances",
+  "Credit by Exam - Significant Changes Nec - National Electrical Code",
+  "Credit by Exam - Small Wind Energy Systems Principles And Practices",
+  "Credit by Exam - Small Wind Energy Systems Principles And Practices Econ",
+  "Credit by Exam - Solar Energy Installation & Maintenance Principles And Practices",
+  "Credit by Exam - Solar Water & Pool Heating System Practices",
+  "Credit by Exam - Solar Water & Pool Heating System Principles",
+  "Credit by Exam - Solid Waste Facilities",
+  "Credit by Exam - Special Purposes Installation",
+  "Credit by Exam - Steam Plant Operation I",
+  "Credit by Exam - Steam Plant Operation II",
+  "Credit by Exam - Street Maintenance (Applied Calculations In Public Works)",
+  "Credit by Exam - Street Maintenance I",
+  "Credit by Exam - Street Maintenance II",
+  "Credit by Exam - Street Maintenance III",
+  "Credit by Exam - Street Maintenance Technology",
+  "Credit by Exam - Street Maintenance Vi",
+  "Credit by Exam - Street Maintenance Vii - Hazardous Materials Emergency Management",
+  "Credit by Exam - Survey Of Street Services",
+  "Credit by Exam - Sustainable Lighting Principles & Practices",
+  "Credit by Exam - Technical Aspects Of Refrigeration System Components",
+  "Credit by Exam - Tungsten Arc Welding I",
+  "Credit by Exam - WELDING-GAS AND ELECTRIC IA",
+  "Credit by Exam - WELDING-GAS AND ELECTRIC IB",
+  "Credit by Exam - Waste Reduction And Recycling",
+  "Credit by Exam - Wastewater Operations I",
+  "Credit by Exam - Wastewater Operations II",
+  "Credit by Exam - Wastewater Operations III",
+  "Credit by Exam - Wastewater Operations V",
+  "Credit by Exam - Wastewater Operations Vi",
+  "Credit by Exam - Water And Wastewater Mathematics",
+  "Credit by Exam - Water Distribution I",
+  "Credit by Exam - Water Distribution Ii",
+  "Credit by Exam - Water Purification I (Potable Water)",
+  "Credit by Exam - Water Treatment Ii (Potable Water)",
+  "Credit by Exam - Weatherization - Practical Energy Efficiency Techniques",
+  "Credit by Exam - Weatherization-Energy Efficiency Practices",
+  "Credit by Exam - Welding & Related Technical Information",
+  "Credit by Exam - Welding Laboratory - Electric I",
+  "Credit by Exam - Welding Laboratory - Electric II",
+  "Credit by Exam - Welding Laboratory - Electric III",
+  "Credit by Exam - Welding Laboratory - Gas & Electric",
+  "Credit by Exam - Welding Related Technical Instruction III",
+  "Credit by Exam - Welding Related Technical Instruction IV",
+  "Credit by Exam - Welding Related Technical Instructions I",
+  "Credit by Exam - Working Drawing II",
+  "Credit by Exam - Working Drawings And Layout I",
+  "HS Credit by Exam - An Introduction to Microsoft Excel",
+  "HS Credit by Exam - Basic Food Preparation",
+  "HS Credit by Exam - Beginning Graphic Design",
+  "HS Credit by Exam - Cardiopulmonary Resuscitation",
+  "HS Credit by Exam - Digital Photography",
+  "HS Credit by Exam - Digital Video Production 1",
+  "HS Credit by Exam - Fire Protection Organization",
+  "HS Credit by Exam - Fundamental of Financial Investment",
+  "HS Credit by Exam - Health Occupations Bootcamp",
+  "HS Credit by Exam - Health and Lifestyle",
+  "HS Credit by Exam - Intermediate Food Preparation",
+  "HS Credit by Exam - Introduction to Adobe Photoshop",
+  "HS Credit by Exam - Introduction to American Business",
+  "HS Credit by Exam - Introduction to Cisco Networks (Cisco",
+  "HS Credit by Exam - Introduction to Computer Hardware and Software (A+)",
+  "HS Credit by Exam - Introduction to Computer Science & Technology",
+  "HS Credit by Exam - Introduction to Engineering",
+  "HS Credit by Exam - Introduction to Microsoft Powerpoint",
+  "HS Credit by Exam - Introduction to the Hospitality Industry",
+  "HS Credit by Exam - Math for Health Occupations",
+  "HS Credit by Exam - Medical Terminology",
+  "HS Credit by Exam - Nursing Assistant Clinical Experience",
+  "HS Credit by Exam - Nursing Assistant Fundamentals",
+  "HS Credit by Exam - Nursing Assistant Fundamentals Laboratory",
+  "HS Credit by Exam - Principles of Marketing",
+  "HS Credit by Exam - Quickbooks Desktop Software",
+  "HS Credit by Exam - Routing and Switching Essentials (Cisco",
+  "HS Credit by Exam - Sales and Marketing in the Hospitality Industry",
+  "HS Credit by Exam - Small Business Accounting",
+  "HS Credit by Exam - Small Business Startup and Management",
+  "HS Credit by Exam - Software Development with JAVA",
+  "HS Credit by Exam - Sustainable Operations for Hospitality Industry",
+  "HS Credit by Exam - User Experience, Interface, and Multimedia Design",
+  "HS Credit by Exam - Web Design and Development 1",
+  "Industry Training Evidence for CNT 8001",
+  "Portfolio - Advanced Residential Construction",
+  "Portfolio - Advanced Residential Estimating",
+  "Portfolio - Air Conditioning And Refrigeration Mechanics",
+  "Portfolio - Air Conditioning And Refrigeration Principles And Practices-First Semester",
+  "Portfolio - Air Conditioning and Refrigeration Principles - Second Semester",
+  "Portfolio - Air Conditioning and Refrigeration Principles and Practices - Third Semester",
+  "Portfolio - Applied Blueprint Reading",
+  "Portfolio - Applied Refrigeration And Air Conditioning Principles",
+  "Portfolio - Architectural Design I",
+  "Portfolio - Architectural Design II",
+  "Portfolio - Architectural Drawing I",
+  "Portfolio - Architectural Drawing II",
+  "Portfolio - Architectural Drawing III",
+  "Portfolio - Architectural Drawing IV",
+  "Portfolio - Basic Blueprint Reading And Core Construction Skills",
+  "Portfolio - Basic Blueprints And Drawings",
+  "Portfolio - Basic House Construction",
+  "Portfolio - Blueprint Reading And Estimating I",
+  "Portfolio - CAD For Architects",
+  "Portfolio - Cadd For Building",
+  "Portfolio - Cadd For Sustainable Landscape Design",
+  "Portfolio - Cadd Laboratory",
+  "Portfolio - Calculations And Measurement For Woodworking Students I",
+  "Portfolio - Calculations And Measurement For Woodworking Students II",
+  "Portfolio - Carpentry And Construction For Renewable Energy Installers",
+  "Portfolio - Computer-Aided Design For Architecture I",
+  "Portfolio - Computers For Designers",
+  "Portfolio - Concrete Construction",
+  "Portfolio - Construction I",
+  "Portfolio - Construction II",
+  "Portfolio - Construction Ia",
+  "Portfolio - Construction Ib",
+  "Portfolio - Construction Ic",
+  "Portfolio - Construction Materials",
+  "Portfolio - Directed Study - Welding Gas And Electric",
+  "Portfolio - Energy And Utility Industry Careers",
+  "Portfolio - Energy Auditor - Residential",
+  "Portfolio - Equipment Of Buildings",
+  "Portfolio - Foundations Of Design I",
+  "Portfolio - Gis Metropolitan Access Planning Systems I",
+  "Portfolio - Green Jobs for the AEC Industry Cluster",
+  "Portfolio - Hand And Power Tool Application",
+  "Portfolio - History Of Architecture I",
+  "Portfolio - History Of Architecture II",
+  "Portfolio - Materials Of Construction",
+  "Portfolio - Metal Sculpture I",
+  "Portfolio - Metal Sculpture II",
+  "Portfolio - O.S.H.A. Based Safety Standards: Construction & Industry",
+  "Portfolio - Pre-Employment -Applied Trades Calculations And Measurements",
+  "Portfolio - Refrigeration Servicing Procedures II",
+  "Portfolio - Residential Exterior Finish",
+  "Portfolio - Residential Interior Finish",
+  "Portfolio - Residential Planning",
+  "Portfolio - Tungsten Arc Welding I",
+  "Portfolio - WELDING-GAS AND ELECTRIC IB",
+  "Portfolio - Weatherization - Practical Energy Efficiency Techniques",
+  "Portfolio - Weatherization-Energy Efficiency Practices",
+  "Portfolio - Welding & Related Technical Information"
+ ],
  "staged": {
   "Adult Nursing Laboratory Military CPL": {
    "title": "Adult Nursing Laboratory",
@@ -40,6 +283,87 @@
    ],
    "trainer": "U.S. Armed Forces"
   },
+  "CJ G064N": {
+   "title": "Criminal Justice (CJ G064N)",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.5,
+   "note": "Code-only title. The Golden West College COCI title for CJ G064N was not available, so this falls back to <Discipline> (<code>). The hint's code-only title was set aside. Look up the course title.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c"
+   ]
+  },
+  "COMM C1000: Public Speaking - Credit by Exam (ACE CR)": {
+   "title": "Introduction to Public Speaking",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.8,
+   "note": "Title anchored to CCN COMM C1000 (Introduction to Public Speaking). A house family 'Public Speaking' exists and could be a merge target. The '(ACE CR)' and mechanism phrasing were stripped.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ]
+  },
+  "COSM G021N": {
+   "title": "Cosmetology (COSM G021N)",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.5,
+   "note": "Code-only Golden West noncredit cosmetology course. The COCI title was unavailable, so this uses the discipline + code fallback. Look up the course title.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c"
+   ]
+  },
+  "COSM G022N": {
+   "title": "Cosmetology (COSM G022N)",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.5,
+   "note": "Code-only Golden West noncredit cosmetology course. The COCI title was unavailable, so this uses the discipline + code fallback. Look up the course title.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c"
+   ]
+  },
+  "COSM G023N": {
+   "title": "Cosmetology (COSM G023N)",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.5,
+   "note": "Code-only Golden West noncredit cosmetology course. The COCI title was unavailable, so this uses the discipline + code fallback. Look up the course title.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c"
+   ]
+  },
+  "COSM G024N": {
+   "title": "Cosmetology (COSM G024N)",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.5,
+   "note": "Code-only Golden West noncredit cosmetology course. The COCI title was unavailable, so this uses the discipline + code fallback. Look up the course title.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c"
+   ]
+  },
+  "CULAR 90 Credit By Exam": {
+   "title": "Introduction to Culinary Skills & Principles",
+   "issuer": "California Community Colleges",
+   "via": "identity",
+   "confidence": 0.8,
+   "note": "Rule 5c: the college's own title for CULAR 90; issuer = CCC.",
+   "procedure": "course-identity"
+  },
   "California Department of Insurance Variable Life and Annuity": {
    "title": "California Variable Life and Variable Annuity Agent License",
    "issuer": "California Department of Insurance (CDI)",
@@ -51,6 +375,1125 @@
     "Rule 1",
     "Rule 6",
     "issuer-issues-the-card"
+   ]
+  },
+  "Credit by Exam - (O.S.H.A.) Safety Standards: Construction & Industry": {
+   "title": "OSHA Safety Standards: Construction and Industry",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.8,
+   "note": "This is a local LATTC course exam, kept apart from the OSHA outreach cards, so the issuer is CCC rather than OSHA. The hint's punctuation was cleaned up.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ]
+  },
+  "Credit by Exam - Acetylene Welding, Cutting And Brazing": {
+   "title": "Acetylene Welding, Cutting and Brazing",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Advance Layout And Procedures": {
+   "title": "Layout and Procedures Advanced",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.78,
+   "note": "Read 'Advance' as 'Advanced' and moved the level word to the end. The subject area (likely carpentry or construction) is unclear.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "level-words-last",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Advanced Programmable Controllers": {
+   "title": "Programmable Controllers Advanced",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.8,
+   "note": "Level word moved to the end. This may be the same course as the house family 'Programmable Logic Controllers Advanced'; a curator could merge them.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "level-words-last",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Advanced Residential Construction": {
+   "title": "Residential Construction Advanced",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.86,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "level-words-last",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Advanced Residential Estimating": {
+   "title": "Residential Estimating Advanced",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.86,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "level-words-last",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Air Conditioning And Refrigeration Mechanics": {
+   "title": "Air Conditioning and Refrigeration Mechanics",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Air Conditioning And Refrigeration Principles And Practices-First Semester": {
+   "title": "Air Conditioning and Refrigeration Principles and Practices 1",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.75,
+   "note": "'First Semester' was read as a course level and rendered as the numeral 1, rather than stripped as a cohort note.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "arabic-level-numerals",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Air Conditioning Project Management": {
+   "title": "Air Conditioning Project Management",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Air Conditioning System Principles And Practices": {
+   "title": "Air Conditioning System Principles and Practices",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ]
+  },
+  "Credit by Exam - Air Conditioning and Refrigeration Principles - Second Semester": {
+   "title": "Air Conditioning and Refrigeration Principles 2",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.75,
+   "note": "The 'Second Semester' suffix is read as course level 2 in the LATTC sequence, and the hint's dangling semester phrase was restyled to that numeral; verify against the COCI title.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses",
+    "arabic-level-numerals"
+   ]
+  },
+  "Credit by Exam - Air Conditioning and Refrigeration Principles and Practices - Third Semester": {
+   "title": "Air Conditioning and Refrigeration Principles and Practices 3",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.75,
+   "note": "The 'Third Semester' suffix is read as course level 3 in the LATTC sequence; verify against the COCI title.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses",
+    "arabic-level-numerals"
+   ]
+  },
+  "Credit by Exam - Alternating Current Practices": {
+   "title": "Alternating Current Practices",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.9,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ]
+  },
+  "Credit by Exam - Applications Of Electrical And Electronics Devices": {
+   "title": "Applications of Electrical and Electronics Devices",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ]
+  },
+  "Credit by Exam - Applied Blueprint Reading": {
+   "title": "Applied Blueprint Reading",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.9,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ]
+  },
+  "Credit by Exam - Applied Calculations and Measurements": {
+   "title": "Applied Calculations and Measurements",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.9,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ]
+  },
+  "Credit by Exam - Applied Mathematics I": {
+   "title": "Applied Mathematics 1",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses",
+    "arabic-level-numerals"
+   ]
+  },
+  "Credit by Exam - Applied Mathematics II": {
+   "title": "Applied Mathematics 2",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses",
+    "arabic-level-numerals"
+   ]
+  },
+  "Credit by Exam - Applied Refrigeration And Air Conditioning Principles": {
+   "title": "Applied Refrigeration and Air Conditioning Principles",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ]
+  },
+  "Credit by Exam - Architectural Design I": {
+   "title": "Architectural Design 1",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.9,
+   "note": "Joins the existing house family 'Architectural Design 1'.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses",
+    "arabic-level-numerals",
+    "join-when-likely-one"
+   ]
+  },
+  "Credit by Exam - Architectural Design II": {
+   "title": "Architectural Design 2",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses",
+    "arabic-level-numerals"
+   ]
+  },
+  "Credit by Exam - Architectural Drawing I": {
+   "title": "Architectural Drawing 1",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.9,
+   "note": "Joins the existing house family 'Architectural Drawing 1'.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses",
+    "arabic-level-numerals",
+    "join-when-likely-one"
+   ]
+  },
+  "Credit by Exam - Architectural Drawing II": {
+   "title": "Architectural Drawing 2",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses",
+    "arabic-level-numerals"
+   ]
+  },
+  "Credit by Exam - Architectural Drawing III": {
+   "title": "Architectural Drawing 3",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses",
+    "arabic-level-numerals"
+   ]
+  },
+  "Credit by Exam - Architectural Drawing IV": {
+   "title": "Architectural Drawing 4",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "Cx mechanism stripped and Roman IV changed to 4. This is a distinct level from the house title Architectural Drawing 1.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "arabic-level-numerals",
+    "mechanism-collapses",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Backflow Prevention Devices": {
+   "title": "Backflow Prevention Devices",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.78,
+   "note": "Joins the house title Backflow Prevention Devices (AWWA). This row is a local LATTC course Cx, so the issuer is CCC; review whether the house record is the AWWA industry credential, which Rule 8c-2 would keep separate.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c",
+    "Rule 8c"
+   ]
+  },
+  "Credit by Exam - Basic Blueprint Reading And Core Construction Skills": {
+   "title": "Basic Blueprint Reading and Core Construction Skills",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.9,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Basic Blueprints And Drawings": {
+   "title": "Basic Blueprints and Drawings",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.9,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Basic Diagram And Circuit Practices": {
+   "title": "Basic Diagram and Circuit Practices",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.9,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Basic House Construction": {
+   "title": "Basic House Construction",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.9,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Basic Plumbing Principles And Practices": {
+   "title": "Basic Plumbing Principles and Practices",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.9,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Basic Programmable Logic Controls (Plc)": {
+   "title": "Basic Programmable Logic Controls (PLC)",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Basic Wiring Practices": {
+   "title": "Basic Wiring Practices",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.9,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Blueprint Reading And Estimating": {
+   "title": "Blueprint Reading and Estimating",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Blueprint Reading And Estimating I": {
+   "title": "Blueprint Reading and Estimating 1",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.8,
+   "note": "Kept apart from the unnumbered Blueprint Reading and Estimating because LATTC may list them as separate courses. A curator should confirm whether they are the same course.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "arabic-level-numerals",
+    "mechanism-collapses",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Blueprint Reading I": {
+   "title": "Blueprint Reading 1",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "Joins the existing house title Blueprint Reading 1, which already carries CCC as an issuer.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "arabic-level-numerals",
+    "brand-family",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Blueprint Reading II": {
+   "title": "Blueprint Reading 2",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.85,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "arabic-level-numerals",
+    "join-when-likely-one",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Building Codes I: International Residential Code (Irc)": {
+   "title": "Building Codes 1: International Residential Code (IRC)",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "arabic-level-numerals",
+    "mechanism-collapses",
+    "Rule 5c",
+    "Rule 8c"
+   ]
+  },
+  "Credit by Exam - Building Codes Ii: International Residential Code (Irc)": {
+   "title": "Building Codes 2: International Residential Code (IRC)",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "arabic-level-numerals",
+    "mechanism-collapses",
+    "Rule 5c",
+    "Rule 8c"
+   ]
+  },
+  "Credit by Exam - Building Construction Specialties": {
+   "title": "Building Construction Specialties",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ]
+  },
+  "Credit by Exam - Building Estimating I": {
+   "title": "Building Estimating 1",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "Roman numeral level changed to an Arabic numeral.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals"
+   ]
+  },
+  "Credit by Exam - Building Estimating II": {
+   "title": "Building Estimating 2",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "Roman numeral level changed to an Arabic numeral.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals"
+   ]
+  },
+  "Credit by Exam - CAD For Architects": {
+   "title": "CAD for Architects",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Cadd For Building": {
+   "title": "CADD for Building",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.86,
+   "note": "The catalog's 'Cadd' is restored to the acronym CADD.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Cadd For Sustainable Landscape Design": {
+   "title": "CADD for Sustainable Landscape Design",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.86,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Cadd For Sustainable Landscape Design bldgctq": {
+   "title": "CADD for Sustainable Landscape Design",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.8,
+   "note": "The trailing 'bldgctq' looks like an internal code and was dropped. The row joins its twin title. The hint kept the noise, so it was set aside.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "Rule 1",
+    "join-when-likely-one"
+   ]
+  },
+  "Credit by Exam - Cadd Laboratory": {
+   "title": "CADD Laboratory",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.84,
+   "note": "A generic lab course title. 'Cadd' is restored to the acronym CADD.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Calculations And Measurement For Water Technology Programs": {
+   "title": "Calculations and Measurement for Water Technology Programs",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Calculations And Measurement For Woodworking Students I": {
+   "title": "Calculations and Measurement for Woodworking Students 1",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals"
+   ]
+  },
+  "Credit by Exam - Calculations And Measurement For Woodworking Students II": {
+   "title": "Calculations and Measurement for Woodworking Students 2",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals"
+   ]
+  },
+  "Credit by Exam - Carpentry And Construction For Renewable Energy Installers": {
+   "title": "Carpentry and Construction for Renewable Energy Installers",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Collection Systems, Routing, And Management": {
+   "title": "Collection Systems, Routing, and Management",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Commercial Wiring And Practices": {
+   "title": "Commercial Wiring and Practices",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.87,
+   "note": "Kept apart from the house family 'Commercial and Industrial Wiring' because that course covers a broader scope.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ]
+  },
+  "Credit by Exam - Compression Systems Of Refrigeration": {
+   "title": "Compression Systems of Refrigeration",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Computer Assisted Estimating I": {
+   "title": "Computer Assisted Estimating 1",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "Mechanism phrase stripped; Roman I becomes Arabic 1 (hint mended).",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals",
+    "mechanism-collapses"
+   ]
+  },
+  "Credit by Exam - Computer Assisted Estimating II": {
+   "title": "Computer Assisted Estimating 2",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "Mechanism phrase stripped; Roman II becomes Arabic 2 (hint mended).",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals",
+    "mechanism-collapses"
+   ]
+  },
+  "Credit by Exam - Computer-Aided Design For Architecture I": {
+   "title": "Computer-Aided Design for Architecture 1",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.87,
+   "note": "Mechanism stripped, 'For' lower-cased, Roman I to Arabic 1; no CCN/C-ID verified.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals",
+    "mechanism-collapses"
+   ]
+  },
+  "Credit by Exam - Computers For Designers": {
+   "title": "Computers for Designers",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "Mechanism stripped; title-case fix on 'for'.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ]
+  },
+  "Credit by Exam - Concrete Construction": {
+   "title": "Concrete Construction",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.92,
+   "note": "Joins existing CCC house family Concrete Construction.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "brand-family",
+    "mechanism-collapses"
+   ]
+  },
+  "Credit by Exam - Conduit Bending And Calculations": {
+   "title": "Conduit Bending and Calculations",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "Mechanism stripped; title-case fix on 'and'.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ]
+  },
+  "Credit by Exam - Conduit Bending Laboratory": {
+   "title": "Conduit Bending Laboratory",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "Mechanism stripped; kept separate from the lecture course (distinct course).",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ]
+  },
+  "Credit by Exam - Construction I": {
+   "title": "Construction 1",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.8,
+   "note": "Local LATTC course title is terse; Roman I to Arabic 1; COCI lookup could sharpen subject.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals",
+    "mechanism-collapses"
+   ]
+  },
+  "Credit by Exam - Construction II": {
+   "title": "Construction 2",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.8,
+   "note": "Local LATTC course title is terse; Roman II to Arabic 2.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals",
+    "mechanism-collapses"
+   ]
+  },
+  "Credit by Exam - Construction Ia": {
+   "title": "Construction 1A",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.78,
+   "note": "Ia read as course section 1A; kept distinct from Construction 1 pending COCI check.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals",
+    "mechanism-collapses"
+   ]
+  },
+  "Credit by Exam - Construction Ib": {
+   "title": "Construction 1B",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.78,
+   "note": "Ib read as course section 1B; kept distinct pending COCI check.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals",
+    "mechanism-collapses"
+   ]
+  },
+  "Credit by Exam - Construction Ic": {
+   "title": "Construction 1C",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.78,
+   "note": "Ic read as course section 1C; kept distinct pending COCI check.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals",
+    "mechanism-collapses"
+   ]
+  },
+  "Credit by Exam - Construction Materials": {
+   "title": "Construction Materials",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "Mechanism stripped; not folded into CTCNC 'Materials of Construction' (apprenticeship course, different issuer basis).",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ]
+  },
+  "Credit by Exam - Construction Wiring Principles And Practices": {
+   "title": "Construction Wiring Principles and Practices",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "Mechanism stripped; title-case fix on 'and'.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ]
+  },
+  "Credit by Exam - Contract's License Law": {
+   "title": "Contractor's License Law",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.75,
+   "note": "'Contract's' read as typo for Contractor's (LATTC course on contractor licensing law); verify against COCI.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ]
+  },
+  "Credit by Exam - Cooling Towers, Evaporative Condensers And Chemical Treatment": {
+   "title": "Cooling Towers, Evaporative Condensers and Chemical Treatment",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.9,
+   "note": "Mechanism stripped and 'And' lower-cased; LATTC course title used, no CCN/C-ID known.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c",
+    "Rule 1"
+   ]
+  },
+  "Credit by Exam - Directed Study - Welding Gas And Electric": {
+   "title": "Welding Gas and Electric",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.75,
+   "note": "'Directed Study' is a course-format label, so it is dropped to leave the subject; verify against the LATTC COCI title.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c",
+    "Rule 1"
+   ]
+  },
+  "Credit by Exam - Directed Study, Electrical Construction And Maintenance(Lab)": {
+   "title": "Electrical Construction and Maintenance Lab",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.75,
+   "note": "'Directed Study' format label dropped; this converges with its punctuation twin; verify against the LATTC COCI title.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "mechanism-collapses",
+    "join-when-likely-one",
+    "Rule 5c",
+    "Rule 1"
+   ]
+  },
+  "Credit by Exam - Directed Study,Electrical Construction And Maintenance (Lab)": {
+   "title": "Electrical Construction and Maintenance Lab",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.75,
+   "note": "Whitespace twin of the other Directed Study electrical lab row; same title; 'Directed Study' dropped.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "mechanism-collapses",
+    "join-when-likely-one",
+    "Rule 5c",
+    "Rule 1"
+   ]
+  },
+  "Credit by Exam - Directed Study-Plumbing": {
+   "title": "Plumbing",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.7,
+   "note": "'Directed Study' format label dropped, leaving only a broad subject; check the LATTC course title for a fuller name.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c",
+    "Rule 1"
+   ]
+  },
+  "Credit by Exam - Drivers License Preparation (Class \"B\")": {
+   "title": "Driver's License Preparation (Class B)",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.82,
+   "note": "Local prep course credit, kept apart from the DMV CDL credential per Rule 8c-2; apostrophe and quotes normalized.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c",
+    "Rule 8c"
+   ]
+  },
+  "Credit by Exam - Electric Motor Control I": {
+   "title": "Electric Motor Control 1",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "arabic-level-numerals",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Electric Motor Control II": {
+   "title": "Electric Motor Control 2",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "arabic-level-numerals",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Electric Welding I": {
+   "title": "Electric Welding 1",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "arabic-level-numerals",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Electric Welding II": {
+   "title": "Electric Welding 2",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "arabic-level-numerals",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Electric Welding III": {
+   "title": "Electric Welding 3",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "arabic-level-numerals",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Electrical Code Calculations": {
+   "title": "Electrical Code Calculations",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.9,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Electrical Codes And Ordinances I": {
+   "title": "Electrical Codes and Ordinances 1",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "arabic-level-numerals",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Electrical Codes And Ordinances II": {
+   "title": "Electrical Codes and Ordinances 2",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "arabic-level-numerals",
+    "Rule 5c"
+   ]
+  },
+  "Credit by Exam - Electrical Construction Wiring Techniques": {
+   "title": "Electrical Construction Wiring Techniques",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.9,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
    ]
   },
   "ESOL 505 Advanced Reading and Writing for College Preparation": {
@@ -182,6 +1625,14 @@
     "join-when-likely-one",
     "Rule 5c"
    ]
+  },
+  "WST 110 - Wastewater Treatment 1": {
+   "title": "Wastewater Treatment I",
+   "issuer": "California Community Colleges",
+   "via": "identity",
+   "confidence": 0.8,
+   "note": "Rule 5c: the college's own title for WST 110; issuer = CCC.",
+   "procedure": "course-identity"
   },
   "WST 235 Advanced Water Treatment Operator - CA-NV American Waterworks Association Advanced Water Treatment Operator Grade III Level Certification": {
    "title": "Water Treatment Operator Grade 3 Advanced",

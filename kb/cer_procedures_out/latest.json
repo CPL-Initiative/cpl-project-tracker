@@ -1,13 +1,13 @@
 {
  "_about": "The CER procedures run (kb/_cer_procedures.py): what each procedure settled and held, and the titles that need a person. A pre-fill no reason holds saves under its procedure (Open Asks Sheet 94 card 2); a held one pre-fills the tab and waits for a person.",
- "_generated_at": "2026-12-11T00:48:37Z",
+ "_generated_at": "2026-12-12T01:01:55Z",
  "procedures_hash": "75e72fb99f8c",
- "queue": 18,
+ "queue": 352,
  "saved_not_folded": 0,
- "waiting": 18,
- "proposed": 14,
- "needs_you_count": 18,
- "not_yet_asked": 0,
+ "waiting": 352,
+ "proposed": 106,
+ "needs_you_count": 46,
+ "not_yet_asked": 242,
  "fold_held": 0,
  "procedures": [
   {
@@ -21,7 +21,7 @@
     "words": "it would be helpful to have a procedure that pre-seeds the common exhibit titles and issuing agencies -- all the APs should be an easy win, right?",
     "skill": "Rule 5d"
    },
-   "settled": 0,
+   "settled": 2,
    "held": 2,
    "sample": []
   },
@@ -111,9 +111,18 @@
     "words": "Sam's Cx procedure: CCN title, then C-ID, then the course's own title",
     "skill": "Rule 5c"
    },
-   "settled": 0,
-   "held": 9,
-   "sample": []
+   "settled": 64,
+   "held": 37,
+   "sample": [
+    [
+     "CULAR 90 Credit By Exam",
+     "Introduction to Culinary Skills & Principles"
+    ],
+    [
+     "WST 110 - Wastewater Treatment 1",
+     "Wastewater Treatment I"
+    ]
+   ]
   },
   {
    "id": "high-school-rop",
@@ -172,8 +181,8 @@
     "words": "level words move to the end of the title",
     "skill": "Rule 5g"
    },
-   "settled": 0,
-   "held": 1,
+   "settled": 2,
+   "held": 3,
    "sample": []
   },
   {
@@ -202,8 +211,8 @@
     "words": "Many exhibits use I, II, III and I skipped adjusting some of those to 1,2,3 for consistency.",
     "skill": "Rule 5h"
    },
-   "settled": 0,
-   "held": 2,
+   "settled": 25,
+   "held": 12,
    "sample": []
   },
   {
@@ -232,8 +241,8 @@
     "words": "the credential-merge doctrine: what folds and what stays distinct",
     "skill": "Rule 8c"
    },
-   "settled": 0,
-   "held": 2,
+   "settled": 38,
+   "held": 19,
    "sample": []
   },
   {
@@ -247,8 +256,8 @@
     "words": "it is better to over merge and give faculty the chance to pull them out rather than the other way around. It's easier to respond to a decision than to make one.",
     "skill": null
    },
-   "settled": 0,
-   "held": 4,
+   "settled": 2,
+   "held": 8,
    "sample": []
   },
   {
@@ -261,13 +270,75 @@
     "date": "2026-10-18",
     "words": "have you classify and complete common exhibit titles"
    },
-   "settled": 0,
-   "held": 18,
-   "sample": []
+   "settled": 62,
+   "held": 46,
+   "sample": [
+    [
+     "Credit by Exam - Acetylene Welding, Cutting And Brazing",
+     "Acetylene Welding, Cutting and Brazing"
+    ],
+    [
+     "Credit by Exam - Advanced Residential Construction",
+     "Residential Construction Advanced"
+    ],
+    [
+     "Credit by Exam - Advanced Residential Estimating",
+     "Residential Estimating Advanced"
+    ],
+    [
+     "Credit by Exam - Air Conditioning And Refrigeration Mechanics",
+     "Air Conditioning and Refrigeration Mechanics"
+    ],
+    [
+     "Credit by Exam - Air Conditioning Project Management",
+     "Air Conditioning Project Management"
+    ]
+   ]
   }
  ],
- "classifier_run": null,
+ "classifier_run": {
+  "ran": true,
+  "reason": "ran: 6 calls answered",
+  "at": "2026-12-12T01:01:55Z",
+  "offered": 332,
+  "asked": 90,
+  "calls": 6,
+  "answered": 6,
+  "titles_answered": 90,
+  "error_count": 0,
+  "first_error": null,
+  "errors": [],
+  "cost_usd": 1.94,
+  "spend": {
+   "estimate_usd": 34.96,
+   "limit_usd": 40.0,
+   "calls_priced": 6,
+   "asked": 90,
+   "remaining": 242,
+   "ceiling_usd": 40.0,
+   "charge_usd": 1.93689,
+   "in_flight_usd": -0.0,
+   "stopped": false,
+   "sent": 6,
+   "posts_held": 0
+  }
+ },
  "needs_you": [
+  {
+   "raw_title": "COMM C1000: Public Speaking - Credit by Exam (ACE CR)",
+   "why": "the classifier is unsure (0.80)",
+   "proposal": {
+    "title": "Introduction to Public Speaking",
+    "issuer": "California Community Colleges",
+    "confidence": 0.8,
+    "note": "Title anchored to CCN COMM C1000 (Introduction to Public Speaking). A house family 'Public Speaking' exists and could be a merge target. The '(ACE CR)' and mechanism phrasing were stripped."
+   },
+   "colleges": [
+    "Moreno Valley College",
+    "Norco College",
+    "Riverside City College"
+   ]
+  },
   {
    "raw_title": "Adult Nursing Laboratory Military CPL",
    "why": "the classifier is unsure (0.75)",
@@ -295,6 +366,71 @@
    ]
   },
   {
+   "raw_title": "CJ G064N",
+   "why": "the classifier is unsure (0.50)",
+   "proposal": {
+    "title": "Criminal Justice (CJ G064N)",
+    "issuer": "California Community Colleges",
+    "confidence": 0.5,
+    "note": "Code-only title. The Golden West College COCI title for CJ G064N was not available, so this falls back to <Discipline> (<code>). The hint's code-only title was set aside. Look up the course title."
+   },
+   "colleges": [
+    "Golden West College"
+   ]
+  },
+  {
+   "raw_title": "COSM G021N",
+   "why": "the classifier is unsure (0.50)",
+   "proposal": {
+    "title": "Cosmetology (COSM G021N)",
+    "issuer": "California Community Colleges",
+    "confidence": 0.5,
+    "note": "Code-only Golden West noncredit cosmetology course. The COCI title was unavailable, so this uses the discipline + code fallback. Look up the course title."
+   },
+   "colleges": [
+    "Golden West College"
+   ]
+  },
+  {
+   "raw_title": "COSM G022N",
+   "why": "the classifier is unsure (0.50)",
+   "proposal": {
+    "title": "Cosmetology (COSM G022N)",
+    "issuer": "California Community Colleges",
+    "confidence": 0.5,
+    "note": "Code-only Golden West noncredit cosmetology course. The COCI title was unavailable, so this uses the discipline + code fallback. Look up the course title."
+   },
+   "colleges": [
+    "Golden West College"
+   ]
+  },
+  {
+   "raw_title": "COSM G023N",
+   "why": "the classifier is unsure (0.50)",
+   "proposal": {
+    "title": "Cosmetology (COSM G023N)",
+    "issuer": "California Community Colleges",
+    "confidence": 0.5,
+    "note": "Code-only Golden West noncredit cosmetology course. The COCI title was unavailable, so this uses the discipline + code fallback. Look up the course title."
+   },
+   "colleges": [
+    "Golden West College"
+   ]
+  },
+  {
+   "raw_title": "COSM G024N",
+   "why": "the classifier is unsure (0.50)",
+   "proposal": {
+    "title": "Cosmetology (COSM G024N)",
+    "issuer": "California Community Colleges",
+    "confidence": 0.5,
+    "note": "Code-only Golden West noncredit cosmetology course. The COCI title was unavailable, so this uses the discipline + code fallback. Look up the course title."
+   },
+   "colleges": [
+    "Golden West College"
+   ]
+  },
+  {
    "raw_title": "California Department of Insurance Variable Life and Annuity",
    "why": "the classifier is unsure (0.80)",
    "proposal": {
@@ -305,6 +441,292 @@
    },
    "colleges": [
     "Los Angeles Pierce College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - (O.S.H.A.) Safety Standards: Construction & Industry",
+   "why": "the classifier is unsure (0.80)",
+   "proposal": {
+    "title": "OSHA Safety Standards: Construction and Industry",
+    "issuer": "California Community Colleges",
+    "confidence": 0.8,
+    "note": "This is a local LATTC course exam, kept apart from the OSHA outreach cards, so the issuer is CCC rather than OSHA. The hint's punctuation was cleaned up."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Advance Layout And Procedures",
+   "why": "the classifier is unsure (0.78)",
+   "proposal": {
+    "title": "Layout and Procedures Advanced",
+    "issuer": "California Community Colleges",
+    "confidence": 0.78,
+    "note": "Read 'Advance' as 'Advanced' and moved the level word to the end. The subject area (likely carpentry or construction) is unclear."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Advanced Programmable Controllers",
+   "why": "the classifier is unsure (0.80)",
+   "proposal": {
+    "title": "Programmable Controllers Advanced",
+    "issuer": "California Community Colleges",
+    "confidence": 0.8,
+    "note": "Level word moved to the end. This may be the same course as the house family 'Programmable Logic Controllers Advanced'; a curator could merge them."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Air Conditioning And Refrigeration Principles And Practices-First Semester",
+   "why": "the classifier is unsure (0.75)",
+   "proposal": {
+    "title": "Air Conditioning and Refrigeration Principles and Practices 1",
+    "issuer": "California Community Colleges",
+    "confidence": 0.75,
+    "note": "'First Semester' was read as a course level and rendered as the numeral 1, rather than stripped as a cohort note."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Air Conditioning and Refrigeration Principles - Second Semester",
+   "why": "the classifier is unsure (0.75)",
+   "proposal": {
+    "title": "Air Conditioning and Refrigeration Principles 2",
+    "issuer": "California Community Colleges",
+    "confidence": 0.75,
+    "note": "The 'Second Semester' suffix is read as course level 2 in the LATTC sequence, and the hint's dangling semester phrase was restyled to that numeral; verify against the COCI title."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Air Conditioning and Refrigeration Principles and Practices - Third Semester",
+   "why": "the classifier is unsure (0.75)",
+   "proposal": {
+    "title": "Air Conditioning and Refrigeration Principles and Practices 3",
+    "issuer": "California Community Colleges",
+    "confidence": 0.75,
+    "note": "The 'Third Semester' suffix is read as course level 3 in the LATTC sequence; verify against the COCI title."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Backflow Prevention Devices",
+   "why": "the classifier is unsure (0.78)",
+   "proposal": {
+    "title": "Backflow Prevention Devices",
+    "issuer": "California Community Colleges",
+    "confidence": 0.78,
+    "note": "Joins the house title Backflow Prevention Devices (AWWA). This row is a local LATTC course Cx, so the issuer is CCC; review whether the house record is the AWWA industry credential, which Rule 8c-2 would keep separate."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Blueprint Reading And Estimating I",
+   "why": "the classifier is unsure (0.80)",
+   "proposal": {
+    "title": "Blueprint Reading and Estimating 1",
+    "issuer": "California Community Colleges",
+    "confidence": 0.8,
+    "note": "Kept apart from the unnumbered Blueprint Reading and Estimating because LATTC may list them as separate courses. A curator should confirm whether they are the same course."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Blueprint Reading II",
+   "why": "a merge would join two issuers (California Community Colleges; the reference has Carpenters Training Committee for Northern California (CTCNC))",
+   "proposal": {
+    "title": "Blueprint Reading 2",
+    "issuer": "California Community Colleges",
+    "confidence": 0.85,
+    "note": ""
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Cadd For Sustainable Landscape Design bldgctq",
+   "why": "the classifier is unsure (0.80)",
+   "proposal": {
+    "title": "CADD for Sustainable Landscape Design",
+    "issuer": "California Community Colleges",
+    "confidence": 0.8,
+    "note": "The trailing 'bldgctq' looks like an internal code and was dropped. The row joins its twin title. The hint kept the noise, so it was set aside."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Cadd Laboratory",
+   "why": "the classifier is unsure (0.84)",
+   "proposal": {
+    "title": "CADD Laboratory",
+    "issuer": "California Community Colleges",
+    "confidence": 0.84,
+    "note": "A generic lab course title. 'Cadd' is restored to the acronym CADD."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Construction I",
+   "why": "the classifier is unsure (0.80)",
+   "proposal": {
+    "title": "Construction 1",
+    "issuer": "California Community Colleges",
+    "confidence": 0.8,
+    "note": "Local LATTC course title is terse; Roman I to Arabic 1; COCI lookup could sharpen subject."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Construction II",
+   "why": "the classifier is unsure (0.80)",
+   "proposal": {
+    "title": "Construction 2",
+    "issuer": "California Community Colleges",
+    "confidence": 0.8,
+    "note": "Local LATTC course title is terse; Roman II to Arabic 2."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Construction Ia",
+   "why": "the classifier is unsure (0.78)",
+   "proposal": {
+    "title": "Construction 1A",
+    "issuer": "California Community Colleges",
+    "confidence": 0.78,
+    "note": "Ia read as course section 1A; kept distinct from Construction 1 pending COCI check."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Construction Ib",
+   "why": "the classifier is unsure (0.78)",
+   "proposal": {
+    "title": "Construction 1B",
+    "issuer": "California Community Colleges",
+    "confidence": 0.78,
+    "note": "Ib read as course section 1B; kept distinct pending COCI check."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Construction Ic",
+   "why": "the classifier is unsure (0.78)",
+   "proposal": {
+    "title": "Construction 1C",
+    "issuer": "California Community Colleges",
+    "confidence": 0.78,
+    "note": "Ic read as course section 1C; kept distinct pending COCI check."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Contract's License Law",
+   "why": "the classifier is unsure (0.75)",
+   "proposal": {
+    "title": "Contractor's License Law",
+    "issuer": "California Community Colleges",
+    "confidence": 0.75,
+    "note": "'Contract's' read as typo for Contractor's (LATTC course on contractor licensing law); verify against COCI."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Directed Study - Welding Gas And Electric",
+   "why": "the classifier is unsure (0.75)",
+   "proposal": {
+    "title": "Welding Gas and Electric",
+    "issuer": "California Community Colleges",
+    "confidence": 0.75,
+    "note": "'Directed Study' is a course-format label, so it is dropped to leave the subject; verify against the LATTC COCI title."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Directed Study, Electrical Construction And Maintenance(Lab)",
+   "why": "the classifier is unsure (0.75)",
+   "proposal": {
+    "title": "Electrical Construction and Maintenance Lab",
+    "issuer": "California Community Colleges",
+    "confidence": 0.75,
+    "note": "'Directed Study' format label dropped; this converges with its punctuation twin; verify against the LATTC COCI title."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Directed Study,Electrical Construction And Maintenance (Lab)",
+   "why": "the classifier is unsure (0.75)",
+   "proposal": {
+    "title": "Electrical Construction and Maintenance Lab",
+    "issuer": "California Community Colleges",
+    "confidence": 0.75,
+    "note": "Whitespace twin of the other Directed Study electrical lab row; same title; 'Directed Study' dropped."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Directed Study-Plumbing",
+   "why": "the classifier is unsure (0.70)",
+   "proposal": {
+    "title": "Plumbing",
+    "issuer": "California Community Colleges",
+    "confidence": 0.7,
+    "note": "'Directed Study' format label dropped, leaving only a broad subject; check the LATTC course title for a fuller name."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Drivers License Preparation (Class \"B\")",
+   "why": "the classifier is unsure (0.82)",
+   "proposal": {
+    "title": "Driver's License Preparation (Class B)",
+    "issuer": "California Community Colleges",
+    "confidence": 0.82,
+    "note": "Local prep course credit, kept apart from the DMV CDL credential per Rule 8c-2; apostrophe and quotes normalized."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
    ]
   },
   {
