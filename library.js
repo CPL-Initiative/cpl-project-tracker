@@ -2652,6 +2652,43 @@
       .replace(/&([a-z]+);/gi, function (m, n) { var v = SIERRA_ENT[n.toLowerCase()]; return v === undefined ? m : v; });
     return body.split("\n").map(function (l) { return l.replace(/\s+/g, " ").trim(); }).filter(Boolean).join("\n");
   }
+  // A page past SIERRA_MAX whose words must stay as written is read in parts at its own h2 and h3 headings (Sam,
+  // Open Asks Sheet 201 card 2, 2026-12-12): each part is whole sections, none past SIERRA_MAX when no one section
+  // is, and the parts joined are the page's words unchanged. The same rule as cpl-chat's libraryParts;
+  // tests/library_split_long_verbatim.test.js holds the two to one answer. No h2 or h3: one part, the whole text.
+  var SIERRA_MARK = "\u0001";
+  function sierraParts(html, max) {
+    max = max || SIERRA_MAX;
+    var body = String(html || "")
+      .replace(/<!-- cpl-public-header:start[\s\S]*?<!-- cpl-public-header:end -->/g, " ")
+      .replace(/<header\b[^>]*\bclass="cplh"[\s\S]*?<\/header>/gi, " ")
+      .replace(/<!-- cpl-library-check:[\s\S]*?<!-- \/cpl-library-check -->/g, " ")
+      .replace(/<(head|script|style|svg|nav|noscript|template)\b[\s\S]*?<\/\1>/gi, " ")
+      .replace(/<!--[\s\S]*?-->/g, " ")
+      .replace(/<h([23])\b/gi, "\n" + SIERRA_MARK + "$1<h$1")
+      .replace(/<\/(p|div|li|h[1-6]|tr|section|article|td|th)>/gi, "$& \n")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&#(\d+);/g, function (_m, n) { return String.fromCodePoint(Number(n)); })
+      .replace(/&#x([0-9a-f]+);/gi, function (_m, n) { return String.fromCodePoint(parseInt(n, 16)); })
+      .replace(/&([a-z]+);/gi, function (m, n) { var v = SIERRA_ENT[n.toLowerCase()]; return v === undefined ? m : v; });
+    var blocks = [{ level: 0, heading: "", lines: [] }];
+    body.split("\n").forEach(function (l) {
+      var mark = l.indexOf(SIERRA_MARK) === 0 ? l.charAt(1) : "";
+      if (mark) l = l.slice(2);
+      l = l.replace(/\s+/g, " ").trim();
+      if (mark) { blocks.push({ level: +mark, heading: l, lines: l ? [l] : [] }); return; }
+      if (l) blocks[blocks.length - 1].lines.push(l);
+    });
+    blocks = blocks.filter(function (b) { return b.level || b.lines.length; });
+    var headings = [], parts = [];
+    blocks.forEach(function (b) {
+      var text = b.lines.join("\n"), cur = parts[parts.length - 1];
+      if (cur && (!text || !cur.text || cur.text.length + 1 + text.length <= max)) cur.text += cur.text && text ? "\n" + text : text;
+      else parts.push(cur = { text: text, start: b.heading });
+      if (b.level && b.heading) headings.push({ level: b.level, text: b.heading, part: parts.length - 1 });
+    });
+    return { headings: headings, parts: parts };
+  }
   // Fix 2: the card's check reads the draft whole. The frame runs no script, so a tabbed page shows
   // every panel and every tab is checked; it adds the WCAG 2.2 target size (24 by 24, the rule
   // npm run a11y applies, with its inline-link exception) and Sierra's count.
@@ -2710,9 +2747,24 @@
     if (small) fix.push(small + (small === 1 ? " link or button is" : " links or buttons are") + " under 24 by 24px (" + smallSay + ").");
     else pass.push("every link and button at least 24px");
     if (html !== undefined) {
-      var n2 = sierraText(html).length;
-      if (n2 > SIERRA_MAX) fix.push("Sierra reads " + n2.toLocaleString("en-US") + " characters of its text; past " + SIERRA_MAX.toLocaleString("en-US") + " she skips the middle of the page. Shorten repeated wording to make room.");
-      else pass.push("Sierra reads it whole (" + n2.toLocaleString("en-US") + " of " + SIERRA_MAX.toLocaleString("en-US") + " characters)");
+      var n2 = sierraText(html).length, sp = n2 > SIERRA_MAX ? sierraParts(html) : null;
+      if (!sp) pass.push("Sierra reads it whole (" + n2.toLocaleString("en-US") + " of " + SIERRA_MAX.toLocaleString("en-US") + " characters)");
+      else if (!sp.headings.length) fix.push("Sierra reads " + n2.toLocaleString("en-US") + " characters of its text; past " + SIERRA_MAX.toLocaleString("en-US") + " she skips the middle of the page. Shorten repeated wording to make room.");
+      else {
+        // A long page with headings: Sierra reads it a part at a time, so it keeps every word (Sheet 201 card 2).
+        var big = sp.parts.filter(function (p) { return p.text.length > SIERRA_MAX; })[0];
+        var longest = Math.max.apply(null, sp.parts.map(function (p) { return p.text.length; }));
+        if (big) fix.push("Sierra reads this page a part at a time at its headings, and the section " + (big.start ? "“" + big.start + "”" : "before the first heading") + " runs " + big.text.length.toLocaleString("en-US") + " characters by itself, past " + SIERRA_MAX.toLocaleString("en-US") + ". Add a heading inside it so she reads every word.");
+        else pass.push("Sierra reads it in " + sp.parts.length + " parts at its own headings, every word (the longest " + longest.toLocaleString("en-US") + " of " + SIERRA_MAX.toLocaleString("en-US") + " characters)");
+        // The contents list: every h2 and h3 of the piece has an id a link in a nav points to.
+        var linked = {};
+        Array.prototype.forEach.call(doc.querySelectorAll('nav a[href^="#"]'), function (a) { linked[a.getAttribute("href").slice(1)] = true; });
+        var missing = Array.prototype.filter.call(doc.querySelectorAll("h2,h3"), function (h) {
+          return !h.closest("nav, header.cplh") && (h.textContent || "").trim() && !(h.id && linked[h.id]);
+        }).length;
+        if (missing) fix.push((Object.keys(linked).length ? missing + (missing === 1 ? " heading is" : " headings are") + " missing from the contents list" : "Add a contents list at the top that links each heading") + ", so a screen reader can move through a page this long.");
+        else pass.push("a contents list links each heading");
+      }
     }
     return { fix: fix, pass: pass };
   }
@@ -6272,7 +6324,7 @@
     _sharePointOnly: sharePointOnly,
     _regenWords: regenWords, _canDraftHere: canDraftHere, _pagesFolder: pagesFolder, _draftNow: draftNow, _draftSecondsLeft: draftSecondsLeft, _openDraft: openDraft,
     _checkDoc: checkDoc,
-    _sierraText: sierraText,
+    _sierraText: sierraText, _sierraParts: sierraParts,
     _requestText: requestText,
     _sourcesText: sourcesText,
     _ensureSierraBar: ensureSierraBar,
