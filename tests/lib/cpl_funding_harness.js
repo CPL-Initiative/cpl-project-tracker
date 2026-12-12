@@ -122,7 +122,8 @@ function greenSlices(el) {
 }
 function pieSlices(el) {
   const pie = el && el.querySelector(".cf-eligpie");
-  return pie ? pie.querySelectorAll("path, circle").length : -1;
+  // The four-part square (S797): one rect per condition that applies; a dashed outline marks one that does not.
+  return pie ? pie.querySelectorAll("path, circle, rect:not([stroke-dasharray])").length : -1;
 }
 
 // ── THE DRILL-IN'S PRIORITY ROWS (round 8, Sam 2026-09-29) ─────────────────
