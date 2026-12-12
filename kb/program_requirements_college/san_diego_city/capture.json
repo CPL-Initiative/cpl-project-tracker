@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 203,
  "with_closed_list": 191,
- "started": "2026-12-03T09:49:54Z",
+ "started": "2026-12-12T08:19:29Z",
  "curriqunet": {
   "catalog": 69,
   "view_prefix": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/",
@@ -36,6 +36,17 @@
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15828",
    "bound": false,
    "why": "the pinned page's heading ('C++ - Certificate of Achievement: City') does not print the program's title, or prints another award"
+  },
+  "05286": {
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15620",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "found",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15620",
+    "at_pinned_page": true
+   }
   }
  },
  "catalog_lookup": {
@@ -74,8 +85,7 @@
     "awards": [
      "coa"
     ],
-    "filed": false,
-    "unfiled": "rule B: a course-descriptions or general-education page"
+    "filed": true
    },
    {
     "control_number": "05286",
@@ -88,8 +98,7 @@
     "awards": [
      "aa"
     ],
-    "filed": false,
-    "unfiled": "rule B: a course-descriptions or general-education page"
+    "filed": true
    },
    {
     "control_number": "05287",
@@ -102,8 +111,7 @@
     "awards": [
      "aa"
     ],
-    "filed": false,
-    "unfiled": "rule B: a course-descriptions or general-education page"
+    "filed": true
    },
    {
     "control_number": "09476",
@@ -116,8 +124,7 @@
     "awards": [
      "as"
     ],
-    "filed": false,
-    "unfiled": "rule B: a course-descriptions or general-education page"
+    "filed": true
    }
   ],
   "other_programs": [
@@ -190,11 +197,11 @@
   "yield_unjudged": 0,
   "yield_refused_passing": 0,
   "found_read": {
-   "tested": 165,
+   "tested": 166,
    "right": 155,
    "wrong": 2,
-   "not_found": 8,
-   "recall": 0.939,
+   "not_found": 9,
+   "recall": 0.934,
    "wrongs": [
     {
      "control_number": "05285",
@@ -234,18 +241,17 @@
    "oracle_errors_dropped": [],
    "clears": false,
    "reads": true,
-   "bar": 94,
-   "filed": 0,
-   "unfiled": {
-    "rule B": 4
-   }
+   "bar": 93,
+   "filed": 4,
+   "unfiled": {}
   }
  },
  "loads": 1174,
- "seconds": 5476.5,
- "found": 166,
+ "seconds": 5424.7,
+ "found": 170,
  "by_method": {
-  "no_closed_list": 12,
+  "catalog_lookup": 4,
+  "no_closed_list": 8,
   "not_found": 18,
   "page_claimed": 7,
   "sitemap_page": 166
@@ -560,26 +566,59 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/san_diego_city",
-  "kept": 165,
+  "kept": 166,
   "kept_moved": 0,
-  "programs": 1,
+  "programs": 4,
   "list": [
    {
-    "control_number": "39358",
-    "title": "C++",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15828",
-    "coverage": 1.0,
+    "control_number": "05238",
+    "title": "Electronics",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15651",
+    "coverage": 0.0,
     "was_url": null,
     "was_coverage": 0.0,
-    "was_method": "not_found"
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "05286",
+    "title": "Black Studies",
+    "award": "A.A. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15620",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "05287",
+    "title": "History",
+    "award": "A.A. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15685",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "09476",
+    "title": "Geology",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15675",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    }
   ],
   "held_worse_window": [],
   "held_no_gain": [],
   "held_opens_on_list": [],
   "only": [
-   "39358"
+   "05238",
+   "05286",
+   "05287",
+   "09476"
   ],
   "not_named": [],
   "refused_passing": [],
@@ -605,6 +644,10 @@
   "05236": {
    "sha256": "844b24a5a81b6528d47653de7a792782e381720ef1aacdb1f044a735ef4cf993",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15656"
+  },
+  "05238": {
+   "sha256": "ff60f7362f5c0331604f1bb1aea65a93a5239b76370a77452456181fd046969e",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15651"
   },
   "05248": {
    "sha256": "049100aaeafd03adb6415eb01024ccb60a0e2b2413dd42aaed6c127ee530a0b7",
@@ -665,6 +708,14 @@
   "05285": {
    "sha256": "55693f530fc41f31b19ef8a10e7054faecc470f44634b502bfdb672645323cde",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15607"
+  },
+  "05286": {
+   "sha256": "335f40450066e1637dbbf4639a4d11fc052444e9558912b85a325493e5e88817",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15620"
+  },
+  "05287": {
+   "sha256": "f67d2f48f6793650336f5cb8d0e49cf52db200a19ebdc32a551d9c48501bfce5",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15685"
   },
   "05288": {
    "sha256": "215e44fa62b3c775ce9b6d942cf479e701e55788b133c1415d0a0f12d900fae6",
@@ -753,6 +804,10 @@
   "09475": {
    "sha256": "1fc1bb1dddb50845ed27bfa7432ef995e21b59e252a99c4472aa61d252192d2f",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15614"
+  },
+  "09476": {
+   "sha256": "a5a5d74b9049abc5e08f22ccb8f71fd0f7abc19d6cd21e97fb25cc985b1975b6",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15675"
   },
   "09486": {
    "sha256": "39a47f581ab8dce26ef5b25170fad51c3d25af28acdd4841e60865873f01e660",
@@ -1252,9 +1307,9 @@
   }
  },
  "staged_from": {
-  "run": "47079721352",
-  "proof": "text sha256 of 166 programs",
+  "run": "48951493431",
+  "proof": "text sha256 of 170 programs",
   "pages_loaded": 0
  },
- "run": "47108486457"
+ "run": "48961000950"
 }
