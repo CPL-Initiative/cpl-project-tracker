@@ -221,5 +221,12 @@
   "45451",
   "45553",
   "45835"
- ]
+ ],
+ "live_select": {
+  "at": "2026-12-12T08:46Z",
+  "by": "S796n night run (Supabase MCP)",
+  "query": "select count(*), count(*) filter (where control_number in ('05335','05367','13504','18271','18272','18273','22295','22322')), count(*) filter (where control_number in (the same 8) and extracted_run = 48946604660 and checked = false) from program_requirement_records where college = 'San Diego Mesa College'",
+  "result": "185 rows (177 before the load); the 8 are live, all 8 from read 48946604660, unchecked; units 05335 26, 05367 27, 13504 26, 18271 18, 18272 18, 18273 18, 22295 23, 22322 35"
+ },
+ "undo": "delete from public.program_requirement_records where college = 'San Diego Mesa College' and checked = false and control_number in ('05335', '05367', '13504', '18271', '18272', '18273', '22295', '22322');"
 }
