@@ -344,3 +344,71 @@ merged: 2 (#4629, #4633; #4633's apply rolled back). Waiting on COBIx: #4636 @ c
 green and it leaves draft. Hunt rows added: 2, updated 3, closed 2.
 
 Let go: no PR subscription, check-in or artifact watch was taken. The queue lock is released at the end.
+
+### The 09:12Z firing (1:12 AM PT, Dec 12)
+
+The night's fourth firing, still S796n: no S796 session had started. The lock was free (the 08:13Z firing released it
+at 09:08Z). Its three pull requests had moved within the half hour, and they were that firing's own, so this firing
+took them over. The dashboard run was not this firing's.
+
+Mode: single (3 PRs to land; 2,471 Active programs with no live record at 09:18Z, 40 colleges with 25 or more; 604
+lookup candidates at colleges whose lookup is on; 2 captures in flight to read; outline queue offering rereads only;
+143 hunt rows due). By count the provisional cutoff is met again. One session ran because the work a firing can do
+on those programs is runner time, not reading time: a free capture, then a paid read of what it lists. Six captures
+and two paid reads ran beside the tests without a worker.
+
+**Landed.** #4635 (the 08:13Z night section) merged on its green test. **#4636 merged at about 09:29Z** on COBIx's No
+blockers and this firing's Ready line, and **its apply 48957921204 passed.** Read live at 09:32Z: the ELL Healthcare
+Pathways record holds `regen.ready_at` 2026-12-12T09:32:23Z and the Version 3 draft's address, so Sam's Dec 9
+request reads as a ready draft on the card. Its hunt row is dropped.
+
+**Coalinga College: 2 programs inserted and 8 rows replaced, live.** Free capture 48956794219 was the first at
+Coalinga with the lookup (the filed capture was Nov 13, the oldest at a college whose lookup is on): 61 of 61 pages,
+10 programs listed. Paid read 48957742118 (`only=` the 10) filed 10 with 0 errors for $0.78. Keep-better kept all 8
+rereads (each covers its whole list, where the filed records covered 0.75 to 0.909) and restored none. Load
+48958617689 inserted 07957 Health Science: General and 43642 Communication Studies 2.0; reread 48958893443 replaced
+the 8 unchecked rows, its receipt holding each row's before-values. Live SELECT at 09:40Z: 57 rows (55 before), 10
+from the read, none checked. **#4637** (draft) carries the records and both receipts with their live read and undo.
+It stays a draft until #4634 merges, since it moves the same pinned tests.
+
+**San Diego Miramar.** Capture 48951489811 finished: 171 of 171 pages, the lookup found 14 of 22. Its preview lists
+14 to read (12 new by lookup, 2 rereads). Paid read 48957911682 (`only=` the 14, about $1 on the estimate) was sent at
+09:29Z and was in flight at the close.
+
+**Six more free captures** (work order 2, each on `claude/s796n-lookup-<college>`): Coalinga (above); North Orange
+Continuing Education 48956789559 (nothing to read: the runner's lookup self-test scored 1 of 78 where the
+per-college script reads 70 of 77, so the lookup did not search; a hunt row); Allan Hancock 48956798867, Butte
+48956803294, Irvine Valley 48956957008 and Rio Hondo 48956962026, the curriQunet catalogs last captured before
+#4437, all in flight at the close with San Diego City's 48951493431.
+
+**#4634 (San Diego Mesa's 8) did not merge.** Its test failed three times on what the 8 records move: three
+generated status files (rebuilt, `7bb5b98e`; COBIx carried its verdict), the found-pages recall pin (Mesa joins the
+colleges searched: 44 colleges, 6119 tested, 5327 right; `14d7196f`), then the lookup census's two Mesa yields
+(resolved by the filing) and the keep-better plural count (1863). PIN_STATUS
+
+**Not run:** an outline read or preparation run (the queue still offers only rereads that repeat a loaded read),
+steps 7 to 10, the other hunt rechecks. Step 5: no to-do marked done since Dec 11. Step 6: no new request.
+`kb/status/program-requirements.json` was not stamped.
+
+#### Hunt rows (09:12Z firing)
+
+| Row | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-programs-coalinga-land-waits-on-4634-s796n` (new) | #4637 takes `main` after #4634, pins the tests again, rebuilds three status files, then merges | The CPL queue (nightly) | Dec 13 |
+| `hunt-programs-noce-lookup-off-on-runner-s796n` (new) | the runner's self-test reads 1 of 78; the per-college script reads 70 of 77 | Sky (Programs) | Dec 13 |
+| `hunt-programs-s796n-lookup-captures-to-read` | Miramar's paid read 48957911682 to land; five captures to read | The CPL queue (nightly) | Dec 13 |
+| `hunt-programs-sdmesa-lookup-found-rule-b` | #4634's pins | Sky (Programs) | Dec 13 |
+| `hunt-collect-s794n-0912z-collection-steps-not-run` | the first reread by oldest read (Coalinga); no counter ranks rereads | The CPL queue (nightly) | Dec 13 |
+| `hunt-library-ell-hp-v3-record-apply-owed` (closed) | the record reads the draft as ready | | |
+
+Memory, for the next checkpoint's migration, beside the three earlier firings' rows:
+`p-first-lookup-capture-moves-pinned-tests-s796n`: "A college's first capture that carries the lookup joins the
+colleges the found-pages recall searches and moves three pinned tests and three status files; pin and rebuild in
+the land PR before its first push (#4634 took three test rounds)." `m-collection-s796n-4`: "S796n night, 09:12Z
+firing of Dec 12: the ELL Healthcare Pathways record applied (48957921204); Coalinga 2 inserted and 8 replaced
+($0.78, #4637); San Diego Miramar's read of 14 sent; five captures in flight."
+
+END_LINE
+
+Let go: no PR subscription or check-in was taken; the one background watch on the pull requests and runs expired at
+09:47Z. The queue lock is released at the end.
