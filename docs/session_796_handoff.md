@@ -190,3 +190,81 @@ Dec 11). Substantive PRs merged: 1 (#4624). Waiting on COBIx: none (#4623, #4592
 low-risk). Hunt rows added: 1, and 9 updated.
 
 Let go: no PR subscription, check-in or artifact watch was taken. The queue lock is released at the end.
+
+### The 07:12Z firing (11:12 PM PT, Dec 11)
+
+The night's second firing, still S796n: no S796 session had started. The lock was free, and the four PRs the 06:12Z
+firing left (#4592, #4623, #4625, #4626) had merged between 06:51Z and 06:52Z, so no PR was open at the start. The
+dashboard run was not this firing's (not the night's first).
+
+Mode: single (0 PRs to land; outline queue 82 gap, 34 skip, 3 done, 1 held, every offer a reread, 0 trials and 0
+index runs; 145 hunt seed rows with a recheck date of Dec 12 or earlier; 8 lookup programs to read at San Diego Mesa;
+1 open Library request; programs due for a reread not counted, no counter was found; one session because no lane had
+25 programs counted).
+
+**`main` went red at 07:27Z (issue #4630, JS tests run 48943921597 on `42a980ee`), and #4631 fixes it.**
+`tests/collect_hunts_test.py` check (7) asked for at least 40 skipped colleges in the outline queue. #4625 put the nine
+COR wave receipts on `main`, their colleges left *skip*, and 34 are skipped now; no skip is quiet. #4631
+(`fixes-main`, test-only, ready) makes the empty-read guard the queue's size (at least 100 colleges). Before:
+1 FAILED on `main`; after: all passed, with the neighboring outline and hunt tests.
+
+**Sam's Library request of Dec 9 (18:38 UTC) is drafted.** He asked on the ELL Healthcare Pathways card for links at
+the top to the Library's adult education page and the Noncredit to Credit page. Step 6's second query had listed it
+for three nights beside rows that already hold a draft, with no hunt row. **#4628** (low-risk) is the Version 3 draft
+at `library/ell-healthcare-pathways-cpl-starting-points-v3-draft/`: one line at the top links both pages; rebuilt from
+the vault source, so MAP's figures are today's (31 other lines moved; nursing assistant reads 7 exhibits at 5
+colleges, where Version 2 read 4 at 4). `npm run a11y` passes on both targets; the Library tests pass. **#4629**
+(high-risk) is the record's migration, a guarded UPDATE declared as 1 row; its guard matched 1 row live at 07:19Z.
+The public copy is untouched. The vault source is in a CPLBrain PR.
+
+**#4627: `.apply` for S795's six `cpl_memory` rows** (handoff merge order, item 2). None was live at 07:15Z; S792's
+11 are (`schema_migrations` 20261211200216), and Calbright's apply is 20261212010927. `test` is green on
+`a23f6062`; marked ready with its Ready line at 07:30Z.
+
+**San Diego Mesa (work order 2, the lookup).** Free capture 48296571260 (Dec 9, after #4437) files all 8 looked-up
+programs (05335, 05367, 13504, 18271, 18272, 18273, 22295, 22322; lookup self-test 154 of 160, 0 false). A live
+SELECT at 07:22Z shows 177 San Diego Mesa rows and none of the 8. Read **48946604660** was sent at 07:22Z on
+`claude/s796n-read-sdmesa` (cut from `main`; `step=read`, `extract=1`, `only=` the 8; a fresh capture, as the lessons
+ask), in flight at the close. Next: read its filed records, then `step=load` `only=` the 8.
+
+**Steps 6 to 11.** Step 5: no to-do marked done since Dec 11. Step 6: the two *requested* rows and the three older
+regenerate rows already hold drafts; the ELL request is the one above. Step 7: Sam's Nov 19 rule has its built row and
+no switch; nothing to do. Step 9: no open re-analysis request (the one request, Nov 9, has its done row). Step 10:
+the credential harvest last ran on Nov 15, with no row saying why; tonight's slice read Amazon Web Services, GIAC and
+IAPP with no change against the watch file, and could not read EC-Council (HTTP 403), IBM (the page returned its title
+alone), OpenAI or Anthropic (hosts outside the session's allowed list); no change, so no commit
+(`hunt-credentials-watch-not-run-since-nov-15`). Step 11: no run, as at 06:12Z (every offer repeats a loaded read).
+
+**Not run:** a reread by district, an outline preparation run, the contacts harvest (not a Sunday), VNRS's `.apply`
+(the Subjects lane's; the pointer is held by #4627). `kb/status/program-requirements.json` was not stamped.
+
+**Lanes compacted when touched:** the harvest lane's S793 Chaffey paragraph moved verbatim to `roadmap_archive_9`
+(19,507 bytes now); the Library lane's *Publish now* pointer moved to `library_lessons_archive_3` (19,966 bytes).
+
+#### Hunt rows (07:12Z firing)
+
+| Row | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-library-ell-hp-v3-record-apply-owed` (new) | #4628 and #4629 merge, then a one-line `.apply` names the migration, then a live SELECT | The CPL queue (nightly) | Dec 13 |
+| `hunt-credentials-watch-not-run-since-nov-15` (new) | step 10 not run for 27 nights; four issuers not readable from the session | The CPL queue (nightly) | Dec 13 |
+| `hunt-programs-sdmesa-lookup-found-rule-b` | read 48946604660 sent; then the load of 8 | Sky (Programs) | Dec 13 |
+| `hunt-collect-s794n-0912z-collection-steps-not-run` | this firing's steps noted; rereads by district still not run | The CPL queue (nightly) | Dec 13 |
+| `hunt-courses-cor-wave-w2-receipts-no-pr` (closed) | #4625 merged the nine receipts | | |
+| `hunt-courses-chaffey-full-read-load-owed` (closed) | #4592 merged | | |
+
+Memory, for the next checkpoint's migration, beside the 06:12Z firing's two: `p-test-floor-on-a-falling-count-s796n`:
+"A test that guards an empty read with a floor on a count collection lowers (40 skipped colleges) turns main red when
+collection works; guard the size of the list read (#4631)." `p-library-open-request-reads-like-standing-list-s796n`:
+"Step 6's regenerate query lists drafted rows beside open ones; a row with regen.requested_at and no ready_at is open
+work (Sam's Dec 9 ELL request waited three days)." `m-collection-s796n-2`: "S796n night, 07:12Z firing of Dec 12:
+main fixed again (#4631); ELL Healthcare Pathways Version 3 draft (#4628, #4629); .apply for S795's memory rows
+(#4627); San Diego Mesa's eight-program read 48946604660 sent."
+
+Mode: single (0 PRs to land, 82 outline colleges offered rereads only, 145 hunt rows due, 8 lookup programs, 1 Library
+request; programs due not counted). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost:
+~$ not measured + about $0.40 in paid reads on the estimate (8 programs at about $0.05, run in flight);
+07:12-07:40 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0 at the close (#4631 and #4628 merge
+on green). Waiting on COBIx: #4627 @ a23f6062; #4629 @ 2303d497 once its `test` is green on a fixed `main`. Hunt rows
+added: 2, updated 2, closed 2.
+
+Let go: no PR subscription, check-in or artifact watch was taken. The queue lock is released at the end.
