@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-11T16:46:07Z",
-  "session": 794,
-  "moniker": "SkyWren",
+  "written_at": "2026-12-11T19:46:54Z",
+  "session": 795,
+  "moniker": "SkyFinch",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_795_handoff.md",
+  "handoff": "docs/session_796_handoff.md",
   "next_step": {
-    "title": "Fix the merge workflow's stale-branch check",
-    "text": "One small pull request moves the merge workflow's freshen step from GitHub's behind state, which this repository never reports, to the compare count of commits behind main. Then apply Calbright's catalog records and record Chaffey's load count."
+    "title": "Apply Calbright's catalog records",
+    "text": "Apply Calbright's 2026-27 catalog records (pull request 4588) through the migration runner, then record Chaffey's load count with one live read on its receipt."
   },
   "round": {
     "_what": "The Programs job's current round of Sam's rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,10 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-11T19:45:00Z",
+      "text": "Sam's session 795 fixed the merge workflow's stale-branch check (pull request 4606) and merged the Pasadena outline requests (4568). Calbright's catalog records are not yet applied."
+    },
     {
       "at": "2026-12-11T16:45:00Z",
       "text": "Sam's session 794 fixed the red main after Chaffey's outlines loaded at 12:19Z (pull request 4591), landed the merge workflow's freshen and carry rule (4595), and fixed the sign-in code box (4599). Calbright's catalog records are not yet applied."
