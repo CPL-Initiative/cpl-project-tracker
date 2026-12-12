@@ -97,6 +97,7 @@
   "option: MAP users",
   "option: Meeting",
   "option: Note",
+  "option: Priority # attestations to review (#)",
   "option: Stage #: the Noncredit CPL Lead request",
   "option: Stage #: the held follow-up",
   "option: Stage #: the participation request",

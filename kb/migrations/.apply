@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-11_s792_cpl_memory_rows.sql
-name=s792_cpl_memory_rows
+file=kb/migrations/2026-12-11_s795_funding_nc_attestation_p2_kind.sql
+name=s795_funding_nc_attestation_p2_kind
