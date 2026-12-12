@@ -97,3 +97,14 @@ waiting on a COBIx verdict: subscribe to it only while it waits, and drop it at 
 No Conductor settings block: conductor mode was retired on 2026-11-15.
 
 Next moniker: **SkyPlover** (Session 798).
+
+## Late additions (S797, 15:46Z, emergency context line)
+
+Context hit EMERGENCY (87%) after the full checkpoint above, so this note is the only addition. Not refreshed after the checkpoint: step 12 (kb/status Progress files, skipped this run: the harvest did not move) and the vault note's last hour.
+
+- #4653 (S796 handoff) is CLOSED as superseded by this PR (Sam's go).
+- #4659: COBIx "No blockers on 3d812a3". One later commit moved the phone mark onto the white under the story, in the hero's own gold (Sam: "move sig into the text side so we eliminate the washout problem"), so it needs `test` green on its head, the Ready line, and a fresh COBIx pass. Do not push more to it.
+- After #4659 merges, apply `kb/receipts/cpl_funding_config_square_wording_2026-12-12_s797.sql`: first read the three live strings and confirm they equal the rollback's BEFORE strings (COBIx), then apply, read back, and record the post-apply `updated_at` on the receipt.
+- Sam's phone-hero rulings this hour, in order: story on the photo; fade on the right, photos 40% smaller; photo left; names start under the mark; fade to white, words in CO dark blue; all photos lean left (Valencia's face left); mark lower left, name large at the top; David framed higher; mark hangs onto the next section; then onto the text side, no glow.
+- Preview: https://claude.ai/artifact/6mz4jMGNSP4gGbNAhE5rrj
+- Let go: the check-in "Check PR 4659" (trig_01NZdYqJLEzdqjr3C9mYnFmR, 16:24Z) and the #4659 / #4660 PR subscriptions.
