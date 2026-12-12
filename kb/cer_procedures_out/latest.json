@@ -1,13 +1,13 @@
 {
  "_about": "The CER procedures run (kb/_cer_procedures.py): what each procedure settled and held, and the titles that need a person. A pre-fill no reason holds saves under its procedure (Open Asks Sheet 94 card 2); a held one pre-fills the tab and waits for a person.",
- "_generated_at": "2026-12-12T01:01:55Z",
+ "_generated_at": "2026-12-12T23:27:57Z",
  "procedures_hash": "75e72fb99f8c",
- "queue": 352,
+ "queue": 289,
  "saved_not_folded": 0,
- "waiting": 352,
- "proposed": 106,
- "needs_you_count": 46,
- "not_yet_asked": 242,
+ "waiting": 289,
+ "proposed": 130,
+ "needs_you_count": 67,
+ "not_yet_asked": 153,
  "fold_held": 0,
  "procedures": [
   {
@@ -111,18 +111,9 @@
     "words": "Sam's Cx procedure: CCN title, then C-ID, then the course's own title",
     "skill": "Rule 5c"
    },
-   "settled": 64,
-   "held": 37,
-   "sample": [
-    [
-     "CULAR 90 Credit By Exam",
-     "Introduction to Culinary Skills & Principles"
-    ],
-    [
-     "WST 110 - Wastewater Treatment 1",
-     "Wastewater Treatment I"
-    ]
-   ]
+   "settled": 69,
+   "held": 58,
+   "sample": []
   },
   {
    "id": "high-school-rop",
@@ -181,7 +172,7 @@
     "words": "level words move to the end of the title",
     "skill": "Rule 5g"
    },
-   "settled": 2,
+   "settled": 0,
    "held": 3,
    "sample": []
   },
@@ -211,8 +202,8 @@
     "words": "Many exhibits use I, II, III and I skipped adjusting some of those to 1,2,3 for consistency.",
     "skill": "Rule 5h"
    },
-   "settled": 25,
-   "held": 12,
+   "settled": 16,
+   "held": 17,
    "sample": []
   },
   {
@@ -241,8 +232,8 @@
     "words": "the credential-merge doctrine: what folds and what stays distinct",
     "skill": "Rule 8c"
    },
-   "settled": 38,
-   "held": 19,
+   "settled": 64,
+   "held": 35,
    "sample": []
   },
   {
@@ -270,28 +261,28 @@
     "date": "2026-10-18",
     "words": "have you classify and complete common exhibit titles"
    },
-   "settled": 62,
-   "held": 46,
+   "settled": 69,
+   "held": 67,
    "sample": [
     [
-     "Credit by Exam - Acetylene Welding, Cutting And Brazing",
-     "Acetylene Welding, Cutting and Brazing"
+     "Credit by Exam - Electrical Craft Helper",
+     "Electrical Craft Helper"
     ],
     [
-     "Credit by Exam - Advanced Residential Construction",
-     "Residential Construction Advanced"
+     "Credit by Exam - Electrical Mathematics I",
+     "Electrical Mathematics 1"
     ],
     [
-     "Credit by Exam - Advanced Residential Estimating",
-     "Residential Estimating Advanced"
+     "Credit by Exam - Electrical Mathematics II",
+     "Electrical Mathematics 2"
     ],
     [
-     "Credit by Exam - Air Conditioning And Refrigeration Mechanics",
-     "Air Conditioning and Refrigeration Mechanics"
+     "Credit by Exam - Elementary Circuit Practices",
+     "Elementary Circuit Practices"
     ],
     [
-     "Credit by Exam - Air Conditioning Project Management",
-     "Air Conditioning Project Management"
+     "Credit by Exam - Energy And Utility Industry Careers",
+     "Energy and Utility Industry Careers"
     ]
    ]
   }
@@ -299,8 +290,8 @@
  "classifier_run": {
   "ran": true,
   "reason": "ran: 6 calls answered",
-  "at": "2026-12-12T01:01:55Z",
-  "offered": 332,
+  "at": "2026-12-12T23:27:57Z",
+  "offered": 243,
   "asked": 90,
   "calls": 6,
   "answered": 6,
@@ -308,16 +299,16 @@
   "error_count": 0,
   "first_error": null,
   "errors": [],
-  "cost_usd": 1.94,
+  "cost_usd": 1.97,
   "spend": {
-   "estimate_usd": 34.96,
+   "estimate_usd": 35.17,
    "limit_usd": 40.0,
    "calls_priced": 6,
    "asked": 90,
-   "remaining": 242,
+   "remaining": 153,
    "ceiling_usd": 40.0,
-   "charge_usd": 1.93689,
-   "in_flight_usd": -0.0,
+   "charge_usd": 1.96941,
+   "in_flight_usd": 0.0,
    "stopped": false,
    "sent": 6,
    "posts_held": 0
@@ -724,6 +715,279 @@
     "issuer": "California Community Colleges",
     "confidence": 0.82,
     "note": "Local prep course credit, kept apart from the DMV CDL credential per Rule 8c-2; apostrophe and quotes normalized."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Energy Auditor - Residential",
+   "why": "the classifier is unsure (0.80)",
+   "proposal": {
+    "title": "Energy Auditor: Residential",
+    "issuer": "California Community Colleges",
+    "confidence": 0.8,
+    "note": "Local LATTC course title; dash punctuation normalized to a colon; kept distinct from the Residential Practices course."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Energy Auditor - Residential Practices",
+   "why": "the classifier is unsure (0.80)",
+   "proposal": {
+    "title": "Energy Auditor: Residential Practices",
+    "issuer": "California Community Colleges",
+    "confidence": 0.8,
+    "note": "Local LATTC course title; dash normalized to a colon; separate course from Energy Auditor: Residential."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Flux Cored Arc Welding",
+   "why": "the classifier is unsure (0.80)",
+   "proposal": {
+    "title": "Flux Cored Arc Welding",
+    "issuer": "California Community Colleges",
+    "confidence": 0.8,
+    "note": "Local course Cx; kept apart from the AWS-issued 'Flux Cored Arc Welding (FCAW)' family per Rule 8c-2 (industry cert vs local course exam)."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Gis Metropolitan Access Planning Systems I",
+   "why": "the classifier is unsure (0.70)",
+   "proposal": {
+    "title": "GIS Metropolitan Access Planning Systems 1",
+    "issuer": "California Community Colleges",
+    "confidence": 0.7,
+    "note": "Hint title mended: GIS acronym capitalized and Roman I made Arabic; the course name reads oddly and should be checked against LATTC's COCI title."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Heating And Air Conditioning I",
+   "why": "the classifier is unsure (0.82)",
+   "proposal": {
+    "title": "Heating and Air Conditioning 1",
+    "issuer": "California Community Colleges",
+    "confidence": 0.82,
+    "note": "Treated as an LATTC HVAC/refrigeration course (siblings are building-trades HVAC), not automotive ASE A7; Roman I made Arabic."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Heating And Air Conditioning II",
+   "why": "the classifier is unsure (0.82)",
+   "proposal": {
+    "title": "Heating and Air Conditioning 2",
+    "issuer": "California Community Colleges",
+    "confidence": 0.82,
+    "note": "Treated as an LATTC HVAC/refrigeration course, not automotive ASE A7; Roman II made Arabic."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Home Theater & Commercial Audio, Video Installation Theory",
+   "why": "the classifier is unsure (0.82)",
+   "proposal": {
+    "title": "Home Theater and Commercial Audio/Video Installation Theory",
+    "issuer": "California Community Colleges",
+    "confidence": 0.82,
+    "note": "Punctuation normalized (& to and, 'Audio, Video' read as Audio/Video); verify against LATTC course title."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Industrial Control Systems Practices A",
+   "why": "the classifier's title has a dangling word",
+   "proposal": {
+    "title": "Industrial Control Systems Practices A",
+    "issuer": "California Community Colleges",
+    "confidence": 0.82,
+    "note": "The A/B/C letters look like a sequence of separate LATTC courses, so each is kept distinct; verify against the COCI course titles."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Industrial Control Systems Practices B",
+   "why": "the classifier is unsure (0.82)",
+   "proposal": {
+    "title": "Industrial Control Systems Practices B",
+    "issuer": "California Community Colleges",
+    "confidence": 0.82,
+    "note": "The A/B/C letters look like a sequence of separate LATTC courses, so each is kept distinct; verify against the COCI course titles."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Industrial Control Systems Practices C",
+   "why": "the classifier is unsure (0.82)",
+   "proposal": {
+    "title": "Industrial Control Systems Practices C",
+    "issuer": "California Community Colleges",
+    "confidence": 0.82,
+    "note": "The A/B/C letters look like a sequence of separate LATTC courses, so each is kept distinct; verify against the COCI course titles."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Inspection-Public Works",
+   "why": "the classifier is unsure (0.78)",
+   "proposal": {
+    "title": "Inspection: Public Works",
+    "issuer": "California Community Colleges",
+    "confidence": 0.78,
+    "note": "Hint mended: the hyphen joining the two parts is rendered as a colon; verify the LATTC course title in COCI."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Installation and Plumbing Fixtures",
+   "why": "the classifier is unsure (0.75)",
+   "proposal": {
+    "title": "Installation and Plumbing Fixtures",
+    "issuer": "California Community Colleges",
+    "confidence": 0.75,
+    "note": "The wording reads oddly (possibly 'Installation of Plumbing Fixtures'); it is kept as entered pending a COCI check."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Introduction To Supply Water Technology",
+   "why": "the classifier is unsure (0.80)",
+   "proposal": {
+    "title": "Introduction to Supply Water Technology",
+    "issuer": "California Community Colleges",
+    "confidence": 0.8,
+    "note": "Kept the college's wording; the catalog title may be 'Introduction to Water Supply Technology' — verify against COCI."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Journeyman Electrican Exam Preparation",
+   "why": "the classifier's title has a method word left in",
+   "proposal": {
+    "title": "Journeyman Electrician Exam Preparation",
+    "issuer": "California Community Colleges",
+    "confidence": 0.8,
+    "note": "Typo fix Electrican→Electrician; 'Exam Preparation' is the LATTC course's subject (prep for the state journeyman exam), not CPL mechanism, so kept."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Materials Of Construction",
+   "why": "the classifier is unsure (0.80)",
+   "proposal": {
+    "title": "Materials of Construction",
+    "issuer": "California Community Colleges",
+    "confidence": 0.8,
+    "note": "Same name as a CTCNC apprenticeship family title; this LATTC Cx row keeps CCC as issuer (issuer discriminates) — curator should confirm the two are one competency."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Mechanical Code I -Hvacr",
+   "why": "the classifier is unsure (0.80)",
+   "proposal": {
+    "title": "Mechanical Code 1: HVACR",
+    "issuer": "California Community Colleges",
+    "confidence": 0.8,
+    "note": "Punctuation and acronym case repaired (HVACR), Roman I → 1; hint mended."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - North American Technician Excellence (Nate)-Air Conditioning Specialist Certification Preparation",
+   "why": "the classifier is unsure (0.70)",
+   "proposal": {
+    "title": "NATE Air Conditioning Specialist Certification Preparation",
+    "issuer": "California Community Colleges",
+    "confidence": 0.7,
+    "note": "This is a local LATTC prep course taken by exam, not the NATE certification itself. Per Rule 8c it stays apart from the NATE family, with California Community Colleges as issuer. NATE was shortened to its acronym."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - O.S.H.A. Based Safety Standards: Construction & Industry",
+   "why": "the classifier is unsure (0.80)",
+   "proposal": {
+    "title": "OSHA-Based Safety Standards: Construction and Industry",
+    "issuer": "California Community Colleges",
+    "confidence": 0.8,
+    "note": "This is a local college course based on OSHA standards, not an OSHA Outreach card, so California Community Colleges issues it rather than OSHA. Punctuation was normalized."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Plumbing Code I - Buildings",
+   "why": "the classifier is unsure (0.72)",
+   "proposal": {
+    "title": "Plumbing Code 1: Buildings",
+    "issuer": "California Community Colleges",
+    "confidence": 0.72,
+    "note": "Kept apart from Plumbing Code 1 because the Buildings qualifier may mark a separate course, such as a building-inspection version. A reviewer may merge the two if they are the same course."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Pre-Employment -Applied Trades Calculations And Measurements",
+   "why": "the classifier is unsure (0.75)",
+   "proposal": {
+    "title": "Applied Trades Calculations and Measurements",
+    "issuer": "California Community Colleges",
+    "confidence": 0.75,
+    "note": "Dropped the 'Pre-Employment' program-label prefix and dangling hyphen from the hint; course content is the applied trades calculations course. Not folded into 'Applied Calculations and Measurements' without COCI confirmation."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Refrigerant Management - Epa Section 608",
+   "why": "the classifier is unsure (0.75)",
+   "proposal": {
+    "title": "Refrigerant Management (EPA Section 608)",
+    "issuer": "California Community Colleges",
+    "confidence": 0.75,
+    "note": "Local course credit-by-exam on refrigerant management; kept apart from the EPA Section 608 Technician Certification industry credential per Rule 8c-2."
    },
    "colleges": [
     "Los Angeles Trade Technical College"
