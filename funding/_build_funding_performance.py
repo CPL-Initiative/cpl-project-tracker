@@ -989,7 +989,7 @@ def apply_nc_counts(payload, counts, scopes, metrics=("nc_exh", "nc_course", "nc
 # path the stored outcome's measured-as line names. A 'p2' row counts 1 once CPL
 # Initiative staff confirm it (status 'confirmed'; the page's own line: "Once they
 # approve it, Priority 2 shows as attested"), in a fiscal year the funding period
-# touches (2026-27, 2027-28). Self-attested, rejected and revoked rows count
+# touches (NC_PERIOD: 2026-27, 2027-28). Self-attested, rejected and revoked rows count
 # nothing; a 'lead' row is the Noncredit Lead, never Priority 2.
 #
 # ⚠️ ABSENT, NEVER ZERO, WHEN UNREADABLE: no key, or a failed read of either
@@ -997,7 +997,26 @@ def apply_nc_counts(payload, counts, scopes, metrics=("nc_exh", "nc_course", "nc
 # TBA and $0.
 NC_TRANS_TABLE = "cpl_funding_nc_transition"
 NC_ATTEST_TABLE = "cpl_funding_nc_attestation"
-NC_P2_FISCAL_YEARS = frozenset({"2026-27", "2027-28"})
+# The funding period, the one Python copy: the SQL window
+# (cpl_funding_nc_transition_window) and cpl_funding.js's NC_TRANS_WINDOW hold the
+# same two dates, and tests/funding_nc_transition_test.py (8j) fails if they part.
+NC_PERIOD = ("2026-12-01", "2028-06-30")
+
+
+def fiscal_year_of(iso):
+    """The CCC fiscal year a date falls in (July 1 to June 30), as '2026-27'."""
+    y, m = int(iso[:4]), int(iso[5:7])
+    start = y if m >= 7 else y - 1
+    return f"{start}-{(start + 1) % 100:02d}"
+
+
+def fiscal_years_between(start_iso, end_iso):
+    """Every fiscal year a period touches, first to last."""
+    first, last = int(fiscal_year_of(start_iso)[:4]), int(fiscal_year_of(end_iso)[:4])
+    return [f"{y}-{(y + 1) % 100:02d}" for y in range(first, last + 1)]
+
+
+NC_P2_FISCAL_YEARS = frozenset(fiscal_years_between(*NC_PERIOD))
 NC_TRANS_STANDING = frozenset({"self_attested", "confirmed"})
 NC_TRANS_AT_ONCE = frozenset({"course", "counseling_course", "role"})
 NC_TRANS_COURSE_KINDS = frozenset({"course", "counseling_course"})

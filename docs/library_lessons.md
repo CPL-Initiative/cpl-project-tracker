@@ -1118,3 +1118,13 @@ alone; renamed, they would work, which is worth passing to Pedro. Cerritos's lan
 - **Check each photo with the real page and the real mark, not by eye on a list.** The method: serve the funding page locally with reduced motion, make each slide active in turn at 1280px, screenshot the photo half of the hero, put the shots on contact sheets, then try three `dy` values on each photo that failed. Eight of 37 had a mouth or chin under the mark (#4664). Raising `dy` moves the face up in the curve; past about 90% the top of the head goes.
 - `HERO_FRAME` (Library) and `FRAME` (funding hero) change together. `tests/funding_story_hero.test.js` holds them equal.
 - Lane state: [`library`](reference/lanes/library.md).
+
+## S800 SkyWren (Sam's session, 2026-12-12): the My CPL Stories manager mock
+
+- **A mock answers ownership before it answers design.** The S799 handoff said Sam had ruled a hold on the stories work; Sam: *"i don't recall ruling on that"*. The claim was wrong, and no `cpl_memory` row backed it. Lesson: a handoff's "Sam ruled" needs his words or a row; without either it reads as unverified. Sam settled ownership in session: *"kristen will be the one primarily using it but not necessarily owner; you can list me as owner."*
+- **Names have one authority order.** *"always go with the map website spelling as most authoritative, then the ppt."* Two records already disagree with their MAP website card (Matthew H. reads "Matthew M.", John R. reads "John N."); both are flagged Needs a look rather than renamed.
+- **A team-only signal never leaves the team view.** The feature rating is a number 1 to 5 (Valencia is 5): *"the stars should never be shown to the public. in fact, change the stars to just numbers 1-5 keeping the same level of focus function."*
+- **Student PII is Sam's line.** The public permission page mock collects names and releases, so it stays in the team library with the manager mock: *"good point on the pii. that's a line i have to think about crossing."* Any build of either waits on that decision; the release wording also needs the Chancellor's Office's review.
+- **Ten students have no deck story** (valencia, jorge, santiagojr, santiagosr, matthewh, darrell, mauricio, johnr, jason, joey); the mock's Generate long story fills their Full story. Transfer institution, training agency and credential issuer are read from the story text until MAP exhibits are linked.
+- Record `my-cpl-stories-manager-mock` (draft, seen by the team, `added_by` `library-s800@bot`; undo: delete where `added_by='library-s800@bot'`). Mock: https://claude.ai/artifact/KpVy7wMJdSxKuZJCKNN1J1. Source: `CPLBrain/04-projects/cpl-initiative/my-cpl-stories/` (CPLBrain#984, #985).
+- Lane state: [`library`](reference/lanes/library.md).

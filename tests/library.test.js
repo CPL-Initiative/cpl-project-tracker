@@ -111,6 +111,12 @@ function loadModule(opts) {
 }
 function settle() { return new Promise(function (r) { setTimeout(r, 0); }).then(function () { return new Promise(function (r) { setTimeout(r, 0); }); }); }
 function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: true })); }
+// One door (Sam, 2026-12-12): no Remediate purpose; Kind: Keep the original file type remediates the file itself.
+function keepKind(doc) { doc.getElementById("ls-kind").value = "keep"; }
+function offersKeep(doc) {
+  const k = doc.getElementById("ls-kind");
+  return !doc.getElementById("lc-use-remediate") && !!k && !!k.querySelector('option[value="keep"]') && doc.getElementById("lc-use-background").checked;
+}
 // Edit the record lives in a card's Details (Version 22, Sam 2026-11-05); an In development card keeps its own.
 function openEdit(m, id) {
   if (!m.root.querySelector('[data-edittop="' + id + '"]')) click(m.w, m.root.querySelector('[data-toggle="' + id + '"]'));
@@ -998,10 +1004,11 @@ block("(16)", function () {
     let qrReads = 0;
     m.w.jsQR = function () { qrReads++; return qrReads === 2 ? { data: "https://map.rccd.edu/" } : null; };
     drop({ name: "20261030_Webinar.pptx", arrayBuffer: function () { return Promise.resolve(buf); } });
-    check("(16) a dropped deck offers Remediate, chosen", !!doc.getElementById("lc-use-remediate") && doc.getElementById("lc-use-remediate").checked && /20261030_Webinar\.pptx: what is it for\?/.test(m.root.textContent));
+    check("(16) a dropped deck is background by default and offers Keep the original file type", offersKeep(doc) && /20261030_Webinar\.pptx: what is it for\?/.test(m.root.textContent));
     const auto = doc.getElementById("lc-autodraft");
     check("(16) the panel says what leaves the browser when drafting is on", /with drafting on, each picture and the words around it go to Claude for its alt text, and nothing else leaves until you file it/.test(m.root.textContent));
     check("(16) Claude drafting every picture is on by default, and says each picture goes to Claude (S517)", !!auto && auto.checked && /Each picture and the words around it go to Claude; turn this off for a file that shows a student's record/.test(auto.parentNode.textContent));
+    keepKind(doc);
     click(m.w, doc.getElementById("lib-go"));
     const ready = function (n) { return doc.querySelector("[data-remgo]") || n <= 0 ? Promise.resolve() : new Promise(function (r) { setTimeout(r, 10); }).then(function () { return ready(n - 1); }); };
     const waiting = function (n) { return doc.querySelector("[data-remshow]") || doc.querySelector("[data-remgo]") || n <= 0 ? Promise.resolve() : new Promise(function (r) { setTimeout(r, 5); }).then(function () { return waiting(n - 1); }); };
@@ -1097,6 +1104,7 @@ block("(16)", function () {
     drop({ name: "20261030_Webinar.pptx", arrayBuffer: function () { return Promise.resolve(buf); } });
     doc.getElementById("lc-autodraft").checked = false;
     doc.getElementById("lc-autodraft").dispatchEvent(new m.w.Event("change", { bubbles: true }));
+    keepKind(doc);
     click(m.w, doc.getElementById("lib-go"));
     const ready2 = function (n) { return doc.querySelector("[data-remgo]") || n <= 0 ? Promise.resolve() : new Promise(function (r) { setTimeout(r, 10); }).then(function () { return ready2(n - 1); }); };
     return ready2(300).then(function () { return new Promise(function (r) { setTimeout(r, 60); }); }).then(function () {
@@ -1123,11 +1131,11 @@ block("(16)", function () {
     });
   }).then(function () {
     drop({ name: "20261029_College_Awards.xlsx" });
-    check("(16) a dropped workbook offers Remediate, chosen (S514)", !!doc.getElementById("lc-use-remediate") && doc.getElementById("lc-use-remediate").checked);
+    check("(16) a dropped workbook offers Keep the original file type (S514)", offersKeep(doc));
     drop({ name: "Old_Deck.ppt" });
     check("(16) an older .ppt names the step: save it as .pptx in PowerPoint (S553)", !doc.getElementById("lc-use-remediate") && /In PowerPoint choose File, Save As, PowerPoint Presentation \(\.pptx\)/.test((doc.getElementById("lc-whynot") || {}).textContent || ""), (doc.getElementById("lc-whynot") || {}).textContent);
     drop({ name: "Macros.pptm" });
-    check("(16) a macro-enabled deck is offered Remediate, with the speaker-notes question", !!doc.getElementById("lc-use-remediate") && !!doc.getElementById("lc-notes"));
+    check("(16) a macro-enabled deck is offered Keep the original file type, with the speaker-notes question", offersKeep(doc) && !!doc.getElementById("lc-notes"));
     drop({ name: "Photo.png" });
     check("(16) a picture is not offered Remediate, and the panel says why", !doc.getElementById("lc-use-remediate") && /This is a picture\. A picture is remediated where it is used/.test((doc.getElementById("lc-whynot") || {}).textContent || ""), (doc.getElementById("lc-whynot") || {}).textContent);
     doc.getElementById("lc-use-asis").checked = true;
@@ -1149,7 +1157,8 @@ block("(16)", function () {
     // hands the file back; its tags are its source's, named with the record that may hold it.
     const pdf = makePdf({ creator: "Microsoft PowerPoint", title: "Update to the Board of Governors" });
     drop({ name: "20260716_Update_to_the_Board_of_Governors.pdf", arrayBuffer: function () { return Promise.resolve(pdf); } });
-    check("(16) a dropped PDF offers Remediate, chosen", !!doc.getElementById("lc-use-remediate") && doc.getElementById("lc-use-remediate").checked);
+    check("(16) a dropped PDF offers Keep the original file type", offersKeep(doc));
+    keepKind(doc);
     click(m.w, doc.getElementById("lib-go"));
     const shown = function (n) { return doc.querySelector(".lib-rem [data-remgo]") || n <= 0 ? Promise.resolve() : new Promise(function (r) { setTimeout(r, 10); }).then(function () { return shown(n - 1); }); };
     return shown(200);
@@ -1226,6 +1235,7 @@ block("(17)", function () {
     const ev = new m.w.Event("drop", { bubbles: true, cancelable: true });
     Object.defineProperty(ev, "dataTransfer", { value: { files: [{ name: "20261030_Agenda.pptx", arrayBuffer: function () { return Promise.resolve(buf); } }] } });
     doc.getElementById("lib-drop").dispatchEvent(ev);
+    keepKind(doc);
     click(m.w, doc.getElementById("lib-go"));
     const ready = function (n) { return doc.querySelector("[data-remgo]") || n <= 0 ? Promise.resolve() : new Promise(function (r) { setTimeout(r, 10); }).then(function () { return ready(n - 1); }); };
     return ready(300);
@@ -1326,6 +1336,7 @@ block("(18)", function () {
     doc.getElementById("lc-autodraft").dispatchEvent(new m.w.Event("change", { bubbles: true }));
     doc.getElementById("lc-notes-below").checked = true;
     doc.getElementById("lc-notes-below").dispatchEvent(new m.w.Event("change", { bubbles: true }));
+    keepKind(doc);
     click(m.w, doc.getElementById("lib-go"));
     const ready = function (n) { return scriptCalls.length >= 3 && doc.querySelector('[data-remscript="3"]') && doc.querySelector('[data-remscript="3"]').value || n <= 0 ? settle() : new Promise(function (r) { setTimeout(r, 10); }).then(function () { return ready(n - 1); }); };
     return ready(300);

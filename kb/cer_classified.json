@@ -14035,6 +14035,985 @@
    "hints": "bef39f7612",
    "asked": "2026-12-12"
   },
+  "Credit by Exam - Electrical Craft Helper": {
+   "raw_title": "Credit by Exam - Electrical Craft Helper",
+   "unified_title": "Electrical Craft Helper",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "c888025e9c",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Electrical Mathematics I": {
+   "raw_title": "Credit by Exam - Electrical Mathematics I",
+   "unified_title": "Electrical Mathematics 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "arabic-level-numerals",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Hint's Roman numeral converted to Arabic.",
+   "rules": "75e72fb99f8c",
+   "hints": "c2152df474",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Electrical Mathematics II": {
+   "raw_title": "Credit by Exam - Electrical Mathematics II",
+   "unified_title": "Electrical Mathematics 2",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "arabic-level-numerals",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Hint's Roman numeral converted to Arabic.",
+   "rules": "75e72fb99f8c",
+   "hints": "240e9967d0",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Elementary Circuit Practices": {
+   "raw_title": "Credit by Exam - Elementary Circuit Practices",
+   "unified_title": "Elementary Circuit Practices",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "1e381cfea5",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Energy And Utility Industry Careers": {
+   "raw_title": "Credit by Exam - Energy And Utility Industry Careers",
+   "unified_title": "Energy and Utility Industry Careers",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Hint accepted with title-case fix (And → and).",
+   "rules": "75e72fb99f8c",
+   "hints": "4ddb5c7d34",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Energy Auditor - Residential": {
+   "raw_title": "Credit by Exam - Energy Auditor - Residential",
+   "unified_title": "Energy Auditor: Residential",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.8,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Local LATTC course title; dash punctuation normalized to a colon; kept distinct from the Residential Practices course.",
+   "rules": "75e72fb99f8c",
+   "hints": "6dcc5159eb",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Energy Auditor - Residential Practices": {
+   "raw_title": "Credit by Exam - Energy Auditor - Residential Practices",
+   "unified_title": "Energy Auditor: Residential Practices",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.8,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Local LATTC course title; dash normalized to a colon; separate course from Energy Auditor: Residential.",
+   "rules": "75e72fb99f8c",
+   "hints": "cc51b6b2ae",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Energy Management": {
+   "raw_title": "Credit by Exam - Energy Management",
+   "unified_title": "Energy Management",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.87,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "4a18e032b7",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Equipment Of Buildings": {
+   "raw_title": "Credit by Exam - Equipment Of Buildings",
+   "unified_title": "Equipment of Buildings",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.87,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "8b92271ddf",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Flux Cored Arc Welding": {
+   "raw_title": "Credit by Exam - Flux Cored Arc Welding",
+   "unified_title": "Flux Cored Arc Welding",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.8,
+   "confidence_issuer": 0.88,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 8c",
+    "Rule 5c"
+   ],
+   "_notes": "Local course Cx; kept apart from the AWS-issued 'Flux Cored Arc Welding (FCAW)' family per Rule 8c-2 (industry cert vs local course exam).",
+   "rules": "75e72fb99f8c",
+   "hints": "3af86ac061",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Foundations Of Design I": {
+   "raw_title": "Credit by Exam - Foundations Of Design I",
+   "unified_title": "Foundations of Design 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "brand-family",
+    "arabic-level-numerals",
+    "join-when-likely-one",
+    "Rule 5c"
+   ],
+   "_notes": "Joins existing CCC house family 'Foundations of Design 1'.",
+   "rules": "75e72fb99f8c",
+   "hints": "c92619e3fd",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Fundamentals Of Alternating Current": {
+   "raw_title": "Credit by Exam - Fundamentals Of Alternating Current",
+   "unified_title": "Fundamentals of Alternating Current",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.87,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "e7164085a0",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Fundamentals Of D.C. Electricity": {
+   "raw_title": "Credit by Exam - Fundamentals Of D.C. Electricity",
+   "unified_title": "Fundamentals of DC Electricity",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.86,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "68551016ea",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Fundamentals Of Plumbing": {
+   "raw_title": "Credit by Exam - Fundamentals Of Plumbing",
+   "unified_title": "Fundamentals of Plumbing",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.87,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "5751858dbc",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Fundamentals Of Solar Electricity": {
+   "raw_title": "Credit by Exam - Fundamentals Of Solar Electricity",
+   "unified_title": "Fundamentals of Solar Electricity",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.87,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "73d4a07266",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Gas Heating Systems": {
+   "raw_title": "Credit by Exam - Gas Heating Systems",
+   "unified_title": "Gas Heating Systems",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "0992bdf806",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Gas Tungsten Arc & Shielded Metal Arc Welding": {
+   "raw_title": "Credit by Exam - Gas Tungsten Arc & Shielded Metal Arc Welding",
+   "unified_title": "Gas Tungsten Arc and Shielded Metal Arc Welding",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "d9a95b238e",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Gas Tungsten Arc Welding (TIG) & Gas Metal Arc Welding (MIG)": {
+   "raw_title": "Credit by Exam - Gas Tungsten Arc Welding (TIG) & Gas Metal Arc Welding (MIG)",
+   "unified_title": "Gas Tungsten Arc Welding (TIG) and Gas Metal Arc Welding (MIG)",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "58ae281d3d",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Gis Metropolitan Access Planning Systems I": {
+   "raw_title": "Credit by Exam - Gis Metropolitan Access Planning Systems I",
+   "unified_title": "GIS Metropolitan Access Planning Systems 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.7,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "arabic-level-numerals",
+    "Rule 5c"
+   ],
+   "_notes": "Hint title mended: GIS acronym capitalized and Roman I made Arabic; the course name reads oddly and should be checked against LATTC's COCI title.",
+   "rules": "75e72fb99f8c",
+   "hints": "89d8e64608",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Green Jobs for the AEC Industry Cluster": {
+   "raw_title": "Credit by Exam - Green Jobs for the AEC Industry Cluster",
+   "unified_title": "Green Jobs for the AEC Industry Cluster",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "f6078ddd6f",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Grounding: Fundamentals, Applications And Practices": {
+   "raw_title": "Credit by Exam - Grounding: Fundamentals, Applications And Practices",
+   "unified_title": "Grounding: Fundamentals, Applications and Practices",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "3cc2ca6e61",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Hand And Power Tool Application": {
+   "raw_title": "Credit by Exam - Hand And Power Tool Application",
+   "unified_title": "Hand and Power Tool Application",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "308b382c15",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Handtools And Wiring Practices": {
+   "raw_title": "Credit by Exam - Handtools And Wiring Practices",
+   "unified_title": "Hand Tools and Wiring Practices",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "699310ac54",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Heating And Air Conditioning I": {
+   "raw_title": "Credit by Exam - Heating And Air Conditioning I",
+   "unified_title": "Heating and Air Conditioning 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.82,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "arabic-level-numerals",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Treated as an LATTC HVAC/refrigeration course (siblings are building-trades HVAC), not automotive ASE A7; Roman I made Arabic.",
+   "rules": "75e72fb99f8c",
+   "hints": "3c3701322c",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Heating And Air Conditioning II": {
+   "raw_title": "Credit by Exam - Heating And Air Conditioning II",
+   "unified_title": "Heating and Air Conditioning 2",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.82,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "arabic-level-numerals",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Treated as an LATTC HVAC/refrigeration course, not automotive ASE A7; Roman II made Arabic.",
+   "rules": "75e72fb99f8c",
+   "hints": "ec949b2391",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - History Of Architecture I": {
+   "raw_title": "Credit by Exam - History Of Architecture I",
+   "unified_title": "History of Architecture 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.92,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "brand-family",
+    "arabic-level-numerals",
+    "Rule 5c"
+   ],
+   "_notes": "Joined existing house family History of Architecture 1.",
+   "rules": "75e72fb99f8c",
+   "hints": "71ebc59baf",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - History Of Architecture II": {
+   "raw_title": "Credit by Exam - History Of Architecture II",
+   "unified_title": "History of Architecture 2",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "arabic-level-numerals",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "bb45184da5",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Home Theater & Commercial Audio, Video Installation Theory": {
+   "raw_title": "Credit by Exam - Home Theater & Commercial Audio, Video Installation Theory",
+   "unified_title": "Home Theater and Commercial Audio/Video Installation Theory",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.82,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Punctuation normalized (& to and, 'Audio, Video' read as Audio/Video); verify against LATTC course title.",
+   "rules": "75e72fb99f8c",
+   "hints": "2b6ebddb72",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Ice Storage Air Conditioning": {
+   "raw_title": "Credit by Exam - Ice Storage Air Conditioning",
+   "unified_title": "Ice Storage Air Conditioning",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "945c869ec4",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Indoor Air Quality": {
+   "raw_title": "Credit by Exam - Indoor Air Quality",
+   "unified_title": "Indoor Air Quality",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "0e536652ef",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Industrial Control Systems": {
+   "raw_title": "Credit by Exam - Industrial Control Systems",
+   "unified_title": "Industrial Control Systems",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Hint accepted; the mechanism phrase is stripped and the remaining course content is the title.",
+   "rules": "75e72fb99f8c",
+   "hints": "0a81e5756f",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Industrial Control Systems Practices": {
+   "raw_title": "Credit by Exam - Industrial Control Systems Practices",
+   "unified_title": "Industrial Control Systems Practices",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.86,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Kept separate from Industrial Control Systems; this is likely a distinct LATTC practices course.",
+   "rules": "75e72fb99f8c",
+   "hints": "921a655482",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Industrial Control Systems Practices A": {
+   "raw_title": "Credit by Exam - Industrial Control Systems Practices A",
+   "unified_title": "Industrial Control Systems Practices A",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.82,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "The A/B/C letters look like a sequence of separate LATTC courses, so each is kept distinct; verify against the COCI course titles.",
+   "rules": "75e72fb99f8c",
+   "hints": "7493ac27c9",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Industrial Control Systems Practices B": {
+   "raw_title": "Credit by Exam - Industrial Control Systems Practices B",
+   "unified_title": "Industrial Control Systems Practices B",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.82,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "The A/B/C letters look like a sequence of separate LATTC courses, so each is kept distinct; verify against the COCI course titles.",
+   "rules": "75e72fb99f8c",
+   "hints": "48a45f139c",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Industrial Control Systems Practices C": {
+   "raw_title": "Credit by Exam - Industrial Control Systems Practices C",
+   "unified_title": "Industrial Control Systems Practices C",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.82,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "The A/B/C letters look like a sequence of separate LATTC courses, so each is kept distinct; verify against the COCI course titles.",
+   "rules": "75e72fb99f8c",
+   "hints": "22b76d19d1",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Industrial Electrical Principles And Practices": {
+   "raw_title": "Credit by Exam - Industrial Electrical Principles And Practices",
+   "unified_title": "Industrial Electrical Principles and Practices",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Hint mended: 'And' is lowercased.",
+   "rules": "75e72fb99f8c",
+   "hints": "ba05ea4197",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Industrial Electronic Control Systems": {
+   "raw_title": "Credit by Exam - Industrial Electronic Control Systems",
+   "unified_title": "Industrial Electronic Control Systems",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "fbe4e29232",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Industrial Power Applications": {
+   "raw_title": "Credit by Exam - Industrial Power Applications",
+   "unified_title": "Industrial Power Applications",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "a9838dc59a",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Infrastructure Wiring Practices": {
+   "raw_title": "Credit by Exam - Infrastructure Wiring Practices",
+   "unified_title": "Infrastructure Wiring Practices",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "91904443e9",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Inspection-Public Works": {
+   "raw_title": "Credit by Exam - Inspection-Public Works",
+   "unified_title": "Inspection: Public Works",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.78,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Hint mended: the hyphen joining the two parts is rendered as a colon; verify the LATTC course title in COCI.",
+   "rules": "75e72fb99f8c",
+   "hints": "67c46b6be7",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Installation Of Electrical Wiring": {
+   "raw_title": "Credit by Exam - Installation Of Electrical Wiring",
+   "unified_title": "Installation of Electrical Wiring",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Hint mended: 'Of' is lowercased.",
+   "rules": "75e72fb99f8c",
+   "hints": "30bb65ca37",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Installation and Plumbing Fixtures": {
+   "raw_title": "Credit by Exam - Installation and Plumbing Fixtures",
+   "unified_title": "Installation and Plumbing Fixtures",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.75,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "The wording reads oddly (possibly 'Installation of Plumbing Fixtures'); it is kept as entered pending a COCI check.",
+   "rules": "75e72fb99f8c",
+   "hints": "8cf820a9e6",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Introduction To Arc Welding": {
+   "raw_title": "Credit by Exam - Introduction To Arc Welding",
+   "unified_title": "Introduction to Arc Welding",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Hint mended: 'To' is lowercased.",
+   "rules": "75e72fb99f8c",
+   "hints": "ee0440dbf4",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Introduction To Cnc Woodworking Machining And Programming": {
+   "raw_title": "Credit by Exam - Introduction To Cnc Woodworking Machining And Programming",
+   "unified_title": "Introduction to CNC Woodworking Machining and Programming",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.87,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Hint mended: the acronym is restored to CNC and 'To'/'And' are lowercased.",
+   "rules": "75e72fb99f8c",
+   "hints": "735071b0e0",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Introduction To Management In Public Works": {
+   "raw_title": "Credit by Exam - Introduction To Management In Public Works",
+   "unified_title": "Introduction to Management in Public Works",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Hint mended: 'To'/'In' are lowercased.",
+   "rules": "75e72fb99f8c",
+   "hints": "bdc14f84b4",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Introduction To Plumbing": {
+   "raw_title": "Credit by Exam - Introduction To Plumbing",
+   "unified_title": "Introduction to Plumbing",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "ce834b7336",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Introduction To Robotic Welding And Automation": {
+   "raw_title": "Credit by Exam - Introduction To Robotic Welding And Automation",
+   "unified_title": "Introduction to Robotic Welding and Automation",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "38b6b8e6e7",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Introduction To Robotic Welding And Automation 151": {
+   "raw_title": "Credit by Exam - Introduction To Robotic Welding And Automation 151",
+   "unified_title": "Introduction to Robotic Welding and Automation",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.86,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "join-when-likely-one",
+    "Rule 1",
+    "Rule 5c"
+   ],
+   "_notes": "Trailing course number 151 stripped; joins the unnumbered LATTC twin. Hint kept the code, mended.",
+   "rules": "75e72fb99f8c",
+   "hints": "cf97b52bf0",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Introduction To Solid Waste Management": {
+   "raw_title": "Credit by Exam - Introduction To Solid Waste Management",
+   "unified_title": "Introduction to Solid Waste Management",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "a6ac0ecde5",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Introduction To Supply Water Technology": {
+   "raw_title": "Credit by Exam - Introduction To Supply Water Technology",
+   "unified_title": "Introduction to Supply Water Technology",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.8,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c"
+   ],
+   "_notes": "Kept the college's wording; the catalog title may be 'Introduction to Water Supply Technology' — verify against COCI.",
+   "rules": "75e72fb99f8c",
+   "hints": "f181e962d1",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Introduction To The Electrical Codes": {
+   "raw_title": "Credit by Exam - Introduction To The Electrical Codes",
+   "unified_title": "Introduction to the Electrical Codes",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "514ddc5cac",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Issues And Practices In Public Works": {
+   "raw_title": "Credit by Exam - Issues And Practices In Public Works",
+   "unified_title": "Issues and Practices in Public Works",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "9dc4fe4e87",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Journeyman Electrican Exam Preparation": {
+   "raw_title": "Credit by Exam - Journeyman Electrican Exam Preparation",
+   "unified_title": "Journeyman Electrician Exam Preparation",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.8,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c"
+   ],
+   "_notes": "Typo fix Electrican→Electrician; 'Exam Preparation' is the LATTC course's subject (prep for the state journeyman exam), not CPL mechanism, so kept.",
+   "rules": "75e72fb99f8c",
+   "hints": "98b769f9dc",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Leadership in Public Works": {
+   "raw_title": "Credit by Exam - Leadership in Public Works",
+   "unified_title": "Leadership in Public Works",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "83219586ef",
+   "asked": "2026-12-12"
+  },
   "Credit by Exam - Long Beach Unified School District - App Food Service Sanitation in Hotel/Restaurant Management": {
    "raw_title": "Credit by Exam - Long Beach Unified School District - App Food Service Sanitation in Hotel/Restaurant Management",
    "unified_title": "Applied Food Service Sanitation",
@@ -14199,6 +15178,669 @@
    "rules": "e9d6bb7f8641",
    "hints": "1cb5d96de4",
    "asked": "2026-10-31"
+  },
+  "Credit by Exam - Low Voltage Electrical Practices": {
+   "raw_title": "Credit by Exam - Low Voltage Electrical Practices",
+   "unified_title": "Low Voltage Electrical Practices",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "1a528b4174",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Management In Public Works": {
+   "raw_title": "Credit by Exam - Management In Public Works",
+   "unified_title": "Management in Public Works",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "e14ca26add",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Management In Public Works II": {
+   "raw_title": "Credit by Exam - Management In Public Works II",
+   "unified_title": "Management in Public Works 2",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "arabic-level-numerals",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "7639f8bb2f",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Materials Of Construction": {
+   "raw_title": "Credit by Exam - Materials Of Construction",
+   "unified_title": "Materials of Construction",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.8,
+   "confidence_issuer": 0.85,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "Rule 4"
+   ],
+   "_notes": "Same name as a CTCNC apprenticeship family title; this LATTC Cx row keeps CCC as issuer (issuer discriminates) — curator should confirm the two are one competency.",
+   "rules": "75e72fb99f8c",
+   "hints": "3cb23be9f9",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Mechanical Code I -Hvacr": {
+   "raw_title": "Credit by Exam - Mechanical Code I -Hvacr",
+   "unified_title": "Mechanical Code 1: HVACR",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.8,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "arabic-level-numerals",
+    "Rule 5c"
+   ],
+   "_notes": "Punctuation and acronym case repaired (HVACR), Roman I → 1; hint mended.",
+   "rules": "75e72fb99f8c",
+   "hints": "ddae7e1b5b",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Metal Sculpting Laboratory": {
+   "raw_title": "Credit by Exam - Metal Sculpting Laboratory",
+   "unified_title": "Metal Sculpting Laboratory",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "4dbc7d1ca5",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Metal Sculpture I": {
+   "raw_title": "Credit by Exam - Metal Sculpture I",
+   "unified_title": "Metal Sculpture 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "arabic-level-numerals",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Mechanism stripped and the Roman level numeral made Arabic. The cx hint was otherwise kept.",
+   "rules": "75e72fb99f8c",
+   "hints": "49068372b5",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Metal Sculpture II": {
+   "raw_title": "Credit by Exam - Metal Sculpture II",
+   "unified_title": "Metal Sculpture 2",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "arabic-level-numerals",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Mechanism stripped and the Roman level numeral made Arabic.",
+   "rules": "75e72fb99f8c",
+   "hints": "b3b9811a5a",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Motor Control Principles And Practices": {
+   "raw_title": "Credit by Exam - Motor Control Principles And Practices",
+   "unified_title": "Motor Control Principles and Practices",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "c45bc2f2fc",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Motor Sweeper Operator": {
+   "raw_title": "Credit by Exam - Motor Sweeper Operator",
+   "unified_title": "Motor Sweeper Operator",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "71e8379cb8",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - North American Technician Excellence (Nate)-Air Conditioning Specialist Certification Preparation": {
+   "raw_title": "Credit by Exam - North American Technician Excellence (Nate)-Air Conditioning Specialist Certification Preparation",
+   "unified_title": "NATE Air Conditioning Specialist Certification Preparation",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.7,
+   "confidence_issuer": 0.8,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c",
+    "Rule 8c"
+   ],
+   "_notes": "This is a local LATTC prep course taken by exam, not the NATE certification itself. Per Rule 8c it stays apart from the NATE family, with California Community Colleges as issuer. NATE was shortened to its acronym.",
+   "rules": "75e72fb99f8c",
+   "hints": "15dfdc6179",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - O.S.H.A. Based Safety Standards: Construction & Industry": {
+   "raw_title": "Credit by Exam - O.S.H.A. Based Safety Standards: Construction & Industry",
+   "unified_title": "OSHA-Based Safety Standards: Construction and Industry",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.8,
+   "confidence_issuer": 0.8,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c",
+    "Rule 8c"
+   ],
+   "_notes": "This is a local college course based on OSHA standards, not an OSHA Outreach card, so California Community Colleges issues it rather than OSHA. Punctuation was normalized.",
+   "rules": "75e72fb99f8c",
+   "hints": "bdf39e518e",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Pipe And Tube Joining Processes": {
+   "raw_title": "Credit by Exam - Pipe And Tube Joining Processes",
+   "unified_title": "Pipe and Tube Joining Processes",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "c80e7c8f23",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Pipe Welding Horizontal(2G) and Uphill(5G)": {
+   "raw_title": "Credit by Exam - Pipe Welding Horizontal(2G) and Uphill(5G)",
+   "unified_title": "Pipe Welding Horizontal (2G) and Uphill (5G)",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c",
+    "Rule 4"
+   ],
+   "_notes": "Kept apart from the generic Pipe Welding family because it covers specific 2G and 5G positions.",
+   "rules": "75e72fb99f8c",
+   "hints": "cbcc30adfe",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Piping Principles And Practices": {
+   "raw_title": "Credit by Exam - Piping Principles And Practices",
+   "unified_title": "Piping Principles and Practices",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "2710dfe07a",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Plan Interpretation and Cost Estimating": {
+   "raw_title": "Credit by Exam - Plan Interpretation and Cost Estimating",
+   "unified_title": "Plan Interpretation and Cost Estimating",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "5530da0971",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Plumbing Calculations And Procedures II": {
+   "raw_title": "Credit by Exam - Plumbing Calculations And Procedures II",
+   "unified_title": "Plumbing Calculations and Procedures 2",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "arabic-level-numerals",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "73c2148957",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Plumbing Code I": {
+   "raw_title": "Credit by Exam - Plumbing Code I",
+   "unified_title": "Plumbing Code 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.86,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "arabic-level-numerals",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "3fe6c2f5c9",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Plumbing Code I - Buildings": {
+   "raw_title": "Credit by Exam - Plumbing Code I - Buildings",
+   "unified_title": "Plumbing Code 1: Buildings",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.72,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "arabic-level-numerals",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Kept apart from Plumbing Code 1 because the Buildings qualifier may mark a separate course, such as a building-inspection version. A reviewer may merge the two if they are the same course.",
+   "rules": "75e72fb99f8c",
+   "hints": "4180a96d4a",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Plumbing Code II": {
+   "raw_title": "Credit by Exam - Plumbing Code II",
+   "unified_title": "Plumbing Code 2",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.86,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "arabic-level-numerals",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "ab56ac689f",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Plumbing Code III": {
+   "raw_title": "Credit by Exam - Plumbing Code III",
+   "unified_title": "Plumbing Code 3",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.86,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "arabic-level-numerals",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "8c1830d73d",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Plumbing Layout And Estimating I": {
+   "raw_title": "Credit by Exam - Plumbing Layout And Estimating I",
+   "unified_title": "Plumbing Layout and Estimating 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "arabic-level-numerals",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "6e9da699e9",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Plumbing Layout And Estimating II": {
+   "raw_title": "Credit by Exam - Plumbing Layout And Estimating II",
+   "unified_title": "Plumbing Layout and Estimating 2",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "arabic-level-numerals",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "04d0f1bc16",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Plumbing Mathematics And Procedures II": {
+   "raw_title": "Credit by Exam - Plumbing Mathematics And Procedures II",
+   "unified_title": "Plumbing Mathematics and Procedures 2",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "arabic-level-numerals",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "9002c7a79b",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Plumbing Practices And Installation": {
+   "raw_title": "Credit by Exam - Plumbing Practices And Installation",
+   "unified_title": "Plumbing Practices and Installation",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "8027e239dd",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Pre-Employment -Applied Trades Calculations And Measurements": {
+   "raw_title": "Credit by Exam - Pre-Employment -Applied Trades Calculations And Measurements",
+   "unified_title": "Applied Trades Calculations and Measurements",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.75,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Dropped the 'Pre-Employment' program-label prefix and dangling hyphen from the hint; course content is the applied trades calculations course. Not folded into 'Applied Calculations and Measurements' without COCI confirmation.",
+   "rules": "75e72fb99f8c",
+   "hints": "047db76a62",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Principles And Practices Of Electrical Circuits And Controls": {
+   "raw_title": "Credit by Exam - Principles And Practices Of Electrical Circuits And Controls",
+   "unified_title": "Principles and Practices of Electrical Circuits and Controls",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "3a996ef03b",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Principles Of Industrial Electric Power": {
+   "raw_title": "Credit by Exam - Principles Of Industrial Electric Power",
+   "unified_title": "Principles of Industrial Electric Power",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "5ca23804df",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Programmable Logic Controls (Plc)": {
+   "raw_title": "Credit by Exam - Programmable Logic Controls (Plc)",
+   "unified_title": "Programmable Logic Controls (PLC)",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Acronym case fixed; kept distinct from 'Basic Programmable Logic Controls (PLC)' absent evidence it is the basic-level course.",
+   "rules": "75e72fb99f8c",
+   "hints": "a02a0fe508",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Project Management in Public Works": {
+   "raw_title": "Credit by Exam - Project Management in Public Works",
+   "unified_title": "Project Management in Public Works",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "763213439a",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Refrigerant Management - Epa Section 608": {
+   "raw_title": "Credit by Exam - Refrigerant Management - Epa Section 608",
+   "unified_title": "Refrigerant Management (EPA Section 608)",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.75,
+   "confidence_issuer": 0.85,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c",
+    "Rule 8c"
+   ],
+   "_notes": "Local course credit-by-exam on refrigerant management; kept apart from the EPA Section 608 Technician Certification industry credential per Rule 8c-2.",
+   "rules": "75e72fb99f8c",
+   "hints": "7f8e90f78b",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Refrigeration Electrical Circuits And Controls": {
+   "raw_title": "Credit by Exam - Refrigeration Electrical Circuits And Controls",
+   "unified_title": "Refrigeration Electrical Circuits and Controls",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "ffa521e8b8",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Refrigeration Fundamentals": {
+   "raw_title": "Credit by Exam - Refrigeration Fundamentals",
+   "unified_title": "Refrigeration Fundamentals",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "ee3f3803a4",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Refrigeration Servicing Procedures II": {
+   "raw_title": "Credit by Exam - Refrigeration Servicing Procedures II",
+   "unified_title": "Refrigeration Servicing Procedures 2",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "arabic-level-numerals",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "66098dfb47",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Refrigeration System Components": {
+   "raw_title": "Credit by Exam - Refrigeration System Components",
+   "unified_title": "Refrigeration System Components",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "72094e89f6",
+   "asked": "2026-12-12"
+  },
+  "Credit by Exam - Refrigeration System Efficiency Factors": {
+   "raw_title": "Credit by Exam - Refrigeration System Efficiency Factors",
+   "unified_title": "Refrigeration System Efficiency Factors",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "8cc91104a2",
+   "asked": "2026-12-12"
   },
   "Credit by Exam CIS100-Practical PC & Career Technologies": {
    "raw_title": "Credit by Exam CIS100-Practical PC & Career Technologies",

@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-10_s792_funding_nc_transition_pin_requested_at.sql
-name=s792_funding_nc_transition_pin_requested_at
+file=kb/migrations/2026-12-12_s801_cpl_stories.sql
+name=s801_cpl_stories

@@ -114,7 +114,30 @@ function setup(opts) {
   T._setElig(Object.assign({ coordOk: true, coord: { [COLLEGE]: true },
     optin: { [COLLEGE]: { status: "self_attested" } } }, opts.elig || {}));
   T.render();
+  windows.push(window);
   return { window, doc, T };
+}
+// MEMORY (S801). Each booted window holds 100 to 200 MB here once its rows are drilled, and the suite boots
+// fifteen. Run as one synchronous file it kept every window to the end, peaked at 2.3 GB RSS, and aborted at
+// CI's 2 GB heap. The harness's note (tests/lib/cpl_funding_harness.js) names the retainer: boot()'s closures
+// sit on a microtask queue a synchronous file never drains. So each block below runs as its own task: after it
+// the event loop turns (a pending timer, such as a <details> toggle, fires against a live window), every window
+// the block booted is closed, and a few collections with a turn between each release it. A closed jsdom window
+// takes more than one full collection and a turn to come free (measured: one gc() left 8 windows alive; three
+// with turns left none), and V8 alone waits for the heap limit, so the suite asks for the collections. Peak is
+// then about 0.86 GB. Keep new cases inside block().
+const windows = [];
+const blocks = [];
+function block(fn) { blocks.push(fn); }
+const turn = () => new Promise((r) => setTimeout(r, 0));
+const collect = (require("v8").setFlagsFromString("--expose-gc"), require("vm").runInNewContext("gc"));
+async function runBlocks() {
+  for (const fn of blocks) {
+    fn();
+    await turn();
+    windows.splice(0).forEach((w) => w.close());
+    for (let k = 0; k < 3; k++) { await turn(); collect(); }
+  }
 }
 function rowOf(doc, name) {
   return Array.from(doc.querySelectorAll("tr[data-id]")).find((tr) => tr.getAttribute("data-id") === "c:" + name) || null;
@@ -130,7 +153,7 @@ function drill(window, doc, name) {
   return n && n.classList.contains("cplfund-detail") ? n : null;
 }
 
-{
+block(() => {
   const { T } = setup();
   check("B1: the fiscal year runs July to June, as cpl_funding_fy() computes it",
     T._fiscalYearOf(new Date("2026-10-25T12:00:00Z")) === "2026-27" && T._fiscalYearOf(new Date("2026-06-30T12:00:00Z")) === "2025-26" &&
@@ -152,10 +175,10 @@ function drill(window, doc, name) {
   check("B4: the description fits p2_description's 2000 characters (S795 migration)",
     read(Object.assign({}, ok, { describe: "x".repeat(2400) })).form.describe.length === 2000 &&
     /p2_description is null or char_length\(p2_description\) <= 2000/.test(MIG));
-}
+});
 
 // ── C. a college attests from its drill-in ───────────────────────────────────
-{
+block(() => {
   const { window, doc, T } = setup({ elig: { ncAttestOk: true, ncAttest: {} } });
   const before = T._alloc(COLLEGE);
   let det = drill(window, doc, COLLEGE);
@@ -210,19 +233,19 @@ function drill(window, doc, name) {
     /Noncredit Priority 2 attestation: Awaiting CPL Initiative Confirmation/.test(flat(det.querySelector(".cf-conds-nc"))) &&
     /Noncredit Lead not yet on file/.test(flat(det.querySelector(".cf-conds-nc"))) &&
     /Thank you\. CPL Initiative staff will review the Priority 2 attestation for \d{4}-\d{2} and send a confirmation to ben@mtsac\.edu\. Once they approve it, Priority 2 shows as attested on this dashboard\./.test(flat(det)));
-}
-{
+});
+block(() => {
   const { window, doc } = setup({ elig: {} });
   const det = drill(window, doc, COLLEGE);
   check("C6: before the view answers there is nothing to write to, so no form",
     !!det && !det.querySelector("[data-ncattestopen]"));
-}
-{
+});
+block(() => {
   const { window, doc, T } = setup({ elig: { ncAttestOk: true, ncAttest: {} } });
   const credOnly = H.D.colleges.map((c) => c.college).find((n) => T._ncAward(n) === 0 && rowOf(doc, n));
   const det = credOnly ? drill(window, doc, credOnly) : null;
   check("C7: an institution with no noncredit share is never asked to attest", !!det && !det.querySelector("[data-ncattestopen]"));
-}
+});
 
 // ── D. the CO's controls ─────────────────────────────────────────────────────
 const FY = "2026-27";
@@ -234,7 +257,7 @@ const REVIEW = [{ key: COLLEGE, college: COLLEGE, fiscal_year: FY, status: "conf
   lead_meets: "every two weeks", requested_at: "2026-10-25T04:00:00Z" }];
 // D0. A waiting attestation (Sam, 2026-10-27): Accept confirms it and opens the
 // confirmation email; Deny removes it, and the form returns.
-{
+block(() => {
   const waiting = JSON.parse(JSON.stringify(STANDING)); waiting[COLLEGE].status = "self_attested";
   const rev = JSON.parse(JSON.stringify(REVIEW)); rev[0].status = "self_attested";
   const { window, doc, T } = setup({ signedIn: true, elig: { ncAttestOk: true, ncAttest: waiting, ncAttestReview: rev } });
@@ -257,11 +280,11 @@ const REVIEW = [{ key: COLLEGE, college: COLLEGE, fiscal_year: FY, status: "conf
   check("D0c: …and opens the confirmation email to the attestor, with the reply line",
     mails.length === 1 && mails[0].indexOf("mailto:ben%40mtsac.edu?") === 0 &&
     decodeURIComponent(mails[0]).indexOf("If you did not send this request, please reply to this email.") >= 0);
-}
+});
 // D0u (Sam, 2026-10-31, at El Camino's attestation: "it did make me want to send them a follow up email ... but
 // would need a Follow-up button"): Follow up opens the same window, the email editable and the CO Monitor's note
 // in its middle, and changes no record.
-{
+block(() => {
   const waiting = JSON.parse(JSON.stringify(STANDING)); waiting[COLLEGE].status = "self_attested";
   const rev = JSON.parse(JSON.stringify(REVIEW)); rev[0].status = "self_attested";
   const { window, doc, T } = setup({ signedIn: true, elig: { ncAttestOk: true, ncAttest: waiting, ncAttestReview: rev } });
@@ -310,10 +333,10 @@ const REVIEW = [{ key: COLLEGE, college: COLLEGE, fiscal_year: FY, status: "conf
     !!pf && !!pd && /^Follow up with Dana Lee/.test(pd.querySelector("h3").textContent)
     && /a follow-up on the participation confirmation for /.test(pd.textContent) && /dana@mtsac\.edu/.test(pd.textContent)
     && /Please add your CPL counselors' email addresses\./.test(pd.textContent));
-}
+});
 // D0r (S530; Sam, 2026-10-30: "a chip to the college rows showing that a confirmation has been submitted and a
 // way for the MAP team to respond easily with an acceptance--same thing needed for the NC Lead attestation").
-{
+block(() => {
   const waiting = JSON.parse(JSON.stringify(STANDING)); waiting[COLLEGE].status = "self_attested";
   const rev = JSON.parse(JSON.stringify(REVIEW)); rev[0].status = "self_attested";
   const { window, doc, T } = setup({ signedIn: true, elig: { ncAttestOk: true, ncAttest: waiting, ncAttestReview: rev } });
@@ -337,8 +360,8 @@ const REVIEW = [{ key: COLLEGE, college: COLLEGE, fiscal_year: FY, status: "conf
   check("D0t: the public row shows the submitted word and no Accept",
     !!ptr && Array.from(ptr.querySelectorAll(".cf-waitchip")).some((s) => s.textContent === "NC Lead attestation submitted") &&
     !ptr.querySelector("[data-ncattestaccept]"));
-}
-{
+});
+block(() => {
   const waiting = JSON.parse(JSON.stringify(STANDING)); waiting[COLLEGE].status = "self_attested";
   const { window, doc, T } = setup({ signedIn: true, elig: { ncAttestOk: true, ncAttest: waiting, ncAttestReview: REVIEW } });
   let det = drill(window, doc, COLLEGE);
@@ -347,8 +370,8 @@ const REVIEW = [{ key: COLLEGE, college: COLLEGE, fiscal_year: FY, status: "conf
   det = drill(window, doc, COLLEGE);
   check("D0d: Deny removes it, and the college may attest again",
     !!deny && !T._ncAttest(COLLEGE) && !!det.querySelector("[data-ncattestopen]"));
-}
-{
+});
+block(() => {
   const { window, doc, T } = setup({ signedIn: true,
     elig: { ncAttestOk: true, ncAttest: JSON.parse(JSON.stringify(STANDING)), ncAttestReview: REVIEW } });
   let det = drill(window, doc, COLLEGE);
@@ -372,8 +395,8 @@ const REVIEW = [{ key: COLLEGE, college: COLLEGE, fiscal_year: FY, status: "conf
   click(window, nc2.querySelector("[data-ncattestremove]"));
   det = drill(window, doc, COLLEGE);
   check("D3: Remove clears the row, so the college can attest again", !T._ncAttest(COLLEGE) && !!det.querySelector("[data-ncattestopen]"));
-}
-{
+});
+block(() => {
   const { window, doc } = setup({ public: true, signedIn: true,
     elig: { ncAttestOk: true, ncAttest: JSON.parse(JSON.stringify(STANDING)), ncAttestReview: REVIEW } });
   const det = drill(window, doc, COLLEGE);
@@ -381,15 +404,15 @@ const REVIEW = [{ key: COLLEGE, college: COLLEGE, fiscal_year: FY, status: "conf
     !!det && !det.querySelector("[data-ncattestreject], [data-ncattestconfirm], [data-ncattestremove]") &&
     !/ben@mtsac\.edu|Ben Ko|former noncredit students awarded|20% release|every two weeks|Lead: Staff/.test(flat(det)) &&
     /Noncredit CPL Lead: Ana Ruiz/.test(flat(det)));
-}
-{
+});
+block(() => {
   const { window, doc } = setup({ public: true, elig: { ncAttestOk: true, ncAttest: {} } });
   const det = drill(window, doc, COLLEGE);
   check("D5: the public page offers the college its form", !!det && !!det.querySelector("[data-ncattestopen]"));
-}
+});
 
 // ── E. How to meet it, for the two noncredit conditions (S471) ───────────────
-{
+block(() => {
   const { doc, T } = setup({ elig: { ncAttestOk: true, ncAttest: {} } });
   const kinds = T.howToKinds();
   check("E1: both noncredit conditions carry a How to meet it passage",
@@ -406,11 +429,11 @@ const REVIEW = [{ key: COLLEGE, college: COLLEGE, fiscal_year: FY, status: "conf
   const ncBlock = (brief.match(/cond\.ncItems\.forEach\(function \(it, i\) \{([\s\S]*?)\}\);/) || [])[1] || "";
   check("E4: the college panel's noncredit list offers How to meet it, as the main list does",
     /data-howto=/.test(ncBlock) && /kinds\.indexOf\(it\.kind\)/.test(ncBlock));
-}
+});
 
 // ── The sender's own title when the title is Other (Sam, 2026-11-10: "it would make great sense for the sender to be
 //    prompted (required) to add their title ... would save us this whole step") ─────────────────────────────────
-{
+block(() => {
   const SRC = require("fs").readFileSync("cpl_funding.js", "utf8");
   // Three forms since #4510 PR 3: the opt-in, the noncredit attestation and the transition-support report.
   check("T1: every form carries the title field, hidden until Other is picked",
@@ -426,5 +449,5 @@ const REVIEW = [{ key: COLLEGE, college: COLLEGE, fiscal_year: FY, status: "conf
   check("T5: the access map still names the two tables the forms write, and no public write to map_college_cr_unit",
     /cpl_funding_participation/.test(DM) && /cpl_funding_nc_attestation/.test(DM));
   check("T6: the titles are asked once per sign-in per page, whatever the answer", !/TITLES\.asked = ""/.test(SRC));
-}
-finish();
+});
+runBlocks().then(finish);

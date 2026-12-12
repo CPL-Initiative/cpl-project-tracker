@@ -970,7 +970,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `generate_reports.js` | scripts: `excel_to_dashboard.py` · workflows: `daily-dashboard.yml` | — |
 | `governance.js` | pages: `CPL_Dashboard.html` | — |
 | `gr_priorities.js` | pages: `CPL_Dashboard.html` | — |
-| `index.html` | scripts: `excel_to_dashboard.py`, `fact-sheet/_build_students_units.py`, `kb/_glyph_sweep.py`, `nudges/build_nudges.py`, `prototype/check_contrast.py`, `raci/_seed_team_members.py`, `scripts/build_exhibits_list_preview.py`, `scripts/innovation_showcase/build.py`, `scripts/library_publish.py`, `scripts/ui_pass.py` | scripts: `fact-sheet/_build_students_units.py`, `scripts/innovation_showcase/build.py`, `scripts/library_page.py`, `scripts/library_publish.py` · committed by: `daily-dashboard.yml` |
+| `index.html` | scripts: `excel_to_dashboard.py`, `fact-sheet/_build_students_units.py`, `kb/_glyph_sweep.py`, `nudges/build_nudges.py`, `prototype/check_contrast.py`, `raci/_seed_team_members.py`, `scripts/build_exhibits_list_preview.py`, `scripts/innovation_showcase/build.py`, `scripts/library_publish.py`, `scripts/ui_pass.py` | scripts: `fact-sheet/_build_students_units.py`, `scripts/innovation_showcase/build.py`, `scripts/library_page.py` · committed by: `daily-dashboard.yml` |
 | `index.json` | pages: `tools/first_light_gallery/gallery.html` | — |
 | `index_*.json` | scripts: `scripts/next_slo_colleges.py` | — |
 | `issuer_resolution.js` | pages: `CPL_Dashboard.html` | — |
@@ -1282,8 +1282,9 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/foreign_language_subj4.json` | tabs: `canonical-subj4` · scripts: `kb/_authority_recode_dryrun.py`, `kb/_fl_subj4_dryrun.py`, `kb/_subj4_dryrun.py`, `kb/_zband_retire_dryrun.py` | — |
 | `kb/forestry_wine_remint_out/<date>-stragglers/alias_map.json` | scripts: `kb/alias_chain.py` | — |
 | `kb/forestry_wine_remint_out/<date>/alias_map.json` | scripts: `kb/alias_chain.py` | — |
-| `kb/funding_config_edits_out/2026-12-10/cpl_funding_config_436700c4.json` | scripts: `kb/funding_config_edits_out/2026-12-10/build_plan.py` | — |
+| `kb/funding_config_edits_out/2026-12-10/cpl_funding_config_436700c4.json` | scripts: `kb/funding_config_edits_out/2026-12-10/build_plan.py`, `kb/funding_config_edits_out/2026-12-12/build_plan.py` | — |
 | `kb/funding_config_edits_out/2026-12-10/plan.json` | scripts: `kb/funding_config_edits_out/2026-12-10/build_plan.py` | scripts: `kb/funding_config_edits_out/2026-12-10/build_plan.py` |
+| `kb/funding_config_edits_out/2026-12-12/plan.json` | scripts: `kb/funding_config_edits_out/2026-12-12/build_plan.py` | scripts: `kb/funding_config_edits_out/2026-12-12/build_plan.py` |
 | `kb/funding_config_edits_out/<date>/cpl_funding_config_436700c4.json` | modules: `kb/funding_config_edits_out/2026-12-10/shots.js` | — |
 | `kb/funding_config_edits_out/<date>/facts.json` | none found | modules: `kb/funding_config_edits_out/2026-12-10/shots.js` |
 | `kb/funding_config_edits_out/<date>/plan.json` | modules: `kb/funding_config_edits_out/2026-12-10/shots.js` | — |
@@ -2644,7 +2645,6 @@ Tracked artifacts a main-committing workflow REBUILDS but never commits —
 the committed copy silently drifts from what the cron computed:
 
 - cpl_pathways_ccr_data.js rebuilt by kb/_build_cpl_pathway_ccr.py under daily-dashboard.yml but not in its commit list
-- index.html rebuilt by scripts/library_publish.py under library-publish.yml but not in its commit list
 - kb/credentials.json rebuilt by kb/_match_cos_authority.py under cos-authority-sync.yml but not in its commit list
 - kb/reference/issuer_key_merges.json rebuilt by kb/_build_it_ai_credential_catalog.py under commons-data-main.yml but not in its commit list
 
@@ -2664,10 +2664,11 @@ check these BY HAND before trusting an absence:
 - `cpl_session.js`
 - `cr_progress.js`
 - `exhibit_progress.js`
+- `funding-model/story_hero.js`
 - `kb/_chatbox_ghost_delete.py`
 - `kb/_program_requirements_extract.py`
 - `kb/_row_audit_prune.py`
 - `scripts/supabase_migrate.py`
 
-Coverage: 511 Supabase tables · 74 RPCs · 16 edge functions · 1685 file
-datasets · 214 external services · 833 consumers · 84 workflows · 41 tabs.
+Coverage: 511 Supabase tables · 74 RPCs · 16 edge functions · 1686 file
+datasets · 214 external services · 834 consumers · 84 workflows · 41 tabs.

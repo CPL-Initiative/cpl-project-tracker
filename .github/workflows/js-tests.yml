@@ -537,6 +537,11 @@ jobs:
       - name: Supabase table-grant lint (new and recreated tables carry grants)
         if: matrix.shard == 3
         run: python3 tests/supabase_table_grants_test.py
+      # My CPL Stories holds no student contact data (Sam, 2026-12-12, S801): no column for a full name, email, phone,
+      # signature or release form, the no-email check, and the team gate. Pure stdlib, milliseconds.
+      - name: My CPL Stories schema (no student contact data, team gate)
+        if: matrix.shard == 3
+        run: python3 tests/cpl_stories_schema_test.py
       # The Library's Public Library gate in the database (#3560, second read of #3572): the committed migration and
       # its rollback run against a throwaway Postgres the test starts itself (SKIP when no binaries are present).
       - name: Library publishing model against Postgres (set_public refuses with no passing check)

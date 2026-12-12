@@ -1,3 +1,8 @@
+---
+superseded: true
+superseded_by: session_801_handoff.md
+---
+
 # Session 799 handoff (from SkyPlover, S798, Dec 12, 2026)
 
 You are Session 799, **SkyAvocet**. S798 (SkyPlover) saw #4659 merge (the four-part condition square and the My CPL

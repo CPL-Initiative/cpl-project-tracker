@@ -175,6 +175,20 @@ def main():
           and not B.nc_p2_attestation_counts({"kind": "p2", "status": "confirmed", "fiscal_year": "2028-29"})
           and not B.nc_p2_attestation_counts({"kind": "p2", "status": "self_attested", "fiscal_year": "2026-27"}))
 
+    # 8j. the funding period agrees in all three places (COBIx's #4670 note 3)
+    import re as _re
+    sql = open(os.path.join(ROOT, "kb/migrations/2026-12-10_s791_funding_nc_transition.sql"), encoding="utf-8").read()
+    js = open(os.path.join(ROOT, "cpl_funding.js"), encoding="utf-8").read()
+    sql_m = _re.search(r"daterange\(date '(\d{4}-\d{2}-\d{2})', date '(\d{4}-\d{2}-\d{2})'", sql)
+    js_m = _re.search(r'NC_TRANS_WINDOW = \{ start: "([\d-]+)", end: "([\d-]+)"', js)
+    check("8j: the SQL window, cpl_funding.js and NC_PERIOD name one funding period",
+          sql_m and js_m and sql_m.groups() == js_m.groups() == B.NC_PERIOD,
+          f"sql={sql_m and sql_m.groups()} js={js_m and js_m.groups()} py={B.NC_PERIOD}")
+    check("8k: the Priority 2 fiscal years follow from the period, July 1 to June 30",
+          B.NC_P2_FISCAL_YEARS == {"2026-27", "2027-28"}
+          and B.fiscal_years_between("2026-12-01", "2029-06-30") == ["2026-27", "2027-28", "2028-29"]
+          and B.fiscal_year_of("2026-06-30") == "2025-26" and B.fiscal_year_of("2026-07-01") == "2026-27")
+
     print(f"\n{'FAIL' if failures else 'OK'}: {len(failures)} failure(s)")
     sys.exit(1 if failures else 0)
 
