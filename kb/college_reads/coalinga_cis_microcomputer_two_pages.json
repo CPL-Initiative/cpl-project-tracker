@@ -1,0 +1,31 @@
+{
+ "_readme": "S796n night run, 2026-12-12 (the 10:12Z firing). Coalinga's Computer Information Systems (CIS): Microcomputer Applications Specialist is an A.S. Degree (15643) and a Certificate of Achievement (20338) on two catalog pages with one h1. The filed records (run 39032865307) sit on each other's page by their own section headings: 15643's, read from the address ending -cert.php, is headed '... Certificate of Achievement'; 20338's, read from the other, '... AS Degree'. The session cannot reach coalingacollege.edu, so this read loads both pages from a runner and prints the lines that name the award and the units, to confirm which page is which before the page matcher is changed (hunt-programs-coalinga-15643-20338-filed-on-each-others-page). No model call; two page loads.",
+ "college": "Coalinga College",
+ "questions": {
+  "which_award": "Which of the two pages prints the A.S. Degree and which the Certificate of Achievement, and the units each states."
+ },
+ "keywords": [
+  "Associate",
+  "A\\.?S\\.? Degree",
+  "Certificate of Achievement",
+  "Total",
+  "Units",
+  "General Education"
+ ],
+ "pages": [
+  {
+   "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/computer-information-systems-cis-microcomputer-application-specialist.php",
+   "answers": [
+    "which_award"
+   ],
+   "capture_view": true
+  },
+  {
+   "url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/computer-information-systems-cis-microcomputer-application-specialist-cert.php",
+   "answers": [
+    "which_award"
+   ],
+   "capture_view": true
+  }
+ ]
+}
