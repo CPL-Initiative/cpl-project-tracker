@@ -54,7 +54,8 @@ function load(hash, opt) {
       asked.push(decodeURIComponent(url));
       if (opt.restFails) return Promise.resolve({ ok: false, status: 500, json: () => Promise.resolve([]) });
       const rows = opt.rows || [];
-      const ids = /course_id=in\.\(([^)]*)\)/.exec(decodeURIComponent(url));
+      /* The id list runs to the parenthesis that closes it: a held title may hold its own, as in "(ACE CR)" (main red, 2026-12-12). */
+      const ids = /course_id=in\.\((.*)\)(?=&|$)/.exec(decodeURIComponent(url));
       const field = /field=eq\.([a-z_]+)/.exec(url);
       return ok(rows.filter((r) => (!field || r.field === field[1]) && (!ids || ids[1].indexOf('"' + r.course_id + '"') >= 0)
         && (url.indexOf("course_id=like.") < 0 || String(r.course_id).indexOf(decodeURIComponent(/course_id=like\.([^&]*)/.exec(url)[1]).replace(/%$/, "")) === 0)));
