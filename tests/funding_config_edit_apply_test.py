@@ -233,6 +233,18 @@ RETIRED = ("accrue", "relevel", "undispersed", "baseline", "rolled")
 # the veteran condition's own wording (S303, sheet 4 card 6). A word may carry a
 # suffix (accrues, releveled); it may not sit inside another word.
 _RETIRED_RE = re.compile(r"\b(?:%s)\w*" % "|".join(RETIRED), re.I)
+
+
+def _retired_words(v):
+    text = v if isinstance(v, str) else json.dumps(v)
+    return {m.group(0).lower() for m in _RETIRED_RE.finditer(text or "")}
+
+
+def _retired_written(e):
+    """The retired words this edit's `after` adds over its `before` (a create's `before` is None)."""
+    return _retired_words(e["after"]) - (_retired_words(e["before"]) if e.get("before") is not None else set())
+
+
 for p in plans:
     pl = json.load(open(p, encoding="utf-8"))
     name = os.path.relpath(p, ROOT)
@@ -244,9 +256,17 @@ for p in plans:
     check("%s writes JSON values, each new key declared with a null before" % name,
           all(json.loads(json.dumps(e["after"])) == e["after"]
               and (not e.get("create") or e["before"] is None) for e in pl["edits"]))
+    # A plan writes a retired word when its `after` holds one its `before` did not: a passage whose live text
+    # already carried the word, edited for something else, carries it over unwritten (S801: #4666's mc_nc edit kept
+    # the live "It accrues based on", which turned main red at 20:29Z Dec 12; the word itself is a new plan's fix).
     check("%s writes none of the retired words" % name,
-          not any(_RETIRED_RE.search(e["after"] if isinstance(e["after"], str) else json.dumps(e["after"]))
-                  for e in pl["edits"]))
+          not any(_retired_written(e) for e in pl["edits"]),
+          [e.get("name") for e in pl["edits"] if _retired_written(e)])
+check("a retired word a plan adds fails; one its before already carried passes",
+      _retired_written({"before": "It counts.", "after": "It accrues."}) == {"accrues"}
+      and not _retired_written({"before": "It accrues on A.", "after": "It accrues on B."})
+      and _retired_written({"before": None, "after": "Baseline", "create": True}) == {"baseline"}
+      and _retired_written({"before": "It accrues.", "after": "It accrues, rolled over."}) == {"rolled"})
 check("the retired-word check reads whole words, and still catches each one",
       not _RETIRED_RE.search("uploaded for enrolled veterans")
       and all(_RETIRED_RE.search(t) for t in ("Rolled to Year 2", "Releveled", "accrue funding",
