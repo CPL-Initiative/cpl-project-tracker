@@ -311,7 +311,7 @@ function D_names(T) { return H.D.colleges.map((c) => c.college); }
     JSON.stringify(titles) === JSON.stringify(["1. Coordinator on file", "2. Confirmation on file",
       "3. Veteran JSTs at 75% (Veteran Star)"]));
   check("4e: the pie keeps its role, summary and slices; the wrapper's all-in-one title is gone",
-    pie.getAttribute("role") === "img" && pie.getAttribute("aria-label") === "3 of 3 requirements met" &&
+    pie.getAttribute("role") === "img" && pie.getAttribute("aria-label") === "3 of 3 conditions met" &&
     pieSlices(qr) === 3 && greenSlices(qr) === 3 && !qr.querySelector(".cf-elig").getAttribute("title"));
   const hTitles = Array.from(rowOf(doc, HELD).querySelectorAll("svg.cf-eligpie g.cf-slice > title")).map((t) => t.textContent);
   check("4f: an unmet slice says what is missing, the confirmation with its due date (MM-DD-YYYY)",
