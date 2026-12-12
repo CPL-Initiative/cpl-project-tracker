@@ -104,7 +104,9 @@
       "  body.simple table.cplfund-coltable col:first-child{width:50% !important}",
       "  body.simple table.cplfund-coltable col:not(:first-child){width:25% !important}",
       "  body.simple .cplfund-coltable td, body.simple .cplfund-coltable th{padding-left:4px; padding-right:4px}",
-      "  body.simple .cplfund-coltable td.c, body.simple .cplfund-coltable th.c{font-size:.84rem}",
+      // The figures take the table's own size, like the names beside them (Sam, 2026-12-12: "fix font size on max and
+      // qual funds"). A .84rem rule on td.c and th.c outranked the header's .78rem and the drill-in band's .8em, so Max
+      // Funds and Funds Qualified So Far read larger than the words around them; tests/funding_phone_fonts.test.js.
       "  body.simple .cplfund-coltable > thead th{font-size:.78rem; line-height:1.2}",
       // The lead (open, the square, the star) hangs in a 76px gutter, so a long name, the NC only chip and
       // the Confirm word all wrap under the name, never under the square.
