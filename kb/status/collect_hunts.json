@@ -3,24 +3,20 @@
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
   "rows": 303,
-  "frees": 32392,
+  "frees": 31509,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 6,
-   "courses": 32392,
+   "courses": 31509,
    "credentials": 881,
-   "other": 15532,
+   "other": 4744,
    "programs": 2197
   },
   "kinds": {
    "cr_map_cr_id": {
     "rows": 1,
     "frees": 31055
-   },
-   "unlanded_branch": {
-    "rows": 5,
-    "frees": 11732
    },
    "reader_fix": {
     "rows": 9,
@@ -83,8 +79,8 @@
     "frees": 151
    },
    "rechecks_not_run": {
-    "rows": 2,
-    "frees": 155
+    "rows": 3,
+    "frees": 174
    },
    "programs_item1_pin_untried": {
     "rows": 4,
@@ -173,6 +169,10 @@
    "programs_named_holds": {
     "rows": 1,
     "frees": 17
+   },
+   "unlanded_branch": {
+    "rows": 4,
+    "frees": 42
    },
    "programs_item1_pin_no_text": {
     "rows": 3,
@@ -385,36 +385,6 @@
    "pillar": "Collect",
    "rank": null,
    "what_is_unreachable": "A MAP CR ID for each credit recommendation; the view has no ID column"
-  },
-  {
-   "area": "courses",
-   "id": "hunt-courses-cor-wave-w2-receipts-no-pr",
-   "kind": "unlanded_branch",
-   "college": "Statewide",
-   "source": "Branches cor-wave-receipts/w2a-48716583029 (5a505b15) and cor-wave-receipts/w2b-48720928723 (60c83bf7); COR wave intake runs 48716583029 and 48720928723; pull request #4625",
-   "reason": "The two COR wave loads of 2026-12-11 are live and their nine receipts sit on two branches with no pull request, so main holds no receipt for 10,808 course_outcomes rows. The workflow may not open a pull request here; COBIx opens it. One live SELECT at the 10:13Z firing of 2026-12-11 counted every receipt's id range in public.course_outcomes: w2a San Bernardino Valley 827 of 827, Southwestern 819, American River 1,543, Sacramento City 1,104, Cosumnes River 900, Folsom Lake 620 (5,813); w2b Santa Rosa Junior 2,256, Grossmont 1,457, El Camino 1,282 (4,995); each range holds one college. The receipts count 137 skipped rows at El Camino and 15 at Grossmont, and the skipped rows carry no reason field. It leaves when both receipt branches have merged and the skip reasons are read.",
-   "examples": [
-    "grok_american_river: inserted 1,543, ids 133072 to 134614, 1,543 live",
-    "grok_el_camino: inserted 1,282, ids 140952 to 142233, 1,282 live; 137 skipped, no reason on the rows",
-    "grok_santa_rosa_junior: inserted 2,256, ids 137239 to 139494, 2,256 live"
-   ],
-   "found_on": "2026-12-11",
-   "recheck_on": "2026-12-13",
-   "owner": "The CPL queue (nightly)",
-   "frees": {
-    "n": 10808,
-    "what": "outline rows"
-   },
-   "key": "hunt-courses-cor-wave-w2-receipts-no-pr",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "S794n night run, the 10:13Z firing of 2026-12-11",
-   "recheck_note": "S796n, 2026-12-12 (the 06:12Z firing): #4625 carries the nine receipts to main from a claude/ branch, each with a live SELECT of 06:21Z (10,808 of 10,808 rows live, one college per id range). The skip reasons are read: every skipped row carries a why field. El Camino 137: 65 pages answered 404, 1 answered HTTP 0, 61 printed no SLO and loaded their objectives as their own row, 10 print neither. Grossmont 15: 13 printed no SLO and loaded objectives, 2 answered HTTP 0. The pages not read are their own row, hunt-courses-el-camino-grossmont-pages-not-read-s796n. It leaves when #4625 merges."
   },
   {
    "area": "courses",
@@ -706,36 +676,6 @@
     "No source"
    ],
    "key": "outline_source_found|Ventura College"
-  },
-  {
-   "area": "courses",
-   "id": "hunt-courses-chaffey-full-read-load-owed",
-   "kind": "unlanded_branch",
-   "college": "Chaffey College",
-   "source": "Course outcomes read 48755220313 and load 48780886478 on claude/s794n-chaffey-read; pull request #4592 (draft)",
-   "reason": "Chaffey's full outline read was started at the 09:12Z firing of 2026-12-11 after the title fix #4582 merged: report 225 by plain GETs for the 883 catalog courses not marked Historical, report 1225 as the fallback, one part, stop on any 403. The trial rerun (48753616292) read five pages, all HTTP 200, with the title equal to the printed title on each, 17 SLOs and 53 objectives. The read was still queued behind twelve test runs when the firing wrote this row, so nothing is loaded. It leaves when the read's result is read, the load with host=chaffey has run (dry run first), the receipt carries its live SELECT, and the queue verdict, the row outline_verdict|Chaffey College and chaffey in kb/course_outcomes/queue.json are corrected. The 12:12Z firing of 2026-12-11 read the result (883 of 883 pages HTTP 200; 875 with SLOs, 8 BUSTEC courses objectives only) and ran the load: run 48780886478 inserted 1,758 rows (875 SLO, 883 objective), and a live SELECT at 13:29Z shows them. The stale 'objectives only' verdict is removed from kb/course_outcomes/queue.json on the same branch. The load turned main red: tests/commons_clarity_units.test.js used Chaffey as its no-outlines case, and the day session's #4591 (fixes-main) repairs the fixture. What is left: #4592 merges after #4591, so the receipt and the verdict fix reach main.",
-   "examples": [
-    "ACCTG 1A Financial Accounting: 3 SLOs, 17 objectives, 2 ACES-ILO lines, live ids 142234 and 142235",
-    "BUSTEC 410: the outline answered 200 and prints no SLO; its 13 objectives loaded as their own row",
-    "6 Historical entries skipped and listed in the read's not_read (JOUR 10, 11, 30, 31; ESL 603, 604)"
-   ],
-   "found_on": "2026-12-11",
-   "recheck_on": "2026-12-13",
-   "owner": "The CPL queue (nightly)",
-   "frees": {
-    "n": 883,
-    "what": "courses"
-   },
-   "key": "hunt-courses-chaffey-full-read-load-owed",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "S794n night run, the 09:12Z firing of 2026-12-11",
-   "recheck_note": "S796n, 2026-12-12 (the 06:12Z firing): a live SELECT at 06:20Z shows Chaffey College's 875 slo and 883 objective rows. #4592 is ready and low-risk; the merge workflow left it alone from 03:09Z because main's JS tests were red (fixed by #4624). Its failed test of 01:47Z passes on its head merged with today's main (tests/commons_clarity_units.test.js 18/18, run locally). It leaves when #4592 merges. #4624 merged at 06:34Z. #4592's test-merge ref still predates today's main, so it needs main merged into its branch once; the permission check refused that step for this firing (the pull request's Update branch), and it was not routed around. Sam or a later firing presses Update branch on #4592, or the merge workflow freshens it."
   },
   {
    "kind": "outline_source_found",
@@ -4377,7 +4317,7 @@
     "22322 Chemistry, Certificate of Achievement: https://sdccd.curriqunet.com/catalog/iq/17540/programs/17571"
    ],
    "found_on": "2026-12-09",
-   "recheck_on": "2026-12-11",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (Programs)",
    "frees": {
     "n": 19,
@@ -4390,7 +4330,8 @@
     "No source"
    ],
    "pillar": "Build",
-   "from": "S786n night run, the 11:12Z firing of 2026-12-09"
+   "from": "S786n night run, the 11:12Z firing of 2026-12-09",
+   "recheck_note": "S796n, 2026-12-12 (the 07:12Z firing): free capture 48296571260 (2026-12-09, after #4437) files all 8 looked-up programs (would_extract: 8 programs, 175 kept; lookup self-test 154 of 160, 0 false). A live SELECT at 07:22Z shows 177 San Diego Mesa rows and none of the 8. Read 48946604660 was dispatched at 07:22Z on claude/s796n-read-sdmesa (cut from main): step=read, extract=1, only=05335,05367,13504,18271,18272,18273,22295,22322, a fresh capture as the lessons ask (about $0.05 a program, under the $40 gate). Next: read the run's filed records, then step=load with only= the same 8 and the receipt's live SELECT. The other 10 and Imperial Valley 45036 are as written above."
   },
   {
    "area": "programs",
@@ -4420,6 +4361,35 @@
    ],
    "pillar": "Build",
    "from": "S773n night run, the 13:12Z firing, 2026-12-04 (the second reader of #4179)"
+  },
+  {
+   "area": "credentials",
+   "id": "hunt-credentials-watch-not-run-since-nov-15",
+   "key": "hunt-credentials-watch-not-run-since-nov-15",
+   "kind": "rechecks_not_run",
+   "college": "Statewide",
+   "source": "scheduled_sessions step 10; kb/reference/industry_credential_watch.json (_verified_on 2026-11-15); kb/credential_watch_out/2026-11-15.md, the newest report",
+   "reason": "The nightly industry credential harvest last ran on 2026-11-15: every _issuers_read date is 2026-11-13 to 2026-11-15, and no firing since has run step 10 or said why. The 07:12Z firing of 2026-12-12 read the slice's seven oldest issuers. Three answered with no change against the watch file: Amazon Web Services (AI Business Strategist still beta; Advanced Networking - Specialty retires December 31, 2026, as filed), GIAC (the same five New tags; AI Penetration Tester's general purchase date of 2026-12-15 has not come) and IAPP (the same nine). Four could not be read from the session: EC-Council's catalog answered HTTP 403, IBM's certifications page returned its title alone, and academy.openai.com and academy.claude.com are outside the session's allowed hosts. No change means no commit, so _issuers_read is as it was. It leaves when a firing runs the slice each night again, and the four issuers are read by a route that answers or carry a recorded reason.",
+   "examples": [
+    "EC-Council: https://www.eccouncil.org/train-certify/ answered HTTP 403 (not routed around)",
+    "OpenAI and Anthropic: academy.openai.com and academy.claude.com do not resolve in the session; allowing the two hosts in the environment's network settings is Sam's",
+    "GIAC AI Penetration Tester (GAIPT): general purchase 2026-12-15, to read on the next slice"
+   ],
+   "found_on": "2026-12-12",
+   "owner": "The CPL queue (nightly)",
+   "recheck_on": "2026-12-13",
+   "frees": {
+    "n": 19,
+    "what": "issuers watched (12 not read since Nov 13 to 15, 4 not readable tonight)"
+   },
+   "actions": [
+    "Read the examples and the file named in the source",
+    "A title-word or issuer-string match is never a decision",
+    "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
+   ],
+   "pillar": "Collect",
+   "from": "S796n night run, the 07:12Z firing of 2026-12-12",
+   "leaves_when": "step 10 runs nightly again and each of the four unreadable issuers has a read or a recorded reason"
   },
   {
    "area": "programs",
@@ -6435,7 +6405,7 @@
    ],
    "pillar": "Collect",
    "from": "S794n night run, the 09:12Z firing of 2026-12-11",
-   "recheck_note": "S796n, 2026-12-12 (the 06:12Z firing): main's JS tests were red from 01:13Z, and the merge workflow held every pull request. This firing fixed main (#4624), read back Calbright's apply (11 rows, 11 with outcomes, 11 in hours, 50 outcomes at 06:20Z, run 48910323792) and the two COR wave loads, and opened #4625 for their receipts. It ran no page finder, no title-and-award lookup, no reread, no preparation run and none of steps 6 to 10."
+   "recheck_note": "S796n, 2026-12-12 (the 06:12Z firing): main's JS tests were red from 01:13Z, and the merge workflow held every pull request. This firing fixed main (#4624), read back Calbright's apply (11 rows, 11 with outcomes, 11 in hours, 50 outcomes at 06:20Z, run 48910323792) and the two COR wave loads, and opened #4625 for their receipts. It ran no page finder, no title-and-award lookup, no reread, no preparation run and none of steps 6 to 10. S796n, 2026-12-12 (the 07:12Z firing): ran step 6 (Sam's ELL Healthcare Pathways revise request: the Version 3 draft, #4628, its record migration #4629), read steps 7 and 9 (nothing open) and a slice of step 10 (hunt-credentials-watch-not-run-since-nov-15), and sent San Diego Mesa's eight-program read (work order 2). Still not run: a reread by district (work order 3) and an outline preparation run; kb/status/program-requirements.json was not stamped."
   },
   {
    "area": "courses",
@@ -8721,6 +8691,33 @@
    "from": "chatbox/smoke_test.sh after the cpl-chat deploy of 2026-12-09 18:10Z (run 48368410611); added by Sky (S787)",
    "leaves_when": "smoke 7v passes on a fresh run",
    "examples_note": "one item"
+  },
+  {
+   "area": "library",
+   "id": "hunt-library-ell-hp-v3-record-apply-owed",
+   "key": "hunt-library-ell-hp-v3-record-apply-owed",
+   "kind": "unlanded_branch",
+   "college": "Statewide",
+   "source": "Library record ell-healthcare-pathways-cpl-starting-points-mw9tepdk; pull requests #4628 (the draft page) and #4629 (kb/migrations/2026-12-12_s796n_library_ell_hp_v3_draft.sql)",
+   "reason": "Sam asked on the card on 2026-12-09 at 18:38 UTC for links at the top of ELL Healthcare Pathways CPL Starting Points to the Library's adult education and noncredit pages. No session drafted it for three days. The 07:12Z firing of 2026-12-12 built the Version 3 draft (#4628). The card still reads the request as open: the record update is a migration (#4629, waiting on COBIx), and kb/migrations/.apply is held by #4627 (S795's memory rows). It leaves when #4628 and #4629 have merged, a one-line .apply pull request has named the file, and a live SELECT reads regen.ready_at and 3 versions on the record.",
+   "examples": [
+    "https://cpl-initiative.github.io/cpl-project-tracker/library/ell-healthcare-pathways-cpl-starting-points-v3-draft/ (after #4628 merges)",
+    "the guard matched 1 row live at 07:19Z Dec 12; the record holds 2 versions",
+    "apply order: #4627 (S795 memory rows), then this file"
+   ],
+   "found_on": "2026-12-12",
+   "owner": "The CPL queue (nightly)",
+   "recheck_on": "2026-12-13",
+   "frees": {
+    "n": 1,
+    "what": "Library revise request Sam is waiting on"
+   },
+   "actions": [
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S796n night run, the 07:12Z firing of 2026-12-12",
+   "leaves_when": "the record reads the Version 3 draft as ready (regen.ready_at set, 3 versions)"
   },
   {
    "kind": "outline_by_hand",

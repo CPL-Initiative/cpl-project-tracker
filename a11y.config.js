@@ -3071,6 +3071,10 @@ module.exports = {
   "library-ell-hp-v2-draft": { file: "library/ell-healthcare-pathways-cpl-starting-points-v2-draft/index.html", title: "ELL Healthcare Pathways CPL Starting Points, Version 2 draft" },
   "library-ell-hp-v2-draft-dark": { file: "library/ell-healthcare-pathways-cpl-starting-points-v2-draft/index.html", title: "ELL Healthcare Pathways CPL Starting Points, Version 2 draft, dark", widths: [390, 1280],
     seed: (page) => page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark")) },
+  /* Version 3's draft at its own link (S796n, 2026-12-12): Version 2 with the two Library links Sam asked for at the top. */
+  "library-ell-hp-v3-draft": { file: "library/ell-healthcare-pathways-cpl-starting-points-v3-draft/index.html", title: "ELL Healthcare Pathways CPL Starting Points, Version 3 draft" },
+  "library-ell-hp-v3-draft-dark": { file: "library/ell-healthcare-pathways-cpl-starting-points-v3-draft/index.html", title: "ELL Healthcare Pathways CPL Starting Points, Version 3 draft, dark", widths: [390, 1280],
+    seed: (page) => page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark")) },
   "library-noncredit": { file: "library/noncredit-to-credit-how-noncredit-learning-can-result-in-cre-mw53clp5/index.html", title: "Noncredit to Credit (public Library page)" },
   "library-ell-iet-dark": { file: "library/ell-iet-cpl-starting-points/index.html", title: "ELL IET CPL Starting Points, dark", widths: [390, 1280],
     seed: (page) => page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark")) },

@@ -1,0 +1,23 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-12_s796n_library_ell_hp_v3_draft.sql",
+ "name": "s796n_library_ell_hp_v3_draft",
+ "version": "20261212085735",
+ "sha256": "8966fb7a0e93175f682fbdd670415cbde9b411bf72ec8cfdbbed471da5f8c301",
+ "run": "48954899880",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.cpl_library": 1
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.cpl_library": "public.cpl_library_backup_m20261212085735"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 400,
+ "response": "{\"message\":\"Failed to run sql query: ERROR:  P0001: supabase-migrate safety nets, rolled back: public.cpl_library_history touched 1 rows, declared none; \\nCONTEXT:  PL/pgSQL function inline_code_block line 60 at RAISE\\n\"}"
+}

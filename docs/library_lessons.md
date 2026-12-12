@@ -1098,3 +1098,10 @@ alone; renamed, they would work, which is worth passing to Pedro. Cerritos's lan
 - **Upload-only step 1 (#4531):** the private `cpl-library` bucket with read, add and change policies and no delete; the governance map dismisses `bucket:cpl-library` with its reason (Rule 10 a3).
 - **#4501 piece 1 (#4546, merged 23:51Z):** the blue wash and one filled button per step on Add.
 - Lane state: [`library`](reference/lanes/library.md); retired lane text: `library_lessons_archive_3.md`, *Moved from the lane (S792 checkpoint)*.
+
+## S796n (night run, 2026-12-12): a card request sat three days; the ELL v3 draft
+
+- **Sam's revise request on ELL Healthcare Pathways (Dec 9, 18:38 UTC) had no draft and no hunt row until Dec 12.** Step 6's second query listed it each night beside three older rows that already carry a `ready_at`, so it read as part of a standing list. Lesson: in that query's result, a row whose `regen` has a `requested_at` and no `ready_at` is open work; read that pair first, and a request a firing cannot work becomes a hunt row that night.
+- **Version 3 draft (#4628):** one line at the top links Adult Education and Noncredit CPL Starting Points and Noncredit to Credit, at the addresses Sam gave. A rebuild reads MAP as it stands, so 31 other lines moved with the data (nursing assistant: 7 exhibits at 5 colleges, where Version 2 read 4 at 4). Say so on the version row.
+- **The record update is a migration now (#4629),** since database writes go through `kb/migrations` (Sam, 2026-12-10): a guarded UPDATE declared as 1 row, applied by its own `.apply` PR. The page PR stays low-risk and merges first.
+- Lane state: [`library`](reference/lanes/library.md), *Next*.

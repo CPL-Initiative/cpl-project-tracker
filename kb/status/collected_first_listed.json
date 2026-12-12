@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "what": "Each program ever listed in the gap census's collected_with_gaps: the UTC day of the first census that listed it, and 1 when that listing named a gap (checks.gaps), 0 when it carried only flags and a bar.",
- "census_day": "2026-12-11",
+ "census_day": "2026-12-12",
  "first": {
   "Allan Hancock College|05874": [
    "2026-11-28",
@@ -7171,8 +7171,40 @@
    "2026-11-29",
    0
   ],
+  "San Diego Mesa College|05335": [
+   "2026-12-12",
+   0
+  ],
   "San Diego Mesa College|05365": [
    "2026-11-29",
+   0
+  ],
+  "San Diego Mesa College|05367": [
+   "2026-12-12",
+   0
+  ],
+  "San Diego Mesa College|13504": [
+   "2026-12-12",
+   0
+  ],
+  "San Diego Mesa College|18271": [
+   "2026-12-12",
+   0
+  ],
+  "San Diego Mesa College|18272": [
+   "2026-12-12",
+   0
+  ],
+  "San Diego Mesa College|18273": [
+   "2026-12-12",
+   0
+  ],
+  "San Diego Mesa College|22295": [
+   "2026-12-12",
+   0
+  ],
+  "San Diego Mesa College|22322": [
+   "2026-12-12",
    0
   ],
   "San Diego Mesa College|31695": [
