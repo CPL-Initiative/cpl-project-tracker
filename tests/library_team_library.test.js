@@ -172,6 +172,17 @@ function load() {
   check("⭐ the hero and section tokens sit in both HTMLs, light and dark (Rule 4)",
     toks.every(function (t) { return (A.split(t + ":").length - 1) === 3 && (B.split(t + ":").length - 1) === 3; }));
   const css = SRC.slice(SRC.indexOf("function ensureCss"), SRC.indexOf("function ensureCss") + 200000);
+  // Sam, 2026-12-12: "Signature is cutoff on bottom--either move it up or have it overlay the section below". The hero
+  // clips nothing, stacks above the section below, and the mark still hangs past its lower edge (never moved up onto a face).
+  const heroRule = (css.match(/"#lib-teamhero\{[^"]*"(?:\s*\+\s*"[^"]*")*/) || [""])[0];
+  check("the hero does not clip the signature (no overflow:hidden on #lib-teamhero)", heroRule && !/overflow\s*:\s*hidden/.test(heroRule), heroRule.slice(0, 160));
+  check("the hero stacks above the section below (position and a z-index)", /position:relative/.test(heroRule) && /z-index:\d/.test(heroRule));
+  check("the signature still hangs past the hero's lower edge on desktop and phone",
+    /\.lib-markwrap\{position:absolute;z-index:\d;left:20%;bottom:-\d+px/.test(css) && /\.lib-markwrap\{left:16px;bottom:-\d+px;\}/.test(css));
+  check("each photo keeps the hero's rounded right corners on its own clip", /\.lib-slide\{position:absolute;inset:0;overflow:hidden;border-radius:0 8px 8px 0;/.test(css));
+  const heroEl = doc.getElementById("lib-teamhero");
+  check("in the page, the hero's computed overflow is not hidden", heroEl && m.w.getComputedStyle(heroEl).overflow !== "hidden",
+    heroEl ? m.w.getComputedStyle(heroEl).overflow : "no hero");
   check("the tab's new CSS uses tokens, no raw hex in the hero or section rules", !/\.lib-(teamhero|sig|kwchips|pubtag|tipbox)[^}]*#[0-9a-fA-F]{3,6}\b/.test(css));
   m.M._state.ls.q = "x"; m.M._state.ls.f = "public";
   doc.dispatchEvent(new m.w.CustomEvent("cpl-tab-activated", { detail: { tab: "library" } }));
