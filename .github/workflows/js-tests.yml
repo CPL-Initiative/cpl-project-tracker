@@ -3520,7 +3520,7 @@ jobs:
         run: |
           python3 -c "import json,sys; print('\n'.join(json.load(open(sys.argv[1]))['js']))" "$RUNNER_TEMP/fast.json" > "$RUNNER_TEMP/js.txt"
           : > "$RUNNER_TEMP/js_failed.txt"
-          grep . "$RUNNER_TEMP/js.txt" | xargs -r -P4 -I{} sh -c 'node "{}" > "$RUNNER_TEMP/$(basename {}).log" 2>&1 || echo "{}" >> "$RUNNER_TEMP/js_failed.txt"'
+          grep . "$RUNNER_TEMP/js.txt" | xargs -r -P4 -I{} sh -c 'node --max-old-space-size=12288 "{}" > "$RUNNER_TEMP/$(basename {}).log" 2>&1 || echo "{}" >> "$RUNNER_TEMP/js_failed.txt"'
           if [ -s "$RUNNER_TEMP/js_failed.txt" ]; then
             while read -r t; do echo "::group::$t"; cat "$RUNNER_TEMP/$(basename "$t").log"; echo "::endgroup::"; echo "::error::$t failed"; done < "$RUNNER_TEMP/js_failed.txt"
             exit 1
