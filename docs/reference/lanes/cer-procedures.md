@@ -126,7 +126,7 @@ Sheet 148's rulings (the Credential Catalog's name and links, the CER and EACR t
 
 **IB and CLEP on the AP pattern (SkyInkberry and SkyTeaberry, 2026-11-01; Sam kept both, Sheet 150 cards 1 and 2)** moved verbatim to `docs/cer_v2_redesign_lessons.md` (*Moved from the lane, SkyBeacon, 2026-11-06*).
 
-**Sam's Dec 10 *Another look* rulings (#4516) are live (#4598 merged):** 12 `kb_curation` rows (6 inserts, 6 updates, one overwriting his own Nov 22 save on *Completion of ESLN 310C* to *ESL Multiple Skills 1*, backed up), the live Agriculture Safety credential, and the ESL Foundations sweep rule. The carve-out `ahead_of_fold = {"Agriculture Safety"}` in `tests/credential_catalog_issuer_key_test.py` ends on 2026-12-14 (#4603, S795); after that the test fails if the fold has not carried the title. **NEXT:** (0) After each of Sam's runs through *Another look*, read the next fold's `credential_moves` and
+**Sam's Dec 10 *Another look* rulings (#4516) are #4598 (merged 2026-12-11):** 12 `kb_curation` rows (6 inserts, 6 updates, one overwriting his own Nov 22 save on *Completion of ESLN 310C* to *ESL Multiple Skills 1*, backed up), the live Agriculture Safety credential, and the ESL Foundations sweep rule. The daily export names *Agriculture Safety* since the 2026-12-11 rebuild, so the test's `ahead_of_fold` carve-out is gone (S795). **NEXT:** (0) After each of Sam's runs through *Another look*, read the next fold's `credential_moves` and
 `credential_retires` and move the panel rows they list (receipts `kb/receipts/credential_panel_move_*.json`; a row
 that cannot fan in, or whose rename the fold carried out, stays under its old key, named in the receipt).
 Sheet 161, applied 16:08Z 2026-11-03: lessons. (1) The Catalog's *Courses that may align*,

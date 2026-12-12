@@ -46809,12 +46809,15 @@
     "reviewed_by": "cer-procedure-course-identity@bot"
   },
   "ASF 003: Agriculture Safety": {
-    "unified_title": "Agricultural Safety",
+    "unified_title": "Agriculture Safety",
     "confidence_title": 1.0,
-    "classified_at": "2026-10-18",
+    "classified_at": "2026-12-11",
     "classified_by": "curator (CER unclassified-triage)",
-    "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
-    "reviewed_by": "cer-procedure-course-identity@bot"
+    "reviewed_at": "2026-12-10T15:17:00+00:00",
+    "reviewed_by": "slee@cccco.edu",
+    "source_exhibit_ids": null,
+    "_revised_from": "Agricultural Safety",
+    "_notes": "Another look (Exhibits tab): slee@cccco.edu replaced 'Agricultural Safety' on 2026-12-10."
   },
   "ASF 004: Equipment Operation, Configuration and Troubleshooting": {
     "unified_title": "Equipment Operation, Configuration and Troubleshooting",
@@ -63495,12 +63498,15 @@
     "reviewed_by": "cer-procedure-course-identity@bot"
   },
   "ESOL 570 Accelerated Academic English for Nonnative Speakers III (Non-credit version for ESOL 70)": {
-    "unified_title": "Accelerated Academic English for Nonnative Speakers III",
+    "unified_title": "Accelerated Academic English for Nonnative Speakers 3",
     "confidence_title": 1.0,
-    "classified_at": "2026-12-08",
+    "classified_at": "2026-12-11",
     "classified_by": "curator (CER unclassified-triage)",
-    "reviewed_at": "2026-12-08T19:51:55.387707+00:00",
-    "reviewed_by": "cer-procedure-course-identity@bot"
+    "reviewed_at": "2026-12-10T15:17:00+00:00",
+    "reviewed_by": "slee@cccco.edu",
+    "source_exhibit_ids": null,
+    "_revised_from": "Accelerated Academic English for Nonnative Speakers III",
+    "_notes": "Another look (Exhibits tab): slee@cccco.edu replaced 'Accelerated Academic English for Nonnative Speakers III' on 2026-12-10."
   },
   "Foundations of Photography": {
     "unified_title": "Foundations of Photography",

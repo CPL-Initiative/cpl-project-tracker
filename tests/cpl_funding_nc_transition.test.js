@@ -86,8 +86,9 @@ check("3a: fixture: the migration's table has its 24 columns", tableCols.length 
       { college: "Merritt", kind: "other", status: "self_attested" }],
     ncTransReview: REVIEW, ncAttestReview: [{ college: "Laney", attestor_name: SECRET_NAME, attestor_email: SECRET_EMAIL }] } });
   const card = p2Card(doc);
-  check("6a: public mode: the Priority 2 card carries the transition block and its filled word",
-    !!card && !!card.querySelector("[data-nctranscard]") && card.querySelector("[data-nctranscard]").textContent === "Report transition support" &&
+  // S795 default (Sam may reverse): the Priority 2 attestation replaces the Report transition support word.
+  check("6a: public mode: the Priority 2 card carries the transition block, and no Report transition support word",
+    !!card && !card.querySelector("[data-nctranscard]") && !/Report transition support/.test(card.textContent) &&
     /Measured as: one completed noncredit to credit CPL transition commitment/.test(card.textContent) &&
     /December 1, 2026 to June 30, 2028/.test(card.textContent));
   const t = T._ncTransTally();
@@ -101,15 +102,17 @@ check("3a: fixture: the migration's table has its 24 columns", tableCols.length 
     k.n === t.n && k.of === t.of);
   check("6e: the card names the privacy rule in words", /No staff names are collected or shown/.test(card.textContent));
   const det = drill(window, doc, "Laney");
-  check("1a: the college whose Lead shows in MAP gets no Attest word, and still gets Report transition support",
-    !!det && !det.querySelector("[data-ncattestopen]") && !!det.querySelector('[data-nctransopen="Laney"]') &&
-    det.querySelector('[data-nctransopen="Laney"]').className.indexOf("cplfund-nctrans-go") >= 0);
+  // Since Sam's mock (2026-12-11) the attestation serves Priority 2, so the Lead in MAP no longer removes its word.
+  check("1a: the college's row offers Attest for Priority 2 in place of Report transition support",
+    !!det && !!det.querySelector("[data-ncattestopen]") && det.querySelector("[data-ncattestopen]").textContent === "Attest for Priority 2" &&
+    !det.querySelector("[data-nctransopen]"));
   check("5a: no name or email from the database reaches the public DOM, review rows present",
     doc.body.innerHTML.indexOf(SECRET_NAME) < 0 && doc.body.innerHTML.indexOf(SECRET_EMAIL) < 0 &&
     doc.body.innerHTML.indexOf(SECRET_COURSE) < 0 && !doc.querySelector("[data-nctransset]"));
 
   // 2. email first, then the kinds
-  click(window, det.querySelector('[data-nctransopen="Laney"]'));
+  // The form stays reachable through the tab's API (openNcTransition), which the row no longer offers.
+  T.openNcTransition("Laney");
   let d2 = drill(window, doc, "Laney");
   const wrap0 = d2 && d2.querySelector('[data-nctranswrap="Laney"]');
   check("2a: the form opens on the address alone", !!wrap0 && !!wrap0.querySelector('[data-nctransfield="email"]') &&
@@ -241,16 +244,16 @@ check("3a: fixture: the migration's table has its 24 columns", tableCols.length 
   T.render();
   const card2 = p2Card(doc);
   drill(window, doc, "Laney");
-  check("8e: with nc_transition published, the transition lines, the button, the row word and the sixth card appear",
-    !!card2 && !!card2.querySelector("[data-nctranscard]") && !!doc.querySelector('[data-nctransopen="Laney"]') &&
+  check("8e: with nc_transition published, the transition lines and the sixth card appear; no Report transition support word (S795)",
+    !!card2 && !card2.querySelector("[data-nctranscard]") && !doc.querySelector("[data-nctransopen]") &&
     T.condCards().map((c) => c.key).join() === "all,part,coord,jst,nc,nct" &&
     T._ncOutcomes("1").some((p) => p.transition && p.transition.of > 0));
 }
 
 // ── the public explainer paints the block from the payload, counts and kinds only ───────────────────────────────
-check("6j: funding-model/index.html paints the kinds, the window, the target, the progress, the note and the filled word",
-  /if \(p\.transition\) \{/.test(PAGE) && /"Report transition support"/.test(PAGE) && /btn nct-go/.test(PAGE) &&
-  /No staff names are collected or shown/.test(PAGE) && /TT\.openNcTransition\(""\)/.test(PAGE));
+check("6j: funding-model/index.html paints the kinds, the window, the target, the progress and the note, with no Report word (S795)",
+  /if \(p\.transition\) \{/.test(PAGE) && !/go\.textContent = "Report transition support"/.test(PAGE) &&
+  /No staff names are collected or shown/.test(PAGE) && !/TT\.openNcTransition\(""\)/.test(PAGE));
 check("6k: the payload's transition block carries counts and kinds alone",
   /function ncTransPublic\(\) \{\s*var t = ncTransTally\(\);\s*return \{ window: NC_TRANS_WINDOW\.words, n: t\.n, of: t\.of,/.test(SRC));
 finish();

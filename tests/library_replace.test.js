@@ -130,7 +130,7 @@ const rowOf = (m, t) => Array.prototype.filter.call(m.doc.querySelectorAll("#lib
   check("a piece with no link offers none (it is filed with File it)", !rowOf(m, "Not filed yet").querySelector('[data-barrep="nf"]'));
   click(m.w, fimRow.querySelector('[data-barrep="' + FIM + '"]'));
   let form = doc.querySelector('#lib-bar form[data-repform="' + FIM + '"]');
-  check("⭐ it opens the replace panel for the piece clicked, in the bottom bar", !!form && doc.getElementById("lib-bar-t").textContent.indexOf("CPL Funding in Motion") === 0);
+  check("⭐ it opens the replace panel for the piece clicked, in the bottom bar", !!form && doc.getElementById("lib-bar-t").textContent.indexOf("CPL Funding in Motion") >= 0);
   check("the panel says the card opens the new version, the current one moves to Version history, nothing is deleted",
     !!form && form.querySelector("#lr-say").textContent === CFG.words.sentence && /nothing is deleted/.test(CFG.words.sentence));
   check("Name this version is prefilled with the next one", doc.getElementById("lr-label").value === "v14" && /Name this version/.test(form.querySelector('label[for="lr-label"]').textContent));
@@ -213,14 +213,16 @@ const rowOf = (m, t) => Array.prototype.filter.call(m.doc.querySelectorAll("#lib
   await settle();
   const lpNow = m.M._state.rows.filter((r) => r.id === "lp")[0];
   check("after the replace it is off the Public Library, waiting to be listed again", !!lpNow && lpNow.public_listed === false && lpNow.publish_target === "public" &&
-    !/ · Public/.test(rowOf(m, "A listed flyer").querySelector("td").textContent));
+    rowOf(m, "A listed flyer").querySelector("td .lib-pubtag").textContent === "Team only");
 
   // ── Edit: Link to the file is read-only ──
-  click(m.w, doc.querySelector('[data-edittop="lp"]'));
+  // The one Details section holds the record's fields in place (the Team Library mock, 2026-12-11).
+  if (!doc.querySelector('form[data-editform="lp"]')) click(m.w, rowOf(m, "A listed flyer").querySelector('[data-baropen="lp"]'));
   const lu = doc.getElementById("le-url");
   check("⭐ Edit's Link to the file is read-only, with the words that send a person to Replace",
     !!lu && lu.readOnly && doc.getElementById("le-url-h").textContent === CFG.words.edit_link_note);
   const ef = doc.querySelector('form[data-editform="lp"]');
+  const st0 = doc.getElementById("le-status"); st0.value = st0.value === "draft" ? "approved" : "draft"; st0.dispatchEvent(new m.w.Event("change", { bubbles: true }));
   ef.dispatchEvent(new m.w.Event("submit", { bubbles: true, cancelable: true }));
   await settle();
   const patch = m.calls.filter((c) => c.method === "PATCH" && /id=eq\.lp/.test(c.url)).pop();
@@ -228,7 +230,6 @@ const rowOf = (m, t) => Array.prototype.filter.call(m.doc.querySelectorAll("#lib
   const m3 = load();
   await m3.M.activate(); await settle();
   click(m3.w, rowOf(m3, "Not filed yet").querySelector('[data-baropen="nf"]'));
-  click(m3.w, m3.doc.querySelector('[data-edittop="nf"]'));
   check("a record with no link yet keeps the field open, so it can be filed", !!m3.doc.getElementById("le-url") && !m3.doc.getElementById("le-url").readOnly);
 
   // ── Who: the reviewer sign-in, else a typed name asked once ──

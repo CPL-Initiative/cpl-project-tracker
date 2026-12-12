@@ -1,120 +1,120 @@
 {
  "_about": "Snapshot-tier metrics for the public CPL Fact Sheet (fact-sheet/). Sourced from the same MAP Custom Reporting Module exhibit data as COBI's headline KPI cards, so the two never diverge. Refreshed by the daily dashboard cron.",
- "_as_of": "2026-12-11T02:47:29.704Z",
+ "_as_of": "2026-12-11T19:22:16.245Z",
  "credit_recommendations": {
-  "total": "18,150",
-  "ccc": "1,521",
-  "local": "16,629",
+  "total": "365,807",
+  "ccc": "14,017",
+  "local": "351,790",
   "by_type": [
-   "Standardized Assessment: 8,312",
-   "Industry Certification: 6,226",
-   "Credit By Exam: 2,813",
-   "Portfolio Review: 531",
-   "Military: 164"
+   "Standardized Assessment: 340,627",
+   "Industry Certification: 19,438",
+   "Credit By Exam: 4,048",
+   "Military: 898",
+   "Portfolio Review: 680"
   ]
  },
  "map_exhibits": {
-  "total": "2,980",
+  "total": "2,981",
   "ccc": "159",
-  "local": "2,821",
-  "originating_colleges": "91"
+  "local": "2,822",
+  "originating_colleges": "109"
  },
  "statewide_exhibits": {
   "total": "159",
   "program_areas": "12",
-  "distinct_credit_recs": "1,303",
-  "adoptions": "1,508",
+  "distinct_credit_recs": "1,310",
+  "adoptions": "14,004",
   "adopting_colleges": "69",
   "by_sector": [
    {
     "sector": "Construction Technology",
     "exhibits": 54,
     "credit_recs": 157,
-    "adoptions": 157,
+    "adoptions": 365,
     "could_adopt": 0
    },
    {
     "sector": "Welding",
     "exhibits": 25,
     "credit_recs": 213,
-    "adoptions": 268,
+    "adoptions": 886,
     "could_adopt": 21
    },
    {
     "sector": "Fire Technology",
     "exhibits": 16,
     "credit_recs": 303,
-    "adoptions": 356,
+    "adoptions": 3415,
     "could_adopt": 42
    },
    {
     "sector": "Computer Information Systems",
     "exhibits": 14,
     "credit_recs": 129,
-    "adoptions": 134,
+    "adoptions": 1517,
     "could_adopt": 74
    },
    {
     "sector": "Automotive Technology",
     "exhibits": 11,
     "credit_recs": 142,
-    "adoptions": 142,
+    "adoptions": 1955,
     "could_adopt": 0
    },
    {
     "sector": "Emergency Medical Services",
     "exhibits": 5,
     "credit_recs": 68,
-    "adoptions": 69,
+    "adoptions": 885,
     "could_adopt": 44
    },
    {
     "sector": "Fire Technology - Wildland",
     "exhibits": 5,
     "credit_recs": 8,
-    "adoptions": 10,
+    "adoptions": 27,
     "could_adopt": 0
    },
    {
     "sector": "Corrections",
     "exhibits": 2,
     "credit_recs": 28,
-    "adoptions": 44,
+    "adoptions": 396,
     "could_adopt": 2
    },
    {
     "sector": "Real Estate",
     "exhibits": 2,
     "credit_recs": 32,
-    "adoptions": 46,
+    "adoptions": 280,
     "could_adopt": 12
    },
    {
     "sector": "World Languages",
     "exhibits": 2,
     "credit_recs": 24,
-    "adoptions": 67,
+    "adoptions": 546,
     "could_adopt": 0
    },
    {
     "sector": "Administration of Justice",
     "exhibits": 1,
-    "credit_recs": 110,
-    "adoptions": 113,
+    "credit_recs": 117,
+    "adoptions": 2904,
     "could_adopt": 55
    },
    {
     "sector": "Kinesiology/Health",
     "exhibits": 1,
     "credit_recs": 34,
-    "adoptions": 42,
+    "adoptions": 714,
     "could_adopt": 49
    },
    {
     "sector": "Other Statewide",
     "exhibits": 21,
     "credit_recs": 55,
-    "adoptions": 60,
+    "adoptions": 114,
     "could_adopt": 0
    }
   ],
@@ -124,8 +124,8 @@
   ]
  },
  "articulating_colleges": {
-  "total": "103",
-  "originating": "91",
+  "total": "104",
+  "originating": "109",
   "adopting_ccc": "69"
  },
  "veteran_sprint": {

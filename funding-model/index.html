@@ -1698,13 +1698,8 @@ window.CPL_PAINT_EXPLAINER = function (D) {
           "No staff names are collected or shown: a designated role is reported by its role and position title alone."
         ];
         lines.forEach(function (t) { var q = document.createElement("p"); q.className = "aim prog"; q.textContent = t; el.appendChild(q); });
-        var bp = document.createElement("p");
-        var go = document.createElement("button"); go.type = "button"; go.className = "btn nct-go"; go.textContent = "Report transition support";
-        go.addEventListener("click", function () {
-          var TT = window.CPL_FUNDING_TAB;
-          if (TT && typeof TT.openNcTransition === "function") TT.openNcTransition("");
-        });
-        bp.appendChild(go); el.appendChild(bp);
+        // The Report transition support word is gone (S795 default, Sam may reverse): a college attests Priority 2
+        // on its row of the funding page instead. The commitments on file still count above.
       }
       // The strategies in the credit cards' own shape (Sam, 2026-10-26: "The
       // bullets on some sections of the public page are larger size that what
