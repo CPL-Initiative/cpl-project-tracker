@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-12T11:15:49Z",
+ "written_at": "2026-12-12T11:25:10Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -169,10 +169,10 @@
   "harvested": 118,
   "unread": 0,
   "programs": 22335,
-  "passing": 19793,
-  "gap": 2542,
+  "passing": 19796,
+  "gap": 2539,
   "with_gap": 116,
-  "cost_usd": 1372.14,
+  "cost_usd": 1372.45,
   "passed_at_read": 16863,
   "cost_receipts": 118,
   "spent_usd": 1302.3,
@@ -191,8 +191,8 @@
  "census_check": {
   "universe": 22335,
   "passing": 17112,
-  "gap": 2542,
-  "collected_with_gaps": 2518,
+  "gap": 2539,
+  "collected_with_gaps": 2521,
   "discontinued": 0,
   "set_aside": 163
  },
@@ -13474,11 +13474,12 @@
    "harvested": true,
    "slug": "san_diego_city",
    "programs": 203,
-   "passing": 176,
-   "gap": 27,
+   "passing": 179,
+   "gap": 24,
    "causes": {
-    "no_closed_list": 8,
-    "page_not_found": 19
+    "no_closed_list": 4,
+    "page_not_found": 19,
+    "places_none": 1
    },
    "census_causes": {
     "no_closed_list": 4,
@@ -13498,9 +13499,9 @@
     "curriqunet"
    ],
    "objectives_printed": null,
-   "read_at": "2026-12-03T09:49:54Z",
+   "read_at": "2026-12-12T08:19:29Z",
    "read_kind": "capture",
-   "cost_usd": 12.95,
+   "cost_usd": 13.26,
    "passed_at_read": 166,
    "slo_queue": null,
    "scout": null,
@@ -13510,13 +13511,13 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 191,
-   "found": 166,
-   "extracted": 172,
+   "found": 170,
+   "extracted": 176,
    "errors": 0,
    "failed_checks": {
-    "coverage": 3,
+    "coverage": 7,
     "invented": 0,
-    "arithmetic": 6,
+    "arithmetic": 7,
     "repeated": 0,
     "outcomes": 0
    },
@@ -13526,21 +13527,22 @@
    "capture_root": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15489",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 5476.5,
-   "run": "47108486457",
+   "read_seconds": 5424.7,
+   "run": "48961000950",
    "levers": {
     "reader_page_search": 19,
-    "program_course_file_check": 8
+    "program_course_file_check": 4,
+    "reader_page_assignment": 1
    },
    "collection": {
     "program_reader": {
-     "records": 172,
+     "records": 176,
      "models": {
-      "claude-opus-5-5": 172
+      "claude-opus-5-5": 176
      },
-     "run": "47108486457",
-     "at": "2026-12-03T09:49:54Z",
-     "cost_usd": 12.95,
+     "run": "48961000950",
+     "at": "2026-12-12T08:19:29Z",
+     "cost_usd": 13.26,
      "platform": "curriqunet"
     },
     "slo_read": {
@@ -13550,7 +13552,7 @@
      "source_kind": "course_outline",
      "file": "kb/course_outcomes/sdccd/read_43566273142_p4of4.json"
     },
-    "plo_programs": 145,
+    "plo_programs": 149,
     "ppm_member": null,
     "maps": {
      "held": 0,
