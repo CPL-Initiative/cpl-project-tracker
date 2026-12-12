@@ -11,8 +11,8 @@
   },
   "summary": {
     "files": 1685,
-    "bytes": 19853713,
-    "over_budget": 7,
+    "bytes": 19854605,
+    "over_budget": 8,
     "handoff_max": 796,
     "always_loaded_files": 1,
     "always_loaded_bytes": 61572,
@@ -46,23 +46,22 @@
       },
       "roadmap_lane": {
         "files": 44,
-        "bytes": 564285,
-        "over": 2
+        "bytes": 564316,
+        "over": 3
       },
       "handoff": {
         "files": 745,
-        "bytes": 6177673,
+        "bytes": 6178534,
         "over": 1
       }
     },
     "by_rule": {
-      "oversized_doc": 7,
-      "vault_heavy_path": 116,
-      "checkpoint_overdue": 1
+      "oversized_doc": 8,
+      "vault_heavy_path": 116
     },
     "vault": {
       "files": 33881,
-      "bytes": 1943222100,
+      "bytes": 1943223426,
       "heavy_bytes": 1376833685,
       "heavy_share": 0.709,
       "ignore_filters": [
@@ -250,6 +249,19 @@
       },
       "message": "21,537 B is 1.1× the roadmap_lane budget (20,000 B) — candidate for compaction",
       "path": "docs/reference/lanes/implementation-funding.md"
+    },
+    {
+      "rule": "oversized_doc",
+      "fixable": false,
+      "detail": {
+        "bytes": 20014,
+        "limit": 20000,
+        "lane": "roadmap_lane",
+        "over_by": 14,
+        "ratio": 1.0
+      },
+      "message": "20,014 B is 1.0× the roadmap_lane budget (20,000 B) — candidate for compaction",
+      "path": "docs/reference/lanes/library.md"
     },
     {
       "rule": "oversized_doc",
@@ -1436,17 +1448,6 @@
         "kind": "file"
       },
       "message": "2,014,560 B single file inside the vault"
-    },
-    {
-      "rule": "checkpoint_overdue",
-      "fixable": false,
-      "path": "docs/session_796_handoff.md",
-      "detail": {
-        "commits_since": 7,
-        "budget": 6,
-        "handoff": "session_796_handoff.md"
-      },
-      "message": "7 commit(s) have landed since `docs/session_796_handoff.md` was last written (budget 6), which is Rule 9's trigger. Run `/checkpoint`: improvising one from memory is how nine of its thirteen artifacts go missing."
     }
   ]
 }
