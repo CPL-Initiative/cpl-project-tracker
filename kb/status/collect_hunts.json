@@ -2,7 +2,7 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 302,
+  "rows": 303,
   "frees": 40797,
   "frees_by_unit": {
    "CR rows": 31055,
@@ -10,13 +10,17 @@
    "colleges": 6,
    "courses": 40797,
    "credentials": 881,
-   "other": 4724,
+   "other": 15532,
    "programs": 2197
   },
   "kinds": {
    "cr_map_cr_id": {
     "rows": 1,
     "frees": 31055
+   },
+   "unlanded_branch": {
+    "rows": 5,
+    "frees": 11732
    },
    "reader_fix": {
     "rows": 9,
@@ -33,10 +37,6 @@
    "programs_source_stale": {
     "rows": 1,
     "frees": 1290
-   },
-   "unlanded_read": {
-    "rows": 2,
-    "frees": 885
    },
    "outline_verdict": {
     "rows": 2,
@@ -174,10 +174,6 @@
     "rows": 1,
     "frees": 17
    },
-   "unlanded_branch": {
-    "rows": 3,
-    "frees": 41
-   },
    "programs_item1_pin_no_text": {
     "rows": 3,
     "frees": 17
@@ -267,6 +263,10 @@
     "frees": 2
    },
    "programs_item1_other_program_page": {
+    "rows": 1,
+    "frees": 2
+   },
+   "unlanded_read": {
     "rows": 1,
     "frees": 2
    },
@@ -385,6 +385,35 @@
    "pillar": "Collect",
    "rank": null,
    "what_is_unreachable": "A MAP CR ID for each credit recommendation; the view has no ID column"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-cor-wave-w2-receipts-no-pr",
+   "kind": "unlanded_branch",
+   "college": "Statewide",
+   "source": "Branches cor-wave-receipts/w2a-48716583029 (5a505b15) and cor-wave-receipts/w2b-48720928723 (60c83bf7); COR wave intake runs 48716583029 and 48720928723",
+   "reason": "The two COR wave loads of 2026-12-11 are live and their nine receipts sit on two branches with no pull request, so main holds no receipt for 10,808 course_outcomes rows. The workflow may not open a pull request here; COBIx opens it. One live SELECT at the 10:13Z firing of 2026-12-11 counted every receipt's id range in public.course_outcomes: w2a San Bernardino Valley 827 of 827, Southwestern 819, American River 1,543, Sacramento City 1,104, Cosumnes River 900, Folsom Lake 620 (5,813); w2b Santa Rosa Junior 2,256, Grossmont 1,457, El Camino 1,282 (4,995); each range holds one college. The receipts count 137 skipped rows at El Camino and 15 at Grossmont, and the skipped rows carry no reason field. It leaves when both receipt branches have merged and the skip reasons are read.",
+   "examples": [
+    "grok_american_river: inserted 1,543, ids 133072 to 134614, 1,543 live",
+    "grok_el_camino: inserted 1,282, ids 140952 to 142233, 1,282 live; 137 skipped, no reason on the rows",
+    "grok_santa_rosa_junior: inserted 2,256, ids 137239 to 139494, 2,256 live"
+   ],
+   "found_on": "2026-12-11",
+   "recheck_on": "2026-12-12",
+   "owner": "COBIx",
+   "frees": {
+    "n": 10808,
+    "what": "outline rows"
+   },
+   "key": "hunt-courses-cor-wave-w2-receipts-no-pr",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S794n night run, the 10:13Z firing of 2026-12-11"
   },
   {
    "area": "courses",
@@ -938,13 +967,13 @@
   {
    "area": "courses",
    "id": "hunt-courses-chaffey-full-read-load-owed",
-   "kind": "unlanded_read",
+   "kind": "unlanded_branch",
    "college": "Chaffey College",
-   "source": "Course outcomes read 48755220313 on claude/s794n-chaffey-read (catalog=chaffey, parts=1); trial 48753616292 on claude/s794n-chaffey-trial",
-   "reason": "Chaffey's full outline read was started at the 09:12Z firing of 2026-12-11 after the title fix #4582 merged: report 225 by plain GETs for the 883 catalog courses not marked Historical, report 1225 as the fallback, one part, stop on any 403. The trial rerun (48753616292) read five pages, all HTTP 200, with the title equal to the printed title on each, 17 SLOs and 53 objectives. The read was still queued behind twelve test runs when the firing wrote this row, so nothing is loaded. It leaves when the read's result is read, the load with host=chaffey has run (dry run first), the receipt carries its live SELECT, and the queue verdict, the row outline_verdict|Chaffey College and chaffey in kb/course_outcomes/queue.json are corrected.",
+   "source": "Course outcomes read 48755220313 and load 48780886478 on claude/s794n-chaffey-read; pull request #4592 (draft)",
+   "reason": "Chaffey's full outline read was started at the 09:12Z firing of 2026-12-11 after the title fix #4582 merged: report 225 by plain GETs for the 883 catalog courses not marked Historical, report 1225 as the fallback, one part, stop on any 403. The trial rerun (48753616292) read five pages, all HTTP 200, with the title equal to the printed title on each, 17 SLOs and 53 objectives. The read was still queued behind twelve test runs when the firing wrote this row, so nothing is loaded. It leaves when the read's result is read, the load with host=chaffey has run (dry run first), the receipt carries its live SELECT, and the queue verdict, the row outline_verdict|Chaffey College and chaffey in kb/course_outcomes/queue.json are corrected. The 12:12Z firing of 2026-12-11 read the result (883 of 883 pages HTTP 200; 875 with SLOs, 8 BUSTEC courses objectives only) and ran the load: run 48780886478 inserted 1,758 rows (875 SLO, 883 objective), and a live SELECT at 13:29Z shows them. The stale 'objectives only' verdict is removed from kb/course_outcomes/queue.json on the same branch. The load turned main red: tests/commons_clarity_units.test.js used Chaffey as its no-outlines case, and the day session's #4591 (fixes-main) repairs the fixture. What is left: #4592 merges after #4591, so the receipt and the verdict fix reach main.",
    "examples": [
-    "ACCTG 1A Financial Accounting: 3 SLOs, 17 objectives, 2 ACES-ILO lines (trial 48753616292)",
-    "HS 15 Exploration of Health Professions: 5 SLOs, 5 objectives",
+    "ACCTG 1A Financial Accounting: 3 SLOs, 17 objectives, 2 ACES-ILO lines, live ids 142234 and 142235",
+    "BUSTEC 410: the outline answered 200 and prints no SLO; its 13 objectives loaded as their own row",
     "6 Historical entries skipped and listed in the read's not_read (JOUR 10, 11, 30, 31; ESL 603, 604)"
    ],
    "found_on": "2026-12-11",
@@ -4901,16 +4930,16 @@
    "id": "hunt-queue-cleared-prs-wait-on-fresh-test-s794n",
    "kind": "unlanded_branch",
    "college": "Statewide",
-   "source": "Open pull requests #4552, #4557, #4558, #4559, #4562, #4563, #4564, #4566, #4567, #4579, #4580, #4581 at 09:12Z on 2026-12-11",
-   "reason": "Twelve pull requests carry COBIx's No blockers on their heads and a failed test that came from main while main was red (the exhibit pairs floor fixed by #4561, the exhibits review list fixed by #4584). A re-run of the failed jobs tests the old merge with main and fails the same way (probe: run 48718848057 on #4580, attempt 2, exhibits_review_list.test.js). The firing started a fresh run on nine of them by adding the cobix-review label (each is COBIx-reviewed on its head; #4581 had the label taken off and put back), and merged main once into the three GitHub read as dirty: #4559 (the apply pointer, its own file kept, head 30de7782), #4579 (the lane paragraph, main's text kept, head b3b53990) and #4566 (S793's checkpoint landed first: both INDEX bullets kept, handoffs 789 to 793 point at 794, the docs index and audit rebuilt, head 52f3e056). The twelve runs queue one behind another on the runners. It leaves when each has merged on the merge workflow or is closed with a pointer.",
+   "source": "Open pull requests #4552, #4557, #4558, #4559, #4562, #4563, #4564, #4566, #4567, #4579, #4580, #4581 at 09:12Z on 2026-12-11; re-read at 10:13Z",
+   "reason": "Twelve pull requests carry COBIx's No blockers on their heads and a failed test that came from main while main was red (the exhibit pairs floor fixed by #4561, the exhibits review list fixed by #4584). A re-run of the failed jobs tests the old merge with main and fails the same way (probe: run 48718848057 on #4580, attempt 2, exhibits_review_list.test.js). The firing started a fresh run on nine of them by adding the cobix-review label (each is COBIx-reviewed on its head; #4581 had the label taken off and put back), and merged main once into the three GitHub read as dirty: #4559 (the apply pointer, its own file kept, head 30de7782), #4579 (the lane paragraph, main's text kept, head b3b53990) and #4566 (S793's checkpoint landed first: both INDEX bullets kept, handoffs 789 to 793 point at 794, the docs index and audit rebuilt, head 52f3e056). The twelve runs queue one behind another on the runners. It leaves when each has merged on the merge workflow or is closed with a pointer. The 10:13Z firing of 2026-12-11 found why the nine label runs cannot pass: each pull request's test-merge ref still joins the head to main as it stood when the head was pushed, before #4584 fixed main (#4564: merge 729ccc79 on main d20dbe4a of 04:52Z; #4557: 517010d8 on 8e95b95f of 00:59Z; #4580: 95bd6027 on 66793f1e; #4552: 327a29a7 on ed5e3a5f), and reading the pull request does not move it. Run 48754094474 on #4564 checked out 729ccc79 and failed exhibits_review_list.test.js; run 48754082106 on #4557 failed commons_status_build_test.py (164 of 165). #4564's head with main c764249e merged in passes exhibits_review_list.test.js 22 of 22 locally. The fix is one merge of main into each of the nine branches (#4552, #4557, #4558, #4562, #4563, #4564, #4567, #4580, #4581); COBIx's verdict carries over a head that only merges main. The permission check refused that step for the firing, so it was not done and not routed around. The exact command, once for each number: gh api -X PUT repos/cpl-initiative/cpl-project-tracker/pulls/<n>/update-branch (or the Update branch button on the pull request). Sam was notified and COBIx told on issue #3358 (comment 7617169964). #4559, #4579 and #4566 already hold today's main and wait on their queued runs.",
    "examples": [
-    "#4580 Calbright rollback note: fresh run 48754100373",
-    "#4559 the S791 memory rows apply (inserts 0 on the live table): run 48754254135",
-    "#4581 the MUSC unfold apply: run 48754103276; after it merges, its delete applies, then supabase-rekey.yml with the MUSC alias map"
+    "#4564 outcomes sidebar: run 48754094474 failed on the stale merge 729ccc79 (exhibits_review_list.test.js, suite 3 and lints 2)",
+    "#4557 the gate's no-Ready-line change: run 48754082106 failed lints 2 (commons_status_build_test.py, 164 of 165) on the stale merge 517010d8",
+    "#4581 the MUSC unfold apply: after it merges, its delete applies, then supabase-rekey.yml with the MUSC alias map"
    ],
    "found_on": "2026-12-11",
    "recheck_on": "2026-12-12",
-   "owner": "The CPL queue (nightly)",
+   "owner": "Sam",
    "frees": {
     "n": 12,
     "what": "pull requests"
@@ -6422,7 +6451,7 @@
    "kind": "rechecks_not_run",
    "college": "Statewide",
    "source": "The CPL Queue routine's work order at the 09:12Z firing of 2026-12-11",
-   "reason": "The 09:12Z firing of 2026-12-11 spent its time on the twelve cleared pull requests and Chaffey's outline read. It did not run the page finder or the title-and-award lookup (work order 2), any reread by district (3), or the Library briefs, Exhibits-tab rules, re-analysis and credential requests (5, scheduled_sessions steps 6 to 10). The Calbright catalog apply (kb/migrations/2026-12-11_s793_calbright_catalog_records.sql) is not opened: it follows #4559, which holds the apply pointer; a live read at about 09:20Z shows 10 Calbright rows, 0 with outcomes, so it is not applied. The MUSC moves are live (16 rows, md5 d7d2e433f6f8f80fd2583b39e1896fab, read at about 09:20Z). The session fields of kb/status/program-requirements.json were not stamped (step 12). It leaves when a firing runs each step or names why not.",
+   "reason": "The 09:12Z firing of 2026-12-11 spent its time on the twelve cleared pull requests and Chaffey's outline read. It did not run the page finder or the title-and-award lookup (work order 2), any reread by district (3), or the Library briefs, Exhibits-tab rules, re-analysis and credential requests (5, scheduled_sessions steps 6 to 10). The Calbright catalog apply (kb/migrations/2026-12-11_s793_calbright_catalog_records.sql) is not opened: it follows #4559, which holds the apply pointer; a live read at about 09:20Z shows 10 Calbright rows, 0 with outcomes, so it is not applied. The MUSC moves are live (16 rows, md5 d7d2e433f6f8f80fd2583b39e1896fab, read at about 09:20Z). The session fields of kb/status/program-requirements.json were not stamped (step 12). It leaves when a firing runs each step or names why not. The 10:13Z firing did not run them either: two runners were working through thirteen queued test runs and Chaffey's read, so it started no capture, reread or load behind them. It read the two COR wave loads instead (hunt-courses-cor-wave-w2-receipts-no-pr). The 12:12Z firing opened the Calbright apply (#4588, COBIx: No blockers on 22df0f8f, left a draft while main is red) and loaded Chaffey's outlines; a worker restart cost it an hour and the day session was live by 13:13Z, so it ran no page finder, lookup, reread or steps 6 to 10 either.",
    "examples": [
     "work order 2: COBIx's PR 6 (105 found pages the finder refused) is the next program load",
     "the apply queue after #4559: Calbright's catalog records, then the MUSC unfold delete (#4581), then VNRS (#4579)",

@@ -102,24 +102,6 @@
    "slugs": "college_of_san_mateo"
   },
   {
-   "path": "kb/course_outcomes/cuyamaca/read_48629663598_p1of1.json",
-   "at": "2026-12-10T20:14:30Z",
-   "wanted": 721,
-   "slice": 721,
-   "trial": false,
-   "branch": "claude/s791-trial-cuyamaca",
-   "slugs": "cuyamaca"
-  },
-  {
-   "path": "kb/course_outcomes/cuyamaca/read_48629663598_p1of1.json",
-   "at": "2026-12-10T20:14:30Z",
-   "wanted": 721,
-   "slice": 721,
-   "trial": false,
-   "branch": "claude/s792-cor-reads-clovis-cuyamaca",
-   "slugs": "cuyamaca"
-  },
-  {
    "path": "kb/course_outcomes/trial_48626250658/read.json",
    "at": "2026-12-10T19:20:13Z",
    "wanted": 721,
