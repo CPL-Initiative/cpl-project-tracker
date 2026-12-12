@@ -1,0 +1,21 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-10_s792_funding_nc_transition_pin_requested_at.sql",
+ "name": "s792_funding_nc_transition_pin_requested_at",
+ "version": "20261212195220",
+ "sha256": "1f66cb3b9b3fedead4c7e24ead79b79c71368932b9069dca9716af2d75cfbb9c",
+ "run": "49018522200",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {},
+  "rewrites": [],
+  "backup_tables": {},
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}
