@@ -5,7 +5,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.913,
+  "coverage": 1.0,
   "codes_found": [
    "AG125",
    "AG126",
@@ -18,6 +18,8 @@
    "CHEM151",
    "ECON121",
    "MATH135",
+   "MATH181",
+   "MATH182",
    "PHYS141",
    "PHYS142",
    "VEN101",
@@ -36,11 +38,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "aa",
+    "section_line": "agribusiness: enology/viticulture - associate in arts",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 23,
-  "text_chars": 10453
+  "text_chars": 10523,
+  "text_truncated": false
  },
  {
   "control_number": "05840",
@@ -48,7 +55,7 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.667,
+  "coverage": 0.704,
   "codes_found": [
    "ARCH100",
    "ARCH101",
@@ -66,6 +73,7 @@
    "ENGR156",
    "ET100",
    "ET160",
+   "MATH181",
    "PHYS141",
    "PHYS142"
   ],
@@ -76,11 +84,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "as",
+    "section_line": "architectural technology - associate in science",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 27,
-  "text_chars": 10140
+  "text_chars": 10210,
+  "text_truncated": false
  },
  {
   "control_number": "05841",
@@ -570,7 +583,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.941,
+  "coverage": 0.971,
   "codes_found": [
    "ART105",
    "ASL120",
@@ -583,6 +596,7 @@
    "ECON141",
    "ECS116",
    "ECS117",
+   "ENGL102",
    "ENGL130",
    "ENGL133",
    "ENGL148",
@@ -612,11 +626,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "aa",
+    "section_line": "spanish - associate in arts",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 34,
-  "text_chars": 10753
+  "text_chars": 10823,
+  "text_truncated": false
  },
  {
   "control_number": "05871",
@@ -739,8 +758,9 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.944,
+  "coverage": 1.0,
   "codes_found": [
+   "ENGL102",
    "ENGL104",
    "ENGL105",
    "ENGL106",
@@ -766,11 +786,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "aa",
+    "section_line": "english - associate in arts",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 18,
-  "text_chars": 5059
+  "text_chars": 10711,
+  "text_truncated": false
  },
  {
   "control_number": "05881",
@@ -778,10 +803,12 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.667,
+  "coverage": 1.0,
   "codes_found": [
    "CS111",
    "CS161",
+   "MATH181",
+   "MATH182",
    "MATH183",
    "MATH184"
   ],
@@ -792,11 +819,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "aa",
+    "section_line": "mathematics with computer science emphasis - associate in arts",
+    "section_fit": 0.75,
+    "exact": 0
    }
   },
   "listed": 6,
-  "text_chars": 9200
+  "text_chars": 9200,
+  "text_truncated": false
  },
  {
   "control_number": "05883",
@@ -804,10 +836,12 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.778,
+  "coverage": 1.0,
   "codes_found": [
    "CHEM150",
    "CHEM151",
+   "MATH181",
+   "MATH182",
    "MATH183",
    "MATH184",
    "PHYS161",
@@ -821,11 +855,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "aa",
+    "section_line": "physics - associate in arts",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 9,
-  "text_chars": 9209
+  "text_chars": 9209,
+  "text_truncated": false
  },
  {
   "control_number": "05884",
@@ -1067,7 +1106,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.913,
+  "coverage": 1.0,
   "codes_found": [
    "CHEM150",
    "CHEM151",
@@ -1085,6 +1124,8 @@
    "ENGR171",
    "ET140",
    "ET145",
+   "MATH181",
+   "MATH182",
    "MATH183",
    "MATH184",
    "PHYS161",
@@ -1098,11 +1139,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "aa",
+    "section_line": "engineering - associate in arts",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 23,
-  "text_chars": 16000
+  "text_chars": 16000,
+  "text_truncated": true
  },
  {
   "control_number": "07177",
@@ -1220,11 +1266,13 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.913,
+  "coverage": 1.0,
   "codes_found": [
    "ANTH102",
    "BUS140",
    "BUS141",
+   "ECON101",
+   "ECON102",
    "ECON141",
    "FRCH101",
    "FRCH102",
@@ -1251,11 +1299,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "aa",
+    "section_line": "global studies - associate in arts",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 23,
-  "text_chars": 11285
+  "text_chars": 11494,
+  "text_truncated": false
  },
  {
   "control_number": "07192",
@@ -1338,8 +1391,10 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.926,
+  "coverage": 1.0,
   "codes_found": [
+   "ART103",
+   "ART104",
    "ART107",
    "ART113",
    "ART115",
@@ -1373,11 +1428,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "as",
+    "section_line": "media arts: animation & game art - associate in science",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 27,
-  "text_chars": 11341
+  "text_chars": 11691,
+  "text_truncated": false
  },
  {
   "control_number": "09517",
@@ -1484,8 +1544,9 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.947,
+  "coverage": 1.0,
   "codes_found": [
+   "ECS100",
    "ECS101",
    "ECS102",
    "ECS103",
@@ -1512,11 +1573,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "as",
+    "section_line": "early childhood studies: elementary education in diversity studies - associate in science",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 20,
-  "text_chars": 11221
+  "text_chars": 11276,
+  "text_truncated": false
  },
  {
   "control_number": "10153",
@@ -1536,7 +1602,7 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.812,
+  "coverage": 0.875,
   "codes_found": [
    "CHEM120",
    "CNET118",
@@ -1549,6 +1615,7 @@
    "CNET146",
    "CS102",
    "CS111",
+   "MATH181",
    "PHYS141",
    "PHYS142"
   ],
@@ -1559,11 +1626,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "as",
+    "section_line": "computer networking and electronics technology: electronic engineering technology - associate in science",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 16,
-  "text_chars": 10315
+  "text_chars": 10315,
+  "text_truncated": false
  },
  {
   "control_number": "10160",
@@ -1881,8 +1953,10 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.714,
+  "coverage": 1.0,
   "codes_found": [
+   "MATH181",
+   "MATH182",
    "MATH183",
    "MATH184",
    "PHYS161",
@@ -1896,11 +1970,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "aa",
+    "section_line": "mathematics with physics emphasis - associate in arts",
+    "section_fit": 0.667,
+    "exact": 0
    }
   },
   "listed": 7,
-  "text_chars": 9347
+  "text_chars": 9608,
+  "text_truncated": false
  },
  {
   "control_number": "12466",
@@ -1908,8 +1987,9 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.96,
+  "coverage": 1.0,
   "codes_found": [
+   "ART104",
    "ART106",
    "ART107",
    "ART108",
@@ -1942,11 +2022,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "as",
+    "section_line": "media arts: photography - associate in science",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 25,
-  "text_chars": 11038
+  "text_chars": 11178,
+  "text_truncated": false
  },
  {
   "control_number": "12649",
@@ -1988,8 +2073,9 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.944,
+  "coverage": 1.0,
   "codes_found": [
+   "ANTH101",
    "ANTH102",
    "BIOL100",
    "BIOL124",
@@ -2015,11 +2101,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "aa",
+    "section_line": "psychology - associate in arts",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 18,
-  "text_chars": 11103
+  "text_chars": 11173,
+  "text_truncated": false
  },
  {
   "control_number": "13700",
@@ -2252,8 +2343,10 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.8,
+  "coverage": 1.0,
   "codes_found": [
+   "ART103",
+   "ART104",
    "ART105",
    "ART106",
    "ART115",
@@ -2270,11 +2363,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "aa",
+    "section_line": "liberal arts: arts and humanities - associate in arts",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 10,
-  "text_chars": 5424
+  "text_chars": 5577,
+  "text_truncated": false
  },
  {
   "control_number": "18575",
@@ -2374,12 +2472,38 @@
   "title": "Environmental Health & Safety",
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
-  "method": "page_claimed",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 1.0,
+  "codes_found": [
+   "BIOL120",
+   "ENVT150",
+   "ENVT151",
+   "ENVT152",
+   "ENVT153",
+   "ENVT154",
+   "ENVT155",
+   "ENVT156",
+   "ENVT158",
+   "ENVT159",
+   "ENVT160"
+  ],
+  "source": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31763",
+   "title": "Environmental Health & Safety - Certificate of Achievement",
+   "h1": "Environmental Health & Safety - Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "environmental health & safety - certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
+   }
+  },
   "listed": 11,
-  "text_chars": 0
+  "text_chars": 4827,
+  "text_truncated": false
  },
  {
   "control_number": "19899",
@@ -2975,11 +3099,12 @@
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.958,
+  "coverage": 1.0,
   "codes_found": [
    "ACCT317",
    "BUS107",
    "CBIS101",
+   "ECS100",
    "ECS101",
    "ECS102",
    "ECS103",
@@ -3008,11 +3133,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "early childhood studies: program director/administration emphasis - certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 24,
-  "text_chars": 10260
+  "text_chars": 10315,
+  "text_truncated": false
  },
  {
   "control_number": "19928",
@@ -3345,11 +3475,12 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.786,
+  "coverage": 0.857,
   "codes_found": [
    "ATH104",
    "BUS102",
    "COMM102",
+   "ECON101",
    "EMS102",
    "HED100",
    "REC101",
@@ -3366,11 +3497,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "as",
+    "section_line": "recreation, event, and sports management - associate in science",
+    "section_fit": 0.5,
+    "exact": 0
    }
   },
   "listed": 14,
-  "text_chars": 9907
+  "text_chars": 9977,
+  "text_truncated": false
  },
  {
   "control_number": "30364",
@@ -3760,12 +3896,14 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.8,
+  "coverage": 1.0,
   "codes_found": [
    "HIST101",
    "HIST102",
    "HIST104",
    "HIST105",
+   "HIST107",
+   "HIST108",
    "HUM101",
    "HUM102",
    "HUM104",
@@ -3778,11 +3916,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "history - associate in arts for transfer",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 10,
-  "text_chars": 10119
+  "text_chars": 10119,
+  "text_truncated": false
  },
  {
   "control_number": "31784",
@@ -3822,12 +3965,14 @@
   "award": "A.S. T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.75,
+  "coverage": 1.0,
   "codes_found": [
    "ACCT131",
    "ACCT132",
    "ACCT140",
    "BUS110",
+   "ECON101",
+   "ECON102",
    "MATH135",
    "STATC1000"
   ],
@@ -3838,11 +3983,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "business administration 2.0 - associate in science for transfer",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 8,
-  "text_chars": 9889
+  "text_chars": 9889,
+  "text_truncated": false
  },
  {
   "control_number": "31831",
@@ -3850,8 +4000,9 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.963,
+  "coverage": 1.0,
   "codes_found": [
+   "ENGL102",
    "ENGL104",
    "ENGL105",
    "ENGL106",
@@ -3886,11 +4037,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "english - associate in arts for transfer",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 27,
-  "text_chars": 11820
+  "text_chars": 11943,
+  "text_truncated": false
  },
  {
   "control_number": "31832",
@@ -3926,8 +4082,9 @@
   "award": "A.S. T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.8,
+  "coverage": 1.0,
   "codes_found": [
+   "ECS100",
    "ECS102",
    "ECS104",
    "ECS106",
@@ -3940,11 +4097,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "early childhood education - associate in science for transfer",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 5,
-  "text_chars": 10637
+  "text_chars": 10743,
+  "text_truncated": false
  },
  {
   "control_number": "32574",
@@ -3952,12 +4114,13 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.917,
+  "coverage": 1.0,
   "codes_found": [
    "ANTH102",
    "ECON141",
    "GBST101",
    "GEOG102",
+   "SOC101",
    "SOC102",
    "SOC104",
    "SOC110",
@@ -3973,11 +4136,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "sociology - associate in arts for transfer",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 12,
-  "text_chars": 10401
+  "text_chars": 10523,
+  "text_truncated": false
  },
  {
   "control_number": "32587",
@@ -4013,10 +4181,11 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.833,
+  "coverage": 1.0,
   "codes_found": [
    "ANTH103",
    "ANTH105",
+   "ANTH110",
    "GEOG102",
    "SOC104",
    "STATC1000"
@@ -4028,11 +4197,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "anthropology - associate in arts for transfer",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 6,
-  "text_chars": 10379
+  "text_chars": 10566,
+  "text_truncated": false
  },
  {
   "control_number": "32604",
@@ -4150,15 +4324,17 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.833,
+  "coverage": 0.967,
   "codes_found": [
    "BIOL100",
    "BIOL124",
    "BIOL125",
    "COMM106",
    "COMMC1000",
+   "ECS100",
    "EDUC130",
    "EDUC132",
+   "ENGL102",
    "ENGLC1000",
    "ENGLC1001",
    "GEOG103",
@@ -4166,6 +4342,8 @@
    "HED100",
    "HIST101",
    "HIST102",
+   "HIST107",
+   "HIST108",
    "HIST118",
    "HIST119",
    "HUM101",
@@ -4185,11 +4363,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "elementary teacher education - associate in arts for transfer",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 30,
-  "text_chars": 11250
+  "text_chars": 11347,
+  "text_truncated": false
  },
  {
   "control_number": "33693",
@@ -4311,8 +4494,10 @@
   "award": "A.S. T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.5,
+  "coverage": 1.0,
   "codes_found": [
+   "MATH181",
+   "MATH182",
    "PHYS161",
    "PHYS163"
   ],
@@ -4323,11 +4508,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "computer science - associate in science for transfer",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 4,
-  "text_chars": 9378
+  "text_chars": 9499,
+  "text_truncated": false
  },
  {
   "control_number": "35691",
@@ -4335,10 +4525,12 @@
   "award": "A.S. T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.667,
+  "coverage": 1.0,
   "codes_found": [
    "CHEM180",
    "CHEM181",
+   "MATH181",
+   "MATH182",
    "PHYS161",
    "PHYS163"
   ],
@@ -4349,11 +4541,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "chemistry - associate in science for transfer",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 6,
-  "text_chars": 9285
+  "text_chars": 9285,
+  "text_truncated": false
  },
  {
   "control_number": "36635",
@@ -4925,11 +5122,12 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.875,
+  "coverage": 1.0,
   "codes_found": [
    "LGBT101",
    "LGBT102",
    "PSY112",
+   "SOC101",
    "SOC102",
    "SOC110",
    "SOC120",
@@ -4942,11 +5140,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "social justice studies: lgbtq studies - associate in arts for transfer",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 8,
-  "text_chars": 10963
+  "text_chars": 11033,
+  "text_truncated": false
  },
  {
   "control_number": "40121",
@@ -5177,12 +5380,14 @@
   "award": "A.S. T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.75,
+  "coverage": 1.0,
   "codes_found": [
    "ACCT131",
    "ACCT132",
    "ACCT140",
    "BUS110",
+   "ECON101",
+   "ECON102",
    "MATH135",
    "STATC1000"
   ],
@@ -5193,11 +5398,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "business administration 2.0 - associate in science for transfer",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 8,
-  "text_chars": 9889
+  "text_chars": 9889,
+  "text_truncated": false
  },
  {
   "control_number": "42208",
@@ -5238,8 +5448,10 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.889,
+  "coverage": 1.0,
   "codes_found": [
+   "ART103",
+   "ART104",
    "ART108",
    "ART110",
    "ART112",
@@ -5264,11 +5476,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "as",
+    "section_line": "media arts: graphic design (csu option) - associate in science",
+    "section_fit": 0.8,
+    "exact": 0
    }
   },
   "listed": 18,
-  "text_chars": 10570
+  "text_chars": 10863,
+  "text_truncated": false
  },
  {
   "control_number": "42210",
@@ -5309,27 +5526,35 @@
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.667,
+  "coverage": 1.0,
   "codes_found": [
    "EMS309",
    "EMS321",
    "EMS322",
    "EMSP323",
+   "EMSP324",
+   "EMSP333",
+   "EMSP334",
    "EMSP343",
    "EMSP353"
   ],
   "source": {
-   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31045",
-   "title": "Emergency Medical Services - Certificate of Achievement",
-   "h1": "Emergency Medical Services - Certificate of Achievement",
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31753",
+   "title": "Emergency Medical Services: Paramedicine - Certificate of Achievement",
+   "h1": "Emergency Medical Services: Paramedicine - Certificate of Achievement",
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 0.75
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "emergency medical services: paramedicine - certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 9,
-  "text_chars": 4836
+  "text_chars": 10944,
+  "text_truncated": false
  },
  {
   "control_number": "42409",
@@ -5337,12 +5562,14 @@
   "award": "A.S. T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.667,
+  "coverage": 1.0,
   "codes_found": [
    "CHEM150",
    "CHEM151",
    "GEOL100",
-   "GEOL111"
+   "GEOL111",
+   "MATH181",
+   "MATH182"
   ],
   "source": {
    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31013",
@@ -5351,11 +5578,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "geology - associate in science for transfer",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 6,
-  "text_chars": 10429
+  "text_chars": 10429,
+  "text_truncated": false
  },
  {
   "control_number": "42487",
@@ -5396,9 +5628,10 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.833,
+  "coverage": 1.0,
   "codes_found": [
    "COMM102",
+   "COMM103",
    "COMM106",
    "COMM108",
    "COMM110",
@@ -5411,11 +5644,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "communication studies 2.0 - associate in arts for transfer",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 6,
-  "text_chars": 10219
+  "text_chars": 10289,
+  "text_truncated": false
  },
  {
   "control_number": "43256",
@@ -5481,8 +5719,9 @@
   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.667,
+  "coverage": 1.0,
   "codes_found": [
+   "COMM103",
    "COMM110",
    "COMMC1000"
   ],
@@ -5493,11 +5732,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "communication skills for public service professionals - certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 3,
-  "text_chars": 7474
+  "text_chars": 7474,
+  "text_truncated": false
  },
  {
   "control_number": "43637",
@@ -5505,9 +5749,10 @@
   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.667,
+  "coverage": 1.0,
   "codes_found": [
    "COMM102",
+   "COMM103",
    "COMM110"
   ],
   "source": {
@@ -5517,11 +5762,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "communication skills for the business professional - certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 3,
-  "text_chars": 7401
+  "text_chars": 7401,
+  "text_truncated": false
  },
  {
   "control_number": "43638",
@@ -5554,8 +5804,10 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.846,
+  "coverage": 1.0,
   "codes_found": [
+   "ART103",
+   "ART104",
    "ART107",
    "ART110",
    "ART112",
@@ -5575,11 +5827,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "art: studio arts - associate in arts for transfer",
+    "section_fit": 0.667,
+    "exact": 0
    }
   },
   "listed": 13,
-  "text_chars": 10356
+  "text_chars": 10579,
+  "text_truncated": false
  },
  {
   "control_number": "43741",
@@ -6134,8 +6391,9 @@
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.833,
+  "coverage": 1.0,
   "codes_found": [
+   "ECS100",
    "ECS101",
    "ECS103",
    "ECS104",
@@ -6149,11 +6407,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "early childhood studies associate teacher - certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 6,
-  "text_chars": 7830
+  "text_chars": 7885,
+  "text_truncated": false
  },
  {
   "control_number": "45905",
@@ -6161,8 +6424,9 @@
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.889,
+  "coverage": 1.0,
   "codes_found": [
+   "ECS100",
    "ECS101",
    "ECS102",
    "ECS104",
@@ -6179,11 +6443,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "early childhood studies teacher certification - certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 9,
-  "text_chars": 8552
+  "text_chars": 8607,
+  "text_truncated": false
  },
  {
   "control_number": "45964",
@@ -6375,8 +6644,9 @@
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.941,
+  "coverage": 1.0,
   "codes_found": [
+   "ECS100",
    "ECS101",
    "ECS102",
    "ECS104",
@@ -6401,11 +6671,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "early childhood studies master teacher - certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 17,
-  "text_chars": 10609
+  "text_chars": 10830,
+  "text_truncated": false
  },
  {
   "control_number": "46093",
@@ -6413,11 +6688,13 @@
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.667,
+  "coverage": 1.0,
   "codes_found": [
    "CHEM150",
    "ENGLC1000",
    "ENGR100",
+   "MATH181",
+   "MATH182",
    "PHYS161"
   ],
   "source": {
@@ -6427,11 +6704,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "engineering fundamentals - certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 6,
-  "text_chars": 7424
+  "text_chars": 7545,
+  "text_truncated": false
  },
  {
   "control_number": "46126",

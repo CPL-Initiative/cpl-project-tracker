@@ -9,7 +9,7 @@
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 10631,
+  "input_tokens": 10653,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 10631,
-    "output_tokens": 2375,
+    "input_tokens": 10653,
+    "output_tokens": 2464,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,40 +30,41 @@
     "model": null
    }
   ],
-  "output_tokens": 2375,
+  "output_tokens": 2464,
   "output_tokens_details": {
-   "thinking_tokens": 497
+   "thinking_tokens": 606
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.09002,
- "ms": 18894,
- "seconds": 19.4,
+ "cost_usd": 0.09189,
+ "ms": 18264,
+ "seconds": 18.5,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 23,
+   "placed": 24,
    "listed": 24,
-   "share": 0.958,
-   "missing": [
-    "ECS100"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "CDEVC1000",
+     "listed": "ECS100",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 1,
-   "codes": [
-    "CDEVC1000"
-   ],
-   "flagged": [
-    "CDEVC1000"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
@@ -347,16 +348,17 @@
   "missing_explained": [
    {
     "code": "ECS 100",
-    "why": "not in the text; the catalog lists CDEV C1000 Child Growth and Development in its place (common course numbering)"
+    "why": "not in the text; the catalog lists CDEV C1000 Child Growth and Development (same title) in its place"
    }
   ],
   "notes": [
-   "CDEV C1000 (Child Growth and Development) is not in the closed list; it appears to replace ECS 100 under California common course numbering.",
-   "The Suggested Course Sequence totals 49.0 units because it lists ECS 149 (1 unit) twice; the requirements section states a total of 48 units, which is recorded.",
-   "Two separate 'Plus a minimum of 3 units selected from the following' blocks share the same printed name.",
-   "No careers or job titles are named; the description mentions qualifying for a Site Supervisor-level permit and working in Title 5, Title XXII and federally-funded programs, which were not recorded as careers.",
-   "Course titles in the catalog differ slightly from the state file for some codes (e.g., ECS 125 'Curriculum for Afterschool & Recreational Programs', ECS 149 'Cooperative Work Experience: Occupational', ECS 103 'Introduction to Early Childhood Studies & Education')."
+   "CDEV C1000 (Child Growth and Development) is not in the closed list; it appears to be the common-course-numbered replacement for ECS 100.",
+   "Requirements table total is 48.0, matching 'A total of 48 units is required'; the Suggested Course Sequence totals 49.0 because it lists ECS 149 (1 unit) twice.",
+   "Some catalog titles differ from the state file (e.g., ECS 149 'Cooperative Work Experience: Occupational', ECS 125 'Curriculum for Afterschool & Recreational Programs', ECS 103 'Introduction to Early Childhood Studies & Education').",
+   "The summary mentions qualifying for a Site Supervisor-level permit and working in Title 5, Title XXII, and federally-funded programs; these were not recorded as careers since no job title or career field is named as such.",
+   "Both elective blocks share the same printed heading."
   ]
  },
- "extracted_run": "38843474519"
+ "extracted_run": "48968299341",
+ "catalog_year": "2026-2027"
 }

@@ -9,7 +9,7 @@
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 10563,
+  "input_tokens": 10664,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 10563,
-    "output_tokens": 3077,
+    "input_tokens": 10664,
+    "output_tokens": 3177,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,55 +30,58 @@
     "model": null
    }
   ],
-  "output_tokens": 3077,
+  "output_tokens": 3177,
   "output_tokens_details": {
-   "thinking_tokens": 1261
+   "thinking_tokens": 1498
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.10379,
- "ms": 23870,
- "seconds": 24.4,
+ "cost_usd": 0.1062,
+ "ms": 25991,
+ "seconds": 26.2,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 16,
+   "placed": 18,
    "listed": 18,
-   "share": 0.889,
-   "missing": [
-    "ART103",
-    "ART104"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "ARTHC1100",
+     "listed": "ART103",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "ARTHC1200",
+     "listed": "ART104",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 2,
-   "codes": [
-    "ARTHC1100",
-    "ARTHC1200"
-   ],
-   "flagged": [
-    "ARTHC1100",
-    "ARTHC1200"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
    "pass": true,
    "status": "equal",
    "computed": [
-    26.0,
-    26.0
+    24.0,
+    24.0
    ],
    "stated": [
-    26.0,
-    26.0
+    24.0,
+    24.0
    ],
    "against": "program",
    "why": []
@@ -112,13 +115,13 @@
    "section_heading": "Media Arts: Graphic Design (CSU Option) - Associate in Science",
    "measure": "units",
    "total_units": {
-    "min": 26,
-    "max": 26
+    "min": 24,
+    "max": 24
    },
-   "open_elective_units": 2,
+   "open_elective_units": null,
    "degree_elective_units": {
-    "min": null,
-    "max": null
+    "min": 2,
+    "max": 2
    },
    "ge_pattern": "Cal-GETC",
    "degree_total": {
@@ -139,13 +142,13 @@
   },
   "blocks": [
    {
-    "name": "Required core courses (15 units):",
+    "name": "Required core courses",
     "rule": "all",
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 15,
-     "max": 15
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -315,22 +318,22 @@
   "missing_explained": [
    {
     "code": "ART 103",
-    "why": "not in the text; the catalog lists ARTH C1100 (same title area, Survey of Art from Prehistory to the Medieval Era) instead"
+    "why": "not in the text; catalog lists ARTH C1100 in its place"
    },
    {
     "code": "ART 104",
-    "why": "not in the text; the catalog lists ARTH C1200 (Survey of Art from the Renaissance to Contemporary) instead"
+    "why": "not in the text; catalog lists ARTH C1200 in its place"
    }
   ],
   "notes": [
-   "The page states both 'A major of 24 units is required for the degree' and 'Total : 26.0' for the program requirements; total_units records the printed 26 total, which includes 'Elective units required for Graphic Design (CSU Option) AS: 2' (recorded as open_elective_units). The major's own total (24) equals the sum of the course blocks.",
-   "The 'Required core courses (15 units)' printed total includes the nested 'Select one from the following' choice (3 units), recorded as its own block; the four listed required courses sum to 12.",
-   "GE: page says 'California General Education Curriculum: 34 units' and that students may follow AHC GE or Cal-GETC; transfer students should use Cal-GETC. ge_pattern recorded as Cal-GETC.",
-   "No degree total with GE is printed in the requirements; the Suggested Course Sequence prints 'Total : 56.0- 65.0', which is a sequence total and was not recorded as degree_total. The summary says transfer requires 60 semester units generally.",
-   "GRPH 108 is printed 'same as ART 108' and MMAC 129 'same as GRPH 129'; recorded as alternatives.",
-   "ARTH C1100 and ARTH C1200 appear to be common course numbers replacing ART 103/ART 104 in the closed list; reviewer may confirm equivalence.",
-   "Outcomes are printed under 'The graduate of the Associate in Science in Media Arts: Graphic Design (CSU Option) will:'. No careers are named."
+   "The catalog states 'A major of 24 units is required for the degree' (recorded as total_units 24) and prints 'Total : 26.0' for the requirements table, which adds 2 elective units ('Elective units required for Graphic Design (CSU Option) AS: 2'); those 2 units are recorded in degree_elective_units.",
+   "The heading 'Required core courses (15 units)' prints 15.0, which covers the four required courses (12 units) plus the nested 'Select one from the following' choice (3 units); the all-block's stated is left null because the 15 includes the nested block.",
+   "GRPH 108 is printed 'same as ART 108' and MMAC 129 'same as GRPH 129'; the cross-listed twins are recorded as alternatives.",
+   "General education: the page prints 'California General Education Curriculum: 34 units' and says students may follow the AHC GE or Cal-GETC pathways; Cal-GETC recommended for transfer.",
+   "No degree total printed for the award; the Suggested Course Sequence prints 'Total : 56.0- 65.0', which is a sequence total and was not recorded as degree_total. The description mentions 60 semester units for transfer requirements, not as electives to fill the degree.",
+   "No careers named in the text."
   ]
  },
- "extracted_run": "38843474519"
+ "extracted_run": "48968299341",
+ "catalog_year": "2026-2027"
 }

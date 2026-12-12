@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 10144,
-    "output_tokens": 1571,
+    "output_tokens": 1457,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,43 +30,46 @@
     "model": null
    }
   ],
-  "output_tokens": 1571,
+  "output_tokens": 1457,
   "output_tokens_details": {
-   "thinking_tokens": 501
+   "thinking_tokens": 324
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.072,
- "ms": 13590,
- "seconds": 14.1,
+ "cost_usd": 0.06972,
+ "ms": 11948,
+ "seconds": 12.5,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 8,
+   "placed": 10,
    "listed": 10,
-   "share": 0.8,
-   "missing": [
-    "HIST107",
-    "HIST108"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "HISTC1001",
+     "listed": "HIST107",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "HISTC1002",
+     "listed": "HIST108",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 2,
-   "codes": [
-    "HISTC1001",
-    "HISTC1002"
-   ],
-   "flagged": [
-    "HISTC1001",
-    "HISTC1002"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
@@ -240,21 +243,23 @@
   "missing_explained": [
    {
     "code": "HIST 107",
-    "why": "not in the text; catalog lists HIST C1001 United States History to 1877 instead (likely renumbered)"
+    "why": "not in the text; catalog lists HIST C1001 United States History to 1877 instead"
    },
    {
     "code": "HIST 108",
-    "why": "not in the text; catalog lists HIST C1002 United States History Since 1865 instead (likely renumbered)"
+    "why": "not in the text; catalog lists HIST C1002 United States History Since 1865 instead"
    }
   ],
   "notes": [
-   "HUM 101/102/104/105 recorded as alternatives because the catalog prints each HIST course as 'same as HUM' (cross-listed).",
-   "General Education row prints 28.0 units while the text states Cal-GETC is 34 units; the difference reflects the 6 units that may be double counted for major and GE. ge_units records the 34 stated for Cal-GETC.",
-   "Electives: 'Elective units required for History AA-T: 14' and 'Complete additional CSU transferable courses as needed to achieve 60 units required for the degree: 14 units' — recorded as 14 degree elective units outside the major.",
-   "Degree total printed as 'Total : 60.0'. Suggested course sequence totals 57.0-61.0; not used as a requirement total.",
-   "Program learning outcomes are printed for the Associate in Arts for Transfer in History.",
-   "No careers are named in the text."
+   "HUM 101/102/104/105 are printed as 'same as' cross-listings of HIST 101/102/104/105 and recorded as alternatives.",
+   "HIST C1001 and HIST C1002 are not on the closed list (likely Common Course Numbering replacements for HIST 107/108).",
+   "The requirements table prints a 'General Education 28.0' row while the text says Cal-GETC is 34 units with 6 units allowed to double count with the major; ge_units records the 34 printed for Cal-GETC.",
+   "Electives printed as 14 units ('Elective units required for History AA-T: 14'; 'Complete additional CSU transferable courses as needed to achieve 60 units required for the degree: 14 units'), recorded in degree_elective_units since a major total of 18 is printed.",
+   "Degree total 'Total : 60.0' recorded in degree_total. The Suggested Course Sequence prints 'Total : 57.0- 61.0', which is a sequence total, not recorded.",
+   "The outcomes are printed for the Associate in Arts for Transfer in History and recorded as is.",
+   "Text ends with no careers named."
   ]
  },
- "extracted_run": "38843474519"
+ "extracted_run": "48968299341",
+ "catalog_year": "2026-2027"
 }

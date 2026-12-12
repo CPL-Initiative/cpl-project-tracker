@@ -9,7 +9,7 @@
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 9500,
+  "input_tokens": 9524,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 9500,
-    "output_tokens": 2032,
+    "input_tokens": 9524,
+    "output_tokens": 1955,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,40 +30,41 @@
     "model": null
    }
   ],
-  "output_tokens": 2032,
+  "output_tokens": 1955,
   "output_tokens_details": {
-   "thinking_tokens": 827
+   "thinking_tokens": 674
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.07864,
- "ms": 24570,
- "seconds": 25.2,
+ "cost_usd": 0.0772,
+ "ms": 16677,
+ "seconds": 16.9,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 8,
+   "placed": 9,
    "listed": 9,
-   "share": 0.889,
-   "missing": [
-    "ECS100"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "CDEVC1000",
+     "listed": "ECS100",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 1,
-   "codes": [
-    "CDEVC1000"
-   ],
-   "flagged": [
-    "CDEVC1000"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
@@ -124,7 +125,7 @@
  },
  "record": {
   "program": {
-   "section_heading": "Early Childhood Studies Teacher Certification",
+   "section_heading": "Early Childhood Studies Teacher Certification (Certificate of Achievement)",
    "measure": "units",
    "total_units": {
     "min": 26,
@@ -135,7 +136,7 @@
     "min": null,
     "max": null
    },
-   "ge_pattern": "general education degree applicable units",
+   "ge_pattern": "Allan Hancock College General Education (AHC GE)",
    "degree_total": {
     "min": 42,
     "max": 44
@@ -154,7 +155,7 @@
   },
   "blocks": [
    {
-    "name": "Required core courses (26 units):",
+    "name": "Required core courses (26 units)",
     "rule": "all",
     "minimum": null,
     "option_group": null,
@@ -233,18 +234,19 @@
   "missing_explained": [
    {
     "code": "ECS 100",
-    "why": "not in the text; catalog lists CDEV C1000 Child Growth and Development (same title) in its place"
+    "why": "not in the text; the catalog lists CDEV C1000 Child Growth and Development (same title, likely common course numbering replacement) instead"
    }
   ],
   "notes": [
-   "The certificate itself includes general education: the page prints 26 required ECS units plus 'General Education: 16-18 units' and 'Total : 42.0- 44.0'. The 26-unit core is recorded as total_units and the 42-44 total (with GE) as degree_total; a reviewer may prefer 42-44 as the certificate total.",
-   "GE requirement: 'General education courses must include minimally one course from each of the following categories: English/Language, Math or Science, Social Sciences, and Humanities.' No named pattern; the suggested sequence refers to AHC GE areas.",
-   "CDEV C1000 (Child Growth and Development) appears in place of closed-list ECS 100, likely a common course numbering change; recorded as a catalog addition.",
-   "ECS 149 is printed at 2.0 units (titled 'Cooperative Work Experience: Occupational'); the state file stores 1 unit.",
-   "The Suggested Course Sequence prints 'Total : 42.0- 48.0', differing from the requirements total of 42.0-44.0; the requirements total was used.",
-   "The third outcome line contains two sentences ('...learning. Value and cultivate collaborative family and community relationships.') printed as one bullet; kept as one entry as printed.",
-   "No career titles are named; the description mentions providing service in early care and education settings and the Child Development Permit Matrix Teacher Permit, which were not recorded as careers."
+   "This certificate requires general education: the page states 26 required ECS units plus 16-18 general education units, with 'Total : 42.0- 44.0'. The 26-unit core total is recorded in total_units, the 42-44 total including GE in degree_total, and 16-18 in ge_units. GE must include at least one course each from English/Language, Math or Science, Social Sciences, and Humanities; GE courses are not placed in blocks.",
+   "ge_pattern recorded as AHC (Allan Hancock College) General Education, inferred from the suggested sequence's 'AHC GE Area' labels; the requirements section itself just says 'General Education'.",
+   "CDEV C1000 is not in the closed list; it appears to replace ECS 100 (same title, 3 units).",
+   "ECS 149 is printed as 'Cooperative Work Experience: Occupational' at 2.0 units; the state file stores 1 unit under the title 'Work Experience Education'.",
+   "The third outcome is printed as one line containing two sentences ('...guide children's behavior and learning. Value and cultivate collaborative family and community relationships.'); it may be two outcomes merged in the source, but it is recorded as printed.",
+   "The Suggested Course Sequence totals 42.0-48.0, which differs from the requirements total of 42.0-44.0 because of the GE area unit ranges in the sequence.",
+   "No specific careers or job titles are named for the graduate; the summary mentions the Child Development Permit Matrix Teacher Permit and licensing to teach preschool-aged children."
   ]
  },
- "extracted_run": "38843474519"
+ "extracted_run": "48968299341",
+ "catalog_year": "2026-2027"
 }

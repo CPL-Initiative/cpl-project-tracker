@@ -9,7 +9,7 @@
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 8502,
+  "input_tokens": 8565,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 8502,
-    "output_tokens": 4414,
+    "input_tokens": 8565,
+    "output_tokens": 4560,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,35 +30,44 @@
     "model": null
    }
   ],
-  "output_tokens": 4414,
+  "output_tokens": 4560,
   "output_tokens_details": {
-   "thinking_tokens": 1142
+   "thinking_tokens": 1266
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.12229,
- "ms": 34332,
- "seconds": 34.8,
+ "cost_usd": 0.12546,
+ "ms": 33295,
+ "seconds": 33.6,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 8,
+   "placed": 10,
    "listed": 10,
-   "share": 0.8,
-   "missing": [
-    "ART103",
-    "ART104"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "ARTHC1100",
+     "listed": "ART103",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "ARTHC1200",
+     "listed": "ART104",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 55,
+   "count": 50,
    "codes": [
     "ART101",
     "ART110",
@@ -67,8 +76,6 @@
     "ART164",
     "ART165",
     "ART170",
-    "ARTHC1100",
-    "ARTHC1200",
     "ASL121",
     "ASL138",
     "COMM108",
@@ -92,8 +99,6 @@
     "ENGL140",
     "ENGL144",
     "ENGLC1002",
-    "ES135",
-    "ES139",
     "FASH104",
     "FILM101",
     "FILM102",
@@ -104,7 +109,6 @@
     "GRPH110",
     "GRPH127",
     "GRPH129",
-    "HIST138",
     "MMAC115",
     "MMAC129",
     "MUS100",
@@ -124,8 +128,6 @@
     "ART164",
     "ART165",
     "ART170",
-    "ARTHC1100",
-    "ARTHC1200",
     "ASL121",
     "ASL138",
     "COMM108",
@@ -149,8 +151,6 @@
     "ENGL140",
     "ENGL144",
     "ENGLC1002",
-    "ES135",
-    "ES139",
     "FASH104",
     "FILM101",
     "FILM102",
@@ -161,7 +161,6 @@
     "GRPH110",
     "GRPH127",
     "GRPH129",
-    "HIST138",
     "MMAC115",
     "MMAC129",
     "MUS100",
@@ -220,7 +219,7 @@
  },
  "record": {
   "program": {
-   "section_heading": "Liberal Arts: Arts & Humanities (A.A. Degree)",
+   "section_heading": "Liberal Arts: Arts & Humanities",
    "measure": "units",
    "total_units": {
     "min": 18,
@@ -301,18 +300,7 @@
       "code": "ART 115",
       "units": 0,
       "units_max": null,
-      "alternatives": [
-       {
-        "code": "FILM 115",
-        "units": 0,
-        "catalog_addition": true
-       },
-       {
-        "code": "MMAC 115",
-        "units": 0,
-        "catalog_addition": true
-       }
-      ],
+      "alternatives": [],
       "catalog_addition": false
      },
      {
@@ -463,6 +451,13 @@
       "catalog_addition": true
      },
      {
+      "code": "FILM 115",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
       "code": "GRPH 110",
       "units": 0,
       "units_max": null,
@@ -480,13 +475,21 @@
       "code": "GRPH 129",
       "units": 0,
       "units_max": null,
-      "alternatives": [
-       {
-        "code": "MMAC 129",
-        "units": 0,
-        "catalog_addition": true
-       }
-      ],
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MMAC 115",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MMAC 129",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
       "catalog_addition": true
      },
      {
@@ -568,13 +571,7 @@
       "code": "ASL 138",
       "units": 0,
       "units_max": null,
-      "alternatives": [
-       {
-        "code": "HIST 138",
-        "units": null,
-        "catalog_addition": true
-       }
-      ],
+      "alternatives": [],
       "catalog_addition": true
      },
      {
@@ -651,13 +648,7 @@
       "code": "ENGL 135",
       "units": 0,
       "units_max": null,
-      "alternatives": [
-       {
-        "code": "ES 135",
-        "units": null,
-        "catalog_addition": true
-       }
-      ],
+      "alternatives": [],
       "catalog_addition": true
      },
      {
@@ -678,13 +669,7 @@
       "code": "ENGL 139",
       "units": 0,
       "units_max": null,
-      "alternatives": [
-       {
-        "code": "ES 139",
-        "units": null,
-        "catalog_addition": true
-       }
-      ],
+      "alternatives": [],
       "catalog_addition": true
      },
      {
@@ -696,7 +681,7 @@
      },
      {
       "code": "ENGL 144",
-      "units": null,
+      "units": 0,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": true
@@ -708,22 +693,23 @@
   "missing_explained": [
    {
     "code": "ART 103",
-    "why": "not in the text; the Arts list names ARTH C1100 (Survey of Art from Prehistory to the Medieval Era) instead"
+    "why": "not in the text; the Arts list prints ARTH C1100 (Survey of Art from Prehistory to the Medieval Era) instead"
    },
    {
     "code": "ART 104",
-    "why": "not in the text; the Arts list names ARTH C1200 (Survey of Art from the Renaissance to Contemporary) instead"
+    "why": "not in the text; the Arts list prints ARTH C1200 (Survey of Art from the Renaissance to Contemporary) instead"
    }
   ],
   "notes": [
-   "The text prints no section heading for the award; section_heading is taken from the program title and award.",
-   "Rule as printed: 'A major of 18 units is required for the degree with a minimum of one course in the arts and one course in the humanities.' Recorded as Arts (choose at least 1 course) and Humanities (choose at least 1 course); the remaining units to reach 18 may come from either list.",
-   "Every course row prints 0.0 units, apparently a display artifact of the catalog system; recorded as printed (0). Reviewer should verify actual course units.",
-   "Cross-listed courses printed as separate rows (ART 115 / FILM 115 / MMAC 115; GRPH 129 / MMAC 129) are recorded once with the cross-listings as alternatives. HIST 138 (cross-listed with ASL 138) and ES 135 / ES 139 (cross-listed with ENGL 135 / ENGL 139) are named only in 'same as' notes and are recorded as alternatives with no units.",
-   "The catalog text is cut off mid-row at 'ENGL 144 Literature: The Ancient and Class...'; the Humanities list is incomplete and any later courses, totals, outcomes or careers are not captured.",
-   "DRMA 111 and FILM 107 are marked '( Historical )' in the catalog list.",
-   "No general education pattern, degree total, program learning outcomes or careers appear in the supplied text."
+   "The text prints no section heading for the program; section_heading uses the program title. The extract begins mid-stylesheet.",
+   "Rule: 'A major of 18 units is required for the degree with a minimum of one course in the arts and one course in the humanities.' Recorded as choose_courses 1 in each of Arts and Humanities; the remaining units toward the 18-unit major may come from either list. The 18.0 is printed for the whole major, not either block, so block stated is null.",
+   "Every course row prints 0.0 units, which appears to be a display artifact of the curriqunet page rather than true course units; units recorded as 0 as printed. A reviewer should check actual unit values.",
+   "Cross-listed courses are printed as separate rows and recorded separately as printed: ART 115 / FILM 115 / MMAC 115 (Introduction to Animation) and GRPH 129 / MMAC 129 (Digital Tools for Visual Media). ASL 138 is printed 'same as ASL 138, HIST 138'; HIST 138 is not printed as its own row in the extract. ENGL 135 same as ES 135 and ENGL 139 same as ES 139.",
+   "DRMA 111 and FILM 107 are marked '( Historical )' in the list.",
+   "The Humanities list is cut off after 'ENGL 144 Literature: The Ancient and Class'; further Humanities courses and any remaining degree information (GE pattern, degree total, outcomes, careers) are likely missing from the extract.",
+   "No GE pattern, degree total, program outcomes or careers appear in the extracted text."
   ]
  },
- "extracted_run": "38843474519"
+ "extracted_run": "48968299341",
+ "catalog_year": "2026-2027"
 }
