@@ -1,7 +1,7 @@
 ---
 title: "The Commons — one tracking system for the common references, and a Commons dash — lane state"
 created: 2026-10-18
-updated: 2026-12-11
+updated: 2026-12-12
 tags: [reference, roadmap-lane, commons, program-requirements, cer, ccr, cr-reference, csr]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -44,14 +44,12 @@ on every item, milestones and parts, a run log. The list as it stood: [`docs/roa
 
 **Moved (S774):** S769's Collect-keeps-its-cards paragraph (#4126; `r-sbbar-views-sam-2026-12-03`, guard `tests/commons_collect_view.test.js`), "Sam acted on this" from durable records (#4123, #4124) and S771's Butte outlines and misfiled SBCC rows (#4141): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S774 checkpoint)*. **NEXT (Butte):** the report-ID probe and objectives load through `kb/course_outline_index/.run` (the sandbox cannot reach butte.curriqunet.com).
 
-**Moved (S777):** S776's seven Commons items (#4270 to #4278), #4280 (a job leaves Sam's Priority List when nothing awaits him; `cplCommons.cardFold.v2.priority.cobiWorking`; **DECIDED** the link-blue Prompt Bot button stays, Sam, Dec 6 5:51 PM PT) and #4281 (the live-read-failed line): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S777 checkpoint)*.
-**Moved (S779):** the #4313 and #4307 OPEN lines as S778 left them: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S779 checkpoint)*.
-**Moved (S778):** #4297's paragraph (a ruled job waits on its PR), S777's Gavilan and Citrus IN PROGRESS block and COBIx's #4281 notes as they stood: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S778 checkpoint)*.
-**Moved (S785):** the #4336 and #4306 lines: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S785 checkpoint)*.
-**Moved (S783):** the #4326 and #4313 OPEN lines as S779 left them (#4326 merged): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S783 checkpoint)*.
+**Moved (S777, S778, S779, S783, S785):** their pointer lines (#4270 to #4281, #4297, #4306, #4313, #4326, #4336; **DECIDED** the link-blue Prompt Bot button stays, Sam, Dec 6 5:51 PM PT), verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S796 checkpoint)*.
 **LIVE (S779 to S785): Gavilan, Citrus and the Simple Syllabus reader's loads:** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S792 checkpoint 2)*.
 
 **SHIPPED (#4569, 2026-12-11): Clarity's dash redesign and the Path to 2030 chart** (`r-commons-dash-clarity-redesign-sam-2026-12-10`; its data checks are in #4569's body). **NEXT (Sam, 2026-12-11, S795; never ahead of the Commons revisions, the Library page or funding): fill the "Not on file yet" student columns** on the CPL Analytics cards Top 50 Exhibits, By Discipline, Collaborative vs Local and Unified Course. Cause: `excel_to_dashboard.py` reads only `View_StudentAggregatedValues_APIDataset`, which has no exhibit field, while `map_student_credit` already holds student x college x exhibit, loaded nightly; #4569 missed it. S795: 133,179 rows with units, 2,039 exhibits, 35,307 on `Default Credit` (its own row). Applied counts only at `Applied to CPL Plan`, transcribed everywhere (`kb/supabase_map_college_credit_sources.sql`); it does not tie to SAV's total (375,729 applied units against 314,793), so each card names its source. Build: page the rows over REST in the dashboard step (the service-key read near line 4927); map `exhibit_id` to title, collaborative category and discipline; a student once per group (*More than one* otherwise); Top 50 has no total row; a test. High-risk (a reviewer-only table on a public page).
+
+**S796 and S797 (2026-12-12): Chaffey's outline read and the clarity test samples.** #4592 merged and its load is live (S797 read 1,758 rows: 875 slo, 883 objective); `tests/commons_clarity_units.test.js` reads a synthetic *Sample Test College*, and #4646 (merged) gives check (7) its own synthetic sample and a zero-samples guard. **NEXT:** the student-columns NEXT above, high-risk.
 
 **Moved (S776 Dec 7):** S774's College Data Collection fold into the Commons (#4188, #4189; `d-cdc-fold-into-commons-sam-2026-12-04`, guard `tests/commons_cdc_fold.test.js`) and S775's header stamp (#4201, #4203 merged): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S776 Dec 7 checkpoint)*. **Sam's call, not session work:** the Phase 1 Dates row-name buttons at 15px wait on his card `q-phase1-row-height-target-size-s757d`.
 

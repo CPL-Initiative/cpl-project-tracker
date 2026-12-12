@@ -1105,3 +1105,10 @@ alone; renamed, they would work, which is worth passing to Pedro. Cerritos's lan
 - **Version 3 draft (#4628):** one line at the top links Adult Education and Noncredit CPL Starting Points and Noncredit to Credit, at the addresses Sam gave. A rebuild reads MAP as it stands, so 31 other lines moved with the data (nursing assistant: 7 exhibits at 5 colleges, where Version 2 read 4 at 4). Say so on the version row.
 - **The record update is a migration now (#4629),** since database writes go through `kb/migrations` (Sam, 2026-12-10): a guarded UPDATE declared as 1 row, applied by its own `.apply` PR. The page PR stays low-risk and merges first.
 - Lane state: [`library`](reference/lanes/library.md), *Next*.
+
+## S797 (SkyHeron, Sam's session, 2026-12-12): a picture's size on the page, and the phone hero crops
+
+- **Resize needed a column, not a draft write.** No browser path writes a draft's HTML, so a picture's size lives on its record: `cpl_library_pictures.shown_pct` (null, 25, 50, 75 or 100; #4655, high-risk, COBIx No blockers, applied, the constraint read back), and the publish step applies it to the draft and the published page alike (`size_pictures` in `scripts/library_publish.py`, #4656). Lesson: when a person wants to change how a generated page looks, store the choice beside the record the generator reads, and let the next build carry it.
+- **The migration and the feature split into two PRs** (#4655 high-risk, #4656 low-risk), so the slider waited only for the column it reads, never for a second review.
+- **A frame table now has two readers.** `HERO_FRAME` in `library.js` (the four phone crops fixed in #4658: April 40%, Matthew H 16%, Connor 28%, Joey 12%) also frames the funding page's story hero (#4659), and `tests/funding_story_hero.test.js` fails when the two copies differ. Fix a crop in `library.js` first.
+- Lane state: [`library`](reference/lanes/library.md).

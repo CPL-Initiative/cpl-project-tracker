@@ -644,3 +644,25 @@ stood: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved
 
 - **Publish now and one queue check (S642, S643, S648):** shipped and deployed; detail moved verbatim to
   [`docs/library_lessons.md`](../../library_lessons.md), *Moved from the lane (S669)*.
+
+## Moved from the lane (S796 checkpoint, 2026-12-12)
+
+Verbatim from `docs/reference/lanes/library.md`; #4619 built the Team Library this NEXT named.
+
+**S792 (2026-12-10).** **Merged:** #4546 (#4501 piece 1: the blue wash and one filled button per step on Add; guard `tests/library_add_wash_buttons.test.js`) and #4553 (one drafting bar for a piece that drafts in parts; Copy link copies `#library/piece/<id>`, which opens that exact piece, and a sign-in returns to it). From S791: #4523, #4543 and #4531 (the private `cpl-library` bucket, build step 1 below). **#4477 step (2):** the drop saves to the bucket. **Open from S786 to S789:** Sam's magic-link browser check (#4441); the Cerritos record's public summary and Publish (#4440); the ELL record's `public_topics`; Kristen's Student Portal Guide 2027 as a Library web page (#4477).
+deploy run by COBIx), #4543 (COBIx's #4523 note, fix 1: a new piece that names an earlier draft drafts in parts from
+the starter, never down the edit path) and #4531 (build step 1 below: the private `cpl-library` bucket, 50 MB, its
+read, add and change policies on the team phrase or a reviewer, no delete, home value `library`; applied through MCP).
+
+**NEXT:** build the Team Library mock into the Library tab (#4501): the title Team Library; the hero with mini stories; full-width bottom sections; sortable list columns; one Details section (editable in place, Save with Your name; reword the three Edit details mentions); Clear filters; a one-sentence explanation on every button; each row's Sierra keywords (`cpl_library.public_topics`) with Edit keywords after the label; Open, Take off the Public Library and Replace file on one row, with an In the Public Library or Team only tag. Then topic chips (a new shared table and its governance entry first). **#4477 step (2):** the drop saves to the bucket. **Open from S786 to S789:** Sam's
+magic-link browser check (#4441); the Cerritos record's public summary and Publish (#4440); the ELL record's
+`public_topics`, Sam's in the Library tab; Kristen's Student Portal Guide 2027 as a Library web page (#4477). The
+S789 paragraph and the Showcase pages (LIVE S780; NEXT the trades' top-program units, blocked until
+`apprenticeship_launch_data.js` lands; part B's Replace press on CPL Funding in Motion is Sam's) as they stood:
+[`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S792 checkpoint)*.
+
+## Moved from the lane (S797 checkpoint, 2026-12-12)
+
+Sam's four asks paragraph as S796 left it, verbatim:
+
+**Sam's four asks on the New Exhibit Module guide (2026-12-12):** (a) the signature overlays the section below: #4649 (low-risk); (b) a picture never stretches past its natural size, capped at a slide's size: #4650 (`cobix-review`, waits on COBIx); (c) the logo flush left and *Back to Team Library* on a team piece, while a public copy keeps the public header: #4651 (low-risk); (d) resize and save an image on a draft (drag or arrow keys, snaps at 25, 50, 75 and 100%): **not built**, since no browser path writes a draft's HTML, so it needs a new write surface. #4649, #4650 and #4651 are out of draft; #4650 carries its Ready line on `0bf4f3ec`. **NEXT (asked of Sam, Fine or Change it):** (d) by the proposed default, a nullable width column on `cpl_library_pictures` (a migration, COBIx review, a `kb/governance_surface_map.json` entry), with the figure pattern updated in its three places; the alternative is a non-model draft-write mode in `library-revise-draft`. Then check every hero photo for a face under the signature and fix the four phone crops. Then topic chips (a new shared table and its governance entry first). **#4477 step (2):** the drop saves to the bucket. **Open from S786 to S789:** Sam's magic-link browser check (#4441); the Cerritos record's public summary and Publish (#4440); the ELL record's `public_topics`; Kristen's Student Portal Guide 2027 as a Library web page (#4477). The Team Library build list, the S789 paragraph and the Showcase pages as they stood: archive_3, *Moved from the lane (S796 checkpoint)* and *(S792 checkpoint)*.

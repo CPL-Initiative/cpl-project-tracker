@@ -1,7 +1,7 @@
 ---
 title: CPL Implementation Funding tab — workstream lessons
 created: 2026-06-11
-updated: 2026-12-10
+updated: 2026-12-12
 tags: [lessons, funding, implementation-funding, dashboard-tab, parallel-session]
 artifacts:
   - CPL_Dashboard.html / index.html (tab shell — PR #352)
@@ -677,3 +677,12 @@ Verbatim from `docs/reference/lanes/implementation-funding.md` (links rewritten 
 - **P1 counts only qualifying types on the mode-of-learning channel (#4539);** the other four channels count any type. A payload without `cpl_type` keeps the earlier count, so the builder never drops a college's count on an old feed.
 - **P2's table opens to the team phrase as the attestation review does** (Sam: *"phrase whould open it too"*), with no anon UPDATE or DELETE; a throwaway-Postgres proof (91 checks) runs both migration files.
 - Lane state: [`implementation-funding`](reference/lanes/implementation-funding.md); retired lane text: `cpl_funding_lessons_archive_5.md`, *Moved from the lane (S792 checkpoint)*.
+
+## S797 (SkyHeron, Sam's session, 2026-12-12): four conditions in a square, the story hero, and the saved paragraph
+
+- **The glyph counted the wrong number of things.** Sam: *"we really have 4 qualifications with the nc lead added later, and our pie glyph just 3 slices"*. The Noncredit CPL Lead joined the conditions after the pie was drawn, so the pie kept three slices. #4659 draws a four-part square (`quadSlots`, `eligGlyph`, `quadKey`) with a dashed outline for a part that does not apply, and leaves the gating untouched. Lesson: when a rule gains a condition, find every picture of the rule as well as its logic.
+- **Mock, then live data, then the PR.** The mock settled the look (*"looks perfect"*); a second artifact drew the square from the live funding data before any code changed, which showed the not-applicable parts on real institutions.
+- **The page's saved text and the code's default said different things.** Three strings in `cpl_funding_config` still say *numbered pie* and *three minimum conditions*, and the saved text wins over the code. Sam answered *fine* to changing them; the receipt `kb/receipts/cpl_funding_config_square_wording_2026-12-12_s797.sql` rides #4659's branch, guarded on the row's `updated_at`, and applies after the merge so the words and the square arrive together. See [`methodology-saved-text-and-code-default-change-together`](kb-notes/methodology-saved-text-and-code-default-change-together.md).
+- **A default chosen, open to Sam:** a noncredit-only institution's square shows its own conditions by kind, with outlines where one does not apply.
+- **Phone rows:** below 560px the Simple View institution table fits without sideways scroll; the Lead hangs in a 76px gutter and *Confirm by* sits under the name.
+- Lane state: [`implementation-funding`](reference/lanes/implementation-funding.md).
