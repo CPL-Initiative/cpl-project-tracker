@@ -126,6 +126,13 @@ the copy is rerun and committed. The full record moved verbatim to [`docs/librar
   artifact you want to produce."* S790 proposed it to COBIx on #4477 (comment 7594162904): Add to the Library, every
   file remediated at intake, the choice web page (default), remediated file, or both. **NEXT:** COBIx's answer, then
   COBIx's option-1 file route, the single Add view inside the #4501 redesign, one path on every card.
+- **DECIDED (Sam, 2026-12-12, S801, in session): no stand-alone Remediate purpose in Start.** *"i wanted to eliminate
+  the the stand alone remediate choice and have all materials remediated as a part of the procedure. if user wants to
+  keep the current format and just remediate, they should be able to pick keep original file type."* A picked file is
+  background for something new or filed as is; Kind: Keep the original file type runs the in-browser remediation. For
+  typed as the Chancellor's Office or the system under College reads as Made for Chancellor's Office, and a college
+  visual with a document to work from is its own piece, never the CPL Opportunity pair. Both titles fill from the
+  file's name. `tests/library_start_one_door.test.js`.
 - **Long pieces draft whole (Sam, 2026-12-10):** live (#4523, #4543); NEXT above. The bullet as it stood: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S792 checkpoint)*.
 - **Library records for the S745 sketches (CPLBrain CLAUDE.md: an artifact made to share gets a record).** PPM
   https://claude.ai/artifact/4rRKYwJaeTwXmfiYQ6DW7v and ASSIST https://claude.ai/artifact/Vi6yN9NUH2cckKJYqt7KxQ, home
