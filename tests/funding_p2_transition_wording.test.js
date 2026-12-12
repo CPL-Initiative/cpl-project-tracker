@@ -25,7 +25,7 @@ check("no rendered string in cpl_funding.js names the retired course",
 
 const dir = "kb/funding_config_edits_out/2026-12-12";
 const plan = JSON.parse(read(dir + "/plan.json"));
-const byField = (f) => plan.edits.find((e) => e.path.length === 7 && e.path[6] === f);
+const byField = (f) => plan.edits.find((e) => e.path.length === 8 && e.path[7] === f);
 check("plan flips the measure nc_course to nc_transition",
   byField("metric_src") && byField("metric_src").before === "nc_course" && byField("metric_src").after === "nc_transition");
 check("plan keeps the outcome's key, goals, share and target (no edit touches them)",
