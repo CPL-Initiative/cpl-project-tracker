@@ -1,0 +1,27 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-12_s796n_library_ell_hp_v3_draft_2.sql",
+ "name": "s796n_library_ell_hp_v3_draft_2",
+ "version": "20261212093223",
+ "sha256": "79ed480e737161d261f4cf98953d55bb4dc4dea13cb1356b9a4e279185f50269",
+ "run": "48957921204",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.cpl_library": 1,
+   "public.cpl_library_history": 1
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.cpl_library": "public.cpl_library_backup_m20261212093223",
+   "public.cpl_library_history": "public.cpl_library_history_backup_m20261212093223"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[{\"slug\":\"ell-healthcare-pathways-cpl-starting-points-mw9tepdk\",\"ready_at\":\"2026-12-12T09:32:23Z\",\"draft_url\":\"https://cpl-initiative.github.io/cpl-project-tracker/library/ell-healthcare-pathways-cpl-starting-points-v3-draft/\",\"versions\":3,\"updated_by\":\"library-hp-s796n@bot\"}]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}
