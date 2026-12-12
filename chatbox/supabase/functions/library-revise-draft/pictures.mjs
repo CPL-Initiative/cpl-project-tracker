@@ -38,7 +38,16 @@ export function figureNumbers(html) {
 
 // The figure's look, added once to the page's own first style block by this code, never by the model. No address in it.
 export const PICTURE_CSS_MARK = "/* library pictures */";
+// Sizing (Sam, 2026-12-12: "the doc generator makes some of the screenshots too big"): a picture never shows wider than
+// its own pixels (width and height auto, so the width attribute never stretches it), and never past a screen's size on
+// the slide it came from. The Library tab draws each crop at 200 dots an inch, about twice a screen's 96, so 760px
+// shows a full-width deck screen at about its size on the slide, and 560px keeps a tall menu crop from filling the
+// page. Both limits keep the picture's shape; the picture opens whole from its link.
 export const PICTURE_CSS = PICTURE_CSS_MARK +
+  "\n.shot{margin:14px 0 6px;padding:0}\n.shot a{display:block;width:fit-content;max-width:100%}\n" +
+  ".shot img{display:block;width:auto;height:auto;max-width:min(100%, 760px);max-height:min(560px, 80vh);border:1px solid var(--line, currentColor);border-radius:6px}\n";
+// The look drafts carried before 2026-12-12; a later draft of such a page swaps it for PICTURE_CSS.
+export const PICTURE_CSS_V1 = PICTURE_CSS_MARK +
   "\n.shot{margin:14px 0 6px;padding:0}\n.shot a{display:block}\n" +
   ".shot img{display:block;max-width:100%;height:auto;border:1px solid var(--line, currentColor);border-radius:6px}\n";
 
@@ -62,6 +71,7 @@ export function placePictures(html, pictures) {
     have[n] = true; placed.push(n);
     return fig;
   }).replace(LOOSE, "");
+  if (out.indexOf(PICTURE_CSS_V1) >= 0) out = out.split(PICTURE_CSS_V1).join(PICTURE_CSS);
   if (placed.length && out.indexOf(PICTURE_CSS_MARK) < 0) {
     const at = out.search(/<\/style>/i);
     if (at >= 0) out = out.slice(0, at) + PICTURE_CSS + out.slice(at);

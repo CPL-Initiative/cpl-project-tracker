@@ -560,3 +560,32 @@ updated 1, closed 2.
 
 Let go: no PR subscription, check-in or artifact watch was taken; the background waits have ended. The queue lock is
 released at the end.
+
+### The 14:12Z firing (6:12 AM PT, Dec 12)
+
+The night's eighth firing, still S796n. The lock was free; no pull request was open and no run was in flight (the
+newest PR activity was #4648 at 13:31Z, and the S796 day session's #4646 merged at 13:00Z). The dashboard run was not
+this firing's. COBIx left no new note on #3358 or on any open pull request.
+
+Mode: single (0 PRs to land; counts not re-measured, see the 10:12Z line). One session: the stop line (a rollback
+over 1% of the day's rows) holds until Dec 13 UTC, so no collection step could run.
+
+**The restore note is closed.** The Miramar reread receipt's `restore_owed` now carries `applied` (COBIx's
+non-blocking note on #4640): run 48979079470, and a live SELECT at 14:15Z: 05088 unchecked, `extracted_run`
+38275241459, `checks.gaps ["catalog_figures_differ"]`, confidence present; San Diego Miramar holds 134 rows. The
+table holds 19,420 rows, 27 of them loaded on Dec 12 UTC.
+
+**Steps 6, 7 and 9, read live at 14:14Z:** nothing new. The two *requested* Library rows and the regenerate rows read
+as at 07:12Z (the ELL draft ready since 09:32Z, IACA waiting on Crystal); the one Exhibits rule has its built row and
+no switch; the one re-analysis request has its done row. Step 10 ran at 07:12Z for this UTC day.
+
+**Not run:** any load, reread, capture or outline run (the stop line), and the hunt rechecks dated Dec 13. Allan
+Hancock's 40 stay filed on `claude/s796n-lookup-hancock`, not loaded
+(`hunt-programs-hancock-read-filed-not-loaded-s796n`, recheck Dec 13). The first firing of Dec 13 UTC starts
+collection again with keep-better and a read of each replaced row's filed checks before any reread.
+
+Mode: single (0 PRs to land, 0 collection steps under the stop line). Serving model: not measured: no get_session;
+configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 14:12-14:40 UTC. Collected: 0/0 rows; outline
+rows 0. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 0.
+
+Let go: no PR subscription, check-in or artifact watch was taken. The queue lock is released at the end.
