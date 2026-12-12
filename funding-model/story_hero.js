@@ -88,18 +88,20 @@
         // the black background of the photo to save space"; then "try putting the fade vertically on the left,
         // shrink the photos 40%"; then "how about on the right"). The band is 180px, 40% under the 300px it
         // replaced; the photo takes its left 58% and fades into black at its right edge, and the words start under
-        // the mark's left edge ("narrow the text block so the names start under the signature"), so the words sit in white on black whatever the photo, and
+        // the mark's left edge ("narrow the text block so the names start under the signature"), so the words sit on a plain band whatever the photo, and
         // every face stays whole. The photo keeps its desktop framing, which is cut for a portrait panel too.
+        // Then "fade to white instead of black and make text co dark blue": the band and the fade take the hero's
+        // own wash (white in light, the dark wash in dark) and the words keep the hero's CO blues.
         ".fh-hero .head{grid-template-areas:'text' 'photo';grid-template-rows:auto 180px}" +
-        ".fh-photo{min-height:180px;background:var(--fh-black)}" +
+        ".fh-photo{min-height:180px;background:var(--fh-wash)}" +
         ".fh-slide{right:42%;clip-path:none}" +
-        ".fh-slide::after{content:'';position:absolute;inset:0 0 0 auto;width:34%;background:linear-gradient(to left,var(--fh-black),var(--fh-scrim0))}" +
+        ".fh-slide::after{content:'';position:absolute;inset:0 0 0 auto;width:34%;background:linear-gradient(to left,var(--fh-wash),transparent)}" +
         ".fh-slide img{object-position:50% var(--dy,30%);transform:scale(var(--ds,1))}" +
         ".fh-sig{grid-area:photo;z-index:3;align-self:stretch;justify-self:end;width:42%;box-sizing:border-box;align-content:end;text-align:left;" +
         "padding:12px 12px 12px 4px;gap:1px;background:none}" +
-        ".fh-sig .nm,.fh-sig .cap,.fh-sig .hd{color:var(--fh-onphoto)}.fh-sig .nm{font-size:1.25rem}.fh-sig .cap{font-size:12.5px;line-height:1.3}" +
+        ".fh-sig .nm{font-size:1.25rem}.fh-sig .cap{font-size:12.5px;line-height:1.3}" +
         ".fh-sig .hd{font-size:13px;line-height:1.3}" +
-        ".fh-markwrap{z-index:4;top:8px;bottom:auto;left:58%;right:auto;filter:none}.fh-mark{width:clamp(120px,36vw,150px);--fh-mark:#F2B527}" +
+        ".fh-markwrap{z-index:4;top:8px;bottom:auto;left:58%;right:auto;filter:none}.fh-mark{width:clamp(120px,36vw,150px)}" +
         ".fh-pause{top:auto;bottom:8px;right:auto;left:8px}}",
       "@media (prefers-reduced-motion:reduce){.fh-slide{transition:none}.fh-pause{display:none}}",
       "@media print{.fh-photo,.fh-sig{display:none}.fh-hero .head{display:block;min-height:0}}"
