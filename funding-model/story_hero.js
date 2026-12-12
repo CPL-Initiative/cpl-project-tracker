@@ -84,15 +84,22 @@
         ".fh-hero .mh-text{padding:24px clamp(16px,4vw,40px) 18px}.fh-photo{min-height:200px}.fh-slide{clip-path:none}.fh-markwrap{left:16px;bottom:-18px}.fh-mark{width:190px}" +
         ".fh-sig{align-self:start;justify-self:stretch;text-align:left;margin:0;max-width:none;padding:24px clamp(16px,4vw,40px)}" +
         ".fh-slide img{object-position:50% var(--py,var(--dy,30%));transform:scale(var(--ps,var(--ds,1)))}" +
-        // On a phone the story sits on the photo (Sam, 2026-12-12: "put it all in white font on the black background
-        // of the photo to save space"). Not every photo is dark, so a black scrim rises from the photo's foot under
-        // the words; white on it holds AA on any photo. The mark moves to the photo's top corner and Pause beside it.
-        ".fh-hero .head{grid-template-areas:'text' 'photo';grid-template-rows:auto 300px}.fh-photo{min-height:300px}" +
-        ".fh-sig{grid-area:photo;z-index:3;align-self:end;padding:56px 16px 14px;gap:2px;" +
-        "background:linear-gradient(to top,var(--fh-scrim) 0,var(--fh-scrim) 55%,var(--fh-scrim2) 78%,var(--fh-scrim0) 100%)}" +
-        ".fh-sig .nm,.fh-sig .cap,.fh-sig .hd{color:var(--fh-onphoto)}.fh-sig .nm{font-size:1.5rem}.fh-sig .cap{font-size:14px}.fh-sig .hd{font-size:15px}" +
-        ".fh-markwrap{top:10px;bottom:auto;left:12px;filter:drop-shadow(0 0 3px var(--fh-scrim)) drop-shadow(0 0 8px var(--fh-scrim2))}.fh-mark{width:150px;--fh-mark:#F2B527}" +
-        ".fh-pause{top:10px;bottom:auto;right:12px}}",
+        // On a phone the story sits beside a smaller photo on black (Sam, 2026-12-12: "put it all in white font on
+        // the black background of the photo to save space"; then "try putting the fade vertically on the left,
+        // shrink the photos 40%"). The band is 180px, 40% under the 300px it replaced; the photo takes its right
+        // 46% and fades into black at its left edge, so the words sit in white on black whatever the photo, and
+        // every face stays whole. The photo keeps its desktop framing, which is cut for a portrait panel too.
+        ".fh-hero .head{grid-template-areas:'text' 'photo';grid-template-rows:auto 180px}" +
+        ".fh-photo{min-height:180px;background:var(--fh-black)}" +
+        ".fh-slide{left:54%;clip-path:none}" +
+        ".fh-slide::after{content:'';position:absolute;inset:0 auto 0 0;width:45%;background:linear-gradient(to right,var(--fh-black),var(--fh-scrim0))}" +
+        ".fh-slide img{object-position:50% var(--dy,30%);transform:scale(var(--ds,1))}" +
+        ".fh-sig{grid-area:photo;z-index:3;align-self:stretch;justify-self:start;width:60%;box-sizing:border-box;align-content:end;" +
+        "padding:12px 10px 12px 14px;gap:1px;background:none}" +
+        ".fh-sig .nm,.fh-sig .cap,.fh-sig .hd{color:var(--fh-onphoto)}.fh-sig .nm{font-size:1.3rem}.fh-sig .cap{font-size:13px;line-height:1.3}" +
+        ".fh-sig .hd{font-size:13.5px;line-height:1.3}" +
+        ".fh-markwrap{z-index:4;top:8px;bottom:auto;left:10px;filter:none}.fh-mark{width:120px;--fh-mark:#F2B527}" +
+        ".fh-pause{top:auto;bottom:8px;right:8px}}",
       "@media (prefers-reduced-motion:reduce){.fh-slide{transition:none}.fh-pause{display:none}}",
       "@media print{.fh-photo,.fh-sig{display:none}.fh-hero .head{display:block;min-height:0}}"
     ].join("\n");
