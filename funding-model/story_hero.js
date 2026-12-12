@@ -94,17 +94,19 @@
         // own wash (white in light, the dark wash in dark) and the words keep the hero's CO blues.
         // Then of Valencia, "keep her face to the ... left!", and "all pics tend to the left": every photo leans left
         // in its box, so faces stay clear of the fade.
+        // Then "move signature to lower left bottom of pic and move the name up to where sig was and max the name
+        // size": the mark sits on the photo's lower left, its glow over the photo, and the name leads the words at the top.
         ".fh-hero .head{grid-template-areas:'text' 'photo';grid-template-rows:auto 180px}" +
         ".fh-photo{min-height:180px;background:var(--fh-wash)}" +
         ".fh-slide{right:42%;clip-path:none}" +
         ".fh-slide::after{content:'';position:absolute;inset:0 0 0 auto;width:34%;background:linear-gradient(to left,var(--fh-wash),transparent)}" +
         ".fh-slide img{object-position:30% var(--dy,30%);transform:scale(var(--ds,1));transform-origin:30% var(--dy,30%)}.fh-slide.contain img{object-position:0% 0%;transform-origin:0% 0%}" +
-        ".fh-sig{grid-area:photo;z-index:3;align-self:stretch;justify-self:end;width:42%;box-sizing:border-box;align-content:end;text-align:left;" +
+        ".fh-sig{grid-area:photo;z-index:3;align-self:stretch;justify-self:end;width:42%;box-sizing:border-box;align-content:start;text-align:left;" +
         "padding:12px 12px 12px 4px;gap:1px;background:none}" +
-        ".fh-sig .nm{font-size:1.25rem}.fh-sig .cap{font-size:12.5px;line-height:1.3}" +
+        ".fh-sig .nm{font-size:clamp(1.6rem,8.4vw,2.2rem);line-height:1;margin-bottom:4px;overflow-wrap:anywhere}.fh-sig .cap{font-size:12.5px;line-height:1.3}" +
         ".fh-sig .hd{font-size:13px;line-height:1.3}" +
-        ".fh-markwrap{z-index:4;top:8px;bottom:auto;left:58%;right:auto;filter:none}.fh-mark{width:clamp(120px,36vw,150px)}" +
-        ".fh-pause{top:auto;bottom:8px;right:auto;left:8px}" +
+        ".fh-markwrap{z-index:4;top:auto;bottom:4px;left:8px;right:auto;filter:drop-shadow(0 0 2px var(--fh-scrim)) drop-shadow(0 0 6px var(--fh-scrim2))}.fh-mark{width:clamp(120px,36vw,150px);--fh-mark:#F2B527}" +
+        ".fh-pause{top:8px;bottom:auto;right:auto;left:8px}" +
         "}",
       "@media (prefers-reduced-motion:reduce){.fh-slide{transition:none}.fh-pause{display:none}}",
       "@media print{.fh-photo,.fh-sig{display:none}.fh-hero .head{display:block;min-height:0}}"
