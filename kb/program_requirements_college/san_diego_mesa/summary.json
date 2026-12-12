@@ -2,19 +2,93 @@
  "college": "San Diego Mesa College",
  "programs": 202,
  "with_closed_list": 184,
- "found": 177,
- "extracted": 177,
+ "found": 183,
+ "extracted": 185,
  "errors": 0,
- "passed_machine_checks": 171,
+ "passed_machine_checks": 173,
  "failed": {
-  "coverage": 2,
+  "coverage": 10,
   "invented": 0,
-  "arithmetic": 6,
+  "arithmetic": 4,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd": 15.34,
- "cost_per_program": 0.0867,
- "not_found": [],
- "run": "38322747831"
+ "cost_usd_run": 0.62,
+ "cost_usd_filed": 15.96,
+ "cost_per_program": 0.0863,
+ "extract_calls": 8,
+ "extract_failed": [],
+ "not_found": [
+  {
+   "control_number": "18270",
+   "title": "Liberal Arts & Sciences: Math & Pre-Engineering-Engineering",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/22317",
+    "label": {
+     "award": 1,
+     "title": 0.857
+    },
+    "field": "innerText",
+    "coverage": 1.0,
+    "body": 1.0,
+    "content": 1.0,
+    "net": 19,
+    "listed": 19,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 55436,
+     "content": 55436,
+     "tabs": 0
+    },
+    "tab_panels": [],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "31695",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "near_miss": {
+    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17551",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText",
+    "coverage": 0.533,
+    "body": 0.533,
+    "content": 0.533,
+    "net": 8,
+    "listed": 15,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 19873,
+     "content": 19873,
+     "tabs": 0
+    },
+    "tab_panels": [],
+    "page_checks": true
+   },
+   "status": "Active"
+  }
+ ],
+ "run": "48946604660",
+ "kept_no_read": [
+  {
+   "control_number": "31695",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "method": "not_found",
+   "status": "Active",
+   "why": "a candidate, lost to a program the page names more fully",
+   "lost_pages": [],
+   "passing": false,
+   "filed_source_url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17659",
+   "filed_run": "38282023973"
+  }
+ ]
 }

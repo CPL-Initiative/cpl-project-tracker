@@ -268,3 +268,159 @@ on green). Waiting on COBIx: #4627 @ a23f6062; #4629 @ 2303d497 once its `test` 
 added: 2, updated 2, closed 2.
 
 Let go: no PR subscription, check-in or artifact watch was taken. The queue lock is released at the end.
+
+### The 08:13Z firing (12:13 AM PT, Dec 12)
+
+The night's third firing, still S796n: no S796 session had started, and the 07:12Z firing had released the lock. The
+dashboard run was not this firing's.
+
+Mode: single (1 PR to land; 2,479 Active programs with no live record, 40 colleges with 25 or more; 604 lookup
+candidates at colleges whose lookup is on; 8 found programs to read at San Diego Mesa; outline queue offering rereads
+only; 145 hunt rows due). By count the provisional cutoff is met. One session ran anyway, because the lane reads the
+finder as exhausted at the clean cohort until a reader change, a free capture takes about 80 minutes on a runner, and
+`main`'s test and #4629's fresh test were waiting on the same runners. This is the first night the programs due were
+counted: the live count is one SELECT (Active programs in `coci_college_programs` with no control number in
+`program_requirement_records`), and the lookup count is `python3 kb/_ncl_lookup_per_college.py` on `main`.
+
+**San Diego Mesa: the 8 looked-up programs are live.** Read 48946604660 finished at about 08:44Z: 8 records filed, 0
+errors, $0.62. Load 48953963672 (`step=load`, `only=` the 8, add-only) inserted 8 of 8; it skipped 18270 and 31695
+with their reason ("places none of its listed courses (another program's page)"). A live SELECT at 08:46Z reads 185
+San Diego Mesa rows (177 before), the 8 among them, all from the read and unchecked; units 26, 27, 26, 18, 18, 18, 23
+and 35, and Accounting, French and Chemistry match the totals a runner read from the pages on Dec 9. **#4634** (low-risk,
+ready) carries the records, the capture and the receipt with its live read and undo line.
+
+**The ELL Healthcare Pathways record (Sam's Dec 9 request).** COBIx's No blockers was already on #4629's head
+(07:30Z); its failed test came from the red `main`. The firing marked it ready, the merge workflow freshened it
+(c3472e95), the test passed and it merged at about 08:44Z. #4627's apply had run (48950190391); its 6 memory rows read
+live at 08:14Z. **#4633** is the one-line `.apply` for the record's migration (high-risk; the guard matched 1 row at
+08:45Z; the draft page answers 200). COBIx cleared it on 4f5d9c63, its test passed, and it merged at 08:55Z.
+**Its apply (48954899880) rolled back:** "public.cpl_library_history touched 1 rows, declared none". The record's own
+trigger files a history row on every update, and the file declared only the record. Nothing was written (read at
+08:58Z: no `ready_at`, 2 versions, no backup table). **#4636** (high-risk, a draft until its test is green) adds a
+second file that declares the history row and points `.apply` at it. The record reads the request as open until
+#4636 merges and its run applies.
+
+**Work order 2, the title-and-award lookup: four free captures sent at 08:18Z** (`extract=0`, no cost), each on its
+own branch cut from `main`. San Diego Miramar (48951489811) and San Diego City (48951493431) share Mesa's catalog and
+had no capture since #4437; both were in flight at the close. Golden West (48951499562) read 214 of 214 pages and
+looked up 29 programs: 4 found, all already filed; 25 not matched; nothing new to extract. Southwestern (48951496627)
+read no page: `robots.txt` answered a challenge to the runner. That is a block, so nothing was tried around it; the
+preview on its branch is not a capture and stays off `main`.
+
+**Hunt rechecks.** 145 rows were due. Two closed on evidence: all twelve pull requests of
+`hunt-queue-cleared-prs-wait-on-fresh-test-s794n` merged on Dec 11, and #4424 and #4425 of
+`hunt-programs-s785n-finder-lane-open-at-close` were closed with a pointer and ported on Dec 9. The outline 404 rows
+and the untried-pin rows need a reader change and were read, not worked.
+
+**Not run:** a reread by district, an outline read or preparation run (the queue still offers only rereads that
+repeat a loaded read), steps 6 to 10. `kb/status/program-requirements.json` was not stamped.
+
+#### Hunt rows (08:13Z firing)
+
+| Row | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-programs-southwestern-catalog-challenge-s796n` (new) | `catalog.swccd.edu` answered a challenge at `robots.txt`; 0 pages read (the Nov 30 capture read 451) | The CPL queue (nightly) | Dec 13 |
+| `hunt-programs-s796n-lookup-captures-to-read` (new) | San Diego Miramar's and San Diego City's captures to read, then a paid read with `only=` and a load | The CPL queue (nightly) | Dec 13 |
+| `hunt-programs-sdmesa-lookup-found-rule-b` | 8 of 8 live (#4634); 10 programs and Imperial Valley 45036 stay | Sky (Programs) | Dec 13 |
+| `hunt-library-ell-hp-v3-record-apply-owed` | #4633's apply rolled back (history row not declared); #4636 merges, its run applies, then the live SELECT | The CPL queue (nightly) | Dec 13 |
+| `hunt-collect-s794n-0912z-collection-steps-not-run` | the first count of programs due; rereads by district still not run | The CPL queue (nightly) | Dec 13 |
+| `hunt-queue-cleared-prs-wait-on-fresh-test-s794n` (closed) | all twelve merged | | |
+| `hunt-programs-s785n-finder-lane-open-at-close` (closed) | #4424 closed with a pointer, #4425 ported | | |
+
+Memory, for the next checkpoint's migration, beside the two earlier firings' rows:
+`p-library-update-declares-its-history-row-s796n`: "An UPDATE of cpl_library fires cpl_library_history_trg, so its
+migration declares public.cpl_library_history too; run 48954899880 rolled back for want of it (#4636)." `p-count-programs-due-with-two-reads-s796n`: "A queue firing counts programs due with one live SELECT (Active programs
+with no record: 2,479 on 2026-12-12) and kb/_ncl_lookup_per_college.py (604 lookup candidates at on colleges); four
+firings had written 'not counted'." `m-collection-s796n-3`: "S796n night, 08:13Z firing of Dec 12: San Diego Mesa's 8
+looked-up programs read and loaded (#4634, $0.62); the ELL record's apply rolled back on an undeclared history row
+(#4636 declares it); free
+captures sent for San Diego Miramar, San Diego City, Golden West (nothing new) and Southwestern (a challenge at
+robots.txt)."
+
+Mode: single (1 PR to land, 2,479 programs with no record, 604 lookup candidates, 8 found programs to read, 145 hunt
+rows due). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0.62
+in paid reads (San Diego Mesa, 8 programs); 08:13-09:05 UTC. Collected: 8/0 rows; outline rows 0. Substantive PRs
+merged: 2 (#4629, #4633; #4633's apply rolled back). Waiting on COBIx: #4636 @ cce3d604, once its `test` is
+green and it leaves draft. Hunt rows added: 2, updated 3, closed 2.
+
+Let go: no PR subscription, check-in or artifact watch was taken. The queue lock is released at the end.
+
+### The 09:12Z firing (1:12 AM PT, Dec 12)
+
+The night's fourth firing, still S796n: no S796 session had started. The lock was free (the 08:13Z firing released it
+at 09:08Z). Its three pull requests had moved within the half hour, and they were that firing's own, so this firing
+took them over. The dashboard run was not this firing's.
+
+Mode: single (3 PRs to land; 2,471 Active programs with no live record at 09:18Z, 40 colleges with 25 or more; 604
+lookup candidates at colleges whose lookup is on; 2 captures in flight to read; outline queue offering rereads only;
+143 hunt rows due). By count the provisional cutoff is met again. One session ran because the work a firing can do
+on those programs is runner time, not reading time: a free capture, then a paid read of what it lists. Six captures
+and two paid reads ran beside the tests without a worker.
+
+**Landed.** #4635 (the 08:13Z night section) merged on its green test. **#4636 merged at about 09:29Z** on COBIx's No
+blockers and this firing's Ready line, and **its apply 48957921204 passed.** Read live at 09:32Z: the ELL Healthcare
+Pathways record holds `regen.ready_at` 2026-12-12T09:32:23Z and the Version 3 draft's address, so Sam's Dec 9
+request reads as a ready draft on the card. Its hunt row is dropped.
+
+**Coalinga College: 2 programs inserted and 8 rows replaced, live.** Free capture 48956794219 was the first at
+Coalinga with the lookup (the filed capture was Nov 13, the oldest at a college whose lookup is on): 61 of 61 pages,
+10 programs listed. Paid read 48957742118 (`only=` the 10) filed 10 with 0 errors for $0.78. Keep-better kept all 8
+rereads (each covers its whole list, where the filed records covered 0.75 to 0.909) and restored none. Load
+48958617689 inserted 07957 Health Science: General and 43642 Communication Studies 2.0; reread 48958893443 replaced
+the 8 unchecked rows, its receipt holding each row's before-values. Live SELECT at 09:40Z: 57 rows (55 before), 10
+from the read, none checked. **#4637** (draft) carries the records and both receipts with their live read and undo.
+It stays a draft until #4634 merges, since it moves the same pinned tests.
+
+**San Diego Miramar.** Capture 48951489811 finished: 171 of 171 pages, the lookup found 14 of 22. Its preview lists
+14 to read (12 new by lookup, 2 rereads). Paid read 48957911682 (`only=` the 14, about $1 on the estimate) was sent at
+09:29Z and was in flight at the close.
+
+**Six more free captures** (work order 2, each on `claude/s796n-lookup-<college>`): Coalinga (above); North Orange
+Continuing Education 48956789559 (nothing to read: the runner's lookup self-test scored 1 of 78 where the
+per-college script reads 70 of 77, so the lookup did not search; a hunt row); Allan Hancock 48956798867, Butte
+48956803294, Irvine Valley 48956957008 and Rio Hondo 48956962026, the curriQunet catalogs last captured before
+#4437, all in flight at the close. **San Diego City**'s capture 48951493431 finished at about 10:00Z (228 of 228
+pages; the lookup found 4 of 12: 05238 Electronics, 05286 Black Studies, 05287 History, 09476 Geology). Paid read
+48961000950 (`only=` the 4, `sources_from=48951493431`) filed 4 with 0 errors for $0.31, and load 48961273500
+inserted 4 of 4 (it skipped 22333 with its reason). Live SELECT at 10:09Z: 176 rows (172 before), the 4 from the read,
+unchecked. **#4639** (draft) carries the records and the receipt; like #4637 it waits for #4634.
+
+**#4634 (San Diego Mesa's 8) did not merge.** Its test failed three times on what the 8 records move: three
+generated status files (rebuilt, `7bb5b98e`; COBIx carried its verdict), the found-pages recall pin (Mesa joins the
+colleges searched: 44 colleges, 6119 tested, 5327 right; `14d7196f`), then the lookup census's two Mesa yields
+(resolved by the filing) and the keep-better plural count (1863; `adb886fc`). COBIx cleared each head, `adb886fc`
+at 10:05Z; it waits on a green test there, and the merge workflow lands it. The other four lint
+shards and all six suite shards passed on `14d7196f`; shards 1 and 4 stop at their first failure, so a later test in
+either may still be pinned.
+
+**Not run:** an outline read or preparation run (the queue still offers only rereads that repeat a loaded read),
+steps 7 to 10, the other hunt rechecks. Step 5: no to-do marked done since Dec 11. Step 6: no new request.
+`kb/status/program-requirements.json` was not stamped.
+
+#### Hunt rows (09:12Z firing)
+
+| Row | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-programs-coalinga-land-waits-on-4634-s796n` (new) | #4637 and #4639 (San Diego City) each take `main` after #4634, pin the tests again, rebuild three status files, then merge | The CPL queue (nightly) | Dec 13 |
+| `hunt-programs-noce-lookup-off-on-runner-s796n` (new) | the runner's self-test reads 1 of 78; the per-college script reads 70 of 77 | Sky (Programs) | Dec 13 |
+| `hunt-programs-s796n-lookup-captures-to-read` | Miramar's paid read 48957911682 to land; four captures to read | The CPL queue (nightly) | Dec 13 |
+| `hunt-programs-sdmesa-lookup-found-rule-b` | #4634's pins | Sky (Programs) | Dec 13 |
+| `hunt-collect-s794n-0912z-collection-steps-not-run` | the first reread by oldest read (Coalinga); no counter ranks rereads | The CPL queue (nightly) | Dec 13 |
+| `hunt-library-ell-hp-v3-record-apply-owed` (closed) | the record reads the draft as ready | | |
+
+Memory, for the next checkpoint's migration, beside the three earlier firings' rows:
+`p-first-lookup-capture-moves-pinned-tests-s796n`: "A college's first capture that carries the lookup joins the
+colleges the found-pages recall searches and moves three pinned tests and three status files; pin and rebuild in
+the land PR before its first push (#4634 took three test rounds)." `m-collection-s796n-4`: "S796n night, 09:12Z
+firing of Dec 12: the ELL Healthcare Pathways record applied (48957921204); Coalinga 2 inserted and 8 replaced
+($0.78, #4637); San Diego City 4 inserted ($0.31, #4639); San Diego Miramar's read of 14 sent; four captures in
+flight."
+
+Mode: single (3 PRs to land, 2,471 programs with no record, 604 lookup candidates, 2 captures to read, 143 hunt
+rows due). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0.78
++ $0.31 in paid reads (Coalinga, 10 programs; San Diego City, 4; Miramar's read, about $1 on the estimate, in
+flight); 09:12-10:12 UTC. Collected: 6/8 rows; outline rows 0. Substantive PRs merged: 1 (#4636, applied by run 48957921204).
+Waiting on COBIx: none (#4634 is cleared on adb886fc and waits on its test). Hunt rows added: 2, updated 3, closed 1.
+
+Let go: no PR subscription or check-in was taken; the one background watch on the pull requests and runs expired at
+09:47Z. The queue lock is released at the end.
