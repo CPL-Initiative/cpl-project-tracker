@@ -15,6 +15,9 @@ What this pins:
   5. A AND B ARE CHECKED BY CONTROL NUMBER against chatbox_college_courses, existence at that college only:
      a course COCI does not carry still counts, and nc_transition_coci counts only those COCI holds there.
   6. COUNTS ONLY: no attestor, title, course title or control number reaches the artifact or the log.
+  8. A STAFF-CONFIRMED PRIORITY 2 ATTESTATION COUNTS (Sam, 2026-12-12, S800): cpl_funding_nc_attestation kind 'p2',
+     status 'confirmed', fiscal year 2026-27 or 2027-28. Self-attested, rejected, revoked, a 'lead' row or a year
+     outside the funding period count nothing; the description never reaches the artifact or the log.
 
 Run: python3 tests/funding_nc_transition_test.py
 """
@@ -67,6 +70,15 @@ FIXTURE = {
         {"college": "Santa Ana College", "control_number": "CCC000222"},   # B's number, at another college
         {"college": "North Orange Continuing Education", "control_number": "CCC000444"},
     ],
+    "attestations": [
+        {"college": "Fresno City College", "kind": "p2", "status": "confirmed", "fiscal_year": "2026-27"},   # yes
+        {"college": "Glendale Community College", "kind": "p2", "status": "self_attested",
+         "fiscal_year": "2026-27"},                                                                        # waiting
+        {"college": "Pasadena City College", "kind": "p2", "status": "revoked", "fiscal_year": "2026-27"},   # no
+        {"college": "Chaffey College", "kind": "lead", "status": "confirmed", "fiscal_year": "2026-27"},     # Lead
+        {"college": "Shasta College", "kind": "p2", "status": "confirmed", "fiscal_year": "2025-26"},        # before
+        {"college": "Desert", "kind": "p2", "status": "confirmed", "fiscal_year": "2027-28"},                # both paths
+    ],
 }
 SECRETS = ("Jane Attestor", "jane@cabrillo.edu", "Intro to CPL Portfolios", "Transition Specialist")
 
@@ -112,6 +124,8 @@ def main():
     rich = json.loads(json.dumps(FIXTURE))
     rich["commitments"][0].update({"attestor_name": SECRETS[0], "attestor_email": SECRETS[1],
                                    "course_title": SECRETS[2], "position_title": SECRETS[3]})
+    rich["attestations"][0].update({"attestor_name": SECRETS[0], "attestor_email": SECRETS[1],
+                                    "p2_description": "Our transition counselor works with the CPL Lead."})
     text, p, log = run_builder(rich)
     cols, st = p["colleges"], p["statewide"]
     og = (p.get("origination") or {}).get("in_scope") or {}
@@ -127,14 +141,15 @@ def main():
     check("4b: a standalone lands in origination.in_scope, never colleges",
           og.get("NOCE", {}).get("nc_transition") == 1 and "NOCE" not in cols)
     check("4c: the statewide sum is the institutions with a counting commitment (Cabrillo, Cuesta, Desert, "
-          "San Francisco, NOCE)", st.get("nc_transition") == 5, f"got {st.get('nc_transition')}")
+          "San Francisco, NOCE, and Fresno City by attestation)", st.get("nc_transition") == 6,
+          f"got {st.get('nc_transition')}")
     check("5a: COCI holding the control number at that college marks it (Cabrillo, any letter case)",
           cols.get("Cabrillo", {}).get("nc_transition_coci") == 1)
     check("5b: the same number at another college does not (Cuesta), and the course still counts",
           cols.get("Cuesta", {}).get("nc_transition_coci") == 0 and nt("Cuesta") == 1)
     check("5c: statewide nc_transition_coci = 2 (Cabrillo, NOCE)", st.get("nc_transition_coci") == 2)
     check("6a: an unresolved college is logged and moves no figure",
-          "Nowhere Community College" in log and st.get("nc_transition") == 5)
+          "Nowhere Community College" in log and st.get("nc_transition") == 6)
     check("6b: no name, email, course title, position title or control number reaches the artifact or the log",
           not any(s in text or s in log for s in SECRETS + ("CCC000111", "CCC000444")))
 
@@ -143,6 +158,22 @@ def main():
           B.nc_transition_counts_row(row("x", "role", "confirmed"))
           and not B.nc_transition_counts_row(row("x", "other", "self_attested"))
           and not B.nc_transition_counts_row(row("x", "mystery", "confirmed")))
+
+    # 8. the Priority 2 attestation
+    check("8a: a staff-confirmed Priority 2 attestation counts (Fresno City)", nt("Fresno City") == 1)
+    check("8b: a self-attested one waits for staff (Glendale)", nt("Glendale") == 0)
+    check("8c: a revoked one does not count (Pasadena)", nt("Pasadena") == 0)
+    check("8d: a confirmed Noncredit Lead row is not Priority 2 (Chaffey)", nt("Chaffey") == 0)
+    check("8e: a year before the funding period does not count (Shasta)", nt("Shasta") == 0)
+    check("8f: a commitment and an attestation at one institution still count 1 (Desert)", nt("Desert") == 1)
+    check("8g: the run names the confirmed attestations it counted",
+          "and 2 confirmed Priority 2 attestation(s)" in log, log[-600:])
+    check("8h: the attestation's description and attestor never reach the artifact or the log",
+          not any(s in text or s in log for s in ("Our transition counselor", SECRETS[0], SECRETS[1])))
+    check("8i: the attestation rule, directly",
+          B.nc_p2_attestation_counts({"kind": "p2", "status": "confirmed", "fiscal_year": "2027-28"})
+          and not B.nc_p2_attestation_counts({"kind": "p2", "status": "confirmed", "fiscal_year": "2028-29"})
+          and not B.nc_p2_attestation_counts({"kind": "p2", "status": "self_attested", "fiscal_year": "2026-27"}))
 
     print(f"\n{'FAIL' if failures else 'OK'}: {len(failures)} failure(s)")
     sys.exit(1 if failures else 0)
