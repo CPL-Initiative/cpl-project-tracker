@@ -26,6 +26,9 @@
     jason: { dy: "30%", py: "32%" }, rocio: { dy: "40%", py: "42%" }, juan: { dy: "30%", py: "30%" }, sierra: { dy: "75%", py: "70%" },
     doron: { dy: "30%", py: "32%" }, perry: { dy: "75%", py: "70%" }
   };
+  // The phone band's own vertical framing, where a face sits too low for the 180px band (Sam, 2026-12-12: "move david
+  // up if possible"). Applied as --by on the slide; every other photo keeps its FRAME dy.
+  var BAND_Y = { david: "80%" };
   function caption(p) {
     var lead = p.units ? p.units + " units of CPL" + (p.unitsNote ? " " + p.unitsNote : "") : (p.unitsLabel && p.unitsLabel.indexOf("TBD") < 0 ? p.unitsLabel : "");
     return lead ? lead + " at " + p.college : p.college;
@@ -96,16 +99,18 @@
         // in its box, so faces stay clear of the fade.
         // Then "move signature to lower left bottom of pic and move the name up to where sig was and max the name
         // size": the mark sits on the photo's lower left, its glow over the photo, and the name leads the words at the top.
+        // Then "move sig down a little so sig overlays the next block ... the y's on My and Story": the mark's tails
+        // hang past the photo's foot onto the section below, as on the desktop hero.
         ".fh-hero .head{grid-template-areas:'text' 'photo';grid-template-rows:auto 180px}" +
         ".fh-photo{min-height:180px;background:var(--fh-wash)}" +
         ".fh-slide{right:42%;clip-path:none}" +
         ".fh-slide::after{content:'';position:absolute;inset:0 0 0 auto;width:34%;background:linear-gradient(to left,var(--fh-wash),transparent)}" +
-        ".fh-slide img{object-position:30% var(--dy,30%);transform:scale(var(--ds,1));transform-origin:30% var(--dy,30%)}.fh-slide.contain img{object-position:0% 0%;transform-origin:0% 0%}" +
+        ".fh-slide img{object-position:30% var(--by,var(--dy,30%));transform:scale(var(--ds,1));transform-origin:30% var(--by,var(--dy,30%))}.fh-slide.contain img{object-position:0% 0%;transform-origin:0% 0%}" +
         ".fh-sig{grid-area:photo;z-index:3;align-self:stretch;justify-self:end;width:42%;box-sizing:border-box;align-content:start;text-align:left;" +
         "padding:12px 12px 12px 4px;gap:1px;background:none}" +
         ".fh-sig .nm{font-size:clamp(1.6rem,8.4vw,2.2rem);line-height:1;margin-bottom:4px;overflow-wrap:anywhere}.fh-sig .cap{font-size:12.5px;line-height:1.3}" +
         ".fh-sig .hd{font-size:13px;line-height:1.3}" +
-        ".fh-markwrap{z-index:4;top:auto;bottom:4px;left:8px;right:auto;filter:drop-shadow(0 0 2px var(--fh-scrim)) drop-shadow(0 0 6px var(--fh-scrim2))}.fh-mark{width:clamp(120px,36vw,150px);--fh-mark:#F2B527}" +
+        ".fh-markwrap{z-index:4;top:auto;bottom:-14px;left:8px;right:auto;filter:drop-shadow(0 0 2px var(--fh-scrim)) drop-shadow(0 0 6px var(--fh-scrim2))}.fh-mark{width:clamp(120px,36vw,150px);--fh-mark:#F2B527}" +
         ".fh-pause{top:8px;bottom:auto;right:auto;left:8px}" +
         "}",
       "@media (prefers-reduced-motion:reduce){.fh-slide{transition:none}.fh-pause{display:none}}",
@@ -124,7 +129,7 @@
       stories.map(function (p, n) {
         var f = FRAME[p.k] || {}, v = [];
         if (f.dy) v.push("--dy:" + f.dy); if (f.py) v.push("--py:" + f.py); if (f.ds) v.push("--ds:" + f.ds);
-        if (f.ps) v.push("--ps:" + f.ps); if (f.d0) v.push("--do:" + f.d0);
+        if (f.ps) v.push("--ps:" + f.ps); if (f.d0) v.push("--do:" + f.d0); if (BAND_Y[p.k]) v.push("--by:" + BAND_Y[p.k]);
         return '<div class="fh-slide' + (f.contain ? " contain" : "") + (f.bg ? " bg-" + f.bg : "") + (n ? "" : " on") + '"' +
           (v.length ? ' style="' + v.join(";") + '"' : "") + '><img src="' + esc(DIR + p.photo) + '" alt="" decoding="async"' + (n ? ' loading="lazy"' : "") + "></div>";
       }).join("") +
