@@ -54,7 +54,9 @@ def main():
     bad_added = [c for c in added if FORBIDDEN.search(c)]
     check("5: no later migration adds one", not bad_added, str(bad_added))
     check("6: the no-email check stands", "constraint cpl_stories_no_email check" in sql)
-    check("7: display_name refuses a full surname", "display_name !~ '\\s[[:alpha:]''-]{2,}\\.?$'" in sql)
+    check("7: display_name refuses a full surname, a Jr. or Sr. set aside",
+          "regexp_replace(display_name, ',?\\s(Jr|Sr|II|III|IV)\\.?$', '')" in sql
+          and "!~ '\\s[[:alpha:]''-]{2,}\\.?$'" in sql)
     gate = "public.team_pass_ok() or public.is_allowed_reviewer()"
     for pol in ("cpl_stories_read", "cpl_stories_insert", "cpl_stories_update", "cpl_stories_history_read"):
         m = re.search(r"create policy " + pol + r" on public\.\w+ for \w+\s*\n\s*(?:using|with check) \(([^;]*)\)", sql)

@@ -14,7 +14,8 @@
 --
 -- STUDENT DATA HELD OUT (r-story-permission-page-held-pii-team-library-sam-2026-12-12):
 --   No column holds a full or legal name, an email, a phone number or a signed release form; the tab shows those
---   fields grayed. display_name must read as published ("Brody", "Matthew M."): a full surname is refused. No text
+--   fields grayed. display_name must read as published ("Brody", "Matthew M.", "Santiago V., Jr."): a full surname is
+--   refused (a Jr., Sr., II, III or IV suffix is set aside first). No text
 --   field may hold an email address. Adding any of them later is a new migration, after Sam's decision.
 --
 -- GATE: read, add and change under the team phrase or a reviewer sign-in (team_pass_ok() or is_allowed_reviewer()),
@@ -34,7 +35,8 @@ create table if not exists public.cpl_stories (
   id                 uuid primary key default gen_random_uuid(),
   story_key          text not null unique check (story_key ~ '^[a-z0-9][a-z0-9-]{0,59}$'),
   display_name       text not null check (char_length(display_name) between 1 and 40
-                                         and display_name !~ '\s[[:alpha:]''-]{2,}\.?$'),
+                                         and regexp_replace(display_name, ',?\s(Jr|Sr|II|III|IV)\.?$', '')
+                                             !~ '\s[[:alpha:]''-]{2,}\.?$'),
   college            text not null default '' check (char_length(college) <= 120),
   path               text not null default '' check (char_length(path) <= 200),
   units              text check (units is null or units ~ '^[0-9]{1,3}(\.[0-9]{1,2})?$'),
