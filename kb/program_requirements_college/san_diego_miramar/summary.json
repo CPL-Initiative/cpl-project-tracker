@@ -2,21 +2,21 @@
  "college": "San Diego Miramar College",
  "programs": 146,
  "with_closed_list": 124,
- "found": 122,
- "extracted": 122,
+ "found": 134,
+ "extracted": 134,
  "errors": 0,
  "passed_machine_checks": 117,
  "failed": {
-  "coverage": 2,
+  "coverage": 14,
   "invented": 0,
   "arithmetic": 3,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.4,
- "cost_usd_filed": 9.8,
- "cost_per_program": 0.0803,
- "extract_calls": 4,
+ "cost_usd_run": 1.01,
+ "cost_usd_filed": 10.62,
+ "cost_per_program": 0.0792,
+ "extract_calls": 14,
  "extract_failed": [],
  "not_found": [
   {
@@ -47,5 +47,5 @@
    "status": "Active - Teachout Only"
   }
  ],
- "run": "46242834508"
+ "run": "48957911682"
 }

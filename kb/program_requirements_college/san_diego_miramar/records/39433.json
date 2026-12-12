@@ -4,12 +4,12 @@
  "shape": "certificate",
  "title": "300-Hour Registered Yoga Teacher",
  "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
- "source_url": "https://sdccd.curriqunet.com/catalog/iq/20879/20988/20882",
- "record_shape": 4,
+ "source_url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20882",
+ "record_shape": 6,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 10910,
+  "input_tokens": 12091,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 10910,
-    "output_tokens": 1890,
+    "input_tokens": 12091,
+    "output_tokens": 1945,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,16 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 1890,
+  "output_tokens": 1945,
   "output_tokens_details": {
-   "thinking_tokens": 665
+   "thinking_tokens": 689
   },
   "service_tier": "standard",
-  "inference_geo": "global"
+  "inference_geo": "global",
+  "speed": "standard"
  },
- "cost_usd": 0.08144,
- "ms": 15127,
- "seconds": 15.7,
+ "cost_usd": 0.08726,
+ "ms": 16278,
+ "seconds": 16.5,
  "parts": null,
  "error": null,
  "score": {
@@ -70,6 +71,7 @@
     12.0,
     15.0
    ],
+   "against": "program",
    "why": []
   },
   "repeated": {
@@ -91,6 +93,9 @@
    "not_verbatim": [],
    "pass": true
   },
+  "degree": {
+   "status": "n/a"
+  },
   "pass": true
  },
  "record": {
@@ -102,7 +107,20 @@
     "max": 15
    },
    "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
    "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
    "outcomes": [
     "Demonstrate appropriate teaching methodologies and effective communication skills while leading a varied group of yoga participants.",
     "Design intelligently structured and sequenced yoga classes.",
@@ -114,7 +132,7 @@
   },
   "blocks": [
    {
-    "name": "COURSES REQUIRED FOR THE MAJOR:",
+    "name": "COURSES REQUIRED FOR THE MAJOR",
     "rule": "all",
     "minimum": null,
     "option_group": null,
@@ -147,7 +165,7 @@
     ]
    },
    {
-    "name": "Complete at least five (5) units from the following courses:",
+    "name": "Complete at least five (5) units from the following courses",
     "rule": "choose_units",
     "minimum": 5,
     "option_group": null,
@@ -236,11 +254,13 @@
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "The entrepreneurship courses (BUSE 129 OR BUSE 155 OR BUSE 157) are printed under 'No more than one of the following entrepreneurship courses: 3.0' within the five-unit elective list; recorded as one entry with alternatives in the choose_units block, since at most one may count. Reviewer may prefer a separate sub-block.",
-   "The catalog notes students must complete the 200-hour RYT coursework before enrolling in the 300-hour courses; this prerequisite coursework is not listed as part of the requirements.",
-   "Career entry 'Registered Yoga Teacher (RYT)' is taken from the program description ('to become a Registered Yoga Teacher (RYT)'); it also names a Yoga Alliance credential.",
-   "The course descriptions section is cut off mid-description at HUMA 201; requirements section appears complete."
+   "Within the 5-unit elective list the catalog prints 'No more than one of the following entrepreneurship courses: 3.0' over BUSE 129 OR BUSE 155 OR BUSE 157; this is a cap (at most one counts), recorded as a single entry with alternatives inside the choose_units block rather than as a required block.",
+   "EXSC 393A is printed as 1.0 unit in the requirements list, but its course description shows 1-3 units; recorded as printed in the list.",
+   "The certificate total is printed as 'Total Units: 12.0-15.0'.",
+   "Note in catalog: students must complete the 200-hour RYT coursework before enrolling in the 300-hour courses; this is a prerequisite, not a block.",
+   "The catalog text is cut off mid-sentence in the HUMA 201 course description; requirements section appears complete."
   ]
  },
- "extracted_run": "38275241459"
+ "extracted_run": "48957911682",
+ "catalog_year": "2026-2027"
 }

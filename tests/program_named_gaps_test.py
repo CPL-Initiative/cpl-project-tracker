@@ -67,6 +67,10 @@ def reread_later(rows, image="after_image"):
         with open(p, encoding="utf-8") as fh:
             rr = _json.load(fh)
         replaced = {str(k) for k in rr.get("replaced_keys") or []}
+        # S796n (2026-12-12): a row the receipt names in restore_owed goes back to its before-image by a migration
+        # (San Diego Miramar 05088: a tied reread dropped the plan's catalog_figures_differ; #4643), and the filed
+        # record is the plan's again, so it is judged against this plan's after-image like any row no reread touched.
+        replaced.discard(str((rr.get("restore_owed") or {}).get("control_number")))
         for b in rr.get("before") or []:
             k = (rr.get("college"), str(b.get("control_number")))
             if k[1] in replaced and k in want and b.get("checks") == want[k]:
