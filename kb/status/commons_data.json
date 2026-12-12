@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-12T01:15:50Z",
+ "written_at": "2026-12-12T07:01:38Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -159,8 +159,8 @@
   "coe": "The regional labor market crosswalk is committed but not yet read per college here.",
   "loaded": "The load time is a column of the live program requirements table, which this file does not carry.",
   "owners": "The gap census names the change that would move each program, not who makes it; an owner joins each ask when the asks are filed with one.",
-  "slo": "Course SLO reads are committed for 65 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
-  "objectives": "Course objectives are committed for 51 hosts (butte, ccc, cccd, cerritos_simplesyllabus, chabot, citruscollege, cos, craftonhills, cuesta, cuyamaca, elumen_avc, elumen_bakersfield, elumen_deanza, elumen_marin, elumen_porterville, elumen_sccollege, elumen_solano, elumen_westhillslemoore, elumen_westvalley, foothill, fresnocitycollege_simplesyllabus, gavilan, grok_cerro_coso_community, grok_college_of_the_desert, grok_el_camino, grok_evergreen_valley, grok_foothill, grok_grossmont, grok_lassen, grok_mt_san_jacinto, grok_santa_rosa_junior, hancockcollege, laccd, lan, laspositas, lbcc_public, monterey_peninsula_handover, msjc_crosslist, mtsac_webcms, palomar, rccd, redwoods, reedley, riohondo, sac, saddleback, sbcc, sdccd, shasta, siskiyous, sjcc) under kb/course_outcomes/<host>/, not yet read per college here."
+  "slo": "Course SLO reads are committed for 66 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
+  "objectives": "Course objectives are committed for 52 hosts (butte, ccc, cccd, cerritos_simplesyllabus, chabot, chaffey, citruscollege, cos, craftonhills, cuesta, cuyamaca, elumen_avc, elumen_bakersfield, elumen_deanza, elumen_marin, elumen_porterville, elumen_sccollege, elumen_solano, elumen_westhillslemoore, elumen_westvalley, foothill, fresnocitycollege_simplesyllabus, gavilan, grok_cerro_coso_community, grok_college_of_the_desert, grok_el_camino, grok_evergreen_valley, grok_foothill, grok_grossmont, grok_lassen, grok_mt_san_jacinto, grok_santa_rosa_junior, hancockcollege, laccd, lan, laspositas, lbcc_public, monterey_peninsula_handover, msjc_crosslist, mtsac_webcms, palomar, rccd, redwoods, reedley, riohondo, sac, saddleback, sbcc, sdccd, shasta, siskiyous, sjcc) under kb/course_outcomes/<host>/, not yet read per college here."
  },
  "statewide": {
   "colleges": 118,
@@ -3780,8 +3780,8 @@
    "census_gap": 6,
    "census_passing": 357,
    "slo_next": {
-    "state": "skip",
-    "why": "the census found no course outline system",
+    "state": "gap",
+    "why": "loaded: SLOs on 1447 of 1549 Active-program courses, 102 left (live count 2026-12-11T12:20:42Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -4937,18 +4937,15 @@
    },
    "programs_file": "kb/status/commons_data_programs/chaffey.json",
    "outcomes_file": "kb/status/commons_data_programs/chaffey.outcomes.json",
-   "outline_system": null,
+   "outline_system": [
+    "curriqunet"
+   ],
    "objectives_printed": null,
    "read_at": "2026-11-17T13:17:13Z",
    "read_kind": "capture",
    "cost_usd": 10.51,
    "passed_at_read": 182,
-   "slo_queue": {
-    "state": "none",
-    "why": "both public dashboard reports (225 and 1225) print objectives only; its outcomes FAQ keeps course outcomes on section syllabi",
-    "on": "2026-10-13",
-    "by": "S380"
-   },
+   "slo_queue": null,
    "scout": null,
    "spot_check": null,
    "confidence": {
@@ -4988,7 +4985,13 @@
      "cost_usd": 10.51,
      "platform": "curriqunet"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "48755220313",
+     "at": "2026-12-11T11:04:41Z",
+     "system": "curriqunet",
+     "source_kind": "course_outline",
+     "file": "kb/course_outcomes/chaffey/read_48755220313_p1of1.json"
+    },
     "plo_programs": 189,
     "ppm_member": {
      "host": "programmap.chaffey.edu",
@@ -5007,8 +5010,8 @@
    "census_gap": 7,
    "census_passing": 194,
    "slo_next": {
-    "state": "none",
-    "why": "both public dashboard reports (225 and 1225) print objectives only; its outcomes FAQ keeps course outcomes on section syllabi (S380, 2026-10-13)",
+    "state": "gap",
+    "why": "loaded: SLOs on 727 of 887 Active-program courses, 160 left (live count 2026-12-11T12:20:42Z); no reread to offer: the census's chaffey.curriqunet.com outline printed no SLO heading",
     "runnable": false
    }
   },
@@ -6880,8 +6883,8 @@
    "census_gap": 9,
    "census_passing": 207,
    "slo_next": {
-    "state": "skip",
-    "why": "the census found no course outline system",
+    "state": "gap",
+    "why": "loaded: SLOs on 847 of 956 Active-program courses, 109 left (live count 2026-12-11T12:20:42Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -7732,8 +7735,8 @@
    "census_gap": 52,
    "census_passing": 135,
    "slo_next": {
-    "state": "skip",
-    "why": "the census found no course outline system",
+    "state": "gap",
+    "why": "loaded: SLOs on 518 of 961 Active-program courses, 443 left (live count 2026-12-11T12:20:42Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -8037,8 +8040,8 @@
    "census_gap": 1,
    "census_passing": 103,
    "slo_next": {
-    "state": "skip",
-    "why": "the census found no course outline system",
+    "state": "gap",
+    "why": "loaded: SLOs on 592 of 601 Active-program courses, 9 left (live count 2026-12-11T12:20:42Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -8796,8 +8799,8 @@
    "census_gap": 38,
    "census_passing": 147,
    "slo_next": {
-    "state": "skip",
-    "why": "the census found no course outline system",
+    "state": "gap",
+    "why": "loaded: SLOs on 651 of 973 Active-program courses, 322 left (live count 2026-12-11T12:20:42Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -13239,8 +13242,8 @@
    "census_gap": 20,
    "census_passing": 201,
    "slo_next": {
-    "state": "skip",
-    "why": "the census found no course outline system",
+    "state": "gap",
+    "why": "loaded: SLOs on 1048 of 1143 Active-program courses, 95 left (live count 2026-12-11T12:20:42Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -13462,8 +13465,8 @@
    "census_gap": 1,
    "census_passing": 202,
    "slo_next": {
-    "state": "skip",
-    "why": "the census found no course outline system",
+    "state": "gap",
+    "why": "loaded: SLOs on 809 of 968 Active-program courses, 159 left (live count 2026-12-11T12:20:42Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -14537,8 +14540,8 @@
    "census_gap": 13,
    "census_passing": 267,
    "slo_next": {
-    "state": "skip",
-    "why": "the census found no course outline system",
+    "state": "gap",
+    "why": "loaded: SLOs on 1069 of 1540 Active-program courses, 471 left (live count 2026-12-11T12:20:42Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -15202,8 +15205,8 @@
    "census_gap": 46,
    "census_passing": 205,
    "slo_next": {
-    "state": "skip",
-    "why": "the census found no course outline system",
+    "state": "gap",
+    "why": "loaded: SLOs on 713 of 999 Active-program courses, 286 left (live count 2026-12-11T12:20:42Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },

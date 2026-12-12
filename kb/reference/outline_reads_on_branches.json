@@ -3,15 +3,6 @@
  "days": 14,
  "entries": [
   {
-   "path": "kb/course_outcomes/chaffey/read_48755220313_p1of1.json",
-   "at": "2026-12-11T11:04:41Z",
-   "wanted": 883,
-   "slice": 883,
-   "trial": false,
-   "branch": "claude/s794n-chaffey-read",
-   "slugs": "chaffey"
-  },
-  {
    "path": "kb/course_outcomes/trial_48716654993/read.json",
    "at": "2026-12-11T05:08:43Z",
    "wanted": 883,

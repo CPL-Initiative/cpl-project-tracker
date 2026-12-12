@@ -3,12 +3,12 @@
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
   "rows": 303,
-  "frees": 40797,
+  "frees": 32392,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 6,
-   "courses": 40797,
+   "courses": 32392,
    "credentials": 881,
    "other": 15532,
    "programs": 2197
@@ -26,10 +26,6 @@
     "rows": 9,
     "frees": 1804
    },
-   "outline_source_found": {
-    "rows": 18,
-    "frees": 15632
-   },
    "outline_source": {
     "rows": 22,
     "frees": 15872
@@ -38,9 +34,9 @@
     "rows": 1,
     "frees": 1290
    },
-   "outline_verdict": {
-    "rows": 2,
-    "frees": 1122
+   "outline_source_found": {
+    "rows": 9,
+    "frees": 5842
    },
    "credentials_review": {
     "rows": 8,
@@ -51,8 +47,12 @@
     "frees": 699
    },
    "outline_reread": {
-    "rows": 43,
-    "frees": 5506
+    "rows": 53,
+    "frees": 7662
+   },
+   "outline_verdict": {
+    "rows": 1,
+    "frees": 351
    },
    "programs_lookup_held": {
     "rows": 1,
@@ -391,7 +391,7 @@
    "id": "hunt-courses-cor-wave-w2-receipts-no-pr",
    "kind": "unlanded_branch",
    "college": "Statewide",
-   "source": "Branches cor-wave-receipts/w2a-48716583029 (5a505b15) and cor-wave-receipts/w2b-48720928723 (60c83bf7); COR wave intake runs 48716583029 and 48720928723",
+   "source": "Branches cor-wave-receipts/w2a-48716583029 (5a505b15) and cor-wave-receipts/w2b-48720928723 (60c83bf7); COR wave intake runs 48716583029 and 48720928723; pull request #4625",
    "reason": "The two COR wave loads of 2026-12-11 are live and their nine receipts sit on two branches with no pull request, so main holds no receipt for 10,808 course_outcomes rows. The workflow may not open a pull request here; COBIx opens it. One live SELECT at the 10:13Z firing of 2026-12-11 counted every receipt's id range in public.course_outcomes: w2a San Bernardino Valley 827 of 827, Southwestern 819, American River 1,543, Sacramento City 1,104, Cosumnes River 900, Folsom Lake 620 (5,813); w2b Santa Rosa Junior 2,256, Grossmont 1,457, El Camino 1,282 (4,995); each range holds one college. The receipts count 137 skipped rows at El Camino and 15 at Grossmont, and the skipped rows carry no reason field. It leaves when both receipt branches have merged and the skip reasons are read.",
    "examples": [
     "grok_american_river: inserted 1,543, ids 133072 to 134614, 1,543 live",
@@ -399,8 +399,8 @@
     "grok_santa_rosa_junior: inserted 2,256, ids 137239 to 139494, 2,256 live"
    ],
    "found_on": "2026-12-11",
-   "recheck_on": "2026-12-12",
-   "owner": "COBIx",
+   "recheck_on": "2026-12-13",
+   "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 10808,
     "what": "outline rows"
@@ -413,7 +413,8 @@
     "No source"
    ],
    "pillar": "Collect",
-   "from": "S794n night run, the 10:13Z firing of 2026-12-11"
+   "from": "S794n night run, the 10:13Z firing of 2026-12-11",
+   "recheck_note": "S796n, 2026-12-12 (the 06:12Z firing): #4625 carries the nine receipts to main from a claude/ branch, each with a live SELECT of 06:21Z (10,808 of 10,808 rows live, one college per id range). The skip reasons are read: every skipped row carries a why field. El Camino 137: 65 pages answered 404, 1 answered HTTP 0, 61 printed no SLO and loaded their objectives as their own row, 10 print neither. Grossmont 15: 13 printed no SLO and loaded objectives, 2 answered HTTP 0. The pages not read are their own row, hunt-courses-el-camino-grossmont-pages-not-read-s796n. It leaves when #4625 merges."
   },
   {
    "area": "courses",
@@ -442,39 +443,6 @@
    "pillar": "Build",
    "from": "Sky, the S782n night run (2026-12-08)",
    "leaves_when": "the rollback file carries the extra test, or the runner's backup table is named the only undo"
-  },
-  {
-   "kind": "outline_source_found",
-   "college": "American River College",
-   "source": "Course outlines, arc.losrios.edu program pages, e.g. https://scc.losrios.edu/<slug>?tab=2 (index /academics/programs-majors)",
-   "reason": "a source was found (html reader) and is not loaded yet",
-   "found_on": "2026-11-28",
-   "evidence": [
-    "kb/cor_routes.json"
-   ],
-   "found_on_basis": "found",
-   "frees": {
-    "n": 1638,
-    "what": "courses"
-   },
-   "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-12-05",
-   "recheck_cause": "outcome not recorded: a source was found (as of 2026-11-28) and is not loaded; nothing opens its load on a schedule, so COBI's load PR under issue #4455 moves it",
-   "owner": "COBI (load PR)",
-   "pillar": "Collect",
-   "examples": [
-    "ACCT 101",
-    "ACCT 103",
-    "ACCT 104"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_source_found|American River College"
   },
   {
    "kind": "outline_source",
@@ -588,38 +556,6 @@
    "from": "S776n night run, the 11:12Z firing of 2026-12-06 (COBIx's brief of 2026-12-05, section 5, program lane item 1)"
   },
   {
-   "kind": "outline_source_found",
-   "college": "Santa Rosa Junior College",
-   "source": "Course outlines, https://portal.santarosa.edu/SRweb/SR_CourseOutlines.aspx?ck=<SUBJ><NUM>, for example ck=MATH1C (a course-key GET; the search form needs a POST and is not used)",
-   "reason": "a source was found (html reader) and is not loaded yet",
-   "found_on": "2026-12-06",
-   "evidence": [
-    "kb/reference/college_collection_paths/gaps.md",
-    "kb/reference/college_collection_paths/no-source-22-vs-collect-hunts-48-2026-12-09.md"
-   ],
-   "found_on_basis": "census",
-   "frees": {
-    "n": 1261,
-    "what": "courses"
-   },
-   "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
-   "recheck_on": "2026-12-13",
-   "owner": "COBI (load PR)",
-   "pillar": "Collect",
-   "examples": [
-    "ADED 721",
-    "ADED 730",
-    "ADED 731"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_source_found|Santa Rosa Junior College"
-  },
-  {
    "kind": "outline_source",
    "college": "College of the Canyons",
    "source": "Course outlines (SLOs and objectives)",
@@ -646,39 +582,6 @@
     "No source"
    ],
    "key": "outline_source|College of the Canyons"
-  },
-  {
-   "kind": "outline_source_found",
-   "college": "Sacramento City College",
-   "source": "Course outlines, scc.losrios.edu program pages, e.g. https://scc.losrios.edu/<slug>?tab=2 (index /academics/programs-majors)",
-   "reason": "a source was found (html reader) and is not loaded yet",
-   "found_on": "2026-11-28",
-   "evidence": [
-    "kb/cor_routes.json"
-   ],
-   "found_on_basis": "found",
-   "frees": {
-    "n": 1178,
-    "what": "courses"
-   },
-   "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-12-05",
-   "recheck_cause": "outcome not recorded: a source was found (as of 2026-11-28) and is not loaded; nothing opens its load on a schedule, so COBI's load PR under issue #4455 moves it",
-   "owner": "COBI (load PR)",
-   "pillar": "Collect",
-   "examples": [
-    "ACCT 101",
-    "ACCT 103",
-    "ACCT 104"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_source_found|Sacramento City College"
   },
   {
    "kind": "outline_source",
@@ -744,166 +647,6 @@
      "recheck_on": "2026-12-18"
     }
    ]
-  },
-  {
-   "kind": "outline_source_found",
-   "college": "Southwestern College",
-   "source": "Course outlines, https://www.swccd.edu/administration/institutional-research-and-planning/student-learning-outcomes-slo/outcomes-assessments-timelines-oats.aspx",
-   "reason": "a source was found (html reader) and is not loaded yet",
-   "found_on": "2026-12-06",
-   "evidence": [
-    "kb/reference/blocked_catalog_hunt.json"
-   ],
-   "found_on_basis": "census",
-   "frees": {
-    "n": 1100,
-    "what": "courses"
-   },
-   "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
-   "recheck_on": "2026-12-13",
-   "owner": "COBI (load PR)",
-   "pillar": "Collect",
-   "examples": [
-    "ACCT 101",
-    "ACCT 102",
-    "ACCT 105"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_source_found|Southwestern College"
-  },
-  {
-   "kind": "outline_source_found",
-   "college": "El Camino College",
-   "source": "Course outlines, https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/index.php",
-   "reason": "a source was found (pdf parse) and is not loaded yet",
-   "found_on": "2026-12-06",
-   "evidence": [
-    "kb/reference/college_collection_paths/gaps.md",
-    "kb/reference/college_collection_paths/no-source-22-vs-collect-hunts-48-2026-12-09.md"
-   ],
-   "found_on_basis": "census",
-   "frees": {
-    "n": 1023,
-    "what": "courses"
-   },
-   "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
-   "recheck_on": "2026-12-13",
-   "owner": "COBI (load PR)",
-   "pillar": "Collect",
-   "examples": [
-    "ACR 21",
-    "ACR 23",
-    "ACR 25"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_source_found|El Camino College"
-  },
-  {
-   "kind": "outline_source_found",
-   "college": "San Bernardino Valley College",
-   "source": "Course outlines, https://www.valleycollege.edu/accreditation/comprehensive_slo_spreadsheet.pdf (164 pages, created Oct 14, 2024)",
-   "reason": "a source was found (pdf parse) and is not loaded yet",
-   "found_on": "2026-12-06",
-   "evidence": [
-    "kb/reference/college_collection_paths/gaps.md",
-    "kb/reference/college_collection_paths/no-source-22-vs-collect-hunts-48-2026-12-09.md"
-   ],
-   "found_on_basis": "census",
-   "frees": {
-    "n": 1015,
-    "what": "courses"
-   },
-   "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
-   "recheck_on": "2026-12-13",
-   "owner": "COBI (load PR)",
-   "pillar": "Collect",
-   "examples": [
-    "ACCT 010",
-    "ACCT 030",
-    "ACCT 047"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_source_found|San Bernardino Valley College"
-  },
-  {
-   "kind": "outline_source_found",
-   "college": "Grossmont College",
-   "source": "Course outlines, https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/index.php",
-   "reason": "a source was found (html reader) and is not loaded yet",
-   "found_on": "2026-12-06",
-   "evidence": [
-    "kb/reference/college_collection_paths/gaps.md",
-    "kb/reference/college_collection_paths/no-source-22-vs-collect-hunts-48-2026-12-09.md"
-   ],
-   "found_on_basis": "census",
-   "frees": {
-    "n": 1010,
-    "what": "courses"
-   },
-   "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
-   "recheck_on": "2026-12-13",
-   "owner": "COBI (load PR)",
-   "pillar": "Collect",
-   "examples": [
-    "ANTH 120",
-    "ANTH 122",
-    "ANTH 127"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_source_found|Grossmont College"
-  },
-  {
-   "kind": "outline_source_found",
-   "college": "Cosumnes River College",
-   "source": "Course outlines, crc.losrios.edu program pages, e.g. https://scc.losrios.edu/<slug>?tab=2 (index /academics/programs-majors)",
-   "reason": "a source was found (html reader) and is not loaded yet",
-   "found_on": "2026-11-28",
-   "evidence": [
-    "kb/cor_routes.json"
-   ],
-   "found_on_basis": "found",
-   "frees": {
-    "n": 934,
-    "what": "courses"
-   },
-   "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-12-05",
-   "recheck_cause": "outcome not recorded: a source was found (as of 2026-11-28) and is not loaded; nothing opens its load on a schedule, so COBI's load PR under issue #4455 moves it",
-   "owner": "COBI (load PR)",
-   "pillar": "Collect",
-   "examples": [
-    "ACCT 101",
-    "ACCT 103",
-    "ACCT 104"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_source_found|Cosumnes River College"
   },
   {
    "kind": "outline_source",
@@ -977,7 +720,7 @@
     "6 Historical entries skipped and listed in the read's not_read (JOUR 10, 11, 30, 31; ESL 603, 604)"
    ],
    "found_on": "2026-12-11",
-   "recheck_on": "2026-12-12",
+   "recheck_on": "2026-12-13",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 883,
@@ -991,7 +734,8 @@
     "No source"
    ],
    "pillar": "Collect",
-   "from": "S794n night run, the 09:12Z firing of 2026-12-11"
+   "from": "S794n night run, the 09:12Z firing of 2026-12-11",
+   "recheck_note": "S796n, 2026-12-12 (the 06:12Z firing): a live SELECT at 06:20Z shows Chaffey College's 875 slo and 883 objective rows. #4592 is ready and low-risk; the merge workflow left it alone from 03:09Z because main's JS tests were red (fixed by #4624). Its failed test of 01:47Z passes on its head merged with today's main (tests/commons_clarity_units.test.js 18/18, run locally). It leaves when #4592 merges. #4624 merged at 06:34Z. #4592's test-merge ref still predates today's main, so it needs main merged into its branch once; the permission check refused that step for this firing (the pull request's Update branch), and it was not routed around. Sam or a later firing presses Update branch on #4592, or the merge workflow freshens it."
   },
   {
    "kind": "outline_source_found",
@@ -1091,35 +835,6 @@
     "No source"
    ],
    "key": "outline_source_found|Sierra College"
-  },
-  {
-   "kind": "outline_verdict",
-   "college": "Chaffey College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "both public dashboard reports (225 and 1225) print objectives only; its outcomes FAQ keeps course outcomes on section syllabi (S380, 2026-10-13)",
-   "found_on": "2026-10-13",
-   "frees": {
-    "n": 771,
-    "what": "courses"
-   },
-   "from": "kb/course_outcomes/queue.json",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-20",
-   "recheck_cause": "outcome not recorded: a recorded verdict holds the row and nothing reopens it on a schedule; the verdict was recorded on 2026-10-13",
-   "owner": "COBI (the source hunt)",
-   "pillar": "Collect",
-   "examples": [
-    "ACCTG 1A",
-    "ACCTG 1B",
-    "ACCTG 430"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_verdict|Chaffey College"
   },
   {
    "kind": "outline_source_found",
@@ -1295,39 +1010,6 @@
     "No source"
    ],
    "key": "outline_source_found|Oxnard College"
-  },
-  {
-   "kind": "outline_source_found",
-   "college": "Folsom Lake College",
-   "source": "Course outlines, flc.losrios.edu program pages, e.g. https://scc.losrios.edu/<slug>?tab=2 (index /academics/programs-majors)",
-   "reason": "a source was found (html reader) and is not loaded yet",
-   "found_on": "2026-11-28",
-   "evidence": [
-    "kb/cor_routes.json"
-   ],
-   "found_on_basis": "found",
-   "frees": {
-    "n": 631,
-    "what": "courses"
-   },
-   "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-12-05",
-   "recheck_cause": "outcome not recorded: a source was found (as of 2026-11-28) and is not loaded; nothing opens its load on a schedule, so COBI's load PR under issue #4455 moves it",
-   "owner": "COBI (load PR)",
-   "pillar": "Collect",
-   "examples": [
-    "ACCT 103",
-    "ACCT 104",
-    "ACCT 107"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_source_found|Folsom Lake College"
   },
   {
    "kind": "outline_source",
@@ -1609,6 +1291,33 @@
    "key": "outline_source|Madera College"
   },
   {
+   "kind": "outline_reread",
+   "college": "Santa Rosa Junior College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 471,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-13",
+   "owner": "COBI (the source hunt)",
+   "pillar": "Collect",
+   "examples": [
+    "ADED 721",
+    "ADED 730",
+    "ADED 731"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Santa Rosa Junior College"
+  },
+  {
    "kind": "outline_source",
    "college": "Yuba College",
    "source": "Course outlines (SLOs and objectives)",
@@ -1755,6 +1464,42 @@
     "No source"
    ],
    "key": "outline_reread|Napa Valley College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "El Camino College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 443,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-13",
+   "owner": "COBI (the source hunt)",
+   "pillar": "Collect",
+   "examples": [
+    "ACR 21",
+    "ACR 23",
+    "ACR 25"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|El Camino College",
+   "also": [
+    {
+     "key": "hunt-courses-el-camino-grossmont-pages-not-read-s796n",
+     "source": "The skipped_rows of kb/receipts/course_outcomes_grok_el_camino_48720928723.json and course_outcomes_grok_grossmont_48720928723.json (reads read_20261210194601_p1of1.json; #4625)",
+     "reason": "The COR wave w2b reads did not read 68 outline pages. At El Camino College 65 pages answered HTTP 404 and 1 answered HTTP 0; at Grossmont College 2 answered HTTP 0. Nothing was read from them, so those courses hold no outcomes from this wave. A 404 may be a course the college retired or an address the reader built wrong: outcome not recorded. It leaves when each page is asked for again and loads, or carries a recorded reason.",
+     "owner": "The CPL queue (nightly)",
+     "recheck_on": "2026-12-13"
+    }
+   ]
   },
   {
    "kind": "outline_source",
@@ -1921,6 +1666,33 @@
    ]
   },
   {
+   "kind": "outline_reread",
+   "college": "Grossmont College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 322,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-13",
+   "owner": "COBI (the source hunt)",
+   "pillar": "Collect",
+   "examples": [
+    "ANTH 120",
+    "ANTH 122",
+    "ANTH 127"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Grossmont College"
+  },
+  {
    "area": "programs",
    "id": "hunt-programs-a",
    "kind": "programs_lookup_held",
@@ -2054,6 +1826,33 @@
      "recheck_on": "2026-12-09"
     }
    ]
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Southwestern College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 286,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-13",
+   "owner": "COBI (the source hunt)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCT 101",
+    "ACCT 102",
+    "ACCT 105"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Southwestern College"
   },
   {
    "kind": "outline_source",
@@ -2378,6 +2177,60 @@
   },
   {
    "kind": "outline_reread",
+   "college": "Chaffey College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census's chaffey.curriqunet.com outline printed no SLO heading",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 160,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-13",
+   "owner": "COBI (the source hunt)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCTG 1A",
+    "ACCTG 1B",
+    "ACCTG 430"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Chaffey College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "San Bernardino Valley College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 159,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-13",
+   "owner": "COBI (the source hunt)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCT 010",
+    "ACCT 030",
+    "ACCT 047"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|San Bernardino Valley College"
+  },
+  {
+   "kind": "outline_reread",
    "college": "San Diego Mesa College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census's sdccd.curriqunet.com outline printed no SLO heading",
@@ -2417,7 +2270,7 @@
     "City College of San Francisco read 48058005429: 1,422 pages for 2 new courses"
    ],
    "found_on": "2026-12-09",
-   "recheck_on": "2026-12-11",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (Courses)",
    "frees": {
     "n": 151,
@@ -2430,7 +2283,8 @@
     "No source"
    ],
    "pillar": "Collect",
-   "from": "S785n night run, the 06:12Z firing of 2026-12-09"
+   "from": "S785n night run, the 06:12Z firing of 2026-12-09",
+   "recheck_note": "S796n, 2026-12-12 (the 06:12Z firing): the outline queue again offers City College of San Francisco the four-part reread on index_44696736058 (python3 scripts/next_slo_colleges.py --next). Not started, for the reason this row gives; no index run and no small load was started either, and the reader change that asks only for courses with no SLOs sits behind the Dec 10 reader hold (d-outline-readers-queued-behind-cobi-s791)."
   },
   {
    "area": "programs",
@@ -2446,8 +2300,8 @@
     "hunt-programs-unlanded-item1-paid-read"
    ],
    "found_on": "2026-12-09",
-   "recheck_on": "2026-12-12",
-   "recheck_note": "S786n, 2026-12-09 (the 10:12Z firing): rechecked and retired three more (the De Anza re-key apply, the Exhibits-tab rule of Nov 19 and PR #4293's open handoff); Imperial Valley 38186 is read and stays as a reader item. 101 rows carried a recheck date of Dec 10 or earlier at this firing's start; the rest were not rechecked: outcome not recorded. S794n, 2026-12-11 (the 09:12Z firing): 113 rows carried a recheck date of Dec 11 or earlier at this firing's start (programs 56, courses 25, credentials 8, sierra 6, skyview 4, exhibits 4, library 4, subjects 3, common CRs 2, sign-in 1). It rechecked one (hunt-courses-elumen-guest-calbright, moved to Dec 14); the rest were not rechecked: outcome not recorded.",
+   "recheck_on": "2026-12-13",
+   "recheck_note": "S786n, 2026-12-09 (the 10:12Z firing): rechecked and retired three more (the De Anza re-key apply, the Exhibits-tab rule of Nov 19 and PR #4293's open handoff); Imperial Valley 38186 is read and stays as a reader item. 101 rows carried a recheck date of Dec 10 or earlier at this firing's start; the rest were not rechecked: outcome not recorded. S794n, 2026-12-11 (the 09:12Z firing): 113 rows carried a recheck date of Dec 11 or earlier at this firing's start (programs 56, courses 25, credentials 8, sierra 6, skyview 4, exhibits 4, library 4, subjects 3, common CRs 2, sign-in 1). It rechecked one (hunt-courses-elumen-guest-calbright, moved to Dec 14); the rest were not rechecked: outcome not recorded. S796n, 2026-12-12 (the 06:12Z firing): 147 rows carried a recheck date of Dec 12 or earlier at this firing's start. It rechecked nine (this row, the Chaffey load, the COR wave receipts, the four City College of San Francisco outline rows, the collection-steps row and the Calbright apply inside it) and moved each to Dec 13; the rest were not rechecked: outcome not recorded.",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 151,
@@ -2717,6 +2571,33 @@
   },
   {
    "kind": "outline_reread",
+   "college": "Cosumnes River College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 109,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-13",
+   "owner": "COBI (the source hunt)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCT 101",
+    "ACCT 103",
+    "ACCT 104"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Cosumnes River College"
+  },
+  {
+   "kind": "outline_reread",
    "college": "Irvine Valley College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census's irvine.curriqunet.com outline printed no SLO heading",
@@ -2768,6 +2649,33 @@
     "No source"
    ],
    "key": "outline_reread|Rio Hondo College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "American River College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 102,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-13",
+   "owner": "COBI (the source hunt)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCT 101",
+    "ACCT 103",
+    "ACCT 104"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|American River College"
   },
   {
    "kind": "outline_reread",
@@ -2824,6 +2732,33 @@
    ],
    "pillar": "Collect",
    "from": "kb/_item1_round.py (S765, COBIx's review of #4094, comment 7360780518)"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Sacramento City College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 95,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-13",
+   "owner": "COBI (the source hunt)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCT 101",
+    "ACCT 103",
+    "ACCT 104"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Sacramento City College"
   },
   {
    "kind": "outline_reread",
@@ -5389,6 +5324,33 @@
    "key": "programs_blocked_site|Clovis Community College"
   },
   {
+   "kind": "outline_reread",
+   "college": "Folsom Lake College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 9,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-13",
+   "owner": "COBI (the source hunt)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCT 103",
+    "ACCT 104",
+    "ACCT 107"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Folsom Lake College"
+  },
+  {
    "kind": "outline_by_hand",
    "college": "Allan Hancock College",
    "source": "The course outline of record for LE 428, WFT 307, LE 367, LE 427, VOCE 7109 and 3 more",
@@ -6458,7 +6420,7 @@
     "drafts left as they are: #4568 Pasadena (after #4564 merges), #4569 Path to 2030 (Clarity's source), #4565 Cuyamaca read, #4535 reader gap fixes"
    ],
    "found_on": "2026-12-11",
-   "recheck_on": "2026-12-12",
+   "recheck_on": "2026-12-13",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 4,
@@ -6472,7 +6434,8 @@
     "No source"
    ],
    "pillar": "Collect",
-   "from": "S794n night run, the 09:12Z firing of 2026-12-11"
+   "from": "S794n night run, the 09:12Z firing of 2026-12-11",
+   "recheck_note": "S796n, 2026-12-12 (the 06:12Z firing): main's JS tests were red from 01:13Z, and the merge workflow held every pull request. This firing fixed main (#4624), read back Calbright's apply (11 rows, 11 with outcomes, 11 in hours, 50 outcomes at 06:20Z, run 48910323792) and the two COR wave loads, and opened #4625 for their receipts. It ran no page finder, no title-and-award lookup, no reread, no preparation run and none of steps 6 to 10."
   },
   {
    "area": "courses",
@@ -6861,7 +6824,7 @@
     "CNST 130B (CNST M1132)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-11",
+   "recheck_on": "2026-12-13",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -6877,14 +6840,14 @@
      "source": "Live read 2026-12-09T06:20Z (coci_program_courses on Active programs against course_outcomes, kind slo: 1,563 courses, 1,315 with SLOs, 248 without), set against kb/course_outline_index/index_44696736058.json (built Nov 20) and read 45128775065 (Nov 23); COBIx on #4365",
      "reason": "City College of San Francisco's 248 Active-program courses with no SLOs, split by cause. 154 are not in the Nov 20 outline index under that code at all (AIRC 103, AIRC 104, AIRC 105, AIRC 106). 49 are on the index's own missing list: wanted, with no outline found (BCST 163, BSEN 74, BTEC 21A, BTEC 21B). 44 are in the index and were never asked for, because the read takes its wanted list from the loaded program records and the state's course list names more (ACCT 57, AMS 5, AMSL 2A, ART 140D). 1 was read and prints an empty SLO section (ENGL 1B). A reread on the same index repeats the Nov 23 read (#4365: four slices, two new courses), so none of the four groups leaves by a reread. It leaves when the index is rebuilt and the read's wanted list takes the state's Active-program courses, or each group has a recorded reason.",
      "owner": "COBI (Courses)",
-     "recheck_on": "2026-12-12"
+     "recheck_on": "2026-12-13"
     },
     {
      "key": "hunt-courses-ccsf-gap-reindex",
      "source": "python3 scripts/next_slo_colleges.py --next (2026-12-10T12:2xZ); kb/course_outcomes/ccsf/read_45128775065_p1of4.json to p4of4.json; kb/course_outline_index/index_44696736058.json",
      "reason": "The outline queue now offers City College of San Francisco a four-part reread on the index of 2026-11-20 (live count 11:23Z: SLOs on 1,315 of 1,563 Active-program courses, 248 left). Its newest full read (45128775065, 2026-11-23) asked for 1,420 courses on that same index, every page answered 200, and 1,419 parsed SLOs (ENGL 1B alone parsed none). A reread on the same index would ask for the same pages, so this firing did not start it. Why 248 are left is not explained: the index names 1,417 of the 1,469 record courses it was built for, and the records now name 1,478 codes. A fresh index run comes first.",
      "owner": "the CPL queue",
-     "recheck_on": "2026-12-11"
+     "recheck_on": "2026-12-13"
     }
    ]
   },
@@ -6901,7 +6864,7 @@
     "SC 11L (part 3 of read 48058005429)"
    ],
    "found_on": "2026-12-08",
-   "recheck_on": "2026-12-12",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (Courses)",
    "frees": {
     "n": 2,
@@ -6914,7 +6877,8 @@
     "No source"
    ],
    "pillar": "Collect",
-   "from": "S785n night run, the 06:12Z firing of 2026-12-09"
+   "from": "S785n night run, the 06:12Z firing of 2026-12-09",
+   "recheck_note": "S796n, 2026-12-12 (the 06:12Z firing): the outline queue again offers City College of San Francisco the four-part reread on index_44696736058 (python3 scripts/next_slo_colleges.py --next). Not started, for the reason this row gives; no index run and no small load was started either, and the reader change that asks only for courses with no SLOs sits behind the Dec 10 reader hold (d-outline-readers-queued-behind-cobi-s791)."
   },
   {
    "area": "programs",

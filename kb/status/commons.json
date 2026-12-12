@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-12T06:51:11Z",
+ "written_at": "2026-12-12T07:01:55Z",
  "rows": [
   {
    "key": "requirements",
@@ -355,7 +355,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-11T07:58:43Z",
+    "at": "2026-12-11T07:59:18Z",
     "every_hours": null
    },
    "facts": {
@@ -556,9 +556,9 @@
    ],
    "pair": [
     {
-     "n": 119979,
+     "n": 122978,
      "of": null,
-     "words": "outcomes read from 69,805 courses at 83 colleges",
+     "words": "outcomes read from 70,680 courses at 84 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -566,8 +566,8 @@
     "read from the public outline"
    ],
    "facts": {
-    "outcomes": 119979,
-    "courses": 69805,
+    "outcomes": 122978,
+    "courses": 70680,
     "colleges": [
      "allan_hancock",
      "american_river",
@@ -578,6 +578,7 @@
      "cerritos",
      "cerro_coso_community",
      "chabot",
+     "chaffey",
      "city_of_san_francisco",
      "coastline_community",
      "college_of_alameda",
@@ -653,11 +654,11 @@
      "west_los_angeles",
      "west_valley"
     ],
-    "reads": 151
+    "reads": 152
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-12-10T20:14:30Z",
+    "at": "2026-12-11T11:04:41Z",
     "every_hours": null
    },
    "sources": [
