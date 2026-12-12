@@ -424,3 +424,97 @@ Waiting on COBIx: none (#4634 is cleared on adb886fc and waits on its test). Hun
 
 Let go: no PR subscription or check-in was taken; the one background watch on the pull requests and runs expired at
 09:47Z. The queue lock is released at the end.
+
+### The 10:12Z firing (2:12 AM PT, Dec 12)
+
+The night's fifth firing, still S796n: no S796 session had started. The lock was free (the 09:12Z firing released it
+at about 10:12Z), and its four pull requests were its own, so this firing took them over. The 11:12Z firing found the
+lock held; this firing renewed it at 11:44Z and holds it to its close. The dashboard run was not this firing's.
+
+Mode: single (4 PRs to land; 2,465 Active programs with no live record at 10:14Z, 40 colleges with 25 or more; 604
+lookup candidates; 1 paid read and 4 captures in flight; outline queue offering rereads only; 143 hunt rows due). The
+cutoff is met by count again. One session ran for the same reason as at 09:12Z: the work is runner time.
+
+**Landed.** #4634 (San Diego Mesa) and #4638 (the 09:12Z section) merged at about 10:30Z. #4639 (San Diego City) took
+`main` once: the census yield 22333/05238 is resolved by the filing, two status files rebuilt (`eb0d48f4`). #4637
+(Coalinga) took `main` once and pinned the found-pages test (45 colleges, 6174 tested, 5373 right; `7bd11bda`). COBIx
+cleared both and they merged at 11:10Z and 11:13Z.
+
+**`main` went red at 11:10Z, and #4644 fixes it.** #4637 pinned Coalinga's pair in the S748 found-pages test and
+missed the S750 test's `KNOWN_WRONGS`; and the plural count reads 1861 with Coalinga and San Diego City together,
+where each pull request alone read 1862. JS tests 48967092741 and 48967374479 failed at lints 5 and lints 1. #4644
+(`fixes-main`, test-only, ready) pins both; five neighboring tests pass locally on `main`.
+
+**Coalinga 15643 and 20338 are filed on each other's page.** Computer Information Systems (CIS): Microcomputer
+Applications Specialist is an A.S. Degree (15643) and a Certificate of Achievement (20338) on two pages with one h1.
+Runner page read 48966504853 (plan `coalinga_cis_microcomputer_two_pages` on `claude/s796n-page-reads`): the address
+without `-cert` prints the degree (Total Degree Units 60), the `-cert.php` address the certificate (Total 18); each
+filed record (run 39032865307) carries the other award's heading. Both read 18 major units and the same six courses.
+Today's capture still gives each the other's page, so a forced read would repeat it. Pinned by both addresses in
+`ORACLE_ON_SIBLING`; the fix is the page matcher (hunt row, owner Sky (Programs)).
+
+**San Diego Miramar: 12 inserted, live; one reread taken back.** Read 48957911682 filed 14 for $1.01. Load
+48965131723 inserted 12 of 12; reread 48966027882 replaced 05088 and 39433. Live SELECT at 11:00Z: 134 rows (122
+before). **The reread of 05088 Paralegal was a mistake of this firing.** Keep-better kept it as a tie, and the filed
+record carried the S681 plan's `catalog_figures_differ` and its confidence; the firing did not read the filed
+record's checks before it sent the reread, and the live row lost the note (read 11:32Z; the course list and units
+are unchanged). `tests/program_named_gaps_test.py` named it on #4640. **#4643** is the migration that restores the row
+from the reread receipt's before-values (one guarded UPDATE, declared 1 row; the guard matched 1 at 11:33Z); a
+one-line `.apply` follows its merge. #4640 (`fdf72da3`) carries the 12 records, both receipts, `main`'s 05088 record,
+`restore_owed` on the reread receipt, and the test change that judges a restored row against its plan. The other
+nine rows tonight's rereads replaced carried no gap and no confidence.
+
+**Stopped: no load or reread after 11:30Z.** One row taken back is over the stop line (a rollback of more than 1%
+of the day's rows). Sam was notified at about 11:45Z.
+
+**Allan Hancock: read, not loaded.** Capture 48956798867 (256 of 256 pages) listed 40: 39 rereads that gain coverage
+and 19898, new. Paid read 48968299341 filed 40 with 0 errors for $3.48 on `claude/s796n-lookup-hancock`. Keep-better
+has not run. Two of the 39 filed records carry a named gap (12129, 30363), so their rereads are held unless the
+reread carries it.
+
+**The other captures.** Four more free captures went out at 10:16Z (College of Marin, Pasadena City, Grossmont, San
+Jose City). Irvine Valley, Butte, Grossmont, Pasadena City and Rio Hondo listed nothing new to read (Rio Hondo one
+reread with no gain). College of Marin answered 136 of 153 pages, so read 48965149889 priced 5 and extracted none
+($0). San Jose City's read 48965148021 of 18738 was refused at pricing ("no text in the capture"), $0, not sent
+again. **Rules A and B left 42 looked-up programs unfiled** (Allan Hancock 17, Butte 12, San Jose City 7, Pasadena
+City 3, College of Marin 2, Rio Hondo 2) on pages whose titles name the program and award; no page was judged.
+
+**Not run:** an outline read or preparation run (the queue still offers only rereads that repeat a loaded read),
+steps 6 to 10, the other hunt rechecks. Step 5: no to-do marked done since Dec 11.
+`kb/status/program-requirements.json` was not stamped.
+
+#### Hunt rows (10:12Z firing)
+
+| Row | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-programs-miramar-05088-restore-owed-s796n` (new) | #4643 merges, a one-line `.apply`, its run, a live SELECT of 05088's gap; no load or reread before it | The CPL queue (nightly) | Dec 13 |
+| `hunt-programs-hancock-read-filed-not-loaded-s796n` (new) | 40 read ($3.48), none loaded; keep-better with the 11:23Z live read; hold 12129 and 30363 | The CPL queue (nightly) | Dec 13 |
+| `hunt-programs-coalinga-15643-20338-filed-on-each-others-page` (new) | the page matcher takes `-cert` for the certificate; a forced read of the two; a reread | Sky (Programs) | Dec 13 |
+| `hunt-programs-s796n-lookup-found-unfiled-by-rule` (new) | 42 found programs left unfiled by rules A and B at six colleges | Sky (Programs) | Dec 13 |
+| `hunt-programs-marin-capture-short-s796n` (new) | 17 of 153 pages returned HTTP 500; 5 rereads priced, none read | The CPL queue (nightly) | Dec 13 |
+| `hunt-programs-sjcc-18738-only-refused-s796n` (new) | the preview lists 18738; the staged capture holds no text for it | The CPL queue (nightly) | Dec 13 |
+| `hunt-programs-s796n-lookup-captures-to-read` | Miramar live; it leaves when #4640 merges | The CPL queue (nightly) | Dec 13 |
+| `hunt-collect-s794n-0912z-collection-steps-not-run` | this firing's steps noted | The CPL queue (nightly) | Dec 13 |
+| `hunt-programs-coalinga-land-waits-on-4634-s796n` (closed) | #4637 and #4639 merged | | |
+
+Memory, for the next checkpoint's migration, beside the four earlier firings' rows:
+`p-read-filed-checks-before-a-reread-s796n`: "Before step=reread, read each replaced row's filed checks; a tied
+reread dropped Miramar 05088's catalog_figures_differ on 2026-12-12 and was restored by migration (#4643).
+Keep-better's tie still keeps the reread (f-keep-better-tie-drops-later-work-s776n)."
+`p-two-land-prs-move-one-pin-together-s796n`: "Two land PRs that each pass alone can turn main red together: Coalinga
+and San Diego City read 1861 on the plural count where each read 1862 (#4644). Land one, take main, then the next."
+`f-coalinga-cis-pair-filed-on-each-others-page-s796n`: "Coalinga 15643 (A.S.) and 20338 (certificate) are filed on
+each other's page; page read 48966504853 shows the -cert.php address is the certificate."
+`m-collection-s796n-5`: "S796n night, 10:12Z firing of Dec 12: #4634, #4638, #4639, #4637 merged; Miramar 12
+inserted ($1.01, #4640) and 05088's reread taken back (#4643); main red fixed in #4644; Allan Hancock's 40 read
+($3.48), not loaded; six hunt rows."
+
+Mode: single (4 PRs to land, 2,465 programs with no record, 604 lookup candidates, 1 read and 4 captures in flight,
+143 hunt rows due). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured
++ $1.01 + $3.48 in paid reads (San Diego Miramar, 14 programs, sent at 09:29Z; Allan Hancock, 40); 10:12-12:05 UTC.
+Collected: 12/2 rows (one of the 2 replaced, 05088, is being restored); outline rows 0. Substantive PRs merged: 2
+(#4639, #4637; #4634 and #4638 were the 09:12Z firing's). Waiting on COBIx: #4643 @ 5ac4a462, #4640 @ fdf72da3 (both
+need #4644 on `main` for a green test). Hunt rows added: 6, updated 2, closed 1.
+
+Let go: no PR subscription, check-in or artifact watch was taken; the three background waits on tests and runs have
+ended. The queue lock is released at the end.
