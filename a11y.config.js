@@ -1601,9 +1601,9 @@ async function seedFundingNcOutcomes(page, theme) {
           target_rule: { kind: "pct_floor_cap", of: "nc_cdcp", pct: 0.05, floor: 2, cap: 10 },
           description: "Standing CPL opportunities for what the noncredit program teaches.",
           strategies: ["Adopt a statewide exhibit for a course the program mirrors"] },
-        { key: "course", title: "Noncredit CPL portfolio-development course", share: 0.5, goals: ["A"], unit_word: "courses",
-          metric: "A noncredit CPL portfolio-development course chaptered in a CDCP program", metric_src: "nc_transition",
-          target_rule: { kind: "fixed", n: 1 }, description: "The program's own course." }
+        { key: "course", title: "Noncredit to Credit CPL Transition Support", share: 0.5, goals: ["A"], unit_word: "commitments",
+          metric: "The college attests on its row with Attest for Priority 2 (the Noncredit Priority 2 attestation), describing a commitment completed within the funding period", metric_src: "nc_transition",
+          target_rule: { kind: "fixed", n: 1 }, description: "A completed noncredit to credit CPL transition commitment." }
       ] },
       ncReported: [{ key: "students", title: "Former noncredit students awarded CPL credit",
         text: "Reported on the annual attestation from the college's SIS." }]
