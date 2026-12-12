@@ -1,6 +1,6 @@
 {
 "_about":"Inactive shared courses, kept for the record and out of every count, waiting pile, to-do and fetch plan (Sam, 2026-11-17: flag the record, never delete it). Built by kb/_build_inactive_cards.py; read through kb/_flags.py.",
-"_ids_current_through":"kb/mapped_remint_out/2026-12-09/alias_map.json",
+"_ids_current_through":"kb/subject_unfold_out/2026-12-11/musc/alias_map.json",
 "_inputs":{
 "articulations":{
 "path":"kb/coci_articulations.json",
@@ -8,27 +8,27 @@
 },
 "cards":{
 "path":"kb/coci_minted_courses.json",
-"sha256":"47b56121975058e4716a375425a4d5f5a1248e2dd81a77a5fb262a6f92d05d1f"
+"sha256":"c9ea3eb556eb43a6e7309cf8860502e37aa2b5a073f05405a92202281e994526"
 },
 "credential_reference":{
 "path":"credential_reference_data.js",
-"sha256":"07bfe4ba7c0312e35ce77c628cd9567abee91ceb38da54dcf7a1464a87fa69a6"
+"sha256":"f3a86e2a3f3d41d2de8a36d55fbe25597d781458cc5efcbc428e1cf9baf2a785"
 },
 "curation":{
 "path":"kb/coci_curation.json",
-"sha256":"3f19fb2c8967fc21cd8ebf56653a8d83475c91b30621e22beaff8b877e501ea4"
+"sha256":"2b514e5429f345f71f897c25115ed13b9a13521e31a3d4407f73c8d15863b2bb"
 },
 "list_members":{
 "path":"unified_courses_members.js",
-"sha256":"cbaaaffe487b5d959a5ba3ec69dda86d42d35647679b0c510d63446b7015e53c"
+"sha256":"512fbf65ec534f739d3d68b43149b0f4021c0e12979ee864e1e5988fd172a25e"
 },
 "memberships":{
 "path":"kb/coci_minted_memberships.json",
-"sha256":"2317180234cc562e5dcdad5d07da3b41164fc0f1816311448afa20a355a09ad3"
+"sha256":"1d8cf8894cfbc903e9dc2247cc9b05f0cfb441c3bf9c3ed95976ecf2996e238e"
 },
 "one_course_cards":{
 "path":"kb/coci_minted_singletons.json",
-"sha256":"ce4f075ff190cd929969e20c50e36c8e22a9db26c3511e6bd73871f98e0f5fb6"
+"sha256":"e4ec1654fca4c4c4f43b644fe2876873541005b5fc32d805b8bc7a74f2fe776b"
 }
 },
 "_note":"Inactive: no college's course sits on this shared course any more, and no exhibit points to it. Kept for the record; nothing to do.",
@@ -53987,6 +53987,30 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
+"MUSC M1090":{
+"former_courses":[
+[
+"Mt. San Antonio College",
+"CCC000593423",
+[
+"CMUS 100 X"
+]
+]
+],
+"never_had_a_course":false
+},
+"MUSC M1096":{
+"former_courses":[
+[
+"Mt. San Antonio College",
+"CCC000637428",
+[
+"CMUS 130 X"
+]
+]
+],
+"never_had_a_course":false
+},
 "MUSC M10AA":{
 "former_courses":[
 [
@@ -54116,6 +54140,30 @@
 ],
 "never_had_a_course":false,
 "one_course_card":true
+},
+"MUSC M1426":{
+"former_courses":[
+[
+"Antelope Valley College",
+"CCC000602015",
+[
+"CMUS 130 X"
+]
+]
+],
+"never_had_a_course":false
+},
+"MUSC M1483":{
+"former_courses":[
+[
+"Mt. San Antonio College",
+"CCC000593425",
+[
+"CMUS 110 X"
+]
+]
+],
+"never_had_a_course":false
 },
 "MUSC M1512":{
 "former_courses":[
@@ -60407,6 +60455,18 @@
 ],
 "never_had_a_course":false
 },
+"MUSI M1268":{
+"former_courses":[
+[
+"College of San Mateo",
+"CCC000613500",
+[
+"MIS 130"
+]
+]
+],
+"never_had_a_course":false
+},
 "MUSI M1269":{
 "former_courses":[
 [
@@ -63297,13 +63357,6 @@
 },
 "MUSI M1483":{
 "former_courses":[
-[
-"Mt. San Antonio College",
-"CCC000593425",
-[
-"CMUS 110 X"
-]
-],
 [
 "West Valley College",
 "CCC000639919",
@@ -84498,7 +84551,7 @@
 "never_had_a_course":false
 }
 },
-"count":3450,
+"count":3455,
 "never_had_a_course":4,
 "one_course_cards":2335
 }

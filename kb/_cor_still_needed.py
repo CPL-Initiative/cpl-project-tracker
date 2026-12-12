@@ -52,6 +52,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import loaded_outranks_notes as LO  # noqa: E402  (loaded outranks notes, S761)
 import _cor_source_found as SF  # noqa: E402  (a source found, not loaded: #4455)
+import _outline_read_state as ORS  # noqa: E402  (why a college is not loaded; partial reads: Sam, 2026-12-10)
 ROUTES = "kb/cor_routes.json"
 # The curated group a person holds: Sam asks these colleges himself, so loaded SLOs never move them; the rows print
 # their live figures instead (Person-settled wins, CLAUDE.md). Every other curated group yields to loaded SLOs.
@@ -269,6 +270,14 @@ def status(root: str, colleges: list, live: dict, outcomes: dict | None = None, 
             for r in g["colleges"]:
                 if not r["obj"] and not r.get("note"):
                     r["note"] = "No objectives on file."
+    # A group's next step may name the day its colleges' reads were filed ("{read_filed_on}" in kb/cor_routes.json): the
+    # newest "at" of those reads on main, never a typed-in date (S792: Los Rios read "the November 28 read" after the
+    # December 10 read was filed).
+    reads = ORS.main_reads(root)
+    for g in groups:
+        if "{read_filed_on}" in (g.get("next") or ""):
+            ats = [str(r.get("at") or "") for row in g["colleges"] for r in reads.get(row.get("slug")) or []]
+            g["next"] = g["next"].replace("{read_filed_on}", ORS.day_words(max(ats)) if ats else "on a date TBA")
     oc_sw = sw.get("outcomes") or {}
     return {
         "title": "COR still needed",
@@ -284,6 +293,9 @@ def status(root: str, colleges: list, live: dict, outcomes: dict | None = None, 
         "proposed_registry": proposed,
         "elumen_guest": routes.get("elumen_guest"),
         "problems": problems,
+        # Each not-loaded college's reason, and the reads that cover only part of a college's outlines (the Commons
+        # Outlines card; kb/_outline_read_state.py).
+        "outline_reads": ORS.status(root, colleges, live, groups),
     }
 
 

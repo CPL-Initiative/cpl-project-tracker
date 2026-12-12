@@ -1,0 +1,213 @@
+"""CPL Analytics, student first (t7, Sam approved 2026-12-10).
+
+Guards for the student columns beside the seven articulation tables:
+- the student aggregates come from View_StudentAggregatedValues_APIDataset only,
+  one row per student and college; test students and test colleges stay out;
+  several types or modes on one student land in "More than one ...", none in
+  "Not recorded", so the rows add to the total;
+- a repeated viewName or a missing column reads nothing (no guessed positions);
+- k=10 suppression happens in Python, before any HTML: a small cell reads <10 with
+  dashed units, and a lone small cell in a column hides the next smallest too;
+- every card gets the grouped header (Applied / Transcribed / Articulations);
+  type, mode and college carry real student cells; collaborative type,
+  discipline, top 50 and unified course read "Not on file yet"; total rows carry
+  the statewide student totals; no small count reaches the page;
+- the Excel rows line up with the page's columns;
+- the cards' footnotes name no college;
+- the chart block exposes its series (window.CPL_PATH_D) and loads path_chart.js;
+  the series math itself is untouched here;
+- with no student view, the cards render exactly as before.
+
+Run from the repo root: python3 tests/cpl_analytics_t7_test.py
+"""
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import excel_to_dashboard as gen  # noqa: E402
+
+results = []
+
+
+def check(name, ok):
+    results.append((name, bool(ok)))
+
+
+COLS = ["College", "Catalog Year", "Applied Credits", "CPL Mode of Learning",
+        "CPL Type Description", "MAP Internal StudentID", "Potential Student",
+        "Test Student", "Transcribed Credits"]
+
+
+def row(college, sid, app, tr, typ, mode, test="No", pot="No"):
+    return [college, "2025", str(app), mode, typ, sid, pot, test, str(tr)]
+
+
+def view(rows, cols=COLS):
+    return {"viewName": "View_StudentAggregatedValues_APIDataset", "columnName": cols,
+            "columnValue": rows, "generatedAt": "2026-12-10"}
+
+
+ROWS = []
+# 30 Military students at Alpha, 20 of them with transcribed units.
+for i in range(30):
+    ROWS.append(row("Alpha College", f"a{i}", 6, 3 if i < 20 else 0,
+                    "Military", "Military training (M)"))
+# 12 Credit By Exam students at Beta with high school coursework.
+for i in range(12):
+    ROWS.append(row("Beta College", f"b{i}", 4, 4, "Credit By Exam", "High school coursework (H)"))
+# 3 Portfolio Review students at Beta: a small group.
+for i in range(3):
+    ROWS.append(row("Beta College", f"p{i}", 9, 0, "Portfolio Review", "Self-study, exam preparation, other (S)"))
+# One student with two types and two modes; one with none recorded.
+ROWS.append(row("Alpha College", "m1", 10, 10, "Military | Credit By Exam",
+                "Military training (M) | Self-study, exam preparation, other (S)"))
+ROWS.append(row("Alpha College", "n1", 0, 0, "", ""))
+# Left out: a test student, a test college; kept: a potential student.
+ROWS.append(row("Alpha College", "t1", 99, 99, "Military", "Military training (M)", test="Yes"))
+ROWS.append(row("RivTest City College", "r1", 99, 99, "Military", "Military training (M)"))
+ROWS.append(row("Gamma College", "g1", 2, 0, "Military", "Military training (M)", pot="Yes"))
+# A second row for the same student and college adds to one student.
+ROWS.append(row("Alpha College", "a0", 1, 0, "Military", "Military training (M)"))
+
+S = gen._build_student_breakdowns([view(ROWS)])
+check("the view builds", S is not None)
+a = S["all"]
+check("students counted once per college; test student and test college left out (48)",
+      a["students"] == 30 + 12 + 3 + 2 + 1)
+check("applied students are those with applied units (47; the not-recorded one has none)", a["app_stu"] == 47)
+check("a second row for the same student adds units, not a student",
+      abs(a["app"] - (30 * 6 + 1 + 12 * 4 + 3 * 9 + 10 + 2)) < 1e-9)
+check("transcribed students and units", a["tr_stu"] == 20 + 12 + 1 and abs(a["tr"] - (60 + 48 + 10)) < 1e-9)
+check("two types on one student land in More than one type", S["by_type"][gen.STUDENT_MULTI_TYPE]["students"] == 1)
+check("no type recorded lands in Not recorded", S["by_type"][gen.STUDENT_NOT_RECORDED]["students"] == 1)
+check("type rows add to the total", sum(v["students"] for v in S["by_type"].values()) == a["students"])
+check("modes key on their code", set(S["by_mode"]) >= {"M", "H", "S"})
+check("mode rows add to the total", sum(v["students"] for v in S["by_mode"].values()) == a["students"])
+check("by college, test college absent", "RivTest City College" not in S["by_college"]
+      and S["by_college"]["Alpha College"]["students"] == 32)
+
+check("a repeated viewName reads nothing", gen._build_student_breakdowns([view(ROWS), view(ROWS)]) is None)
+check("a missing column reads nothing",
+      gen._build_student_breakdowns([view([r[:5] for r in ROWS], COLS[:5])]) is None)
+check("no student view, no student columns", gen._build_student_breakdowns([]) is None)
+
+# ── suppression ──
+rows = [dict(students=50, app_stu=40, app=100.0, tr_stu=30, tr=50.0),
+        dict(students=20, app_stu=15, app=30.0, tr_stu=12, tr=20.0),
+        dict(students=8, app_stu=6, app=12.0, tr_stu=0, tr=0.0)]
+gen._suppress_student_rows(rows)
+cells = [gen._student_cells(r) for r in rows]
+check("a small cell reads <10 and its units a dash", cells[2][:3] == ["&lt;10", "—", "—"])
+check("a lone small cell hides the next smallest too", rows[1]["h_app"] == "comp" and cells[1][:3] == ["—", "—", "—"])
+check("zero students read 0 with dashed units", cells[2][3:] == ["0", "—", "—"])
+check("an unsuppressed cell shows students, units and per student", cells[0][:3] == ["40", "100", "2.5"])
+two = [dict(students=9, app_stu=9, app=1.0, tr_stu=0, tr=0.0),
+       dict(students=5, app_stu=5, app=1.0, tr_stu=0, tr=0.0),
+       dict(students=99, app_stu=99, app=1.0, tr_stu=0, tr=0.0)]
+gen._suppress_student_rows(two)
+check("two small cells need no extra hide", two[2]["h_app"] is None)
+check("the Excel cells carry <10 as text and no units", gen._student_xlsx(rows[2])[:3] == ["<10", None, None])
+
+# ── render ──
+def tables_for(students):
+    t = {
+        "generated_at": "2026-12-10", "total_credit_recs": 120,
+        "by_college": [
+            dict(college="Alpha College", credit_recs=70, exhibits=10, disciplines=3, ccc_collaborative=2, industry_certs=1, pct=58.3),
+            dict(college="Beta College", credit_recs=40, exhibits=8, disciplines=2, ccc_collaborative=0, industry_certs=4, pct=33.3)],
+        "by_discipline": [dict(discipline="Mathematics", credit_recs=120, exhibits=18, courses=9, colleges=2, ccc_collaborative=2, pct=100.0)],
+        "by_cpl_type": [dict(cpl_type="Military", credit_recs=60, exhibits=9, colleges=2, pct=50.0),
+                        dict(cpl_type="Credit By Exam", credit_recs=50, exhibits=6, colleges=2, pct=41.7),
+                        dict(cpl_type="Portfolio Review", credit_recs=10, exhibits=3, colleges=1, pct=8.3)],
+        "by_mode_of_learning": [dict(mode="Military training (M)", credit_recs=60, exhibits=9, colleges=2, pct=50.0),
+                                dict(mode="High school coursework (H)", credit_recs=50, exhibits=6, colleges=2, pct=41.7),
+                                dict(mode="Justice-involved learning (J)", credit_recs=10, exhibits=3, colleges=1, pct=8.3)],
+        "collaborative_analysis": [dict(category="Local", credit_recs=100, exhibits=15, colleges=2, disciplines=1, pct=83.3),
+                                   dict(category="CCC Collaborative", credit_recs=20, exhibits=3, colleges=1, disciplines=1, pct=16.7)],
+        "top_exhibits": [dict(title="AP Biology", credit_recs=30, courses=2, colleges=2, cpl_type="Standardized Assessment", discipline="Biology")],
+        "articulations_by_course": [dict(title="Statistics", course_id="MATH 110", id_system="cid", discipline="Mathematics",
+                                         colleges_earned=2, credit_rec="4 hours", credential="AP Statistics",
+                                         credential_count=1, leverage=5, over_merged=False)],
+    }
+    if students:
+        t["students"] = students
+    return t
+
+
+html = gen.render_exhibit_analysis_html(tables_for(S), xlsx_export_dir=None)
+cards = re.findall(r'<div class="exhibit-card((?: [^"]*)?)" id="([^"]+)"', html)
+check("all seven cards are student-first", len(cards) == 7 and all("exhibit-card-t7" in c for c, _ in cards))
+check("every card has the grouped header", html.count('<tr class="t7-groups">') == 7
+      and html.count('scope="colgroup">Applied</th>') == 7 and html.count('scope="colgroup">Articulations</th>') == 7)
+
+
+def card(cid):
+    i = html.index(f'id="{cid}"')
+    m = re.compile(r'<div class="exhibit-card(?: exhibit-card-t7)?" id=').search(html, i + 10)
+    return html[i:m.start() if m else len(html)]
+
+
+for cid in ("exhibit-collaborative", "exhibit-by-discipline", "exhibit-top-50", "articulations-by-course"):
+    c = card(cid)
+    check(f"{cid}: student columns read Not on file yet", 'class="t7-nof" colspan="6">Not on file yet:' in c)
+for cid in ("exhibit-by-cpl-type", "exhibit-by-mol", "exhibit-by-college"):
+    c = card(cid)
+    check(f"{cid}: student columns are real", "t7-nof" not in c and 'class="exhibit-cell-num t7-s t7-gs"' in c)
+ty = card("exhibit-by-cpl-type")
+check("type: the extra rows sit before the total", ty.index("More than one type") < ty.index("exhibit-total-row")
+      and ty.index("Not recorded") < ty.index("exhibit-total-row"))
+check("type: Portfolio Review (3 students) reads <10", re.search(r"Portfolio Review</td><td[^>]*>&lt;10</td>", ty))
+check("type: the total row carries the statewide students", f">{a['app_stu']:,}</td>" in ty.split("exhibit-total-row")[1])
+mo = card("exhibit-by-mol")
+check("mode: a mode no student carries reads 0", re.search(r"Justice-involved learning \(J\)</td><td[^>]*>0</td>", mo))
+check("mode: two modes on one student land in More than one mode", "More than one mode" in mo)
+check("the summary reads Calculation and source", html.count("<summary>Calculation and source</summary>") == 7)
+check("Share replaces %", ">Share</th>" in html and ">%</th>" not in html)
+check("no small count reaches the page", not re.search(r'class="exhibit-cell-num t7-s[^"]*">[1-9]</td>', html))
+notes = " ".join(re.findall(r'<div class="t7-notes">(.*?)</div>', html))
+check("footnotes name no college", notes and not re.search(r"Alpha|Beta|Gamma|[A-Z][a-z]+ College", notes))
+check("the scripts load after the section",
+      html.rstrip().endswith('<script src="cpl_analytics_tables.js"></script>\n<script src="path_chart.js"></script>'.rstrip()))
+
+old = gen.render_exhibit_analysis_html(tables_for(None), xlsx_export_dir=None)
+check("no student view: the cards render as before", "t7-" not in old.replace("cpl_analytics_tables", "")
+      .replace('<script src="path_chart.js"></script>', "") and old.count("<summary>How this is calculated</summary>") == 7)
+
+# Excel rows line up with the page's columns (header, rows, extras, total).
+import tempfile  # noqa: E402
+with tempfile.TemporaryDirectory() as d:
+    got = {}
+    real = gen._write_analytics_xlsx_export
+
+    def spy(card_id, title, headers, rows, out_dir):
+        got[card_id] = (headers, rows)
+        return None
+    gen._write_analytics_xlsx_export = spy
+    try:
+        gen.render_exhibit_analysis_html(tables_for(S), xlsx_export_dir=os.path.relpath(d))
+    finally:
+        gen._write_analytics_xlsx_export = real
+h, r = got["exhibit-by-cpl-type"]
+check("xlsx: the six student headers follow the name", h[1:7] == ["Applied students", "Applied units", "Applied per student",
+                                                                   "Transcribed students", "Transcribed units", "Transcribed per student"])
+check("xlsx: every row is as wide as the header", all(len(x) == len(h) for x in r))
+check("xlsx: the extra rows and the total are there", [x[0] for x in r][-3:] == [gen.STUDENT_MULTI_TYPE, gen.STUDENT_NOT_RECORDED, "Total"])
+h2, r2 = got["exhibit-collaborative"]
+check("xlsx: a Not on file yet card says so in words", r2[0][1] == gen.STUDENT_NOT_ON_FILE and r2[-1][1] == a["app_stu"])
+
+# The chart block exposes the series for path_chart.js; the math stays the generator's.
+ch = gen.render_workplan_charts_html(60000, {"military": 21866, "workforce": 21526, "apprentice": 681}, [], {})
+check("the chart exposes its series once", ch.count("window.CPL_PATH_D = D;") == 1)
+check("the two canvases stay as the no-JavaScript fallback", 'id="goalChart"' in ch and 'id="stretchChart"' in ch)
+
+check("algo panel: the default summary is unchanged",
+      "<summary>How this is calculated</summary>" in gen.render_algo_details("exhibit-by-college"))
+check("algo panel: the discipline caveat no longer types a stale share",
+      "31%" not in gen.ALGO_DESCRIPTIONS["exhibit-by-discipline"]["caveats"])
+
+fails = [n for n, ok in results if not ok]
+for n, ok in results:
+    print(("PASS  " if ok else "FAIL  ") + n)
+print(f"\n{len(results) - len(fails)}/{len(results)} checks passed")
+sys.exit(1 if fails else 0)

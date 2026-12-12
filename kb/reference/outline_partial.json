@@ -1,0 +1,12 @@
+{
+ "about": "Colleges whose course outline source covers only part of their outlines, so the Commons Outlines card labels them partial. Read by kb/_outline_read_state.py. Each entry carries its words, its source and its date. A trial read (a sample of a few outlines) is partial by its own figures and needs no entry here. Remove an entry when a person says a read covers the college's outlines.",
+ "source": "Sam, 2026-12-10 (S792 brief, item 4: \"Label Sierra, San Mateo and Palo Verde as partial on that card; their reads cover only part of their outlines\"); the coverage words are each college's course SLOs record in kb/reference/college_collection_paths.json",
+ "colleges": [
+  {"slug": "sierra", "college": "Sierra College", "words": "its outline pages cover about 420 of 597 Active-program courses",
+   "source": "Sam, 2026-12-10; kb/reference/college_collection_paths.json Sierra College course SLOs: upgrade_path \"About 420 of 597 courses.\", 4 of 24 sampled pages empty", "on": "2026-12-10"},
+  {"slug": "college_of_san_mateo", "college": "College of San Mateo", "words": "its outline PDFs cover about 325 to 330 of 632 Active-program courses",
+   "source": "Sam, 2026-12-10; kb/reference/college_collection_paths.json College of San Mateo course SLOs: upgrade_path \"About 325-330 of 632 courses; the rest need another source.\"", "on": "2026-12-10"},
+  {"slug": "palo_verde", "college": "Palo Verde College", "words": "its SLO page lists 174 courses under older codes, part of 342 Active-program courses",
+   "source": "Sam, 2026-12-10; kb/reference/college_collection_paths.json Palo Verde College course SLOs: www.paloverde.edu/accreditation/slo.html (174 courses, 501 SLOs, older course codes), blocker \"only part of the 362 proxy courses match\"", "on": "2026-12-10"}
+ ]
+}

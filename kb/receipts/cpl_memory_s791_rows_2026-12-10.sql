@@ -1,4 +1,4 @@
--- DRAFTED, NOT RUN. The S792 conductor runs it through the Supabase MCP and records the result on this line.
+-- RAN through the Supabase connector (MCP) by the S792 conductor at about 4:05 PM PT on 2026-12-10, before the runner-only ruling (database writes go only through kb/migrations and .apply); the runner copy is #4559, whose apply inserts 0 because the rows are already live.
 -- cpl_memory rows for S791 (SkyWren, Sam's session, 2026-12-10), written at S792 (SkyFinch)'s checkpoint by the documents worker,
 -- because S791's emergency checkpoint wrote only r-cobix-review-high-risk-only-sam-2026-12-10.
 -- INSERT ... ON CONFLICT (slug) DO NOTHING, then the cpl_memory_log append, then the verify (one call, three statements).

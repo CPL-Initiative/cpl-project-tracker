@@ -1,8 +1,61 @@
 {
   "folded": [],
   "superseded": [],
-  "revised": [],
-  "credential_moved": [],
+  "revised": [
+    {
+      "raw": "ASF 003: Agriculture Safety",
+      "assigned": "Agriculture Safety",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-10T15:17:00+00:00",
+      "spellings": [
+        "ASF 003: Agriculture Safety"
+      ],
+      "disagreeing": [
+        "ASF 003: Agriculture Safety"
+      ],
+      "displaced": [
+        "Agricultural Safety"
+      ],
+      "supersedes": "Agricultural Safety"
+    },
+    {
+      "raw": "ESOL 570 Accelerated Academic English for Nonnative Speakers III (Non-credit version for ESOL 70)",
+      "assigned": "Accelerated Academic English for Nonnative Speakers 3",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-10T15:17:00+00:00",
+      "spellings": [
+        "ESOL 570 Accelerated Academic English for Nonnative Speakers III (Non-credit version for ESOL 70)"
+      ],
+      "disagreeing": [
+        "ESOL 570 Accelerated Academic English for Nonnative Speakers III (Non-credit version for ESOL 70)"
+      ],
+      "displaced": [
+        "Accelerated Academic English for Nonnative Speakers III"
+      ],
+      "supersedes": "Accelerated Academic English for Nonnative Speakers III"
+    }
+  ],
+  "credential_moved": [
+    {
+      "title": "Accelerated Academic English for Nonnative Speakers III",
+      "records": [
+        {
+          "issuing_agency": "California Community Colleges",
+          "training_agency": null,
+          "confidence_issuer": 1.0,
+          "confidence_trainer": 0.9,
+          "classified_at": "2026-12-08",
+          "classified_by": "curator (CER unclassified-triage)",
+          "reviewed_at": "2026-12-08T19:51:55.387707+00:00",
+          "reviewed_by": "cer-procedure-course-identity@bot"
+        }
+      ],
+      "panel_rows_left": [],
+      "to": "Accelerated Academic English for Nonnative Speakers 3"
+    }
+  ],
   "credential_retired": [],
   "held": [],
   "credential_added": [],

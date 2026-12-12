@@ -1,7 +1,7 @@
 ---
 title: "Repo size — what lives in the tree, what lives in the bucket, and the limits — lane state"
 created: 2026-11-18
-updated: 2026-12-04
+updated: 2026-12-11
 tags: [reference, roadmap-lane, repo-size, receipts, infrastructure]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -147,6 +147,10 @@ closed: a `for` loop in a command substitution reports only its last pass); it w
 - **Unverified:** whether `MERGE_BOT_TOKEN` may bypass the ruleset (the run says *REFUSED* plainly and re-enables the
   timers); whether the job token's `actions: write` may disable and enable workflows; the bucket upload of a
   multi-GB bundle in parts (the dry-run proves it).
+
+## The Pages site (S791, S792)
+
+The deployed site was 1,011 MB until #4541 (S791) published `kb/course_outcomes/queue.json` alone and withheld `kb/course_outcome*`, which took it to 796 MB (run 48661202532). #4558 adds a `pages_size` job that fails at 900 MB. **DECIDED (Sam, 2026-12-10, 5:39 PM PT; COBIx #4560 item 5):** withhold the seven unlinked video drafts. A literal withhold under a published folder was not excluded, so the export needs a change first; target about 713 MB. Built as #4562 (No blockers on `4c83ef6d`; 796 to 713 MB). **NEXT:** #4562 merges after #4561; then `tests/pages_size_guard.test.js` `isPublished` subtracts exclusions, `pages.yml`'s `awk $2` stops cutting a withhold name with spaces, and the `pages_size` limit drops toward the new size.
 
 ## NEXT, in order
 

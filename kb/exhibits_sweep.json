@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-08T21:47:33Z",
+ "generated_at": "2026-12-11T19:42:19Z",
  "generated_by": "kb/_sweep_exhibit_titles.py",
  "rules": [
   {
@@ -54,176 +54,14 @@
  ],
  "counts": {
   "ase": 0,
-  "numerals": 1,
+  "numerals": 0,
   "language": 0,
-  "course-code": 1,
+  "course-code": 0,
   "level": 0,
-  "fold": 6
+  "fold": 2
  },
- "local_titles": 9,
+ "local_titles": 3,
  "cards": [
-  {
-   "current": "Accelerated Academic English for Nonnative Speakers III",
-   "proposed": "Accelerated Academic English for Nonnative Speakers 3",
-   "rules": [
-    "numerals"
-   ],
-   "why": [
-    "Roman numerals become Arabic"
-   ],
-   "locals": [
-    {
-     "raw": "ESOL 570 Accelerated Academic English for Nonnative Speakers III (Non-credit version for ESOL 70)",
-     "colleges": [
-      "Woodland Community College"
-     ],
-     "course": "ESOL 70",
-     "credit": "6 hours in Accelerated Academic English for Nonnative Speakers III"
-    }
-   ],
-   "id": "4cdac1de6ee4",
-   "issuer": "California Community Colleges",
-   "proposed_exists": false,
-   "proposed_locals": 0,
-   "proposed_issuer": "",
-   "current_locals": 1,
-   "moves_all": true
-  },
-  {
-   "current": "Artificial Intelligence Portfolio Review",
-   "proposed": "Artificial Intelligence",
-   "rules": [
-    "course-code"
-   ],
-   "why": [
-    "drops a method word"
-   ],
-   "locals": [
-    {
-     "raw": "AI-1 and AI-3 Portfolio Review KG 11/23/26",
-     "colleges": [
-      "Chaffey College"
-     ],
-     "course": "AI 1",
-     "credit": "3 hours in Artificial Intelligence: Prompt Engineering and AI Systems"
-    }
-   ],
-   "id": "1a582025f38c",
-   "issuer": "",
-   "proposed_exists": false,
-   "proposed_locals": 0,
-   "proposed_issuer": "",
-   "current_locals": 1,
-   "moves_all": true
-  },
-  {
-   "current": "Agricultural Safety",
-   "proposed": "Agriculture Safety",
-   "rules": [
-    "fold"
-   ],
-   "why": [
-    "“Agricultural Safety” holds different courses at Lemoore College; this one is “Agriculture Safety”"
-   ],
-   "locals": [
-    {
-     "raw": "ASF 003: Agriculture Safety",
-     "colleges": [
-      "Lemoore College"
-     ],
-     "course": "ASF 003",
-     "credit": "3 hours in Agriculture Safety"
-    }
-   ],
-   "id": "253b65d70237",
-   "issuer": "California Community Colleges",
-   "proposed_exists": false,
-   "proposed_locals": 0,
-   "proposed_issuer": "",
-   "current_locals": 2,
-   "moves_all": false
-  },
-  {
-   "current": "Creating Accessible Materials",
-   "proposed": "Creating Accessible Documents",
-   "rules": [
-    "fold"
-   ],
-   "why": [
-    "“Creating Accessible Materials” holds different courses at Cabrillo College; this one is “Creating Accessible Documents”"
-   ],
-   "locals": [
-    {
-     "raw": "Creating Accessible Documents",
-     "colleges": [
-      "Cabrillo College"
-     ],
-     "course": "CABT 130AD",
-     "credit": "1 hour in Creating Accessible Documents"
-    }
-   ],
-   "id": "26789e32ae92",
-   "issuer": "California Community Colleges",
-   "proposed_exists": false,
-   "proposed_locals": 0,
-   "proposed_issuer": "",
-   "current_locals": 2,
-   "moves_all": false
-  },
-  {
-   "current": "Creating Accessible Materials",
-   "proposed": "Creating Accessible Media",
-   "rules": [
-    "fold"
-   ],
-   "why": [
-    "“Creating Accessible Materials” holds different courses at Cabrillo College; this one is “Creating Accessible Media”"
-   ],
-   "locals": [
-    {
-     "raw": "Creating Accessible Media",
-     "colleges": [
-      "Cabrillo College"
-     ],
-     "course": "CABT 162AM",
-     "credit": "1 hour in Creating Accessible Media"
-    }
-   ],
-   "id": "3d5910e9a031",
-   "issuer": "California Community Colleges",
-   "proposed_exists": false,
-   "proposed_locals": 0,
-   "proposed_issuer": "",
-   "current_locals": 2,
-   "moves_all": false
-  },
-  {
-   "current": "ESL Multiple Skills 1",
-   "proposed": "ESL - Foundations",
-   "rules": [
-    "fold"
-   ],
-   "why": [
-    "“ESL Multiple Skills 1” holds different courses at College of the Desert; this one is “ESL - Foundations”"
-   ],
-   "locals": [
-    {
-     "raw": "ESLN 309A",
-     "colleges": [
-      "College of the Desert"
-     ],
-     "course": "ESLN 309A",
-     "credit": "0 hours in ESL - Foundations"
-    }
-   ],
-   "id": "08f94bf9a067",
-   "issuer": "California Community Colleges",
-   "proposed_exists": false,
-   "proposed_locals": 0,
-   "proposed_issuer": "",
-   "current_locals": 3,
-   "moves_all": false
-  },
   {
    "current": "Introduction to Automotive Service",
    "proposed": "Automotive Service and Introduction",

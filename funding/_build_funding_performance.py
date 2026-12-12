@@ -508,6 +508,14 @@ def _origin_resolver():
     return resolve
 
 
+def _funding_college_names():
+    """Every funding-roster college name (cpl_funding_data.js), so a read table
+    gives each a measured 0 rather than leaving one with no MAP activity absent."""
+    with open(FUNDING_DATA, encoding="utf-8") as f:
+        m = re.search(r"window\.CPL_FUNDING = (\{.*\});\s*$", f.read(), re.S)
+    return [c["college"] for c in (json.loads(m.group(1)).get("colleges", []) if m else [])]
+
+
 def _origin_scopes():
     """Feeder short -> the set of funding-college names its origination counts
     toward, or None for statewide (Calbright). Data-driven from
@@ -940,12 +948,12 @@ def nc_receipt_lines(rc):
     return lines
 
 
-def apply_nc_counts(payload, counts, scopes):
+def apply_nc_counts(payload, counts, scopes, metrics=("nc_exh", "nc_course", "nc_cdcp")):
     """Merge the counts into the artifact: colleges[...] for a credit college,
     origination.in_scope[short] for a standalone (perfFor's fallback, so the
     colleges map never holds a standalone that would shadow its origination
     cut), and the statewide sums srcDelivered() reads."""
-    sw = {"nc_exh": 0, "nc_course": 0, "nc_cdcp": 0}
+    sw = {m: 0 for m in metrics}
     for k, rec in counts.items():
         if k in scopes:
             dest = payload.setdefault("origination", {}).setdefault("in_scope", {}).setdefault(k, {})
@@ -955,6 +963,111 @@ def apply_nc_counts(payload, counts, scopes):
         for m in sw:
             sw[m] += rec.get(m, 0)
     payload["statewide"].update(sw)
+
+
+# ── Priority 2 (noncredit): transition-support commitments, nc_transition ─────
+# Sam approved COBIx's plan for #4510 on 2026-12-10 (6:36 AM PT) and the go-ahead
+# at 9:19 AM PT. A college reports a completed noncredit-to-credit CPL transition
+# commitment on the public funding page (cpl_funding_nc_transition, #4510 PR 2):
+#   course            (A) a noncredit CPL course
+#   counseling_course (B) a college and career exploration counseling course
+#   role              (C) a designated noncredit counselor or transition staff member, by role and title only
+#   other             (D) up to 300 characters
+# An institution counts 1 when it has a standing commitment of kind A, B or C
+# (self_attested counts at once, confirmed counts; rejected and removed do not),
+# or a D a reviewer confirmed. No fiscal year: the commitment counts across the
+# funding period, Dec 1, 2026 to June 30, 2028, which the table's check holds.
+# A and B are checked by control number against chatbox_college_courses: that
+# table carries no approval date or status, so the check is existence at that
+# college alone, and a course COCI does not carry yet still counts (it is
+# self-attested); the count of those COCI holds rides nc_transition_coci and the
+# receipt line. The noncredit share's minimum conditions (ncLaneGate) still gate
+# the funding on the page; this is the measure, never the gate.
+#
+# ⚠️ ABSENT, NEVER ZERO, WHEN UNREADABLE: no key, or a failed read, leaves every
+# nc_transition key off the artifact, so the outcome reads TBA and $0.
+NC_TRANS_TABLE = "cpl_funding_nc_transition"
+NC_TRANS_STANDING = frozenset({"self_attested", "confirmed"})
+NC_TRANS_AT_ONCE = frozenset({"course", "counseling_course", "role"})
+NC_TRANS_COURSE_KINDS = frozenset({"course", "counseling_course"})
+
+
+def nc_transition_counts_row(row):
+    """Does this one commitment count? A, B, C standing; D only confirmed."""
+    kind, status = row.get("kind"), row.get("status")
+    if kind in NC_TRANS_AT_ONCE:
+        return status in NC_TRANS_STANDING
+    if kind == "other":
+        return status == "confirmed"
+    return False
+
+
+def _rest_get(url, key, urlopen=None):
+    import urllib.request
+    urlopen = urlopen or urllib.request.urlopen
+    req = urllib.request.Request(url, headers={"apikey": key, "Authorization": f"Bearer {key}"})
+    with urlopen(req, timeout=120) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def fetch_nc_transitions(argv, urlopen=None):
+    """{'commitments': [...], 'coci': [...]} from `--nc-transitions FILE` (tests,
+    a local run), else the live table with SUPABASE_SERVICE_KEY, else None.
+    The service role reads the control number; nothing here reads a name."""
+    if "--nc-transitions" in argv:
+        with open(argv[argv.index("--nc-transitions") + 1], encoding="utf-8") as f:
+            return json.load(f)
+    key = os.environ.get("SUPABASE_SERVICE_KEY", "")
+    if not key:
+        print("funding-performance: SUPABASE_SERVICE_KEY unset; nc_transition stays absent (TBA).")
+        return None
+    import urllib.parse
+    base = os.environ.get("SUPABASE_URL", "https://hvuwhnbuahrtptokpqfh.supabase.co") + "/rest/v1/"
+    try:
+        rows = _rest_get(base + NC_TRANS_TABLE + "?select=college,kind,status,control_number", key, urlopen)
+        cns = sorted({str(r.get("control_number") or "").strip() for r in rows
+                      if r.get("kind") in NC_TRANS_COURSE_KINDS and str(r.get("control_number") or "").strip()})
+        coci = []
+        for i in range(0, len(cns), 100):
+            inlist = ",".join('"' + c.replace('"', "") + '"' for c in cns[i:i + 100])
+            coci += _rest_get(base + "chatbox_college_courses?select=college,control_number&control_number=in." +
+                              urllib.parse.quote("(" + inlist + ")", safe=""), key, urlopen)
+    except Exception as e:  # non-fatal: the outcome reads TBA, the rest of the artifact stands
+        print(f"funding-performance: {NC_TRANS_TABLE} read failed ({e}); nc_transition stays absent (TBA).")
+        return None
+    return {"commitments": rows, "coci": coci}
+
+
+def nc_transition_counts(data, resolve, feeder_resolve, keys=()):
+    """Institution key -> {nc_transition, nc_transition_coci}, plus unmatched
+    college names. Every key in `keys` gets a measured 0 when it has no
+    counting commitment (the table was read). Counts only: no name, title or
+    control number leaves this function."""
+    def inst_key(name):
+        return feeder_resolve(name) or resolve(name)
+
+    held = set()
+    for c in data.get("coci") or []:
+        k = inst_key(c.get("college"))
+        cn = str(c.get("control_number") or "").strip().upper()
+        if k and cn:
+            held.add((k, cn))
+    out = {k: {"nc_transition": 0, "nc_transition_coci": 0} for k in keys}
+    unmatched = []
+    for r in data.get("commitments") or []:
+        k = inst_key(r.get("college"))
+        if not k:
+            unmatched.append(r.get("college"))
+            continue
+        rec = out.setdefault(k, {"nc_transition": 0, "nc_transition_coci": 0})
+        if not nc_transition_counts_row(r):
+            continue
+        rec["nc_transition"] = 1
+        if r.get("kind") in NC_TRANS_COURSE_KINDS:
+            cn = str(r.get("control_number") or "").strip().upper()
+            if cn and (k, cn) in held:
+                rec["nc_transition_coci"] += 1
+    return out, sorted({n for n in unmatched if n})
 
 
 def main():
@@ -1632,6 +1745,20 @@ def main():
                  if nc_unmatched else ""))
         for line in nc_receipt_lines(nc_rc):
             print(line)
+    # Priority 2 (noncredit): transition-support commitments (see nc_transition_counts).
+    nt_data = fetch_nc_transitions(sys.argv)
+    if nt_data is not None:
+        scopes = _origin_scopes()
+        keys = set(_funding_college_names()) | set(scopes)
+        nt, nt_unmatched = nc_transition_counts(nt_data, resolve, feeder_resolve, keys)
+        apply_nc_counts(payload, nt, scopes, ("nc_transition", "nc_transition_coci"))
+        sw = payload["statewide"]
+        n_rows = len(nt_data.get("commitments") or [])
+        print(f"funding-performance: nc_transition for {len(nt)} institutions from {n_rows} commitment row(s): "
+              f"{sw['nc_transition']} institution(s) with a counting commitment, "
+              f"{sw['nc_transition_coci']} A/B course(s) COCI holds by control number"
+              + (f"; {len(nt_unmatched)} college name(s) unmatched: " + ", ".join(nt_unmatched)
+                 if nt_unmatched else ""))
     with open(out, "w", encoding="utf-8") as f:
         f.write(
             "// CPL funding priority-metric actuals (P2/P3 + the PE eligible-students\n"

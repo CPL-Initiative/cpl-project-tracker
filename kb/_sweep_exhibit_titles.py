@@ -31,6 +31,10 @@ correct". His five asks, each a rule here:
              existing credential that already carries that course title), and a family whose level
              word sits in two places (it follows the placement a person chose most recently).
 
+A proposal that names an ESL foundations variant ("ESL - Foundations", "ESOL Foundations 2" ...) becomes "ESL Multiple
+Skills <level>" (Sam, 2026-12-10: "i want all the esl foundations to be multiple skills"); when that is the local
+title's current title the card drops, and a level no live credential names is marked new_level.
+
 A local title's proposal runs through the rules in that order, so one card can carry several reasons.
 Cards group the local titles that share a current and a proposed title: one decision moves them all.
 
@@ -626,6 +630,26 @@ def restyle_level(t, first):
 
 # ── the sweep ────────────────────────────────────────────────────────────────────────────────────
 
+# ── ESL foundations go under ESL Multiple Skills (Sam, 2026-12-10, 7:18 AM PT, issue #4516) ─────────────────
+# "i want all the esl foundations to be multiple skills". His Dec 4 edit merged "ESL - Foundations" into "ESL Multiple
+# Skills 1", so a proposal naming any foundations variant takes "ESL Multiple Skills <level>": the number the proposal
+# names, else 1, in Arabic. Case and punctuation never matter.
+ESL_FOUNDATIONS = re.compile(r"^(?:esl|esol|english as a second language) foundations(?: (\d+|i{1,3}|iv|vi?))?$")
+ESL_MULTIPLE_SKILLS = "ESL Multiple Skills"
+
+
+def esl_foundations_level(t):
+    """The level a proposed title names when it is an ESL foundations variant, else None."""
+    norm = " ".join(re.sub(r"[^a-z0-9]+", " ", (t or "").lower()).split())
+    m = ESL_FOUNDATIONS.match(norm)
+    if not m:
+        return None
+    n = m.group(1)
+    if not n:
+        return 1
+    return int(n) if n.isdigit() else ROMAN[n.upper()]
+
+
 def newest_fold_report(root):
     paths = sorted(glob.glob(os.path.join(root, "kb", "unclassified_fold", "*", "report.json")))
     return load_json(paths[-1], {}) if paths else {}
@@ -821,8 +845,18 @@ def build(root="."):
     # A machine pass never proposes over it; a person reopens it by changing the title on the card or in the List.
     # Every card on the 2026-11-13 build was one of Sam's own saves of that afternoon.
     saved = person_saved(assignments, current, now)
+    esl_new = set()   # proposals an ESL foundations variant became, at a level no live credential names yet
     for raw in list(moves):
         new, why = moves[raw]
+        lvl = esl_foundations_level(new)
+        if lvl is not None:
+            ms = "%s %d" % (ESL_MULTIPLE_SKILLS, lvl)
+            w = "ESL foundations titles go under %s (Sam, 2026-12-10)" % ESL_MULTIPLE_SKILLS
+            if ms not in cr:
+                esl_new.add(ms)
+                w += "; “%s” is a new level, not a live title yet" % ms
+            new, why = ms, why + [(why[0][0] if why else "fold", w)]
+            moves[raw] = (new, why)
         if new == current[raw] or raw in saved or same_decision(new, kept.get(raw) or []):
             del moves[raw]
 
@@ -854,6 +888,8 @@ def build(root="."):
         c["proposed_exists"] = new in cr or new in by_title
         c["proposed_locals"] = len(by_title.get(new, []))
         c["proposed_issuer"] = issuer.get(new, "")
+        if new in esl_new:
+            c["new_level"] = True   # a person sees the ESL Multiple Skills level is new (#4516 ask 6.4)
         c["current_locals"] = under_cur
         c["moves_all"] = len(c["locals"]) == under_cur
         out.append(c)

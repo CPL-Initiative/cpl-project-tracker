@@ -1,8 +1,8 @@
 {
   "_about": "Human curation overlay for the COCI staging KB. Git-canonical and reviewable. Synced from the Supabase kb_curation table by kb/_apply_curation.py, then applied on top of the AI-drafted coci_* files by excel_to_dashboard.py (export_unified_courses) so curation is regen-safe. Keyed by course_id (M-ID / UC cluster / C-ID). Does NOT touch curated common_courses.json / course_crosswalk.json.",
   "_synced_from": "Supabase project hvuwhnbuahrtptokpqfh, table public.kb_curation",
-  "_synced_at": "2026-12-11T02:48:30Z",
-  "count": 31208,
+  "_synced_at": "2026-12-11T19:34:22Z",
+  "count": 31205,
   "curations": {
     "AF M10AA": {
       "merge_into": "AFXX M1001",
@@ -126688,6 +126688,21 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "MUSC M10JL": {
+      "merge_into": "MUSC M1576",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "MUSC M10JM": {
+      "merge_into": "MUSC M1576",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "MUSC M10JN": {
+      "merge_into": "MUSC M1576",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
     "MUSC M1512": {
       "discipline": "Commercial Music",
       "reviewed_by": "trailcrew-ccr3-s112@bot",
@@ -126697,6 +126712,11 @@
       "discipline": "Commercial Music",
       "reviewed_by": "trailcrew-ccr3-s112@bot",
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
+    },
+    "MUSC M1576": {
+      "unified_title": "Introduction to Electro-Acoustic Music",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MUSI M1001": {
       "unified_title": "Voice for Musical Theater 1",
@@ -127018,21 +127038,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "MUSI M10FZ": {
-      "merge_into": "MUSI M1576",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "MUSI M10GA": {
-      "merge_into": "MUSI M1576",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "MUSI M10GE": {
-      "merge_into": "MUSI M1576",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "MUSI M10GF": {
       "merge_into": "MUSI M1577",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -127327,11 +127332,6 @@
       "merge_into": "MUSI M1079",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
-    "MUSI M10QL": {
-      "merge_into": "MUSI M1590",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MUSI M10QM": {
       "merge_into": "MUSI M1231",
@@ -128456,11 +128456,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "MUSI M11MU": {
-      "merge_into": "MUSI M1620",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "MUSI M11NJ": {
       "merge_into": "MUSI M1626",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -129173,11 +129168,6 @@
       "merge_into": "MUSI M1639",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "MUSI M12GY": {
-      "merge_into": "MUSI M1435",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "MUSI M12GZ": {
       "merge_into": "MUSI M1527",
@@ -129936,11 +129926,6 @@
     },
     "MUSI M1575": {
       "unified_title": "Musical Theatre Orchestra 4",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "MUSI M1576": {
-      "unified_title": "Introduction to Electro-Acoustic Music",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },

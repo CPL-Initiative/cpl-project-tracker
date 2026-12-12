@@ -302,46 +302,35 @@
   "credit_courses_under_them": 260,
   "courses_in_folds_of_another_discipline": 125,
   "fates": {
-   "unfold": 80,
+   "unfold": 70,
    "stays": 135,
-   "held": 21,
-   "exempt": 24
+   "exempt": 55
   },
   "reasons": {
    "exempt: C-ID/CCN on the fold": 6,
-   "exempt: pinned ready": 14,
-   "exempt: top-500": 4,
-   "held: top-500 unknown: 11 colleges, not on the known list": 1,
-   "held: top-500 unknown: 12 colleges, not on the known list": 2,
-   "held: top-500 unknown: 13 colleges, not on the known list": 5,
-   "held: top-500 unknown: 14 colleges, not on the known list": 3,
-   "held: top-500 unknown: 15 colleges, not on the known list": 1,
-   "held: top-500 unknown: 24 colleges, not on the known list": 2,
-   "held: top-500 unknown: 5 colleges, not on the known list": 3,
-   "held: top-500 unknown: 6 colleges, not on the known list": 1,
-   "held: top-500 unknown: 7 colleges, not on the known list": 2,
-   "held: top-500 unknown: 8 colleges, not on the known list": 1,
+   "exempt: pinned ready": 5,
+   "exempt: top-500": 44,
    "stays: fold is already Licensed Vocational Nursing": 38,
    "stays: no M-ID": 9,
    "stays: singleton: not in a fold": 88
   },
   "unfold_ops": {
    "whole fold move": 13,
-   "split": 20,
-   "whole move": 10,
-   "unmerge": 22
+   "split": 18,
+   "whole move": 12,
+   "unmerge": 18
   },
-  "merge_pointers_to_drop": 35,
+  "merge_pointers_to_drop": 30,
   "folds_moved_whole": 7,
   "folds_retired": 0,
-  "folds_left_smaller": 38,
+  "folds_left_smaller": 41,
   "references_on_touched_ids": {
-   "articulations": 8,
-   "kb_curation_fields": 70,
-   "merged_into_it": 94,
+   "articulations": 6,
+   "kb_curation_fields": 65,
+   "merged_into_it": 92,
    "promotions": 0,
    "pattern_folds": 0,
-   "blast_radius": 15,
+   "blast_radius": 10,
    "pinned": 0
   },
   "gates": {

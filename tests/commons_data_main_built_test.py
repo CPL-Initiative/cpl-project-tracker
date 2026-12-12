@@ -156,7 +156,8 @@ check("stages the Commons files the cards read, and nothing else",
                               "git add kb/status/commons_data.json", "git add kb/status/priority_items.json",
                               "git add kb/status/local_subject_titles.json", "git add kb/status/held_subject_codes.json",
                               "git add " + " ".join(EXHIBIT_FILES), "git add kb/status/commons.json",
-                              "git add kb/reference/rulings_waiting.json"]), adds)
+                              "git add kb/reference/rulings_waiting.json",
+                              "git add kb/reference/outline_reads_on_branches.json"]), adds)
 ex = re.search(r'EXHIBITS="([^"]*)"', script)
 check("the Exhibits group stages its review files, the credential catalog, the cert links and the side by side",
       ex is not None and ex.group(1).split() == EXHIBIT_FILES, ex and ex.group(1))

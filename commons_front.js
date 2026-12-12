@@ -371,7 +371,17 @@
        any course in its Active programs; null while the live count is unread, which reads TBA. */
     var L = CM.live || D.live || {}, LC = L.basis === "live" && L.state === "read" && L.colleges ? L.colleges : null;
     function none(c) { var r = LC && LC[String(c.id)], o = r && r.outcomes; return !!r && !(o && (o.slo_courses_on_active || o.objective_courses_on_active)); }
-    var nothing = LC ? CM.colleges.filter(none).map(function (c) { return { slug: X.slugOf(c), name: c.name }; }).sort(function (a, b) { return a.name.localeCompare(b.name); }) : null;
+    /* Why a college has nothing loaded, and whether its reads cover only part of its outlines (Sam, 2026-12-10): the
+       builder's cor_needed.outline_reads (kb/_outline_read_state.py), from the reads on main, the load receipts, the
+       generated list of reads on claude/* branches and the sourced partial list. "Read filed, not loaded", "read on a
+       branch, not merged", else the college's COR still needed group; TBA only when the block is missing. */
+    var OR = (D.cor_needed && D.cor_needed.outline_reads && D.cor_needed.outline_reads.colleges) || null, ORN = {};
+    if (OR) Object.keys(OR).forEach(function (k) { if (OR[k] && OR[k].name) ORN[OR[k].name] = OR[k]; });
+    /* Keyed by the builder's college slug (american_river), never this page's name slug; the name is the fallback. */
+    function readOf(c) { return (OR && ((c.slug && OR[c.slug]) || ORN[c.name])) || {}; }
+    function why(c) { var r = readOf(c); return r.words || "reason TBA: the outline read state was not built"; }
+    function partOf(c) { var r = readOf(c); return r.partial && r.partial.words ? r.partial.words : ""; }
+    var nothing = LC ? CM.colleges.filter(none).map(function (c) { return { slug: X.slugOf(c), name: c.name, why: why(c), why_kind: readOf(c).why || "", partial: partOf(c) }; }).sort(function (a, b) { return a.name.localeCompare(b.name); }) : null;
     /* Each college's programs on one named base (spec 4.1, d-data-collection-two-bases-s648): the live read's Active
        programs and Active programs with a complete record where the live count holds the college; otherwise the figure
        it has, labeled with its base and the day its data carries. */
@@ -388,6 +398,7 @@
     var rows = CM.colleges.map(function (c) {
       var pr = progBase(c);
       return { slug: X.slugOf(c), name: c.name, catalog: X.catalogState(CM, c), outline: X.outlineState(CM, c), nothing: LC ? none(c) : false,
+        why: LC && none(c) ? why(c) : "", partial: partOf(c),
         fix: X.stuckFix(c, "catalogs"), year: c.catalog_year || "", programs: pr.n, passing: pr.pass, gap: pr.n != null && pr.pass != null ? pr.n - pr.pass : null,
         progBase: pr.base, progLabel: pr.label };
     }).sort(function (a, b) { return a.name.localeCompare(b.name); });
@@ -4388,7 +4399,10 @@
       var N = C.nothing;
       kids.push(el("div", { cls: "cmf-cview-nothing cmf-land", "data-nothing": String(N.length) }, [
         p([el("strong", { text: "Nothing loaded: " }), plural(N.length, "college has", "colleges have") + " no SLOs and no objectives loaded on any course in its Active programs" + (N.length ? ":" : ".")]),
-        N.length ? el("ul", { cls: "cmf-need-list" }, N.map(function (c) { return el("li", null, [a("#collect/college/" + c.slug, c.name, "cmf-need-t")]); })) : null]));
+        N.length ? el("ul", { cls: "cmf-need-list" }, N.map(function (c) {
+          return el("li", { "data-nothing-why": c.why_kind || "unknown", "data-partial": c.partial ? "yes" : null },
+            [a("#collect/college/" + c.slug, c.name, "cmf-need-t"), ": " + c.why + (c.partial ? "; " + c.partial : "") + "."]);
+        })) : null]));
     }
     if (!C) return kids.concat([p(["TBA: College Data Collection's own lists could not be loaded on this page."])]);
     var pick = barCollege(M), rows = pick ? [pick] : C.rows;
@@ -4402,7 +4416,7 @@
           el("td", { text: r.gap == null ? "TBA" : fmt(r.gap) })]);
       })));
     if (tab === "outlines") kids.push(barTable("Course outlines by college", [["College", "40%"], ["Course outlines", "60%"]],
-      rows.map(function (r) { return el("tr", { "data-college": r.slug }, [name(r), el("td", { text: stateWords(r.outline) + (r.nothing ? "; nothing loaded" : "") })]); })));
+      rows.map(function (r) { return el("tr", { "data-college": r.slug }, [name(r), el("td", { text: stateWords(r.outline) + (r.nothing ? "; nothing loaded: " + r.why : "") + (r.partial ? "; " + r.partial : "") })]); })));
     return kids;
   }
   /* The column names its base: the live read's Active programs complete; a cell on another base says its own. */

@@ -166,8 +166,14 @@ check("skip branch is conditioned on the gate decision (beside its lints shard s
 fanin = job_block("test")
 check("a job named `test` exists (the check the merge doctrine polls)",
       fanin is not None)
-check("`test` needs the gate, the shards, the lints and the fast set",
-      fanin is not None and re.search(r"needs:\s*\[gate, suite, lints, fast\]", fanin))
+check("`test` needs the gate, the shards, the lints, the fast set and the Pages size check",
+      fanin is not None and re.search(r"needs:\s*\[gate, suite, lints, fast, pages_size\]", fanin))
+# The Pages size check (COBIx's Dec 10 audit, fix 5): its own job, outside carry mode, and the fan-in reads it.
+pages_job = job_block("pages_size")
+check("a `pages_size` job runs scripts/pages_size_check.sh at 900 MB outside carry mode",
+      pages_job is not None and "if: needs.gate.outputs.mode != 'carry'" in pages_job
+      and "bash scripts/pages_size_check.sh 900" in pages_job)
+check("the fan-in reads the Pages size check's result", fanin is not None and "needs.pages_size.result" in fanin)
 # The fast/full split (S759, 2026-12-01): the lints and the shards run only in full mode, the `fast` job only in
 # fast mode, and nothing in carry mode (a head that only merged main into a head whose test passed). The fan-in
 # reads the mode, so a fast run never passes without its fast job and a full run never passes without its lints.
@@ -220,12 +226,28 @@ gate = job_block("gate") or ""
 check("a scheduled or workflow_run run skips a head that already passed",
       "--commit \"$GITHUB_SHA\"" in gate and "--status success" in gate
       and "actions: read" in gate)
-check("a push to main is never canceled by a later one (concurrency keys main on the SHA)",
-      "cancel-in-progress: ${{ github.event_name == 'pull_request' }}" in yaml_only)
+# Superseded main runs (Sam, 2026-12-10, 5:38 PM PT): main pushes share one group, so a newer push replaces the
+# WAITING main run and only the newest waiting main commit runs; cancel-in-progress stays false for a push, so the
+# main run in progress always finishes. PR runs keep their per-PR group; every other event keeps a group per SHA.
+conc = re.search(r"^concurrency:\n((?:  .*\n)+)", yaml_only, re.M)
+conc = conc.group(1) if conc else ""
+grp = re.search(r"^  group: (.*)$", conc, re.M)
+grp = grp.group(1) if grp else ""
+check("the main run in progress is never canceled (cancel-in-progress only on a pull_request)",
+      "  cancel-in-progress: ${{ github.event_name == 'pull_request' }}\n" in conc)
+check("main pushes share one group (`-main`): a newer push replaces the waiting main run",
+      "(github.event_name == 'push' && github.ref == 'refs/heads/main') && 'main'" in grp)
+check("PR runs keep the per-PR group, and every other event a group per SHA",
+      "|| (github.event.pull_request.number || github.sha)" in grp and grp.startswith("${{ github.workflow }}-"))
+check("the header states the rule (newest waiting main commit, in-progress run kept)",
+      "Sam, 2026-12-10, 5:38 PM PT" in workflow_text and "its run has to finish" not in workflow_text)
 watch = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".github",
                           "workflows", "workflow-failure-watch.yml"), encoding="utf-8").read()
 check("a red run started by the nightly alerts (failure watch accepts workflow_run on main)",
       "github.event.workflow_run.event == 'workflow_run' && github.event.workflow_run.head_branch == 'main'" in watch)
+_alert = re.search(r"^ *(failure\|[^)]*)\)", watch, re.M)
+check("a superseded main run (`cancelled`) raises no failure alert",
+      _alert is not None and "cancelled" not in _alert.group(1))
 
 failed = 0
 for name, ok in results:

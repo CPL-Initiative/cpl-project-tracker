@@ -209,6 +209,10 @@ check(not any(tuple(m["key"].split(":", 1)[1].split("|")[:2]) in stay for m in r
       "the VNRS rows APPROVED_MOVES.md keeps in place get no row")
 check(fwd.count("|credit', 'subject_decision', '") + fwd.count("|whole', 'subject_decision', '") == 25 and fwd.count('"common_code":"VNRS"') == 25,
       "the VNRS forward file lists 25 rows, each moving to VNRS")
+check("-- Crafton Hills College VNUR/N (Vocational Nursing (Noncredit)) is a noncredit local code of its own\n"
+      "-- (common code before: none), so it files whole" in fwd.split("\ninsert into", 1)[0]
+      and "('SUBJ:crafton_hills|VNUR/N|whole', 'subject_decision'" in fwd,
+      "the VNRS header says why Crafton Hills VNUR/N files whole (no common code to be a band of; COBIx on #4579)")
 
 print("\n%d checks, %d failed" % (n[0], len(failures)))
 sys.exit(1 if failures else 0)

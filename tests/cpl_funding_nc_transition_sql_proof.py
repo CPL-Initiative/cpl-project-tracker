@@ -47,6 +47,9 @@ M = _load("supabase_migrate", "scripts/supabase_migrate.py")
 FORWARD_REL = "kb/migrations/2026-12-10_s791_funding_nc_transition.sql"
 ROLLBACK_REL = "kb/migrations/2026-12-10_s791_funding_nc_transition_rollback.sql"
 FORWARD = os.path.join(ROOT, FORWARD_REL)
+# #4510 PR 3 (S792): the stamp trigger pins requested_at on UPDATE too (COBIx's carried note on #4536 and #4538).
+PIN_REL = "kb/migrations/2026-12-10_s792_funding_nc_transition_pin_requested_at.sql"
+PIN_BACK_REL = "kb/migrations/2026-12-10_s792_funding_nc_transition_pin_requested_at_rollback.sql"
 ROLLBACK = os.path.join(ROOT, ROLLBACK_REL)
 T = "public.cpl_funding_nc_transition"
 PUBLIC_COLS = ["id", "college", "kind", "status", "requested_at", "reviewed_at"]
@@ -151,7 +154,12 @@ def run_file(c, path, rel, version):
 def static_checks():
     fwd = open(FORWARD, encoding="utf-8").read()
     rb = open(ROLLBACK, encoding="utf-8").read()
-    for name, sql in (("forward", fwd), ("rollback", rb)):
+    pin = open(os.path.join(ROOT, PIN_REL), encoding="utf-8").read()
+    pin_rb = open(os.path.join(ROOT, PIN_BACK_REL), encoding="utf-8").read()
+    check("the S792 pin keeps requested_at on UPDATE; its rollback restores the S791 body",
+          "new.requested_at := old.requested_at;" in pin and "old.requested_at" not in pin_rb
+          and "revoke all on function public.cpl_funding_nc_transition_stamp() from public, anon, authenticated;" in pin)
+    for name, sql in (("forward", fwd), ("rollback", rb), ("S792 pin", pin), ("S792 pin rollback", pin_rb)):
         rows, _, why = M.declarations(sql)
         check("the %s file reads for the runner: no declared writes, no transaction control" % name,
               why is None and not rows and M.transaction_control(sql) is None, why)
@@ -288,6 +296,23 @@ def db_checks(c):
     check("a reviewer can delete", ok and out == "4", out + err)
     ok, _, err = c.psql(insert(COURSE, status="confirmed", source="reviewer"), REVIEWER)
     check("a reviewer can record a commitment on a college's behalf", ok, err)
+
+    # ── S792: requested_at is pinned on UPDATE for every writer ──
+    ok, _, err = run_file(c, os.path.join(ROOT, PIN_REL), PIN_REL, "20261210200150")
+    check("the S792 pin applies through the runner's nets", ok, err[-600:])
+    # The D row goes rejected and back to confirmed with a back-dated requested_at each time: the view is unchanged.
+    ok, _, err = c.psql("update %s set requested_at = '2026-01-01T00:00:00Z', status = 'rejected' where kind = 'other'; "
+                        "update %s set requested_at = '2026-01-01T00:00:00Z', status = 'confirmed' where kind = 'other';"
+                        % (T, T), REVIEWER)
+    ok2, out, _ = c.psql("select count(*) from %s where requested_at < now() - interval '1 hour';" % T)
+    ok3, out3, _ = c.psql("select coalesce(reviewed_by, '') from %s where kind = 'other' and status = 'confirmed';" % T)
+    check("a reviewer's UPDATE cannot rewrite requested_at, and the review stamp still lands",
+          ok and ok2 and out == "0" and out3 == "Reviewer@Example.org", out + "|" + out3 + err)
+    ok, _, err = run_file(c, os.path.join(ROOT, PIN_BACK_REL), PIN_BACK_REL, "20261210200160")
+    ok2, out, _ = c.psql("select count(*) from %s;" % T)
+    check("the S792 pin's rollback applies and keeps every row", ok and out == "5", out + err[-400:])
+    ok, _, err = run_file(c, os.path.join(ROOT, PIN_REL), PIN_REL, "20261210200170")
+    check("the S792 pin re-applies after its rollback", ok, err[-600:])
 
     # ── function closure ──
     ok, out, err = c.psql("select has_function_privilege('anon', 'public.cpl_funding_nc_transition_review()', 'execute'), "

@@ -79,13 +79,19 @@ jobs:
       # A red main is a stop (S759, 2026-12-01, in session: "While main's JS tests are red, the next queue run fixes
       # main first, before opening new load PRs"). A dry run opens a wave's load PR, so it refuses while main's last
       # full JS tests run failed; the load of a wave PR already open is not held here.
+      # It reads main's newest FINISHED FULL run, as scripts/cobix_merge.py main_is_red does (Sam, 2026-12-10,
+      # 5:38 PM PT): main pushes share one concurrency group, so a newer push replaces a waiting run, which ends
+      # `cancelled`. A queued or in-progress run, and a canceled run with a newer main run above it, are passed over.
       - name: Refuse while main's JS tests are red
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/js-tests.yml/runs?branch=main&status=completed&per_page=10" \
-                   --jq '[.workflow_runs[] | select(.event != "pull_request")][0] | "\(.conclusion) \(.head_sha) \(.html_url)"')
+          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/js-tests.yml/runs?branch=main&per_page=30" \
+                   --jq '[.workflow_runs[] | select(.event != "pull_request")] as $r
+                         | [range(0; $r | length) as $i | $r[$i]
+                            | select(.status == "completed" and (.conclusion != "cancelled" or $i == 0))][0]
+                         | "\(.conclusion) \(.head_sha) \(.html_url)"')
           echo "main's last full JS tests run: $last"
           # Only a success is green: a cancelled or timed-out last run is not (COBIx on #4043, finding 2).
           case "$last" in

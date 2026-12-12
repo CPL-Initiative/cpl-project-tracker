@@ -459,10 +459,13 @@
      role asks nothing of the team: the condition is already met. */
   function ncMet(r) { return !!(r.nc && (r.nc.standing || r.nc.lead)); }
   function ncWaiting(r) { return !!(r.nc && r.nc.waiting && !r.nc.lead); }
+  // The Priority 2 attestation (S795), its own kind: reviewed and counted apart from the Lead. It holds no stage.
+  function p2Waiting(r) { return !!(r.p2 && r.p2.waiting); }
   function waitingKinds(r) {
     var k = [];
     if (r.part.waiting) k.push("part");
     if (ncWaiting(r)) k.push("nc");
+    if (p2Waiting(r)) k.push("p2");
     return k;
   }
   /* THE SEVEN STAGES (Malone, 2026-11-13: "Ideally, it would be clean and sequential"; his D1 to D5 answers the same
@@ -649,6 +652,7 @@
     var p = [];
     if (r.part.waiting) p.push(["ask", "Confirmation waiting"]);
     if (ncWaiting(r)) p.push(["ask", "NC attestation waiting"]);
+    if (p2Waiting(r)) p.push(["ask", "Priority 2 attestation waiting"]);
     var du = dueOf(r);
     if (du && du.follow_up_on <= today()) p.push(["ask", "Follow-up due"]);
     var sg = STAGES[stageNum(r) - 1];
@@ -658,6 +662,7 @@
     // Every badge kept (Malone, 2026-11-10): what the noncredit share still lacks, what was accepted, when the nudge went.
     if (r.nc && r.nc.standing) p.push(["", "Attestation accepted"]);
     else if (r.nc && !ncMet(r) && !ncWaiting(r)) p.push(["", "No Noncredit CPL Lead"]);
+    if (r.p2 && r.p2.standing) p.push(["", "Priority 2 attested"]);
     var ns = !r.part.confirmed && !r.part.waiting ? lastSent(r, "nudge") : null;
     if (ns && ns.created_at) p.push(["", "Nudged " + shortDate(ns.created_at)]);
     return p;
@@ -665,7 +670,7 @@
   function ageOf(r) {
     var w = waitingKinds(r);
     if (w.length) {
-      var at = w[0] === "part" ? r.part.at : r.nc.at, d = daysSince(at);
+      var at = w[0] === "part" ? r.part.at : w[0] === "p2" ? r.p2.at : r.nc.at, d = daysSince(at);
       return { t: at ? "Waiting since " + shortDate(at) : "Waiting", over: d != null && d >= 2 };
     }
     var du = dueOf(r);
@@ -695,6 +700,8 @@
   // confirmed but we don't actually know for sure that email went out").
   VIEWS.emails = { g: "look", label: "Email record (who accepted, what was sent)", show: "in the email record",
     keep: function (r) { return r.part.confirmed || !!(r.nc && r.nc.standing) || logFor(r.key).some(function (x) { return x.kind === "email"; }); } };
+  // Priority 2 attestations, their own kind (S795): the ones waiting for a review, counted apart from the stages.
+  VIEWS.p2 = { g: "look", label: "Priority 2 attestations to review", show: "with a Priority 2 attestation to review", keep: p2Waiting };
   VIEWS.all = { g: "look", label: "All institutions", show: "institutions", keep: function () { return true; } };
   // The groups a list draws: Every stage by stage; a stage by what the team does; a look-up list as one.
   var SUB_LABEL = { review: "To review", send: "To send or follow up", wait: "Waiting on the college", done: "Done" };
@@ -776,6 +783,22 @@
             d: q.ctx ? "Not a MAP user at the college and not on its landing page." : "The requester context has not loaded." });
       return { kind: "Participation confirmation", low: "participation confirmation", items: items };
     }
+    if (kind === "p2") {
+      var b = r.req && r.req.p2;
+      if (!b) return null;
+      items.push({ t: "Sent from the college's or district's email domain", s: "form", d: (domainOf(b.attestor_email) || "The address") + ", checked by the form when it was sent." });
+      items.push(b.attestor_title && b.attestor_title !== "Other"
+        ? { t: "Sent by a senior administrator", s: "meets", d: "Title given: " + titleLabel(S.ncTitles, b.attestor_title) + "." }
+        : { t: "Sent by a senior administrator", s: "check", d: "Title given: " + titleLabel(S.ncTitles, b.attestor_title) +
+            (b.titleText ? ", written by the sender as " + b.titleText + ". Confirm that role is a senior administrator before you accept."
+              : ". Confirm the sender's role before you accept.") });
+      items.push({ t: "The award carries a noncredit share", s: "meets", d: "Yes." });
+      items.push({ t: "The college confirmed its commitment within the funding period", s: "form", d: "Required by the form." });
+      items.push({ t: "The description shows noncredit to credit CPL transition support", s: "check",
+        d: b.p2_description ? "Given: " + b.p2_description : "Left blank." });
+      return { kind: "Priority 2 attestation" + (r.p2 && r.p2.fy ? ", " + r.p2.fy : ""),
+        low: "Priority 2 attestation" + (r.p2 && r.p2.fy ? ", " + r.p2.fy : ""), items: items };
+    }
     var a = r.req && r.req.nc;
     if (!a) return null;
     items.push({ t: "Sent from the college's or district's email domain", s: "form", d: (domainOf(a.attestor_email) || "The address") + ", checked by the form when it was sent." });
@@ -793,8 +816,8 @@
       ? { t: "The Lead is published on the college's CPL landing page", s: "fails", n: "the Noncredit CPL Lead is not yet published on the college's CPL landing page",
           d: "The landing page does not list the Lead by name." }
       : { t: "The Lead is published on the college's CPL landing page", s: "check", d: "Show the landing page here and match the Lead's name." });
-    items.push({ t: "The Lead's assignment gives time for the work", s: "check", d: a.lead_assignment ? "Given: " + a.lead_assignment + "." : "Not given." });
-    items.push({ t: "The Lead meets regularly with credit CPL colleagues", s: "check", d: a.lead_meets ? "Given: " + a.lead_meets + "." : "Not given." });
+    items.push({ t: "The Lead's assignment gives time for the work", s: "check", d: a.lead_assignment ? "Given: " + a.lead_assignment + "." : "Left blank." });
+    items.push({ t: "The Lead meets regularly with credit CPL colleagues", s: "check", d: a.lead_meets ? "Given: " + a.lead_meets + "." : "Left blank." });
     return { kind: "Noncredit CPL Lead attestation" + (r.nc && r.nc.fy ? ", " + r.nc.fy : ""),
       low: "Noncredit CPL Lead attestation" + (r.nc && r.nc.fy ? ", " + r.nc.fy : ""),
       note: r.part.confirmed ? "" : "The college has not yet confirmed participation; the noncredit share also waits on that confirmation.",
@@ -808,6 +831,7 @@
   // The minimum condition a review settles, in the funding tab's own words, so the review and the conditions table agree.
   function settlesWords(r, kind) {
     if (kind === "nc") return "Accepting this meets the Noncredit CPL Lead condition, which holds the noncredit share of the award.";
+    if (kind === "p2") return "Accepting this records the college's Priority 2 attestation; it does not hold the noncredit share.";
     var c = r.conds.filter(function (x) { return x.kind === "part"; })[0];
     return "Accepting this meets the minimum condition" + (c && c.label ? ": " + c.label.replace(/[.\s]+$/, "") + "." : " for the participation confirmation.");
   }
@@ -1045,6 +1069,10 @@
           : ncWaiting(r) ? "The attestation has waited since " + (shortDate(r.nc.at) || "it was sent") + "."
           : r.nc.leadNear ? "The MAP landing page lists a close title. Ask the college to use the Noncredit CPL Lead role." : "Not yet in MAP, and not yet attested.",
         stWord(ncMet(r), false, ncWaiting(r)), stepWord(ncMet(r), false, ncWaiting(r), true)) : "") +
+      // Priority 2 (S795), its own row: attested on the funding page, reviewed here, holding no share.
+      (r.p2 ? rowOfCond("Priority 2", r.p2.standing ? "Attested" + (r.p2.fy ? " for " + r.p2.fy : "") + "."
+          : p2Waiting(r) ? "The attestation has waited since " + (shortDate(r.p2.at) || "it was sent") + "." : "Attestation pending.",
+        stWord(!!r.p2.standing, false, p2Waiting(r)), stepWord(!!r.p2.standing, false, p2Waiting(r), true)) : "") +
       "</tbody></table></div>";
     var nc = "";
     // Recommended action (Malone, 2026-11-10): one reason, one sentence of why, and the one thing to do next.
@@ -2157,7 +2185,7 @@
        with the re-read, so a refused save (an expired session, RLS) leaves csm_log, the message and the email untouched. */
     var p = f.act(name, kind, r.key);
     if (!p) return;
-    var what = kind === "nc" ? "noncredit attestation" : "participation confirmation";
+    var what = kind === "nc" ? "noncredit attestation" : kind === "p2" ? "Priority 2 attestation" : "participation confirmation";
     var writes = name === "accept" || name === "deny";
     var role = String((state.roles || {})[gid(r.key, kind)] || "").trim().slice(0, 120);
     if (writes) say(name === "accept" ? "Saving the acceptance…" : "Saving the denial…");

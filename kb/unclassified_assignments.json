@@ -1,7 +1,7 @@
 {
   "_about": "CER unclassified-triage assignments synced from Supabase kb_curation (_UNCLASSIFIED::<raw_title> namespace). Each entry assigns a raw MAP exhibit title a unified credential title (+ optional issuer). RECORDED here for durability/review; the fold into kb/unified_titles.json + kb/credentials.json is PR-3 (dry-run-first, since it mutates the curated credential KB).",
   "_synced_from": "Supabase project hvuwhnbuahrtptokpqfh, table public.kb_curation",
-  "_synced_at": "2026-12-08T21:39:28Z",
+  "_synced_at": "2026-12-11T19:34:26Z",
   "count": 3167,
   "assignments": {
     "1st Receiver Ops & Decon": {
@@ -4132,9 +4132,10 @@
     },
     "ASF 003: Agriculture Safety": {
       "issuing_agency": "California Community Colleges",
-      "reviewed_by": "cer-procedure-course-identity@bot",
-      "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
-      "unified_title": "Agriculture Safety"
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-10T15:17:00+00:00",
+      "unified_title": "Agriculture Safety",
+      "supersedes": "Agricultural Safety"
     },
     "ASF 004: Equipment Operation, Configuration and Troubleshooting": {
       "issuing_agency": "California Community Colleges",
@@ -8463,8 +8464,8 @@
     "Completion of ESLN 310C": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "slee@cccco.edu",
-      "reviewed_at": "2026-11-22T15:18:06.616611+00:00",
-      "unified_title": "ESL - Foundations"
+      "reviewed_at": "2026-12-10T15:18:00+00:00",
+      "unified_title": "ESL Multiple Skills 1"
     },
     "Computer Aided Drafting 2A & 2B HS-CNUSD": {
       "issuing_agency": "Corona-Norco Unified School District (CNUSD)",
@@ -10040,9 +10041,9 @@
     },
     "ESLN 309A": {
       "issuing_agency": "California Community Colleges",
-      "reviewed_by": "cer-procedure-course-identity@bot",
-      "reviewed_at": "2026-11-21T15:42:56.294188+00:00",
-      "unified_title": "ESL - Foundations"
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-10T15:18:00+00:00",
+      "unified_title": "ESL Multiple Skills 1"
     },
     "ESLN 310A": {
       "issuing_agency": "California Community Colleges",
@@ -10060,9 +10061,10 @@
     },
     "ESOL 570 Accelerated Academic English for Nonnative Speakers III (Non-credit version for ESOL 70)": {
       "issuing_agency": "California Community Colleges",
-      "reviewed_by": "cer-procedure-course-identity@bot",
-      "reviewed_at": "2026-12-08T19:51:55.387707+00:00",
-      "unified_title": "Accelerated Academic English for Nonnative Speakers III"
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-10T15:17:00+00:00",
+      "unified_title": "Accelerated Academic English for Nonnative Speakers 3",
+      "supersedes": "Accelerated Academic English for Nonnative Speakers III"
     },
     "ESRI Technical Certification - GEOG 025": {
       "issuing_agency": "Esri (Environmental Systems Research Institute)",
@@ -19030,6 +19032,9 @@
     }
   },
   "sweep_kept": {
+    "AI-1 and AI-3 Portfolio Review KG 11/23/26": [
+      "Artificial Intelligence"
+    ],
     "AUTO 61A-Automotive Brake Systems-Credit by Exam": [
       "Brakes (ASE A5)"
     ],
@@ -19057,8 +19062,17 @@
     "Brakes - Credit by Exam (ATEC 14 )": [
       "Brakes (ASE A5)"
     ],
+    "Creating Accessible Documents": [
+      "Creating Accessible Documents"
+    ],
+    "Creating Accessible Media": [
+      "Creating Accessible Media"
+    ],
     "Credit by Exam AUTO 106 Automotive Brake System": [
       "Brakes (ASE A5)"
+    ],
+    "ESLN 309A": [
+      "ESL - Foundations"
     ],
     "Engine Performance": [
       "Engine Performance (ASE A8)"

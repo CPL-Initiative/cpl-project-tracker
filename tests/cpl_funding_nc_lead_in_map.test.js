@@ -32,7 +32,7 @@ const WS = fs.readFileSync(path.join(ROOT, "csm_workspace.js"), "utf8");
 const OUTCOMES = { ncLane: "outcomes", ncOutcomes: { "1": [
   { key: "exh", title: "Exhibits built or adopted", share: 0.5, goals: ["A"], unit_word: "exhibits", metric: "Exhibits", metric_src: "nc_exh",
     target_rule: { kind: "pct_floor_cap", of: "nc_cdcp", pct: 0.05, floor: 2, cap: 10 } },
-  { key: "course", title: "A noncredit CPL course", share: 0.5, goals: ["A"], unit_word: "courses", metric: "A course", metric_src: "nc_course",
+  { key: "course", title: "A noncredit CPL course", share: 0.5, goals: ["A"], unit_word: "courses", metric: "A course", metric_src: "nc_transition",
     target_rule: { kind: "fixed", n: 1 } }] } };
 const ROW = (college, o) => Object.assign({ college, has_coordinator: true, has_primary_contact: true, has_landing_page: true }, o || {});
 const nc = (T, name, kind) => T._conditions(name).ncItems.find((i) => i.kind === kind);
@@ -87,7 +87,9 @@ function make(elig) {
     return det ? det.textContent.replace(/\s+/g, " ") : "";
   };
   const laney = open("Laney");
-  check("5b: the condition's words say the lead is in MAP", /Noncredit CPL Lead in MAP/.test(laney));
+  // Sam's mock, 2026-12-11: the item reads on file, as the CPL Coordinator's does, and its line says MAP lists the lead.
+  check("5b: the condition's words say the lead is on file and listed in MAP",
+    /Noncredit Lead on file/.test(laney) && /Noncredit CPL Lead: listed in MAP/.test(laney));
 }
 {
   // A scenario that also shows the strike-team condition: the role meets it too (Sam, 2026-11-10).
@@ -109,7 +111,7 @@ function make(elig) {
   r.querySelector(".cplfund-caret").dispatchEvent(new window.Event("click", { bubbles: true }));
   const det = doc.querySelector("tr.cplfund-detail");
   check("5c: the strike-team condition's words say the lead is in MAP, and nothing reads not yet on file",
-    !!det && (det.textContent.match(/Noncredit CPL Lead in MAP/g) || []).length === 2 &&
+    !!det && (det.textContent.match(/Noncredit CPL Lead in MAP/g) || []).length === 1 && /Noncredit Lead on file/.test(det.textContent) &&
     !/Strike-team attestation not yet on file/.test(det.textContent));
 }
 
@@ -152,7 +154,9 @@ function make(elig) {
     return det && det.classList.contains("cplfund-detail") ? det : null;
   };
   const laney = open("Laney");
-  check("6d: a college with the role is offered no attestation form", !!laney && !laney.querySelector("[data-ncattestopen]"));
+  // Since Sam's mock (2026-12-11) the attestation serves Priority 2, so the role in MAP no longer stands in for it.
+  check("6d: a college with the role is still offered the Priority 2 attestation", !!laney &&
+    !!laney.querySelector("[data-ncattestopen]") && laney.querySelector("[data-ncattestopen]").textContent === "Attest for Priority 2");
   const alameda = open("Alameda");
   check("6e: a college without it still is", !!alameda && !!alameda.querySelector("[data-ncattestopen]"));
 }

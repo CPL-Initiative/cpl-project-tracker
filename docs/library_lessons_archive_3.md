@@ -629,3 +629,13 @@ stood: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved
   Module*, pictures 25% smaller); pictures 4, 5 and 14 show names or emails and need covering before it publishes. IACA's
   `regen` (`iaca-mvpmcjyl`, Crystal Nasio) waits on her file, a SharePoint deck a session cannot read. ELL IET reads
   33,971 of Sierra's 34,000 characters. The paragraph as it stood: lessons, *Moved from the lane (S650 checkpoint)*.
+
+## Moved from the lane (S792 checkpoint 2, 2026-12-11)
+
+**S791 (2026-12-10).** **Merged:** #4523 (a new piece drafts whole, a part at a time, with a time-left bar; its
+
+## Moved from the lane (S792 checkpoint 2, the #3600 and #3560 lines)
+
+**#3600 (S690, `9fc88a07`): the check line stays out of the reading text and out of new pieces** (the paragraph as it stood: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S736 checkpoint)*). **Not deployed:** `cpl-chat-deploy.yml` for `cpl-chat` and `library-revise-draft` waits for a plain session.
+
+**NEXT (#3560):** deploy #3600 (a plain session); read the failing piece's findings on its card; then part 4 (Publish all, Add existing, redraft and republish), then part 3 (the progress bar). A plain session's work; conductor runs stay on collection.

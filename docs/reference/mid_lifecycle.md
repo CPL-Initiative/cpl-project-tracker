@@ -670,13 +670,17 @@ code only drops its merge pointer. Old ids alias, are never reused, and an empti
 re-mint: the top-500 (567-id union), the pinned-ready 564 (`kb/reference/mapped_mids.json`) and any fold carrying a
 C-ID or CCN (`kb/promotions.json`, `kb/reference/cid_pattern_folds.json`, a member's own C-ID/CCN). Held: WEXP folds
 (the WEXP holds), held courses, a merge a person made, and a fold of five or more colleges whose top-500 standing the
-known list (`kb/reference/top500_union_567_known_2026-12-10.json`) cannot settle. Local subject codes never change.
+union list cannot settle; since S793 the list is the full union (`kb/reference/top500_union_567_full_2026-12-11.json`,
+all 567 plus every other catalog M-ID), so none holds for that reason. Local subject codes never change.
 **The marker:** the pulled course's minted record (`coci_minted_courses.json` or `coci_minted_singletons.json`)
 carries `"awaiting_remint": {"since", "rule", "scope", "from_mid", "from_fold"}` until the full re-mint on collected
 SLOs and objectives; the record key is the smallest field the model holds, and nothing else reads it yet (Clarity
 owns its display). Tool: `kb/_subject_unfold.py --subject <MUSC|VNRS|ACCT>` writes the code-move migration trio and
 the dry run under `kb/subject_unfold_out/<date>/<subject>/`; the apply is a follow-up PR per subject, after review and
-a fresh read, under the playbook above.
+a fresh read, under the playbook above. **MUSC applied (S793, 2026-12-11):** `--apply --fresh-read live.json`
+(`kb/_subject_unfold_apply.py`) re-keyed the 24 unfolds only (9 whole moves, 13 splits, stamp `_subject_unfold_from`),
+registered `kb/subject_unfold_out/2026-12-11/musc/alias_map.json` in ALIAS_MAPS, and drops the 3 bot pointers through
+`kb/migrations/2026-12-11_s793_subjects_musc_unfold_pointers.sql`, which applies BEFORE `supabase-rekey.yml`.
 
 
 ## Moved from CLAUDE.md (S760, 2026-12-01)

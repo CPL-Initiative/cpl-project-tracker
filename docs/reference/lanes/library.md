@@ -1,7 +1,7 @@
 ---
 title: "Library / where decks, films and documents live — lane state"
 created: 2026-10-05
-updated: 2026-12-10
+updated: 2026-12-11
 tags: [reference, roadmap-lane, library, drive, deliverables]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -24,16 +24,13 @@ change except the replace step: the gold view tabs, one 13px size, Find a docume
 the Public tag, the bottom bar with Copy link, the Publish step on `cpl_library_set_public()`, and Ask a session to
 redraft. Replace with a new version opens a panel that says the step ships in PR B, which holds the database work.
 
-**S791 (2026-12-10).** **Merged:** #4523 (a new piece drafts whole, a part at a time, with a time-left bar; its
+**S792 (2026-12-10).** **Merged:** #4546 (#4501 piece 1: the blue wash and one filled button per step on Add; guard `tests/library_add_wash_buttons.test.js`) and #4553 (one drafting bar for a piece that drafts in parts; Copy link copies `#library/piece/<id>`, which opens that exact piece, and a sign-in returns to it). From S791: #4523, #4543 and #4531 (the private `cpl-library` bucket, build step 1 below). **#4477 step (2):** the drop saves to the bucket. **Open from S786 to S789:** Sam's magic-link browser check (#4441); the Cerritos record's public summary and Publish (#4440); the ELL record's `public_topics`; Kristen's Student Portal Guide 2027 as a Library web page (#4477).
 deploy run by COBIx), #4543 (COBIx's #4523 note, fix 1: a new piece that names an earlier draft drafts in parts from
 the starter, never down the edit path) and #4531 (build step 1 below: the private `cpl-library` bucket, 50 MB, its
 read, add and change policies on the team phrase or a reviewer, no delete, home value `library`; applied through MCP).
-**NEXT:** dispatch `cpl-chat-deploy.yml` `function=library-revise-draft confirm=DEPLOY` for #4543 (S791's deploy was
-denied, so COBIx or Sam runs it), then Sam retries The New Exhibit Module Training Guide. **The redesign (#4501):**
-piece 1, the blue wash and one filled button per step on Add, merged 2026-12-10 23:51Z (#4546, `73f742be`; guard
-`tests/library_add_wash_buttons.test.js`); answer COBIx's question on #4523 (comment 7596691322) with it if not yet
-answered; then the next pieces in the issue's order (full-width bottom sections, the hero after COBIx's assets, topic chips with a new shared table and its
-governance entry first). **#4477 step (2):** the drop saves to the bucket. **Open from S786 to S789:** Sam's
+**DECIDED (Sam, S795, 2026-12-11, in session): the hero with mini stories is the rule for every view with a hero.** *"Looks so great with the mini stories in the hero. Let's make that the rule for all the views with the hero"*: the My CPL Story photo cycling with the story (name, caption, quote) set tight against it and the signature on the photo's lower edge, as in the Team Library mock (https://claude.ai/artifact/En9d8rhoLNRJ8Ar4Z8HLQV; source `CPLBrain/decision-sheets/20261211_library_redesign_piece2_full_width_mock.html`). Read as settling the signature on the photo, replacing #4501 ruling 3 (*"always on the wash, never on a photo"*); Sam may revise. Each hero view converts at its build; check every photo for a face under the signature (only 2 of 37 checked). Long-piece revise drafting works (Sam, 2026-12-11: *"the long piece is working now"*).
+
+**NEXT:** build the Team Library mock into the Library tab (#4501): the title Team Library; the hero with mini stories; full-width bottom sections; sortable list columns; one Details section (editable in place, Save with Your name; reword the three Edit details mentions); Clear filters; a one-sentence explanation on every button; each row's Sierra keywords (`cpl_library.public_topics`) with Edit keywords after the label; Open, Take off the Public Library and Replace file on one row, with an In the Public Library or Team only tag. Then topic chips (a new shared table and its governance entry first). **#4477 step (2):** the drop saves to the bucket. **Open from S786 to S789:** Sam's
 magic-link browser check (#4441); the Cerritos record's public summary and Publish (#4440); the ELL record's
 `public_topics`, Sam's in the Library tab; Kristen's Student Portal Guide 2027 as a Library web page (#4477). The
 S789 paragraph and the Showcase pages (LIVE S780; NEXT the trades' top-program units, blocked until
@@ -55,9 +52,7 @@ Public Library* form, which #3865 prefills from the internal summary.
 
 **LIVE: the publishing model and the check run (#3560 parts 1 and 2; #3572, #3577, #3581):** a listing needs a passing check at the page's current version key and url; the paragraph as it stood, with its DECIDED lines and guards: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S744 checkpoint)*.
 
-**#3600 (S690, `9fc88a07`): the check line stays out of the reading text and out of new pieces** (the paragraph as it stood: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S736 checkpoint)*). **Not deployed:** `cpl-chat-deploy.yml` for `cpl-chat` and `library-revise-draft` waits for a plain session.
-
-**NEXT (#3560):** deploy #3600 (a plain session); read the failing piece's findings on its card; then part 4 (Publish all, Add existing, redraft and republish), then part 3 (the progress bar). A plain session's work; conductor runs stay on collection.
+**#3600 and the #3560 NEXT (S690):** the two paragraphs as they stood, verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S792 checkpoint 2)*.
 
 ✅ **The tab is built** (`library.js`, under *Sierra & Team Tools*, 2026-10-05): it reads `cpl_library` live behind the team phrase; Add, File it, Edit and Retire write to the table, nothing deletes, and a trigger files every prior row in `cpl_library_history`. Schema `kb/supabase_cpl_library.sql`; test `tests/library.test.js`. The paragraph as it stood: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S690 checkpoint)*.
 

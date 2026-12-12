@@ -261,9 +261,10 @@ block("(3d)", function () {
     check("(3d) the card offers Publish", !!(acts && acts.querySelector('[data-barpub="r1"]')) && /^Publish\b/.test(acts.querySelector('[data-barpub="r1"]').textContent));
     click(m.w, acts.querySelector('[data-barpub="r1"]'));
     check("(3d) Publish opens the Publish step in the bar", !!m.root.querySelector('#lib-bar [data-barpubform="r1"]'));
-    if (!m.root.querySelector('[data-edittop="r1"]')) click(m.w, m.root.querySelector('[data-toggle="r1"]'));
-    click(m.w, m.root.querySelector('[data-edittop="r1"]'));
-    check("(3d) Edit opens the edit form under the card", !!m.root.querySelector('[data-editform="r1"]'));
+    // The Team Library mock (2026-12-11): one Details section holds the record's fields, edited in place.
+    click(m.w, m.root.querySelector("#lib-bar [data-barclose]"));
+    click(m.w, m.root.querySelector('[data-baropen="r1"]'));
+    check("(3d) Open shows the record's fields in the one Details section", !!m.root.querySelector('#lib-bar form.lib-detform[data-editform="r1"]'));
   });
 });
 

@@ -52,6 +52,8 @@ def load(p):
 rows = B.read_rows()
 plan = load(B.OUT)
 m = {r["title_today"]: r["final_title"] for r in rows}
+# title_today -> the final title this plan gave it, where a later ruling of Sam's reversed it.
+LATER_RULINGS = {"Agriculture Safety": "Agricultural Safety"}
 
 # ── The file and the plan ──
 check(len(rows) == 557 and len(m) == 557, "the CSV has 557 rows and no title_today repeats")
@@ -93,7 +95,12 @@ if RECEIPT:
     # (kb/migrations/2026-12-05_s776_exhibit_held_card_titles.sql); then it leaves this allowance by itself.
     pending = {i for h in load(os.path.join(KB, "exhibits_review.json"))["held"]
                if h["raw"] in {c["raw"] for c in CARDS} and h["raw"] not in ut for i in h.get("ids") or []}
-    left = sorted(k for k, v in now.items() if v["c"] in m and v["c"] not in held_r and k not in pending)
+    # A later ruling of Sam's that reverses a row of this Dec 5 plan wins over the plan: the live check
+    # skips that title. Sam, 2026-12-10 (#4516, applied by #4598, card 253b65d70237): "Agricultural Safety"
+    # back to "Agriculture Safety", a live credential (kb/migrations/2026-12-11_s794_another_look_rulings.sql).
+    later = {t for t in LATER_RULINGS if m.get(t) == LATER_RULINGS[t]}
+    left = sorted(k for k, v in now.items() if v["c"] in m and v["c"] not in held_r and k not in pending
+                  and v["c"] not in later)
     check(not left, "live: every applied title_today is gone as a c (Review cards waiting on the fold: %s): %s"
           % (sorted(pending), left[:5]))
     # A later plan may rename a final title again (the Dec 5 delta capitalized "Investigative report writing for

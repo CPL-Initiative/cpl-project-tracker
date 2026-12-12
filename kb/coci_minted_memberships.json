@@ -1,7 +1,7 @@
 {
   "_status": "PREVIEW — members carry College + CourseControlNumber (the re-key fix).",
   "_generated_at": "2026-05-22",
-  "count": 15524,
+  "count": 15537,
   "member_courses_total": 63852,
   "memberships": {
     "POLS M1007": [
@@ -444929,15 +444929,6 @@
         "units": 2.0,
         "credit_status": "Credit",
         "top_code": "0612.20: Film Production"
-      },
-      {
-        "college": "Rio Hondo College",
-        "control_number": "CCC000612062",
-        "subject": "MUST",
-        "course_number": "126",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "1005.00: Commercial Music"
       }
     ],
     "WELD M1029": [
@@ -453164,24 +453155,6 @@
         "units": 3.0,
         "credit_status": "Credit",
         "top_code": "1004.00: Music"
-      },
-      {
-        "college": "Diablo Valley College",
-        "control_number": "CCC000587656",
-        "subject": "MUSX",
-        "course_number": "110",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "1005.00: Commercial Music"
-      },
-      {
-        "college": "Rio Hondo College",
-        "control_number": "CCC000591512",
-        "subject": "MUST",
-        "course_number": "151",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "1004.00: Music"
       }
     ],
     "MUSI M1335": [
@@ -457477,15 +457450,6 @@
         "units": 3.0,
         "credit_status": "Credit",
         "top_code": "1005.00: Commercial Music"
-      },
-      {
-        "college": "San Diego City College",
-        "control_number": "CCC000626764",
-        "subject": "MUSC",
-        "course_number": "118",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "1005.00: Commercial Music"
       }
     ],
     "MUSI M1341": [
@@ -458010,15 +457974,6 @@
     ],
     "MUSI M1394": [
       {
-        "college": "Antelope Valley College",
-        "control_number": "CCC000602013",
-        "subject": "MUSC",
-        "course_number": "134",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "1005.00: Commercial Music"
-      },
-      {
         "college": "Irvine Valley College",
         "control_number": "CCC000636187",
         "subject": "MUS",
@@ -458038,15 +457993,6 @@
       }
     ],
     "MUSI M1426": [
-      {
-        "college": "Antelope Valley College",
-        "control_number": "CCC000602015",
-        "subject": "MUSC",
-        "course_number": "233",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "1005.00: Commercial Music"
-      },
       {
         "college": "Irvine Valley College",
         "control_number": "CCC000639255",
@@ -460176,15 +460122,6 @@
         "units": 0.0,
         "credit_status": "Noncredit Enhanced",
         "top_code": "1005.00: Commercial Music"
-      },
-      {
-        "college": "Rio Hondo College",
-        "control_number": "CCC000637560",
-        "subject": "MUST",
-        "course_number": "100",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "1005.00: Commercial Music"
       }
     ],
     "MUSI M1340": [
@@ -460204,15 +460141,6 @@
         "course_number": "R810",
         "units": 0.0,
         "credit_status": "Noncredit Enhanced",
-        "top_code": "1005.00: Commercial Music"
-      },
-      {
-        "college": "Rio Hondo College",
-        "control_number": "CCC000637561",
-        "subject": "MUST",
-        "course_number": "110",
-        "units": 3.0,
-        "credit_status": "Credit",
         "top_code": "1005.00: Commercial Music"
       }
     ],
@@ -463128,15 +463056,6 @@
     ],
     "MUSI M1096": [
       {
-        "college": "Mt. San Antonio College",
-        "control_number": "CCC000637428",
-        "subject": "MUSA",
-        "course_number": "150",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "1005.00: Commercial Music"
-      },
-      {
         "college": "Sierra College",
         "control_number": "CCC000067000",
         "subject": "MUS",
@@ -463323,15 +463242,6 @@
       }
     ],
     "MUSI M1483": [
-      {
-        "college": "Mt. San Antonio College",
-        "control_number": "CCC000593425",
-        "subject": "MUSA",
-        "course_number": "120",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "0699.00: Other Media and Communications"
-      },
       {
         "college": "West Valley College",
         "control_number": "CCC000639919",
@@ -463625,7 +463535,7 @@
         "top_code": "1004.00: Music"
       }
     ],
-    "MUSI M1360": [
+    "MUSC M1360": [
       {
         "college": "Antelope Valley College",
         "control_number": "CCC000589303",
@@ -464154,7 +464064,7 @@
         "top_code": "1005.00: Commercial Music"
       }
     ],
-    "MUSI M1089": [
+    "MUSC M1089": [
       {
         "college": "San Diego City College",
         "control_number": "CCC000602031",
@@ -464809,15 +464719,6 @@
         "subject": "MUSIC",
         "course_number": "193C",
         "units": 1.5,
-        "credit_status": "Credit",
-        "top_code": "1005.00: Commercial Music"
-      },
-      {
-        "college": "Diablo Valley College",
-        "control_number": "CCC000073971",
-        "subject": "MUSX",
-        "course_number": "175",
-        "units": 3.0,
         "credit_status": "Credit",
         "top_code": "1005.00: Commercial Music"
       }
@@ -471957,15 +471858,6 @@
     ],
     "MUSI M1010": [
       {
-        "college": "American River College",
-        "control_number": "CCC000271431",
-        "subject": "MUSM",
-        "course_number": "312",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "1005.00: Commercial Music"
-      },
-      {
         "college": "Fullerton College",
         "control_number": "CCC000530704",
         "subject": "MUS",
@@ -472680,15 +472572,6 @@
       }
     ],
     "MUSI M1091": [
-      {
-        "college": "Rio Hondo College",
-        "control_number": "CCC000637562",
-        "subject": "MUST",
-        "course_number": "130",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "1005.00: Commercial Music"
-      },
       {
         "college": "Sacramento City College",
         "control_number": "CCC000553207",
@@ -542871,15 +542754,6 @@
         "units": 4.0,
         "credit_status": "Credit",
         "top_code": "1005.00: Commercial Music"
-      },
-      {
-        "college": "Mt. San Antonio College",
-        "control_number": "CCC000593423",
-        "subject": "MUSA",
-        "course_number": "100",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "0699.00: Other Media and Communications"
       }
     ],
     "RECR M1002": [
@@ -605718,6 +605592,158 @@
         "units": 3.0,
         "credit_status": "Credit",
         "top_code": "0707.10: Computer Programming"
+      }
+    ],
+    "MUSC M1111": [
+      {
+        "college": "Rio Hondo College",
+        "control_number": "CCC000612062",
+        "subject": "MUST",
+        "course_number": "126",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "1005.00: Commercial Music"
+      }
+    ],
+    "MUSC M1040": [
+      {
+        "college": "American River College",
+        "control_number": "CCC000271431",
+        "subject": "MUSM",
+        "course_number": "312",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "1005.00: Commercial Music"
+      }
+    ],
+    "MUSC M1041": [
+      {
+        "college": "Diablo Valley College",
+        "control_number": "CCC000073971",
+        "subject": "MUSX",
+        "course_number": "175",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "1005.00: Commercial Music"
+      }
+    ],
+    "MUSC M1090": [
+      {
+        "college": "Mt. San Antonio College",
+        "control_number": "CCC000593423",
+        "subject": "MUSA",
+        "course_number": "100",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "0699.00: Other Media and Communications"
+      }
+    ],
+    "MUSC M1091": [
+      {
+        "college": "Rio Hondo College",
+        "control_number": "CCC000637562",
+        "subject": "MUST",
+        "course_number": "130",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "1005.00: Commercial Music"
+      }
+    ],
+    "MUSC M1096": [
+      {
+        "college": "Mt. San Antonio College",
+        "control_number": "CCC000637428",
+        "subject": "MUSA",
+        "course_number": "150",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "1005.00: Commercial Music"
+      }
+    ],
+    "MUSC M1268": [
+      {
+        "college": "Diablo Valley College",
+        "control_number": "CCC000587656",
+        "subject": "MUSX",
+        "course_number": "110",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "1005.00: Commercial Music"
+      },
+      {
+        "college": "Rio Hondo College",
+        "control_number": "CCC000591512",
+        "subject": "MUST",
+        "course_number": "151",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "1004.00: Music"
+      }
+    ],
+    "MUSC M1330": [
+      {
+        "college": "San Diego City College",
+        "control_number": "CCC000626764",
+        "subject": "MUSC",
+        "course_number": "118",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "1005.00: Commercial Music"
+      }
+    ],
+    "MUSC M1339": [
+      {
+        "college": "Rio Hondo College",
+        "control_number": "CCC000637560",
+        "subject": "MUST",
+        "course_number": "100",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "1005.00: Commercial Music"
+      }
+    ],
+    "MUSC M1340": [
+      {
+        "college": "Rio Hondo College",
+        "control_number": "CCC000637561",
+        "subject": "MUST",
+        "course_number": "110",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "1005.00: Commercial Music"
+      }
+    ],
+    "MUSC M1394": [
+      {
+        "college": "Antelope Valley College",
+        "control_number": "CCC000602013",
+        "subject": "MUSC",
+        "course_number": "134",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "1005.00: Commercial Music"
+      }
+    ],
+    "MUSC M1426": [
+      {
+        "college": "Antelope Valley College",
+        "control_number": "CCC000602015",
+        "subject": "MUSC",
+        "course_number": "233",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "1005.00: Commercial Music"
+      }
+    ],
+    "MUSC M1483": [
+      {
+        "college": "Mt. San Antonio College",
+        "control_number": "CCC000593425",
+        "subject": "MUSA",
+        "course_number": "120",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "0699.00: Other Media and Communications"
       }
     ]
   },

@@ -20931,11 +20931,11 @@
  },
  "web_searches_filed": 313,
  "totals": {
-  "common_90_plus": 157,
+  "common_90_plus": 156,
   "common_no_code_yet": 100,
   "common_none": 118,
   "common_under_60": 96,
-  "no_common": 471,
+  "no_common": 470,
   "no_title": 28,
   "noncredit_common": 71,
   "noncredit_no_common": 254,
@@ -23040,21 +23040,6 @@
       "confidence": 97,
       "from": "title",
       "why": "The title names the discipline Electronic Technology."
-     }
-    }
-   ]
-  },
-  {
-   "slug": "laney",
-   "rows": [
-    {
-     "code": "MUSIC-CM",
-     "common": {
-      "code": "MUSC",
-      "discipline": "Commercial Music",
-      "confidence": 97,
-      "from": "title",
-      "why": "The title names the discipline Commercial Music."
      }
     }
    ]

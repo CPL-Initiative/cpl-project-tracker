@@ -31033,7 +31033,7 @@
    }
   }
  },
- "_rekeyed_at": "2026-12-09",
+ "_rekeyed_at": "2026-12-11",
  "_rekeyed_through": [
   "kb/subj4_apply/alias_map.json",
   "kb/crossdisc_out/alias_map.json",
@@ -31065,7 +31065,8 @@
   "kb/alignment_remint_out/2026-11-28/alias_map.json",
   "kb/wexp_remint_out/2026-12-07/alias_map.json",
   "kb/wexp_remint_out/2026-12-08/alias_map.json",
-  "kb/mapped_remint_out/2026-12-09/alias_map.json"
+  "kb/mapped_remint_out/2026-12-09/alias_map.json",
+  "kb/subject_unfold_out/2026-12-11/musc/alias_map.json"
  ],
  "_rekey_note": "keys re-keyed to current ids through the applied alias chain (chronological single-step per map — an alias map is a simultaneous permutation, never iterated; see the module docstring of kb/_rekey_promotions.py); folded keys sum witnesses; _unresolved entries kept for investigation; receipt: kb/promotions_rekey_out/"
 }

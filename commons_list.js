@@ -747,9 +747,11 @@
         var lvs = sortLevels(L), lvIdx = -1; lvs.forEach(function (x, k) { if (x.col === i) lvIdx = k; });
         var on = lvIdx > -1, up = on && lvs[lvIdx].dir > 0;
         var sortWords = !on ? "" : (lvs.length > 1 ? " (" + (lvIdx + 1) + ")" : "") + ((c.n || c.sortBy) ? (up ? ", low to high" : ", high to low") : (up ? ", A to Z" : ", Z to A"));
-        // quiet: the sorted column shows an up or down arrow, and its words stay for a screen reader (Sam's mock, 2026-12-02).
-        var b = el("button", { type: "button", cls: P + "sort", title: "Press to sort by this column; Shift and press to sort within the sort already set" },
-          S.quiet ? [c.h + (on ? (up ? " \u2191" : " \u2193") : ""), on ? el("span", { cls: CL.vh, text: sortWords }) : null] : [c.h + sortWords]);
+        // quiet (the Team Library, Sam's mock of 2026-12-11): the header is an underlined word with no arrow; the sorted
+        // column says "Sorted ascending" or "Sorted descending" under it, and a screen reader hears what a press does.
+        var dirWord = up ? "ascending" : "descending";
+        var b = el("button", S.quiet ? { type: "button", cls: P + "sort" } : { type: "button", cls: P + "sort", title: "Press to sort by this column; Shift and press to sort within the sort already set" },
+          S.quiet ? [c.h, el("span", { cls: CL.vh, text: ", sort " + (on && up ? "descending" : "ascending") })] : [c.h + sortWords]);
         b.addEventListener("click", function (e) {
           L.ai = false;
           // A press makes the sort the person's own: it starts from the sort on screen and holds for the visit.
@@ -760,6 +762,8 @@
           redrawList();
           var nb2 = document.querySelectorAll("." + P + "sort")[i]; if (nb2) nb2.focus();
         });
+        if (S.quiet) return el("th", lvIdx === 0 ? { scope: "col", "aria-sort": dirWord } : { scope: "col" },
+          [b, lvIdx === 0 ? el("span", { cls: P + "sortstate", "aria-hidden": "true", text: "Sorted " + dirWord }) : null, listGrip(i, c.h)]);
         return el("th", { scope: "col", "aria-sort": lvIdx === 0 ? (up ? "ascending" : "descending") : "none" }, [b, listGrip(i, c.h)]);
       })).concat(HAS_EDIT && !EDIT_LEAD ? [el("th", { scope: "col" }, [el("span", { cls: CL.vh, text: "Edit" })])] : []));
       var filterRow = el("tr", { cls: P + "cf" }, (SEL ? [el("td")] : []).concat(S.flag ? [el("td")] : []).concat(EDIT_LEAD ? [el("td")] : []).concat(C.map(function (c, i) {

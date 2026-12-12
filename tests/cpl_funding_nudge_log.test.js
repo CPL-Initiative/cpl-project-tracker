@@ -115,7 +115,7 @@ function open(extra) {
   check("2d: the entries builder words two missing items and a plural",
     (function () { const { window } = freshDom(); window.eval(NUDGE_SRC);
       const r = window.CPL_FUNDING_NUDGE.logEntries([{ inst: inst[1], recips: [{}, {}, {}] }], "2026-11-17")[0];
-      return r.college === "B College" && r.follow_up_on === "2026-11-17" && r.body === "Nudge sent by mail merge to 3 people, asking for a participation confirmation and a noncredit attestation."; })());
+      return r.college === "B College" && r.follow_up_on === "2026-11-17" && r.body === "Nudge sent by mail merge to 3 people, asking for a participation confirmation and the Noncredit CPL Lead role in MAP."; })());
 
   // ── 4. the funding tab's write ──────────────────────────────────────────────────────────────────────────────
   {
