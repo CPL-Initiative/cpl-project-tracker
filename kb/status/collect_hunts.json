@@ -2,7 +2,7 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 309,
+  "rows": 307,
   "frees": 31510,
   "frees_by_unit": {
    "CR rows": 31055,
@@ -10,8 +10,8 @@
    "colleges": 6,
    "courses": 31510,
    "credentials": 881,
-   "other": 4749,
-   "programs": 2357
+   "other": 4748,
+   "programs": 2325
   },
   "kinds": {
    "cr_map_cr_id": {
@@ -123,8 +123,8 @@
     "frees": 77
    },
    "unlanded_branch": {
-    "rows": 3,
-    "frees": 87
+    "rows": 2,
+    "frees": 55
    },
    "programs_item1_page_not_found": {
     "rows": 18,
@@ -299,10 +299,6 @@
     "frees": 2
    },
    "coci_cn_district_check": {
-    "rows": 1,
-    "frees": 1
-   },
-   "data_write_rollback": {
     "rows": 1,
     "frees": 1
    },
@@ -3500,7 +3496,7 @@
    "college": "Allan Hancock College",
    "pillar": "Collect",
    "source": "Free capture 48956798867 and paid read 48968299341 (2026-12-12, claude/s796n-lookup-hancock)",
-   "reason": "Allan Hancock's capture (256 of 256 pages) listed 40 programs to read: 39 with a record on file whose page now covers more of the list (35632 Computer Science 0.5 to 1.0, 05881 Mathematics: Computer Science 0.667 to 1.0) and one with no record, 19898 Environmental Health & Safety. Paid read 48968299341 (only= the 40, sources_from the capture) filed 40 with 0 errors for $3.48. Nothing is loaded: the firing stopped loads and rereads when Miramar 05088's reread had to be taken back (hunt-programs-miramar-05088-restore-owed-s796n). Keep-better has not run on this read. Two of the 39 filed records carry a named gap (12129 Mathematics: Physics and 30363 Recreation Management, noted_figures_differ), so their rereads are held unless the reread carries the gap too. A live read at 11:23Z: 169 rows, none checked, the 39 on run 38843474519, 19898 not live (kb/_program_reread_keep_better.py --checked takes those). It leaves when keep-better has run with that live read, the two named-gap rows are restored or shown to keep their gap, step=load only=19898 and step=reread have run, both receipts carry a live SELECT, and a pull request lands the records.",
+   "reason": "Allan Hancock's capture (256 of 256 pages) listed 40 programs to read: 39 with a record on file whose page now covers more of the list (35632 Computer Science 0.5 to 1.0, 05881 Mathematics: Computer Science 0.667 to 1.0) and one with no record, 19898 Environmental Health & Safety. Paid read 48968299341 (only= the 40, sources_from the capture) filed 40 with 0 errors for $3.48. Nothing is loaded: the firing stopped loads and rereads when Miramar 05088's reread had to be taken back (hunt-programs-miramar-05088-restore-owed-s796n). Keep-better has not run on this read. Two of the 39 filed records carry a named gap (12129 Mathematics: Physics and 30363 Recreation Management, noted_figures_differ), so their rereads are held unless the reread carries the gap too. A live read at 11:23Z: 169 rows, none checked, the 39 on run 38843474519, 19898 not live (kb/_program_reread_keep_better.py --checked takes those). It leaves when keep-better has run with that live read, the two named-gap rows are restored or shown to keep their gap, step=load only=19898 and step=reread have run, both receipts carry a live SELECT, and a pull request lands the records. The 12:12Z firing: the 05088 restore applied (run 48979079470; live at 13:23Z), and it sent no load or reread either: the stop line holds for Dec 12 (UTC) and the S796 day session was live by 12:53Z.",
    "examples": [
     "35632 Computer Science, A.S.-T: coverage 0.5 on file, 1.0 in the capture",
     "19898 Environmental Health & Safety, Certificate of Achievement: page_claimed before, coverage 1.0 now, no record on file",
@@ -3678,37 +3674,6 @@
     "No source"
    ],
    "key": "outline_reread|Solano Community College"
-  },
-  {
-   "area": "programs",
-   "id": "hunt-programs-s796n-lookup-captures-to-read",
-   "key": "hunt-programs-s796n-lookup-captures-to-read",
-   "kind": "unlanded_branch",
-   "college": "Statewide",
-   "source": "Free captures (extract=0, title-and-award lookup on) dispatched at 08:18Z on 2026-12-12: San Diego Miramar 48951489811 (claude/s796n-lookup-sdmiramar), San Diego City 48951493431 (claude/s796n-lookup-sdcity), Golden West 48951499562 (claude/s796n-lookup-goldenwest)",
-   "reason": "San Diego Miramar and San Diego City share San Diego Mesa's curriQunet catalog, and no capture has run at either since #4437 let rule B type a looked-up entry by its other tabs; kb/_ncl_lookup_per_college.py reads 20 and 12 programs a fresh capture would look up (self-test 111 of 115 and 155 of 159, none wrong). Both captures were in flight when the firing closed (a capture takes about 80 minutes). Golden West's finished: 214 of 214 pages read, self-test 114 of 119 with 0 false, 29 programs looked up, 4 found (Cosmetology and Esthetician, each as A.A. and Certificate of Achievement) and all 4 already filed as sources, 25 not matched, nothing new to extract. It leaves when the next firing reads the two San Diego previews and either sends a paid read with only= the programs each files (about $0.08 each, as at Mesa) and then step=load, or records why none is filed; the Golden West branch holds a preview only and needs no land.",
-   "examples": [
-    "San Diego Mesa, the same road: capture 48296571260 filed 8, read 48946604660 cost $0.62, load 48953963672 inserted 8",
-    "Golden West 03947 Cosmetology A.A.: found at /golden-west/pathways/career-education/cosmetology/cosmetology-aa/, already filed",
-    "Golden West: 25 of 29 looked-up programs not matched by title and award"
-   ],
-   "owner": "The CPL queue (nightly)",
-   "frees": {
-    "n": 32,
-    "what": "programs"
-   },
-   "leaves_when": "#4640 merges",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "S796n night run, the 08:13Z firing of 2026-12-12",
-   "found_on": "2026-12-12",
-   "recheck_on": "2026-12-13",
-   "recheck_note": "S796n, 2026-12-12 (the 09:12Z firing): San Diego Miramar's capture 48951489811 finished (171 of 171 pages, self-test 112 of 116, 0 false): the lookup found 14 of 22 programs and the preview lists 14 to read (12 found by lookup with no filed list, plus 05088 Paralegal and 39433 300-Hour Registered Yoga Teacher as rereads). Paid read 48957911682 was sent at 09:29Z on the same branch, only= the 14 (about $1 on the estimate); it captures afresh, about 70 minutes, and was in flight at the close. Next: read what it filed, run keep-better with a live read of checked rows, step=load only= the new ones, step=reread force= the run for the two rereads, then a land pull request (it will move the same pinned tests #4634 moved). San Diego City's capture 48951493431 finished at about 10:00Z (228 of 228 pages; the lookup found 4 of 12: 05238, 05286, 05287, 09476); paid read 48961000950 (only= the 4, sources_from=48951493431, $0.31) filed 4 and load 48961273500 inserted 4 of 4 (176 rows live at 10:09Z); draft #4639 carries them (hunt-programs-coalinga-land-waits-on-4634-s796n). Six more free captures were sent at 09:16Z to 09:18Z, each on claude/s796n-lookup-<college>: Coalinga 48956794219 (read and landed, see hunt-programs-coalinga-land-waits-on-4634-s796n), North Orange Continuing Education 48956789559 (nothing to read, see hunt-programs-noce-lookup-off-on-runner-s796n), Allan Hancock 48956798867, Butte 48956803294, Irvine Valley 48956957008 and Rio Hondo 48956962026 (curriQunet catalogs last captured before #4437; in flight at the close). The next firing reads each preview's would_extract list. S796n, 2026-12-12 (the 10:12Z firing): San Diego Miramar is live: keep-better kept both rereads, load 48965131723 inserted 12 of 12, reread 48966027882 replaced 2, 134 rows at 11:00Z (122 before); draft #4640 carries the records and receipts and waits for #4637 before it pins the found-pages test. Irvine Valley 48956957008, Butte 48956803294, Grossmont 48962223194 and Pasadena City 48962218455 finished and listed nothing to read (the found programs with no record are hunt-programs-s796n-lookup-found-unfiled-by-rule). College of Marin and San Jose City have their own rows (hunt-programs-marin-capture-short-s796n, hunt-programs-sjcc-18738-only-refused-s796n). Allan Hancock 48956798867 listed 40 to read and has its own row (hunt-programs-hancock-read-filed-not-loaded-s796n). Rio Hondo 48956962026 listed one reread with no gain (32258 Physics, coverage 1.0 before and after), not read."
   },
   {
    "area": "programs",
@@ -8455,36 +8420,6 @@
    ],
    "key": "outline_by_hand|San Diego City College",
    "examples_note": "one item"
-  },
-  {
-   "id": "hunt-programs-miramar-05088-restore-owed-s796n",
-   "kind": "data_write_rollback",
-   "college": "San Diego Miramar College",
-   "pillar": "Collect",
-   "source": "Reread 48966027882 (2026-12-12 10:59Z, claude/s796n-lookup-sdmiramar, #4640) and migration PR #4643 (kb/migrations/2026-12-12_s796n_miramar_05088_restore.sql)",
-   "reason": "The reread replaced San Diego Miramar 05088 Paralegal with a record keep-better had kept as a tie, and the filed record carried the S681 named-gaps plan's checks.gaps ['catalog_figures_differ'] and its confidence. The live row lost the note (read 11:32Z: gaps null, confidence null, run 48957911682, unchecked); its course list and units are unchanged. The firing sent the reread on keep-better's 'equal on every step' without reading the filed record's checks, the hazard cpl_memory f-keep-better-tie-drops-later-work-s776n records. tests/program_named_gaps_test.py named it on #4640. #4643 restores the row from the reread receipt's before-values: one guarded UPDATE declared as 1 row (the guard matched 1 at 11:33Z). One row taken back is over the routine's stop line (a rollback of more than 1% of the day's rows), so the firing sent no further load or reread. It leaves when #4643 merges on COBIx's verdict, a one-line .apply names the file, its run applies, and a live SELECT reads 05088 with gaps ['catalog_figures_differ'] and run 38275241459. Before any later reread at any college: read each replaced row's filed checks, and hold a tied reread whose filed record carries gaps, confidence or confidence_notes.",
-   "examples": [
-    "live 05088 at 11:32Z: extracted_run 48957911682, checks.gaps null, confidence null",
-    "the reread receipt's before for 05088: checks.gaps ['catalog_figures_differ'], confidence unit_arithmetic 50, course_list_match 100, catalog_year 100, source 100, run 38275241459",
-    "the nine other rows tonight's rereads replaced (Coalinga 19023, 32862, 32931, 41198, 41239, 41240, 42824, 44545; Miramar 39433) carried no gaps and no confidence"
-   ],
-   "owner": "The CPL queue (nightly)",
-   "frees": {
-    "n": 1,
-    "what": "live row to restore"
-   },
-   "leaves_when": "#4643's apply has run and the live SELECT reads the named gap on 05088",
-   "key": "hunt-programs-miramar-05088-restore-owed-s796n",
-   "area": "programs",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "from": "S796n night run, the 10:12Z firing of 2026-12-12",
-   "found_on": "2026-12-12",
-   "recheck_on": "2026-12-13"
   },
   {
    "area": "exhibits",
