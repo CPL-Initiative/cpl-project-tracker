@@ -263,7 +263,7 @@ main fixed again (#4631); ELL Healthcare Pathways Version 3 draft (#4628, #4629)
 Mode: single (0 PRs to land, 82 outline colleges offered rereads only, 145 hunt rows due, 8 lookup programs, 1 Library
 request; programs due not counted). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost:
 ~$ not measured + about $0.40 in paid reads on the estimate (8 programs at about $0.05, run in flight);
-07:12-07:40 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0 at the close (#4631 and #4628 merge
+07:12-07:33 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0 at the close (#4631 and #4628 merge
 on green). Waiting on COBIx: #4627 @ a23f6062; #4629 @ 2303d497 once its `test` is green on a fixed `main`. Hunt rows
 added: 2, updated 2, closed 2.
 
