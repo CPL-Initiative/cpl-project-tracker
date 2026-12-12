@@ -5547,7 +5547,7 @@
    ],
    "pillar": "Collect",
    "from": "S794n night run, the 09:12Z firing of 2026-12-11",
-   "recheck_note": "S796n, 2026-12-12 (the 06:12Z firing): a live SELECT at 06:20Z shows Chaffey College's 875 slo and 883 objective rows. #4592 is ready and low-risk; the merge workflow left it alone from 03:09Z because main's JS tests were red (fixed by #4624). Its failed test of 01:47Z passes on its head merged with today's main (tests/commons_clarity_units.test.js 18/18, run locally). It leaves when #4592 merges."
+   "recheck_note": "S796n, 2026-12-12 (the 06:12Z firing): a live SELECT at 06:20Z shows Chaffey College's 875 slo and 883 objective rows. #4592 is ready and low-risk; the merge workflow left it alone from 03:09Z because main's JS tests were red (fixed by #4624). Its failed test of 01:47Z passes on its head merged with today's main (tests/commons_clarity_units.test.js 18/18, run locally). It leaves when #4592 merges. #4624 merged at 06:34Z. #4592's test-merge ref still predates today's main, so it needs main merged into its branch once; the permission check refused that step for this firing (the pull request's Update branch), and it was not routed around. Sam or a later firing presses Update branch on #4592, or the merge workflow freshens it."
   },
   {
    "area": "programs",

@@ -176,3 +176,17 @@ Memory, for the next checkpoint's migration: `p-test-mock-id-list-parenthesis-s7
 2026-12-12 and turned main red for five hours (#4624)." `m-collection-s796n-1`: "S796n night, 06:12Z firing of Dec
 12: main fixed (#4624); Calbright's apply read back 11/11/50; COR waves w2a and w2b read back 10,808 of 10,808 and
 their nine receipts opened as #4625; no outline run (every offer a reread that repeats a loaded read)."
+
+**At the close (06:40Z).** #4624 merged at 06:34Z on a green `test`; `main`'s own JS test run on it had not finished.
+#4623 (low-risk, `clean`, green) and #4625 (low-risk, ready, green on `73098a7d`) wait only for that run; the merge
+workflow lands them. #4592 needs `main` merged into its branch once for a fresh `test`: the permission check refused
+that step for this firing (Update branch on the pull request), so it was not done and not routed around. Sam, or a
+later firing with the standing rule of #4595, presses Update branch on #4592.
+
+Mode: single (2 PRs to land, 72 outline colleges offered rereads only, 147 hunt rows due; programs due not counted).
+Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads;
+06:12-06:40 UTC. Collected: 0/0 rows; outline rows 0 (10,808 COR rows and 1,758 Chaffey rows read back live, loaded on
+Dec 11). Substantive PRs merged: 1 (#4624). Waiting on COBIx: none (#4623, #4592, #4625 and this section's PR are
+low-risk). Hunt rows added: 1, and 9 updated.
+
+Let go: no PR subscription, check-in or artifact watch was taken. The queue lock is released at the end.
