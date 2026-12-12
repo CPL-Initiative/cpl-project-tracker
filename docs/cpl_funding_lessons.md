@@ -686,3 +686,10 @@ Verbatim from `docs/reference/lanes/implementation-funding.md` (links rewritten 
 - **A default chosen, open to Sam:** a noncredit-only institution's square shows its own conditions by kind, with outlines where one does not apply.
 - **Phone rows:** below 560px the Simple View institution table fits without sideways scroll; the Lead hangs in a 76px gutter and *Confirm by* sits under the name.
 - Lane state: [`implementation-funding`](reference/lanes/implementation-funding.md).
+
+## S798 SkyPlover (2026-12-12): the square goes live, its wording applied, the phone money columns
+
+- **A receipt written for the MCP must avoid the word `replace`.** The repo's Supabase guard refuses any statement that contains it, the string function included, and a read-back that used `replace()` to count matches was refused too. S797's receipt was written as a text-wide `replace(config::text, ...)`. The apply set the three new strings with `jsonb_set` at their paths, guarded on `updated_at` and on the old sentences. Before applying, count the matching strings across the whole document (`jsonb_path_query(config, 'strict $.**')`), so that a text-wide swap could not touch a path the receipt does not name. Here there were exactly three.
+- **The live page can be drawn with live data from a cloud session.** Serve the repo locally and read the page's GETs and RPCs once through the Supabase MCP. The config needs only the published scenario, without its text blocks. Playwright's `page.route` then answers the page from those fixtures. The squares matched the live desktop page. Open a row with its arrow (`.cf-chev`), because the name links to the landing page.
+- **A specific phone rule outranks the general one.** `body.simple .cplfund-coltable td.c, th.c {font-size:.84rem}` was meant for the figures, but it beat both the header's `.78rem` and the drill-in band's `.8em`. Measure computed sizes at 390px before reading a screenshot by eye. Fixed in #4661; Sam asked for nothing else on the phone view.
+- Lane state: [`implementation-funding`](reference/lanes/implementation-funding.md).
