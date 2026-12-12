@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1685,
-    "bytes": 19827861,
+    "bytes": 19842480,
     "over_budget": 7,
     "handoff_max": 796,
     "always_loaded_files": 1,
@@ -26,7 +26,7 @@
       },
       "other": {
         "files": 183,
-        "bytes": 7056173,
+        "bytes": 7057385,
         "over": 2
       },
       "index": {
@@ -36,7 +36,7 @@
       },
       "lessons": {
         "files": 88,
-        "bytes": 2949296,
+        "bytes": 2950458,
         "over": 1
       },
       "kb_note": {
@@ -46,24 +46,23 @@
       },
       "roadmap_lane": {
         "files": 44,
-        "bytes": 564383,
+        "bytes": 564146,
         "over": 2
       },
       "handoff": {
         "files": 745,
-        "bytes": 6159378,
+        "bytes": 6171860,
         "over": 1
       }
     },
     "by_rule": {
       "oversized_doc": 7,
-      "vault_heavy_path": 115,
-      "checkpoint_overdue": 1
+      "vault_heavy_path": 116
     },
     "vault": {
-      "files": 33867,
-      "bytes": 1938835815,
-      "heavy_bytes": 1374241055,
+      "files": 33879,
+      "bytes": 1943000830,
+      "heavy_bytes": 1376804289,
       "heavy_share": 0.709,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
@@ -153,6 +152,7 @@
         "cpl-project-tracker/coci_lookup_desc_D.js",
         "cpl-project-tracker/prototype/noncredit_video/narration.mp3",
         "cpl-project-tracker/kb/course_outcomes/elumen_westvalley/read_46312672023_p1of1.json",
+        "cpl-project-tracker/kb/course_outcomes/chaffey/read_48755220313_p1of1.json",
         "cpl-project-tracker/kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json",
         "cpl-project-tracker/kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json",
         "cpl-project-tracker/kb/reference/cip_taxonomy_2026-09.pdf",
@@ -351,10 +351,10 @@
       "fixable": false,
       "path": "tests",
       "detail": {
-        "bytes": 22827545,
+        "bytes": 22828101,
         "kind": "dir"
       },
-      "message": "directory totals 22,827,545 B inside the vault"
+      "message": "directory totals 22,828,101 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -421,10 +421,10 @@
       "fixable": false,
       "path": "kb/status/commons_data_programs",
       "detail": {
-        "bytes": 10175902,
+        "bytes": 10180884,
         "kind": "dir"
       },
-      "message": "directory totals 10,175,902 B inside the vault"
+      "message": "directory totals 10,180,884 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1149,6 +1149,16 @@
     {
       "rule": "vault_heavy_path",
       "fixable": false,
+      "path": "kb/course_outcomes/chaffey/read_48755220313_p1of1.json",
+      "detail": {
+        "bytes": 2557696,
+        "kind": "file"
+      },
+      "message": "2,557,696 B single file inside the vault"
+    },
+    {
+      "rule": "vault_heavy_path",
+      "fixable": false,
       "path": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json",
       "detail": {
         "bytes": 2556684,
@@ -1425,17 +1435,6 @@
         "kind": "file"
       },
       "message": "2,014,560 B single file inside the vault"
-    },
-    {
-      "rule": "checkpoint_overdue",
-      "fixable": false,
-      "path": "docs/session_796_handoff.md",
-      "detail": {
-        "commits_since": 8,
-        "budget": 6,
-        "handoff": "session_796_handoff.md"
-      },
-      "message": "8 commit(s) have landed since `docs/session_796_handoff.md` was last written (budget 6), which is Rule 9's trigger. Run `/checkpoint`: improvising one from memory is how nine of its thirteen artifacts go missing."
     }
   ]
 }

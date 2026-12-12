@@ -103,13 +103,17 @@ check("(4) ranked by what they free", [r["college"] for r in doc["rows"]] == ["S
 import json as _json  # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 import next_slo_colleges as _N  # noqa: E402
-_skips = [r for r in _N.queue()[0] if r.get("state") == "skip"]
+_queue = _N.queue()[0]
+_skips = [r for r in _queue if r.get("state") == "skip"]
 _built = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kb", "status",
                                       "collect_hunts.json"), encoding="utf-8"))
 _hunted = {r.get("college") for r in _built["rows"] if str(r.get("kind") or "").startswith("outline_")}
 _quiet = sorted(r["college"] for r in _skips if r["college"] not in _hunted and r["college"] not in H.SKIP_EXEMPT)
-check("(7) every skip in the outline queue is a hunt row or a named exemption", len(_skips) >= 40 and not _quiet,
-      (len(_skips), _quiet))
+# The guard against an empty read is the queue's size, never a count of skips: a skip leaves as its college's
+# outlines load, so the count falls as collection works (34 on 2026-12-12, after #4625 put the nine COR wave
+# receipts on main; the old floor of 40 skips turned main red, S796n).
+check("(7) every skip in the outline queue is a hunt row or a named exemption", len(_queue) >= 100 and not _quiet,
+      (len(_queue), len(_skips), _quiet))
 check("(7) Yuba and Woodland, skipped for a catalog mismatch, each hold a row with an owner and a recheck date",
       all(any(r.get("college") == c and r.get("owner") and r.get("recheck_on") and r.get("examples")
               for r in _built["rows"]) for c in ("Yuba College", "Woodland Community College")))

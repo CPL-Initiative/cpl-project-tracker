@@ -128,6 +128,7 @@ the copy is rerun and committed. The full record moved verbatim to [`docs/librar
 
 ## Next
 
+- **ELL Healthcare Pathways v3 draft (S796n, Dec 12):** Sam's two links, #4628; **NEXT:** `.apply` #4629's record migration (`hunt-library-ell-hp-v3-record-apply-owed`).
 - **One door, remediation built in (Sam, 2026-12-10, S790):** *"thinking that the remediation as a stan alone process
   should be eliminated and instead alway remediate everything put into the library and the choice is what type of
   artifact you want to produce."* S790 proposed it to COBIx on #4477 (comment 7594162904): Add to the Library, every
@@ -144,8 +145,6 @@ the copy is rerun and committed. The full record moved verbatim to [`docs/librar
   not-yet-evaluated credentials carry a CPL-AI course match chip by folded title and issuer (Certiport's Swift row held
   out; never from CIP alone). **NEXT:** COBIx's next step, scoring the 185 unreviewed credentials with issuer skill
   areas against harvested outcomes in `kb/_build_adopt_align.py` (a chip only for a clear standout at 0.20).
-- **Publish now and one queue check (S642, S643, S648):** shipped and deployed; detail moved verbatim to
-  [`docs/library_lessons.md`](../../library_lessons.md), *Moved from the lane (S669)*.
 - **Pictures in a piece (Sam, 2026-11-11, #3095):** `cpl_library_pictures`, placed by `pictures.mjs`, checked on the card, written to `library/<slug>/img/`; tests `library_pictures`. The record: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S690 checkpoint)*.
 - **Owed to COBIx on the next Library change:** the `style=` entity pattern in either quote or unquoted
   (`apply_edits.mjs` RISKS, `library_publish.py` _RISKS); `tests/pages_size_guard.test.js` walking `kb/` minus
