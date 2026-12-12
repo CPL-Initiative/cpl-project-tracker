@@ -518,3 +518,45 @@ need #4644 on `main` for a green test). Hunt rows added: 6, updated 2, closed 1.
 
 Let go: no PR subscription, check-in or artifact watch was taken; the three background waits on tests and runs have
 ended. The queue lock is released at the end.
+
+### The 12:12Z firing (4:12 AM PT, Dec 12)
+
+The night's seventh firing, still S796n. The lock was free. The dashboard run was not this firing's (three good runs
+dated Dec 12). At the start no S796 session had worked; one opened #4646 at 12:53Z, so this firing finished the one
+step it owed and started nothing else.
+
+Mode: single (3 PRs to land and 1 restore owed; counts not re-measured, see the 10:12Z line). One session: the work
+was three merges and one apply.
+
+**Landed.** `main` turned green on #4644 at about 12:30Z. The merge workflow then merged #4645 (the 10:12Z section),
+freshened #4640 and #4643 onto `main`, and merged both on COBIx's carry-over verdicts (`de36851c`, `1d973b50`).
+
+**Miramar 05088 is restored.** #4647 (the one-line `.apply`; guard matched 1 row at 13:05Z) merged on COBIx's No
+blockers on `0d85f318`; supabase-migrate run 48979079470 succeeded. Live SELECT at 13:23Z: 05088 unchecked,
+`extracted_run` 38275241459, `checks.gaps ["catalog_figures_differ"]`, `checks.confidence` present
+(unit_arithmetic 50, course_list_match 100); San Diego Miramar holds 134 rows. `checks` is a column, not a key of
+`record`: a read of `record->'checks'` returns null on every row. Owed, small: the reread receipt's `restore_owed`
+note does not yet say it was applied (COBIx's non-blocking note on #4640).
+
+**Not run:** any load, reread, capture, outline run, or steps 6 to 10. The stop line (a rollback over 1% of the
+day's rows) holds for Dec 12 UTC, and the day session was live. Allan Hancock's 40 stay filed, not loaded.
+
+#### Hunt rows (12:12Z firing)
+
+| Row | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-programs-miramar-05088-restore-owed-s796n` (closed) | applied and read live | | |
+| `hunt-programs-s796n-lookup-captures-to-read` (closed) | #4639 and #4640 merged | | |
+| `hunt-programs-hancock-read-filed-not-loaded-s796n` | this firing's note | The CPL queue (nightly) | Dec 13 |
+
+Memory, for the next checkpoint's migration: `m-collection-s796n-6`: "S796n night, 12:12Z firing of Dec 12: #4645,
+#4640, #4643, #4647 merged; Miramar 05088 restored (run 48979079470, live 13:23Z); no load or reread after the stop
+line." `p-checks-is-a-column-s796n`: "program_requirement_records.checks is a column; record->'checks' is null."
+
+Mode: single (3 PRs to land, 1 restore owed). Serving model: not measured: no get_session; configured:
+claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 12:12-13:35 UTC. Collected: 0/0 rows (1 row restored);
+outline rows 0. Substantive PRs merged: 3 (#4640, #4643, #4647). Waiting on COBIx: none. Hunt rows added: 0,
+updated 1, closed 2.
+
+Let go: no PR subscription, check-in or artifact watch was taken; the background waits have ended. The queue lock is
+released at the end.
