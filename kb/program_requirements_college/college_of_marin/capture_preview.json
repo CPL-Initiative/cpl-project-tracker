@@ -1429,6 +1429,14 @@
    }
   ],
   "held_opens_on_list": [],
+  "only": [
+   "19789",
+   "19790",
+   "19791",
+   "33075",
+   "33824"
+  ],
+  "not_named": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -1818,5 +1826,10 @@
    "url": "https://marin.elumenapp.com/catalog/current/program,aa-t-in-child-and-adolescent-development-fall-2026-credit-noncredit"
   }
  },
- "run": "48962213473"
+ "staged_from": {
+  "run": "48962213473",
+  "proof": "text sha256 of 96 programs",
+  "pages_loaded": 0
+ },
+ "run": "48965149889"
 }
