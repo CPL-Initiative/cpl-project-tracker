@@ -1,0 +1,2050 @@
+{
+ "college": "San Diego Miramar College",
+ "catalog_url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20891",
+ "platform": "curriqunet",
+ "catalog_year": "2026-2027",
+ "programs": 146,
+ "with_closed_list": 124,
+ "started": "2026-12-12T08:19:10Z",
+ "curriqunet": {
+  "catalog": 71,
+  "view_prefix": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/",
+  "errors": [],
+  "sections": [
+   "Degree Curricula and Certificate Programs"
+  ],
+  "nodes_read": 4,
+  "calls": 9,
+  "entries": 171,
+  "stopped_at_cap": false,
+  "same_title_entries": 0,
+  "group_ends": {
+   "pages": 25,
+   "lines": 32
+  },
+  "entries_read": 171,
+  "twin_ids": {},
+  "failed_calls": 0
+ },
+ "pages_read": 171,
+ "pages_listed": 171,
+ "pages_answered": 171,
+ "listing_failed": 0,
+ "banner_h1": null,
+ "site_pins": {
+  "05078": {
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/hdtt-day-assoc",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  },
+  "09719": {
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20057",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  },
+  "22287": {
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/hdtt-day-cert",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  }
+ },
+ "catalog_lookup": {
+  "self_test": {
+   "tested": 116,
+   "hits": 112,
+   "recall": 0.966,
+   "false": 0,
+   "false_off_own": 0,
+   "false_no_claims": 0,
+   "shared": 4,
+   "false_matches": [],
+   "no_claims_matches": [],
+   "searches": true,
+   "score": 97,
+   "sample": 1.0,
+   "catalog_list": null
+  },
+  "programs": 22,
+  "by_result": {
+   "not_matched": 8,
+   "found": 14
+  },
+  "found": 14,
+  "found_active": 14,
+  "found_pages": 14,
+  "found_programs": [
+   {
+    "control_number": "09726",
+    "title": "Aviation Maintenance Technology: Powerplant",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19994",
+    "h1": "Aviation Maintenance Technology - Powerplant - Associate of Science Degree: Miramar",
+    "page_title": "Aviation Maintenance Technology - Powerplant - Associate of Science Degree: Miramar",
+    "awards": [
+     "as"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "12103",
+    "title": "Child Development Associate Teacher",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20009",
+    "h1": "Child Development Associate Teacher - Certificate of Achievement: Miramar",
+    "page_title": "Child Development Associate Teacher - Certificate of Achievement: Miramar",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "16700",
+    "title": "Diesel Technology: Engine Overhaul, Caterpillar",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20033",
+    "h1": "Diesel Technology: Engine Overhaul, Caterpillar - Certificate of Achievement: Miramar",
+    "page_title": "Diesel Technology: Engine Overhaul, Caterpillar - Certificate of Achievement: Miramar",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "16701",
+    "title": "Diesel Technology: Engine Repair, Caterpillar",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20036",
+    "h1": "Diesel Technology: Engine Repair, Caterpillar - Certificate of Achievement: Miramar",
+    "page_title": "Diesel Technology: Engine Repair, Caterpillar - Certificate of Achievement: Miramar",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "16702",
+    "title": "Diesel Technology: Engine Overhaul, Detroit Diesel",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20035",
+    "h1": "Diesel Technology: Engine Overhaul, Detroit Diesel - Certificate of Achievement: Miramar",
+    "page_title": "Diesel Technology: Engine Overhaul, Detroit Diesel - Certificate of Achievement: Miramar",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "16703",
+    "title": "Diesel Technology: Engine Repair, Detroit Diesel",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20038",
+    "h1": "Diesel Technology: Engine Repair, Detroit Diesel - Certificate of Achievement: Miramar",
+    "page_title": "Diesel Technology: Engine Repair, Detroit Diesel - Certificate of Achievement: Miramar",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "16732",
+    "title": "Aviation Maintenance Technology: Airframe & Powerplant",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19992",
+    "h1": "Aviation Maintenance Technology - Airframe & Powerplant - Associate of Science Degree: Miramar",
+    "page_title": "Aviation Maintenance Technology - Airframe & Powerplant - Associate of Science Degree: Miramar",
+    "awards": [
+     "as"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "16780",
+    "title": "Diesel Technology: Engine Overhaul, Cummins",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20034",
+    "h1": "Diesel Technology: Engine Overhaul, Cummins - Certificate of Achievement: Miramar",
+    "page_title": "Diesel Technology: Engine Overhaul, Cummins - Certificate of Achievement: Miramar",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "16781",
+    "title": "Diesel Technology: Engine Repair, Cummins",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20037",
+    "h1": "Diesel Technology: Engine Repair, Cummins - Certificate of Achievement: Miramar",
+    "page_title": "Diesel Technology: Engine Repair, Cummins - Certificate of Achievement: Miramar",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "18174",
+    "title": "Chemistry Studies",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20007",
+    "h1": "Chemistry Studies - Associate of Science Degree: Miramar",
+    "page_title": "Chemistry Studies - Associate of Science Degree: Miramar",
+    "awards": [
+     "as"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "18181",
+    "title": "Humanities Studies",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20068",
+    "h1": "Humanities Studies - Associate of Arts Degree: Miramar",
+    "page_title": "Humanities Studies - Associate of Arts Degree: Miramar",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "18186",
+    "title": "Pre-Engineering Studies",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20101",
+    "h1": "Pre-Engineering Studies - Associate of Science Degree: Miramar",
+    "page_title": "Pre-Engineering Studies - Associate of Science Degree: Miramar",
+    "awards": [
+     "as"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "22273",
+    "title": "Professional Piloting",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "status": "Active",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20104",
+    "h1": "Professional Piloting - Certificate of Achievement: Miramar",
+    "page_title": "Professional Piloting - Certificate of Achievement: Miramar",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "22281",
+    "title": "Aviation Maintenance Technology-Powerplant",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19995",
+    "h1": "Aviation Maintenance Technology - Powerplant - Certificate of Achievement: Miramar",
+    "page_title": "Aviation Maintenance Technology - Powerplant - Certificate of Achievement: Miramar",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   }
+  ],
+  "other_programs": [
+   {
+    "control_number": "05078",
+    "title": "Heavy Duty Transportation Technology (HDTT)",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "09719",
+    "title": "Heavy Duty Diesel and Advanced Transportation Technology (HDDAT)",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "18022",
+    "title": "CSU General Education - Breadth",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "18023",
+    "title": "Intersegmental General Education Transfr (IGETC)",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "status": "Active - Teachout Only",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "22287",
+    "title": "Heavy Duty Transportation Technology (HDTT)",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "31616",
+    "title": "Physics",
+    "award": "A.S. T Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "31691",
+    "title": "Mathematics",
+    "award": "A.S. T Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "44740",
+    "title": "Cal-GETC",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "title_has_no_words"
+   }
+  ],
+  "yields": [],
+  "yield_unjudged": 0,
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 0,
+   "right": 0,
+   "wrong": 0,
+   "not_found": 0,
+   "recall": null,
+   "wrongs": [],
+   "not_read": 117,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [],
+   "raw_wrong": 0,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 50,
+   "filed": 14,
+   "unfiled": {}
+  }
+ },
+ "loads": 895,
+ "seconds": 4128.4,
+ "found": 134,
+ "by_method": {
+  "catalog_lookup": 14,
+  "no_closed_list": 8,
+  "not_found": 3,
+  "page_claimed": 1,
+  "sitemap_page": 120
+ },
+ "shared_pages": {
+  "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20081": [
+   "12104",
+   "12105"
+  ],
+  "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20004": [
+   "32568",
+   "41496"
+  ]
+ },
+ "not_found": [
+  {
+   "control_number": "30512",
+   "title": "Graphics",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "near_miss": {
+    "why": "no page read names the program"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "30532",
+   "title": "Graphics",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "why": "no page read names the program"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "36254",
+   "title": "Accountancy for Enrolled Agents",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "near_miss": {
+    "why": "no page read names the program"
+   },
+   "status": "Active - Teachout Only"
+  }
+ ],
+ "page_claimed": [
+  {
+   "control_number": "30637",
+   "title": "Communication Studies",
+   "award": "A.A- T Degree",
+   "pages": [
+    "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20066"
+   ],
+   "status": "Active - Teachout Only"
+  }
+ ],
+ "page_challenged": [],
+ "coverage_bands": {
+  "0.5-0.8": 4,
+  "0.8-1.0": 2,
+  "1.0": 114
+ },
+ "would_extract": {
+  "against": "kb/program_requirements_college/san_diego_miramar",
+  "kept": 4,
+  "kept_moved": 0,
+  "programs": 14,
+  "list": [
+   {
+    "control_number": "05088",
+    "title": "Paralegal",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20093",
+    "coverage": 1.0,
+    "was_url": "https://sdccd.curriqunet.com/catalog/iq/20879/20988/20093",
+    "was_coverage": 1.0,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "09726",
+    "title": "Aviation Maintenance Technology: Powerplant",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19994",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "12103",
+    "title": "Child Development Associate Teacher",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20009",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "16700",
+    "title": "Diesel Technology: Engine Overhaul, Caterpillar",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20033",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "16701",
+    "title": "Diesel Technology: Engine Repair, Caterpillar",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20036",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "16702",
+    "title": "Diesel Technology: Engine Overhaul, Detroit Diesel",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20035",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "16703",
+    "title": "Diesel Technology: Engine Repair, Detroit Diesel",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20038",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "16732",
+    "title": "Aviation Maintenance Technology: Airframe & Powerplant",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19992",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "16780",
+    "title": "Diesel Technology: Engine Overhaul, Cummins",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20034",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "16781",
+    "title": "Diesel Technology: Engine Repair, Cummins",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20037",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "18174",
+    "title": "Chemistry Studies",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20007",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "18181",
+    "title": "Humanities Studies",
+    "award": "A.A. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20068",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "18186",
+    "title": "Pre-Engineering Studies",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20101",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "39433",
+    "title": "300-Hour Registered Yoga Teacher",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20882",
+    "coverage": 1.0,
+    "was_url": "https://sdccd.curriqunet.com/catalog/iq/20879/20988/20070",
+    "was_coverage": 0.5,
+    "was_method": "sitemap_page"
+   }
+  ],
+  "held_worse_window": [],
+  "held_no_gain": [
+   {
+    "control_number": "05072",
+    "title": "Business Management",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20005",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "05075",
+    "title": "Computer Programming",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20016",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "05087",
+    "title": "Child Development",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20008",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "05095",
+    "title": "Law Enforcement",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20075",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "05096",
+    "title": "Administration of Justice Correctional Technologies",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20023",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "05098",
+    "title": "Law Enforcement Technologies",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20078",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "05100",
+    "title": "Fire Technology",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20043",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "09710",
+    "title": "Biology for Allied Health",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19998",
+    "coverage": 0.688,
+    "was_coverage": 0.688
+   },
+   {
+    "control_number": "09711",
+    "title": "Biotechnology",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20000",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "09712",
+    "title": "Financial Services",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20049",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "09718",
+    "title": "Heavy Equipment Technology (HET) (Day Program)",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20061",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "09720",
+    "title": "Automotive Technology",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19985",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "09721",
+    "title": "Automotive Electrical",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19983",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "09722",
+    "title": "Automotive Engine Performance",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19984",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "09723",
+    "title": "Automotive Transmissions",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19986",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "09724",
+    "title": "Automotive Chassis",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19982",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "09725",
+    "title": "Aviation Maintenance Technology: Airframe",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19990",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "09732",
+    "title": "Combined Drawing/Painting",
+    "award": "A.A. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20011",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "11261",
+    "title": "Administration of Justice Investigations Specialization",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20072",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "11263",
+    "title": "Contemporary Police Technologies",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20020",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "11728",
+    "title": "Aviation Business Administration",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19987",
+    "coverage": 0.889,
+    "was_coverage": 0.889
+   },
+   {
+    "control_number": "12104",
+    "title": "Child Development Teacher",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20081",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "12105",
+    "title": "Child Development Master Teacher",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20081",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "12648",
+    "title": "Equipment Mechanic Apprenticeship",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20045",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "16566",
+    "title": "Business Administration",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20002",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "16593",
+    "title": "Studio Arts",
+    "award": "A.A. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20117",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "16594",
+    "title": "Craft Skills",
+    "award": "A.A. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20025",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "16629",
+    "title": "Child Development Site Supervisor",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20112",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "16665",
+    "title": "Technical Achievement for Field Training Officers",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20122",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "16668",
+    "title": "Fire Prevention",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20051",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "16669",
+    "title": "Company Officer Certification",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20014",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "16731",
+    "title": "Aviation General Studies",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19988",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "16739",
+    "title": "Law Enforcement Supervision",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20077",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "16743",
+    "title": "Advanced Traffic Accident Investigation",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20947",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "16746",
+    "title": "Open Water Lifeguard",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20090",
+    "coverage": 0.696,
+    "was_coverage": 0.696
+   },
+   {
+    "control_number": "16779",
+    "title": "Professional Aeronautics",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20103",
+    "coverage": 0.963,
+    "was_coverage": 0.963
+   },
+   {
+    "control_number": "16973",
+    "title": "Pilot Studies",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20098",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "17037",
+    "title": "Personal Training",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20095",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "18172",
+    "title": "Art Visual Studies",
+    "award": "A.A. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19977",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "18173",
+    "title": "Biology Studies",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19999",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "18176",
+    "title": "Earth Science Studies",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20030",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "18178",
+    "title": "English/Literature Studies",
+    "award": "A.A. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20040",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "18179",
+    "title": "Exercise and Nutritional Sciences",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20047",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "18180",
+    "title": "Human Development Studies",
+    "award": "A.A. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20067",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "18182",
+    "title": "Mathematics Studies",
+    "award": "A.A. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20083",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "18183",
+    "title": "Music Studies",
+    "award": "A.A. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20087",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "18188",
+    "title": "Social and Behavioral Sciences",
+    "award": "A.A. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20113",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "18207",
+    "title": "Fire Technology",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20044",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "18208",
+    "title": "Fire Prevention",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20052",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "18209",
+    "title": "Company Officer Certification",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20015",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "19252",
+    "title": "San Diego Transit General Mechanic Apprenticeship",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20110",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "19253",
+    "title": "San Diego Transit General Mechanic Apprenticeship",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20109",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "20764",
+    "title": "Administrative Assistant",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20943",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "22266",
+    "title": "Business Management",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20006",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "22268",
+    "title": "Computer Programming",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20017",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "22269",
+    "title": "Financial Services",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20050",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "22272",
+    "title": "Business Administration",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20003",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "22274",
+    "title": "Aviation Operations Management",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19996",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "22275",
+    "title": "Open Water Lifeguard",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20091",
+    "coverage": 0.696,
+    "was_coverage": 0.696
+   },
+   {
+    "control_number": "22276",
+    "title": "Administration of Justice Investigations Specialization",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20073",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "22277",
+    "title": "Administration of Justice Correctional Technologies",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20024",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "22278",
+    "title": "Law Enforcement",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20076",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "22279",
+    "title": "Contemporary Police Technologies",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20021",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "22280",
+    "title": "Paralegal",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20094",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "22282",
+    "title": "Aviation Maintenance Technology: Airframe",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19991",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "22283",
+    "title": "Pilot Studies",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20099",
+    "coverage": 0.5,
+    "was_coverage": 0.5
+   },
+   {
+    "control_number": "22284",
+    "title": "Aviation General Studies",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19989",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "22285",
+    "title": "Aviation Maintenance Technology: Airframe & Powerplant",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19993",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "22286",
+    "title": "Equipment Mechanic Apprenticeship",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20046",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "22288",
+    "title": "Heavy Equipment Technology (HET) (Day Program)",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20062",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "30051",
+    "title": "Medical Laboratory Technology",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20084",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "30052",
+    "title": "Medical Laboratory Technology",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20085",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "30599",
+    "title": "Sociology",
+    "award": "A.A- T Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20114",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "31263",
+    "title": "Accountancy",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20883",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "31276",
+    "title": "Accountancy",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20884",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "31605",
+    "title": "Administration of Justice",
+    "award": "A.S. T Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/AdministrationofJusticeADT",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "31653",
+    "title": "History",
+    "award": "A.A- T Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20065",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "31925",
+    "title": "Anthropology",
+    "award": "A.A- T Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19974",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "31926",
+    "title": "Kinesiology",
+    "award": "A.A- T Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20074",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "32568",
+    "title": "Business Administration",
+    "award": "A.S. T Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20004",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "32663",
+    "title": "Art History",
+    "award": "A.A- T Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19976",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "32664",
+    "title": "English",
+    "award": "A.A- T Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20039",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "32665",
+    "title": "Studio Arts",
+    "award": "A.A- T Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20118",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "32666",
+    "title": "Philosophy",
+    "award": "A.A- T Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20096",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "32683",
+    "title": "Political Science",
+    "award": "A.A- T Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20100",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "32709",
+    "title": "Spanish",
+    "award": "A.A- T Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20115",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "32836",
+    "title": "Biotechnology",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20001",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "33374",
+    "title": "Economics",
+    "award": "A.A- T Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20031",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "33878",
+    "title": "Biology",
+    "award": "A.S. T Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19997",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "33898",
+    "title": "Child Development Assistant Teacher",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19978",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "35017",
+    "title": "Entrepreneurship",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20042",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "35030",
+    "title": "Entrepreneurship",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20041",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "35204",
+    "title": "Audio Production and Engineering",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19979",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "35288",
+    "title": "Audio Production and Engineering",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19980",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "35571",
+    "title": "Nutrition and Dietetics",
+    "award": "A.S. T Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20088",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "35573",
+    "title": "Geology",
+    "award": "A.S. T Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20054",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "36487",
+    "title": "Administrative Assistant",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20942",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "37418",
+    "title": "Psychology",
+    "award": "A.A- T Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20105",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "37455",
+    "title": "Public Safety Management",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20106",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "37456",
+    "title": "Public Safety Management",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20107",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "37626",
+    "title": "Law, Public Policy, and Society",
+    "award": "A.A- T Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20079",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "37726",
+    "title": "Computer Science",
+    "award": "A.S. T Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20019",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "40608",
+    "title": "Honors Global Competencies",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20066",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "40765",
+    "title": "Hybrid/Electric Vehicles",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20069",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "41496",
+    "title": "Business Administration 2.0",
+    "award": "A.S. T Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20004",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "42671",
+    "title": "Sustainability",
+    "award": "A.A. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20119",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "43052",
+    "title": "Hawthorne Technician Apprenticeship (HTAP)",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20056",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "43118",
+    "title": "Early Education Entrepreneurship",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20029",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "43120",
+    "title": "Early Education Entrepreneurship",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20028",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "43221",
+    "title": "Hawthorne Technician Apprenticeship (HTAP)",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20055",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "43654",
+    "title": "Communication Studies 2.0",
+    "award": "A.A- T Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20013",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "44515",
+    "title": "Public Safety Management",
+    "award": "Baccalaureate of Science (B.S.) Degree.",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/21070",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "45023",
+    "title": "200-Hour Registered Yoga Teacher",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20881",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "45980",
+    "title": "Modern Policing",
+    "award": "A.S. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/22285",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "46180",
+    "title": "Fire Fighter 1 Academy",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/22305",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "46222",
+    "title": "Government/Nonprofit Accounting",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/22299",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   }
+  ],
+  "held_opens_on_list": [],
+  "refused_passing": [],
+  "forced_unbound": []
+ },
+ "fingerprints": {
+  "05072": {
+   "sha256": "ff59db6c69ebdd290c66d03cf8ef7a36cce65623f92fe10de778ee06470a3065",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20005"
+  },
+  "05075": {
+   "sha256": "fcc3c361e8a5b328ffcdb5e1692ed5d4a1a24e0ca57658e6ab773f6b12e9c946",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20016"
+  },
+  "05087": {
+   "sha256": "d8f222b7ac0ec33309681ac1b0174f53e0fd64cb061d8a6ad922a5298b165166",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20008"
+  },
+  "05088": {
+   "sha256": "03bced3f0bee4b329ef940146002ecc414d5d4990fb4d060ce48ad46d53c7fbd",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20093"
+  },
+  "05095": {
+   "sha256": "ee8156eaf0d836ddb79175362ca9dc43436b4c47536fd78e1c55f568b6b60c28",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20075"
+  },
+  "05096": {
+   "sha256": "7cdc145d79cf62f87a74ddbccea7e652cb8b0e73873d15600cdeb00298f953de",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20023"
+  },
+  "05098": {
+   "sha256": "de752705f2edb507c3465de339a59ade22c8ce0dc46908cd8058bdc4a467bfa4",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20078"
+  },
+  "05100": {
+   "sha256": "e04d52b4912dba22c1b37e948867a42b29c41c45dacaa534eb91db256dc0347f",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20043"
+  },
+  "09710": {
+   "sha256": "b5657a45a8605a800fc18f7265e6960795b5ca3a3132e8712232a3404016fc6e",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19998"
+  },
+  "09711": {
+   "sha256": "416046027fc2e6aa8330b31ccb276609b75a6b131aeb54e2d64ae8177e37f0e8",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20000"
+  },
+  "09712": {
+   "sha256": "9a8334dd90aed1917f1b7286c751cf3ff1ada3950208c5cca85494c55b306250",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20049"
+  },
+  "09718": {
+   "sha256": "a92081bfa59d9231a8c43d6f0cfdd094e01e7189d3d41ee8429f939d5445a915",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20061"
+  },
+  "09720": {
+   "sha256": "b36c4a9e88325c024ed0d91fb7525edc3bbf7655a4f59437a0e5e8e86b9ec828",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19985"
+  },
+  "09721": {
+   "sha256": "652bca75a90a73cb882b38aea0ff126cbe3bf3c3caa77a8e5f8e0838405c77b1",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19983"
+  },
+  "09722": {
+   "sha256": "7f209d437c156108fbdc61214ad194972a2f0808e042ba77e4ade1a7d13fd0c3",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19984"
+  },
+  "09723": {
+   "sha256": "ff74ff12fff38c8e05d7c3edde8d6a110b5709c239b93eec7a86612e67dccbb6",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19986"
+  },
+  "09724": {
+   "sha256": "736863b5e283ebd950088cfc16568999758316b89104b9dd7288b3e5e2e0bc92",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19982"
+  },
+  "09725": {
+   "sha256": "d9080a7407a68c0d783085a30359492f405526094353c06dc805e0f1fbcd4b8f",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19990"
+  },
+  "09726": {
+   "sha256": "a323719062d8913002d9f28ebac6ef89cc328f628ad3ad11b0878d5e2e1f832a",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19994"
+  },
+  "09732": {
+   "sha256": "2b3420ebdbee107e02f7da23d645c25934d6e39443f0c845efe821714e4da3b4",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20011"
+  },
+  "11261": {
+   "sha256": "3c5189df16f62c52de46a61fa8c7d7fe4232d4b62de4f1cb4cdfba37d7a6be6d",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20072"
+  },
+  "11263": {
+   "sha256": "a782de6c2d1c477b08fd1fd042800bd8dc43758b578f43a655510b54cc306448",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20020"
+  },
+  "11728": {
+   "sha256": "7e2817de5731925a3b201a18cfde096879994dc415ecaafda48e60c5b54af7ad",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19987"
+  },
+  "12103": {
+   "sha256": "a939d0e1b154611bb91eec8a178db06f20e253e26c876cb8e984085d0322a30d",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20009"
+  },
+  "12104": {
+   "sha256": "b0bdcc486d2c626d4298ef32c2e1b83581743d65ae23cde702f0c9509d501db2",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20081"
+  },
+  "12105": {
+   "sha256": "b0bdcc486d2c626d4298ef32c2e1b83581743d65ae23cde702f0c9509d501db2",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20081"
+  },
+  "12648": {
+   "sha256": "0957a0856568a1f4a4807609e1730f5e4a40ec658e24bedda49dcf53cf544d3e",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20045"
+  },
+  "16566": {
+   "sha256": "ca0cbebcbadb211bb987f553777a6c7a238c86b1ecf07160e0e5d1fb326811df",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20002"
+  },
+  "16593": {
+   "sha256": "b31988fe463aba7e72ab8ceab927db841f21461139848a71692b6805ac53a31b",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20117"
+  },
+  "16594": {
+   "sha256": "24eab5e625ab8962db2f59b3865ece1ef623762c89dcddf3f6dc2bc68074d174",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20025"
+  },
+  "16629": {
+   "sha256": "a217b6d130037bfe8df6af7dcf28f28c70534fdc9a8b82bec9662d87ddf9b8cc",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20112"
+  },
+  "16665": {
+   "sha256": "6add94cd4066121a5263f54893b1a70160b64544ecc0d459183cd324faf87f9d",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20122"
+  },
+  "16668": {
+   "sha256": "16e23adb74b66c8a4e33c2d9d721512e90489767cee9affdbfc2d4f0b8a5c3ae",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20051"
+  },
+  "16669": {
+   "sha256": "5461170bbdaf98c9e85816d040d220ba410ab0ad8af4470240678b8ace663986",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20014"
+  },
+  "16700": {
+   "sha256": "e4b955a1757665a92e6cf816b782764dd9cc569e26f818f59e7993b270b39e17",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20033"
+  },
+  "16701": {
+   "sha256": "8ce1446cb2130a005b8b3fca248776af25d819c8f1c6cdf2b2758cd593e68eaa",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20036"
+  },
+  "16702": {
+   "sha256": "51e8c5cfc959b8e90ffd9f23206d567605955eb2d55e3e17762df45fcabb3337",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20035"
+  },
+  "16703": {
+   "sha256": "869a3eac17f9554adc180bcb6cc0890d14054d0633b82749b5cad02c49cdbf8b",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20038"
+  },
+  "16731": {
+   "sha256": "9ec7ccdb160d0070db7af7afd5c7216e3d04cb66c19b12b692d03da33cc74a9a",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19988"
+  },
+  "16732": {
+   "sha256": "af123f838c691ca97e7270f8b1905c3277af82b7b8db23a5fc5f4a539dd57f7f",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19992"
+  },
+  "16739": {
+   "sha256": "1e68d2d19eaaa03af92b5365eb79b64e7a26822c54dec6b78ab8a993b21ed94b",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20077"
+  },
+  "16743": {
+   "sha256": "f838dc9aa7194bfffd803294dffcec44520da85ddfd2ca8fad09907965f76d85",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20947"
+  },
+  "16746": {
+   "sha256": "b6644e0b12833ea9e4b9f0d42e09cc2341b27af2df506c8b16a711d7ad2c8d90",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20090"
+  },
+  "16779": {
+   "sha256": "3b290bdd6cf0b46acfa4ec641f28a5f6ce22e6108d17efa42161c63493edad32",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20103"
+  },
+  "16780": {
+   "sha256": "e2a3aef03069ae93a5b99c441361de031a9a184d53a5ccdc1fc2c88f51beccef",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20034"
+  },
+  "16781": {
+   "sha256": "d451a76f31631d597963ff05e33425a8847dee5e3b71e1c048834eb7da7e0549",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20037"
+  },
+  "16973": {
+   "sha256": "8b64953e0b19a1c02a39577faa63ed37b53cb36eeb192b6dae8b2243c24ebe48",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20098"
+  },
+  "17037": {
+   "sha256": "458c242e98b87b841f4dd79fb2c232b30124427bd61e1b9839901a45042bc605",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20095"
+  },
+  "18172": {
+   "sha256": "bf25d82e05561e34649ab357595517d63b32fede56765e12d128a6b59e85ca76",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19977"
+  },
+  "18173": {
+   "sha256": "d3dc6e05a1975ae7c3ac0b46ada5cff1055dc2b65cbd856e511f5d25f4ea3a40",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19999"
+  },
+  "18174": {
+   "sha256": "23c7c9bd037ec055c0c4abe2afbb4bb93260464bb56c0ea2cfd67dd20e9fa128",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20007"
+  },
+  "18176": {
+   "sha256": "be9701693413605c5b4fade754f73c09024b1db000e400375b12df821196fff3",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20030"
+  },
+  "18178": {
+   "sha256": "347db765ec2aeaca2295ec736665a16fc595b9c31fcd172065fd2fe71a712931",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20040"
+  },
+  "18179": {
+   "sha256": "8dbc6306528ef1b1e9c130cacfed564a483e453083f876a3e3fa374c1b06851a",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20047"
+  },
+  "18180": {
+   "sha256": "f85460e6060739b9ba2fe01c0bd18c4c1e35cc6f60713fc45edf4471ecc25fe9",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20067"
+  },
+  "18181": {
+   "sha256": "c2199a081b9ec7fa8b5814d23590d959abb36833ed7edb1ae030f9a630cfb18a",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20068"
+  },
+  "18182": {
+   "sha256": "546adc6be5c8d1f675c2cf832ed7ff98fcd0a2090fd62710b5586c90f3e7d2ba",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20083"
+  },
+  "18183": {
+   "sha256": "10244bba1ec9f55444a3d45415583fe7dc0d085c7d8770862c28fea12e8cd441",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20087"
+  },
+  "18184": {
+   "sha256": "d39ff6dbaf4faac48a80992e4262defcfe5b360bbeea368f7150324415d5f08d",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20089"
+  },
+  "18186": {
+   "sha256": "de28bd8594a778e835aab663796297b01a095b648ea6beb8fdf8c3991735ea7a",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20101"
+  },
+  "18188": {
+   "sha256": "9e6a326bb2c4468ad11fcde926fafde176f298b98394fd352bb53166090239f8",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20113"
+  },
+  "18207": {
+   "sha256": "6a2b294ac19c84c3f0b4c1eaf980f9e1428a159e3569a38d15cf400ae9591f9a",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20044"
+  },
+  "18208": {
+   "sha256": "b93de4ea32327496b3a8363cfb91860ff55389c14070f47ae225c4d3a3890da8",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20052"
+  },
+  "18209": {
+   "sha256": "920fc399e56022668e0ff1d91f90c642ae30050fa1a85a6e03335753e821b3d8",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20015"
+  },
+  "18232": {
+   "sha256": "9f529fbabeb91948710b0927b0942cf53a5edfea8d63823e9f65300a92e350e8",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20129"
+  },
+  "19252": {
+   "sha256": "a65e115f6c27622c634babe9dd1c214d39bc15bdcf27b0a347b4c75ce544086d",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20110"
+  },
+  "19253": {
+   "sha256": "1ea3fc24bcdeafb4cd231ba25adddd273d5c3e14ef16b17ef605da769c2b65ac",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20109"
+  },
+  "20764": {
+   "sha256": "7c2931bb767761503e5f41fcf811bc53176be0492f3367a09130dbdcd8ab6f74",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20943"
+  },
+  "22266": {
+   "sha256": "aeffb90e40001cad86ebc6f9b426116006e27cfe8148bd6e15bf22b5ed8e5bea",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20006"
+  },
+  "22268": {
+   "sha256": "4832d4c7afcae90955a01561349293e5e422f2a2fd7686562de5012d3f3cce4b",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20017"
+  },
+  "22269": {
+   "sha256": "d66644b3798f949e1addcc7da584b12e48c6dcb932a1694160c5de9527449d17",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20050"
+  },
+  "22272": {
+   "sha256": "7621c06360ee8424611c9536fc43331a1bfe7261aff880b1f65bad05c92c69e8",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20003"
+  },
+  "22273": {
+   "sha256": "80857e768b395e5ac84b323b98d93362ece16b7db61ba96de9119ae822447045",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20104"
+  },
+  "22274": {
+   "sha256": "20c0501da24ae89ced7dc2cffee7f0fcc0ed84bb717681bfc0f61f311f9fddb9",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19996"
+  },
+  "22275": {
+   "sha256": "89b9cc95af30c623f7f1508cb59c094754809f53d56f51f130d9d4e7d8c55c0e",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20091"
+  },
+  "22276": {
+   "sha256": "8e3d06c5fdcf2958354707682ca1e315a495d21391467aac50454fc2005b0fa8",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20073"
+  },
+  "22277": {
+   "sha256": "d8e44c93e956a2c7e1e7eda1e1df03235fb255ccfb829019d39ba4f84985e6ff",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20024"
+  },
+  "22278": {
+   "sha256": "b21025873c11fc326472c9d66c0a60394f91c3b2db093acc8fd46e841ead90c2",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20076"
+  },
+  "22279": {
+   "sha256": "8b6bf66218a57501210a8d6de183b63354e4b52e53e6bf5df025910fb08a3c52",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20021"
+  },
+  "22280": {
+   "sha256": "1379aadba7dbcb729606d409ab819f7b92ff34bbff8ffc03ebcc3e40dc10149c",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20094"
+  },
+  "22281": {
+   "sha256": "6bf5266ca09675d2fb22b0ba86a41152bb6ebb5421f350816292a4132ac24fa3",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19995"
+  },
+  "22282": {
+   "sha256": "bfc12b95dc59e1dc4ed2d6bf942042ad01fa3fd062671c43b8999a5352b5f02c",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19991"
+  },
+  "22283": {
+   "sha256": "dfb9fd6414ce3f6dceb08f6a730f15f670c83f7307c2e4a688a1f9dd28010dcd",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20099"
+  },
+  "22284": {
+   "sha256": "ab2f5f49b9ab315f28e6dbd29b65b98497689c2f376ab46eb646dbed2ee7ea5b",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19989"
+  },
+  "22285": {
+   "sha256": "78172e7dc8329603169c7917cf6061edd611364e9a86bed4018906505c1faa8f",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19993"
+  },
+  "22286": {
+   "sha256": "6ea18f3c1c9d4c5ef3aa683fd47ac0b620d6986efdd379777b5581c1c9eb8a4f",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20046"
+  },
+  "22288": {
+   "sha256": "7f966167b8963537aea7a86af4ec161bad1b9891eb65d48b6904f780ffaa1856",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20062"
+  },
+  "30051": {
+   "sha256": "c4232b4e399dfd60cdbeab73713c30bb4569fba2b2e2a834d24da2742e4fe4b9",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20084"
+  },
+  "30052": {
+   "sha256": "9868085eabe2a2b65e79bb12cd457ef45b76219c3d41efd33ae7f7cf3fa8c2a3",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20085"
+  },
+  "30599": {
+   "sha256": "93e7b0ad424005882e1e89e1315c361567995e1a17f5e14f74de96a9e49ce401",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20114"
+  },
+  "31263": {
+   "sha256": "0699d7e86c44d2878377a534d03e51c409ee2a4ef4f1063a0cce3cce997f259c",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20883"
+  },
+  "31276": {
+   "sha256": "09b5a59e05ca93383dad4f7783de43ca48766b2c267f945c72680cb265359060",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20884"
+  },
+  "31605": {
+   "sha256": "035dea48f526221e4489183e50defec3de53e650878c5d6aa5cb8590e71ffbe2",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/AdministrationofJusticeADT"
+  },
+  "31653": {
+   "sha256": "4e058ab68e00c9f736595b4838177a193f22f3d01b5684c5c82d766d02b9df88",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20065"
+  },
+  "31925": {
+   "sha256": "bc7b72a6ff95f4ed89ce8f29051ffa6fafdf0c37cbb1b913dd8cec6be637d0bf",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19974"
+  },
+  "31926": {
+   "sha256": "9be9905d35d420ac0352ef1ad1f86200c04b04762a5aafc3538da395a8c5874c",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20074"
+  },
+  "32568": {
+   "sha256": "ea1a9a99539778529a9e9d5d1bea8e78dde50db8b1f7d61488d46c567a400f4b",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20004"
+  },
+  "32663": {
+   "sha256": "2374c785b6a283286c166a57e3c5fae8de4ff20b66ecfad0f939ca7c10ba654a",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19976"
+  },
+  "32664": {
+   "sha256": "060ac74539dfbbdf894cbd380b767f167758c19b024fa1da180fd8b6c738bb12",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20039"
+  },
+  "32665": {
+   "sha256": "b8e3a2bea2bb08ce65868e2a5680c9800b019aedba585818446be617acefa28d",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20118"
+  },
+  "32666": {
+   "sha256": "a0d67a6751b1b6980a50c91f7657d87beab11e36c308c6ba6fb533379dd89b71",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20096"
+  },
+  "32683": {
+   "sha256": "46cf3794f57215c68e4686d271376990da0024f8feff60239e284f8005f628b3",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20100"
+  },
+  "32709": {
+   "sha256": "ea57d54b652a6aa708c6730fc61f2664397746143d3a47ed9e64b06fb3cff660",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20115"
+  },
+  "32836": {
+   "sha256": "bfaeeeda07f71b9372675bce34506d3044699b542361bcd929ac7cc2d497f233",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20001"
+  },
+  "33374": {
+   "sha256": "4571f337ad13f471df15effb0a1fbcdf13485dd4b0e354cfc08653dac07345ce",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20031"
+  },
+  "33878": {
+   "sha256": "404c400a57e9454640e655c284e067e4618846de4215581064f47d0fc29cdf1f",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19997"
+  },
+  "33898": {
+   "sha256": "d4b848f53b56299c70b7c21a3069724553bfd252708bd5d7d759b9471139883b",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19978"
+  },
+  "35017": {
+   "sha256": "fb59a7e38fb1a5334233c0d6cc492b25ef65ae1df0789a0956df7539c7104e84",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20042"
+  },
+  "35030": {
+   "sha256": "a5bb9b2ed6d31afd662248544f79cbfc37626a8fff48fdfe98c2768a9da442a9",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20041"
+  },
+  "35204": {
+   "sha256": "685ea490add5e96bed80e44a795db2f22d672e76cf75401f098813205a7a4f5f",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19979"
+  },
+  "35288": {
+   "sha256": "c26da7a85b8e933bc2dfd2993115b101bb24b7397505ec468d90290ed389f27f",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19980"
+  },
+  "35571": {
+   "sha256": "996dd46c4e09e3023ee61a09ada40be6c41c874b9a10d7150d9d3d43c8277ec6",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20088"
+  },
+  "35573": {
+   "sha256": "fc5b0e4fd77c8c367dc8c63950596714619d905667a68142f4c83e32e981f936",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20054"
+  },
+  "36487": {
+   "sha256": "1e313784d7e82a9477dc04473fe666e01427dfe0c3ce9a75979fff6d5cc7104e",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20942"
+  },
+  "37418": {
+   "sha256": "da24c90c60323de45454d6cf3e0b8598238fcf359bf67a9d1e84ae21cb0ef44c",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20105"
+  },
+  "37455": {
+   "sha256": "0b556e8da247c12ccadf778c800ea3bc80eb204d480b64498d8fd91d49a0cb65",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20106"
+  },
+  "37456": {
+   "sha256": "8d5527140c3c046db05cca411ccea97b2aca1e5ccf05089cc70e125cfdbecc37",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20107"
+  },
+  "37626": {
+   "sha256": "3b6564961e4da7017101ffc7acab449b139229ec3974c3066b61527c2285552b",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20079"
+  },
+  "37726": {
+   "sha256": "1beabf51ce21a0d5406de204141d6ee24cef5fef9664c2839351ddc80a5331c3",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20019"
+  },
+  "39433": {
+   "sha256": "74ac3f931872b87e35557b3abf04d5d7a974db40593a9dbf023b5d517f3dac54",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20882"
+  },
+  "40608": {
+   "sha256": "17545578016cb1cae302b559d2d96bd4ed40ae37e01f572396b537944cffc5a9",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20066"
+  },
+  "40765": {
+   "sha256": "d6d3345d53d11a9be358f33aec9e3c4796490137ba795db4167b8bce1eb9a668",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20069"
+  },
+  "41496": {
+   "sha256": "ea1a9a99539778529a9e9d5d1bea8e78dde50db8b1f7d61488d46c567a400f4b",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20004"
+  },
+  "42671": {
+   "sha256": "d4fc2b78a5709b1fa6dc8a16fbeddfdac9af6ba38d1cfd62f2557d4b38ee38e4",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20119"
+  },
+  "43052": {
+   "sha256": "8576470a76087bf7ac9acba5e85a49907adbf84579afa34bd06f529df8968f4b",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20056"
+  },
+  "43118": {
+   "sha256": "11595875dd265bb3a0ab1cd1cf02c62d2b0395e706ff297669d9b7f58467049b",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20029"
+  },
+  "43120": {
+   "sha256": "30429f828d2caeb3058b73cdfac0c982a56042cbb758d0f4be7d553b8ffde8fe",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20028"
+  },
+  "43221": {
+   "sha256": "7f574b86543bfa321e8531e64ba58aa1faad196d48c8465063e6c9ea93e21e23",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20055"
+  },
+  "43654": {
+   "sha256": "d469bd448810e9c3c021eb015a4b3e7bbe0ee415122b1ec4a4993e9e91757abf",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20013"
+  },
+  "44515": {
+   "sha256": "dc170e7c2fe1337e822da261f05e053950ddff8ecbff397fcf84f9f7fe5e9082",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/21070"
+  },
+  "45023": {
+   "sha256": "a8cc47fa85e0f75f273c73140983e8fa8390e41d686a158a3188deed17f4f3a4",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20881"
+  },
+  "45980": {
+   "sha256": "7160c8d1ed4b3a9733a2d274564ac72ffd315bf05c3418ff6910d09b950c64c8",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/22285"
+  },
+  "46180": {
+   "sha256": "131ae11753bdf773c91b2f52013688c8211d2606ba07ec8d2b19c81e2a60bf29",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/22305"
+  },
+  "46222": {
+   "sha256": "7ddabb85720a487226d0147e221b8b286fbda5ca7a7dfcdd0f14b1240109fb16",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/22299"
+  }
+ },
+ "run": "48951489811"
+}
