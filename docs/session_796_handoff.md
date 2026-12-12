@@ -115,3 +115,78 @@ run 2026-12-12T06:12Z) and `subjects.json`.
 No Conductor settings block: conductor mode was retired on 2026-11-15 (checkpoint step 8).
 
 Next moniker: **SkyBittern** (Session 796).
+
+## Night run (S796n), 2026-12-12
+
+The 06:12Z firing (10:12 PM PT, Dec 11), the night's first. No session was live: #4623 last moved at 03:01Z and #4592
+at 01:34Z, and no run was in flight but `main`'s own. No S796 session had started, so SkyBittern's number is untouched.
+`daily-dashboard.yml` already had three good runs this UTC day (the newest 48938892132), so none was dispatched.
+
+Mode: single (2 PRs to land; 72 colleges in the outline queue's gap state, every offer a reread, with 0 trials and 0
+index runs on offer; 147 hunt rows with a recheck date of Dec 12 or earlier; programs due for a read or reread not
+counted, no counter was found; one session because `main` was red and no lane had 25 programs counted).
+
+**`main` was red from 01:13Z to this firing (three JS test runs: 48911387449, 48920914931, 48938917751).** The merge
+workflow left #4623 and #4592 alone from 03:09Z for that reason. The failure was
+`tests/commons_acted_durable.test.js` (A4). The CER procedures run of 01:02Z (48908643089) put a held title that
+holds its own parentheses, "COMM C1000: Public Speaking - Credit by Exam (ACE CR)", first in
+`kb/exhibits_review.json`; the test's fetch mock cut the `course_id=in.(...)` list at the first closing parenthesis.
+**#4624** (`fixes-main`, low-risk, test-only) reads the list to the parenthesis that closes it, in the four Commons
+tests that share the line. Before: 10/11; after: 11/11, 8/8, 27/27, 23/23, run locally.
+
+**Read back live (Supabase, 06:20Z and 06:21Z):**
+- Calbright's apply (#4588, migrate run 48910323792): 11 rows, 11 with outcomes, 11 in hours, 50 outcomes, the
+  11/11/50 the migration expects.
+- Chaffey College: 875 `slo` and 883 `objective` rows, the receipt's 1,758. `course_outcomes` holds 131,336.
+- COR waves w2a and w2b: 10,808 of 10,808 rows live, one college per receipt id range (American River 1,543,
+  Sacramento City 1,104, Cosumnes River 900, Folsom Lake 620, San Bernardino Valley 827, Southwestern 819, El Camino
+  1,282, Grossmont 1,457, Santa Rosa Junior 2,256).
+
+**#4625: the nine COR wave receipts reach `main`.** They sat on `cor-wave-receipts/w2a-48716583029` and
+`cor-wave-receipts/w2b-48720928723` with no pull request since Dec 11. #4625 carries them from a `claude/` branch,
+each the runner's file plus `live_select` and `undo`. Receipts only; no row is written. The skipped rows do carry
+reasons (the `why` field): El Camino 137 (65 pages 404, 1 HTTP 0, 61 with objectives and no SLO, 10 with neither),
+Grossmont 15 (13 with objectives and no SLO, 2 HTTP 0).
+
+**Course outlines (step 11): no run started.** `next_slo_colleges.py --next` again offers City College of San
+Francisco the four-part reread on `index_44696736058`, the read COBIx's Blockers on #4365 closed (it repeats the Nov
+23 read). The queue holds no trial and no index run; every other offer is a reread of the same kind. The fix (a
+reread that asks only for courses with no SLOs on file) is `hunt-courses-reread-repeats-loaded-read` and sits behind
+the Dec 10 reader hold.
+
+**#4592's failed `test` (01:47Z)** was `tests/commons_clarity_units.test.js`; it passes 18/18 on the PR's head merged
+with today's `main`, run locally. It needs a fresh run on today's `main`.
+
+**Not run:** the page finder and title-and-award lookup, rereads by district, a preparation run, steps 6 to 10
+(`hunt-collect-s794n-0912z-collection-steps-not-run`, updated, recheck Dec 13). `kb/status/program-requirements.json`
+was not stamped.
+
+### Hunt rows
+
+| Row | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-courses-el-camino-grossmont-pages-not-read-s796n` (new) | 68 outline pages not read in w2b: El Camino 65 at 404 and 1 at HTTP 0, Grossmont 2 at HTTP 0 | The CPL queue (nightly) | Dec 13 |
+| `hunt-courses-cor-wave-w2-receipts-no-pr` | leaves when #4625 merges; owner moved from COBIx to the queue | The CPL queue (nightly) | Dec 13 |
+| `hunt-courses-chaffey-full-read-load-owed` | leaves when #4592 merges | The CPL queue (nightly) | Dec 13 |
+| the four City College of San Francisco outline rows | reread not started, same reason | Sky (Courses), the CPL queue | Dec 13 |
+| `hunt-collect-rechecks-due-dec-9-not-run` | 147 rows due at the start; nine rechecked | The CPL queue (nightly) | Dec 13 |
+
+Memory, for the next checkpoint's migration: `p-test-mock-id-list-parenthesis-s796n`: "A test's REST mock that reads
+`course_id=in.(...)` with `[^)]*` breaks when a title holds its own parentheses; live data put one first on
+2026-12-12 and turned main red for five hours (#4624)." `m-collection-s796n-1`: "S796n night, 06:12Z firing of Dec
+12: main fixed (#4624); Calbright's apply read back 11/11/50; COR waves w2a and w2b read back 10,808 of 10,808 and
+their nine receipts opened as #4625; no outline run (every offer a reread that repeats a loaded read)."
+
+**At the close (06:40Z).** #4624 merged at 06:34Z on a green `test`; `main`'s own JS test run on it had not finished.
+#4623 (low-risk, `clean`, green) and #4625 (low-risk, ready, green on `73098a7d`) wait only for that run; the merge
+workflow lands them. #4592 needs `main` merged into its branch once for a fresh `test`: the permission check refused
+that step for this firing (Update branch on the pull request), so it was not done and not routed around. Sam, or a
+later firing with the standing rule of #4595, presses Update branch on #4592.
+
+Mode: single (2 PRs to land, 72 outline colleges offered rereads only, 147 hunt rows due; programs due not counted).
+Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads;
+06:12-06:40 UTC. Collected: 0/0 rows; outline rows 0 (10,808 COR rows and 1,758 Chaffey rows read back live, loaded on
+Dec 11). Substantive PRs merged: 1 (#4624). Waiting on COBIx: none (#4623, #4592, #4625 and this section's PR are
+low-risk). Hunt rows added: 1, and 9 updated.
+
+Let go: no PR subscription, check-in or artifact watch was taken. The queue lock is released at the end.
