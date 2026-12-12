@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 8522,
-    "output_tokens": 3481,
+    "output_tokens": 3415,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,50 +30,59 @@
     "model": null
    }
   ],
-  "output_tokens": 3481,
+  "output_tokens": 3415,
   "output_tokens_details": {
-   "thinking_tokens": 634
+   "thinking_tokens": 609
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.10371,
- "ms": 25358,
- "seconds": 25.7,
+ "cost_usd": 0.10239,
+ "ms": 24347,
+ "seconds": 25.2,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 40,
+   "placed": 44,
    "listed": 44,
-   "share": 0.909,
-   "missing": [
-    "ECON1A",
-    "ECON1B",
-    "HIST17A",
-    "HIST17B"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "ECONC2001",
+     "listed": "ECON1B",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "ECONC2002",
+     "listed": "ECON1A",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "HISTC1001",
+     "listed": "HIST17A",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "HISTC1002",
+     "listed": "HIST17B",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 5,
+   "count": 1,
    "codes": [
-    "AOJ1",
-    "ECONC2001",
-    "ECONC2002",
-    "HISTC1001",
-    "HISTC1002"
+    "AOJ1"
    ],
    "flagged": [
-    "AOJ1",
-    "ECONC2001",
-    "ECONC2002",
-    "HISTC1001",
-    "HISTC1002"
+    "AOJ1"
    ],
    "pass": true
   },
@@ -81,35 +90,34 @@
    "pass": true,
    "status": "equal",
    "computed": [
-    62.0,
-    76.0
+    18.0,
+    18.0
    ],
    "stated": [
-    60.0,
-    60.0
+    18.0,
+    18.0
    ],
-   "against": "degree",
-   "ge": [
-    21.0,
-    28.0
-   ],
+   "against": "program",
    "why": [],
-   "major": {
+   "degree": {
     "pass": true,
     "status": "equal",
     "computed": [
-     18.0,
-     18.0
+     62.0,
+     76.0
     ],
     "stated": [
-     18.0,
-     18.0
+     60.0,
+     60.0
     ],
-    "against": "program",
-    "why": []
-   },
-   "overlap": true,
-   "rescored": "Sam's ruling of 2026-11-17, local degree overlap"
+    "against": "degree",
+    "ge": [
+     21.0,
+     28.0
+    ],
+    "why": [],
+    "overlap": true
+   }
   },
   "repeated": {
    "codes": [],
@@ -518,16 +526,17 @@
    }
   ],
   "notes": [
-   "Catalog prints codes with zero-padded numbers (e.g., AGBUS 040, CD 002); matched to closed-list codes without padding (AGBUS 40, CD 2), so not marked as additions.",
-   "ECON C2001, ECON C2002, HIST C1001, HIST C1002 appear to be Common Course Numbering replacements for closed-list ECON 001A/001B and HIST 017A/017B; recorded as catalog additions. Note ECON 001A is Macroeconomics in closed list while ECON C2002 is Macroeconomics in the catalog.",
-   "AOJ 001 Introduction to Criminal Justice is not in the closed list; recorded as catalog addition.",
-   "Core block requires 18 units with courses selected from two or more disciplines.",
-   "Elective units printed as '30-23' (As needed to reach 60 units); recorded as degree_elective_units 23-30. Since units are printed, electives_fill_degree is false.",
-   "Page notes 9 units may be double-counted towards GE; GE units printed as 21-28.",
-   "The description names baccalaureate majors and fields of study rather than careers; careers left empty."
+   "Catalog codes printed with zero-padded numbers (e.g., AGBUS 040, AOJ 029) were matched to closed-list codes without padding (AGBUS 40, AOJ 29) and not marked as catalog additions.",
+   "ECON C2001, ECON C2002, HIST C1001, HIST C1002 appear to be Common Course Numbering replacements for closed-list ECON 001B/001A and HIST 017A/017B; marked as catalog additions.",
+   "AOJ 001 is not in the closed list; marked as catalog addition.",
+   "Core block requires courses from two or more disciplines.",
+   "Elective units printed as '30-23' (as needed to reach 60 units); recorded as degree_elective_units 23-30. The page also states up to 9 major units may be double-counted toward GE.",
+   "GE pattern is either Local GE or Cal-GETC; GE units printed as 21-28.",
+   "Description names baccalaureate majors (e.g., Chicano studies, criminology), not careers; careers left empty."
   ]
  },
- "extracted_run": "39032865307",
+ "extracted_run": "48957742118",
+ "catalog_year": "2026-2027",
  "reconciled": [
   {
    "field": "ge_overlap",
