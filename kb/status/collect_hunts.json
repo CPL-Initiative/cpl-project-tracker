@@ -2,7 +2,7 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 303,
+  "rows": 304,
   "frees": 31509,
   "frees_by_unit": {
    "CR rows": 31055,
@@ -10,8 +10,8 @@
    "colleges": 6,
    "courses": 31509,
    "credentials": 881,
-   "other": 4744,
-   "programs": 2197
+   "other": 4731,
+   "programs": 2278
   },
   "kinds": {
    "cr_map_cr_id": {
@@ -114,6 +114,10 @@
     "rows": 1,
     "frees": 50
    },
+   "programs_tool_gap": {
+    "rows": 7,
+    "frees": 74
+   },
    "programs_filed_not_live": {
     "rows": 3,
     "frees": 77
@@ -121,6 +125,10 @@
    "programs_item1_page_not_found": {
     "rows": 18,
     "frees": 159
+   },
+   "unlanded_branch": {
+    "rows": 3,
+    "frees": 53
    },
    "programs_finder_not_found": {
     "rows": 5,
@@ -170,10 +178,6 @@
     "rows": 1,
     "frees": 17
    },
-   "unlanded_branch": {
-    "rows": 4,
-    "frees": 42
-   },
    "programs_item1_pin_no_text": {
     "rows": 3,
     "frees": 17
@@ -213,10 +217,6 @@
    "programs_ccsf_held": {
     "rows": 1,
     "frees": 6
-   },
-   "programs_tool_gap": {
-    "rows": 5,
-    "frees": 17
    },
    "exhibit_no_articulated_course": {
     "rows": 1,
@@ -3310,6 +3310,36 @@
    "recheck_note": "S785, 2026-12-09: A2 is complete and the daily build dropped WEXP M10HY from the inactive cards, so A3 is next. Its 50-course list (wexp_cleanup.csv, A3_no_today_mid rows) is not in this repo, GitHub or cpl_memory. A rebuild from the state list (no M-ID, coop status C or a work-experience title) does not match the ruling's counts (El Camino 26 against 24, Grossmont 42 against 2), so no course move is written from it. Waits on the list being committed under kb/reference/ by the Subjects bot, the one owner of that step (it holds the list); Sky then writes the course moves."
   },
   {
+   "area": "programs",
+   "id": "hunt-programs-southwestern-catalog-challenge-s796n",
+   "key": "hunt-programs-southwestern-catalog-challenge-s796n",
+   "kind": "programs_tool_gap",
+   "college": "Southwestern College",
+   "source": "Free capture 48951496627 (2026-12-12 08:19Z, claude/s796n-lookup-southwestern) of https://catalog.swccd.edu/",
+   "reason": "The runner's capture read no page: robots.txt answered a challenge, so the sitemap listed 0 pages, the index failed and every one of the 233 programs with a course list came back not_found in 5 seconds. The filed capture on main (run 46373520837, 2026-11-30) read 451 of 451 pages from the same host, so the challenge is new or intermittent. A bot challenge is a block: the queue does not route around it and does not change the user agent. The preview on the branch is not a capture and must not be landed. Southwestern has 49 Active programs with no live record (live count, 08:17Z). It leaves when a free capture reads the catalog again, or the host has an entry in docs/reference/blocked_sources.md with another route.",
+   "examples": [
+    "https://catalog.swccd.edu/sitemap.xml: robots.txt answered a challenge (run 48951496627)",
+    "Nov 30 capture 46373520837: 451 pages listed, 451 answered, 221 programs found",
+    "the title-and-award lookup ran on 39 programs with no page to search: 39 not_matched"
+   ],
+   "owner": "The CPL queue (nightly)",
+   "frees": {
+    "n": 49,
+    "what": "programs"
+   },
+   "leaves_when": "a free capture reads catalog.swccd.edu's pages again, or blocked_sources names another route",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S796n night run, the 08:13Z firing of 2026-12-12",
+   "found_on": "2026-12-12",
+   "recheck_on": "2026-12-13"
+  },
+  {
    "kind": "outline_reread",
    "college": "College of the Sequoias",
    "source": "Course outlines (SLOs and objectives)",
@@ -3576,6 +3606,37 @@
     "No source"
    ],
    "key": "outline_reread|Solano Community College"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-s796n-lookup-captures-to-read",
+   "key": "hunt-programs-s796n-lookup-captures-to-read",
+   "kind": "unlanded_branch",
+   "college": "Statewide",
+   "source": "Free captures (extract=0, title-and-award lookup on) dispatched at 08:18Z on 2026-12-12: San Diego Miramar 48951489811 (claude/s796n-lookup-sdmiramar), San Diego City 48951493431 (claude/s796n-lookup-sdcity), Golden West 48951499562 (claude/s796n-lookup-goldenwest)",
+   "reason": "San Diego Miramar and San Diego City share San Diego Mesa's curriQunet catalog, and no capture has run at either since #4437 let rule B type a looked-up entry by its other tabs; kb/_ncl_lookup_per_college.py reads 20 and 12 programs a fresh capture would look up (self-test 111 of 115 and 155 of 159, none wrong). Both captures were in flight when the firing closed (a capture takes about 80 minutes). Golden West's finished: 214 of 214 pages read, self-test 114 of 119 with 0 false, 29 programs looked up, 4 found (Cosmetology and Esthetician, each as A.A. and Certificate of Achievement) and all 4 already filed as sources, 25 not matched, nothing new to extract. It leaves when the next firing reads the two San Diego previews and either sends a paid read with only= the programs each files (about $0.08 each, as at Mesa) and then step=load, or records why none is filed; the Golden West branch holds a preview only and needs no land.",
+   "examples": [
+    "San Diego Mesa, the same road: capture 48296571260 filed 8, read 48946604660 cost $0.62, load 48953963672 inserted 8",
+    "Golden West 03947 Cosmetology A.A.: found at /golden-west/pathways/career-education/cosmetology/cosmetology-aa/, already filed",
+    "Golden West: 25 of 29 looked-up programs not matched by title and award"
+   ],
+   "owner": "The CPL queue (nightly)",
+   "frees": {
+    "n": 32,
+    "what": "programs"
+   },
+   "leaves_when": "each San Diego preview is read and its found programs are read and loaded, or carry a recorded reason",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S796n night run, the 08:13Z firing of 2026-12-12",
+   "found_on": "2026-12-12",
+   "recheck_on": "2026-12-13",
+   "recheck_note": "S796n, 2026-12-12 (the 09:12Z firing): San Diego Miramar's capture 48951489811 finished (171 of 171 pages, self-test 112 of 116, 0 false): the lookup found 14 of 22 programs and the preview lists 14 to read (12 found by lookup with no filed list, plus 05088 Paralegal and 39433 300-Hour Registered Yoga Teacher as rereads). Paid read 48957911682 was sent at 09:29Z on the same branch, only= the 14 (about $1 on the estimate); it captures afresh, about 70 minutes, and was in flight at the close. Next: read what it filed, run keep-better with a live read of checked rows, step=load only= the new ones, step=reread force= the run for the two rereads, then a land pull request (it will move the same pinned tests #4634 moved). San Diego City's capture 48951493431 finished at about 10:00Z (228 of 228 pages; the lookup found 4 of 12: 05238, 05286, 05287, 09476); paid read 48961000950 (only= the 4, sources_from=48951493431, $0.31) filed 4 and load 48961273500 inserted 4 of 4 (176 rows live at 10:09Z); draft #4639 carries them (hunt-programs-coalinga-land-waits-on-4634-s796n). Six more free captures were sent at 09:16Z to 09:18Z, each on claude/s796n-lookup-<college>: Coalinga 48956794219 (read and landed, see hunt-programs-coalinga-land-waits-on-4634-s796n), North Orange Continuing Education 48956789559 (nothing to read, see hunt-programs-noce-lookup-off-on-runner-s796n), Allan Hancock 48956798867, Butte 48956803294, Irvine Valley 48956957008 and Rio Hondo 48956962026 (curriQunet catalogs last captured before #4437; in flight at the close). The next firing reads each preview's would_extract list."
   },
   {
    "area": "programs",
@@ -4331,7 +4392,7 @@
    ],
    "pillar": "Build",
    "from": "S786n night run, the 11:12Z firing of 2026-12-09",
-   "recheck_note": "S796n, 2026-12-12 (the 07:12Z firing): free capture 48296571260 (2026-12-09, after #4437) files all 8 looked-up programs (would_extract: 8 programs, 175 kept; lookup self-test 154 of 160, 0 false). A live SELECT at 07:22Z shows 177 San Diego Mesa rows and none of the 8. Read 48946604660 was dispatched at 07:22Z on claude/s796n-read-sdmesa (cut from main): step=read, extract=1, only=05335,05367,13504,18271,18272,18273,22295,22322, a fresh capture as the lessons ask (about $0.05 a program, under the $40 gate). Next: read the run's filed records, then step=load with only= the same 8 and the receipt's live SELECT. The other 10 and Imperial Valley 45036 are as written above."
+   "recheck_note": "S796n, 2026-12-12 (the 08:13Z firing): read 48946604660 filed the 8 ($0.62, 0 errors); load 48953963672 inserted 8 of 8 (add-only; 18270 and 31695 skipped, 'places none of its listed courses'); a live SELECT at 08:46Z reads 185 San Diego Mesa rows, the 8 among them (units 26, 27, 26, 18, 18, 18, 23, 35). The land pull request is #4634 (records, capture and receipt). What stays: the other 10 programs with no listed course (18270 and 31695 have a near-miss page each in the read's summary), and Imperial Valley 45036's entry, not read. S796n, 2026-12-12 (the 09:12Z firing): #4634's test failed three times on what the 8 records moved: three generated status files (rebuilt, 7bb5b98e), the found-pages recall pin (Mesa joins the colleges searched: 44 colleges, 6119 tested, 5327 right; 14d7196f) and two more pinned tests (the lookup census's two Mesa yields, resolved by the filing, and the keep-better plural count, 1863). COBIx cleared 7bb5b98e and 14d7196f; adb886fc (the last two pins) waits on its re-review and a green test."
   },
   {
    "area": "programs",
@@ -4649,35 +4710,6 @@
    "key": "outline_reread|Los Angeles Valley College"
   },
   {
-   "area": "programs",
-   "id": "hunt-programs-s785n-finder-lane-open-at-close",
-   "key": "hunt-programs-s785n-finder-lane-open-at-close",
-   "kind": "unlanded_branch",
-   "college": "Statewide",
-   "source": "#4424 (Los Medanos, head 124df453) and #4425 (Imperial Valley, head 2e6a302e), opened by the 06:12Z firing's page-finder worker",
-   "reason": "The page-finder worker (colleges a to l) had not reported when the 06:12Z firing closed at the queue lock's 90 minutes. Its two PRs are open: Los Medanos (a free capture tried seven page pins, one bound) and Imperial Valley (a free capture ran the title-and-award lookup on seven unlisted programs). Neither is reviewed by the conductor, and any paid read or load the worker asks for is not started. It leaves when the next firing reads both threads and each PR is merged, ported or closed with a pointer.",
-   "examples": [
-    "#4424 Los Medanos",
-    "#4425 Imperial Valley"
-   ],
-   "found_on": "2026-12-09",
-   "recheck_on": "2026-12-10",
-   "recheck_note": "S786n, 2026-12-09: both threads read. COBIx's blocker on each asked for a hunt row; the rows are on main (#4430) and a Ready comment on each unchanged head asks for the re-review (09:32Z). Cuesta's and Los Medanos's paid reads ran and loaded (#4432). The row leaves when #4424 and #4425 merge or close.",
-   "owner": "The CPL queue (nightly)",
-   "frees": {
-    "n": 14,
-    "what": "programs"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "S785n night run, the 06:12Z firing of 2026-12-09"
-  },
-  {
    "kind": "outline_reread",
    "college": "Evergreen Valley College",
    "source": "Course outlines (SLOs and objectives)",
@@ -4829,35 +4861,6 @@
    "rank": null,
    "what_is_unreachable": null,
    "note": "suggested owner in the Programs check: Sky fix 4f (routed, not landed)"
-  },
-  {
-   "area": "programs",
-   "id": "hunt-queue-cleared-prs-wait-on-fresh-test-s794n",
-   "kind": "unlanded_branch",
-   "college": "Statewide",
-   "source": "Open pull requests #4552, #4557, #4558, #4559, #4562, #4563, #4564, #4566, #4567, #4579, #4580, #4581 at 09:12Z on 2026-12-11; re-read at 10:13Z",
-   "reason": "Twelve pull requests carry COBIx's No blockers on their heads and a failed test that came from main while main was red (the exhibit pairs floor fixed by #4561, the exhibits review list fixed by #4584). A re-run of the failed jobs tests the old merge with main and fails the same way (probe: run 48718848057 on #4580, attempt 2, exhibits_review_list.test.js). The firing started a fresh run on nine of them by adding the cobix-review label (each is COBIx-reviewed on its head; #4581 had the label taken off and put back), and merged main once into the three GitHub read as dirty: #4559 (the apply pointer, its own file kept, head 30de7782), #4579 (the lane paragraph, main's text kept, head b3b53990) and #4566 (S793's checkpoint landed first: both INDEX bullets kept, handoffs 789 to 793 point at 794, the docs index and audit rebuilt, head 52f3e056). The twelve runs queue one behind another on the runners. It leaves when each has merged on the merge workflow or is closed with a pointer. The 10:13Z firing of 2026-12-11 found why the nine label runs cannot pass: each pull request's test-merge ref still joins the head to main as it stood when the head was pushed, before #4584 fixed main (#4564: merge 729ccc79 on main d20dbe4a of 04:52Z; #4557: 517010d8 on 8e95b95f of 00:59Z; #4580: 95bd6027 on 66793f1e; #4552: 327a29a7 on ed5e3a5f), and reading the pull request does not move it. Run 48754094474 on #4564 checked out 729ccc79 and failed exhibits_review_list.test.js; run 48754082106 on #4557 failed commons_status_build_test.py (164 of 165). #4564's head with main c764249e merged in passes exhibits_review_list.test.js 22 of 22 locally. The fix is one merge of main into each of the nine branches (#4552, #4557, #4558, #4562, #4563, #4564, #4567, #4580, #4581); COBIx's verdict carries over a head that only merges main. The permission check refused that step for the firing, so it was not done and not routed around. The exact command, once for each number: gh api -X PUT repos/cpl-initiative/cpl-project-tracker/pulls/<n>/update-branch (or the Update branch button on the pull request). Sam was notified and COBIx told on issue #3358 (comment 7617169964). #4559, #4579 and #4566 already hold today's main and wait on their queued runs.",
-   "examples": [
-    "#4564 outcomes sidebar: run 48754094474 failed on the stale merge 729ccc79 (exhibits_review_list.test.js, suite 3 and lints 2)",
-    "#4557 the gate's no-Ready-line change: run 48754082106 failed lints 2 (commons_status_build_test.py, 164 of 165) on the stale merge 517010d8",
-    "#4581 the MUSC unfold apply: after it merges, its delete applies, then supabase-rekey.yml with the MUSC alias map"
-   ],
-   "found_on": "2026-12-11",
-   "recheck_on": "2026-12-12",
-   "owner": "Sam",
-   "frees": {
-    "n": 12,
-    "what": "pull requests"
-   },
-   "key": "hunt-queue-cleared-prs-wait-on-fresh-test-s794n",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "S794n night run, the 09:12Z firing of 2026-12-11"
   },
   {
    "area": "subjects",
@@ -5377,6 +5380,36 @@
    "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
   },
   {
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S796n night run, the 09:12Z firing of 2026-12-12",
+   "found_on": "2026-12-12",
+   "recheck_on": "2026-12-13",
+   "area": "programs",
+   "id": "hunt-programs-noce-lookup-off-on-runner-s796n",
+   "key": "hunt-programs-noce-lookup-off-on-runner-s796n",
+   "kind": "programs_tool_gap",
+   "college": "North Orange Continuing Education",
+   "source": "Free capture 48956789559 (2026-12-12 09:18Z, claude/s796n-lookup-noce) of North Orange Continuing Education's catalog",
+   "reason": "kb/_ncl_lookup_per_college.py reads North Orange Continuing Education's lookup as on (70 of 77 passing records on their own page, none wrong, from the capture of 2026-11-13). The runner's fresh capture read 135 of 138 listed pages and scored the lookup's self-test at 1 of 78, so the lookup did not search and its 8 no-closed-list programs stay unanswered; 78 filed records are kept and nothing is listed to read. The two readings disagree and neither was traced: the per-college script may score a different page field than the capture files. It leaves when the difference is explained and either the lookup searches at this college or the per-college file reads it as off.",
+   "examples": [
+    "capture 48956789559: catalog_lookup.self_test tested 78, hits 1, recall 0.013, searches false",
+    "kb/_ncl_lookup_per_college.py on main: north_orange_continuing_education on, today 0.909 (70 of 77), wrong 0",
+    "by_method on the runner: sitemap_page 78, not_found 19, no_closed_list 8, page_claimed 4"
+   ],
+   "owner": "COBI (Programs)",
+   "frees": {
+    "n": 8,
+    "what": "programs"
+   },
+   "leaves_when": "the two self-test readings agree"
+  },
+  {
    "area": "credentials",
    "id": "hunt-credentials-cdi-issuer",
    "key": "hunt-credentials-cdi-issuer",
@@ -5552,6 +5585,36 @@
    ],
    "pillar": "Collect",
    "from": "S782, the Citrus full read"
+  },
+  {
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S796n night run, the 09:12Z firing of 2026-12-12",
+   "found_on": "2026-12-12",
+   "recheck_on": "2026-12-13",
+   "area": "programs",
+   "id": "hunt-programs-coalinga-land-waits-on-4634-s796n",
+   "key": "hunt-programs-coalinga-land-waits-on-4634-s796n",
+   "kind": "unlanded_branch",
+   "college": "Coalinga College",
+   "source": "Draft pull request #4637 (claude/s796n-lookup-coalinga): capture 48956794219, paid read 48957742118 ($0.78), load 48958617689, reread 48958893443; draft pull request #4639 (San Diego City)",
+   "reason": "Coalinga's rows are live (57 at 09:40Z on 2026-12-12: 07957 and 43642 inserted, 8 unchecked rows replaced by rereads keep-better kept), and the records and both receipts sit on a draft pull request. It is a draft because the capture carries the title-and-award lookup for the first time at Coalinga, so the pinned tests #4634 is moving (tests/program_requirements_found_pages_s748_test.py and its neighbors) will move again here, and two pull requests cannot both edit one pin. It leaves when #4634 has merged and this branch has taken main once, pinned the tests again, rebuilt kb/status/program_ladders/coalinga.json, kb/status/program_certs/coalinga.json and kb/status/local_subject_recommendations.json, gone green and merged. San Diego City's draft #4639 (claude/s796n-lookup-sdcity: capture 48951493431, read 48961000950, load 48961273500, 4 inserted, 176 rows live at 10:09Z) waits the same way and leaves with it: after #4634 and #4637, take main once, pin again, rebuild san_diego_city's status files.",
+   "examples": [
+    "07957 Health Science: General (A.S.): found by the lookup, 19 to 20 units, live",
+    "19023 Liberal Arts: Social & Behavioral Science: the reread covers its whole list (share 1.0 against 0.909)",
+    "load receipt kb/receipts/program_requirement_records_college_coalinga_48958617689.json: inserted 2, undo line a delete of the 2 unchecked keys"
+   ],
+   "owner": "The CPL queue (nightly)",
+   "frees": {
+    "n": 6,
+    "what": "programs"
+   },
+   "leaves_when": "#4637 and #4639 merge"
   },
   {
    "area": "programs",
@@ -6405,7 +6468,7 @@
    ],
    "pillar": "Collect",
    "from": "S794n night run, the 09:12Z firing of 2026-12-11",
-   "recheck_note": "S796n, 2026-12-12 (the 06:12Z firing): main's JS tests were red from 01:13Z, and the merge workflow held every pull request. This firing fixed main (#4624), read back Calbright's apply (11 rows, 11 with outcomes, 11 in hours, 50 outcomes at 06:20Z, run 48910323792) and the two COR wave loads, and opened #4625 for their receipts. It ran no page finder, no title-and-award lookup, no reread, no preparation run and none of steps 6 to 10. S796n, 2026-12-12 (the 07:12Z firing): ran step 6 (Sam's ELL Healthcare Pathways revise request: the Version 3 draft, #4628, its record migration #4629), read steps 7 and 9 (nothing open) and a slice of step 10 (hunt-credentials-watch-not-run-since-nov-15), and sent San Diego Mesa's eight-program read (work order 2). Still not run: a reread by district (work order 3) and an outline preparation run; kb/status/program-requirements.json was not stamped."
+   "recheck_note": "S796n, 2026-12-12 (the 08:13Z firing): programs due were counted for the first time: 2,479 Active programs hold no live record (40 colleges with 25 or more), and kb/_ncl_lookup_per_college.py on today's main reads 604 lookup candidates at colleges whose lookup is on. Work order 2 ran: four free captures (hunt-programs-s796n-lookup-captures-to-read). Rereads by district, an outline preparation run and steps 6 to 10 did not run at this firing. S796n, 2026-12-12 (the 09:12Z firing): 2,471 Active programs hold no live record (live count, 09:18Z; 40 colleges with 25 or more). Work order 2 ran (six more free captures, two paid reads). Work order 3 ran once: Coalinga, whose filed capture was the oldest at a college with the lookup on (2026-11-13), took 8 rereads by keep-better. No counter ranks rereads by district and oldest read; this firing ranked by the started date in each college's capture.json. An outline run and steps 7 to 10 did not run."
   },
   {
    "area": "courses",
@@ -8691,33 +8754,6 @@
    "from": "chatbox/smoke_test.sh after the cpl-chat deploy of 2026-12-09 18:10Z (run 48368410611); added by Sky (S787)",
    "leaves_when": "smoke 7v passes on a fresh run",
    "examples_note": "one item"
-  },
-  {
-   "area": "library",
-   "id": "hunt-library-ell-hp-v3-record-apply-owed",
-   "key": "hunt-library-ell-hp-v3-record-apply-owed",
-   "kind": "unlanded_branch",
-   "college": "Statewide",
-   "source": "Library record ell-healthcare-pathways-cpl-starting-points-mw9tepdk; pull requests #4628 (the draft page) and #4629 (kb/migrations/2026-12-12_s796n_library_ell_hp_v3_draft.sql)",
-   "reason": "Sam asked on the card on 2026-12-09 at 18:38 UTC for links at the top of ELL Healthcare Pathways CPL Starting Points to the Library's adult education and noncredit pages. No session drafted it for three days. The 07:12Z firing of 2026-12-12 built the Version 3 draft (#4628). The card still reads the request as open: the record update is a migration (#4629, waiting on COBIx), and kb/migrations/.apply is held by #4627 (S795's memory rows). It leaves when #4628 and #4629 have merged, a one-line .apply pull request has named the file, and a live SELECT reads regen.ready_at and 3 versions on the record.",
-   "examples": [
-    "https://cpl-initiative.github.io/cpl-project-tracker/library/ell-healthcare-pathways-cpl-starting-points-v3-draft/ (after #4628 merges)",
-    "the guard matched 1 row live at 07:19Z Dec 12; the record holds 2 versions",
-    "apply order: #4627 (S795 memory rows), then this file"
-   ],
-   "found_on": "2026-12-12",
-   "owner": "The CPL queue (nightly)",
-   "recheck_on": "2026-12-13",
-   "frees": {
-    "n": 1,
-    "what": "Library revise request Sam is waiting on"
-   },
-   "actions": [
-    "No source"
-   ],
-   "pillar": "Build",
-   "from": "S796n night run, the 07:12Z firing of 2026-12-12",
-   "leaves_when": "the record reads the Version 3 draft as ready (regen.ready_at set, 3 versions)"
   },
   {
    "kind": "outline_by_hand",

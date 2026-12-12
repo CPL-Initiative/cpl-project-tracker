@@ -1,4 +1,5 @@
-{"schema":1,"college":"San Diego Mesa College","slug":"san_diego_mesa","basis":"live","census_at":"2026-12-12 09:02Z","correction_rules":false,"programs":[
+{"schema":1,"college":"San Diego Mesa College","slug":"san_diego_mesa","basis":"live","census_at":"2026-12-12 10:35Z","correction_rules":false,"programs":[
+{"cn":"31695","title":"Mathematics","award":"A.S. T Degree","cause":"coverage_fails","lever":"reconcile_steps","url":"https://sdccd.curriqunet.com/catalog/iq/17540/programs/17659"},
 {"cn":"18281","title":"Liberal Arts & Sciences: Soc & Beh Sciences-Human Developmen","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"18283","title":"Liberal Arts & Sciences: Soc & Beh Sciences-Political Scienc","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"18285","title":"Liberal Arts & Sciences: Soc & Beh Sciences-Social Sciences","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},

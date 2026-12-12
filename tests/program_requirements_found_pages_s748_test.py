@@ -140,8 +140,14 @@ BASE = os.path.join(ROOT, "kb", "program_requirements_college")
 # Peninsula joins the colleges searched (42 colleges), 5845 tested, 5085 right (87.0%); the one answer that differs
 # from its oracle is still Antelope Valley 16468. Rule A keeps 4936 of the 5085 (97.1%). The harder setting gains a
 # third, Monterey Peninsula 36656 (OPEN_WRONG below).
-PINNED = "2026-12-06, S776n land of Monterey Peninsula's fresh capture and three first reads"
-TESTED, RIGHT, BAND = 5845, 5085, 150
+# Pinned again 2026-12-12 for the S796n land of San Diego Mesa's fresh capture and its 8 looked-up first reads
+# (claude/s796n-read-sdmesa, capture 48296571260, read 48946604660): the capture carries the lookup, where the one it
+# replaces (2026-10-12) did not, so San Diego Mesa joins the colleges searched (44 colleges; main read 43 colleges,
+# 5946 tested, 5175 right just before), 6119 tested, 5327 right (87.1%); the one answer that differs from its oracle
+# is still Antelope Valley 16468, and the harder setting's wrong answers are still 4. Rule A keeps 5177 of the 5327
+# (97.2%).
+PINNED = "2026-12-12, S796n land of San Diego Mesa's fresh capture and its 8 looked-up first reads"
+TESTED, RIGHT, BAND = 6119, 5327, 150
 FOUND_COLLEGES, FOUND_ACTIVE = 57, 520
 
 
