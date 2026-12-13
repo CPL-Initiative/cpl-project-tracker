@@ -1,7 +1,7 @@
 ---
 title: "Library / where decks, films and documents live — lane state"
 created: 2026-10-05
-updated: 2026-12-12
+updated: 2026-12-13
 tags: [reference, roadmap-lane, library, drive, deliverables]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -24,7 +24,7 @@ change except the replace step: the gold view tabs, one 13px size, Find a docume
 the Public tag, the bottom bar with Copy link, the Publish step on `cpl_library_set_public()`, and Ask a session to
 redraft. Replace with a new version opens a panel that says the step ships in PR B, which holds the database work.
 
-**S796 (2026-12-12).** **Merged:** #4619, the Team Library built from the mock (gold off the view tabs), and #4617 (the hero with mini stories). The S792 paragraph (#4546, #4553, #4523, #4543, #4531) as it stood: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S796 checkpoint)*. Hero photos 9 to 37 carry an estimated framing (`HERO_FRAME`); the four phone crops are fixed (#4658, below).
+**S796 (2026-12-12):** #4619 and #4617 merged; the paragraph as it stood, verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S802 checkpoint)*.
 **DECIDED (Sam, S795): the hero with mini stories is the rule for every view with a hero;** all 37 photos checked (S798, #4664), and a new story photo gets the same face check before it ships in a hero. The paragraph as it stood: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S801 checkpoint)*.
 
 **Sam's four asks on the New Exhibit Module guide (2026-12-12) are built and merged** (#4649, #4650, #4651, #4655, #4656, #4658; the hero-photo check is done, S798, #4664): the paragraph as it stood, verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S800 checkpoint)*. **NEXT:** topic chips (a new shared table and its governance entry first). **#4477 step (2):** the drop saves to the bucket. **Open from S786 to S789:** Sam's magic-link browser check (#4441); the Cerritos record's public summary and Publish (#4440); the ELL record's `public_topics`; Kristen's Student Portal Guide 2027 as a Library web page (#4477).
@@ -131,23 +131,7 @@ the copy is rerun and committed. The full record moved verbatim to [`docs/librar
   visual with a document to work from is its own piece, never the CPL Opportunity pair. Both titles fill from the
   file's name. `tests/library_start_one_door.test.js`. Built in #4680 (merged): Start with an uploaded doc no longer
   forces the college pair, errors show beside Start, the purpose is remembered per file.
-- **DECIDED and live (S801, 2026-12-12; merged S802 as #4686 and #4687, migration applied and live-verified): Sam's fifteen Team Library fixes after Start on "Module 3.1 - Leads and Coordinators"**
-  (item 13, Sierra's read limit, is the conductor's). Every Open the draft, the In development list's and the title open
-  the newest draft (`newestDraft()`: a draft on the record before the page); the section shows one Open the draft, a
-  button with an edge, never a link in a sentence (Publish or Replace stays the one filled button). The draft opens in
-  the section at `#library/piece/<id>/draft`, written to the address bar and copied by Copy link (Sam's 12-10
-  "about:blank" ask, again). Open shrinks the List to a short window and scrolls to the section, a newer word than the
-  Dec 11 mock's list that grew in full. The draft view stamps the accessibility line from the Library's own check;
-  the stored draft carries none until `scripts/library_check.py` stamps the page (the drafter, `new_page.mjs` in
-  `library-revise-draft`, strips the starter's line; giving drafts a Not yet certified line there is open). Keywords
-  offer chips of every keyword other pieces use, and the box takes twelve keywords of 200 characters, split on commas.
-  The KB fields explain themselves. Made by is its own field beside Made for (For names the audience); Start's box
-  that read For was Seen by and now says so. Group is `project`, labeled Group, offered from the groups in use (a new
-  name starts one: CPL Training Modules). Template asks what it is for (`template_use`). Seen by gains All Colleges
-  (`all_colleges`), and `colleges` reads The colleges it is made for. Link to the file leaves Details for a piece
-  Claude drafts on its card; File it and a hand-made record keep it, and Start's paste box waits for upload-only step
-  (4). Template use and All Colleges are live (migration
-  `kb/migrations/2026-12-12_s801_library_seen_all_colleges_template_use.sql` applied, S802). `tests/library_s801_fixes.test.js`.
+- **Sam's fifteen Team Library fixes (S801; #4686, #4687 merged in S802, migration applied and live-verified):** the bullet as it stood, verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S802 checkpoint)*.
 - **DECIDED and built (Sam, Open Asks Sheet 201 card 2, 2026-12-12: "split"): item 13, a long verbatim document.**
   `SIERRA_MAX` stays 34,000; a long verbatim document is split by its own headings into per-section Sierra reads,
   words unchanged. One document stays in the Library; the split happens only on Sierra's read (`libraryParts` in

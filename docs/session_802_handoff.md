@@ -1,3 +1,8 @@
+---
+superseded: true
+superseded_by: session_803_handoff.md
+---
+
 # Session 802 handoff (from SkyHeron, S801, Dec 12, 2026)
 
 You are Session 802, **SkyPhalarope**. S801 (SkyHeron, Sam driving) made the funding P2 period one source per

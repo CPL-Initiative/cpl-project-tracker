@@ -72,7 +72,7 @@
   },
   {
    "blurb": "Distilled, durable, reusable knowledge \u2014 the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).",
-   "count": 623,
+   "count": 624,
    "docs": [
     {
      "created": "2026-08-14",
@@ -1367,6 +1367,23 @@
      "title": "A curator ruling must be attributed data, not a code branch",
      "type": "methodology",
      "updated": "2026-08-21"
+    },
+    {
+     "created": "2026-12-13",
+     "governs": [
+      "scripts/pin_status_data.sh",
+      "kb/dependency_map.json"
+     ],
+     "path": "docs/kb-notes/methodology-a-data-pin-must-exclude-files-derived-from-code.md",
+     "status": "published",
+     "tags": [
+      "methodology",
+      "ci",
+      "generated-files"
+     ],
+     "title": "A data pin must exclude files derived from code",
+     "type": "methodology",
+     "updated": "2026-12-13"
     },
     {
      "created": "2026-08-23",
@@ -17224,7 +17241,7 @@
      ],
      "title": "Implementation Funding tab / the $35M model \u2014 lane state",
      "type": null,
-     "updated": "2026-12-12"
+     "updated": "2026-12-13"
     },
     {
      "created": "2026-10-23",
@@ -17256,7 +17273,7 @@
      ],
      "title": "Library / where decks, films and documents live \u2014 lane state",
      "type": null,
-     "updated": "2026-12-12"
+     "updated": "2026-12-13"
     },
     {
      "created": "2026-08-28",
@@ -17349,7 +17366,7 @@
      ],
      "title": "My CPL Stories / the team's story manager \u2014 lane state",
      "type": null,
-     "updated": "2026-12-12"
+     "updated": "2026-12-13"
     },
     {
      "created": "2026-08-28",
@@ -17524,7 +17541,7 @@
      ],
      "title": "Sierra: false absences + the statewide flag \u2014 lane state",
      "type": null,
-     "updated": "2026-11-12"
+     "updated": "2026-12-13"
     },
     {
      "created": "2026-08-28",
@@ -17556,7 +17573,7 @@
      ],
      "title": "The Commons \u2014 one tracking system for the common references, and a Commons dash \u2014 lane state",
      "type": null,
-     "updated": "2026-12-12"
+     "updated": "2026-12-13"
     },
     {
      "created": "2026-08-28",
@@ -18119,8 +18136,19 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 751,
+   "count": 752,
    "docs": [
+    {
+     "created": "",
+     "governs": [],
+     "n": 803,
+     "path": "docs/session_803_handoff.md",
+     "status": null,
+     "tags": [],
+     "title": "Session 803 handoff (from SkyPhalarope, S802, Dec 13, 2026)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "",
      "governs": [],
@@ -30374,5 +30402,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1676
+ "total": 1678
 }

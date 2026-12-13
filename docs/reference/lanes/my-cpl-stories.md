@@ -1,7 +1,7 @@
 ---
 title: "My CPL Stories / the team's story manager — lane state"
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-13
 tags: [reference, roadmap-lane, library, my-cpl-stories]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -19,7 +19,7 @@ most. Split out of the [Library lane](library.md) at S801. Lessons: [`library_le
 
 ## Status
 
-🔨 **In progress (S801, 2026-12-12).**
+🔨 **In progress (S802, 2026-12-13): 37 stories live; the manager v2 waits on `main`.**
 
 **DECIDED (Sam, 2026-12-12, S801, in session): the manager is a COBI tab behind the team phrase or a magic link.**
 *"add it as a cobi view accessible from the side menu to team phrase on majic link only"*. **The PII fields are held:**
@@ -30,14 +30,29 @@ with them. **"Keep Garet":** the MAP website spelling stands; the funding page's
   `cpl_stories_history`; RLS `team_pass_ok()` or `is_allowed_reviewer()`; no delete. Checks: `display_name` is a
   first name and a last initial (a suffix such as ", Jr." allowed), and no email anywhere in a row. Live read 23:15Z:
   34 columns, 0 rows. Guard `tests/cpl_stories_schema_test.py`.
-- **The seed (#4677, 37 stories, cohort `cpl-stories-s801@bot`; undo: delete where the cohort matches):** COBIx
-  blocked the first head for 8 full student names in `full_story`; fixed on 350b3fd9 (the published form, and the
-  builder refuses a surname); COBIx No blockers on 350b3fd9; ready 23:14Z. **NEXT:** after it merges, a `.apply` PR
-  for `kb/migrations/2026-12-12_s801_cpl_stories_seed.sql` (name `s801_cpl_stories_seed`), then one live count
-  reading 37, recorded on the receipt.
-- **The tab (#4679, low-risk, ready 23:14Z):** `cpl_stories.js`, in the side menu after Library, the held fields
-  disabled, a `ui_pass` ledger row. **NEXT:** merges on a green `test`. Not ported from the mock: *Bring in from the
-  MAP website*, the *Shown in* toggles, the public permission page.
+- **The seed (#4677 merged; `.apply` #4691 merged, S802):** 37 stories, cohort `cpl-stories-s801@bot`; undo: delete
+  where the cohort matches. Live `select count(*)` read 37 at 00:39Z 2026-12-13.
+- **The tab (#4679, merged):** `cpl_stories.js`, in the side menu after Library, the held fields disabled.
+- **Manager v2 (#4693, S802; COBIx No blockers on fda41e64, ready, waits on #4694 turning `main` green).** Sam's asks of
+  2026-12-13, verbatim: *"make the columns sortable / reformat to new style white to blue background and all other
+  things like the mock showed, make all fonts on the view the same sans serif style. the mock formatting was nice /
+  valencia and a few other photos are not showing / add an enhance photo button to deblur with a slider as to how much
+  / upload all the photos from the ppt the same as if I dropped them in as additional photos. for some that were
+  zoomed in for our website, i want to use the originals that weren't so zoomed in / Add a filter to select those from
+  a certain college. list all our colleges in the filter / Add a checkbox to add or not the smallish college logo to the
+  story below the text of the story"*; *"add a keyword search to go right to a record"*; *"use full width of the window
+  like all recent views"*; *"include the noncredit campuses noce and sdcce, so 118 colleges"*
+  (`r-story-manager-v2-asks-sam-2026-12-13`, `r-story-college-filter-118-sam-2026-12-13`). Built: sortable columns,
+  the mock's look in one sans-serif font, full width, a 118-college filter (NOCE and SDCCE included), Find a story,
+  a Sharpen slider (`frame.sharpen`), additional photos (`photos` jsonb), deck import from a .pptx read in the browser,
+  and a `show_logo` checkbox with a per-college logo upload at `stories/logos/<slug>`. Migration
+  `2026-12-13_s802_cpl_stories_photos_logo` applies after the merge.
+- **The deck is Sam's to drop:** the 50 MB .pptx exceeds the Drive connector's 10 MB limit
+  (`fact-story-deck-over-drive-connector-limit-2026-12-13`); he drops it into *Add photos from the deck* himself.
+- **Five stories have no photo at all:** valencia, johnr, matthewh, santiagojr, santiagosr.
+- **College logos:** Sam (2026-12-13): *"the college logos are on the map cpl landing pages"*
+  (`https://cpl-landing-pages-eight.vercel.app/<college>`, data from the MAP college landing API on
+  azurewebsites.net). Both hosts were added to the environment, but the session's auto-mode check refused the fetch.
 - **The mock** (https://claude.ai/artifact/KpVy7wMJdSxKuZJCKNN1J1) gained the *My CPL Story in MAP* flow board at
   S801; the matthewh and johnr web cards were mislinks and are now unlinked (CPLBrain#989, merged).
 
@@ -45,8 +60,11 @@ with them. **"Keep Garet":** the MAP website spelling stands; the funding page's
 
 ## Next
 
-- #4677 merges, then its `.apply` PR and the live count of 37.
-- #4679 merges.
+- **NEXT:** #4693 merges once #4694 turns `main` green; then a live select of `photos` and `show_logo` on
+  `cpl_stories` on the receipt, and tell Sam to drop the deck into *Add photos from the deck*.
+- **NEXT:** collect the college logos from the MAP CPL landing pages into `stories/logos/<slug>` (the fetch was refused
+  in S802; a session whose network check allows the two hosts, or Sam's hand).
+- Photos for the five stories with none.
 - The release wording needs the Chancellor's Office's review before any release field opens.
 - The public permission page and the held PII fields (full name, email, release form) stay held until Sam decides
   to collect student contact data.

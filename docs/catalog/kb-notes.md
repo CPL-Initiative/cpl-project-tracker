@@ -15,7 +15,7 @@ related:
 
 Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).
 
-623 document(s).
+624 document(s).
 
 | Title | Type | Status | Created | Updated |
 |---|---|---|---|---|
@@ -85,6 +85,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [A crosswalk's value is the lint, not the mapping](../kb-notes/methodology-a-crosswalks-value-is-the-lint-not-the-mapping.md) | methodology | published | 2026-08-21 | 2026-08-21 |
 | [A curation table that cannot store a reason will never build a reason KB](../kb-notes/methodology-a-curation-table-that-cannot-store-a-reason.md) | methodology | published | 2026-09-20 | 2026-09-20 |
 | [A curator ruling must be attributed data, not a code branch](../kb-notes/methodology-a-curator-ruling-must-be-attributed-data.md) | methodology | published | 2026-08-21 | 2026-08-21 |
+| [A data pin must exclude files derived from code](../kb-notes/methodology-a-data-pin-must-exclude-files-derived-from-code.md) | methodology | published | 2026-12-13 | 2026-12-13 |
 | [A deduplication has a scope, and the scope is one measure — not the record](../kb-notes/methodology-a-deduplication-has-a-scope.md) | methodology | published | 2026-08-23 | 2026-08-23 |
 | [A default payout masks the data gap beneath it](../kb-notes/methodology-a-default-payout-masks-the-gap-beneath-it.md) | methodology | published | 2026-07-31 | 2026-07-31 |
 | [A defect that produces the value you expected is invisible](../kb-notes/methodology-a-defect-that-produces-the-expected-value-is-invisible.md) | methodology | published | 2026-08-27 | 2026-08-27 |

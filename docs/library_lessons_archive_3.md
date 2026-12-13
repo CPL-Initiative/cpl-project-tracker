@@ -683,3 +683,29 @@ Public Library* form, which #3865 prefills from the internal summary.
 From `docs/reference/lanes/library.md`, *Status*, verbatim:
 
 **DECIDED (Sam, S795, 2026-12-11, in session): the hero with mini stories is the rule for every view with a hero.** *"Looks so great with the mini stories in the hero. Let's make that the rule for all the views with the hero"*: the My CPL Story photo cycling with the story (name, caption, quote) set tight against it and the signature on the photo's lower edge, as in the Team Library mock (https://claude.ai/artifact/En9d8rhoLNRJ8Ar4Z8HLQV; source `CPLBrain/decision-sheets/20261211_library_redesign_piece2_full_width_mock.html`). Read as settling the signature on the photo, replacing #4501 ruling 3 (*"always on the wash, never on a photo"*); Sam may revise. Each hero view converts at its build; **DONE (S798, #4664):** all 37 photos checked at desktop width for a face under the signature; eight framed higher (Jorge, Garet, Corey, Marth, Eric, Connor, David, Doron; `dy` 70 to 90% in `HERO_FRAME` and the funding `FRAME` copy). A new story photo gets the same check before it ships in a hero. Long-piece revise drafting works (Sam, 2026-12-11: *"the long piece is working now"*).
+
+## Moved from the lane (S802 checkpoint, 2026-12-13)
+
+From `docs/reference/lanes/library.md`, *Status*, verbatim:
+
+**S796 (2026-12-12).** **Merged:** #4619, the Team Library built from the mock (gold off the view tabs), and #4617 (the hero with mini stories). The S792 paragraph (#4546, #4553, #4523, #4543, #4531) as it stood: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S796 checkpoint)*. Hero photos 9 to 37 carry an estimated framing (`HERO_FRAME`); the four phone crops are fixed (#4658, below).
+
+From `docs/reference/lanes/library.md`, *Next*, verbatim:
+
+- **DECIDED and live (S801, 2026-12-12; merged S802 as #4686 and #4687, migration applied and live-verified): Sam's fifteen Team Library fixes after Start on "Module 3.1 - Leads and Coordinators"**
+  (item 13, Sierra's read limit, is the conductor's). Every Open the draft, the In development list's and the title open
+  the newest draft (`newestDraft()`: a draft on the record before the page); the section shows one Open the draft, a
+  button with an edge, never a link in a sentence (Publish or Replace stays the one filled button). The draft opens in
+  the section at `#library/piece/<id>/draft`, written to the address bar and copied by Copy link (Sam's 12-10
+  "about:blank" ask, again). Open shrinks the List to a short window and scrolls to the section, a newer word than the
+  Dec 11 mock's list that grew in full. The draft view stamps the accessibility line from the Library's own check;
+  the stored draft carries none until `scripts/library_check.py` stamps the page (the drafter, `new_page.mjs` in
+  `library-revise-draft`, strips the starter's line; giving drafts a Not yet certified line there is open). Keywords
+  offer chips of every keyword other pieces use, and the box takes twelve keywords of 200 characters, split on commas.
+  The KB fields explain themselves. Made by is its own field beside Made for (For names the audience); Start's box
+  that read For was Seen by and now says so. Group is `project`, labeled Group, offered from the groups in use (a new
+  name starts one: CPL Training Modules). Template asks what it is for (`template_use`). Seen by gains All Colleges
+  (`all_colleges`), and `colleges` reads The colleges it is made for. Link to the file leaves Details for a piece
+  Claude drafts on its card; File it and a hand-made record keep it, and Start's paste box waits for upload-only step
+  (4). Template use and All Colleges are live (migration
+  `kb/migrations/2026-12-12_s801_library_seen_all_colleges_template_use.sql` applied, S802). `tests/library_s801_fixes.test.js`.

@@ -335,3 +335,16 @@ its receipt), #4152 (the ESL monthly pass), and the carried #4122, #4120 and #41
   the 15:18Z run passed. A PR's check list keeps every run; only the newest on the current head counts.
 - **Cancel only stale `main` runs to free runners.** Four queued `main` JS test runs were canceled (the newest kept);
   the classifier refused the loop until Sam granted that exact command once.
+
+## S802 SkyPhalarope (2026-12-13): a pin of bot data held a code-derived file
+
+- **`main` went red on a file the pin held, not on a code fault.** Run 49046711474 failed admin_tab's
+  "cobi_admin_surface.js in sync": `scripts/pin_status_data.sh` restores every file changed since the pin only by
+  `github-actions` commits, and `kb/dependency_map.json` is one of them (a bot rebuilds it hourly) though it is derived
+  from code. A person's commit built from the current copy then read stale against the pinned one.
+- **Fix #4694 (`fixes-main`)** excludes `kb/dependency_map.json` from the pin; reproduced locally both ways;
+  `pin_status_data_test` 15/15. Its first CI red was staleness (`receipt_move_gate` wanted `kb/row_audit/2026-12-13.md`
+  from `main`) plus a checkout fetch failure, left to the merge workflow's freshen. Note:
+  [`methodology-a-data-pin-must-exclude-files-derived-from-code`](kb-notes/methodology-a-data-pin-must-exclude-files-derived-from-code.md).
+- **The rule:** who commits a file does not say what it is. A pin of bot-written files excludes every file a generator
+  derives from code, or the pin and the code disagree.
