@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 6976,
-    "output_tokens": 1480,
+    "output_tokens": 1633,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 1480,
+  "output_tokens": 1633,
   "output_tokens_details": {
-   "thinking_tokens": 349
+   "thinking_tokens": 504
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.0575,
- "ms": 11371,
- "seconds": 11.8,
+ "cost_usd": 0.06056,
+ "ms": 12680,
+ "seconds": 13.1,
  "parts": null,
  "error": null,
  "score": {
@@ -258,11 +258,12 @@
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "Catalog prints zero-padded codes MM/VI 005, 025, 041, 042; matched to closed-list MM/VI 5, 25, 41, 42 and not flagged as catalog additions.",
-   "MMART 468 is printed with 3.0 units in the catalog while the state file stores 1 unit; recorded as printed (likely variable-unit work experience).",
-   "MMART 122B is marked '( Historical )' in the catalog but still listed as an option.",
-   "Learning outcomes are printed under the program summary for this certificate."
+   "Catalog prints zero-padded codes MM/VI 005, 025, 041, 042; matched to closed-list MM/VI 5, 25, 41, 42 and not marked as catalog additions.",
+   "MMART 468 is printed with 3.0 units in the catalog, while the state file stores 1 unit; likely a variable-unit work experience course.",
+   "MMART 122B is marked '( Historical )' in the catalog listing.",
+   "Required Courses (19) plus 3 elective units equals the printed Total Units of 22."
   ]
  },
- "extracted_run": "39891604919"
+ "extracted_run": "49096388993",
+ "catalog_year": "2026-2027"
 }

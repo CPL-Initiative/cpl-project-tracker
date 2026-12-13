@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 7124,
-    "output_tokens": 1683,
+    "output_tokens": 1642,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 1683,
+  "output_tokens": 1642,
   "output_tokens_details": {
-   "thinking_tokens": 420
+   "thinking_tokens": 399
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.06216,
- "ms": 13789,
- "seconds": 14.2,
+ "cost_usd": 0.06134,
+ "ms": 13140,
+ "seconds": 13.5,
  "parts": null,
  "error": null,
  "score": {
@@ -73,8 +73,7 @@
    ],
    "against": "program",
    "why": [],
-   "short_high": true,
-   "rescored": "Sam's ruling of 2026-11-17, short high end"
+   "short_high": true
   },
   "repeated": {
    "codes": [],
@@ -262,11 +261,12 @@
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "MMART 468 is printed with a range 3.0-4.0 (and a separate 3.0 line) as the OR alternative to MMART 197; recorded as alternative with 3 units, which accounts for the block's 6.0-7.0 stated range.",
-   "In the elective list, lecture/lab pairs (MM/VI 020C+020LC, 020D+020LD, 024B+024LB) are printed as 3.0-unit AND groupings; each course is listed separately and should be taken together.",
-   "MM/DI 015A in the catalog matched to closed-list MMDI015A, and MM/VI 015 matched to closed-list MM/VI 15 (formatting differences only); not flagged as catalog additions.",
-   "MMART 122B and MM/DI 015A are marked '( Historical )' in the catalog."
+   "MMART 468 is printed with 3.0-4.0 units as the alternative to MMART 197 (the closed list stores 1 unit); the alternative records the low end, 3.",
+   "In the elective list, lecture/lab pairs are printed as 3-unit 'AND' units: MM/VI 020C with 020LC, MM/VI 020D with 020LD, MM/VI 024B with 024LB; they appear to be taken together.",
+   "Catalog prints 'MM/DI 015A' (Historical); treated as the closed-list course MMDI015A. Catalog prints 'MM/VI 015', matched to closed-list 'MM/VI 15'.",
+   "MMART 122B and MM/DI 015A are marked Historical in the catalog."
   ]
  },
- "extracted_run": "39891604919"
+ "extracted_run": "49096388993",
+ "catalog_year": "2026-2027"
 }

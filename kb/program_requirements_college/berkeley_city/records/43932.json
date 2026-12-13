@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 7187,
-    "output_tokens": 2391,
+    "output_tokens": 2328,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,43 +30,46 @@
     "model": null
    }
   ],
-  "output_tokens": 2391,
+  "output_tokens": 2328,
   "output_tokens_details": {
-   "thinking_tokens": 766
+   "thinking_tokens": 712
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.07657,
- "ms": 18533,
- "seconds": 18.9,
+ "cost_usd": 0.07531,
+ "ms": 17925,
+ "seconds": 18.2,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 14,
+   "placed": 16,
    "listed": 16,
-   "share": 0.875,
-   "missing": [
-    "ART3",
-    "COMM20"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "ARTHC1200",
+     "listed": "ART3",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "COMMC1004",
+     "listed": "COMM20",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 2,
-   "codes": [
-    "ARTHC1200",
-    "COMMC1004"
-   ],
-   "flagged": [
-    "ARTHC1200",
-    "COMMC1004"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
@@ -304,21 +307,21 @@
   "missing_explained": [
    {
     "code": "ART 3",
-    "why": "not in the text; catalog lists ARTH C1200 (Survey of Art from the Renaissance to Contemporary) instead"
+    "why": "not in the text; catalog lists ARTH C1200 (Survey of Art from the Renaissance to Contemporary) in its place"
    },
    {
     "code": "COMM 20",
-    "why": "not in the text; catalog lists COMM C1004 (Interpersonal Communication) instead"
+    "why": "not in the text; catalog lists COMM C1004 (Interpersonal Communication) in its place"
    }
   ],
   "notes": [
-   "'Required ESOL Course(s)' (stated 6.0-7.0) is a choice between two whole options: the ESOL Reading and Writing Course (ESOL 052 or ESOL 253, 6 units) or the ESOL Alternative Options (7 or more units, for students starting directly in ENGL C1000). Recorded as two blocks in one option_group.",
-   "Catalog codes with leading zeros (ESOL 052, COUN 024, COUN 057, ASL 050, HUMAN 001, PHIL 001) were treated as matching closed-list codes ESOL 52, COUN 24, COUN 57, ASL 50, HUMAN 1, PHIL 1.",
-   "ARTH C1200 and COMM C1004 appear to be C-ID/common-course-numbered replacements for ART 3 and COMM 20; flagged as catalog additions.",
-   "ESOL 253, ESOL 274A and HUMAN 001 are marked '( Historical )' in the catalog.",
-   "Careers recorded from 'career opportunities in these fields', referring to humanities, languages, communication; the text names no specific job titles. Reviewer may wish to verify whether these should count as career fields.",
-   "Single learning outcome printed for the certificate."
+   "Required ESOL Course(s) (6.0-7.0 units) is a choice between two whole blocks: ESOL 052 or ESOL 253 (6 units), OR 7 or more units from the ESOL Alternative Options list; the alternative applies to students who start directly in ENGL C1000 without an ESOL Reading and Writing course.",
+   "Catalog codes with leading zeros (ESOL 052, COUN 024, COUN 057, ASL 050, HUMAN 001, PHIL 001) were matched to closed-list codes ESOL 52, COUN 24, COUN 57, ASL 50, HUMAN 1, PHIL 1 and not marked as catalog additions.",
+   "ARTH C1200 and COMM C1004 appear to be renumbered/C-ID successors of closed-list ART 3 and COMM 20; marked as catalog additions for reviewer check.",
+   "Careers taken from 'prepares students for further coursework in the humanities, languages, communication, and related majors that will lead to career opportunities in these fields'; these are fields of study/career fields rather than specific job titles—reviewer may check.",
+   "One learning outcome is printed for the program; the certificate is the only award in the section."
   ]
  },
- "extracted_run": "39891604919"
+ "extracted_run": "49096388993",
+ "catalog_year": "2026-2027"
 }

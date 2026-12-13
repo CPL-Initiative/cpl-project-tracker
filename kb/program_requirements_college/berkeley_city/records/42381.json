@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 7396,
-    "output_tokens": 2321,
+    "output_tokens": 2503,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 2321,
+  "output_tokens": 2503,
   "output_tokens_details": {
-   "thinking_tokens": 669
+   "thinking_tokens": 827
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.076,
- "ms": 18327,
- "seconds": 18.8,
+ "cost_usd": 0.07964,
+ "ms": 19788,
+ "seconds": 20.1,
  "parts": null,
  "error": null,
  "score": {
@@ -331,14 +331,14 @@
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "Catalog prints codes with zero-padded numbers (SOC 001, BIOL 025, BIOL 010, ANTHR 003, CHDEV 051, COMM 006, PSYCH 021, SOC 002, SOC 005); treated as the closed-list courses SOC 1, BIOL 25, BIOL 10, ANTHR 3, CHDEV 51, COMM 6, PSYCH 21, SOC 2, SOC 5.",
-   "The 'Required Courses:' heading prints 22.0-23.0, which appears to cover the six required courses (16 units) plus the Biology (3-4) and Economics (3) choices, but not the 'Select two' list (6); recorded as printed on the required block. Major Requirements printed as 28-29.",
-   "Page prints 'General Education (Cal-GETC) and Elective Courses 31-32' as a combined figure for GE plus electives; no separate GE units printed, so ge_units left null and no elective units recorded.",
-   "Total Units 60 recorded as degree_total.",
-   "Career Opportunities list is cut off ('Communi...'); only the three complete career titles were recorded.",
-   "HUSV 121, ANTHR 003 and PSYCH 021 are marked '( Historical )' in the catalog listing.",
-   "No program learning outcomes printed in the text."
+   "The 'Required Courses: 22.0-23.0' figure appears to be a parent total covering the six listed required courses (16 units) plus the nested Biological Sciences (3-4) and Economics (3) choices; it was recorded as the stated total of the 'all' block, which by itself sums to 16 units.",
+   "Catalog prints zero-padded codes (SOC 001, BIOL 025, BIOL 010, ANTHR 003, CHDEV 051, COMM 006, PSYCH 021, SOC 002, SOC 005); treated as the same courses as closed-list SOC 1, BIOL 25, BIOL 10, ANTHR 3, CHDEV 51, COMM 6, PSYCH 21, SOC 2, SOC 5, so not marked as catalog additions.",
+   "The page prints 'General Education (Cal-GETC) and Elective Courses 31-32' as a combined figure for GE and electives; ge_units left null because no figure for Cal-GETC alone is printed, and no separate elective units are printed.",
+   "HUSV 121, ANTHR 003 and PSYCH 021 are marked '( Historical )' in the catalog listing; reviewer may wish to verify they remain current requirements.",
+   "Career Opportunities text is cut off ('Communi...'); the truncated fourth career was not recorded.",
+   "No program learning outcomes are printed in the provided text."
   ]
  },
- "extracted_run": "39891604919"
+ "extracted_run": "49096388993",
+ "catalog_year": "2026-2027"
 }

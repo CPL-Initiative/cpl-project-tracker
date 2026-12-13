@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 6486,
-    "output_tokens": 952,
+    "output_tokens": 917,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 952,
+  "output_tokens": 917,
   "output_tokens_details": {
-   "thinking_tokens": 368
+   "thinking_tokens": 345
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.04498,
- "ms": 12637,
- "seconds": 13.0,
+ "cost_usd": 0.04428,
+ "ms": 8705,
+ "seconds": 9.0,
  "parts": null,
  "error": null,
  "score": {
@@ -166,11 +166,13 @@
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "Noncredit certificate of completion: the catalog prints 0.0 in the UNITS column for each course and for the Required Courses block, and gives no hours, so measure is recorded as units with 0 values. No total for the certificate is printed beyond the 0.0 block figure, so total_units is null.",
-   "HUSV 510A (Mental Health Ambassador Training I) is in the catalog but not in the closed list; recorded as a catalog addition.",
+   "This is a noncredit Certificate of Completion, but the catalog prints 0.0 units beside each course and no hours anywhere, so measure is recorded as units with the printed 0.0 values.",
+   "The 0.0 printed beside the 'Required Courses' heading is recorded as the block's stated total. No separate program total is printed, so total_units is null.",
+   "HUSV 510A is in the catalog but not in the closed list, so it is marked as a catalog addition.",
    "No program learning outcomes are printed in the text.",
-   "Careers are taken from the Career Opportunities list; entries joined by 'or' (e.g., 'Family Advocate or Support Worker') are kept as printed, one entry each."
+   "Career entries are split at commas exactly as printed. Entries such as 'Family Advocate or Support Worker' are kept whole."
   ]
  },
- "extracted_run": "39891604919"
+ "extracted_run": "49096388993",
+ "catalog_year": "2026-2027"
 }

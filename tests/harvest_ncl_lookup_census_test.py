@@ -322,15 +322,23 @@ for slug, holder, taker in RESOLVED_BY_FILING_S796N:
           and found[taker].get("url") == json.load(open(rec)).get("source_url"),
           "%s %s holds the page the lookup found for it, with its record filed from it, so %s no longer yields it "
           "(S796n)" % (slug, taker, holder))
-expected = sorted((set(YIELDS_S668) | set(YIELDS_S753) | set(YIELDS_S768N)) - set(RESOLVED_BY_CLAIM_S676) - set(RESOLVED_BY_NOT_FOUND_S677)
+# Judged in S803n (Berkeley City's reread-rotation capture, 2026-12-13, capture 49092870117): 19976 Spanish Language
+# for Heritage Speakers holds the page headed "California General Education Transfer Curriculum (Cal-GETC) - Certificate
+# of Achievement" (its filed source, title match 0, 3 of 6 listed codes on the page), and the lookup now finds that page
+# for 18333 Cal-GETC, which has no closed list and no record. The page is 18333's by its heading, so the census yields
+# it; 18333 stays unfiled by rule B (a general-education page) and 19976 has no live row. It stays pinned until a filing
+# moves it (hunt row: hunt-programs-berkeley-city-19976-holds-cal-getc-page-s803n, owner Sky (Programs), recheck
+# 2026-12-20).
+YIELDS_S803N = [("berkeley_city", "19976", "18333")]
+expected = sorted((set(YIELDS_S668) | set(YIELDS_S753) | set(YIELDS_S768N) | set(YIELDS_S803N)) - set(RESOLVED_BY_CLAIM_S676) - set(RESOLVED_BY_NOT_FOUND_S677)
                   - set(RESOLVED_BY_CLAIM_S754) - set(RESOLVED_BY_FILING_S757) - set(RESOLVED_BY_RETARGET_S758)
                   - set(RESOLVED_BY_FILING_S759) - set(RESOLVED_BY_FILING_S796N))
 moved = sorted((y["college"], y["holder"], y["taker"]) for y in sw["yield_list"])
 check(moved == expected and sw["yields"] == len(expected) and sw["yields_passing_moved"] == 0,
       "the census yields exactly the 13 judged in S668 less the 3 resolved by a page claim in S676, Chaffey 18435 (S677) and the 2 resolved by a page claim in S754, plus the 4 judged in S753 less Marin's, filed in S757, and less "
       "Gavilan's Business, General and Skyline's Dance A.A. and Automotive Advanced Engine Performance Technology, "
-      "filed in S759, plus Cabrillo 06362 (the Nursing 2.0 page, S768n), whether a filing has applied the rest yet or "
-      "not: %r" % moved)
+      "filed in S759, plus Cabrillo 06362 (the Nursing 2.0 page, S768n) and Berkeley City 19976 (the Cal-GETC page, "
+      "S803n), whether a filing has applied the rest yet or not: %r" % moved)
 
 # ── S753 (lane 2, the matcher's fixes): each pattern that held a college under the floor, on a fixture, its limit, and
 # the committed census: every college a fix opened passes on merit, none that passed is lost, no false match anywhere.
