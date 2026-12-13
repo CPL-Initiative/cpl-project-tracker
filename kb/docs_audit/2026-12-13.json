@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1696,
-    "bytes": 20000874,
+    "bytes": 20007914,
     "over_budget": 6,
     "handoff_max": 803,
     "always_loaded_files": 1,
@@ -46,12 +46,12 @@
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 572735,
+        "bytes": 573532,
         "over": 1
       },
       "handoff": {
         "files": 752,
-        "bytes": 6263845,
+        "bytes": 6270088,
         "over": 1
       }
     },
@@ -60,9 +60,9 @@
       "vault_heavy_path": 117
     },
     "vault": {
-      "files": 33982,
-      "bytes": 1953721174,
-      "heavy_bytes": 1380697482,
+      "files": 33989,
+      "bytes": 1953887916,
+      "heavy_bytes": 1380750817,
       "heavy_share": 0.707,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
@@ -229,13 +229,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 21694,
+        "bytes": 22491,
         "limit": 20000,
         "lane": "roadmap_lane",
-        "over_by": 1694,
-        "ratio": 1.08
+        "over_by": 2491,
+        "ratio": 1.12
       },
-      "message": "21,694 B is 1.1× the roadmap_lane budget (20,000 B) — candidate for compaction",
+      "message": "22,491 B is 1.1× the roadmap_lane budget (20,000 B) — candidate for compaction",
       "path": "docs/reference/lanes/program-requirements-harvest.md"
     },
     {
@@ -269,10 +269,10 @@
       "fixable": false,
       "path": "kb/program_requirements_college",
       "detail": {
-        "bytes": 164172893,
+        "bytes": 164224771,
         "kind": "dir"
       },
-      "message": "directory totals 164,172,893 B inside the vault"
+      "message": "directory totals 164,224,771 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -339,10 +339,10 @@
       "fixable": false,
       "path": "tests",
       "detail": {
-        "bytes": 22991275,
+        "bytes": 22992126,
         "kind": "dir"
       },
-      "message": "directory totals 22,991,275 B inside the vault"
+      "message": "directory totals 22,992,126 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -409,10 +409,10 @@
       "fixable": false,
       "path": "kb/status/commons_data_programs",
       "detail": {
-        "bytes": 10193771,
+        "bytes": 10194377,
         "kind": "dir"
       },
-      "message": "directory totals 10,193,771 B inside the vault"
+      "message": "directory totals 10,194,377 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
