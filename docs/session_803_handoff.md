@@ -498,7 +498,8 @@ Reread 49114320607 (`force=49114104003`) replaced 5, its receipt holding each ro
 gap; 42178 Biology (`noted_figures_differ`) was not read or sent. **#4713** (high-risk by its record paths) carries the
 records, the receipt with its live read and undo, and one pin in `tests/program_reconcile_s740_copper_mountain_test.py`:
 18520 now passes with the renumber pairs and not without (the revised file lists BIOL 015; the filed pair BI 15 places
-it), so it joins 43132 and 18519 in that check. COBIx wrote No blockers on `9dbf0985`.
+it), so it joins 43132 and 18519 in that check. COBIx wrote No blockers on `9dbf0985`; `test` is green on it and it
+is marked ready.
 
 **Rereads by district, oldest read first: five more free captures.** Each a whole read of the 2026-27 catalog with
 `extract=0`, $0.
@@ -545,8 +546,8 @@ prices the named programs, runs no extraction and ends green, filing a preview a
 capture's pages_answered against pages_listed before sending a paid read."
 
 Mode: single (0 PRs to land, 157 hunt rows due, 5 rotation captures sent). Serving model: not measured: no
-get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0.47 paid reads (Copper Mountain); 13:12-__END__ UTC.
-Collected: 0/5 rows; outline rows 0. Substantive PRs merged: __MERGED__. Waiting on COBIx: __WAIT__. Hunt rows added: 1,
+get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0.47 paid reads (Copper Mountain); 13:12-13:50 UTC.
+Collected: 0/5 rows; outline rows 0. Substantive PRs merged: 0 (#4713 is green, cleared and marked ready; the merge workflow lands it). Waiting on COBIx: none. Hunt rows added: 1,
 updated 3.
 
 Let go: no PR subscription, check-in or artifact watch was taken; the background waits on runs and on #4713's test
