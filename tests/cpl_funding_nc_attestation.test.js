@@ -450,4 +450,5 @@ block(() => {
     /cpl_funding_participation/.test(DM) && /cpl_funding_nc_attestation/.test(DM));
   check("T6: the titles are asked once per sign-in per page, whatever the answer", !/TITLES\.asked = ""/.test(SRC));
 });
-runBlocks().then(finish);
+// A block that throws still prints the summary: the throw becomes a failed line, then finish() (COBIx on #4682).
+runBlocks().then(finish, (e) => { check("every block ran without throwing: " + ((e && e.stack) || e), false); finish(); });
