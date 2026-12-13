@@ -223,6 +223,17 @@ def account(on):
 check("sibling_sections" not in account(False) and "sibling_sections" in account(True),
       "SIBLING_SECTION_SPLIT=0 writes the capture account without a sibling_sections key")
 
+# the diagnostic (#4726): a refused program's lost page, as short lines naming an award word or a title word, capped
+LONG = page(START + "accounting-as-11/", "Accounting, A.S.", "\n".join(
+    ["Accounting line %d Certificate of Achievement" % i for i in range(40)] + ["x" * 130 + " accounting", "Biology"]))
+seen = C.sibling_seen(acct_coa, LONG)
+check(len(seen["seen"]) == C.SEEN_LINES and seen["lines"] == 42 and seen["seen"][0] == {
+      "line": 0, "text": "Accounting line 0 Certificate of Achievement"}
+      and all(len(x["text"]) < C.SEEN_WIDTH for x in seen["seen"]),
+      "the diagnostic files at most 25 short lines in page order, with the page's line count")
+few = C.sibling_seen(acct_coa, page(START + "x/", "", "Biology\nAccounting\nBUS 100\nAssociate in Science"))
+check([x["line"] for x in few["seen"]] == [1, 3], "it keeps only lines naming a title word or an award word")
+
 # finding 7: the page's one holder is the program the competition gave it; a move of the holder drops the sister
 held, beside = C.sibling_held(on)
 key = C._page_key(SHARED["url"])

@@ -1792,6 +1792,35 @@ def yielded_sisters(recs: list[dict], took: dict[str, str]) -> list[tuple[int, s
     return out
 
 
+SEEN_LINES = 25      # lines of a lost page the diagnostic files for one refused program (#4726)
+SEEN_WIDTH = 120     # characters: a heading-length line, never a paragraph
+SEEN_AWARD_WORD = re.compile(r"\b(?:degree|certificate|associate|award|transfer|noncredit|a\.?[as]\.?(?:-?t)?)\b", re.I)
+
+
+def sibling_seen(program: dict, page: dict) -> dict:
+    """Why a refused program found no section: up to SEEN_LINES of the page's short lines (under SEEN_WIDTH
+    characters), in page order with their line numbers, that name an award word or a word of the program's title, and
+    the page's line count. The page is read as the candidates read it (P.best_text). No other page text is kept."""
+    courses = program.get("closed_list") or []
+    got = page.get("got") or {}
+    fb = P.find_codes(page.get("body") or "", courses)
+    fc = P.find_codes(page.get("content") or "", courses)
+    text = P.best_text(got, fb, fc, courses, bool(program.get("tabs_with_prose")))[0] if got else \
+        (page.get("body") or "")
+    lines = _segments(text)
+    words = [w for w in section_tokens(program.get("title") or "") if len(w) > 2]
+    pats = [re.compile(r"\b" + re.escape(w) + r"\b", re.I) for w in words]
+    out = []
+    for i, ln in enumerate(lines):
+        if not ln or len(ln) >= SEEN_WIDTH:
+            continue
+        if SEEN_AWARD_WORD.search(ln) or any(p.search(ln) for p in pats):
+            out.append({"line": i, "text": ln})
+            if len(out) >= SEEN_LINES:
+                break
+    return {"url": page.get("url"), "lines": len(lines), "seen": out}
+
+
 def sibling_measure(college: str, programs: list[dict], pages: list[dict], reg: dict, given: dict[str, dict]) -> dict:
     """The split measured on the pages this capture read (#4726): each split's heading, anchor, size, opening and
     foreign course codes (must be 0), and the holders whose page or window differ from the same assign() run with the
@@ -1830,7 +1859,14 @@ def sibling_measure(college: str, programs: list[dict], pages: list[dict], reg: 
                            "holders": ss["holders"], "chars": len(text), "first_200": text[:200],
                            "foreign_codes": ss["foreign_codes"]})
     refused = sum(1 for g in given.values() if (g or {}).get("sibling_refused"))
-    return {"splits": splits, "split_count": len(splits), "refused": refused,
+    by_url = {pg.get("url"): pg for pg in pages}
+    seen = {}
+    for cn, g in sorted(given.items()):
+        for r in (g or {}).get("sibling_refused") or []:
+            pg = by_url.get(r.get("url"))
+            if pg is not None and cn in by_cn:
+                seen.setdefault(cn, []).append(dict(sibling_seen(by_cn[cn], pg), why=r.get("why")))
+    return {"splits": splits, "split_count": len(splits), "refused": refused, "seen": seen,
             "foreign_codes": sum(x["foreign_codes"] for x in splits),
             "holders_compared": compared, "holders_changed": len(changed), "holders_changed_cns": changed[:20]}
 
