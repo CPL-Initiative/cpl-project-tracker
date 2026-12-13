@@ -1359,5 +1359,12 @@
    "program_title": "Early Childhood Education",
    "control_number": "44517"
   }
- ]
+ ],
+ "live_select": {
+  "at": "2026-12-13T13:18Z",
+  "by": "S803n night run (Supabase MCP)",
+  "query": "select control_number, extracted_run, checked, checks->>'listed', checks->>'placed', checks->>'arithmetic', checks->'gaps', (select count(*) ... where college = 'Copper Mountain College'), (select count(*) from program_requirement_records) from program_requirement_records where college = 'Copper Mountain College' and control_number in ('18518','18520','30387','43282','44517','42178')",
+  "result": "48 rows at the college and 19,427 in the table, both as before; 18518 (35 of 35 placed), 18520 (11 of 11), 30387 (12 of 12), 43282 (4 of 4) and 44517 (7 of 7) carry read 49114104003, arithmetic equal, no gap, none checked; 42178 stays on run 39035222722 with noted_figures_differ (not listed for a read, not sent)"
+ },
+ "undo": "the rollback line above restores each replaced row from this receipt's before-values (the 5 rows as they stood at 13:17Z Dec 13, each on run 39035222722)"
 }
