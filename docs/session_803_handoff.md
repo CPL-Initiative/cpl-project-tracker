@@ -341,7 +341,8 @@ Load 49102655362 (`only=37808`) inserted 1; reread 49102761712 (`force=490963889
 each row's before-values. Live SELECT at 11:16Z: 90 rows, 18 on the read, none checked; 37797 and 35267 still on run
 39891604919; the table holds 19,423 rows. 37808 carries `no_state_course_list`, `found_page` and a confidence bar of
 20; the catalog marks both of its courses Historical. **#4708** (high-risk by its record paths) carries the records
-and both receipts with their live read and undo.
+and both receipts with their live read and undo. Its first test run failed on the lookup census pin: the fresh capture
+finds 19976's filed page for 18333 Cal-GETC. The pair is judged and pinned in the test (`YIELDS_S803N`), with its hunt row.
 
 **Rereads by district, oldest read first: four more free captures, three paid reads, nothing new.** Each capture
 was a whole read of the 2026-27 catalog, $0.
@@ -375,6 +376,7 @@ and 155 of the 157 hunt rechecks due.
 | `hunt-programs-berkeley-city-read-filed-not-loaded-s803n` | loaded and live; it leaves when #4708 merges | The CPL queue (nightly) | Dec 14 |
 | `hunt-programs-berkeley-city-37797-reread-held-s803n` (new) | one reread read and not sent: it would drop `no_hours_read` and its confidence | Sky (Programs) | Dec 20 |
 | `hunt-programs-compton-three-lookup-reads-empty-s803n` (new) | 37970, 38172, 38175 read empty: the window opens off the program's section | Sky (Programs) | Dec 20 |
+| `hunt-programs-berkeley-city-19976-holds-cal-getc-page-s803n` (new) | 19976 holds the Cal-GETC page; no page names it | Sky (Programs) | Dec 20 |
 | `hunt-programs-rotation-captures-merritt-columbia-s803n` | eleven colleges captured tonight; the next five named (Barstow, Sierra, Santa Rosa, Cerro Coso, Folsom Lake) | The CPL queue (nightly) | Dec 14 |
 | `hunt-collect-rechecks-due-dec-9-not-run` | 2 of 157 due rows rechecked | The CPL queue (nightly) | Dec 14 |
 
@@ -392,6 +394,6 @@ every night; the rotation hunt row names the colleges captured and the date to p
 Mode: single (1 PR waiting on COBIx, 1 filed read of 21, 157 hunt rows due, 4 rotation captures sent). Serving model:
 not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $4.48 paid reads (Los Angeles
 City $2.63, Compton $0.70, Woodland $1.15); 11:12-11:45 UTC. Collected: 1/17 rows; outline rows 0. Substantive PRs
-merged: 0. Waiting on COBIx: #4706 @ 4ca10176, #4708 @ 4559cb51. Hunt rows added: 2, updated 3.
+merged: 0. Waiting on COBIx: #4706 @ 4ca10176, #4708 @ a39399ee. Hunt rows added: 3, updated 3.
 
 Let go: no PR subscription, check-in or artifact watch was taken. The queue lock is released at the end.
