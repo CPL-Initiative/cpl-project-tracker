@@ -967,7 +967,7 @@
       R + " .lib-detrow{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;align-content:start;min-width:0;}",
       R + " .lib-detrow[hidden]{display:none;}",
       R + " .lib-detrow dt{font-size:.76rem;padding-top:0;}",
-      R + " .lib-detfor," + R + " .lib-detfor > dd{display:contents;}",
+      R + " .lib-detrow.lib-detfor," + R + " .lib-detrow.lib-detfor > dd{display:contents;}",
       R + " .lib-dettpl dd{gap:10px;}" + R + " .lib-dettpl .lib-tpluse{max-width:32rem;}",
       R + " .lib-kwmore summary{cursor:pointer;color:var(--accent-link);text-decoration:underline;text-underline-offset:3px;min-height:24px;margin-top:4px;}",
       R + " .lib-dethead{margin:18px 0 6px;padding-top:12px;border-top:1px solid var(--border);font-size:1rem;}",
