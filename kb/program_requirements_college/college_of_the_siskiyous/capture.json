@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 80,
  "with_closed_list": 77,
- "started": "2026-11-07T08:18:59Z",
+ "started": "2026-12-13T09:30:13Z",
  "elumen": {
   "catalog": "cos26-27catalog",
   "read": "publish/content",
@@ -15,19 +15,105 @@
   "department_programs": 0,
   "menu_hubs": [],
   "hub_programs": 0,
-  "walk_pages": 230,
-  "walk_menus": 25,
+  "walk_pages": 199,
+  "walk_menus": 17,
   "walk_programs": 85,
   "walk_stopped_at_cap": false,
+  "program_pages_listed": 85,
+  "listing_failed": 0,
   "program_pages": 85
  },
  "pages_read": 85,
+ "pages_listed": 85,
+ "pages_answered": 85,
+ "listing_failed": 0,
  "banner_h1": null,
- "loads": 316,
- "seconds": 1310.5,
- "found": 73,
+ "catalog_lookup": {
+  "self_test": {
+   "tested": 69,
+   "hits": 63,
+   "recall": 0.913,
+   "false": 0,
+   "false_off_own": 0,
+   "false_no_claims": 0,
+   "shared": 4,
+   "false_matches": [],
+   "no_claims_matches": [],
+   "searches": true,
+   "score": 91,
+   "sample": 1.0,
+   "catalog_list": null
+  },
+  "programs": 3,
+  "by_result": {
+   "not_matched": 2,
+   "found": 1
+  },
+  "found": 1,
+  "found_active": 1,
+  "found_pages": 1,
+  "found_programs": [
+   {
+    "control_number": "40178",
+    "title": "Law Enforcement Academy Training",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "status": "Active",
+    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/law-enforcement-academy-training-coa-fall-2025",
+    "h1": "Law Enforcement Academy Training - COA",
+    "page_title": "Law Enforcement Academy Training - COA",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   }
+  ],
+  "other_programs": [
+   {
+    "control_number": "18963",
+    "title": "Music: Vocal Performance",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "18964",
+    "title": "Music: Instrumental Performance",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  ],
+  "yields": [],
+  "yield_unjudged": 0,
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 66,
+   "right": 59,
+   "wrong": 0,
+   "not_found": 7,
+   "recall": 0.894,
+   "wrongs": [],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [],
+   "raw_wrong": 0,
+   "oracle_errors_dropped": [],
+   "clears": true,
+   "reads": true,
+   "bar": 89,
+   "filed": 1,
+   "unfiled": {}
+  }
+ },
+ "loads": 285,
+ "seconds": 1197.1,
+ "found": 74,
  "by_method": {
-  "no_closed_list": 3,
+  "catalog_lookup": 1,
+  "no_closed_list": 2,
   "page_claimed": 4,
   "sitemap_page": 73
  },
@@ -49,7 +135,8 @@
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "pages": [
     "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/cal-getc-california-general-education-transfer-curriculum-coa-fall-2026"
-   ]
+   ],
+   "status": "Active"
   },
   {
    "control_number": "19001",
@@ -57,29 +144,31 @@
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "pages": [
     "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/cal-getc-california-general-education-transfer-curriculum-coa-fall-2026"
-   ]
+   ],
+   "status": "Active"
   },
   {
    "control_number": "19812",
    "title": "Philosophy",
    "award": "A.A. Degree",
    "pages": [
-    "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/cal-getc-california-general-education-transfer-curriculum-coa-fall-2026",
     "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/liberal-arts-sciences-las-humanities-aa-fall-2026"
-   ]
+   ],
+   "status": "Active"
   },
   {
    "control_number": "40253",
    "title": "Political Science",
    "award": "A.A- T Degree",
    "pages": [
-    "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/cal-getc-california-general-education-transfer-curriculum-coa-fall-2026",
     "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/sociology-aa-t-fall-2026",
     "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/liberal-arts-sciences-las-social-science-aa-fall-2026",
     "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/social-science-aa-fall-2026"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   }
  ],
+ "page_challenged": [],
  "coverage_bands": {
   "0.5-0.8": 0,
   "0.8-1.0": 7,
@@ -87,740 +176,333 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/college_of_the_siskiyous",
-  "kept": 0,
-  "programs": 73,
+  "kept": 73,
+  "kept_moved": 0,
+  "programs": 1,
   "list": [
    {
-    "control_number": "06465",
-    "title": "Business Administration",
-    "award": "A.A. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/business-administration-aa-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/business-administration-aa-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "06473",
-    "title": "Engineering",
-    "award": "A.S. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/engineering-as-fall-2025",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/engineering-as-fall-2025",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "06477",
-    "title": "Welding",
-    "award": "A.S. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/welding-as-winter-2023-intersession",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/welding-as-winter-2023-intersession",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "06480",
-    "title": "Art",
-    "award": "A.A. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/art-aa-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/art-aa-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "06481",
-    "title": "Musical Theatre",
-    "award": "A.A. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/musical-theatre-aa-winter-2023-intersession",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/musical-theatre-aa-winter-2023-intersession",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "06482",
-    "title": "Theatre Performance",
-    "award": "A.A. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/theatre-performance-aa-winter-2023-intersession",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/theatre-performance-aa-winter-2023-intersession",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "06487",
-    "title": "Vocational Nursing",
-    "award": "A.S. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/vocational-nursing-as-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/vocational-nursing-as-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "06488",
-    "title": "Emergency Medical Technology: Paramedic",
-    "award": "A.S. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/emergency-medical-services-paramedic-as-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/emergency-medical-services-paramedic-as-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "06493",
-    "title": "Mathematics",
-    "award": "A.S. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/mathematics-as-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/mathematics-as-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "06494",
-    "title": "Physical Science",
-    "award": "A.S. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/physical-science-as-fall-2025",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/physical-science-as-fall-2025",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "06495",
-    "title": "Physics",
-    "award": "A.S. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/physics-as-winter-2023-intersession",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/physics-as-winter-2023-intersession",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "06499",
-    "title": "Administration of Justice",
-    "award": "A.A. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/administration-of-justice-aa-fall-2025",
-    "coverage": 0.917,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/administration-of-justice-aa-fall-2025",
-    "was_coverage": 0.917,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "06500",
-    "title": "Fire Technology",
-    "award": "A.S. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/fire-technology-as-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/fire-technology-as-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "06501",
-    "title": "Social Science",
-    "award": "A.A. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/social-science-aa-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/social-science-aa-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "06502",
-    "title": "History",
-    "award": "A.A. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/history-aa-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/history-aa-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "07898",
-    "title": "Early Childhood Education",
-    "award": "A.A. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/early-childhood-education-aa-winter-2023-intersession",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/early-childhood-education-aa-winter-2023-intersession",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "07901",
-    "title": "Accounting",
-    "award": "A.A. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/accounting-aa-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/accounting-aa-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "07903",
-    "title": "Humanities",
-    "award": "A.A. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/humanities-aa-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/humanities-aa-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "10946",
-    "title": "Computer Science",
-    "award": "A.S. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/computer-science-as-fall-2025",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/computer-science-as-fall-2025",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "10948",
-    "title": "Music: Vocal Performance",
-    "award": "A.A. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/music-vocal-performance-aa-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/music-vocal-performance-aa-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "10949",
-    "title": "Music: Instrumental Performance",
-    "award": "A.A. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/music-instrumental-performance-aa-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/music-instrumental-performance-aa-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "11350",
-    "title": "Alcohol and Drug/ Human Services",
-    "award": "A.A. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/alcohol-and-drug-human-services-aa-fall-2025",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/alcohol-and-drug-human-services-aa-fall-2025",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "14693",
-    "title": "Communication Studies",
-    "award": "A.A. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/communication-studies-aa-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/communication-studies-aa-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "17045",
-    "title": "Psychology",
-    "award": "A.A. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/psychology-aa-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/psychology-aa-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "17596",
-    "title": "LVN to RN Step-Up",
-    "award": "A.S. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/lvn-to-rn-step-up-adn-as-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/lvn-to-rn-step-up-adn-as-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "18470",
-    "title": "Athletic Training",
-    "award": "A.S. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/athletic-training-as-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/athletic-training-as-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "18590",
-    "title": "Liberal Arts & Sciences: Humanities",
-    "award": "A.A. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/liberal-arts-sciences-las-humanities-aa-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/liberal-arts-sciences-las-humanities-aa-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "18591",
-    "title": "Liberal Arts & Sciences: Multicultural Studies",
-    "award": "A.A. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/liberal-arts-sciences-las-multicultural-studies-aa-fall-2025",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/liberal-arts-sciences-las-multicultural-studies-aa-fall-2025",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "18592",
-    "title": "Liberal Arts & Sciences: Natural Science",
-    "award": "A.S. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/liberal-arts-sciences-las-natural-science-as-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/liberal-arts-sciences-las-natural-science-as-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "18593",
-    "title": "Liberal Arts & Sciences: Social Science",
-    "award": "A.A. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/liberal-arts-sciences-las-social-science-aa-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/liberal-arts-sciences-las-social-science-aa-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "19362",
-    "title": "Welding: Advanced Level",
+    "control_number": "40178",
+    "title": "Law Enforcement Academy Training",
     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/welding-advanced-level-coa-summer-2024",
-    "coverage": 0.9,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/welding-advanced-level-coa-summer-2024",
-    "was_coverage": 0.9,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "19374",
-    "title": "Accounting",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/accounting-coa-fall-2026",
-    "coverage": 1.0,
+    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/law-enforcement-academy-training-coa-fall-2025",
+    "coverage": 0.0,
     "was_url": null,
     "was_coverage": 0.0,
-    "was_method": "page_claimed"
-   },
-   {
-    "control_number": "20793",
-    "title": "Alcohol and Drug/Human Services",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/alcohol-and-drug-human-services-coa-winter-2023-intersession",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/alcohol-and-drug-human-services-coa-winter-2023-intersession",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "21512",
-    "title": "Vocational Nursing",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/vocational-nursing-coa-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/vocational-nursing-coa-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "21513",
-    "title": "Emergency Medical Services: Paramedic",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/emergency-medical-services-paramedic-coa-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/emergency-medical-services-paramedic-coa-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "30236",
-    "title": "Welding: Basic Level",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/welding-basic-level-coa-summer-2024",
-    "coverage": 0.857,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/welding-basic-level-coa-summer-2024",
-    "was_coverage": 0.857,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "30254",
-    "title": "Firefighter I Academy",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/firefighter-i-academy-coa-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/firefighter-i-academy-coa-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "30447",
-    "title": "Creative Writing",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/creative-writing-coa-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/creative-writing-coa-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "30645",
-    "title": "Mathematics",
-    "award": "A.S. T Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/mathematics-2-0-as-t-fall-2026",
-    "coverage": 0.889,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/mathematics-2-0-as-t-fall-2026",
-    "was_coverage": 0.889,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "30696",
-    "title": "Environmental Science",
-    "award": "A.S. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/environmental-science-as-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/environmental-science-as-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "30982",
-    "title": "Early Childhood Education",
-    "award": "A.S. T Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/early-childhood-education-as-t-fall-2025",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/early-childhood-education-as-t-fall-2025",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "30983",
-    "title": "Physics",
-    "award": "A.S. T Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/physics-2-0-as-t-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/physics-2-0-as-t-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "31043",
-    "title": "Administration of Justice",
-    "award": "A.S. T Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/administration-of-justice-as-t-fall-2025",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/administration-of-justice-as-t-fall-2025",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "31078",
-    "title": "English",
-    "award": "A.A- T Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/english-aa-t-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/english-aa-t-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "31083",
-    "title": "Business Administration",
-    "award": "A.S. T Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/business-administration-2-0-as-t-fall-2026",
-    "coverage": 0.875,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/business-administration-2-0-as-t-fall-2026",
-    "was_coverage": 0.875,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "31119",
-    "title": "Theatre Arts",
-    "award": "A.A- T Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/theatre-arts-aa-t-fall-2025",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/theatre-arts-aa-t-fall-2025",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "32263",
-    "title": "English as a Second Language (ESL)",
-    "award": "Noncredit program",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/english-as-a-second-language-esl-non-credit-coc-fall-2021",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "33573",
-    "title": "Music",
-    "award": "A.A- T Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/music-aa-t-fall-2025",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/music-aa-t-fall-2025",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "33574",
-    "title": "Sociology",
-    "award": "A.A- T Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/sociology-aa-t-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/sociology-aa-t-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "33575",
-    "title": "History",
-    "award": "A.A- T Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/history-aa-t-fall-2026",
-    "coverage": 0.933,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/history-aa-t-fall-2026",
-    "was_coverage": 0.933,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "35430",
-    "title": "Psychology",
-    "award": "A.A- T Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/psychology-aa-t-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/psychology-aa-t-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "35892",
-    "title": "Geology",
-    "award": "A.S. T Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/geology-as-t-fall-2025",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/geology-as-t-fall-2025",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "37783",
-    "title": "Administrative Assistant and Office Aide",
-    "award": "Noncredit program",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/administrative-assistant-and-office-aide-non-credit-coc-fall-2021",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "37784",
-    "title": "Culinary and Hospitality Service Skills",
-    "award": "Noncredit program",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/culinary-and-hospitality-service-skills-non-credit-coc-fall-2021",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "37785",
-    "title": "Media and Web Development",
-    "award": "Noncredit program",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/media-and-web-development-non-credit-coc-winter-2023-intersession",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "37786",
-    "title": "Small Business Startup, Marketing & Media",
-    "award": "Noncredit program",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/small-business-startup-marketing-media-non-credit-coc-winter-2023-intersession",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/small-business-startup-marketing-media-non-credit-coc-winter-2023-intersession",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "38657",
-    "title": "Physical Education - Kinesiology",
-    "award": "A.A. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/physical-education-kinesiology-aa-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/physical-education-kinesiology-aa-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "38692",
-    "title": "Workforce Readiness",
-    "award": "Noncredit program",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/workforce-readiness-non-credit-coc-winter-2023-intersession",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "39644",
-    "title": "Firefighting I",
-    "award": "Noncredit program",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/firefighting-i-non-credit-coc-fall-2021",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "39645",
-    "title": "Small Business Startup, Marketing, and Media II",
-    "award": "Noncredit program",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/small-business-startup-marketing-and-media-ii-non-credit-coc-winter-2023-intersession",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/small-business-startup-marketing-and-media-ii-non-credit-coc-winter-2023-intersession",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "40086",
-    "title": "Administration of Justice",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/administration-of-justice-coa-fall-2021",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/administration-of-justice-coa-fall-2021",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "42474",
-    "title": "Computer Science",
-    "award": "A.S. T Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/computer-science-as-t-fall-2025",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/computer-science-as-t-fall-2025",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "42804",
-    "title": "Business Administration 2.0",
-    "award": "A.S. T Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/business-administration-2-0-as-t-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/business-administration-2-0-as-t-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "43283",
-    "title": "Foundations for Academic Success",
-    "award": "Noncredit program",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/foundations-for-academic-success-non-credit-coc-cdcp-fall-2026",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "43412",
-    "title": "Communication Studies 2.0",
-    "award": "A.A- T Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/communication-studies-2-0-aa-t-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/communication-studies-2-0-aa-t-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "45356",
-    "title": "Cal-GETC: California General Education Transfer Curriculum",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/cal-getc-california-general-education-transfer-curriculum-coa-fall-2026",
-    "coverage": 0.989,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/cal-getc-california-general-education-transfer-curriculum-coa-fall-2026",
-    "was_coverage": 0.989,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "45945",
-    "title": "Communication Studies: Social Media",
-    "award": "A.A. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/communication-studies-social-media-aa-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/communication-studies-social-media-aa-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "46169",
-    "title": "Biological Science",
-    "award": "A.S. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/biological-science-as-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/biological-science-as-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "46170",
-    "title": "Pre-Allied Health",
-    "award": "A.S. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/pre-allied-health-as-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/pre-allied-health-as-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "46190",
-    "title": "Pre-Allied Health",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/pre-allied-health-coa-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/pre-allied-health-coa-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "46406",
-    "title": "Artificial Intelligence Skill Building",
-    "award": "Noncredit program",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/artificial-intelligence-skill-building-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/artificial-intelligence-skill-building-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "46468",
-    "title": "Modern Policing",
-    "award": "A.S. Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/modern-policing-as-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/modern-policing-as-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "46528",
-    "title": "Mathematics 2.0",
-    "award": "A.S. T Degree",
-    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/mathematics-2-0-as-t-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/mathematics-2-0-as-t-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
+    "was_method": "no_closed_list"
    }
-  ]
+  ],
+  "held_worse_window": [],
+  "held_no_gain": [],
+  "held_opens_on_list": [],
+  "only": [
+   "40178"
+  ],
+  "not_named": [],
+  "refused_passing": [],
+  "forced_unbound": []
  },
- "run": "42354853403"
+ "fingerprints": {
+  "06465": {
+   "sha256": "3a53b410eb923af395da1fd4ee4f8de83e3e72e9129b850fbf8475cd8797b099",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/business-administration-aa-fall-2026"
+  },
+  "06473": {
+   "sha256": "dff739782a15448990bf62ffee21f9f88a9b99d74749f1979562d5b226dadc56",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/engineering-as-fall-2025"
+  },
+  "06477": {
+   "sha256": "0eeb9569fd7f55dba077f8a253e601eece44cc9948479cad5e3a8a9ba8fb97cd",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/welding-as-winter-2023-intersession"
+  },
+  "06480": {
+   "sha256": "9e770e4c3816032cc6bf17091682c5e18fa5dc645af6e76ae9dac8b8573e1324",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/art-aa-fall-2026"
+  },
+  "06481": {
+   "sha256": "8e9b86d56675dfa571bf06f9ee3080c067737b74de0825c9f7e59bf94aed0fe2",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/musical-theatre-aa-winter-2023-intersession"
+  },
+  "06482": {
+   "sha256": "1e8c45743ec34e3bfa85e1c16579011370e2528e20e9f2acadc051be60bcf661",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/theatre-performance-aa-winter-2023-intersession"
+  },
+  "06487": {
+   "sha256": "2bab2a232a80c3bc190199ec8e4b00550b3fc2bbb7b4350db25edab49f32d23c",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/vocational-nursing-as-fall-2026"
+  },
+  "06488": {
+   "sha256": "77f64bacdd5967e5e93867e8952b9e8cc91196da801a9e0e1f3f4668f7441bd8",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/emergency-medical-services-paramedic-as-fall-2026"
+  },
+  "06493": {
+   "sha256": "dd01b61f5d8526fc2df2a835beaa41d698c976ffa693e3e5b39f3326d7d3e738",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/mathematics-as-fall-2026"
+  },
+  "06494": {
+   "sha256": "403010a13614d16abc7b0e0f35322b53c7c390c3e37c3145171772db624dc610",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/physical-science-as-fall-2025"
+  },
+  "06495": {
+   "sha256": "fce0d3d6656415893edd6f1f89daa5075ca358016d9544dc62750009adfb0a6a",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/physics-as-winter-2023-intersession"
+  },
+  "06499": {
+   "sha256": "0654e5e80b50cde76a6d19e1b8ed029904096acf812b9c55bb46587dad65e17b",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/administration-of-justice-aa-fall-2025"
+  },
+  "06500": {
+   "sha256": "f3d69fa2ad6f159a7421b2dfc91540fe66d0caefa5d55586248263816ac5a6cf",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/fire-technology-as-fall-2026"
+  },
+  "06501": {
+   "sha256": "71bc24718c3b630cd0911e431b5d39e6197583ad8813b846d68ce31e8aea9e37",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/social-science-aa-fall-2026"
+  },
+  "06502": {
+   "sha256": "7a56bc69365c46d039723c109478c7a7e7fdfe75fa21b2f6dd13447a1720e721",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/history-aa-fall-2026"
+  },
+  "07898": {
+   "sha256": "4764061d2d10ade736e6a268a51f90b612a07ab91b609a7450905e18f238fabc",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/early-childhood-education-aa-winter-2023-intersession"
+  },
+  "07901": {
+   "sha256": "e861cd477e038fef9e1cfa7dbab09a0262365e5897c6fc71de08e9294bd3d108",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/accounting-aa-fall-2026"
+  },
+  "07903": {
+   "sha256": "5958d55399a9b0fca07eb7ed271f0f28c1d869c0ba740796d198a713daadf3ea",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/humanities-aa-fall-2026"
+  },
+  "10946": {
+   "sha256": "8b3ed41d843e4b11e2e32cf21def48e35ac626dc0eaf49efa6cc5d149c2e6e7a",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/computer-science-as-fall-2025"
+  },
+  "10948": {
+   "sha256": "d31c3bc625595400befdab856c162b731638b0c279e771c303f4a25001966335",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/music-vocal-performance-aa-fall-2026"
+  },
+  "10949": {
+   "sha256": "bdeab52134f158d4a0955262d439af031e31f1ce6048e2fc6d4f4323aa9c470f",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/music-instrumental-performance-aa-fall-2026"
+  },
+  "11350": {
+   "sha256": "abc6a9051aeddb6e562f096d68e6766b9dee58379595aa0b4b4d68afb3801c91",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/alcohol-and-drug-human-services-aa-fall-2025"
+  },
+  "14693": {
+   "sha256": "6b3bb63ebbf1cc42956655accd96fa654de608c64ce06f77d59b5a15d2177fff",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/communication-studies-aa-fall-2026"
+  },
+  "17045": {
+   "sha256": "7017d2122a5d8c7cb2f973a40e8232d51acf4091e0872328e1bff8942fca5c9d",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/psychology-aa-fall-2026"
+  },
+  "17596": {
+   "sha256": "b6240ebcf5f8da6cbbf6355f426f156e29f0f010f902e59d0371f8099e7a7ada",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/lvn-to-rn-step-up-adn-as-fall-2026"
+  },
+  "18470": {
+   "sha256": "4eb844606d04a0df8efd512247e3646483c1a7a3ff3727440fceea3d3b5e530a",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/athletic-training-as-fall-2026"
+  },
+  "18590": {
+   "sha256": "44f0552adc7f81e20058bcc8ff7a2e8057b9a7c1853df2fc34ca4c10736d7932",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/liberal-arts-sciences-las-humanities-aa-fall-2026"
+  },
+  "18591": {
+   "sha256": "aac80b3aa85c3ac9cfcbfed4f52be7dfd1d770d62d12397e1cb0282dc7a3d704",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/liberal-arts-sciences-las-multicultural-studies-aa-fall-2025"
+  },
+  "18592": {
+   "sha256": "21227aaa07ec8d9ad858f2c178185bbbc15bdac56dd23671e62da8d314eb37e5",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/liberal-arts-sciences-las-natural-science-as-fall-2026"
+  },
+  "18593": {
+   "sha256": "6c17470f2146750b2630c6fa786dd9efa523964b1965c3e8831477765754f452",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/liberal-arts-sciences-las-social-science-aa-fall-2026"
+  },
+  "19362": {
+   "sha256": "b26969ee9b32e9beef4a948585ba85dd37165f33d4d513c0b5e1f8d31ebf5e2a",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/welding-advanced-level-coa-summer-2024"
+  },
+  "19374": {
+   "sha256": "bd720883625a89a95ba81da61710ad583a724848932b9a0045a66b5d1095d254",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/accounting-coa-fall-2026"
+  },
+  "20793": {
+   "sha256": "67136f94bd47b4304004973b978a0cc0c6c551b85c9c5f2726dcac94a6feede3",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/alcohol-and-drug-human-services-coa-winter-2023-intersession"
+  },
+  "21512": {
+   "sha256": "02741d71bb7997fbcef22bb25b89df85b56b3fbfb1ae47373ccf86fc922c905d",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/vocational-nursing-coa-fall-2026"
+  },
+  "21513": {
+   "sha256": "8012ebe0ab309eb9fb7959fc0e7e8b873f9bfab00fbceef3ff6707a22959c3e6",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/emergency-medical-services-paramedic-coa-fall-2026"
+  },
+  "30236": {
+   "sha256": "4052b0a9c42df669e1f0f8cfbf9ce991b5eb7d4e948a0b15840930d90e126144",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/welding-basic-level-coa-summer-2024"
+  },
+  "30254": {
+   "sha256": "792f84f1be4113d350783d377d271a32ce4cc1518e0e8cab480a282c473743e3",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/firefighter-i-academy-coa-fall-2026"
+  },
+  "30447": {
+   "sha256": "e14c8f766cda7d87308644780c07dd3e0031cf7980e8fad6dd21bc1b773144fa",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/creative-writing-coa-fall-2026"
+  },
+  "30645": {
+   "sha256": "501381424da7cce85d97902d36cac689f8c2afba673bc68ab746291c2a45e445",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/mathematics-2-0-as-t-fall-2026"
+  },
+  "30696": {
+   "sha256": "5cbf1fc0f0bb0d0f67689bde6b5018bd5dce1da22ae32ca9943d304148faaee0",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/environmental-science-as-fall-2026"
+  },
+  "30982": {
+   "sha256": "ccb0fef49d21f3fdfe29e823062fd9c6a2a945274580653fadbc64171c40eed7",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/early-childhood-education-as-t-fall-2025"
+  },
+  "30983": {
+   "sha256": "39d5c45c9b97fd20863835553c5a828ab06fd12ead076bc4393b452376e1e74c",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/physics-2-0-as-t-fall-2026"
+  },
+  "31043": {
+   "sha256": "d4527a4d9dd47cefeb34403edad2c64420841b4732b1f90237d583ee4ec6da07",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/administration-of-justice-as-t-fall-2025"
+  },
+  "31078": {
+   "sha256": "f4bac7d32fee927d4aabef7b212191f431c93c556dbaa3a2366bd1bfe3049b6f",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/english-aa-t-fall-2026"
+  },
+  "31083": {
+   "sha256": "3b18f8161a79d81f16671f216a22332cd213822ca560a4fecc1cc81cf3e78ba4",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/business-administration-2-0-as-t-fall-2026"
+  },
+  "31119": {
+   "sha256": "a4713f96cb7e04afbcb8c3050c77690144e4a4d3f734fd36cd9f867afe10bd41",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/theatre-arts-aa-t-fall-2025"
+  },
+  "32263": {
+   "sha256": "7040212c3e6106a934c93da1224122b5389e8098d5b1647a902bd28c7f2da3bc",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/english-as-a-second-language-esl-non-credit-coc-fall-2021"
+  },
+  "33573": {
+   "sha256": "55626da02725bdcf8a899099a655d87776783d53857862da3a0c00928f62f51f",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/music-aa-t-fall-2025"
+  },
+  "33574": {
+   "sha256": "9ec532958f0cc7b900db0e4a3a8d4086d1c8b7bdf530948e6f93a5d57c68621b",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/sociology-aa-t-fall-2026"
+  },
+  "33575": {
+   "sha256": "0c9281eb92ef13ef6fc53877f24e074b3045920452f967eeb324a7060155176b",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/history-aa-t-fall-2026"
+  },
+  "35430": {
+   "sha256": "a26e0391e2f7734dac6ca83ea9d4c83a13d42994f8db6df7fd894da06f857816",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/psychology-aa-t-fall-2026"
+  },
+  "35892": {
+   "sha256": "c661ce2cf8ed10788ea0f035b32cfeefdab51a22e9149543e0eb69fbff7aab5c",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/geology-as-t-fall-2025"
+  },
+  "37783": {
+   "sha256": "d137769735d84b88eea87dfe4092e66ec606cc25d2e8bb048ff72af2907b94aa",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/administrative-assistant-and-office-aide-non-credit-coc-fall-2021"
+  },
+  "37784": {
+   "sha256": "2392ae3613982f9a58539550fb73fc65bd7279692e9b606f05e3b1a451edaf18",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/culinary-and-hospitality-service-skills-non-credit-coc-fall-2021"
+  },
+  "37785": {
+   "sha256": "f70ee2ec185512ae140ea3c76efae9417e7cf3074e42225bd9894d916af7622c",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/media-and-web-development-non-credit-coc-winter-2023-intersession"
+  },
+  "37786": {
+   "sha256": "2af9f4bc19c884a0a89bb12a552f5f1f22065f870e442b4e9b7f15831cfb2b89",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/small-business-startup-marketing-media-non-credit-coc-winter-2023-intersession"
+  },
+  "38657": {
+   "sha256": "0fe990f3a3f079ce5015a8af986366df06faab561d5af66adbbbd10a55d955cd",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/physical-education-kinesiology-aa-fall-2026"
+  },
+  "38692": {
+   "sha256": "40af826697122bd65732085b02ff0d3fd09486af9f71e4ef2557240272364593",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/workforce-readiness-non-credit-coc-winter-2023-intersession"
+  },
+  "39644": {
+   "sha256": "17d7be5a14e5b928c06592ffb4bb3b0a239219d29f588738a13cfdc13dab4c69",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/firefighting-i-non-credit-coc-fall-2021"
+  },
+  "39645": {
+   "sha256": "17c3c8c8258feb4a42d6fb61d99b12138b31cdbde61c0477df41270f730c76c5",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/small-business-startup-marketing-and-media-ii-non-credit-coc-winter-2023-intersession"
+  },
+  "40086": {
+   "sha256": "334ee944068b155e622ef59b6bae6fb9e4f6d8d403e28653a13dbf936a02f626",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/administration-of-justice-coa-fall-2021"
+  },
+  "40178": {
+   "sha256": "a28202542bd961f5e67640be234a941a5983fef16d6e87ee08f9a45169a276f4",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/law-enforcement-academy-training-coa-fall-2025"
+  },
+  "42474": {
+   "sha256": "80d4d9a7a5b4c292703a5b367f8f40a70b7af39e067c56a9ea5a4a70f8655e43",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/computer-science-as-t-fall-2025"
+  },
+  "42804": {
+   "sha256": "3b18f8161a79d81f16671f216a22332cd213822ca560a4fecc1cc81cf3e78ba4",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/business-administration-2-0-as-t-fall-2026"
+  },
+  "43283": {
+   "sha256": "0d5154f0b44634a5577c379790552ba360e86443c4227440652ba9be18e1f8ec",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/foundations-for-academic-success-non-credit-coc-cdcp-fall-2026"
+  },
+  "43412": {
+   "sha256": "5eeeace5d6d76f4835565cc17bb20d392e759b83c9c7efe8a93166b400d757cd",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/communication-studies-2-0-aa-t-fall-2026"
+  },
+  "45356": {
+   "sha256": "f5810866c9b27f2fd34e32b3c1cfabb20b10c668abde6ab2b31cc270cd04fddd",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/cal-getc-california-general-education-transfer-curriculum-coa-fall-2026"
+  },
+  "45945": {
+   "sha256": "86e66db24beef1243fb5d85d3ebec5a750af2774914583d2ce894054e203193b",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/communication-studies-social-media-aa-fall-2026"
+  },
+  "46169": {
+   "sha256": "01243c61da001355c2f28d862b871496648174e5d61924cf210244ca920ae80d",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/biological-science-as-fall-2026"
+  },
+  "46170": {
+   "sha256": "85bc10e7b29e583120d6ebecff0eea4dfe9bbb4c499d96dbc539dc0e5731a5eb",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/pre-allied-health-as-fall-2026"
+  },
+  "46190": {
+   "sha256": "507403f0d1e38772186cf76ef1aef1483911e42031092371164e3fe8a1752713",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/pre-allied-health-coa-fall-2026"
+  },
+  "46406": {
+   "sha256": "f7a665e81debd10180fd2838687ca05847ee31dd7e828396de106365ad836112",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/artificial-intelligence-skill-building-fall-2026"
+  },
+  "46468": {
+   "sha256": "54a9f7ed2e0fec420633c254ce5f614aeac237d98ae7731912f445b25918be65",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/modern-policing-as-fall-2026"
+  },
+  "46528": {
+   "sha256": "501381424da7cce85d97902d36cac689f8c2afba673bc68ab746291c2a45e445",
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/mathematics-2-0-as-t-fall-2026"
+  }
+ },
+ "staged_from": {
+  "run": "49092875320",
+  "proof": "text sha256 of 74 programs",
+  "pages_loaded": 0
+ },
+ "run": "49095053113"
 }

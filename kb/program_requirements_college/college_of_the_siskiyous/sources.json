@@ -2189,12 +2189,38 @@
   "title": "Law Enforcement Academy Training",
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/law-enforcement-academy-training-coa-fall-2025",
+   "title": "Law Enforcement Academy Training - COA",
+   "h1": "Law Enforcement Academy Training - COA",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 3761,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/law-enforcement-academy-training-coa-fall-2025",
+    "title": "Law Enforcement Academy Training - COA",
+    "h1": "Law Enforcement Academy Training - COA",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 91
+  }
  },
  {
   "control_number": "40253",
