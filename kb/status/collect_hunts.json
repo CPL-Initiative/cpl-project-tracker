@@ -2,16 +2,16 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 315,
-  "frees": 30785,
+  "rows": 316,
+  "frees": 30784,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 11,
-   "courses": 30785,
+   "courses": 30784,
    "credentials": 881,
-   "other": 5120,
-   "programs": 2309
+   "other": 5115,
+   "programs": 2313
   },
   "kinds": {
    "cr_map_cr_id": {
@@ -24,7 +24,7 @@
    },
    "outline_source": {
     "rows": 22,
-    "frees": 15872
+    "frees": 15871
    },
    "programs_source_stale": {
     "rows": 1,
@@ -47,8 +47,8 @@
     "frees": 7668
    },
    "failed_read": {
-    "rows": 1,
-    "frees": 358
+    "rows": 2,
+    "frees": 362
    },
    "outline_verdict": {
     "rows": 1,
@@ -172,7 +172,7 @@
    },
    "programs_unlanded_branch": {
     "rows": 5,
-    "frees": 33
+    "frees": 28
    },
    "programs_item1_short_listing": {
     "rows": 1,
@@ -1817,7 +1817,7 @@
    "found_on": "2026-12-06",
    "path_state": "blocked",
    "frees": {
-    "n": 284,
+    "n": 283,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
@@ -2137,7 +2137,7 @@
    "kind": "rechecks_not_run",
    "college": "Statewide",
    "source": "kb/reference/area_hunt_seeds.json at the 06:12Z firing of 2026-12-09",
-   "reason": "151 hunt rows carried a recheck date of Dec 9 or earlier at the start of the 06:12Z firing (exhibits 80, programs 34, courses 17, credentials 8, skyview 4, subjects 3, common CRs 2, library 2, sign-in 1). The firing rechecked none of them: outcome not recorded. Library briefs, Exhibits-tab rules, re-analysis and credential requests (steps 6 to 10) were not read either. It leaves when a firing rechecks each due row and moves its date or retires it. The 06:12Z firing of Dec 13 (S803n) counted 167 of 185 rows due and rechecked four on evidence (Allan Hancock's read, loaded; Southwestern's challenge, still there; College of Marin's capture, sent again; the credential watch, run); the other 163 were not rechecked: outcome not recorded.",
+   "reason": "151 hunt rows carried a recheck date of Dec 9 or earlier at the start of the 06:12Z firing (exhibits 80, programs 34, courses 17, credentials 8, skyview 4, subjects 3, common CRs 2, library 2, sign-in 1). The firing rechecked none of them: outcome not recorded. Library briefs, Exhibits-tab rules, re-analysis and credential requests (steps 6 to 10) were not read either. It leaves when a firing rechecks each due row and moves its date or retires it. The 06:12Z firing of Dec 13 (S803n) counted 167 of 185 rows due and rechecked four on evidence (Allan Hancock's read, loaded; Southwestern's challenge, still there; College of Marin's capture, sent again; the credential watch, run); the other 163 were not rechecked: outcome not recorded. S803n, 2026-12-13 (the 13:12Z firing): 157 rows carried a recheck date of Dec 13 or earlier at this firing's start. It rechecked two on evidence (the rotation row, five more captures; Copper Mountain's five, read and live); the rest were not rechecked: outcome not recorded.",
    "examples": [
     "hunt-courses-elumen-guest-calbright",
     "hunt-programs-f (6 City College of San Francisco programs held since Nov 23)",
@@ -5889,36 +5889,6 @@
    "examples_note": "one item"
   },
   {
-   "area": "programs",
-   "id": "hunt-programs-copper-mountain-evergreen-listed-not-read-s803n",
-   "key": "hunt-programs-copper-mountain-evergreen-listed-not-read-s803n",
-   "kind": "programs_unlanded_branch",
-   "college": "Statewide",
-   "pillar": "Collect",
-   "source": "Free captures of 2026-12-13 (extract=0): Copper Mountain 49109767038 on claude/s803n-capture-copper-mountain, Evergreen Valley 49109761121 on claude/s803n-capture-evergreen-valley",
-   "reason": "Two rotation captures listed programs this firing did not read. Copper Mountain: six listed, five with coverage above the filed record's (18518, 18520, 30387, 43282, 44517), all on the same catalog file as filed. Evergreen Valley: three listed, one whose page was not found before (07516 Engineering A.S.), and its new page is the general associate-degree requirements page, not a program page. Next: read each listed row's live checks; at Copper Mountain a paid read on a sibling branch with sources_from=49109767038 and only= the five, then keep-better (Folsom Lake's four such reads the same hour returned the filed courses again, $0.54); at Evergreen Valley no paid read of 07516 until a page that names Engineering is found.",
-   "examples": [
-    "Copper Mountain 43282 Communication Studies 2.0 (A.A.-T): coverage 1.0, filed 0.75, page 81",
-    "Copper Mountain 18520 Liberal Arts: Mathematics & Science: coverage 0.818, filed 0.636, page 110",
-    "Evergreen Valley 07516 Engineering: coverage 0.615 on .../requirements-associate-arts-associate-science/, filed not_found"
-   ],
-   "owner": "The CPL queue (nightly)",
-   "frees": {
-    "n": 6,
-    "what": "listed programs at two colleges, read or ruled out"
-   },
-   "leaves_when": "each listed program is read and kept or restored by keep-better, or named as not worth a read with its reason",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "from": "S803n night run, the 12:12Z firing of 2026-12-13",
-   "found_on": "2026-12-13",
-   "recheck_on": "2026-12-14"
-  },
-  {
    "area": "exhibits",
    "id": "hunt-exhibits-cabrillo-noncredit-no-articulated-course",
    "key": "hunt-exhibits-cabrillo-noncredit-no-articulated-course",
@@ -6164,7 +6134,7 @@
    "kind": "programs_unlanded_branch",
    "college": "Statewide",
    "source": "Free captures of 2026-12-13 with extract=0 on claude/s803n-capture-<college>: Merritt 49086069096, Columbia 49086071106, Cañada 49091461036, Oxnard 49091466597, Imperial Valley 49091471712, College of the Siskiyous 49092875320, Berkeley City 49092870117",
-   "reason": "Rereads by district, oldest read first. A live read at 08:14Z of program_requirement_records (newest loaded_at per college) put Merritt College (81 rows, all loaded 2026-10-16) and Columbia College (82 rows, all loaded 2026-10-16) first. The 08:12Z firing of Dec 13 (S803n) sent each one free capture, no extraction and no model call; both were still reading pages when the firing closed, so neither preview was read: outcome not recorded. Each branch holds, or will hold, capture_preview.json alone and must not be landed as a capture. Next: read each preview's would_extract; read each listed row's live checks before any reread (Allan Hancock, Dec 13); a paid read on a sibling branch with sources_from= the capture and only= the listed keys whose coverage is no lower than was_coverage; keep-better; then step=load for new programs and step=reread for the kept rereads. The next in the rotation by the same read: Cañada College (70 rows, newest 2026-10-19), Oxnard College (118, 2026-10-21), Imperial Valley College (125, 2026-10-21). Update, the same firing at 09:02Z: Columbia's capture finished (08:23Z): 101 of 101 pages answered, 82 of 82 programs with a course list found, would_extract lists none (82 kept, none moved, no hold), so nothing is read and Columbia needs no further step. Merritt's capture was still on its Capture step, 47 minutes in; whether it is slow or stuck was not determined. Next firing: read Merritt's run and preview; a run that ended red or timed out is a failed read, rechecked the next night, never sent twice the same night. Update, the 09:12Z firing of 2026-12-13 (S803n): Merritt's capture finished (178 of 178 pages answered, 81 of 81 programs with a course list found): would_extract lists none, 81 kept, so Merritt needs no further step. The rotation went on by a live read at 09:13Z of each college's newest loaded_at, each a free capture with extract=0: Cañada (49091461036, 70 kept, lists none; 5 programs not found in the catalog PDF: 05700, 05711, 32833, 32861, 38442), Imperial Valley (49091471712, 133 of 133 pages, 124 kept, lists none; 9 not found), Oxnard (49091466597, 244 of 244 pages, 118 kept, lists none; 4 not found: 07084, 38036, 42311, 42422), College of the Siskiyous (49092875320, 85 of 85 pages, 73 kept, lists 1) and Berkeley City (49092870117, 96 of 96 pages, 69 kept, lists 21). Siskiyous 40178 Law Enforcement Academy Training is read and live: paid read 49095053113 ($0.05), load 49095189643 inserted 1, 74 rows at 09:55Z (PR #4706). Berkeley City's 21 are on hunt-programs-berkeley-city-read-filed-not-loaded-s803n. Next in the rotation by the same read: Los Angeles City (245 rows, newest 2026-11-12), College of the Desert (330, 2026-11-13; its catalog is behind robots.txt, so it is passed over), Porterville (79, 2026-11-19; no reconcile before the 06773 guard), Compton (83, 2026-11-19), Woodland (65, 2026-11-19). Update, the 11:12Z firing of 2026-12-13 (S803n): four more free captures, all whole reads of the 2026-27 catalog. Los Angeles City (49102696831, the catalog PDF; 102 kept, lists 12), Compton (49102703030, the PDF; 75 kept, lists 8), Woodland (49102709114, the PDF; 35 kept, lists 15) and Madera (49102714645, 115 of 115 pages; 99 kept, lists none). Paid reads of the 35 listed, staged from the captures: Los Angeles City 49103647754 ($2.63), Compton 49103653633 ($0.70), Woodland 49103659493 ($1.15), 0 errors. None found anything new: every re-read of a program with a live row names the same courses from the same catalog file as its filed record (Woodland 35961 one fewer, AG 32; 35518 the same codes written without a space), and only the PDF page the window opens on moved. Keep-better at Los Angeles City kept 2 ties and restored 4 whose heading is not the program's own; three more (24446, 42059, 42227) carry a gap and a confidence on the live row. No reread was sent at any of the three and no row changed; the read branches (claude/s803n-read-los-angeles-city, -compton, -woodland) stay as the record and are not to be landed. Compton's three newly placed programs read empty (hunt-programs-compton-three-lookup-reads-empty-s803n). On a PDF-route college a listed program whose coverage equals was_coverage with was_method pdf_pages is a moved page, not new text: the next firing reads only the programs whose coverage rose or whose was_method was not_found. The rotation ranks by newest loaded_at, which a capture that lists nothing never moves, so the colleges read tonight (Merritt, Columbia, Cañada, Oxnard, Imperial Valley, Siskiyous, Berkeley City, Los Angeles City, Compton, Woodland, Madera) come up first again; pass them over until Dec 20. Next by the live read at 11:32Z: Barstow (68 rows, newest 2026-11-20), Sierra (103), Santa Rosa (257), Cerro Coso (56), Folsom Lake (107, 2026-11-23); Porterville waits on the 06773 guard and College of the Desert on robots.txt. Update, the 12:12Z firing of 2026-12-13 (S803n): ten more free captures. Barstow (49108147701; 44 kept, 20 listed, none with higher coverage or a page not found before; nothing read), Sierra (49108152514; 57 of 57 pages, 104 kept, lists none), Santa Rosa (49108156917; 221 kept, 8 listed, none qualifying; nothing read), Cerro Coso (49108161295; 52 kept, 7 listed, 6 not found before: paid read 49109087335, $0.47; four loaded by 49109408959, PR #4710; two held, hunt-programs-cerro-coso-30793-42678-read-empty-s803n), Folsom Lake (49108165978; 96 kept, 4 listed with higher coverage: paid read 49109089303, $0.54, returned the filed courses again; no reread sent, claude/s803n-read-folsom-lake is not to be landed), West Valley (49109749116; 147 of 147 pages, 135 kept, 1 listed, not qualifying), Yuba (49109755227; 69 kept, 16 listed, none qualifying), Evergreen Valley (49109761121; 157 of 157 pages, 84 kept, 3 listed) and Copper Mountain (49109767038; 6 listed), the last two in hunt-programs-copper-mountain-evergreen-listed-not-read-s803n; American River's capture ended red (hunt-programs-american-river-hand-filed-hash-differs-s803n). Twenty-one colleges captured tonight; pass them over until Dec 20. The next five by a live read at 12:29Z of newest loaded_at: San Bernardino Valley, College of San Mateo, Coastline, College of the Canyons, Golden West; College of the Desert stays behind its robots hold and Porterville behind the 06773 guard.",
+   "reason": "Rereads by district, oldest read first. A live read at 08:14Z of program_requirement_records (newest loaded_at per college) put Merritt College (81 rows, all loaded 2026-10-16) and Columbia College (82 rows, all loaded 2026-10-16) first. The 08:12Z firing of Dec 13 (S803n) sent each one free capture, no extraction and no model call; both were still reading pages when the firing closed, so neither preview was read: outcome not recorded. Each branch holds, or will hold, capture_preview.json alone and must not be landed as a capture. Next: read each preview's would_extract; read each listed row's live checks before any reread (Allan Hancock, Dec 13); a paid read on a sibling branch with sources_from= the capture and only= the listed keys whose coverage is no lower than was_coverage; keep-better; then step=load for new programs and step=reread for the kept rereads. The next in the rotation by the same read: Cañada College (70 rows, newest 2026-10-19), Oxnard College (118, 2026-10-21), Imperial Valley College (125, 2026-10-21). Update, the same firing at 09:02Z: Columbia's capture finished (08:23Z): 101 of 101 pages answered, 82 of 82 programs with a course list found, would_extract lists none (82 kept, none moved, no hold), so nothing is read and Columbia needs no further step. Merritt's capture was still on its Capture step, 47 minutes in; whether it is slow or stuck was not determined. Next firing: read Merritt's run and preview; a run that ended red or timed out is a failed read, rechecked the next night, never sent twice the same night. Update, the 09:12Z firing of 2026-12-13 (S803n): Merritt's capture finished (178 of 178 pages answered, 81 of 81 programs with a course list found): would_extract lists none, 81 kept, so Merritt needs no further step. The rotation went on by a live read at 09:13Z of each college's newest loaded_at, each a free capture with extract=0: Cañada (49091461036, 70 kept, lists none; 5 programs not found in the catalog PDF: 05700, 05711, 32833, 32861, 38442), Imperial Valley (49091471712, 133 of 133 pages, 124 kept, lists none; 9 not found), Oxnard (49091466597, 244 of 244 pages, 118 kept, lists none; 4 not found: 07084, 38036, 42311, 42422), College of the Siskiyous (49092875320, 85 of 85 pages, 73 kept, lists 1) and Berkeley City (49092870117, 96 of 96 pages, 69 kept, lists 21). Siskiyous 40178 Law Enforcement Academy Training is read and live: paid read 49095053113 ($0.05), load 49095189643 inserted 1, 74 rows at 09:55Z (PR #4706). Berkeley City's 21 are on hunt-programs-berkeley-city-read-filed-not-loaded-s803n. Next in the rotation by the same read: Los Angeles City (245 rows, newest 2026-11-12), College of the Desert (330, 2026-11-13; its catalog is behind robots.txt, so it is passed over), Porterville (79, 2026-11-19; no reconcile before the 06773 guard), Compton (83, 2026-11-19), Woodland (65, 2026-11-19). Update, the 11:12Z firing of 2026-12-13 (S803n): four more free captures, all whole reads of the 2026-27 catalog. Los Angeles City (49102696831, the catalog PDF; 102 kept, lists 12), Compton (49102703030, the PDF; 75 kept, lists 8), Woodland (49102709114, the PDF; 35 kept, lists 15) and Madera (49102714645, 115 of 115 pages; 99 kept, lists none). Paid reads of the 35 listed, staged from the captures: Los Angeles City 49103647754 ($2.63), Compton 49103653633 ($0.70), Woodland 49103659493 ($1.15), 0 errors. None found anything new: every re-read of a program with a live row names the same courses from the same catalog file as its filed record (Woodland 35961 one fewer, AG 32; 35518 the same codes written without a space), and only the PDF page the window opens on moved. Keep-better at Los Angeles City kept 2 ties and restored 4 whose heading is not the program's own; three more (24446, 42059, 42227) carry a gap and a confidence on the live row. No reread was sent at any of the three and no row changed; the read branches (claude/s803n-read-los-angeles-city, -compton, -woodland) stay as the record and are not to be landed. Compton's three newly placed programs read empty (hunt-programs-compton-three-lookup-reads-empty-s803n). On a PDF-route college a listed program whose coverage equals was_coverage with was_method pdf_pages is a moved page, not new text: the next firing reads only the programs whose coverage rose or whose was_method was not_found. The rotation ranks by newest loaded_at, which a capture that lists nothing never moves, so the colleges read tonight (Merritt, Columbia, Cañada, Oxnard, Imperial Valley, Siskiyous, Berkeley City, Los Angeles City, Compton, Woodland, Madera) come up first again; pass them over until Dec 20. Next by the live read at 11:32Z: Barstow (68 rows, newest 2026-11-20), Sierra (103), Santa Rosa (257), Cerro Coso (56), Folsom Lake (107, 2026-11-23); Porterville waits on the 06773 guard and College of the Desert on robots.txt. Update, the 12:12Z firing of 2026-12-13 (S803n): ten more free captures. Barstow (49108147701; 44 kept, 20 listed, none with higher coverage or a page not found before; nothing read), Sierra (49108152514; 57 of 57 pages, 104 kept, lists none), Santa Rosa (49108156917; 221 kept, 8 listed, none qualifying; nothing read), Cerro Coso (49108161295; 52 kept, 7 listed, 6 not found before: paid read 49109087335, $0.47; four loaded by 49109408959, PR #4710; two held, hunt-programs-cerro-coso-30793-42678-read-empty-s803n), Folsom Lake (49108165978; 96 kept, 4 listed with higher coverage: paid read 49109089303, $0.54, returned the filed courses again; no reread sent, claude/s803n-read-folsom-lake is not to be landed), West Valley (49109749116; 147 of 147 pages, 135 kept, 1 listed, not qualifying), Yuba (49109755227; 69 kept, 16 listed, none qualifying), Evergreen Valley (49109761121; 157 of 157 pages, 84 kept, 3 listed) and Copper Mountain (49109767038; 6 listed), the last two in hunt-programs-copper-mountain-evergreen-listed-not-read-s803n; American River's capture ended red (hunt-programs-american-river-hand-filed-hash-differs-s803n). Twenty-one colleges captured tonight; pass them over until Dec 20. The next five by a live read at 12:29Z of newest loaded_at: San Bernardino Valley, College of San Mateo, Coastline, College of the Canyons, Golden West; College of the Desert stays behind its robots hold and Porterville behind the 06773 guard. Update, the 13:12Z firing of 2026-12-13 (S803n): the five named took a free capture each (extract=0). College of the Canyons (49114090079; 49 kept, 51 listed on the same catalog file, none with a page not found before; nothing read), Golden West (49114096750; 214 of 214 pages, 136 kept, lists none), Coastline (49114083107; 252 of 252 pages, 135 kept, lists none), San Bernardino Valley (49114068684; 304 of 304 pages, 222 kept, 5 listed on unchanged pages at unchanged coverage; nothing read) and College of San Mateo (49114075630; 241 of 277 pages answered, 60 kept, 4 listed; hunt-programs-san-mateo-partial-capture-four-not-read-s803n). Copper Mountain's five are read and live (read 49114104003, $0.47; reread 49114320607 replaced 5; PR #4713): its capture read the college's revised catalog file of Nov 18, and each re-read places its whole list. Twenty-six colleges captured tonight; pass them over until Dec 20. The reread function leaves loaded_at as it was, so Copper Mountain still reads Nov 26 in the rotation's live read. The next five by a live read at 13:13Z of newest loaded_at: Taft, Merced, Lemoore, Feather River, San Joaquin Delta; College of the Desert stays behind its robots hold and Porterville behind the 06773 guard.",
    "examples": [
     "Merritt capture 49086069096: would_extract programs 0, kept 81",
     "Siskiyous 40178: found by the title-and-award lookup, read 49095053113, load 49095189643, live at 09:55Z",
@@ -6242,6 +6212,36 @@
    ],
    "pillar": "Collect",
    "from": "COBIx's note on #4158 (144 of 419 page noncredit rows join no COCI program; 8 at colleges with exam credit, 5 of them Approved and now joined); added by Sky (S772)"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-san-mateo-partial-capture-four-not-read-s803n",
+   "key": "hunt-programs-san-mateo-partial-capture-four-not-read-s803n",
+   "kind": "failed_read",
+   "college": "College of San Mateo",
+   "pillar": "Collect",
+   "source": "Free capture 49114075630 (extract=0) on claude/s803n-capture-san-mateo; paid-read dispatches 49116619936 and 49116775662 on claude/s803n-read-san-mateo, 2026-12-13",
+   "reason": "The rotation capture answered 241 of 277 pages and listed four programs with no filed record and no live row (60 rows live at this firing's read, none checked). Read 49116619936 (only= the four) ended red before any model call: 30818 and 42137 have no text in the capture. Read 49116775662 (only=41970,42023) staged the capture, priced it at $0.21 and ran no extraction, because the capture is partial (241 of 277 pages answered); it filed a preview alone. Nothing was spent and no row changed. Why 36 pages did not answer was not determined: outcome not recorded. Neither run was sent again. Next: one free capture; if every page answers, a paid read on a sibling branch with sources_from= that capture and only= the listed programs that hold text, then keep-better and step=load.",
+   "examples": [
+    "42023 International Business (A.S.): programs/international-business-as.php, coverage 0.462, page not found before",
+    "41970 International Business (certificate): programs/international-business-ca.php, coverage 0.2, page not found before",
+    "30818 Mathematics (A.S.-T) and 42137 Business Analytics: a page address is listed and the capture holds no text for either"
+   ],
+   "owner": "The CPL queue (nightly)",
+   "frees": {
+    "n": 4,
+    "what": "programs with no live record at College of San Mateo"
+   },
+   "leaves_when": "a whole capture of College of San Mateo is read and each of the four is loaded, held with its reason, or named as not in the catalog",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "from": "S803n night run, the 13:12Z firing of 2026-12-13",
+   "found_on": "2026-12-13",
+   "recheck_on": "2026-12-14"
   },
   {
    "area": "programs",
@@ -9038,6 +9038,36 @@
    "pillar": "Build",
    "from": "Sky, the S782n night run (2026-12-08)",
    "leaves_when": "the cause is named, or a second night passes with every firing releasing its lock"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-copper-mountain-evergreen-listed-not-read-s803n",
+   "key": "hunt-programs-copper-mountain-evergreen-listed-not-read-s803n",
+   "kind": "programs_unlanded_branch",
+   "college": "Statewide",
+   "pillar": "Collect",
+   "source": "Free captures of 2026-12-13 (extract=0): Copper Mountain 49109767038 on claude/s803n-capture-copper-mountain, Evergreen Valley 49109761121 on claude/s803n-capture-evergreen-valley",
+   "reason": "Two rotation captures listed programs this firing did not read. Copper Mountain: six listed, five with coverage above the filed record's (18518, 18520, 30387, 43282, 44517), all on the same catalog file as filed. Evergreen Valley: three listed, one whose page was not found before (07516 Engineering A.S.), and its new page is the general associate-degree requirements page, not a program page. Next: read each listed row's live checks; at Copper Mountain a paid read on a sibling branch with sources_from=49109767038 and only= the five, then keep-better (Folsom Lake's four such reads the same hour returned the filed courses again, $0.54); at Evergreen Valley no paid read of 07516 until a page that names Engineering is found. Update, the 13:12Z firing of 2026-12-13 (S803n): Copper Mountain is done. The capture's file is the college's revised 2026-27 catalog (Final-26-27-Catalog-11.18.26r1.pdf; the filed records were read from the Sept 3 file), so the five were read (49114104003, $0.47), keep-better kept all five (each places its whole list: 35 of 35, 11 of 11, 12 of 12, 4 of 4, 7 of 7) and reread 49114320607 replaced the five live rows (48 rows at the college at 13:18Z; PR #4713). 42178 Biology showed no gain and was not read. Evergreen Valley 07516 stays: no page that names Engineering was looked for this firing.",
+   "examples": [
+    "Copper Mountain 43282 Communication Studies 2.0 (A.A.-T): coverage 1.0, filed 0.75, page 81",
+    "Copper Mountain 18520 Liberal Arts: Mathematics & Science: coverage 0.818, filed 0.636, page 110",
+    "Evergreen Valley 07516 Engineering: coverage 0.615 on .../requirements-associate-arts-associate-science/, filed not_found"
+   ],
+   "owner": "The CPL queue (nightly)",
+   "frees": {
+    "n": 1,
+    "what": "listed program at Evergreen Valley, read or ruled out"
+   },
+   "leaves_when": "Evergreen Valley 07516 is read from a page that names Engineering, or named as not worth a read with its reason",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "from": "S803n night run, the 12:12Z firing of 2026-12-13",
+   "found_on": "2026-12-13",
+   "recheck_on": "2026-12-14"
   },
   {
    "area": "programs",
