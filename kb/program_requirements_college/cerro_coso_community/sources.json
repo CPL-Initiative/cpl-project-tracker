@@ -104,12 +104,38 @@
   "title": "General Sciences",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "pdf_pages",
+  "coverage": 0.75,
+  "codes_found": [
+   "BIOLC111",
+   "BIOLC112",
+   "CHEMC113",
+   "PHYSC111",
+   "PHYSC113",
+   "PHYSC211"
+  ],
+  "source": {
+   "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=92",
+   "title": "General Sciences Associate in Arts Degree",
+   "h1": "General Sciences Associate in Arts Degree",
+   "text_from": "pdf_pages",
+   "label": null,
+   "pages": [
+    92,
+    93
+   ],
+   "extractor": "pypdf",
+   "heading_named": true,
+   "hand_filed": {
+    "fetched_by": "Sam Lee",
+    "fetched_at": "2026-10-17",
+    "sha256": "a01a1321caee137b86ef6769db86daf52af475ba64ed6e33b6c817c3547a3214"
+   },
+   "text_sha": "fbc3976b0385aae0"
+  },
   "listed": 8,
-  "text_chars": 0
+  "text_chars": 7888,
+  "text_truncated": false
  },
  {
   "control_number": "10976",
@@ -672,12 +698,37 @@
   "title": "Mathematics",
   "award": "A.S. T Degree",
   "shape": "adt",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "pdf_pages",
+  "coverage": 0.5,
+  "codes_found": [
+   "MATHC255",
+   "MATHC257",
+   "STATC1000",
+   "STATC1000H"
+  ],
+  "source": {
+   "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=181",
+   "title": "transfer-level mathematics for non-STEM majors. Topics include",
+   "h1": "transfer-level mathematics for non-STEM majors. Topics include",
+   "text_from": "pdf_pages",
+   "label": null,
+   "pages": [
+    181,
+    182,
+    183
+   ],
+   "extractor": "pypdf",
+   "heading_named": true,
+   "hand_filed": {
+    "fetched_by": "Sam Lee",
+    "fetched_at": "2026-10-17",
+    "sha256": "a01a1321caee137b86ef6769db86daf52af475ba64ed6e33b6c817c3547a3214"
+   },
+   "text_sha": "83e7ccc43807e32f"
+  },
   "listed": 8,
-  "text_chars": 0
+  "text_chars": 13759,
+  "text_truncated": false
  },
  {
   "control_number": "31064",
@@ -1049,12 +1100,41 @@
   "title": "Art History",
   "award": "A.A- T Degree",
   "shape": "adt",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "pdf_pages",
+  "coverage": 0.75,
+  "codes_found": [
+   "ARTC101",
+   "ARTC107",
+   "ARTC108",
+   "ARTC111",
+   "ARTC115",
+   "ARTC121",
+   "ARTC131",
+   "ARTC141",
+   "ARTC151"
+  ],
+  "source": {
+   "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=78",
+   "title": "Art History Associate in Arts Degree for Transfer (AA-T)",
+   "h1": "Art History Associate in Arts Degree for Transfer (AA-T)",
+   "text_from": "pdf_pages",
+   "label": null,
+   "pages": [
+    78,
+    79
+   ],
+   "extractor": "pypdf",
+   "heading_named": true,
+   "hand_filed": {
+    "fetched_by": "Sam Lee",
+    "fetched_at": "2026-10-17",
+    "sha256": "a01a1321caee137b86ef6769db86daf52af475ba64ed6e33b6c817c3547a3214"
+   },
+   "text_sha": "ef97ea31178cd37f"
+  },
   "listed": 12,
-  "text_chars": 0
+  "text_chars": 7474,
+  "text_truncated": false
  },
  {
   "control_number": "33718",
@@ -1352,12 +1432,48 @@
   "title": "History",
   "award": "A.A- T Degree",
   "shape": "adt",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "pdf_pages",
+  "coverage": 0.762,
+  "codes_found": [
+   "ANTHC111",
+   "ANTHC131",
+   "ANTHC141",
+   "ENGLC221",
+   "ENGLC221H",
+   "ENGLC222",
+   "ENGLC222H",
+   "HISTC1002",
+   "HISTC103",
+   "HISTC103H",
+   "HISTC104",
+   "HISTC104H",
+   "HISTC118",
+   "HISTC131H",
+   "MUSCC118",
+   "PHILC131"
+  ],
+  "source": {
+   "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=93",
+   "title": "History Associate in Arts Degree for Transfer (AA-T)",
+   "h1": "History Associate in Arts Degree for Transfer (AA-T)",
+   "text_from": "pdf_pages",
+   "label": null,
+   "pages": [
+    93,
+    94
+   ],
+   "extractor": "pypdf",
+   "heading_named": true,
+   "hand_filed": {
+    "fetched_by": "Sam Lee",
+    "fetched_at": "2026-10-17",
+    "sha256": "a01a1321caee137b86ef6769db86daf52af475ba64ed6e33b6c817c3547a3214"
+   },
+   "text_sha": "38a34f416ee29efb"
+  },
   "listed": 21,
-  "text_chars": 0
+  "text_chars": 7469,
+  "text_truncated": false
  },
  {
   "control_number": "40250",
@@ -1757,12 +1873,37 @@
   "title": "Business Administration 2.0",
   "award": "A.S. T Degree",
   "shape": "adt",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "pdf_pages",
+  "coverage": 0.5,
+  "codes_found": [
+   "BSADC100",
+   "BSADC131",
+   "STATC1000",
+   "STATC1000H"
+  ],
+  "source": {
+   "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=104",
+   "title": "",
+   "h1": "",
+   "text_from": "pdf_pages",
+   "label": null,
+   "pages": [
+    104,
+    105,
+    106
+   ],
+   "extractor": "pypdf",
+   "heading_named": true,
+   "hand_filed": {
+    "fetched_by": "Sam Lee",
+    "fetched_at": "2026-10-17",
+    "sha256": "a01a1321caee137b86ef6769db86daf52af475ba64ed6e33b6c817c3547a3214"
+   },
+   "text_sha": "8e511384f800038c"
+  },
   "listed": 8,
-  "text_chars": 0
+  "text_chars": 14938,
+  "text_truncated": false
  },
  {
   "control_number": "43206",
@@ -2293,12 +2434,34 @@
   "title": "Computer Basics",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "pdf_pages",
+  "coverage": 1.0,
+  "codes_found": [
+   "ITC800",
+   "ITC805"
+  ],
+  "source": {
+   "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=127",
+   "title": "Office Skills: Computer Basics Certificate of Completion",
+   "h1": "Office Skills: Computer Basics Certificate of Completion",
+   "text_from": "pdf_pages",
+   "label": null,
+   "pages": [
+    127,
+    128
+   ],
+   "extractor": "pypdf",
+   "heading_named": true,
+   "hand_filed": {
+    "fetched_by": "Sam Lee",
+    "fetched_at": "2026-10-17",
+    "sha256": "a01a1321caee137b86ef6769db86daf52af475ba64ed6e33b6c817c3547a3214"
+   },
+   "text_sha": "54fe20c6081a7503"
+  },
   "listed": 2,
-  "text_chars": 0
+  "text_chars": 4706,
+  "text_truncated": false
  },
  {
   "control_number": "45087",

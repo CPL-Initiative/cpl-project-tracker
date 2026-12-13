@@ -1,0 +1,185 @@
+{
+ "college": "Cerro Coso Community College",
+ "control_number": "44996",
+ "shape": "noncredit",
+ "title": "Computer Basics",
+ "award": "Noncredit program",
+ "source_url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=127",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 7677,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 7677,
+    "output_tokens": 1612,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1612,
+  "output_tokens_details": {
+   "thinking_tokens": 781
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.06295,
+ "ms": 12895,
+ "seconds": 13.7,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 2,
+   "listed": 2,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    72.0,
+    72.0
+   ],
+   "stated": [
+    72.0,
+    72.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 7,
+   "courses": 0,
+   "count": 7,
+   "not_verbatim": [
+    "IdenƟfy the major elements of a computer system and explain its funcƟons."
+   ],
+   "why": [
+    "not in the catalog text as printed: IdenƟfy the major elements of a computer system and explain its funcƟons."
+   ],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": false
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Office Skills: Computer Basics Certificate of Completion",
+   "measure": "hours",
+   "total_units": {
+    "min": 72,
+    "max": 72
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "IdenƟfy the major elements of a computer system and explain its funcƟons.",
+    "Perform basic computer tasks using hardware and soŌ ware funcƟons including startup, login, shutdown, and basic input/output procedures.",
+    "Interact and use ﬁle management systems on the computer to properly manage, organize, and protect ﬁles on internal closed systems and cloud systems.",
+    "Interact and use internet browsers to research and locate relevant informaƟon.",
+    "Operate email account systems including sending and receiving emails using aƩ achments, saving informaƟon, and organizaƟon through the use of folders.",
+    "IdenƟfy and perform correct ergonomics for body posiƟon at a computer workstaƟon.",
+    "Key straight-copy alphanumeric material including symbols and punctuaƟon using correct touch techniques at a minimum net rate of 15 words per minute on a 2-minute Ɵming."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Complete the following courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "IT C800",
+      "units": 36,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "IT C805",
+      "units": 36,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Noncredit certificate counted in hours: 72 hours stated in the description; each course printed at 36 hours.",
+   "The first outcome was interleaved with the description text by the two-column PDF extraction on page 127; it was reconstructed as 'IdenƟfy the major elements of a computer system and explain its funcƟons.' Reviewer should verify.",
+   "Outcome text keeps the PDF extraction's ligature artifacts (e.g., 'IdenƟfy' for 'Identify', 'soŌ ware' for 'software', 'ﬁle' for 'file').",
+   "The description mentions entering the workforce but names no specific career, so careers is empty.",
+   "The page also prints the PowerPoint and Outlook and Word and Excel certificates; those were not read for this record."
+  ]
+ },
+ "extracted_run": "49109087335",
+ "catalog_year": "2026-2027",
+ "source_sha": "54fe20c6081a7503",
+ "source_codes": [
+  "ITC800",
+  "ITC805"
+ ],
+ "source_coverage": 1.0
+}

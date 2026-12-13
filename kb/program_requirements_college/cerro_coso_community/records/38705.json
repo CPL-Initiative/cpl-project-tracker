@@ -1,0 +1,459 @@
+{
+ "college": "Cerro Coso Community College",
+ "control_number": "38705",
+ "shape": "adt",
+ "title": "History",
+ "award": "A.A- T Degree",
+ "source_url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=93",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8842,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 8842,
+    "output_tokens": 3804,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 3804,
+  "output_tokens_details": {
+   "thinking_tokens": 1725
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.11145,
+ "ms": 29335,
+ "seconds": 30.1,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 16,
+   "listed": 21,
+   "share": 0.762,
+   "missing": [
+    "ARTC105",
+    "ARTC106",
+    "ARTC106H",
+    "HISTC1001",
+    "HISTC132H"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 6,
+   "codes": [
+    "ARTHC1100",
+    "ARTHC1200",
+    "ENGLC242",
+    "ETHNC141",
+    "HISTC1002H",
+    "HISTC131"
+   ],
+   "flagged": [
+    "ARTHC1100",
+    "ARTHC1200",
+    "ENGLC242",
+    "ETHNC141",
+    "HISTC1002H",
+    "HISTC131"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    23.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": [],
+   "meets": true,
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     53.0,
+     58.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": [
+     35.0,
+     35.0
+    ],
+    "why": [],
+    "transfer": true,
+    "fill": [
+     2.0,
+     7.0
+    ]
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [
+    "Demonstrate awareness of and critique the value of varied sources of historical information including professional lectures, secondary texts, primary documents, fiction, and/or current journalistic reports."
+   ],
+   "why": [
+    "not in the catalog text as printed: Demonstrate awareness of and critique the value of varied sources of historical "
+   ],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": false
+  },
+  "careers": {
+   "count": 11,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "History Associate in Arts Degree for Transfer (AA-T)",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "Cal-GETC",
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": 35,
+    "max": 35
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Analyze important events in historical eras, variables of historical phenomena, and the cause and impact of significant changes in a global context.",
+    "Demonstrate awareness of and critique the value of varied sources of historical information including professional lectures, secondary texts, primary documents, fiction, and/or current journalistic reports.",
+    "Compare and contrast the experiences and issues of subsets of minorities with that of mainstream in power, including concerns of race, class, and gender.",
+    "Apply the analysis of history, from a diversity of historical opinions and debates, to derive conclusions and assessments using support evidence."
+   ],
+   "careers": [
+    "education",
+    "law",
+    "politics",
+    "information management",
+    "business",
+    "travel",
+    "government",
+    "museum",
+    "library",
+    "archival work",
+    "journalism"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Required Core",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "HIST C131",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HIST C131H",
+        "units": 4,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST C1002",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HIST C1002H",
+        "units": 4,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "LIST A: Select two",
+    "rule": "choose_courses",
+    "minimum": 2,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "HIST C103",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HIST C103H",
+        "units": 4,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST C104",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HIST C104H",
+        "units": 4,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "List B: Area 1",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ANTH C141",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ETHN C141",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSC C118",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "List B: Area 2",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ANTH C111",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTH C131",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTH C1100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ARTH C1200",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL C221",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ENGL C221H",
+        "units": 4,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL C222",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ENGL C222H",
+        "units": 4,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL C242",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST C118",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHIL C131",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "ART C105",
+    "why": "not in the text; catalog lists ARTH C1100 Survey of Art from Prehistory to the Medieval Era instead"
+   },
+   {
+    "code": "ART C106",
+    "why": "not in the text; catalog lists ARTH C1200 Survey of Art from the Renaissance to Contemporary instead"
+   },
+   {
+    "code": "ARTC 106H",
+    "why": "not in the text; no honors art survey listed"
+   },
+   {
+    "code": "HIST C1001",
+    "why": "not in the text; catalog lists HIST C131 History of the United States to 1877 instead"
+   },
+   {
+    "code": "HIST C132H",
+    "why": "not in the text; catalog lists HIST C1002H as the honors alternative to HIST C1002"
+   }
+  ],
+  "notes": [
+   "Total_units 18 and degree_total 60 taken from the description '(60 units total, 18 units in the major)'.",
+   "List B prints 'Select one course from each area (6 units minimum)'; recorded as two blocks (Area 1, Area 2), each choose 1 course; the 6-unit stated total applies to List B as a whole.",
+   "The line 'Complete the following general education pattern. OPTION B Cal-GETC' appears in the middle of List A between HIST C103 and HIST C104; treated as a layout artifact, HIST C104 kept in List A.",
+   "ANTH C141 in the catalog matched to closed-list 'ANTHC 141' (apparent spacing variant); catalog title 'Introduction to Native American Studies' differs from the closed-list title 'Native Peoples of North America' - reviewer should check.",
+   "Catalog uses new CCN codes (HIST C131, HIST C1002H, ARTH C1100, ARTH C1200) not matching closed-list codes; marked as catalog additions.",
+   "AP note: students with AP US History credit must take an additional course from List B to meet the major unit minimum.",
+   "PDF ligature glyphs (e.g., 'criƟ que', 'signiﬁcant') were normalized to standard letters in the outcomes.",
+   "Text after List B belongs to the Industrial Process Technician Certificate and was ignored."
+  ]
+ },
+ "extracted_run": "49109087335",
+ "catalog_year": "2026-2027",
+ "source_sha": "38a34f416ee29efb",
+ "source_codes": [
+  "ANTHC111",
+  "ANTHC131",
+  "ANTHC141",
+  "ENGLC221",
+  "ENGLC221H",
+  "ENGLC222",
+  "ENGLC222H",
+  "HISTC1002",
+  "HISTC103",
+  "HISTC103H",
+  "HISTC104",
+  "HISTC104H",
+  "HISTC118",
+  "HISTC131H",
+  "MUSCC118",
+  "PHILC131"
+ ],
+ "source_coverage": 0.762,
+ "reconciled": [
+  {
+   "field": "ge_units",
+   "was": {
+    "min": null,
+    "max": null
+   },
+   "now": {
+    "min": 35,
+    "max": 35
+   },
+   "words": "Cal-GETC (https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=65: California General Education Transfer Curriculum (Cal-GETC) (35 Units))"
+  }
+ ]
+}
