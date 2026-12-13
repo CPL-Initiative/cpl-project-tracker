@@ -1155,3 +1155,24 @@ alone; renamed, they would work, which is worth passing to Pedro. Cerritos's lan
   connector's 10 MB limit, so the import reads the .pptx in the browser and Sam drops it himself.
 - **A host on the allowlist is not a fetch the session may make:** both landing-page hosts were added to the
   environment and the session's auto-mode check still refused the logo fetch. Logo collection stays open.
+
+## S805 SkyDunlin (Sam's session, 2026-12-13): capturing a COBI view, the Details form, Delete
+
+- **A capture runs COBI's own code, never a redraw.** `scripts/cobi_snapshot.js` (#4739) loads the real tab headless
+  and saves each named step (`scripts/cobi_snapshot_views.json`) as a PNG and a static HTML copy. `--fixtures DIR`
+  answers Supabase reads from JSON a session read live through the MCP (writes never sent, other hosts blocked);
+  `--live` runs on Sam's computer with `COBI_TEAM_PASS`, never written to disk. Pitfall: in cloud every fixture passes
+  through the model's context, so each new view costs context; prefer `--live` on Sam's machine for big views.
+- **Output is team-only.** `.cobi-snapshot/` is gitignored; a capture holds live records and is never committed.
+  Published captures are private claude.ai artifacts (static, buttons inert).
+- **Cloud setup:** `COBI_CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome` when the installed Playwright has
+  no browser (#4740); `npm install --no-save` before the Library jsdom tests (no lockfile, so `npm ci` fails).
+- **A marked screenshot is a brief.** Sam marked up the Details form and asked to *"clean up the interface without me
+  detailing nearly 100 changes"*; #4740 read the marks as a pattern (labels above fields, one grid, fold the empty)
+  rather than a list of edits.
+- **Delete and Take off are two acts.** Delete unlists first through `cpl_library_set_public()`, then sets
+  `retired_at`, and #4741's publish run removes the public folder; Take off only unlists and removes no page. COBIx's
+  follow-ups on #4741: a guarded `remove_phase()`, a paged live-record read, and help text that a restored record does
+  not restore its page.
+- **The next step is a real button** (#4742): the one action that moves a piece forward is filled; every other control
+  stays an underlined word.

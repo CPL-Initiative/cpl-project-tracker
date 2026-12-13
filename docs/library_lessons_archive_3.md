@@ -709,3 +709,42 @@ From `docs/reference/lanes/library.md`, *Next*, verbatim:
   Claude drafts on its card; File it and a hand-made record keep it, and Start's paste box waits for upload-only step
   (4). Template use and All Colleges are live (migration
   `kb/migrations/2026-12-12_s801_library_seen_all_colleges_template_use.sql` applied, S802). `tests/library_s801_fixes.test.js`.
+
+## Moved from the lane (S805 checkpoint, 2026-12-13)
+
+From `docs/reference/lanes/library.md`, *Next*, verbatim:
+
+- **DECIDED (Sam, 2026-12-12, S801, in session): no stand-alone Remediate purpose in Start.** *"i wanted to eliminate
+  the the stand alone remediate choice and have all materials remediated as a part of the procedure. if user wants to
+  keep the current format and just remediate, they should be able to pick keep original file type."* A picked file is
+  background for something new or filed as is; Kind: Keep the original file type runs the in-browser remediation. For
+  typed as the Chancellor's Office or the system under College reads as Made for Chancellor's Office, and a college
+  visual with a document to work from is its own piece, never the CPL Opportunity pair. Both titles fill from the
+  file's name. `tests/library_start_one_door.test.js`. Built in #4680 (merged): Start with an uploaded doc no longer
+  forces the college pair, errors show beside Start, the purpose is remembered per file.
+- **DECIDED and built (Sam, Open Asks Sheet 201 card 2, 2026-12-12: "split"): item 13, a long verbatim document.**
+  `SIERRA_MAX` stays 34,000; a long verbatim document is split by its own headings into per-section Sierra reads,
+  words unchanged. One document stays in the Library; the split happens only on Sierra's read (`libraryParts` in
+  cpl-chat), and `library-revise-draft` (`withContents`) adds a contents list. #4688 merged; both Edge Functions
+  deployed from main by `cpl-chat-deploy.yml` (library-revise-draft run 49045050298 green; cpl-chat run 49045048248
+  deployed, its smoke red on 7v, unrelated: see the Sierra lane).
+- **Long pieces draft whole (Sam, 2026-12-10):** live (#4523, #4543); NEXT above. The bullet as it stood: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S792 checkpoint)*.
+
+From `docs/reference/lanes/library.md`, *Status* and *Next*, verbatim:
+
+✅ **New pieces and the drafter's data (Sam with Ashley Mooney, 2026-11-18; #3527, #3532; DECIDED
+`d-library-duplicate-is-a-warning`, `d-library-start-drafts-and-reads-cobi-data`).** A duplicate is a warning with three
+choices, and only on a matching working title and occasion. Start drafts at once on the piece's card. A no-change draft
+offers Change what you asked. The drafter reads any COBI table or published file (`cobi_data.mjs`); a student count
+under 10 reads `<10`; buttons open the college's MAP landing page (`reference_data.mjs`). Deployed (cpl-chat-deploy runs
+107, 108). The full record: [`library_lessons.md`](../../library_lessons.md), *Moved from the lane (S683 Library side
+job)*.
+
+- **Pictures in a piece (Sam, 2026-11-11, #3095):** `cpl_library_pictures`, placed by `pictures.mjs`, checked on the card, written to `library/<slug>/img/`; tests `library_pictures`. The record: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S690 checkpoint)*.
+
+- **DECIDED (S669, 2026-11-16): the Credential Catalog (`library/adopt/`), #3405 built.** #3406: the Statewide and
+  CPL-AI figures are header boxes that still filter; the introduction starts closed, review cards are short until
+  opened, field groups fold (`cpl_catalog_folds`, layout only); Clear all filters sits by the chips. #3407: 16
+  not-yet-evaluated credentials carry a CPL-AI course match chip by folded title and issuer (Certiport's Swift row held
+  out; never from CIP alone). **NEXT:** COBIx's next step, scoring the 185 unreviewed credentials with issuer skill
+  areas against harvested outcomes in `kb/_build_adopt_align.py` (a chip only for a clear standout at 0.20).

@@ -24,10 +24,16 @@ change except the replace step: the gold view tabs, one 13px size, Find a docume
 the Public tag, the bottom bar with Copy link, the Publish step on `cpl_library_set_public()`, and Ask a session to
 redraft. Replace with a new version opens a panel that says the step ships in PR B, which holds the database work.
 
+**S805 SkyDunlin (2026-12-13, Sam driving).**
+**Merged:** #4739, `scripts/cobi_snapshot.js` (views in `scripts/cobi_snapshot_views.json`; test `tests/cobi_snapshot_fixtures.test.js`) runs COBI's own code headless and saves each named step of a view as a PNG and a static HTML copy, from `--fixtures DIR` (JSON read live through the MCP) or `--live` on Sam's computer. Output stays in the gitignored `.cobi-snapshot/` (team-only records, never committed). First view `library`; capture https://claude.ai/artifact/BrNx29BDgPKeNLk2FzT5ug. Use and pitfalls: [`library_lessons`](../../library_lessons.md), *S805*.
+**Open:** #4740 (low-risk), the Details form cleanup from Sam's marked screenshot (labels above fields in one grid, Made for beside Seen by, keywords first, empty facts folded into *Not recorded yet*) and **Retire renamed Delete**: a listed piece is unlisted through `cpl_library_set_public()` first, then `retired_at` is set; `tests/library_details_and_delete.test.js` (13 checks). #4742 (low-risk), the fold summary as a filled button, *Start a New Document*. #4741 (high-risk; COBIx: No blockers on `ddc6eb11`): `library-publish.yml` and `scripts/library_publish.py --write` remove `library/<folder>/` for a piece deleted since `DELETE_SINCE` 2026-12-14 whose url is that folder and that no live record shares; receipts under `kb/receipts/library_publish/removed/`; governance map entry updated. **NEXT after #4741 merges, one small PR (COBIx's three non-blocking follow-ups):** wrap `remove_phase()` in try/except so a read error lands in `skipped` and never blocks that run's published drafts; page the live-record read in `remove_phase` (or filter it `&url=like.*library*`) so a live record past the PostgREST cap still protects a shared folder; one Library help line: restoring a record does not bring its page back (a `git revert` of the removal commit, named in the receipt).
+**DECIDED (Sam, 2026-12-13, in session):** Delete wipes the piece from the public library too (*"i need a way to delete a document from the list"*; *"delete should wipe it (the same version) from the public library as well"*). Take off keeps the team record and removes no page (*"take it off the public library probs shouldn't delete the original on team library. it would just remove the public view while leaving the origianl for further revision if needed"*). The one next-step action is a filled button (*"I want to use typical buttons for the action items that need the real focus to take the next step"*; CLAUDE.md).
+**The improved mock** (private, a design canvas, source in no repo): https://claude.ai/artifact/PcNhcji8rCRLhSuDxxUeYZ, the current tab beside a proposal. **NEXT:** the rest of that mock, each its own PR, before and after captured with `cobi_snapshot`: the four-step tracker and tabs bar; one status area for the four repeated status lines; the smaller hero. Topic chips (below) wait behind Sam's UI work.
+
 **S796 (2026-12-12):** #4619 and #4617 merged; the paragraph as it stood, verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S802 checkpoint)*.
 **DECIDED (Sam, S795): the hero with mini stories is the rule for every view with a hero;** all 37 photos checked (S798, #4664), and a new story photo gets the same face check before it ships in a hero. The paragraph as it stood: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S801 checkpoint)*.
 
-**Sam's four asks on the New Exhibit Module guide (2026-12-12) are built and merged** (#4649, #4650, #4651, #4655, #4656, #4658; the hero-photo check is done, S798, #4664): the paragraph as it stood, verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S800 checkpoint)*. **NEXT:** topic chips (a new shared table and its governance entry first). **#4477 step (2):** the drop saves to the bucket. **Open from S786 to S789:** Sam's magic-link browser check (#4441); the Cerritos record's public summary and Publish (#4440); the ELL record's `public_topics`; Kristen's Student Portal Guide 2027 as a Library web page (#4477).
+**Sam's four asks on the New Exhibit Module guide (2026-12-12) are built and merged** (#4649, #4650, #4651, #4655, #4656, #4658; the hero-photo check is done, S798, #4664): the paragraph as it stood, verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S800 checkpoint)*. **NEXT (after the S805 mock work):** topic chips (a new shared table and its governance entry first). **#4477 step (2):** the drop saves to the bucket. **Open from S786 to S789:** Sam's magic-link browser check (#4441); the Cerritos record's public summary and Publish (#4440); the ELL record's `public_topics`; Kristen's Student Portal Guide 2027 as a Library web page (#4477).
 
 **My CPL Stories** has its own lane since S801: [`my-cpl-stories`](my-cpl-stories.md) (the S800 mock paragraph moved there; its NEXT now lives in that lane's Next).
 
@@ -53,13 +59,7 @@ redraft. Replace with a new version opens a panel that says the step ships in PR
 
 ✅ **Who a piece is made for** (Sheet 120, built S459: `for_kind`, `for_category`, `for_name`; **Make a visual**): the paragraph as it stood, [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S690 checkpoint)*.
 
-✅ **New pieces and the drafter's data (Sam with Ashley Mooney, 2026-11-18; #3527, #3532; DECIDED
-`d-library-duplicate-is-a-warning`, `d-library-start-drafts-and-reads-cobi-data`).** A duplicate is a warning with three
-choices, and only on a matching working title and occasion. Start drafts at once on the piece's card. A no-change draft
-offers Change what you asked. The drafter reads any COBI table or published file (`cobi_data.mjs`); a student count
-under 10 reads `<10`; buttons open the college's MAP landing page (`reference_data.mjs`). Deployed (cpl-chat-deploy runs
-107, 108). The full record: [`library_lessons.md`](../../library_lessons.md), *Moved from the lane (S683 Library side
-job)*.
+✅ **New pieces and the drafter's data (Sam with Ashley Mooney, 2026-11-18; #3527, #3532):** verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S805 checkpoint)*.
 
 **Adult Ed CPL Starting Points' *Send a student* names the card's exhibit (S766)**; MAP's side is two hunt rows for Pedro (`hunt-library-map-landing-*`): verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S789 checkpoint)*.
 
@@ -123,33 +123,13 @@ the copy is rerun and committed. The full record moved verbatim to [`docs/librar
   artifact you want to produce."* S790 proposed it to COBIx on #4477 (comment 7594162904): Add to the Library, every
   file remediated at intake, the choice web page (default), remediated file, or both. **NEXT:** COBIx's answer, then
   COBIx's option-1 file route, the single Add view inside the #4501 redesign, one path on every card.
-- **DECIDED (Sam, 2026-12-12, S801, in session): no stand-alone Remediate purpose in Start.** *"i wanted to eliminate
-  the the stand alone remediate choice and have all materials remediated as a part of the procedure. if user wants to
-  keep the current format and just remediate, they should be able to pick keep original file type."* A picked file is
-  background for something new or filed as is; Kind: Keep the original file type runs the in-browser remediation. For
-  typed as the Chancellor's Office or the system under College reads as Made for Chancellor's Office, and a college
-  visual with a document to work from is its own piece, never the CPL Opportunity pair. Both titles fill from the
-  file's name. `tests/library_start_one_door.test.js`. Built in #4680 (merged): Start with an uploaded doc no longer
-  forces the college pair, errors show beside Start, the purpose is remembered per file.
+- **Four built Next bullets (no stand-alone Remediate in Start, #4680; the long-document split, #4688; long pieces draft whole, #4523, #4543; pictures in a piece, #3095):** verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S805 checkpoint)*.
 - **Sam's fifteen Team Library fixes (S801; #4686, #4687 merged in S802, migration applied and live-verified):** the bullet as it stood, verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S802 checkpoint)*.
-- **DECIDED and built (Sam, Open Asks Sheet 201 card 2, 2026-12-12: "split"): item 13, a long verbatim document.**
-  `SIERRA_MAX` stays 34,000; a long verbatim document is split by its own headings into per-section Sierra reads,
-  words unchanged. One document stays in the Library; the split happens only on Sierra's read (`libraryParts` in
-  cpl-chat), and `library-revise-draft` (`withContents`) adds a contents list. #4688 merged; both Edge Functions
-  deployed from main by `cpl-chat-deploy.yml` (library-revise-draft run 49045050298 green; cpl-chat run 49045048248
-  deployed, its smoke red on 7v, unrelated: see the Sierra lane).
-- **Long pieces draft whole (Sam, 2026-12-10):** live (#4523, #4543); NEXT above. The bullet as it stood: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S792 checkpoint)*.
 - **Library records for the S745 sketches (CPLBrain CLAUDE.md: an artifact made to share gets a record).** PPM
   https://claude.ai/artifact/4rRKYwJaeTwXmfiYQ6DW7v and ASSIST https://claude.ai/artifact/Vi6yN9NUH2cckKJYqt7KxQ, home
   `web`, sources in `CPLBrain/04-projects/cpl-initiative/connections/`, through a committed receipt; private until Sam
   shares them. **NEXT:** write the records, with Trained by (https://claude.ai/artifact/VbgjS2qtA86E8CUDHJvQxe); CVC joins when built.
-- **DECIDED (S669, 2026-11-16): the Credential Catalog (`library/adopt/`), #3405 built.** #3406: the Statewide and
-  CPL-AI figures are header boxes that still filter; the introduction starts closed, review cards are short until
-  opened, field groups fold (`cpl_catalog_folds`, layout only); Clear all filters sits by the chips. #3407: 16
-  not-yet-evaluated credentials carry a CPL-AI course match chip by folded title and issuer (Certiport's Swift row held
-  out; never from CIP alone). **NEXT:** COBIx's next step, scoring the 185 unreviewed credentials with issuer skill
-  areas against harvested outcomes in `kb/_build_adopt_align.py` (a chip only for a clear standout at 0.20).
-- **Pictures in a piece (Sam, 2026-11-11, #3095):** `cpl_library_pictures`, placed by `pictures.mjs`, checked on the card, written to `library/<slug>/img/`; tests `library_pictures`. The record: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S690 checkpoint)*.
+- **The Credential Catalog (`library/adopt/`, S669, #3405 to #3407) is built;** **NEXT:** COBIx's scoring of the 185 unreviewed credentials in `kb/_build_adopt_align.py`. The bullet verbatim: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S805 checkpoint)*.
 - **Owed to COBIx on the next Library change:** the `style=` entity pattern in either quote or unquoted
   (`apply_edits.mjs` RISKS, `library_publish.py` _RISKS); `tests/pages_size_guard.test.js` walking `kb/` minus
   `kb/receipts`; Leave it out on a published picture opens a request that replaces the public copy (the file stays
