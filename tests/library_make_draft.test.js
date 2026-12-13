@@ -217,10 +217,10 @@ const CASES = [
     const m = load(rows, null, { hash: "#library", list: true });
     await m.M.activate(); await settle();
     const rowOf = (title) => Array.prototype.filter.call(m.doc.querySelectorAll("#lib-list tbody tr"), (tr) => tr.textContent.indexOf(title) >= 0)[0];
-    // The Team Library mock (Sam, 2026-12-11): the title is bold text, and the row's Open opens Details in the section.
-    const t1 = rowOf("ELL Healthcare") && rowOf("ELL Healthcare").querySelector("td b.libl-tplain button");
+    // The row's Open opens Details in the section; the title is a button that opens the newest draft (S801 item 2).
+    const t1 = rowOf("ELL Healthcare") && rowOf("ELL Healthcare").querySelector("td b.libl-tplain button[data-titleopen]");
     const d1 = rowOf("ELL Healthcare") && rowOf("ELL Healthcare").querySelector('[data-baropen="l1"]');
-    check("E: ⭐ the List's title is text, and the row's Open reads Open", !t1 && /^Open/.test(d1 ? d1.textContent : ""),
+    check("E: ⭐ the List's title opens the piece, and the row's Open reads Open", !!t1 && /^Open/.test(d1 ? d1.textContent : ""),
       rowOf("ELL Healthcare") ? rowOf("ELL Healthcare").textContent : "no row");
     click(m.w, d1); await settle();
     click(m.w, m.doc.querySelector('[data-barfull="l1"]')); await settle();

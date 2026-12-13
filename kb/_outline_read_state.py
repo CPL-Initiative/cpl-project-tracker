@@ -80,6 +80,27 @@ def _head(d: dict, path: str) -> dict:
             "trial": bool(TRIAL.search(path))}
 
 
+def receipts_after(root, at) -> set:
+    """Every read file a load receipt names whose receipt was committed after `at` (the live count's read_at): those
+    loads landed after the count, so the count cannot show them yet. Empty when the time or git is unavailable."""
+    if not at:
+        return set()
+    try:
+        out = subprocess.run(["git", "-C", root, "log", "--since=" + str(at), "--name-only", "--format=", "--",
+                              RECEIPTS + "/course_outcomes_*.json"], capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return set()
+    reads = set()
+    for rel in set(l.strip() for l in out.stdout.splitlines() if l.strip()):
+        p = os.path.join(root, rel)
+        if os.path.exists(p):
+            try:
+                reads.update(_json(p).get("reads") or [])
+            except (ValueError, OSError):
+                continue
+    return reads
+
+
 def loaded_paths(root=ROOT) -> set:
     """Every read file a committed course_outcomes load receipt names."""
     out = set()
@@ -149,6 +170,7 @@ def status(root: str, colleges: list, live: dict, groups: list | None = None) ->
     """Each college's outline read state. groups: the COR still needed groups (the fallback reason)."""
     L = (live or {}).get("colleges") or {}
     on_main, on_branch, named = main_reads(root), branch_reads(root), partial_list(root)
+    fresh = receipts_after(root, (live or {}).get("read_at"))
     group_of = {}
     for g in groups or []:
         for r in g.get("colleges") or []:
@@ -171,6 +193,11 @@ def status(root: str, colleges: list, live: dict, groups: list | None = None) ->
                 at = max(str(r.get("at") or "") for r in unloaded)
                 rec.update(why="read_filed", words="read filed " + day_words(at) + ", not loaded",
                            reads=sorted(r["path"] for r in unloaded))
+            elif m and not unloaded and any(r["path"] in fresh for r in m):
+                # A receipt names every read on main, yet the live count still reads nothing: the load landed after
+                # the count (Cuyamaca, 2026-12-12: 1,434 rows at 14:33Z, the count at 11:11Z). The next count clears it.
+                rec.update(why="loaded_since_count", words="loaded since the live count; the next count shows it",
+                           reads=sorted(r["path"] for r in m if r["loaded"]))
             elif b:
                 newest = max(b, key=lambda e: str(e.get("at") or ""))
                 rec.update(why="read_on_branch", words="read on a branch, not merged (" + newest["branch"] + ", "

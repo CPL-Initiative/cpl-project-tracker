@@ -1,0 +1,269 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-12_s801_cpl_stories_seed.sql",
+ "name": "s801_cpl_stories_seed",
+ "version": "20261213003937",
+ "sha256": "d350e7746c50b90c95b2a46a9b78c189324462e7d0af18722ee1b56fd8c7438a",
+ "run": "49046696334",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.cpl_stories": 37
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.cpl_stories": "public.cpl_stories_backup_m20261213003937"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source",
+  "declared_max": {
+   "public.cpl_stories": {
+    "max": 37,
+    "key": [
+     "story_key"
+    ],
+    "literal_rows": 37
+   }
+  },
+  "max_note": "add-only: any count from 0 to the max loads; each skipped row is named with its reason under load.skipped; rows past the max went to public.load_overflow, never the live table, and are named under load.overflow"
+ },
+ "status": 201,
+ "response": "[{\"migrate_report\":{\"max\":{\"public.cpl_stories\":37},\"loaded\":{\"public.cpl_stories\":37},\"skipped\":[],\"inserted\":[{\"key\":{\"story_key\":\"valencia\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"ismael\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"brody\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"luis\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"christian\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"randy\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"matthewm\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"april\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"jorge\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"garet\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"corey\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"koa\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"santiagojr\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"santiagosr\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"nadine\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"brandon\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"josias\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"haley\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"marth\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"matthewh\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"johnn\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"kevin\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"eric\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"connor\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"julio\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"david\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"joey\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"darrell\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"mauricio\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"harold\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"johnr\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"jason\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"rocio\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"juan\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"sierra\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"doron\"},\"table\":\"public.cpl_stories\"},{\"key\":{\"story_key\":\"perry\"},\"table\":\"public.cpl_stories\"}],\"overflow\":[]}}]",
+ "load": {
+  "max": {
+   "public.cpl_stories": 37
+  },
+  "loaded": {
+   "public.cpl_stories": 37
+  },
+  "skipped": [],
+  "inserted": [
+   {
+    "key": {
+     "story_key": "valencia"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "ismael"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "brody"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "luis"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "christian"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "randy"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "matthewm"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "april"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "jorge"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "garet"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "corey"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "koa"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "santiagojr"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "santiagosr"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "nadine"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "brandon"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "josias"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "haley"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "marth"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "matthewh"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "johnn"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "kevin"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "eric"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "connor"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "julio"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "david"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "joey"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "darrell"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "mauricio"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "harold"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "johnr"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "jason"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "rocio"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "juan"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "sierra"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "doron"
+    },
+    "table": "public.cpl_stories"
+   },
+   {
+    "key": {
+     "story_key": "perry"
+    },
+    "table": "public.cpl_stories"
+   }
+  ],
+  "overflow": []
+ },
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}

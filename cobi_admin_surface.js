@@ -748,6 +748,17 @@ window.COBI_ADMIN_SURFACE = {
       ],
       "measured": true
     },
+    "cpl-stories": {
+      "modules": [
+        "cpl_stories.js"
+      ],
+      "reads": [
+        "cpl_stories"
+      ],
+      "writes": [],
+      "rpcs": [],
+      "measured": true
+    },
     "first-light": {
       "modules": [
         "first_light_tab.js"

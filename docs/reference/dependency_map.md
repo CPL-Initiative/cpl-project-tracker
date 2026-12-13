@@ -203,6 +203,7 @@ columns. Sam curates these LIVE — check who else reads before any bulk write.
 | `cpl_news` | tabs: `cpl-news` · `edgefn:cpl-news-harvest` | tabs: `cpl-news` · `edgefn:cpl-news-harvest` |
 | `cpl_news_requests` | `edgefn:cpl-news-harvest` | tabs: `cpl-news` · `edgefn:cpl-news-harvest` |
 | `cpl_reflections` | pages: `CPL_Dashboard.html` · scripts: `reflections/build_reflections_digest.py`, `reflections/build_reflections_summary.py` | pages: `CPL_Dashboard.html` |
+| `cpl_stories` | tabs: `cpl-stories` | — |
 | `cpl_type_breakdown` | scripts: `excel_to_dashboard.py`, `fact-sheet/_build_statewide_catalog.py`, `kb/_build_aligned_exhibits.py`, `kb/_build_cpl_by_discipline.py`, `kb/_build_discipline_blanks_worklist.py`, `kb/_identities_rebuild.py`, `kb/_test_activity_card_current.py`, `kb/_test_budget_cutover.py`, `kb/_test_light_theme.py`, `kb/_test_progress_bars.py`, `kb/_test_projects_parity.py`, `kb/_test_workplan_current_hybrid.py`, `kb/_validate_projects.py`, `kb/_verify_exhibit_cr_eligible.py`, `kb/_verify_students_served.py` | — |
 | `cpl_type_description` | scripts: `excel_to_dashboard.py`, `fact-sheet/_build_statewide_catalog.py`, `kb/_build_aligned_exhibits.py`, `kb/_build_cpl_by_discipline.py`, `kb/_build_discipline_blanks_worklist.py`, `kb/_identities_rebuild.py`, `kb/_test_activity_card_current.py`, `kb/_test_budget_cutover.py`, `kb/_test_light_theme.py`, `kb/_test_progress_bars.py`, `kb/_test_projects_parity.py`, `kb/_test_workplan_current_hybrid.py`, `kb/_validate_projects.py`, `kb/_verify_exhibit_cr_eligible.py`, `kb/_verify_students_served.py` | — |
 | `cr_reference_decisions` | tabs: `cr-reference` · modules: `commons_front.js` · scripts: `kb/_sync_map_custom_reports.py` | tabs: `cr-reference` |
@@ -887,6 +888,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `cpl_news.js` | pages: `CPL_Dashboard.html` | — |
 | `cpl_pathways.js` | pages: `CPL_Dashboard.html` | committed by: `first-light-apply.yml` |
 | `cpl_session.js` | pages: `CPL_Dashboard.html`, `fact-sheet/index.html`, `funding-model/index.html`, `prototype/ccr_atlas_v1.html`, `prototype/skyview.html` · scripts: `kb/_build_exhibits_review.py`, `kb/_sync_subject_decisions.py`, `scripts/cobix_merge.py` | — |
+| `cpl_stories.js` | pages: `CPL_Dashboard.html` | — |
 | `cpl_theme.js` | pages: `CPL_Dashboard.html` | — |
 | `cpl_writer.js` | pages: `CPL_Dashboard.html`, `kb-portal/index.html` | — |
 | `cr_progress.js` | tabs: `cr-reference` | — |
@@ -1940,6 +1942,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/cpl_funding_nc_transition_sql_proof.py` | workflows: `js-tests.yml` | — |
 | `tests/cpl_memory_insert_caps_test.py` | workflows: `js-tests.yml` | — |
 | `tests/cpl_pathway_membership_test.py` | workflows: `js-tests.yml` | — |
+| `tests/cpl_stories_schema_test.py` | workflows: `js-tests.yml` | — |
 | `tests/cred_rename_fold_issuer_test.py` | workflows: `js-tests.yml` | — |
 | `tests/cred_rename_row_move_receipt_test.py` | workflows: `js-tests.yml` | — |
 | `tests/credential_catalog_issuer_key_test.py` | workflows: `js-tests.yml` | — |
@@ -2670,5 +2673,5 @@ check these BY HAND before trusting an absence:
 - `kb/_row_audit_prune.py`
 - `scripts/supabase_migrate.py`
 
-Coverage: 511 Supabase tables · 74 RPCs · 16 edge functions · 1686 file
-datasets · 214 external services · 834 consumers · 84 workflows · 41 tabs.
+Coverage: 512 Supabase tables · 74 RPCs · 16 edge functions · 1688 file
+datasets · 214 external services · 835 consumers · 84 workflows · 42 tabs.

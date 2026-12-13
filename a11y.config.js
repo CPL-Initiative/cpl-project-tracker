@@ -1897,6 +1897,40 @@ async function seedCommsRegister(page, theme) {
   await page.waitForTimeout(300);
 }
 
+// My CPL Stories with the team phrase (S801, 2026-12-12): two seeded stories in the List and one open in the editing
+// sidebar, with its held fields drawn disabled. The unseeded route reaches only the sign-in gate.
+async function seedCplStories(page, theme) {
+  await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "cpl-stories") location.hash = "cpl-stories"; });
+  await page.waitForFunction(() => !!window.CPL_STORIES_TAB, null, { timeout: 20000 });
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await page.evaluate(() => {
+    try {
+      localStorage.setItem("cpl_team_pass", "seed-phrase");
+      localStorage.setItem("cplFirstLight.seen.v1", new Date().toDateString());
+    } catch (e) { /* storage blocked */ }
+    const x = document.querySelector(".cplfl-overlay.open #cplfl-close");
+    if (x) x.click();
+    const R = [
+      { id: "s1", story_key: "seed-one", display_name: "Seed O.", college: "Seed College", path: "Seed training → Seed degree", units: "12",
+        headline: "Seed headline.", short_story: "A short seed story.", story: "A long seed story.", full_story: "A full seed story.", rating: 4,
+        status: "Published", status_why: "", look: [], consent: "Not recorded", release: {}, frame: {}, web: { name: "Seed" }, updated_at: "2026-12-12T12:00:00Z" },
+      { id: "s2", story_key: "seed-two", display_name: "Seed T.", college: "Seed College", path: "Seed work → Seed certificate", units: null,
+        headline: "Another seed.", short_story: "", story: "", full_story: "", rating: null, status: "Needs a look", look: ["Check the units"],
+        consent: "Asked", release: {}, frame: {}, web: {}, updated_at: "2026-12-11T12:00:00Z" },
+    ];
+    const real = window.fetch;
+    window.fetch = function (url) {
+      if (/\/cpl_stories\?/.test(String(url))) return Promise.resolve(new Response(JSON.stringify(R), { status: 200, headers: { "Content-Type": "application/json" } }));
+      return real.apply(this, arguments);
+    };
+    window.CPL_STORIES_TAB.activate();
+  });
+  await page.waitForFunction(() => !!document.querySelector("#cpl-stories-root .cst-t tbody tr"), null, { timeout: 20000 });
+  await page.evaluate(() => { const b = document.querySelector('#cpl-stories-root [data-open="seed-one"]'); if (b) b.click(); });
+  await page.waitForFunction(() => !!document.getElementById("cst-panel"), null, { timeout: 20000 });
+  await page.waitForTimeout(150);
+}
+
 // The Library with the team phrase (Version 22, SkyCartwheel 2026-11-05): a ready draft with What changed and its
 // accessibility check, a request a session makes, a project of two, and a card's revise box open. The unseeded
 // cobi:library route reaches only the locked view, so it never measured these.
@@ -3416,6 +3450,22 @@ module.exports = {
     routes: [{ hash: "library", name: "list" }],
     widths: [390, 1440],
     seed: (page) => seedLibrary(page, "dark", "list"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-stories": {
+    file: "index.html",
+    title: "My CPL Stories with the team phrase: the List, a story open in the editing sidebar",
+    routes: [{ hash: "cpl-stories", name: "list" }],
+    widths: [390, 1440],
+    seed: (page) => seedCplStories(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-stories-dark": {
+    file: "index.html",
+    title: "My CPL Stories with the team phrase: the List, a story open in the editing sidebar, dark",
+    routes: [{ hash: "cpl-stories", name: "list" }],
+    widths: [390, 1440],
+    seed: (page) => seedCplStories(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "letters-register": {
