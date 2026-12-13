@@ -131,6 +131,9 @@ function centerName(){var nm=document.getElementById("name"),col=document.getEle
 function inkBoxFirstLine(el){var cs=getComputedStyle(el),x=(inkBox.c||(inkBox.c=document.createElement("canvas"))).getContext("2d");x.font=cs.fontStyle+" "+cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;var m=x.measureText("H");var r=document.createRange();r.setStart(el.firstChild,0);r.setEnd(el.firstChild,1);var s=document.createElement("span");s.style.cssText="display:inline-block;width:0;height:0;vertical-align:baseline";r.insertNode(s);var b=s.getBoundingClientRect().top;s.parentNode.removeChild(s);el.normalize();return b-m.actualBoundingBoxAscent;}
 
 var S=__STORIES__;
+// The stories manager's preview (S803, Sam 2026-12-13: "I need to be able to preview how it will really work"): opened as
+// ?preview=1 inside COBI's My CPL Stories tab, the page shows the one story being edited, read from that tab.
+try{if(/[?&]preview=1/.test(location.search)&&window.parent!==window&&window.parent.CPL_STORIES_TAB&&window.parent.CPL_STORIES_TAB.previewStory){var PV=window.parent.CPL_STORIES_TAB.previewStory();if(PV)S=[PV];}}catch(e){}
 var i=0,t=null,paused=false,DUR=14000,CTA_EVERY=8,pos=0;var SEQ=[];S.forEach(function(p,n){SEQ.push(n);if((n+1)%CTA_EVERY===0)SEQ.push(-1);});if(SEQ[SEQ.length-1]!==-1)SEQ.push(-1);
 var q=new URLSearchParams(location.search);if(q.get("s"))i=Math.max(0,Math.min(S.length-1,parseInt(q.get("s"),10)||0));if(q.get("still"))paused=true;pos=Math.max(0,SEQ.indexOf(i));if(q.get("cta"))pos=SEQ.indexOf(-1);
 var sl=document.getElementById("slides"),dots=document.getElementById("dots");
