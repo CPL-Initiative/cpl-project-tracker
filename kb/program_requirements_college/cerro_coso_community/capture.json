@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 80,
  "with_closed_list": 74,
- "started": "2026-11-20T12:41:05Z",
+ "started": "2026-12-13T12:15:05Z",
  "pdf": {
   "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf",
   "access": "hand_filed",
@@ -13,7 +13,7 @@
   "bytes": 8604112,
   "pages_total": 212,
   "error": null,
-  "chars_total": 948145,
+  "chars_total": 948113,
   "pypdf_accepted": 66,
   "sample": [
    "p64: '\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n\\u2009\\n'",
@@ -64,6 +64,19 @@
     "titled": true,
     "coverage": 1.0,
     "opens": "[page 125] CERRO COSO COMMUNITY COLLEGE | 2026-2027 Catalog a counselor for more informaƟon about the Prerequisite Challenge process. Complete all of the following courses: "
+   },
+   {
+    "control_number": "01980",
+    "pages": [
+     92,
+     93
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 0.75,
+    "opens": "[page 92] General Sciences Associate in Arts Degree The General Sciences Associate in Arts Degree (60 units total, 20-23 units in the major) is designed to prepare students for upper-division course work after transf"
    },
    {
     "control_number": "10976",
@@ -229,6 +242,20 @@
     "opens": "[page 76] CERRO COSO COMMUNITY COLLEGE | 2026-2027 Catalog ADST C111X AddicƟon Studies Field Experience Seminar ................................."
    },
    {
+    "control_number": "30793",
+    "pages": [
+     181,
+     182,
+     183
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 0.5,
+    "opens": "[page 181] transfer-level mathematics for non-STEM majors. Topics include performing operations and evaluating expressions, designing observational studies and experiments, constructing graphical and tabular displays "
+   },
+   {
     "control_number": "31066",
     "pages": [
      125,
@@ -339,6 +366,19 @@
     "opens": "[page 126] Welding Technology Certificate of Achievement Welding Technology Certificate of Achievement (23 units): This course of study trains students in multiple welding processes and is designed to prepare them for"
    },
    {
+    "control_number": "33715",
+    "pages": [
+     78,
+     79
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 0.75,
+    "opens": "[page 78] Art History Associate in Arts Degree for Transfer (AA-T) An Associate in Arts Degree in Art History for Transfer (60 units total, 18 units in the major) prepares students for transfer to complete work for a "
+   },
+   {
     "control_number": "33718",
     "pages": [
      77,
@@ -432,6 +472,19 @@
     "titled": true,
     "coverage": 0.812,
     "opens": "[page 113] Political Science Associate in Arts Degree for Transfer (AA-T) An Associate in Arts Degree in Political Science for Transfer (60 units total, 18-23 units in the major) prepares students for transfer to earn"
+   },
+   {
+    "control_number": "38705",
+    "pages": [
+     93,
+     94
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 0.762,
+    "opens": "[page 93] History Associate in Arts Degree for Transfer (AA-T) An Associate in Arts Degree in History for Transfer (60 units total, 18 units in the major) prepares students for transfer to earn a baccalaureate in Hist"
    },
    {
     "control_number": "40250",
@@ -561,6 +614,20 @@
     "titled": true,
     "coverage": 0.909,
     "opens": "[page 76] Addiction Counseling Studies Certificate of Achievement The Addiction Counseling Studies Certificate of Achievement (37 units) is designed to prepare individuals for counseling in alcohol, drug, and other ad"
+   },
+   {
+    "control_number": "42678",
+    "pages": [
+     104,
+     105,
+     106
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 0.5,
+    "opens": "[page 104] CERRO COSO COMMUNITY COLLEGE | 2026-2027 Catalog or STAT C1000H IntroducƟon to StaƟsƟ cs Honors ...............5 OPTION B Cal-GETC – California General EducaƟ on Tr"
    },
    {
     "control_number": "43206",
@@ -732,6 +799,19 @@
     "opens": "[page 115] Reserve Officer Certificate of Achievement The Reserve Officer Certificate of Achievement (16 units) is designed to develop skills for state-certified, limited peace-officer appointments. Upon completion of"
    },
    {
+    "control_number": "44996",
+    "pages": [
+     127,
+     128
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 127] Office Skills: Computer Basics Certificate of Completion The Computer Basics Certificate of Completion (72 hours, Program Learning Outcomes non-credit) is designed to provide individuals with basic Upon succ"
+   },
+   {
     "control_number": "45087",
     "pages": [
      126,
@@ -784,9 +864,9 @@
    }
   ],
   "page_checks": {
-   "read": 13,
-   "own_page": 3,
-   "no_own_page": 10,
+   "read": 4,
+   "own_page": 0,
+   "no_own_page": 4,
    "not_printed": 0
   },
   "unproven": []
@@ -794,21 +874,26 @@
  "loads": 0,
  "pages_listed": 1,
  "pages_answered": 1,
- "seconds": 43.8,
- "found": 56,
+ "seconds": 36.9,
+ "found": 62,
  "by_method": {
   "no_closed_list": 6,
-  "not_found": 18,
-  "pdf_pages": 56
+  "not_found": 12,
+  "pdf_pages": 62
  },
  "shared_pages": {
   "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=104": [
    "01930",
-   "18953"
+   "18953",
+   "42678"
   ],
   "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=125": [
    "01946",
    "31066"
+  ],
+  "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=92": [
+   "01980",
+   "40707"
   ],
   "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=82": [
    "11577",
@@ -849,6 +934,7 @@
   ],
   "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=127": [
    "43663",
+   "44996",
    "45237"
   ],
   "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=87": [
@@ -876,19 +962,6 @@
    "near_miss": {
     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=147",
     "coverage": 0.111
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "01980",
-   "title": "General Sciences",
-   "award": "A.A. Degree",
-   "near_miss": {
-    "why": "rule B then A: the pages printing the program's title with its award are course descriptions or general-education pages",
-    "rule": "A",
-    "refused_b": 1,
-    "plain_named": true,
-    "page_checks": true
    },
    "status": "Active"
   },
@@ -925,19 +998,6 @@
    "status": "Active"
   },
   {
-   "control_number": "30793",
-   "title": "Mathematics",
-   "award": "A.S. T Degree",
-   "near_miss": {
-    "why": "rule B then A: the pages printing the program's title with its award are course descriptions or general-education pages",
-    "rule": "A",
-    "refused_b": 1,
-    "plain_named": true,
-    "page_checks": true
-   },
-   "status": "Active"
-  },
-  {
    "control_number": "31064",
    "title": "Office Clerk",
    "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
@@ -962,58 +1022,6 @@
    "title": "English",
    "award": "A.A- T Degree",
    "near_miss": null,
-   "status": "Active"
-  },
-  {
-   "control_number": "33715",
-   "title": "Art History",
-   "award": "A.A- T Degree",
-   "near_miss": {
-    "why": "rule B then A: the pages printing the program's title with its award are course descriptions or general-education pages",
-    "rule": "A",
-    "refused_b": 1,
-    "plain_named": true,
-    "page_checks": true
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "38705",
-   "title": "History",
-   "award": "A.A- T Degree",
-   "near_miss": {
-    "why": "rule B then A: the pages printing the program's title with its award are course descriptions or general-education pages",
-    "rule": "A",
-    "refused_b": 1,
-    "plain_named": true,
-    "page_checks": true
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "42678",
-   "title": "Business Administration 2.0",
-   "award": "A.S. T Degree",
-   "near_miss": {
-    "why": "rule B then A: the pages printing the program's title with its award are course descriptions or general-education pages",
-    "rule": "A",
-    "refused_b": 3,
-    "plain_named": true,
-    "page_checks": true
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "44996",
-   "title": "Computer Basics",
-   "award": "Noncredit program",
-   "near_miss": {
-    "why": "rule A: no page prints the program's title with its award",
-    "rule": "A",
-    "refused_b": 0,
-    "plain_named": true,
-    "page_checks": true
-   },
    "status": "Active"
   },
   {
@@ -1076,45 +1084,86 @@
  "page_claimed": [],
  "page_challenged": [],
  "coverage_bands": {
-  "0.5-0.8": 6,
+  "0.5-0.8": 11,
   "0.8-1.0": 10,
-  "1.0": 40
+  "1.0": 41
  },
  "would_extract": {
   "against": "kb/program_requirements_college/cerro_coso_community",
-  "kept": 46,
+  "kept": 52,
   "kept_moved": 0,
-  "programs": 10,
+  "programs": 6,
   "list": [
    {
-    "control_number": "10976",
-    "title": "Business",
-    "award": "A.S. Degree",
-    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=79",
-    "coverage": 1.0,
-    "was_url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=80",
-    "was_coverage": 1.0,
-    "was_method": "pdf_pages"
+    "control_number": "01980",
+    "title": "General Sciences",
+    "award": "A.A. Degree",
+    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=92",
+    "coverage": 0.75,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
    },
+   {
+    "control_number": "30793",
+    "title": "Mathematics",
+    "award": "A.S. T Degree",
+    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=181",
+    "coverage": 0.5,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "33715",
+    "title": "Art History",
+    "award": "A.A- T Degree",
+    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=78",
+    "coverage": 0.75,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "38705",
+    "title": "History",
+    "award": "A.A- T Degree",
+    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=93",
+    "coverage": 0.762,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "42678",
+    "title": "Business Administration 2.0",
+    "award": "A.S. T Degree",
+    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=104",
+    "coverage": 0.5,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "44996",
+    "title": "Computer Basics",
+    "award": "Noncredit program",
+    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=127",
+    "coverage": 1.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   }
+  ],
+  "held_worse_window": [],
+  "held_no_gain": [
    {
     "control_number": "11580",
     "title": "Child Development Site Supervisor",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=85",
     "coverage": 1.0,
-    "was_url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=84",
-    "was_coverage": 1.0,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "15576",
-    "title": "Paralegal Studies",
-    "award": "A.S. Degree",
-    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=111",
-    "coverage": 0.6,
-    "was_url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=112",
-    "was_coverage": 0.6,
-    "was_method": "pdf_pages"
+    "was_coverage": 1.0
    },
    {
     "control_number": "31961",
@@ -1122,39 +1171,7 @@
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=107",
     "coverage": 1.0,
-    "was_url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=106",
-    "was_coverage": 0.9,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "33718",
-    "title": "Anthropology",
-    "award": "A.A- T Degree",
-    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=77",
-    "coverage": 1.0,
-    "was_url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=78",
-    "was_coverage": 1.0,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "38666",
-    "title": "Political Science",
-    "award": "A.A- T Degree",
-    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=113",
-    "coverage": 0.812,
-    "was_url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=99",
-    "was_coverage": 0.75,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "41740",
-    "title": "Industrial Process Technician",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=94",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
+    "was_coverage": 1.0
    },
    {
     "control_number": "44097",
@@ -1162,34 +1179,30 @@
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=109",
     "coverage": 1.0,
-    "was_url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=110",
-    "was_coverage": 1.0,
-    "was_method": "pdf_pages"
-   },
+    "was_coverage": 1.0
+   }
+  ],
+  "held_opens_on_list": [],
+  "only": [
+   "01980",
+   "30793",
+   "33715",
+   "38705",
+   "42678",
+   "44996"
+  ],
+  "not_named": [
    {
-    "control_number": "44598",
-    "title": "Corrections Officer",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=87",
-    "coverage": 1.0,
-    "was_url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=131",
-    "was_coverage": 1.0,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "44728",
-    "title": "Social Work and Human Services",
+    "control_number": "33718",
+    "title": "Anthropology",
     "award": "A.A- T Degree",
-    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=115",
-    "coverage": 0.952,
-    "was_url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=116",
-    "was_coverage": 0.952,
+    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=77",
+    "coverage": 1.0,
+    "was_url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=77",
+    "was_coverage": 1.0,
     "was_method": "pdf_pages"
    }
   ],
-  "held_worse_window": [],
-  "held_no_gain": [],
-  "held_opens_on_list": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -1201,6 +1214,10 @@
   "01946": {
    "sha256": "4de12827ee4521c0a45120a281238e4610c799ceecc72ed65c01f391937aae94",
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=125"
+  },
+  "01980": {
+   "sha256": "455ca958e481d975195212b47281b999d3cd2cbdf9a02350f70a9883a56209f8",
+   "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=92"
   },
   "10976": {
    "sha256": "7c3788204ad3fb8d17013ffc987c622bc537d68c7f8a38bce5a23bc68c4c0d87",
@@ -1219,11 +1236,11 @@
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=82"
   },
   "11579": {
-   "sha256": "c5dd90caa6f137be6426da8681c81b462101b77eb7a9370463a1071fbd3559be",
+   "sha256": "2f9f665f6e6fc0a91e592502d1c8a3541a74fd422ab529d35646e8213757847e",
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=84"
   },
   "11580": {
-   "sha256": "53b4fbc8353dca18124e128e1987af09a7fd3589e5e0dcf80186565f8a3a955d",
+   "sha256": "099330bc3c911f83a72048398e355b5b7d922200749155b29cc2f8d8d0a2cb5d",
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=85"
   },
   "15576": {
@@ -1247,8 +1264,12 @@
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=122"
   },
   "30766": {
-   "sha256": "1d4be858c03dcbcca99bfca68500592d97098c6cda4db3bd1e3af549f500e1cd",
+   "sha256": "d3cad00f2e28ae189bc5862b5ff104872b9d57b84183ba038c82cf8e2c48d0f8",
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=76"
+  },
+  "30793": {
+   "sha256": "ea9a510861df1077612217f9972b62907a615c839193f1bab757f5c9f0a8a6cb",
+   "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=181"
   },
   "31066": {
    "sha256": "47e4fbaf6d028e419c2b38201c22088f6176a332c94cbbe42a9ed8994cf68ced",
@@ -1263,15 +1284,15 @@
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=120"
   },
   "31855": {
-   "sha256": "a733699187753fdaf5bb353acda0dc21de195ece8283e15edbea221b71274ba0",
+   "sha256": "45781a123e065870f067ae03cc5fdb5b32b7da0c14beee4fb606eef7eee3bba1",
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=106"
   },
   "31961": {
-   "sha256": "c54fa032b7bda8bfe04e91c14f5804bc4a334e6405189daea8d1099031ffb5be",
+   "sha256": "06ecfd20fe6ad7c7f361dadd88c3ec30ea1ff984ed8c344f5ddc56795320e2ec",
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=107"
   },
   "31962": {
-   "sha256": "bee21e81009e9113196fbf0cdbfe234a8df3c002cfb0789ef89fffee9f21971d",
+   "sha256": "b648dd59c33247b0e4cb42f02e60ba8e844043707d55b61b5656f52bff093452",
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=107"
   },
   "32606": {
@@ -1282,12 +1303,16 @@
    "sha256": "f23f4afb12a4b0043efbfd6b263000775909c207baa0fe99ab3f5b7e91f9e6ce",
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=126"
   },
+  "33715": {
+   "sha256": "1606875830ae0c97fd044293c2f0670fa8bfbf80f41941dd2aee0da9b95a1f55",
+   "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=78"
+  },
   "33718": {
-   "sha256": "d7873f2db090216cb2bbc2a3e481ab8b81c0931049bebbad522fc1a9518c94fb",
+   "sha256": "8c7c356bfe47d647830ceace7153053afb795d972d8d04b787139c6030f61fec",
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=77"
   },
   "33776": {
-   "sha256": "ded2704e52e3527d29cea678d262121785cd34a6dcdcb60925763158be3fad4e",
+   "sha256": "a11d6d89b8367420220bf4ac2117ec905d681312b1a69c1d4d963174c531d1ab",
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=89"
   },
   "33889": {
@@ -1295,23 +1320,27 @@
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=97"
   },
   "35195": {
-   "sha256": "3e024c0eac3256db18b370aa33efaba6560389727a7d03af3f241c3c18b01b57",
+   "sha256": "888358770ebe9e4a34aee8918a66db5e541138aa886ba889722a1f7de36ecdf0",
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=88"
   },
   "35273": {
-   "sha256": "e2aefd7c39e41f1b34d735f49a464497ff5a6bd9cc17bedd10ef9984ab7e634d",
+   "sha256": "c4cca7011cac05158dada2da7f416743a0e8915cdcb1cb5578ef3b749fb00ee6",
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=88"
   },
   "38665": {
-   "sha256": "fac221232dba2442f6e6c015ce2de6f00641eeb2493f9d721747a4c740b14858",
+   "sha256": "51b4662e1e7d4cbb09c96d2a2966f4092f2a5a75b337659746aaf48281e1e9cb",
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=117"
   },
   "38666": {
    "sha256": "e4cffd67a39132fe0383468c0faeaa843ad9f1c523d15e7950b86098e04e1d38",
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=113"
   },
+  "38705": {
+   "sha256": "467fb19b8eea05c09b46eb3bb0efa43058c48d2077fc57b79030dea423d216ef",
+   "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=93"
+  },
   "40250": {
-   "sha256": "71adabe3040490c66e821a5c31057523566ab4a0d8c83230abdac1bcd063924c",
+   "sha256": "f4be89e521101c54b9b4d7f7b8597991f8dba4da15957497dc04d09bb259e916",
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=108"
   },
   "40447": {
@@ -1323,7 +1352,7 @@
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=96"
   },
   "40449": {
-   "sha256": "c0cafa13cf44c9edff3e0978980eb85bb77ea6be05cfc1907edb0618b4ee482b",
+   "sha256": "a4a2c68cc3f85f1d759348a428a805787fd5ae84daf72039e6921211663cbd93",
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=109"
   },
   "40707": {
@@ -1331,15 +1360,15 @@
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=92"
   },
   "40868": {
-   "sha256": "df9f0af8e31a332db39d0731bf22534136d9b7f305bebfb3171b5fe4e0942210",
+   "sha256": "56b712e0039e3cebb662574fb47078f49ab3bdf6517ffe79bb2bd7f75250260d",
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=118"
   },
   "40922": {
-   "sha256": "0032f78fe9b3603f4de8976dee21328f00c1656e83b8edb3a0ac4ef80b48b60f",
+   "sha256": "58ffe765c03dc2c81d4f8dcaf13de62d6cc1e93bc9523c26bb51c13121414cc9",
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=99"
   },
   "40972": {
-   "sha256": "09bd0bbf88cabde03336ba305dbaeebcb77fd08c095c29f41401eb919da5f9e0",
+   "sha256": "9735fd95401567683388420db12273752e5e52b1c7df7641c77c6a8202c9143e",
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=90"
   },
   "41740": {
@@ -1347,11 +1376,15 @@
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=94"
   },
   "41968": {
-   "sha256": "e9e84ee401a523fcd10a46fb80d50aca01296e604876d4f0b8d4d2ad71e861fc",
+   "sha256": "d097761734595ef4fc25ecf4288191bfc8e432f14e98084b56b4fd91edc47d77",
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=76"
   },
+  "42678": {
+   "sha256": "26c7b4720c1f457ea40426684c03c62c334fdff6ad24418a94da241f4c6b522a",
+   "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=104"
+  },
   "43206": {
-   "sha256": "1f7526245f8bc130beef94562197d4236367107f3315c02018ff135c9c278c05",
+   "sha256": "dc3022580fb37e9e1e6fb86c34c14abd0b55307a55281e657806d036460e8e42",
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=111"
   },
   "43663": {
@@ -1359,23 +1392,23 @@
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=127"
   },
   "43671": {
-   "sha256": "749ce160a58ae3b4844f12d046222f638ae8f237e7c705dcae02138bb6a0de55",
+   "sha256": "db8e4b4b91c2d546fb216293bb60ee575e1afc4d66560bc4114b1538e46124a7",
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=75"
   },
   "44085": {
-   "sha256": "e82671175fd736b99f056606a7350d7c452a15020b9cffb32762953ca78756bb",
+   "sha256": "e68f64cf711e5472f977f57ffe01fb1d0f920715c1abd31b07c551c6bf6f9816",
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=87"
   },
   "44097": {
-   "sha256": "f9303ede7a48e1cc9399bbd0d40f881273fc91dc66184700b0c2b1e45f997489",
+   "sha256": "8d72401d883c4001c697ba4f6e1b0fef386cece0dc20c3c2b9faa70cd0e5bafb",
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=109"
   },
   "44364": {
-   "sha256": "5fa017403d480f5f9036b3cbb074900e908ed95cf401137eba23a7dd5ded6b9f",
+   "sha256": "e26461ee1a37a87218de7ee50c74c7ac8590699813b32d2a38e130d5ffec2a84",
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=86"
   },
   "44450": {
-   "sha256": "c151ca99484f5107faa623ba3451327fd6c4c03de593419b65686a30a883e418",
+   "sha256": "b88251c1d5a9b8008493ab6bb84173d76415a1b2d5fa78fafe116297a917cf78",
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=110"
   },
   "44598": {
@@ -1387,7 +1420,7 @@
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=128"
   },
   "44727": {
-   "sha256": "8667db3789778a8a866e5e31cb3914e2c2b314f108edf89f506c6b7d9f58849e",
+   "sha256": "cbbcb5d7af4597183c47b582a41a287d7525a34757eab7fcf847bce338d8fbb9",
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=128"
   },
   "44728": {
@@ -1402,16 +1435,20 @@
    "sha256": "440287c5b6dd46b96a9e897b1d252e673c36539445b5fcd564db159d5d75fd69",
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=115"
   },
+  "44996": {
+   "sha256": "b573ef05d923752574243cf3659361b35579ecf0278dffab10f78c6ee1cbf48b",
+   "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=127"
+  },
   "45087": {
    "sha256": "c1c64f1b106e52b177dead966c180b10c8c1342cfb1f3b84519a501338ba1d1d",
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=126"
   },
   "45235": {
-   "sha256": "8714bade7a912ff5854813caecbe435257460826c9de9971026903d4d6431518",
+   "sha256": "e3d587a69124876604a61026fef0a83390c443d8fb500ee03a4a582739652118",
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=119"
   },
   "45236": {
-   "sha256": "091d78dbb76bfa0c7f6fd93a30c7e8bdefb223ecb489ced86868a74a47762a68",
+   "sha256": "65fb3f8a106edb98d46ec728ad013b5bc1890affd1e3f110cc91720a443568b4",
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=119"
   },
   "45237": {
@@ -1419,5 +1456,10 @@
    "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=127"
   }
  },
- "run": "44737711062"
+ "staged_from": {
+  "run": "49108161295",
+  "proof": "text sha256 of 62 programs",
+  "pages_loaded": 0
+ },
+ "run": "49109087335"
 }

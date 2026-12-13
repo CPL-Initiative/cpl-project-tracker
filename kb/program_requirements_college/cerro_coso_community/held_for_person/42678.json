@@ -1,0 +1,191 @@
+{
+ "college": "Cerro Coso Community College",
+ "control_number": "42678",
+ "shape": "adt",
+ "title": "Business Administration 2.0",
+ "award": "A.S. T Degree",
+ "source_url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=104",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 11442,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 11442,
+    "output_tokens": 1336,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1336,
+  "output_tokens_details": {
+   "thinking_tokens": 572
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.07249,
+ "ms": 13021,
+ "seconds": 13.8,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 8,
+   "share": 0.0,
+   "missing": [
+    "BSADC100",
+    "BSADC131",
+    "ECONC2001",
+    "ECONC2002",
+    "MATHC130",
+    "MATHC131",
+    "STATC1000",
+    "STATC1000H"
+   ],
+   "unexplained": [],
+   "none_placed": true,
+   "pass": false
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "incomplete",
+   "computed": [
+    0.0,
+    0.0
+   ],
+   "stated": null,
+   "against": null,
+   "why": [
+    "the record names no total"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": true,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "",
+   "measure": "units",
+   "total_units": {
+    "min": null,
+    "max": null
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": []
+  },
+  "blocks": [],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "BSAD C100",
+    "why": "Business Administration AS-T section not in the text; printed only in the Management A.S. and Certificate sections"
+   },
+   {
+    "code": "BSAD C131",
+    "why": "Business Administration AS-T section not in the text; printed only in the Management A.S. and Certificate sections"
+   },
+   {
+    "code": "ECON C2001",
+    "why": "not in the text"
+   },
+   {
+    "code": "ECON C2002",
+    "why": "not in the text"
+   },
+   {
+    "code": "MATH C130",
+    "why": "not in the text"
+   },
+   {
+    "code": "MATH C131",
+    "why": "not in the text"
+   },
+   {
+    "code": "STAT C1000",
+    "why": "Business Administration AS-T section not in the text; printed only in the Mathematics AS-T section (Area B)"
+   },
+   {
+    "code": "STAT C1000H",
+    "why": "appears at the top of page 104 only as an orphaned fragment ('or STAT C1000H ... 5') from a section whose heading and preceding lines are not in the text; also printed in the Mathematics AS-T section"
+   }
+  ],
+  "notes": [
+   "The supplied text (catalog pages 104-106) does not contain the Business Administration 2.0 AS-T section. It holds the Management A.S., Management Certificate of Achievement, Mathematics AS-T and Medical Assisting A.S. sections.",
+   "Page 104 opens with a fragment ('or STAT C1000H Introduction to Statistics Honors ...5' and 'Complete one of the following general education patterns: OPTION A Cerro Coso Local General Education Pattern / OPTION B Cal-GETC'). This is likely the tail of the Business Administration AS-T section that begins on the preceding page (about page 103). That page was not provided, so no requirements were recorded.",
+   "The Management A.S. text refers students to 'the Business Administration AS-T degree' but prints none of its requirements.",
+   "Reviewer should extract the preceding catalog page (about PDF page 103) to record this award's blocks, totals, outcomes and careers."
+  ]
+ },
+ "extracted_run": "49109087335",
+ "catalog_year": "2026-2027",
+ "source_sha": "8e511384f800038c",
+ "source_codes": [
+  "BSADC100",
+  "BSADC131",
+  "STATC1000",
+  "STATC1000H"
+ ],
+ "source_coverage": 0.5
+}
