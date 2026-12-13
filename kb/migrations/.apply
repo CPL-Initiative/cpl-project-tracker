@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-12_s801_library_seen_all_colleges_template_use.sql
-name=s801_library_seen_all_colleges_template_use
+file=kb/migrations/2026-12-12_s801_cpl_stories_seed.sql
+name=s801_cpl_stories_seed
