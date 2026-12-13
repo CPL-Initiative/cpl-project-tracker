@@ -1846,6 +1846,11 @@ jobs:
       - name: Harvest no-closed-list diagnosis (one reason per program)
         if: matrix.shard == 4
         run: python3 tests/harvest_no_closed_list_diagnosis_test.py
+      # A fresh Program Course File unlocks a no_closed_list program only with a kept course row under its own
+      # college's code (S803n sample test). Pure stdlib, fixture CSVs.
+      - name: Program Course File sample compare (what a refresh unlocks)
+        if: matrix.shard == 4
+        run: python3 tests/program_course_file_sample_compare_test.py
       # The no-closed-list lookup's self-test on the committed captures (#3299 slice A): none false. Pure stdlib.
       - name: Harvest no-closed-list lookup census (recall and false matches)
         if: matrix.shard == 4 && (needs.gate.outputs.decision == 'run')

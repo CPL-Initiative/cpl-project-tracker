@@ -23,6 +23,10 @@ on:
         description: 'Commit the results to main (true/false). First runs: leave false and inspect the artifact.'
         required: false
         default: 'false'
+      colleges:
+        description: 'Comma list of colleges to fetch instead of the first N (value, or text; a|b tries a then b). Blank = first N.'
+        required: false
+        default: ''
   # Weekly cron — COMMENTED OUT until the first manual dispatch confirms the
   # Playwright selectors against the live page. Uncomment (one line) once a
   # dispatch run has succeeded, and it will keep the files fresh automatically.
@@ -56,7 +60,14 @@ jobs:
         env:
           MCF_LIMIT: ${{ github.event.inputs.limit }}
           MCF_DELAY_MS: '1200'
+          MCF_COLLEGES: ${{ github.event.inputs.colleges }}
         run: python3 kb/_fetch_program_course_files.py
+
+      # The Data Mart and the artifact host may be out of a session's reach, so the comparison with the July
+      # file runs here and prints to the log and the step summary (S803n). Reads only; writes no table.
+      - name: Compare with the July file (what a refresh unlocks)
+        if: always()
+        run: python3 kb/_program_course_file_sample_compare.py --summary "$GITHUB_STEP_SUMMARY"
 
       - name: Assemble the program -> course graph
         run: python3 kb/_build_program_course_graph.py

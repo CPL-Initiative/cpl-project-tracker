@@ -4,10 +4,9 @@ college and concatenate to one CSV — the "no Select All" workaround.
 
 The Data Mart (https://datamart.cccco.edu/Courses/College_MCF.aspx) is an
 ASP.NET WebForms report with a per-college dropdown and no bulk export. A real
-headless browser (Playwright/Chromium) drives it: read the College dropdown's
-full option list, then for each college select the file type, View Report, and
-Export → CSV. A browser handles all the __VIEWSTATE / postback machinery, so
-there is nothing brittle to reverse-engineer.
+headless browser (Playwright/Chromium) drives it: read the College combo's
+full item list, then for each college select the file type, View Report, and
+Export → CSV. A browser handles all the __VIEWSTATE / postback machinery.
 
 File types (confirmed from the live dropdown):
   - "Master Course File"   → course-level, with Max/Min Units (no program link)
@@ -26,15 +25,23 @@ When it arrives, just drop it at kb/reference/coci_program_course_file.csv and r
 kb/_build_program_course_graph.py — no scraping needed. THIS SCRIPT IS THE
 FALLBACK for keeping the file fresh if no bulk export / API exists.
 
-FALLBACK STATUS — the site is **DevExpress ASPx**, not plain HTML. First-run
-diagnostics (Actions runs #1/#2) proved: 1 frame, **zero native `<select>`
-elements** (the College / File Type "dropdowns" are **ASPxComboBox** widgets), and
-DevExpress button ids `ASPxRoundPanel1_RunReportASPxButton_I` (View Report) +
-`buttonSaveAs_I` (Export To). To finish the fallback driver: enumerate the combos
-via `ASPxClientControl.GetControlCollection()` (the diagnostics block below dumps
-their names/item counts), then drive them with the DevExpress client API
-(`combo.SetSelectedIndex(i)` fires the AutoPostBack) → click View Report → CSV →
-click Export → capture the download. Do NOT expect `page.locator("select")` to work.
+THE PAGE IS DEVEXPRESS ASPx (S803n, 2026-12-13). Run 49136252334 listed it: 1 frame,
+zero native `<select>` elements, and these widgets (client names = the input ids
+without the `_I` / `_VI` suffix):
+  ASPxRoundPanel1_ASPxComboBoxC         the College combo (ASPxComboBox)
+  ASPxRoundPanel1_ASPxComboBoxFileType  the File Type combo
+  ASPxRoundPanel1_RunReportASPxButton   View Report
+  listExportFormat                      the export-format radio list (3 items)
+  buttonSaveAs                          Export To ->
+Its DevExpress build has no `GetControlsArray`, so this driver finds a control by
+`GetByName`, then the collection's `elements` map, then the window global, and
+drives it with the client API (`SetSelectedIndex`, `DoClick`). A widget the page
+renames is found again by its role (the largest combo is College; the combo whose
+items name "Course File" is File Type).
+
+Politeness: one request at a time, MCF_DELAY_MS (default 1200) between steps. The
+run stops, without retrying, on a 401, 403 or 429 from the Data Mart, a page that
+is not the Data Mart (a challenge), or a robots.txt rule that disallows the page.
 
 NOTE: this CANNOT run from the Claude sandbox — its egress policy blocks
 datamart.cccco.edu. It runs on the GitHub Actions runner
@@ -42,7 +49,10 @@ datamart.cccco.edu. It runs on the GitHub Actions runner
 
 Run (on the runner): python3 kb/_fetch_program_course_files.py
 Env knobs: MCF_FILE_TYPES (comma list), MCF_LIMIT (int, for a smoke test),
-           MCF_DELAY_MS (politeness delay between colleges).
+           MCF_DELAY_MS (politeness delay, never below 1200),
+           MCF_COLLEGES (comma list; picks those colleges instead of the first N.
+           Each entry matches a combo item's value exactly or its text as a
+           case-insensitive substring; `a|b` tries a, then b).
 """
 import csv
 import io
@@ -50,6 +60,8 @@ import json
 import os
 import sys
 import time
+import urllib.robotparser
+from urllib.parse import urlsplit
 
 URL = "https://datamart.cccco.edu/Courses/College_MCF.aspx"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -61,155 +73,277 @@ FILE_TYPES = {
     "Program File": "coci_program_file.csv",
 }
 
-# Labels visible on the page (VERIFY ON FIRST RUN — adjust if the DOM differs).
-LBL_COLLEGE = "Select College"
-LBL_FILETYPE = "Select File Type"
-BTN_VIEW = "View Report"
-BTN_EXPORT = "Export To"
-RADIO_CSV = "CSV"
+# Client names seen on the live page (run 49136252334).
+DX_COLLEGE = "ASPxRoundPanel1_ASPxComboBoxC"
+DX_FILETYPE = "ASPxRoundPanel1_ASPxComboBoxFileType"
+DX_VIEW = "ASPxRoundPanel1_RunReportASPxButton"
+DX_FORMAT = "listExportFormat"
+DX_EXPORT = "buttonSaveAs"
+STOP_STATUS = (401, 403, 429)
+
+# One helper the page evaluations share: find a DevExpress client control by name.
+JS_DX = """
+const __dx = (name) => {
+  let coll = null;
+  try { coll = ASPxClientControl.GetControlCollection(); } catch (e) {}
+  let c = null;
+  if (coll) {
+    try { if (typeof coll.GetByName === 'function') c = coll.GetByName(name); } catch (e) {}
+    if (!c && coll.elements) { try { c = coll.elements[name]; } catch (e) {} }
+  }
+  if (!c && window[name]) c = window[name];
+  return c || null;
+};
+const __names = () => {
+  let coll = null;
+  try { coll = ASPxClientControl.GetControlCollection(); } catch (e) { return []; }
+  const out = [];
+  if (coll && coll.elements) { for (const k in coll.elements) out.push(k); }
+  else if (coll && typeof coll.ForEachControl === 'function') {
+    coll.ForEachControl(function (c) { out.push(c.name); });
+  }
+  return out;
+};
+const __items = (c, max) => {
+  const out = [];
+  if (!c || typeof c.GetItemCount !== 'function') return out;
+  const n = c.GetItemCount();
+  for (let i = 0; i < Math.min(n, max); i++) {
+    const it = c.GetItem(i);
+    out.push({i: i, text: it ? String(it.text) : null, value: it ? String(it.value) : null});
+  }
+  return out;
+};
+"""
+
+
+class Stop(Exception):
+    """A refusal the run must not retry around."""
 
 
 def _log(msg):
     print(msg, flush=True)
 
 
-def fetch_all(file_types=None, limit=None, delay_ms=1200):
+def robots_allows(text, url=URL, agent="*"):
+    """True when robots.txt (its text; empty or missing allows) lets `agent` read `url`."""
+    rp = urllib.robotparser.RobotFileParser()
+    rp.parse((text or "").splitlines())
+    return rp.can_fetch(agent, url)
+
+
+def pick_colleges(items, wanted=None, limit=None):
+    """items: [{text, value}] from the College combo (the placeholder row dropped).
+    wanted: entries from MCF_COLLEGES; each matches a value exactly, else a text substring,
+    with `a|b` alternatives. Returns (picked items, unmatched entries)."""
+    real = [it for it in items if it.get("value") not in (None, "", "null")
+            and it.get("text") and "select" not in it["text"].lower()]
+    if not wanted:
+        return (real[:limit] if limit else real), []
+    picked, missed = [], []
+    for entry in wanted:
+        hit = None
+        for alt in [a.strip() for a in entry.split("|") if a.strip()]:
+            exact = [it for it in real if it["value"] == alt or it["text"].strip().lower() == alt.lower()]
+            sub = [it for it in real if alt.lower() in it["text"].lower()]
+            cands = exact or sub
+            if cands:
+                hit = cands[0]
+                if len(cands) > 1 and not exact:
+                    _log("  MCF_COLLEGES %r matched %d items; took %r" % (alt, len(cands), hit["text"]))
+                break
+        if hit and hit not in picked:
+            picked.append(hit)
+        elif not hit:
+            missed.append(entry)
+    return picked, missed
+
+
+def fetch_all(file_types=None, limit=None, delay_ms=1200, wanted=None):
     from playwright.sync_api import sync_playwright
 
+    delay_ms = max(1200, delay_ms)
     file_types = file_types or list(FILE_TYPES.keys())
     os.makedirs(OUT_DIR, exist_ok=True)
     results = {ft: [] for ft in file_types}          # ft -> list[dict rows]
     headers = {ft: None for ft in file_types}
     failures = []
+    host = urlsplit(URL).netloc
+    refusals = []
+
+    def pause():
+        time.sleep(delay_ms / 1000.0)
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         ctx = browser.new_context(accept_downloads=True)
         page = ctx.new_page()
-        page.set_default_timeout(45000)
-        page.goto(URL, wait_until="domcontentloaded")
-        try:
-            page.wait_for_selector("select", timeout=30000)
-        except Exception:
-            pass
+        page.set_default_timeout(60000)
 
-        # ── Diagnostics: dump the real DOM shape so ONE run reveals it. ──
-        _log("page title: %r" % page.title())
-        _log("page url: %s" % page.url)
-        _log("frames: %d" % len(page.frames))
-        selects = page.locator("select")
-        sel_info = []
-        for i in range(selects.count()):
-            s = selects.nth(i)
-            opts = s.locator("option")
-            n = opts.count()
-            sample = [(opts.nth(j).inner_text() or "").strip() for j in range(min(n, 4))]
-            sid, sname = s.get_attribute("id"), s.get_attribute("name")
-            sel_info.append((i, sid, sname, n, sample))
-            _log("  select[%d] id=%r name=%r options=%d sample=%r" % (i, sid, sname, n, sample))
-        for tag in ("input[type=submit]", "input[type=button]", "button"):
-            loc = page.locator(tag)
-            for i in range(min(loc.count(), 8)):
-                el = loc.nth(i)
-                lab = el.get_attribute("value") or (el.inner_text() if tag == "button" else "") or ""
-                _log("  %s[%d] label=%r id=%r" % (tag, i, lab.strip()[:44], el.get_attribute("id")))
-        # DevExpress site: the "dropdowns" are ASPxComboBox widgets, not <select>.
-        # Enumerate the client controls to get their names + item counts.
+        def on_response(resp):
+            try:
+                if urlsplit(resp.url).netloc == host and resp.status in STOP_STATUS:
+                    refusals.append((resp.status, resp.url))
+            except Exception:
+                pass
+        page.on("response", on_response)
+
+        def check_refusal(where):
+            if refusals:
+                raise Stop("HTTP %d from %s (%s)" % (refusals[0][0], refusals[0][1], where))
+            title = page.title() or ""
+            if "Data Mart" not in title:
+                raise Stop("page title %r is not the Data Mart (%s): a challenge or an error page"
+                           % (title, where))
+
         try:
-            controls = page.evaluate("""() => {
-                try {
-                    const arr = ASPxClientControl.GetControlCollection().GetControlsArray();
-                    return arr.map(c => {
-                        const o = {name: c.name, type: c.constructor && c.constructor.name};
-                        try { if (typeof c.GetItemCount === 'function') o.items = c.GetItemCount(); } catch(e){}
-                        try { if (typeof c.GetText === 'function') o.text = c.GetText(); } catch(e){}
-                        return o;
-                    });
-                } catch(e) { return {error: String(e)}; }
+            # robots.txt first, with the browser's own user agent.
+            r = page.request.get("https://%s/robots.txt" % host)
+            if r.status in STOP_STATUS:
+                raise Stop("HTTP %d on robots.txt" % r.status)
+            rtxt = r.text() if r.status == 200 else ""
+            _log("robots.txt: HTTP %d, %d bytes" % (r.status, len(rtxt)))
+            if not robots_allows(rtxt):
+                raise Stop("robots.txt disallows %s" % URL)
+            pause()
+
+            page.goto(URL, wait_until="networkidle")
+            check_refusal("first load")
+            _log("page title: %r" % page.title())
+            _log("frames: %d" % len(page.frames))
+
+            # ── Diagnostics: the controls and a few items of each list. ──
+            diag = page.evaluate("() => {" + JS_DX + """
+                const out = {names: __names(), lists: {}};
+                for (const n of out.names) {
+                    const c = __dx(n);
+                    if (c && typeof c.GetItemCount === 'function') {
+                        out.lists[n] = {count: c.GetItemCount(), first: __items(c, 6),
+                                        selected: (typeof c.GetSelectedIndex === 'function') ? c.GetSelectedIndex() : null,
+                                        autoPostBack: !!c.autoPostBack};
+                    }
+                }
+                return out;
             }""")
-            _log("DevExpress client controls: %s" % json.dumps(controls)[:2500])
-        except Exception as e:
-            _log("DevExpress evaluate failed: %s" % e)
-        inp = page.locator("input")
-        for i in range(min(inp.count(), 24)):
-            el = inp.nth(i)
-            _log("  input[%d] id=%r type=%r class=%r" % (
-                i, el.get_attribute("id"), el.get_attribute("type"),
-                (el.get_attribute("class") or "")[:44]))
+            _log("DevExpress controls: %s" % json.dumps(diag["names"]))
+            for n, info in diag["lists"].items():
+                _log("  list %s: %s" % (n, json.dumps(info)[:900]))
 
-        # ── Detect the College and File Type selects by CONTENT, not index. ──
-        def _find_college():
-            best = None
-            for (i, sid, sname, n, sample) in sel_info:
-                tag = ((sid or "") + " " + (sname or "")).lower()
-                if "college" in tag and n > 1:
-                    return i
-                if n > 1 and (best is None or n > sel_info[best][3]):
-                    best = i
-            return best
+            lists = diag["lists"]
+            college_name = DX_COLLEGE if DX_COLLEGE in lists else (
+                max(lists, key=lambda n: lists[n]["count"]) if lists else None)
+            ft_name = DX_FILETYPE if DX_FILETYPE in lists else next(
+                (n for n, i in lists.items() if any("course file" in (x["text"] or "").lower()
+                                                     for x in i["first"])), None)
+            fmt_name = DX_FORMAT if DX_FORMAT in lists else None
+            _log("chosen: college=%s file-type=%s format=%s" % (college_name, ft_name, fmt_name))
+            if not college_name or not ft_name:
+                _log("NO COLLEGE OR FILE TYPE COMBO FOUND")
+                browser.close()
+                return 0, [("*", "*", "no college or file-type combo")]
 
-        def _find_filetype():
-            for (i, sid, sname, n, sample) in sel_info:
-                if any("course file" in (s or "").lower() for s in sample):
-                    return i
-                tag = ((sid or "") + " " + (sname or "")).lower()
-                if ("file" in tag or "type" in tag) and n >= 2:
-                    return i
-            return None
+            all_items = page.evaluate("(n) => {" + JS_DX + " return __items(__dx(n), 100000); }", college_name)
+            ft_items = page.evaluate("(n) => {" + JS_DX + " return __items(__dx(n), 100); }", ft_name)
+            fmt_items = page.evaluate("(n) => {" + JS_DX + " return __items(__dx(n), 100); }", fmt_name) \
+                if fmt_name else []
+            _log("file types: %s" % json.dumps(ft_items))
+            _log("export formats: %s" % json.dumps(fmt_items))
+            colleges, missed = pick_colleges(all_items, wanted, limit)
+            _log("Found %d college items; fetching %d: %s"
+                 % (len(all_items), len(colleges), json.dumps([[c["value"], c["text"]] for c in colleges])))
+            if missed:
+                _log("MCF_COLLEGES entries with no match: %s" % missed)
+            csv_idx = next((x["i"] for x in fmt_items if "csv" in (x["text"] or "").lower()), None)
 
-        college_idx = _find_college()
-        ft_idx = _find_filetype()
-        _log("chosen: college select=%s, file-type select=%s" % (college_idx, ft_idx))
-        if college_idx is None:
-            _log("NO COLLEGE SELECT FOUND — HTML snippet:")
-            _log(page.content()[:3000])
-            browser.close()
-            return 0, [("*", "*", "no college select found")]
+            def _raise_change(name, idx):
+                page.evaluate("([n, i]) => {" + JS_DX + """
+                    const c = __dx(n); c.SetSelectedIndex(i);
+                    window.__pcfRaise = 'none';
+                    try {
+                        if (typeof c.OnValueChanged === 'function') { window.__pcfRaise = 'OnValueChanged'; c.OnValueChanged(); }
+                        else if (typeof c.RaiseValueChangedEvent === 'function') { window.__pcfRaise = 'RaiseValueChangedEvent'; c.RaiseValueChangedEvent(); }
+                    } catch (e) { window.__pcfRaise = 'error: ' + e; }
+                }""", [name, idx])
 
-        copts = page.locator("select").nth(college_idx).locator("option")
-        colleges = []
-        for i in range(copts.count()):
-            val = copts.nth(i).get_attribute("value")
-            txt = (copts.nth(i).inner_text() or "").strip()
-            if val and txt and "select" not in txt.lower():
-                colleges.append((val, txt))
-        _log("Found %d colleges." % len(colleges))
-        if limit:
-            colleges = colleges[:limit]
-
-        for ci, (cval, ctext) in enumerate(colleges, 1):
-            for ft in file_types:
+            def select(name, idx, what):
+                """Set a combo's index and raise its change, as a person's pick would; a postback
+                reloads the page, so wait for the network to settle and re-check the page."""
+                page.evaluate("() => { window.__pcfMark = 1; }")
                 try:
-                    # Re-query selects fresh each time — an ASP.NET AutoPostBack
-                    # re-renders the DOM, so cached handles go stale.
-                    page.locator("select").nth(college_idx).select_option(value=cval)
-                    page.wait_for_load_state("networkidle")
-                    if ft_idx is not None:
-                        page.locator("select").nth(ft_idx).select_option(label=ft)
-                        page.wait_for_load_state("networkidle")
-                    page.get_by_role("button", name=BTN_VIEW, exact=False).click()
-                    page.wait_for_load_state("networkidle")
-                    # Choose CSV, then Export triggers a download.
+                    _raise_change(name, idx)
+                except Exception as e:  # a postback can tear down the evaluating context
+                    _log("    (%s: change raised a navigation: %s)" % (what, str(e)[:80]))
+                page.wait_for_load_state("networkidle")
+                pause()
+                state = page.evaluate("([n]) => {" + JS_DX + """
+                    const c = __dx(n);
+                    return {postback: window.__pcfMark !== 1, raise: window.__pcfRaise || null,
+                            index: c ? c.GetSelectedIndex() : null, text: c ? c.GetText() : null};
+                }""", [name])
+                if state["index"] != idx:
+                    # The postback reset the combo: set it again without raising.
+                    page.evaluate("([n, i]) => {" + JS_DX + " __dx(n).SetSelectedIndex(i); }", [name, idx])
+                    state["reset_after_postback"] = True
+                check_refusal(what)
+                return state
+
+            def click(name, dom_id):
+                ok = page.evaluate("(n) => {" + JS_DX + """
+                    const c = __dx(n);
+                    if (c && typeof c.DoClick === 'function') { c.DoClick(); return true; }
+                    return false;
+                }""", name)
+                if not ok:
+                    page.locator("#" + dom_id).click()
+
+            first = True
+            for ci, col in enumerate(colleges, 1):
+                for ft in file_types:
+                    t0 = time.time()
                     try:
-                        page.get_by_text(RADIO_CSV, exact=True).click()
-                    except Exception:
-                        pass  # CSV is the default radio
-                    with page.expect_download() as dl_info:
-                        page.get_by_role("button", name=BTN_EXPORT, exact=False).click()
-                    download = dl_info.value
-                    raw = _read_download(download)
-                    rows = list(csv.DictReader(io.StringIO(raw)))
-                    if rows:
-                        if headers[ft] is None:
-                            headers[ft] = list(rows[0].keys())
-                        results[ft].extend(rows)
-                    _log("  [%d/%d] %-28s %-20s %d rows"
-                         % (ci, len(colleges), ctext, ft, len(rows)))
-                except Exception as e:
-                    failures.append((ctext, ft, str(e)[:120]))
-                    _log("  [%d/%d] %-28s %-20s FAILED: %s"
-                         % (ci, len(colleges), ctext, ft, str(e)[:120]))
-                time.sleep(delay_ms / 1000.0)
+                        ft_idx = next((x["i"] for x in ft_items if (x["text"] or "").strip() == ft), None)
+                        if ft_idx is None:
+                            raise RuntimeError("file type %r not in the combo" % ft)
+                        s1 = select(college_name, col["i"], "college pick")
+                        s2 = select(ft_name, ft_idx, "file-type pick")
+                        if first:
+                            _log("  first pick: college %s; file type %s" % (json.dumps(s1), json.dumps(s2)))
+                        click(DX_VIEW, DX_VIEW)
+                        page.wait_for_load_state("networkidle")
+                        pause()
+                        check_refusal("view report")
+                        if fmt_name and csv_idx is not None:
+                            page.evaluate("([n, i]) => {" + JS_DX + " __dx(n).SetSelectedIndex(i); }",
+                                          [fmt_name, csv_idx])
+                        with page.expect_download(timeout=300000) as dl_info:
+                            click(DX_EXPORT, DX_EXPORT)
+                        download = dl_info.value
+                        raw = _read_download(download)
+                        if first:
+                            _log("  first download: %r, %d bytes, starts %r"
+                                 % (download.suggested_filename, len(raw), raw[:300]))
+                        first = False
+                        rows = list(csv.DictReader(io.StringIO(raw)))
+                        if rows:
+                            if headers[ft] is None:
+                                headers[ft] = list(rows[0].keys())
+                            results[ft].extend(rows)
+                        _log("  [%d/%d] %-34s %-20s %d rows (%.0fs)"
+                             % (ci, len(colleges), col["text"][:34], ft, len(rows), time.time() - t0))
+                        pause()
+                        check_refusal("export")
+                    except Stop:
+                        raise
+                    except Exception as e:
+                        failures.append((col["text"], ft, str(e)[:200]))
+                        _log("  [%d/%d] %-34s %-20s FAILED: %s"
+                             % (ci, len(colleges), col["text"][:34], ft, str(e)[:200]))
+                        pause()
+        except Stop as s:
+            _log("STOPPED, not retried: %s" % s)
+            failures.append(("*", "*", "stopped: %s" % s))
+            browser.close()
+            return 0, failures
         browser.close()
 
     # Write one concatenated CSV per file type.
@@ -218,16 +352,15 @@ def fetch_all(file_types=None, limit=None, delay_ms=1200):
             continue
         path = os.path.join(OUT_DIR, fname)
         with open(path, "w", newline="", encoding="utf-8") as f:
-            w = csv.DictWriter(f, fieldnames=headers[ft])
+            w = csv.DictWriter(f, fieldnames=headers[ft], extrasaction="ignore")
             w.writeheader()
             w.writerows(results[ft])
-        _log("WROTE %s — %d rows" % (path, len(results[ft])))
+        _log("WROTE %s — %d rows; columns %s" % (path, len(results[ft]), headers[ft]))
 
     if failures:
         _log("\n%d college/file-type fetches failed:" % len(failures))
         for c, ft, err in failures[:40]:
             _log("  - %s / %s: %s" % (c, ft, err))
-    # Non-zero exit if EVERYTHING failed (so CI/commit-guard catches a broken run).
     got = sum(len(v) for v in results.values())
     return got, failures
 
@@ -244,7 +377,11 @@ def main():
     file_types = [s.strip() for s in fts.split(",")] if fts else None
     limit = int(os.environ["MCF_LIMIT"]) if os.environ.get("MCF_LIMIT") else None
     delay = int(os.environ.get("MCF_DELAY_MS", "1200"))
-    got, failures = fetch_all(file_types, limit, delay)
+    cols = os.environ.get("MCF_COLLEGES")
+    wanted = [s.strip() for s in cols.split(",") if s.strip()] if cols else None
+    if wanted and limit:
+        wanted = wanted[:limit]
+    got, failures = fetch_all(file_types, limit, delay, wanted)
     if got == 0:
         _log("ERROR: 0 rows fetched — treating as failure.")
         sys.exit(1)
