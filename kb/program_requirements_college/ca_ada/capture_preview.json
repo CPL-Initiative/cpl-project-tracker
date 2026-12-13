@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 127,
  "with_closed_list": 75,
- "started": "2026-11-21T08:12:32Z",
+ "started": "2026-12-13T09:15:12Z",
  "pdf": {
   "url": "https://catalog.canadacollege.edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf",
   "access": "hand_filed",
@@ -13,7 +13,7 @@
   "bytes": 12610120,
   "pages_total": 358,
   "error": null,
-  "chars_total": 1192321,
+  "chars_total": 1192323,
   "pypdf_accepted": 73,
   "sample": [
    "p108: '108\\nDepartment Location/Building (650) Phone Number\\nPony Espresso Building 12 \\xa0\\nPresident’s Oﬃce Building 8-206 306-3238\\nPride Center Building 17-107 & 17-109 381-2253\\nPromise Scholars Program at Cañada\\nCollege\\nBuilding 6-112 381-3568\\xa0\\nPubl'",
@@ -1020,7 +1020,7 @@
  "loads": 0,
  "pages_listed": 1,
  "pages_answered": 1,
- "seconds": 68.4,
+ "seconds": 74.9,
  "found": 70,
  "by_method": {
   "no_closed_list": 52,
@@ -1212,7 +1212,7 @@
    "url": "https://catalog.canadacollege.edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf#page=141"
   },
   "30427": {
-   "sha256": "8ba2d5db4b7528a55aa4bea2c52121fac781e02cfe895222eccf551e28758349",
+   "sha256": "9c0af6b7d8a5f1246bde466c3e2859bb6c315c05c2db9b1dd9677b63124c9eeb",
    "url": "https://catalog.canadacollege.edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf#page=170"
   },
   "30741": {
@@ -1296,7 +1296,7 @@
    "url": "https://catalog.canadacollege.edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf#page=194"
   },
   "32716": {
-   "sha256": "45df4519f6f10c659b26c52229476e4d9184e6de66accc6f7270d295aa0848f6",
+   "sha256": "022bf975181defeb676ca74e5805e6280cd89b82a3791414ced06f57860d91b8",
    "url": "https://catalog.canadacollege.edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf#page=172"
   },
   "32730": {
@@ -1340,7 +1340,7 @@
    "url": "https://catalog.canadacollege.edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf#page=178"
   },
   "36025": {
-   "sha256": "03e1feec7593b4e55f6481ea43f6f8cae9dbc4bf1480e4882c24e6101052fc76",
+   "sha256": "835cadcb739819a552507277fb00913ea4dcfb9dddd6c4ae9ce17a01c9693ca5",
    "url": "https://catalog.canadacollege.edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf#page=228"
   },
   "36056": {
@@ -1428,5 +1428,5 @@
    "url": "https://catalog.canadacollege.edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf#page=154"
   }
  },
- "run": "44883712094"
+ "run": "49091461036"
 }
