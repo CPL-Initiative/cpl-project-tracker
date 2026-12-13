@@ -19,6 +19,10 @@ set -u
 PIN_REF="refs/tags/ci-pin-status-green"
 MAX_COMMITS="${PIN_MAX_COMMITS:-3000}"
 BOT_RE='^github-actions'
+# Files the bot rebuilds from CODE, not from loaded data: a pinned copy would disagree with the code beside it.
+# kb/dependency_map.json is rebuilt hourly from the repo's code; cobi_admin_surface.js (a person's commit) is built
+# from it, so holding the map at the pin turned admin_tab red on main (S802, 2026-12-13, run 49046711474).
+CODE_DERIVED='kb/dependency_map.json'
 
 say() { echo "pin_status_data: $*"; [ -n "${GITHUB_STEP_SUMMARY:-}" ] && echo "- $*" >> "$GITHUB_STEP_SUMMARY"; return 0; }
 open_() { echo "::notice::pin_status_data: $* (tests read the tree as checked out)"; exit 0; }
@@ -53,6 +57,7 @@ run() {
     | awk -v bot="$BOT_RE" '/^@/ { a = substr($0, 2); next } NF { if (a ~ bot) { if (!($0 in h)) b[$0] = 1 } else { h[$0] = 1; delete b[$0] } }
                             END { for (f in b) print f }' | sort) || open_ "cannot read the commits since the pin"
   own=$(git diff --no-renames --name-only "$base" HEAD 2>/dev/null) || open_ "cannot read this tree's own changes"
+  list=$(printf '%s\n' "$list" | grep -vxF -- "$CODE_DERIVED" || true)
   [ -n "$own" ] && list=$(comm -23 <(printf '%s\n' "$list") <(printf '%s\n' "$own" | sort))
   [ -n "$list" ] || { say "$n commits since the pin ${pin:0:8}; no bot-only file to restore"; exit 0; }
 
