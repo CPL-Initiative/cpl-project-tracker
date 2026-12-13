@@ -397,3 +397,82 @@ City $2.63, Compton $0.70, Woodland $1.15); 11:12-12:15 UTC. Collected: 1/17 row
 merged: 0. Waiting on COBIx: #4706 @ 4ca10176, #4708 @ a39399ee. Hunt rows added: 3, updated 3.
 
 Let go: no PR subscription, check-in or artifact watch was taken. The queue lock is released at the end.
+
+### The 12:12Z firing (4:12 AM PT, Dec 13)
+
+The night's fifth firing to work. The queue lock was free and no pull request was open: #4706, #4708 and #4709 had
+merged (11:52Z to 12:07Z). The only runs in flight were `main`'s own after #4709, so this ran as S803n again. The
+dashboard run was not this firing's (two good runs dated Dec 13 UTC).
+
+Mode: single (0 PRs to land, 0 filed reads waiting, 157 of 190 hunt rows due, 10 rotation captures sent; the outline
+queue behind Sam's Dec 10 reader hold, read from this handoff and not checked again: outcome not recorded). One
+session: no lane had 25 programs ready to read.
+
+**Cerro Coso: 4 programs inserted, live.** Free capture 49108161295 kept 52 filed records and listed seven programs;
+six had no page found before and no live row (a live read at 12:25Z: 56 rows, none checked). Paid read 49109087335
+(`sources_from=49108161295`, `only=` the six, $0.47, 0 errors) filed them. Keep-better kept five as new and held 42678
+Business Administration 2.0 (no heading read); 30793 Mathematics read "No Mathematics A.S.-T program section in the
+provided text" with no blocks, so it moved to `held_for_person/` beside it and was not sent. Load 49109408959
+(`only=01980,33715,38705,44996`, add-only) inserted 4. Live SELECT at 12:28Z: 60 rows at the college, the four
+unchecked on the read; 01980 General Sciences carries `units_dont_add_up` and a confidence bar of 20, 33715 Art
+History 75, 38705 History 76, 44996 Computer Basics 80; the table holds 19,427 rows. **#4710** (high-risk by its
+record paths) carries the records, the receipt with its live read and undo; `test` is green on `16fcfaa3`, it is
+marked ready and waits on COBIx.
+
+**Rereads by district, oldest read first: ten more free captures, two paid reads.** Each capture was a whole read of
+the 2026-27 catalog with `extract=0`, $0. A listed program was read only where its coverage rose or its page was not
+found before (the 11:12Z firing's rule).
+
+| College | Capture | Kept | Listed | Qualifying | Outcome |
+|---|---|---|---|---|---|
+| Barstow | 49108147701 | 44 | 20 | 0 | nothing read |
+| Sierra | 49108152514 | 104 | 0 | 0 | nothing to read |
+| Santa Rosa | 49108156917 | 221 | 8 | 0 | nothing read |
+| Cerro Coso | 49108161295 | 52 | 7 | 6 | read, four loaded (above) |
+| Folsom Lake | 49108165978 | 96 | 4 | 4 | read 49109089303, $0.54; no reread sent |
+| West Valley | 49109749116 | 135 | 1 | 0 | nothing read |
+| Yuba | 49109755227 | 69 | 16 | 0 | nothing read |
+| Evergreen Valley | 49109761121 | 84 | 3 | 1 | not read: 07516's new page is the general degree requirements page |
+| Copper Mountain | 49109767038 | 10 | 6 | 5 | not read this firing |
+| American River | 49109743015 | none | none | none | ended red: the hand-filed PDF's hash differs from its provenance record |
+
+Folsom Lake: the extraction's own guard kept the filed records of 18934 and 18936, and the re-reads of 18935 and
+36508 name the same courses, totals and scores as their filed records, so no reread was sent and no row changed; the
+read branch is not to be landed. A coverage rise in a PDF preview did not carry into the read there. American River's
+run was not sent again.
+
+**Step 6, read live at 12:24Z:** as the 11:20Z read left it. Module 3.1 still reads *requested* (last saved 00:25Z
+Dec 13) with its second draft; the two Nov 12 rows read as before. Steps 7, 9 and 10 were not read again.
+
+**Not run:** the page finder (exhausted at the clean cohort until a reader change), any outline run, the credential
+watch (run at 06:12Z), Copper Mountain's read of five, and 156 of the 157 hunt rechecks due.
+
+#### Hunt rows (12:12Z firing)
+
+| Row | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-programs-cerro-coso-30793-42678-read-empty-s803n` (new) | two looked-up programs read no program section; held, not sent | Sky (Programs) | Dec 20 |
+| `hunt-programs-american-river-hand-filed-hash-differs-s803n` (new) | capture 49109743015 ended red on the hand-filed PDF's hash | The CPL queue (nightly) | Dec 14 |
+| `hunt-programs-copper-mountain-evergreen-listed-not-read-s803n` (new) | Copper Mountain's five and Evergreen Valley 07516 listed, not read | The CPL queue (nightly) | Dec 14 |
+| `hunt-programs-rotation-captures-merritt-columbia-s803n` | twenty-one colleges captured tonight; the next five named (San Bernardino Valley, San Mateo, Coastline, Canyons, Golden West) | The CPL queue (nightly) | Dec 14 |
+| `hunt-collect-rechecks-due-dec-9-not-run` | 1 of 157 due rows rechecked | The CPL queue (nightly) | Dec 14 |
+
+Memory, for the next checkpoint's migration: `m-collection-s803n-5`: "S803n night, 12:12Z firing of Dec 13: Cerro
+Coso read 49109087335 ($0.47) and load 49109408959 inserted 01980, 33715, 38705 and 44996 (#4710; 60 rows live at
+12:28Z, 19,427 in the table); 30793 and 42678 held. Free captures at Barstow, Sierra, Santa Rosa, Folsom Lake, West
+Valley, Yuba, Evergreen Valley and Copper Mountain; Folsom Lake's read 49109089303 ($0.54) returned the filed courses;
+American River's capture 49109743015 ended red on its hand-filed PDF's hash."
+`p-pdf-preview-coverage-rise-is-not-a-better-read-s803n`: "On a PDF-route college a preview's coverage above
+was_coverage did not carry into the paid read (Folsom Lake 18934, 18935, 18936, 36508: two kept by the extraction
+guard, two ties, $0.54). The read that pays is a listed program whose was_method is not_found (Cerro Coso: four of
+six loaded)." `p-empty-lookup-read-goes-to-held-for-person-s803n`: "Keep-better keeps a new record that has a heading
+and no blocks (Cerro Coso 30793, whose heading says no program section was in the text); move it to held_for_person
+by hand and leave it out of only= before step=load."
+
+Mode: single (0 PRs to land, 157 hunt rows due, 10 rotation captures sent). Serving model: not measured: no
+get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $1.01 paid reads (Cerro Coso $0.47, Folsom Lake
+$0.54); 12:12-12:50 UTC. Collected: 4/0 rows; outline rows 0. Substantive PRs merged: 0.
+Waiting on COBIx: #4710 @ 16fcfaa3. Hunt rows added: 3, updated 2.
+
+Let go: no PR subscription, check-in or artifact watch was taken; three background waits on runs and one on #4710's
+test have ended. The queue lock is released at the end.
