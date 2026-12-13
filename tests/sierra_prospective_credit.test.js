@@ -799,6 +799,10 @@ block("11. quick list, precedent lines, flyer, the college on every course line,
     && /CALL THE SOURCE "THE COLLEGE CATALOG DATA" \(or "the catalog data"\), never "COCI"/.test(offRule) && (offRule.match(/COCI/g) || []).length === 1);
   check("(11) ⭐ when the visitor names the system or MIS, Sierra answers from the catalog data and never denies it or repeats the name (S803, smoke 7v)",
     /WHEN THE VISITOR NAMES THAT SYSTEM, OR MIS, THEMSELVES[^\n]*never say you lack access to a system by either name, and never repeat either name back/.test(offRule));
+  const namingRule = (SRC.match(/const NAMING_RULE = `([\s\S]*?)`;/) || [])[1] || "";
+  check("(11) ⭐ the always-sent naming rule bans COCI in every answer, a library piece's or the visitor's words included (S803, smoke 17)",
+    /NEVER WRITE "COCI" in an answer/.test(namingRule) && /when a library piece, a record or the visitor's own words say COCI/.test(namingRule)
+    && /\$\{NAMING_RULE\}/.test(SRC));
   check("(11) ⭐ the smoke fails every mode whose answer says COCI (a counted shape) and 7c reads for the quick-list table, the flyer, the college on the line, and the RPC",
     SMOKE.includes("answer should NOT match /\\bCOCI\\b/") && SMOKE.includes("7c ⭐ the QUICK LIST") && SMOKE.includes("7c ⭐ the flyer")
     && SMOKE.includes("7c ⭐ a course is named with its own college") && SMOKE.includes('/rpc/program_typical_courses') && SMOKE.includes("VOC[ -]?VN[ -]?1\\b|Vocational Nursing 1\\b"));
