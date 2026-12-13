@@ -15,7 +15,7 @@
   "state_list": "coci_lookup_data.js (band and category where a catalog is not filed)",
   "outcomes_compare": "kb/status/mid_outcomes_compare_2026-12-12.json.gz",
   "outcomes_compare_rows": 132530,
-  "outcomes_reads_rows": 133733,
+  "outcomes_reads_rows": 134553,
   "outcomes_current": false,
   "outcomes_stale_mids": 2
  },
@@ -2761,7 +2761,7 @@
       "17 call below Confident",
       "2 category has no common code",
       "110 no noncredit category",
-      "the outcomes comparison has not run on the current reads (5 members read since)"
+      "the outcomes comparison has not run on the current reads (6 members read since)"
      ],
      "held": [
       [

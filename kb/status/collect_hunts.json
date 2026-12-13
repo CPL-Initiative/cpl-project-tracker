@@ -3,12 +3,12 @@
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
   "rows": 316,
-  "frees": 30024,
+  "frees": 29773,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 11,
-   "courses": 30024,
+   "courses": 29773,
    "credentials": 881,
    "other": 5115,
    "programs": 2313
@@ -31,8 +31,8 @@
     "frees": 1290
    },
    "outline_source_found": {
-    "rows": 7,
-    "frees": 4315
+    "rows": 6,
+    "frees": 3805
    },
    "credentials_review": {
     "rows": 8,
@@ -43,8 +43,8 @@
     "frees": 699
    },
    "outline_reread": {
-    "rows": 55,
-    "frees": 7705
+    "rows": 56,
+    "frees": 7964
    },
    "failed_read": {
     "rows": 2,
@@ -1098,37 +1098,6 @@
    "key": "outline_source|Mendocino College"
   },
   {
-   "kind": "outline_source_found",
-   "college": "College of San Mateo",
-   "source": "Course outlines, https://www.collegeofsanmateo.edu/articulation/outlines.asp (e.g. .../courseoutlines/psyc/PSYC100COR11-16-23.pdf)",
-   "reason": "a source was found (pdf parse) and is not loaded yet",
-   "found_on": "2026-12-06",
-   "evidence": [
-    "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449"
-   ],
-   "found_on_basis": "census",
-   "frees": {
-    "n": 510,
-    "what": "courses"
-   },
-   "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
-   "recheck_on": "2026-12-13",
-   "owner": "COBI (load PR)",
-   "pillar": "Collect",
-   "examples": [
-    "ACTG 100",
-    "ACTG 103",
-    "ACTG 106"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_source_found|College of San Mateo"
-  },
-  {
    "kind": "outline_source",
    "college": "Skyline College",
    "source": "Course outlines (SLOs and objectives)",
@@ -1833,6 +1802,33 @@
     "No source"
    ],
    "key": "outline_source|North Orange Continuing Education"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "College of San Mateo",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 259,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-13",
+   "owner": "COBI (the source hunt)",
+   "pillar": "Collect",
+   "examples": [
+    "ACTG 100",
+    "ACTG 103",
+    "ACTG 106"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|College of San Mateo"
   },
   {
    "area": "subjects",

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-13T19:20:19Z",
+ "written_at": "2026-12-13T20:24:16Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -159,8 +159,8 @@
   "coe": "The regional labor market crosswalk is committed but not yet read per college here.",
   "loaded": "The load time is a column of the live program requirements table, which this file does not carry.",
   "owners": "The gap census names the change that would move each program, not who makes it; an owner joins each ask when the asks are filed with one.",
-  "slo": "Course SLO reads are committed for 67 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
-  "objectives": "Course objectives are committed for 53 hosts (butte, ccc, cccd, cerritos_simplesyllabus, chabot, chaffey, citruscollege, cos, craftonhills, cuesta, cuyamaca, elumen_avc, elumen_bakersfield, elumen_deanza, elumen_marin, elumen_porterville, elumen_sccollege, elumen_solano, elumen_westhillslemoore, elumen_westvalley, foothill, fresnocitycollege_simplesyllabus, gavilan, grok_cerro_coso_community, grok_college_of_the_desert, grok_el_camino, grok_evergreen_valley, grok_foothill, grok_grossmont, grok_lassen, grok_mt_san_jacinto, grok_santa_rosa_junior, hancockcollege, laccd, lan, laspositas, lbcc_public, monterey_peninsula_handover, msjc_crosslist, mtsac_webcms, palomar, rccd, redwoods, reedley, riohondo, sac, saddleback, sbcc, sdccd, shasta, sierra, siskiyous, sjcc) under kb/course_outcomes/<host>/, not yet read per college here."
+  "slo": "Course SLO reads are committed for 68 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
+  "objectives": "Course objectives are committed for 54 hosts (butte, ccc, cccd, cerritos_simplesyllabus, chabot, chaffey, citruscollege, cos, craftonhills, cuesta, cuyamaca, elumen_avc, elumen_bakersfield, elumen_deanza, elumen_marin, elumen_porterville, elumen_sccollege, elumen_solano, elumen_westhillslemoore, elumen_westvalley, foothill, fresnocitycollege_simplesyllabus, gavilan, grok_cerro_coso_community, grok_college_of_the_desert, grok_el_camino, grok_evergreen_valley, grok_foothill, grok_grossmont, grok_lassen, grok_mt_san_jacinto, grok_santa_rosa_junior, hancockcollege, laccd, lan, laspositas, lbcc_public, monterey_peninsula_handover, msjc_crosslist, mtsac_webcms, palomar, rccd, redwoods, reedley, riohondo, sac, saddleback, san_mateo, sbcc, sdccd, shasta, sierra, siskiyous, sjcc) under kb/course_outcomes/<host>/, not yet read per college here."
  },
  "statewide": {
   "colleges": 118,
@@ -5909,7 +5909,9 @@
    },
    "programs_file": "kb/status/commons_data_programs/college_of_san_mateo.json",
    "outcomes_file": "kb/status/commons_data_programs/college_of_san_mateo.outcomes.json",
-   "outline_system": null,
+   "outline_system": [
+    "other"
+   ],
    "objectives_printed": null,
    "read_at": "2026-11-28T22:30:38Z",
    "read_kind": "capture",
@@ -5956,7 +5958,13 @@
      "cost_usd": 5.07,
      "platform": "custom_html"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "49139639721",
+     "at": "2026-12-13T17:52:39Z",
+     "system": "other",
+     "source_kind": "course_outline",
+     "file": "kb/course_outcomes/san_mateo/read_49139639721_p2of2.json"
+    },
     "plo_programs": 60,
     "ppm_member": {
      "host": "programmap.collegeofsanmateo.edu",
@@ -5975,8 +5983,8 @@
    "census_gap": 37,
    "census_passing": 61,
    "slo_next": {
-    "state": "skip",
-    "why": "the census found no course outline system",
+    "state": "gap",
+    "why": "loaded: SLOs on 373 of 632 Active-program courses, 259 left (live count 2026-12-13T19:15:13Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -24120,6 +24128,7 @@
       "link": false,
       "system": null,
       "gap": 259,
+      "url": "https://www.collegeofsanmateo.edu/articulation/outlines.asp",
       "note": "259 Active-program courses still without SLOs."
      },
      {
@@ -25094,6 +25103,12 @@
     "cor_url": "https://catalog.cccd.edu/coastline/",
     "cor_system": "courseleaf",
     "source": "the host of its own outcomes read, kb/course_outcomes/cccd/read_38508963773_p1of2.json"
+   },
+   {
+    "college": "College of San Mateo",
+    "cor_url": "https://www.collegeofsanmateo.edu/articulation/outlines.asp",
+    "cor_system": "other",
+    "source": "the host of its own outcomes read, kb/course_outcomes/san_mateo/read_49139639721_p1of2.json"
    },
    {
     "college": "College of the Desert",
