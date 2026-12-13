@@ -196,7 +196,7 @@ reader hold; rereads by district: 2 colleges sent a free capture). One session: 
 `program_requirement_records` (19,421 rows, none checked at these colleges) ranks colleges by their newest
 `loaded_at`: Merritt College (81 rows) and Columbia College (82 rows) were both loaded whole on Oct 16 and not since.
 Captures 49086069096 (`claude/s803n-capture-merritt`) and 49086071106 (`claude/s803n-capture-columbia`) started at
-08:15Z with `extract=0`: no model call, $0. Both were still reading pages when this section was first pushed; neither preview was read: outcome not recorded.
+08:15Z with `extract=0`: no model call, $0. Columbia's finished at 08:23Z: 101 of 101 pages answered, 82 of 82 programs with a course list found, and its preview lists nothing to read (82 filed records kept, none moved), so no read was sent and the college ranks lower in the rotation. Merritt's capture was still on its Capture step at 09:02Z, 47 minutes in; its preview was not read: outcome not recorded.
 
 **San Jose City 18738's refused read is explained** (`hunt-programs-sjcc-18738-only-refused-s796n`). The program
 stands refused on `main`, and its page reached the Dec 12 capture by a site pin that did not bind. A staged read holds
@@ -230,7 +230,7 @@ reread, any outline run (Sam's Dec 10 reader hold), and 158 of the 161 hunt rech
 
 | Row | What | Owner | Recheck |
 |---|---|---|---|
-| `hunt-programs-rotation-captures-merritt-columbia-s803n` (new) | two free captures on the rotation; previews to read | The CPL queue (nightly) | Dec 13 |
+| `hunt-programs-rotation-captures-merritt-columbia-s803n` (new) | Columbia read: nothing to read; Merritt's capture still running at 09:02Z | The CPL queue (nightly) | Dec 13 |
 | `hunt-programs-sjcc-18738-only-refused-s796n` | explained; a matcher change is left | Sky (Programs) | Dec 20 |
 | `hunt-programs-job4-item2-filed-not-live` | recounted at 08:18Z; nothing new to load | The CPL queue (nightly) | Dec 20 |
 | `hunt-programs-mission-2026-27` (dropped) | the saved address is the 2026-27 catalog (read 49086451315) | none | none |
@@ -248,7 +248,7 @@ rule-checked or its pin bound. Read the preview's site_pins entry before sending
 Jose City 18738)."
 
 Mode: single (0 PRs to land, 161 hunt rows due, 2 rotation captures sent). Serving model: not measured: no get_session;
-configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 08:12 UTC to the close. Collected: 0/0 rows;
+configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 08:12-09:08 UTC. Collected: 0/0 rows;
 outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 1, updated 3, dropped 1.
 
 Let go: no PR subscription, check-in or artifact watch was taken. The queue lock is released at the end.

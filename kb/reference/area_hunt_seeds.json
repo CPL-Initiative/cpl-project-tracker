@@ -5829,16 +5829,16 @@
    "kind": "programs_unlanded_branch",
    "college": null,
    "source": "Free captures 49086069096 (Merritt College, claude/s803n-capture-merritt) and 49086071106 (Columbia College, claude/s803n-capture-columbia), dispatched 08:15Z on 2026-12-13 with extract=0",
-   "reason": "Rereads by district, oldest read first. A live read at 08:14Z of program_requirement_records (newest loaded_at per college) put Merritt College (81 rows, all loaded 2026-10-16) and Columbia College (82 rows, all loaded 2026-10-16) first. The 08:12Z firing of Dec 13 (S803n) sent each one free capture, no extraction and no model call; both were still reading pages when the firing closed, so neither preview was read: outcome not recorded. Each branch holds, or will hold, capture_preview.json alone and must not be landed as a capture. Next: read each preview's would_extract; read each listed row's live checks before any reread (Allan Hancock, Dec 13); a paid read on a sibling branch with sources_from= the capture and only= the listed keys whose coverage is no lower than was_coverage; keep-better; then step=load for new programs and step=reread for the kept rereads. The next in the rotation by the same read: Cañada College (70 rows, newest 2026-10-19), Oxnard College (118, 2026-10-21), Imperial Valley College (125, 2026-10-21).",
+   "reason": "Rereads by district, oldest read first. A live read at 08:14Z of program_requirement_records (newest loaded_at per college) put Merritt College (81 rows, all loaded 2026-10-16) and Columbia College (82 rows, all loaded 2026-10-16) first. The 08:12Z firing of Dec 13 (S803n) sent each one free capture, no extraction and no model call; both were still reading pages when the firing closed, so neither preview was read: outcome not recorded. Each branch holds, or will hold, capture_preview.json alone and must not be landed as a capture. Next: read each preview's would_extract; read each listed row's live checks before any reread (Allan Hancock, Dec 13); a paid read on a sibling branch with sources_from= the capture and only= the listed keys whose coverage is no lower than was_coverage; keep-better; then step=load for new programs and step=reread for the kept rereads. The next in the rotation by the same read: Cañada College (70 rows, newest 2026-10-19), Oxnard College (118, 2026-10-21), Imperial Valley College (125, 2026-10-21). Update, the same firing at 09:02Z: Columbia's capture finished (08:23Z): 101 of 101 pages answered, 82 of 82 programs with a course list found, would_extract lists none (82 kept, none moved, no hold), so nothing is read and Columbia needs no further step. Merritt's capture was still on its Capture step, 47 minutes in; whether it is slow or stuck was not determined. Next firing: read Merritt's run and preview; a run that ended red or timed out is a failed read, rechecked the next night, never sent twice the same night.",
    "examples": [
     "Merritt College: 81 live rows, oldest and newest loaded_at 2026-10-16; summary.json names 83 programs, 81 extracted",
     "Columbia College: 82 live rows, oldest and newest loaded_at 2026-10-16; summary.json names 83 programs, 82 extracted",
-    "runs 49086069096 and 49086071106: step Capture in progress at 08:20Z"
+    "Columbia capture_preview.json (run 49086071106): would_extract programs 0, kept 82; Merritt run 49086069096: step Capture in progress at 09:02Z"
    ],
    "owner": "The CPL queue (nightly)",
    "frees": {
-    "n": 2,
-    "what": "colleges' rereads (163 rows read on 2026-10-16)"
+    "n": 1,
+    "what": "college's rereads (Merritt, 81 rows read on 2026-10-16)"
    },
    "leaves_when": "each preview is read and its listed programs are read and loaded, or recorded as no gain",
    "actions": [
