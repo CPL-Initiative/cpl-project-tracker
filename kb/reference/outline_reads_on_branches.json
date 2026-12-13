@@ -93,6 +93,15 @@
    "slugs": "college_of_san_mateo"
   },
   {
+   "path": "kb/course_outcomes/san_mateo/read_49139639721_p2of2.json",
+   "at": "2026-12-13T17:52:39Z",
+   "wanted": 418,
+   "slice": 209,
+   "trial": false,
+   "branch": "claude/slo-college_of_san_mateo",
+   "slugs": "college_of_san_mateo"
+  },
+  {
    "path": "kb/course_outcomes/trial_48627858195/read.json",
    "at": "2026-12-10T19:28:39Z",
    "wanted": 406,
@@ -118,6 +127,15 @@
    "trial": true,
    "branch": "claude/s791-trial-cuyamaca",
    "slugs": "cuyamaca"
+  },
+  {
+   "path": "kb/course_outcomes/sierra/read_49139636265_p1of2.json",
+   "at": "2026-12-13T17:47:38Z",
+   "wanted": 769,
+   "slice": 385,
+   "trial": false,
+   "branch": "claude/slo-sierra",
+   "slugs": "sierra"
   },
   {
    "path": "kb/course_outcomes/trial_48627014345/read.json",
