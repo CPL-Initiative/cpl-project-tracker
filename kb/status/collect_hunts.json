@@ -7,7 +7,7 @@
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
-   "colleges": 6,
+   "colleges": 7,
    "courses": 30785,
    "credentials": 881,
    "other": 4755,
@@ -63,7 +63,7 @@
     "frees": 251
    },
    "programs_old_edition": {
-    "rows": 2,
+    "rows": 1,
     "frees": 235
    },
    "count_fix": {
@@ -247,8 +247,8 @@
     "frees": 4
    },
    "programs_unlanded_branch": {
-    "rows": 2,
-    "frees": 4
+    "rows": 3,
+    "frees": 5
    },
    "registry_row_owed": {
     "rows": 1,
@@ -2111,7 +2111,7 @@
    ],
    "found_on": "2026-12-09",
    "recheck_on": "2026-12-14",
-   "recheck_note": "S786n, 2026-12-09 (the 10:12Z firing): rechecked and retired three more (the De Anza re-key apply, the Exhibits-tab rule of Nov 19 and PR #4293's open handoff); Imperial Valley 38186 is read and stays as a reader item. 101 rows carried a recheck date of Dec 10 or earlier at this firing's start; the rest were not rechecked: outcome not recorded. S794n, 2026-12-11 (the 09:12Z firing): 113 rows carried a recheck date of Dec 11 or earlier at this firing's start (programs 56, courses 25, credentials 8, sierra 6, skyview 4, exhibits 4, library 4, subjects 3, common CRs 2, sign-in 1). It rechecked one (hunt-courses-elumen-guest-calbright, moved to Dec 14); the rest were not rechecked: outcome not recorded. S796n, 2026-12-12 (the 06:12Z firing): 147 rows carried a recheck date of Dec 12 or earlier at this firing's start. It rechecked nine (this row, the Chaffey load, the COR wave receipts, the four City College of San Francisco outline rows, the collection-steps row and the Calbright apply inside it) and moved each to Dec 13; the rest were not rechecked: outcome not recorded.",
+   "recheck_note": "S786n, 2026-12-09 (the 10:12Z firing): rechecked and retired three more (the De Anza re-key apply, the Exhibits-tab rule of Nov 19 and PR #4293's open handoff); Imperial Valley 38186 is read and stays as a reader item. 101 rows carried a recheck date of Dec 10 or earlier at this firing's start; the rest were not rechecked: outcome not recorded. S794n, 2026-12-11 (the 09:12Z firing): 113 rows carried a recheck date of Dec 11 or earlier at this firing's start (programs 56, courses 25, credentials 8, sierra 6, skyview 4, exhibits 4, library 4, subjects 3, common CRs 2, sign-in 1). It rechecked one (hunt-courses-elumen-guest-calbright, moved to Dec 14); the rest were not rechecked: outcome not recorded. S796n, 2026-12-12 (the 06:12Z firing): 147 rows carried a recheck date of Dec 12 or earlier at this firing's start. It rechecked nine (this row, the Chaffey load, the COR wave receipts, the four City College of San Francisco outline rows, the collection-steps row and the Calbright apply inside it) and moved each to Dec 13; the rest were not rechecked: outcome not recorded. S803n, 2026-12-13 (the 08:12Z firing): 161 rows carried a recheck date of Dec 13 or earlier at this firing's start. It rechecked three on evidence (San Jose City 18738's refused read, explained; the filed-not-live recount, nothing new to load; Mission's catalog edition, confirmed and dropped); the rest were not rechecked: outcome not recorded.",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 163,
@@ -3910,7 +3910,7 @@
    "kind": "programs_filed_not_live",
    "college": "Statewide",
    "source": "The committed record files on main (kb/program_requirements_college/<college>/records/<control number>.json) against public.program_requirement_records",
-   "reason": "Sam said yes on 2026-12-02 (7:22 AM PT, relayed by COBIx; handoff 764, item 3d) to loading the programs still offered (Active, Active - Teachout Only, Approved; Sam, 2026-12-06 5:14 AM PT: \"Active\" in his yes means a program the college still offers, not the COCI status; inactive or historical programs do not load) that hold a committed record file and no live row, at low confidence with a flag, add-only with a stated maximum. The workflow's own step=load is that loader: it inserts a record with no live row and never touches a row already there. Loaded so far: 49 at four colleges on 2026-12-06 (the 09:12Z firing, #4246; 30 Active, 17 Active - Teachout Only, 2 Approved, the keep-or-remove question is with Sam) and 23 Active at 14 colleges (the 10:12Z firing, receipt kb/receipts/program_requirement_records_filed_not_live_active_s776n_2026-12-06.json; 19,316 to 19,339 live). Every college is now listed by control number: the other 43 colleges hold 82 record files with no live row, and the receipt names each by class. Still filed and not live, and why: (a) 11 Active records at six colleges whose load would also post a non-Active record, because step=load takes no status filter (Clovis 42839; Lassen 43938; Los Angeles Southwest 02877 19186 24277 33868; Ohlone 37693; San Diego Mesa 31695; Shasta 18146 18147 18152); (b) 1 Active record absent from its college's newest capture that places none of its listed courses (Monterey Peninsula 40936); (c) 18 non-Active records, 14 Active - Teachout Only and 4 Approved, outside Sam's yes (Calbright Credit 44719; Clovis 33496; Coalinga 07610; Contra Costa 33756; Lassen 09316 17742 31178 44495; Los Angeles Southwest 18903; Mendocino 36788; Mt. San Jacinto 04404 04405 08688; Ohlone 22195; San Diego Mesa 18270; Shasta 39382; Solano 06541 20992); (d) Los Angeles Valley 8 (3 Active, 5 Teachout) and College of the Desert 28 (23 Active, 5 Approved; behind its robots hold, not decided here). The 29 records the loader itself leaves out have their own rows (hunt-programs-filed-not-live-places-none, hunt-programs-filed-not-live-error-records). The option is built: #4249 gives step=load an only= input that posts the control numbers it is handed and refuses a key it cannot post (a second reader's verdict: merge and apply; COBIx: No blockers on a3f32678). The 11 records of (a) load by six dispatches listed on hunt-programs-load-dispatch-refused-s776n; (b) Monterey Peninsula 40936 stays held: the college's fresh capture of 2026-12-06 reads it not_found, and COBIx's note 4 on #4252 keeps it out of the load until its filed record is shown to place its courses. Next after those: Los Angeles Valley's 3 Active records. Update, the 12:12Z firing of 2026-12-06: class (a)'s 11 Active records are live (the only= loads, receipt kb/receipts/program_requirement_records_only_loads_s776n_2026-12-06.json; 19,339 to 19,352 with Saddleback 38813 and San Jose City 22225). Update, S776 of 2026-12-06 (Sam's ruling of 5:14 AM PT, relayed by COBIx): the Active-only filter of COBIx's note 3 on #4246 is dropped; every filed-not-live load takes Active, Active - Teachout Only and Approved. The 19 non-Active records #4246 loaded stay. Class (c)'s 18 (14 Active - Teachout Only, 4 Approved) are live by twelve add-only only= loads (receipt kb/receipts/program_requirement_records_filed_not_live_all_statuses_s776_2026-12-06.json; 19,355 to 19,373). Next: Los Angeles Valley's 8 (3 Active, 5 Teachout, one load) and College of the Desert's 28 once its robots hold lifts, every status together. Update, the 06:12Z firing of 2026-12-07: Los Angeles Valley's 8 are live (3 Active, 5 Active - Teachout Only; load 47762529422 with only=, receipt kb/receipts/program_requirement_records_filed_not_live_los_angeles_valley_s776n_2026-12-07.json; 19,373 to 19,381). A recount of every college (committed files against live rows, then a local load_rows) shows the files exceed the rows by 77 at 23 colleges, by count: College of the Desert's 28, which a load would post (robots hold), Monterey Peninsula 40936 (held), and records the loader itself leaves out, 53 at 22 colleges (45 place none of their listed courses, 5 at Merced read from a refused tab, 3 extraction errors; 5 of the 53 hold a row from an earlier load), which keep their own rows. Next: College of the Desert's 28 once its robots hold lifts.",
+   "reason": "Sam said yes on 2026-12-02 (7:22 AM PT, relayed by COBIx; handoff 764, item 3d) to loading the programs still offered (Active, Active - Teachout Only, Approved; Sam, 2026-12-06 5:14 AM PT: \"Active\" in his yes means a program the college still offers, not the COCI status; inactive or historical programs do not load) that hold a committed record file and no live row, at low confidence with a flag, add-only with a stated maximum. The workflow's own step=load is that loader: it inserts a record with no live row and never touches a row already there. Loaded so far: 49 at four colleges on 2026-12-06 (the 09:12Z firing, #4246; 30 Active, 17 Active - Teachout Only, 2 Approved, the keep-or-remove question is with Sam) and 23 Active at 14 colleges (the 10:12Z firing, receipt kb/receipts/program_requirement_records_filed_not_live_active_s776n_2026-12-06.json; 19,316 to 19,339 live). Every college is now listed by control number: the other 43 colleges hold 82 record files with no live row, and the receipt names each by class. Still filed and not live, and why: (a) 11 Active records at six colleges whose load would also post a non-Active record, because step=load takes no status filter (Clovis 42839; Lassen 43938; Los Angeles Southwest 02877 19186 24277 33868; Ohlone 37693; San Diego Mesa 31695; Shasta 18146 18147 18152); (b) 1 Active record absent from its college's newest capture that places none of its listed courses (Monterey Peninsula 40936); (c) 18 non-Active records, 14 Active - Teachout Only and 4 Approved, outside Sam's yes (Calbright Credit 44719; Clovis 33496; Coalinga 07610; Contra Costa 33756; Lassen 09316 17742 31178 44495; Los Angeles Southwest 18903; Mendocino 36788; Mt. San Jacinto 04404 04405 08688; Ohlone 22195; San Diego Mesa 18270; Shasta 39382; Solano 06541 20992); (d) Los Angeles Valley 8 (3 Active, 5 Teachout) and College of the Desert 28 (23 Active, 5 Approved; behind its robots hold, not decided here). The 29 records the loader itself leaves out have their own rows (hunt-programs-filed-not-live-places-none, hunt-programs-filed-not-live-error-records). The option is built: #4249 gives step=load an only= input that posts the control numbers it is handed and refuses a key it cannot post (a second reader's verdict: merge and apply; COBIx: No blockers on a3f32678). The 11 records of (a) load by six dispatches listed on hunt-programs-load-dispatch-refused-s776n; (b) Monterey Peninsula 40936 stays held: the college's fresh capture of 2026-12-06 reads it not_found, and COBIx's note 4 on #4252 keeps it out of the load until its filed record is shown to place its courses. Next after those: Los Angeles Valley's 3 Active records. Update, the 12:12Z firing of 2026-12-06: class (a)'s 11 Active records are live (the only= loads, receipt kb/receipts/program_requirement_records_only_loads_s776n_2026-12-06.json; 19,339 to 19,352 with Saddleback 38813 and San Jose City 22225). Update, S776 of 2026-12-06 (Sam's ruling of 5:14 AM PT, relayed by COBIx): the Active-only filter of COBIx's note 3 on #4246 is dropped; every filed-not-live load takes Active, Active - Teachout Only and Approved. The 19 non-Active records #4246 loaded stay. Class (c)'s 18 (14 Active - Teachout Only, 4 Approved) are live by twelve add-only only= loads (receipt kb/receipts/program_requirement_records_filed_not_live_all_statuses_s776_2026-12-06.json; 19,355 to 19,373). Next: Los Angeles Valley's 8 (3 Active, 5 Teachout, one load) and College of the Desert's 28 once its robots hold lifts, every status together. Update, the 06:12Z firing of 2026-12-07: Los Angeles Valley's 8 are live (3 Active, 5 Active - Teachout Only; load 47762529422 with only=, receipt kb/receipts/program_requirement_records_filed_not_live_los_angeles_valley_s776n_2026-12-07.json; 19,373 to 19,381). A recount of every college (committed files against live rows, then a local load_rows) shows the files exceed the rows by 77 at 23 colleges, by count: College of the Desert's 28, which a load would post (robots hold), Monterey Peninsula 40936 (held), and records the loader itself leaves out, 53 at 22 colleges (45 place none of their listed courses, 5 at Merced read from a refused tab, 3 extraction errors; 5 of the 53 hold a row from an earlier load), which keep their own rows. Next: College of the Desert's 28 once its robots hold lifts. Recount, the 08:12Z firing of 2026-12-13 (S803n): committed record files against a live read at 08:18Z (19,421 rows, 118 colleges), then a local load_rows: 78 files at 23 colleges hold no live row. A load would post 29 of them: College of the Desert's 28 (robots hold) and Monterey Peninsula 40936 (held, COBIx's note 4 on #4252). The loader leaves out the other 49: 45 place none of their listed courses, 3 extraction errors (Los Angeles Pierce 45035, Santa Rosa 37016, West Valley 35588) and Merced 40858 (a refused tab). Nothing new is filed and loadable, so no load ran.",
    "examples": [
     "Loaded 2026-12-06 by S776, the status filter dropped: Lassen 09316 17742 44495 (Approved) and 31178 (Teachout); Mt. San Jacinto 04404 04405 08688 (Teachout); Calbright Credit 44719 (Approved)",
     "Next, all statuses in one load: Los Angeles Valley 8 (3 Active, 5 Teachout)",
@@ -3918,7 +3918,7 @@
    ],
    "found_on": "2026-12-06",
    "owner": "The CPL queue (nightly)",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-20",
    "frees": {
     "n": 28,
     "what": "Programs still offered, filed and not live, that a load would post: College of the Desert 28 (robots hold); Monterey Peninsula 40936 stays held by COBIx's note 4 on #4252"
@@ -8458,13 +8458,13 @@
    "college": "San Jose City College",
    "pillar": "Collect",
    "source": "Free capture 48962228200 and read 48965148021 (2026-12-12, claude/s796n-lookup-sanjosecity) of catalog.sjcc.edu",
-   "reason": "The capture's preview listed one program to read: 18738 Residential Carpentry Technology, a certificate with no record, on the page residential-carpentry-technology-certificate-achievement-level-1 at coverage 0.25 (not found before). Read 48965148021 (only=18738, sources_from the capture) ended red at the pricing step: 'only= refused: 18738 has no text in the capture (not_found)'. It spent nothing and filed nothing. The preview and the staged capture disagree about 18738 and the difference was not traced, so the read was not sent again. The capture answered 214 of 226 listed pages. It leaves when the difference is explained and 18738 is read from its page and loaded, or carries a recorded reason.",
+   "reason": "The capture's preview listed one program to read: 18738 Residential Carpentry Technology, a certificate with no record, on the page residential-carpentry-technology-certificate-achievement-level-1 at coverage 0.25 (not found before). Read 48965148021 (only=18738, sources_from the capture) ended red at the pricing step: 'only= refused: 18738 has no text in the capture (not_found)'. It spent nothing and filed nothing. The preview and the staged capture disagree about 18738 and the difference was not traced, so the read was not sent again. The capture answered 214 of 226 listed pages. It leaves when the difference is explained and 18738 is read from its page and loaded, or carries a recorded reason. Explained by the 08:12Z firing of Dec 13 (S803n), from the code and the filed preview, no page loaded: 18738 stands refused on main (RC.refused_standing names 18738 and 46067), and its page reached the capture by a site pin that did not bind (capture_preview.json site_pins: 'the pinned page's heading does not print the program's title, or prints another award'). A staged read holds the text of a refused program whose page is neither rule-checked nor pinned (stage_held), so the price step saw no text and refused only=18738; the fresh capture's preview lists it because that hold applies only to a staged read. The pin fails on the page title's opening words: rule A's heading_line returns -1 for 'Construction technology: Residential Carpentry Technology - Certificate of Achievement Level 1' and 0 for the same line without 'Construction technology: ' (run locally at 08:19Z). No read was sent. What is left is a matcher change (a CourseLeaf page title that opens with its department and a colon), with a self-recall test on San Jose City's filed sources and a second reader, then a free capture and a read of 18738; the page names 1 of its 4 listed courses (coverage 0.25), so the record would load at low confidence.",
    "examples": [
     "capture_preview.json would_extract.list: 18738, url https://catalog.sjcc.edu/degrees-certificates/construction-technology/residential-carpentry-technology-certificate-achievement-level-1/, coverage 0.25, was_method not_found",
     "run 48965148021: 'San Jose City College: estimate $0.00 for 0 programs ...; only= refused: 18738 has no text in the capture (not_found)'",
     "pages_read 214 of pages_listed 226"
    ],
-   "owner": "The CPL queue (nightly)",
+   "owner": "COBI (Programs)",
    "frees": {
     "n": 1,
     "what": "program"
@@ -8480,7 +8480,7 @@
    ],
    "from": "S796n night run, the 10:12Z firing of 2026-12-12",
    "found_on": "2026-12-12",
-   "recheck_on": "2026-12-13"
+   "recheck_on": "2026-12-20"
   },
   {
    "kind": "outline_by_hand",
@@ -8798,6 +8798,36 @@
   },
   {
    "area": "programs",
+   "id": "hunt-programs-rotation-captures-merritt-columbia-s803n",
+   "key": "hunt-programs-rotation-captures-merritt-columbia-s803n",
+   "kind": "programs_unlanded_branch",
+   "college": "Statewide",
+   "source": "Free captures 49086069096 (Merritt College, claude/s803n-capture-merritt) and 49086071106 (Columbia College, claude/s803n-capture-columbia), dispatched 08:15Z on 2026-12-13 with extract=0",
+   "reason": "Rereads by district, oldest read first. A live read at 08:14Z of program_requirement_records (newest loaded_at per college) put Merritt College (81 rows, all loaded 2026-10-16) and Columbia College (82 rows, all loaded 2026-10-16) first. The 08:12Z firing of Dec 13 (S803n) sent each one free capture, no extraction and no model call; both were still reading pages when the firing closed, so neither preview was read: outcome not recorded. Each branch holds, or will hold, capture_preview.json alone and must not be landed as a capture. Next: read each preview's would_extract; read each listed row's live checks before any reread (Allan Hancock, Dec 13); a paid read on a sibling branch with sources_from= the capture and only= the listed keys whose coverage is no lower than was_coverage; keep-better; then step=load for new programs and step=reread for the kept rereads. The next in the rotation by the same read: Cañada College (70 rows, newest 2026-10-19), Oxnard College (118, 2026-10-21), Imperial Valley College (125, 2026-10-21). Update, the same firing at 09:02Z: Columbia's capture finished (08:23Z): 101 of 101 pages answered, 82 of 82 programs with a course list found, would_extract lists none (82 kept, none moved, no hold), so nothing is read and Columbia needs no further step. Merritt's capture was still on its Capture step, 47 minutes in; whether it is slow or stuck was not determined. Next firing: read Merritt's run and preview; a run that ended red or timed out is a failed read, rechecked the next night, never sent twice the same night.",
+   "examples": [
+    "Merritt College: 81 live rows, oldest and newest loaded_at 2026-10-16; summary.json names 83 programs, 81 extracted",
+    "Columbia College: 82 live rows, oldest and newest loaded_at 2026-10-16; summary.json names 83 programs, 82 extracted",
+    "Columbia capture_preview.json (run 49086071106): would_extract programs 0, kept 82; Merritt run 49086069096: step Capture in progress at 09:02Z"
+   ],
+   "owner": "The CPL queue (nightly)",
+   "frees": {
+    "n": 1,
+    "what": "college's rereads (Merritt, 81 rows read on 2026-10-16)"
+   },
+   "leaves_when": "each preview is read and its listed programs are read and loaded, or recorded as no gain",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S803n night run, the 08:12Z firing of 2026-12-13",
+   "found_on": "2026-12-13",
+   "recheck_on": "2026-12-13"
+  },
+  {
+   "area": "programs",
    "id": "hunt-queue-0712z-firing-left-no-record-2026-12-11",
    "kind": "run_left_no_record",
    "college": "Statewide",
@@ -8933,35 +8963,6 @@
    "pillar": "Collect",
    "from": "Sky, S785 (#4418, COBIx's blocker)",
    "leaves_when": "a CourseLeaf API read of Citrus SLOs succeeds, or Sam resolves it"
-  },
-  {
-   "area": "programs",
-   "id": "hunt-programs-mission-2026-27",
-   "key": "hunt-programs-mission-2026-27",
-   "kind": "programs_old_edition",
-   "college": "Mission College",
-   "source": "The 2026-27 catalog link",
-   "reason": "The saved address (its path says 24-25) was read from a runner on 2026-12-04 (capture 47280882512): it lists 120 program pages, and the pages of programs revised this year end -2026fa, so it serves fall 2026 programs and is not the 2024-25 edition. The capture's year label (2026-2027) comes from the registry, not the page, and the sandbox proxy refuses both Mission hosts, so whether a separate 2026-27 address exists is unchecked. Five programs were read from it and loaded (run 47296654382, load 47298540374): 06305 and 41325 now from their own A.S. pages, 06325, 18067 and 43968 new. It leaves when a person or a runner read confirms the address is the current catalog's, or names the 2026-27 link",
-   "examples": [
-    "capture 47280882512: 120 program pages listed, 111 of 124 programs found",
-    "06305 Graphic Design A.S.: graphic-design-as-2026fa (28 of 28 listed courses placed)",
-    "41325 Culinary Arts A.S.: culinary-arts-as-2026fa (23 of 23 placed)"
-   ],
-   "found_on": "2026-12-02",
-   "owner": "The CPL queue (nightly)",
-   "recheck_on": "2026-12-11",
-   "frees": {
-    "n": 0,
-    "what": "programs (not counted)"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
   },
   {
    "area": "skyview",
