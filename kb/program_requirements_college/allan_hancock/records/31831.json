@@ -9,7 +9,7 @@
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 11295,
+  "input_tokens": 11336,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 11295,
-    "output_tokens": 3447,
+    "input_tokens": 11336,
+    "output_tokens": 3097,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,57 +30,44 @@
     "model": null
    }
   ],
-  "output_tokens": 3447,
+  "output_tokens": 3097,
   "output_tokens_details": {
-   "thinking_tokens": 1122
+   "thinking_tokens": 912
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.11412,
- "ms": 26695,
- "seconds": 27.2,
+ "cost_usd": 0.10728,
+ "ms": 23841,
+ "seconds": 24.0,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 26,
+   "placed": 27,
    "listed": 27,
-   "share": 0.963,
-   "missing": [
-    "ENGL102"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "ENGLC1002",
+     "listed": "ENGL102",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 10,
+   "count": 1,
    "codes": [
-    "ANTH105",
-    "ENGL117",
-    "ENGLC1002",
-    "ES135",
-    "ES139",
-    "ES148",
-    "ES150",
-    "ES151",
-    "ES152",
-    "ES153"
+    "ENGL117"
    ],
    "flagged": [
-    "ANTH105",
-    "ENGL117",
-    "ENGLC1002",
-    "ES135",
-    "ES139",
-    "ES148",
-    "ES150",
-    "ES151",
-    "ES152",
-    "ES153"
+    "ENGL117"
    ],
    "pass": true
   },
@@ -182,7 +169,7 @@
   },
   "blocks": [
    {
-    "name": "Required core courses (6 units):",
+    "name": "Required core courses",
     "rule": "all",
     "minimum": null,
     "option_group": null,
@@ -208,7 +195,7 @@
     ]
    },
    {
-    "name": "List A - select two courses from the following (6 units):",
+    "name": "List A - select two courses from the following",
     "rule": "choose_courses",
     "minimum": 2,
     "option_group": null,
@@ -248,7 +235,7 @@
     ]
    },
    {
-    "name": "List B - select one course from the following (3 units):",
+    "name": "List B - select one course from the following",
     "rule": "choose_courses",
     "minimum": 1,
     "option_group": null,
@@ -257,6 +244,13 @@
      "max": 3
     },
     "courses": [
+     {
+      "code": "ENGL 105",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
      {
       "code": "ENGL 106",
       "units": 3,
@@ -279,29 +273,10 @@
       "catalog_addition": false
      },
      {
-      "code": "ENGL 105",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "ANTH 105",
-        "units": 3,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
       "code": "ENGL 135",
       "units": 3,
       "units_max": null,
-      "alternatives": [
-       {
-        "code": "ES 135",
-        "units": 3,
-        "catalog_addition": true
-       }
-      ],
+      "alternatives": [],
       "catalog_addition": false
      },
      {
@@ -321,7 +296,7 @@
     ]
    },
    {
-    "name": "List C - select two courses from the following (6 units):",
+    "name": "List C - select two courses from the following",
     "rule": "choose_courses",
     "minimum": 2,
     "option_group": null,
@@ -380,7 +355,49 @@
       "catalog_addition": false
      },
      {
+      "code": "ENGL 139",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
       "code": "ENGL 140",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL 148",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL 150",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL 151",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL 152",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL 153",
       "units": 3,
       "units_max": null,
       "alternatives": [],
@@ -391,84 +408,6 @@
       "units": 3,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ENGL 139",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "ES 139",
-        "units": 3,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "ENGL 148",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "ES 148",
-        "units": 3,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "ENGL 150",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "ES 150",
-        "units": 3,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "ENGL 151",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "ES 151",
-        "units": 3,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "ENGL 152",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "ES 152",
-        "units": 3,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "ENGL 153",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "ES 153",
-        "units": 3,
-        "catalog_addition": true
-       }
-      ],
       "catalog_addition": false
      }
     ]
@@ -482,13 +421,15 @@
    }
   ],
   "notes": [
-   "Cross-listed courses printed as '( same as ANTH/ES ... )' are recorded as alternatives of the ENGL course with catalog_addition true; the ANTH/ES codes carry no printed units of their own (3 assumed from the shared row).",
-   "ENGL 151 matches closed-list entry 'ENGL151'.",
-   "GE heading prints 28.0 units while the text states Cal-GETC is 34 units; ge_units records 34. The 28 appears to reflect 6 units double counted between major and GE.",
-   "Electives 11.0 ('Complete additional CSU transferable courses as needed to achieve 60 units required for the degree: 11 units') recorded as degree_elective_units; 21 + 11 + 28 = 60.",
-   "Suggested Course Sequence lists ENGL C1000 as a GE course and totals 56.0-63.0; not used as a requirement.",
-   "Several catalog course titles differ from closed-list titles (e.g., ENGL 135 'Poetry for the People’s Liberation Movements', ENGL 150 'Asian American Literature')."
+   "ENGL 151 is matched to the closed-list entry 'ENGL151' (printed without a space, units not stored); treated as the same course.",
+   "The page prints Cal-GETC as 34 units, but the General Education row in the requirements shows 28.0, apparently 34 minus the 6 units that may be double counted with the major; ge_units records the 34 printed for Cal-GETC.",
+   "Electives (11 units, 'additional CSU transferable courses as needed to achieve 60 units') are counted toward the 60-unit degree total outside the 21-unit major; recorded in degree_elective_units.",
+   "Cross-listings printed as 'same as' (ANTH 105, ES 135, ES 139, ES 148, ES 150, ES 151, ES 152, ES 153) are not recorded as alternatives.",
+   "Several course titles on the page differ from the closed list titles (e.g., ENGL 135 'Poetry for the People's Liberation Movements', ENGL 150 'Asian American Literature'); codes match.",
+   "The Suggested Course Sequence lists ENGL C1000 as GE and totals 56.0-63.0; it was not used for blocks.",
+   "Some outcome lines are prefixed by the lead-in 'The graduate of the Associate in Arts for Transfer in English will:', which was omitted."
   ]
  },
- "extracted_run": "38843474519"
+ "extracted_run": "48968299341",
+ "catalog_year": "2026-2027"
 }

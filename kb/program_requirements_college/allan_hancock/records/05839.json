@@ -9,7 +9,7 @@
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 10668,
+  "input_tokens": 10688,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 10668,
-    "output_tokens": 2450,
+    "input_tokens": 10688,
+    "output_tokens": 2630,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,43 +30,48 @@
     "model": null
    }
   ],
-  "output_tokens": 2450,
+  "output_tokens": 2630,
   "output_tokens_details": {
-   "thinking_tokens": 640
+   "thinking_tokens": 796
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.09167,
- "ms": 18671,
- "seconds": 19.5,
+ "cost_usd": 0.09535,
+ "ms": 19126,
+ "seconds": 19.8,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 21,
+   "placed": 23,
    "listed": 23,
-   "share": 0.913,
-   "missing": [
-    "MATH181",
-    "MATH182"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "MATHC2210",
+     "listed": "MATH181",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "MATHC2220",
+     "listed": "MATH182",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 3,
+   "count": 1,
    "codes": [
-    "MATHC2210",
-    "MATHC2220",
     "VEN125"
    ],
    "flagged": [
-    "MATHC2210",
-    "MATHC2220",
     "VEN125"
    ],
    "pass": true
@@ -153,7 +158,7 @@
   },
   "blocks": [
    {
-    "name": "Required core courses (14 units)",
+    "name": "Required core courses (14 units):",
     "rule": "all",
     "minimum": null,
     "option_group": null,
@@ -200,7 +205,7 @@
     ]
    },
    {
-    "name": "Plus a minimum of 8 units selected from the following",
+    "name": "Plus a minimum of 8 units selected from the following:",
     "rule": "choose_units",
     "minimum": 8,
     "option_group": null,
@@ -346,20 +351,21 @@
   "missing_explained": [
    {
     "code": "MATH 181",
-    "why": "not in the text; catalog lists MATH C2210 instead"
+    "why": "not in the text; catalog lists MATH C2210 Calculus I instead (likely renumbered)"
    },
    {
     "code": "MATH 182",
-    "why": "not in the text; catalog lists MATH C2220 instead"
+    "why": "not in the text; catalog lists MATH C2220 Calculus II instead (likely renumbered)"
    }
   ],
   "notes": [
-   "Catalog prints BUS 121 (same as ECON 121) and ECON 121 (same as BUS 121) as two separate rows of the cross-listed course; recorded once as BUS 121 with ECON 121 as alternative.",
-   "AG 125 printed as 'same as VEN 125' and AG 126 as 'same as VEN 126'; VEN cross-lists recorded as alternatives (VEN 125 not in closed list).",
-   "The Suggested Course Sequence prints 'Total : 64.5- 69.0' including GE and electives; this is a sample sequence total, not a stated award total, so degree_total left null. Reviewer may check.",
-   "General Education section names AHC GE or Cal-GETC pathways without units.",
-   "MATH C2210/C2220 appear to replace closed-list MATH 181/182 (Calculus 1/2)."
+   "Catalog prints BUS 121 (same as ECON 121) and ECON 121 (same as BUS 121) as two separate rows; recorded once as BUS 121 with ECON 121 as alternative.",
+   "AG 125 printed as 'same as VEN 125' and AG 126 as 'same as VEN 126'; cross-listed codes recorded as alternatives. VEN 125 is not in the closed list.",
+   "The Suggested Course Sequence prints 'Total : 64.5- 69.0' including GE and electives; this is a sample plan total, not recorded as degree_total. Reviewer may wish to check.",
+   "GE: students may follow AHC GE or Cal-GETC; no GE unit total printed.",
+   "Major total of 22 units stated: 'A major of 22 units is required for the degree.' and 'Total : 22.0'."
   ]
  },
- "extracted_run": "38843474519"
+ "extracted_run": "48968299341",
+ "catalog_year": "2026-2027"
 }

@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 10108,
-    "output_tokens": 1694,
+    "output_tokens": 1648,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,43 +30,46 @@
     "model": null
    }
   ],
-  "output_tokens": 1694,
+  "output_tokens": 1648,
   "output_tokens_details": {
-   "thinking_tokens": 529
+   "thinking_tokens": 468
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.07431,
- "ms": 13199,
- "seconds": 13.7,
+ "cost_usd": 0.07339,
+ "ms": 13653,
+ "seconds": 13.8,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 4,
+   "placed": 6,
    "listed": 6,
-   "share": 0.667,
-   "missing": [
-    "MATH181",
-    "MATH182"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "MATHC2210",
+     "listed": "MATH181",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "MATHC2220",
+     "listed": "MATH182",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 2,
-   "codes": [
-    "MATHC2210",
-    "MATHC2220"
-   ],
-   "flagged": [
-    "MATHC2210",
-    "MATHC2220"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
@@ -219,20 +222,22 @@
   "missing_explained": [
    {
     "code": "MATH 181",
-    "why": "not in the text; catalog lists MATH C2210 Calculus I: Early Transcendentals instead (likely common course numbering renumber)"
+    "why": "not in the text; catalog lists MATH C2210 Calculus I: Early Transcendentals in its place"
    },
    {
     "code": "MATH 182",
-    "why": "not in the text; catalog lists MATH C2220 Calculus II: Early Transcendentals instead (likely common course numbering renumber)"
+    "why": "not in the text; catalog lists MATH C2220 Calculus II: Early Transcendentals in its place"
    }
   ],
   "notes": [
-   "Major total from 'A major of 26 units is required for the degree.'; degree total from 'Total : 60.0' in the requirements table. The suggested course sequence prints 'Total : 60.0- 64.0', not recorded as the degree total.",
-   "Cal-GETC printed as 34 units, but the General Education row in the requirements table shows 27.0 after 7 units of double counting with the major; ge_units recorded as 34.",
-   "Electives: 'Elective units required for Geology AS-T: 7' and 'Complete additional CSU transferable courses as needed to achieve 60 units required for the degree: 7 units.' recorded as degree_elective_units 7 (outside the 26-unit major).",
-   "MATH C2210 and MATH C2220 are not in the closed list; they appear to replace MATH 181/182 under common course numbering - reviewer should confirm.",
-   "The outcomes are printed for the Associate in Science for Transfer in Geology."
+   "The page states 'A major of 26 units is required for the degree' and 'Total : 60.0' for the degree; recorded as total_units 26 and degree_total 60.",
+   "Electives: 'Elective units required for Geology AS-T: 7' and 'Complete additional CSU transferable courses as needed to achieve 60 units required for the degree: 7 units' - recorded as degree_elective_units 7 (outside the major).",
+   "General Education heading prints 27.0 units while the Cal-GETC line prints 34 units; 7 units may be double counted between major and GE. ge_units records the 34 printed for Cal-GETC.",
+   "MATH C2210 and MATH C2220 appear to be common-course-numbered replacements for closed-list MATH 181 and MATH 182; reviewer should confirm.",
+   "The Suggested Course Sequence totals 60.0-64.0 units; this is a sample plan, not the degree total.",
+   "Careers: the text names only baccalaureate fields (Earth Science, Geology, Geophysics), not careers, so careers is empty."
   ]
  },
- "extracted_run": "38843474519"
+ "extracted_run": "48968299341",
+ "catalog_year": "2026-2027"
 }

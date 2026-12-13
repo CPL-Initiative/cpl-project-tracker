@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 8875,
-    "output_tokens": 964,
+    "output_tokens": 953,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,40 +30,41 @@
     "model": null
    }
   ],
-  "output_tokens": 964,
+  "output_tokens": 953,
   "output_tokens_details": {
-   "thinking_tokens": 344
+   "thinking_tokens": 349
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.05478,
- "ms": 8256,
- "seconds": 8.6,
+ "cost_usd": 0.05456,
+ "ms": 8512,
+ "seconds": 8.7,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 2,
+   "placed": 3,
    "listed": 3,
-   "share": 0.667,
-   "missing": [
-    "COMM103"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "COMMC1004",
+     "listed": "COMM103",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 1,
-   "codes": [
-    "COMMC1004"
-   ],
-   "flagged": [
-    "COMMC1004"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
@@ -175,14 +176,15 @@
   "missing_explained": [
    {
     "code": "COMM 103",
-    "why": "not in the text; the catalog lists Interpersonal Communication as COMM C1004 (likely renumbered)"
+    "why": "not in the text; the catalog lists Interpersonal Communication as COMM C1004 instead"
    }
   ],
   "notes": [
-   "COMM C1004 (Interpersonal Communication) is not in the closed list; it appears to replace closed-list COMM 103 with the same title and units. Reviewer should confirm the renumbering.",
-   "Careers taken from the description phrase 'working in the public service or civic engagement sectors'; these are sectors rather than job titles.",
-   "The Suggested Course Sequence repeats the same three courses (Fall Year 1: COMM C1004, COMM 110; Spring Year 1: COMM C1000), total 9.0."
+   "COMM C1004 (Interpersonal Communication) is not in the closed list; it appears to replace closed-list COMM 103 with the same title (likely Cal-GETC common course renumbering).",
+   "Careers drawn from the description phrase 'individuals currently working in the public service or civic engagement sectors'; reviewer may judge whether these sectors count as career fields.",
+   "The Suggested Course Sequence repeats the same three courses (Total 9.0) and was not recorded as separate blocks."
   ]
  },
- "extracted_run": "38843474519"
+ "extracted_run": "48968299341",
+ "catalog_year": "2026-2027"
 }
