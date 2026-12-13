@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 59,
  "with_closed_list": 48,
- "started": "2026-11-27T07:20:28Z",
+ "started": "2026-12-13T12:31:39Z",
  "pdf": {
   "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf",
   "access": "ok",
@@ -13,7 +13,7 @@
   "bytes": 10467608,
   "pages_total": 184,
   "error": null,
-  "chars_total": 886420,
+  "chars_total": 886465,
   "pypdf_accepted": 48,
   "sample": [
    "p56: '2026-2027 Catalog \\n48\\nCopper Mountain College\\nfirst CMC course, as long as they matriculate to CMC during the first \\n16-week semester after their high school graduation.\\nCollege authorities may authorize or require substitutions for \\ndiscon'",
@@ -648,7 +648,7 @@
  "loads": 1,
  "pages_listed": 1,
  "pages_answered": 1,
- "seconds": 22.5,
+ "seconds": 22.4,
  "found": 48,
  "by_method": {
   "no_closed_list": 11,
@@ -716,7 +716,7 @@
   "against": "kb/program_requirements_college/copper_mountain",
   "kept": 10,
   "kept_moved": 0,
-  "programs": 6,
+  "programs": 5,
   "list": [
    {
     "control_number": "18518",
@@ -746,16 +746,6 @@
     "coverage": 1.0,
     "was_url": "https://www.cmccd.edu/wp-content/uploads/2026/09/Final-26-27-Catalog-09.03.26r1.pdf#page=90",
     "was_coverage": 0.917,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "42178",
-    "title": "Biology",
-    "award": "A.S. T Degree",
-    "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=65",
-    "coverage": 1.0,
-    "was_url": "https://www.cmccd.edu/wp-content/uploads/2026/09/Final-26-27-Catalog-09.03.26r1.pdf#page=75",
-    "was_coverage": 1.0,
     "was_method": "pdf_pages"
    },
    {
@@ -1039,6 +1029,25 @@
    }
   ],
   "held_opens_on_list": [],
+  "only": [
+   "18518",
+   "18520",
+   "30387",
+   "43282",
+   "44517"
+  ],
+  "not_named": [
+   {
+    "control_number": "42178",
+    "title": "Biology",
+    "award": "A.S. T Degree",
+    "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=65",
+    "coverage": 1.0,
+    "was_url": "https://www.cmccd.edu/wp-content/uploads/2026/09/Final-26-27-Catalog-09.03.26r1.pdf#page=75",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   }
+  ],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -1056,7 +1065,7 @@
    "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=82"
   },
   "14716": {
-   "sha256": "98615fa3e8c241663289ee97930b285f13e6a3c173337f89efb7305f357eae30",
+   "sha256": "13138f5684075ade0662513c75b02515d7282991948bf1b02cb4ddc9158cb38f",
    "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=84"
   },
   "14719": {
@@ -1068,7 +1077,7 @@
    "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=113"
   },
   "14751": {
-   "sha256": "f7467e6c4a9890e2a038904180a829db3a9d6ff30123618f6e2d9116c7307bff",
+   "sha256": "3d1814589b7c1980cb950448f45dcf980368fb9965893d95b221dd22b76ea929",
    "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=99"
   },
   "16657": {
@@ -1092,7 +1101,7 @@
    "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=82"
   },
   "20093": {
-   "sha256": "8798eb9bf5e7330ad9235aa44e7928d35c150a1aa029baa45018792c425cfe2f",
+   "sha256": "787ccb801e802bf21eb4331f0d48f148a0f5ba568485d810cd237ab4af808355",
    "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=84"
   },
   "20094": {
@@ -1100,7 +1109,7 @@
    "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=113"
   },
   "30387": {
-   "sha256": "20b0627fa0132706057c33fcf8da8da5146c080d815d7f28b1caf551088457ad",
+   "sha256": "693757bd1cf8990a92cab8c6700695f640548e854ba9b309572db4c2c0a300b5",
    "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=91"
   },
   "31670": {
@@ -1124,7 +1133,7 @@
    "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=92"
   },
   "33793": {
-   "sha256": "d1ef496125306f7327a4345ce231736c664e242bd634ef480a70a9b0a448a2b8",
+   "sha256": "29832378404dc011a8b5198aa6cdec0bdba80be779cc196d776d329180fe9231",
    "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=99"
   },
   "33932": {
@@ -1152,7 +1161,7 @@
    "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=74"
   },
   "36526": {
-   "sha256": "91082524fd599f3f1e8def237bf9fa52e89d3441c50307f6a823a12c4f01b85d",
+   "sha256": "f7f2f399d573c3242183cbb4b4359f1e40f044191802eeb68366294c96c250ab",
    "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=86"
   },
   "36808": {
@@ -1184,11 +1193,11 @@
    "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=65"
   },
   "42932": {
-   "sha256": "61fbc9cf77073df55ecb94fc209c0ca3be4a7ec31162b8ac4dcd489dc4e891b5",
+   "sha256": "63a6ba86ddb0171085d4858476c606d3fe096098e344aaa26bb0c7553272a63d",
    "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=100"
   },
   "42946": {
-   "sha256": "257bec98dcf990700437e601ef6b6ec29d75357cc0ff8bb8c0e2e6c7363f6254",
+   "sha256": "97ad46d50ef430728e90706f943b56e312e41b66a8979841c36802ae17dfa654",
    "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=85"
   },
   "43132": {
@@ -1208,7 +1217,7 @@
    "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=88"
   },
   "43428": {
-   "sha256": "9bf14b11c89170d5a928eb20492146c96ba5721522771774613e57f122f92153",
+   "sha256": "6ceb67c43a2263a5386dfd752f15557a403b6657473c8060c50ea99a0df83bfd",
    "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=100"
   },
   "43430": {
@@ -1224,7 +1233,7 @@
    "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=104"
   },
   "44517": {
-   "sha256": "bb55c8c8058b458ebe26cd2ab1404e327efb128370a844684947598ede76fa8e",
+   "sha256": "77732cc21cd5cf47b5bb8e4b75f058097adc270d3eb1621ebc0d8977aea546c9",
    "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=90"
   },
   "45594": {
@@ -1236,5 +1245,10 @@
    "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=95"
   }
  },
- "run": "45957316339"
+ "staged_from": {
+  "run": "49109767038",
+  "proof": "text sha256 of 48 programs",
+  "pages_loaded": 0
+ },
+ "run": "49114104003"
 }

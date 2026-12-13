@@ -4,7 +4,7 @@
  "shape": "degree",
  "title": "Liberal Arts: Arts and Humanities",
  "award": "A.A. Degree",
- "source_url": "https://www.cmccd.edu/wp-content/uploads/2026/09/Final-26-27-Catalog-09.03.26r1.pdf#page=108",
+ "source_url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=109",
  "record_shape": 6,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 10331,
-    "output_tokens": 4795,
+    "output_tokens": 4318,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,34 +30,32 @@
     "model": null
    }
   ],
-  "output_tokens": 4795,
+  "output_tokens": 4318,
   "output_tokens_details": {
-   "thinking_tokens": 1308
+   "thinking_tokens": 896
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.13722,
- "ms": 33682,
- "seconds": 34.2,
+ "cost_usd": 0.12768,
+ "ms": 30830,
+ "seconds": 31.7,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 34,
+   "placed": 35,
    "listed": 35,
-   "share": 0.971,
-   "missing": [
-    "SP7"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
    "pass": true
   },
   "invented": {
-   "count": 29,
+   "count": 28,
    "codes": [
     "ART11A",
     "ART1B",
@@ -70,7 +68,6 @@
     "ART7A",
     "COMM15",
     "COMM2",
-    "COMM7",
     "COMMC1000",
     "COMMC1004",
     "ENGL10A",
@@ -101,7 +98,6 @@
     "ART7A",
     "COMM15",
     "COMM2",
-    "COMM7",
     "COMMC1000",
     "COMMC1004",
     "ENGL10A",
@@ -152,6 +148,7 @@
      40.0
     ],
     "why": [],
+    "minimum": true,
     "fill": [
      2.0,
      5.0
@@ -209,7 +206,8 @@
     "Demonstrate a familiarity with and an understanding of the principles, theories, and paradigms of thought related to multiple areas of study including Math, Sciences, Arts, Humanities, Social and Behavioral Sciences through appropriate competency with vocabulary, methods of investigation, critical analysis, and decision making. (ILOs: Communication, Critical Thinking, Ethics and Personal Development)",
     "Utilize effective skills and techniques to gather, process, and express diverse types of content and meaning for varied purposes to diverse audiences. (ILOs: Communication and Information Competency)"
    ],
-   "careers": []
+   "careers": [],
+   "degree_total_minimum": true
   },
   "blocks": [
    {
@@ -218,8 +216,8 @@
     "minimum": 18,
     "option_group": null,
     "stated": {
-     "min": 18,
-     "max": 18
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -674,15 +672,58 @@
    }
   ],
   "notes": [
-   "The catalog prints no units beside any course in the Arts & Humanities list; units left null.",
-   "Depth of study requirement: within the 18 units, two courses in one subject must be completed (e.g. ASL 001 & ASL 002).",
-   "Program Learning Outcomes are printed once for the Liberal Arts degree as a whole (all three Areas of Emphasis); this award shares them.",
-   "Catalog codes are zero-padded (ASL 001, ART 004, PHIL 006, TA 001, MUS 005) while the closed list uses ASL 1, ART 4, PHIL 6, TA 1, MUS 5; ARTH C1100/C1200 matched to closed-list ARTHC1100/ARTHC1200. Treated as the same courses.",
-   "'ART 048A-C' and 'HIST 048A-C' expanded to 048A, 048B, 048C.",
-   "degree_total 60 taken from 'MINIMUM TRANSFERABLE UNITS ... 60' printed in this award's section; 'Transferable elective units as needed' recorded as electives_fill_degree.",
-   "Introductory Liberal Arts text cites 'ART 002A and ART 002B' only as an example of depth of study; these are not in the course list and were not placed.",
-   "SP 7 (Decision-Making and Advocacy) is in the closed list but not named in the Arts & Humanities list; COMM courses are listed instead—reviewer may check whether a renumbering applies."
+   "The catalog prints no units beside any course in the Arts & Humanities list; units are null.",
+   "Depth of study requirement: two courses in one subject (e.g. ASL 001 & ASL 002) must be completed as part of the 18 units.",
+   "The Program Learning Outcomes are printed once for the Liberal Arts degree as a whole (all three Areas of Emphasis); this award shares them.",
+   "Catalog codes are zero-padded (e.g. ASL 001, ART 004, MUS 005, PHIL 006, TA 001, ARTH C1100) and were matched to the closed list's unpadded/compacted codes (ASL 1, ART 4, MUS 5, PHIL 6, TA 1, ARTHC1100); a reviewer may confirm.",
+   "'ART 048A-C' and 'HIST 048A-C' were expanded to the A, B and C courses.",
+   "degree_total 60 is taken from 'MINIMUM TRANSFERABLE UNITS 60' printed in this award's section; ge_units 37-40 from 'Minimum Cal-GETC General Education Requirements 37-40'.",
+   "'Examples of 4-year institution majors' (American Studies, English, History, Philosophy, Spanish) are transfer majors, not careers, so careers is empty."
   ]
  },
- "extracted_run": "39035222722"
+ "extracted_run": "49114104003",
+ "catalog_year": "2026-2027",
+ "source_sha": "ec474336d6067c74",
+ "source_codes": [
+  "ART10",
+  "ART11B",
+  "ART1A",
+  "ART4",
+  "ART48A",
+  "ART52",
+  "ART53",
+  "ART5B",
+  "ART7B",
+  "ART9A",
+  "ART9B",
+  "ARTHC1100",
+  "ARTHC1200",
+  "ASL1",
+  "ASL2",
+  "ASL3",
+  "ASL4",
+  "ENGL12A",
+  "HIST48A",
+  "HISTC1001",
+  "HISTC1002",
+  "MUS10",
+  "MUS5",
+  "PHIL12",
+  "PHIL13",
+  "PHIL14",
+  "PHIL6",
+  "SP7",
+  "TA1",
+  "TA2",
+  "TA3"
+ ],
+ "source_coverage": 0.886,
+ "reconciled": [
+  {
+   "field": "degree_total_minimum",
+   "was": null,
+   "now": true,
+   "words": "MINIMUM TRANSFERABLE UNITS"
+  }
+ ]
 }

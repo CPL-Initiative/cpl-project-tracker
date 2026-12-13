@@ -4,7 +4,7 @@
  "shape": "adt",
  "title": "Communication Studies 2.0",
  "award": "A.A- T Degree",
- "source_url": "https://www.cmccd.edu/wp-content/uploads/2026/09/Final-26-27-Catalog-09.03.26r1.pdf#page=80",
+ "source_url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=81",
  "record_shape": 6,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 6795,
-    "output_tokens": 2131,
+    "output_tokens": 1925,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,38 +30,35 @@
     "model": null
    }
   ],
-  "output_tokens": 2131,
+  "output_tokens": 1925,
   "output_tokens_details": {
-   "thinking_tokens": 769
+   "thinking_tokens": 598
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.0698,
- "ms": 18375,
- "seconds": 18.9,
+ "cost_usd": 0.06568,
+ "ms": 16128,
+ "seconds": 19.8,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 3,
+   "placed": 4,
    "listed": 4,
-   "share": 0.75,
-   "missing": [
-    "SP7"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
    "pass": true
   },
   "invented": {
-   "count": 7,
+   "count": 6,
    "codes": [
     "COMM15",
     "COMM2",
-    "COMM7",
     "COMMC1000",
     "COMMC1004",
     "ENGLC1001",
@@ -70,7 +67,6 @@
    "flagged": [
     "COMM15",
     "COMM2",
-    "COMM7",
     "COMMC1000",
     "COMMC1004",
     "ENGLC1001",
@@ -108,9 +104,10 @@
      34.0
     ],
     "why": [],
+    "minimum": true,
     "fill": [
      8.0,
-     17.0
+     8.0
     ]
    }
   },
@@ -166,7 +163,8 @@
     "Demonstrate an awareness of diverse communication climates and utilize effective rhetorical strategies and ethical considerations when researching, composing, and presenting materials of scholarly, social, and artistic value. (Institutional SLOs: Communication, Critical Thinking, Personal Development, Ethics, and Information Competency)",
     "Utilize critical thinking as a consumer of communication and as a self-reflective communicator. (Institutional SLOs: Communication, Critical Thinking, Personal Development, Ethics, and Information Competency)"
    ],
-   "careers": []
+   "careers": [],
+   "degree_total_minimum": true
   },
   "blocks": [
    {
@@ -268,18 +266,35 @@
   "missing_explained": [
    {
     "code": "SP 7",
-    "why": "not in the text under this code; the catalog prints COMM 007 Decision-Making and Advocacy, which appears to be the same course renumbered"
+    "why": "not in the text under this code; the catalog lists COMM 007 Decision-Making and Advocacy (same title), likely a renumbering"
    }
   ],
   "notes": [
-   "The section heading 'Associate in Arts in COMMUNICATION STUDIES 2.0 for transfer' is printed at the bottom of page 80 and may be a running header for this page.",
-   "Degree total recorded from 'MINIMUM TRANSFERABLE UNITS 60-69'; the requirement text also states 60 semester units.",
-   "COMM 007 (Decision-Making and Advocacy) matches the title of closed-list SP 7; recorded as printed with catalog_addition true. Reviewer should confirm the renumbering.",
-   "ANTH 002 treated as closed-list ANTH 2, and SOCI C1000 as closed-list SOCIC1000 (formatting differences only).",
-   "The choose-one list prints a single '3' for the whole line rather than units beside each course, so per-course units are left null and the 3 is recorded as the block's stated total.",
-   "The outcomes are printed for the program as a whole; this degree is the only award in the section and shares that list.",
-   "The catalog notes that students applying required major courses to GE must make up equivalent units in consultation with an advisor."
+   "The section heading 'Associate in Arts in COMMUNICATION STUDIES 2.0 for transfer' appears at the end of the extracted text, likely a page header extracted out of order.",
+   "The elective list prints a single '3' for the whole line, not per course; course units left null and block stated as 3.",
+   "ANTH 002 matched to closed-list ANTH 2 and SOCI C1000 to closed-list SOCIC1000 (formatting differences).",
+   "COMM 007 'Decision-Making and Advocacy' appears to correspond to closed-list SP 7; recorded as a catalog addition under its printed code.",
+   "Degree total recorded from 'MINIMUM TRANSFERABLE UNITS 60-69'; transferable electives stated 'as needed' with no units.",
+   "The outcomes list is printed for the Communications program as a whole; the AA-T shares it.",
+   "Catalog notes students applying required courses to GE must make up equivalent units in consultation with an advisor."
   ]
  },
- "extracted_run": "39035222722"
+ "extracted_run": "49114104003",
+ "catalog_year": "2026-2027",
+ "source_sha": "3e2bbe9f3cfd9629",
+ "source_codes": [
+  "ANTH2",
+  "PSYCC1000",
+  "SOCIC1000",
+  "SP7"
+ ],
+ "source_coverage": 1.0,
+ "reconciled": [
+  {
+   "field": "degree_total_minimum",
+   "was": null,
+   "now": true,
+   "words": "MINIMUM TRANSFERABLE UNITS"
+  }
+ ]
 }
