@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-12T15:13:12Z",
+ "written_at": "2026-12-13T00:47:15Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -25292,12 +25292,11 @@
      "name": "Copper Mountain College"
     },
     "cuyamaca": {
-     "why": "read_on_branch",
-     "words": "read on a branch, not merged (claude/s791-trial-cuyamaca, December 10, 2026)",
+     "why": "loaded_since_count",
+     "words": "loaded since the live count; the next count shows it",
      "reads": [
-      "kb/course_outcomes/trial_48626250658/read.json"
+      "kb/course_outcomes/cuyamaca/read_48629663598_p1of1.json"
      ],
-     "branch": "claude/s791-trial-cuyamaca",
      "name": "Cuyamaca College"
     },
     "cypress": {
