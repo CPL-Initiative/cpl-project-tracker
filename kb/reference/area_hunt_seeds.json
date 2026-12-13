@@ -6095,7 +6095,7 @@
    "area": "programs",
    "id": "hunt-programs-datamart-gateway-403-s803n",
    "key": "hunt-programs-datamart-gateway-403-s803n",
-   "kind": "programs_blocked_site",
+   "kind": "programs_tool_gap",
    "college": null,
    "source": "program-course-fetch.yml on claude/s803n-pcf-sample-test, limit=3, commit=false: runs 49138567529 and 49139864282 (PR #4727)",
    "reason": "The Program Course File sample fetched two colleges from the CCCCO Data Mart (datamart.cccco.edu/Courses/College_MCF.aspx), then the site's Azure Application Gateway answered 403 on the fifth fetch (Skyline). The run stopped; nothing was retried and nothing was routed around. The sample's finding stands without more fetches: a fresh file gives a course list to 1 of 150 no_closed_list programs at East Los Angeles and Sierra (East Los Angeles 21183); the rest are absent from the state's file itself or list only retired courses, so a full refresh would unlock about 1% of the 1,189 (an estimate from that sample). Whether the 403 is a rate limit or a rule against automated reads was not determined: outcome not recorded. A bulk export from the Chancellor's Office would be the other road; that is an outside ask and Sam's to make.",
