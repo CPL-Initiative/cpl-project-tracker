@@ -39,6 +39,10 @@ name: Exhibit common subjects load (Exhibits production, note 2 of 3)
 #                 metal/plumbing (30) corrections (approved 6:42 AM PT, "yes, file both"), primaries only, under
 #                 exhibit-subject-emsmpl-s777@bot. mode=on refuses until a committed receipt shows #4299's
 #                 dec7_2026-12-07 load wrote the Local 342 Work Experience WEXP, which this filing replaces with PLMB.
+#   filing=nosubj_2026-12-13  (with mode=preview or on) Sam's Dec 13 lightning-round subject picks (8:05-8:09 AM PT)
+#                 for the 29 credentials with no common subject (CARP 16, HVAC 6, DRAF 3, CNST 3, ENVS 1;
+#                 kb/reference/exhibits_production_2026-12-13/nosubj_rulings.csv), primaries only, under
+#                 exhibit-subject-nosubj13-s803@bot. A person's save is skipped, never overwritten. Same receipts, same undo.
 # Every mode commits what it wrote to main, also when the script exits 1.
 #
 # concurrency: the group cer-procedures.yml uses on main, so this load and the nightly subject fill
@@ -55,11 +59,11 @@ on:
         type: choice
         options: [preview, "on", undo]
       filing:
-        description: "production (the Dec 4 and Dec 5 files), corrections_2026-12-06 (Sam's Dec 6 corrections), dec7_2026-12-07 (Sam's Dec 7 corrections, nosubj picks and PLMB cross-references) or emergency_smpl_2026-12-07 (Sam's Dec 7 emergency-prep and sheet metal/plumbing corrections); undo ignores it"
+        description: "production (the Dec 4 and Dec 5 files), corrections_2026-12-06 (Sam's Dec 6 corrections), dec7_2026-12-07 (Sam's Dec 7 corrections, nosubj picks and PLMB cross-references), emergency_smpl_2026-12-07 (Sam's Dec 7 emergency-prep and sheet metal/plumbing corrections) or nosubj_2026-12-13 (Sam's Dec 13 picks for the 29 credentials with no common subject); undo ignores it"
         required: false
         default: production
         type: choice
-        options: [production, corrections_2026-12-06, dec7_2026-12-07, emergency_smpl_2026-12-07]
+        options: [production, corrections_2026-12-06, dec7_2026-12-07, emergency_smpl_2026-12-07, nosubj_2026-12-13]
       receipt:
         description: "undo: the receipt's file name under kb/exhibit_subject_out/production/ (empty: the newest saved_*.json)"
         required: false
@@ -97,7 +101,7 @@ jobs:
         run: |
           set -euo pipefail
           case "$MODE" in preview|on|undo) ;; *) echo "::error::mode must be preview, on or undo"; exit 1 ;; esac
-          case "$FILING" in production|corrections_2026-12-06|dec7_2026-12-07|emergency_smpl_2026-12-07) ;; *) echo "::error::filing must be production, corrections_2026-12-06, dec7_2026-12-07 or emergency_smpl_2026-12-07"; exit 1 ;; esac
+          case "$FILING" in production|corrections_2026-12-06|dec7_2026-12-07|emergency_smpl_2026-12-07|nosubj_2026-12-13) ;; *) echo "::error::filing must be production, corrections_2026-12-06, dec7_2026-12-07, emergency_smpl_2026-12-07 or nosubj_2026-12-13"; exit 1 ;; esac
           if [ "$MODE" != "preview" ] && [ "$REF" != "refs/heads/main" ]; then
             echo "::error::mode=$MODE runs from main only (this run is on $REF); the load runs after the PR merges."
             exit 1
