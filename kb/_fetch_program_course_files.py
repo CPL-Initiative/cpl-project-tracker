@@ -197,12 +197,17 @@ def fetch_all(file_types=None, limit=None, delay_ms=1200, wanted=None):
                            % (title, where))
 
         try:
-            # robots.txt first, with the browser's own user agent.
-            r = page.request.get("https://%s/robots.txt" % host)
-            if r.status in STOP_STATUS:
-                raise Stop("HTTP %d on robots.txt" % r.status)
-            rtxt = r.text() if r.status == 200 else ""
-            _log("robots.txt: HTTP %d, %d bytes" % (r.status, len(rtxt)))
+            # robots.txt first, by a browser navigation: the site's certificate chain lacks its
+            # intermediate, which Chromium fetches and Playwright's request client does not (run 49137896407).
+            r = page.goto("https://%s/robots.txt" % host, wait_until="domcontentloaded")
+            status = r.status if r else 0
+            refusals.clear()
+            if status in STOP_STATUS:
+                raise Stop("HTTP %d on robots.txt" % status)
+            rtxt = (r.text() if r else "") if status == 200 else ""
+            if "<html" in rtxt[:500].lower():
+                rtxt = ""  # an HTML error page served for a missing robots.txt holds no rules
+            _log("robots.txt: HTTP %d, %d bytes: %r" % (status, len(rtxt), rtxt[:300]))
             if not robots_allows(rtxt):
                 raise Stop("robots.txt disallows %s" % URL)
             pause()
