@@ -96,5 +96,12 @@
   "46406",
   "46468",
   "46528"
- ]
+ ],
+ "live_select": {
+  "at": "2026-12-13T09:55Z",
+  "by": "S803n night run (Supabase MCP)",
+  "query": "select count(*) from program_requirement_records where college = 'College of the Siskiyous'; and the row where control_number = '40178'",
+  "result": "74 rows (73 before the load); 40178 Law Enforcement Academy Training, Certificate of Achievement, is live, unchecked, extracted_run 49095053113, loaded_at 2026-12-13T09:54:49Z; the table holds 19,422 rows (19,421 before)"
+ },
+ "undo": "delete from public.program_requirement_records where college = 'College of the Siskiyous' and checked = false and control_number in ('40178');"
 }
