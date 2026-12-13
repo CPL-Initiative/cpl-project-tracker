@@ -1,11 +1,11 @@
 {
  "schema": 1,
  "_what": "Which certifications each canonical exhibit title holds (or is aligned to), by the industry credential catalog's ids. Built by kb/_build_exhibit_cert_links.py; its docstring states the rules. Families: ASE, AP, CLEP, IB, CompTIA, Cisco, Microsoft, FAA, Autodesk, NCCER, ASME, PMI, ICC, CDPH, EMSA, AWS-Welding, Amazon.",
- "_reference_generated_at": "2026-12-12T02:34:40+00:00",
+ "_reference_generated_at": "2026-12-13T01:16:46+00:00",
  "counts": {
   "certs_linked": 234,
-  "titles_linked": 271,
-  "holds": 259,
+  "titles_linked": 272,
+  "holds": 260,
   "bundles": 47,
   "aligned": 12,
   "codes_not_in_catalog": [
@@ -3604,6 +3604,13 @@
    "rule": "all",
    "certs": [
     "ITC4139"
+   ]
+  },
+  "Wastewater Treatment 1": {
+   "relation": "holds",
+   "rule": "all",
+   "certs": [
+    "ITC4237"
    ]
   },
   "Water Distribution Operator 2": {

@@ -30,12 +30,13 @@ with tempfile.TemporaryDirectory() as t:
     sh("git init -q --bare origin.git && git clone -q origin.git w", t, check_rc=False)
     w = os.path.join(t, "w")
     sh("git checkout -q -b main && mkdir -p kb/status", w)
-    for f, v in (("kb/status/data.json", "v1"), ("app.js", "code1"), ("mixed.json", "d1")):
+    for f, v in (("kb/status/data.json", "v1"), ("app.js", "code1"), ("mixed.json", "d1"), ("kb/dependency_map.json", "m1")):
         open(os.path.join(w, f), "w").write(v)
     commit(w, "samueltlee", "base")
     sh("git push -q origin main && git push -q origin main:refs/tags/ci-pin-status-green", w)
     open(os.path.join(w, "kb/status/data.json"), "w").write("v2")
     open(os.path.join(w, "kb/status/newbot.json"), "w").write("new")
+    open(os.path.join(w, "kb/dependency_map.json"), "w").write("m2")
     commit(w, "github-actions[bot]", "load")
     open(os.path.join(w, "mixed.json"), "w").write("d2")
     commit(w, "github-actions[bot]", "load2")
@@ -60,6 +61,8 @@ with tempfile.TemporaryDirectory() as t:
     check("a file a person also changed since the pin is left as is", read("mixed.json") == "d3")
     check("code a person changed is left as is", read("app.js") == "code2")
     check("the pull request's own file is left as is", read("other.js") == "pr")
+    check("the code-derived dependency map is never pinned (admin_tab reads it beside cobi_admin_surface.js)",
+          read("kb/dependency_map.json") == "m2")
 
     sh("git clone -q --depth=1 -b main file://%s/origin.git live" % t, t, check_rc=False)
     live = os.path.join(t, "live")
