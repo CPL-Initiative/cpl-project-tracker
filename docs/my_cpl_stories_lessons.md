@@ -2,7 +2,7 @@
 title: My CPL Stories — Decisions & Lessons
 date: 2026-12-13
 updated: 2026-12-13
-prs: [4693, 4696, 4697, 4699, 4700, 4716]
+prs: [4693, 4696, 4697, 4699, 4700, 4716, 4721, 4728, 4729]
 tags: [lessons, my-cpl-stories, library, sierra, workflows, testing]
 artifacts:
   - cpl_stories.js
@@ -10,6 +10,8 @@ artifacts:
   - scripts/story_logos_file.py
   - .github/workflows/story-logos.yml
   - library.js
+  - scripts/stories_sync.py
+  - .github/workflows/stories-sync.yml
   - tests/library_team_library.test.js
   - chatbox/supabase/functions/cpl-chat/index.ts
 related:
@@ -59,3 +61,26 @@ library text and the visitor's words. Durable form: [`methodology-a-vocabulary-b
 **Found.** A save in the manager does not reach the public pages: they read `scripts/innovation_showcase/stories.json`,
 and nothing syncs `cpl_stories` there. No public view draws the college logo. Asked of Sam in session; unanswered at
 this checkpoint, with building the sync next as the default.
+
+## S804 (SkyGrebe, Sam's session, 2026-12-13)
+
+**Shipped.** The sync from `cpl_stories` to the public pages (#4721, #4728): `scripts/stories_sync.py` and the
+dispatch-only `stories-sync.yml`. Preview run 49141331186 read 37 rows and found nothing to carry. The Sierra ban
+(#4716) merged; its deploy waits on a dispatch. The `cpl-opportunity` page's meta description lost its COCI (#4729).
+
+**Lesson 1: a sync from a curated table changes the page only where the table has spoken.** The obvious rule, "the
+page shows the Published rows", would have removed 13 stories already on the pages whose rows sit in Needs a look or
+Draft. The sync instead lets a Published row update or add a story, and lets only an explicit Hidden status or a
+Declined or Withdrawn consent remove one. Every other story stays as it stands. A first sync over a table seeded from
+the page reads as a no-op, and that no-op is the proof the two agree.
+
+**Lesson 2: drop a photo's framing only once the new photo is written.** The first cut cleared `pos` and `fit` before
+the photo download; a failed download left the old photo with no framing (#4728 moves it inside the `try`, and the
+change record carries the old framing).
+
+**Lesson 3: a migration cannot change publicly listed Library text.** `cpl_library_guard_public` refuses any change to
+`public_summary` (or the listing) without the team phrase setting or a reviewer sign-in, and a migration runs with
+neither, so the whole 14-row COCI rewording rolled back (run 49147696881). The dry run cannot see a trigger. Before a
+migration touches `cpl_library`, read the rows' `public_listed`: a listed row's public text is a reviewer's edit in the
+Library tab. A permission guard is never opened from inside a migration without Sam's say.
+

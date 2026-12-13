@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 803,
-  "moniker": "SkyAvocet",
+  "session": 804,
+  "moniker": "SkyGrebe",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_804_handoff.md",
+  "handoff": "docs/session_805_handoff.md",
   "calls": [
     {
       "title": "Correct seven triage titles?",
@@ -87,13 +87,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-13T16:19:18Z",
+  "written_at": "2026-12-13T18:50:50Z",
   "project": "exhibit",
   "next_step": {
-    "title": "Load the credentials with no common subject",
-    "text": "As of December 13, 29 credentials have no common subject, and Sam ruled one for each that day (Carpentry 16, HVAC 6, Drafting 3, Construction 3, Environmental Science 1). After the pull request on claude/exhibits-nosubj-dec13 merges, run the load in preview, then on, and read the rows live; the next nightly run should leave none without a subject."
+    "title": "Read the nightly no-subject count",
+    "text": "The next nightly CER procedures run should read the no-subject worklist at 0, down from 29. Record that count in the cer-procedures lane."
   },
   "changes": [
+    {
+      "at": "2026-12-13T17:51:00Z",
+      "text": "Sam's session 804 loaded the 29 credentials with no common subject live: 58 rows (29 subjects, 29 sources: CARP, CNST, DRAF, ENVS, HVAC), run 49142269160, with no row skipped."
+    },
     {
       "at": "2026-12-13T16:20:00Z",
       "text": "Sam's session 803: Sam's December 13 rulings for the 29 credentials with no common subject are being filed as nosubj_2026-12-13, with the course prefix fix that left them unplaced."

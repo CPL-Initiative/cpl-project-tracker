@@ -74,10 +74,14 @@ with them. **"Keep Garet":** the MAP website spelling stands; the funding page's
 
 ## Next
 
-- **Asked of Sam in session (S803), unanswered; the default is to build it next:** a save in the manager does
-  not reach the public pages. The Team Library hero, the funding hero and the story view read
-  `scripts/innovation_showcase/stories.json`; nothing carries `cpl_stories` there, so *Publish* changes the record only
-  (the preview says so). **NEXT:** the sync from `cpl_stories` to `stories.json`, with its photos.
+- **SHIPPED (S804): the sync from `cpl_stories` to the public pages** (#4721, #4728): `scripts/stories_sync.py` and the
+  dispatch-only `stories-sync.yml` (`mode=preview` default, `mode=on`). Only a Published row changes a page; a story on
+  the page whose row is not Published stays as it is; Hidden or consent Declined/Withdrawn removes it and its photo; a
+  new Published row is appended; `photo_path` (private `cpl-library` bucket) replaces the photo as JPEG. It runs
+  `build.py` and writes `kb/receipts/stories_sync/<date>_<run>.json`. DECIDED (S804): it changes pages from Published
+  rows only, never "Published only", which would have removed 13 stories now on the pages. Preview run 49141331186:
+  37 rows (Published 24, Needs a look 11, Draft 2), nothing to carry; `mode=on` not run (a no-op). **NEXT:** the first
+  real `mode=on` once a row changes, then a daily schedule.
 - **NEXT:** a real view that draws the college logo (none does today; `show_logo` and the 12 logos are stored).
 - **NEXT:** logos by hand in the tab for Cerritos (no landing-page settings) and San Bernardino Valley (its slot holds
   an award graphic).

@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-12T23:39:38Z",
-  "session": 801,
-  "moniker": "SkyHeron",
+  "written_at": "2026-12-13T18:50:50Z",
+  "session": 804,
+  "moniker": "SkyGrebe",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_802_handoff.md",
+  "handoff": "docs/session_805_handoff.md",
   "next_step": {
     "title": "Reopen collection and try the Clovis reader",
     "text": "Collection reopens Dec 13 UTC. Clovis's host could not be reached from the sandbox, so try its objectives-heading reader after Dec 13 UTC, then reread it, and run the guest read for Glendale and Merced in the outcomes sidebar."
@@ -1572,7 +1572,7 @@
   "next_run": {
     "name": "CPL Queue",
     "every_hours": 1,
-    "at": "2026-12-13T06:12:00Z"
+    "at": "2026-12-14T06:12:00Z"
   },
   "harvest": {
     "day": "2026-12-12",

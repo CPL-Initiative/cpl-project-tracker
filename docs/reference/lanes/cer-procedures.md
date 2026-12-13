@@ -72,10 +72,11 @@ The fill runs nightly (Sam, 2026-12-04, `d-subject-fill-nightly-on-sam-2026-12-0
 `kb/_exhibit_common_subjects_load.py` (cohort `exhibit-subject-nosubj13-s803@bot`) with the root-cause fix:
 `course_code()` in `kb/_exhibit_subject_fill.py` keeps multi-word and parenthesized prefixes, and five prefixes (REF A/C,
 CRPNTRY, DRAFT, CNSTR, SWM TEK) join `kb/reference/subject_discipline_map.json`. Live read about 15:50Z: none of the 29
-keys holds a subject row, so every row is an INSERT. Its PR is on `claude/exhibits-nosubj-dec13`. **NEXT:** after it
-merges, dispatch `exhibit-common-subjects-load.yml` (`filing=nosubj_2026-12-13`, `mode=preview`, then `mode=on`) and
-record a live SELECT on the cohort on the receipt; the next nightly CER procedures run (it runs the fill; "refresh
-everything" for exhibits means that run) should read the no-subject worklist 29 to 0.
+keys holds a subject row, so every row is an INSERT. **LOADED (S804):** #4718 merged; preview run 49141804834 (29
+inserts, 58 rows), then `mode=on` run 49142269160 wrote 58 rows, 0 skipped (receipt
+`kb/exhibit_subject_out/production/saved_2026-12-13T17-50-14Z.json`). Live SELECT 17:51Z: 29 `subj_override` and 29
+`subj_source` rows under `exhibit-subject-nosubj13-s803@bot` (CARP, CNST, DRAF, ENVS, HVAC). **NEXT:** the next nightly
+CER procedures run (it runs the fill) should read the no-subject worklist 29 to 0; record that count here.
 
 ## Certification naming, the fold, the subject fill and the ASE plans (S637, S638; 2026-11-11)
 
