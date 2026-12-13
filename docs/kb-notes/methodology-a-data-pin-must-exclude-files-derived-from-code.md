@@ -1,0 +1,47 @@
+---
+title: A data pin must exclude files derived from code
+created: 2026-12-13
+updated: 2026-12-13
+tags: [methodology, ci, generated-files]
+kb-status: published
+obsidian-folder: cpl-project-tracker/kb-notes
+related:
+  - "[[CLAUDE]]"
+  - "[[ci_merge_lessons]]"
+artifacts:
+  - scripts/pin_status_data.sh
+  - kb/dependency_map.json
+---
+
+# A data pin must exclude files derived from code
+
+> **One-sentence summary** — when CI holds bot-written data at a known-good commit, it must leave out every file a
+> generator derives from code, because who committed a file does not say what the file is.
+
+## Context
+
+`scripts/pin_status_data.sh` (S791's Fix 1) restores, before a test job, every file changed since the pin only by
+`github-actions` commits, so a data load on `main` never turns code tests red. On 2026-12-13 (S802) `main`'s JS tests
+(run 49046711474) failed admin_tab's "cobi_admin_surface.js in sync" because of it. Lessons:
+[`ci_merge_lessons`](../ci_merge_lessons.md), *S802*.
+
+## The claim
+
+A pin keyed on the committer treats every bot-committed file as data. Some are code-derived: `kb/dependency_map.json`
+is rebuilt hourly by a bot from the code. Pinning it puts an old derivation beside new code, and a test that compares
+the two (or a person's commit built from the current copy) reads stale. The pin must name what it holds by kind, data
+loaded from outside, and exclude files a generator derives from the tree.
+
+## How we got here
+
+#4694 (`fixes-main`) excluded `kb/dependency_map.json`; the failure reproduced locally with the file pinned and passed
+with it excluded; `pin_status_data_test` 15/15.
+
+## When this applies (and when it doesn't)
+
+Any freeze, cache or pin of generated files by author or path pattern. It does not apply to data a load writes from
+an outside source (status JSON, collected rows): those are what the pin is for.
+
+## See also
+
+- [`branch_policy`](../reference/branch_policy.md): no PR commits a generated status file or rebuilds the dependency map.

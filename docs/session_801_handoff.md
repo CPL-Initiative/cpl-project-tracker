@@ -1,3 +1,8 @@
+---
+superseded: true
+superseded_by: session_802_handoff.md
+---
+
 # Session 801 handoff (from SkyWren, S800, Dec 12, 2026)
 
 You are Session 801, **SkyHeron**. S800 (SkyWren) carried the Priority 2 work through: #4666's plan applied (P2 is

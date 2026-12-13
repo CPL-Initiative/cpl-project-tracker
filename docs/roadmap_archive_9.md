@@ -736,3 +736,17 @@ The S792 paragraph, verbatim:
 ## Moved from docs/INDEX.md Update history (S800 checkpoint)
 
 - 2026-12-10 (S788 SkyHarrier, Sam's session, light checkpoint): #4468 (Sierra smoke 7t reads the Ironworker figure from the page's data, not a typed-in 31.5) and #4473 (fixes-main, the nosubj checks follow the live worklist) merged, then #4471 (harvest-gap-census after every outcomes load) and #4472 (outline sources found but not loaded, group M); #4479 (7t's figure stands alone) open; lessons S758-S759 moved to archive 10; handoff 789.
+
+## Moved from docs/INDEX.md Update history (S801 checkpoint)
+
+- 2026-12-10 (S789 SkyKestrel, Sam's session, full checkpoint): #4498 and #4503 (queue_lock exits 2 on an unknown command), #4499 (smoke 16x, a forged x-forwarded-for held), #4500 and #4509 (Sierra's stored chats scrubbed, 8,132 and 90, none left), #4502 (Made for Student/Community), #4504 (Library upload only, Supabase Storage), #4506 (ask COBIx directly), #4507 (#4456); #4514 and #4515 open (backup drop record, pg_cron step 1). New KB note `playbook-a-declared-table-must-exist-before-the-file-runs`.
+
+## Moved from lanes/commons.md (S802 checkpoint)
+
+From `docs/reference/lanes/commons.md`, *Status*, verbatim:
+
+**RULED (Sam, 2026-12-09, about 5:31 PM PT, #4478)** `r-split-catalog-headline-sam-2026-12-09`: the Colleges and catalogs headline reads catalog items (programs and program outcomes) and course outline items (course SLOs and objectives), the pooled figure under them (`catalog_coverage.statewide.split`). Same PR: the Priority List job *Catalog data still to collect* (`catalogdata`), the `stuck` job renamed *Colleges with no course outlines loaded*, with stuck as nothing loaded and no read can run (the builder's `slo_next`), *Catalog websites pre-checked* moved off the card, and *Colleges with every Active program collected* (a college the live census lists nothing for reads 0 left). **Merged S791 (#4545, COBIx's patch, `ad1e7343`);** harvest-gap-census run 48676109835 followed on `main`. **Also S791, the exhibit card's data:** #4544 (#4519, COBIx's patch) retired 410 stale exhibit titles and folded 32 cut-off ones (`stale_kb_entry` 816 to 374; `kb/unified_titles.json` 6,347 to 5,905; receipt `kb/stale_title_retires/receipt_2026-12-10.json`; `kb/retired_titles.py` keeps the nightly fold from adding one back).
+
+## Moved from docs/INDEX.md Update history (S802 checkpoint)
+
+- 2026-12-10 (S792 SkyFinch, Sam's session, full checkpoint's documents after S791's emergency handoff #4547): S791's #4523, #4527, #4528, #4531, #4536 to #4541, #4543 to #4546 recorded in the funding, library, harvest and Commons lanes; the four lanes compacted under 20,000 bytes (retired text verbatim in `cpl_funding_lessons_archive_5`, `library_lessons_archive_3`, `roadmap_archive_9`); `kb/README.md` names `retired_titles.py`; cpl_memory rows drafted as a receipt for the conductor.

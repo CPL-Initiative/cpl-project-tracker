@@ -1128,3 +1128,30 @@ alone; renamed, they would work, which is worth passing to Pedro. Cerritos's lan
 - **Ten students have no deck story** (valencia, jorge, santiagojr, santiagosr, matthewh, darrell, mauricio, johnr, jason, joey); the mock's Generate long story fills their Full story. Transfer institution, training agency and credential issuer are read from the story text until MAP exhibits are linked.
 - Record `my-cpl-stories-manager-mock` (draft, seen by the team, `added_by` `library-s800@bot`; undo: delete where `added_by='library-s800@bot'`). Mock: https://claude.ai/artifact/KpVy7wMJdSxKuZJCKNN1J1. Source: `CPLBrain/04-projects/cpl-initiative/my-cpl-stories/` (CPLBrain#984, #985).
 - Lane state: [`library`](reference/lanes/library.md).
+
+## S801 SkyHeron (Sam's session, 2026-12-12): My CPL Stories becomes a tab; Start loses its stand-alone Remediate
+
+- **Sam's rulings, in session.** The manager: *"add it as a cobi view accessible from the side menu to team phrase on majic link only"*. The PII: *"gray out the pii collecting fields so we can't store data there yet (full name, email)"*. The name spelling: *"Keep Garet"* (the MAP website spelling stands; every funding-page story name matched the MAP website). Start: *"i wanted to eliminate the the stand alone remediate choice and have all materials remediated as a part of the procedure. if user wants to keep the current format and just remediate, they should be able to pick keep original file type."* Titles prefill from the upload's name.
+- **A check constraint is the cheapest PII guard.** `cpl_stories` refuses a `display_name` that is more than a first name and a last initial (a suffix such as ", Jr." allowed) and any email anywhere in a row (#4676, applied by #4683, run 49038800406; live 34 columns, 0 rows). The guard sits in the table, so no tab, seed or later session can store what Sam held.
+- **The constraint did not reach free text.** COBIx blocked the seed (#4677) for 8 full student names inside `full_story`, a field the name check never reads. The fix used each story's published form and made the seed builder refuse a surname; COBIx cleared 350b3fd9. Lesson: a guard on one column says nothing about prose columns that quote the same person; check the builder's output, not only the schema.
+- **Split the seed from the table and the tab.** The schema (#4676), its `.apply` (#4683), the seed (#4677, cohort `cpl-stories-s801@bot`) and the tab (#4679) each cleared its own gate; the high-risk seed review did not hold the low-risk tab.
+- **Two mock cards were mislinked** (matthewh and johnr pointed at other students' MAP cards) and are unlinked (CPLBrain#989). A link to a person's page is checked against the name on that page before it ships.
+- **Library #4680 (merged):** Start with an uploaded doc no longer forces the college pair; Chancellor's Office, CCCCO or statewide under College reads as Made for Chancellor's Office; errors show beside Start; the purpose is remembered per file; stand-alone *Remediate this file* gave way to Kind *Keep the original file type*.
+- **In flight at the checkpoint:** Sam's Library list (items 1 to 15 less 13) on `claude/s801-library-fixes-batch` and `claude/s801-library-schema`. Item 13 (long verbatim documents in Sierra) is advice awaiting his OK: keep `SIERRA_MAX` at 34,000 and split by the document's own headings into per-section reads, words unchanged.
+
+## S802 SkyPhalarope (Sam's session, 2026-12-12 to 12-13): Sheet 201, the long-document split, stories v2
+
+- **Open Asks Sheet 201** (https://claude.ai/artifact/FXuX9xzXfgqKh6uytygjwz; vault CPLBrain#991 merged). Card 1, the
+  funding rewording: *"leave"*, so the text colleges read stays. Card 2, Library item 13: *"split"*.
+- **The split lives on Sierra's read, never in the Library (#4688).** One document stays one record; cpl-chat's
+  `libraryParts` splits a long verbatim document by its own headings into per-section reads, words unchanged, and
+  `library-revise-draft`'s `withContents` adds a contents list. `SIERRA_MAX` stays 34,000. Both Edge Functions deployed
+  from `main` (runs 49045050298 and 49045048248); cpl-chat's smoke failed 7v on "COCI", the same failure as 2026-12-09,
+  so it is the Sierra lane's, not the split's.
+- **The fifteen fixes landed as two PRs** (#4686 the UI, #4687 the schema with Seen by All Colleges and `template_use`,
+  migration applied and read back live). The high-risk schema review never held the UI.
+- **My CPL Stories:** the seed's `.apply` (#4691) put 37 stories live (count read at 00:39Z). Manager v2 (#4693) built
+  Sam's nine asks in one PR; COBIx cleared it, and it waits only on a green `main`. A 50 MB deck is over the Drive
+  connector's 10 MB limit, so the import reads the .pptx in the browser and Sam drops it himself.
+- **A host on the allowlist is not a fetch the session may make:** both landing-page hosts were added to the
+  environment and the session's auto-mode check still refused the logo fetch. Logo collection stays open.
