@@ -182,6 +182,8 @@ async function build(opts) {
       to: it.to || "#commons/jobs/" + it.key, owner: it.owner, recheck: it.recheck,
       pillars: JSON.parse(JSON.stringify(F.jobStates(it))), next_need: F.nextNeed(it),
       needs_sam: needsSam(it),
+      /* Settled and parked (Sam, 2026-12-12, S802): what left the job's count, by reason, so a bot sees it too. */
+      parked: F.droplist && F.droplist.parkedOf ? JSON.parse(JSON.stringify(F.droplist.parkedOf(it))) : [],
       sam_acted: JSON.parse(JSON.stringify(F.jobActs(it))),
       prompt: F.jobNote(it, n, of), sweep_prompt: null,
       owner_bot: bot ? { area: bot.area, id: bot.id } : null, assist_bots: assists(it.key),
