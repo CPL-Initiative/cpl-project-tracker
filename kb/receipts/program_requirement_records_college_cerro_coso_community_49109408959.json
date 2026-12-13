@@ -85,5 +85,12 @@
   "45235",
   "45236",
   "45237"
- ]
+ ],
+ "live_select": {
+  "at": "2026-12-13T12:28Z",
+  "by": "S803n night run (Supabase MCP)",
+  "query": "select count(*) from program_requirement_records where college = 'Cerro Coso Community College'; and the rows where control_number in ('01980','33715','38705','44996')",
+  "result": "60 rows (56 before the load); 01980 General Sciences (A.A. Degree; units_dont_add_up, confidence bar 20), 33715 Art History (A.A- T Degree; bar 75), 38705 History (A.A- T Degree; bar 76) and 44996 Computer Basics (Noncredit program; bar 80) are live, unchecked, extracted_run 49109087335, loaded_at 2026-12-13T12:27:42Z; the table holds 19,427 rows (19,423 before)"
+ },
+ "undo": "delete from public.program_requirement_records where college = 'Cerro Coso Community College' and checked = false and control_number in ('01980', '33715', '38705', '44996');"
 }
