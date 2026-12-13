@@ -317,7 +317,7 @@ block("(6)", function () {
       doc.getElementById("le-seen").value = "public";
       doc.getElementById("le-status").value = "presented";
       click(m.w, m.root.querySelector('[data-retire="a5"]'));
-      check("(6) Retire asks first and writes nothing yet", writes.length === 2 && /Retire this record\?/.test(m.root.textContent));
+      check("(6) Delete asks first and writes nothing yet", writes.length === 2 && /Delete this piece\?/.test(m.root.textContent));
       check("(6) the edit form keeps what was typed through that question", doc.getElementById("le-seen").value === "public");
       click(m.w, m.root.querySelector("[data-retireno]"));
       m.root.querySelector('[data-editform="a5"]').dispatchEvent(new m.w.Event("submit", { bubbles: true, cancelable: true }));

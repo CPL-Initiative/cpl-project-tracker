@@ -960,23 +960,28 @@
       R + " .lib-kwchips li{display:inline-flex;align-items:center;gap:6px;padding:1px 8px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface-opaque);color:var(--text-strong);overflow-wrap:anywhere;font-weight:400;}",
       R + " .lib-kwchips li.none{background:none;border:0;color:var(--text-muted);padding:0;}",
       R + " .lib-kwchips.edit{margin:0 0 6px;}",
-      R + " .lib-details dl.lib-dets{margin:0 0 4px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;}",
+      R + " .lib-details dl.lib-dets{margin:0 0 4px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:14px 20px;align-items:start;}",
       // The list grows with its rows above the section (no inner scroll), so the open row and the section read together.
       R + " .libl-wrap," + R + " .libl-split > .libl-wrap{max-height:none!important;height:auto!important;}",
       R + " .lib-bt:focus{outline:none;}",
-      R + " .lib-detrow{display:grid;grid-template-columns:minmax(110px,160px) minmax(0,1fr);gap:4px 12px;align-items:center;min-width:0;}",
+      R + " .lib-detrow{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;align-content:start;min-width:0;}",
+      R + " .lib-detrow[hidden]{display:none;}",
+      R + " .lib-detrow dt{font-size:.76rem;padding-top:0;}",
+      R + " .lib-detfor," + R + " .lib-detfor > dd{display:contents;}",
+      R + " .lib-dettpl dd{gap:10px;}" + R + " .lib-dettpl .lib-tpluse{max-width:32rem;}",
+      R + " .lib-kwmore summary{cursor:pointer;color:var(--accent-link);text-decoration:underline;text-underline-offset:3px;min-height:24px;margin-top:4px;}",
+      R + " .lib-dethead{margin:18px 0 6px;padding-top:12px;border-top:1px solid var(--border);font-size:1rem;}",
       R + " .lib-detrow.wide{grid-column:1/-1;}",
       R + " .lib-detrow dt{color:var(--text-muted);}",
       R + " .lib-detrow dd{margin:0;min-width:0;display:grid;gap:4px;overflow-wrap:anywhere;}",
-      R + " .lib-detfor dd{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px 18px;}",
       R + " .lib-dirty{display:grid;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);max-width:40rem;}",
       R + " .lib-dirty[hidden]{display:none;}",
-      R + " .lib-detacts{margin-top:4px;}",
+      R + " .lib-detacts{margin-top:14px;}",
       R + " .lib-bpanel .lib-btn{min-height:24px;padding:0 2px;border:0;border-radius:0;background:none;color:var(--accent-link);font-weight:400;text-decoration:underline;text-underline-offset:3px;}",
       R + " .lib-bbar .lib-btn.primary{min-height:40px;padding:8px 18px;border:1px solid var(--lib-primary-edge);border-radius:6px;background:var(--lib-primary);color:var(--lib-on-primary);font-weight:600;text-decoration:none;}",
       R + " .lib-bbar .lib-btn.primary:hover{background:var(--lib-primary-hover);}",
       R + " .lib-clearf{align-self:flex-end;min-height:40px;}",
-      "@media (max-width:760px){" + R + " .lib-details dl.lib-dets," + R + " .lib-detrow{grid-template-columns:minmax(0,1fr);}}",
+      "@media (max-width:760px){" + R + " .lib-details dl.lib-dets{grid-template-columns:minmax(0,1fr);}}",
       // Phone: the section fills the screen in place of the hero and the list, Back to list replaces Close, the table
       // reads as one column with its sort words in a line above it, and every word is a 44px target.
       "@media (max-width:560px){" +
@@ -1215,16 +1220,17 @@
     ].concat(inPlace ? [] : [
       ["Seen by", esc(r.seen_by ? seenWord(r) : "Not set. Sam decides who this is for.")],
       ["Made for", esc(r.for_kind ? forLine(r) : "Not set. Say who this piece is made for with Edit.")]
-    ]).concat([
-      ["Made by", esc(r.made_by || "Not recorded.")],
-      ["Approved", esc(r.ruling || "None recorded.")],
-      ["Figures", esc(r.figures || "Not recorded.")]
     ]);
+    var empty = [];
+    if (!inPlace) rows.push(["Made by", esc(r.made_by || "Not recorded.")]);
+    if (r.ruling || !inPlace) rows.push(["Approved", esc(r.ruling || "None recorded.")]); else empty.push("approval");
+    if (r.figures || !inPlace) rows.push(["Figures", esc(r.figures || "Not recorded.")]); else empty.push("figures");
     if (!inPlace) rows.push(["Knowledge", knowledgeCell(r)]);
     if (r.refresh_note) rows.push(["Changes to make", esc(r.refresh_note)]);
     if (sourceList(r).length) rows.push(["Documents to work from", srcListHtml(sourceList(r))]);
     if (regenState(r)) rows.push(["Rebuild", regenWords(r)]);
-    rows.push(["Rebuild from", r.rebuild_from ? "<code>" + esc(r.rebuild_from) + "</code>" : "Not recorded."]);
+    if (r.rebuild_from || !inPlace) rows.push(["Rebuild from", r.rebuild_from ? "<code>" + esc(r.rebuild_from) + "</code>" : "Not recorded."]); else empty.push("the source it rebuilds from");
+    if (empty.length) rows.push(["Not recorded yet", esc(empty.join(", ").replace(/^./, function (c) { return c.toUpperCase(); }) + ".")]);
     if (r.note) rows.push(["Note", esc(r.note)]);
     accessRows(r).forEach(function (x) { rows.push(x); });
     if (!inPlace) rows.push(["Public Library", publicCell(r)]);
@@ -1473,11 +1479,11 @@
     var sel = '<div class="lib-field"><label for="' + p + '-forkind">Made for</label><select id="' + p + '-forkind">' + opt("", "Not set", kind) +
       FOR_ORDER.map(function (k) { return opt(k, FOR_KIND[k], kind); }).join("") + "</select></div>";
     var cat = kind === "other"
-      ? '<div class="lib-field"><label for="' + p + '-forcat">Other: the category</label><input id="' + p + '-forcat" type="text" required maxlength="80" value="' + esc(r.for_category || "") + '" placeholder="Foundation, union, school district"></div>'
+      ? '<div class="lib-field"><label for="' + p + '-forcat">Category</label><input id="' + p + '-forcat" type="text" required maxlength="80" value="' + esc(r.for_category || "") + '" placeholder="Foundation, union, school district"></div>'
       : "";
     var list = kind === "college" ? ' list="lib-names-colleges"' : kind === "district" ? ' list="lib-names-districts"' : "";
     var name = kind
-      ? '<div class="lib-field"><label for="' + p + '-forname">For</label><input id="' + p + '-forname" type="text" maxlength="200"' + list + ' value="' + esc(r.for_name || "") + '" placeholder="' + (kind === "college" ? "Start typing the college\'s name" : kind === "community" ? "Optional: a cohort, program or group" : "The entity\'s name") + '"></div>'
+      ? '<div class="lib-field"><label for="' + p + '-forname">' + (kind === "college" ? "College" : kind === "district" ? "District" : kind === "community" ? "Cohort or group" : "Name") + '</label><input id="' + p + '-forname" type="text" maxlength="200"' + list + ' value="' + esc(r.for_name || "") + '" placeholder="' + (kind === "college" ? "Start typing the college\'s name" : kind === "community" ? "Optional: a cohort, program or group" : "The entity\'s name") + '"></div>'
       : "";
     return sel + cat + name;
   }
@@ -1497,15 +1503,14 @@
   // audience, a different field.
   function madeByInput(p, v) {
     return '<input id="' + p + '-madeby" type="text" maxlength="300" autocomplete="off" value="' + esc(v || "") + '" placeholder="Who made it: a name, or a name and role" aria-describedby="' + p + '-madeby-h">' +
-      '<span class="lib-hint" id="' + p + '-madeby-h">Who made the material. No email or phone number.</span>';
+      '<span class="lib-hint" id="' + p + '-madeby-h">No email or phone number.</span>';
   }
   // Group (item 11): cpl_library.project, offered from the groups already in use; a name typed that no piece has yet
   // starts a new group (CPL Training Modules was the first asked for).
   function groupInput(p, v) {
     var names = projectNames();
     return '<input id="' + p + '-project" type="text" list="lib-projects" maxlength="200" autocomplete="off" value="' + esc(v || "") + '" placeholder="CPL Training Modules" aria-describedby="' + p + '-project-h">' +
-      '<span class="lib-hint" id="' + p + '-project-h">Pick a group, or type a new name to start one. Pieces in one group show together in the List and the Cards' +
-      (names.length ? "; groups now: " + esc(names.slice(0, 8).join(", ")) + (names.length > 8 ? ", and " + (names.length - 8) + " more" : "") : "") + ".</span>";
+      '<span class="lib-hint" id="' + p + '-project-h">' + (names.length ? "Pick one of " + names.length + " groups" : "Type a name") + ", or type a new name to start one.</span>";
   }
   // Template (item 10): when the box is ticked, what the template is for (cpl_library.template_use, 200 characters),
   // shown once the S801 migration has applied.
@@ -1513,13 +1518,13 @@
   function templateFields(p, r) {
     var on = !!(r && r.template);
     var box = '<label class="lib-check" for="' + p + '-template"><input type="checkbox" id="' + p + '-template" data-tplbox="' + p + '"' + (on ? " checked" : "") +
-      "> Template: a starting point for pieces with a similar purpose</label>";
+      "> Template: a starting point for similar pieces</label>";
     if (!s801Ready()) return box;
     return box + '<div class="lib-field lib-tpluse" id="' + p + '-tpluse-w"' + (on ? "" : " hidden") + '><label for="' + p + '-tpluse">What it is a template for</label>' +
       '<input id="' + p + '-tpluse" type="text" maxlength="' + TPL_USE_MAX + '" value="' + esc((r && r.template_use) || "") + '" placeholder="CPL training modules; a college flyer; a board memo"></div>';
   }
-  var KB_WHY = "Knowledge says whether what this piece teaches belongs in the public CPL Knowledge Base, the reading pages Sierra and the team draw on: yes for a guide, an explainer or training facts; no for a deck, a video or a data piece.";
-  var KB_NOTE_WHY = "Once a person curates the piece into cpl-knowledge-base, paste that note's path or link here, so the record points at it. The No KB note filter lists knowledge pieces still without one.";
+  var KB_WHY = "Yes when what it teaches belongs in the public CPL Knowledge Base, the pages Sierra and the team read.";
+  var KB_NOTE_WHY = "Once the piece is curated into cpl-knowledge-base, paste the note's path or link.";
   function projectNames() {
     var seen = {};
     (state.rows || []).forEach(function (r) { if (r.project) seen[r.project] = true; });
@@ -1557,8 +1562,8 @@
       '<div class="lib-actions-row"><button type="submit" class="lib-btn primary"' + (state.busy ? " disabled" : "") + ">Save</button>" +
       '<button type="button" class="lib-btn" data-editcancel="1">Cancel</button>' +
       (ask
-        ? '<span>Retire this record? It leaves the list, and the history keeps it.</span><button type="button" class="lib-btn" data-retireyes="' + esc(r.id) + '">Retire</button><button type="button" class="lib-btn" data-retireno="1">Keep</button>'
-        : '<button type="button" class="lib-btn" data-retire="' + esc(r.id) + '">Retire</button>') +
+        ? '<span>Delete this piece? It leaves the list; the history keeps a copy, so it can be restored.</span><button type="button" class="lib-btn" data-retireyes="' + esc(r.id) + '">Delete</button><button type="button" class="lib-btn" data-retireno="1">Keep it</button>'
+        : '<button type="button" class="lib-btn" data-retire="' + esc(r.id) + '">Delete</button>') +
       "</div></form>";
   }
 
@@ -4593,9 +4598,9 @@
   }
   function kwEditorHtml(r) {
     var list = kwDraft(r);
-    return '<ul class="lib-kwchips edit" id="le-kwlist" aria-label="Keywords">' + (list.length ? list.map(function (k, n) {
+    return list.length ? '<ul class="lib-kwchips edit" id="le-kwlist" aria-label="Keywords">' + list.map(function (k, n) {
       return "<li><span>" + esc(k) + '</span><button type="button" class="lib-word" data-kwdel="' + n + '">Remove<span class="lib-vh"> ' + esc(k) + "</span></button></li>";
-    }).join("") : '<li class="none">No keywords yet</li>') + "</ul>";
+    }).join("") + "</ul>" : "";
   }
   function detRow(label, forId, html, wide) {
     return '<div class="lib-detrow' + (wide ? " wide" : "") + '"><dt>' + (forId ? '<label for="' + forId + '">' + label + "</label>" : label) + "</dt><dd>" + html + "</dd></div>";
@@ -4607,37 +4612,40 @@
     var fields =
       detRow("Status", "le-status", sel("le-status", [["", "Not set"], ["requested", "Requested"], ["draft", "Draft"], ["approved", "Approved"], ["presented", "Presented"]], r.status || "")) +
       detRow("Seen by", "le-seen", '<select id="le-seen">' + seenOptions(r.seen_by || "", "Not set") + "</select>") +
-      '<div class="lib-detrow wide lib-detfor"><dt class="lib-vh">Who it is made for</dt><dd>' + forFields("le", r) + "</dd></div>" +
-      // Made by (Sam, 2026-12-12, item 9: "change 'For' box to Made By, indicating who made the material"): its own field.
+      // Made for sits beside Seen by: both say who the piece is for (Sam's marks, 2026-12-13).
+      '<div class="lib-detrow lib-detfor"><dt class="lib-vh">Who it is made for</dt><dd>' + forFields("le", r) + "</dd></div>" +
+      // Made by (Sam, 2026-12-12, item 9): who made the material, its own field.
       detRow("Made by", "le-madeby", madeByInput("le", r.made_by || "")) +
-      detRow("Group", "le-project", groupInput("le", r.project || ""), true) +
-      detRow("Keywords Sierra finds it by", "le-kwadd", '<div id="le-kw">' + kwEditorHtml(r) + "</div>" +
-        '<input id="le-kwadd" type="text" autocomplete="off" maxlength="' + KW_BOX_MAX + '" placeholder="Type a keyword or phrase, or several separated by commas, then press Enter" aria-describedby="le-kw-h">' +
-        '<span class="lib-hint" id="le-kw-h">Press Enter to add, up to ' + KW_MAX + " keywords of up to " + KW_ONE_MAX + " characters each. Sierra also matches the title and whom it was made for.</span>" +
+      detRow("Group", "le-project", groupInput("le", r.project || "")) +
+      // The box first, the piece's keywords under it, then the ones other pieces use (Sam's marks, 2026-12-13).
+      detRow("Keywords Sierra finds it by", "le-kwadd",
+        '<input id="le-kwadd" type="text" autocomplete="off" maxlength="' + KW_BOX_MAX + '" placeholder="' + (kwDraft(r).length ? "Add a keyword or phrase" : "No keywords yet. Type one, or several separated by commas") + ', then press Enter" aria-describedby="le-kw-h">' +
+        '<span class="lib-hint" id="le-kw-h">Up to ' + KW_MAX + " keywords. Sierra also matches the title and whom it was made for.</span>" +
+        '<div id="le-kw">' + kwEditorHtml(r) + "</div>" +
         '<div id="le-kwpick">' + kwPickHtml(r) + "</div>", true) +
-      // Link to the file (Sam, 2026-12-12, item 15: "Do we need link to file box? ... we're relying on the drop box
-      // approach"): a piece Claude drafts on its card takes its address when it is published, so it shows no box; a
-      // piece made elsewhere keeps the box, since File it and this field are the only ways to record its link.
+      // Link to the file (Sam, 2026-12-12, item 15): a piece Claude drafts on its card takes its address when it is
+      // published, so it shows no box; a piece made elsewhere keeps the box.
       (r.url
         ? detRow("Link to the file", "le-url", '<input id="le-url" type="url" readonly aria-describedby="le-url-h" value="' + esc(r.url) + '"><span class="lib-hint" id="le-url-h">' + esc(RW("edit_link_note")) + "</span>", true)
         : draftsOnCard(r) ? ""
         : detRow("Link to the file", "le-url", '<input id="le-url" type="url" value="" placeholder="https://studentrcc.sharepoint.com/...">', true)) +
-      // The KB fields, explained (Sam, 2026-12-12, item 6: "KB box is unclear what it's for so should have a little explanation").
-      detRow("Knowledge", "le-knowledge", sel("le-knowledge", [["", "Not set"], ["yes", "Yes, its substance is knowledge"], ["no", "No, a deck, video or data piece"]], k) +
+      // The KB fields, explained (Sam, 2026-12-12, item 6); KB note shows once Knowledge is yes or it holds a note.
+      detRow("Knowledge", "le-knowledge", sel("le-knowledge", [["", "Not decided"], ["yes", "Yes, it teaches something"], ["no", "No: a deck, video or data piece"]], k) +
         '<span class="lib-hint" id="le-knowledge-h">' + esc(KB_WHY) + "</span>") +
-      detRow("KB note", "le-kbnote", '<input id="le-kbnote" type="text" maxlength="300" aria-describedby="le-kbnote-h" value="' + esc(r.kb_note || "") + '" placeholder="The note\'s path in cpl-knowledge-base, or its link">' +
-        '<span class="lib-hint" id="le-kbnote-h">' + esc(KB_NOTE_WHY) + "</span>") +
-      (publishingReady() ? detRow("Template", null, templateFields("le", r)) : "");
+      '<div class="lib-detrow" id="le-kbnote-row"' + (k === "yes" || r.kb_note ? "" : " hidden") + '><dt><label for="le-kbnote">KB note</label></dt><dd>' +
+        '<input id="le-kbnote" type="text" maxlength="300" aria-describedby="le-kbnote-h" value="' + esc(r.kb_note || "") + '" placeholder="The note\'s path in cpl-knowledge-base, or its link">' +
+        '<span class="lib-hint" id="le-kbnote-h">' + esc(KB_NOTE_WHY) + "</span></dd></div>" +
+      (publishingReady() ? '<div class="lib-detrow wide lib-dettpl"><dt class="lib-vh">Template</dt><dd>' + templateFields("le", r) + "</dd></div>" : "");
     var acts = (r.public_listed ? barWord("data-bartakeoff", r.id, "Take off the Public Library", ": " + r.title) : canPublishNow(r) ? barWord("data-barpub", r.id, "Publish", r.title) : "") +
       (canReplace(r) ? barWord("data-barrep", r.id, "Replace with a new version", "of " + r.title) : "") +
       word("data-fromit", r.id, "Start something new from it") +
-      (ask ? '<span>Retire this record? It leaves the list, and the history keeps it.</span>' + barWord("data-retireyes", r.id, "Retire", r.title) + barWord("data-retireno", "1", "Keep it")
-        : barWord("data-retire", r.id, "Retire", r.title));
+      (ask ? '<span>Delete this piece? It leaves the list' + (r.public_listed ? " and the Public Library" : "") + '; the history keeps a copy, so it can be restored.</span>' + barWord("data-retireyes", r.id, "Delete", r.title) + barWord("data-retireno", "1", "Keep it")
+        : barWord("data-retire", r.id, "Delete", r.title));
     return '<form class="lib-detform" data-editform="' + esc(r.id) + '" novalidate><dl class="lib-dets">' + fields + "</dl>" +
       '<div class="lib-dirty" id="le-dirty" hidden><div class="lib-field"><label for="le-by">Your name</label><input id="le-by" type="text" required autocomplete="name" value="' + esc(storedAuthor()) + '"></div>' +
       '<div class="lib-bwords"><button type="submit" class="lib-btn primary" id="le-save"' + (state.busy ? " disabled" : "") + ">Save</button>" + barWord("data-detcancel", r.id, "Cancel") +
       '<span class="lib-hint">Each change keeps the record as it was in the history, so it can be undone.</span></div></div></form>' +
-      '<div class="lib-bwords lib-detacts">' + acts + "</div>" + detailsList(r, true);
+      '<div class="lib-bwords lib-detacts">' + acts + "</div>" + '<h4 class="lib-dethead">The record</h4>' + detailsList(r, true);
   }
   // Save and Cancel show only once a Details field differs from the record (Your name and the keyword box aside).
   function detDirty() {
@@ -4828,10 +4836,14 @@
     var list = otherKeywords(r);
     if (!list.length) return "";
     var full = kwDraft(r).length >= KW_MAX;
-    return '<p class="lib-hint" id="le-kwpick-h">' + (full ? "This piece has " + KW_MAX + " keywords, the most it holds; remove one to add another." : "Used on other pieces; press one to add it:") + "</p>" +
-      '<ul class="lib-kwpick" aria-labelledby="le-kwpick-h">' + list.map(function (k) {
-        return '<li><button type="button" class="lib-word" data-kwpick="' + esc(k) + '"' + (full ? " disabled" : "") + ">" + esc(k) + '<span class="lib-vh">: add it</span></button></li>';
-      }).join("") + "</ul>";
+    var li = function (k) {
+      return '<li><button type="button" class="lib-word" data-kwpick="' + esc(k) + '"' + (full ? " disabled" : "") + ">" + esc(k) + '<span class="lib-vh">: add it</span></button></li>';
+    };
+    var SHOWN = 8, more = list.slice(SHOWN);
+    return '<p class="lib-hint" id="le-kwpick-h">' + (full ? "This piece has " + KW_MAX + " keywords, the most it holds; remove one to add another." : "Add one that other pieces use:") + "</p>" +
+      '<ul class="lib-kwpick" aria-labelledby="le-kwpick-h">' + list.slice(0, SHOWN).map(li).join("") + "</ul>" +
+      (more.length ? '<details class="lib-kwmore"><summary>Show ' + more.length + " more</summary>" +
+        '<ul class="lib-kwpick" aria-label="More keywords other pieces use">' + more.map(li).join("") + "</ul></details>" : "");
   }
   function kwRepaint(r) {
     var box = document.getElementById("le-kw"); if (box) box.innerHTML = kwEditorHtml(r);
@@ -5519,7 +5531,7 @@
     "data-kwdel": "Takes this keyword off the piece; nothing changes until you save.",
     "data-detcancel": "Discards your changes and shows the record as it was.",
     "data-unpub": "Takes the piece off the Public Library; the team keeps the record, and people need the phrase to open it.",
-    "data-retire": "Asks first, then takes the record off the list; the history keeps it.",
+    "data-retire": "Delete: asks first, then takes the piece off the list; the history keeps a copy.",
     "data-retireyes": "Takes the record off the list now; the history keeps it, so it can be brought back.",
     "data-retireno": "Keeps the record on the list.",
     "data-edittop": "Opens the record's fields so you can change them; the history keeps the record as it was.",
@@ -6101,13 +6113,35 @@
     }).catch(function (e) { state.busy = false; say(e.message, true); render(); });
   }
 
+  // Delete (Sam, 2026-12-13: "i need a way to delete a document from the list"; "delete should wipe it (the same
+  // version) from the public library as well"). A listed piece comes off the Public Library first, through
+  // cpl_library_set_public() as Take off does; then retired_at takes it off the list. The history keeps the record,
+  // so a delete can be undone, and the publish run removes a deleted piece's public page.
   function retire(id) {
+    var r = byId(id);
     var by = (document.getElementById("le-by") || {}).value || storedAuthor();
-    if (!by) { say("Add your name, so the history says who retired it.", true); render(); return; }
+    if (!by) { say("Add your name, so the history says who deleted it.", true); render(); return; }
     rememberAuthor(by);
-    write(TABLE_URL + "?id=eq." + encodeURIComponent(id), { method: "PATCH",
-      body: { retired_at: new Date().toISOString(), updated_by: by } }).then(function () {
-      say("Retired. The record left the list, and the history keeps it.");
+    var wasPublic = !!(r && r.public_listed);
+    var unlist = wasPublic ? (function () {
+      var token = reviewerToken();
+      return window.fetch(SET_PUBLIC_URL, {
+        method: "POST",
+        headers: token ? { apikey: SUPABASE_ANON, Authorization: "Bearer " + token, "Content-Type": "application/json" }
+                       : headers({ "Content-Type": "application/json" }),
+        body: JSON.stringify({ p_slug: r.slug, p_listed: false, p_by: by })
+      }).then(function (res) {
+        if (!res.ok) return res.text().then(function (t) { throw new Error("The piece could not come off the Public Library, so it was not deleted: " + (t || res.status)); });
+      });
+    })() : Promise.resolve();
+    state.busy = true;
+    unlist.then(function () {
+      return write(TABLE_URL + "?id=eq." + encodeURIComponent(id), { method: "PATCH",
+        body: { retired_at: new Date().toISOString(), updated_by: by } });
+    }).then(function () {
+      state.busy = false;
+      say(wasPublic ? "Deleted. It left the list and the Public Library; its public page goes at the next publish run. The history keeps a copy."
+                    : "Deleted. It left the list, and the history keeps a copy.");
       state.edit = null; state.retireAsk = null; state.open[id] = false; clearPiece();
       return load();
     }).catch(function (e) { state.busy = false; say(e.message, true); render(); });
@@ -6194,6 +6228,10 @@
       var tb = e.target.getAttribute && e.target.getAttribute("data-tplbox");
       if (tb) { var tw = document.getElementById(tb + "-tpluse-w"); if (tw) { tw.hidden = !e.target.checked; if (e.target.checked) { var tu = document.getElementById(tb + "-tpluse"); if (tu) tu.focus(); } } }
       if (e.target.closest && e.target.closest("form.lib-detform") && e.target.id !== "le-by" && e.target.id !== "le-kwadd") paintDirty();
+      if (e.target.id === "le-knowledge") {
+        var kbRow = document.getElementById("le-kbnote-row"), kbIn = document.getElementById("le-kbnote");
+        if (kbRow) kbRow.hidden = e.target.value !== "yes" && !(kbIn && kbIn.value);
+      }
       var pf2 = e.target.closest ? e.target.closest("form[data-barpubform]") : null;
       if (pf2) { syncPubForm(pf2); return; }
       if (e.target.getAttribute && e.target.getAttribute("data-picsize")) { savePicSize(e.target); return; }
