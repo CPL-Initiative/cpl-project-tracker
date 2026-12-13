@@ -62,8 +62,8 @@ with them. **"Keep Garet":** the MAP website spelling stands; the funding page's
 
 - **NEXT:** #4693 merges once #4694 turns `main` green; then a live select of `photos` and `show_logo` on
   `cpl_stories` on the receipt, and tell Sam to drop the deck into *Add photos from the deck*.
-- **NEXT:** collect the college logos from the MAP CPL landing pages into `stories/logos/<slug>` (the fetch was refused
-  in S802; a session whose network check allows the two hosts, or Sam's hand).
+- **NEXT (S803):** the logo filer is built: `scripts/story_logos_file.py`, `.github/workflows/story-logos.yml`, sources `kb/stories/logo_sources.json` (12 colleges, read from each landing page's `/api/ui-settings/<portal>`; the images sit on mappingarticulatedpathways.azurewebsites.net, which the sandbox cannot reach). Once its PR merges, dispatch Story logos on `main` and read the receipt in `kb/receipts/story_logos/`. Cerritos has no landing-page settings; San Bernardino Valley's slot holds an award graphic: both by hand in the tab.
+- One name for Barstow: the story says *Barstow College*, the tab's crosswalk list *Barstow Community College*, so the College filter shows it twice.
 - **The preview shows the real views (S803, 2026-12-13).** Sam: *"the cpl story manager site works great! please revise
   the view options to show the actual view of each ... I need to be able to preview how it will really work"* and *"match
   on the manager page the same title font format as the team library, which reflects the current format scheme I am
