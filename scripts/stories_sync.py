@@ -1,0 +1,227 @@
+#!/usr/bin/env python3
+"""Carry the team's published story records (cpl_stories) to the public story pages.
+
+Asked of Sam in session (S803, 2026-12-13), the default was yes: a save in the My CPL Stories manager did not reach the
+public pages. The Team Library hero, the funding page's hero and the My CPL Story slideshow all read the built story
+view, library/my-cpl-story/index.html, which scripts/innovation_showcase/build.py builds from stories.json and
+library/my-cpl-story/photos/<k>.jpg. This script brings stories.json and the photos up to the table, then runs build.py.
+
+The rules (S804, decided and recorded; the manager's own preview, previewStory() in cpl_stories.js, is the model):
+  - Only a row whose status is Published changes a page. A story already on the page whose row is not Published stays
+    exactly as it is, so a story the team is still working on keeps its public copy.
+  - A story whose row is Hidden, or whose consent is Declined or Withdrawn, comes off the pages.
+  - A Published row not yet on the page is added at the end.
+  - The text fields come from the row: name, college, path, units, unitsLabel, unitsNote, head, story, quote and
+    fullName (the display name). The shown name keeps the page's own spelling while the display name is unchanged.
+  - A photo dropped in the manager (photo_path, in the private cpl-library bucket) replaces the page's photo, saved as
+    JPEG, and the page's measured framing (pos, fit) is dropped, as the preview drops it. Without one, the page's photo
+    stands; a new story with only photo_url takes that picture.
+  - src keeps its note; a new story's src names the table.
+Nothing personal beyond what the table already shows publicly is read: the held fields (full legal name, email,
+release form) are not selected.
+
+    python3 scripts/stories_sync.py            # dry run: read the table, print the plan, change nothing
+    python3 scripts/stories_sync.py --write    # write stories.json and the photos, rebuild the pages, file a receipt
+Both need SUPABASE_SERVICE_KEY (the table's RLS admits only the team). The story-sync workflow runs it on main. The
+undo is a git revert of the commit the workflow makes; the receipt names every change.
+"""
+import io
+import json
+import os
+import subprocess
+import sys
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+STORIES = ROOT / "scripts" / "innovation_showcase" / "stories.json"
+BUILD = ROOT / "scripts" / "innovation_showcase" / "build.py"
+PHOTOS = ROOT / "library" / "my-cpl-story" / "photos"
+RECEIPTS = ROOT / "kb" / "receipts" / "stories_sync"
+URL = os.environ.get("SUPABASE_URL", "https://hvuwhnbuahrtptokpqfh.supabase.co").rstrip("/")
+BUCKET = "cpl-library"
+COLUMNS = ("story_key,display_name,college,path,units,units_label,units_note,headline,story,quote,status,consent,"
+           "photo_path,photo_url,updated_at")
+OFF = {"status": {"Hidden"}, "consent": {"Declined", "Withdrawn"}}
+MAX_SIDE = 1600
+# The page's field <- the row's column; units and unitsLabel/unitsNote follow the page's own shape (None, or omitted).
+TEXT = (("college", "college"), ("path", "path"), ("head", "headline"), ("story", "story"), ("quote", "quote"))
+
+
+# ── pure ──────────────────────────────────────────────────────────────────────
+def shown_name(display_name):
+    """Mirrors shownName() in cpl_stories.js: the display name less a trailing last initial."""
+    import re
+    return re.sub(r"\s+[A-Z]\.$", "", str(display_name or "").strip())
+
+
+def off_page(row):
+    return row.get("status") in OFF["status"] or row.get("consent") in OFF["consent"]
+
+
+def from_row(row, old=None):
+    """The page entry a Published row makes, keeping what the row does not hold (src, pos, fit, photo) from `old`."""
+    old = dict(old or {})
+    new = {"k": row["story_key"]}
+    dn = (row.get("display_name") or "").strip()
+    new["name"] = old["name"] if old.get("name") and old.get("fullName") == dn else shown_name(dn)
+    for page, col in TEXT[:2]:
+        new[page] = row.get(col) or ""
+    units = row.get("units")
+    new["units"] = str(units) if units not in (None, "") else None
+    for page, col in TEXT[2:]:
+        new[page] = row.get(col) or ""
+    if row.get("units_label"):
+        new["unitsLabel"] = row["units_label"]
+    if row.get("units_note"):
+        new["unitsNote"] = row["units_note"]
+    new["src"] = old.get("src") or "COBI My CPL Stories (cpl_stories), synced %s" % (row.get("updated_at") or "")[:10]
+    new["fullName"] = dn
+    for k in ("fit", "pos"):
+        if k in old:
+            new[k] = old[k]
+    # Keep the page's key order for a story already there; a new key goes at the end.
+    order = [k for k in old if k in new] + [k for k in new if k not in old]
+    return {k: new[k] for k in order}
+
+
+def plan(page, rows, photo_on_disk=None):
+    """(new page list, changes). `page` is stories.json's list; `rows` the table's rows; `photo_on_disk(k)` says
+    whether photos/<k>.jpg exists (a new story with no photo takes its photo_url)."""
+    photo_on_disk = photo_on_disk or (lambda k: (PHOTOS / ("%s.jpg" % k)).exists())
+    by = {r["story_key"]: r for r in rows}
+    out, changes = [], []
+    seen = set()
+    for old in page:
+        k = old["k"]
+        seen.add(k)
+        r = by.get(k)
+        if r is not None and off_page(r):
+            changes.append({"k": k, "action": "removed", "why": "status %s, consent %s" % (r.get("status"), r.get("consent"))})
+            continue
+        if r is None or r.get("status") != "Published":
+            out.append(old)
+            continue
+        new = from_row(r, old)
+        photo = None
+        if r.get("photo_path"):
+            photo = {"from": "photo_path", "path": r["photo_path"]}
+            new.pop("pos", None)
+            new.pop("fit", None)
+        fields = sorted(f for f in set(old) | set(new) if old.get(f) != new.get(f))
+        if fields or photo:
+            changes.append({"k": k, "action": "updated", "fields": fields, "photo": photo})
+        out.append(new)
+    for r in rows:
+        k = r["story_key"]
+        if k in seen or r.get("status") != "Published" or off_page(r):
+            continue
+        new = from_row(r)
+        photo = None
+        if r.get("photo_path"):
+            photo = {"from": "photo_path", "path": r["photo_path"]}
+        elif r.get("photo_url") and not photo_on_disk(k):
+            photo = {"from": "photo_url", "url": r["photo_url"]}
+        changes.append({"k": k, "action": "added", "fields": sorted(new), "photo": photo})
+        out.append(new)
+    return out, changes
+
+
+def to_jpeg(data):
+    from PIL import Image
+    im = Image.open(io.BytesIO(data))
+    im.load()
+    if im.mode in ("RGBA", "LA", "P"):
+        im = im.convert("RGBA")
+        bg = Image.new("RGB", im.size, (255, 255, 255))
+        bg.paste(im, mask=im.split()[-1])
+        im = bg
+    else:
+        im = im.convert("RGB")
+    im.thumbnail((MAX_SIDE, MAX_SIDE))
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=88, optimize=True)
+    return buf.getvalue()
+
+
+# ── the network ───────────────────────────────────────────────────────────────
+def _get(url, headers):
+    req = urllib.request.Request(url, headers=dict(headers, **{"User-Agent": "cpl-stories-sync"}))
+    with urllib.request.urlopen(req, timeout=60) as res:
+        return res.read()
+
+
+def read_rows(key):
+    h = {"Authorization": "Bearer " + key, "apikey": key, "Range-Unit": "items", "Range": "0-999"}
+    rows = json.loads(_get(URL + "/rest/v1/cpl_stories?select=" + COLUMNS + "&order=story_key", h))
+    if len(rows) >= 1000:
+        raise SystemExit("REFUSING: 1,000 or more story rows; paginate before syncing")
+    return rows
+
+
+def fetch_photo(ch, key):
+    p = ch["photo"]
+    if p["from"] == "photo_path":
+        url = URL + "/storage/v1/object/authenticated/" + BUCKET + "/" + urllib.parse.quote(p["path"])
+        return _get(url, {"Authorization": "Bearer " + key, "apikey": key})
+    return _get(p["url"], {})
+
+
+# ── main ──────────────────────────────────────────────────────────────────────
+def main(argv):
+    write = "--write" in argv
+    key = (os.environ.get("SUPABASE_SERVICE_KEY") or "").strip()
+    if not key:
+        raise SystemExit("SUPABASE_SERVICE_KEY is not set (the table admits only the team).")
+    page = json.loads(STORIES.read_text(encoding="utf-8"))
+    rows = read_rows(key)
+    new, changes = plan(page, rows)
+    status = {}
+    for r in rows:
+        status[r.get("status")] = status.get(r.get("status"), 0) + 1
+    print("table: %d rows %s; page: %d stories before, %d after" % (len(rows), json.dumps(status, sort_keys=True),
+                                                                       len(page), len(new)))
+    for c in changes:
+        print("  %s %s %s%s" % (c["action"], c["k"], ", ".join(c.get("fields") or []) or c.get("why", ""),
+                                ("; photo from " + c["photo"]["from"]) if c.get("photo") else ""))
+    if not changes:
+        print("nothing to carry")
+    if not write:
+        print("dry run: nothing written")
+        return 0
+    failed = []
+    for c in changes:
+        if not c.get("photo"):
+            continue
+        try:
+            (PHOTOS / ("%s.jpg" % c["k"])).write_bytes(to_jpeg(fetch_photo(c, key)))
+            c["photo"]["result"] = "written"
+        except Exception as e:  # a story keeps its old photo (or none) rather than failing the whole sync
+            c["photo"]["result"] = "failed: %s" % str(e)[:200]
+            failed.append(c["k"])
+    for c in changes:
+        if c["action"] == "removed":
+            ph = PHOTOS / ("%s.jpg" % c["k"])
+            if ph.exists():
+                ph.unlink()
+                c["photo_removed"] = True
+    STORIES.write_text(json.dumps(new, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    subprocess.run([sys.executable, str(BUILD)], check=True)
+    now = datetime.now(timezone.utc)
+    RECEIPTS.mkdir(parents=True, exist_ok=True)
+    rec = {"at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "run_id": os.environ.get("GITHUB_RUN_ID", ""),
+           "rows": len(rows), "by_status": status, "before": len(page), "after": len(new), "changes": changes,
+           "undo": "git revert the commit that carries this receipt"}
+    name = "%s_%s.json" % (now.strftime("%Y-%m-%d"), rec["run_id"] or now.strftime("%H%M%S"))
+    if changes:
+        (RECEIPTS / name).write_text(json.dumps(rec, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print("receipt: %s" % (RECEIPTS / name).relative_to(ROOT))
+    if failed:
+        print("photos not fetched (the story keeps its old photo): %s" % ", ".join(failed))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

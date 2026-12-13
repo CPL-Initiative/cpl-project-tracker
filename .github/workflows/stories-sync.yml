@@ -1,0 +1,68 @@
+name: Stories sync
+# Carries the team's published story records (cpl_stories, edited in the COBI My CPL Stories tab) to the public story
+# pages: scripts/innovation_showcase/stories.json, library/my-cpl-story/photos/<k>.jpg and the two built pages, which
+# the Team Library hero and the funding page's hero read. S803 asked Sam whether to build it; the default was yes (S804).
+#
+#   mode=preview (default)  read the table and print what would change; nothing is written or committed.
+#   mode=on                 write, rebuild the pages, commit them with a receipt (kb/receipts/stories_sync/) to main.
+# Only a Published row changes a page; a Hidden row, or consent Declined or Withdrawn, takes a story off. The rules:
+# scripts/stories_sync.py. Undo: git revert the commit this run makes. The job runs in `live-counts`
+# (tests/service_key_environment_test.py), which refuses any ref but main, so there is no branch run.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "preview (print the changes, write nothing) or on (write, rebuild and commit)"
+        required: true
+        default: preview
+        type: choice
+        options: [preview, "on"]
+permissions:
+  contents: read
+concurrency:
+  group: stories-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: live-counts
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 1
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - run: pip install --quiet pillow==11.0.0
+      - name: Preview the sync
+        if: inputs.mode != 'on'
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 scripts/stories_sync.py | tee sync.log
+      - name: Run the sync
+        if: inputs.mode == 'on'
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 scripts/stories_sync.py --write | tee sync.log
+      - name: Summary
+        if: always()
+        run: |
+          { echo '### Stories sync (${{ inputs.mode }})'; echo '```'; cat sync.log 2>/dev/null || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit the pages and the receipt
+        if: inputs.mode == 'on'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add scripts/innovation_showcase/stories.json library/my-cpl-story/ library/cpl-innovation-showcase/ kb/receipts/stories_sync/ 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git commit -m "Stories sync: cpl_stories to the public story pages (run ${{ github.run_id }})"
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch origin main && git rebase origin/main || { git rebase --abort; exit 1; }
+            sleep $((i * 5))
+          done
+          exit 1

@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""The sync from cpl_stories to the public story pages (scripts/stories_sync.py; S804, the default of S803's ask).
+
+What has to stay true:
+  - only a Published row changes a page; a story on the page whose row is Draft or Needs a look stays byte-identical;
+  - a Hidden row, or consent Declined or Withdrawn, takes the story off the page, whatever its status;
+  - a Published row not on the page is added at the end, with its photo_url when no photo is on disk;
+  - the text comes from the row; the shown name keeps the page's spelling while the display name is unchanged;
+  - src, pos and fit are kept; a dropped photo (photo_path) replaces the photo and drops pos and fit;
+  - an unchanged Published row makes no change, so a run over an unchanged table changes nothing;
+  - to_jpeg flattens a transparent PNG onto white and caps the long side;
+  - the workflow is dispatch-only, on main, in live-counts, preview by default, and commits only on mode=on.
+Run from the repo root: python3 tests/stories_sync_test.py
+"""
+import io
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import stories_sync as S  # noqa: E402
+
+fails = []
+count = [0]
+
+
+def check(msg, cond, detail=None):
+    count[0] += 1
+    print(("ok   " if cond else "FAIL ") + msg + ("" if cond or detail is None else " (%s)" % (detail,)))
+    if not cond:
+        fails.append(msg)
+
+
+def row(k, **kw):
+    r = {"story_key": k, "display_name": k.title() + " Q.", "college": "Cabrillo College", "path": "a → b", "units": "6",
+         "units_label": "", "units_note": "", "headline": "Head", "story": "Story.", "quote": "", "status": "Published",
+         "consent": "Not recorded", "photo_path": None, "photo_url": None, "updated_at": "2026-12-13T10:00:00+00:00"}
+    r.update(kw)
+    return r
+
+
+def entry(k, **kw):
+    e = {"k": k, "name": k.title(), "college": "Cabrillo College", "path": "a → b", "units": "6", "head": "Head",
+         "story": "Story.", "quote": "", "src": "web + deck", "fullName": k.title() + " Q."}
+    e.update(kw)
+    return e
+
+
+page = [entry("same", pos="50% 55%"), entry("edited"), entry("draft"), entry("hidden"), entry("withdrawn"),
+        entry("photo", pos="50% 70%", fit=True), entry("renamed", name="Renamed Sr.", fullName="Renamed V., Sr.")]
+rows = [row("same"), row("edited", story="A new story."), row("draft", status="Draft", story="Working copy."),
+        row("hidden", status="Hidden"), row("withdrawn", consent="Withdrawn"),
+        row("photo", photo_path="stories/photo-1.png"), row("renamed", display_name="Renamed V., Sr."),
+        row("newone", photo_url="https://example.org/new.png"), row("newdraft", status="Needs a look")]
+new, ch = S.plan(page, rows, photo_on_disk=lambda k: False)
+by = {c["k"]: c for c in ch}
+keys = [e["k"] for e in new]
+
+check("an unchanged Published row makes no change, its pos kept", "same" not in by and new[0] == page[0])
+check("an edited Published row carries its text", by["edited"]["fields"] == ["story"]
+      and next(e for e in new if e["k"] == "edited")["story"] == "A new story.")
+check("a Draft row's story stays exactly as it is", next(e for e in new if e["k"] == "draft") == page[2] and "draft" not in by)
+check("Hidden and consent Withdrawn come off the page", "hidden" not in keys and "withdrawn" not in keys
+      and by["hidden"]["action"] == by["withdrawn"]["action"] == "removed")
+ph = next(e for e in new if e["k"] == "photo")
+check("a dropped photo replaces the photo and drops pos and fit", by["photo"]["photo"] == {"from": "photo_path", "path": "stories/photo-1.png"}
+      and "pos" not in ph and "fit" not in ph)
+check("the page's spelling of a name stands while the display name is unchanged",
+      next(e for e in new if e["k"] == "renamed")["name"] == "Renamed Sr." and "renamed" not in by)
+check("a new Published row is added at the end with its photo_url; a new non-Published row is not",
+      keys[-1] == "newone" and by["newone"]["action"] == "added" and by["newone"]["photo"]["from"] == "photo_url"
+      and "newdraft" not in keys)
+nw = new[-1]
+check("a new story's entry is the page's shape", nw["name"] == "Newone" and nw["fullName"] == "Newone Q." and nw["units"] == "6"
+      and nw["src"].startswith("COBI My CPL Stories") and "unitsLabel" not in nw)
+again, ch2 = S.plan(new, [r for r in rows if r["story_key"] != "photo"], photo_on_disk=lambda k: True)
+check("a second run over the same table changes nothing", ch2 == [] and again == new, ch2)
+tbd = S.from_row(row("tbd", units=None, units_label="Units: TBD"), entry("tbd", units=None, unitsLabel="Units: TBD"))
+check("units TBD stays null with its label", tbd["units"] is None and tbd["unitsLabel"] == "Units: TBD")
+
+try:
+    from PIL import Image
+    im = Image.new("RGBA", (3200, 1600), (0, 0, 0, 0))
+    buf = io.BytesIO()
+    im.save(buf, "PNG")
+    out = Image.open(io.BytesIO(S.to_jpeg(buf.getvalue())))
+    check("to_jpeg flattens transparency onto white and caps the long side", out.format == "JPEG"
+          and max(out.size) == S.MAX_SIDE and out.getpixel((10, 10)) == (255, 255, 255), (out.size, out.getpixel((10, 10))))
+except ImportError:
+    print("skip to_jpeg: Pillow not installed here")
+
+wf = open(os.path.join(ROOT, ".github", "workflows", "stories-sync.yml"), encoding="utf-8").read()
+check("the workflow is dispatch-only, main-only, in live-counts, preview by default",
+      "workflow_dispatch" in wf and "schedule" not in wf and "refs/heads/main" in wf and "environment: live-counts" in wf
+      and "default: preview" in wf)
+check("the workflow writes only on mode=on", "--write" in wf and "inputs.mode == 'on'" in wf)
+
+print("\n%d/%d checks passed" % (count[0] - len(fails), count[0]))
+sys.exit(1 if fails else 0)
