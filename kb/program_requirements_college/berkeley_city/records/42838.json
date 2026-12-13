@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 6678,
-    "output_tokens": 920,
+    "output_tokens": 832,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 920,
+  "output_tokens": 832,
   "output_tokens_details": {
-   "thinking_tokens": 228
+   "thinking_tokens": 186
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.04511,
- "ms": 8252,
- "seconds": 8.7,
+ "cost_usd": 0.04335,
+ "ms": 7752,
+ "seconds": 8.1,
  "parts": null,
  "error": null,
  "score": {
@@ -200,12 +200,12 @@
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "The page prints 'Major Requirements 30' (recorded as total_units) and 'Total Units 60' (recorded as degree_total).",
-   "The page prints 'General Education (CalGETC) and Electives 30' as one combined figure for GE and electives, so ge_units and degree_elective_units are left null; a reviewer may decide whether to split it.",
-   "The page does not print a separate unit figure for electives and does not explicitly state that electives fill the rest of the degree, so electives_fill_degree is false.",
-   "No program learning outcomes appear in the text.",
-   "The Career Opportunities text is cut off mid-word ('familiarity with Phy') and names no specific career or career field, so careers is empty."
+   "The page prints 'General Education (CalGETC) and Electives 30' as a single combined figure; GE units alone are not printed, so ge_units is null and no elective units are recorded separately.",
+   "The page does not explicitly state that electives fill the remainder to 60 units, so electives_fill_degree is false; a reviewer may wish to check this.",
+   "The Career Opportunities text is cut off mid-word ('familiarity with Phy'); no specific career is named in the visible text, so careers is empty.",
+   "No program learning outcomes are printed in the provided text."
   ]
  },
- "extracted_run": "39891604919"
+ "extracted_run": "49096388993",
+ "catalog_year": "2026-2027"
 }

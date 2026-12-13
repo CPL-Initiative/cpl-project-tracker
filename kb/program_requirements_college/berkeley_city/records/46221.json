@@ -9,7 +9,7 @@
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 7800,
+  "input_tokens": 7798,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 7800,
-    "output_tokens": 3580,
+    "input_tokens": 7798,
+    "output_tokens": 3867,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 3580,
+  "output_tokens": 3867,
   "output_tokens_details": {
-   "thinking_tokens": 1422
+   "thinking_tokens": 1634
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.1028,
- "ms": 29121,
- "seconds": 29.5,
+ "cost_usd": 0.10853,
+ "ms": 31234,
+ "seconds": 31.5,
  "parts": null,
  "error": null,
  "score": {
@@ -55,41 +55,54 @@
    "pass": true
   },
   "invented": {
-   "count": 0,
-   "codes": [],
-   "flagged": [],
+   "count": 4,
+   "codes": [
+    "DIGITALSCULPTING",
+    "INTERMEDIATEVIRTUALPRODUCTION",
+    "INTRODUCTIONTOSTUDIOPRODUCTION",
+    "INTRODUCTIONTOVIRTUALPRODUCTION"
+   ],
+   "flagged": [
+    "DIGITALSCULPTING",
+    "INTERMEDIATEVIRTUALPRODUCTION",
+    "INTRODUCTIONTOSTUDIOPRODUCTION",
+    "INTRODUCTIONTOVIRTUALPRODUCTION"
+   ],
    "pass": true
   },
   "arithmetic": {
-   "pass": false,
-   "status": "unequal",
+   "pass": true,
+   "status": "equal",
    "computed": [
-    31.0,
-    33.0
+    37.0,
+    39.0
    ],
    "stated": [
     37.0,
     39.0
    ],
    "against": "program",
-   "why": [
-    "the blocks sum to 31.0-33.0; the catalog states 37.0-39.0"
-   ],
+   "why": [],
    "degree": {
-    "pass": false,
-    "status": "unequal",
+    "pass": true,
+    "status": "equal",
     "computed": [
-     31.0,
-     33.0
+     55.0,
+     57.0
     ],
     "stated": [
      60.0,
      60.0
     ],
     "against": "degree",
-    "ge": null,
-    "why": [
-     "the blocks and general education sum to 31.0-33.0; the catalog prints 60.0-60.0 for the degree"
+    "ge": [
+     18.0,
+     18.0
+    ],
+    "why": [],
+    "fill": [
+     3.0,
+     5.0
     ]
    }
   },
@@ -115,7 +128,7 @@
   "degree": {
    "status": "read"
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
@@ -136,10 +149,10 @@
     "max": 60
    },
    "ge_units": {
-    "min": null,
-    "max": null
+    "min": 18,
+    "max": 18
    },
-   "electives_fill_degree": false,
+   "electives_fill_degree": true,
    "outcomes": [],
    "careers": [
     "Technical Artist in real-time Animation/Modeling",
@@ -224,6 +237,20 @@
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
+     },
+     {
+      "code": "Introduction to Virtual Production",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "Intermediate Virtual Production",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
      }
     ]
    },
@@ -270,6 +297,13 @@
      "max": 6
     },
     "courses": [
+     {
+      "code": "Digital Sculpting",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
      {
       "code": "MM/AN 003A",
       "units": 3,
@@ -360,6 +394,13 @@
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
+     },
+     {
+      "code": "Introduction to Studio Production",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
      }
     ]
    }
@@ -367,14 +408,37 @@
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "Several courses are printed with titles but no codes, so they are not recorded in blocks: in Required Courses, 'Introduction to Virtual Production *' (3.0) and 'Intermediate Virtual Production*' (3.0); in Electives, 'Digital Sculpting*' (3.0) and 'Introduction to Studio Production' (3.0, 'This course can be completed at Diablo Valley College or Santa Rosa Junior College'). The asterisk marks courses available at partner colleges. Without the two required uncoded courses the Required block's coded courses total 24 units; with them and the 1-3 unit choice it reaches the printed 31-33.",
-   "The Required Courses stated total (31.0-33.0) includes the nested 'Select up to 3 units from the following' choice (1.0-3.0), recorded as its own block. 'Up to 3 units' with a printed range of 1.0-3.0 was read as a minimum of 1 unit; reviewer should check.",
-   "In Electives, MM/VI 020A (2.0) AND MM/VI 020LA (1.0) are printed as a paired 3.0-unit choice taken together; recorded as two entries.",
-   "Catalog codes differ in zero-padding from the closed list (CIS 005 = CIS 5, MMART 003 = MMART 3, MM/AN 050 = MM/AN 50, MM/AN 023 = MM/AN 23, MM/AN 024 = MM/AN 24, MM/AN 030 = MM/AN 30); treated as the same courses.",
-   "Page prints 'Major Requirements 37-39', 'General Education and Elective Courses 21-23', and 'Total units 60'. The GE figure combines general education and electives, so ge_units and degree_elective_units are left null; no GE pattern is named.",
-   "The Learning Outcome(s) section is cut off mid-word ('Demonstrate enhanced collaborative skills and the ability to engage in effecti'); the outcome was not recorded because the full text is not available.",
-   "Career list prints 'Virtual Camera Operator' twice; recorded once."
+   "Introduction to Virtual Production, Intermediate Virtual Production, Digital Sculpting and Introduction to Studio Production are printed with titles only and no course code (marked as partner-college courses); recorded by title as catalog additions.",
+   "'Select up to 3 units from the following' is printed under Required Courses with stated 1.0-3.0; recorded as its own choose_units block with minimum 1 (low end of printed range). Required list sums to 30 + 1-3 = 31-33, matching the printed 31.0-33.0.",
+   "In Electives, MM/VI 020A (2) AND MM/VI 020LA (1) are printed as a 3.0-unit paired option to be taken together; recorded as two entries in the elective block.",
+   "The scraped text inserts '(the group above ends here: the rows below are not among its choices)' before Introduction to Studio Production. Read as ending the MM/VI 020A AND 020LA pair group; Introduction to Studio Production kept as an elective choice because Major Requirements 37-39 = 31-33 required + 6 electives. Reviewer should verify.",
+   "Page prints 'General Education and Elective Courses 21-23' as a combined figure; no GE pattern named and no separate GE units, so ge_units and ge_pattern left null.",
+   "Degree total 60 printed as 'Total units 60'.",
+   "Learning Outcome(s) section is cut off ('Demonstr'); no outcomes recorded.",
+   "'Virtual Camera Operator' appears twice in Career Opportunities; recorded once.",
+   "Catalog codes are zero-padded (CIS 005, MMART 003, MM/AN 050, 023, 024, 030) and match closed-list CIS 5, MMART 3, MM/AN 50, 23, 24, 30."
   ]
  },
- "extracted_run": "39891604919"
+ "extracted_run": "49096388993",
+ "catalog_year": "2026-2027",
+ "reconciled": [
+  {
+   "field": "electives_fill_degree",
+   "was": false,
+   "now": true,
+   "words": "General Education and Elective Courses\n2 (https://bcc.curriqunet.com/catalog/view//iq/40739/41810/41811: Associate Degree Requirements: 'Note: When the units from general education and the major do not total 60 units, you must complete any degree-applicable course(s), referred to as electives, until you obtain the total of 60 units.' (college page read 43140339800))"
+  },
+  {
+   "field": "ge_units",
+   "was": {
+    "min": null,
+    "max": null
+   },
+   "now": {
+    "min": 18,
+    "max": 18
+   },
+   "words": "General Education and Elective Courses\n2 (https://bcc.curriqunet.com/catalog/view//iq/40739/41810/41811: Berkeley City A.A. and A.S. pages: 'General Education and Electives 30' between 'Major Requirements 30' and 'Total Units 60' (American Sign Language A.A. 01101; college page read 43138963119); Associate Degree Requirements: 'You must complete at least 18 units in general education' (college page read 43140339800))"
+  }
+ ]
 }

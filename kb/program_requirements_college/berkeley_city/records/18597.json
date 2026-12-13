@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 8627,
-    "output_tokens": 2828,
+    "output_tokens": 2785,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 2828,
+  "output_tokens": 2785,
   "output_tokens_details": {
-   "thinking_tokens": 321
+   "thinking_tokens": 309
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.09107,
- "ms": 20714,
- "seconds": 21.3,
+ "cost_usd": 0.09021,
+ "ms": 20826,
+ "seconds": 21.9,
  "parts": null,
  "error": null,
  "score": {
@@ -67,36 +67,40 @@
    "pass": true
   },
   "arithmetic": {
-   "pass": false,
-   "status": "unequal",
+   "pass": true,
+   "status": "equal",
    "computed": [
     23.0,
     24.0
    ],
    "stated": [
-    60.0,
-    60.0
+    23.0,
+    24.0
    ],
-   "against": "degree",
-   "ge": null,
-   "why": [
-    "the blocks and general education sum to 23.0-24.0; the catalog prints 60.0-60.0 for the degree"
-   ],
-   "major": {
+   "against": "program",
+   "why": [],
+   "degree": {
     "pass": true,
     "status": "equal",
     "computed": [
-     23.0,
-     24.0
+     41.0,
+     42.0
     ],
     "stated": [
-     23.0,
-     24.0
+     60.0,
+     60.0
     ],
-    "against": "program",
-    "why": []
-   },
-   "note": "major matches; degree total short of 60, electives probably not listed"
+    "against": "degree",
+    "ge": [
+     18.0,
+     18.0
+    ],
+    "why": [],
+    "fill": [
+     18.0,
+     19.0
+    ]
+   }
   },
   "repeated": {
    "codes": [],
@@ -120,7 +124,7 @@
   "degree": {
    "status": "read"
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
@@ -141,16 +145,16 @@
     "max": 60
    },
    "ge_units": {
-    "min": null,
-    "max": null
+    "min": 18,
+    "max": 18
    },
-   "electives_fill_degree": false,
+   "electives_fill_degree": true,
    "outcomes": [],
    "careers": []
   },
   "blocks": [
    {
-    "name": "Complete 23-24 units from the following list of courses; 9 units must come from one discipline, an additional 9 units must come from a second discipline, and the remaining 5-6 units must come from two disciplines not previously selected",
+    "name": "Complete 23-24 units from the following list of courses; 9 units must come from one discipline, an additional 9 units must come from a second discipline, and the remaining 5-6 units must come from two disciplines not previously selected:",
     "rule": "choose_units",
     "minimum": 23,
     "option_group": null,
@@ -492,14 +496,33 @@
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "Distribution rule: 9 units from one discipline, 9 units from a second discipline, and the remaining 5-6 units from two disciplines not previously selected.",
-   "Catalog prints codes with zero padding (e.g., AFRAM 001); matched to closed-list codes without padding (AFRAM 1).",
-   "POSCI 019 and POSCI 020 are printed 'same as SOCSC 019/020'; the SOCSC cross-listings are recorded as alternatives with catalog_addition true and assumed 3 units (units printed only once for the pair).",
-   "Page prints 'General Education and Elective Courses 36-37' as a combined figure; no GE pattern or separate GE units are named, so ge_units, ge_pattern and degree_elective_units are left null.",
-   "Degree total of 60 is printed as this award's 'Total Units'.",
-   "No program learning outcomes printed in the text.",
-   "Career Opportunities section names no specific careers and is cut off mid-sentence ('considering a maj')."
+   "Catalog codes print leading zeros (e.g., AFRAM 001); matched to closed-list codes without zeros (AFRAM 1).",
+   "Distribution rule: 9 units from one discipline, 9 from a second, and remaining 5-6 units from two other disciplines; recorded as a single choose_units block of 23.",
+   "POSCI 019 and POSCI 020 are printed 'same as SOCSC 019/020'; the SOCSC cross-listings are recorded as alternatives with catalog_addition true since they are not in the closed list.",
+   "Page prints 'General Education and Elective Courses 36-37' as a combined figure; no GE pattern is named and GE units are not separated from electives, so ge_units and ge_pattern are left null.",
+   "Catalog text is cut off mid-sentence in the Career Opportunities section; no program learning outcomes or specific careers appear in the provided text."
   ]
  },
- "extracted_run": "39891604919"
+ "extracted_run": "49096388993",
+ "catalog_year": "2026-2027",
+ "reconciled": [
+  {
+   "field": "electives_fill_degree",
+   "was": false,
+   "now": true,
+   "words": "General Education and Elective Courses\n3 (https://bcc.curriqunet.com/catalog/view//iq/40739/41810/41811: Associate Degree Requirements: 'Note: When the units from general education and the major do not total 60 units, you must complete any degree-applicable course(s), referred to as electives, until you obtain the total of 60 units.' (college page read 43140339800))"
+  },
+  {
+   "field": "ge_units",
+   "was": {
+    "min": null,
+    "max": null
+   },
+   "now": {
+    "min": 18,
+    "max": 18
+   },
+   "words": "General Education and Elective Courses\n3 (https://bcc.curriqunet.com/catalog/view//iq/40739/41810/41811: Berkeley City A.A. and A.S. pages: 'General Education and Electives 30' between 'Major Requirements 30' and 'Total Units 60' (American Sign Language A.A. 01101; college page read 43138963119); Associate Degree Requirements: 'You must complete at least 18 units in general education' (college page read 43140339800))"
+  }
+ ]
 }
