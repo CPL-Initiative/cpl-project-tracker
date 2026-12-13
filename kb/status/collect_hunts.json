@@ -2,16 +2,16 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 308,
+  "rows": 309,
   "frees": 30785,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
-   "colleges": 7,
+   "colleges": 11,
    "courses": 30785,
    "credentials": 881,
    "other": 4755,
-   "programs": 2285
+   "programs": 2306
   },
   "kinds": {
    "cr_map_cr_id": {
@@ -154,6 +154,10 @@
     "rows": 1,
     "frees": 22
    },
+   "programs_unlanded_branch": {
+    "rows": 4,
+    "frees": 30
+   },
    "programs_item1_other_college_page": {
     "rows": 1,
     "frees": 21
@@ -245,10 +249,6 @@
    "programs_item1_empty_blocks": {
     "rows": 1,
     "frees": 4
-   },
-   "programs_unlanded_branch": {
-    "rows": 3,
-    "frees": 5
    },
    "registry_row_owed": {
     "rows": 1,
@@ -2111,7 +2111,7 @@
    ],
    "found_on": "2026-12-09",
    "recheck_on": "2026-12-14",
-   "recheck_note": "S786n, 2026-12-09 (the 10:12Z firing): rechecked and retired three more (the De Anza re-key apply, the Exhibits-tab rule of Nov 19 and PR #4293's open handoff); Imperial Valley 38186 is read and stays as a reader item. 101 rows carried a recheck date of Dec 10 or earlier at this firing's start; the rest were not rechecked: outcome not recorded. S794n, 2026-12-11 (the 09:12Z firing): 113 rows carried a recheck date of Dec 11 or earlier at this firing's start (programs 56, courses 25, credentials 8, sierra 6, skyview 4, exhibits 4, library 4, subjects 3, common CRs 2, sign-in 1). It rechecked one (hunt-courses-elumen-guest-calbright, moved to Dec 14); the rest were not rechecked: outcome not recorded. S796n, 2026-12-12 (the 06:12Z firing): 147 rows carried a recheck date of Dec 12 or earlier at this firing's start. It rechecked nine (this row, the Chaffey load, the COR wave receipts, the four City College of San Francisco outline rows, the collection-steps row and the Calbright apply inside it) and moved each to Dec 13; the rest were not rechecked: outcome not recorded. S803n, 2026-12-13 (the 08:12Z firing): 161 rows carried a recheck date of Dec 13 or earlier at this firing's start. It rechecked three on evidence (San Jose City 18738's refused read, explained; the filed-not-live recount, nothing new to load; Mission's catalog edition, confirmed and dropped); the rest were not rechecked: outcome not recorded.",
+   "recheck_note": "S786n, 2026-12-09 (the 10:12Z firing): rechecked and retired three more (the De Anza re-key apply, the Exhibits-tab rule of Nov 19 and PR #4293's open handoff); Imperial Valley 38186 is read and stays as a reader item. 101 rows carried a recheck date of Dec 10 or earlier at this firing's start; the rest were not rechecked: outcome not recorded. S794n, 2026-12-11 (the 09:12Z firing): 113 rows carried a recheck date of Dec 11 or earlier at this firing's start (programs 56, courses 25, credentials 8, sierra 6, skyview 4, exhibits 4, library 4, subjects 3, common CRs 2, sign-in 1). It rechecked one (hunt-courses-elumen-guest-calbright, moved to Dec 14); the rest were not rechecked: outcome not recorded. S796n, 2026-12-12 (the 06:12Z firing): 147 rows carried a recheck date of Dec 12 or earlier at this firing's start. It rechecked nine (this row, the Chaffey load, the COR wave receipts, the four City College of San Francisco outline rows, the collection-steps row and the Calbright apply inside it) and moved each to Dec 13; the rest were not rechecked: outcome not recorded. S803n, 2026-12-13 (the 08:12Z firing): 161 rows carried a recheck date of Dec 13 or earlier at this firing's start. It rechecked three on evidence (San Jose City 18738's refused read, explained; the filed-not-live recount, nothing new to load; Mission's catalog edition, confirmed and dropped); the rest were not rechecked: outcome not recorded. S803n, 2026-12-13 (the 09:12Z firing): 159 rows carried a recheck date of Dec 13 or earlier at this firing's start. It rechecked two on evidence (the rotation captures row, Merritt's preview read; City College of San Francisco's reread offer, unchanged and not started); the rest were not rechecked: outcome not recorded.",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 163,
@@ -4260,6 +4260,36 @@
   },
   {
    "area": "programs",
+   "id": "hunt-programs-berkeley-city-read-filed-not-loaded-s803n",
+   "key": "hunt-programs-berkeley-city-read-filed-not-loaded-s803n",
+   "kind": "programs_unlanded_branch",
+   "college": "Berkeley City College",
+   "source": "Free capture 49092870117 (claude/s803n-capture-berkeley-city) and paid read 49096388993 (claude/s803n-read-berkeley-city, sources_from the capture, only= the 21 listed), 2026-12-13",
+   "reason": "Berkeley City College's rotation capture (2026-27 catalog, 96 of 96 pages answered) kept 69 filed records and listed 21 programs to read, each covering no less of its list than the filed record. The 09:12Z firing of 2026-12-13 (S803n) sent the paid read of the 21 from the staged pages (run 49096388993; about $0.07 a program on the estimate) and did not load it: the read finished at 10:09Z with 21 calls, $1.44 and 0 errors, and its records are filed on the branch; no keep-better, load or reread ran. A live read at 10:06Z shows 20 of the 21 with a live row, none checked, so those are rereads; 37808 ESOL Composition Skills has no live row and is new. Live 37797 Research Skills carries checks.gaps (no_hours_read) and a confidence, which a reread would drop (the Allan Hancock lesson of Dec 13): restore its filed record on the branch before keep-better so step=reread does not send it. Next: read the run's summary; keep-better with the live read; restore 37797 and any kept reread whose filed record carries a gap, a pin or later work; rebuild kb/status/program_ladders/berkeley_city.json; step=load only=37808 if its record places a course, then the land PR, then step=reread with force=49096388993 from a branch cut from main.",
+   "examples": [
+    "18597 Social Sciences A.A.: page_claimed before, its own page now, coverage 1.0",
+    "41876 Social Work and Human Services: coverage 0.571 filed, 1.0 now",
+    "37797 Research Skills: the live row carries no_hours_read and a confidence; hold its reread"
+   ],
+   "owner": "The CPL queue (nightly)",
+   "frees": {
+    "n": 21,
+    "what": "programs (20 rereads and 1 new at Berkeley City)"
+   },
+   "leaves_when": "the read is landed by a merged PR with its load and reread receipts, or each program is recorded as kept on its filed record",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S803n night run, the 09:12Z firing of 2026-12-13",
+   "found_on": "2026-12-13",
+   "recheck_on": "2026-12-14"
+  },
+  {
+   "area": "programs",
    "id": "hunt-programs-item1-other-college-page",
    "key": "programs_item1_other_college_page|statewide",
    "kind": "programs_item1_other_college_page",
@@ -6064,6 +6094,36 @@
    "leaves_when": "keep-better keeps the filed record on such a tie, with its test"
   },
   {
+   "area": "programs",
+   "id": "hunt-programs-rotation-captures-merritt-columbia-s803n",
+   "key": "hunt-programs-rotation-captures-merritt-columbia-s803n",
+   "kind": "programs_unlanded_branch",
+   "college": "Statewide",
+   "source": "Free captures of 2026-12-13 with extract=0 on claude/s803n-capture-<college>: Merritt 49086069096, Columbia 49086071106, Cañada 49091461036, Oxnard 49091466597, Imperial Valley 49091471712, College of the Siskiyous 49092875320, Berkeley City 49092870117",
+   "reason": "Rereads by district, oldest read first. A live read at 08:14Z of program_requirement_records (newest loaded_at per college) put Merritt College (81 rows, all loaded 2026-10-16) and Columbia College (82 rows, all loaded 2026-10-16) first. The 08:12Z firing of Dec 13 (S803n) sent each one free capture, no extraction and no model call; both were still reading pages when the firing closed, so neither preview was read: outcome not recorded. Each branch holds, or will hold, capture_preview.json alone and must not be landed as a capture. Next: read each preview's would_extract; read each listed row's live checks before any reread (Allan Hancock, Dec 13); a paid read on a sibling branch with sources_from= the capture and only= the listed keys whose coverage is no lower than was_coverage; keep-better; then step=load for new programs and step=reread for the kept rereads. The next in the rotation by the same read: Cañada College (70 rows, newest 2026-10-19), Oxnard College (118, 2026-10-21), Imperial Valley College (125, 2026-10-21). Update, the same firing at 09:02Z: Columbia's capture finished (08:23Z): 101 of 101 pages answered, 82 of 82 programs with a course list found, would_extract lists none (82 kept, none moved, no hold), so nothing is read and Columbia needs no further step. Merritt's capture was still on its Capture step, 47 minutes in; whether it is slow or stuck was not determined. Next firing: read Merritt's run and preview; a run that ended red or timed out is a failed read, rechecked the next night, never sent twice the same night. Update, the 09:12Z firing of 2026-12-13 (S803n): Merritt's capture finished (178 of 178 pages answered, 81 of 81 programs with a course list found): would_extract lists none, 81 kept, so Merritt needs no further step. The rotation went on by a live read at 09:13Z of each college's newest loaded_at, each a free capture with extract=0: Cañada (49091461036, 70 kept, lists none; 5 programs not found in the catalog PDF: 05700, 05711, 32833, 32861, 38442), Imperial Valley (49091471712, 133 of 133 pages, 124 kept, lists none; 9 not found), Oxnard (49091466597, 244 of 244 pages, 118 kept, lists none; 4 not found: 07084, 38036, 42311, 42422), College of the Siskiyous (49092875320, 85 of 85 pages, 73 kept, lists 1) and Berkeley City (49092870117, 96 of 96 pages, 69 kept, lists 21). Siskiyous 40178 Law Enforcement Academy Training is read and live: paid read 49095053113 ($0.05), load 49095189643 inserted 1, 74 rows at 09:55Z (PR #4706). Berkeley City's 21 are on hunt-programs-berkeley-city-read-filed-not-loaded-s803n. Next in the rotation by the same read: Los Angeles City (245 rows, newest 2026-11-12), College of the Desert (330, 2026-11-13; its catalog is behind robots.txt, so it is passed over), Porterville (79, 2026-11-19; no reconcile before the 06773 guard), Compton (83, 2026-11-19), Woodland (65, 2026-11-19).",
+   "examples": [
+    "Merritt capture 49086069096: would_extract programs 0, kept 81",
+    "Siskiyous 40178: found by the title-and-award lookup, read 49095053113, load 49095189643, live at 09:55Z",
+    "Oxnard capture 49091466597: 118 kept, none listed; 38036 and 42422 not found"
+   ],
+   "owner": "The CPL queue (nightly)",
+   "frees": {
+    "n": 5,
+    "what": "colleges next in the reread rotation (Los Angeles City, Porterville, Compton, Woodland, Madera)"
+   },
+   "leaves_when": "the rotation has sent every college a capture since its last load, or a scheduled rotation replaces this row",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S803n night run, the 08:12Z firing of 2026-12-13",
+   "found_on": "2026-12-13",
+   "recheck_on": "2026-12-14"
+  },
+  {
    "kind": "outline_by_hand",
    "college": "American River College",
    "source": "The course outline of record for FIRE 1507, FIRE 1675, FIRE 1143, FFS 1562",
@@ -6917,7 +6977,7 @@
      "source": "python3 scripts/next_slo_colleges.py --next (2026-12-10T12:2xZ); kb/course_outcomes/ccsf/read_45128775065_p1of4.json to p4of4.json; kb/course_outline_index/index_44696736058.json",
      "reason": "The outline queue now offers City College of San Francisco a four-part reread on the index of 2026-11-20 (live count 11:23Z: SLOs on 1,315 of 1,563 Active-program courses, 248 left). Its newest full read (45128775065, 2026-11-23) asked for 1,420 courses on that same index, every page answered 200, and 1,419 parsed SLOs (ENGL 1B alone parsed none). A reread on the same index would ask for the same pages, so this firing did not start it. Why 248 are left is not explained: the index names 1,417 of the 1,469 record courses it was built for, and the records now name 1,478 codes. A fresh index run comes first.",
      "owner": "the CPL queue",
-     "recheck_on": "2026-12-13"
+     "recheck_on": "2026-12-14"
     }
    ]
   },
@@ -8795,36 +8855,6 @@
    "pillar": "Build",
    "from": "Sky, the S782n night run (2026-12-08)",
    "leaves_when": "the cause is named, or a second night passes with every firing releasing its lock"
-  },
-  {
-   "area": "programs",
-   "id": "hunt-programs-rotation-captures-merritt-columbia-s803n",
-   "key": "hunt-programs-rotation-captures-merritt-columbia-s803n",
-   "kind": "programs_unlanded_branch",
-   "college": "Statewide",
-   "source": "Free captures 49086069096 (Merritt College, claude/s803n-capture-merritt) and 49086071106 (Columbia College, claude/s803n-capture-columbia), dispatched 08:15Z on 2026-12-13 with extract=0",
-   "reason": "Rereads by district, oldest read first. A live read at 08:14Z of program_requirement_records (newest loaded_at per college) put Merritt College (81 rows, all loaded 2026-10-16) and Columbia College (82 rows, all loaded 2026-10-16) first. The 08:12Z firing of Dec 13 (S803n) sent each one free capture, no extraction and no model call; both were still reading pages when the firing closed, so neither preview was read: outcome not recorded. Each branch holds, or will hold, capture_preview.json alone and must not be landed as a capture. Next: read each preview's would_extract; read each listed row's live checks before any reread (Allan Hancock, Dec 13); a paid read on a sibling branch with sources_from= the capture and only= the listed keys whose coverage is no lower than was_coverage; keep-better; then step=load for new programs and step=reread for the kept rereads. The next in the rotation by the same read: Cañada College (70 rows, newest 2026-10-19), Oxnard College (118, 2026-10-21), Imperial Valley College (125, 2026-10-21). Update, the same firing at 09:02Z: Columbia's capture finished (08:23Z): 101 of 101 pages answered, 82 of 82 programs with a course list found, would_extract lists none (82 kept, none moved, no hold), so nothing is read and Columbia needs no further step. Merritt's capture was still on its Capture step, 47 minutes in; whether it is slow or stuck was not determined. Next firing: read Merritt's run and preview; a run that ended red or timed out is a failed read, rechecked the next night, never sent twice the same night.",
-   "examples": [
-    "Merritt College: 81 live rows, oldest and newest loaded_at 2026-10-16; summary.json names 83 programs, 81 extracted",
-    "Columbia College: 82 live rows, oldest and newest loaded_at 2026-10-16; summary.json names 83 programs, 82 extracted",
-    "Columbia capture_preview.json (run 49086071106): would_extract programs 0, kept 82; Merritt run 49086069096: step Capture in progress at 09:02Z"
-   ],
-   "owner": "The CPL queue (nightly)",
-   "frees": {
-    "n": 1,
-    "what": "college's rereads (Merritt, 81 rows read on 2026-10-16)"
-   },
-   "leaves_when": "each preview is read and its listed programs are read and loaded, or recorded as no gain",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "S803n night run, the 08:12Z firing of 2026-12-13",
-   "found_on": "2026-12-13",
-   "recheck_on": "2026-12-13"
   },
   {
    "area": "programs",
