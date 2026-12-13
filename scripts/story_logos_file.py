@@ -90,7 +90,8 @@ def storage(method, path, key, body=None, ctype=None, upsert=False):
 
 def has_logo(slug, key):
     for ext in EXTS:
-        if storage("GET", "authenticated/%s/stories/logos/%s.%s" % (BUCKET, slug, ext), key) == 200:
+        # /object/info answers with the object's metadata, never its bytes (COBIx on #4696).
+        if storage("GET", "info/%s/stories/logos/%s.%s" % (BUCKET, slug, ext), key) == 200:
             return ext
     return None
 
@@ -137,7 +138,9 @@ def main(argv):
         result["undo"] = "delete these objects from the cpl-library bucket: " + ", ".join(
             e["path"] for e in result["filed"]) if result["filed"] else "nothing was filed"
         RECEIPTS.mkdir(parents=True, exist_ok=True)
-        (RECEIPTS / (result["at"][:10] + ".json")).write_text(json.dumps(result, indent=1) + "\n")
+        # One file per run, so a second run on the same day never overwrites the first's undo list (COBIx on #4696).
+        run = os.environ.get("GITHUB_RUN_ID") or result["at"][11:19].replace(":", "")
+        (RECEIPTS / ("%s_%s.json" % (result["at"][:10], run))).write_text(json.dumps(result, indent=1) + "\n")
     print(json.dumps(result, indent=1))
     print("filed %d, skipped %d, failed %d, not filed by design %d" % (
         len(result["filed"]), len(result["skipped"]), len(result["failed"]), len(result["not_filed"])))
