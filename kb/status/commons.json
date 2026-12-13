@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-13T00:24:28Z",
+ "written_at": "2026-12-13T02:17:45Z",
  "rows": [
   {
    "key": "requirements",
@@ -90,9 +90,9 @@
    "status_file": "kb/status/exhibit.json",
    "pair": [
     {
-     "n": 3133,
+     "n": 3202,
      "of": 6258,
-     "words": "titles carry a review stamp, counting 289 titles MAP carries with no entry yet; 2,929 credentials, 2,581 of 3,335 records stamped",
+     "words": "titles carry a review stamp, counting 220 titles MAP carries with no entry yet; 2,994 credentials, 2,646 of 3,400 records stamped",
      "open": "#exhibits/list"
     }
    ],
@@ -152,23 +152,23 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-12T23:27:59Z",
+    "at": "2026-12-13T01:15:20Z",
     "every_hours": 24
    },
    "facts": {
-    "titles": 5969,
-    "backlog": 289,
-    "stamped": 3133,
-    "person": 1463,
-    "cohort": 1670,
-    "credentials": 2929,
-    "confirmed": 1463,
-    "records": 3335,
-    "records_stamped": 2581,
+    "titles": 6038,
+    "backlog": 220,
+    "stamped": 3202,
+    "person": 1465,
+    "cohort": 1737,
+    "credentials": 2994,
+    "confirmed": 1465,
+    "records": 3400,
+    "records_stamped": 2646,
     "saved_at": "2026-12-12T23:27:59Z",
-    "fold_at": "2026-12-12T02:33:18Z",
+    "fold_at": "2026-12-13T01:15:20Z",
     "map_titles": 5884,
-    "unclassified": 289,
+    "unclassified": 220,
     "left_map": 374,
     "below_80": 1071,
     "below_60": 217,
@@ -263,7 +263,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-12T02:39:38+00:00",
+    "at": "2026-12-13T01:21:45+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -355,7 +355,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-12T09:24:49Z",
+    "at": "2026-12-12T11:10:07Z",
     "every_hours": null
    },
    "facts": {
@@ -481,7 +481,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-12T02:33:16Z",
+    "at": "2026-12-13T01:15:15Z",
     "every_hours": 24
    },
    "facts": {
@@ -494,7 +494,7 @@
     "modal": 0,
     "shared": [],
     "missed_alignment": 0,
-    "scanned_at": "2026-12-12",
+    "scanned_at": "2026-12-13",
     "procedures_on": 6
    },
    "sources": [
@@ -866,12 +866,12 @@
     {
      "name": "classifier",
      "placed": 1134,
-     "untouched": 892,
+     "untouched": 961,
      "kept": 3,
      "renamed": 48,
      "moved": 0,
      "by_procedure": 19,
-     "left": 172,
+     "left": 103,
      "looked": 51
     },
     {
@@ -888,13 +888,13 @@
     {
      "name": "course-identity",
      "placed": 209,
-     "untouched": 177,
+     "untouched": 175,
      "kept": 1,
-     "renamed": 30,
+     "renamed": 32,
      "moved": 0,
      "by_procedure": 0,
      "left": 1,
-     "looked": 31
+     "looked": 33
     },
     {
      "name": "high-school-rop",
@@ -954,13 +954,13 @@
    ],
    "total": {
     "placed": 1727,
-    "untouched": 1419,
+    "untouched": 1486,
     "kept": 24,
-    "renamed": 85,
+    "renamed": 87,
     "moved": 0,
     "by_procedure": 24,
-    "left": 175,
-    "looked": 109
+    "left": 106,
+    "looked": 111
    }
   },
   {
@@ -1059,58 +1059,6 @@
  "docket": [],
  "batches": [
   {
-   "kind": "another-look",
-   "n": 5,
-   "of": 5,
-   "open": "#exhibits/another-look/batch",
-   "title": "Another look at 5 exhibit titles",
-   "teaches": "Keep what works, correct what does not; each answer teaches the next nightly sweep.",
-   "stop": "The batch ends when its cards are decided.",
-   "rules": [
-    "fold",
-    "numerals"
-   ],
-   "cards": [
-    {
-     "id": "01b0154a534c",
-     "current": "Wastewater Treatment I",
-     "keys": [
-      "_UNCLASSIFIED::WST 110 - Wastewater Treatment 1"
-     ]
-    },
-    {
-     "id": "6c2fcb3e3384",
-     "current": "Electrical Motors and Controls 1",
-     "keys": [
-      "_UNCLASSIFIED::Electrical Motors and Controls I"
-     ]
-    },
-    {
-     "id": "8b4c32c3f783",
-     "current": "Electrical Motors and Controls 2",
-     "keys": [
-      "_UNCLASSIFIED::Electrical Motors and Controls II"
-     ]
-    },
-    {
-     "id": "2b72851779aa",
-     "current": "Introduction to Automotive Service",
-     "keys": [
-      "_UNCLASSIFIED::Automotive Service and Introduction Industry Certification",
-      "_UNCLASSIFIED::Credit by Exam AUTO INTR Automotive Service and Introduction"
-     ]
-    },
-    {
-     "id": "a08b5742f933",
-     "current": "Principles of Fire and Emergency Services Safety & Survival",
-     "keys": [
-      "_UNCLASSIFIED::FIRETEC 9 Principles of Fire and Emergency Services Safety & Survival HSA"
-     ]
-    }
-   ],
-   "at": "2026-12-12T02:40:24Z"
-  },
-  {
    "kind": "job",
    "ref": "exhibit",
    "n": 374,
@@ -1122,59 +1070,17 @@
   }
  ],
  "next_batch": {
-  "kind": "another-look",
-  "n": 5,
-  "of": 5,
-  "open": "#exhibits/another-look/batch",
-  "title": "Another look at 5 exhibit titles",
-  "teaches": "Keep what works, correct what does not; each answer teaches the next nightly sweep.",
-  "stop": "The batch ends when its cards are decided.",
-  "rules": [
-   "fold",
-   "numerals"
-  ],
-  "cards": [
-   {
-    "id": "01b0154a534c",
-    "current": "Wastewater Treatment I",
-    "keys": [
-     "_UNCLASSIFIED::WST 110 - Wastewater Treatment 1"
-    ]
-   },
-   {
-    "id": "6c2fcb3e3384",
-    "current": "Electrical Motors and Controls 1",
-    "keys": [
-     "_UNCLASSIFIED::Electrical Motors and Controls I"
-    ]
-   },
-   {
-    "id": "8b4c32c3f783",
-    "current": "Electrical Motors and Controls 2",
-    "keys": [
-     "_UNCLASSIFIED::Electrical Motors and Controls II"
-    ]
-   },
-   {
-    "id": "2b72851779aa",
-    "current": "Introduction to Automotive Service",
-    "keys": [
-     "_UNCLASSIFIED::Automotive Service and Introduction Industry Certification",
-     "_UNCLASSIFIED::Credit by Exam AUTO INTR Automotive Service and Introduction"
-    ]
-   },
-   {
-    "id": "a08b5742f933",
-    "current": "Principles of Fire and Emergency Services Safety & Survival",
-    "keys": [
-     "_UNCLASSIFIED::FIRETEC 9 Principles of Fire and Emergency Services Safety & Survival HSA"
-    ]
-   }
-  ],
-  "at": "2026-12-12T02:40:24Z"
+  "kind": "job",
+  "ref": "exhibit",
+  "n": 374,
+  "title": "Common Exhibit Reference",
+  "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, or keep one a college may enter again",
+  "teaches": "Sam (retire or keep each, as curator)",
+  "open": "#exhibits/list/left",
+  "reason": "keep_call"
  },
  "credential_list": {
-  "of": 2929,
+  "of": 2994,
   "credit": 1576,
   "one": 1228,
   "two5": 252,
@@ -1182,7 +1088,7 @@
   "eleven": 40,
   "max": 32,
   "lines": 4228,
-  "at": "2026-12-12T02:34:40+00:00",
+  "at": "2026-12-13T01:16:46+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {

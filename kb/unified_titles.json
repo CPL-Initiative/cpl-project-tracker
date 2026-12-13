@@ -62842,12 +62842,15 @@
     "reviewed_by": "cer-procedure-course-identity@bot"
   },
   "FIRETEC 9 Principles of Fire and Emergency Services Safety & Survival HSA": {
-    "unified_title": "Principles of Fire and Emergency Services Safety & Survival",
+    "unified_title": "Principles of Fire and Emergency Services Safety and Survival",
     "confidence_title": 1.0,
-    "classified_at": "2026-12-03",
+    "classified_at": "2026-12-13",
     "classified_by": "curator (CER unclassified-triage)",
-    "reviewed_at": "2026-12-02T05:03:51.543536+00:00",
-    "reviewed_by": "cer-procedure-course-identity@bot"
+    "reviewed_at": "2026-12-12T14:57:42.371+00:00",
+    "reviewed_by": "slee@cccco.edu",
+    "source_exhibit_ids": null,
+    "_revised_from": "Principles of Fire and Emergency Services Safety & Survival",
+    "_notes": "Another look (Exhibits tab): slee@cccco.edu replaced 'Principles of Fire and Emergency Services Safety & Survival' on 2026-12-12."
   },
   "Advanced CNC Machining": {
     "unified_title": "CNC Machining Advanced",
@@ -64037,11 +64040,566 @@
     "reviewed_by": "cer-procedure-classifier@bot"
   },
   "WST 110 - Wastewater Treatment 1": {
-    "unified_title": "Wastewater Treatment I",
+    "unified_title": "Wastewater Treatment 1",
     "confidence_title": 1.0,
-    "classified_at": "2026-12-12",
+    "classified_at": "2026-12-13",
     "classified_by": "curator (CER unclassified-triage)",
-    "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
-    "reviewed_by": "cer-procedure-course-identity@bot"
+    "reviewed_at": "2026-12-12T14:48:56.584+00:00",
+    "reviewed_by": "slee@cccco.edu",
+    "source_exhibit_ids": null,
+    "_revised_from": "Wastewater Treatment I",
+    "_notes": "Another look (Exhibits tab): slee@cccco.edu replaced 'Wastewater Treatment I' on 2026-12-12."
+  },
+  "Credit by Exam - Electrical Craft Helper": {
+    "unified_title": "Electrical Craft Helper",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Electrical Mathematics I": {
+    "unified_title": "Electrical Mathematics 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Electrical Mathematics II": {
+    "unified_title": "Electrical Mathematics 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Elementary Circuit Practices": {
+    "unified_title": "Elementary Circuit Practices",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Energy And Utility Industry Careers": {
+    "unified_title": "Energy and Utility Industry Careers",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Energy Management": {
+    "unified_title": "Energy Management",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Equipment Of Buildings": {
+    "unified_title": "Equipment of Buildings",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Foundations Of Design I": {
+    "unified_title": "Foundations of Design 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Fundamentals Of Alternating Current": {
+    "unified_title": "Fundamentals of Alternating Current",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Fundamentals Of D.C. Electricity": {
+    "unified_title": "Fundamentals of DC Electricity",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Fundamentals Of Plumbing": {
+    "unified_title": "Fundamentals of Plumbing",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Fundamentals Of Solar Electricity": {
+    "unified_title": "Fundamentals of Solar Electricity",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Gas Heating Systems": {
+    "unified_title": "Gas Heating Systems",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Gas Tungsten Arc & Shielded Metal Arc Welding": {
+    "unified_title": "Gas Tungsten Arc and Shielded Metal Arc Welding",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Gas Tungsten Arc Welding (TIG) & Gas Metal Arc Welding (MIG)": {
+    "unified_title": "Gas Tungsten Arc Welding (TIG) and Gas Metal Arc Welding (MIG)",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Green Jobs for the AEC Industry Cluster": {
+    "unified_title": "Green Jobs for the AEC Industry Cluster",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Grounding: Fundamentals, Applications And Practices": {
+    "unified_title": "Grounding: Fundamentals, Applications and Practices",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Hand And Power Tool Application": {
+    "unified_title": "Hand and Power Tool Application",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Handtools And Wiring Practices": {
+    "unified_title": "Hand Tools and Wiring Practices",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - History Of Architecture I": {
+    "unified_title": "History of Architecture 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - History Of Architecture II": {
+    "unified_title": "History of Architecture 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Ice Storage Air Conditioning": {
+    "unified_title": "Ice Storage Air Conditioning",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Indoor Air Quality": {
+    "unified_title": "Indoor Air Quality",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Industrial Control Systems": {
+    "unified_title": "Industrial Control Systems",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Industrial Control Systems Practices": {
+    "unified_title": "Industrial Control Systems Practices",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Industrial Electrical Principles And Practices": {
+    "unified_title": "Industrial Electrical Principles and Practices",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Industrial Electronic Control Systems": {
+    "unified_title": "Industrial Electronic Control Systems",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Industrial Power Applications": {
+    "unified_title": "Industrial Power Applications",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Infrastructure Wiring Practices": {
+    "unified_title": "Infrastructure Wiring Practices",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Installation Of Electrical Wiring": {
+    "unified_title": "Installation of Electrical Wiring",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Introduction To Arc Welding": {
+    "unified_title": "Introduction to Arc Welding",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Introduction To Cnc Woodworking Machining And Programming": {
+    "unified_title": "Introduction to CNC Woodworking Machining and Programming",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Introduction To Management In Public Works": {
+    "unified_title": "Introduction to Management in Public Works",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Introduction To Plumbing": {
+    "unified_title": "Introduction to Plumbing",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Introduction To Robotic Welding And Automation": {
+    "unified_title": "Introduction to Robotic Welding and Automation",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Introduction To Robotic Welding And Automation 151": {
+    "unified_title": "Introduction to Robotic Welding and Automation",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Introduction To Solid Waste Management": {
+    "unified_title": "Introduction to Solid Waste Management",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Introduction To The Electrical Codes": {
+    "unified_title": "Introduction to the Electrical Codes",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Issues And Practices In Public Works": {
+    "unified_title": "Issues and Practices in Public Works",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Leadership in Public Works": {
+    "unified_title": "Leadership in Public Works",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Low Voltage Electrical Practices": {
+    "unified_title": "Low Voltage Electrical Practices",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Management In Public Works": {
+    "unified_title": "Management in Public Works",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Management In Public Works II": {
+    "unified_title": "Management in Public Works 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Metal Sculpting Laboratory": {
+    "unified_title": "Metal Sculpting Laboratory",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Metal Sculpture I": {
+    "unified_title": "Metal Sculpture 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Metal Sculpture II": {
+    "unified_title": "Metal Sculpture 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Motor Control Principles And Practices": {
+    "unified_title": "Motor Control Principles and Practices",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Motor Sweeper Operator": {
+    "unified_title": "Motor Sweeper Operator",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Pipe And Tube Joining Processes": {
+    "unified_title": "Pipe and Tube Joining Processes",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Pipe Welding Horizontal(2G) and Uphill(5G)": {
+    "unified_title": "Pipe Welding Horizontal (2G) and Uphill (5G)",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Piping Principles And Practices": {
+    "unified_title": "Piping Principles and Practices",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Plan Interpretation and Cost Estimating": {
+    "unified_title": "Plan Interpretation and Cost Estimating",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Plumbing Calculations And Procedures II": {
+    "unified_title": "Plumbing Calculations and Procedures 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Plumbing Code I": {
+    "unified_title": "Plumbing Code 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Plumbing Code II": {
+    "unified_title": "Plumbing Code 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Plumbing Code III": {
+    "unified_title": "Plumbing Code 3",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Plumbing Layout And Estimating I": {
+    "unified_title": "Plumbing Layout and Estimating 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Plumbing Layout And Estimating II": {
+    "unified_title": "Plumbing Layout and Estimating 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Plumbing Mathematics And Procedures II": {
+    "unified_title": "Plumbing Mathematics and Procedures 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Plumbing Practices And Installation": {
+    "unified_title": "Plumbing Practices and Installation",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Principles And Practices Of Electrical Circuits And Controls": {
+    "unified_title": "Principles and Practices of Electrical Circuits and Controls",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Principles Of Industrial Electric Power": {
+    "unified_title": "Principles of Industrial Electric Power",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Programmable Logic Controls (Plc)": {
+    "unified_title": "Programmable Logic Controls (PLC)",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Project Management in Public Works": {
+    "unified_title": "Project Management in Public Works",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Refrigeration Electrical Circuits And Controls": {
+    "unified_title": "Refrigeration Electrical Circuits and Controls",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Refrigeration Fundamentals": {
+    "unified_title": "Refrigeration Fundamentals",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Refrigeration Servicing Procedures II": {
+    "unified_title": "Refrigeration Servicing Procedures 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Refrigeration System Components": {
+    "unified_title": "Refrigeration System Components",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Refrigeration System Efficiency Factors": {
+    "unified_title": "Refrigeration System Efficiency Factors",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-13",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
   }
 }
