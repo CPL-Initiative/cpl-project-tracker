@@ -471,7 +471,7 @@ by hand and leave it out of only= before step=load."
 
 Mode: single (0 PRs to land, 157 hunt rows due, 10 rotation captures sent). Serving model: not measured: no
 get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $1.01 paid reads (Cerro Coso $0.47, Folsom Lake
-$0.54); 12:12-13:05 UTC. Collected: 4/0 rows; outline rows 0. Substantive PRs merged: 0.
+$0.54); 12:12-12:50 UTC. Collected: 4/0 rows; outline rows 0. Substantive PRs merged: 0.
 Waiting on COBIx: #4710 @ 16fcfaa3. Hunt rows added: 3, updated 2.
 
 Let go: no PR subscription, check-in or artifact watch was taken; three background waits on runs and one on #4710's
