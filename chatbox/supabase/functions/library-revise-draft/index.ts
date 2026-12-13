@@ -42,6 +42,7 @@
 import { applyEdits, frameKept, parseAnswer, unstamp } from "./apply_edits.mjs";
 import { pageFolderFor, PAGES, SLUG } from "./page_url.mjs";
 import { readingText, SIERRA_MAX } from "./sierra_text.mjs";
+import { withContents } from "./contents.mjs";
 import { assembleMain, buildNewPage, checkPart, checkPlan, cutOffError, googleExport, MAX_SECTIONS, parseNewAnswer, parsePart, parsePlan, STARTER_SLUG } from "./new_page.mjs";
 import { MAX_PICTURES, PICTURE_RULES, placePictures } from "./pictures.mjs";
 import { collegesNamed, exhibitsFor, referenceBlock, VERIFIED_URL } from "./reference_data.mjs";
@@ -97,7 +98,7 @@ Rules for the edits:
 - Write as the Chancellor's Office writes: plain words, active voice, the student as the subject, American spelling. The program is the CPL Initiative; the platform is the MAP platform (Mapping Articulated Pathways). No emoji, no business words (leverage, utilize, robust).
 - Staff names, titles and work emails may appear when the request or the documents call for them (Sam, 2026-11-18). Never a student's name, email or ID.
 - Keep the page accessible: text you add sits in the same elements and classes as the text around it, so its contrast and sizes follow.
-- Keep the page inside Sierra's reading budget, which the request states. She reads a page whole only up to that many characters of its text and skips the middle of a longer one. When your change would take the page past it, make room by shortening wording the page repeats, never by dropping a fact, and say in the summary what you shortened.`;
+- Keep the page inside Sierra's reading budget, which the request states. She reads a page whole only up to that many characters of its text and skips the middle of a longer one. When your change would take the page past it, make room by shortening wording the page repeats, never by dropping a fact, and say in the summary what you shortened. When the request says the words stay as written, keep every word instead and give each of the document's own sections a real h2 or h3 heading: Sierra then reads the page a section at a time, and the page opens with a contents list built from those headings.`;
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
@@ -188,6 +189,8 @@ Deno.serve(async (req) => {
   done.html = pics.html;
   const lost = frameKept(page, done.html);
   if (lost.length) return reply(422, { error: "The draft was not stored: it dropped " + lost.join(", ") + ".", summary: ans.summary });
+  // Past Sierra's budget, the page opens with a contents list that links its headings (Sheet 201 card 2).
+  done.html = withContents(done.html);
 
   // The draft's length as Sierra reads it rides on the request, so the card can say it.
   const sierra = { before: sierraBefore, after: readingText(done.html).length, max: SIERRA_MAX };
@@ -333,7 +336,7 @@ Rules for "main":
 - Never invent a figure, a date, a name, a step or a link. Every instruction on the page comes from the documents or the brief. When a document is a set of screens or slides, turn its steps into plain numbered steps and its callouts into short notes beside them.
 - Write as the Chancellor's Office writes: plain words, active voice, the student or the college as the subject, American spelling, sentences that vary in length. The program is the CPL Initiative; the platform is the MAP platform (Mapping Articulated Pathways). No emoji, no glyphs standing for words, no business words (leverage, utilize, robust).
 - Staff names, titles, work emails and office addresses may appear when the brief or the documents call for them (Sam, 2026-11-18). Never a student's name, email or ID.
-- Keep the page inside Sierra's reading budget, which the request states.`;
+- Keep the page inside Sierra's reading budget, which the request states. When the brief says a document's words stay as written, keep every word, and give each of its own sections a real h2 or h3 heading: past the budget, Sierra reads it a section at a time, and the page opens with a contents list built from those headings.`;
 
 // ── Drafting a new piece a part at a time (Sam, 2026-12-10: "i want short or long pieces to draft whole") ──────────
 // The card sends step "plan", then "part" once per section (index), then "assemble" with the plan and the parts; each
@@ -456,6 +459,7 @@ async function storeNew(r: any, g: any, brief: any, pasted: any[], linked: any[]
   built.html = pics.html;
   const lost = frameKept(starter, built.html);
   if (lost.length) return reply(422, { error: "The draft was not stored: it dropped " + lost.join(", ") + ".", summary: ans.summary });
+  built.html = withContents(built.html as string);
   const sierra = { before: 0, after: readingText(built.html).length, max: SIERRA_MAX };
   const ins = await rest("cpl_library_drafts", cred, {
     method: "POST",

@@ -6677,14 +6677,84 @@ function libraryPageFull(html: string): string {
   return text.slice(0, LIBRARY_PAGE_MAX - tail) + "\n …\n" + text.slice(text.length - tail);
 }
 
+// A page past LIBRARY_TEXT_MAX is read a part at a time at its own h2 and h3 headings, words unchanged (Sam, Open
+// Asks Sheet 201 card 2, 2026-12-12: keep the 34,000 budget and split a long verbatim piece at its own headings, with a
+// contents list). Each part is whole sections, packed in order up to the budget; the parts joined are the page's
+// reading text. The same rule as the card's sierraParts (library.js); tests/library_split_long_verbatim.test.js holds
+// the two to one answer. A page with no h2 or h3 is one part, and libraryCut reads it as before.
+const LIBRARY_MARK = "\u0001";
+function libraryParts(html: string, max = LIBRARY_TEXT_MAX): any {
+  const body = String(html || "")
+    .replace(/<!-- cpl-public-header:start[\s\S]*?<!-- cpl-public-header:end -->/g, " ")
+    .replace(/<header\b[^>]*\bclass="cplh"[\s\S]*?<\/header>/gi, " ")
+    .replace(/<!-- cpl-library-check:[\s\S]*?<!-- \/cpl-library-check -->/g, " ")
+    .replace(/<(head|script|style|svg|nav|noscript|template)\b[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/<h([23])\b/gi, "\n" + LIBRARY_MARK + "$1<h$1")
+    .replace(/<\/(p|div|li|h[1-6]|tr|section|article|td|th)>/gi, "$& \n")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&#(\d+);/g, (_m, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_m, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&([a-z]+);/gi, (m, n) => LIBRARY_ENTITIES[n.toLowerCase()] ?? m);
+  let blocks: any[] = [{ level: 0, heading: "", lines: [] }];
+  for (let l of body.split("\n")) {
+    const mark = l.indexOf(LIBRARY_MARK) === 0 ? l.charAt(1) : "";
+    if (mark) l = l.slice(2);
+    l = l.replace(/\s+/g, " ").trim();
+    if (mark) { blocks.push({ level: Number(mark), heading: l, lines: l ? [l] : [] }); continue; }
+    if (l) blocks[blocks.length - 1].lines.push(l);
+  }
+  blocks = blocks.filter((b) => b.level || b.lines.length);
+  const headings: any[] = [], parts: any[] = [];
+  for (const b of blocks) {
+    const text = b.lines.join("\n");
+    let cur = parts[parts.length - 1];
+    if (cur && (!text || !cur.text || cur.text.length + 1 + text.length <= max)) cur.text += cur.text && text ? "\n" + text : text;
+    else parts.push(cur = { text, start: b.heading });
+    if (b.level && b.heading) headings.push({ level: b.level, text: b.heading, part: parts.length - 1 });
+  }
+  return { headings, parts };
+}
+function libraryNormWords(text: string): string {
+  return " " + String(text || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() + " ";
+}
+// Which part a question reads: the one holding the longest run of the question's words (libraryPhrases), else the
+// one whose headings share the most of its words, else the first. Then the contents, the chosen part marked, and the
+// part word for word; within budget the part is never cut.
+function libraryPartRead(split: any, query: string, budget: number): string {
+  const parts = split.parts || [];
+  let pick = -1;
+  const norms = parts.map((x: any) => libraryNormWords(x.text));
+  for (const ph of libraryPhrases(query).slice(0, 400)) {
+    pick = norms.findIndex((n: string) => n.indexOf(" " + ph + " ") >= 0);
+    if (pick >= 0) break;
+  }
+  if (pick < 0) {
+    const asked = new Set(libraryWords(query).filter((w) => !LIBRARY_GENERIC.has(w)));
+    let best = 0;
+    parts.forEach((_x: any, i: number) => {
+      let hits = 0;
+      for (const h of split.headings) if (h.part === i) for (const w of libraryWords(h.text)) if (asked.has(w)) hits++;
+      if (hits > best) { best = hits; pick = i; }
+    });
+  }
+  if (pick < 0) pick = 0;
+  const contents = "Contents, the piece's own headings (the part below holds those marked shown):\n" + split.headings
+    .map((h: any) => (h.level === 3 ? "  - " : "- ") + h.text + (h.part === pick ? " (shown)" : "")).join("\n");
+  const room = budget - contents.length - 2;
+  const part = String((parts[pick] || {}).text || "");
+  return contents + "\n\n" + (part.length <= room ? part : libraryCut(part, Math.max(0, room), query));
+}
+
 const LIBRARY_RULE = `
 HOW TO USE THE CPL LIBRARY SECTION. The CPL Initiative made each piece listed there for the people or the question it names, and each one fits what the visitor asked.
 - Name the piece in your first paragraph as a markdown link, [its title](its link), and say in one sentence what it holds.
 - Where the section gives the piece's text, answer from it: give the projects, colleges, courses or next steps it names, as it names them, and say which it ranks first. Where the piece calls itself a preliminary scan, say so.
 - Copy names and figures as the piece writes them, and add nothing to what it says. Your own general guidance may follow, after what the piece says.
+- Where a long piece comes with its contents and one part of its text, answer from that part, and when the question reaches past it, name the heading in the contents where the rest is.
 - When the visitor asked about the library itself, list its pieces with their links and link the [CPL Library](${LIBRARY_PAGE}).`;
 
-function buildLibraryContext(matched: any[], texts: Map<string, string> | null, all: any[] | null, query = ""): string {
+function buildLibraryContext(matched: any[], texts: Map<string, string> | null, all: any[] | null, query = "", splits: Map<string, any> | null = null): string {
   const listAll = Array.isArray(all) && all.length > 0;
   if ((!matched || matched.length === 0) && !listAll) return "";
   let out = `\n\n--- CPL LIBRARY: PUBLISHED PIECES THAT FIT THIS QUESTION (the public CPL Library, ${LIBRARY_PAGE}) ---\n`;
@@ -6694,10 +6764,16 @@ function buildLibraryContext(matched: any[], texts: Map<string, string> | null, 
       .filter(Boolean).join(", ");
     out += `- "${p.title}" (${made}). ${p.summary || ""} Link: ${p.url}\n`;
     const text = texts ? texts.get(p.url) : "";
+    const split = splits ? splits.get(p.url) : null;
     if (text && budget > 0) {
-      const shown = libraryCut(text, Math.min(budget, LIBRARY_TEXT_MAX), query);
+      // Past the budget with headings of its own, the piece is read a part at a time (Sheet 201 card 2).
+      const read = text.length > LIBRARY_TEXT_MAX && split && split.headings && split.headings.length > 0
+        ? libraryPartRead(split, query, budget) : "";
+      const shown = read || libraryCut(text, Math.min(budget, LIBRARY_TEXT_MAX), query);
       budget -= shown.length;
-      out += `  What the piece says, from its published page:\n${shown}\n`;
+      out += read
+        ? `  The piece is long, so its text comes a part at a time at its own headings, word for word. Its contents, then the part this question reads:\n${shown}\n`
+        : `  What the piece says, from its published page:\n${shown}\n`;
     }
   }
   if (listAll) {
@@ -6715,6 +6791,8 @@ function buildLibraryContext(matched: any[], texts: Map<string, string> | null, 
 const LIBRARY_TTL_MS = 10 * 60 * 1000;
 let libraryCache: { at: number; rows: any[] } | null = null;
 const libraryTextCache = new Map<string, { at: number; text: string }>();
+// Each page's parts at its own headings (libraryParts), kept beside its text for buildLibraryContext.
+const libraryPartsCache = new Map<string, any>();
 
 async function fetchLibrary(sb: any): Promise<any[]> {
   if (libraryCache && Date.now() - libraryCache.at < LIBRARY_TTL_MS) return libraryCache.rows;
@@ -6735,8 +6813,11 @@ async function fetchLibraryTexts(pieces: any[]): Promise<Map<string, string>> {
     if (hit && Date.now() - hit.at < LIBRARY_TTL_MS) { if (hit.text) out.set(p.url, hit.text); return; }
     try {
       const res = await fetch(p.url, { signal: AbortSignal.timeout(4000) });
-      const text = res.ok ? libraryPageFull(await res.text()) : "";
+      const html = res.ok ? await res.text() : "";
+      const text = html ? libraryPageFull(html) : "";
       libraryTextCache.set(p.url, { at: Date.now(), text });
+      if (text.length > LIBRARY_TEXT_MAX) libraryPartsCache.set(p.url, libraryParts(html));
+      else libraryPartsCache.delete(p.url);
       if (text) out.set(p.url, text);
     } catch {
       if (hit && hit.text) out.set(p.url, hit.text);
@@ -7797,7 +7878,7 @@ Deno.serve(async (req: Request) => {
       libraryTexts = libraryMatched.length > 0 ? allTexts : null;
     }
     const libraryContext = buildLibraryContext(libraryMatched, libraryTexts,
-      libraryAsk(trimmedQuery) ? (libraryRows || []) : null, trimmedQuery);
+      libraryAsk(trimmedQuery) ? (libraryRows || []) : null, trimmedQuery, libraryPartsCache);
     // The funding FAQ (S518): the entries this question names, every question when it asks
     // for the FAQ. It rides beside the library's section.
     const faqMatched = matchFaq(searchText, faqGroups || []);
