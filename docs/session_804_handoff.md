@@ -23,14 +23,6 @@ Spend: not available; 2026-12-13T03:30Z to 2026-12-13T16:30Z.
    (high-risk, waits on COBIx) → this checkpoint's PR.
 5. Run `python3 kb/_build_spend_daily.py --sessions-only` before pushing a handoff with a Spend line.
 
-## Conductor settings
-
-Copied from [`conductor_mode`](reference/conductor_mode.md), *Settings*, Sam's latest change 2026-12-02 (conductor
-mode only when the queue is full; models per his cost rules of 2026-11-25): the conductor on Fable 5.2 at medium
-effort; collection workers on Fable 5.2, routine reads on Sonnet or Haiku; Opus 5.5 only for a worker that writes
-shared data or changes an apply, at high effort; a review uses at most 9 agents; $40 per college per run for program
-extraction and a separate $40 for SLOs, PLOs and objectives. A session Sam starts by hand works the queue itself.
-
 ## Shipped in S803
 
 - **My CPL Stories:** #4696 and #4700 (college logos: 12 live, run 49069908515, receipt
