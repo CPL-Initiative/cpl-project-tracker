@@ -2,34 +2,20 @@ name: Story logos
 # Files the college logos My CPL Stories shows (Sam, 2026-12-13: "the college logos are on the map cpl landing
 # pages"). The runner reaches the MAP platform host and Supabase Storage, which the agent sandbox cannot.
 #
-#   push to this workflow or its script on a claude/** branch → DRY RUN (fetch, convert, print; no secret)
-#   manual dispatch on main                                    → --write: add-only uploads to the cpl-library
-#                                                                bucket at stories/logos/<slug>, receipt committed
+#   manual dispatch on main → --write: add-only uploads to the cpl-library bucket at stories/logos/<slug>,
+#                             receipt committed. The job runs in `live-counts` (tests/service_key_environment_test.py),
+#                             which refuses any ref but main, so there is no branch dry run; run the script without
+#                             --write locally for one.
 # Add-only: a college that already has a logo is skipped. Undo: the receipt names every object filed.
 on:
-  push:
-    branches: ['claude/**']
-    paths:
-      - 'scripts/story_logos_file.py'
-      - 'kb/stories/logo_sources.json'
-      - '.github/workflows/story-logos.yml'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  dry-run:
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.11'
-      - run: pip install --quiet pillow==11.0.0
-      - run: python3 scripts/story_logos_file.py
   file:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    environment: live-counts
     permissions:
       contents: write
     steps:
