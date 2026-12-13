@@ -4,7 +4,8 @@
 //   (A1) the Priority List carries "Catalog data still to collect", its number the catalog_coverage's missing items
 //        (needed less collected), COBI's, with a recheck date of its own, and its metric names the four item types
 //        and the catalog-versus-outline split;
-//   (A2) the old "stuck" job is "Colleges with no course outlines loaded" and counts every college with nothing loaded
+//   (A2) the old "stuck" job is "Colleges with no course outlines loaded"; its count is the colleges awaiting Sam's call,
+//        and with its Settled and parked groups it accounts for every college with nothing loaded (Sam, 2026-12-12, S802)
 //        (the live outcomes' nothing-loaded test), stuck or not;
 //   (A3) outlineState calls a college with nothing loaded stuck when the builder's slo_next says no read can run, and
 //        in progress when one can;
@@ -40,7 +41,8 @@ if (ON_MAIN) check("(A1) it names the four item types and the catalog/outline sp
 const st = job("stuck");
 const L = D.live.colleges;
 const nothing = D.colleges.filter((c) => { const r = L[String(c.id)], o = r && r.outcomes; return !!r && !(o && (o.slo_courses_on_active || o.objective_courses_on_active)); });
-if (ON_MAIN) check("(A2) the stuck job is renamed and counts the colleges with nothing loaded", !!st && st.name === "Colleges with no course outlines loaded" && st.n === nothing.length, st && [st.name, st.n, nothing.length]);
+const stParked = st ? (st.parked || []).reduce((a, g) => a + g.n, 0) : 0;
+if (ON_MAIN) check("(A2) the stuck job is renamed; awaiting plus parked is every college with nothing loaded", !!st && st.name === "Colleges with no course outlines loaded" && st.n + stParked === nothing.length, st && [st.name, st.n, stParked, nothing.length]);
 
 /* (A3) outlineState over a one-college fixture, through the page's own file. */
 const { JSDOM } = require("jsdom");

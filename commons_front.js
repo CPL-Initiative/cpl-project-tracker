@@ -5828,7 +5828,7 @@
   window.CPL_COMMONS_FRONT.NOW = NOW;   /* the model the page drew last (tests read its live errors) */
   window.CPL_COMMONS_FRONT.PILLARS = PILLARS;
   /* The drop-when-ruled split (Clarity, 2026-12-07): Sam's numbered list and COBI's section. */
-  window.CPL_COMMONS_FRONT.droplist = { awaitingSam: awaitingSam, splitJobs: splitJobs, jobRef: jobRef, longDay: longDay, sweepNote: sweepNote,
+  window.CPL_COMMONS_FRONT.droplist = { awaitingSam: awaitingSam, splitJobs: splitJobs, parkedOf: parkedOf, jobRef: jobRef, longDay: longDay, sweepNote: sweepNote,
     cobiPrompt: cobiPrompt, setCobiOpen: setCobiOpen, COBI_SEC: COBI_SEC, COBI_STATE: COBI_STATE, JOBS: JOBS, drawJobs: drawJobs };
   window.CPL_COMMONS_FRONT.foldretire = { FOLDRETIRE: FOLDRETIRE, split: foldretireSplit, acts: foldretireActs, live: foldretireLive, read: foldretireRead,
     merge: foldRulingsMerge, fileOf: foldRulingsFile, liveOf: foldRulingsLive };
