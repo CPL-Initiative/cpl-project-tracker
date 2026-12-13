@@ -1472,7 +1472,8 @@ def run_emsmpl(mode=None, key=None, cur=None, storage=None, pick=None, catalog=N
 #
 # Sam ruled on every credential in kb/exhibit_subject_out/worklist.json (written 2026-12-12T23:28Z: 29 credentials, 31
 # exhibits) on 2026-12-13 between 8:05 and 8:09 AM PT in the Exhibits chat. COBIx filed the rulings on
-# cobix/handoff-20261213 (handoffs/20261213/exhibits-nosubj-29/); the two files are committed here unchanged:
+# cobix/handoff-20261213 (handoffs/20261213/exhibits-nosubj-29/); the two files are committed here as filed (the CSV's
+# CRLF line ends stored as LF by .gitattributes):
 #   nosubj_rulings.csv   29 rows, one a credential: title, new_code, discipline, exhibits, colleges, local_courses,
 #                        basis; current_code is blank on every row (a new assignment) and action is "filled".
 #   nosubj_rulings.json  the same 29 as kb_curation rows (entity_key, field subj_override, value). The loader reads the

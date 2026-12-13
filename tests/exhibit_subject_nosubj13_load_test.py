@@ -4,7 +4,7 @@
 relayed by COBIx on cobix/handoff-20261213).
 
 What has to stay true:
-  - the two committed files are COBIx's, unchanged, and name the same 29 titles with the same codes: 16 CARP, 6 HVAC,
+  - the two committed files are COBIx's (the CSV with LF line ends) and name the same 29 titles with the same codes: 16 CARP, 6 HVAC,
     3 DRAF, 3 CNST, 1 ENVS; every code is a current Pick List code; every row is a new assignment;
   - primaries only: subj_override and subj_source, 58 rows at most, one cohort;
   - a title with no subject takes an INSERT; a title the Catalog already reads the ruled code for takes a pin insert;
@@ -100,8 +100,10 @@ def row(title, field, value, who):
 
 
 # ── the files ───────────────────────────────────────────────────────────────
-check("the two files are COBIx's, byte for byte (cobix/handoff-20261213)",
-      sha(L.NOSUBJ13_CSV) == "6666bd942f1e429c1deadfaefc43e7783f70fda133a54786d69ff6a4ed862a03"
+# The JSON is byte for byte; the CSV came with CRLF line ends, which .gitattributes stores as LF (Sam's ruling 7,
+# 2026-09-06), so its hash is of the LF copy; COBIx's own file hashes 6666bd94...4ed862a03.
+check("the two files are COBIx's (cobix/handoff-20261213), the CSV with the repository's line ends",
+      sha(L.NOSUBJ13_CSV) == "a3a18c2822117e55d0fea3aeeb68927abb813fdfa740b7fab7147c3c908e64cd"
       and sha(L.NOSUBJ13_JSON) == "98c7e69bc1587a5c944083fa6966823724e52fa75f72f5d22e23623d72624f8e")
 with open(L.NOSUBJ13_CSV, encoding="utf-8-sig", newline="") as f:
     CSV = list(csv.DictReader(f))
