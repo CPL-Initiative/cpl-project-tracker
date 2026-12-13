@@ -1,0 +1,1326 @@
+{
+ "college": "Coastline Community College",
+ "catalog_url": "https://catalog.cccd.edu/coastline/",
+ "platform": "courseleaf",
+ "catalog_year": "2026-2027",
+ "programs": 175,
+ "with_closed_list": 159,
+ "started": "2026-12-13T13:15:48Z",
+ "scope": "/coastline/",
+ "sitemap": {
+  "url": "https://catalog.cccd.edu/sitemap.xml",
+  "status": 200,
+  "listed": 4749,
+  "nested": 0,
+  "program_pages": 251,
+  "refused": null,
+  "errors": null,
+  "failed": null,
+  "challenged": null
+ },
+ "listing_failed": 0,
+ "pages_read": 252,
+ "pages_listed": 252,
+ "pages_answered": 252,
+ "child_pages": 1,
+ "banner_h1": "ACADEMIC CATALOGS",
+ "site_pins": {
+  "43057": {
+   "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/communication-studies/communication-studies-2-aat/",
+   "bound": true
+  },
+  "20391": {
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/accounting/accounting-taxation-coa/",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  }
+ },
+ "catalog_lookup": {
+  "self_test": {
+   "tested": 134,
+   "hits": 129,
+   "recall": 0.963,
+   "false": 0,
+   "false_off_own": 0,
+   "false_no_claims": 1,
+   "shared": 10,
+   "false_matches": [],
+   "no_claims_matches": [
+    {
+     "control_number": "20356",
+     "title": "Management",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/management-certificate-achievement/",
+     "h1": ""
+    }
+   ],
+   "searches": true,
+   "score": 96,
+   "sample": 1.0,
+   "catalog_list": null
+  },
+  "programs": 16,
+  "by_result": {
+   "not_matched": 8,
+   "found": 8
+  },
+  "found": 8,
+  "found_active": 7,
+  "found_pages": 8,
+  "found_programs": [
+   {
+    "control_number": "18214",
+    "title": "Economics",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/economics/economics-aa/",
+    "h1": "",
+    "page_title": "Economics, Associate of Arts Degree < Coastline College",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "18221",
+    "title": "Mathematics",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "url": "https://catalog.cccd.edu/coastline/pathways/science-mathematics/mathematics/mathematics-aa/",
+    "h1": "",
+    "page_title": "Mathematics, Associate of Arts Degree < Coastline College",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "18719",
+    "title": "Process Technology",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "url": "https://catalog.cccd.edu/coastline/pathways/law-safety/process-technology/process-technology-associate-arts-degree/",
+    "h1": "",
+    "page_title": "Process Technology, Associate of Arts Degree < Coastline College",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "20364",
+    "title": "Process Technology",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "url": "https://catalog.cccd.edu/coastline/pathways/law-safety/process-technology/process-technology-certificate-achievement/",
+    "h1": "",
+    "page_title": "Process Technology, Certificate of Achievement < Coastline College",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "20386",
+    "title": "Accounting: General Accounting",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/accounting/accounting-general-as/",
+    "h1": "",
+    "page_title": "Accounting: General Accounting, Associate of Science Degree < Coastline College",
+    "awards": [
+     "as"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "20387",
+    "title": "General Accounting",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/accounting/accounting-general-coa/",
+    "h1": "",
+    "page_title": "Accounting: General Accounting, Certificate of Achievement < Coastline College",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "20390",
+    "title": "Accounting: Taxation",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/accounting/accounting-taxation-as/",
+    "h1": "",
+    "page_title": "Accounting: Taxation, Associate of Science Degree < Coastline College",
+    "awards": [
+     "as"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "46330",
+    "title": "Cybersecurity Specialist (Applied)",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "status": "Approved",
+    "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/cybersecurity/cybersecurity-specialist-applied-coa/",
+    "h1": "",
+    "page_title": "Cybersecurity Specialist (Applied), Certificate of Achievement < Coastline College",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   }
+  ],
+  "other_programs": [
+   {
+    "control_number": "17982",
+    "title": "CSU General Education",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active - Teachout Only",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "18050",
+    "title": "Business Administration",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "18053",
+    "title": "Communications",
+    "award": "A.A. Degree",
+    "status": "Active - Teachout Only",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "20391",
+    "title": "Taxation",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "37249",
+    "title": "College and Career Preparation",
+    "award": "Noncredit program",
+    "status": "Active - Teachout Only",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "37793",
+    "title": "Preparation for College Writing",
+    "award": "Noncredit program",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "38557",
+    "title": "Management Skills for Retail",
+    "award": "Noncredit program",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "41169",
+    "title": "Preparation for College Mathematics",
+    "award": "Noncredit program",
+    "status": "Active - Teachout Only",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  ],
+  "yields": [],
+  "yield_unjudged": 0,
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 127,
+   "right": 122,
+   "wrong": 1,
+   "not_found": 4,
+   "recall": 0.961,
+   "wrongs": [
+    {
+     "control_number": "20356",
+     "title": "Management",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/management-certificate-achievement/",
+     "read_from": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/management-applied-coa/"
+    }
+   ],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "20356",
+     "title": "Management",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/management-certificate-achievement/",
+     "read_from": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/management-applied-coa/"
+    }
+   ],
+   "raw_wrong": 1,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 96,
+   "filed": 8,
+   "unfiled": {}
+  }
+ },
+ "loads": 259,
+ "seconds": 1235.1,
+ "found": 152,
+ "by_method": {
+  "catalog_lookup": 8,
+  "no_closed_list": 8,
+  "not_found": 9,
+  "page_claimed": 6,
+  "sitemap_page": 144
+ },
+ "shared_pages": {
+  "https://catalog.cccd.edu/coastline/pathways/visual-performing-arts/art/arts-humanities-associate-arts-degree/": [
+   "18049",
+   "18052"
+  ],
+  "https://catalog.cccd.edu/coastline/pathways/law-safety/emergency-management/emergency-management-homeland-security-criminal-justice-associate-arts-degree/": [
+   "19515",
+   "30350"
+  ],
+  "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/management-certificate-achievement/": [
+   "20357",
+   "23050"
+  ],
+  "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/communication-studies/communication-studies-2-aat/": [
+   "33014",
+   "43057"
+  ],
+  "https://catalog.cccd.edu/coastline/pathways/health-wellness/health/public-health-ast/": [
+   "41645",
+   "46077"
+  ]
+ },
+ "not_found": [
+  {
+   "control_number": "03724",
+   "title": "Supervision",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "why": "no page read names the program",
+    "page_checks": true
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "18054",
+   "title": "Physical Education and Health",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "why": "no page read names the program",
+    "page_checks": true
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "18217",
+   "title": "Gerontology",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "why": "no page read names the program",
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "19516",
+   "title": "Emergency Management-Homeland Security",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "near_miss": {
+    "url": "https://catalog.cccd.edu/coastline/pathways/law-safety/emergency-management/emergency-management-foundations-cos/",
+    "label": {
+     "award": 1,
+     "title": 0.5
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.417,
+    "body": 0.0,
+    "content": 0.0,
+    "net": 5,
+    "listed": 12,
+    "why": "coverage 0.42 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 2636,
+     "content": 5399,
+     "tabs": 297
+    },
+    "tab_panels": [
+     [
+      "REQUIREMENTS",
+      277
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "20353",
+   "title": "Supervision",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "near_miss": {
+    "why": "no page read names the program",
+    "page_checks": true
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "35740",
+   "title": "Business Information Worker",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "near_miss": {
+    "why": "no page read names the program",
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "42005",
+   "title": "Cloud Computing",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "near_miss": {
+    "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/business-computing/medical-administrative-office-technician-cos/",
+    "label": {
+     "award": 1,
+     "title": 0.5
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.0,
+    "net": 0,
+    "listed": 6,
+    "why": "coarse net: the page's code tokens name 0 of 6 listed courses",
+    "error": null,
+    "chars": {
+     "body": 2525,
+     "content": 5260,
+     "tabs": 332
+    },
+    "tab_panels": [
+     [
+      "REQUIREMENTS",
+      312
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "42525",
+   "title": "Cisco Certified Networking Administrator (CCNA)",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "near_miss": {
+    "why": "no page read names the program",
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "42526",
+   "title": "Offensive Security",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "near_miss": {
+    "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/computer-cyber-sciences/artificialintelligence-ai-readiness3-security-privacy-bias-noncredit/",
+    "label": {
+     "award": 0,
+     "title": 0.5
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.0,
+    "net": 0,
+    "listed": 7,
+    "why": "coarse net: the page's code tokens name 0 of 7 listed courses",
+    "error": null,
+    "chars": {
+     "body": 2609,
+     "content": 5322,
+     "tabs": 205
+    },
+    "tab_panels": [
+     [
+      "REQUIREMENTS",
+      185
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  }
+ ],
+ "page_claimed": [
+  {
+   "control_number": "11459",
+   "title": "Entrepreneurship & Small Business Management",
+   "award": "A.A. Degree",
+   "pages": [
+    "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/"
+   ],
+   "status": "Active"
+  },
+  {
+   "control_number": "16736",
+   "title": "Retail Management",
+   "award": "A.A. Degree",
+   "pages": [
+    "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/business-as/",
+    "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/business-coa/",
+    "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/management-applied-coa/",
+    "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/management-associate-science-degree/",
+    "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/management-certificate-achievement/",
+    "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/entrepreneurship-small-business-management-certificate-achievement/",
+    "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/global-business-certificate-achievement/",
+    "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/",
+    "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/marketing-associate-science-degree/",
+    "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/marketing-certificate-achievement/",
+    "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/supply-chain-management-associate-science-degree/",
+    "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/supply-chain-management-ii-coa/"
+   ],
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "17983",
+   "title": "CalGETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "pages": [
+    "https://catalog.cccd.edu/coastline/general-education/associate-degree/"
+   ],
+   "status": "Active"
+  },
+  {
+   "control_number": "18218",
+   "title": "Health and Fitness",
+   "award": "A.A. Degree",
+   "pages": [
+    "https://catalog.cccd.edu/coastline/pathways/health-wellness/health/health-science-associate-arts-degree/",
+    "https://catalog.cccd.edu/coastline/pathways/health-wellness/health/wellness-coaching-certificate-achievement/",
+    "https://catalog.cccd.edu/coastline/general-education/associate-degree/"
+   ],
+   "status": "Active"
+  },
+  {
+   "control_number": "40394",
+   "title": "ESL Preparation for Freshman Composition",
+   "award": "Noncredit program",
+   "pages": [
+    "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/english-second-language/esl-preparation-college-level-english-certificate-competency/"
+   ],
+   "status": "Active"
+  },
+  {
+   "control_number": "42004",
+   "title": "Cloud Computing",
+   "award": "A.S. Degree",
+   "pages": [
+    "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/information-technology/information-technology-as/",
+    "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/cybersecurity/cybersecurity-as/",
+    "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/cybersecurity/digital-forensics-incident-response-as/",
+    "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/information-technology/",
+    "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/information-technology/information-technology-coa/",
+    "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/information-technology/it-foundation-coa/",
+    "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/information-technology/it-support-specialist-coa/",
+    "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/cybersecurity/cybersecurity-analyst-coa/",
+    "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/cybersecurity/cybersecurity-coa/",
+    "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/cybersecurity/cybersecurity-fundamentals-cos/",
+    "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/cybersecurity/digital-forensics-incident-response-coa/",
+    "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/cybersecurity/"
+   ],
+   "status": "Active - Teachout Only"
+  }
+ ],
+ "page_challenged": [],
+ "coverage_bands": {
+  "0.5-0.8": 14,
+  "0.8-1.0": 28,
+  "1.0": 102
+ },
+ "would_extract": {
+  "against": "kb/program_requirements_college/coastline_community",
+  "kept": 135,
+  "kept_moved": 0,
+  "programs": 0,
+  "list": [],
+  "held_worse_window": [
+   {
+    "control_number": "03723",
+    "title": "Management",
+    "award": "A.S. Degree",
+    "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/management-associate-science-degree/",
+    "coverage": 0.931,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "18049",
+    "title": "Art",
+    "award": "A.A. Degree",
+    "url": "https://catalog.cccd.edu/coastline/pathways/visual-performing-arts/art/arts-humanities-associate-arts-degree/",
+    "coverage": 0.778,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "18051",
+    "title": "American Studies",
+    "award": "A.A. Degree",
+    "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/history/american-studies-associate-arts-degree/",
+    "coverage": 0.926,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "18052",
+    "title": "Arts & Humanities",
+    "award": "A.A. Degree",
+    "url": "https://catalog.cccd.edu/coastline/pathways/visual-performing-arts/art/arts-humanities-associate-arts-degree/",
+    "coverage": 0.907,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "18056",
+    "title": "Social and Behavioral Sciences",
+    "award": "A.A. Degree",
+    "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/sociology/social-behavioral-sciences-aa/",
+    "coverage": 0.93,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "18219",
+    "title": "History",
+    "award": "A.A. Degree",
+    "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/history/history-aa/",
+    "coverage": 0.857,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "22939",
+    "title": "Supply Chain Management",
+    "award": "A.S. Degree",
+    "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/supply-chain-management-associate-science-degree/",
+    "coverage": 0.931,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "23043",
+    "title": "Business",
+    "award": "A.S. Degree",
+    "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/business-as/",
+    "coverage": 0.939,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "23044",
+    "title": "Business",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/business-coa/",
+    "coverage": 0.939,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "31333",
+    "title": "English",
+    "award": "A.A- T Degree",
+    "url": "https://catalog.cccd.edu/coastline/pathways/language-literature/english/english-associate-arts-degree-transfer/",
+    "coverage": 0.619,
+    "was_coverage": 0.667
+   },
+   {
+    "control_number": "31453",
+    "title": "History",
+    "award": "A.A- T Degree",
+    "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/history/history-aat/",
+    "coverage": 0.857,
+    "was_coverage": 0.929
+   },
+   {
+    "control_number": "41337",
+    "title": "Business Administration 2.0",
+    "award": "A.S. T Degree",
+    "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/business-administration-2.0-associate-science-degree-transfer/",
+    "coverage": 0.818,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "41727",
+    "title": "Political Science",
+    "award": "A.A- T Degree",
+    "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/political-science/political-science-associate-arts-degree-transfer/",
+    "coverage": 0.692,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "43031",
+    "title": "Studio Arts",
+    "award": "A.A- T Degree",
+    "url": "https://catalog.cccd.edu/coastline/pathways/visual-performing-arts/art/studio-arts-aat/",
+    "coverage": 0.857,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "44102",
+    "title": "Social Work and Human Services",
+    "award": "A.A- T Degree",
+    "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/human-services/social-work-human-services-aat/",
+    "coverage": 0.8,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "44223",
+    "title": "Law, Public Policy, and Society",
+    "award": "A.A- T Degree",
+    "url": "https://catalog.cccd.edu/coastline/pathways/law-safety/criminal-justice/law-public-policy-society-aat/",
+    "coverage": 0.846,
+    "was_coverage": 1.0
+   }
+  ],
+  "held_no_gain": [
+   {
+    "control_number": "40476",
+    "title": "Introduction to Careers in Esports",
+    "award": "Noncredit program",
+    "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/english/introduction-careers-esports-certificate-completion/",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   }
+  ],
+  "held_opens_on_list": [],
+  "refused_passing": [],
+  "forced_unbound": []
+ },
+ "fingerprints": {
+  "03723": {
+   "sha256": "c8b760d569af46ef1bea5aa516dd115353eea9386231ad75404060d4fa8269d5",
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/management-associate-science-degree/"
+  },
+  "03747": {
+   "sha256": "0d25402d33f4c7609201cf98a49c54c7d57b886fb1c18f7501689d7855562508",
+   "url": "https://catalog.cccd.edu/coastline/pathways/law-safety/paralegal/paralegal-studies-associate-arts-degree/"
+  },
+  "07510": {
+   "sha256": "09456410b2cb56f4c7fd7e9eb36672f997ae995fae512ce6d5df744f36f5bb06",
+   "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/aging-studies/aging-studies-aa/"
+  },
+  "11378": {
+   "sha256": "29b49952db9c751e99012f4a3460e8c28e665ba1fba81d2b883224713499a958",
+   "url": "https://catalog.cccd.edu/coastline/pathways/visual-performing-arts/digital-media-design/digital-media-design-coa/"
+  },
+  "18002": {
+   "sha256": "ac4591b6211446fe96d3d5ead606434f9ffa4b6639442126ce11d0d9fe84fd73",
+   "url": "https://catalog.cccd.edu/coastline/pathways/education/education/liberal-studies-for-teaching-aa/"
+  },
+  "18049": {
+   "sha256": "8ed58198f620f3f3ac953b4b4a79a69c4e52380a5550c58d77a588a42c097088",
+   "url": "https://catalog.cccd.edu/coastline/pathways/visual-performing-arts/art/arts-humanities-associate-arts-degree/"
+  },
+  "18051": {
+   "sha256": "5dd6a04c2e317bb9b2415f7d757c861c6f6dec494ce5d662cdcd9d4f5a45f810",
+   "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/history/american-studies-associate-arts-degree/"
+  },
+  "18052": {
+   "sha256": "fd1efe2eeb73175918362e9be55dba02b925ad9ae28338d2d2a2ab2f3406ee45",
+   "url": "https://catalog.cccd.edu/coastline/pathways/visual-performing-arts/art/arts-humanities-associate-arts-degree/"
+  },
+  "18055": {
+   "sha256": "eccc50a8541102add59d9044a51c7a8cdd069f6b95af4b3d8f54aa637e5cbf6c",
+   "url": "https://catalog.cccd.edu/coastline/pathways/science-mathematics/mathematics/science-math-aa/"
+  },
+  "18056": {
+   "sha256": "0d516aa2b6070e89b727db277c42d179235d05b2afb7c457c4a4e1b86794ae55",
+   "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/sociology/social-behavioral-sciences-aa/"
+  },
+  "18214": {
+   "sha256": "33df05b3b33a83639742e9ceaf3113417d59659ad2a5e9672bdb222d2626e269",
+   "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/economics/economics-aa/"
+  },
+  "18215": {
+   "sha256": "4196a4663712f178307f4c6878237d779b01c3a1da7c5c50554921e617bb9d83",
+   "url": "https://catalog.cccd.edu/coastline/pathways/language-literature/english/english-aa/"
+  },
+  "18216": {
+   "sha256": "f2b61c8216108debffcdeb8b959cfa295a3698dc150bbb66fdd23fed5f9d7cc9",
+   "url": "https://catalog.cccd.edu/coastline/pathways/language-literature/french/"
+  },
+  "18219": {
+   "sha256": "39b3038a592fda262f948cb0ea72e30eb8be835664b2a6b01e387aa91cd45427",
+   "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/history/history-aa/"
+  },
+  "18220": {
+   "sha256": "9c30ccf7cc46db7a48d989e122f731a328832d346d7d8a9f0b44bb149132b3a0",
+   "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/human-services/human-services-aa/"
+  },
+  "18221": {
+   "sha256": "4094bb624165019e16b6811d40aeb7295f6df74ed43d1aa0c30bf3dd1f7d9ddb",
+   "url": "https://catalog.cccd.edu/coastline/pathways/science-mathematics/mathematics/mathematics-aa/"
+  },
+  "18222": {
+   "sha256": "012c9fe432be1ce5595453c14342e097f9b5cf65fcf60bb7dcec5ee7cd65f20e",
+   "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/psychology/psychology-aa/"
+  },
+  "18223": {
+   "sha256": "2317aa1ca8d3cf7f778ef6c01168b1a2a756647eeffa8e240dceb6b2984ce1e7",
+   "url": "https://catalog.cccd.edu/coastline/pathways/language-literature/spanish/spanish-aa/"
+  },
+  "18224": {
+   "sha256": "ce301988ff620d197895e440efdf0e0a6b2a70de652ba5cbe9752ed4b62db66e",
+   "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/sociology/sociology-aa/"
+  },
+  "18719": {
+   "sha256": "012ba9b0ac5e43056828d6a08f02f3aa36dff432e2922e9bbc08ae26c1eaeb4f",
+   "url": "https://catalog.cccd.edu/coastline/pathways/law-safety/process-technology/process-technology-associate-arts-degree/"
+  },
+  "19423": {
+   "sha256": "c3efbe5e0c1a0b16bfe49da49201cb113fd5714bd3a2bcd5e7db2112a0696699",
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/real-estate/real-estate-studies-certificate-achievement/"
+  },
+  "19424": {
+   "sha256": "be2e3f7d2bc5ab92c177bea3fd1fabef0e59f6286191cd7d11a9650eb684b239",
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/real-estate/real-estate-broker-certificate-achievement/"
+  },
+  "19515": {
+   "sha256": "55bc8e16b348e4e70a154203dad356acf35abc6714e5cf24dbb310705db14078",
+   "url": "https://catalog.cccd.edu/coastline/pathways/law-safety/emergency-management/emergency-management-homeland-security-criminal-justice-associate-arts-degree/"
+  },
+  "20352": {
+   "sha256": "2bfe5821396de6e993e401fec5af49920640f0f7a075f9f8905969f94bb0ad11",
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/entrepreneurship-small-business-management-certificate-achievement/"
+  },
+  "20356": {
+   "sha256": "5273ba1d08de29b1e233e378772e1a7a82c6acee8ee95bfd112f7bd6620f26b3",
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/management-applied-coa/"
+  },
+  "20357": {
+   "sha256": "566a7494b8118ce0c1b8296144f3a7a36cfd654949868a9276f55010d5bff72a",
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/management-certificate-achievement/"
+  },
+  "20364": {
+   "sha256": "a01976f723217e4aa0064a5807691a8aa4bdff02ddbcdf2a81a85b759e86fdde",
+   "url": "https://catalog.cccd.edu/coastline/pathways/law-safety/process-technology/process-technology-certificate-achievement/"
+  },
+  "20365": {
+   "sha256": "e89b7a12422c07f392e122f94117d3650a37d70fc75106e381957aca8dfc203d",
+   "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/aging-studies/aging-studies-coa/"
+  },
+  "20366": {
+   "sha256": "6dfa787da71e3c585ebb116366e997b47f8aa2135d841901d93bd626f1152b61",
+   "url": "https://catalog.cccd.edu/coastline/pathways/law-safety/paralegal/paralegal-studies-certificate-achievement/"
+  },
+  "20372": {
+   "sha256": "bc937071e2322ddb52c313403ba5ad9af7230488323c58dd51c90fecdd252f8b",
+   "url": "https://catalog.cccd.edu/coastline/pathways/law-safety/building-codes-inspector/building-codes-inspector-as/"
+  },
+  "20373": {
+   "sha256": "12672f00ca65d0b19019aa7aa1dda02362d48c11f61d484bb471ff593a99d9ba",
+   "url": "https://catalog.cccd.edu/coastline/pathways/law-safety/building-codes-inspector/building-codes-inspector-coa/"
+  },
+  "20378": {
+   "sha256": "523cae99a2dd5dad3ff89b1a5c13667fc94130d7b2f1240cec06bcbb4fe1a2cc",
+   "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/information-technology/information-technology-as/"
+  },
+  "20379": {
+   "sha256": "4c81954cceb676e47e0a5b595ce0cb12c051d956c3313d9e05f095a80decd047",
+   "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/information-technology/information-technology-coa/"
+  },
+  "20382": {
+   "sha256": "440b752f22099dd312bf0a14c6d2f75b9a0d96e3b9e93eefce3e479635e70d38",
+   "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/cybersecurity/cybersecurity-as/"
+  },
+  "20383": {
+   "sha256": "6fba29db0d4f8b467831247526e4382cfb7d49d539266c7e40e5ac59c6c12ac7",
+   "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/cybersecurity/cybersecurity-coa/"
+  },
+  "20386": {
+   "sha256": "edd7f76bc3abdcf4563687b23f3b881642a2f03b159102efa7c2f3e48ce1591f",
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/accounting/accounting-general-as/"
+  },
+  "20387": {
+   "sha256": "7fa81fb2b8206c05e50b1983ede5c451a12f12ecde78a33353b215dbf81fa960",
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/accounting/accounting-general-coa/"
+  },
+  "20388": {
+   "sha256": "1fb4c75b69641d384edb0de8af67dfa10721ae3e73fe1c37c86f4378e8fbd380",
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/accounting/accounting-bookkeeping-as/"
+  },
+  "20389": {
+   "sha256": "f1c7e9adb483e372bb9b79dfe18ec0fb7bbde61c757baebf4f51d2152f7d8ce2",
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/accounting/accounting-bookkeeping-coa/"
+  },
+  "20390": {
+   "sha256": "022c84330556c3513ad286399e88ce274ba72250e5209d98c7f7077225fe4a51",
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/accounting/accounting-taxation-as/"
+  },
+  "22939": {
+   "sha256": "98527963b99cf76d29f83e109105c2db646b8d5b3f4ed5b95ab486a91105a7f0",
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/supply-chain-management-associate-science-degree/"
+  },
+  "22940": {
+   "sha256": "9821011cb2a5c90795f2f96ee608b89d11355f37af4a9afbd3746bddd3c4cd82",
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/supply-chain-management-ii-coa/"
+  },
+  "23043": {
+   "sha256": "276c0b3ffcb48a438b9c295087c882f60a171eb9a643780777318a1388148c6a",
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/business-as/"
+  },
+  "23044": {
+   "sha256": "a7b8ce713118c0f2d8125f7e82cd48ed3b1fc052a7492c90cf4270ae2d7b13bb",
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/business-coa/"
+  },
+  "23045": {
+   "sha256": "09e37f39a235835636ba67858a375d8273973c889a0cafe3a3f3e75790082551",
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/human-resources-management-associate-science-degree/"
+  },
+  "23046": {
+   "sha256": "13d3ae9b4208524cbd6133a8311907459371557f21db3f02e690278744b21a1c",
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/human-resources-management-certificate-achievement/"
+  },
+  "23047": {
+   "sha256": "34c378292d5926c5643db586aca22b4dd1cccc6a1c313ebec4b10714a1dccbd9",
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/marketing-associate-science-degree/"
+  },
+  "23048": {
+   "sha256": "7347f3772d18ee9014e5375fa19e2c5e5f13c3d2d2f27f698020e0637775c5bf",
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/marketing-certificate-achievement/"
+  },
+  "23049": {
+   "sha256": "6b41431889229a305acfd4ce4764ba8cbaa81b6ffcf109faa7bf07d97ede22bc",
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/"
+  },
+  "23050": {
+   "sha256": "17f734aaf2be78c1f56ccb3b32076cf03d03cd7e114f520cab07d06f9ea7617f",
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/management-certificate-achievement/"
+  },
+  "30255": {
+   "sha256": "83ad8f8320a344154c91164617b8670b452ee231b7cc2c2a2b99edf0bfd5d04c",
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/health-care-management-associate-science-degree/"
+  },
+  "30256": {
+   "sha256": "7af0f13fff3b61b51f231dd297848cb19e5944232f447f5a7d8bc111f7ec6ac8",
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/health-care-management-certificate-achievement/"
+  },
+  "30350": {
+   "sha256": "55bc8e16b348e4e70a154203dad356acf35abc6714e5cf24dbb310705db14078",
+   "url": "https://catalog.cccd.edu/coastline/pathways/law-safety/emergency-management/emergency-management-homeland-security-criminal-justice-associate-arts-degree/"
+  },
+  "30879": {
+   "sha256": "1ba0e305817ba47ca04980449f4b79b16d34342946b173112ab5a6e6983de1ba",
+   "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/sociology/sociology-aat/"
+  },
+  "30891": {
+   "sha256": "69db785810a3186eddedcf6bc7b7a848b47562ca7c953d89c19a08b2f5eb1857",
+   "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/psychology/psychology-associate-arts-degree-transfer/"
+  },
+  "31333": {
+   "sha256": "960cdcbc160edb44abfc2751b11aba4e9c8a29194b4b9c5541a4a2869ecb4225",
+   "url": "https://catalog.cccd.edu/coastline/pathways/language-literature/english/english-associate-arts-degree-transfer/"
+  },
+  "31453": {
+   "sha256": "5a4ad1f9434ab75b99d95e2b0d77ac86d5f71aee6930f5b86d8f20baa85e5b34",
+   "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/history/history-aat/"
+  },
+  "32136": {
+   "sha256": "3394d36ccebbb8274b718aedec824dfc0c0554a93eddb0b750dbc02bd19f59db",
+   "url": "https://catalog.cccd.edu/coastline/pathways/science-mathematics/mathematics/mathematics-2.0-ast/"
+  },
+  "33014": {
+   "sha256": "952e05833314ecd1372341c5ccacba7ab34cf83b37f6622be880ba1685de7455",
+   "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/communication-studies/communication-studies-2-aat/"
+  },
+  "33015": {
+   "sha256": "a3264d4a4390ebee6cf735958d1bdb8a7cb1a0e46c6a54da1b7b53056ffb87a7",
+   "url": "https://catalog.cccd.edu/coastline/pathways/science-mathematics/physics/physics-2.0-associate-science-degree-transfer/"
+  },
+  "33112": {
+   "sha256": "9c711afb60232ab3be3fbaf5baf51eff897d7d061b84eb546bab2edf01550ea6",
+   "url": "https://catalog.cccd.edu/coastline/pathways/science-mathematics/biology/pre-medical-studies-certificate-achievement/"
+  },
+  "33606": {
+   "sha256": "9b30a1f32f6dcfb40c3747845a9cc1b2b03938aef2f32df4fa9e5b27c6ffaf5d",
+   "url": "https://catalog.cccd.edu/coastline/pathways/language-literature/spanish/spanish-associate-arts-degree-transfer/"
+  },
+  "36112": {
+   "sha256": "5d0c0a4aafceb1d2495215c466fe03643ed46a607a1b1b4d600660c8839fdd50",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/special-education/horticulture-certificate-completion/"
+  },
+  "36288": {
+   "sha256": "60618e0ea6c406d4423d942a441d25fc06a8a4cb69ee166babb1a84b623ac7b6",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/english-second-language/english-second-language-preparation-careers-certificate-completion/"
+  },
+  "36800": {
+   "sha256": "2034db8f407d5d9f56318528cba202ecb758fd2c84d2eb8fa7cca128ed757039",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/special-education/porter-certificate-completion/"
+  },
+  "37669": {
+   "sha256": "d5ec96e7e9d960ab1fac77ec4d0cd5d4e03a2f07b7214921f94d85e6060489e1",
+   "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/economics/economics-associate-arts-degree-transfer/"
+  },
+  "37925": {
+   "sha256": "8309d9ed03190a321a39d693b8d487dfcb86a88d7f1d355d88723364f8ee1c33",
+   "url": "https://catalog.cccd.edu/coastline/pathways/science-mathematics/biology/biology-associate-science-degree-transfer/"
+  },
+  "38335": {
+   "sha256": "7a1f1a81e22be011f48cc5d13ab5c8bf1c2ef5f9294308e03f4326cf6ee8311c",
+   "url": "https://catalog.cccd.edu/coastline/pathways/education/education/child-adolescent-development-associate-arts-transfer/"
+  },
+  "38389": {
+   "sha256": "c615c88da0ce75fd0d3a156d4e6c17f2c4546f4a568382d9072adc80f49ead48",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/special-education/animal-care-certificate-completion/"
+  },
+  "38407": {
+   "sha256": "bf67b64762a134a1000c58d73cea72a493ddb5f0ddf900a3c8a132e4517ecaa2",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/business-computing/customer-service-technology1-certificate-completion/"
+  },
+  "38416": {
+   "sha256": "82937c4801dca4b1de0175becc93a4e45d2c4a0132e2e5ae6c3b43fb72a6d898",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/business-computing/customer-service-technology2-certificate-completion/"
+  },
+  "38543": {
+   "sha256": "4879c35b96b798c367a8d914cfefcf55e41b553a47dd7ee318fb47942815e5d0",
+   "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/computer-information-systems/data-analytics-coa/"
+  },
+  "38553": {
+   "sha256": "3629f2422ee73b00e610613751a0ee91912adb60d7528cba0a5e5d561e3e13e4",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/english-second-language/esl-intermediate-preparation-careers-certificate-completion/"
+  },
+  "38554": {
+   "sha256": "cf0a388dfea826597330243fdd9d73f0febf44e160bfa245a233cc25e312b0f2",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/special-education/guest-services-certificate-completion/"
+  },
+  "38555": {
+   "sha256": "286ddd9db61b58e2ee98b72bd883eb224472257b53317b8e6950540e6dc74447",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/english-language-learning/language-preparation-us-citizenship-certificate-competency/"
+  },
+  "38556": {
+   "sha256": "67cf6bea869c02658740558b060b182add8a15207ee50e54b39dbacce95681c4",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/special-education/culinary-arts-certificate-completion/"
+  },
+  "38603": {
+   "sha256": "8c8bac33d0e66ab865855fd718b1d1d8ab11f6118ec082a88e0b0f1a33e10a90",
+   "url": "https://catalog.cccd.edu/coastline/pathways/science-mathematics/geology/geology-associate-science-degree-transfer/"
+  },
+  "39435": {
+   "sha256": "cc3409c75e38bc6fd7afb08b0a959ddb49a5638813d297a557d21250e2004a9f",
+   "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/computer-information-systems/data-analytics-as/"
+  },
+  "39469": {
+   "sha256": "1fed92620e48d9c746fae3cd324d2d1ed7ad08e51a17e34f85eb3c63b1a27525",
+   "url": "https://catalog.cccd.edu/coastline/pathways/science-mathematics/biology/allied-health-care-careers-certificate-achievement/"
+  },
+  "39477": {
+   "sha256": "90dc3b004597db397dad449149a8a1458306696644f9785a1a2d6b1f6796f915",
+   "url": "https://catalog.cccd.edu/coastline/pathways/health-wellness/health/wellness-coaching-certificate-achievement/"
+  },
+  "39533": {
+   "sha256": "14cd007f96d02864cfccb4cd7509d7afc0dbccfa43732de0c0a2b21a23fe7c23",
+   "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/cybersecurity/digital-forensics-incident-response-as/"
+  },
+  "39568": {
+   "sha256": "6f9b85d92a8e17985b8dbdd13064bafd108dc9752372722b33774c7cf3400847",
+   "url": "https://catalog.cccd.edu/coastline/pathways/health-wellness/foods-nutrition/dietary-management-certificate-achievement/"
+  },
+  "39764": {
+   "sha256": "e7f3774b6272962e5ad6f6b617d94d19007766ea3f0d8d30e374b0032abe80a8",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/special-education/drama-basics-certificate-completion/"
+  },
+  "39880": {
+   "sha256": "c11a68efcaa29101b7359689cc5a88a3eb0cb9d5b14dbf6a815ab6ebb147ba28",
+   "url": "https://catalog.cccd.edu/coastline/pathways/education/education/ed-study-stem-math-certificate-achievement/"
+  },
+  "39966": {
+   "sha256": "11ea226808b9ef6d3e7c18b15c0944aaa32b3a183c3287da3b8540ca05a385a4",
+   "url": "https://catalog.cccd.edu/coastline/pathways/education/education/ed-study-ece-unit-concentration-certificate-achievement/"
+  },
+  "39967": {
+   "sha256": "68f2049da798e800bf55c269db7092db655e8c983346e835ec8ea5522b13a7d3",
+   "url": "https://catalog.cccd.edu/coastline/pathways/education/education/ed-study-stem-instructional-support-certificate-achievement/"
+  },
+  "39971": {
+   "sha256": "fff4a9bf0ae69d72513d35ec6b63b934ca9f3c0a8bcf5a02eaa393aafd44d389",
+   "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/cybersecurity/digital-forensics-incident-response-coa/"
+  },
+  "39997": {
+   "sha256": "ca7fd01426347dcf6d990c98e3a90d85c16b1ee37a5baf58f14dda8cdf3a8a50",
+   "url": "https://catalog.cccd.edu/coastline/pathways/education/education/ed-study-general-certificate-achievement/"
+  },
+  "40008": {
+   "sha256": "29dcae3e697b0f833d603fbfe93238e7fd8239b9df5e85103c57da30fcb109a2",
+   "url": "https://catalog.cccd.edu/coastline/pathways/education/education/ed-study-teach-career-comm-college-teaching-certificate-achievement/"
+  },
+  "40011": {
+   "sha256": "9d7bc2382f06e39321c6c8cbb264f95eeb110a992c7bf3d9c1cc4c22b7ba1d49",
+   "url": "https://catalog.cccd.edu/coastline/pathways/education/education/ed-study-stem-science-certificate-achievement/"
+  },
+  "40033": {
+   "sha256": "90a3d11a2988047d451db6783617d002fe074df173f0d13a39d085fed734963f",
+   "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/cybersecurity/cybersecurity-analyst-coa/"
+  },
+  "40124": {
+   "sha256": "a9b561a89faac7c6a328a3d64fa9d5a1872f65080b81a40f9acd77a2bb9db7ff",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/english-language-learning/ell-intermediate-advanced-oral-aural-skills-certificate-completion/"
+  },
+  "40125": {
+   "sha256": "0120f0787f1d2fc18958a01bba7a6c761c86289dabc97eb66b28bcb6948bef80",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/english-language-learning/ell-beginning-level-skills-certificate-completion/"
+  },
+  "40476": {
+   "sha256": "d9dcc820fb74be94587ac7d65b3ff1a9c4032ba5da5947217dee568afc2c1853",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/english/introduction-careers-esports-certificate-completion/"
+  },
+  "40477": {
+   "sha256": "437c68b5d0988e3e76c824443f71b8d24ae713cfdbc375baf02193e32f76a1aa",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/special-education/music-basics-certificate-completion/"
+  },
+  "40844": {
+   "sha256": "77c9f69ce7081eb6ee32423fb23c23d1fecc5d343a69d9223a0f2c8f0ecaa402",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/special-education/art-basics-certificate-completion/"
+  },
+  "40845": {
+   "sha256": "899e8181bd64bace2f2609bc23f26cec4613553b69d85612eb3d33a30083c3f5",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/special-education/creative-arts-basics-certificate-completion/"
+  },
+  "41082": {
+   "sha256": "409f4cd91569a2c4dea04158cf9c0de216b42b1b4c764057938def019f08868d",
+   "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/information-computer-sciences/data-science-coa/"
+  },
+  "41130": {
+   "sha256": "d66b04cb0f244a626a0adfd8d89876be72ace7b2d099625068404bc042bacf0a",
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/global-business-certificate-achievement/"
+  },
+  "41175": {
+   "sha256": "d15293540a71493050d7ac939e0e56ae01b03ebe3aecade0e32170f96efc0b29",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/mathematics/mathematics-workforce-developmental-skills-certificate-competency/"
+  },
+  "41337": {
+   "sha256": "aadae59e90f2aad5db6d33d4268a8357a96f7fb0d3647daa6e00a7c33fbfbe54",
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/business-administration-2.0-associate-science-degree-transfer/"
+  },
+  "41525": {
+   "sha256": "f5d56d0c6c6d4ae8c98191ebfe6b9c186395e0afff9bc7bd0fcf3173261de265",
+   "url": "https://catalog.cccd.edu/coastline/pathways/visual-performing-arts/digital-media-design/digital-media-design-aa/"
+  },
+  "41633": {
+   "sha256": "a607646bb122f48bc36f60570fc225f6b9a14a2ab547774204a8099c3d1067eb",
+   "url": "https://catalog.cccd.edu/coastline/pathways/health-wellness/foods-nutrition/nutrition-dietetics-associate-science-degree-transfer/"
+  },
+  "41639": {
+   "sha256": "cd7e608c2f8be21d4c28879275e669a34d6d45027da7d7768d8d34b9fbf77816",
+   "url": "https://catalog.cccd.edu/coastline/pathways/science-mathematics/chemistry/chemistry-ast/"
+  },
+  "41645": {
+   "sha256": "9c3bbcf319982da910b1c226ca25f7a1ead5862ca5229c0de1ff217303faa549",
+   "url": "https://catalog.cccd.edu/coastline/pathways/health-wellness/health/public-health-ast/"
+  },
+  "41677": {
+   "sha256": "42d6ff292ad7f4b3b557d7f3a7fa1958ae4a6e9c043ff330125c839f5cb70815",
+   "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/anthropology/anthropology-aat/"
+  },
+  "41727": {
+   "sha256": "8588801fc9105d06dfccfb42335eebef850c471fd0a78fd7d97318fb3ab0ca6a",
+   "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/political-science/political-science-associate-arts-degree-transfer/"
+  },
+  "41762": {
+   "sha256": "ec0152df56d68d92423f3e4dc460bd6b964e879f3bf852634ce64e90038e67e2",
+   "url": "https://catalog.cccd.edu/coastline/pathways/health-wellness/health/health-science-associate-arts-degree/"
+  },
+  "41801": {
+   "sha256": "703c417b10a983060900e655e9293c36d2fbcd17fe41b2989b9db4387f651878",
+   "url": "https://catalog.cccd.edu/coastline/pathways/language-literature/philosophy/philosophy-associate-arts-degree-transfer/"
+  },
+  "41933": {
+   "sha256": "2248570d1eb61ce7d4540b2e833904ef367027571ba16bea518327782e3b5380",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/health/health-wellness-esports-cert-completion/"
+  },
+  "42277": {
+   "sha256": "ae470bc142540b61fd43d161b156d83620bca39f7658d7b0836ea04df511209b",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/english/supplemental-instruction-certificate-competency/"
+  },
+  "42322": {
+   "sha256": "cd5e52d7f0bb6051054f13bdaf0445e96d05661e02d89259f381c5bb05e826a5",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/education/online-learning-basics-certificate-competency/"
+  },
+  "42323": {
+   "sha256": "d3e45939eb62d7fede9a81a156549381557261e9fe09a01d4d4bb2e8c8fa15c2",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/education/successful-online-learning-certificate-competency/"
+  },
+  "42527": {
+   "sha256": "6cece0ed8f6a8f75ac0d78f5c97325ad8f46b9fb009faa7e9af4e7569bb5bd72",
+   "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/information-technology/it-foundation-coa/"
+  },
+  "42600": {
+   "sha256": "c601c1d9b96ddc9084c74873dd5eab1eac78eeea484a564506f5d25cddffb9ec",
+   "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/geography/geography-associate-arts-degree-transfer/"
+  },
+  "42635": {
+   "sha256": "b63acfaeddb9635457b13a6d93df0bcefbc4b2a9e741a6133acec89477ddd91e",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/english-second-language/esl-preparation-college-level-english-certificate-competency/"
+  },
+  "42665": {
+   "sha256": "7e2d834b7d4273a96f0a3fd4c0a842d9f3a73d44ae1ced71a4f9c27c5086dfe6",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/english-language-learning/ell-high-beginning-skills-certificate-competency/"
+  },
+  "42710": {
+   "sha256": "fdf7c3169316628b72910b262b8c31316d1f30b8ae9f775b72f8b04b8452093b",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/english-second-language/esl-low-beginning-skills-certificate-competency/"
+  },
+  "42718": {
+   "sha256": "12a96354b8889e061867a9edfa390c953afba8c44db09c994b2ed8a8a28b2b43",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/english-language-learning/ell-low-intermediate-skills-certificate-competency/"
+  },
+  "43029": {
+   "sha256": "a1929d240ef6db514b2756fbc89c1d6ec2aea66ae610b43a646498af6259a287",
+   "url": "https://catalog.cccd.edu/coastline/pathways/visual-performing-arts/art/art-history-aat/"
+  },
+  "43030": {
+   "sha256": "878d1b8b045397fc5a0b3e8de6a862326219b5212429bcd425367394aaf136fd",
+   "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/communication-studies/communication-studies-aa/"
+  },
+  "43031": {
+   "sha256": "4222ff60b80dbcb2c32b8488cdb6073200842e74b86a99733cf192c33e1b8aea",
+   "url": "https://catalog.cccd.edu/coastline/pathways/visual-performing-arts/art/studio-arts-aat/"
+  },
+  "43057": {
+   "sha256": "952e05833314ecd1372341c5ccacba7ab34cf83b37f6622be880ba1685de7455",
+   "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/communication-studies/communication-studies-2-aat/"
+  },
+  "43490": {
+   "sha256": "bac95e2fbe5c85e9a7fbdc700dc53bce551707616fb10693be8c6c308a0a31cc",
+   "url": "https://catalog.cccd.edu/coastline/pathways/science-mathematics/envs/environmental-science-ast/"
+  },
+  "43622": {
+   "sha256": "7339a0e12a3b8a9b9d7d438f09ce6fa064ba5ea7192ac84c183aca7f5c561b7a",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/english-second-language/esl-high-intermediate-skills-certificate-competency/"
+  },
+  "43975": {
+   "sha256": "b71c5e4610c232ea84868ab1f221ce2615e40155e6a3163b846f0123b432a1e6",
+   "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/computer-information-systems/computer-information-systems-coa/"
+  },
+  "43976": {
+   "sha256": "ea4ac44de570a238d4464263f64659180427750487beebfc5cbbf60392246bc9",
+   "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/computer-information-systems/computer-information-systems-as/"
+  },
+  "44017": {
+   "sha256": "e915ad48184574f4c11d18a5f85c7c0b8350c80cff76219db3489787e3cf9649",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/english-second-language/esl-prep-digital-learning-certificate-competency/"
+  },
+  "44102": {
+   "sha256": "b5be63a1eae4c8a4a46a1738b894de5f703584f824b36af836123580c8b2cf46",
+   "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/human-services/social-work-human-services-aat/"
+  },
+  "44204": {
+   "sha256": "a8758acbfa1bfb17b9e1f335bb3984aa52de4e4586810c91194b7d9581476358",
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/management-applied-as/"
+  },
+  "44205": {
+   "sha256": "015712f2af80059960ce893c1fc410d18ee809a7d777069392cb3b79a7f3667d",
+   "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/information-technology/it-support-specialist-coa/"
+  },
+  "44206": {
+   "sha256": "339f1ca8b8a8a4bbad8e9f4fa923874f95deef92f199058bacdf470c2286cb41",
+   "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/information-computer-sciences/information-computer-sciences-as/"
+  },
+  "44207": {
+   "sha256": "9f60427a716f96ea535ceae465b774d6d86e5b420fb4da66227e882a306a7034",
+   "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/information-computer-sciences/information-computer-sciences-coa/"
+  },
+  "44223": {
+   "sha256": "804050fe57ff98f991c0976255bc66efb866326f5b24d579af64ef21b22b560d",
+   "url": "https://catalog.cccd.edu/coastline/pathways/law-safety/criminal-justice/law-public-policy-society-aat/"
+  },
+  "45085": {
+   "sha256": "ad410de79af3699eb527bd614b6e1fe3aa51fefbf1efb077f92901c136070bc2",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/art/core-professional-skills-certificate-completion/"
+  },
+  "45411": {
+   "sha256": "7956e8acde16073baf1f8814dc655fd0804828353fd5306be4f604ae28924266",
+   "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/cybersecurity/ai-cybersecurity-coa/"
+  },
+  "45416": {
+   "sha256": "013815109fc0d3c961a6b434a4377c5050e2fc30daf4566f424da40fd67eff11",
+   "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/information-computer-sciences/artificial-intelligence-coa/"
+  },
+  "45424": {
+   "sha256": "ccf48be62f355432e318f847e8ea81a9a9435e46bbd6fdfe31cf874f8d9956c3",
+   "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/information-computer-sciences/artificial-intelligence-as/"
+  },
+  "45425": {
+   "sha256": "cdb74ed80b2cf774ed76d8bfa2c0bcce57c10199b7e3b70e823da30f7ced87a5",
+   "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/information-computer-sciences/data-science-as/"
+  },
+  "45429": {
+   "sha256": "b430821327a8ea063731404d8f68be6729c909054de0e82b9a62ef98f503d557",
+   "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/cybersecurity/ai-cybersecurity-as/"
+  },
+  "45622": {
+   "sha256": "9650af4e690985d709f22008c32df72d22909c65ec9dcb963f46ae396545c1d0",
+   "url": "https://catalog.cccd.edu/coastline/pathways/health-wellness/kinesiology/kinesiology-aat/"
+  },
+  "45695": {
+   "sha256": "0b1b82e7d1e4c7b8b8927fa6cbeaeaa74ced53655ca77bade74f072f435e6403",
+   "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/digital-media-communications/social-media-strategist-coa/"
+  },
+  "45872": {
+   "sha256": "b5508259ce8edfc01780d20d448621f6e0ec8de75f57836755d90045c1d8016e",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/computer-cyber-sciences/artificialintelligence-ai-readiness2-ethical-creative-applications-noncredit/"
+  },
+  "45873": {
+   "sha256": "72bd857a1c3904451538a7cdbda565aeb65d1747cb8d708eb22c26b2411f4bf2",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/computer-cyber-sciences/artificialintelligence-ai-readiness3-security-privacy-bias-noncredit/"
+  },
+  "45874": {
+   "sha256": "362dcde17aaa55c54fded3dd77da02c8e6234405e44e68d8a69c837d9527d1e0",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/digital-media-design/visual-design-foundations-noncredit/"
+  },
+  "45879": {
+   "sha256": "361d93341e12f352ea7c9e6f40adcbc879f81c71ae73806658e93d64f79c84f7",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/computer-cyber-sciences/artificialintelligence-ai-readiness1-in-the-workplace-noncredit/"
+  },
+  "46029": {
+   "sha256": "9b77cb435c9d7de71fe2be89cb863ad88ba9d81c3d31899e685d2a45b86e362a",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/computer-cyber-sciences/cyber-hygiene-online-safety-noncredit/"
+  },
+  "46030": {
+   "sha256": "2b206e490fca7013c7c8ee059d3c3007ab478cadc643ed46199c2cdc969113cb",
+   "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/computer-cyber-sciences/cyber-hygiene-for-workplace-safety-noncredit/"
+  },
+  "46077": {
+   "sha256": "9c3bbcf319982da910b1c226ca25f7a1ead5862ca5229c0de1ff217303faa549",
+   "url": "https://catalog.cccd.edu/coastline/pathways/health-wellness/health/public-health-ast/"
+  },
+  "46330": {
+   "sha256": "95386247a1dd4e3bb5ec1b1851271c852721891c2966f95cb882e77f9be519e1",
+   "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/cybersecurity/cybersecurity-specialist-applied-coa/"
+  },
+  "46538": {
+   "sha256": "43d64643ba70379481fd162a519d49b23a337ce56ad6482f9b642e20fc55d000",
+   "url": "https://catalog.cccd.edu/coastline/pathways/science-mathematics/mathematics/calculus-coa/"
+  },
+  "46539": {
+   "sha256": "b6af80833450fe2fa8d3eb0ccd9728621e7d7af4ae90dd07b424110c05f6990b",
+   "url": "https://catalog.cccd.edu/coastline/pathways/law-safety/emergency-management/emergency-management-foundations-cos/"
+  }
+ },
+ "run": "49114083107"
+}
