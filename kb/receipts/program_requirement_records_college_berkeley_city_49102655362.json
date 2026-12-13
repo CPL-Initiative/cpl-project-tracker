@@ -113,5 +113,12 @@
   "46221",
   "46229",
   "46230"
- ]
+ ],
+ "live_select": {
+  "at": "2026-12-13T11:16Z",
+  "by": "S803n night run (Supabase MCP)",
+  "query": "select count(*) from program_requirement_records where college = 'Berkeley City College'; and the row where control_number = '37808'",
+  "result": "90 rows (89 before the load); 37808 ESOL Composition Skills, noncredit program, is live, unchecked, extracted_run 49096388993, flagged no_state_course_list, found_page and units_dont_add_up with a confidence bar of 20; the table holds 19,423 rows (19,422 before)"
+ },
+ "undo": "delete from public.program_requirement_records where college = 'Berkeley City College' and checked = false and control_number in ('37808');"
 }

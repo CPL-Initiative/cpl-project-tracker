@@ -3650,5 +3650,25 @@
    "program_title": "Elementary Teacher Education: Integrated Programs",
    "control_number": "46229"
   }
- ]
+ ],
+ "live_select": {
+  "at": "2026-12-13T11:16Z",
+  "by": "S803n night run (Supabase MCP)",
+  "query": "select count(*), count(*) filter (where extracted_run = 49096388993), count(*) filter (where extracted_run = 49096388993 and not checked), count(*) filter (where checked) from program_requirement_records where college = 'Berkeley City College'; and run, checks->'gaps' and checks ? 'confidence' for 37797; run for 35267",
+  "result": "90 rows; 18 carry read 49096388993 (the 17 replaced and 37808, inserted by load 49102655362), all 18 unchecked; no row is checked; 37797 was not sent and still reads extracted_run 39891604919 with checks.gaps [\"no_hours_read\"] and its confidence; 35267 was not sent (keep-better restored its filed record) and still reads extracted_run 39891604919"
+ },
+ "undo": "the rollback line above restores each replaced row from this receipt's before-values (the 17 rows as they stood at 11:16Z Dec 13)",
+ "held_by_the_session": {
+  "keys": [
+   "37797"
+  ],
+  "why": "the live row carries no_hours_read and its confidence, which the reread of run 49096388993 does not carry; its filed record was restored on the branch before keep-better ran, so step=reread did not send it (the Miramar 05088 lesson, S796n)",
+  "hunt_row": "hunt-programs-berkeley-city-37797-reread-held-s803n"
+ },
+ "restored_by_keep_better": {
+  "keys": [
+   "35267"
+  ],
+  "why": "heading_award_check: the re-read's heading 'Multimedia Arts-Video Arts - AA Degree' names a local degree and the program is a certificate; its coverage share fell from 0.824 to 0.0, so the filed record was restored and not sent"
+ }
 }
