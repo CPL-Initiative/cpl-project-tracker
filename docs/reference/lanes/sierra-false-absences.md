@@ -61,4 +61,9 @@ where record text carries "COCI" into the program-course block and say it in her
 "COCI" in a follow-up): run 48368410611 (2026-12-09) and run 49045048248 (2026-12-13, the deploy of #4688's long-document
 split, unrelated to it). Two recurrences make it a real fault: find where record text carries "COCI" into the follow-up
 context and say it in her words before it reaches her; then a fresh smoke.
+**FOUND (S803, 2026-12-13):** no record text carried it. The visitor's own follow-up says *"COCI and the MIS program and
+course dataset"*, and run 49045048248's answer echoed it while denying it: *"I don't have access to a system called "COCI"
+or "MIS" by name"*, then answered from the catalog. The offerings rule now says that when the visitor names that system or
+MIS, they mean the data she has: never deny it, never repeat the name (pinned in `tests/sierra_prospective_credit.test.js`
+(11)). **NEXT:** the deploy smoke after the fix merges; 7v green twice closes this.
 
