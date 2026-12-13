@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1696,
-    "bytes": 19981545,
+    "bytes": 19981602,
     "over_budget": 5,
     "handoff_max": 803,
     "always_loaded_files": 1,
@@ -51,19 +51,18 @@
       },
       "handoff": {
         "files": 752,
-        "bytes": 6246226,
+        "bytes": 6246283,
         "over": 1
       }
     },
     "by_rule": {
       "oversized_doc": 5,
-      "vault_heavy_path": 117,
-      "checkpoint_overdue": 1
+      "vault_heavy_path": 117
     },
     "vault": {
-      "files": 33977,
-      "bytes": 1953415182,
-      "heavy_bytes": 1380628647,
+      "files": 33982,
+      "bytes": 1953679485,
+      "heavy_bytes": 1380697482,
       "heavy_share": 0.707,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
@@ -257,10 +256,10 @@
       "fixable": false,
       "path": "kb/program_requirements_college",
       "detail": {
-        "bytes": 164108341,
+        "bytes": 164172893,
         "kind": "dir"
       },
-      "message": "directory totals 164,108,341 B inside the vault"
+      "message": "directory totals 164,172,893 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -397,10 +396,10 @@
       "fixable": false,
       "path": "kb/status/commons_data_programs",
       "detail": {
-        "bytes": 10192164,
+        "bytes": 10193771,
         "kind": "dir"
       },
-      "message": "directory totals 10,192,164 B inside the vault"
+      "message": "directory totals 10,193,771 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -837,10 +836,10 @@
       "fixable": false,
       "path": "kb/it_ai_credential_catalog.json",
       "detail": {
-        "bytes": 5360805,
+        "bytes": 5363481,
         "kind": "file"
       },
-      "message": "5,360,805 B single file inside the vault"
+      "message": "5,363,481 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1421,17 +1420,6 @@
         "kind": "file"
       },
       "message": "2,014,560 B single file inside the vault"
-    },
-    {
-      "rule": "checkpoint_overdue",
-      "fixable": false,
-      "path": "docs/session_803_handoff.md",
-      "detail": {
-        "commits_since": 16,
-        "budget": 6,
-        "handoff": "session_803_handoff.md"
-      },
-      "message": "16 commit(s) have landed since `docs/session_803_handoff.md` was last written (budget 6), which is Rule 9's trigger. Run `/checkpoint`: improvising one from memory is how nine of its thirteen artifacts go missing."
     }
   ]
 }

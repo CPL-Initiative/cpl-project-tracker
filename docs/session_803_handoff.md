@@ -182,3 +182,73 @@ Waiting on COBIx: none. Hunt rows added: 1, updated 6.
 
 Let go: no PR subscription, check-in or artifact watch was taken; the one background wait on #4702's test has
 ended. The queue lock is released at the end.
+
+### The 08:12Z firing (12:12 AM PT, Dec 13)
+
+The night's second firing. The queue lock was free and no pull request was open: #4702, #4703 and #4704 had merged
+(07:18Z to 07:27Z). `main` held two commits since #4704, both the Commons data rebuild. No run was in flight, so this
+ran as S803n again. The dashboard run was not this firing's (two good runs dated Dec 13 UTC).
+
+Mode: single (0 PRs to land, 0 filed reads waiting, 161 of 186 hunt rows due, the outline queue behind Sam's Dec 10
+reader hold; rereads by district: 2 colleges sent a free capture). One session: no lane had 25 programs ready to read.
+
+**Rereads by district, oldest read first: Merritt and Columbia sent a free capture.** A live read at 08:14Z of
+`program_requirement_records` (19,421 rows, none checked at these colleges) ranks colleges by their newest
+`loaded_at`: Merritt College (81 rows) and Columbia College (82 rows) were both loaded whole on Oct 16 and not since.
+Captures 49086069096 (`claude/s803n-capture-merritt`) and 49086071106 (`claude/s803n-capture-columbia`) started at
+08:15Z with `extract=0`: no model call, $0. Columbia's finished at 08:23Z: 101 of 101 pages answered, 82 of 82 programs with a course list found, and its preview lists nothing to read (82 filed records kept, none moved), so no read was sent and the college ranks lower in the rotation. Merritt's capture was still on its Capture step at 09:02Z, 47 minutes in; its preview was not read: outcome not recorded.
+
+**San Jose City 18738's refused read is explained** (`hunt-programs-sjcc-18738-only-refused-s796n`). The program
+stands refused on `main`, and its page reached the Dec 12 capture by a site pin that did not bind. A staged read holds
+the text of a refused program whose page is neither rule-checked nor pinned, so the price step saw no text; the fresh
+capture's preview lists it because that hold applies to a staged read alone. The pin fails on the page title's
+opening words: rule A's `heading_line` returns -1 for "Construction technology: Residential Carpentry Technology -
+Certificate of Achievement Level 1" and 0 without "Construction technology: " (run locally, 08:19Z). No read was
+sent. What is left is a matcher change with a self-recall test and a second reader, so the row moves to Sky (Programs).
+
+**Mission College's saved catalog address is the 2026-27 catalog; its hunt row is dropped.** Runner page read
+49086451315 (plan `mission_catalog_edition_2026_27` on `claude/s803n-page-reads`, three loads): the saved address,
+with 24-25 in its path, answers 200 under the title "Mission College Catalog 2026-2027" and prints "for the 2026-2027
+academic year"; the 26-27 and 25-26 addresses on the same host both land on it. The plan stays on its branch, since
+a push that adds a plan reads the college's site again.
+
+**Filed and not live, recounted: nothing new to load.** Committed record files against the live read at 08:18Z, then
+a local `load_rows`: 78 files at 23 colleges hold no live row. A load would post 29: College of the Desert's 28
+(robots hold) and Monterey Peninsula 40936 (held, COBIx's note 4 on #4252). The loader leaves out the other 49 (45
+place none of their listed courses, 3 extraction errors, Merced 40858 on a refused tab). No load ran.
+
+**Step 6, read live at 08:20Z.** Sam's Module 3.1 request still reads *requested*; he last saved the row at 00:25Z
+Dec 13, after its second draft (`bb9be6ee`, ready 23:16Z Dec 12). That draft's text names a quiz, "collapse all" and
+"back to top", where the first draft named none of the three; the draft was not opened or judged here, and approving
+it is Sam's. His instructions' item 8 (a link placeholder to a group of learning modules) was not checked: outcome
+not recorded. Steps 7, 9 and 10 were read at 06:43Z by the firing before and not read again.
+
+**Not run:** the page finder (exhausted at the clean cohort until a reader change), any paid read, any load or
+reread, any outline run (Sam's Dec 10 reader hold), and 158 of the 161 hunt rechecks due.
+
+#### Hunt rows (08:12Z firing)
+
+| Row | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-programs-rotation-captures-merritt-columbia-s803n` (new) | Columbia read: nothing to read; Merritt's capture still running at 09:02Z | The CPL queue (nightly) | Dec 13 |
+| `hunt-programs-sjcc-18738-only-refused-s796n` | explained; a matcher change is left | Sky (Programs) | Dec 20 |
+| `hunt-programs-job4-item2-filed-not-live` | recounted at 08:18Z; nothing new to load | The CPL queue (nightly) | Dec 20 |
+| `hunt-programs-mission-2026-27` (dropped) | the saved address is the 2026-27 catalog (read 49086451315) | none | none |
+| `hunt-collect-rechecks-due-dec-9-not-run` | 3 of 161 due rows rechecked | The CPL queue (nightly) | Dec 14 |
+
+Memory, for the next checkpoint's migration: `m-collection-s803n-2`: "S803n night, 08:12Z firing of Dec 13: free
+captures sent on the reread rotation at Merritt (49086069096) and Columbia (49086071106), both last loaded Oct 16;
+Mission's saved catalog address confirmed as the 2026-27 catalog (page read 49086451315); filed-not-live recount 78
+files at 23 colleges, none newly loadable; no row changed." `f-mission-catalog-24-25-path-serves-2026-27` (tag
+`program-requirements-harvest`): "mission.elumenapp.com/catalog/24-25/cataloghome is titled Mission College Catalog
+2026-2027; the 26-27 and 25-26 paths redirect to it (page read 49086451315, 2026-12-13)."
+`p-staged-read-holds-refused-unbound-pin-s803n`: "A preview can list a program a staged read then refuses: a fresh
+capture's would_extract does not apply stage_held, which holds a refused program's text unless its page is
+rule-checked or its pin bound. Read the preview's site_pins entry before sending only= for a refused program (San
+Jose City 18738)."
+
+Mode: single (0 PRs to land, 161 hunt rows due, 2 rotation captures sent). Serving model: not measured: no get_session;
+configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 08:12-09:08 UTC. Collected: 0/0 rows;
+outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 1, updated 3, dropped 1.
+
+Let go: no PR subscription, check-in or artifact watch was taken. The queue lock is released at the end.
