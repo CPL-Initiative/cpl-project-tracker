@@ -65,6 +65,18 @@ with them. **"Keep Garet":** the MAP website spelling stands; the funding page's
 - **NEXT (S803):** the logo filer is built: `scripts/story_logos_file.py`, `.github/workflows/story-logos.yml`, sources `kb/stories/logo_sources.json` (12 colleges, read from each landing page's `/api/ui-settings/<portal>`; the images sit on mappingarticulatedpathways.azurewebsites.net, which the sandbox cannot reach). Once its PR merges, dispatch Story logos on `main` and read the receipt in `kb/receipts/story_logos/`. Cerritos has no landing-page settings; San Bernardino Valley's slot holds an award graphic: both by hand in the tab.
 - **DONE (S803, live 2026-12-13):** Story logos run 49069908515 on main filed 11 and skipped Chaffey (a PNG filed by hand in the tab at 04:12Z); receipt `kb/receipts/story_logos/2026-12-13.json`. Live SELECT on `storage.objects` (bucket `cpl-library`, `stories/logos/%`) at 05:10Z: 12 objects, Chaffey's 04:12Z and eleven 05:07Z. Still by hand: Cerritos and San Bernardino Valley. Follow-up (COBIx's notes on #4696): a receipt per run (`<date>_<run id>.json`) and the existence check through `/object/info`.
 - One name for Barstow: the story says *Barstow College*, the tab's crosswalk list *Barstow Community College*, so the College filter shows it twice.
+- **The preview shows the real views (S803, 2026-12-13).** Sam: *"the cpl story manager site works great! please revise
+  the view options to show the actual view of each ... I need to be able to preview how it will really work"* and *"match
+  on the manager page the same title font format as the team library, which reflects the current format scheme I am
+  using throughout cobi."* Built: the tabs are Team Library hero, Story slide show, Fact Sheet, MAP website, Sources and
+  history; each real view is the page itself in a frame at its own width (Desktop 1440, Phone 390), scaled to the panel
+  and fed the record. The hero copies `library.js`'s `HERO_CSS` and `HERO_FRAME` (a test fails on drift); the story view
+  reads `previewStory()` with `?preview=1` (`stories_template.html`); the Fact Sheet card runs the Fact Sheet's own
+  renderer and stylesheet on the MAP website card's words. The page and panel titles take the Library's Georgia title.
+- **FOUND (S803): a save in the manager does not reach the public pages.** The Team Library hero, the funding hero and
+  the story view read `scripts/innovation_showcase/stories.json`; nothing carries `cpl_stories` there, so *Publish* changes
+  the record only. The preview says so. **NEXT:** a sync from `cpl_stories` to `stories.json` (and its photos), and the
+  college logo drawn by a real view (none draws it today).
 - Photos for the five stories with none.
 - The release wording needs the Chancellor's Office's review before any release field opens.
 - The public permission page and the held PII fields (full name, email, release form) stay held until Sam decides
