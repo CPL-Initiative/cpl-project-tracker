@@ -1,4 +1,4 @@
-{"schema":1,"college":"Allan Hancock College","slug":"allan_hancock","basis":"live","census_at":"2026-12-12 15:12Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Allan Hancock College","slug":"allan_hancock","basis":"live","census_at":"2026-12-13 07:15Z","correction_rules":true,"programs":[
 {"cn":"09515","title":"Applied Design/Media: Animation: Traditional Drawing","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"05863","title":"Art","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"05856","title":"Auto Body Technology","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -41,7 +41,6 @@
 {"cn":"45972","title":"Early Childhood Studies NC: Family, Friend, & Neighbor Childcare","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"45282","title":"EDUN Instructional Aide","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"45973","title":"ELDV Family Childcare License Preparation","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"19898","title":"Environmental Health & Safety","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"46368","title":"Foundations of Machine Embroidery","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]},
 {"cn":"46126","title":"Foundations of Sewing","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]},
 {"cn":"24217","title":"Gardening and Landscaping","award":null,"cause":"page_not_found","lever":"reader_page_search","url":null},

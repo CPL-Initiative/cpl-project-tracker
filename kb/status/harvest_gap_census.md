@@ -1,8 +1,8 @@
 # Harvest gap census
 
-Written by `kb/_harvest_gap_census.py` (2026-12-12 15:12Z, live). Every active program without a passing record, each with one cause and one lever. Counts are a snapshot; rerun `harvest-gap-census.yml` for today's.
+Written by `kb/_harvest_gap_census.py` (2026-12-13 07:15Z, live). Every active program without a passing record, each with one cause and one lever. Counts are a snapshot; rerun `harvest-gap-census.yml` for today's.
 
-Universe 20282 · passing 15791 · without a passing record 2097.
+Universe 20282 · passing 15792 · without a passing record 2096.
 
 Of the passing, 54 counts as passing on the tab; the scorer's own test fails (listed in the JSON, not counted as gaps).
 
@@ -25,7 +25,7 @@ Of those without a passing record, 31 are named as a gap in their college's own 
 | Cause | Programs |
 |---|---:|
 | no closed list in the Program Course File | 1191 |
-| page not found | 872 |
+| page not found | 871 |
 | page found, never extracted | 1 |
 | extracted, places none of its courses | 30 |
 | extracted, no score (an error) | 1 |
@@ -52,8 +52,8 @@ Of those without a passing record, 31 are named as a gap in their college's own 
 | 15 | a reader change finds the program's page (a free page read first) | Mt. San Jacinto College | 20 | free |  |
 | 16 | a reader change finds the program's page (a free page read first) | Los Angeles Trade Technical College | 19 | free |  |
 | 17 | a reader change finds the program's page (a free page read first) | North Orange Continuing Education | 19 | free |  |
-| 18 | a reader change finds the program's page (a free page read first) | Allan Hancock College | 18 | free |  |
-| 19 | a reader change finds the program's page (a free page read first) | Sierra College | 18 | free |  |
+| 18 | a reader change finds the program's page (a free page read first) | Sierra College | 18 | free |  |
+| 19 | a reader change finds the program's page (a free page read first) | Allan Hancock College | 17 | free |  |
 | 20 | a reader change finds the program's page (a free page read first) | Cerro Coso Community College | 16 | free |  |
 | 21 | a reader change finds the program's page (a free page read first) | Gavilan College | 16 | free |  |
 | 22 | a reader change finds the program's page (a free page read first) | Laney College | 16 | free |  |
