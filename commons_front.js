@@ -701,7 +701,7 @@
     ]);
   }
 
-  /* A share as a percentage to one decimal, computed where it is shown ("88.9%"); "" when unknown. */
+  /* A share as a percentage to one decimal, computed where it is shown; "" when unknown. */
   function pct1(x) { return typeof x === "number" && isFinite(x) ? (Math.round(x * 1000) / 10).toFixed(1) + "%" : ""; }
 
   function programsMethod(M) {

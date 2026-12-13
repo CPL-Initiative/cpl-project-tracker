@@ -99,7 +99,8 @@
     var complete = last.complete, active = last.active;
     var gapsNoted = last.gapsNoted, collected = complete + gapsNoted;
     var setAside = last.setAside, tail = TAIL_SET_ASIDE ? last.tail : 0;
-    var target = Math.max(0, active - setAside - tail), left = Math.max(0, target - collected);
+    var target = active - setAside - tail; if (target < 0) target = 0;
+    var left = Math.max(0, target - collected);
     var gain = W.gain, span = W.span, prevGain = W.prevGain, prevSpan = W.prevSpan, pace = W.pace, prevPace = W.prevPace;
     var exact = left <= 0 ? 0 : pace > 0 ? left / pace : null;
     return {
