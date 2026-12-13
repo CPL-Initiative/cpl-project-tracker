@@ -1,0 +1,87 @@
+{
+ "at": "2026-12-13T05:07:12Z",
+ "write": true,
+ "filed": [
+  {
+   "college": "Bakersfield College",
+   "path": "stories/logos/bakersfield-college.png",
+   "bytes": 49623,
+   "converted_to_png": false
+  },
+  {
+   "college": "Barstow College",
+   "path": "stories/logos/barstow-college.jpg",
+   "bytes": 690565,
+   "converted_to_png": false
+  },
+  {
+   "college": "Cabrillo College",
+   "path": "stories/logos/cabrillo-college.png",
+   "bytes": 132682,
+   "converted_to_png": false
+  },
+  {
+   "college": "Citrus College",
+   "path": "stories/logos/citrus-college.png",
+   "bytes": 197915,
+   "converted_to_png": false
+  },
+  {
+   "college": "Moreno Valley College",
+   "path": "stories/logos/moreno-valley-college.png",
+   "bytes": 36659,
+   "converted_to_png": false
+  },
+  {
+   "college": "Norco College",
+   "path": "stories/logos/norco-college.png",
+   "bytes": 9220,
+   "converted_to_png": true
+  },
+  {
+   "college": "Rio Hondo College",
+   "path": "stories/logos/rio-hondo-college.png",
+   "bytes": 83217,
+   "converted_to_png": false
+  },
+  {
+   "college": "Riverside City College",
+   "path": "stories/logos/riverside-city-college.png",
+   "bytes": 5704,
+   "converted_to_png": false
+  },
+  {
+   "college": "San Diego Miramar College",
+   "path": "stories/logos/san-diego-miramar-college.png",
+   "bytes": 136448,
+   "converted_to_png": false
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "path": "stories/logos/santa-rosa-junior-college.png",
+   "bytes": 6550,
+   "converted_to_png": false
+  },
+  {
+   "college": "West Los Angeles College",
+   "path": "stories/logos/west-los-angeles-college.jpg",
+   "bytes": 23984,
+   "converted_to_png": false
+  }
+ ],
+ "skipped": [
+  {
+   "college": "Chaffey College",
+   "path": "stories/logos/chaffey-college.jpg",
+   "bytes": 38965,
+   "converted_to_png": false,
+   "reason": "a logo is already filed as png"
+  }
+ ],
+ "failed": [],
+ "not_filed": {
+  "Cerritos College": "its landing page has no settings record (/api/ui-settings answers Data not found), so no logo is named",
+  "San Bernardino Valley College": "its landing page shows a 2024 MAP College of the Year award graphic in the logo slot, not the college's logo; upload one by hand in the tab"
+ },
+ "undo": "delete these objects from the cpl-library bucket: stories/logos/bakersfield-college.png, stories/logos/barstow-college.jpg, stories/logos/cabrillo-college.png, stories/logos/citrus-college.png, stories/logos/moreno-valley-college.png, stories/logos/norco-college.png, stories/logos/rio-hondo-college.png, stories/logos/riverside-city-college.png, stories/logos/san-diego-miramar-college.png, stories/logos/santa-rosa-junior-college.png, stories/logos/west-los-angeles-college.jpg"
+}
