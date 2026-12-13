@@ -1,0 +1,23 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-13_s804_library_no_coci_wording.sql",
+ "name": "s804_library_no_coci_wording",
+ "version": "20261213184319",
+ "sha256": "c631cb0d1f30e1a8913ce1e017c81738c42a71e49fb75fcd091700c4bb392919",
+ "run": "49147696881",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.cpl_library": 14
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.cpl_library": "public.cpl_library_backup_m20261213184319"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 400,
+ "response": "{\"message\":\"Failed to run sql query: ERROR:  P0001: Listing in the public library needs the team phrase or a reviewer sign-in (cpl_library_set_public)\\nCONTEXT:  PL/pgSQL function cpl_library_guard_public() line 9 at RAISE\\n\"}"
+}
