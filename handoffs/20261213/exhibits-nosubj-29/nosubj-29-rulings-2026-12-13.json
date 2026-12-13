@@ -1,0 +1,251 @@
+{
+  "_what": "Sam's Dec 13, 2026 lightning-round rulings for all 29 open nosubj credentials (clears kb/exhibit_subject_out/worklist.json from 29 to 0).",
+  "schema": 1,
+  "written_at": "2026-12-13T16:10:00Z",
+  "worklist_written_at": "2026-12-12T23:28:00Z",
+  "decided_by": "slee@cccco.edu",
+  "decided_at": "2026-12-13T16:09:00Z",
+  "total_credentials": 29,
+  "total_exhibits": 31,
+  "counts_by_code": {
+    "HVAC": 6,
+    "CARP": 16,
+    "CNST": 3,
+    "DRAF": 3,
+    "ENVS": 1
+  },
+  "kb_curation_rows": [
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Air Conditioning Project Management",
+      "field": "subj_override",
+      "value": "HVAC",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-13T16:09:00Z",
+      "note": "Sam lightning round Dec 13, 2026 (keep obvious REF A/C -> HVAC)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Air Conditioning System Principles and Practices",
+      "field": "subj_override",
+      "value": "HVAC",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-13T16:09:00Z",
+      "note": "Sam lightning round Dec 13, 2026 (keep obvious REF A/C -> HVAC)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Air Conditioning and Refrigeration Mechanics",
+      "field": "subj_override",
+      "value": "HVAC",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-13T16:09:00Z",
+      "note": "Sam lightning round Dec 13, 2026 (keep obvious REF A/C -> HVAC)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Applied Blueprint Reading",
+      "field": "subj_override",
+      "value": "CARP",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-13T16:09:00Z",
+      "note": "Sam lightning round Dec 13, 2026 (CRPNTRY -> CARP)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Applied Refrigeration and Air Conditioning Principles",
+      "field": "subj_override",
+      "value": "HVAC",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-13T16:09:00Z",
+      "note": "Sam lightning round Dec 13, 2026 (keep obvious REF A/C -> HVAC)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Basic Blueprint Reading and Core Construction Skills",
+      "field": "subj_override",
+      "value": "CARP",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-13T16:09:00Z",
+      "note": "Sam lightning round Dec 13, 2026 (CRPNTRY -> CARP)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Basic House Construction",
+      "field": "subj_override",
+      "value": "CARP",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-13T16:09:00Z",
+      "note": "Sam lightning round Dec 13, 2026 (CRPNTRY -> CARP)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Blueprint Reading and Estimating",
+      "field": "subj_override",
+      "value": "CARP",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-13T16:09:00Z",
+      "note": "Sam lightning round Dec 13, 2026 (CRPNTRY -> CARP)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Building Codes 1: International Residential Code (IRC)",
+      "field": "subj_override",
+      "value": "CARP",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-13T16:09:00Z",
+      "note": "Sam lightning round Dec 13, 2026 (CRPNTRY -> CARP)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Building Codes 2: International Residential Code (IRC)",
+      "field": "subj_override",
+      "value": "CARP",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-13T16:09:00Z",
+      "note": "Sam lightning round Dec 13, 2026 (CRPNTRY -> CARP)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Building Construction Specialties",
+      "field": "subj_override",
+      "value": "CARP",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-13T16:09:00Z",
+      "note": "Sam lightning round Dec 13, 2026 (CRPNTRY -> CARP)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Building Estimating 1",
+      "field": "subj_override",
+      "value": "CARP",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-13T16:09:00Z",
+      "note": "Sam lightning round Dec 13, 2026 (CRPNTRY -> CARP)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Building Estimating 2",
+      "field": "subj_override",
+      "value": "CARP",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-13T16:09:00Z",
+      "note": "Sam lightning round Dec 13, 2026 (CRPNTRY -> CARP)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Building Information Modeling (BIM)",
+      "field": "subj_override",
+      "value": "CNST",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-13T16:09:00Z",
+      "note": "Sam lightning round Dec 13, 2026 (keep obvious CNSTR -> CNST)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::CAD for Architects",
+      "field": "subj_override",
+      "value": "DRAF",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-13T16:09:00Z",
+      "note": "Sam lightning round Dec 13, 2026 (keep obvious DRAFT -> DRAF)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::CADD for Building",
+      "field": "subj_override",
+      "value": "DRAF",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-13T16:09:00Z",
+      "note": "Sam lightning round Dec 13, 2026 (keep obvious DRAFT -> DRAF)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::CADD for Sustainable Landscape Design",
+      "field": "subj_override",
+      "value": "DRAF",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-13T16:09:00Z",
+      "note": "Sam lightning round Dec 13, 2026 (keep obvious DRAFT -> DRAF)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Calculations and Measurement for Woodworking Students 1",
+      "field": "subj_override",
+      "value": "CARP",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-13T16:09:00Z",
+      "note": "Sam lightning round Dec 13, 2026 (CRPNTRY -> CARP)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Calculations and Measurement for Woodworking Students 2",
+      "field": "subj_override",
+      "value": "CARP",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-13T16:09:00Z",
+      "note": "Sam lightning round Dec 13, 2026 (CRPNTRY -> CARP)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Collection Systems, Routing, and Management",
+      "field": "subj_override",
+      "value": "ENVS",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-13T16:09:00Z",
+      "note": "Sam lightning round Dec 13, 2026 (keep ENVS for SWM TEK102 Refuse Collection Routing)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Compression Systems of Refrigeration",
+      "field": "subj_override",
+      "value": "HVAC",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-13T16:09:00Z",
+      "note": "Sam lightning round Dec 13, 2026 (keep obvious REF A/C -> HVAC)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Computer Assisted Estimating 1",
+      "field": "subj_override",
+      "value": "CARP",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-13T16:09:00Z",
+      "note": "Sam lightning round Dec 13, 2026 (CRPNTRY -> CARP)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Computer Assisted Estimating 2",
+      "field": "subj_override",
+      "value": "CARP",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-13T16:09:00Z",
+      "note": "Sam lightning round Dec 13, 2026 (CRPNTRY -> CARP)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Concrete Construction",
+      "field": "subj_override",
+      "value": "CNST",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-13T16:09:00Z",
+      "note": "Sam lightning round Dec 13, 2026 (keep obvious CNSTR -> CNST)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Construction Materials",
+      "field": "subj_override",
+      "value": "CARP",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-13T16:09:00Z",
+      "note": "Sam lightning round Dec 13, 2026 (CRPNTRY -> CARP)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Cooling Towers, Evaporative Condensers and Chemical Treatment",
+      "field": "subj_override",
+      "value": "HVAC",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-13T16:09:00Z",
+      "note": "Sam lightning round Dec 13, 2026 (keep obvious REF A/C -> HVAC)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Project Management for Construction",
+      "field": "subj_override",
+      "value": "CNST",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-13T16:09:00Z",
+      "note": "Sam lightning round Dec 13, 2026 (keep obvious CNSTR -> CNST)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Residential Construction Advanced",
+      "field": "subj_override",
+      "value": "CARP",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-13T16:09:00Z",
+      "note": "Sam lightning round Dec 13, 2026 (CRPNTRY -> CARP)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Residential Estimating Advanced",
+      "field": "subj_override",
+      "value": "CARP",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-13T16:09:00Z",
+      "note": "Sam lightning round Dec 13, 2026 (CRPNTRY -> CARP)"
+    }
+  ]
+}
