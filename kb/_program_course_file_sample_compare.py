@@ -40,7 +40,7 @@ import _harvest_no_closed_list_diagnosis as D  # noqa: E402  (KEEP, the July fil
 
 KEEP = D.KEEP
 VERDICTS = ("unlocked", "kept_in_both", "kept_in_july_only", "courses_not_kept", "program_not_kept", "other_college_only", "absent")
-NEED = ("CollegeCode", "ProgramControlNumber", "ProgramStatus", "CourseStatus")
+NEED = ("ProgramControlNumber", "ProgramStatus", "CourseStatus")   # and CollegeCode, or College to vote one
 
 
 def kept(rows: list, code: str) -> list:
@@ -75,6 +75,27 @@ def by_cn(rows: list) -> dict:
     out = collections.defaultdict(list)
     for r in rows:
         out[(r.get("ProgramControlNumber") or "").strip()].append(r)
+    return out
+
+
+def infer_codes(fresh: list, july: list) -> dict:
+    """A download made before the fetcher added CollegeCode names its college only ("East LA"). Each such
+    name takes the July code that shares the most of its program control numbers. Returns {name: code}."""
+    july_codes = collections.defaultdict(set)
+    for r in july:
+        july_codes[r["ProgramControlNumber"]].add(r["CollegeCode"])
+    vote = collections.defaultdict(collections.Counter)
+    for r in fresh:
+        if not r.get("CollegeCode"):
+            for c in july_codes.get(r["ProgramControlNumber"], ()):
+                vote[(r.get("College") or "").strip()][c] += 1
+    out = {}
+    for name, v in vote.items():
+        (code, n), = v.most_common(1)
+        out[name] = code
+        for r in fresh:
+            if not r.get("CollegeCode") and (r.get("College") or "").strip() == name:
+                r["CollegeCode"] = code
     return out
 
 
@@ -154,7 +175,7 @@ def read_fresh(path: str) -> list:
         if miss:
             raise SystemExit("fresh file lacks %s; its columns: %s" % (miss, list(rows[0].keys())))
     for r in rows:
-        for k in NEED:
+        for k in NEED + ("CollegeCode",):
             r[k] = (r.get(k) or "").strip()
     return rows
 
@@ -184,8 +205,13 @@ def main(argv=None) -> int:
     members, basis = D.census_members(a.census)
     reasons = {(p["college"], p["control_number"]): p["reason"]
                for p in json.load(open(a.reasons, encoding="utf-8"))["programs"]}
-    r = compare(members, codes, july, read_fresh(a.fresh), reasons)
+    fresh = read_fresh(a.fresh)
+    voted = infer_codes(fresh, july)
+    r = compare(members, codes, july, fresh, reasons)
     text = report(r, basis)
+    if voted:
+        text += "\nCollege codes voted from July control numbers (the download named the college only): %s\n" % (
+            json.dumps(voted))
     print(text)
     if a.summary:
         with open(a.summary, "a", encoding="utf-8") as fh:

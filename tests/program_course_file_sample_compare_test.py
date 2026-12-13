@@ -70,6 +70,11 @@ with tempfile.TemporaryDirectory() as tmp:
     spaced = C.read_fresh(sp)
 check(spaced and spaced[0]["ProgramControlNumber"] == "N1" and spaced[0]["CollegeCode"] == "111",
       "a spaced-header download reads under the July file's column names")
+# A download with the college's name only takes the July code that shares the most control numbers.
+named = [{"College": "East LA", "ProgramControlNumber": cn, "CollegeCode": ""} for cn in ("K0", "R1", "N1")]
+voted = C.infer_codes(named, july)
+check(voted == {"East LA": "111"} and all(r["CollegeCode"] == "111" for r in named),
+      "a name-only download votes its code from July control numbers (got %r)" % voted)
 
 members = [("Alpha", cn) for cn in ("K0", "N1", "R1", "T1", "P1", "X1", "Z9")] + [("Gamma", "G1")]
 codes = {"Alpha": "111", "Beta": "222", "Gamma": "333"}
