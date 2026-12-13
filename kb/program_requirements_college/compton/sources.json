@@ -57,7 +57,8 @@
    "text_sha": "85089942f9b80387"
   },
   "listed": 4,
-  "text_chars": 4593
+  "text_chars": 4593,
+  "text_truncated": false
  },
  {
   "control_number": "37320",
@@ -86,7 +87,8 @@
    "text_sha": "043bf856ffb2016a"
   },
   "listed": 4,
-  "text_chars": 5830
+  "text_chars": 5830,
+  "text_truncated": false
  },
  {
   "control_number": "37321",
@@ -186,7 +188,8 @@
    "text_sha": "0b8e1379cc8b3af9"
   },
   "listed": 4,
-  "text_chars": 5101
+  "text_chars": 5101,
+  "text_truncated": false
  },
  {
   "control_number": "37325",
@@ -733,7 +736,8 @@
    "text_sha": "b4353ae277f2884b"
   },
   "listed": 6,
-  "text_chars": 4884
+  "text_chars": 4884,
+  "text_truncated": false
  },
  {
   "control_number": "37378",
@@ -1303,12 +1307,38 @@
   "title": "Automotive Technology",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "pdf_pages",
+  "coverage": 1.0,
+  "codes_found": [
+   "ATEC114",
+   "ATEC116",
+   "ATEC123",
+   "ATEC124",
+   "ATEC125",
+   "ATEC128",
+   "ATEC134",
+   "ATEC135",
+   "ATEC142",
+   "ATEC143",
+   "WELD105"
+  ],
+  "source": {
+   "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=77",
+   "title": "www.compton.edu Compton College Catalog 2026-2027    75",
+   "h1": "www.compton.edu Compton College Catalog 2026-2027    75",
+   "text_from": "pdf_pages",
+   "label": null,
+   "pages": [
+    77,
+    78
+   ],
+   "extractor": "pypdf",
+   "heading_named": false,
+   "text_sha": "a789213d5cebe043"
+  },
   "listed": 11,
-  "text_chars": 0
+  "text_chars": 9492,
+  "text_truncated": false
  },
  {
   "control_number": "38037",
@@ -1510,12 +1540,31 @@
   "title": "Cosmetology",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "pdf_pages",
+  "coverage": 1.0,
+  "codes_found": [
+   "COSM104",
+   "COSM105",
+   "COSM110",
+   "COSM112"
+  ],
+  "source": {
+   "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=162",
+   "title": "160    Compton College Catalog 2026-2027  www.compton.edu",
+   "h1": "160    Compton College Catalog 2026-2027  www.compton.edu",
+   "text_from": "pdf_pages",
+   "label": null,
+   "pages": [
+    162,
+    163
+   ],
+   "extractor": "pypdf",
+   "heading_named": false,
+   "text_sha": "d61565e2961fcec9"
+  },
   "listed": 4,
-  "text_chars": 0
+  "text_chars": 8843,
+  "text_truncated": false
  },
  {
   "control_number": "38173",
@@ -1608,12 +1657,40 @@
   "title": "Physical Science",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "pdf_pages",
+  "coverage": 0.609,
+  "codes_found": [
+   "ASTR120",
+   "ASTR120H",
+   "ASTR125",
+   "ASTR125H",
+   "ASTR128",
+   "CHEM104",
+   "CHEM104H",
+   "CHEM150",
+   "CHEM152",
+   "GEOG101",
+   "GEOL101",
+   "GEOL103",
+   "GEOL104",
+   "PHYS120"
+  ],
+  "source": {
+   "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=92",
+   "title": "90    Compton College Catalog 2026-2027  www.compton.edu",
+   "h1": "90    Compton College Catalog 2026-2027  www.compton.edu",
+   "text_from": "pdf_pages",
+   "label": null,
+   "pages": [
+    92
+   ],
+   "extractor": "pypdf",
+   "heading_named": false,
+   "text_sha": "b2b130d58025ea25"
+  },
   "listed": 23,
-  "text_chars": 0
+  "text_chars": 3873,
+  "text_truncated": false
  },
  {
   "control_number": "38176",
@@ -3341,10 +3418,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": false,
-   "text_sha": "05d1d00b6f29e351"
+   "text_sha": "a951fc63353bead4"
   },
   "listed": 173,
-  "text_chars": 14059
+  "text_chars": 14047,
+  "text_truncated": false
  },
  {
   "control_number": "45460",

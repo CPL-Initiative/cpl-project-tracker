@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 87,
  "with_closed_list": 86,
- "started": "2026-11-19T07:45:32Z",
+ "started": "2026-12-13T11:16:20Z",
  "pdf": {
   "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf",
   "access": "ok",
@@ -13,7 +13,7 @@
   "bytes": 13676018,
   "pages_total": 262,
   "error": null,
-  "chars_total": 1114024,
+  "chars_total": 1113929,
   "pypdf_accepted": 86,
   "sample": [
    "p79: 'www.compton.edu Compton College Catalog 2026-2027    77\\nBIOMANUFACTURING\\nIn the Biomanufacturing program, students will gain key \\nknowledge, skills, and abilities needed to work in the \\nbiomanufacturing industry, which uses biological syste'",
@@ -345,15 +345,15 @@
    {
     "control_number": "37477",
     "pages": [
-     86,
-     87
+     82,
+     83
     ],
-    "named": true,
+    "named": false,
     "code": null,
     "cn_printed": false,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 86] EARLY CHILDHOOD EDUCATION The program prepares students for careers in private or public programs serving infants, toddlers, preschoolers, children with special needs, or children in before and after school"
+    "opens": "[page 82] 80 Compton College Catalog 2026-2027 www.compton.edu Program Requirements for AA-T Degree: Required Core: 9 units ESTU 103 The Chicano in Contemporary United States Society (3) ESTU 108 Chicana and Latina "
    },
    {
     "control_number": "37559",
@@ -473,6 +473,19 @@
     "opens": "[page 114] 112 Compton College Catalog 2026-2027 www.compton.edu WELDING The Welding program prepares students for employment in the field and provides opportunities for currently employed personnel to upgrade the"
    },
    {
+    "control_number": "37970",
+    "pages": [
+     77,
+     78
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 77] www.compton.edu Compton College Catalog 2026-2027 75 Automotive Brakes/Suspension Transmission/Drive Train Technician – Certificate of Achievement The Automotive Brakes/Suspension, Transmission/Drive Train "
+   },
+   {
     "control_number": "38037",
     "pages": [
      74,
@@ -537,6 +550,19 @@
     "opens": "[page 102] 100 Compton College Catalog 2026-2027 www.compton.edu BUS 122 Human Relations in Organizations (3) BUS 125 Introduction to Business (3) BUS 127 Effective English for Business (3) or BUS 128 Written "
    },
    {
+    "control_number": "38172",
+    "pages": [
+     162,
+     163
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 162] 160 Compton College Catalog 2026-2027 www.compton.edu COSM 104 - Introduction to Cosmetology I (CSU) Units: 8 Lecture Hours: 54 Lab Hours: 270 Outside Hours: 108 Grading Method: Letter Credit Status: Cred"
+   },
+   {
     "control_number": "38173",
     "pages": [
      92
@@ -560,6 +586,18 @@
     "titled": true,
     "coverage": 0.833,
     "opens": "[page 100] 98 Compton College Catalog 2026-2027 www.compton.edu coordinating people, processes, and resources in fast-paced logistics environments. The program equips learners with practical skills for workforce re"
+   },
+   {
+    "control_number": "38175",
+    "pages": [
+     92
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 0.609,
+    "opens": "[page 92] 90 Compton College Catalog 2026-2027 www.compton.edu FILM Social Media - Certificate of Achievement The Social Media Certificate aims to provide students with the training and skills to utilize Social Med"
    },
    {
     "control_number": "38176",
@@ -732,7 +770,7 @@
     "cn_printed": false,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 112] The Studio Arts Associate of Arts for Transfer (AA-T) is intended for students who plan to complete a bachelor’s degree in a similar major at a CSU campus. Students completing the AA-T are given priority co"
+    "opens": "[page 112] artistic growth. By completing the AA-T in Studio Arts, students will be well-prepared to transfer to a CSU and major in studio arts, and pursue a variety of art-related careers. The Studio Arts Associate of"
    },
    {
     "control_number": "38424",
@@ -989,15 +1027,16 @@
    {
     "control_number": "43718",
     "pages": [
-     83,
-     84
+     64,
+     65,
+     66
     ],
-    "named": true,
+    "named": false,
     "code": null,
     "cn_printed": false,
     "titled": true,
     "coverage": 0.923,
-    "opens": "[page 83] The Communications Studies 2.0 Associate of Arts for Transfer (AA-T) is intended for students who plan to complete a bachelor’s degree in a similar major at a CSU campus. Students completing the AA-T are giv"
+    "opens": "[page 64] 62 Compton College Catalog 2026-2027 www.compton.edu Compton College General Education Requirements Associate Degree Requirements General Education Requirements A student has two options to complete the Ge"
    },
    {
     "control_number": "43856",
@@ -1088,23 +1127,16 @@
     "opens": "[page 102] for the student who plans to transfer in mathematics. The core of the major is the calculus sequence, in which the student will acquire a conceptual understanding of the principles of differential and integr"
    }
   ],
-  "page_checks": {
-   "read": 8,
-   "own_page": 8,
-   "no_own_page": 0,
-   "not_printed": 0
-  },
   "unproven": []
  },
  "loads": 1,
  "pages_listed": 1,
  "pages_answered": 1,
- "seconds": 50.8,
- "found": 83,
+ "seconds": 37.5,
+ "found": 86,
  "by_method": {
   "no_closed_list": 1,
-  "not_found": 3,
-  "pdf_pages": 83
+  "pdf_pages": 86
  },
  "shared_pages": {
   "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=76": [
@@ -1124,17 +1156,9 @@
    "37379",
    "38089"
   ],
-  "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=83": [
-   "37322",
-   "43718"
-  ],
   "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=75": [
    "37323",
    "37569"
-  ],
-  "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=86": [
-   "37325",
-   "37477"
   ],
   "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=74": [
    "37332",
@@ -1144,6 +1168,7 @@
   ],
   "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=82": [
    "37333",
+   "37477",
    "37634"
   ],
   "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=73": [
@@ -1156,7 +1181,8 @@
   ],
   "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=77": [
    "37367",
-   "37369"
+   "37369",
+   "37970"
   ],
   "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=84": [
    "37373",
@@ -1190,6 +1216,7 @@
   ],
   "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=92": [
    "38173",
+   "38175",
    "43700"
   ],
   "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=95": [
@@ -1240,572 +1267,35 @@
   "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=110": [
    "42724",
    "45545"
+  ],
+  "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=64": [
+   "43718",
+   "45446"
   ]
  },
- "not_found": [
-  {
-   "control_number": "37970",
-   "title": "Automotive Technology",
-   "award": "A.S. Degree",
-   "near_miss": {
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=16",
-    "coverage": 0.0
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "38172",
-   "title": "Cosmetology",
-   "award": "A.S. Degree",
-   "near_miss": {
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=16",
-    "coverage": 0.0
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "38175",
-   "title": "Physical Science",
-   "award": "A.S. Degree",
-   "near_miss": {
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=72",
-    "coverage": 0.087
-   },
-   "status": "Active"
-  }
- ],
+ "not_found": [],
  "page_claimed": [],
  "page_challenged": [],
  "coverage_bands": {
-  "0.5-0.8": 4,
+  "0.5-0.8": 5,
   "0.8-1.0": 13,
-  "1.0": 66
+  "1.0": 68
  },
  "would_extract": {
   "against": "kb/program_requirements_college/compton",
-  "kept": 29,
+  "kept": 75,
   "kept_moved": 0,
-  "programs": 50,
+  "programs": 8,
   "list": [
-   {
-    "control_number": "37317",
-    "title": "Automotive Brakes/Suspension, Transmission/Drive Train Technician",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=76",
-    "coverage": 1.0,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=76",
-    "was_coverage": 0.5,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "37322",
-    "title": "Special Education Assistant",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=83",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "37325",
-    "title": "Early Childhood Education",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=86",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "37333",
-    "title": "Early Intervention Assistant",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=82",
-    "coverage": 1.0,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=82",
-    "was_coverage": 0.533,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "37334",
-    "title": "Marketing",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=101",
-    "coverage": 1.0,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=101",
-    "was_coverage": 0.625,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "37335",
-    "title": "Numerical Control Programmer",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=101",
-    "coverage": 1.0,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=100",
-    "was_coverage": 0.6,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "37360",
-    "title": "Administration of Justice",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=73",
-    "coverage": 1.0,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=73",
-    "was_coverage": 0.857,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "37361",
-    "title": "Welding",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=114",
-    "coverage": 1.0,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=114",
-    "was_coverage": 0.846,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "37367",
-    "title": "Automotive Technician I",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=77",
-    "coverage": 1.0,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=76",
-    "was_coverage": 0.8,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "37369",
-    "title": "Automotive Technician II",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=77",
-    "coverage": 1.0,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=77",
-    "was_coverage": 0.833,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "37373",
-    "title": "Computer Systems Applications",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=84",
-    "coverage": 1.0,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=84",
-    "was_coverage": 0.667,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "37374",
-    "title": "Cosmetology Level II",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=85",
-    "coverage": 0.75,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=162",
-    "was_coverage": 0.5,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "37379",
-    "title": "Machinist",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=101",
-    "coverage": 1.0,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=100",
-    "was_coverage": 0.875,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "37381",
-    "title": "Retail Management",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=81",
-    "coverage": 1.0,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=81",
-    "was_coverage": 0.5,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "37477",
-    "title": "Early Childhood Education",
-    "award": "A.S. T Degree",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=86",
-    "coverage": 1.0,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=82",
-    "was_coverage": 0.556,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "37559",
-    "title": "Ethnic Studies: African American Studies Option",
-    "award": "A.A. Degree",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=91",
-    "coverage": 1.0,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=91",
-    "was_coverage": 0.692,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "37569",
-    "title": "Automotive Collision Repair/Painting",
-    "award": "A.S. Degree",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=75",
-    "coverage": 0.9,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=75",
-    "was_coverage": 0.8,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "37570",
-    "title": "Machine Tool Technology: Machinist option",
-    "award": "A.S. Degree",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=100",
-    "coverage": 1.0,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=100",
-    "was_coverage": 0.875,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "37573",
-    "title": "Ethnic Studies: American Cultures Option",
-    "award": "A.A. Degree",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=91",
-    "coverage": 1.0,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=91",
-    "was_coverage": 0.737,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "37574",
-    "title": "Ethnic Studies: Chicano Studies Option",
-    "award": "A.A. Degree",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=91",
-    "coverage": 1.0,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=91",
-    "was_coverage": 0.818,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "37632",
-    "title": "Liberal Studies: Elementary Teaching (Teacher Preparation Option)",
-    "award": "A.A. Degree",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=98",
-    "coverage": 1.0,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=98",
-    "was_coverage": 0.909,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "37633",
-    "title": "General Studies: Social and Behavioral Sciences",
-    "award": "A.A. Degree",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=96",
-    "coverage": 1.0,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=96",
-    "was_coverage": 0.806,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "37634",
-    "title": "Child Development",
-    "award": "A.A. Degree",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=82",
-    "coverage": 1.0,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=82",
-    "was_coverage": 0.625,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "37920",
-    "title": "Welding",
-    "award": "A.S. Degree",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=114",
-    "coverage": 0.722,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=114",
-    "was_coverage": 0.611,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "38069",
-    "title": "Business Management",
-    "award": "A.S. Degree",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=80",
-    "coverage": 1.0,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=80",
-    "was_coverage": 0.7,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "38070",
-    "title": "Computer Information Systems",
-    "award": "A.S. Degree",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=84",
-    "coverage": 1.0,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=84",
-    "was_coverage": 0.786,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "38089",
-    "title": "Business: Marketing",
-    "award": "A.S. Degree",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=101",
-    "coverage": 1.0,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=101",
-    "was_coverage": 0.5,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "38173",
-    "title": "General Science",
-    "award": "A.S. Degree",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=92",
-    "coverage": 0.962,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=92",
-    "was_coverage": 0.885,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "38174",
-    "title": "Machine Tool Technology: Numerical Control Programmer option",
-    "award": "A.S. Degree",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=100",
-    "coverage": 0.833,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=100",
-    "was_coverage": 0.5,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "38176",
-    "title": "General Studies: Kinesiology and Wellness",
-    "award": "A.A. Degree",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=95",
-    "coverage": 1.0,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=95",
-    "was_coverage": 0.76,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "38214",
-    "title": "Administration of Justice",
-    "award": "A.S. T Degree",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=73",
-    "coverage": 1.0,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=73",
-    "was_coverage": 0.833,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "38215",
-    "title": "Political Science",
-    "award": "A.A- T Degree",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=108",
-    "coverage": 1.0,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=109",
-    "was_coverage": 0.947,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "38217",
-    "title": "General Studies: Arts and Humanities",
-    "award": "A.A. Degree",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=93",
-    "coverage": 0.985,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=93",
-    "was_coverage": 0.824,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "38218",
-    "title": "General Studies: Fine and Applied Arts",
-    "award": "A.A. Degree",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=95",
-    "coverage": 1.0,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=95",
-    "was_coverage": 0.809,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "38219",
-    "title": "General Studies: Biological and Physical Sciences",
-    "award": "A.A. Degree",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=94",
-    "coverage": 0.971,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=94",
-    "was_coverage": 0.829,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "38220",
-    "title": "General Studies: Culture and Communication",
-    "award": "A.A. Degree",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=94",
-    "coverage": 0.975,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=94",
-    "was_coverage": 0.925,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "38330",
-    "title": "History",
-    "award": "A.A- T Degree",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=97",
-    "coverage": 0.941,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=97",
-    "was_coverage": 0.647,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "38387",
-    "title": "Kinesiology",
-    "award": "A.A- T Degree",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=106",
-    "coverage": 1.0,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=107",
-    "was_coverage": 0.625,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "38422",
-    "title": "Studio Arts",
-    "award": "A.A- T Degree",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=112",
-    "coverage": 1.0,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=95",
-    "was_coverage": 0.667,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "38424",
-    "title": "Elementary Teacher Education",
-    "award": "A.A- T Degree",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=98",
-    "coverage": 0.941,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=98",
-    "was_coverage": 0.824,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "38486",
-    "title": "Psychology",
-    "award": "A.A- T Degree",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=109",
-    "coverage": 1.0,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=109",
-    "was_coverage": 0.8,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "38547",
-    "title": "Nursing: Upward Mobility Option",
-    "award": "A.S. Degree",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=106",
-    "coverage": 0.947,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=106",
-    "was_coverage": 0.842,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "38548",
-    "title": "Nursing",
-    "award": "A.S. Degree",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=105",
-    "coverage": 0.955,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=105",
-    "was_coverage": 0.864,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "38567",
-    "title": "Engineering Technician",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=87",
-    "coverage": 0.714,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "41599",
-    "title": "ESL Level 1",
-    "award": "Noncredit program",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=90",
-    "coverage": 1.0,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=89",
-    "was_coverage": 0.667,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "42724",
-    "title": "Real Estate Salesperson",
-    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=110",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "43216",
-    "title": "Sociology",
-    "award": "A.A- T Degree",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=111",
-    "coverage": 1.0,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=96",
-    "was_coverage": 0.789,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "43718",
-    "title": "Communication Studies 2.0",
-    "award": "A.A- T Degree",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=83",
-    "coverage": 0.923,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=93",
-    "was_coverage": 0.538,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "45446",
-    "title": "California General Education Transfer Curriculum (Cal-GETC)",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=64",
-    "coverage": 0.965,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "46580",
-    "title": "Mathematics 2.0",
-    "award": "A.S. T Degree",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=102",
-    "coverage": 1.0,
-    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=102",
-    "was_coverage": 0.875,
-    "was_method": "pdf_pages"
-   }
-  ],
-  "held_worse_window": [
-   {
-    "control_number": "37376",
-    "title": "Automotive Collision Repair",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=76",
-    "coverage": 0.667,
-    "was_coverage": 1.0
-   }
-  ],
-  "held_no_gain": [
    {
     "control_number": "37318",
     "title": "Automotive Tune-Up Technician",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
     "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=78",
     "coverage": 1.0,
-    "was_coverage": 1.0
+    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=78",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
    },
    {
     "control_number": "37320",
@@ -1813,7 +1303,9 @@
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
     "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=81",
     "coverage": 1.0,
-    "was_coverage": 1.0
+    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=81",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
    },
    {
     "control_number": "37323",
@@ -1821,10 +1313,100 @@
     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
     "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=75",
     "coverage": 1.0,
+    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=75",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "37376",
+    "title": "Automotive Collision Repair",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=76",
+    "coverage": 0.667,
+    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=76",
+    "was_coverage": 0.667,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "37970",
+    "title": "Automotive Technology",
+    "award": "A.S. Degree",
+    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=77",
+    "coverage": 1.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "38172",
+    "title": "Cosmetology",
+    "award": "A.S. Degree",
+    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=162",
+    "coverage": 1.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "38175",
+    "title": "Physical Science",
+    "award": "A.S. Degree",
+    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=92",
+    "coverage": 0.609,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "45446",
+    "title": "California General Education Transfer Curriculum (Cal-GETC)",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=64",
+    "coverage": 0.965,
+    "was_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=64",
+    "was_coverage": 0.965,
+    "was_method": "pdf_pages"
+   }
+  ],
+  "held_worse_window": [],
+  "held_no_gain": [
+   {
+    "control_number": "37477",
+    "title": "Early Childhood Education",
+    "award": "A.S. T Degree",
+    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=82",
+    "coverage": 1.0,
     "was_coverage": 1.0
+   },
+   {
+    "control_number": "38422",
+    "title": "Studio Arts",
+    "award": "A.A- T Degree",
+    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=112",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "43718",
+    "title": "Communication Studies 2.0",
+    "award": "A.A- T Degree",
+    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=64",
+    "coverage": 0.923,
+    "was_coverage": 0.923
    }
   ],
   "held_opens_on_list": [],
+  "only": [
+   "37318",
+   "37320",
+   "37323",
+   "37376",
+   "37970",
+   "38172",
+   "38175",
+   "45446"
+  ],
+  "not_named": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -1930,8 +1512,8 @@
    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=81"
   },
   "37477": {
-   "sha256": "46d8b691ade87c656df5c8e69a399b7c861ec6e27a61f70d4d59c961150dafbe",
-   "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=86"
+   "sha256": "f700fd5c848396c6e85d15951d7b4aedfca0ebddf7019e9c0502dfe941916cfb",
+   "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=82"
   },
   "37559": {
    "sha256": "488ce17257a32fd5b294999c0d79ef0bff6a4e23b71bb7b10230df8cfa34269c",
@@ -1969,6 +1551,10 @@
    "sha256": "fd2def8699ce20bd242dfd1bb821cbbfc08396344ad488839ca47b1896c31772",
    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=114"
   },
+  "37970": {
+   "sha256": "425e354dd7208e57c4e5458050db1d368e3aca253427fd0c59fa90b60cf1396a",
+   "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=77"
+  },
   "38037": {
    "sha256": "d6bfb93c9f656523b28599d7cf6d1bf6231c0a4fcf433bb0653a2ea9198a7d38",
    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=74"
@@ -1989,6 +1575,10 @@
    "sha256": "0255326856ea43bb645bae976a5da661523bb2e31322ac71871a1dabaa32f6cf",
    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=102"
   },
+  "38172": {
+   "sha256": "612d696b1b1b84f66259f64c3cdb77725ac277a1578723583c64027686bd6f64",
+   "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=162"
+  },
   "38173": {
    "sha256": "e50da5349887f0db1931abb1a42d4e2df36716da8c3beb04dd3e1ce1a5302845",
    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=92"
@@ -1996,6 +1586,10 @@
   "38174": {
    "sha256": "c7ef33169a101de7dd76d6cd021e2bdf973ccea28f9f3f1f217cde398b97343b",
    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=100"
+  },
+  "38175": {
+   "sha256": "e50da5349887f0db1931abb1a42d4e2df36716da8c3beb04dd3e1ce1a5302845",
+   "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=92"
   },
   "38176": {
    "sha256": "8805a0ab214d09f59dc7c220b9579a0b1d2c2ad6b72c902b4380a51b046ce85b",
@@ -2046,7 +1640,7 @@
    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=112"
   },
   "38422": {
-   "sha256": "28e09f97109fe8c3ace15cb9b60d89c3a908d0ed96c909da0d9de8ba65670af4",
+   "sha256": "5e1f3f40740cb036ff117647f10d29eac0edbace7d02b54974b4b57456095465",
    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=112"
   },
   "38424": {
@@ -2130,8 +1724,8 @@
    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=92"
   },
   "43718": {
-   "sha256": "a20d963a7602bab06c4990ae1d9bac44001f49699a9e2e0947677eaf6ce588d8",
-   "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=83"
+   "sha256": "b51b8d562c39e53de06bc72b3c999ed95678274b66cfadec30cad150b86df2f0",
+   "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=64"
   },
   "43856": {
    "sha256": "957f9039458cbd1a8d994a17e03874d50bab353e7ca19808c796cfe311bbec58",
@@ -2146,7 +1740,7 @@
    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=106"
   },
   "45446": {
-   "sha256": "7c4383b544a3b0c477499a498c4c753309299a0c5e1119b278621d32f2c78902",
+   "sha256": "b51b8d562c39e53de06bc72b3c999ed95678274b66cfadec30cad150b86df2f0",
    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=64"
   },
   "45460": {
@@ -2162,5 +1756,10 @@
    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=102"
   }
  },
- "run": "44477684527"
+ "staged_from": {
+  "run": "49102703030",
+  "proof": "text sha256 of 86 programs",
+  "pages_loaded": 0
+ },
+ "run": "49103653633"
 }

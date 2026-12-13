@@ -1,5 +1,5 @@
 {
- "run": "44477684527",
+ "run": "49103653633",
  "programs": [
   {
    "control_number": "37334",
@@ -163,6 +163,187 @@
     },
     "careers": {
      "count": 3,
+     "not_verbatim": [],
+     "pass": true
+    },
+    "degree": {
+     "status": "n/a"
+    },
+    "pass": true
+   },
+   "run": "44477684527"
+  },
+  {
+   "control_number": "37376",
+   "title": "Automotive Collision Repair",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "source_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=76",
+   "filed_source_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=75",
+   "cost_usd": 0.06687,
+   "usage": {
+    "input_tokens": 7833,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "iterations": [
+     {
+      "input_tokens": 7833,
+      "output_tokens": 1777,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message",
+      "model": null
+     }
+    ],
+    "output_tokens": 1777,
+    "output_tokens_details": {
+     "thinking_tokens": 777
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "reason": "covers_less",
+   "score": {
+    "measure": "units",
+    "coverage": {
+     "placed": 4,
+     "listed": 6,
+     "share": 0.667,
+     "missing": [
+      "ACRP103",
+      "ACRP104"
+     ],
+     "unexplained": [],
+     "none_placed": false,
+     "pass": true
+    },
+    "invented": {
+     "count": 4,
+     "codes": [
+      "ACRP124",
+      "ACRP126",
+      "ACRP140",
+      "ACRP142"
+     ],
+     "flagged": [
+      "ACRP124",
+      "ACRP126",
+      "ACRP140",
+      "ACRP142"
+     ],
+     "pass": true
+    },
+    "arithmetic": {
+     "pass": true,
+     "status": "equal",
+     "computed": [
+      24.0,
+      24.0
+     ],
+     "stated": [
+      24.0,
+      24.0
+     ],
+     "against": "program",
+     "why": []
+    },
+    "repeated": {
+     "codes": [],
+     "pass": true
+    },
+    "outcomes": {
+     "program": 0,
+     "courses": 0,
+     "count": 0,
+     "not_verbatim": [],
+     "why": [],
+     "heading_printed": true,
+     "heading_without_outcomes": true,
+     "pass": true
+    },
+    "careers": {
+     "count": 0,
+     "not_verbatim": [],
+     "pass": true
+    },
+    "degree": {
+     "status": "n/a"
+    },
+    "pass": true
+   },
+   "filed_score": {
+    "measure": "units",
+    "coverage": {
+     "placed": 6,
+     "listed": 6,
+     "share": 1.0,
+     "missing": [],
+     "unexplained": [],
+     "none_placed": false,
+     "pass": true
+    },
+    "invented": {
+     "count": 8,
+     "codes": [
+      "ACRP101",
+      "ACRP102",
+      "ACRP120",
+      "ACRP122",
+      "ACRP124",
+      "ACRP126",
+      "ACRP140",
+      "ACRP142"
+     ],
+     "flagged": [
+      "ACRP101",
+      "ACRP102",
+      "ACRP120",
+      "ACRP122",
+      "ACRP124",
+      "ACRP126",
+      "ACRP140",
+      "ACRP142"
+     ],
+     "pass": true
+    },
+    "arithmetic": {
+     "pass": true,
+     "status": "equal",
+     "computed": [
+      24.0,
+      24.0
+     ],
+     "stated": [
+      24.0,
+      24.0
+     ],
+     "against": "program",
+     "why": []
+    },
+    "repeated": {
+     "codes": [],
+     "pass": true
+    },
+    "outcomes": {
+     "program": 3,
+     "courses": 0,
+     "count": 3,
+     "not_verbatim": [],
+     "why": [],
+     "heading_printed": true,
+     "heading_without_outcomes": false,
+     "pass": true
+    },
+    "careers": {
+     "count": 4,
      "not_verbatim": [],
      "pass": true
     },
@@ -386,7 +567,8 @@
      ]
     },
     "pass": true
-   }
+   },
+   "run": "44477684527"
   }
  ]
 }
