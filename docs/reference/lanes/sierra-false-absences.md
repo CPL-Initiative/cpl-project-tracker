@@ -1,7 +1,7 @@
 ---
 title: "Sierra: false absences + the statewide flag — lane state"
 created: 2026-08-28
-updated: 2026-11-12
+updated: 2026-12-13
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -57,4 +57,8 @@ switch-off (run 40396104138) passed 7y and 7z: Sierra expands MAP from the built
 **NEXT:** the same smoke failed 7q once: Sierra wrote *"an inactive COCI record"* though the prompt says *the catalog data*
 (Sam, 2026-09-18). 7q passed in run 373 and in #2476's branch smoke the same hour, so it reads as a slip; if it recurs, find
 where record text carries "COCI" into the program-course block and say it in her words before it reaches her.
+**NEXT (S802, 2026-12-13): the COCI slip recurs, now on 7v.** The cpl-chat deploy smoke failed 7v twice (Sierra said
+"COCI" in a follow-up): run 48368410611 (2026-12-09) and run 49045048248 (2026-12-13, the deploy of #4688's long-document
+split, unrelated to it). Two recurrences make it a real fault: find where record text carries "COCI" into the follow-up
+context and say it in her words before it reaches her; then a fresh smoke.
 

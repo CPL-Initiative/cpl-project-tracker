@@ -1,7 +1,7 @@
 ---
 title: A re-run of a pull request's failed jobs tests the original merge, so it cannot pick up a fixed main
 created: 2026-12-08
-updated: 2026-12-11
+updated: 2026-12-12
 tags: [methodology, ci, github, pull-requests, fixes-main]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -49,6 +49,12 @@ Adding a label to start a fresh `pull_request` run looks like a new run, and it 
 ref GitHub last computed for the PR. On 2026-12-11 the night run gave nine cleared PRs a fresh `test` with the
 `cobix-review` label after `main` was fixed; every run tested a merge that predated the fixes and failed on the old
 red `main`. Only an event that moves the branch (update-branch, a merge of `main`) makes GitHub recompute the merge.
+
+## The same again (S801, 2026-12-12)
+
+`main` went red twice that day (a vocabulary guard at 20:29Z, then an out-of-memory suite). Each open PR that failed
+on `main`'s failure stayed red under a re-run of its failed jobs until an event moved its branch; the fixes (#4678,
+#4682) reached it only through a fresh run on a recomputed merge.
 
 ## When this applies (and when it doesn't)
 

@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 787,
-  "moniker": "SkyOsprey",
+  "session": 802,
+  "moniker": "SkyPhalarope",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_788_handoff.md",
+  "handoff": "docs/session_803_handoff.md",
   "calls": [
     {
       "title": "Confirm Kinesiology's 627 where the descriptions and TOP both agree?",
@@ -103,13 +103,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-09T22:11:53Z",
+  "written_at": "2026-12-13T01:35:36Z",
   "project": "course",
   "next_step": {
-    "title": "Read Cuyamaca, Sierra and San Mateo outlines",
-    "text": "Sample five courses per college with the readers from pull request 4449, then load each with a receipt and a live count."
+    "title": "Find outlines for the five colleges still stuck",
+    "text": "Copper Mountain, Imperial Valley, Madera, Napa Valley and Victor Valley have no course outlines loaded and no read that can run; find a source for each, then load it with a receipt and a live count."
   },
   "changes": [
+    {
+      "at": "2026-12-13T00:20:00Z",
+      "text": "Settled and parked is live (4689): the Commons lightning-round cards show only items awaiting Sam, and settled or parked items move to a calm section grouped by card, job and reason. Colleges with no course outlines loaded went from 34 to 5 active; a college loaded after the count reads its own reason (Cuyamaca)."
+    },
     {
       "at": "2026-12-09T22:12:00Z",
       "text": "San Joaquin Delta's 1,469 courses with SLOs (4458) and Monterey Peninsula's 2,459 SLO and objective rows (4459) are loaded, each live count on its receipt; Monterey Peninsula's held and older-outline courses are hunt rows rechecked Dec 16 (4461, 4465)."

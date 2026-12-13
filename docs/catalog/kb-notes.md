@@ -15,7 +15,7 @@ related:
 
 Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).
 
-622 document(s).
+624 document(s).
 
 | Title | Type | Status | Created | Updated |
 |---|---|---|---|---|
@@ -85,6 +85,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [A crosswalk's value is the lint, not the mapping](../kb-notes/methodology-a-crosswalks-value-is-the-lint-not-the-mapping.md) | methodology | published | 2026-08-21 | 2026-08-21 |
 | [A curation table that cannot store a reason will never build a reason KB](../kb-notes/methodology-a-curation-table-that-cannot-store-a-reason.md) | methodology | published | 2026-09-20 | 2026-09-20 |
 | [A curator ruling must be attributed data, not a code branch](../kb-notes/methodology-a-curator-ruling-must-be-attributed-data.md) | methodology | published | 2026-08-21 | 2026-08-21 |
+| [A data pin must exclude files derived from code](../kb-notes/methodology-a-data-pin-must-exclude-files-derived-from-code.md) | methodology | published | 2026-12-13 | 2026-12-13 |
 | [A deduplication has a scope, and the scope is one measure — not the record](../kb-notes/methodology-a-deduplication-has-a-scope.md) | methodology | published | 2026-08-23 | 2026-08-23 |
 | [A default payout masks the data gap beneath it](../kb-notes/methodology-a-default-payout-masks-the-gap-beneath-it.md) | methodology | published | 2026-07-31 | 2026-07-31 |
 | [A defect that produces the value you expected is invisible](../kb-notes/methodology-a-defect-that-produces-the-expected-value-is-invisible.md) | methodology | published | 2026-08-27 | 2026-08-27 |
@@ -143,6 +144,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [A human-gated practice becomes a machine-checked one](../kb-notes/methodology-a-human-gated-practice-becomes-a-machine-checked-one.md) | methodology | published | 2026-08-30 |  |
 | [A JavaScript catalog is data; read what its own scripts fetch](../kb-notes/methodology-a-javascript-catalog-is-data-read-what-it-fetches.md) | methodology | published | 2026-10-10 | 2026-10-10 |
 | [A join through a record's lists needs a word guard before anything saves on it](../kb-notes/methodology-a-record-level-join-needs-a-word-guard.md) | methodology | published | 2026-10-31 | 2026-10-31 |
+| [A jsdom window frees once its test block yields the event loop, so a long suite runs each block as its own task](../kb-notes/methodology-a-jsdom-window-frees-once-its-block-yields-the-event-loop.md) | methodology | published | 2026-12-12 | 2026-12-12 |
 | [A knowledge base needs a lint pass, not just an ingest and a query](../kb-notes/methodology-a-knowledge-base-needs-a-lint-pass.md) | methodology | published | 2026-08-09 | 2026-08-09 |
 | [A label that decides behavior is a policy switch, not a label](../kb-notes/methodology-a-label-that-decides-behaviour-is-a-policy-switch.md) | methodology | published | 2026-08-06 | 2026-08-06 |
 | [A lane file is a summary of a measurement, not the measurement](../kb-notes/methodology-a-lane-file-is-a-summary-of-a-measurement.md) | methodology | published | 2026-09-13 | 2026-09-13 |
@@ -210,7 +212,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [A provenance tier must encode what you could NOT check](../kb-notes/methodology-a-tier-must-encode-what-you-could-not-check.md) | methodology | published | 2026-08-09 | 2026-08-09 |
 | [A published asset with zero uptake is an outreach worklist, not a build backlog](../kb-notes/methodology-dormant-asset-worklist.md) | methodology | published | 2026-08-05 | 2026-08-05 |
 | [A ranking rule is a claim about where variance lives — re-derive it per corpus](../kb-notes/methodology-a-ranking-rule-is-a-claim-about-where-variance-lives.md) | methodology | internal | 2026-09-21 |  |
-| [A re-run of a pull request's failed jobs tests the original merge, so it cannot pick up a fixed main](../kb-notes/methodology-a-rerun-tests-the-original-merge.md) | methodology | published | 2026-12-08 | 2026-12-11 |
+| [A re-run of a pull request's failed jobs tests the original merge, so it cannot pick up a fixed main](../kb-notes/methodology-a-rerun-tests-the-original-merge.md) | methodology | published | 2026-12-08 | 2026-12-12 |
 | [A reader fix moves rows it was not aimed at, so compare each full read row by row](../kb-notes/methodology-a-reader-fix-moves-rows-it-was-not-aimed-at.md) | methodology | published | 2026-10-03 | 2026-11-25 |
 | [A reader keyed by canonical discipline drops folded alternates](../kb-notes/methodology-a-reader-keyed-by-canonical-discipline-drops-folded-alternates.md) | methodology | published | 2026-12-05 | 2026-12-05 |
 | [A rebuild runs the same build script, never an imitation of the runner](../kb-notes/methodology-a-rebuild-runs-the-same-build-script.md) | methodology | published | 2026-11-12 | 2026-11-12 |
