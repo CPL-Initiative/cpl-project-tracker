@@ -1,3 +1,4 @@
-catalog=chaffey
-parts=1
-run=2026-12-11T09:36Z S794n Chaffey College full read (#4411, #4570, #4582): report 225 by plain GETs for each of the 883 courses the catalog lists as not Historical, report 1225 as the fallback, one part, stop on any 403. Trial 48753616292 read five pages, all HTTP 200, title equal to the printed title on each, 17 SLOs and 53 objectives
+index=kb/course_outline_index/index_48632195826.json
+slugs=sierra
+trial=12
+run=2026-12-13T16:55Z S803n Sierra College re-trial (#4449, #4535 merged; Sam's Dec 13 re-plan lifts the Dec 10 reader hold): 12 outline pages spread across subjects from index 48632195826 (769 courses with an outline), on main's reader with the S791 gap fixes; no load
