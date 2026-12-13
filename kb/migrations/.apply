@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-13_s802_cpl_stories_photos_logo.sql
-name=s802_cpl_stories_photos_logo
+file=kb/migrations/2026-12-13_s804_library_no_coci_wording.sql
+name=s804_library_no_coci_wording
