@@ -133,8 +133,8 @@ marked ready, and it waits only on its test (one lint shard was still running at
 `claude/s796n-lookup-hancock` is superseded by it.
 
 **Rechecks sent.** Southwestern: free capture 49078943146 met the same answer (`robots.txt` answered a challenge, 0
-pages); nothing was tried around it. College of Marin: free capture 49078944754 was still capturing at 07:11Z; the
-next firing reads its preview on `claude/s803n-capture-marin`.
+pages); nothing was tried around it. College of Marin: free capture 49078944754 answered 143 of 153 pages (136 on Dec 12) and
+listed 5 programs to read; no paid read was sent, and its preview stays on `claude/s803n-capture-marin`.
 
 **Steps 6, 7 and 9, read live at 06:43Z.** Step 6: one new *requested* row, Sam's Module 3.1 - Leads and
 Coordinators (Dec 12, 22:54Z). It holds a draft made in the tab (`regen.ready_at` 23:16Z, `library-revise-draft`,
@@ -159,7 +159,7 @@ run (the queue offers no reread behind the Dec 10 reader hold), and 163 of the 1
 | `hunt-programs-hancock-12129-30363-rereads-held-s803n` (new) | two rereads read and not sent: each would drop `noted_figures_differ` and its confidence | Sky (Programs) | Dec 20 |
 | `hunt-programs-hancock-read-filed-not-loaded-s796n` | 38 live; it leaves when #4702 merges | The CPL queue (nightly) | Dec 14 |
 | `hunt-programs-southwestern-catalog-challenge-s796n` | challenged again (run 49078943146) | The CPL queue (nightly) | Dec 14 |
-| `hunt-programs-marin-capture-short-s796n` | capture 49078944754 in flight at the close | The CPL queue (nightly) | Dec 14 |
+| `hunt-programs-marin-capture-short-s796n` | 143 of 153 pages answered; 5 listed, none read | The CPL queue (nightly) | Dec 14 |
 | `hunt-credentials-watch-not-run-since-nov-15` | NVIDIA and Cisco read; Oracle 403, Salesforce and Meta short | The CPL queue (nightly) | Dec 14 |
 | `hunt-collect-rechecks-due-dec-9-not-run` | 4 of 167 due rows rechecked | The CPL queue (nightly) | Dec 14 |
 | `hunt-collect-s794n-0912z-collection-steps-not-run` | the steps this firing did not run | The CPL queue (nightly) | Dec 14 |

@@ -5736,7 +5736,7 @@
    "college": "College of Marin",
    "pillar": "Collect",
    "source": "Free capture 48962213473 and staged read 48965149889 (2026-12-12, claude/s796n-lookup-marin) of marin.elumenapp.com",
-   "reason": "The capture answered 136 of 153 listed pages; eLumen's publish/content address returned HTTP 500 for the others (the capture of 2026-11-30 answered 143). Its preview listed 5 programs to read again (19789, 19790, 19791, 33075, 33824), each at the coverage it already holds, where only the page address changed form ('program/...' to 'program,...'). Read 48965149889 (only= the 5, sources_from the capture) priced them at $0.50, named the capture partial, extracted nothing and spent nothing; it filed the preview alone. Nothing was loaded and no row changed. It leaves when a capture answers every listed page, or the 17 pages each carry the status they return, and the 5 rereads are read or recorded as no gain. The 06:12Z firing of Dec 13 (S803n) sent a free capture again (run 49078944754, 06:53Z, claude/s803n-capture-marin); it was still capturing at 07:11Z, so the next firing reads its preview: outcome not recorded.",
+   "reason": "The capture answered 136 of 153 listed pages; eLumen's publish/content address returned HTTP 500 for the others (the capture of 2026-11-30 answered 143). Its preview listed 5 programs to read again (19789, 19790, 19791, 33075, 33824), each at the coverage it already holds, where only the page address changed form ('program/...' to 'program,...'). Read 48965149889 (only= the 5, sources_from the capture) priced them at $0.50, named the capture partial, extracted nothing and spent nothing; it filed the preview alone. Nothing was loaded and no row changed. It leaves when a capture answers every listed page, or the 17 pages each carry the status they return, and the 5 rereads are read or recorded as no gain. The 06:12Z firing of Dec 13 (S803n) sent a free capture again (run 49078944754, 06:53Z, claude/s803n-capture-marin); it finished at about 07:15Z and answered 143 of 153 listed pages (136 on Dec 12, 143 on Nov 30), with 5 programs listed to read, 39 held at no gain and 1 held on a worse window. No paid read was sent: the firing did not compare the 5 with the Dec 12 five, which gained nothing. Ten pages still do not answer.",
    "examples": [
     "capture_preview.json elumen.errors: https://api-prod.elumenapp.com/catalog/sites/publish/content/current,program,certificate-of-achievement-administration-of-justice-summer-2020-credit-noncredit?tenant=marin.elumenapp.com: HTTP 500",
     "19789 Liberal Arts: Language and Communication Emphasis, A.A. Degree: coverage 0.972 before and after",
@@ -5744,8 +5744,8 @@
    ],
    "owner": "The CPL queue (nightly)",
    "frees": {
-    "n": 17,
-    "what": "catalog pages not answered (and 5 rereads not read)"
+    "n": 10,
+    "what": "catalog pages not answered (and 5 listed rereads not read)"
    },
    "leaves_when": "a capture answers every listed page or records each page's status",
    "key": "hunt-programs-marin-capture-short-s796n",
