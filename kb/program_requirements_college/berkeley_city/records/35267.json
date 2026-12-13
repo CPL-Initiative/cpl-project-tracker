@@ -9,7 +9,7 @@
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 7729,
+  "input_tokens": 7709,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 7729,
-    "output_tokens": 1972,
+    "input_tokens": 7709,
+    "output_tokens": 2898,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,60 +30,52 @@
     "model": null
    }
   ],
-  "output_tokens": 1972,
+  "output_tokens": 2898,
   "output_tokens_details": {
-   "thinking_tokens": 648
+   "thinking_tokens": 1306
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.07036,
- "ms": 16132,
- "seconds": 16.6,
+ "cost_usd": 0.0888,
+ "ms": 26261,
+ "seconds": 26.8,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 0,
+   "placed": 14,
    "listed": 17,
-   "share": 0.0,
+   "share": 0.824,
    "missing": [
-    "MM/AN40A",
     "MM/DI3",
     "MM/DI3L",
-    "MM/DI4",
-    "MM/DI4L",
-    "MM/MW1A",
-    "MM/MW1LA",
-    "MM/MW2",
-    "MM/MW2L",
-    "MM/MW4A",
-    "MM/MW4LA",
-    "MM/VI9A",
-    "MMART1",
-    "MMART110",
-    "MMART197",
-    "MMART3",
-    "MMART468"
+    "MM/DI4L"
    ],
    "unexplained": [],
-   "none_placed": true,
-   "pass": false
+   "none_placed": false,
+   "pass": true
   },
   "invented": {
-   "count": 0,
-   "codes": [],
-   "flagged": [],
+   "count": 2,
+   "codes": [
+    "MM/VI1A",
+    "MM/VI5"
+   ],
+   "flagged": [
+    "MM/VI1A",
+    "MM/VI5"
+   ],
    "pass": true
   },
   "arithmetic": {
    "pass": false,
    "status": "incomplete",
    "computed": [
-    0.0,
-    0.0
+    19.0,
+    19.0
    ],
    "stated": null,
    "against": null,
@@ -117,7 +109,7 @@
  },
  "record": {
   "program": {
-   "section_heading": "Multimedia Arts-Video Arts - AA Degree",
+   "section_heading": "Multimedia Arts-Video Arts - A. A. Degree",
    "measure": "units",
    "total_units": {
     "min": null,
@@ -141,12 +133,148 @@
    "outcomes": [],
    "careers": []
   },
-  "blocks": [],
+  "blocks": [
+   {
+    "name": "Required Core Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 13,
+     "max": 13
+    },
+    "courses": [
+     {
+      "code": "MMART 003",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MM/AN 040A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MM/MW 001A",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MM/MW 001LA",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MM/VI 009A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Core Electives: Select 6 units",
+    "rule": "choose_units",
+    "minimum": 6,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "MMART 001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MMART 197",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MMART 468",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MM/DI 004",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MM/MW 002",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MM/MW 002L",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MM/MW 004A",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MM/MW 004LA",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MM/VI 005",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MMART 110",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "MM/VI 001A",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
   "course_outcomes": [],
   "missing_explained": [
    {
-    "code": "MM/AN 040A",
-    "why": "certificate section not in the text; named only in the Video Arts A.A. section"
+    "code": "MM/DI 3",
+    "why": "not in the text"
    },
    {
     "code": "MM/DI 003L",
@@ -154,73 +282,18 @@
    },
    {
     "code": "MM/DI 004L",
-    "why": "not in the text; certificate section absent"
-   },
-   {
-    "code": "MM/DI 3",
-    "why": "not in the text"
-   },
-   {
-    "code": "MM/DI 4",
-    "why": "certificate section not in the text; MM/DI 004 named only in the Video Arts A.A. section"
-   },
-   {
-    "code": "MM/MW 001A",
-    "why": "certificate section not in the text; named only in the Video Arts A.A. section"
-   },
-   {
-    "code": "MM/MW 001LA",
-    "why": "certificate section not in the text; named only in the Video Arts A.A. section"
-   },
-   {
-    "code": "MM/MW 002L",
-    "why": "certificate section not in the text; named only in the Video Arts A.A. section"
-   },
-   {
-    "code": "MM/MW 004A",
-    "why": "certificate section not in the text; named only in the Video Arts A.A. section"
-   },
-   {
-    "code": "MM/MW 004LA",
-    "why": "certificate section not in the text; named only in the Video Arts A.A. section"
-   },
-   {
-    "code": "MM/MW 2",
-    "why": "certificate section not in the text; MM/MW 002 named only in the Video Arts A.A. section"
-   },
-   {
-    "code": "MM/VI 009A",
-    "why": "certificate section not in the text; named only in the Video Arts A.A. section"
-   },
-   {
-    "code": "MMART 1",
-    "why": "certificate section not in the text; MMART 001 named only in the Video Arts A.A. section"
-   },
-   {
-    "code": "MMART 110",
-    "why": "certificate section not in the text; named only in the Video Arts A.A. section"
-   },
-   {
-    "code": "MMART 197",
-    "why": "certificate section not in the text; named only in the Video Arts A.A. section"
-   },
-   {
-    "code": "MMART 3",
-    "why": "certificate section not in the text; MMART 003 named only in the Video Arts A.A. section"
-   },
-   {
-    "code": "MMART 468",
-    "why": "certificate section not in the text; named only in the Video Arts A.A. section"
+    "why": "not in the text; catalog prints MM/DI 004 alone at 3 units with no lab"
    }
   ],
   "notes": [
-   "The catalog text is the page for the Multimedia Arts-Video Arts A.A. Degree, not the Multimedia Arts Core Certificate of Achievement. No section for the certificate appears, so no blocks, totals, outcomes or careers are recorded for it.",
-   "The A.A. page's 'Required Core Courses' (13.0: MMART 003, MM/AN 040A, MM/MW 001A, MM/MW 001LA, MM/VI 009A) and 'Core Electives: Select 6 units' (MMART 001, MMART 197, MMART 468, MM/DI 004, MM/MW 002 + MM/MW 002L, MM/MW 004A + MM/MW 004LA, then MM/VI 005 and MMART 110 or MM/VI 001A after a note that they are not among the group's choices) closely match the closed list and likely mirror the certificate's requirements (about 19 units). A reviewer should find the certificate's own catalog page to confirm.",
-   "The A.A. page prints Major Requirements 41, General Education and Elective Courses 21, Total Units 62; these belong to the degree and are not recorded for this certificate.",
-   "The A.A. page lists MM/DI 004 at 3.0 units while the closed list has MM/DI 4 (2) and MM/DI 004L (1). MM/DI 3 and MM/DI 003L do not appear at all.",
-   "The A.A. page's Career Opportunities text is cut off and belongs to the degree, so no careers are recorded."
+   "The supplied text is the Multimedia Arts-Video Arts A.A. Degree page, not a section for the Multimedia Arts Core Certificate of Achievement. No certificate heading, total, outcomes or careers are printed for this award.",
+   "Blocks recorded are the A.A. page's 'Required Core Courses' (13) and 'Core Electives: Select 6 units' (6), read as the likely Multimedia Arts Core; this is an inference and should be verified against the certificate's own catalog page. The A.A.-only 'Required Video Courses' and video elective blocks were not recorded.",
+   "The A.A. totals (Major Requirements 41, General Education and Elective Courses 21, Total Units 62) belong to the degree, not this certificate, and were not recorded.",
+   "In Core Electives, MM/MW 002 + MM/MW 002L and MM/MW 004A + MM/MW 004LA are printed as AND pairs forming single 3-unit choices; they are listed as separate entries.",
+   "Catalog codes MMART 003, MMART 001 and MM/DI 004 are treated as the closed list's MMART 3, MMART 1 and MM/DI 4; MM/DI 004 is printed at 3 units whereas the state file stores 2 units plus a separate 1-unit lab MM/DI 004L.",
+   "Closed-list MM/DI 3 and MM/DI 003L (Contemporary Color) do not appear in the text, suggesting the certificate's actual requirements differ from the A.A. core.",
+   "The A.A. description names 'entry-level jobs in video production and editing fields' and 'multimedia or film related jobs', but these belong to the A.A. program, so careers left empty; the Career Opportunities text is cut off."
   ]
  },
- "extracted_run": "49096388993",
- "catalog_year": "2026-2027"
+ "extracted_run": "39891604919"
 }
