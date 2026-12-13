@@ -1,7 +1,7 @@
 {
  "_readme": "A dated snapshot of main at `commit` (as_of: the newest capture it reads), written by kb/_program_requirements_heading_agreement.py from the files the tree commits (git ls-files). Rewritten by a dispatch of harvest-gap-census.yml beside the gap census; nothing gates a PR on its freshness, so it can trail the records. Each record's own heading (program.section_heading) against the program it is filed under (sources.json: COCI title and award). check_would_fail_passing counts the records that pass on the committed files (passes_live) whose heading names another award type (heading_award_check, in no pass rule). award_not_program counts headings that name an award and none of the program's title words, set aside (Pasadena's one page for an A.S. and its certificate).",
  "commit": {
-  "sha": "c8dc984cff7c97433c7afc53a8a009254c89943e",
+  "sha": "9dc1ae0b304fec636b454b84e0469ecd4bd7ce6d",
   "date": "2026-12-13"
  },
  "as_of": "2026-12-13",
@@ -9,8 +9,8 @@
   "main"
  ],
  "totals": {
-  "records": 19483,
-  "agree": 16040,
+  "records": 19484,
+  "agree": 16041,
   "disagree": 199,
   "cannot_tell": 3244,
   "heading_absent": 252,
@@ -371,9 +371,9 @@
    "college": "Berkeley City College",
    "read_from": "main",
    "platform": "curriqunet",
-   "records": 90,
+   "records": 91,
    "pdf_records": 0,
-   "agree": 88,
+   "agree": 89,
    "disagree": 1,
    "cannot_tell": 1,
    "heading_absent": 0,
@@ -413,7 +413,7 @@
      "window": null,
      "passes_live": false,
      "places_none": false,
-     "method": "page_claimed"
+     "method": "sitemap_page"
     }
    ]
   },
