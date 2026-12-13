@@ -64,6 +64,18 @@ with them. **"Keep Garet":** the MAP website spelling stands; the funding page's
   `cpl_stories` on the receipt, and tell Sam to drop the deck into *Add photos from the deck*.
 - **NEXT:** collect the college logos from the MAP CPL landing pages into `stories/logos/<slug>` (the fetch was refused
   in S802; a session whose network check allows the two hosts, or Sam's hand).
+- **The preview shows the real views (S803, 2026-12-13).** Sam: *"the cpl story manager site works great! please revise
+  the view options to show the actual view of each ... I need to be able to preview how it will really work"* and *"match
+  on the manager page the same title font format as the team library, which reflects the current format scheme I am
+  using throughout cobi."* Built: the tabs are Team Library hero, Story slide show, Fact Sheet, MAP website, Sources and
+  history; each real view is the page itself in a frame at its own width (Desktop 1440, Phone 390), scaled to the panel
+  and fed the record. The hero copies `library.js`'s `HERO_CSS` and `HERO_FRAME` (a test fails on drift); the story view
+  reads `previewStory()` with `?preview=1` (`stories_template.html`); the Fact Sheet card runs the Fact Sheet's own
+  renderer and stylesheet on the MAP website card's words. The page and panel titles take the Library's Georgia title.
+- **FOUND (S803): a save in the manager does not reach the public pages.** The Team Library hero, the funding hero and
+  the story view read `scripts/innovation_showcase/stories.json`; nothing carries `cpl_stories` there, so *Publish* changes
+  the record only. The preview says so. **NEXT:** a sync from `cpl_stories` to `stories.json` (and its photos), and the
+  college logo drawn by a real view (none draws it today).
 - Photos for the five stories with none.
 - The release wording needs the Chancellor's Office's review before any release field opens.
 - The public permission page and the held PII fields (full name, email, release form) stay held until Sam decides

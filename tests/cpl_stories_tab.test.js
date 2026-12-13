@@ -27,7 +27,8 @@
 //  14. ⭐ the deck reader matches a slide to a story, skips an ambiguous Jr./Sr. slide and a small picture, uploads
 //      and saves; and ⭐ until the S802 migration applies, no write carries photos or show_logo;
 //  15. no story shows a blank: initials and "No photo yet", or "Photo did not load";
-//  16. ⭐ one sans-serif family (no Georgia or serif), the wash, and the full width (the 1400px cap dropped).
+//  16. ⭐ one sans-serif family, the titles excepted (the Team Library's Georgia title, S803), the wash, and the full
+//      width (the 1400px cap dropped).
 //
 // Run: node tests/cpl_stories_tab.test.js
 const fs = require("fs");
@@ -464,9 +465,17 @@ function bodyClean(b) {
     const m = load("#cpl-stories/story/valencia");
     await m.M.activate(); await settle();
     const css = m.doc.getElementById("cst-css").textContent + m.doc.getElementById("cst-tokens").textContent;
-    check("16: ⭐ no Georgia and no serif family in the tab's CSS", !/Georgia|(^|[^-])serif/i.test(css.replace(/sans-serif/g, "")));
+    // S803 (Sam, 2026-12-13: "match on the manager page the same title font format as the team library"): the page title
+    // and the panel's title take the Team Library's Georgia title; nothing else on the view does.
+    const serifRules = (css.match(/[^}]*Georgia[^}]*\}/g) || []).map((r) => r.trim());
+    check("16: ⭐ Georgia only on the two titles (the page title and the panel's), in the Library's bold blue",
+      serifRules.length === 2 && /\.cst-head h2\{/.test(serifRules[0]) && /\.cst-ptop h3\{/.test(serifRules[1]) &&
+      serifRules.every((r) => /font-weight:700/.test(r) && /color:var\(--lib-hero-title\)/.test(r)) &&
+      /font-size:clamp\(2\.6rem,1\.6rem \+ 3\.4vw,4\.1rem\);line-height:\.98;letter-spacing:-\.035em/.test(serifRules[0]), serifRules.join(" | "));
     check("16: ⭐ one sans-serif family on the view and the panel", /--cst-sans:Inter,ui-sans-serif,system-ui,sans-serif/.test(css) && /#cpl-stories-root,#cpl-stories-root \*\{font-family:var\(--cst-sans\);\}/.test(css));
-    check("16: no serif in the rendered markup either", !/Georgia|font-family:\s*serif/i.test(m.doc.getElementById("cpl-stories-root").innerHTML));
+    const rootClone = m.doc.getElementById("cpl-stories-root").cloneNode(true);
+    rootClone.querySelectorAll("iframe").forEach((f) => f.remove());  // a framed real view carries its own page's fonts
+    check("16: no serif in the rendered markup either (outside the framed real views)", !/Georgia|font-family:\s*serif/i.test(rootClone.innerHTML));
     check("16: ⭐ the white-to-blue wash, from the Library's tokens", /#tab-cpl-stories\{[^}]*linear-gradient\(90deg,var\(--lib-wash-top\) 0%,var\(--lib-wash-top\) 51%,var\(--lib-page\) 72%,var\(--lib-hero-end\) 100%\)/.test(css));
     check("16: ⭐ the full width: the tab drops the 1400px cap, as Commons does", /#tab-cpl-stories \.main-container\{max-width:none;/.test(css));
     check("16: the list is a fixed-layout table with a colgroup", /\.cst-t\{width:100%;[^}]*table-layout:fixed;/.test(css) && m.doc.querySelectorAll(".cst-t colgroup col").length === 9);

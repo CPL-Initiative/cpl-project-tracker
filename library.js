@@ -502,6 +502,45 @@
   }
 
   // ── CSS (injected once; tokens only) ────────────────────────────────────────
+  // The Team Library hero's rules (the mock Sam approved, 2026-12-11), named so the stories manager's preview can draw
+  // the same hero: cpl_stories.js keeps a copy, and tests/cpl_stories_preview.test.js fails the moment the two differ.
+  var HERO_CSS = [
+    "#lib-teamhero{position:relative;display:grid;grid-template-columns:58% 42%;grid-template-areas:'text photo' 'sig photo';grid-template-rows:auto 1fr;" +
+      "min-height:clamp(380px,30vw,520px);margin:0 0 18px;border-radius:8px;z-index:1;" +
+      "background:radial-gradient(circle at 54% 55%,var(--lib-glow),var(--lib-glow-0) 32%),linear-gradient(90deg,var(--lib-wash-top) 0%,var(--lib-wash-top) 51%,var(--lib-page) 72%,var(--lib-hero-end) 100%);}",
+    "#lib-teamhero .lib-hero-text{grid-area:text;padding:clamp(28px,4vw,56px) clamp(16px,4vw,40px) 0;align-self:end;}",
+    "#lib-teamhero .lib-hero-title{margin:0;font-family:Georgia,'Times New Roman',serif;font-weight:700;color:var(--lib-hero-title);font-size:clamp(2.6rem,1.6rem + 3.4vw,4.1rem);line-height:.98;letter-spacing:-.035em;text-wrap:balance;}",
+    "#lib-teamhero .lib-hero-photo{grid-area:photo;position:relative;min-height:100%;}",
+    // The hero clips nothing (Sam, 2026-12-12: "Signature is cutoff on bottom--either move it up or have it overlay the
+    // section below"): the mark hangs past the hero's lower edge over the section below, and the hero stacks above
+    // that section. Each photo keeps the hero's rounded right corners on its own clip.
+    "#lib-teamhero .lib-slide{position:absolute;inset:0;overflow:hidden;border-radius:0 8px 8px 0;clip-path:ellipse(67% 60% at 75% 50%);opacity:0;transition:opacity 1.2s ease;}",
+    "#lib-teamhero .lib-slide.on{opacity:1;}",
+    "#lib-teamhero .lib-slide img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% var(--dy,30%);transform:scale(var(--ds,1));transform-origin:var(--do,50% 50%);}",
+    "#lib-teamhero .lib-slide.contain img{object-fit:contain;object-position:100% 0%;}",
+    "#lib-teamhero .lib-slide.bg-black{background:var(--lib-photo-fill-black);}",
+    "#lib-teamhero .lib-slide.bg-kevin{background:var(--lib-photo-fill-kevin);}",
+    "#lib-teamhero .lib-hero-pause{position:absolute;z-index:4;right:16px;bottom:16px;min-height:28px;padding:3px 12px;border:0;border-radius:999px;background:var(--lib-chip);color:var(--lib-sig-head);" +
+      "font:inherit;font-size:.86rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}",
+    "#lib-teamhero .lib-hero-pause:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;}",
+    "#lib-teamhero .lib-sig{grid-area:sig;position:relative;z-index:1;align-self:end;justify-self:end;max-width:34rem;text-align:right;margin-right:clamp(-44px,-3vw,-18px);" +
+      "padding:14px 0 40px clamp(16px,4vw,40px);display:grid;gap:4px;font-family:Georgia,'Times New Roman',serif;}",
+    "#lib-teamhero .lib-sig p{margin:0;}",
+    "#lib-teamhero .lib-sig .nm{font-size:clamp(1.6rem,1.2rem + 1.2vw,2.3rem);font-weight:700;color:var(--lib-sig-name);line-height:1.05;}",
+    "#lib-teamhero .lib-sig .cap{font-size:16px;color:var(--lib-sig-cap);}",
+    "#lib-teamhero .lib-sig .hd{font-size:18px;font-style:italic;color:var(--lib-sig-head);}",
+    // The mark sits on the photo's lower edge, on the side nearest the story; its halo is its own, never a box or a fade.
+    "#lib-teamhero .lib-markwrap{position:absolute;z-index:3;left:20%;bottom:-22px;pointer-events:none;" +
+      "filter:drop-shadow(0 0 2px var(--lib-sig-glow)) drop-shadow(0 0 7px var(--lib-sig-glow)) drop-shadow(0 0 14px var(--lib-sig-glow));}",
+    "#lib-teamhero .lib-mark{display:block;width:clamp(200px,19vw,280px);aspect-ratio:1600/484;background:var(--lib-sig-mark);" +
+      "-webkit-mask:var(--sigmask) no-repeat center/contain;mask:var(--sigmask) no-repeat center/contain;transform:rotate(-2deg);}",
+    "@media (max-width:760px){#lib-teamhero{grid-template-columns:minmax(0,1fr);grid-template-areas:'text' 'photo' 'sig';grid-template-rows:auto 200px auto;min-height:0;}" +
+      "#lib-teamhero .lib-hero-text{padding:24px clamp(16px,4vw,40px) 18px;}#lib-teamhero .lib-hero-photo{min-height:200px;}#lib-teamhero .lib-slide{border-radius:0;}" +
+      "#lib-teamhero .lib-markwrap{left:16px;bottom:-18px;}#lib-teamhero .lib-mark{width:190px;}" +
+      "#lib-teamhero .lib-sig{align-self:start;justify-self:stretch;text-align:left;margin:0;max-width:none;padding:24px clamp(16px,4vw,40px);}" +
+      "#lib-teamhero .lib-slide img{object-position:50% var(--py,var(--dy,30%));transform:scale(var(--ps,var(--ds,1)));}}",
+    "@media (prefers-reduced-motion:reduce){#lib-teamhero .lib-slide{transition:none;}#lib-teamhero .lib-hero-pause{display:none;}}"
+  ];
   function ensureCss() {
     if (document.getElementById("lib-css")) return;
     var R = "#" + ROOT_ID;
@@ -898,41 +937,7 @@
       "@media (max-width:560px){" + R + " .lib-panel .lib-btn{min-height:44px;}" + R + " .lib-panel .lib-btn.primary{min-height:44px;}}",
       // ── The Team Library (the mock Sam approved, 2026-12-11) ──
       // The hero: the public Library's band, size and curve; the story tight against the photo; the mark on its lower edge.
-      "#lib-teamhero{position:relative;display:grid;grid-template-columns:58% 42%;grid-template-areas:'text photo' 'sig photo';grid-template-rows:auto 1fr;" +
-        "min-height:clamp(380px,30vw,520px);margin:0 0 18px;border-radius:8px;z-index:1;" +
-        "background:radial-gradient(circle at 54% 55%,var(--lib-glow),var(--lib-glow-0) 32%),linear-gradient(90deg,var(--lib-wash-top) 0%,var(--lib-wash-top) 51%,var(--lib-page) 72%,var(--lib-hero-end) 100%);}",
-      "#lib-teamhero .lib-hero-text{grid-area:text;padding:clamp(28px,4vw,56px) clamp(16px,4vw,40px) 0;align-self:end;}",
-      "#lib-teamhero .lib-hero-title{margin:0;font-family:Georgia,'Times New Roman',serif;font-weight:700;color:var(--lib-hero-title);font-size:clamp(2.6rem,1.6rem + 3.4vw,4.1rem);line-height:.98;letter-spacing:-.035em;text-wrap:balance;}",
-      "#lib-teamhero .lib-hero-photo{grid-area:photo;position:relative;min-height:100%;}",
-      // The hero clips nothing (Sam, 2026-12-12: "Signature is cutoff on bottom--either move it up or have it overlay the
-      // section below"): the mark hangs past the hero's lower edge over the section below, and the hero stacks above
-      // that section. Each photo keeps the hero's rounded right corners on its own clip.
-      "#lib-teamhero .lib-slide{position:absolute;inset:0;overflow:hidden;border-radius:0 8px 8px 0;clip-path:ellipse(67% 60% at 75% 50%);opacity:0;transition:opacity 1.2s ease;}",
-      "#lib-teamhero .lib-slide.on{opacity:1;}",
-      "#lib-teamhero .lib-slide img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% var(--dy,30%);transform:scale(var(--ds,1));transform-origin:var(--do,50% 50%);}",
-      "#lib-teamhero .lib-slide.contain img{object-fit:contain;object-position:100% 0%;}",
-      "#lib-teamhero .lib-slide.bg-black{background:var(--lib-photo-fill-black);}",
-      "#lib-teamhero .lib-slide.bg-kevin{background:var(--lib-photo-fill-kevin);}",
-      "#lib-teamhero .lib-hero-pause{position:absolute;z-index:4;right:16px;bottom:16px;min-height:28px;padding:3px 12px;border:0;border-radius:999px;background:var(--lib-chip);color:var(--lib-sig-head);" +
-        "font:inherit;font-size:.86rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}",
-      "#lib-teamhero .lib-hero-pause:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;}",
-      "#lib-teamhero .lib-sig{grid-area:sig;position:relative;z-index:1;align-self:end;justify-self:end;max-width:34rem;text-align:right;margin-right:clamp(-44px,-3vw,-18px);" +
-        "padding:14px 0 40px clamp(16px,4vw,40px);display:grid;gap:4px;font-family:Georgia,'Times New Roman',serif;}",
-      "#lib-teamhero .lib-sig p{margin:0;}",
-      "#lib-teamhero .lib-sig .nm{font-size:clamp(1.6rem,1.2rem + 1.2vw,2.3rem);font-weight:700;color:var(--lib-sig-name);line-height:1.05;}",
-      "#lib-teamhero .lib-sig .cap{font-size:16px;color:var(--lib-sig-cap);}",
-      "#lib-teamhero .lib-sig .hd{font-size:18px;font-style:italic;color:var(--lib-sig-head);}",
-      // The mark sits on the photo's lower edge, on the side nearest the story; its halo is its own, never a box or a fade.
-      "#lib-teamhero .lib-markwrap{position:absolute;z-index:3;left:20%;bottom:-22px;pointer-events:none;" +
-        "filter:drop-shadow(0 0 2px var(--lib-sig-glow)) drop-shadow(0 0 7px var(--lib-sig-glow)) drop-shadow(0 0 14px var(--lib-sig-glow));}",
-      "#lib-teamhero .lib-mark{display:block;width:clamp(200px,19vw,280px);aspect-ratio:1600/484;background:var(--lib-sig-mark);" +
-        "-webkit-mask:var(--sigmask) no-repeat center/contain;mask:var(--sigmask) no-repeat center/contain;transform:rotate(-2deg);}",
-      "@media (max-width:760px){#lib-teamhero{grid-template-columns:minmax(0,1fr);grid-template-areas:'text' 'photo' 'sig';grid-template-rows:auto 200px auto;min-height:0;}" +
-        "#lib-teamhero .lib-hero-text{padding:24px clamp(16px,4vw,40px) 18px;}#lib-teamhero .lib-hero-photo{min-height:200px;}#lib-teamhero .lib-slide{border-radius:0;}" +
-        "#lib-teamhero .lib-markwrap{left:16px;bottom:-18px;}#lib-teamhero .lib-mark{width:190px;}" +
-        "#lib-teamhero .lib-sig{align-self:start;justify-self:stretch;text-align:left;margin:0;max-width:none;padding:24px clamp(16px,4vw,40px);}" +
-        "#lib-teamhero .lib-slide img{object-position:50% var(--py,var(--dy,30%));transform:scale(var(--ps,var(--ds,1)));}}",
-      "@media (prefers-reduced-motion:reduce){#lib-teamhero .lib-slide{transition:none;}#lib-teamhero .lib-hero-pause{display:none;}}",
+      HERO_CSS.join("\n"),
       // The section under the list: in the page flow, full width, a 2px seal-blue top border, no grip.
       R + ".lib-hasbar{padding-bottom:0;}",
       R + " .lib-bbar," + R + " .lib-fbar{position:static;height:auto;max-height:none;min-height:0;margin-top:18px;box-shadow:none;border:1px solid var(--border);border-top:2px solid var(--lib-primary);border-radius:0 0 8px 8px;z-index:auto;}",
@@ -6615,6 +6620,6 @@
     _newestDraft: newestDraft, _certLine: certLine, _withCertLine: withCertLine, _otherKeywords: otherKeywords, _kwBoxMax: function () { return KW_BOX_MAX; },
     _pageLink: pageLink, _safeWords: SAFE_WORDS, _copyToast: COPY_TOAST, _teamNote: TEAM_NOTE, _shareNote: SHARE_NOTE,
     _replaceConfigUrl: REPLACE_CONFIG_URL, _currentVersion: currentVersion,
-    _hero: { show: heroShow, stop: heroStop, state: hero, frame: HERO_FRAME, caption: storyCaption, parse: parseStories }, _tipFor: tipFor
+    _hero: { show: heroShow, stop: heroStop, state: hero, frame: HERO_FRAME, css: HERO_CSS, caption: storyCaption, parse: parseStories }, _tipFor: tipFor
   };
 })();
