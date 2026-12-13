@@ -41,7 +41,7 @@
      file, no page found). The tail leaves the target and is counted beside it; `share` is collected over Active
      programs, computed, never typed. A day written before Dec 13 holds no tail and keeps its own target.
      TAIL_SET_ASIDE false puts the Dec 9 target back. */
-  var TAIL_SET_ASIDE = true;
+  var TAIL_SET_ASIDE = false;
 
   function dnum(s) { var p = String(s).slice(0, 10).split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000; }
 
