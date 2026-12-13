@@ -1,0 +1,1020 @@
+{
+ "mode": "preview",
+ "at": "2026-12-13T17-43-14Z",
+ "run_id": "49141804834",
+ "cohort": "exhibit-subject-nosubj13-s803@bot",
+ "filing": "nosubj_2026-12-13",
+ "ruling": "Sam picked the common subjects of the 29 credentials with no common subject on 2026-12-13 between 8:05 and 8:09 AM PT in the Exhibits chat (CARP 16, HVAC 6, DRAF 3, CNST 3, ENVS 1); primaries only, each written only while the credential still has no subject (or only the nightly fill's guess); a person's save is skipped, never overwritten",
+ "csv": [
+  "kb/reference/exhibits_production_2026-12-13/nosubj_rulings.csv"
+ ],
+ "primaries_only": "subj_override and subj_source; no cross-reference",
+ "max_rows": 58,
+ "counts": {
+  "titles written": 29,
+  "rows": 58,
+  "already": 0,
+  "skipped": 0,
+  "actions": {
+   "insert": 29
+  },
+  "codes": {
+   "CARP": 16,
+   "CNST": 3,
+   "DRAF": 3,
+   "ENVS": 1,
+   "HVAC": 6
+  },
+  "overwrites": {}
+ },
+ "already": [],
+ "ops": [
+  {
+   "title": "Air Conditioning Project Management",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "HVAC",
+   "subj_source": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Air Conditioning Project Management",
+   "source": "nosubj_2026-12-13",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Air Conditioning Project Management",
+     "field": "subj_override",
+     "value": "HVAC",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Air Conditioning Project Management",
+     "field": "subj_source",
+     "value": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Air Conditioning System Principles and Practices",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "HVAC",
+   "subj_source": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Air Conditioning System Principles and Practices",
+   "source": "nosubj_2026-12-13",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Air Conditioning System Principles and Practices",
+     "field": "subj_override",
+     "value": "HVAC",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Air Conditioning System Principles and Practices",
+     "field": "subj_source",
+     "value": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Air Conditioning and Refrigeration Mechanics",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "HVAC",
+   "subj_source": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Air Conditioning and Refrigeration Mechanics",
+   "source": "nosubj_2026-12-13",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Air Conditioning and Refrigeration Mechanics",
+     "field": "subj_override",
+     "value": "HVAC",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Air Conditioning and Refrigeration Mechanics",
+     "field": "subj_source",
+     "value": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Applied Blueprint Reading",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CARP",
+   "subj_source": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Applied Blueprint Reading",
+   "source": "nosubj_2026-12-13",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Applied Blueprint Reading",
+     "field": "subj_override",
+     "value": "CARP",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Applied Blueprint Reading",
+     "field": "subj_source",
+     "value": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Applied Refrigeration and Air Conditioning Principles",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "HVAC",
+   "subj_source": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Applied Refrigeration and Air Conditioning Principles",
+   "source": "nosubj_2026-12-13",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Applied Refrigeration and Air Conditioning Principles",
+     "field": "subj_override",
+     "value": "HVAC",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Applied Refrigeration and Air Conditioning Principles",
+     "field": "subj_source",
+     "value": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Basic Blueprint Reading and Core Construction Skills",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CARP",
+   "subj_source": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Basic Blueprint Reading and Core Construction Skills",
+   "source": "nosubj_2026-12-13",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Basic Blueprint Reading and Core Construction Skills",
+     "field": "subj_override",
+     "value": "CARP",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Basic Blueprint Reading and Core Construction Skills",
+     "field": "subj_source",
+     "value": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Basic House Construction",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CARP",
+   "subj_source": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Basic House Construction",
+   "source": "nosubj_2026-12-13",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Basic House Construction",
+     "field": "subj_override",
+     "value": "CARP",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Basic House Construction",
+     "field": "subj_source",
+     "value": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Blueprint Reading and Estimating",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CARP",
+   "subj_source": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Blueprint Reading and Estimating",
+   "source": "nosubj_2026-12-13",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Blueprint Reading and Estimating",
+     "field": "subj_override",
+     "value": "CARP",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Blueprint Reading and Estimating",
+     "field": "subj_source",
+     "value": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Building Codes 1: International Residential Code (IRC)",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CARP",
+   "subj_source": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Building Codes 1: International Residential Code (IRC)",
+   "source": "nosubj_2026-12-13",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Building Codes 1: International Residential Code (IRC)",
+     "field": "subj_override",
+     "value": "CARP",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Building Codes 1: International Residential Code (IRC)",
+     "field": "subj_source",
+     "value": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Building Codes 2: International Residential Code (IRC)",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CARP",
+   "subj_source": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Building Codes 2: International Residential Code (IRC)",
+   "source": "nosubj_2026-12-13",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Building Codes 2: International Residential Code (IRC)",
+     "field": "subj_override",
+     "value": "CARP",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Building Codes 2: International Residential Code (IRC)",
+     "field": "subj_source",
+     "value": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Building Construction Specialties",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CARP",
+   "subj_source": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Building Construction Specialties",
+   "source": "nosubj_2026-12-13",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Building Construction Specialties",
+     "field": "subj_override",
+     "value": "CARP",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Building Construction Specialties",
+     "field": "subj_source",
+     "value": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Building Estimating 1",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CARP",
+   "subj_source": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Building Estimating 1",
+   "source": "nosubj_2026-12-13",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Building Estimating 1",
+     "field": "subj_override",
+     "value": "CARP",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Building Estimating 1",
+     "field": "subj_source",
+     "value": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Building Estimating 2",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CARP",
+   "subj_source": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Building Estimating 2",
+   "source": "nosubj_2026-12-13",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Building Estimating 2",
+     "field": "subj_override",
+     "value": "CARP",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Building Estimating 2",
+     "field": "subj_source",
+     "value": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Building Information Modeling (BIM)",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CNST",
+   "subj_source": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Building Information Modeling (BIM)",
+   "source": "nosubj_2026-12-13",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Building Information Modeling (BIM)",
+     "field": "subj_override",
+     "value": "CNST",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Building Information Modeling (BIM)",
+     "field": "subj_source",
+     "value": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "CAD for Architects",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "DRAF",
+   "subj_source": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "CAD for Architects",
+   "source": "nosubj_2026-12-13",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::CAD for Architects",
+     "field": "subj_override",
+     "value": "DRAF",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::CAD for Architects",
+     "field": "subj_source",
+     "value": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "CADD for Building",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "DRAF",
+   "subj_source": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "CADD for Building",
+   "source": "nosubj_2026-12-13",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::CADD for Building",
+     "field": "subj_override",
+     "value": "DRAF",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::CADD for Building",
+     "field": "subj_source",
+     "value": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "CADD for Sustainable Landscape Design",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "DRAF",
+   "subj_source": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "CADD for Sustainable Landscape Design",
+   "source": "nosubj_2026-12-13",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::CADD for Sustainable Landscape Design",
+     "field": "subj_override",
+     "value": "DRAF",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::CADD for Sustainable Landscape Design",
+     "field": "subj_source",
+     "value": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Calculations and Measurement for Woodworking Students 1",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CARP",
+   "subj_source": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Calculations and Measurement for Woodworking Students 1",
+   "source": "nosubj_2026-12-13",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Calculations and Measurement for Woodworking Students 1",
+     "field": "subj_override",
+     "value": "CARP",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Calculations and Measurement for Woodworking Students 1",
+     "field": "subj_source",
+     "value": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Calculations and Measurement for Woodworking Students 2",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CARP",
+   "subj_source": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Calculations and Measurement for Woodworking Students 2",
+   "source": "nosubj_2026-12-13",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Calculations and Measurement for Woodworking Students 2",
+     "field": "subj_override",
+     "value": "CARP",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Calculations and Measurement for Woodworking Students 2",
+     "field": "subj_source",
+     "value": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Collection Systems, Routing, and Management",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "ENVS",
+   "subj_source": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Collection Systems, Routing, and Management",
+   "source": "nosubj_2026-12-13",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Collection Systems, Routing, and Management",
+     "field": "subj_override",
+     "value": "ENVS",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Collection Systems, Routing, and Management",
+     "field": "subj_source",
+     "value": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Compression Systems of Refrigeration",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "HVAC",
+   "subj_source": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Compression Systems of Refrigeration",
+   "source": "nosubj_2026-12-13",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Compression Systems of Refrigeration",
+     "field": "subj_override",
+     "value": "HVAC",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Compression Systems of Refrigeration",
+     "field": "subj_source",
+     "value": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Computer Assisted Estimating 1",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CARP",
+   "subj_source": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Computer Assisted Estimating 1",
+   "source": "nosubj_2026-12-13",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Computer Assisted Estimating 1",
+     "field": "subj_override",
+     "value": "CARP",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Computer Assisted Estimating 1",
+     "field": "subj_source",
+     "value": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Computer Assisted Estimating 2",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CARP",
+   "subj_source": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Computer Assisted Estimating 2",
+   "source": "nosubj_2026-12-13",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Computer Assisted Estimating 2",
+     "field": "subj_override",
+     "value": "CARP",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Computer Assisted Estimating 2",
+     "field": "subj_source",
+     "value": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Concrete Construction",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CNST",
+   "subj_source": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Concrete Construction",
+   "source": "nosubj_2026-12-13",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Concrete Construction",
+     "field": "subj_override",
+     "value": "CNST",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Concrete Construction",
+     "field": "subj_source",
+     "value": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Construction Materials",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CARP",
+   "subj_source": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Construction Materials",
+   "source": "nosubj_2026-12-13",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Construction Materials",
+     "field": "subj_override",
+     "value": "CARP",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Construction Materials",
+     "field": "subj_source",
+     "value": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Cooling Towers, Evaporative Condensers and Chemical Treatment",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "HVAC",
+   "subj_source": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Cooling Towers, Evaporative Condensers and Chemical Treatment",
+   "source": "nosubj_2026-12-13",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Cooling Towers, Evaporative Condensers and Chemical Treatment",
+     "field": "subj_override",
+     "value": "HVAC",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Cooling Towers, Evaporative Condensers and Chemical Treatment",
+     "field": "subj_source",
+     "value": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Project Management for Construction",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CNST",
+   "subj_source": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Project Management for Construction",
+   "source": "nosubj_2026-12-13",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Project Management for Construction",
+     "field": "subj_override",
+     "value": "CNST",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Project Management for Construction",
+     "field": "subj_source",
+     "value": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Residential Construction Advanced",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CARP",
+   "subj_source": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Residential Construction Advanced",
+   "source": "nosubj_2026-12-13",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Residential Construction Advanced",
+     "field": "subj_override",
+     "value": "CARP",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Residential Construction Advanced",
+     "field": "subj_source",
+     "value": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Residential Estimating Advanced",
+   "group_ids": [],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CARP",
+   "subj_source": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Residential Estimating Advanced",
+   "source": "nosubj_2026-12-13",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Residential Estimating Advanced",
+     "field": "subj_override",
+     "value": "CARP",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Residential Estimating Advanced",
+     "field": "subj_source",
+     "value": "Sam, Exhibits lightning-round subject picks for credentials with no common subject, Dec 13, 2026 (8:05-8:09 AM PT)",
+     "reviewer_email": "exhibit-subject-nosubj13-s803@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  }
+ ],
+ "skipped": []
+}

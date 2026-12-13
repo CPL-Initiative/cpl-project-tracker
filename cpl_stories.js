@@ -1335,9 +1335,9 @@
   }
   // Typing refreshes a framed view once the typing stops, so the frame is not reloaded on every key.
   var pvTimer = null;
-  // The pages read their own published copy of the stories (scripts/innovation_showcase/stories.json); nothing carries a
-  // save here to them yet, so the preview says so instead of implying it.
-  var SYNC_NOTE = '<p class="cst-dim">These pages read their own published copy of the stories. A save here does not change them yet.</p>';
+  // The pages read their own published copy of the stories (scripts/innovation_showcase/stories.json). The Stories sync
+  // workflow (scripts/stories_sync.py, S804) carries a Published record there; until it runs, a save changes the record only.
+  var SYNC_NOTE = '<p class="cst-dim">These pages read their own published copy of the stories. A story set to Published reaches them the next time the Stories sync runs; Hidden takes it off.</p>';
   function refreshPreview(later) {
     if (pvTimer) { window.clearTimeout(pvTimer); pvTimer = null; }
     var go = function () { var el = document.getElementById("cst-prev"); if (el && state.draft) { el.innerHTML = previewHtml(state.draft); fitPreviews(); } };

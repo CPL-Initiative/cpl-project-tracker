@@ -242,5 +242,30 @@ wl = json.load(open(os.path.join(ROOT, "kb", "exhibit_subject_out", "worklist.js
 check(isinstance(wl.get("no_subject"), int) and all("why" in i for i in wl["items"]),
       "the committed worklist carries its count and a reason per credential")
 
+# ── course_code: the whole local prefix (COBIx root-cause fix of Sam's Dec 13, 2026 nosubj rulings) ──
+for course, want in (("Construction Technology (CNSTR) 110", "CNSTR"), ("Construction (CNSTR) 105", "CNSTR"),
+                     ("REF A/C 100", "REF A/C"), ("SWM TEK102", "SWM TEK"), ("DRAFT   062", "DRAFT"),
+                     ("AUTO G160", "AUTO"), ("CIS101", "CIS"), ("ENGL C1000", "ENGL"), ("EMS 82.5", "EMS"),
+                     ("MATH", "MATH"), ("CPL (A2)", "CPL (A2)")):
+    check(F.course_code(course) == want, "course_code(%r) is %r (got %r)" % (course, want, F.course_code(course)))
+check(F.course_codes("REF A/C 100") == ["REF A/C", "REF"] and F.course_codes("AUTO G160") == ["AUTO"]
+      and F.course_codes("CPL (A2)") == ["CPL (A2)", "CPL"],
+      "course_codes tries the whole code first, then the first word when it differs")
+_ref = F.Reference({"AP": "Photography", "REFAC": "Air Conditioning, Refrigeration, Heating"},
+                   {"Photography": {"canonical_subj4": "PHOT"},
+                    "Air Conditioning, Refrigeration, Heating": {"canonical_subj4": "HVAC"}})
+_t = {"ut": "Fallback Title"}
+_inp = {"adoption": {"Fallback Title": {"a": {"1": [0, [["AP Credit ARH", 3]]], "2": [0, [["REF A/C 100", 3]]],
+                                             "3": [0, [["REF A/C 161", 3]]]}}},
+        "cert_links": {}, "families": {}}
+_d = F.decide(_t, _inp, _ref)
+check(_d.get("votes") == {"PHOT": 1, "HVAC": 2},
+      "a code that resolved by its first word still resolves (AP), and the whole code resolves (REF A/C)")
+_smap = json.load(open(os.path.join(ROOT, "kb", "reference", "subject_discipline_map.json"), encoding="utf-8"))["map"]
+check(all(_smap.get(k) == v for k, v in (("REFAC", "Air Conditioning, Refrigeration, Heating"), ("CRPNTRY", "Carpentry"),
+                                         ("DRAFT", "Drafting/CADD"), ("CNSTR", "Construction Technology"),
+                                         ("SWMTEK", "Environmental Technologies"))),
+      "the subject map carries Sam's Dec 13 local prefixes (normalized keys)")
+
 print("\n%d checks, %d failed" % (count[0], len(fails)))
 sys.exit(1 if fails else 0)

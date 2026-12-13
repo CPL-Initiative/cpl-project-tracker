@@ -1,2 +1,2 @@
-host=san_mateo
-run=2026-12-13T18:42Z S803n College of San Mateo, first outline load (#4449, #4730; read 49139639721, 2 parts, 418 of 418 outlines answered 200; dry run exactly 820 rows, SLO and objective, 4,213 items; 5 skipped with their reasons: DANC 390, DRAF 113, GEOL 100, OCEN 101, PALN 111; insert-only; 0 live rows for the college at 18:00Z; 139 objective rows flagged objectives_same_as_slos)
+host=sierra
+run=2026-12-13T18:50Z S803n Sierra College, first outline load (#4449; read 49139636265, 2 parts, 769 of 769 outline pages answered 200; dry run exactly 1,446 rows, SLO and objective, 13,308 items; 12 skipped as empty frames (the page prints a title and no outline); insert-only; 0 live rows for the college at 18:00Z; every row flagged source_sierra_outline_page at confidence 70; objectives_unparsed on 68)

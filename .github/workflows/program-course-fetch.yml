@@ -23,6 +23,14 @@ on:
         description: 'Commit the results to main (true/false). First runs: leave false and inspect the artifact.'
         required: false
         default: 'false'
+      colleges:
+        description: 'Comma list of colleges to fetch instead of the first N (value, or text; a|b tries a then b). Blank = first N.'
+        required: false
+        default: ''
+      compare_run:
+        description: 'A run id whose artifact to compare with the July file instead of fetching (no Data Mart request). Blank = fetch.'
+        required: false
+        default: ''
   # Weekly cron — COMMENTED OUT until the first manual dispatch confirms the
   # Playwright selectors against the live page. Uncomment (one line) once a
   # dispatch run has succeeded, and it will keep the files fresh automatically.
@@ -38,6 +46,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: read
     steps:
       - name: Checkout repo
         uses: actions/checkout@v7
@@ -53,16 +62,36 @@ jobs:
           bash scripts/install_browser.sh
 
       - name: Fetch Program-Course + Program files (all colleges)
+        if: github.event.inputs.compare_run == ''
         env:
           MCF_LIMIT: ${{ github.event.inputs.limit }}
           MCF_DELAY_MS: '1200'
+          MCF_COLLEGES: ${{ github.event.inputs.colleges }}
         run: python3 kb/_fetch_program_course_files.py
 
+      # The Data Mart and the artifact host may be out of a session's reach, so the comparison with the July
+      # file runs here and prints to the log and the step summary (S803n). Reads only; writes no table.
+      # Compare-only (S803n): read an earlier run's fetch, with no request to the Data Mart.
+      - name: Download an earlier run's fetch (compare_run)
+        if: github.event.inputs.compare_run != ''
+        uses: actions/download-artifact@v8
+        with:
+          name: coci-program-course-files
+          path: kb
+          run-id: ${{ github.event.inputs.compare_run }}
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+
+      - name: Compare with the July file (what a refresh unlocks)
+        if: always()
+        run: python3 kb/_program_course_file_sample_compare.py --summary "$GITHUB_STEP_SUMMARY"
+
       - name: Assemble the program -> course graph
+        if: github.event.inputs.compare_run == ''
         run: python3 kb/_build_program_course_graph.py
 
       - name: Upload CSVs + graph as run artifacts (always, for inspection)
-        if: always()
+        if: always() && github.event.inputs.compare_run == ''
         uses: actions/upload-artifact@v7
         with:
           name: coci-program-course-files
@@ -85,7 +114,7 @@ jobs:
 
       - name: Commit results to main
         if: >
-          steps.sanity.outputs.ok == 'true' &&
+          steps.sanity.outputs.ok == 'true' && github.event.inputs.compare_run == '' &&
           (github.event_name == 'schedule' || github.event.inputs.commit == 'true')
         run: |
           git config user.name "github-actions[bot]"

@@ -4,7 +4,8 @@
 No network. What it guards, each a way the Colleges and catalogs card could mislead:
   (1) over the frozen rows of December 6 (tests/fixtures/catalog_coverage_2026-12-06.json, from the committed
       commons_data.json live block and the live gap census on main; no college set-aside in them), the headline
-      reads 110,221 of 218,036 (51%), field by field: programs 17,982 of 20,282, program outcomes 14,827 of 20,282,
+      reads 110,221 of 215,736, field by field: programs 17,982 of 17,982 with a tail of 2,300 set aside (Sam,
+      2026-12-13; 218,036 and 20,282 before it, which (8) still reads with the rule off), program outcomes 14,827 of 20,282,
       course SLOs 41,868 of 88,736, course objectives 35,544 of 88,736, and its split (Sam, 2026-12-09);
   (2) the five weakest colleges, weakest first, are those of that day;
   (3) the college rows sum back to the headline, with no statewide-only line;
@@ -12,6 +13,9 @@ No network. What it guards, each a way the Colleges and catalogs card could misl
   (5) without a live census the programs field and the headline read null (TBA), never a zero;
   (6) a program set aside, college to confirm (Sam, 2026-12-09, #4478), leaves its college's programs and program
       outcomes needed, from the census's set_aside block or, before it, from the rounds' letters A and D;
+  (8) the tail (Sam, 2026-12-13: "Re-base the Collect headline target to 88.9% collected with gaps noted and the tail
+      set aside"): a college's programs needed is what it has collected, its tail is counted beside it, program
+      outcomes keep their target, and with the rule off the December 9 target comes back;
   (7) the builder files the block in commons_data.json from this tree's files, and its figures agree with the
       live census beside it (its passing and collected with gaps).
 
@@ -42,14 +46,14 @@ B = CC.block(rows, F["connected"], F["colleges"])
 S = B["statewide"]
 
 # (1)
-check("(1) the headline reads 110,221 of 218,036 (no typed COCI-only subtraction)", (S["collected"], S["needed"]) == (110221, 218036), (S["collected"], S["needed"]))
+check("(1) the headline reads 110,221 of 215,736 (no typed COCI-only subtraction; the tail of 2,300 set aside)", (S["collected"], S["needed"]) == (110221, 215736), (S["collected"], S["needed"]))
 check("(1) 51 percent", round(100 * S["collected"] / S["needed"]) == 51, S["share"])
-want = {"programs": (17982, 20282), "plos": (14827, 20282), "slos": (41868, 88736), "objectives": (35544, 88736)}
+want = {"programs": (17982, 17982), "plos": (14827, 20282), "slos": (41868, 88736), "objectives": (35544, 88736)}
 got = {k: (S["fields"][k]["collected"], S["fields"][k]["needed"]) for k in CC.FIELDS}
 check("(1) the four fields", got == want, got)
 check("(1) 118 of 118 colleges connected", (S["connected"], S["colleges"]) == (118, 118), (S["connected"], S["colleges"]))
 check("(1) the split: catalog items and course outline items (Sam, 2026-12-09)",
-      S["split"] == {"catalog": {"needed": 40564, "collected": 32809}, "outlines": {"needed": 177472, "collected": 77412}}, S["split"])
+      S["split"] == {"catalog": {"needed": 38264, "collected": 32809}, "outlines": {"needed": 177472, "collected": 77412}}, S["split"])
 
 # (2)
 five = [c["name"] for c in B["colleges"][:5]]
@@ -92,6 +96,22 @@ S6 = CC.block([one] + rows[1:])["statewide"]
 check("(6) statewide carries the set-aside count, and the rows still sum to the headline",
       S6["set_aside"] == 5 and S6["fields"]["programs"]["set_aside"] == 5
       and S6["needed"] == S["needed"] - 10, (S6["set_aside"], S6["needed"]))
+# (8) the tail set aside (Sam, 2026-12-13, r-collect-tail-set-aside-sam-2026-12-13)
+check("(8) statewide: the tail is 2,300, the programs still listed by the census, and active = needed + set aside + tail",
+      S["tail"] == 2300 and S["fields"]["programs"]["tail"] == 2300 and S["tail_ruling"] == CC.TAIL_RULING
+      and sum(r["active"] for r in rows) == S["fields"]["programs"]["needed"] + S["set_aside"] + S["tail"], S.get("tail"))
+check("(8) each college's programs needed is what it collected, and its tail is its census gap",
+      all(c["fields"]["programs"]["needed"] == c["fields"]["programs"]["collected"] for c in B["colleges"])
+      and sum(c["fields"]["programs"]["tail"] for c in B["colleges"]) == 2300)
+check("(8) program outcomes keep their target: Active programs less those set aside, college to confirm",
+      S["fields"]["plos"]["needed"] == sum(r["active"] for r in rows) - S["set_aside"])
+check("(8) no share is typed in: the source holds no 88.9", "88.9" not in open(os.path.join(ROOT, "kb", "_catalog_coverage.py"), encoding="utf-8").read().split("TAIL_SET_ASIDE = True")[1])
+CC.TAIL_SET_ASIDE = False
+S8 = CC.block(rows)["statewide"]
+CC.TAIL_SET_ASIDE = True
+check("(8) with the rule off the December 9 target comes back: 110,221 of 218,036, programs 17,982 of 20,282",
+      (S8["collected"], S8["needed"]) == (110221, 218036) and S8["fields"]["programs"]["needed"] == 20282
+      and S8["tail"] == 0 and S8["tail_ruling"] is None, (S8["needed"], S8["tail"]))
 src = open(os.path.join(ROOT, "kb", "_catalog_coverage.py"), encoding="utf-8").read()
 check("(6) no typed COCI-only constant is read or restated", "PROGRAM_RECORDS_JS" not in src and "def coci_only" not in src)
 cols = [{"id": 1, "name": "A College", "slug": "a"}, {"id": 2, "name": "B College", "slug": "b"}]
@@ -130,6 +150,8 @@ if cc.get("basis") == "live":
     check("(7) the set-aside leaves the programs needed", cs["fields"]["programs"]["needed"]
           == sum(x["fields"]["programs"]["needed"] + x["fields"]["programs"]["set_aside"] for x in cc["colleges"]) - cs["set_aside"]
           and isinstance(cs["set_aside"], int) and cs["set_aside"] > 0, cs["set_aside"])
+    check("(7) the tail is the census's gap, and the programs target is what is collected",
+          cs["tail"] == lc["gap"] and pf["needed"] == pf["collected"] == chk[0] + chk[1], (cs.get("tail"), lc["gap"], pf))
     check("(7) connected is the colleges with a collected catalog", cs["connected"] == d["statewide"]["harvested"])
 
 print("\n%d failed" % len(fails) if fails else "\nall passed")
