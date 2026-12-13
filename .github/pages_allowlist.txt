@@ -95,6 +95,8 @@ withhold kb/*_fold
 withhold kb/*_out
 # The #4519 retire receipt (removed title entries and repointed listing rows); kb/retired_titles.py reads it, no page does.
 withhold kb/stale_title_retires
+# The story logo sources (S803); scripts/story_logos_file.py reads them, no page does.
+withhold kb/stories
 withhold kb/subj4_*
 withhold kb/subject_title_hunt
 # Audit provenance: only the slim latest.json summaries are served.

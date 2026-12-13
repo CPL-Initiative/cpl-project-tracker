@@ -1,0 +1,85 @@
+{
+ "_about": "College logos for My CPL Stories, from each college's MAP CPL landing page (map.rccd.edu/cpl-student-portal/<portal>, which serves cpldashboardcccco.azurewebsites.net/<portal>). LogoUrl comes from that page's /api/ui-settings/<portal>; the image is served from the MAP platform host. Sam, 2026-12-13: \"the college logos are on the map cpl landing pages\". Read S803, 2026-12-13.",
+ "_source_host": "https://mappingarticulatedpathways.azurewebsites.net",
+ "_not_filed": {
+  "Cerritos College": "its landing page has no settings record (/api/ui-settings answers Data not found), so no logo is named",
+  "San Bernardino Valley College": "its landing page shows a 2024 MAP College of the Year award graphic in the logo slot, not the college's logo; upload one by hand in the tab"
+ },
+ "_off_the_tab_list": {
+  "Barstow College": "the story row (seed S801) says Barstow College; the tab's crosswalk list says Barstow Community College, so the logo is filed under the name the story carries and the tab looks up (barstow-college). Lane follow-up: one name for the college."
+ },
+ "logos": [
+  {
+   "college": "Bakersfield College",
+   "portal": "Bakersfieldcollege",
+   "college_id": 20,
+   "logo_url": "/Common/images/college-logos/BC-H-Signature-sRGB.png"
+  },
+  {
+   "college": "Barstow College",
+   "portal": "BC",
+   "college_id": 10,
+   "logo_url": "/Common/images/college-logos/Barstow College Logo.jpg"
+  },
+  {
+   "college": "Cabrillo College",
+   "portal": "CABC",
+   "college_id": 23,
+   "logo_url": "/Common/images/college-logos/CabrilloLogo-DarkBlueRGB-2ptStroke.png"
+  },
+  {
+   "college": "Chaffey College",
+   "portal": "CHC",
+   "college_id": 9,
+   "logo_url": "/Common/images/college-logos/Chaffey LOGO.jpg"
+  },
+  {
+   "college": "Citrus College",
+   "portal": "CITR",
+   "college_id": 29,
+   "logo_url": "/Common/images/college-logos/Citrus College Logo – Horizontal.png"
+  },
+  {
+   "college": "Moreno Valley College",
+   "portal": "morenovalley",
+   "college_id": 3,
+   "logo_url": "/Common/images/college-logos/MVC Logo TEAL-Transparent.png"
+  },
+  {
+   "college": "Norco College",
+   "portal": "norcocollege",
+   "college_id": 1,
+   "logo_url": "/Common/images/college-logos/norco.gif"
+  },
+  {
+   "college": "Rio Hondo College",
+   "portal": "RIOC",
+   "college_id": 94,
+   "logo_url": "/Common/images/college-logos/RioHondo Seal Dark.png"
+  },
+  {
+   "college": "Riverside City College",
+   "portal": "RCC",
+   "college_id": 2,
+   "logo_url": "/Common/images/college-logos/Image20241028104900.png"
+  },
+  {
+   "college": "San Diego Miramar College",
+   "portal": "SDMIRA",
+   "college_id": 98,
+   "logo_url": "/Common/images/college-logos/Miramar-District_Horizontal_Full_Color.png"
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "portal": "SRJC",
+   "college_id": 104,
+   "logo_url": "/Common/images/college-logos/srjc.jpg"
+  },
+  {
+   "college": "West Los Angeles College",
+   "portal": "WLAC",
+   "college_id": 115,
+   "logo_url": "/Common/images/college-logos/wlac2.jpg"
+  }
+ ]
+}
