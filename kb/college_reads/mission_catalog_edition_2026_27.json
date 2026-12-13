@@ -1,0 +1,32 @@
+{
+ "_readme": "S803n, the 08:12Z firing of 2026-12-13, for hunt row hunt-programs-mission-2026-27. Mission College's saved catalog address carries 24-25 in its path, and capture 47280882512 (2026-12-04) found it serving programs revised for fall 2026 (page addresses ending -2026fa). Whether a separate 2026-27 address exists was unchecked: the session container cannot reach either Mission host. One load of each page; a refusal is recorded and not retried another way.",
+ "college": "Mission College",
+ "questions": {
+  "edition": "Which catalog year the saved address (24-25 in its path) prints, and whether mission.elumenapp.com serves a separate 2026-27 or 2025-26 catalog."
+ },
+ "keywords": [
+  "20[0-9][0-9] ?[-–] ?20?[0-9][0-9]",
+  "[Cc]atalog",
+  "[Aa]ddend",
+  "[Ee]ffective",
+  "404",
+  "[Nn]ot [Ff]ound"
+ ],
+ "pages": [
+  {
+   "answers": ["edition"],
+   "url": "https://mission.elumenapp.com/catalog/24-25/cataloghome",
+   "links": "catalog|2[4-7]-2[5-8]|20[0-9][0-9]"
+  },
+  {
+   "answers": ["edition"],
+   "url": "https://mission.elumenapp.com/catalog/26-27/cataloghome",
+   "links": "catalog|2[4-7]-2[5-8]|20[0-9][0-9]"
+  },
+  {
+   "answers": ["edition"],
+   "url": "https://mission.elumenapp.com/catalog/25-26/cataloghome",
+   "links": "catalog|2[4-7]-2[5-8]|20[0-9][0-9]"
+  }
+ ]
+}
