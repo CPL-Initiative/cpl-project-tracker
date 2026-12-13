@@ -252,3 +252,73 @@ configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 08:12-09:08
 outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 1, updated 3, dropped 1.
 
 Let go: no PR subscription, check-in or artifact watch was taken. The queue lock is released at the end.
+
+### The 09:12Z firing (1:12 AM PT, Dec 13)
+
+The night's third firing. The queue lock was free and no pull request was open: #4705 had merged at 09:11Z. The one
+run in flight was the firing before's own Merritt capture, so this ran as S803n again. The dashboard run was not this
+firing's (two good runs dated Dec 13 UTC).
+
+Mode: single (0 PRs to land, 0 filed reads waiting, 159 of 186 hunt rows due, 1 rotation capture in flight; the
+outline queue behind Sam's Dec 10 reader hold). One session: no lane had 25 programs ready to read.
+
+**Rereads by district, oldest read first: five more free captures, seven colleges read tonight.** A live read at
+09:13Z of each college's newest `loaded_at` named the next in line; each capture ran with `extract=0`, $0.
+
+| College | Capture | Pages answered | Kept | Listed to read |
+|---|---|---|---|---|
+| Merritt | 49086069096 | 178 of 178 | 81 | 0 |
+| Cañada | 49091461036 | the catalog PDF | 70 | 0 |
+| Imperial Valley | 49091471712 | 133 of 133 | 124 | 0 |
+| Oxnard | 49091466597 | 244 of 244 | 118 | 0 |
+| College of the Siskiyous | 49092875320 | 85 of 85 | 73 | 1 |
+| Berkeley City | 49092870117 | 96 of 96 | 69 | 21 |
+
+The four that list nothing rank lower in the rotation; none leaves it. Their previews name programs no page prints
+(Cañada 5, Imperial Valley 9, Oxnard 4); those stay with the matcher rows already open.
+
+**College of the Siskiyous: 1 program inserted, live.** The capture's title-and-award lookup found 40178 Law
+Enforcement Academy Training (Certificate of Achievement) on its own page; it had no live row. Paid read 49095053113
+(`sources_from=49092875320`, `only=40178`, $0.05, 0 errors) filed three courses and 30.5 to 41 units, equal to the
+printed total; the state lists no course for it, so the record carries `no_state_course_list`. Load 49095189643
+(add-only) inserted 1. Live SELECT at 09:55Z: 74 rows at the college, 40178 unchecked on the read; the table holds
+19,422 rows. **#4706** (high-risk by its record paths) carries the record, the receipt with its live read and undo,
+and the rebuilt ladders file for the college.
+
+**Berkeley City: the read of 21 is sent and not loaded.** Paid read 49096388993 (staged from the capture, `only=` the
+21, each covering no less of its list than its filed record) finished at 10:09Z: 21 calls, $1.44, 0 errors. No
+keep-better, load or reread ran. A live read at 10:06Z shows 20 of the 21 with a row, none checked, so they are rereads;
+37808 ESOL Composition Skills is new. Live 37797 Research Skills carries `no_hours_read` and a confidence, so its
+filed record is restored before keep-better and its reread is not sent. The next firing reads the summary, runs
+keep-better, loads 37808, opens the land PR and sends the reread (`force=49096388993`). The records stay on
+`claude/s803n-read-berkeley-city`.
+
+**Steps 6, 7 and 9, read live at 09:16Z:** as the 06:43Z read left them. Module 3.1 still reads *requested* with its
+second draft; no to-do was marked done since Dec 12.
+
+**Not run:** the page finder (exhausted at the clean cohort until a reader change), any outline run (Sam's Dec 10
+reader hold; the queue again offers City College of San Francisco's reread on the Nov 20 index), the credential watch
+(run at 06:12Z) and 157 of the 159 hunt rechecks due.
+
+#### Hunt rows (09:12Z firing)
+
+| Row | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-programs-berkeley-city-read-filed-not-loaded-s803n` (new) | read 49096388993 of 21 sent, not loaded; 37797's reread held | The CPL queue (nightly) | Dec 14 |
+| `hunt-programs-rotation-captures-merritt-columbia-s803n` | seven colleges captured; four list nothing; the next five named | The CPL queue (nightly) | Dec 14 |
+| `hunt-collect-rechecks-due-dec-9-not-run` | 2 of 159 due rows rechecked | The CPL queue (nightly) | Dec 14 |
+
+Memory, for the next checkpoint's migration: `m-collection-s803n-3`: "S803n night, 09:12Z firing of Dec 13: the
+reread rotation sent free captures to Cañada, Oxnard, Imperial Valley, Siskiyous and Berkeley City and read
+Merritt's; four list nothing. Siskiyous 40178 read (49095053113, $0.05) and loaded (49095189643; 74 rows, 19,422 in
+the table; #4706). Berkeley City's read of 21 (49096388993, $1.44, 0 errors) filed, not loaded."
+`p-rotation-capture-finds-lookup-programs-s803n`: "A free rotation capture on a college not read since October can
+list a program the title-and-award lookup now finds (Siskiyous 40178, Berkeley City 37808): read `would_extract`
+even where every filed record is kept."
+
+Mode: single (0 PRs to land, 159 hunt rows due, 5 rotation captures sent). Serving model: not measured: no
+get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $1.49 paid reads (Siskiyous $0.05, Berkeley
+City $1.44); 09:12-10:20 UTC. Collected: 1/0 rows; outline rows 0. Substantive PRs merged: 0.
+Waiting on COBIx: #4706 @ 4ca10176. Hunt rows added: 1, updated 2.
+
+Let go: no PR subscription, check-in or artifact watch was taken. The queue lock is released at the end.
