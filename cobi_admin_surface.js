@@ -14,8 +14,7 @@ window.COBI_ADMIN_SURFACE = {
   "unmeasured": [
     "activities-projects",
     "military-partnerships",
-    "exhibit-adoption",
-    "cpl-stories"
+    "exhibit-adoption"
   ],
   "tabs": {
     "activities-projects": {
@@ -750,11 +749,15 @@ window.COBI_ADMIN_SURFACE = {
       "measured": true
     },
     "cpl-stories": {
-      "modules": [],
-      "reads": [],
+      "modules": [
+        "cpl_stories.js"
+      ],
+      "reads": [
+        "cpl_stories"
+      ],
       "writes": [],
       "rpcs": [],
-      "measured": false
+      "measured": true
     },
     "first-light": {
       "modules": [
