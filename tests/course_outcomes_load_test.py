@@ -635,6 +635,23 @@ def _():
     assert others and not [r for r in others if "objectives_only_slo_link" in (r.get("flags") or [])]
 
 
+@check("an objective row whose list repeats the SLOs loads flagged objectives_same_as_slos; the SLO row does not (San Mateo)")
+def _():
+    paths = sorted(glob.glob(os.path.join(ROOT, "kb", "course_outcomes", "san_mateo", "read_49139639721_p*of2.json")))
+    assert len(paths) == 2, paths
+    same = {p["code"] for path in paths for p in json.load(open(path, encoding="utf-8"))["rows"]
+            if p.get("objectives_same_as_slos") is True}
+    assert len(same) == 139, len(same)
+    rows, _ = load.rows_from(paths, "san_mateo")
+    flagged = [r for r in rows if load.SAME_AS_SLOS in (r.get("flags") or [])]
+    assert flagged and {r["kind"] for r in flagged} == {"objective"}, {r["kind"] for r in flagged}
+    assert {r["course_code"] for r in flagged} <= same
+    loaded_obj = {r["course_code"] for r in rows if r["kind"] == "objective"}
+    assert {r["course_code"] for r in flagged} == same & loaded_obj, "every loaded objective row of a repeating outline is flagged"
+    assert not [r for r in rows if r["kind"] == "slo" and load.SAME_AS_SLOS in (r.get("flags") or [])]
+    assert all("source_san_mateo_outline_pdf" in (r.get("flags") or []) and r.get("confidence") == 60 for r in rows)
+
+
 def main():
     failed = 0
     for i, (name, fn) in enumerate(checks, 1):

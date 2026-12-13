@@ -84,39 +84,12 @@
    "slugs": "clovis_community"
   },
   {
-   "path": "kb/course_outcomes/san_mateo/read_49139639721_p1of2.json",
-   "at": "2026-12-13T17:40:09Z",
-   "wanted": 418,
-   "slice": 209,
-   "trial": false,
-   "branch": "claude/slo-college_of_san_mateo",
-   "slugs": "college_of_san_mateo"
-  },
-  {
-   "path": "kb/course_outcomes/san_mateo/read_49139639721_p2of2.json",
-   "at": "2026-12-13T17:52:39Z",
-   "wanted": 418,
-   "slice": 209,
-   "trial": false,
-   "branch": "claude/slo-college_of_san_mateo",
-   "slugs": "college_of_san_mateo"
-  },
-  {
    "path": "kb/course_outcomes/trial_48627858195/read.json",
    "at": "2026-12-10T19:28:39Z",
    "wanted": 406,
    "slice": 12,
    "trial": true,
    "branch": "claude/s791-trial-san-mateo",
-   "slugs": "college_of_san_mateo"
-  },
-  {
-   "path": "kb/course_outcomes/trial_49136703720/read.json",
-   "at": "2026-12-13T17:04:09Z",
-   "wanted": 418,
-   "slice": 12,
-   "trial": true,
-   "branch": "claude/slo-college_of_san_mateo",
    "slugs": "college_of_san_mateo"
   },
   {
@@ -129,39 +102,12 @@
    "slugs": "cuyamaca"
   },
   {
-   "path": "kb/course_outcomes/sierra/read_49139636265_p1of2.json",
-   "at": "2026-12-13T17:47:38Z",
-   "wanted": 769,
-   "slice": 385,
-   "trial": false,
-   "branch": "claude/slo-sierra",
-   "slugs": "sierra"
-  },
-  {
-   "path": "kb/course_outcomes/sierra/read_49139636265_p2of2.json",
-   "at": "2026-12-13T18:19:51Z",
-   "wanted": 769,
-   "slice": 384,
-   "trial": false,
-   "branch": "claude/slo-sierra",
-   "slugs": "sierra"
-  },
-  {
    "path": "kb/course_outcomes/trial_48627014345/read.json",
    "at": "2026-12-10T19:24:29Z",
    "wanted": 758,
    "slice": 12,
    "trial": true,
    "branch": "claude/s791-trial-sierra",
-   "slugs": "sierra"
-  },
-  {
-   "path": "kb/course_outcomes/trial_49136699898/read.json",
-   "at": "2026-12-13T17:07:04Z",
-   "wanted": 769,
-   "slice": 12,
-   "trial": true,
-   "branch": "claude/slo-sierra",
    "slugs": "sierra"
   }
  ],

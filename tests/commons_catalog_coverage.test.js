@@ -148,18 +148,26 @@ const card = (d, k) => d.querySelector('.cmf-card[data-key="' + k + '"]');
 
   /* (C6) the tail set aside (Sam, 2026-12-13, r-collect-tail-set-aside-sam-2026-12-13): a headline day that carries
      the census's gap as its tail puts the programs at their target, with the share computed and the tail named. */
+  /* The rule is tested with its switch on, whatever the committed position: the switch went off on 2026-12-13 (S803n,
+     a fixes-main change) because six page checks assume programs are left once the census wrote the tail; it goes
+     back on with those checks reading a met target. */
+  const PRG_SRC = fs.readFileSync("commons_program_records.js", "utf8");
+  check("(C6) the committed switch is a plain true or false on one line", /^  var TAIL_SET_ASIDE = (true|false);$/m.test(PRG_SRC));
+  const ON = SCRIPTS.map((s) => (s === PRG_SRC ? s.replace(/^  var TAIL_SET_ASIDE = (true|false);$/m, "  var TAIL_SET_ASIDE = true;") : s));
+  const loadOn = (hash, files) => { const keep = SCRIPTS.slice(); SCRIPTS.splice(0, SCRIPTS.length, ...ON); try { return load(hash, files); } finally { SCRIPTS.splice(0, SCRIPTS.length, ...keep); } };
   const PRt = clone(PR), lastT = PRt.headline[PRt.headline.length - 1];
   Object.assign(lastT, { active: 20282, complete: 15795, gaps_noted: 2234, set_aside: 163, tail: 2090 });
-  const Rt = x.w.CPL_PROGRAM_RECORDS.compute(PRt);
+  const xo = loadOn("#commons", { [DATA_PATH]: dataWith(COV), [PR_PATH]: PRt });
+  const Rt = xo.w.CPL_PROGRAM_RECORDS.compute(PRt);
   check("(C6) ⭐ the target is Active less the set-aside less the tail: 18,029, nothing left, 88.9% collected",
     Rt.target === 18029 && Rt.left === 0 && Rt.tail === 2090 && (Math.round(Rt.share * 1000) / 10).toFixed(1) === "88.9", JSON.stringify([Rt.target, Rt.left, Rt.tail, Rt.share]));
   const noTail = clone(PRt); delete noTail.headline[noTail.headline.length - 1].tail;
-  const Rn = x.w.CPL_PROGRAM_RECORDS.compute(noTail);
+  const Rn = xo.w.CPL_PROGRAM_RECORDS.compute(noTail);
   check("(C6) a day with no tail keeps the December 9 target: 20,119, with 2,090 left",
     Rn.target === 20119 && Rn.left === 2090 && Rn.tail === 0, JSON.stringify([Rn.target, Rn.left]));
   const src = fs.readFileSync("commons_program_records.js", "utf8") + fs.readFileSync("commons_front.js", "utf8");
   check("(C6) ⭐ no share is typed in: neither file holds 88.9", !/88\.9/.test(src));
-  const v = load("#commons", { [DATA_PATH]: dataWith(COV), [PR_PATH]: PRt });
+  const v = xo;
   await v.M.boot(); await settle();
   const pageT = txt(v.d.body);
   check("(C6) ⭐ the page says the programs are at their target, with the share and the tail",
