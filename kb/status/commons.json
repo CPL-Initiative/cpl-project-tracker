@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-13T06:55:40Z",
+ "written_at": "2026-12-13T07:36:55Z",
  "rows": [
   {
    "key": "requirements",
@@ -15,7 +15,7 @@
    "status_file": "kb/status/program-requirements.json",
    "pair": [
     {
-     "n": 15786,
+     "n": 15787,
      "of": 20282,
      "words": "complete at 118 colleges",
      "open": "#program-requirements/list"
@@ -33,7 +33,7 @@
      "open": "#program-requirements/list/fail"
     },
     {
-     "n": 2419,
+     "n": 2418,
      "words": "active programs with no record yet",
      "owner": "the harvest",
      "carry": "routine",
@@ -60,10 +60,10 @@
    },
    "facts": {
     "active": 20282,
-    "complete": 15786,
+    "complete": 15787,
     "failing": 2077,
-    "unread": 2419,
-    "records": 19478,
+    "unread": 2418,
+    "records": 19479,
     "colleges": 118,
     "outside_active": 1615,
     "confirmed": 33,
@@ -355,7 +355,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-12T13:39:24Z",
+    "at": "2026-12-12T14:31:12Z",
     "every_hours": null
    },
    "facts": {
@@ -517,7 +517,7 @@
    ],
    "pair": [
     {
-     "n": 7489,
+     "n": 7490,
      "of": null,
      "words": "credentials from 1,503 issuers",
      "open": "#exhibits"
@@ -527,12 +527,12 @@
     "issuer-published"
    ],
    "facts": {
-    "credentials": 7489,
+    "credentials": 7490,
     "issuers": 1503,
     "in_map": 220,
     "articulated": 171,
-    "with_issuer_skills": 221,
-    "tech_giant": 566,
+    "with_issuer_skills": 223,
+    "tech_giant": 567,
     "with_ctid": 51
    },
    "machine": {
@@ -672,7 +672,7 @@
    "links": [],
    "pair": [
     {
-     "n": 221,
+     "n": 223,
      "of": null,
      "words": "credentials list their issuer's skills so far",
      "open": null
@@ -682,7 +682,7 @@
     "issuer-published"
    ],
    "facts": {
-    "with_issuer_skills": 221
+    "with_issuer_skills": 223
    },
    "machine": {
     "what": "the credential watch's catalog",
@@ -810,7 +810,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 2419,
+    "n": 2418,
     "words": "active programs with no record yet",
     "owner": "the harvest",
     "open": "#program-requirements/list/unread"

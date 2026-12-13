@@ -2,16 +2,16 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 307,
-  "frees": 31496,
+  "rows": 308,
+  "frees": 30785,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 6,
-   "courses": 31496,
+   "courses": 30785,
    "credentials": 881,
-   "other": 4748,
-   "programs": 2325
+   "other": 4755,
+   "programs": 2285
   },
   "kinds": {
    "cr_map_cr_id": {
@@ -34,10 +34,6 @@
     "rows": 8,
     "frees": 5112
    },
-   "outline_reread": {
-    "rows": 54,
-    "frees": 8379
-   },
    "credentials_review": {
     "rows": 8,
     "frees": 1517
@@ -45,6 +41,10 @@
    "outline_reader_not_run": {
     "rows": 1,
     "frees": 699
+   },
+   "outline_reread": {
+    "rows": 54,
+    "frees": 7668
    },
    "outline_verdict": {
     "rows": 1,
@@ -74,13 +74,13 @@
     "rows": 1,
     "frees": 189
    },
+   "rechecks_not_run": {
+    "rows": 3,
+    "frees": 186
+   },
    "reader_build_item": {
     "rows": 1,
     "frees": 151
-   },
-   "rechecks_not_run": {
-    "rows": 3,
-    "frees": 174
    },
    "programs_item1_pin_untried": {
     "rows": 4,
@@ -121,10 +121,6 @@
    "programs_filed_not_live": {
     "rows": 3,
     "frees": 77
-   },
-   "unlanded_branch": {
-    "rows": 2,
-    "frees": 55
    },
    "programs_item1_page_not_found": {
     "rows": 18,
@@ -174,13 +170,13 @@
     "rows": 1,
     "frees": 18
    },
-   "programs_capture_short": {
-    "rows": 1,
-    "frees": 17
-   },
    "programs_named_holds": {
     "rows": 1,
     "frees": 17
+   },
+   "unlanded_branch": {
+    "rows": 2,
+    "frees": 15
    },
    "programs_item1_pin_no_text": {
     "rows": 3,
@@ -197,6 +193,10 @@
    "programs_item1_weak_heading": {
     "rows": 1,
     "frees": 11
+   },
+   "programs_capture_short": {
+    "rows": 1,
+    "frees": 10
    },
    "programs_blocked_site": {
     "rows": 3,
@@ -263,6 +263,10 @@
     "frees": 3
    },
    "programs_item1_loader_skip": {
+    "rows": 1,
+    "frees": 2
+   },
+   "programs_reread_held": {
     "rows": 1,
     "frees": 2
    },
@@ -783,33 +787,6 @@
     "No source"
    ],
    "key": "outline_source_found|Sierra College"
-  },
-  {
-   "kind": "outline_reread",
-   "college": "Cuyamaca College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "no SLO is on an Active-program course yet (a load receipt names it), and the census found no course outline system",
-   "found_on": "2026-12-06",
-   "frees": {
-    "n": 717,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-13",
-   "owner": "COBI (the source hunt)",
-   "pillar": "Collect",
-   "examples": [
-    "ANTH 120",
-    "ANTH 140",
-    "ANTH C1001"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_reread|Cuyamaca College"
   },
   {
    "kind": "outline_source",
@@ -2120,6 +2097,36 @@
    "note": "suggested owner in the Programs check: Sky fix 4c (routed, not landed)"
   },
   {
+   "area": "programs",
+   "id": "hunt-collect-rechecks-due-dec-9-not-run",
+   "key": "hunt-collect-rechecks-due-dec-9-not-run",
+   "kind": "rechecks_not_run",
+   "college": "Statewide",
+   "source": "kb/reference/area_hunt_seeds.json at the 06:12Z firing of 2026-12-09",
+   "reason": "151 hunt rows carried a recheck date of Dec 9 or earlier at the start of the 06:12Z firing (exhibits 80, programs 34, courses 17, credentials 8, skyview 4, subjects 3, common CRs 2, library 2, sign-in 1). The firing rechecked none of them: outcome not recorded. Library briefs, Exhibits-tab rules, re-analysis and credential requests (steps 6 to 10) were not read either. It leaves when a firing rechecks each due row and moves its date or retires it. The 06:12Z firing of Dec 13 (S803n) counted 167 of 185 rows due and rechecked four on evidence (Allan Hancock's read, loaded; Southwestern's challenge, still there; College of Marin's capture, sent again; the credential watch, run); the other 163 were not rechecked: outcome not recorded.",
+   "examples": [
+    "hunt-courses-elumen-guest-calbright",
+    "hunt-programs-f (6 City College of San Francisco programs held since Nov 23)",
+    "hunt-programs-unlanded-item1-paid-read"
+   ],
+   "found_on": "2026-12-09",
+   "recheck_on": "2026-12-14",
+   "recheck_note": "S786n, 2026-12-09 (the 10:12Z firing): rechecked and retired three more (the De Anza re-key apply, the Exhibits-tab rule of Nov 19 and PR #4293's open handoff); Imperial Valley 38186 is read and stays as a reader item. 101 rows carried a recheck date of Dec 10 or earlier at this firing's start; the rest were not rechecked: outcome not recorded. S794n, 2026-12-11 (the 09:12Z firing): 113 rows carried a recheck date of Dec 11 or earlier at this firing's start (programs 56, courses 25, credentials 8, sierra 6, skyview 4, exhibits 4, library 4, subjects 3, common CRs 2, sign-in 1). It rechecked one (hunt-courses-elumen-guest-calbright, moved to Dec 14); the rest were not rechecked: outcome not recorded. S796n, 2026-12-12 (the 06:12Z firing): 147 rows carried a recheck date of Dec 12 or earlier at this firing's start. It rechecked nine (this row, the Chaffey load, the COR wave receipts, the four City College of San Francisco outline rows, the collection-steps row and the Calbright apply inside it) and moved each to Dec 13; the rest were not rechecked: outcome not recorded.",
+   "owner": "The CPL queue (nightly)",
+   "frees": {
+    "n": 163,
+    "what": "hunt rows"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S785n night run, the 06:12Z firing of 2026-12-09"
+  },
+  {
    "kind": "outline_reread",
    "college": "Chaffey College",
    "source": "Course outlines (SLOs and objectives)",
@@ -2229,36 +2236,6 @@
    "pillar": "Collect",
    "from": "S785n night run, the 06:12Z firing of 2026-12-09",
    "recheck_note": "S796n, 2026-12-12 (the 06:12Z firing): the outline queue again offers City College of San Francisco the four-part reread on index_44696736058 (python3 scripts/next_slo_colleges.py --next). Not started, for the reason this row gives; no index run and no small load was started either, and the reader change that asks only for courses with no SLOs sits behind the Dec 10 reader hold (d-outline-readers-queued-behind-cobi-s791)."
-  },
-  {
-   "area": "programs",
-   "id": "hunt-collect-rechecks-due-dec-9-not-run",
-   "key": "hunt-collect-rechecks-due-dec-9-not-run",
-   "kind": "rechecks_not_run",
-   "college": "Statewide",
-   "source": "kb/reference/area_hunt_seeds.json at the 06:12Z firing of 2026-12-09",
-   "reason": "151 hunt rows carried a recheck date of Dec 9 or earlier at the start of the 06:12Z firing (exhibits 80, programs 34, courses 17, credentials 8, skyview 4, subjects 3, common CRs 2, library 2, sign-in 1). The firing rechecked none of them: outcome not recorded. Library briefs, Exhibits-tab rules, re-analysis and credential requests (steps 6 to 10) were not read either. It leaves when a firing rechecks each due row and moves its date or retires it.",
-   "examples": [
-    "hunt-courses-elumen-guest-calbright",
-    "hunt-programs-f (6 City College of San Francisco programs held since Nov 23)",
-    "hunt-programs-unlanded-item1-paid-read"
-   ],
-   "found_on": "2026-12-09",
-   "recheck_on": "2026-12-13",
-   "recheck_note": "S786n, 2026-12-09 (the 10:12Z firing): rechecked and retired three more (the De Anza re-key apply, the Exhibits-tab rule of Nov 19 and PR #4293's open handoff); Imperial Valley 38186 is read and stays as a reader item. 101 rows carried a recheck date of Dec 10 or earlier at this firing's start; the rest were not rechecked: outcome not recorded. S794n, 2026-12-11 (the 09:12Z firing): 113 rows carried a recheck date of Dec 11 or earlier at this firing's start (programs 56, courses 25, credentials 8, sierra 6, skyview 4, exhibits 4, library 4, subjects 3, common CRs 2, sign-in 1). It rechecked one (hunt-courses-elumen-guest-calbright, moved to Dec 14); the rest were not rechecked: outcome not recorded. S796n, 2026-12-12 (the 06:12Z firing): 147 rows carried a recheck date of Dec 12 or earlier at this firing's start. It rechecked nine (this row, the Chaffey load, the COR wave receipts, the four City College of San Francisco outline rows, the collection-steps row and the Calbright apply inside it) and moved each to Dec 13; the rest were not rechecked: outcome not recorded.",
-   "owner": "The CPL queue (nightly)",
-   "frees": {
-    "n": 151,
-    "what": "hunt rows"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "S785n night run, the 06:12Z firing of 2026-12-09"
   },
   {
    "area": "programs",
@@ -3320,7 +3297,7 @@
    "kind": "programs_tool_gap",
    "college": "Southwestern College",
    "source": "Free capture 48951496627 (2026-12-12 08:19Z, claude/s796n-lookup-southwestern) of https://catalog.swccd.edu/",
-   "reason": "The runner's capture read no page: robots.txt answered a challenge, so the sitemap listed 0 pages, the index failed and every one of the 233 programs with a course list came back not_found in 5 seconds. The filed capture on main (run 46373520837, 2026-11-30) read 451 of 451 pages from the same host, so the challenge is new or intermittent. A bot challenge is a block: the queue does not route around it and does not change the user agent. The preview on the branch is not a capture and must not be landed. Southwestern has 49 Active programs with no live record (live count, 08:17Z). It leaves when a free capture reads the catalog again, or the host has an entry in docs/reference/blocked_sources.md with another route.",
+   "reason": "The runner's capture read no page: robots.txt answered a challenge, so the sitemap listed 0 pages, the index failed and every one of the 233 programs with a course list came back not_found in 5 seconds. The filed capture on main (run 46373520837, 2026-11-30) read 451 of 451 pages from the same host, so the challenge is new or intermittent. A bot challenge is a block: the queue does not route around it and does not change the user agent. The preview on the branch is not a capture and must not be landed. Southwestern has 49 Active programs with no live record (live count, 08:17Z). It leaves when a free capture reads the catalog again, or the host has an entry in docs/reference/blocked_sources.md with another route. Rechecked by the 06:12Z firing of Dec 13 (S803n): free capture 49078943146 (06:54Z, claude/s803n-capture-southwestern) met the same answer, robots.txt answered a challenge, 0 pages read in 6 seconds. Nothing was tried around it; that branch's preview is not a capture either.",
    "examples": [
     "https://catalog.swccd.edu/sitemap.xml: robots.txt answered a challenge (run 48951496627)",
     "Nov 30 capture 46373520837: 451 pages listed, 451 answered, 221 programs found",
@@ -3341,7 +3318,7 @@
    "pillar": "Collect",
    "from": "S796n night run, the 08:13Z firing of 2026-12-12",
    "found_on": "2026-12-12",
-   "recheck_on": "2026-12-13"
+   "recheck_on": "2026-12-14"
   },
   {
    "kind": "outline_reread",
@@ -3485,36 +3462,6 @@
      "recheck_on": "2026-12-10"
     }
    ]
-  },
-  {
-   "id": "hunt-programs-hancock-read-filed-not-loaded-s796n",
-   "kind": "unlanded_branch",
-   "college": "Allan Hancock College",
-   "pillar": "Collect",
-   "source": "Free capture 48956798867 and paid read 48968299341 (2026-12-12, claude/s796n-lookup-hancock)",
-   "reason": "Allan Hancock's capture (256 of 256 pages) listed 40 programs to read: 39 with a record on file whose page now covers more of the list (35632 Computer Science 0.5 to 1.0, 05881 Mathematics: Computer Science 0.667 to 1.0) and one with no record, 19898 Environmental Health & Safety. Paid read 48968299341 (only= the 40, sources_from the capture) filed 40 with 0 errors for $3.48. Nothing is loaded: the firing stopped loads and rereads when Miramar 05088's reread had to be taken back (hunt-programs-miramar-05088-restore-owed-s796n). Keep-better has not run on this read. Two of the 39 filed records carry a named gap (12129 Mathematics: Physics and 30363 Recreation Management, noted_figures_differ), so their rereads are held unless the reread carries the gap too. A live read at 11:23Z: 169 rows, none checked, the 39 on run 38843474519, 19898 not live (kb/_program_reread_keep_better.py --checked takes those). It leaves when keep-better has run with that live read, the two named-gap rows are restored or shown to keep their gap, step=load only=19898 and step=reread have run, both receipts carry a live SELECT, and a pull request lands the records. The 12:12Z firing: the 05088 restore applied (run 48979079470; live at 13:23Z), and it sent no load or reread either: the stop line holds for Dec 12 (UTC) and the S796 day session was live by 12:53Z.",
-   "examples": [
-    "35632 Computer Science, A.S.-T: coverage 0.5 on file, 1.0 in the capture",
-    "19898 Environmental Health & Safety, Certificate of Achievement: page_claimed before, coverage 1.0 now, no record on file",
-    "12129 Mathematics: Physics: the filed record's score.gaps holds noted_figures_differ"
-   ],
-   "owner": "The CPL queue (nightly)",
-   "frees": {
-    "n": 40,
-    "what": "programs read and not loaded (39 rereads, 1 new)"
-   },
-   "leaves_when": "the 40 are loaded or held with a reason, with receipts",
-   "key": "hunt-programs-hancock-read-filed-not-loaded-s796n",
-   "area": "programs",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "from": "S796n night run, the 10:12Z firing of 2026-12-12",
-   "found_on": "2026-12-12",
-   "recheck_on": "2026-12-13"
   },
   {
    "area": "courses",
@@ -4463,7 +4410,7 @@
    "kind": "rechecks_not_run",
    "college": "Statewide",
    "source": "scheduled_sessions step 10; kb/reference/industry_credential_watch.json (_verified_on 2026-11-15); kb/credential_watch_out/2026-11-15.md, the newest report",
-   "reason": "The nightly industry credential harvest last ran on 2026-11-15: every _issuers_read date is 2026-11-13 to 2026-11-15, and no firing since has run step 10 or said why. The 07:12Z firing of 2026-12-12 read the slice's seven oldest issuers. Three answered with no change against the watch file: Amazon Web Services (AI Business Strategist still beta; Advanced Networking - Specialty retires December 31, 2026, as filed), GIAC (the same five New tags; AI Penetration Tester's general purchase date of 2026-12-15 has not come) and IAPP (the same nine). Four could not be read from the session: EC-Council's catalog answered HTTP 403, IBM's certifications page returned its title alone, and academy.openai.com and academy.claude.com are outside the session's allowed hosts. No change means no commit, so _issuers_read is as it was. It leaves when a firing runs the slice each night again, and the four issuers are read by a route that answers or carry a recorded reason.",
+   "reason": "The nightly industry credential harvest last ran on 2026-11-15: every _issuers_read date is 2026-11-13 to 2026-11-15, and no firing since has run step 10 or said why. The 07:12Z firing of 2026-12-12 read the slice's seven oldest issuers. Three answered with no change against the watch file: Amazon Web Services (AI Business Strategist still beta; Advanced Networking - Specialty retires December 31, 2026, as filed), GIAC (the same five New tags; AI Penetration Tester's general purchase date of 2026-12-15 has not come) and IAPP (the same nine). Four could not be read from the session: EC-Council's catalog answered HTTP 403, IBM's certifications page returned its title alone, and academy.openai.com and academy.claude.com are outside the session's allowed hosts. No change means no commit, so _issuers_read is as it was. It leaves when a firing runs the slice each night again, and the four issuers are read by a route that answers or carry a recorded reason. The 06:12Z firing of Dec 13 (S803n) read the next issuers in line, since a slice with no change never moves its dates: NVIDIA (two changes, #4703: AI Power and Cooling is listed with the code NCA-APC, and OpenUSD Foundations and Workflows, NCA-OFW, is new) and Cisco (no change); their read dates are 2026-12-13 in #4703. Oracle's certification page answered HTTP 403, Salesforce's credentials page came back cut short, and Meta's Coursera page listed two of its seven; none was routed around, and the three keep their Nov 14 dates. The four issuers the Dec 12 firing could not read were not tried again tonight.",
    "examples": [
     "EC-Council: https://www.eccouncil.org/train-certify/ answered HTTP 403 (not routed around)",
     "OpenAI and Anthropic: academy.openai.com and academy.claude.com do not resolve in the session; allowing the two hosts in the environment's network settings is Sam's",
@@ -4471,10 +4418,10 @@
    ],
    "found_on": "2026-12-12",
    "owner": "The CPL queue (nightly)",
-   "recheck_on": "2026-12-13",
+   "recheck_on": "2026-12-14",
    "frees": {
     "n": 19,
-    "what": "issuers watched (12 not read since Nov 13 to 15, 4 not readable tonight)"
+    "what": "issuers watched (2 read Dec 13, 3 read Dec 12 with no change, 7 not readable from the session, 7 not read since Nov 14 to 15)"
    },
    "actions": [
     "Read the examples and the file named in the source",
@@ -4541,36 +4488,6 @@
    ],
    "pillar": "Build",
    "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
-  },
-  {
-   "id": "hunt-programs-marin-capture-short-s796n",
-   "kind": "programs_capture_short",
-   "college": "College of Marin",
-   "pillar": "Collect",
-   "source": "Free capture 48962213473 and staged read 48965149889 (2026-12-12, claude/s796n-lookup-marin) of marin.elumenapp.com",
-   "reason": "The capture answered 136 of 153 listed pages; eLumen's publish/content address returned HTTP 500 for the others (the capture of 2026-11-30 answered 143). Its preview listed 5 programs to read again (19789, 19790, 19791, 33075, 33824), each at the coverage it already holds, where only the page address changed form ('program/...' to 'program,...'). Read 48965149889 (only= the 5, sources_from the capture) priced them at $0.50, named the capture partial, extracted nothing and spent nothing; it filed the preview alone. Nothing was loaded and no row changed. It leaves when a capture answers every listed page, or the 17 pages each carry the status they return, and the 5 rereads are read or recorded as no gain.",
-   "examples": [
-    "capture_preview.json elumen.errors: https://api-prod.elumenapp.com/catalog/sites/publish/content/current,program,certificate-of-achievement-administration-of-justice-summer-2020-credit-noncredit?tenant=marin.elumenapp.com: HTTP 500",
-    "19789 Liberal Arts: Language and Communication Emphasis, A.A. Degree: coverage 0.972 before and after",
-    "run 48965149889's log: 'estimate $0.50 for 5 programs ...; partial capture: 136 of 153 pages answered'"
-   ],
-   "owner": "The CPL queue (nightly)",
-   "frees": {
-    "n": 17,
-    "what": "catalog pages not answered (and 5 rereads not read)"
-   },
-   "leaves_when": "a capture answers every listed page or records each page's status",
-   "key": "hunt-programs-marin-capture-short-s796n",
-   "area": "programs",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "from": "S796n night run, the 10:12Z firing of 2026-12-12",
-   "found_on": "2026-12-12",
-   "recheck_on": "2026-12-13"
   },
   {
    "area": "programs",
@@ -5106,6 +5023,36 @@
    ],
    "pillar": "Collect",
    "from": "kb/_item1_round.py (S765, COBIx's review of #4094, comment 7360780518)"
+  },
+  {
+   "id": "hunt-programs-marin-capture-short-s796n",
+   "kind": "programs_capture_short",
+   "college": "College of Marin",
+   "pillar": "Collect",
+   "source": "Free capture 48962213473 and staged read 48965149889 (2026-12-12, claude/s796n-lookup-marin) of marin.elumenapp.com",
+   "reason": "The capture answered 136 of 153 listed pages; eLumen's publish/content address returned HTTP 500 for the others (the capture of 2026-11-30 answered 143). Its preview listed 5 programs to read again (19789, 19790, 19791, 33075, 33824), each at the coverage it already holds, where only the page address changed form ('program/...' to 'program,...'). Read 48965149889 (only= the 5, sources_from the capture) priced them at $0.50, named the capture partial, extracted nothing and spent nothing; it filed the preview alone. Nothing was loaded and no row changed. It leaves when a capture answers every listed page, or the 17 pages each carry the status they return, and the 5 rereads are read or recorded as no gain. The 06:12Z firing of Dec 13 (S803n) sent a free capture again (run 49078944754, 06:53Z, claude/s803n-capture-marin); it finished at about 07:15Z and answered 143 of 153 listed pages (136 on Dec 12, 143 on Nov 30), with 5 programs listed to read, 39 held at no gain and 1 held on a worse window. No paid read was sent: the firing did not compare the 5 with the Dec 12 five, which gained nothing. Ten pages still do not answer.",
+   "examples": [
+    "capture_preview.json elumen.errors: https://api-prod.elumenapp.com/catalog/sites/publish/content/current,program,certificate-of-achievement-administration-of-justice-summer-2020-credit-noncredit?tenant=marin.elumenapp.com: HTTP 500",
+    "19789 Liberal Arts: Language and Communication Emphasis, A.A. Degree: coverage 0.972 before and after",
+    "run 48965149889's log: 'estimate $0.50 for 5 programs ...; partial capture: 136 of 153 pages answered'"
+   ],
+   "owner": "The CPL queue (nightly)",
+   "frees": {
+    "n": 10,
+    "what": "catalog pages not answered (and 5 listed rereads not read)"
+   },
+   "leaves_when": "a capture answers every listed page or records each page's status",
+   "key": "hunt-programs-marin-capture-short-s796n",
+   "area": "programs",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "from": "S796n night run, the 10:12Z firing of 2026-12-12",
+   "found_on": "2026-12-12",
+   "recheck_on": "2026-12-14"
   },
   {
    "kind": "programs_blocked_site",
@@ -5648,6 +5595,33 @@
    ],
    "pillar": "Collect",
    "from": "S782, the Citrus full read"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Cuyamaca College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 6,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-13",
+   "owner": "COBI (the source hunt)",
+   "pillar": "Collect",
+   "examples": [
+    "ANTH 120",
+    "ANTH 140",
+    "ANTH C1001"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Cuyamaca College"
   },
   {
    "area": "programs",
@@ -6479,14 +6453,14 @@
    "kind": "rechecks_not_run",
    "college": "Statewide",
    "source": "The CPL Queue routine's work order at the 09:12Z firing of 2026-12-11",
-   "reason": "The 09:12Z firing of 2026-12-11 spent its time on the twelve cleared pull requests and Chaffey's outline read. It did not run the page finder or the title-and-award lookup (work order 2), any reread by district (3), or the Library briefs, Exhibits-tab rules, re-analysis and credential requests (5, scheduled_sessions steps 6 to 10). The Calbright catalog apply (kb/migrations/2026-12-11_s793_calbright_catalog_records.sql) is not opened: it follows #4559, which holds the apply pointer; a live read at about 09:20Z shows 10 Calbright rows, 0 with outcomes, so it is not applied. The MUSC moves are live (16 rows, md5 d7d2e433f6f8f80fd2583b39e1896fab, read at about 09:20Z). The session fields of kb/status/program-requirements.json were not stamped (step 12). It leaves when a firing runs each step or names why not. The 10:13Z firing did not run them either: two runners were working through thirteen queued test runs and Chaffey's read, so it started no capture, reread or load behind them. It read the two COR wave loads instead (hunt-courses-cor-wave-w2-receipts-no-pr). The 12:12Z firing opened the Calbright apply (#4588, COBIx: No blockers on 22df0f8f, left a draft while main is red) and loaded Chaffey's outlines; a worker restart cost it an hour and the day session was live by 13:13Z, so it ran no page finder, lookup, reread or steps 6 to 10 either.",
+   "reason": "The 09:12Z firing of 2026-12-11 spent its time on the twelve cleared pull requests and Chaffey's outline read. It did not run the page finder or the title-and-award lookup (work order 2), any reread by district (3), or the Library briefs, Exhibits-tab rules, re-analysis and credential requests (5, scheduled_sessions steps 6 to 10). The Calbright catalog apply (kb/migrations/2026-12-11_s793_calbright_catalog_records.sql) is not opened: it follows #4559, which holds the apply pointer; a live read at about 09:20Z shows 10 Calbright rows, 0 with outcomes, so it is not applied. The MUSC moves are live (16 rows, md5 d7d2e433f6f8f80fd2583b39e1896fab, read at about 09:20Z). The session fields of kb/status/program-requirements.json were not stamped (step 12). It leaves when a firing runs each step or names why not. The 10:13Z firing did not run them either: two runners were working through thirteen queued test runs and Chaffey's read, so it started no capture, reread or load behind them. It read the two COR wave loads instead (hunt-courses-cor-wave-w2-receipts-no-pr). The 12:12Z firing opened the Calbright apply (#4588, COBIx: No blockers on 22df0f8f, left a draft while main is red) and loaded Chaffey's outlines; a worker restart cost it an hour and the day session was live by 13:13Z, so it ran no page finder, lookup, reread or steps 6 to 10 either. The 06:12Z firing of Dec 13 (S803n) ran the lookup's land at Allan Hancock (#4702) and steps 6, 7, 9 and 10 (#4703). It ran no page finder (exhausted at the clean cohort until a reader change), no reread by district and no outline run (the outline queue offers no reread behind the Dec 10 reader hold, d-outline-readers-queued-behind-cobi-s791), and did not stamp the session fields of kb/status/program-requirements.json.",
    "examples": [
     "work order 2: COBIx's PR 6 (105 found pages the finder refused) is the next program load",
     "the apply queue after #4559: Calbright's catalog records, then the MUSC unfold delete (#4581), then VNRS (#4579)",
     "drafts left as they are: #4568 Pasadena (after #4564 merges), #4569 Path to 2030 (Clarity's source), #4565 Cuyamaca read, #4535 reader gap fixes"
    ],
    "found_on": "2026-12-11",
-   "recheck_on": "2026-12-13",
+   "recheck_on": "2026-12-14",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 4,
@@ -6820,6 +6794,36 @@
    ],
    "pillar": "Collect",
    "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)"
+  },
+  {
+   "id": "hunt-programs-hancock-12129-30363-rereads-held-s803n",
+   "kind": "programs_reread_held",
+   "college": "Allan Hancock College",
+   "pillar": "Collect",
+   "source": "Paid read 48968299341 (2026-12-12) and the live read of 2026-12-13 06:19Z; kb/receipts/program_requirement_records_college_reread_allan_hancock_49078180386.json, held_by_the_session (#4702)",
+   "reason": "Two rereads of read 48968299341 were not sent. The live rows of 12129 Mathematics: Physics and 30363 Recreation Management carry checks.gaps noted_figures_differ and a confidence, and the rereads carry neither, so step=reread would drop the note (what happened to Miramar 05088 on Dec 12). Each reread covers more of its list (12129: 1.0 against 0.714; 30363: 0.929 against 0.857) and neither passes. Keep-better does not compare a filed record's gaps or confidence (f-keep-better-tie-drops-later-work-s776n). It leaves when keep-better or the reread carries a filed record's named gap and confidence onto the row that replaces it, or each gap is re-judged on the new read, and the two rereads are sent or dropped with a reason.",
+   "examples": [
+    "12129 Mathematics: Physics: the page states 'A major of 26 units is required for the degree', the core heading '(22 units)', the block total 21.0 and 'Total : 25.0'; reread coverage 1.0, filed 0.714",
+    "30363 Recreation Management: the text states 'A major of 21 units is required for the degree' and the page's 'Total : 19.0'; reread coverage 0.929, filed 0.857",
+    "Miramar 05088 Paralegal: the Dec 12 reread dropped catalog_figures_differ and was restored by #4643 and #4647"
+   ],
+   "owner": "COBI (Programs)",
+   "frees": {
+    "n": 2,
+    "what": "rereads read and not sent"
+   },
+   "leaves_when": "the reread path carries a named gap and its confidence forward, and 12129 and 30363 are sent or dropped with a reason",
+   "key": "hunt-programs-hancock-12129-30363-rereads-held-s803n",
+   "area": "programs",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "from": "S803n night run, the 06:12Z firing of 2026-12-13",
+   "found_on": "2026-12-13",
+   "recheck_on": "2026-12-20"
   },
   {
    "kind": "outline_by_hand",
@@ -8873,6 +8877,36 @@
    ],
    "key": "outline_by_hand|Ventura College",
    "examples_note": "one item"
+  },
+  {
+   "id": "hunt-programs-hancock-read-filed-not-loaded-s796n",
+   "kind": "unlanded_branch",
+   "college": "Allan Hancock College",
+   "pillar": "Collect",
+   "source": "Free capture 48956798867 and paid read 48968299341 (2026-12-12, claude/s796n-lookup-hancock)",
+   "reason": "Allan Hancock's capture (256 of 256 pages) listed 40 programs to read: 39 with a record on file whose page now covers more of the list (35632 Computer Science 0.5 to 1.0, 05881 Mathematics: Computer Science 0.667 to 1.0) and one with no record, 19898 Environmental Health & Safety. Paid read 48968299341 (only= the 40, sources_from the capture) filed 40 with 0 errors for $3.48. Nothing is loaded: the firing stopped loads and rereads when Miramar 05088's reread had to be taken back (hunt-programs-miramar-05088-restore-owed-s796n). Keep-better has not run on this read. Two of the 39 filed records carry a named gap (12129 Mathematics: Physics and 30363 Recreation Management, noted_figures_differ), so their rereads are held unless the reread carries the gap too. A live read at 11:23Z: 169 rows, none checked, the 39 on run 38843474519, 19898 not live (kb/_program_reread_keep_better.py --checked takes those). It leaves when keep-better has run with that live read, the two named-gap rows are restored or shown to keep their gap, step=load only=19898 and step=reread have run, both receipts carry a live SELECT, and a pull request lands the records. The 12:12Z firing: the 05088 restore applied (run 48979079470; live at 13:23Z), and it sent no load or reread either: the stop line holds for Dec 12 (UTC) and the S796 day session was live by 12:53Z. The 06:12Z firing of Dec 13 (S803n) loaded it: keep-better ran with a live read at 06:19Z (169 rows, none checked) and kept 37 rereads; 12129 and 30363 kept their filed records and were not sent (hunt-programs-hancock-12129-30363-rereads-held-s803n); load 49078048925 inserted 19898 and reread 49078180386 replaced 37; live at 06:45Z, 170 rows, 38 on read 48968299341, none checked. #4702 carries the records and both receipts and waits on COBIx (high-risk by its record paths). It leaves when #4702 merges.",
+   "examples": [
+    "35632 Computer Science, A.S.-T: coverage 0.5 on file, 1.0 in the capture",
+    "19898 Environmental Health & Safety, Certificate of Achievement: page_claimed before, coverage 1.0 now, no record on file",
+    "12129 Mathematics: Physics: the filed record's score.gaps holds noted_figures_differ"
+   ],
+   "owner": "The CPL queue (nightly)",
+   "frees": {
+    "n": 0,
+    "what": "programs read and not loaded (38 live; 2 rereads held on their own row)"
+   },
+   "leaves_when": "#4702 merges (the rows are live; both receipts carry their live SELECT and undo)",
+   "key": "hunt-programs-hancock-read-filed-not-loaded-s796n",
+   "area": "programs",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "from": "S796n night run, the 10:12Z firing of 2026-12-12",
+   "found_on": "2026-12-12",
+   "recheck_on": "2026-12-14"
   },
   {
    "area": "courses",
