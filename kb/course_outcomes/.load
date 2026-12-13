@@ -1,2 +1,2 @@
-host=cuyamaca
-run=2026-12-12T14:45Z S797 Cuyamaca College, first outline load (#4565; read 48629663598, 1 part, 721 of 721 outlines answered 200; dry run 1,434 rows, SLO and objective, 7,890 items; 3 skipped with no course id: ASL 220, ASL 221, CADD 131; insert-only; 0 live rows for the college at 14:40Z)
+host=san_mateo
+run=2026-12-13T18:42Z S803n College of San Mateo, first outline load (#4449, #4730; read 49139639721, 2 parts, 418 of 418 outlines answered 200; dry run exactly 820 rows, SLO and objective, 4,213 items; 5 skipped with their reasons: DANC 390, DRAF 113, GEOL 100, OCEN 101, PALN 111; insert-only; 0 live rows for the college at 18:00Z; 139 objective rows flagged objectives_same_as_slos)
