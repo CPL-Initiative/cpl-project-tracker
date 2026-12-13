@@ -13,10 +13,10 @@
   "repeated": 0,
   "outcomes": 14
  },
- "cost_usd_run": 2.18,
- "cost_usd_filed": 19.54,
- "cost_per_program": 0.0801,
- "extract_calls": 13,
+ "cost_usd_run": 2.63,
+ "cost_usd_filed": 20.07,
+ "cost_per_program": 0.0822,
+ "extract_calls": 12,
  "extract_failed": [],
  "not_found": [
   {
@@ -26,7 +26,8 @@
    "near_miss": {
     "why": "rule A: no page prints the program's title with its award",
     "rule": "A",
-    "refused_b": 0
+    "refused_b": 0,
+    "page_checks": true
    },
    "status": "Active - Teachout Only"
   },
@@ -37,7 +38,8 @@
    "near_miss": {
     "why": "rule A: no page prints the program's title with its award",
     "rule": "A",
-    "refused_b": 0
+    "refused_b": 0,
+    "page_checks": true
    },
    "status": "Active - Teachout Only"
   },
@@ -47,7 +49,8 @@
    "award": "A.A. Degree",
    "near_miss": {
     "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=306",
-    "coverage": 0.25
+    "coverage": 0.25,
+    "page_checks": true
    },
    "status": "Active - Teachout Only"
   },
@@ -127,7 +130,8 @@
    "award": "A.A- T Degree",
    "near_miss": {
     "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=211",
-    "coverage": 0.281
+    "coverage": 0.281,
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -151,7 +155,8 @@
    "award": "A.A- T Degree",
    "near_miss": {
     "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=77",
-    "coverage": 0.324
+    "coverage": 0.324,
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -172,10 +177,11 @@
    "near_miss": {
     "why": "rule B then A: the pages printing the program's title with its award are course descriptions or general-education pages",
     "rule": "A",
-    "refused_b": 1
+    "refused_b": 1,
+    "page_checks": true
    },
    "status": "Active"
   }
  ],
- "run": "44511401763"
+ "run": "49103647754"
 }

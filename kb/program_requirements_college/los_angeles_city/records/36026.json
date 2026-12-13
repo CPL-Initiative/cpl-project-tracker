@@ -9,7 +9,7 @@
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 14589,
+  "input_tokens": 14605,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 14589,
-    "output_tokens": 4997,
+    "input_tokens": 14605,
+    "output_tokens": 4959,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,16 +30,16 @@
     "model": null
    }
   ],
-  "output_tokens": 4997,
+  "output_tokens": 4959,
   "output_tokens_details": {
-   "thinking_tokens": 1528
+   "thinking_tokens": 1595
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.1583,
- "ms": 37453,
+ "cost_usd": 0.1576,
+ "ms": 37434,
  "seconds": 37.9,
  "parts": null,
  "error": null,
@@ -172,7 +172,7 @@
   },
   "blocks": [
    {
-    "name": "Major Core Courses",
+    "name": "Major Core Courses (11 Units)",
     "rule": "all",
     "minimum": null,
     "option_group": null,
@@ -205,7 +205,7 @@
     ]
    },
    {
-    "name": "Movement-Based Courses: Select a maximum of one course from any three areas",
+    "name": "Movement-Based Courses: Select a maximum of one course from any three areas (minimum 3 units)",
     "rule": "choose_courses",
     "minimum": 3,
     "option_group": null,
@@ -497,7 +497,7 @@
     ]
    },
    {
-    "name": "List A: Select Two Courses",
+    "name": "List A: Select Two Courses (6 Units Minimum)",
     "rule": "choose_courses",
     "minimum": 2,
     "option_group": null,
@@ -598,20 +598,20 @@
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "Movement-based block: catalog says 'select a maximum of one course from any three areas (minimum 3 units)'; recorded as one choose-3 block, but the student must take each course from a different area (Area 1 Aquatics: KIN 201-1, 202, 300, 300-1, 303; Area 2 Combatives: KIN 215-1, 217; Area 3 Team Sports: KIN 287-1, 289-1, 291-1, KIN ATH 504, 556, 511, 558, 516, 563, 580; Area 4 Individual Sports: KIN 266-1, 271-1, 372-1; Area 5 Fitness: KIN 229-334; Area 6 Dance: DANCETQ 111/121/141, DNCESP 311/321/331).",
-   "KIN 251-1 is printed with no units beside it (closed list stores 1).",
-   "Catalog prints 'DNCESP 311/321/331'; closed list has 'DNCESPC 311/321/331' with matching titles; treated as the same courses (catalog_addition false). Reviewer should confirm.",
-   "Catalog prints codes with leading zeros (ANATOMY 001, PHYSIOL 001, HEALTH 011, BUS 015, CHEM 060, PHYSICS 006/021, SOC 001); treated as the closed-list courses.",
-   "KIN ATH 504, 511, 516, 580 (4 units each) are not in the closed list.",
-   "List A prints '(6 UNITS MINIMUM)'; recorded as stated 6.",
-   "Degree total recorded from 'Total Units: Minimum of 60' printed in this award's header; Cal-GETC 34 semester units.",
-   "Description text calls it 'Associate in Science in Kinesiology for Transfer' while heading says Associate in Arts (AA-T).",
-   "CHEM 101 carries a prerequisite footnote (CHEM 060 or high school chemistry)."
+   "Movement-based block: catalog says select a maximum of one course from any three of six areas (Aquatics, Combatives, Team Sports, Individual Sports, Fitness, Dance), minimum 3 units; recorded as one choose-3-courses block with the area constraint described here.",
+   "KIN 251-1 (Yoga Skills - I) is printed with no units beside it; units left null (state file stores 1).",
+   "Catalog prints the dance subject as 'DNCESP 311/321/331'; the closed list has 'DNCESPC'. Treated as the same courses, not catalog additions.",
+   "KIN ATH 504, 511, 516 and 580 (4 units each) appear in Area 3 but are not in the closed list; recorded as catalog additions.",
+   "List A stated recorded as 6 from '6 UNITS MINIMUM'; the upper end is not printed.",
+   "degree_total 60 taken from the section header 'Total Units: Minimum of 60'; ge_units 34 from the Cal-GETC sentence (34 semester units) in the general ADT requirements text.",
+   "Section heading says Associate in Arts (AA-T) but the description says 'Associate in Science in Kinesiology for Transfer Degree'; reviewer may check.",
+   "Outcomes: words hyphenated across line breaks ('effective-ness', 'activi-ties') were rejoined as 'effectiveness' and 'activities'.",
+   "CHEM 101 footnote: CHEM 060 or high school chemistry is a prerequisite for CHEM 101."
   ]
  },
- "extracted_run": "44511401763",
+ "extracted_run": "49103647754",
  "catalog_year": "2026-2027",
- "source_sha": "e122d701a8f5f4b3",
+ "source_sha": "17bec21c1158fbdb",
  "source_codes": [
   "ANATOMY1",
   "BUS15",

@@ -9,7 +9,7 @@
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 8539,
+  "input_tokens": 8540,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 8539,
-    "output_tokens": 1484,
+    "input_tokens": 8540,
+    "output_tokens": 1292,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 1484,
+  "output_tokens": 1292,
   "output_tokens_details": {
-   "thinking_tokens": 395
+   "thinking_tokens": 330
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.06384,
- "ms": 13034,
- "seconds": 13.5,
+ "cost_usd": 0.06,
+ "ms": 11474,
+ "seconds": 17.2,
  "parts": null,
  "error": null,
  "score": {
@@ -98,21 +98,7 @@
   "degree": {
    "status": "n/a"
   },
-  "pass": false,
-  "gaps": [
-   {
-    "gap": "hours_within_printed_range",
-    "label": "A program measured in hours: its courses' hours as read fall within the printed range of hours rather than matching it.",
-    "words": "the courses' hours add to 108-126, within the printed 90-126 hours"
-   }
-  ],
-  "confidence": {
-   "unit_arithmetic": 50,
-   "course_list_match": 100,
-   "ge_pattern": null,
-   "catalog_year": 100,
-   "source": 80
-  }
+  "pass": false
  },
  "record": {
   "program": {
@@ -148,7 +134,7 @@
   },
   "blocks": [
    {
-    "name": "REQUIRED COURSES (90 HRS)",
+    "name": "REQUIRED COURSES",
     "rule": "all",
     "minimum": null,
     "option_group": null,
@@ -174,7 +160,7 @@
     ]
    },
    {
-    "name": "ELECTIVE COURSES (18 TO 36 HRS)",
+    "name": "ELECTIVE COURSES",
     "rule": "choose_units",
     "minimum": 18,
     "option_group": null,
@@ -217,17 +203,16 @@
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "Award is printed as a Certificate of Completion (noncredit); counted in hours.",
-   "The catalog prints 'Total Lecture Hrs: 90-126', but required courses (90 hrs) plus electives (18 to 36 hrs) would total 108-126; the printed total is recorded as stated. Reviewer should check the 90 minimum.",
-   "Elective block read as choose_units with a minimum of 18 hours from the heading '(18 TO 36 HRS)'.",
-   "Closed-list code VOCED002CE matched to the catalog's 'VOC ED 002CE IN-HOME SUPPORTIVE SERVICES (IHSS) PROVIDER' (72 hrs); recorded as printed in the catalog.",
-   "The line 'VOC ED 208CE IHSS: CARE FOR PEOPLE WITH DEMENTIA ... 9' at the top of page 222 precedes this section's heading and belongs to the previous program; not recorded.",
-   "Text after the elective list (Introduction to Patient Transporting, Medical Assistant certificates) belongs to other programs and was ignored."
+   "Award is counted in hours (Total Lecture Hrs: 90-126); all units fields hold hours.",
+   "Closed-list code VOCED002CE matched to catalog's 'VOC ED 002CE IN-HOME SUPPORTIVE SERVICES (IHSS) PROVIDER' (72 hrs); treated as the same course.",
+   "Elective block read as choose 18 hours from the list, with the printed range 18 to 36 hrs; the catalog does not state an exact rule beyond the hour range.",
+   "The line 'VOC ED 208CE IHSS: CARE FOR PEOPLE WITH DEMENTIA ... 9' at the top of page 222 belongs to the preceding program and was not recorded.",
+   "No careers or job titles are named in this program's section."
   ]
  },
- "extracted_run": "44511401763",
+ "extracted_run": "49103647754",
  "catalog_year": "2026-2027",
- "source_sha": "b1b518c1aed4121f",
+ "source_sha": "499572bc5a7e6d51",
  "source_codes": [
   "ESLNC360CE",
   "VOCED238CE",

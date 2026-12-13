@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 7152,
-    "output_tokens": 749,
+    "output_tokens": 858,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 749,
+  "output_tokens": 858,
   "output_tokens_details": {
-   "thinking_tokens": 198
+   "thinking_tokens": 246
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.04359,
- "ms": 7821,
- "seconds": 8.0,
+ "cost_usd": 0.04577,
+ "ms": 8276,
+ "seconds": 8.5,
  "parts": null,
  "error": null,
  "score": {
@@ -98,21 +98,7 @@
   "degree": {
    "status": "n/a"
   },
-  "pass": false,
-  "gaps": [
-   {
-    "gap": "hours_within_printed_range",
-    "label": "A program measured in hours: its courses' hours as read fall within the printed range of hours rather than matching it.",
-    "words": "the courses' hours add to 108, within the printed 108-216 hours"
-   }
-  ],
-  "confidence": {
-   "unit_arithmetic": 50,
-   "course_list_match": 100,
-   "ge_pattern": null,
-   "catalog_year": 100,
-   "source": 80
-  }
+  "pass": false
  },
  "record": {
   "program": {
@@ -175,15 +161,16 @@
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "Award is a noncredit Certificate of Competency counted in lecture hours; all units fields hold hours.",
-   "Catalog states Total Lecture Hrs: 108 - 216, while the two required courses print 54 hours each (108 total); the upper figure may reflect course repetition. Recorded as printed.",
-   "Hyphenated line breaks in outcomes (e.g., 'understand -ing') were joined as single words.",
-   "The page continues with Literacy Level ESL and Vocational English as a Second Language I certificates, which were not read."
+   "Noncredit Certificate of Competency counted in hours; units fields hold hours.",
+   "Catalog prints 'Total Lecture Hrs: 108 - 216' while the two required courses list 54 hours each (108 total); the 216 upper bound may reflect course repetition or variable hours. Recorded as printed.",
+   "Words hyphenated across line breaks in the outcomes (e.g., 'understand-ing') were rejoined.",
+   "The description mentions preparing for 'adult education studies, the workplace, and civic participation'; these were not recorded as careers since no career, job title or occupation is named.",
+   "The following sections (Literacy Level ESL, Vocational English as a Second Language I) belong to other awards and were not read."
   ]
  },
- "extracted_run": "44511401763",
+ "extracted_run": "49103647754",
  "catalog_year": "2026-2027",
- "source_sha": "59966c46965e8d7e",
+ "source_sha": "876407ba69cd2774",
  "source_codes": [
   "ESLNC210CE",
   "ESLNC222CE"

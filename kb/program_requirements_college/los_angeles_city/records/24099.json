@@ -9,7 +9,7 @@
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 12727,
+  "input_tokens": 12622,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 12727,
-    "output_tokens": 844,
+    "input_tokens": 12622,
+    "output_tokens": 988,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 844,
+  "output_tokens": 988,
   "output_tokens_details": {
-   "thinking_tokens": 236
+   "thinking_tokens": 324
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.06779,
- "ms": 8173,
- "seconds": 8.4,
+ "cost_usd": 0.07025,
+ "ms": 9769,
+ "seconds": 15.5,
  "parts": null,
  "error": null,
  "score": {
@@ -99,7 +99,7 @@
  },
  "record": {
   "program": {
-   "section_heading": "Vocational English as a Second Language I (heading not in the extracted text; only the PROGRAM REQUIREMENTS table at the top of page 238)",
+   "section_heading": "PROGRAM REQUIREMENTS",
    "measure": "hours",
    "total_units": {
     "min": null,
@@ -161,14 +161,15 @@
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "The extracted text begins on page 238 with the PROGRAM REQUIREMENTS table that ends the VESL I section. The section's heading, total hours, description and outcomes appear to be on the preceding page, which is not in the text. So total_units, outcomes and careers are left empty; a reviewer should check page 237.",
-   "The required courses table is attributed to VESL I because it precedes the 'Vocational English as a Second Language II Certificate of Competency' heading and lists exactly the three closed-list courses.",
-   "The VESL II section that follows (Total Lecture Hrs: 594, its outcomes and its ESLCVCS/ESL NC courses) belongs to another award and was not recorded.",
-   "Measure is hours: courses are printed under an HRS column."
+   "The excerpt begins on catalog page 237 (PDF page 238) with the PROGRAM REQUIREMENTS table that continues the Vocational English as a Second Language I section from the previous page. The program's own heading, total lecture hours, description and learning outcomes are not in the excerpt; the reviewer should check the preceding page.",
+   "This reading assumes the opening requirements table (VOC ED 079CE, 078CE, 055CE, 54 hrs each) belongs to VESL I. The section that follows is Vocational English as a Second Language II (Certificate of Competency, 594 hrs). VESL II's outcomes and requirements were not recorded.",
+   "No total hours for VESL I appear in the excerpt, so total_units is null. The listed courses sum to 162 hours, but this figure was not recorded because the catalog does not print it.",
+   "The award is labeled 'Noncredit program'. VESL II is printed as a Certificate of Competency, so VESL I is likely one too; this could not be confirmed from the excerpt."
   ]
  },
- "extracted_run": "43212072618",
- "source_sha": "601d487b16417c23",
+ "extracted_run": "49103647754",
+ "catalog_year": "2026-2027",
+ "source_sha": "42d668642bc2b761",
  "source_codes": [
   "VOCED55CE",
   "VOCED78CE",

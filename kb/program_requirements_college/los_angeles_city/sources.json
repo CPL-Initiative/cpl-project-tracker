@@ -168,10 +168,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": false,
-   "text_sha": "58df7d9bbb174330"
+   "text_sha": "12ed09d1fe5ac5bc"
   },
   "listed": 8,
-  "text_chars": 3037
+  "text_chars": 3038,
+  "text_truncated": false
  },
  {
   "control_number": "02727",
@@ -693,10 +694,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "38897fa604d8ed4f"
+   "text_sha": "cabc765f939e11dc"
   },
   "listed": 18,
-  "text_chars": 16000
+  "text_chars": 16000,
+  "text_truncated": true
  },
  {
   "control_number": "02749",
@@ -2275,8 +2277,8 @@
   ],
   "source": {
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=61",
-   "title": "60 LA CC 2025-2026 COLLEGE CATALOG",
-   "h1": "60 LA CC 2025-2026 COLLEGE CATALOG",
+   "title": "60 LACC 2025-2026 COLLEGE CATALOG",
+   "h1": "60 LACC 2025-2026 COLLEGE CATALOG",
    "text_from": "pdf_pages",
    "label": null,
    "pages": [
@@ -2284,10 +2286,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": false,
-   "text_sha": "55639614571ce38c"
+   "text_sha": "2b939a6b260530ec"
   },
   "listed": 123,
-  "text_chars": 5530
+  "text_chars": 5527,
+  "text_truncated": false
  },
  {
   "control_number": "19843",
@@ -3166,10 +3169,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": false,
-   "text_sha": "6eaab8fac2bd2391"
+   "text_sha": "42d668642bc2b761"
   },
   "listed": 3,
-  "text_chars": 15862
+  "text_chars": 15846,
+  "text_truncated": false
  },
  {
   "control_number": "24118",
@@ -3325,10 +3329,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "b1b518c1aed4121f"
+   "text_sha": "499572bc5a7e6d51"
   },
   "listed": 6,
-  "text_chars": 5989
+  "text_chars": 5986,
+  "text_truncated": false
  },
  {
   "control_number": "30211",
@@ -3482,10 +3487,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "7a766459eceb5be7"
+   "text_sha": "a4fc31c44cea4ffc"
   },
   "listed": 14,
-  "text_chars": 5674
+  "text_chars": 5655,
+  "text_truncated": false
  },
  {
   "control_number": "31738",
@@ -4297,10 +4303,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "e122d701a8f5f4b3"
+   "text_sha": "17bec21c1158fbdb"
   },
   "listed": 53,
-  "text_chars": 16000
+  "text_chars": 16000,
+  "text_truncated": true
  },
  {
   "control_number": "36049",
@@ -6100,10 +6107,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "962989719a9294ea"
+   "text_sha": "ad58a8d312e8a729"
   },
   "listed": 16,
-  "text_chars": 3920
+  "text_chars": 3914,
+  "text_truncated": false
  },
  {
   "control_number": "40596",
@@ -6145,10 +6153,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "db4423b89cb8f809"
+   "text_sha": "5eb78e43c842983b"
   },
   "listed": 23,
-  "text_chars": 15300
+  "text_chars": 15270,
+  "text_truncated": false
  },
  {
   "control_number": "40642",
@@ -7119,10 +7128,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": false,
-   "text_sha": "59966c46965e8d7e"
+   "text_sha": "876407ba69cd2774"
   },
   "listed": 2,
-  "text_chars": 3294
+  "text_chars": 3290,
+  "text_truncated": false
  },
  {
   "control_number": "42068",
@@ -7270,10 +7280,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "52f5543fdc288822"
+   "text_sha": "7a9367a787db85dd"
   },
   "listed": 6,
-  "text_chars": 6369
+  "text_chars": 6364,
+  "text_truncated": false
  },
  {
   "control_number": "42239",
@@ -9100,8 +9111,8 @@
   ],
   "source": {
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=61",
-   "title": "60 LA CC 2025-2026 COLLEGE CATALOG",
-   "h1": "60 LA CC 2025-2026 COLLEGE CATALOG",
+   "title": "60 LACC 2025-2026 COLLEGE CATALOG",
+   "h1": "60 LACC 2025-2026 COLLEGE CATALOG",
    "text_from": "pdf_pages",
    "label": null,
    "pages": [
@@ -9109,10 +9120,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": false,
-   "text_sha": "55639614571ce38c"
+   "text_sha": "2b939a6b260530ec"
   },
   "listed": 203,
-  "text_chars": 5530
+  "text_chars": 5527,
+  "text_truncated": false
  },
  {
   "control_number": "44963",

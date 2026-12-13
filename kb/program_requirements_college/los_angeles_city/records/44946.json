@@ -9,39 +9,22 @@
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 13380,
+  "input_tokens": 42226,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
    "ephemeral_5m_input_tokens": 0,
    "ephemeral_1h_input_tokens": 0
   },
-  "iterations": [
-   {
-    "input_tokens": 13380,
-    "output_tokens": 15564,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 15564,
+  "output_tokens": 37263,
   "output_tokens_details": {
-   "thinking_tokens": 3290
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
+   "thinking_tokens": 10643
+  }
  },
- "cost_usd": 0.3648,
- "ms": 106228,
- "seconds": 106.6,
- "parts": null,
+ "cost_usd": 0.91416,
+ "ms": 186465,
+ "seconds": 187.5,
+ "parts": 2,
  "error": null,
  "score": {
   "measure": "units",
@@ -125,6 +108,7 @@
    "stated": null,
    "against": null,
    "why": [
+    "'Area 1 (heading not in text; only COMM C1000 (formerly COMM 101) shown)' chooses 1 courses but 0 carry units",
     "the record names no total"
    ]
   },
@@ -154,7 +138,7 @@
  },
  "record": {
   "program": {
-   "section_heading": "Cal-GETC Certification",
+   "section_heading": "COMPLETING YOUR CAREER AND ACADEMIC PATHWAY: GRADUATION REQUIREMENTS (Cal-GETC areas; How to Certify General Education Requirements for Transfer – Cal-GETC Certification)",
    "measure": "units",
    "total_units": {
     "min": null,
@@ -165,7 +149,7 @@
     "min": null,
     "max": null
    },
-   "ge_pattern": null,
+   "ge_pattern": "Cal-GETC",
    "degree_total": {
     "min": null,
     "max": null
@@ -180,9 +164,9 @@
   },
   "blocks": [
    {
-    "name": "Area 1 (heading and earlier courses not in text)",
-    "rule": "all",
-    "minimum": null,
+    "name": "Area 1 (heading on previous page, not in text; only COMM C1000 visible)",
+    "rule": "choose_courses",
+    "minimum": 1,
     "option_group": null,
     "stated": {
      "min": null,
@@ -197,6 +181,17 @@
       "catalog_addition": false
      }
     ]
+   },
+   {
+    "name": "Area 1 (heading not in text; only COMM C1000 (formerly COMM 101) shown)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": []
    },
    {
     "name": "Area 2: Mathematical Concepts and Quantitative Reasoning",
@@ -217,6 +212,20 @@
      },
      {
       "code": "MATH 229",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 125",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "STAT C1000",
       "units": null,
       "units_max": null,
       "alternatives": [],
@@ -321,20 +330,6 @@
       "catalog_addition": true
      },
      {
-      "code": "SOC 125",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "STAT C1000",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
       "code": "STAT C1000E",
       "units": null,
       "units_max": null,
@@ -368,14 +363,62 @@
       "catalog_addition": false
      },
      {
-      "code": "ARTH C1200",
+      "code": "ARTHIST 103",
       "units": null,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "ARTHIST 103",
+      "code": "CINEMA 003",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DANCEST 805",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUSIC 111",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHOTO 034",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CINEMA 501",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "PHOTO 501",
+        "units": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "THEATER 100",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CINEMA 018",
       "units": null,
       "units_max": null,
       "alternatives": [],
@@ -424,48 +467,7 @@
       "catalog_addition": false
      },
      {
-      "code": "CINEMA 003",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
       "code": "CINEMA 004",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CINEMA 018",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CINEMA 501",
-      "units": null,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "PHOTO 501",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": true
-     },
-     {
-      "code": "DANCEST 805",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MUSIC 111",
       "units": null,
       "units_max": null,
       "alternatives": [],
@@ -521,20 +523,6 @@
       "catalog_addition": false
      },
      {
-      "code": "PHOTO 034",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "THEATER 100",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
       "code": "THEATER 110",
       "units": null,
       "units_max": null,
@@ -550,6 +538,13 @@
      },
      {
       "code": "THEATER 400",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTH C1200",
       "units": null,
       "units_max": null,
       "alternatives": [],
@@ -575,34 +570,6 @@
       "catalog_addition": false
      },
      {
-      "code": "AFRO AM 004",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AFRO AM 005",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AFRO AM 007",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "AFRO AM 020",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
       "code": "ARMEN 011",
       "units": null,
       "units_max": null,
@@ -610,49 +577,7 @@
       "catalog_addition": false
      },
      {
-      "code": "ARMEN 012",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CHICANO 007",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CHICANO 008",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CHICANO 044",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
       "code": "CHINESE 003",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CHINESE 004",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CHINESE 010",
       "units": null,
       "units_max": null,
       "alternatives": [],
@@ -667,6 +592,125 @@
      },
      {
       "code": "ENGLISH 102",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FRENCH 003",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 006",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HUMAN 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "JAPAN 003",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KOREAN 003",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "LING 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHILOS 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "POLS SCI 005",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPANISH 003",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AFRO AM 004",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHICANO 007",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AFRO AM 007",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AFRO AM 005",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AFRO AM 020",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARMEN 012",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHINESE 004",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHINESE 010",
       "units": null,
       "units_max": null,
       "alternatives": [],
@@ -799,13 +843,6 @@
       "catalog_addition": false
      },
      {
-      "code": "FRENCH 003",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
       "code": "FRENCH 004",
       "units": null,
       "units_max": null,
@@ -814,13 +851,6 @@
      },
      {
       "code": "FRENCH 010",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HISTORY 006",
       "units": null,
       "units_max": null,
       "alternatives": [],
@@ -846,27 +876,6 @@
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
-     },
-     {
-      "code": "HISTORY C1001",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HISTORY C1002",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HUMAN 001",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
      },
      {
       "code": "HUMAN 006",
@@ -904,13 +913,6 @@
       "catalog_addition": false
      },
      {
-      "code": "JAPAN 003",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
       "code": "JAPAN 004",
       "units": null,
       "units_max": null,
@@ -926,13 +928,6 @@
      },
      {
       "code": "JAPAN 014",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "KOREAN 003",
       "units": null,
       "units_max": null,
       "alternatives": [],
@@ -961,20 +956,6 @@
      },
      {
       "code": "KOREAN 026",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "LING 001",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PHILOS 001",
       "units": null,
       "units_max": null,
       "alternatives": [],
@@ -1023,41 +1004,6 @@
       "catalog_addition": true
      },
      {
-      "code": "POLS SCI 005",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "RUSSIAN 003",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "RUSSIAN 004",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "RUSSIAN 010",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "SPANISH 003",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
       "code": "SPANISH 004",
       "units": null,
       "units_max": null,
@@ -1098,6 +1044,55 @@
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 008",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 044",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY C1001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY C1002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "RUSSIAN 003",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "RUSSIAN 004",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "RUSSIAN 010",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
      }
     ]
    },
@@ -1119,14 +1114,7 @@
       "catalog_addition": true
      },
      {
-      "code": "AFRO AM 005",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AFRO AM 007",
+      "code": "HISTORY 006",
       "units": null,
       "units_max": null,
       "alternatives": [],
@@ -1134,27 +1122,6 @@
      },
      {
       "code": "ANTHRO 102",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ANTHRO 103",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ANTHRO 121",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ANTHRO 151",
       "units": null,
       "units_max": null,
       "alternatives": [],
@@ -1175,46 +1142,11 @@
       "catalog_addition": false
      },
      {
-      "code": "CHICANO 007",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CHICANO 008",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CHICANO 047",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
       "code": "CH DEV 001",
       "units": null,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
-     },
-     {
-      "code": "CH DEV 011",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CH DEV 042",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
      },
      {
       "code": "COMM 100",
@@ -1224,35 +1156,7 @@
       "catalog_addition": false
      },
      {
-      "code": "COMM 121",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "COMM 122",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "COMM 275",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
       "code": "ECON C2001",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ECON C2002",
       "units": null,
       "units_max": null,
       "alternatives": [],
@@ -1273,102 +1177,11 @@
       "catalog_addition": false
      },
      {
-      "code": "GEOG 007",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "GEOG 014",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
       "code": "HEALTH 102",
       "units": null,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": true
-     },
-     {
-      "code": "HISTORY 005",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HISTORY 006",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HISTORY 007",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HISTORY 059",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HISTORY 073",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HISTORY 081",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HISTORY 082",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HISTORY 086",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HISTORY 087",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HISTORY C1001",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HISTORY C1002",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
      },
      {
       "code": "JOURNAL 105",
@@ -1392,7 +1205,42 @@
       "catalog_addition": false
      },
      {
-      "code": "LING 003",
+      "code": "PSYC C1000",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYCH 013",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 007",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 081",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AFRO AM 007",
       "units": null,
       "units_max": null,
       "alternatives": [],
@@ -1400,6 +1248,181 @@
      },
      {
       "code": "POLS C1000",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AFRO AM 005",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ANTHRO 103",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CH DEV 042",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMM 275",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HISTORY 007",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 086",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 087",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 004",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ANTHRO 121",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTHRO 151",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 008",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 047",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CH DEV 011",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "COMM 121",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "COMM 122",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ECON C2002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOG 007",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOG 014",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 005",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 059",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 073",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 082",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY C1001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY C1002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "LING 003",
       "units": null,
       "units_max": null,
       "alternatives": [],
@@ -1441,20 +1464,6 @@
       "catalog_addition": false
      },
      {
-      "code": "PSYC C1000",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PSYCH 013",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
       "code": "PSYCH 014",
       "units": null,
       "units_max": null,
@@ -1483,25 +1492,11 @@
       "catalog_addition": false
      },
      {
-      "code": "SOC 001",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
       "code": "SOC 002",
       "units": null,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
-     },
-     {
-      "code": "SOC 004",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
      },
      {
       "code": "SOC 011",
@@ -1558,13 +1553,6 @@
       "catalog_addition": false
      },
      {
-      "code": "ASTRON 011",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
       "code": "CHEM 060",
       "units": null,
       "units_max": null,
@@ -1572,11 +1560,74 @@
       "catalog_addition": false
      },
      {
+      "code": "EARTH 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENV SCI 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOG 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOLOGY 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYSICS 006",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOLOGY 002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYSICS 012",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS SC 004",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
       "code": "CHEM 071",
       "units": null,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": true
+     },
+     {
+      "code": "ASTRON 011",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
      },
      {
       "code": "CHEM 101",
@@ -1614,56 +1665,7 @@
       "catalog_addition": false
      },
      {
-      "code": "EARTH 001",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ENV SCI 001",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "GEOG 001",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "GEOLOGY 001",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "GEOLOGY 002",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PHYS SC 004",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
       "code": "PHYS SC 010",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PHYSICS 006",
       "units": null,
       "units_max": null,
       "alternatives": [],
@@ -1678,13 +1680,6 @@
      },
      {
       "code": "PHYSICS 011",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PHYSICS 012",
       "units": null,
       "units_max": null,
       "alternatives": [],
@@ -1766,6 +1761,27 @@
       "catalog_addition": false
      },
      {
+      "code": "MICRO 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYCH 002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYSIOL 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
       "code": "BIOLOGY 006",
       "units": null,
       "units_max": null,
@@ -1787,28 +1803,7 @@
       "catalog_addition": false
      },
      {
-      "code": "MICRO 001",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
       "code": "MICRO 020",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PHYSIOL 001",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PSYCH 002",
       "units": null,
       "units_max": null,
       "alternatives": [],
@@ -1827,7 +1822,35 @@
     },
     "courses": [
      {
+      "code": "CHEM 060",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYSICS 006",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
       "code": "ANATOMY 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOLOGY 003",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MICRO 001",
       "units": null,
       "units_max": null,
       "alternatives": [],
@@ -1841,11 +1864,39 @@
       "catalog_addition": false
      },
      {
-      "code": "BIOLOGY 003",
+      "code": "GEOG 015",
       "units": null,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
+     },
+     {
+      "code": "GEOLOGY 006",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS SC 004",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYSIOL 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 071",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
      },
      {
       "code": "BIOLOGY 006",
@@ -1860,20 +1911,6 @@
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
-     },
-     {
-      "code": "CHEM 060",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CHEM 071",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
      },
      {
       "code": "CHEM 101",
@@ -1911,20 +1948,6 @@
       "catalog_addition": false
      },
      {
-      "code": "GEOG 015",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "GEOLOGY 006",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
       "code": "GEOLOGY 007",
       "units": null,
       "units_max": null,
@@ -1932,28 +1955,7 @@
       "catalog_addition": false
      },
      {
-      "code": "MICRO 001",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
       "code": "MICRO 020",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PHYS SC 004",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "PHYSICS 006",
       "units": null,
       "units_max": null,
       "alternatives": [],
@@ -2014,13 +2016,6 @@
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
-     },
-     {
-      "code": "PHYSIOL 001",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
      }
     ]
    },
@@ -2063,50 +2058,137 @@
       "catalog_addition": false
      }
     ]
+   },
+   {
+    "name": "US1 (US History, Constitution, and American Ideals - Optional, CSU Graduation Requirement Only)",
+    "rule": "recommended",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CHICANO 007",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 081",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 008",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 082",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY C1001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY C1002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "US2/US3 (US History, Constitution, and American Ideals - Optional, CSU Graduation Requirement Only)",
+    "rule": "recommended",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "POLS C1000",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
    }
   ],
   "course_outcomes": [],
   "missing_explained": [
    {
-    "code": "ENGL C1000",
-    "why": "Area 1 list begins before the text; not in the text"
-   },
-   {
-    "code": "ENGL C1001",
-    "why": "Area 1 list begins before the text; not in the text"
-   },
-   {
-    "code": "ENGLISH 101Z",
-    "why": "Area 1 list begins before the text; not in the text"
+    "code": "COMM 105",
+    "why": "not in the text (Area 1 list likely on previous page, cut off)"
    },
    {
     "code": "E.S.L. 110",
-    "why": "Area 1 list begins before the text; not in the text"
+    "why": "not in the text (Area 1 English Composition list likely on previous page, cut off)"
    },
    {
-    "code": "COMM 105",
-    "why": "Area 1 list begins before the text; not in the text"
+    "code": "ENGL C1000",
+    "why": "not in the text (Area 1 list likely on previous page, cut off)"
+   },
+   {
+    "code": "ENGL C1001",
+    "why": "not in the text (Area 1 list likely on previous page, cut off)"
+   },
+   {
+    "code": "ENGLISH 101Z",
+    "why": "not in the text (Area 1 list likely on previous page, cut off)"
    },
    {
     "code": "PHILOS 5",
-    "why": "Area 1 list begins before the text; not in the text"
+    "why": "not in the text (Area 1 Critical Thinking list likely on previous page, cut off)"
    }
   ],
   "notes": [
-   "The text begins mid-pattern: the Cal-GETC heading and most of Area 1 (1A English Composition, 1B Critical Thinking) are on the previous page and not in the text; only COMM C1000 is visible, recorded in a provisional Area 1 block as 'all'. Reviewer should check the full Area 1 list and its rules.",
-   "The page header reads 'LA CC 2025-2026 COLLEGE CATALOG' although the source is labeled the 2026-27 catalog.",
-   "No total units for the certificate are printed in the text; total_units left null. Stated block totals are the semester units printed (quarter units also printed). Area 5 as a whole states 7 semester or 9 quarter units across 5A and 5B (with 5C lab).",
-   "Area 4 requires two courses from two academic disciplines; Area 5 requires a lab in 5C, and lab-only courses marked * (ASTRON 005, GEOG 015, GEOLOGY 006, GEOLOGY 007, PHYSICS 014) must be paired with a corresponding lecture course from 5A/5B.",
-   "CINEMA 501 and PHOTO 501 are listed as the same course (cross-listed) in 3A; recorded once with PHOTO 501 as its alternative. CINEMA 018 appears in both 3A and 3B; HISTORY 006, 007, 086, 087, C1001, C1002 and several AFRO AM/CHICANO courses appear in more than one area.",
-   "Codes printed with leading zeros or different spacing (e.g., BUS 015, ARTH C1100, A S L 003, HISTORY C1001, POLS SCI 005) were matched to closed-list codes (BUS 15, ARTHC1100, ASL003, HISTC1001, POL SCI 5) and not flagged as catalog additions.",
-   "The US History, Constitution, and American Ideals section is marked optional (CSU graduation requirement only) and was not recorded as a block; all its courses are already placed in other areas.",
-   "ge_pattern left null because this award is the Cal-GETC pattern itself, not a degree naming a GE pattern.",
-   "No program learning outcomes or careers are printed in this text."
+   "The award is the Cal-GETC pattern itself, so its areas are recorded as blocks; ge_pattern set to Cal-GETC.",
+   "Text begins mid-Area 1: only COMM C1000 is visible; the Area 1 headings, rules and other Area 1 courses (e.g., English composition, critical thinking) are on the previous page and not in the text. Area 1 block name, rule and stated are placeholders to verify.",
+   "Page header reads 'LACC 2025-2026 COLLEGE CATALOG' though the program's catalog year is 2026-2027; verify.",
+   "No units are printed beside individual courses, so all course units are null. Area 3 (6 units) and Area 5 (7 units) totals are printed for the parent area; 3A/3B and 5A/5B/5C stated values come from their own subheadings. No overall certificate total is printed.",
+   "CINEMA 501 and PHOTO 501 are printed as cross-listed ('Same as'); recorded once as CINEMA 501 with PHOTO 501 as alternative in 3A.",
+   "CINEMA 018 appears in both 3A and 3B; HISTORY 006/007/086/087 and AFRO AM 004/005/007 appear in both 3B and Area 4, recorded in each.",
+   "Area 5 requires a lab in 5C; lab-only courses (*) must be paired with a corresponding lecture course (e.g., ASTRON 001 or 011 with 005, GEOG 001 with 015). Underlining of lecture-with-lab courses is not visible in the text.",
+   "Area 4 requires two courses from two academic disciplines.",
+   "The US History, Constitution, and American Ideals section is marked Optional (CSU graduation requirement only) and is not recorded as a block.",
+   "Catalog prints 'POLS SCI 005' in 3B (closed list POL SCI 5) and 'A S L 003' (closed list ASL003), 'ARTH C1100' (closed list ARTHC1100), 'BUS 015' (closed list BUS 15).",
+   "Part 2: The text begins mid-section on page 61: the Area 1 heading and most of its courses (English Composition, Critical Thinking) are on the previous page and not in the text; only 'COMM C1000 (formerly COMM 101)' is shown. The Area 1 block name, rule and minimum are a placeholder.",
+   "Part 2: The page header reads 'LACC 2025-2026 COLLEGE CATALOG' although the program's catalog year is 2026-2027; check the section matches the intended year.",
+   "Part 2: No total units printed for the certificate; total_units left null. Stated block values are the semester units printed (quarter equivalents also printed). Area 5 as a whole states 7 semester units (two courses plus a lab); recorded per sub-area only.",
+   "Part 2: The catalog prints no units beside individual courses, so units are null.",
+   "Part 2: ge_pattern left null: the award is itself the Cal-GETC pattern, so its area lists are recorded as the award's blocks.",
+   "Part 2: 5C: lab-only courses (marked *: ASTRON 005, GEOG 015, GEOLOGY 006, 007, PHYSICS 014) count only with a corresponding lecture course from 5A/5B.",
+   "Part 2: Area 4 requires two courses from two academic disciplines.",
+   "Part 2: US History, Constitution, and American Ideals is labeled Optional (CSU graduation requirement only), so US1 and US2/US3 are recorded as recommended; the catalog says complete 1 course from each group.",
+   "Part 2: Codes are written as printed with leading zeros (e.g., ASIAN 001). 'POLS SCI 005' in 3B is printed so; read as POL SCI 5. HISTORY C1001/C1002 are printed under HISTORY and match closed-list HISTC1001/HISTC1002. 'ARTH C1200' matches closed-list ARTHC1200.",
+   "Part 2: Catalog codes in this part's blocks that are not on the closed list and not assigned to this part were not listed per the part rule: ANTHRO 103, CH DEV 042, COMM 275, HEALTH 102, SOC 004 (Area 4); CHEM 071, PHYS SC 004 (5A and 5C). These are catalog additions a reviewer should ensure are recorded.",
+   "Part 2: No program outcomes or careers printed in this text.",
+   "Read in 2 parts, because one reply could not hold the whole record.",
+   "Reviewer: part 2 names blocks part 1 does not: 'Area 1 (heading not in text; only COMM C1000 (formerly COMM 101) shown)' (kept beside 'Area 1 (heading on previous page, not in text; only COMM C1000 visible)')"
   ]
  },
- "extracted_run": "44511401763",
+ "extracted_run": "49103647754",
  "catalog_year": "2026-2027",
- "source_sha": "55639614571ce38c",
+ "source_sha": "2b939a6b260530ec",
  "source_codes": [
   "AFROAM20",
   "AFROAM7",

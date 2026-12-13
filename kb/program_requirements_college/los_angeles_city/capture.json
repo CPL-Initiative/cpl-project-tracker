@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 260,
  "with_closed_list": 258,
- "started": "2026-11-19T11:06:52Z",
+ "started": "2026-12-13T11:16:25Z",
  "pdf": {
   "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf",
   "access": "ok",
@@ -13,7 +13,7 @@
   "bytes": 7669849,
   "pages_total": 367,
   "error": null,
-  "chars_total": 1635485,
+  "chars_total": 1633872,
   "pypdf_accepted": 253,
   "sample": [
    "p111: '110 LACC 2026-2027 COLLEGE CATALOG\\nABOUT OUR CAREER AND ACADEMIC PATHWAYS\\nPHYSIOL 001  INTRODUCTION TO HUMAN PHYSIOLOGY  ............ 4\\nRAD TEC 202   INTRODUCTION TO ELECTROMAGNETIC RADIATION AND \\nX-RAY PRODUCTION   ........................'",
@@ -41,7 +41,7 @@
     "cn_printed": true,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 76] Business Administration Associate of Arts (AA) Degree Major Units: 39 T otal Units: Minimum of 60 (State Code: 02718; TOP CODE: 050100; Academic Plan: C002718C) The Business Administration curriculum is desig"
+    "opens": "[page 76] Business Administration Associate of Arts (AA) Degree Major Units: 39 Total Units: Minimum of 60 (State Code: 02718; TOP CODE: 050100; Academic Plan: C002718C) The Business Administration curriculum is design"
    },
    {
     "control_number": "02719",
@@ -68,7 +68,7 @@
     "cn_printed": false,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 81] 80 LACC 2026-2027 COLLEGE CATALOG ABOUT OUR CAREER AND ACADEMIC PATHWAYS Evaluate the plan to reach the desired monthly income results. 2. Analyze and explain the various types of real property owner - ship in "
+    "opens": "[page 81] 80 LACC 2026-2027 COLLEGE CATALOG ABOUT OUR CAREER AND ACADEMIC PATHWAYS Evaluate the plan to reach the desired monthly income results. 2. Analyze and explain the various types of real property owner- ship in C"
    },
    {
     "control_number": "02727",
@@ -95,7 +95,7 @@
     "cn_printed": true,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 123] Journalism Associate of Arts (AA) Degree Major Units: 35 T otal Units: Minimum of 60 (State Code: 02728; TOP Code: 060200; Academic Plan: C002728C) The journalism curriculum is an open-ended course of study "
+    "opens": "[page 123] Journalism Associate of Arts (AA) Degree Major Units: 35 Total Units: Minimum of 60 (State Code: 02728; TOP Code: 060200; Academic Plan: C002728C) The journalism curriculum is an open-ended course of study t"
    },
    {
     "control_number": "02729",
@@ -125,7 +125,7 @@
     "cn_printed": true,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 144] Computer Information Systems (CIS) Associate of Arts (AA) Degree Major Units: 33 T otal Units: Minimum of 60 (State Code: 02730; TOP Code: 070200; Academic Plan: C002730C) The CIS Associate of Arts degree pre"
+    "opens": "[page 144] Computer Information Systems (CIS) Associate of Arts (AA) Degree Major Units: 33 Total Units: Minimum of 60 (State Code: 02730; TOP Code: 070200; Academic Plan: C002730C) The CIS Associate of Arts degree prep"
    },
    {
     "control_number": "02735",
@@ -183,7 +183,7 @@
     "cn_printed": true,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 129] French Associate of Arts (AA) Degree Major Units: 22-26 T otal Units: Minimum of 60 (State Code: 02741; TOP Code: 110200; Academic Plan: C002741C) The Associate of Arts Degree in French prepares students to t"
+    "opens": "[page 129] French Associate of Arts (AA) Degree Major Units: 22-26 Total Units: Minimum of 60 (State Code: 02741; TOP Code: 110200; Academic Plan: C002741C) The Associate of Arts Degree in French prepares students to tr"
    },
    {
     "control_number": "02744",
@@ -267,7 +267,7 @@
     "cn_printed": true,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 166] COOP ED 395 WORK EXPERIENCE - GENERAL I .................... 3 Paralegal Studies Associate of Arts (AA) Degree Major Units: 43 T otal Units: Minimum of 60 (State Code: 02750; TOP Code: 140200; Academic Plan:"
+    "opens": "[page 166] COOP ED 395 WORK EXPERIENCE - GENERAL I .................... 3 Paralegal Studies Associate of Arts (AA) Degree Major Units: 43 Total Units: Minimum of 60 (State Code: 02750; TOP Code: 140200; Academic Plan: "
    },
    {
     "control_number": "02751",
@@ -282,7 +282,7 @@
     "cn_printed": true,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 116] OR ANY “LIST A” OR “LIST B” COURSE NOT ALREADY USED English Associate of Arts (AA) Degree Major Units: 21 T otal Units: Minimum of 60 (State Code: 02751; TOP Code: 150100; Academic Plan: C002751C) The Eng"
+    "opens": "[page 116] OR ANY “LIST A” OR “LIST B” COURSE NOT ALREADY USED English Associate of Arts (AA) Degree Major Units: 21 Total Units: Minimum of 60 (State Code: 02751; TOP Code: 150100; Academic Plan: C002751C) The Engl"
    },
    {
     "control_number": "02754",
@@ -309,7 +309,7 @@
     "cn_printed": true,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 160] Physics Associate of Science (AS) Degree Major Units: 41-42 T otal Units: Minimum of 60 (State Code: 02755; TOP Code: 190200; Academic Plan: C002755C) The Associate of Science in Physics program is comprised "
+    "opens": "[page 160] Physics Associate of Science (AS) Degree Major Units: 41-42 Total Units: Minimum of 60 (State Code: 02755; TOP Code: 190200; Academic Plan: C002755C) The Associate of Science in Physics program is comprised o"
    },
    {
     "control_number": "02756",
@@ -322,7 +322,7 @@
     "cn_printed": true,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 140] Chemistry Associate of Science (AS) Degree Major Units: 40 T otal Units: Minimum of 60 (State Code: 02756; TOP Code: 190500; Academic Plan: C002756C) The Chemistry Associate of Science degree provides the st"
+    "opens": "[page 140] Chemistry Associate of Science (AS) Degree Major Units: 40 Total Units: Minimum of 60 (State Code: 02756; TOP Code: 190500; Academic Plan: C002756C) The Chemistry Associate of Science degree provides the stu"
    },
    {
     "control_number": "02759",
@@ -336,7 +336,7 @@
     "cn_printed": true,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 163] OR ANY “LIST A” COURSE NOT ALREADY USED Administration of Justice Associate of Arts (AA) Degree Major Units: 36 T otal Units: Minimum of 60 (State Code: 02759; TOP Code: 210500; Academic Plan: C002759C) T"
+    "opens": "[page 163] OR ANY “LIST A” COURSE NOT ALREADY USED Administration of Justice Associate of Arts (AA) Degree Major Units: 36 Total Units: Minimum of 60 (State Code: 02759; TOP Code: 210500; Academic Plan: C002759C) Th"
    },
    {
     "control_number": "02760",
@@ -349,7 +349,7 @@
     "cn_printed": true,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 175] AND SOCIAL WORK ............................. 3 Human Services: Generalist Associate of Arts (AA) Degree Major Units: 30.5 T otal Units: Minimum of 60 (State Code: 02760; TOP Code: 210400; Academic Plan: C002"
+    "opens": "[page 175] AND SOCIAL WORK ............................. 3 Human Services: Generalist Associate of Arts (AA) Degree Major Units: 30.5 Total Units: Minimum of 60 (State Code: 02760; TOP Code: 210400; Academic Plan: C0027"
    },
    {
     "control_number": "02765",
@@ -483,7 +483,7 @@
     "cn_printed": true,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 201] 294-1, 335-1, 345, OR 425-1. Theater Academy Acting Associate of Arts (AA) Degree Major Units: 55 T otal Units: Minimum of 60 (State Code: 08234; TOP Code: 100700; Academic Plan: C008234C) The Theater Acade"
+    "opens": "[page 201] 294-1, 335-1, 345, OR 425-1. Theater Academy Acting Associate of Arts (AA) Degree Major Units: 55 Total Units: Minimum of 60 (State Code: 08234; TOP Code: 100700; Academic Plan: C008234C) The Theater Academ"
    },
    {
     "control_number": "08235",
@@ -624,7 +624,7 @@
     "cn_printed": true,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 143] Computer Science Associate of Arts (AA) Degree Major Units: 35-37 T otal Units: Minimum of 60 (State Code: 10774; TOP Code: 070600; Academic Plan: C010774C) The Computer Science Associate of Arts degree prepa"
+    "opens": "[page 143] Computer Science Associate of Arts (AA) Degree Major Units: 35-37 Total Units: Minimum of 60 (State Code: 10774; TOP Code: 070600; Academic Plan: C010774C) The Computer Science Associate of Arts degree prepar"
    },
    {
     "control_number": "10777",
@@ -679,7 +679,7 @@
     "cn_printed": true,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 88] EARLY CHILDHOOD SETTINGS ................... 3 Child Development Associate of Arts (AA) Degree Major Units: 36 T otal Units: Minimum of 60 (State Code: 10783; TOP Code: 130500; Academic Plan: C010783C) Comple"
+    "opens": "[page 88] EARLY CHILDHOOD SETTINGS ................... 3 Child Development Associate of Arts (AA) Degree Major Units: 36 Total Units: Minimum of 60 (State Code: 10783; TOP Code: 130500; Academic Plan: C010783C) Complet"
    },
    {
     "control_number": "14232",
@@ -720,7 +720,7 @@
     "cn_printed": true,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 132] Korean Associate of Arts (AA) Degree Major Units: 22-26 T otal Units: Minimum of 60 (State Code: 18809; TOP Code: 111730; Academic Plan: C018809C) The Korean Associate of Arts degree is designed to prepare st"
+    "opens": "[page 132] Korean Associate of Arts (AA) Degree Major Units: 22-26 Total Units: Minimum of 60 (State Code: 18809; TOP Code: 111730; Academic Plan: C018809C) The Korean Associate of Arts degree is designed to prepare stu"
    },
    {
     "control_number": "19591",
@@ -744,7 +744,7 @@
     "cn_printed": false,
     "titled": true,
     "coverage": 0.805,
-    "opens": "[page 61] 60 LA CC 2025-2026 COLLEGE CATALOG COMPLETING YOUR CAREER AND ACADEMIC PATHWAY: GRADUATION REQUIREMENTS COMM C1000 (formerly COMM 101) Area 2: Mathematical Concepts and Quantitative Reasoning (One course - 3 s"
+    "opens": "[page 61] 60 LACC 2025-2026 COLLEGE CATALOG COMPLETING YOUR CAREER AND ACADEMIC PATHWAY: GRADUATION REQUIREMENTS COMM C1000 (formerly COMM 101) Area 2: Mathematical Concepts and Quantitative Reasoning (One course - 3 se"
    },
    {
     "control_number": "19843",
@@ -1014,7 +1014,7 @@
     "cn_printed": true,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 236] VOC ED 129CE INTRODUCTION TO THE INTERNET ................. 54 English a a Second Language - Civics Certificate of Competency Total Lecture Hrs: 972 (State Code: 24344; TOP Code: 493087; Academic Plan: C02434"
+    "opens": "[page 236] VOC ED 129CE INTRODUCTION TO THE INTERNET ................. 54 English a a Second Language - Civics Certificate of Competency Total Lecture Hrs: 972 (State Code: 24344; TOP Code: 493087; Academic Plan: C0243"
    },
    {
     "control_number": "24387",
@@ -1137,7 +1137,7 @@
     "cn_printed": true,
     "titled": true,
     "coverage": 0.952,
-    "opens": "[page 179] Political Science Associate in Arts (AA-T) Degree Major Units: 18-19 T otal Units: Minimum of 60 (State Code: 32923; TOP Code: 220700; Academic Plan: C032923G) Students completing the Associate in Arts in Pol"
+    "opens": "[page 179] Political Science Associate in Arts (AA-T) Degree Major Units: 18-19 Total Units: Minimum of 60 (State Code: 32923; TOP Code: 220700; Academic Plan: C032923G) Students completing the Associate in Arts in Poli"
    },
    {
     "control_number": "33120",
@@ -1565,7 +1565,7 @@
     "cn_printed": true,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 144] CIS 219 INTRODUCTION TO ORACLE: SQL AND PL/SQL ........ 3 Cybersecurity Associate of Science (AS) Degree Major Units: 30 T otal Units: Minimum of 60 (State Code: 38828; TOP Code: 070800; Academic Plan: C0388"
+    "opens": "[page 144] CIS 219 INTRODUCTION TO ORACLE: SQL AND PL/SQL ........ 3 Cybersecurity Associate of Science (AS) Degree Major Units: 30 Total Units: Minimum of 60 (State Code: 38828; TOP Code: 070800; Academic Plan: C03882"
    },
    {
     "control_number": "38829",
@@ -1691,7 +1691,7 @@
     "cn_printed": true,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 231] VOC ED 129CE INTRODUCTION TO THE INTERNET ................. 54 Office Career Readiness Certificate of Completion Total Lecture Hrs: 97 (State Code: 39327; TOP Code: 051400; Academic Plan: C039327E) The Office"
+    "opens": "[page 231] VOC ED 129CE INTRODUCTION TO THE INTERNET ................. 54 Office Career Readiness Certificate of Completion Total Lecture Hrs: 97 (State Code: 39327; TOP Code: 051400; Academic Plan: C039327E) The Offic"
    },
    {
     "control_number": "39348",
@@ -1713,12 +1713,12 @@
     "pages": [
      97
     ],
-    "named": false,
+    "named": true,
     "code": null,
     "cn_printed": true,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 97] Removable Prosthodontics Certificate of Achievement Major Units: 31 (State Code: 39349; TOP Code: 124030; Academic Plan: C039349D) The Removable Prosthodontics c ertificate of achievement is designed to provid"
+    "opens": "[page 97] Removable Prosthodontics Certificate of Achievement Major Units: 31 (State Code: 39349; TOP Code: 124030; Academic Plan: C039349D) The Removable Prosthodontics certificate of achievement is designed to provide"
    },
    {
     "control_number": "39561",
@@ -2421,7 +2421,7 @@
     "cn_printed": true,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 227] M ARKETING: STRATEGY, PLANNING ..............18 Interpersonal Skills for the Workplace Certificate of Completion Total Lecture Hrs: 72 (State Code: 42068; TOP Code: 493011; Academic Plan: C042068E) The Inter"
+    "opens": "[page 227] M ARKETING: STRATEGY, PLANNING ..............18 Interpersonal Skills for the Workplace Certificate of Completion Total Lecture Hrs: 72 (State Code: 42068; TOP Code: 493011; Academic Plan: C042068E) The Inte"
    },
    {
     "control_number": "42201",
@@ -3091,7 +3091,7 @@
     "cn_printed": false,
     "titled": true,
     "coverage": 0.872,
-    "opens": "[page 61] 60 LA CC 2025-2026 COLLEGE CATALOG COMPLETING YOUR CAREER AND ACADEMIC PATHWAY: GRADUATION REQUIREMENTS COMM C1000 (formerly COMM 101) Area 2: Mathematical Concepts and Quantitative Reasoning (One course - 3 s"
+    "opens": "[page 61] 60 LACC 2025-2026 COLLEGE CATALOG COMPLETING YOUR CAREER AND ACADEMIC PATHWAY: GRADUATION REQUIREMENTS COMM C1000 (formerly COMM 101) Area 2: Mathematical Concepts and Quantitative Reasoning (One course - 3 se"
    },
    {
     "control_number": "44963",
@@ -3340,7 +3340,7 @@
  "loads": 1,
  "pages_listed": 1,
  "pages_answered": 1,
- "seconds": 220.1,
+ "seconds": 170.5,
  "found": 244,
  "by_method": {
   "no_closed_list": 2,
@@ -3695,7 +3695,8 @@
    "near_miss": {
     "why": "rule A: no page prints the program's title with its award",
     "rule": "A",
-    "refused_b": 0
+    "refused_b": 0,
+    "page_checks": true
    },
    "status": "Active - Teachout Only"
   },
@@ -3706,7 +3707,8 @@
    "near_miss": {
     "why": "rule A: no page prints the program's title with its award",
     "rule": "A",
-    "refused_b": 0
+    "refused_b": 0,
+    "page_checks": true
    },
    "status": "Active - Teachout Only"
   },
@@ -3716,7 +3718,8 @@
    "award": "A.A. Degree",
    "near_miss": {
     "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=306",
-    "coverage": 0.25
+    "coverage": 0.25,
+    "page_checks": true
    },
    "status": "Active - Teachout Only"
   },
@@ -3796,7 +3799,8 @@
    "award": "A.A- T Degree",
    "near_miss": {
     "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=211",
-    "coverage": 0.281
+    "coverage": 0.281,
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -3820,7 +3824,8 @@
    "award": "A.A- T Degree",
    "near_miss": {
     "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=77",
-    "coverage": 0.324
+    "coverage": 0.324,
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -3841,7 +3846,8 @@
    "near_miss": {
     "why": "rule B then A: the pages printing the program's title with its award are course descriptions or general-education pages",
     "rule": "A",
-    "refused_b": 1
+    "refused_b": 1,
+    "page_checks": true
    },
    "status": "Active"
   }
@@ -3857,7 +3863,7 @@
   "against": "kb/program_requirements_college/los_angeles_city",
   "kept": 102,
   "kept_moved": 0,
-  "programs": 13,
+  "programs": 12,
   "list": [
    {
     "control_number": "02726",
@@ -3927,16 +3933,6 @@
     "coverage": 0.943,
     "was_url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=98",
     "was_coverage": 0.943,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "38859",
-    "title": "PRE-ALLIED HEALTH",
-    "award": "A.S. Degree",
-    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=105",
-    "coverage": 1.0,
-    "was_url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=105",
-    "was_coverage": 1.0,
     "was_method": "pdf_pages"
    },
    {
@@ -4381,6 +4377,14 @@
     "title": "CHILDREN WITH SPECIAL NEEDS",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
     "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=91",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "38859",
+    "title": "PRE-ALLIED HEALTH",
+    "award": "A.S. Degree",
+    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=105",
     "coverage": 1.0,
     "was_coverage": 1.0
    },
@@ -5026,200 +5030,215 @@
    }
   ],
   "held_opens_on_list": [],
+  "only": [
+   "02726",
+   "02748",
+   "19842",
+   "24099",
+   "24446",
+   "31547",
+   "36026",
+   "40593",
+   "40596",
+   "42059",
+   "42227",
+   "44946"
+  ],
+  "not_named": [],
   "refused_passing": [],
   "forced_unbound": []
  },
  "fingerprints": {
   "02718": {
-   "sha256": "f5023da36e3fb875133f9211b3588fc5df07a61d8a51a8105d3edad1094b46c4",
+   "sha256": "312d869419402ba6e5cc298f1802eb3c685c769f097f81add172f1467c5ff9e7",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=76"
   },
   "02719": {
-   "sha256": "4f5df7d7f1121650a651d2c5cba27f57b73d519183128f3953c5c55927fb924d",
+   "sha256": "df46511fea8bff8481b2627a65b0298b0624496d986b48e1f79730b0730d8d33",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=73"
   },
   "02726": {
-   "sha256": "4d36caa95730ab38d74a95b27b85c2a333e68098a310e1b862fc98041af78ab1",
+   "sha256": "3c76115f574a8fbe31385f3ee4b967ee278ed036c4109c93d422e132a3f48355",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=81"
   },
   "02727": {
-   "sha256": "e651bb0034b292be6f293102f6b83ce9f2bc8f33c36ca22419ea5a38ef299d0f",
+   "sha256": "047d6b255472672e469ca3a44d6844686c2885772280ea6472ef0d258a78fffd",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=82"
   },
   "02728": {
-   "sha256": "ceee2717235ba6c694f49251d078b16d26f330d4f1279e12dd8e6ec4e4be8341",
+   "sha256": "dab3ac90a9ee4c677c861fbfed1129a8de93b1f2c87e34ccfd353c8c436bc09f",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=123"
   },
   "02729": {
-   "sha256": "9a6ae9feb0bffae32b799b1db3f3872d1124ac256f4c3045ed7e2e1e76f573e5",
+   "sha256": "51e44ba307b46d6442e371ce88be6c39197116be43396be478b48d8b7c52dfbc",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=185"
   },
   "02730": {
-   "sha256": "74967771390e64cd76107e76cb2d3ff1aeedd5091b5f7296dd69563f9c2f6b0e",
+   "sha256": "229941bb1844e7bde2b12a2933160b09242fba5a47d0b30adb60b53d43ef0fac",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=144"
   },
   "02735": {
-   "sha256": "6574617790e67b758b78a3f07db8fcbd5e147fd704ef49c84c870af721085fa4",
+   "sha256": "e2a95dbd2d996c2dd90ce8fae196d83c9d9774dfffe905901a123de28eeb8120",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=207"
   },
   "02736": {
-   "sha256": "4a4f21335331b8e58a0fc2ddde82da4259d1cd75f19cd274c441b59a3c1e048b",
+   "sha256": "a7932d73defb502a3a6a9b15312e24f8f5af52be0e529716f0f6f0ba7d93e0f0",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=195"
   },
   "02739": {
-   "sha256": "5035fb4ae93a08678912dc4c267082ccc15c306ded658a1b394257a92f73a6aa",
+   "sha256": "def6804415eb175c92c2242627ef9dc51f68e0902ca9449837a90a173ce8061a",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=208"
   },
   "02741": {
-   "sha256": "5ac20909d349aa36dbcd3847b83e86f6203a22b5d65ae49107dd25d74ce868e9",
+   "sha256": "c0e9bef7c13be5b2970081bbbb9bb9f67dfe4e3067b2a23c1107ba64dbe10272",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=129"
   },
   "02744": {
-   "sha256": "5f1b6d00894e1f49feaf0ec87e1b7936a998e5abd98971e5888cef1520d847f1",
+   "sha256": "50db87d5517cfb7e6360f0aab16d7dbbbb8dd1f89291e79123b71b9b3021e62e",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=134"
   },
   "02745": {
-   "sha256": "ca64240a92084a308dfa255ae78fa4649f49d06d8b891a8632bc050371c5b8fd",
+   "sha256": "543b8eddc130d00cfa980b7b463d1bc0619137331bfbbcbf9bc07a8af38fefac",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=127"
   },
   "02746": {
-   "sha256": "594f9d23c74ab13d2e0cceb79b895d029bb1c85c78a10314fdc852e98a8afd1d",
+   "sha256": "763ea7b4aa1c4693d20363b953222c116c0517dab203ddb7b7636e66874cf36d",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=130"
   },
   "02748": {
-   "sha256": "95dd21b7686af42791978592250d65e4145b9b21406bd7425628fced0623bae1",
+   "sha256": "616db5bad89abbc00f7ec0da8fee77d1863419ec315890dcb48bc2613aa036a9",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=94"
   },
   "02749": {
-   "sha256": "47e032ea4873e3720779d8f05eb2047ea02755771351996e4bef65d1f1b1322b",
+   "sha256": "d0867f054572e35e0d54ab02a2d0edd46f5cfd59d872a9e320939622e852b5d6",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=109"
   },
   "02750": {
-   "sha256": "a0d080441e81707850966377fff4fa23f09846d892fa926c5e61e5f183a52f7d",
+   "sha256": "e995dc86fa4f0680f0b56167c3bf483cc7908acec8c794f79e9f7b6c0b203a04",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=166"
   },
   "02751": {
-   "sha256": "7a1b764582c410c279c88cd78f90351d463fb9e22d4a6062a8d110997b9cba67",
+   "sha256": "aad9aef079bd14762b0cb641b3a1e1f4f2d40f3af9d00a95c4883782ffc07a17",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=116"
   },
   "02754": {
-   "sha256": "46066a4c2527c3998b82d61ecf130f2c942bc970c4dab51decdb53b8eb0268f4",
+   "sha256": "d6c904080431fa3e0e7b5c9d6bfa85af672ab1b8c78debc19fdfe92c114092a5",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=156"
   },
   "02755": {
-   "sha256": "6c92cd6ae0712194258d6e71f48c0f9bc041a0c160082d90386301bc15e80083",
+   "sha256": "8be7d6e186ff904cb4c80e5aee546164a1b54716cd2f6921f199eb4eeb7870c8",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=160"
   },
   "02756": {
-   "sha256": "f8316f2726ad468bf1d25dd8f523ee2efedf5505561730cf69b74ecf7e132373",
+   "sha256": "7cc0a56737f70c7fe314e1d564df5658220b63165ea799088e54cf8c8736e871",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=140"
   },
   "02759": {
-   "sha256": "3defcac7fad82dc4db60671637bdbb3fc17e7a0bc2de786afc1d2ddbcd63f623",
+   "sha256": "68ad25f57b78ca53eb7da89a0e2284c8553821375141c5288d02156d47a46a43",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=163"
   },
   "02760": {
-   "sha256": "c7727b239055f680622d97c0cb3b38e793ba4db8d34ca810e67a61594269ab72",
+   "sha256": "e0b1521ab21c23b69a321b0ad37f6e158a156c925e25b2f482bb05ccdbcc2fdd",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=175"
   },
   "02767": {
-   "sha256": "de5bfa77faeb3d79690afb8886a125137e59ad3ba8107414ad71d1b9cfff4ef7",
+   "sha256": "77ceabc05ad9977dbc02fbf50e7aee93e195cb9bc8fb355f1d535525d0a9ffe8",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=120"
   },
   "08211": {
-   "sha256": "3fa1c2f4d1af220c71640abb63696a29e668bedb6dbe35e68920504722b9b2aa",
+   "sha256": "264c4e2b329424b77242bb0cbc4655531fa14f13da04e1b30f1d6a1b326efd48",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=74"
   },
   "08215": {
-   "sha256": "8ebd228cbb209fff8995ee0808dd951e6d7b70edb9dfa00d7c85015d7658677d",
+   "sha256": "83b624529faafedbcd7e56d8325e4fe061e74e717b6b3ef53cd551ff6d10d843",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=85"
   },
   "08216": {
-   "sha256": "93aa88570f2cdcfb36ef2a63f28ca6416ed8aad807f116e6f281968f601ecb14",
+   "sha256": "92a939a8987b0cc260199e3b592ee5b29bc65a0a977059a5c5e2f67246968232",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=82"
   },
   "08220": {
-   "sha256": "2e4a5371ed8b1420aa9e8ae9054761b40977c2a6561c0554e8f4d489fc81b150",
+   "sha256": "a57de1d8c090de7eb7012976f76bc83e0b2492f8f99b2ac53f865a79e5e6a155",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=192"
   },
   "08224": {
-   "sha256": "5160da2476b6a418fc80d228633c2bd0098cca93ccc0434bf653097af092b2ab",
+   "sha256": "aff1c676a251144d2f284e924f5c0680f6837d7e2395454f1639281634c20e52",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=145"
   },
   "08225": {
-   "sha256": "84a289ece1fc2a94be11b1599f1a3679928a3b65bfeb372418e10ab5d6afc135",
+   "sha256": "a2d32d2b40fba35b592eac839a94139359728509e5e2d0da1135f51ad16fe6c2",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=149"
   },
   "08226": {
-   "sha256": "c00896c342a7bbbae6d1160676b7a7f51c201411660a49a0666a08a567ff9de0",
+   "sha256": "51a3011d50de4d32c84bc73425f4929dd2db3d4543f21e4cd113771d5fc16d77",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=158"
   },
   "08234": {
-   "sha256": "2fc63050a3403143514b521b37d4c067b7bb78a7e7fb489736a4915a26dbc3e5",
+   "sha256": "c3e1162f139d986b7d70bb39522d2941af8955f841829c6b69a76106e01a327c",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=201"
   },
   "08235": {
-   "sha256": "d74cea0ba811accf76c30eccb6c4121a99e1f1ecbb257f44aefd88c96217eef5",
+   "sha256": "882c1f3b2d6fcc22e54037b3b19249709981dfde95585b540a26e6666b318e60",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=212"
   },
   "08236": {
-   "sha256": "59af110e156484be146729a5cc7ee18845fe8b67cd1c47b26d50a3abf3cda324",
+   "sha256": "a0faa20bdb30467c451712175ce810d80b4723ed48379e1873bef6e8beaf37e9",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=89"
   },
   "08237": {
-   "sha256": "ee8042128d821d35dd0714231472166a0e867c3da285a99f90b2ae0af3c42967",
+   "sha256": "f9136eff08cfcb6c13e3447e944f28dc654a52d91504f4bd45bd76da98fadb06",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=90"
   },
   "08238": {
-   "sha256": "c9238b4da1cea32b1f7b29d7b1c0b01841d3acc54c2fe60f4b6bf2df50d613c3",
+   "sha256": "1ed59311f2f5b3bf45ceafa06306a83213037ac93918c94c13681808c32c3841",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=89"
   },
   "08239": {
-   "sha256": "62c97319ec1a3813e728db63bf0287e3bb99333c79214d38359ffecbfbebdeb1",
+   "sha256": "1946e4a1e1127c4a92efb9e71c677e510142b7391e2f568a13875732e794e883",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=90"
   },
   "08242": {
-   "sha256": "71f65f1d81d3a57307649d7aa93f0c4c6dffb5bed3a2b69804c4a72399d70a81",
+   "sha256": "fea7469740206b989c83d13d7f62812d348e6d9c14aa5637f5b8cb3456a4e669",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=92"
   },
   "08246": {
-   "sha256": "336944fd118535bc73b84c89f981f27602ce6601710f061f03af11e289a56661",
+   "sha256": "507c09fdb6244b6b364eb09034fca0259544c702ba168079cf6bf497ff16f2ae",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=174"
   },
   "10771": {
-   "sha256": "6f4f714ac7a5206dd37cd7bed6be7f5b967c74d548ae2668d184cd69114058dd",
+   "sha256": "dca8ef696e5580db2d8029f1fd24dc35624ccace41625e96361f6cfd3baecee0",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=80"
   },
   "10773": {
-   "sha256": "4b29a110aa7a13f83122140f7b421be12da1e275b6d9ca5112ede92a2ca09b5b",
+   "sha256": "d2c79e4710219fe0d7291eabc48eeb25fe2f054667f26d4bebc627c00a2b1787",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=188"
   },
   "10774": {
-   "sha256": "e0f5f9568fd9822f2a1e026537a8bf7b295402b0250fc520487da3a38e969089",
+   "sha256": "fb6c1f26618ccbc5fbe508a9f59b976942874dbea358dcfcf2eab36647120dbf",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=143"
   },
   "10777": {
-   "sha256": "252bafb5e56f6c16a8975ce3c1a28bcfe0bb1e8a05d7bfc3a577d2d2dda3aaf0",
+   "sha256": "3b0e8368df4d8771494f28a214f8a0705057fada11d58a28950529292b06fd3a",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=197"
   },
   "10780": {
-   "sha256": "bf46c9ab33981923c6224a503169e4ff92a3b032aaa6b7b57c59445973632a6e",
+   "sha256": "b925efa8db0cd612e49e41f2c9b30f391a5dd84a6139bfa9c3a5d5d016e31923",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=213"
   },
   "10783": {
-   "sha256": "8fdca5c3f33284d5b32d7fbc3361aa0bdd98f042be673511c389b7e9eb9b7cdd",
+   "sha256": "59023e8e8bd4b6b6382842b8010045406d81b726056b3bbe045d200413bcb680",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=88"
   },
   "14232": {
-   "sha256": "1ad0fc641f8a1ef511613f2f90fa938ace3594829f87670079c06264e543106d",
+   "sha256": "abc9c8865cec418738ee5665e33dc41a9739c0ad293b0eaa511f227e03b76cb2",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=79"
   },
   "14274": {
-   "sha256": "fa076b7ca33daf474dfd61c37e73252a75bec6a8fdea0fb0c5603f56d6c233d7",
+   "sha256": "7fbff332cffb2375c6d6d456b7f6d13904ab541f17e07702202fd10ab3bd20fd",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=108"
   },
   "18809": {
-   "sha256": "9dc6ed6e07a60a2bd37de1dfb5cb49e4c06130622873463e51ccd3d8870b9268",
+   "sha256": "d6c17d4c7239d6638e99d9055601a1971841bfe12576939b6e16bf5578a630e4",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=132"
   },
   "19591": {
@@ -5227,339 +5246,339 @@
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=163"
   },
   "19842": {
-   "sha256": "c1de1055488d1a87641433597dc29fc3f25ce8c8b87875066505d99caa23c4f1",
+   "sha256": "de0be2da6c848da552579fb6dde9b3c11fd28425d4c27721da01ee0de264b6f3",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=61"
   },
   "19843": {
-   "sha256": "f35fd6b6d9f12c014726aebfefe7797b2de9f2c553412ec9c32955f8e134f6e3",
+   "sha256": "3f5974284320cb6b02bada4e43077078c0c4244fc9eff7ab2c077dba27e0e164",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=124"
   },
   "19844": {
-   "sha256": "595232ba299397398cc8e651ea11d8ae8ccfd110a7754c9962860277411d1819",
+   "sha256": "ffc8236b264e99ea8ee386c7186a1846c4e6340154d152efa1e8a30257fe0c84",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=153"
   },
   "19845": {
-   "sha256": "ad42aa19925424072a54e605ecad6f354e47f812f7a6db89c5a9d12285c2a666",
+   "sha256": "d52f0b1f46b612e058e65cef8cbde2449dba752b16250c9fa5150c8471f2e23c",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=170"
   },
   "21609": {
-   "sha256": "d7750dfeb1c1c57481007f27755ddff046a0fa8e16ea5ac519217e4924b5d7f4",
+   "sha256": "6829119d88ea9bfb58cccf959599d8bf6644a38f3bed6f946640355a62ca8654",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=76"
   },
   "21610": {
-   "sha256": "6f113c476e4f8a9fa14deba8ad03b89b4a2f897b87864e1ddf58aa428f0e556c",
+   "sha256": "08f544401085c5b65b4bfb125a55178057bfd2482d4dab535c3a8236e55c0023",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=78"
   },
   "21611": {
-   "sha256": "c3ff6b83cceb741eac32dfd00a630114a974779322ac20c9b8b6c8ac4929c225",
+   "sha256": "1c281c794dd2b0a35825fe63aa028ff32a268e198ff54073b83b7600d8d1be09",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=79"
   },
   "21613": {
-   "sha256": "548b5ba20f019ce1a55f596d3ef7e13640ee965877b049035e1c4eb115bae1f1",
+   "sha256": "87782b827433489b22e659f0308df5d524ce743090d6f438ce89ef56643d77ac",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=80"
   },
   "21614": {
-   "sha256": "3158107141da6db821cff2416bb2ea4d078c45e3e2f5d56604460bf3b6a9c2e9",
+   "sha256": "496fd6aad1f96a8def511382bba296a3b797abc7a7ac74a4329e7e93a76150a2",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=84"
   },
   "21619": {
-   "sha256": "4241a59d04807fcf0625ab45c67a2babe80ffb0ab5950a3bac997380d54d8ab7",
+   "sha256": "59ecc736261f8efdc2267541d83020871ce1bfdc896ffd6b0f7a1ff4fc82cd13",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=193"
   },
   "21620": {
-   "sha256": "4d53a382b9d0abe0fdf8eb31597e1b9cb68b44f4070c011820d8620170b0aa84",
+   "sha256": "631bb30eab886d2209196066e98cd0b8573f18c747935e912f1e8eefd2b00378",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=186"
   },
   "21626": {
-   "sha256": "b0432355c5472853bafe640ba7ec02bb48a5f577365018a7f857d9e60528f35f",
+   "sha256": "f5f9d6af42ee322ce389f697428e11e46408237f4462273f92153c3492589a3b",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=95"
   },
   "21628": {
-   "sha256": "12d3f7149d01826c6d50c3efc30b413d17a51d36aeebd7c500d8e439202a37e5",
+   "sha256": "f9b197e10608d9b90a0c0f12a114909f87db6d57fde055682d6967b38dcc2035",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=176"
   },
   "21629": {
-   "sha256": "0a33ced31949fa28e283912c3e1e0abe64d52e76392627f9fc9f06e9cd892f26",
+   "sha256": "e48fa796416f33653123b4afa1148faf692141db348ab596acf881ad9bc9e573",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=175"
   },
   "24016": {
-   "sha256": "50582aae805732eb100bad67b7f64492797238f331ff41c389f39c17184f075a",
+   "sha256": "c8521eaf85475646de022c72e4791472157269864e45f3839ff6ab6c7704e776",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=231"
   },
   "24069": {
-   "sha256": "73af6d48e7f9e09cbe8e0f5e32b59a8cf4358063aa3294f807cb6ef8925efb13",
+   "sha256": "f0521931fe752436292112abfb6c7310816c0fe973220b314dde65c1ffe52a01",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=226"
   },
   "24071": {
-   "sha256": "90242b543cc78c9c3e6638026528ccf0547ff8d20fe899c51ac9a9bdcfdbd8e5",
+   "sha256": "aa4a1fe12e07ed078145cc0b7cd97f88404360c729f0d1e3d7cd66031114113b",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=227"
   },
   "24099": {
-   "sha256": "93acf6ca80c4a36ca651a6d90dd635decc714caaa95f61afa2d6f7919e7f95e4",
+   "sha256": "aa5a2d815b35b3072a217bfcbc892c732b085004545bf5211ba6397c801ac6af",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=238"
   },
   "24118": {
-   "sha256": "49bbe98e78ce6a322af801bafff6b144b3107d97450a8c750e1688435292cdca",
+   "sha256": "3a965de7977925192a5e7168ca07e832fa638ee52a690544ad8c1ca7ff23b85a",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=241"
   },
   "24294": {
-   "sha256": "95a4de5e60ce6bb450ac2d89ace954e52ab6d727f78ce4fcad1425bd3af3deb3",
+   "sha256": "8f6e4ba66b3f4f7cca5403022d3afc1c24bc250b9d9a78f614141e2ddf9da03c",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=239"
   },
   "24344": {
-   "sha256": "7d38b1158f927a7129bcfcd1ff48c3800cc0e7a583c081608c29bed324fa2d80",
+   "sha256": "b87c8323208f72c0f368cda283b94d243db170c73ad918b592364ca70e0095e3",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=236"
   },
   "24387": {
-   "sha256": "4ce46fb960274a9a333e32b16a2ffa13c868588c79f75039fc7bd8a9d3912437",
+   "sha256": "31a53f7b6fb9893569d4905ee345f09718c028475c9f983aebe7547776804aa8",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=230"
   },
   "24446": {
-   "sha256": "066510e8ee689e507dc68b6a2d4db1611bfa53734e83ad581c75a9e80225faca",
+   "sha256": "19493aababdc376b8d58df9a6682da58326a86a6c9772aead38b1ff256ca57c4",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=222"
   },
   "30211": {
-   "sha256": "9387552ffba1105d99e143d1433cfeabb2d78d21364d6d9294bb5d64f308bff6",
+   "sha256": "8cf914d9b6c76eedc9beb05b2dd53165026d465901b90dd7556ec692930bd757",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=194"
   },
   "31030": {
-   "sha256": "07b11cdf75c0e238eeb64dd6f720bc909d3e63ee8219454be21d856c34fb4377",
+   "sha256": "0fb45a290401648f38850e495249690b186765202b419a4e3de0a8df1551b262",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=87"
   },
   "31547": {
-   "sha256": "b6b149d9f54e2ebf8ac97321a32f803f9d91cde694737c8ea8e25d55a3592201",
+   "sha256": "c93e406d6c5b70e6dc44f65086b5c6e00c026705700a27969419a7e6dbbea269",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=204"
   },
   "31738": {
-   "sha256": "4ec1f30d8a8ca426352896beb653c566ddd5b41e5e1889da2254eda1c171ae4c",
+   "sha256": "01923d845a75b2d6d47665fff85db9bcada45f3ca25723648f14b255a36e8aac",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=203"
   },
   "32496": {
-   "sha256": "688350f725304e40e9d0fafd9b770397567ba3bc34e04b1e0fd64a91d37f9669",
+   "sha256": "2f73f1f97fa941a0dc36cf436f24b845f56b12a8f58f852359271843e87fa1c5",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=195"
   },
   "32502": {
-   "sha256": "c8f289f0f8c3e0edfdeb6cdac963573cd50796074890a062445c5e45c8a25df0",
+   "sha256": "7b9100f48a8faefb87e93a7a78f83888661d92a015ad65c9c9d1dfb072664375",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=172"
   },
   "32923": {
-   "sha256": "65734c180159d4cdb58dc971b6de1a88605545a066725ed8a1c5cc78449d54b8",
+   "sha256": "111a65a7762e0e837ba44512e720c5a245ade2aae00aa98ca3db2988e44de837",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=179"
   },
   "33120": {
-   "sha256": "374d317708f67ab0dff0398f8a38126c67f599cf6953c4e05f05fc0bf6589b51",
+   "sha256": "4c7b2c33555c35cb79ed2222abe0218ca1fa9571abd8c49cd5083729d184f9bc",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=206"
   },
   "33121": {
-   "sha256": "7554d94734eebd6d265d34ce7a4435d8461ad512520320b7b747c3589243888e",
+   "sha256": "e0c8fba4845799d7e71a33ad245714ffa20889e8907a6aa536b6c03490a8f148",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=162"
   },
   "33147": {
-   "sha256": "5cfdd7bca4cc5173220c2e92a054d5c19124c96e459e20822e8bec4d689038e1",
+   "sha256": "c949dc8c53064b1df68584341d689f34434de408fb002603f0692135ce8ac966",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=115"
   },
   "33155": {
-   "sha256": "7688f33ea0fe59b3e71f7f6e5a4e76885e0c6040144c9f83d7f8536f6119a15f",
+   "sha256": "8a6db5fe06b9e4af24784c36065c086076c943539055c6b3f1c3c049db0bcb37",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=122"
   },
   "33157": {
-   "sha256": "5208002a12f024573c8a6b3604a788a6bb66abae4d074bd8181dc29cd08f0f5c",
+   "sha256": "b0a09b7acc1b3adbf420ba2384bcb240d0011a341086b8228e95b909d6b45569",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=200"
   },
   "35337": {
-   "sha256": "ed718cf2691a31f87bfab671d987c91f544a6f57b15267ac26b3357361716aaa",
+   "sha256": "a5d3e9bc6ce3b42ca2cf3f9b8037772df68bb9b5eb35d6ae147db381ea7ceea6",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=136"
   },
   "35338": {
-   "sha256": "3b974c983dabb5f8fe5869ec4c664513afeb87d2c385dc06b94fc6076085d863",
+   "sha256": "4f860762f7507d0da4a112d25b93307cfbc27fc7ad7acaafdf19a2b8b6270419",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=136"
   },
   "35339": {
-   "sha256": "ac6263a02c4b5b11e76fddf8513757a3a8b490c570e7284aeedac9a36697bbe2",
+   "sha256": "6c37d05a414427afed0c2e7b93f1ef749a684686fa3b4076e58bcb74fbae977f",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=130"
   },
   "35340": {
-   "sha256": "1df27e546a29e13bdc4d5c779d7930fec320c686ff2e3b4a3c234d02e60ab801",
+   "sha256": "e411cbd8204c178bf7c85ae3ba2856230c39245b2a26f95d084f748c25303aea",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=132"
   },
   "35341": {
-   "sha256": "5ec30d633f49b5fb52d38198c203bedf1657bed1dda65de13f6597297f75a48c",
+   "sha256": "64057ced3b34a6d23b8baaeab34ac585f726e12a116b6e4a8fd73bab7d78034b",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=133"
   },
   "35344": {
-   "sha256": "c981ea82559e3854090f8ec10d42fa0864fcaaaf284fe0fe632bd109649bc2aa",
+   "sha256": "1a72008c33118cc8e8bbc1c37d8770867aa9c4fa71bfca875d6241d766485dfc",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=130"
   },
   "35349": {
-   "sha256": "5535d57af2732dc7b5803c78c8f5e408a003b892caf070259a467d306174b226",
+   "sha256": "5a603f5b2320d4ba10da5b6fb24a4d4ae4a42c951194b69c849f50ca007f6a94",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=113"
   },
   "35936": {
-   "sha256": "446feef4de26b491fda98cd0e99653a8c2dc3e38a0d9dac4c6152aad207fdab3",
+   "sha256": "d19872644521a4023f63e133c6ad0e6c7b4838a9a4602e4540cf2434dc3ef063",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=221"
   },
   "36007": {
-   "sha256": "26b9cc1219b202e84aa2f0e527111d148033317c5bfa82feeb7e0850411e0ccb",
+   "sha256": "1694ea862cf3e9035c329f8285bceeb83b642c5b2105040d9beeedbd85d18669",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=126"
   },
   "36026": {
-   "sha256": "eb27d4e95b05f426834885afab59ff6739cb92f95787abdb83f96bdf37db1009",
+   "sha256": "6b3710179c6942f739de70fde07aaf472ef6bbb417f5abec6ae6c7ead6c48c0a",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=98"
   },
   "36049": {
-   "sha256": "f861efeaa5662579115b867194e707c5d73d5d34928fc8799443e795de0f4942",
+   "sha256": "dcd6cd9ed1f9c6ef225bcdbff6bc0f8f84fa9d8c3f99b226d265e8b601b29c13",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=155"
   },
   "36275": {
-   "sha256": "473b258c60fb1672c5ff2b2790d340b5ffe88f8f8fa3fa9f8f7173f4adbec5a6",
+   "sha256": "d970d8a0be6d4c25bb038630734f44de1b8a55b70569632a48f384cdeed97ea0",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=238"
   },
   "36276": {
-   "sha256": "89f7f6a90fbd125848bcc2ca2249e8623d3d506c83f1bb6552df67994ebfc35d",
+   "sha256": "3c8afa9897a7a6118867406566bbed5dad86eadd3339766a0e4e719d94450fe8",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=219"
   },
   "36277": {
-   "sha256": "54fd050d74bfef978f84bdcc9c591f23328b9dcea9abd7af07004c8404cbb16e",
+   "sha256": "f6e6ecdc968490b2ff79f5fae4ca480118ef30181e425cdcc75cc7964745fb9f",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=238"
   },
   "36347": {
-   "sha256": "16a9b35ef0e0d90221799f8a3ba39d27f297d7e82848dd534462ac60b1e4547b",
+   "sha256": "a16345e3fad5415015bca9f3fbc7bdc416e2ae8e259d39a5c187f8479ff35865",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=133"
   },
   "36348": {
-   "sha256": "43bacdbf4e8d833f0c9fbccc9a768defe218649b253648b2aa5ca419091f18e5",
+   "sha256": "2bf52111a226acde1fbbf63e7147f67b48ae9414333090540c4b788cd3bcb9e2",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=134"
   },
   "36581": {
-   "sha256": "b33bf75683f17174a4ffc8da93700e220276492b14729924b634dd3e567e293e",
+   "sha256": "d62f94b58946821f97a3d283a0d533bebdbe467fb1c71c55c037d8d68965a214",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=218"
   },
   "36658": {
-   "sha256": "7452c83d75d4297ad35b1fd4d4bc7ca0d0f107993c311013feb77e15961f6175",
+   "sha256": "d970d34674e2ebe607ab598e295279b3f9caa71eacccbdc54716345efcd954b2",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=198"
   },
   "36668": {
-   "sha256": "e740d18a3cbff429d952416062afc3853c0c18cc75d8fb308811021a151876ad",
+   "sha256": "e0df858d84ac162a6090fa96538ad635aecfd3cae70db52f2a5b8b7fe9c38367",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=235"
   },
   "38010": {
-   "sha256": "1de0823a5fba19ef1ea3074884271e99018344bf1c21bb699209b767928162f7",
+   "sha256": "65fe98296a327ad3982b282661f691aeb65495bad16be25658f894ccfd83d658",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=180"
   },
   "38156": {
-   "sha256": "484346a9c673ffa1409871c8f10e79f6a8bc02ff5a8254c4cfb8c78b6cab9b9c",
+   "sha256": "62f586cbdffe31c260caaf5277a204bad5a8bc756a33368ab002d8f900dea209",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=92"
   },
   "38233": {
-   "sha256": "45c394d7461ded61dfa52fdaba2d227b878d342cf44c453315382948e09bd335",
+   "sha256": "18ff037757f8e2c90c50516efa42932a8cef55fa5f436ad15d5b85e93a7d69e5",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=198"
   },
   "38385": {
-   "sha256": "3f162cd371ecd8b15e6a9c1806cc6e4255ba8e24cd49eb718dfe5c508159f06e",
+   "sha256": "1f7947c0295750f62224872673bf9947ad72d10b14a475fa7546f09951e77454",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=134"
   },
   "38605": {
-   "sha256": "a82614038e4a21cc2e4fb35aa68c2f52a052a315fff74538db23e19ebffcb02f",
+   "sha256": "82d62871e13d00f078de05b273cef9dff82dbb6c320401982a367c591f7e27cb",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=209"
   },
   "38723": {
-   "sha256": "094a42e3d9e8ac925bf3164306d048c95189c97e07bca72b085543d0ed1b7e9a",
+   "sha256": "0f61226029bdf9585e59c77a4a7c895233fa92e8c617102aef5904b2851acd70",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=237"
   },
   "38827": {
-   "sha256": "23305a62f14021ea11c2e8afca8d38d6ec6af9af62dd7257eea14f04647bbebf",
+   "sha256": "2173a61cdc7ab736219c7d14a4b36d118d75d37adb13e36ec20766e46d30586f",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=145"
   },
   "38828": {
-   "sha256": "b1f9c93a614a305e6fc33f06752e9ae7a37255de4c17b6e5e2af8227c2b5edf0",
+   "sha256": "40862617f00664956931f643e23308b576ab6ef9c3e33cc525c95947b900e066",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=144"
   },
   "38829": {
-   "sha256": "a47ccc20056c8c2d818af3170a44de3ff5e8fd2cb132d6886d899b94a298f581",
+   "sha256": "bf7c8f3ae89e52f1b1527ef6855f0b083ffb44819d3062bb87601c9801e11609",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=102"
   },
   "38856": {
-   "sha256": "6d4c2fca030471afd471900c13096d0df68d7a4c830775bc5d36b66a7c77a855",
+   "sha256": "89791ff5794a4d71f2caa8d7f420acacb7f4e4ab1a21779731d335f5f6cf333b",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=91"
   },
   "38857": {
-   "sha256": "e6d9a2d1382814282b403ddef120429a33e5ff0a6d9acdf7572c19f70f77c4ba",
+   "sha256": "5b6c2e960df6936052bb2252e0b061b97d1bbb6e05a9c6d824c248b7c438994e",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=137"
   },
   "38859": {
-   "sha256": "021d7f47b7f2415c5e16388e58751a761db8d544db80dae692dbbdc163773aa4",
+   "sha256": "66d323cb0591dd67e44f8182ed2b57ac90de5e612650330302d3a60c0517726b",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=105"
   },
   "38860": {
-   "sha256": "6f03eb81d2f3f90d570dee0cfffadf1e52f40f85ae3e4a831c419bfa3a17b2e6",
+   "sha256": "ac0ed9f4152bada48bd7b48a409a9704f46a66cb028307527efe39eb10569eb1",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=106"
   },
   "38867": {
-   "sha256": "777173bd598b4ed0527208405085371587a60678aa909e79bd1163e2feb80126",
+   "sha256": "331b3ff755cf46353b5480f61a73f0ea111401dc92e221fc3f1973e5903c1e04",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=92"
   },
   "39043": {
-   "sha256": "3801df345cc9f3bc194e3fc4228f72c1cae0d7a7a6434f1adb655e8b028db464",
+   "sha256": "4e2608677681d5981440beea89bed1433b936fa3999cce64179e31f55cde5a18",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=232"
   },
   "39190": {
-   "sha256": "487acbd49af0daf0a432ad0e650038240f7adfac6b12f0f3d2bbb2dbd8b28474",
+   "sha256": "00a5f76a9191450905309147c96af60e06d934cfbea8bcc6b7e1ec0b4cff9c26",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=232"
   },
   "39316": {
-   "sha256": "984dd30241f1e7907e5842035ad44f5e81128e28530e17c55d0b81e9d684cffe",
+   "sha256": "15a77dd43980365cdc3d680807310a885d27a0be3598ccaf18e1a670f3c7462a",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=97"
   },
   "39327": {
-   "sha256": "0538dad835a5414c7a5fc37a75f794a1b3fad30245ec818c7d27a2b807cf2022",
+   "sha256": "0f42cb7090a16819c5b17527c55e65c55fd9305f48ce55e9ebb5d5e4c6954778",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=231"
   },
   "39348": {
-   "sha256": "9352ec3698faa7e19ef2e8f854fc7900482a78cc1c2be02e08f4c6d17dd3f462",
+   "sha256": "4dcd030ebee3ecae0205f8c30a65d6fb9634218257758cb5e61ed1e9bb7ecf87",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=167"
   },
   "39349": {
-   "sha256": "6e34748bd92df72c29aa9b5c8bd7346b8d32da1f50f5ddf140f201a2fe9a87e8",
+   "sha256": "36f7cb168f42808a8ac9f6b3ec0271052814b56efc13ab2817f29fb618637fb0",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=97"
   },
   "39561": {
-   "sha256": "dcdb68d991c38f4e2ce6216a11154ca8f7b46e2a06fc61271bc484ae02e1ff9c",
+   "sha256": "3d1bd2276ebe3d2813b915f7f1a0cc845b67f383a112b16a542586b177597866",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=164"
   },
   "39577": {
-   "sha256": "b40315846c4347768f8b40547d42c058a99493dbd55aa821bea6fd42f1639359",
+   "sha256": "325fe2bf046057c14f69eac6a1ae8e17fab02fdb64477704497fcb3dcde79bd4",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=100"
   },
   "39614": {
-   "sha256": "c9a2a2ded25d2ff2c15493cd6dc255f45881a925ee24c2b307175c6d8ff8513b",
+   "sha256": "7b98bf3a15097f54aafcc900cca4806ffe5d48444135d81a208c9b98ad4edd46",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=239"
   },
   "39615": {
-   "sha256": "7fe0818afeafd9f9a25475f53b46dbfcf027ab876c8847e7f43f7f39f6deadd1",
+   "sha256": "b56f9df9c20621f75cd37c074ec9d620e6412fe680288d46aa292b0f98e9f12b",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=231"
   },
   "39616": {
-   "sha256": "02e246120064cd2df98dd39384d0e61311cbf5c1fa31982bab416243451f148d",
+   "sha256": "c3615a41653f341026b23ba9430b7f01d491e0c9208ee3631d5b22ab4af47eb0",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=240"
   },
   "39617": {
-   "sha256": "4dd2a12a9029b500618f3eb56aa5d425d2c045ae7e4dc88e72a9076d7ebcc468",
+   "sha256": "738670dec0e31679611211174111a0e259e8733e3b478a5f18c0c1d0cafa3fea",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=240"
   },
   "39702": {
-   "sha256": "2cc9f685b5b79d177774d9dd67ad235ce5f4b9c8bd30820a013657779e8a316f",
+   "sha256": "9d7d992125f02e5915b0fd0b63763350e83d496b4100a3da335dbce8d6dbc4e4",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=230"
   },
   "39703": {
-   "sha256": "8b77ea9bbd401f722bbb83c630e9aac340fbf40dea2f43e0da8dacbf0e6a9b76",
+   "sha256": "ec146149c47f716eab6a0e7c0edb4753abde024d6e6dad863e9f969f27d9e85a",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=230"
   },
   "39789": {
-   "sha256": "d7d132e02b1cad874e75a17c910e2a87761dcb8c864ee9a001cd367e87b35b4b",
+   "sha256": "471c73f05eeaa874d0701a6d05119c54c067bbb5eb31bb7eebbca1141679af56",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=151"
   },
   "39854": {
-   "sha256": "41efddd8483baf4d21162ff88debe883b706c73f42836efa43ec86f64857d268",
+   "sha256": "eb9ab96f57a6babda19703c4be1556742242b256be8cf4ab36a8a48f88a744c3",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=146"
   },
   "40127": {
@@ -5567,219 +5586,219 @@
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=218"
   },
   "40128": {
-   "sha256": "cb3faa8dbfb206e7f442dbec11daa2fc158df10fcbcd135af4fbd9c8ccf50df5",
+   "sha256": "d9dc3486f61748166ecbf3791ba4829796b50836e981d7cf17a61fc48b3aa689",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=219"
   },
   "40132": {
-   "sha256": "59e8a8436ff479d8db6d1881a8bad33f4950cd0ad92da8c9652a24befe623fee",
+   "sha256": "c25a7a7ae07531869cadd243b15227467483539b5f71dfa31aeaccaf83a6eb41",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=224"
   },
   "40138": {
-   "sha256": "51dd685c5b4497cf9b9720031768fb0b6f942b5ec8c3b6605c143fcbeae554e1",
+   "sha256": "76c04897dd28da8a938874957502f1fbb626e569cd555fb3c12b779b1979b6f5",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=224"
   },
   "40139": {
-   "sha256": "c4c3fd66c5fe09d720ede5542ed3da1dbcb3974061e3a33cb19846a9de802dc5",
+   "sha256": "0f2ede8ce9f02ccc594f220ab56dafa70e655a5a66bd3000ce21233a7fb7d2b5",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=242"
   },
   "40193": {
-   "sha256": "2ac678d0a4e92bcb0c2d08fe6cf4abbc5d495fb2fed758e0dfe03219b560e64e",
+   "sha256": "0af1edf8c93a2da44afd505e75e0075112e05a3d6ca6feb8f82c46c76f1827fc",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=226"
   },
   "40199": {
-   "sha256": "d4f58c9d2660ddb31c8cc9d0c7444633a489df3c1214df2721134ecd0bc948fe",
+   "sha256": "11e0afca8cde860a90e121483f1d981b500ed08fa84a2306d1e4c9763a06de0b",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=224"
   },
   "40232": {
-   "sha256": "cea026888943346860be1b67af1914474e0e7f9d944477bc223b5b007d9146a2",
+   "sha256": "2518d19492af2d029b13c510e32b3997f924afa9ca345f4bf2183d630b609727",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=139"
   },
   "40237": {
-   "sha256": "77254ff22302fe3b2eca8c1e5493fca4cbe2de547d3e7e0f2b90d79473908e02",
+   "sha256": "7724ac2c8a0dc7e807269dfc8c1fde4191b23d6642f0962055cc5336fc9001e7",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=148"
   },
   "40524": {
-   "sha256": "f9c7fed7d8388997e54489dcaa4766e9bfcf637e57d8ad81a54cc2aa0bc700bf",
+   "sha256": "8326c155458eecc29ef21141ebc27a9634834c96ec2647908fba1c026e55b773",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=240"
   },
   "40543": {
-   "sha256": "71a7290b4fa488293cd94985fbf89a83634704ca99e7924bf98035a5c1a2666a",
+   "sha256": "602bc75e91d80f71365fd9c0d52e2ea1c6f149d6da96e2f0bc20a61736230f68",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=240"
   },
   "40592": {
-   "sha256": "09bd54eac73a39daa412517858343ce25f8913ce4012def37c23229e327d631a",
+   "sha256": "ce814b1b78a947baf50d19efb91c0f541940b97a4dd9e6bc32a04273cc6b8a02",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=201"
   },
   "40593": {
-   "sha256": "189d255260029148d9714d0def2b1e344f320b36eb61c7909475f2c173293403",
+   "sha256": "94a2318e7bd9248b4443978e375bf8e0fff25f4c082f93563d43aa1ac7a96fa8",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=202"
   },
   "40596": {
-   "sha256": "f99e6efb9d88161cca434ffe977695729077247a3d14cf7d98987dda94f7cffa",
+   "sha256": "37ea3a43f9df3fcf6812dbc4ac318c330f84feedf1b4aa4b6ff53a5454a3f750",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=202"
   },
   "40642": {
-   "sha256": "26490fa719c16a6a0172da758fb686f317867705d628455dc0594c2ae20905b2",
+   "sha256": "e9b4ff011fea83baac182178ff4d699e46c0839f4e31f350e2e18faf20ccf69e",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=188"
   },
   "40643": {
-   "sha256": "b4b6c1ba0348402ccc4a2094ed056e4cd1a9644b36ecd610d0d468edd5897289",
+   "sha256": "adcd1be8dd14238ae6791a95b0f9ddfc0847ec2d16bfae2beda758e228659e26",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=187"
   },
   "40644": {
-   "sha256": "a7d2a66bd0735ccf482c62f47fc900eebd6bca4952defce57e0484bfabfd49b1",
+   "sha256": "a0635c4bede1ab8b205de9ee85eb311bcf12ece63f471444797a31c347a0b478",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=189"
   },
   "40661": {
-   "sha256": "f17d34f138b92d6918257251d5411ba78e90bc028e72ee84bd6b86a5500e1d2d",
+   "sha256": "55e0e1157e173fb95678a325a61f42f2c2c499a5f89f580b1613bd941082ac8b",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=187"
   },
   "40886": {
-   "sha256": "2a474a462ab61ad722138524ac434793a2c739c975089b53c08eb2189080e993",
+   "sha256": "30434e9cfaa04848cd1928d56357b78fed32cdeef42a1907d438b475174a75a5",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=127"
   },
   "40887": {
-   "sha256": "fdeaa30d723d699f7da81a1f466467b878e9c08bb82979b52417a39d6371d6d1",
+   "sha256": "a7219781ae159077e05602428a777e485d15992cf048e55e4314d0fb0046cf8a",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=127"
   },
   "40888": {
-   "sha256": "1ca8649ffaef4e2221362056140d8db2dfc5fb76f358e4b5ba0039d8d37a1355",
+   "sha256": "930c33df72f0ebc3ba70d6e523893b00189c0445bfbffa26b0e634fc24a4be51",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=129"
   },
   "40889": {
-   "sha256": "1d05321319bb06dc64daaeb300cc4d269500abdb5eb31c9055fd9b69fbbd568d",
+   "sha256": "ce34f274bf8641324613b7abfb7f4b6104d1c146c6a4e5588059a5a386b2826a",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=130"
   },
   "40897": {
-   "sha256": "1ab0d5196b7ca997be515c0d85bb1f668e0273797187c5912565cc76461eaf21",
+   "sha256": "ebf1468808b0ed906345415689b7c4b238e5ddd15a0309673326fe26de173626",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=151"
   },
   "40907": {
-   "sha256": "f7ccc97bcd06efdbac81e8aad88140a53bf9acb4eab41112186201a2bd2251b0",
+   "sha256": "b8d0e220117498286fff83483c349fac7e11df0d211b81fd698e98ceadb189a8",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=218"
   },
   "40987": {
-   "sha256": "24f69510901511fca226b5a446009bf79878f0d05cf95909df158f0cb59ff58c",
+   "sha256": "b7b5fae444ae3e0fdb7ce730ddf0859051ead149a93a77633777747b2115b052",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=203"
   },
   "40996": {
-   "sha256": "887e8951f4262e14963e699676ce5e13bffe4ca138df90acca1d71131aacb809",
+   "sha256": "2ec86737c89a3d0a229b0147405e3564d67df483c1205431968cd527d8129765",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=204"
   },
   "40997": {
-   "sha256": "5bbc6d3014e044582f3129d007872d9c027cb78f3e537ec9837b4af65126974f",
+   "sha256": "93776827a987d45d8c952d126b035748031f043553ffddcceb6cc7a0414c0c9c",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=191"
   },
   "40998": {
-   "sha256": "8c48805950a906dc4e0251f158461a852a159244fa5b8595f18186636feec231",
+   "sha256": "8141ffba8c8265413e7fa1bc128d5d55ac370d5031f959f5a504b1a3daa168b4",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=189"
   },
   "40999": {
-   "sha256": "79d1af4b9dc8573c44409e69ed12df595aeb29e786936e8c14b50c08c933de30",
+   "sha256": "72d1f490b5fb24677df5b0a7fe61b467de8e5192f6a18526b1472e5c7f68b6a9",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=146"
   },
   "41000": {
-   "sha256": "531a70ee6d1d1a07dee9d80629204ce83f0de3ce8e5edc7a4959fdcf3f7fee86",
+   "sha256": "d94903a71e760b086a85400d0f8690101a249a53ae7798abeb3e7b0de1355cb7",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=148"
   },
   "41002": {
-   "sha256": "a6d425a89f05b24b424d6b10300fad706103b47bd51caff39ab505232c660808",
+   "sha256": "1e4b1eed4384ac8c023e138d79652741f241e1a8aab0df4e424d1725c357138d",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=210"
   },
   "41090": {
-   "sha256": "51bfcf7ba2267238e6339a1aff0fd5afc31b3bdec8149df3355050d7987f923d",
+   "sha256": "0111f5affdef5f20d0c606ce406638176916f1a52ae1d4b61df8c183d9d5aad4",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=75"
   },
   "41252": {
-   "sha256": "15339175fcad46ddaaf2e6d81f3aaacdf0c4c224513e64ba7d70642d10ebee18",
+   "sha256": "f32075722f746756554c960e50b11295fd92408f80abb5217a9db980ae889dab",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=236"
   },
   "41255": {
-   "sha256": "1668af4b4d1c660311ee265d97689515723fc55e4cdf77bc5d1edba7eee07d62",
+   "sha256": "53483bedf714848cca4447760c970a2fd3252994f4809cbcfaed56dfa5cf4349",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=221"
   },
   "41256": {
-   "sha256": "fc0d8c9149920f65f7ae1ee39f081f078a5743abc40a5474d6211248626d1e92",
+   "sha256": "35e32a64372e85e13ca47913f8ba74aceacbae11957c07b415e44b35d4df295a",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=225"
   },
   "41257": {
-   "sha256": "97767f1aa97afcd5fcf1c0ed0e5284474101ab62147696b64df0d17812084b35",
+   "sha256": "5e92f257a5ea645e8acac8c6062f68747e44a12d3e84415eec4bd909eda2189f",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=225"
   },
   "41258": {
-   "sha256": "e2b556137f04a106aea86577b57cb09aaafd44c06622e24d8c9c37fb0ef445e9",
+   "sha256": "72d68b4750fd24fdb121b236ba1862d6588638bb4d3d84a9c550b1146efe1da0",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=226"
   },
   "41259": {
-   "sha256": "5dc3202a8d3bc6bfd9df0ac37b35051d7e3f74e8a3c6b63e863599e896375551",
+   "sha256": "e59f26d66b5002affe2ce59d66550e49be5caf06f95856a3e6a9fef476c73bc5",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=227"
   },
   "41478": {
-   "sha256": "689eb6c9f8f7065ba8895107165b7feacd4a186f6c9313ca470ae4777ce29b9f",
+   "sha256": "2048d855ba44b1e1a9564d63f166ba74e656ebe5afba050a3f4463802454644c",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=181"
   },
   "41527": {
-   "sha256": "e7cfbbe4a1f048a10213e4940bc0c3b49bea75403a8c39f80401b0ea046d5fa6",
+   "sha256": "0f22a6cb27e54fb7f05ef4ec94d8595f368ac628df736dada2e36268c842dd5f",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=126"
   },
   "42057": {
-   "sha256": "3a98f3a2e349e4301c65d9eadac9bcbdfcf7355ed7291579e094d17f8704afd0",
+   "sha256": "1c4961fcaa5bde6ab1ef78871c0a6c961e6e57598de1e3181e11d946d4248c5b",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=236"
   },
   "42058": {
-   "sha256": "3aea0138124f55b5e2c6f49ae2430b0e97bf0f8fac241f1612863456b28dab3f",
+   "sha256": "10c1266eb5b9e9425cd395284a4a594cd4bb2ebec98d931a9792969e2a508e32",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=237"
   },
   "42059": {
-   "sha256": "9fda083c2b972e52bc9ca99a4087397e2af8f33a124d39a107547fda0611da96",
+   "sha256": "49da6eab8b9278f375f7cbf31f921fe9ed9d6d2f00089b33fec668bbc11bd159",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=237"
   },
   "42068": {
-   "sha256": "cad0e83ef3cfad309bf5f6e571f2d31c8ff307358ded771ff4b8065b188e7fb1",
+   "sha256": "1cd325ad27467c6b3f0e867e5aeb4ab5f19002d39da8d670e7c5f230e1fc6af2",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=227"
   },
   "42201": {
-   "sha256": "ab6bf792d8448836e56ebd1b480ed0fe09dc5bcc9f71dcdbf3badb897bf81d18",
+   "sha256": "fc11687f9165b5080840036bf826e7cd5b3523801e0fe96381afb99d4f89ccc2",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=223"
   },
   "42224": {
-   "sha256": "e7f9e7b88d7ab1464e9c75576552c756982305c98c26ccd7ef5fb4c0b0f65696",
+   "sha256": "861b54929a52009b97469b8b2fd3393857ca528f2c5431ca9a45678e577c8927",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=149"
   },
   "42225": {
-   "sha256": "a8618a8d7411be3fb4f47016f12ceab6b76547f6c3f8a64db0acad188b0b584d",
+   "sha256": "f8cf224f2ce05787f0e1af823ae98fea5b97e74f79f50fec33915e45ecce7ce2",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=147"
   },
   "42227": {
-   "sha256": "fdd2199c097e78c37409af6285fa78f953636b56c5009940d173cb4823c8f4af",
+   "sha256": "7574a8ece42fcd6869d86e52d55e0ed2771eda4a23e10df5eebd7f5015f172ea",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=223"
   },
   "42239": {
-   "sha256": "dc9e0a446c8513734ff4858ec21339e26c3cba21cc9e323fbedc3ae1e55c7fd1",
+   "sha256": "7a8fb672f66616a79464ebb32edd6c1e285f02c310be0dea2c6c8ee885578d80",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=147"
   },
   "42299": {
-   "sha256": "831907cfcf9fa7754480e949a5be9e60a9f66cca0b6316812d1b66d98e1999a2",
+   "sha256": "eaa52b4d8bb07dcbf6eb3a86f6458c1d51f12a5f833205c3935b1c9f93e74bae",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=224"
   },
   "42506": {
-   "sha256": "4f07f947e9444ec26ee16fe95c0c24c8bb075da518edcc616e50f3900d742ee6",
+   "sha256": "4ad7f8129af264dd23f5cbd2473a98720bdcd8e9dc6e06963df1384a7eaaea1a",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=209"
   },
   "42507": {
-   "sha256": "d54e928e7026fd68677225bad59a0f777d3bac22603de885a05861bf3d76c565",
+   "sha256": "159b0293f7f2d7f73e3f34c4f6a53edef98259e446d8d8bd5a058f975046b712",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=210"
   },
   "42564": {
-   "sha256": "0a079aae5291bdaa498202a1620a461b9f2ceeaff10059b7be979e2606fb1b10",
+   "sha256": "b91c1a11f5c5f13c4940c364dd3983b8d2939e0bcf3a9f534313e3fed8e8f21d",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=191"
   },
   "42568": {
-   "sha256": "1ef94541b20ff36bb67753c99def8a18fff58a46bb6b3fc650b8e8132d22cc76",
+   "sha256": "bf5bc8bdf47750494070c7561ea04456c416bf5929a5925078231097fb165ac8",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=84"
   },
   "42649": {
-   "sha256": "c4d6b885967a6813293a0fe7f4411884c21e53869dbf76d20b8b236f7e04a862",
+   "sha256": "17102a9ff1f16385cc4b32ef1d729254d8a400650927d55b4f8ccde9163e0504",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=228"
   },
   "42650": {
@@ -5787,47 +5806,47 @@
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=228"
   },
   "42651": {
-   "sha256": "b2d51ef9c1e984d2f7ad21b395e629cd39c23208b2651a981473390575631d57",
+   "sha256": "ba4ea21a75caaf078fe2bbc9fad08334998acaa6f345b9b8130bab3be54c5bfb",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=83"
   },
   "42797": {
-   "sha256": "1878eb6ce61258b89443857c399271071decf43f0ff249705eb0f54702bbb235",
+   "sha256": "1661147576cb5bb2ae01bb3b5aa26ae04381c0bd7e7497aa0f03d24f9c0b07fd",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=118"
   },
   "42800": {
-   "sha256": "621e0f37dabccfa4cbb0d179692bda7d984ec110e4c2bdf7e8d0826bcaeb0ec6",
+   "sha256": "d786ac930abe69f40eb864d311d63b18bd87cf0b32397a318a6263ff0fba53aa",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=119"
   },
   "43016": {
-   "sha256": "bc6095a9b1476dfd39f55036cbac793fcfd83ea58d26f9ab58e5a6de156f749e",
+   "sha256": "0be31dd0851eb678bfad7b1af2db50e4e986466ddc821fd2699f6b41fc2ab644",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=103"
   },
   "43107": {
-   "sha256": "2e123fbc91806e83cf804e0773bcdcd3dc15332444ac016be9928594be810056",
+   "sha256": "2b68979646233eb2e68ea9496c6887705e5d3019027b9ae784d260b8868bd593",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=164"
   },
   "43160": {
-   "sha256": "df8c39a264958a727b017efeeeb4f99f2b49651e4779aafd6a20927916a5902a",
+   "sha256": "b08e0a391005822b35b01c56a3ad58982a9928fb868ca917ffbac8b7f2050a43",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=117"
   },
   "43169": {
-   "sha256": "7dd86f5a03dbdbfd06db4265173d92180d5d43605c8fa8d4a3fadf073070bf88",
+   "sha256": "e86e76b69f3b12510eb89d18c7e46daa5be5ac2368ae0bf6c35ab26ff3570c41",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=114"
   },
   "43211": {
-   "sha256": "b95d414f7db30557b2c957577f4dd63d3400d1c64a2a1020feb4e28165281a86",
+   "sha256": "bab1e62306acfec667c0929a818b271de744a142ecb47cc65dbbba002992062d",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=172"
   },
   "43226": {
-   "sha256": "0d964e14b27304af1dbafcf7b1bfe8ca19016f80b42002177c0de4d4905d4854",
+   "sha256": "be8f93c8b663c8c7007c6cdca3f091f28fa97e8f575293a18f126290b658843c",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=229"
   },
   "43526": {
-   "sha256": "918b63351e0912b5073f8ea5a6b3c14e4c93dc4b6ae3c2e5e9a70d9e36d31daa",
+   "sha256": "4edbb8cf6cbc152f60dc31a2dc1468bd069fb92a3c5e8fdb9557b8c7797c38ad",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=117"
   },
   "43527": {
-   "sha256": "ae7544cacfc957052679ab65df211fe5c8a681e0e09de991888ee175ab595547",
+   "sha256": "0eab8191aaa98d8de07609e81530beb2aaaf728021c29d18220f9e8674706d57",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=118"
   },
   "43631": {
@@ -5835,177 +5854,182 @@
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=229"
   },
   "43708": {
-   "sha256": "fcd941be163b49fd74f77c866bc052f3bce33783d2e1751b46085ea5ac94d8de",
+   "sha256": "99c7990b5a9b3b38b072de0caca76ba6e82c5eac1525722404ea1d9c2b8f36ac",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=229"
   },
   "43793": {
-   "sha256": "b3f7c93fa8de8003edf4ea0a4ca12c4c769f6d376d0bf391c1de452746a39ca8",
+   "sha256": "eccbdedc236658a4cb4409f4504d760dedd078f43094a3e13c5bedfcf8f8a579",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=228"
   },
   "43855": {
-   "sha256": "36993c31c97495bd84c970ef2e06febe05e8861f60735e0498f952bbd08354ec",
+   "sha256": "7b6d8f5f6932099717438472915fd3ab935e158b235e8b3d29cd4ff0a0a7e8fd",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=116"
   },
   "43866": {
-   "sha256": "d99478f86083e21232e72dd078efd74a951e2974fd95bdccd98c321a006db4ec",
+   "sha256": "ca2973b2e131cdf1abf40be1e345812b71ab8487d7d3dd5fb3ec48cf0a5b7b03",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=219"
   },
   "43867": {
-   "sha256": "70934cb77e5b8eb7b7024925c74736e506bb2c12a8b4db735f4fb094f3e42f50",
+   "sha256": "426fcdee039325c32c083ba91e1336a132c6c0c8040b35c6cbc24eccfde81a12",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=219"
   },
   "44022": {
-   "sha256": "b776bf1aad67bb0ed2fb3ce6d848fd7a5d937174810ee85ff46649f376d55356",
+   "sha256": "11d8f96943b6e620db89152cf2c348b8bb2433a481debdd73ecc83e1f2b3149f",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=242"
   },
   "44023": {
-   "sha256": "58a11317f78be32d98d93087bddf8bf8ca21d874671577502cdcf4dddce68a0c",
+   "sha256": "10038a45c07189cb0a937e7cfa9eba56c46ddbf9cfed944f567cb4bde3cd8f4b",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=235"
   },
   "44024": {
-   "sha256": "cb3f306cad4aae80f8353ca8eb6b6df6aef4c89ba5b2996a8117360e6a717f52",
+   "sha256": "dc03c341dc13b0244477d14e643c5c38e4b1d47d09a6eac90cecc9ca95fc9c9b",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=235"
   },
   "44061": {
-   "sha256": "fa8717780f342fd2994efc2cd7b11fca676a904814693f61916d649be612c676",
+   "sha256": "1b95d8183f24636e00333d76633fb025a66c25303c8563608bbd8d69b253532b",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=157"
   },
   "44082": {
-   "sha256": "7bf370070a08cd455a8f0e6ff4ec019d128d84b909abd7800bea3ad3b361d095",
+   "sha256": "29c956844667dac1c5f268cfbd7849ba3fea01cbab476f22907161206a4fb060",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=223"
   },
   "44581": {
-   "sha256": "dda75161805e02e279ec222a5f0573ae7db2ef6765c47423b0896ae503e976e3",
+   "sha256": "6d66c7c60c4733a3b24f53de89987a6a2d49f79fcdb51f8b9f970ef3d65d45c1",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=100"
   },
   "44589": {
-   "sha256": "1eed2ef54e4e3bd639dc9b9ce0f071688c49ef7aa35577a89acbac8f9063aeee",
+   "sha256": "2c1e7d0090c5d31ddfb7cb23625f055fca75fbb8c8f4e3703eebde500cab43dd",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=232"
   },
   "44590": {
-   "sha256": "7b2077e866c5b11bb8210bda0944dfba756141c8384243ab88f569da20ca69e1",
+   "sha256": "d96eaa8dbca65f739653956e8f819d1f8c9528dd0ec83c7362459f55adfc70a0",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=233"
   },
   "44591": {
-   "sha256": "24253dab805b22fc95f006dc493d6e08a41f7ca654f4b128f14a92aa3c19a0c6",
+   "sha256": "8a7f429acd6eccd169cdd0f2e5f86b1951ffe78bb19836808e36fe52728702b0",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=233"
   },
   "44592": {
-   "sha256": "feb674858cf8f8ee4f72371beb11214fd16ed8c404d41a1190d29ef9232125cd",
+   "sha256": "5cf4ff0b75c004056b2341f4e59fcc6bb4483dcea88baa579643cf5e2791b5c3",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=233"
   },
   "44593": {
-   "sha256": "740158faa3a3a51d3294b632c0e14492b1205f07b9c5f73cf9c43ee53bd84dfa",
+   "sha256": "b76e5de033ca18628e72a055af78de4b39ff69e76e97b28da78ab04bdc309a2a",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=234"
   },
   "44594": {
-   "sha256": "f8f7fe0cec522cbc332b5fd879de6876606810e87b344300b25acb4dda3a1dae",
+   "sha256": "434b25fe72d200e653e52877346e4c5f10e97b62ae46925ef3191ae1d7b19ee1",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=234"
   },
   "44599": {
-   "sha256": "098202d78907fa03c9053d21934fb3afb04c84ceaf590d727f629191e8b10285",
+   "sha256": "6a1bd39a547475edb6636524ea9eacd1045f80e1c2b8fd99dca0f403fa2a92d3",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=234"
   },
   "44603": {
-   "sha256": "50adac4aa198d1781dbbdc2407e97f1bb1dc42bf35c5df6d0a9333b62053b197",
+   "sha256": "18efa279a5539d3d2be2c711b5b5b358726b364fbdfd7113f252c97fd058e8d9",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=102"
   },
   "44631": {
-   "sha256": "c6fd0ae3ac15f3e1358ff3fe70e9ee743033b600e2a38bbacc87ee926037db5d",
+   "sha256": "9e1694fb023a62d2a8319204cbe9f9b358bbf3fbe7962924eb762adee8f0eeb8",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=221"
   },
   "44632": {
-   "sha256": "a04c49f84793476e08620efe19dc9a5f93337b9154c303244f3a90b1cc0aa2ad",
+   "sha256": "e72098e77cdceb8d06855d8d34f65bc0a49135db6bc9596a331e3809e963a0ec",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=222"
   },
   "44638": {
-   "sha256": "f58c5ac1010b4c95071894cfab8d3fc076004102a00dc2b77fb21e5c92910674",
+   "sha256": "55852db8f620795fb88493517fa401718541d491c1ada096a4ec017f95c67c27",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=98"
   },
   "44705": {
-   "sha256": "057938423b9bed03c98144520a1189e087503f0051c7225c913277fe3b5c8de3",
+   "sha256": "a2618c1ebc7a84f242c32e8cbbdad2c34dc3615bbfaa909f99018e53294085cf",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=242"
   },
   "44915": {
-   "sha256": "9fd98a3daf4a4a792b1c1691f82d66f4b1bf4fbfc320517a69c553551fbf8c85",
+   "sha256": "81560c7ea4a74bb4792cc180eaf4d273b979f77a78c059bcbdc930d249d75594",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=91"
   },
   "44931": {
-   "sha256": "572f6dcf484f119c1dffd34b68fd04392817f95ee6afd560bf20979f8ceb906f",
+   "sha256": "9da844f7753866f80a54a8f119306b4ede8fc70cd876a5cf1e3e4706c1c7e9dc",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=101"
   },
   "44946": {
-   "sha256": "c1de1055488d1a87641433597dc29fc3f25ce8c8b87875066505d99caa23c4f1",
+   "sha256": "de0be2da6c848da552579fb6dde9b3c11fd28425d4c27721da01ee0de264b6f3",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=61"
   },
   "44963": {
-   "sha256": "cf3cf3364e347d364d80a5681b0ac028d666f21dfc88e89a1db121072e193661",
+   "sha256": "c7e9ba6169e87a9ca99fff4d719c08e54784f7bef5c2312d8f4b456ec5ca88e2",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=241"
   },
   "44987": {
-   "sha256": "0f5a86ed13adfa4fab70b3518fc86be78b5ce5eaa7ce7c06b6a2c51720c3c2ff",
+   "sha256": "6bb511f22645d4222b709055a791a6175042370713ddfc7e08475659b930dea4",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=142"
   },
   "45172": {
-   "sha256": "86c5e79b43935b472ff3fad84d300845ba8bf968bde2f128b32a0ac21660bc3a",
+   "sha256": "1bbadd9e290df05673a856c1aa410e6667036dde84c8d28edcee53fae05a8323",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=103"
   },
   "45792": {
-   "sha256": "453e84d3ed42d516e890b12343c3494d6386fc03f9d3c6fbf998c460382ff833",
+   "sha256": "23cf41ffa5a5c6eb9ae616e4eef592ad57e49dc572e677ee4eb927efa9a1dc21",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=230"
   },
   "45934": {
-   "sha256": "35ff83a2a7ab0f1e1f8611019153ba504fab2658b98cb1327029f722680f912f",
+   "sha256": "f8317580d36fe3d6b15e2badc99894931275252f52d3659b34ba440e42cb4992",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=220"
   },
   "46097": {
-   "sha256": "fb9cc5ed9e1a297e88e95e3050489c775ccae5934ccc248e3e0d2c1e3418998d",
+   "sha256": "a4406dad70e106a34d9c59bcd27b803bda776494a3bdeca23a90312ea4138fb0",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=159"
   },
   "46117": {
-   "sha256": "ecd4d776174fb394b988e4d3bef62933599f3603683b1133a68ec99424fc72e5",
+   "sha256": "ec152ee95ef6b092601027d0291870c37d98d6c3e797eeba10ffc87e0a7b901a",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=78"
   },
   "46149": {
-   "sha256": "c3fa7c7afcf07d20e1761c6ceb2f9db3d59f4f726ee0182f9fdeca73c72247f6",
+   "sha256": "8b61fd218aeb90dd2ccde24d8ebc6b84cdf76ed2772c05ddaf7e4bea99f7e22a",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=96"
   },
   "46188": {
-   "sha256": "cb35a2660a089945c23d134135ee9d22eae276949702e7d4cea1b15bcb8f0375",
+   "sha256": "eec1f896e2503e6941e17702add349e923f9cae47a3c8c5a216a7f9443ff3bfb",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=141"
   },
   "46272": {
-   "sha256": "b7d264e8094c3deb88bddf5c770c59c51b45c7074dd68ade82a9d06fadc9b4c0",
+   "sha256": "fa990541bed62b9d749adcc7a64d90c2e465ef663ff41a122d3addaa2b82b1bd",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=221"
   },
   "46355": {
-   "sha256": "496490028a958e9db29bf207fa336858d42458bb0895c6231902fce1d78393bd",
+   "sha256": "ff62dcbd22cfe9711d168040f2e1bc3c37d193aab4b7b92a0cb6ffd4b2ad09e0",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=156"
   },
   "46374": {
-   "sha256": "5c7c3c11d88dc1ef36f05f81eb45f1cb5db23a9915aa62339e6ebb2fa6bbcf6b",
+   "sha256": "4ec0b359f83567409d16e225f4f36ce8300c435b7f875c8be21de08e3e37f2b8",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=139"
   },
   "46381": {
-   "sha256": "9e677de2ee96951f2d1d59c6fe80774c8f91ef4b45b3d995f3462b431926e58c",
+   "sha256": "7859050c1dd6fc575f79ec2b217deeae2f1451673544c4fc57a6e31df62b0a44",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=174"
   },
   "46432": {
-   "sha256": "653c2d1e3c11df059177903a05183e15b29eba24de65d66e550fce1908ab7200",
+   "sha256": "41775b144eddfa9fd048af552bdee364beabed8998dede066a036e341746392a",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=110"
   },
   "46433": {
-   "sha256": "5ecc0deefe5864bd4dda20895919427a914192d9ff922bfead380033f50c64bb",
+   "sha256": "3bb0d5707ba88031b87dd1a26a0b1987885d7bc6b6f4b5c3e3bd1a79114354e7",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=190"
   },
   "46526": {
-   "sha256": "4b31f1dca66cee065753d780beb585f6f3aa101cacb1473adbea3dcbe1b2251f",
+   "sha256": "a2025fbbafeb3c6331db3900525d0c691bb0e4a958e2e661fce423abcf9e600e",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=177"
   },
   "46527": {
-   "sha256": "0d4e5979b690513d672a267d5bbdde3ff0228e89bf68ab99ed35fb99e341f871",
+   "sha256": "142b6c8fe039039b3fdd1dd3cdb71845617e25e5e4ba8395446655200a7ec095",
    "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=168"
   }
  },
- "run": "44511401763"
+ "staged_from": {
+  "run": "49102696831",
+  "proof": "text sha256 of 244 programs",
+  "pages_loaded": 0
+ },
+ "run": "49103647754"
 }
