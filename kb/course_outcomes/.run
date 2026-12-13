@@ -1,4 +1,4 @@
 index=kb/course_outline_index/index_48633002808.json
 slugs=college_of_san_mateo
-trial=12
-run=2026-12-13T16:55Z S803n College of San Mateo re-trial (#4449, #4535 merged; Sam's Dec 13 re-plan lifts the Dec 10 reader hold): 12 outline PDFs spread across subjects from index 48633002808 (418 courses with an outline), on main's reader with the S791 gap fixes; no load
+parts=2
+run=2026-12-13T17:25Z S803n College of San Mateo full read (#4449; Sam's Dec 13 re-plan): all 418 courses with an outline in index 48633002808, two parts, one PDF at a time. Trial 49136703720 filed 12 of 12 with SLOs and objectives; 3 of 12 print objectives equal to the SLOs (flagged objectives_same_as_slos). No load
