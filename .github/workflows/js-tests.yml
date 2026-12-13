@@ -957,6 +957,11 @@ jobs:
       - name: Program requirements, one college (sitemap, matching, shards)
         if: matrix.shard == 1
         run: python3 tests/program_requirements_college_test.py
+      # S803n: a page shared by sister programs is split by section; every program filed on its own page keeps its
+      # page and window (self-recall over the committed captures). Pure stdlib.
+      - name: Program requirements, a sister's page split by section
+        if: matrix.shard == 1
+        run: python3 tests/program_requirements_sibling_split_s803_test.py
       # S776n: step=load takes only=, so a load of filed records posts the Active keys it is handed and no
       # other; a handed key it cannot post refuses the load, and the receipt names what only= kept back. Pure stdlib.
       - name: Program requirements load posts only the keys it is handed

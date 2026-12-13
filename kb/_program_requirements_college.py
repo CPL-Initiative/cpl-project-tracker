@@ -1452,7 +1452,7 @@ def assign(programs: list[dict], pages: list[dict]) -> dict[str, dict]:
     ranked = _ranked(programs, programs, pages, owners)
     marked = {p["control_number"] for p in programs if p["closed_list"] and RC.applies(p)}
     if not marked:
-        return _compete(ranked)
+        return sibling_sections(_compete(ranked), ranked, programs)
     as_before = [dict(p, **{RC.MARK: False}) for p in programs if p["control_number"] in marked]
     before = _compete({**ranked, **_ranked(as_before, programs, pages, owners)})
     held: dict[str, list[tuple[str, dict]]] = {}
@@ -1467,7 +1467,7 @@ def assign(programs: list[dict], pages: list[dict]) -> dict[str, dict]:
     after = _compete({cn: ([c for c in cands if may_claim(cn, c)] if cn in marked else
                            [before[cn]["best"]] if before[cn]["best"] else [])
                       for cn, cands in ranked.items()})
-    return {cn: after[cn] if cn in marked else before[cn] for cn in ranked}
+    return sibling_sections({cn: after[cn] if cn in marked else before[cn] for cn in ranked}, ranked, programs)
 
 
 def _ranked(programs: list[dict], everyone: list[dict], pages: list[dict], owners: dict) -> dict[str, list[dict]]:
@@ -1526,6 +1526,193 @@ def _compete(ranked: dict[str, list[dict]]) -> dict[str, dict]:
                 and not best["label"].get("section"):
             best = None
         out[cn] = {"best": best, "lost": lost.get(cn, [])}
+    return out
+
+
+# ── a page shared by sister programs, split by section (S803n; hunt-programs-job4-item4-shared-pages) ──────────────
+# Sam kept the shared-page programs in the work (Programs lightning round, 2026-12-02 7:23 AM PT, item 4) and asked for
+# the split on Dec 13 (#4453): a catalog page shared by sister programs goes to the program that names it most fully
+# (page_winners()), and each other program is filed page_claimed with no record. After the competition, a program left
+# with no page takes a page it lost when that page heads a section of its own: a short line naming its title and its
+# award (section_match()), or printing its control number, bounded by the next sister heading. It reads only that
+# section, so a sibling's requirements never stand in for its own. Every program that holds a page keeps the page and
+# the window it had: the pass reads only programs page_claimed would file, and never touches a holder's entry.
+# Refused, so the program stays page_claimed with the reason in sibling_refused: a heading naming a second award (one
+# list the sisters share: "Accounting AA or AS Degree"), a heading a holder reads, a heading another listed program
+# names more fully, a holder whose own section the page does not head (the holder reads the whole page), and a
+# section carrying under ACCEPT_SHARE of the program's listed courses.
+SIBLING_SPLIT_ENV = "SIBLING_SECTION_SPLIT"    # "0" (or off, false, no) runs a capture as before S803n
+SIBLING_CN = re.compile(r"(?<![\w.])(\d{5})(?![\w.])")
+SIBLING_CONFIDENCE = {"heading": 80, "control_number": 70}   # the bar a split section starts at (Sam, 2026-11-28)
+
+
+def sibling_split_on() -> bool:
+    """Whether assign() splits a sister's page by section (on unless SIBLING_SECTION_SPLIT says no)."""
+    return os.environ.get(SIBLING_SPLIT_ENV, "1").strip().lower() not in ("0", "off", "false", "no")
+
+
+def _heading_kinds(parts: list[str]) -> set[str]:
+    """The awards a heading prints, read on each of its lines and on the pair (SECTION_AWARD); a transfer degree's
+    words are its own award, never also the A.A. or A.S."""
+    kinds = {k for k, pat in SECTION_AWARD.items() for t in parts if t and pat.search(t)}
+    return kinds - {"aa", "as"} if "adt" in kinds else kinds
+
+
+def _segments(text: str) -> list[str]:
+    return [ln.strip() for ln in SEGMENT.split(text or "")]
+
+
+def sister_heading_at(lines: list[str], i: int, program: dict, everyone: list[dict]) -> bool:
+    """Whether line i (alone, or with the line after it) heads another listed program's section: a short line naming
+    an award and the whole title of a program other than this one, or printing another program's control number."""
+    ln = lines[i]
+    if not ln or len(ln) > SECTION_LINE:
+        return False
+    low = ln.lower()
+    nxt = next((x for x in lines[i + 1:i + 2] if x and len(x) <= SECTION_LINE), "").lower()
+    own = program.get("control_number")
+    for m in SIBLING_CN.finditer(ln):
+        if m.group(1) != own and any(p.get("control_number") == m.group(1) for p in everyone):
+            return True
+    def heads_another(forms: list[str]) -> bool:
+        if not any(pat.search(f) for pat in SECTION_AWARD.values() for f in forms):
+            return False
+        for p in everyone:
+            if p.get("control_number") == own:
+                continue
+            toks = section_tokens(p.get("title") or "")
+            if toks and any(names_title(with_acronyms(f, toks), toks) for f in forms):
+                return True
+        return False
+    if heads_another([low]):
+        return True
+    # A line read with the next one heads a section only when the next line is not a heading alone: "Total 14
+    # units" above "Accounting, Associate in Science Degree" is the end of a section, not a heading.
+    return bool(nxt) and not heads_another([nxt]) and heads_another([low + " " + nxt])
+
+
+def headings_at(lines: list[str], heading: str, program: dict) -> list[tuple[int, list[str]]]:
+    """[(line index, the heading's lines)] wherever the text prints the heading section_match() read for the
+    program, alone or over two adjacent lines."""
+    tokens = section_tokens(program.get("title") or "")
+    short = [x.lower() if x and len(x) <= SECTION_LINE else "" for x in lines]
+    out = []
+    for i, ln in enumerate(short):
+        if not ln:
+            continue
+        nxt = next((x for x in short[i + 1:i + 2] if x), "")
+        if with_acronyms(ln, tokens) == heading:
+            out.append((i, [ln]))
+        elif nxt and with_acronyms(ln + " " + nxt, tokens) == heading:
+            out.append((i, [ln, nxt]))
+    return out
+
+
+def own_heading_at(lines: list[str], heading: str, program: dict) -> tuple[int, list[str]] | None:
+    """(line index, the heading's lines) where section_match() read the program's heading, the first such."""
+    got = headings_at(lines, heading, program)
+    return got[0] if got else None
+
+
+def sibling_section(cand: dict, program: dict, holders: list[tuple[str, dict]], everyone: list[dict],
+                    used: set[str]) -> tuple[dict | None, str]:
+    """(the candidate read from the program's own section only, "") or (None, why it is refused). holders are the
+    programs that hold the page, each with the candidate it holds; used is the headings already taken on the page."""
+    lab = cand.get("label") or {}
+    lines = _segments(cand.get("text") or "")
+    cn = program["control_number"]
+    anchor, heading, starts = None, None, []
+    if lab.get("section") and lab.get("section_line"):
+        heading = lab["section_line"]
+        starts = headings_at(lines, heading, program)
+        if starts:
+            parts = starts[0][1]
+            kinds = _heading_kinds(parts + [" ".join(parts)])
+            if kinds - {lab["section"]}:
+                return None, "the heading %r names another award: one list the sisters share" % heading
+            anchor = "heading"
+    if anchor is None:
+        starts = [(i, [ln]) for i, ln in enumerate(lines) if ln and len(ln) <= SECTION_LINE
+                  and cn in SIBLING_CN.findall(ln)]
+        if not starts:
+            return None, "the page heads no section of its own"
+        heading, anchor = starts[0][1][0].lower(), "control_number"
+    if heading in used:
+        return None, "the heading %r is a holder's" % heading
+    tokens = section_tokens(program.get("title") or "")
+    kind = P.award_kind(program.get("award"))
+    if anchor == "heading":
+        fit = heading_fit(heading, tokens)
+        for p in everyone:
+            if p.get("control_number") == cn or P.award_kind(p.get("award")) != kind:
+                continue
+            toks = section_tokens(p.get("title") or "")
+            if toks and names_title(heading, toks) and heading_fit(heading, toks) > fit:
+                return None, "the heading %r names %s more fully" % (heading, p.get("control_number"))
+    stops = set()   # where each holder's own heading stands: always a sister heading, whatever its wording
+    for h, hc in holders:
+        line = (hc.get("label") or {}).get("section_line")
+        if not line:
+            return None, "%s reads the whole page: no section of its own is headed" % h
+        stops |= {i for i, _ in headings_at(lines, line, {"title": (hc.get("program") or {}).get("title") or ""})}
+    # Of the places the heading stands (a contents list may print it above the section), the first whose section,
+    # run to the next sister heading, names ACCEPT_SHARE of the program's listed courses.
+    cov, section, found = 0.0, "", {}
+    for at, parts in starts:
+        end = next((j for j in range(at + len(parts), len(lines))
+                    if j in stops or sister_heading_at(lines, j, program, everyone)), len(lines))
+        section = "\n".join(lines[at:end]).strip()
+        found = P.find_codes(section, program["closed_list"])
+        cov = P.coverage(found, program["closed_list"])
+        if cov >= P.ACCEPT_SHARE:
+            break
+    if cov < P.ACCEPT_SHARE:
+        return None, "its section names %.0f%% of its listed courses" % (100 * cov)
+    out = dict(cand, text=section, found=found, coverage=cov,
+               label=dict(lab, section_line=heading),
+               sibling_section={"heading": heading, "anchor": anchor, "page": cand["url"],
+                                "holders": sorted(h for h, _ in holders),
+                                "confidence": SIBLING_CONFIDENCE[anchor]})
+    return out, ""
+
+
+def sibling_sections(given: dict[str, dict], ranked: dict[str, list[dict]], everyone: list[dict]) -> dict[str, dict]:
+    """assign()'s result with each program left with no page given the first page it lost that heads its own section
+    (sibling_section()). A holder's entry is never changed; a program refused on every page keeps best None and its
+    lost pages, with why in sibling_refused."""
+    if not sibling_split_on():
+        return given
+    by_cn = {p["control_number"]: p for p in everyone}
+    out = dict(given)
+    used: dict[str, set[str]] = {}
+    for cn, g in given.items():
+        b = g.get("best")
+        if b:
+            used.setdefault(b.get("group") or b["url"], set()).add((b.get("label") or {}).get("section_line") or "")
+    for cn in sorted(given):
+        g = given[cn]
+        if g.get("best") or not g.get("lost") or cn not in by_cn:
+            continue
+        refused = []
+        for url in g["lost"]:
+            cand = next((c for c in ranked.get(cn) or [] if c["url"] == url), None)
+            if cand is None:
+                continue
+            key = cand.get("group") or cand["url"]
+            holders = [(h, hg["best"]) for h, hg in given.items()
+                       if h != cn and hg.get("best") and (hg["best"].get("group") or hg["best"]["url"]) == key]
+            if not holders:
+                refused.append({"url": url, "why": "no program holds the page"})
+                continue
+            got, why = sibling_section(cand, by_cn[cn], holders, everyone, used.get(key, set()))
+            if got:
+                out[cn] = dict(g, best=got)
+                used.setdefault(key, set()).add(got["label"]["section_line"])
+                break
+            refused.append({"url": url, "why": why})
+        else:
+            if refused:
+                out[cn] = dict(g, sibling_refused=refused)
     return out
 
 
@@ -2696,15 +2883,23 @@ def source_record(college: str, program: dict, reg: dict, best: dict | None, met
     # would cut them (P.window_keeps_tabs, S741: Ventura 35654 and 37415); every other college's window is as before.
     window = P.window_keeps_tabs if program.get("tabs_with_prose") and best.get("field") == "innerText+tabs" \
         else P.text_window
+    split = best.get("sibling_section")
+    if split:
+        # A sister's page read by its own section (sibling_sections(), S803n): the window opens at the section's
+        # heading, and the page's outcome tabs and CourseLeaf lists, which may be a sister's, are not read.
+        window = functools.partial(P.text_window, from_start=True)
     rec.update(method=method,
                source={"url": best["url"], "title": got.get("title"), "h1": got.get("h1"),
                        "text_from": best.get("field"), "label": best.get("label")},
                coverage=round(best["coverage"], 3),
                codes_found=sorted(best["found"]),
                text=P.with_outcome_tabs(window(best.get("text") or "", best["found"]),
-                                        got.get("outcomeTabs")),
+                                        None if split else got.get("outcomeTabs")),
                courseleaf_lists=P.courseleaf_lists(got, program["closed_list"])
-               if reg.get("catalog_platform") == "courseleaf" else [])
+               if reg.get("catalog_platform") == "courseleaf" and not split else [])
+    if split:
+        rec["source"]["sibling_section"] = split
+        rec["sibling_section_split"] = True   # the batch's bare flag; its 0-100 confidence rides in sibling_section
     if got.get("course_units"):
         rec["course_units"] = got["course_units"]
     if got.get("course_hours"):
@@ -7078,6 +7273,8 @@ def capture(college: str, out_dir: str, limit: int = 0) -> int:
                     # search would only find one of them again.
                     rec = source_record(college, prog, reg, None, "page_claimed")
                     rec["lost_pages"] = g["lost"]
+                    if g.get("sibling_refused"):
+                        rec["sibling_refused"] = g["sibling_refused"]   # why no lost page splits (S803n)
                     recs.append(rec)
                     _write(os.path.join(out_dir, "sources", prog["control_number"] + ".json"), rec)
                     print("%-6s page_claimed %s" % (prog["control_number"], g["lost"][0]), flush=True)
@@ -7261,9 +7458,14 @@ def finish_capture(college: str, out_dir: str, recs: list[dict], report: dict, t
         not_found=[{"control_number": r["control_number"], "title": r["title"], "award": r["award"],
                     "near_miss": near(r), "status": r.get("status")}
                    for r in recs if r["method"] in NO_READ],
-        page_claimed=[{"control_number": r["control_number"], "title": r["title"], "award": r["award"],
-                       "pages": r.get("lost_pages"), "status": r.get("status")}
+        page_claimed=[dict({"control_number": r["control_number"], "title": r["title"], "award": r["award"],
+                            "pages": r.get("lost_pages"), "status": r.get("status")},
+                           **({"sibling_refused": r["sibling_refused"]} if r.get("sibling_refused") else {}))
                       for r in recs if r["method"] == "page_claimed"],
+        sibling_sections=[{"control_number": r["control_number"], "url": r["source"]["url"],
+                           "heading": r["source"]["sibling_section"]["heading"],
+                           "holders": r["source"]["sibling_section"]["holders"]}
+                          for r in recs if (r.get("source") or {}).get("sibling_section")],
         page_challenged=[{"control_number": r["control_number"], "title": r["title"], "award": r["award"],
                           "code": r.get("challenged_code")} for r in recs if r["method"] == "page_challenged"],
         coverage_bands={band: sum(1 for r in recs if r.get("source") and lo <= r["coverage"] < hi)
