@@ -1,0 +1,453 @@
+{
+ "college": "Columbia College",
+ "catalog_url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/admissions/getting-started",
+ "platform": "elumen",
+ "catalog_year": "2026-2027",
+ "programs": 83,
+ "with_closed_list": 82,
+ "started": "2026-12-13T08:16:37Z",
+ "elumen": {
+  "catalog": "2026-2027-Catalog",
+  "read": "publish/content",
+  "menu_programs": 0,
+  "errors": [],
+  "menu_departments": 0,
+  "department_programs": 0,
+  "menu_hubs": [
+   "degrees-certificates"
+  ],
+  "hub_programs": 101,
+  "program_pages_listed": 101,
+  "listing_failed": 0,
+  "program_pages": 101
+ },
+ "pages_read": 101,
+ "pages_listed": 101,
+ "pages_answered": 101,
+ "listing_failed": 0,
+ "banner_h1": null,
+ "catalog_lookup": {
+  "self_test": {
+   "tested": 82,
+   "hits": 80,
+   "recall": 0.976,
+   "false": 0,
+   "false_off_own": 0,
+   "false_no_claims": 0,
+   "shared": 0,
+   "false_matches": [],
+   "no_claims_matches": [],
+   "searches": true,
+   "score": 98,
+   "sample": 1.0,
+   "catalog_list": null
+  },
+  "programs": 1,
+  "by_result": {
+   "found": 1
+  },
+  "found": 1,
+  "found_active": 1,
+  "found_pages": 1,
+  "found_programs": [
+   {
+    "control_number": "45944",
+    "title": "Cal-GETC Pattern",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "status": "Active",
+    "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/cal-getc-pattern-coa-cc-fall-2026",
+    "h1": "Cal-GETC Pattern COA",
+    "page_title": "Cal-GETC Pattern COA",
+    "awards": [
+     "coa"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
+   }
+  ],
+  "other_programs": [],
+  "yields": [],
+  "yield_unjudged": 0,
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 78,
+   "right": 76,
+   "wrong": 0,
+   "not_found": 2,
+   "recall": 0.974,
+   "wrongs": [],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [],
+   "raw_wrong": 0,
+   "oracle_errors_dropped": [],
+   "clears": true,
+   "reads": true,
+   "bar": 97,
+   "filed": 0,
+   "unfiled": {
+    "rule B": 1
+   }
+  }
+ },
+ "loads": 103,
+ "seconds": 433.6,
+ "found": 82,
+ "by_method": {
+  "no_closed_list": 1,
+  "sitemap_page": 82
+ },
+ "shared_pages": {},
+ "not_found": [],
+ "page_claimed": [],
+ "page_challenged": [],
+ "coverage_bands": {
+  "0.5-0.8": 0,
+  "0.8-1.0": 0,
+  "1.0": 82
+ },
+ "would_extract": {
+  "against": "kb/program_requirements_college/columbia",
+  "kept": 82,
+  "kept_moved": 0,
+  "programs": 0,
+  "list": [],
+  "held_worse_window": [],
+  "held_no_gain": [],
+  "held_opens_on_list": [],
+  "refused_passing": [],
+  "forced_unbound": []
+ },
+ "fingerprints": {
+  "06815": {
+   "sha256": "7cb3ece305d64bedd6dc2f50fe03f98f7ee9e73013a57901c87fa86944fad252",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/child-development-as-cc-fall-2026"
+  },
+  "06817": {
+   "sha256": "1d2871a2b3ee5c49ac11c5cec681c7508ac5059ffe89389bbe070f9a43b9854d",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/natural-resources-as-cc-fall-2026"
+  },
+  "06819": {
+   "sha256": "8ed3b8b113627b2058236de4c5174359a2559e4cb7edf4a2556a0c7f0a064cc9",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/business-management-as-cc-fall-2025"
+  },
+  "06823": {
+   "sha256": "9720d99a73f4c722906d8f1ad3b4ca88dcc5c2f096533743402ec5ad1c4def0c",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/computer-programming-as-cc-fall-2026"
+  },
+  "06828": {
+   "sha256": "6ceb48b13b1d17cd3a51be6dc11954ea5b7193582bdc5186160d41e335f886b8",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/fine-arts-emphasis-in-art-aa-cc-fall-2026"
+  },
+  "06829": {
+   "sha256": "9144ccc0c4605a47bf10561cc2d11429e1cc5c0a3b134afb1e4a18568e7e2f29",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/music-aa-cc-fall-2025"
+  },
+  "06831": {
+   "sha256": "a4e27920f77c47bc06c9f1dc6df9d78c646fd7e4c919ebcf098b7d131d5c8fc2",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/allied-health-as-cc-fall-2025"
+  },
+  "06832": {
+   "sha256": "e8d41f453530e24f6a786ff403fc60c6f6ec797b6eaa359d13a0fac93093dd9f",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/emergency-medical-services-as-cc-fall-2025"
+  },
+  "06833": {
+   "sha256": "e07cadc0aba126a7f3b2506abe8692953cc7c2b66a1f79869a1cb5ddc1a8898a",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/foodservice-management-as-cc-fall-2025"
+  },
+  "06839": {
+   "sha256": "564fb329f1446fde90638368ec762f3a578c7a0252137fe25337f229e91165d7",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/fire-technology-as-cc-fall-2026"
+  },
+  "07552": {
+   "sha256": "040dceb0f2036b4d4df8bec119ed814b8f76dbcf2259f21223e3a89ed059a858",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/watershed-management-as-cc-fall-2026"
+  },
+  "07553": {
+   "sha256": "6c97ed824e2bf6fba0f4d32109c9ccbc95de8ae75aaf5396f0463d3cf9f801eb",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/accounting-as-cc-fall-2025"
+  },
+  "07577": {
+   "sha256": "f96d39da4898eb1457756754316e8a1285b154a19c36a115a45fcf54cde0a56b",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/automotive-service-technician-as-cc-fall-2025"
+  },
+  "07578": {
+   "sha256": "4ab5c0b162396349b944230f23670251ce5754dda661a3db9df5c980ff88263a",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/fine-arts-emphasis-in-photography-aa-cc-fall-2026"
+  },
+  "07580": {
+   "sha256": "37da5ef7cd854b1649bfc879d974dda6d412c3ce001274bbebb0a17cb3235d01",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/culinary-arts-as-cc-fall-2025"
+  },
+  "07583": {
+   "sha256": "1a49ce072b2ed154b9f57b45e898f6bc5a4dd2825ad8a3acaf5534a291be46ba",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/baking-and-pastry-arts-as-cc-fall-2025"
+  },
+  "08637": {
+   "sha256": "2293c1479915d0ff8cc2006e12d671a3c5e92918ecf7e937a58d347a05be7efc",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/geographic-information-systems-as-cc-fall-2026"
+  },
+  "12023": {
+   "sha256": "051176e35c25dbcc52dbca1d15d5a0212a9c6e86d7d78005e908030503adf057",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/associate-child-development-teacher-future-educators-coa-cc-fall-2026"
+  },
+  "12031": {
+   "sha256": "f37f9fb25da3b580f5bd546e29396ddfdcc9b0e53dcae1869c0bdbcf649b2b81",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/ecological-forestry-as-cc-fall-2026"
+  },
+  "17213": {
+   "sha256": "ed9afe08210488b32c30a0078aea0b79653396ee88d94bbfaef869c8de164187",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/engine-performance-coa-cc-summer-2021"
+  },
+  "17215": {
+   "sha256": "9cc62d98bcffae3c89bc8ad883cd343621b1b8b5dae6d0c872e1678dea544da0",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/under-vehicle-service-coa-cc-summer-2021"
+  },
+  "17217": {
+   "sha256": "14d1d512cbb4890c5dc676b5e818a6a0b51b9be368d386c0701cf321c97f7831",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/organizational-behavior-coa-cc-fall-2024"
+  },
+  "18784": {
+   "sha256": "90779c0e066f811e78350807ae72cd15eaeb4fc189f79e66346e7a5bbdbe3b15",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/arts-and-humanities-aa-cc-fall-2026"
+  },
+  "18785": {
+   "sha256": "f9e893f45a1d99065fbaa644866d593b4b0b9afd94969997b90b13f2ace3cd45",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/social-and-behavioral-sciences-aa-cc-fall-2026"
+  },
+  "20769": {
+   "sha256": "99bf0fe3c8165f0f09a817bd18ea6c61f60bbaecffd8333a1801cff65a200464",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/ecological-forestry-coa-cc-fall-2026"
+  },
+  "20770": {
+   "sha256": "f9a34644064bb0eb166026e1211ee8bb8864fc2f77fefa635d3058d9f357b8f7",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/natural-resources-coa-cc-fall-2026"
+  },
+  "20771": {
+   "sha256": "9dc973892800bc97fa910899e9c7cfb87959c869303188713e79e189fae3ef4a",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/watershed-management-coa-cc-fall-2026"
+  },
+  "20772": {
+   "sha256": "fac4ee5c7d854170d4a2de10f1a082c9a82fce96c7ca57c4db0508ef63bd46ef",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/accounting-coa-cc-summer-2022"
+  },
+  "20773": {
+   "sha256": "2b26dada0b4fe20e418938b81d54969306198ef0e55b1f76ead1ceec3cb6b5ab",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/management-coa-cc-fall-2024"
+  },
+  "20781": {
+   "sha256": "57c467749beb07149b154ec747752298daf788c5dc955b873fedf0fe5e15cd28",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/automotive-service-technician-coa-cc-summer-2021"
+  },
+  "20782": {
+   "sha256": "1ce8b4b4cc77ac1940842fff33d94bfadec2e55d3bebe183d1fef1bc75cb8c41",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/emergency-medical-services-coa-cc-fall-2026"
+  },
+  "20784": {
+   "sha256": "dc13b44f2a2b1bdefe1ede191754b64f5e15756accb8df6a3e90537276cbc67f",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/culinary-arts-coa-cc-fall-2025"
+  },
+  "20786": {
+   "sha256": "801aafab5c1a6ae11213035d93e918491e3be2e73aba59de3fbc842151879305",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/baking-and-pastry-arts-coa-cc-fall-2025"
+  },
+  "20787": {
+   "sha256": "2ef7baf428afa4edb14f1966165630c0794da4fa61becff5c5a7b87e781016b3",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/foodservice-management-coa-cc-fall-2025"
+  },
+  "20790": {
+   "sha256": "eb1020ba62bb0884177352bb8dc6fc396fa18ea72906b6f49cd6bfec26a3c019",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/fire-technology-coa-cc-fall-2026"
+  },
+  "20791": {
+   "sha256": "8f00948b52e4b7c736b3534175286fcd7f63d9780bbda307812d3ea2f002e359",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/geographic-information-systems-coa-cc-fall-2026"
+  },
+  "30798": {
+   "sha256": "200a9b99fd861e96cfc5500155bc505b3d15b1ed1b1f7fbd54ec8cb10bbd956f",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/sociology-aa-t-cc-fall-2026"
+  },
+  "31184": {
+   "sha256": "f629c596fc78127a8263c75774678205937eceef18108c99e1c210a1e8775eab",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/entrepreneurship-coa-cc-fall-2024"
+  },
+  "31203": {
+   "sha256": "8c6b796cd81d1663073da290f383df71efcea31f60af8d9c470acd0813ae942d",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/welding-technology-coa-cc-summer-2022"
+  },
+  "31206": {
+   "sha256": "846576e6e5ef61075f6070cfe86b341f53f2d77b5fb3994096bbf61f2d1bdcc0",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/entrepreneurship-as-cc-fall-2025"
+  },
+  "31244": {
+   "sha256": "2d382a5133cd067762dfbe7b4295a3b0991b376b00f20d072d2da8bc334a9572",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/sport-science-aa-cc-fall-2025"
+  },
+  "31806": {
+   "sha256": "57807535d10f29828646fce88cc9b4914c09fe1bfcaf431a3d209842e113a024",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/media-and-design-as-cc-fall-2025"
+  },
+  "31824": {
+   "sha256": "1cf7e258a418d6d1c0cb02fb46b2cd349109cec14c2ea33ab972353c5a7ff4a9",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/early-childhood-education-as-t-cc-fall-2025"
+  },
+  "31825": {
+   "sha256": "3efa41a627aad74b43a7c3414e67931385f37b2daa920bbc8ac9530e7981abd1",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/psychology-aa-t-cc-fall-2025"
+  },
+  "31839": {
+   "sha256": "4624541272445d82437b8109d8615690da202c0f6fde052dea394494a3734c42",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/english-aa-t-cc-fall-2026"
+  },
+  "32348": {
+   "sha256": "cdac638b84f7263e860a0efaf101e966f4d41dec17b2ee785a790bda21a0d523",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/anthropology-aa-t-cc-fall-2026"
+  },
+  "32444": {
+   "sha256": "6b2eaf2eed30f9000c5fbcca45d7f79e5e52595dc54822fce59993b009c2177b",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/kinesiology-aa-t-cc-fall-2025"
+  },
+  "32470": {
+   "sha256": "71d398c357a158d30f6089394b6734aec83b76872065e85bd02936d2f07155d3",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/political-science-aa-t-cc-fall-2025"
+  },
+  "32641": {
+   "sha256": "99c39ad02957ac2cf047c7c1302b06ba2e93a219bd4ef75245e539e1df984664",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/history-aa-t-cc-fall-2026"
+  },
+  "33376": {
+   "sha256": "cac46d981b22d2d0a8bbea3ebd0625b8221fe62d8ecfbb4487e0d9e06b3bbe92",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/studio-arts-aa-t-cc-fall-2026"
+  },
+  "33535": {
+   "sha256": "3df33e6e88e87c9cf992795ef342cc091e7b95101ad20d0125cbe2c8efddd155",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/geology-as-t-cc-fall-2026"
+  },
+  "33543": {
+   "sha256": "a48a844f3e8e6f49ee7dcee25fb5e85c9d0d4fc36fb825d995376ca61fc843d0",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/music-aa-t-cc-fall-2026"
+  },
+  "33959": {
+   "sha256": "b4322ec49b7051a0b6c15e7a3ed392529ce19489520b6e88a16afc03d3f6bb56",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/associate-infant-toddler-teacher-coa-cc-fall-2026"
+  },
+  "35150": {
+   "sha256": "a727d017f60cfa93f68685b089afb27e3eb5f3bd50c0d928469b0b35a5247b43",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/biology-as-t-cc-fall-2026"
+  },
+  "35870": {
+   "sha256": "399210571c7e2407c828456397179b4699c2d683e4a588f27d6d622cb3c00d5f",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/fire-science-as-cc-fall-2026"
+  },
+  "36046": {
+   "sha256": "35976de4ca22628939dc5ff7b5df0dd8e184b85d705887d232874fe00e50e141",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/media-and-design-coa-cc-fall-2024"
+  },
+  "36236": {
+   "sha256": "bbebd5c26c0a1875793d29c62963e1aa1bf50d938037975afab3595b55249b60",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/payroll-clerk-coa-cc-fall-2024"
+  },
+  "36637": {
+   "sha256": "4f9a1fc4c0dddcfdb05b2f7aa3d8fc8369cbc53852516df151ead6ba939e144e",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/economics-aa-t-cc-fall-2026"
+  },
+  "36997": {
+   "sha256": "e828a464fc3e83e6e20b44cbe6a2c220c4ecdd82ae865239667ca1d1caad7a8b",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/drive-train-technician-as-cc-fall-2025"
+  },
+  "37233": {
+   "sha256": "aacfe4781afa02fe55c3ad9bf766f1105e777cbbd80e36a747995a2e4894cd3e",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/engineering-fundamentals-as-cc-fall-2026"
+  },
+  "38328": {
+   "sha256": "c124e5a43021989d7d1353a45a2866ab4a20e585a17942f91838be83efb6d77b",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/hospitality-supervision-coa-cc-fall-2025"
+  },
+  "38870": {
+   "sha256": "5c0897705aba91ee92ae2d1341c6febcb14f7a1163b002ea0353e154ae985102",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/management-restoration-of-fire-adapted-ecosystems-coa-cc-fall-2023"
+  },
+  "38891": {
+   "sha256": "c6d8d59a7a6eb5b3e489013a05cd191a719d9d71f5c58f9551ed01181e2ceffa",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/general-science-as-cc-fall-2026"
+  },
+  "38901": {
+   "sha256": "10c53ab3734dad9af5cf791cf3096a90b8a1b978fab374c223e69679d1565470",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/nutrition-and-dietetics-as-t-cc-fall-2025"
+  },
+  "38954": {
+   "sha256": "f53efa6035466abc6b5b0461278c004954b4a748f882294e0f354bd79a944386",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/media-for-entrepreneurs-coa-cc-fall-2024"
+  },
+  "40892": {
+   "sha256": "86a11c52fa1a3e086074f842d00fdc05efb6c07708cdc83b519f6ed966aff1f7",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/social-work-and-human-services-aa-t-cc-fall-2026"
+  },
+  "41581": {
+   "sha256": "d35eebdb12c570299c07ad6edb26e0ee778d3f383cfbd26052a30311a5b4b55f",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/business-administration-2-0-as-t-cc-fall-2026"
+  },
+  "41640": {
+   "sha256": "d4b6d87fc2e68655885ad8e98c84d03651edad8a04180571b535346d509f0f80",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/hospitality-management-as-t-cc-fall-2026"
+  },
+  "41963": {
+   "sha256": "e3513c25b3109218e8397f3b063d4edc9c7fcd6fc4620e5071390588ee3bd9d9",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/social-work-and-human-services-coa-cc-fall-2026"
+  },
+  "42743": {
+   "sha256": "b095033e8f891f9440afa499abd0c1c05280f445bbfabd54b45543fe51db0cc6",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/archaeological-technician-coa-cc-fall-2023"
+  },
+  "42905": {
+   "sha256": "71c2c89b3316c4354a8e5816e809f158977a5075081552ab1c5e4c28fa0b33e7",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/river-ecology-and-management-coa-cc-fall-2026"
+  },
+  "43629": {
+   "sha256": "28c39295701cd1be3bf330fb8186a95f30073acd48ab8446699ac2ab5f7cda5c",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/english-language-proficiency-coa-cc-fall-2026"
+  },
+  "43773": {
+   "sha256": "169c298eb204ad23738a347a08d72418ab89a817e3268755014f213b435dd7c3",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/communication-studies-2-0-aa-t-cc-fall-2026"
+  },
+  "44622": {
+   "sha256": "cc4b73946c11147c1d0981a79186de4dc5f6833f9a5827cbeda618ac660843c3",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/google-it-support-professional-coa-cc-fall-2025"
+  },
+  "44767": {
+   "sha256": "7dd06423b87d05182e73e541f6ad48a9a356c83e54d777d6933d2b4771bbfdbf",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/wildland-fire-coa-cc-fall-2025"
+  },
+  "45074": {
+   "sha256": "f291e6a81ce121c5c1031377e25b92c4ca28725daf508d639e7bd0282cf57efb",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/education-foundations-coa-cc-fall-2026"
+  },
+  "45075": {
+   "sha256": "9d32a71e54f682001c284068bcdcb9f96598535544c394f2376b0ca49ca3ec18",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/paraprofessional-educator-coa-cc-fall-2026"
+  },
+  "45076": {
+   "sha256": "1d939c021fce1b540d202df897a26c7fe979441aa0bae0877d45356aaa05f4c4",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/public-health-as-t-cc-fall-2026"
+  },
+  "45118": {
+   "sha256": "9e8106e9d20044148b1ef3bc9cf69a6eeecdb405dc337752c15aa9316581ff3b",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/google-it-support-professional-con-cc-fall-2025"
+  },
+  "45599": {
+   "sha256": "9f60d722516146b6776744e6e3a34fb2df6a3a791daebc71e0cb2b32ae78337b",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/elementary-teacher-education-integrated-programs-aa-t-cc-fall-2026"
+  },
+  "46240": {
+   "sha256": "02ae89b5f341d688649646aa975b18bc0276eab7d407aff47cbe5c5353af5f09",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/mathematics-2-0-as-t-cc-fall-2026"
+  },
+  "46241": {
+   "sha256": "13784c6e8a754ff13d7147c0a6a5e71198c517b6196fdaa6061dbe091519d02e",
+   "url": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/program/physics-2-0-as-t-cc-fall-2026"
+  }
+ },
+ "run": "49086071106"
+}
