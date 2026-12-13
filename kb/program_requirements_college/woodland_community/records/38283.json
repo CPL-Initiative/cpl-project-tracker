@@ -4,12 +4,12 @@
  "shape": "noncredit",
  "title": "Foundational English Skills",
  "award": "Noncredit program",
- "source_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=157",
+ "source_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=156",
  "record_shape": 6,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 6738,
+  "input_tokens": 7668,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 6738,
-    "output_tokens": 1001,
+    "input_tokens": 7668,
+    "output_tokens": 991,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,7 +30,7 @@
     "model": null
    }
   ],
-  "output_tokens": 1001,
+  "output_tokens": 991,
   "output_tokens_details": {
    "thinking_tokens": 327
   },
@@ -38,9 +38,9 @@
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.04697,
- "ms": 8403,
- "seconds": 8.8,
+ "cost_usd": 0.05049,
+ "ms": 9029,
+ "seconds": 9.1,
  "parts": null,
  "error": null,
  "score": {
@@ -178,12 +178,19 @@
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "The catalog prints this noncredit certificate's total as '0 UNITS' and lists each course at 0 Units; it prints no hours, so measure is 'units' and total_units is the printed 0. A reviewer may want to check whether hours are published elsewhere.",
-   "Codes are printed without a space (ESOL520, ESOL510, ESOL512); they match the closed-list ESOL 520, ESOL 510 and ESOL 512.",
-   "'At least one of the following' is recorded as choose_courses with minimum 1.",
-   "The following Intermediate English Skills section (ESOL540, ESOL530, ESOL512) belongs to a different award and was not read."
+   "The catalog counts this noncredit certificate in units, printing '0 UNITS' for the certificate and '0 Units' beside each course; no hours are printed, so measure is 'units' and total_units is the printed 0.",
+   "Course codes are printed without a space (e.g. 'ESOL520') and recorded as printed.",
+   "'At least one of the following' is read as choose at least 1 course from ESOL510 and ESOL512.",
+   "Page 156 also lists the Academic Preparedness and Career Development certificate, and page 157 lists the Intermediate English Skills certificate (which also uses ESOL512); these were not read for this record."
   ]
  },
- "extracted_run": "39006340803",
- "catalog_year": "2026-2027"
+ "extracted_run": "49103659493",
+ "catalog_year": "2026-2027",
+ "source_sha": "5bf4e35006ecd982",
+ "source_codes": [
+  "ESOL510",
+  "ESOL512",
+  "ESOL520"
+ ],
+ "source_coverage": 1.0
 }
