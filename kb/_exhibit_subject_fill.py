@@ -136,9 +136,41 @@ def catalog_subject(title):
     return best
 
 
-def course_code(course):
-    """The subject code of a credited course: 'AUTO G160' -> AUTO, 'CIS101' -> CIS."""
+# A local subject code printed in parentheses before the course number: "Construction Technology (CNSTR) 110".
+PAREN_CODE_RE = re.compile(r"\(([A-Z][A-Z0-9 /&.-]{1,11})\)\s*[A-Z]?\d")
+# The course number that ends a course string: after a space it may open with one letter (100, G160, 062, 111A);
+# joined to the code it is the digits on (CIS101, SWM TEK102), so the code's last letter is never taken for it.
+COURSE_NUMBER_RE = re.compile(r"(?:\s+[A-Z]?\d|(?<=[A-Za-z])\d)[A-Z0-9.-]*$")
+
+
+def first_word(course):
+    """The reading before 2026-12-13: the course string up to its first space or digit."""
     return re.split(r"[\s\d]", (course or "").strip(), maxsplit=1)[0]
+
+
+def course_code(course):
+    """The subject code of a credited course: 'AUTO G160' -> AUTO, 'CIS101' -> CIS, and the whole of a code printed
+    in two parts or in parentheses: 'REF A/C 100' -> 'REF A/C', 'SWM TEK102' -> 'SWM TEK', 'Construction Technology
+    (CNSTR) 110' -> CNSTR. Until Sam's rulings of 2026-12-13 the code was cut at its first space or digit, so
+    'REF A/C' read REF, 'SWM TEK' read SWM and a spelled-out subject read its first word; none resolved, and all 29
+    credentials of that day's worklist sat with no Common SUBJ. A string with no course number at its end keeps the
+    first-word reading."""
+    s = re.sub(r"\s+", " ", (course or "").strip())
+    m = PAREN_CODE_RE.search(s)
+    if m:
+        return m.group(1).strip()
+    head = COURSE_NUMBER_RE.sub("", s).strip()
+    if head and head != s:
+        return head
+    return first_word(s)
+
+
+def course_codes(course):
+    """The codes to try for a credited course, in order: the whole code, then its first word. The first word is the
+    reading every earlier fill used, so a course that resolved before 2026-12-13 still resolves ('FIRE WFT 101'
+    reads FIRE WFT, which no table holds, then FIRE)."""
+    whole, first = course_code(course), first_word(course)
+    return [whole] if first == whole else [whole, first]
 
 
 class Reference:
@@ -173,6 +205,18 @@ class Reference:
         if d not in self.disc_subj:
             d = self.aliases.get(d, d)
         return self.disc_subj.get(d) or None, d
+
+    def of_course(self, course):
+        """(subject, discipline) of a credited course: its whole code first, then its first word; the first reading
+        that names a subject wins, else the first that names a discipline."""
+        named = (None, None)
+        for code in course_codes(course):
+            subj, disc = self.of_code(code)
+            if subj:
+                return subj, disc
+            if disc and not named[1]:
+                named = (None, disc)
+        return named
 
 
 def family_subjects(title, cert_links, families):
@@ -221,7 +265,7 @@ def decide(title, inp, ref):
             if not course:
                 continue
             named += 1
-            subj, disc = ref.of_code(course_code(course))
+            subj, disc = ref.of_course(course)
             if subj:
                 votes[subj] += 1
                 colleges.add(college)

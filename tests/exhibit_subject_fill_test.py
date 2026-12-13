@@ -242,5 +242,33 @@ wl = json.load(open(os.path.join(ROOT, "kb", "exhibit_subject_out", "worklist.js
 check(isinstance(wl.get("no_subject"), int) and all("why" in i for i in wl["items"]),
       "the committed worklist carries its count and a reason per credential")
 
+# the whole code of a credited course (Sam's rulings of 2026-12-13: all 29 credentials of that day's worklist sat
+# with no Common SUBJ because a code printed in two parts or in parentheses was cut at its first space)
+for course, code in (("REF A/C 100", "REF A/C"), ("SWM TEK102", "SWM TEK"), ("DRAFT   062", "DRAFT"),
+                     ("Construction Technology (CNSTR) 110", "CNSTR"), ("CRPNTRY 111A", "CRPNTRY"),
+                     ("AUTO G160", "AUTO"), ("CIS101", "CIS"), ("ENGL C1000", "ENGL"), ("ST MAIN205", "ST MAIN"),
+                     ("ADM JUS 383", "ADM JUS"), ("Welding", "Welding"), ("", "")):
+    check(F.course_code(course) == code, "course_code(%r) is %r (got %r)" % (course, code, F.course_code(course)))
+check(F.course_codes("FIRE  WFT 101") == ["FIRE WFT", "FIRE"] and F.course_codes("AUTO G160") == ["AUTO"],
+      "a course is tried by its whole code, then by its first word, the reading every earlier fill used")
+real = F.load_inputs(ROOT)
+RREF = F.Reference(real["subj_map"], real["csr"], real.get("aliases"))
+for course, subj in (("REF A/C 100", "HVAC"), ("CRPNTRY 111A", "CARP"), ("DRAFT   062", "DRAF"),
+                     ("Construction Technology (CNSTR) 110", "CNST"), ("SWM TEK102", "ENVS")):
+    check(RREF.of_course(course)[0] == subj, "the committed tables read %r as %s (Sam, 2026-12-13; got %s)"
+          % (course, subj, RREF.of_course(course)[0]))
+check(RREF.of_course("FIRE  WFT 101")[0] == RREF.of_code("FIRE")[0] is not None,
+      "a whole code no table holds falls back to its first word: FIRE WFT reads as FIRE did")
+lost = []
+for ad in real["adoption"].values():
+    for entry in (ad.get("a") or {}).values():
+        for pair in (entry[1] if isinstance(entry, list) and len(entry) > 1 else []) or []:
+            course = pair[0] if isinstance(pair, (list, tuple)) and pair else ""
+            was = RREF.of_code(F.first_word(course))[0] if course else None
+            if was and RREF.of_course(course)[0] != was:
+                lost.append(course)
+check(not lost, "no credited course in kb/exhibits_adoption.json loses or changes the subject its first word gave "
+                "it: %s" % lost[:5])
+
 print("\n%d checks, %d failed" % (count[0], len(fails)))
 sys.exit(1 if fails else 0)

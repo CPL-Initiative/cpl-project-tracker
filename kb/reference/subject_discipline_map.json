@@ -5,7 +5,7 @@
   "_generated_by": "kb/_seed_subject_discipline_map.py",
   "_generated_at": "2026-05-20",
   "_classified_by": "claude-opus-4-7 (subject->discipline draft)",
-  "count": 319,
+  "count": 324,
   "map": {
     "AB": "Auto Body Technology",
     "ACC": "Business",
@@ -102,6 +102,7 @@
     "CNET": "Computer Information Systems",
     "CNIT": "Computer Information Systems",
     "CNST": "Construction Technology",
+    "CNSTR": "Construction Technology",
     "COMM": "Communication Studies",
     "COMP": "Computer Science",
     "CONST": "Construction Technology",
@@ -111,6 +112,7 @@
     "COUN": "Counseling",
     "COUNS": "Counseling",
     "COUNSELING": "Counseling",
+    "CRPNTRY": "Carpentry",
     "CS": "Computer Science",
     "CSCI": "Computer Science",
     "CSIS": "Computer Information Systems",
@@ -132,6 +134,7 @@
     "DMS": "Diagnostic Medical Technology",
     "DMT": "Manufacturing Technology",
     "DNCE": "Dance",
+    "DRAFT": "Drafting/CADD",
     "DRAM": "Drama/Theater Arts",
     "DRAMA": "Drama/Theater Arts",
     "DSPS": "Disabled Student Programs and Services (DSPS)",
@@ -292,6 +295,7 @@
     "READ": "Reading",
     "REAL": "Real Estate",
     "REALES": "Real Estate",
+    "REFAC": "Air Conditioning, Refrigeration, Heating",
     "RESP": "Respiratory Technologies",
     "RLEST": "Real Estate",
     "RN": "Nursing",
@@ -308,6 +312,7 @@
     "SPEECH": "Communication Studies",
     "SPORT": "Physical Education",
     "STAT": "Mathematics",
+    "SWMTEK": "Environmental Technologies",
     "TA": "Theater Arts",
     "TAP": "Theater Arts",
     "TEAM": "Physical Education",
@@ -348,6 +353,6 @@
     "HOSP": "hospitality — sampled titles are mixed: its 8 disciplined identities split four ways (Hotel and Motel Services, Travel Services, Family and Consumer Studies/ Home Economics, Culinary Arts/Food Technology) and its 5 blanks span Hospitality Law and Introduction to Baking. Sam's ruling of 2026-09-08 (sheet item 6): leave it out, send it to the curation worklist.",
     "AED": "Adult Education at Cerritos (its department list), a noncredit bucket: electrical apprenticeship, ESL, basic skills, older adults and painting trades sit under it. Its common code is set per COCI noncredit category on the Subjects page (S707, 2026-11-22)"
   },
-  "_updated_at": "2026-09-08",
-  "_updated_by": "Sam's rulings of 2026-09-08 — the subject-discipline edge sheet (items 1-7) and the hard-ones sheet (items 1, 6, 7)"
+  "_updated_at": "2026-12-13",
+  "_updated_by": "Sam's rulings of 2026-09-08 — the subject-discipline edge sheet (items 1-7) and the hard-ones sheet (items 1, 6, 7); Sam's exhibit subject rulings of 2026-12-13 (five local codes of Los Angeles Trade-Technical and San Jose City: REF A/C, CRPNTRY, DRAFT, CNSTR, SWM TEK)"
 }
