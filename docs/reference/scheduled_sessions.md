@@ -40,6 +40,25 @@ advisor when needed."* He chose to create the schedule himself after the
 session's permission check held a session-started relay twice (S329: "Create
 Unsafe Agents").
 
+**Tail mode (Sam, 2026-12-13, relayed in session; [source](../rulings_sources/2026-12-13-collect-replan.md)).** It is
+newer than the routine prompt of 2026-12-02 and wins where they differ, until Sam pastes the revised prompt
+([`cpl_queue_prompt`](../routines/cpl_queue_prompt.md), *Proposed revision*).
+- **A paid program read fires on an event, never on the clock.** `python3 scripts/programs_ready_to_read.py` reads
+  `kb/status/harvest_gap_census.json` and prints the programs ready to read (the census's `paid_read` lever: a page a
+  capture already found that no extraction has read). At 25 or more, the firing reads them, by college, under the $40
+  limit. The other event is a hunt row that frees a batch: a merged reader fix that names its programs, a current
+  catalog link, a pin, a reply. Below 25 and with no freed batch, no capture and no paid read is sent, and the night
+  section says so in one line with the count.
+- **Free rotation captures run twice a week,** on the first firing of Monday and Thursday (Pacific), five colleges
+  each, oldest capture first; no other firing sends one. A capture that lists a program whose page was not found
+  before adds it to the next census, which is the event above.
+- **No keep-better reread.** `step=reread` is not dispatched, and `kb/_program_reread_keep_better.py` runs only to
+  sort a read of new programs (it holds an empty read for a person). A row already live stays as it is; a wrong live
+  row is a hunt row.
+- **The outline lane runs first** (step 11): Sam's Dec 10 reader hold is lifted for it, since a read costs runner
+  minutes only. Sierra and College of San Mateo first, then the `outline_source` hunt rows.
+- **No outreach to a college without Sam's explicit OK.**
+
 **Pick the mode at the start (Sam, 2026-12-02, 6:37 AM PT, relayed by COBIx).** The run counts the work due when it
 starts: the programs due for a read or reread, the found pages to read, the title-and-award lookup candidates, the
 outline hosts and pages due, and the open hunt rows the night can work. It runs in [conductor mode](conductor_mode.md)

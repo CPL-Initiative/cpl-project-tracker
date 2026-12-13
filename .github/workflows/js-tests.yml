@@ -3271,6 +3271,11 @@ jobs:
       - name: Next SLO colleges (the order, the trial gate, the verdicts)
         if: matrix.shard == 5 && (needs.gate.outputs.decision == 'run')
         run: python3 tests/next_slo_colleges_test.py
+      # Tail mode (Sam, 2026-12-13): a paid program read fires at 25 or more programs ready to read; the count is the
+      # census's paid_read lever, and a program waiting on a reader change is not counted.
+      - name: Programs ready to read (tail mode's floor)
+        if: matrix.shard == 5 && (needs.gate.outputs.decision == 'run')
+        run: python3 tests/programs_ready_to_read_test.py
       # Audit fix 2(b) (S763): a course outline route a person recorded in kb/cor_routes.json outranks a census skip.
       - name: Recorded COR routes (kb/cor_route_templates.py)
         if: matrix.shard == 5

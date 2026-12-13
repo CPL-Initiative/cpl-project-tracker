@@ -74,3 +74,32 @@ Near the context limit (about 350k, never past 400k) or when the work is done: t
 "Mode: <conductor|single> (<counts>). Serving model: <from get_session, or 'not measured: no get_session'>; configured: <form model>. Cost: ~$<model estimate> + $<paid reads>; <start>-<end> UTC. Collected: <inserted>/<replaced> rows; outline rows <n>. Substantive PRs merged: <n>. Waiting on COBIx: <#PR @ head, or none>. Hunt rows added: <n>."
 Then let go: drop every PR subscription, check-in and artifact watch, and name each in the section. No new handoff file and no next moniker unless you hold the number yourself.
 ```
+
+## Proposed revision (2026-12-13), not yet in the form
+
+Sam's Dec 13 re-plan ([source](../rulings_sources/2026-12-13-collect-replan.md)) changes the work order. The form's
+prompt is Sam's to edit; until he pastes this, [`scheduled_sessions`](../reference/scheduled_sessions.md), *Tail
+mode*, carries the ruling and is newer than the prompt above. The WORK ORDER block would read:
+
+```
+WORK ORDER (tail mode, Sam, Dec 13)
+
+1. Land what is waiting: PRs COBIx has cleared; held branches whose fix has merged.
+2. Course outlines first (step 11), $0: Sierra and College of San Mateo, then the outline_source hunt rows. One
+   full read per host and one preparation run a night, never two runs on one host. A trial with verdict none and
+   mostly non-HTTP-200 pages becomes a hunt row. A low parse rate is a reader bug: the college stays in line and a
+   build item opens. No college leaves the hunt. eLumen: you may use eLumen's built-in guest sign-in as Sam's
+   delegate (Nov 29); never email eLumen.
+3. Programs, on an event only. Run python3 scripts/programs_ready_to_read.py. At 25 or more ready, read them by
+   college (free page read before any paid read; a paid read on a sibling branch with only= and its estimate under
+   $40). A hunt row that frees a batch is the other event. Otherwise send no capture and no paid read, and say so
+   in one line with the count.
+4. Free rotation captures: the first firing of Monday and Thursday only, five colleges, oldest capture first.
+5. No keep-better reread: never dispatch step=reread. A wrong live row is a hunt row.
+6. Time left: the waiting Library briefs, Exhibits-tab rules, re-analysis and credential requests
+   (scheduled_sessions steps 6-10), oldest first.
+No outreach to a college without Sam's explicit OK.
+```
+
+In PICK THE MODE, the count of work due drops "programs due for a reread", and in DATA RULES "Keep-better before
+every reread" goes with it.
