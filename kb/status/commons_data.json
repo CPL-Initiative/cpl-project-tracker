@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-13T18:12:21Z",
+ "written_at": "2026-12-13T18:25:28Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -25538,6 +25538,7 @@
      "words": "read on a branch, not merged (claude/slo-sierra, December 13, 2026)",
      "reads": [
       "kb/course_outcomes/sierra/read_49139636265_p1of2.json",
+      "kb/course_outcomes/sierra/read_49139636265_p2of2.json",
       "kb/course_outcomes/trial_48627014345/read.json",
       "kb/course_outcomes/trial_49136699898/read.json"
      ],
