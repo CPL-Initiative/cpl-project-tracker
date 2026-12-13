@@ -101,3 +101,84 @@ The conductor's ledger names no PR subscription, check-in or artifact watch held
 dropped in the sign-off turn. None is carried into S803.
 
 Next moniker: **SkyAvocet**.
+
+## Night run (S803n), Dec 13, 2026
+
+### The 06:12Z firing (10:12 PM PT, Dec 12)
+
+The night's first firing. The queue lock was free. The dashboard run was not this firing's: `daily-dashboard.yml`
+had two good runs dated Dec 13 UTC (01:10Z, 04:37Z). S803 had worked since this handoff (#4696 to #4700, the last
+merged at 05:31Z) and was no longer live: one pull request open, no run in flight. So this ran as S803n.
+
+Mode: single (1 PR to land, 1 read of 40 filed and not loaded, 167 of 185 hunt rows due, the outline queue with no
+reread to offer; programs with no record not re-measured, 2,465 at 10:12Z Dec 12). One session: the collection work
+due was one college's load, and no second lane had 25 programs ready to read.
+
+**#4690, COBIx's Copper Mountain ruling, is ported and merged.** Its `test` failed on
+`tests/commons_ruled_marker.test.js` (R7): the entry's `source` was prose, and every ruling's source must pass
+`safeHref`. **#4701** carries the same entry with `source` set to #4690's link; it merged on a green test (low-risk).
+#4690 is closed with a pointer; its branch stays.
+
+**Allan Hancock: 1 program inserted and 37 rows replaced, live.** The Dec 12 read (capture 48956798867, paid read
+48968299341, $3.48, S796n) moved to `claude/s803n-hancock-land`. A live read at 06:19Z (169 rows, none checked) showed
+seven rows carrying `checks.gaps`; two of them, 12129 Mathematics: Physics and 30363 Recreation Management, were among
+the 39 rereads. Each replaced row's filed record was read before anything was sent: those two alone carry a gap and
+a confidence, so their filed records were restored on the branch and the rereads not sent. Keep-better then kept 37
+rereads (each covers more of its list) and 19898 Environmental Health & Safety as new. Load 49078048925 (`only=19898`)
+inserted 1; reread 49078180386 (`force=48968299341`) replaced 37, its receipt holding each row's before-values. Live
+SELECT at 06:45Z: 170 rows, 38 on the read, none checked; 12129 and 30363 still on run 38843474519 with
+`noted_figures_differ` and their confidence. The table holds 19,421 rows. **#4702** (high-risk by its record paths)
+carries the records and both receipts with their live read and undo; COBIx wrote No blockers on `a449e1b8`, it is
+marked ready, and it waits only on its test (one lint shard was still running at 07:11Z). The old branch
+`claude/s796n-lookup-hancock` is superseded by it.
+
+**Rechecks sent.** Southwestern: free capture 49078943146 met the same answer (`robots.txt` answered a challenge, 0
+pages); nothing was tried around it. College of Marin: free capture 49078944754 was still capturing at 07:11Z; the
+next firing reads its preview on `claude/s803n-capture-marin`.
+
+**Steps 6, 7 and 9, read live at 06:43Z.** Step 6: one new *requested* row, Sam's Module 3.1 - Leads and
+Coordinators (Dec 12, 22:54Z). It holds a draft made in the tab (`regen.ready_at` 23:16Z, `library-revise-draft`,
+after his second set of instructions); this firing did not open the draft, so whether it carries his items 4, 7 and
+8 (the quiz sidebar, the template) reads "outcome not recorded". The two Nov 12 rows and IACA read as before. Step 7:
+the one rule has its built row and no switch. Step 9: the one request has its done row.
+
+**Step 10, the credential watch: two NVIDIA changes, #4703.** A slice with no change never moves its read dates, so
+last night's seven would come up again; this firing read the next in line. NVIDIA's catalog now lists AI Power and
+Cooling with the code NCA-APC (announced in November) and OpenUSD Foundations and Workflows (NCA-OFW), new to the
+file; exam topics with weights for both. Cisco: no change. Oracle answered HTTP 403, Salesforce's page came back cut
+short and Meta's Coursera page listed two of seven; none was routed around. #4703 is a draft until its test is green;
+it is low-risk and merges on that.
+
+**Not run:** the page finder (exhausted at the clean cohort until a reader change), rereads by district, any outline
+run (the queue offers no reread behind the Dec 10 reader hold), and 163 of the 167 hunt rechecks due.
+
+#### Hunt rows (06:12Z firing)
+
+| Row | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-programs-hancock-12129-30363-rereads-held-s803n` (new) | two rereads read and not sent: each would drop `noted_figures_differ` and its confidence | Sky (Programs) | Dec 20 |
+| `hunt-programs-hancock-read-filed-not-loaded-s796n` | 38 live; it leaves when #4702 merges | The CPL queue (nightly) | Dec 14 |
+| `hunt-programs-southwestern-catalog-challenge-s796n` | challenged again (run 49078943146) | The CPL queue (nightly) | Dec 14 |
+| `hunt-programs-marin-capture-short-s796n` | capture 49078944754 in flight at the close | The CPL queue (nightly) | Dec 14 |
+| `hunt-credentials-watch-not-run-since-nov-15` | NVIDIA and Cisco read; Oracle 403, Salesforce and Meta short | The CPL queue (nightly) | Dec 14 |
+| `hunt-collect-rechecks-due-dec-9-not-run` | 4 of 167 due rows rechecked | The CPL queue (nightly) | Dec 14 |
+| `hunt-collect-s794n-0912z-collection-steps-not-run` | the steps this firing did not run | The CPL queue (nightly) | Dec 14 |
+
+Memory, for the next checkpoint's migration: `m-collection-s803n-1`: "S803n night, 06:12Z firing of Dec 13: Allan
+Hancock load 49078048925 inserted 19898 and reread 49078180386 replaced 37 (#4702; 170 rows live at 06:45Z); 12129
+and 30363 held; #4701 ported COBIx's Copper Mountain ruling; credential watch #4703 (NVIDIA NCA-APC, NCA-OFW)."
+`p-read-live-checks-before-reread-s803n`: "Before a reread, read the live rows' checks column: Allan Hancock's live
+read showed seven rows with gaps where the hunt row named two; restore a gapped row's filed record on the branch
+before keep-better so step=reread does not send it." `p-watch-slice-no-change-repeats-s803n`: "The credential
+watch's no-change night commits nothing, so `_issuers_read` never moves and the same seven issuers come up every
+night; read the next in line and say which." `f-nvidia-nca-apc-nca-ofw-2026-12-13` (tag `credential-registry`):
+"NVIDIA's certification catalog lists AI Power and Cooling (NCA-APC) and OpenUSD Foundations and Workflows (NCA-OFW)
+as Associate certifications, read 2026-12-13."
+
+Mode: single (1 PR to land, 1 filed read of 40, 167 hunt rows due). Serving model: not measured: no get_session;
+configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads (the $3.48 read was Dec 12's); 06:12-07:20 UTC.
+Collected: 1/37 rows; outline rows 0. Substantive PRs merged: 1 (#4701; #4702 is cleared and waits on its test).
+Waiting on COBIx: none. Hunt rows added: 1, updated 6.
+
+Let go: no PR subscription, check-in or artifact watch was taken; the one background wait on #4702's test has
+ended. The queue lock is released at the end.
