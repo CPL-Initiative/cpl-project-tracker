@@ -149,6 +149,24 @@ check(ue["url"] == ELL["url"] and ue["versions"][-1]["url"] == ELL["url"]
       "the update keeps the url's folder, and the receipt names that page")
 check('page = ROOT / "library" / fo / "index.html"' in src, "--write replaces the page in the url's folder")
 
+# Delete removes the page (Sam, 2026-12-13): only a piece deleted since DELETE_SINCE, only its own Pages folder, and
+# never a folder a record still on the list points at.
+P = lp.PAGES
+deleted = [
+    {"slug": "gone-flyer", "url": P + "gone-flyer/", "retired_at": "2026-12-14T03:00:00Z"},
+    {"slug": "old-dup", "url": P + "old-page/", "retired_at": "2026-11-01T00:00:00Z"},
+    {"slug": "shared-dup", "url": P + "kept-page/", "retired_at": "2026-12-15T00:00:00Z"},
+    {"slug": "claude-only", "url": "https://claude.ai/artifact/x", "retired_at": "2026-12-15T00:00:00Z"},
+    {"slug": "rel-url", "url": "library/rel-page/index.html", "retired_at": "2026-12-15T00:00:00+00:00"},
+]
+live = [{"slug": "kept", "url": P + "kept-page/"}, {"slug": "no-url", "url": None}]
+got = lp.removable(deleted, live)
+check(got == [("gone-flyer", "gone-flyer"), ("rel-url", "rel-page")], "removable: deleted since the start, own Pages folder only " + repr(got))
+check(("old-dup", "old-page") not in got, "a record retired before Delete began keeps its page")
+check(all(f != "kept-page" for _, f in got), "a folder a live record points at is never removed")
+check(lp.pages_folder({"url": "https://claude.ai/artifact/x"}) is None, "a claude.ai address names no folder")
+check("REMOVED / f" in src and "removed_folders" in src, "--write writes a receipt per removed page and names its folder")
+
 if fails:
     print("\n%d check(s) failed" % len(fails))
     sys.exit(1)
