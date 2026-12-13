@@ -129,39 +129,12 @@
    "slugs": "cuyamaca"
   },
   {
-   "path": "kb/course_outcomes/sierra/read_49139636265_p1of2.json",
-   "at": "2026-12-13T17:47:38Z",
-   "wanted": 769,
-   "slice": 385,
-   "trial": false,
-   "branch": "claude/slo-sierra",
-   "slugs": "sierra"
-  },
-  {
-   "path": "kb/course_outcomes/sierra/read_49139636265_p2of2.json",
-   "at": "2026-12-13T18:19:51Z",
-   "wanted": 769,
-   "slice": 384,
-   "trial": false,
-   "branch": "claude/slo-sierra",
-   "slugs": "sierra"
-  },
-  {
    "path": "kb/course_outcomes/trial_48627014345/read.json",
    "at": "2026-12-10T19:24:29Z",
    "wanted": 758,
    "slice": 12,
    "trial": true,
    "branch": "claude/s791-trial-sierra",
-   "slugs": "sierra"
-  },
-  {
-   "path": "kb/course_outcomes/trial_49136699898/read.json",
-   "at": "2026-12-13T17:07:04Z",
-   "wanted": 769,
-   "slice": 12,
-   "trial": true,
-   "branch": "claude/slo-sierra",
    "slugs": "sierra"
   }
  ],

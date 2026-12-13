@@ -3,12 +3,12 @@
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
   "rows": 316,
-  "frees": 30784,
+  "frees": 30024,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 11,
-   "courses": 30784,
+   "courses": 30024,
    "credentials": 881,
    "other": 5115,
    "programs": 2313
@@ -31,8 +31,8 @@
     "frees": 1290
    },
    "outline_source_found": {
-    "rows": 8,
-    "frees": 5112
+    "rows": 7,
+    "frees": 4315
    },
    "credentials_review": {
     "rows": 8,
@@ -43,8 +43,8 @@
     "frees": 699
    },
    "outline_reread": {
-    "rows": 54,
-    "frees": 7668
+    "rows": 55,
+    "frees": 7705
    },
    "failed_read": {
     "rows": 2,
@@ -760,37 +760,6 @@
      "recheck_on": "2026-12-18"
     }
    ]
-  },
-  {
-   "kind": "outline_source_found",
-   "college": "Sierra College",
-   "source": "Course outlines, https://catalog.sierracollege.edu/course-outlines/ (1,305 outline pages, e.g. /course-outlines/biol-0001/)",
-   "reason": "a source was found (html reader) and is not loaded yet",
-   "found_on": "2026-12-06",
-   "evidence": [
-    "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449"
-   ],
-   "found_on_basis": "census",
-   "frees": {
-    "n": 797,
-    "what": "courses"
-   },
-   "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
-   "recheck_on": "2026-12-13",
-   "owner": "COBI (load PR)",
-   "pillar": "Collect",
-   "examples": [
-    "AAD 0012",
-    "AAD 0013",
-    "AAD 0028"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_source_found|Sierra College"
   },
   {
    "kind": "outline_source",
@@ -3525,6 +3494,33 @@
    ],
    "pillar": "Collect",
    "from": "S776n night run, the 10:12Z firing of 2026-12-07 (docs/session_777_handoff.md)"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Sierra College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 37,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-13",
+   "owner": "COBI (the source hunt)",
+   "pillar": "Collect",
+   "examples": [
+    "AAD 0012",
+    "AAD 0013",
+    "AAD 0028"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Sierra College"
   },
   {
    "kind": "outline_reread",
