@@ -520,6 +520,11 @@ jobs:
       - name: Exhibit subject Dec 7 emergency and sheet metal/plumbing load
         if: matrix.shard == 3
         run: python3 tests/exhibit_subject_emsmpl_load_test.py
+      # Sam's Dec 13 rulings on the 29 credentials with no common subject (8:05 to 8:09 AM PT, relayed by COBIx): the
+      # two filed files unchanged, new assignments only, a person's subject never overwritten, receipt and undo.
+      - name: Exhibit subject Dec 13 nosubj rulings load
+        if: matrix.shard == 3
+        run: python3 tests/exhibit_subject_nosubj13_load_test.py
       # One scheduled queue run at a time (COBIx relay, 2026-12-05): the lock on claude/queue-lock.
       - name: Queue run overlap guard
         if: matrix.shard == 3
