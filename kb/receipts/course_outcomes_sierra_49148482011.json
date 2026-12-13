@@ -1,0 +1,8783 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "sierra",
+ "load_run": "49148482011",
+ "reads": [
+  "kb/course_outcomes/sierra/read_49139636265_p1of2.json",
+  "kb/course_outcomes/sierra/read_49139636265_p2of2.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "posted": 1446,
+ "inserted": 1446,
+ "kept": 0,
+ "skipped": 12,
+ "skipped_rows": [
+  {
+   "course_code": "ADVM 0066",
+   "status": 200,
+   "shape": "empty_frame",
+   "course_id": null,
+   "why": "empty_frame: the page prints the course's title and no outline ({\"id\":\"1\"} where a filled page starts its catalog description)"
+  },
+  {
+   "course_code": "ADVM 0068",
+   "status": 200,
+   "shape": "empty_frame",
+   "course_id": null,
+   "why": "empty_frame: the page prints the course's title and no outline ({\"id\":\"1\"} where a filled page starts its catalog description)"
+  },
+  {
+   "course_code": "AGRI 0160B",
+   "status": 200,
+   "shape": "empty_frame",
+   "course_id": null,
+   "why": "empty_frame: the page prints the course's title and no outline ({\"id\":\"1\"} where a filled page starts its catalog description)"
+  },
+  {
+   "course_code": "DES 0002",
+   "status": 200,
+   "shape": "empty_frame",
+   "course_id": null,
+   "why": "empty_frame: the page prints the course's title and no outline ({\"id\":\"1\"} where a filled page starts its catalog description)"
+  },
+  {
+   "course_code": "DES 0012",
+   "status": 200,
+   "shape": "empty_frame",
+   "course_id": null,
+   "why": "empty_frame: the page prints the course's title and no outline ({\"id\":\"1\"} where a filled page starts its catalog description)"
+  },
+  {
+   "course_code": "HIST 0017A",
+   "status": 200,
+   "shape": "empty_frame",
+   "course_id": null,
+   "why": "empty_frame: the page prints the course's title and no outline ({\"id\":\"1\"} where a filled page starts its catalog description)"
+  },
+  {
+   "course_code": "MATH 0013",
+   "status": 200,
+   "shape": "empty_frame",
+   "course_id": null,
+   "why": "empty_frame: the page prints the course's title and no outline ({\"id\":\"1\"} where a filled page starts its catalog description)"
+  },
+  {
+   "course_code": "PSYC 0100",
+   "status": 200,
+   "shape": "empty_frame",
+   "course_id": null,
+   "why": "empty_frame: the page prints the course's title and no outline ({\"id\":\"1\"} where a filled page starts its catalog description)"
+  },
+  {
+   "course_code": "ADVM 0067",
+   "status": 200,
+   "shape": "empty_frame",
+   "course_id": null,
+   "why": "empty_frame: the page prints the course's title and no outline ({\"id\":\"1\"} where a filled page starts its catalog description)"
+  },
+  {
+   "course_code": "DES 0001",
+   "status": 200,
+   "shape": "empty_frame",
+   "course_id": null,
+   "why": "empty_frame: the page prints the course's title and no outline ({\"id\":\"1\"} where a filled page starts its catalog description)"
+  },
+  {
+   "course_code": "DES 0003D",
+   "status": 200,
+   "shape": "empty_frame",
+   "course_id": null,
+   "why": "empty_frame: the page prints the course's title and no outline ({\"id\":\"1\"} where a filled page starts its catalog description)"
+  },
+  {
+   "course_code": "HIST 0017B",
+   "status": 200,
+   "shape": "empty_frame",
+   "course_id": null,
+   "why": "empty_frame: the page prints the course's title and no outline ({\"id\":\"1\"} where a filled page starts its catalog description)"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 145426,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AAD 0012"
+  },
+  {
+   "id": 145427,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AAD 0012"
+  },
+  {
+   "id": 145428,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AAD 0028"
+  },
+  {
+   "id": 145429,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AAD 0028"
+  },
+  {
+   "id": 145430,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AAD 0052"
+  },
+  {
+   "id": 145431,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AAD 0052"
+  },
+  {
+   "id": 145432,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AAD 0054"
+  },
+  {
+   "id": 145433,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AAD 0054"
+  },
+  {
+   "id": 145435,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AAD 0061"
+  },
+  {
+   "id": 145436,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AAD 0070"
+  },
+  {
+   "id": 145437,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AAD 0070"
+  },
+  {
+   "id": 145438,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AAD 0075"
+  },
+  {
+   "id": 145439,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AAD 0075"
+  },
+  {
+   "id": 145440,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AAD 0079"
+  },
+  {
+   "id": 145441,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AAD 0085"
+  },
+  {
+   "id": 145442,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AAD 0087"
+  },
+  {
+   "id": 145465,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AAD 0087"
+  },
+  {
+   "id": 145467,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AAD 0089"
+  },
+  {
+   "id": 145469,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AAD 0093"
+  },
+  {
+   "id": 145470,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AAD 0096"
+  },
+  {
+   "id": 145472,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0050"
+  },
+  {
+   "id": 145473,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0050"
+  },
+  {
+   "id": 145475,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0052"
+  },
+  {
+   "id": 145476,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0052"
+  },
+  {
+   "id": 145477,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0054"
+  },
+  {
+   "id": 145478,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0054"
+  },
+  {
+   "id": 145479,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0056"
+  },
+  {
+   "id": 145480,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0056"
+  },
+  {
+   "id": 145481,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0058"
+  },
+  {
+   "id": 145485,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0058"
+  },
+  {
+   "id": 145488,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0061B"
+  },
+  {
+   "id": 145490,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0061B"
+  },
+  {
+   "id": 145492,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0061D"
+  },
+  {
+   "id": 145493,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0061D"
+  },
+  {
+   "id": 145494,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0067"
+  },
+  {
+   "id": 145495,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0067"
+  },
+  {
+   "id": 145496,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0072"
+  },
+  {
+   "id": 145498,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0072"
+  },
+  {
+   "id": 145499,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0074"
+  },
+  {
+   "id": 145500,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0074"
+  },
+  {
+   "id": 145501,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0076"
+  },
+  {
+   "id": 145502,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0076"
+  },
+  {
+   "id": 145504,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0078"
+  },
+  {
+   "id": 145507,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0078"
+  },
+  {
+   "id": 145508,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0080"
+  },
+  {
+   "id": 145509,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0080"
+  },
+  {
+   "id": 145510,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0115"
+  },
+  {
+   "id": 145527,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0115"
+  },
+  {
+   "id": 145528,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0130"
+  },
+  {
+   "id": 145529,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0130"
+  },
+  {
+   "id": 145530,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0200"
+  },
+  {
+   "id": 145534,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0200"
+  },
+  {
+   "id": 145536,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADVM 0001B"
+  },
+  {
+   "id": 145538,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADVM 0001B"
+  },
+  {
+   "id": 145540,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADVM 0001D"
+  },
+  {
+   "id": 145542,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADVM 0001D"
+  },
+  {
+   "id": 145544,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADVM 0002B"
+  },
+  {
+   "id": 145547,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADVM 0002B"
+  },
+  {
+   "id": 145549,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADVM 0004A"
+  },
+  {
+   "id": 145556,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADVM 0004A"
+  },
+  {
+   "id": 145557,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADVM 0005B"
+  },
+  {
+   "id": 145558,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADVM 0005D"
+  },
+  {
+   "id": 145559,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADVM 0005D"
+  },
+  {
+   "id": 145560,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADVM 0005F"
+  },
+  {
+   "id": 145561,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AGRI 0095"
+  },
+  {
+   "id": 145562,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AGRI 0095"
+  },
+  {
+   "id": 145564,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AGRI 0159"
+  },
+  {
+   "id": 145565,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AGRI 0159"
+  },
+  {
+   "id": 145572,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AGRI 0164"
+  },
+  {
+   "id": 145574,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AGRI 0198"
+  },
+  {
+   "id": 145575,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AGRI 0198"
+  },
+  {
+   "id": 145576,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AGRI 0203"
+  },
+  {
+   "id": 145578,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AGRI 0203"
+  },
+  {
+   "id": 145580,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AGRI 0213"
+  },
+  {
+   "id": 145582,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AGRI 0213"
+  },
+  {
+   "id": 145588,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AGRI 0221"
+  },
+  {
+   "id": 145589,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AGRI 0221"
+  },
+  {
+   "id": 145590,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AGRI 0264"
+  },
+  {
+   "id": 145592,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AGRI 0266"
+  },
+  {
+   "id": 145593,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ALH 0002"
+  },
+  {
+   "id": 145595,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ALH 0002"
+  },
+  {
+   "id": 145596,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ALH 0004"
+  },
+  {
+   "id": 145602,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ALH 0004"
+  },
+  {
+   "id": 145605,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ALH 0006"
+  },
+  {
+   "id": 145607,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ALH 0006"
+  },
+  {
+   "id": 145609,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ALH 0008"
+  },
+  {
+   "id": 145612,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ALH 0008"
+  },
+  {
+   "id": 145614,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ALH 0020"
+  },
+  {
+   "id": 145616,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ALH 0020"
+  },
+  {
+   "id": 145617,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ALH 0023"
+  },
+  {
+   "id": 145618,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ALH 0025"
+  },
+  {
+   "id": 145622,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ALH 0027"
+  },
+  {
+   "id": 145624,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ANTH 0001"
+  },
+  {
+   "id": 145626,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ANTH 0001"
+  },
+  {
+   "id": 145627,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ANTH 0002"
+  },
+  {
+   "id": 145628,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ANTH 0005"
+  },
+  {
+   "id": 145629,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ANTH 0005"
+  },
+  {
+   "id": 145630,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ANTH 0007"
+  },
+  {
+   "id": 145636,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ANTH 0007"
+  },
+  {
+   "id": 145638,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ANTH 0010"
+  },
+  {
+   "id": 145639,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ANTH 0010"
+  },
+  {
+   "id": 145640,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ART 0002"
+  },
+  {
+   "id": 145641,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0002"
+  },
+  {
+   "id": 145642,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ART 0004A"
+  },
+  {
+   "id": 145645,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0004A"
+  },
+  {
+   "id": 145646,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ART 0005A"
+  },
+  {
+   "id": 145647,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0005A"
+  },
+  {
+   "id": 145649,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ART 0006C"
+  },
+  {
+   "id": 145651,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0006C"
+  },
+  {
+   "id": 145653,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ART 0007B"
+  },
+  {
+   "id": 145655,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0007B"
+  },
+  {
+   "id": 145657,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ART 0008B"
+  },
+  {
+   "id": 145658,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0008B"
+  },
+  {
+   "id": 145659,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ART 0009B"
+  },
+  {
+   "id": 145660,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0009B"
+  },
+  {
+   "id": 145665,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ART 0012B"
+  },
+  {
+   "id": 145666,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0012B"
+  },
+  {
+   "id": 145667,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ART 0018A"
+  },
+  {
+   "id": 145671,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0018A"
+  },
+  {
+   "id": 145672,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ART 0019"
+  },
+  {
+   "id": 145673,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0019"
+  },
+  {
+   "id": 145674,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ART 0022"
+  },
+  {
+   "id": 145676,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0022"
+  },
+  {
+   "id": 145678,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ART 0028"
+  },
+  {
+   "id": 145681,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0028"
+  },
+  {
+   "id": 145688,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ART 0033"
+  },
+  {
+   "id": 145691,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0033"
+  },
+  {
+   "id": 145693,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ART 0040A"
+  },
+  {
+   "id": 145695,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0040A"
+  },
+  {
+   "id": 145696,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0041"
+  },
+  {
+   "id": 145698,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ART 0055"
+  },
+  {
+   "id": 145700,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0055"
+  },
+  {
+   "id": 145702,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ART 0073"
+  },
+  {
+   "id": 145707,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0073"
+  },
+  {
+   "id": 145709,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ARTH 0120"
+  },
+  {
+   "id": 145711,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ARTH 0120"
+  },
+  {
+   "id": 145713,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ARTH 0132"
+  },
+  {
+   "id": 145714,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ARTH 0132"
+  },
+  {
+   "id": 145715,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ARTH 0140"
+  },
+  {
+   "id": 145716,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ARTH 0140"
+  },
+  {
+   "id": 145721,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ARTH 0150"
+  },
+  {
+   "id": 145723,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ARTH 0150"
+  },
+  {
+   "id": 145724,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 145725,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 145726,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ASTR 0005"
+  },
+  {
+   "id": 145727,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ASTR 0005"
+  },
+  {
+   "id": 145728,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ASTR 0010"
+  },
+  {
+   "id": 145729,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ASTR 0010"
+  },
+  {
+   "id": 145731,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ASTR 0013"
+  },
+  {
+   "id": 145733,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ASTR 0013"
+  },
+  {
+   "id": 145735,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ASTR 0025"
+  },
+  {
+   "id": 145737,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ASTR 0025"
+  },
+  {
+   "id": 145739,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AUTO 0840"
+  },
+  {
+   "id": 145742,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AUTO 0840"
+  },
+  {
+   "id": 145743,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BI 0005"
+  },
+  {
+   "id": 145745,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BI 0005"
+  },
+  {
+   "id": 145747,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BI 0020"
+  },
+  {
+   "id": 145750,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BI 0020"
+  },
+  {
+   "id": 145752,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BI 0034"
+  },
+  {
+   "id": 145754,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BI 0034"
+  },
+  {
+   "id": 145757,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BI 0804"
+  },
+  {
+   "id": 145758,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BI 0804"
+  },
+  {
+   "id": 145760,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BI 0806"
+  },
+  {
+   "id": 145762,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BI 0806"
+  },
+  {
+   "id": 145764,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0001"
+  },
+  {
+   "id": 145767,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0001"
+  },
+  {
+   "id": 145769,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0003"
+  },
+  {
+   "id": 145771,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0003"
+  },
+  {
+   "id": 145772,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0005"
+  },
+  {
+   "id": 145779,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0005"
+  },
+  {
+   "id": 145782,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0010"
+  },
+  {
+   "id": 145783,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0010"
+  },
+  {
+   "id": 145786,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0013"
+  },
+  {
+   "id": 145788,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0013"
+  },
+  {
+   "id": 145790,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0015"
+  },
+  {
+   "id": 145792,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0015"
+  },
+  {
+   "id": 145794,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016B"
+  },
+  {
+   "id": 145796,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016B"
+  },
+  {
+   "id": 145798,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016D"
+  },
+  {
+   "id": 145803,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016D"
+  },
+  {
+   "id": 145805,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016G"
+  },
+  {
+   "id": 145807,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016G"
+  },
+  {
+   "id": 145808,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016I"
+  },
+  {
+   "id": 145809,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016I"
+  },
+  {
+   "id": 145810,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016K"
+  },
+  {
+   "id": 145811,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016K"
+  },
+  {
+   "id": 145812,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016M"
+  },
+  {
+   "id": 145813,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016M"
+  },
+  {
+   "id": 145814,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016O"
+  },
+  {
+   "id": 145815,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016O"
+  },
+  {
+   "id": 145816,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016Q"
+  },
+  {
+   "id": 145817,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016Q"
+  },
+  {
+   "id": 145818,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016T"
+  },
+  {
+   "id": 145819,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016T"
+  },
+  {
+   "id": 145820,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016V"
+  },
+  {
+   "id": 145821,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016V"
+  },
+  {
+   "id": 145822,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016Y"
+  },
+  {
+   "id": 145823,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016Y"
+  },
+  {
+   "id": 145824,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0017B"
+  },
+  {
+   "id": 145825,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0017B"
+  },
+  {
+   "id": 146026,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0023"
+  },
+  {
+   "id": 146027,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0023"
+  },
+  {
+   "id": 146028,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0030"
+  },
+  {
+   "id": 146029,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0030"
+  },
+  {
+   "id": 146030,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0055"
+  },
+  {
+   "id": 146031,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0055"
+  },
+  {
+   "id": 146032,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0056L"
+  },
+  {
+   "id": 146033,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0056L"
+  },
+  {
+   "id": 146034,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BUS 0028"
+  },
+  {
+   "id": 146035,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0028"
+  },
+  {
+   "id": 146036,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BUS 0130"
+  },
+  {
+   "id": 146037,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0130"
+  },
+  {
+   "id": 146038,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BUS 0146"
+  },
+  {
+   "id": 146039,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0146"
+  },
+  {
+   "id": 146040,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BUS 0201"
+  },
+  {
+   "id": 146041,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0201"
+  },
+  {
+   "id": 146042,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BUS 0210"
+  },
+  {
+   "id": 146043,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0210"
+  },
+  {
+   "id": 146044,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BUS 0220"
+  },
+  {
+   "id": 146045,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0220"
+  },
+  {
+   "id": 146046,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BUS 0242"
+  },
+  {
+   "id": 146047,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0242"
+  },
+  {
+   "id": 146048,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BUS 0252"
+  },
+  {
+   "id": 146049,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0252"
+  },
+  {
+   "id": 146050,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BUS 0261"
+  },
+  {
+   "id": 146051,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0261"
+  },
+  {
+   "id": 146052,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BUS 0266"
+  },
+  {
+   "id": 146053,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0266"
+  },
+  {
+   "id": 146054,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BUS 0271"
+  },
+  {
+   "id": 146055,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0271"
+  },
+  {
+   "id": 146056,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BUS 0275"
+  },
+  {
+   "id": 146057,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0275"
+  },
+  {
+   "id": 146058,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BUS 0277"
+  },
+  {
+   "id": 146059,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0277"
+  },
+  {
+   "id": 146060,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BUS 0282"
+  },
+  {
+   "id": 146061,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0282"
+  },
+  {
+   "id": 146062,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0290"
+  },
+  {
+   "id": 146063,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BUS 0842"
+  },
+  {
+   "id": 146064,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0842"
+  },
+  {
+   "id": 146065,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BUS 0861"
+  },
+  {
+   "id": 146066,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0861"
+  },
+  {
+   "id": 146067,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "CHEM 0001B"
+  },
+  {
+   "id": 146068,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "CHEM 0001B"
+  },
+  {
+   "id": 146069,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "CHEM 0002B"
+  },
+  {
+   "id": 146070,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "CHEM 0002B"
+  },
+  {
+   "id": 146071,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "CHEM 0003B"
+  },
+  {
+   "id": 146072,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "CHEM 0003B"
+  },
+  {
+   "id": 146073,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "CHEM 0012B"
+  },
+  {
+   "id": 146074,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "CHEM 0012B"
+  },
+  {
+   "id": 146075,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "COMM 0003"
+  },
+  {
+   "id": 146076,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "COMM 0003"
+  },
+  {
+   "id": 146077,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "COMM 0006"
+  },
+  {
+   "id": 146078,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "COMM 0008"
+  },
+  {
+   "id": 146079,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "COMM 0012"
+  },
+  {
+   "id": 146080,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "COMM 0012"
+  },
+  {
+   "id": 146081,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "COMM 0071"
+  },
+  {
+   "id": 146082,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "COMM 0073"
+  },
+  {
+   "id": 146083,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "COMM 0079"
+  },
+  {
+   "id": 146084,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "CSCI 0010"
+  },
+  {
+   "id": 146085,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "CSCI 0010"
+  },
+  {
+   "id": 146086,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "CSCI 0013"
+  },
+  {
+   "id": 146087,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "CSCI 0013"
+  },
+  {
+   "id": 146088,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "CSCI 0026"
+  },
+  {
+   "id": 146089,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "CSCI 0026"
+  },
+  {
+   "id": 146090,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "CSCI 0039"
+  },
+  {
+   "id": 146091,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "CSCI 0039"
+  },
+  {
+   "id": 146092,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "CSCI 0050"
+  },
+  {
+   "id": 146093,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "CSCI 0050"
+  },
+  {
+   "id": 146094,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "CSCI 0066"
+  },
+  {
+   "id": 146095,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "CSCI 0066"
+  },
+  {
+   "id": 146096,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "DFST 0002"
+  },
+  {
+   "id": 146097,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "DFST 0002"
+  },
+  {
+   "id": 146098,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "DFST 0004"
+  },
+  {
+   "id": 146099,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "DFST 0004"
+  },
+  {
+   "id": 146100,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "DFST 0028"
+  },
+  {
+   "id": 146101,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "DFST 0028"
+  },
+  {
+   "id": 146102,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 146103,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "EDU 0010"
+  },
+  {
+   "id": 146104,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "EDU 0010"
+  },
+  {
+   "id": 146105,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGL 0009"
+  },
+  {
+   "id": 146106,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGL 0009"
+  },
+  {
+   "id": 146107,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGL 0016"
+  },
+  {
+   "id": 146108,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGL 0016"
+  },
+  {
+   "id": 146109,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGL 0020"
+  },
+  {
+   "id": 146110,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGL 0020"
+  },
+  {
+   "id": 146111,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGL 0024"
+  },
+  {
+   "id": 146112,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGL 0024"
+  },
+  {
+   "id": 146113,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGL 0029"
+  },
+  {
+   "id": 146114,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGL 0029"
+  },
+  {
+   "id": 146115,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGL 0030B"
+  },
+  {
+   "id": 146116,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGL 0030B"
+  },
+  {
+   "id": 146117,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGL 0033"
+  },
+  {
+   "id": 146118,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGL 0033"
+  },
+  {
+   "id": 146119,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGL 0035"
+  },
+  {
+   "id": 146120,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGL 0035"
+  },
+  {
+   "id": 146121,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGL 0038"
+  },
+  {
+   "id": 146122,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGL 0038"
+  },
+  {
+   "id": 146123,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGL 0042"
+  },
+  {
+   "id": 146124,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGL 0042"
+  },
+  {
+   "id": 146125,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGL 0045"
+  },
+  {
+   "id": 146126,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGL 0045"
+  },
+  {
+   "id": 146127,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGL 0046B"
+  },
+  {
+   "id": 146128,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGL 0046B"
+  },
+  {
+   "id": 146129,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGL 0047B"
+  },
+  {
+   "id": 146130,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGL 0047B"
+  },
+  {
+   "id": 146131,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 146132,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 146133,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 146134,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGR 0101"
+  },
+  {
+   "id": 146135,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGR 0101"
+  },
+  {
+   "id": 146136,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGR 0130"
+  },
+  {
+   "id": 146137,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGR 0130"
+  },
+  {
+   "id": 146138,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGR 0140B"
+  },
+  {
+   "id": 146139,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGR 0140B"
+  },
+  {
+   "id": 146140,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGR 0180"
+  },
+  {
+   "id": 146141,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGR 0180"
+  },
+  {
+   "id": 146142,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGR 0230"
+  },
+  {
+   "id": 146143,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGR 0230"
+  },
+  {
+   "id": 146144,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGR 0260L"
+  },
+  {
+   "id": 146145,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGR 0260L"
+  },
+  {
+   "id": 146146,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESCI 0001L"
+  },
+  {
+   "id": 146147,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESCI 0003L"
+  },
+  {
+   "id": 146148,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESCI 0003L"
+  },
+  {
+   "id": 146149,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESCI 0010L"
+  },
+  {
+   "id": 146150,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESCI 0010L"
+  },
+  {
+   "id": 146151,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESCI 0054C"
+  },
+  {
+   "id": 146152,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESCI 0054C"
+  },
+  {
+   "id": 146153,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESCI 0054E"
+  },
+  {
+   "id": 146154,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESCI 0054E"
+  },
+  {
+   "id": 146155,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESCI 0055F"
+  },
+  {
+   "id": 146156,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESCI 0055F"
+  },
+  {
+   "id": 146157,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESL 0810C"
+  },
+  {
+   "id": 146158,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESL 0810C"
+  },
+  {
+   "id": 146159,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESL 0812G"
+  },
+  {
+   "id": 146160,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESL 0812G"
+  },
+  {
+   "id": 146161,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESL 0812T"
+  },
+  {
+   "id": 146162,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESL 0812T"
+  },
+  {
+   "id": 146163,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESL 0820O"
+  },
+  {
+   "id": 146164,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESL 0820O"
+  },
+  {
+   "id": 146165,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESL 0822G"
+  },
+  {
+   "id": 146166,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESL 0822G"
+  },
+  {
+   "id": 146167,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESL 0830O"
+  },
+  {
+   "id": 146168,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESL 0830O"
+  },
+  {
+   "id": 146169,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESL 0840C"
+  },
+  {
+   "id": 146170,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESL 0840C"
+  },
+  {
+   "id": 146171,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESL 0842G"
+  },
+  {
+   "id": 146172,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESL 0842G"
+  },
+  {
+   "id": 146173,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESS 0001L"
+  },
+  {
+   "id": 146174,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESS 0001L"
+  },
+  {
+   "id": 146175,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESS 0006F"
+  },
+  {
+   "id": 146176,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESS 0006F"
+  },
+  {
+   "id": 146177,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESS 0008"
+  },
+  {
+   "id": 146178,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESS 0008"
+  },
+  {
+   "id": 146179,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESS 0013"
+  },
+  {
+   "id": 146180,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESS 0013"
+  },
+  {
+   "id": 146181,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ETHN 0008"
+  },
+  {
+   "id": 146182,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ETHN 0014"
+  },
+  {
+   "id": 146183,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ETHN 0014"
+  },
+  {
+   "id": 146184,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ETHN 0030"
+  },
+  {
+   "id": 146185,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ETHN 0030"
+  },
+  {
+   "id": 146186,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ETHN 0049"
+  },
+  {
+   "id": 146187,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ETHN 0053"
+  },
+  {
+   "id": 146188,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ETHN 0053"
+  },
+  {
+   "id": 146189,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FASH 0002"
+  },
+  {
+   "id": 146190,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FASH 0002"
+  },
+  {
+   "id": 146191,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FASH 0004A"
+  },
+  {
+   "id": 146192,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FASH 0004A"
+  },
+  {
+   "id": 146193,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FASH 0007"
+  },
+  {
+   "id": 146194,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FASH 0007"
+  },
+  {
+   "id": 146195,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FASH 0012"
+  },
+  {
+   "id": 146196,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FASH 0012"
+  },
+  {
+   "id": 146197,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FASH 0014"
+  },
+  {
+   "id": 146198,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FASH 0014"
+  },
+  {
+   "id": 146199,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FASH 0017"
+  },
+  {
+   "id": 146200,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FASH 0019"
+  },
+  {
+   "id": 146201,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FASH 0019"
+  },
+  {
+   "id": 146202,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FASH 0028"
+  },
+  {
+   "id": 146203,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FASH 0028"
+  },
+  {
+   "id": 146204,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0001"
+  },
+  {
+   "id": 146205,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0001"
+  },
+  {
+   "id": 146206,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0004"
+  },
+  {
+   "id": 146207,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0004"
+  },
+  {
+   "id": 146208,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0008"
+  },
+  {
+   "id": 146209,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0008"
+  },
+  {
+   "id": 146210,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0011"
+  },
+  {
+   "id": 146211,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0011"
+  },
+  {
+   "id": 146212,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0050"
+  },
+  {
+   "id": 146213,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0050"
+  },
+  {
+   "id": 146214,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0074"
+  },
+  {
+   "id": 146215,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0074"
+  },
+  {
+   "id": 146216,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0078"
+  },
+  {
+   "id": 146217,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0078"
+  },
+  {
+   "id": 146218,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0080"
+  },
+  {
+   "id": 146219,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0080"
+  },
+  {
+   "id": 146220,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0097"
+  },
+  {
+   "id": 146221,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0097"
+  },
+  {
+   "id": 146222,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0100A"
+  },
+  {
+   "id": 146223,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0100A"
+  },
+  {
+   "id": 146224,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0102"
+  },
+  {
+   "id": 146225,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0102"
+  },
+  {
+   "id": 146426,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0171"
+  },
+  {
+   "id": 146427,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0171"
+  },
+  {
+   "id": 146428,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0173"
+  },
+  {
+   "id": 146429,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0173"
+  },
+  {
+   "id": 146430,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0175"
+  },
+  {
+   "id": 146431,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0175"
+  },
+  {
+   "id": 146432,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0177"
+  },
+  {
+   "id": 146433,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0177"
+  },
+  {
+   "id": 146434,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0179"
+  },
+  {
+   "id": 146435,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0179"
+  },
+  {
+   "id": 146436,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0181"
+  },
+  {
+   "id": 146437,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0181"
+  },
+  {
+   "id": 146438,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0183"
+  },
+  {
+   "id": 146439,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0183"
+  },
+  {
+   "id": 146440,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0191"
+  },
+  {
+   "id": 146441,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0191"
+  },
+  {
+   "id": 146442,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0193"
+  },
+  {
+   "id": 146443,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0193"
+  },
+  {
+   "id": 146444,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0242"
+  },
+  {
+   "id": 146445,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0242"
+  },
+  {
+   "id": 146446,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FREN 0002"
+  },
+  {
+   "id": 146447,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FREN 0002"
+  },
+  {
+   "id": 146448,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FREN 0004"
+  },
+  {
+   "id": 146449,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FREN 0004"
+  },
+  {
+   "id": 146450,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "GEOG 0001L"
+  },
+  {
+   "id": 146451,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "GEOG 0001L"
+  },
+  {
+   "id": 146452,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "GEOG 0003"
+  },
+  {
+   "id": 146453,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "GEOG 0003"
+  },
+  {
+   "id": 146454,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "GEOG 0005"
+  },
+  {
+   "id": 146455,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "GEOG 0005"
+  },
+  {
+   "id": 146456,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "GEOG 0090"
+  },
+  {
+   "id": 146457,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "GEOG 0090"
+  },
+  {
+   "id": 146458,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "GEOG 0091B"
+  },
+  {
+   "id": 146459,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "GEOG 0091B"
+  },
+  {
+   "id": 146460,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "GER 0002"
+  },
+  {
+   "id": 146461,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "GER 0002"
+  },
+  {
+   "id": 146462,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HDEV 0002"
+  },
+  {
+   "id": 146463,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HDEV 0002"
+  },
+  {
+   "id": 146464,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HDEV 0004"
+  },
+  {
+   "id": 146465,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HDEV 0004"
+  },
+  {
+   "id": 146466,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HDEV 0007"
+  },
+  {
+   "id": 146467,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HDEV 0007"
+  },
+  {
+   "id": 146468,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HDEV 0010"
+  },
+  {
+   "id": 146469,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HDEV 0010"
+  },
+  {
+   "id": 146470,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HDEV 0021"
+  },
+  {
+   "id": 146471,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HDEV 0021"
+  },
+  {
+   "id": 146472,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HDEV 0025"
+  },
+  {
+   "id": 146473,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HDEV 0025"
+  },
+  {
+   "id": 146474,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HED 0001"
+  },
+  {
+   "id": 146475,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HED 0001"
+  },
+  {
+   "id": 146476,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HED 0010"
+  },
+  {
+   "id": 146477,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HED 0010"
+  },
+  {
+   "id": 146478,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HED 0102"
+  },
+  {
+   "id": 146479,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HED 0102"
+  },
+  {
+   "id": 146480,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HIST 0004A"
+  },
+  {
+   "id": 146481,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HIST 0004A"
+  },
+  {
+   "id": 146482,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HIST 0008A"
+  },
+  {
+   "id": 146483,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HIST 0018A"
+  },
+  {
+   "id": 146484,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HIST 0018A"
+  },
+  {
+   "id": 146485,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HIST 0019A"
+  },
+  {
+   "id": 146486,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HIST 0019A"
+  },
+  {
+   "id": 146487,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HIST 0020"
+  },
+  {
+   "id": 146488,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HIST 0020"
+  },
+  {
+   "id": 146489,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HIST 0022"
+  },
+  {
+   "id": 146490,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HIST 0022"
+  },
+  {
+   "id": 146491,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HIST 0024"
+  },
+  {
+   "id": 146492,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HIST 0024"
+  },
+  {
+   "id": 146493,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HIST 0026"
+  },
+  {
+   "id": 146494,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HIST 0026"
+  },
+  {
+   "id": 146495,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HIST 0050"
+  },
+  {
+   "id": 146496,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HIST 0050"
+  },
+  {
+   "id": 146497,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 146498,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 146499,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HSCI 0002"
+  },
+  {
+   "id": 146500,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HSCI 0002"
+  },
+  {
+   "id": 146501,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HSCI 0007"
+  },
+  {
+   "id": 146502,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HSCI 0007"
+  },
+  {
+   "id": 146503,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HSCI 0050"
+  },
+  {
+   "id": 146504,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HSCI 0050"
+  },
+  {
+   "id": 146505,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HSCI 0052"
+  },
+  {
+   "id": 146506,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HSCI 0052"
+  },
+  {
+   "id": 146507,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HSCI 0054"
+  },
+  {
+   "id": 146508,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HSCI 0056"
+  },
+  {
+   "id": 146509,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HUM 0001"
+  },
+  {
+   "id": 146510,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HUM 0001"
+  },
+  {
+   "id": 146511,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HUM 0003"
+  },
+  {
+   "id": 146512,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HUM 0003"
+  },
+  {
+   "id": 146513,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HUM 0009"
+  },
+  {
+   "id": 146514,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HUM 0009"
+  },
+  {
+   "id": 146515,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HUM 0015"
+  },
+  {
+   "id": 146516,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HUM 0015"
+  },
+  {
+   "id": 146517,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HUM 0020"
+  },
+  {
+   "id": 146518,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HUM 0020"
+  },
+  {
+   "id": 146519,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "IT 0015"
+  },
+  {
+   "id": 146520,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "IT 0015"
+  },
+  {
+   "id": 146521,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "IT 0060"
+  },
+  {
+   "id": 146522,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "IT 0060"
+  },
+  {
+   "id": 146523,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "IT 0075"
+  },
+  {
+   "id": 146524,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "IT 0075"
+  },
+  {
+   "id": 146525,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "IT 0095"
+  },
+  {
+   "id": 146526,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "IT 0095"
+  },
+  {
+   "id": 146527,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "IT 0105"
+  },
+  {
+   "id": 146528,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "IT 0105"
+  },
+  {
+   "id": 146529,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "IT 0115"
+  },
+  {
+   "id": 146530,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "IT 0115"
+  },
+  {
+   "id": 146531,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "IT 0125"
+  },
+  {
+   "id": 146532,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "IT 0125"
+  },
+  {
+   "id": 146533,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "IT 0140"
+  },
+  {
+   "id": 146534,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "IT 0140"
+  },
+  {
+   "id": 146535,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "IT 0150"
+  },
+  {
+   "id": 146536,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "IT 0150"
+  },
+  {
+   "id": 146537,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "IT 0170"
+  },
+  {
+   "id": 146538,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "IT 0170"
+  },
+  {
+   "id": 146539,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "IT 0175"
+  },
+  {
+   "id": 146540,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "IT 0175"
+  },
+  {
+   "id": 146541,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ITAL 0001"
+  },
+  {
+   "id": 146542,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ITAL 0001"
+  },
+  {
+   "id": 146543,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "JPN 0001"
+  },
+  {
+   "id": 146544,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "JPN 0001"
+  },
+  {
+   "id": 146545,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "KIN 0003A"
+  },
+  {
+   "id": 146546,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "KIN 0003A"
+  },
+  {
+   "id": 146547,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "KIN 0004"
+  },
+  {
+   "id": 146548,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "KIN 0004"
+  },
+  {
+   "id": 146549,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "KIN 0005B"
+  },
+  {
+   "id": 146550,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "KIN 0005B"
+  },
+  {
+   "id": 146551,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "KIN 0007"
+  },
+  {
+   "id": 146552,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "KIN 0007"
+  },
+  {
+   "id": 146553,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "KIN 0010"
+  },
+  {
+   "id": 146554,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "KIN 0010"
+  },
+  {
+   "id": 146555,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "KIN 0012"
+  },
+  {
+   "id": 146556,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "KIN 0012"
+  },
+  {
+   "id": 146557,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "KIN 0083"
+  },
+  {
+   "id": 146558,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "KIN 0083"
+  },
+  {
+   "id": 146559,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "LGBT 0001"
+  },
+  {
+   "id": 146560,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "LGBT 0001"
+  },
+  {
+   "id": 146561,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MATH 0011"
+  },
+  {
+   "id": 146562,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MATH 0011"
+  },
+  {
+   "id": 146563,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MATH 0016B"
+  },
+  {
+   "id": 146564,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MATH 0016B"
+  },
+  {
+   "id": 146565,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MATH 0018"
+  },
+  {
+   "id": 146566,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MATH 0018"
+  },
+  {
+   "id": 146567,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MATH 0024"
+  },
+  {
+   "id": 146568,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MATH 0024"
+  },
+  {
+   "id": 146569,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MATH 0029"
+  },
+  {
+   "id": 146570,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MATH 0029"
+  },
+  {
+   "id": 146571,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MATH 0031"
+  },
+  {
+   "id": 146572,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MATH 0031"
+  },
+  {
+   "id": 146573,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MATH 0033"
+  },
+  {
+   "id": 146574,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MATH 0033"
+  },
+  {
+   "id": 146575,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MATH 0042"
+  },
+  {
+   "id": 146576,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MATH 0042"
+  },
+  {
+   "id": 146577,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MECH 0004"
+  },
+  {
+   "id": 146578,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MECH 0004"
+  },
+  {
+   "id": 146579,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MECH 0014"
+  },
+  {
+   "id": 146580,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MECH 0014"
+  },
+  {
+   "id": 146581,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MECH 0044"
+  },
+  {
+   "id": 146582,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MECH 0044"
+  },
+  {
+   "id": 146583,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MECH 0090"
+  },
+  {
+   "id": 146584,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MECH 0090"
+  },
+  {
+   "id": 146585,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MUS 0003A"
+  },
+  {
+   "id": 146586,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MUS 0003A"
+  },
+  {
+   "id": 146587,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MUS 0004A"
+  },
+  {
+   "id": 146588,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MUS 0004A"
+  },
+  {
+   "id": 146589,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MUS 0006A"
+  },
+  {
+   "id": 146590,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MUS 0006A"
+  },
+  {
+   "id": 146591,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MUS 0007"
+  },
+  {
+   "id": 146592,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MUS 0009B"
+  },
+  {
+   "id": 146593,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MUS 0009B"
+  },
+  {
+   "id": 146594,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MUS 0011"
+  },
+  {
+   "id": 146595,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MUS 0011"
+  },
+  {
+   "id": 146596,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MUS 0012B"
+  },
+  {
+   "id": 146597,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MUS 0012B"
+  },
+  {
+   "id": 146598,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MUS 0015"
+  },
+  {
+   "id": 146599,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MUS 0015"
+  },
+  {
+   "id": 146600,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MUS 0018"
+  },
+  {
+   "id": 146601,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MUS 0018"
+  },
+  {
+   "id": 146602,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MUS 0029"
+  },
+  {
+   "id": 146603,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MUS 0029"
+  },
+  {
+   "id": 146604,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MUS 0042"
+  },
+  {
+   "id": 146605,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MUS 0042"
+  },
+  {
+   "id": 146606,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MUS 0047"
+  },
+  {
+   "id": 146607,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MUS 0047"
+  },
+  {
+   "id": 146608,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MUS 0049"
+  },
+  {
+   "id": 146609,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MUS 0049"
+  },
+  {
+   "id": 146610,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MUS 0051"
+  },
+  {
+   "id": 146611,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MUS 0051"
+  },
+  {
+   "id": 146612,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "NUTF 0005"
+  },
+  {
+   "id": 146613,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "NUTF 0005"
+  },
+  {
+   "id": 146614,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "NUTF 0014"
+  },
+  {
+   "id": 146615,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "NUTF 0014"
+  },
+  {
+   "id": 146616,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHIL 0004"
+  },
+  {
+   "id": 146617,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHIL 0004"
+  },
+  {
+   "id": 146618,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHIL 0010"
+  },
+  {
+   "id": 146619,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHIL 0010"
+  },
+  {
+   "id": 146620,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHIL 0013"
+  },
+  {
+   "id": 146621,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHIL 0013"
+  },
+  {
+   "id": 146622,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHIL 0021"
+  },
+  {
+   "id": 146623,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHIL 0021"
+  },
+  {
+   "id": 146624,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHIL 0030"
+  },
+  {
+   "id": 146625,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHIL 0030"
+  },
+  {
+   "id": 146826,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHIL 0065"
+  },
+  {
+   "id": 146827,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHIL 0065"
+  },
+  {
+   "id": 146828,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHOT 0028"
+  },
+  {
+   "id": 146829,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHOT 0028"
+  },
+  {
+   "id": 146830,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHOT 0060B"
+  },
+  {
+   "id": 146831,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHOT 0060B"
+  },
+  {
+   "id": 146832,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHOT 0065"
+  },
+  {
+   "id": 146833,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHOT 0065"
+  },
+  {
+   "id": 146834,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHOT 0070B"
+  },
+  {
+   "id": 146835,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHOT 0070B"
+  },
+  {
+   "id": 146836,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHOT 0076"
+  },
+  {
+   "id": 146837,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHOT 0076"
+  },
+  {
+   "id": 146838,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHOT 0088"
+  },
+  {
+   "id": 146839,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHOT 0088"
+  },
+  {
+   "id": 146840,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHOT 0090I"
+  },
+  {
+   "id": 146841,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHOT 0090I"
+  },
+  {
+   "id": 146842,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHOT 0090L"
+  },
+  {
+   "id": 146843,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHOT 0090L"
+  },
+  {
+   "id": 146844,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHOT 0090P"
+  },
+  {
+   "id": 146845,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHOT 0090P"
+  },
+  {
+   "id": 146846,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHOT 0090U"
+  },
+  {
+   "id": 146847,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHOT 0090U"
+  },
+  {
+   "id": 146848,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHOT 0092"
+  },
+  {
+   "id": 146849,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHOT 0092"
+  },
+  {
+   "id": 146850,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHOT 0095"
+  },
+  {
+   "id": 146851,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHOT 0095"
+  },
+  {
+   "id": 146852,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHYS 0105"
+  },
+  {
+   "id": 146853,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHYS 0105"
+  },
+  {
+   "id": 146854,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHYS 0110"
+  },
+  {
+   "id": 146855,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHYS 0110"
+  },
+  {
+   "id": 146856,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHYS 0205"
+  },
+  {
+   "id": 146857,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHYS 0205"
+  },
+  {
+   "id": 146858,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHYS 0210"
+  },
+  {
+   "id": 146859,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHYS 0210"
+  },
+  {
+   "id": 146860,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHYS 0215"
+  },
+  {
+   "id": 146861,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHYS 0215"
+  },
+  {
+   "id": 146862,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "POLS 0002"
+  },
+  {
+   "id": 146863,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "POLS 0002"
+  },
+  {
+   "id": 146864,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "POLS 0004"
+  },
+  {
+   "id": 146865,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "POLS 0004"
+  },
+  {
+   "id": 146866,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "POLS 0007"
+  },
+  {
+   "id": 146867,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "POLS 0007"
+  },
+  {
+   "id": 146868,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "POLS 0009"
+  },
+  {
+   "id": 146869,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "POLS 0009"
+  },
+  {
+   "id": 146870,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "POLS 0016"
+  },
+  {
+   "id": 146871,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "POLS 0016"
+  },
+  {
+   "id": 146872,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "POLS 0027"
+  },
+  {
+   "id": 146873,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "POLS 0027"
+  },
+  {
+   "id": 146874,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PSYC 0103"
+  },
+  {
+   "id": 146875,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PSYC 0103"
+  },
+  {
+   "id": 146876,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PSYC 0105"
+  },
+  {
+   "id": 146877,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PSYC 0105"
+  },
+  {
+   "id": 146878,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PSYC 0107"
+  },
+  {
+   "id": 146879,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PSYC 0107"
+  },
+  {
+   "id": 146880,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PSYC 0110"
+  },
+  {
+   "id": 146881,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PSYC 0110"
+  },
+  {
+   "id": 146882,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PSYC 0130"
+  },
+  {
+   "id": 146884,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PSYC 0130"
+  },
+  {
+   "id": 146885,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PSYC 0140L"
+  },
+  {
+   "id": 146886,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PSYC 0140L"
+  },
+  {
+   "id": 146888,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PSYC 0150"
+  },
+  {
+   "id": 146889,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PSYC 0150"
+  },
+  {
+   "id": 146891,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PSYC 0180"
+  },
+  {
+   "id": 146892,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PSYC 0180"
+  },
+  {
+   "id": 146894,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 146899,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 146901,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "RECM 0020"
+  },
+  {
+   "id": 146903,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "RECM 0020"
+  },
+  {
+   "id": 146905,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "RECM 0040"
+  },
+  {
+   "id": 146907,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "RECM 0040"
+  },
+  {
+   "id": 146909,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "RECM 0071"
+  },
+  {
+   "id": 146910,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "RECM 0071"
+  },
+  {
+   "id": 146911,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "RECM 0084"
+  },
+  {
+   "id": 146912,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "RECM 0100"
+  },
+  {
+   "id": 146918,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "RISE 0001"
+  },
+  {
+   "id": 146921,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "RISE 0001"
+  },
+  {
+   "id": 146922,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "SOC 0002"
+  },
+  {
+   "id": 146923,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "SOC 0002"
+  },
+  {
+   "id": 146924,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "SOC 0004"
+  },
+  {
+   "id": 146925,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "SOC 0004"
+  },
+  {
+   "id": 146926,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "SOC 0009"
+  },
+  {
+   "id": 146927,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "SOC 0009"
+  },
+  {
+   "id": 146928,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "SOC 0015"
+  },
+  {
+   "id": 146929,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "SOC 0015"
+  },
+  {
+   "id": 146930,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "SOC 0047"
+  },
+  {
+   "id": 146931,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "SOC 0047"
+  },
+  {
+   "id": 146932,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "SOC 0110"
+  },
+  {
+   "id": 146933,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "SOC 0110"
+  },
+  {
+   "id": 146934,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "SPAN 0002"
+  },
+  {
+   "id": 146935,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "SPAN 0002"
+  },
+  {
+   "id": 146936,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "SPAN 0004"
+  },
+  {
+   "id": 146937,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "SPAN 0004"
+  },
+  {
+   "id": 146938,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "SPAN 0019"
+  },
+  {
+   "id": 146939,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "SPAN 0019"
+  },
+  {
+   "id": 146940,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 146941,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 146942,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "THEA 0010B"
+  },
+  {
+   "id": 146943,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "THEA 0010B"
+  },
+  {
+   "id": 146944,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "THEA 0014"
+  },
+  {
+   "id": 146945,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "THEA 0014"
+  },
+  {
+   "id": 146946,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "THEA 0016A"
+  },
+  {
+   "id": 146947,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "THEA 0016A"
+  },
+  {
+   "id": 146948,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "THEA 0021"
+  },
+  {
+   "id": 146949,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "THEA 0021"
+  },
+  {
+   "id": 146950,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "THEA 0022B"
+  },
+  {
+   "id": 146951,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "THEA 0022B"
+  },
+  {
+   "id": 146952,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "THEA 0022D"
+  },
+  {
+   "id": 146953,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "THEA 0022D"
+  },
+  {
+   "id": 146954,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "THEA 0023B"
+  },
+  {
+   "id": 146955,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "THEA 0023B"
+  },
+  {
+   "id": 146956,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "WELD 0001A"
+  },
+  {
+   "id": 146957,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "WELD 0001A"
+  },
+  {
+   "id": 146958,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "WELD 0003A"
+  },
+  {
+   "id": 146959,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "WELD 0003A"
+  },
+  {
+   "id": 146960,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "WELD 0011"
+  },
+  {
+   "id": 146961,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "WELD 0011"
+  },
+  {
+   "id": 146962,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "WMST 0002"
+  },
+  {
+   "id": 146963,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "WMST 0002"
+  },
+  {
+   "id": 146964,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "WMST 0004"
+  },
+  {
+   "id": 146965,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "WMST 0004"
+  },
+  {
+   "id": 146966,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AAD 0013"
+  },
+  {
+   "id": 146967,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AAD 0013"
+  },
+  {
+   "id": 146968,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AAD 0044"
+  },
+  {
+   "id": 146969,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AAD 0044"
+  },
+  {
+   "id": 146970,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AAD 0053"
+  },
+  {
+   "id": 146971,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AAD 0060"
+  },
+  {
+   "id": 146972,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AAD 0060"
+  },
+  {
+   "id": 146973,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AAD 0062"
+  },
+  {
+   "id": 146974,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AAD 0062"
+  },
+  {
+   "id": 146975,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AAD 0071"
+  },
+  {
+   "id": 146976,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AAD 0071"
+  },
+  {
+   "id": 146977,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AAD 0076"
+  },
+  {
+   "id": 146978,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AAD 0076"
+  },
+  {
+   "id": 146979,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AAD 0082"
+  },
+  {
+   "id": 146980,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AAD 0086"
+  },
+  {
+   "id": 146981,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AAD 0086"
+  },
+  {
+   "id": 146982,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AAD 0088"
+  },
+  {
+   "id": 146983,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AAD 0088"
+  },
+  {
+   "id": 146984,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AAD 0090"
+  },
+  {
+   "id": 146985,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AAD 0095"
+  },
+  {
+   "id": 146986,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AAD 0095"
+  },
+  {
+   "id": 146987,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AAD 0097"
+  },
+  {
+   "id": 146988,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AAD 0097"
+  },
+  {
+   "id": 146989,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0051"
+  },
+  {
+   "id": 146990,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0051"
+  },
+  {
+   "id": 146991,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0053"
+  },
+  {
+   "id": 146992,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0053"
+  },
+  {
+   "id": 146993,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0055"
+  },
+  {
+   "id": 146994,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0055"
+  },
+  {
+   "id": 146995,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0057"
+  },
+  {
+   "id": 146996,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0057"
+  },
+  {
+   "id": 146997,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0061A"
+  },
+  {
+   "id": 146998,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0061A"
+  },
+  {
+   "id": 146999,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0061C"
+  },
+  {
+   "id": 147000,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0061C"
+  },
+  {
+   "id": 147001,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0062"
+  },
+  {
+   "id": 147002,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0062"
+  },
+  {
+   "id": 147003,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0070"
+  },
+  {
+   "id": 147004,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0070"
+  },
+  {
+   "id": 147005,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0073"
+  },
+  {
+   "id": 147006,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0073"
+  },
+  {
+   "id": 147007,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0075"
+  },
+  {
+   "id": 147008,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0075"
+  },
+  {
+   "id": 147009,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0077"
+  },
+  {
+   "id": 147010,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0077"
+  },
+  {
+   "id": 147011,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0079"
+  },
+  {
+   "id": 147012,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0088"
+  },
+  {
+   "id": 147013,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0088"
+  },
+  {
+   "id": 147014,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0120"
+  },
+  {
+   "id": 147015,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0120"
+  },
+  {
+   "id": 147016,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0151"
+  },
+  {
+   "id": 147017,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADMJ 0151"
+  },
+  {
+   "id": 147018,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADVM 0001A"
+  },
+  {
+   "id": 147019,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADVM 0001C"
+  },
+  {
+   "id": 147020,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADVM 0001C"
+  },
+  {
+   "id": 147021,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADVM 0002A"
+  },
+  {
+   "id": 147022,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADVM 0002A"
+  },
+  {
+   "id": 147023,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADVM 0003D"
+  },
+  {
+   "id": 147024,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADVM 0005A"
+  },
+  {
+   "id": 147025,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADVM 0005C"
+  },
+  {
+   "id": 147026,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADVM 0005E"
+  },
+  {
+   "id": 147027,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADVM 0028"
+  },
+  {
+   "id": 147028,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADVM 0028"
+  },
+  {
+   "id": 147029,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ADVM 0095"
+  },
+  {
+   "id": 147030,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ADVM 0095"
+  },
+  {
+   "id": 147031,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AGRI 0156"
+  },
+  {
+   "id": 147032,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AGRI 0156"
+  },
+  {
+   "id": 147033,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AGRI 0160"
+  },
+  {
+   "id": 147034,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AGRI 0160"
+  },
+  {
+   "id": 147035,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AGRI 0163"
+  },
+  {
+   "id": 147036,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AGRI 0163"
+  },
+  {
+   "id": 147037,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AGRI 0196"
+  },
+  {
+   "id": 147038,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AGRI 0196"
+  },
+  {
+   "id": 147039,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AGRI 0200"
+  },
+  {
+   "id": 147040,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AGRI 0200"
+  },
+  {
+   "id": 147041,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AGRI 0212"
+  },
+  {
+   "id": 147042,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AGRI 0215"
+  },
+  {
+   "id": 147043,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AGRI 0215"
+  },
+  {
+   "id": 147044,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AGRI 0260"
+  },
+  {
+   "id": 147045,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AGRI 0260"
+  },
+  {
+   "id": 147046,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AGRI 0265"
+  },
+  {
+   "id": 147047,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AGRI 0265"
+  },
+  {
+   "id": 147048,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ALH 0001"
+  },
+  {
+   "id": 147049,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ALH 0001"
+  },
+  {
+   "id": 147050,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ALH 0003"
+  },
+  {
+   "id": 147051,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ALH 0003"
+  },
+  {
+   "id": 147052,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ALH 0005"
+  },
+  {
+   "id": 147053,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ALH 0005"
+  },
+  {
+   "id": 147054,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ALH 0007"
+  },
+  {
+   "id": 147055,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ALH 0007"
+  },
+  {
+   "id": 147056,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ALH 0009"
+  },
+  {
+   "id": 147057,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ALH 0009"
+  },
+  {
+   "id": 147058,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ALH 0022"
+  },
+  {
+   "id": 147059,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ALH 0024"
+  },
+  {
+   "id": 147060,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ALH 0026"
+  },
+  {
+   "id": 147061,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ALH 0029"
+  },
+  {
+   "id": 147062,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ANTH 0001L"
+  },
+  {
+   "id": 147063,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ANTH 0001L"
+  },
+  {
+   "id": 147064,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ANTH 0004"
+  },
+  {
+   "id": 147065,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ANTH 0006"
+  },
+  {
+   "id": 147066,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ANTH 0009"
+  },
+  {
+   "id": 147067,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ANTH 0027"
+  },
+  {
+   "id": 147068,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ANTH 0027"
+  },
+  {
+   "id": 147069,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ART 0003"
+  },
+  {
+   "id": 147070,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0003"
+  },
+  {
+   "id": 147071,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ART 0004B"
+  },
+  {
+   "id": 147072,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0004B"
+  },
+  {
+   "id": 147073,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ART 0005B"
+  },
+  {
+   "id": 147074,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0005B"
+  },
+  {
+   "id": 147075,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ART 0007A"
+  },
+  {
+   "id": 147076,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0007A"
+  },
+  {
+   "id": 147077,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ART 0008A"
+  },
+  {
+   "id": 147078,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0008A"
+  },
+  {
+   "id": 147079,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ART 0009A"
+  },
+  {
+   "id": 147080,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0009A"
+  },
+  {
+   "id": 147081,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ART 0012A"
+  },
+  {
+   "id": 147082,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0012A"
+  },
+  {
+   "id": 147083,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ART 0017"
+  },
+  {
+   "id": 147084,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0017"
+  },
+  {
+   "id": 147085,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ART 0018B"
+  },
+  {
+   "id": 147086,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0018B"
+  },
+  {
+   "id": 147087,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ART 0020"
+  },
+  {
+   "id": 147088,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0020"
+  },
+  {
+   "id": 147089,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ART 0024"
+  },
+  {
+   "id": 147090,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0024"
+  },
+  {
+   "id": 147091,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ART 0032A"
+  },
+  {
+   "id": 147092,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0032A"
+  },
+  {
+   "id": 147093,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ART 0034"
+  },
+  {
+   "id": 147094,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0034"
+  },
+  {
+   "id": 147095,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ART 0040B"
+  },
+  {
+   "id": 147096,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0040B"
+  },
+  {
+   "id": 147097,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ART 0052"
+  },
+  {
+   "id": 147098,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0052"
+  },
+  {
+   "id": 147099,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ART 0071"
+  },
+  {
+   "id": 147100,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ART 0071"
+  },
+  {
+   "id": 147101,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ARTH 0101"
+  },
+  {
+   "id": 147102,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ARTH 0101"
+  },
+  {
+   "id": 147103,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ARTH 0130"
+  },
+  {
+   "id": 147104,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ARTH 0130"
+  },
+  {
+   "id": 147105,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ARTH 0134"
+  },
+  {
+   "id": 147106,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ARTH 0134"
+  },
+  {
+   "id": 147107,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ARTH 0142"
+  },
+  {
+   "id": 147108,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ARTH 0142"
+  },
+  {
+   "id": 147109,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ARTH 0155"
+  },
+  {
+   "id": 147110,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ARTH 0155"
+  },
+  {
+   "id": 147111,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ASTR 0002"
+  },
+  {
+   "id": 147112,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ASTR 0002"
+  },
+  {
+   "id": 147113,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ASTR 0007"
+  },
+  {
+   "id": 147114,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ASTR 0007"
+  },
+  {
+   "id": 147115,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ASTR 0011"
+  },
+  {
+   "id": 147116,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ASTR 0011"
+  },
+  {
+   "id": 147117,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ASTR 0014"
+  },
+  {
+   "id": 147118,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ASTR 0014"
+  },
+  {
+   "id": 147119,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "AUTO 0800"
+  },
+  {
+   "id": 147120,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "AUTO 0800"
+  },
+  {
+   "id": 147121,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BI 0001"
+  },
+  {
+   "id": 147122,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BI 0001"
+  },
+  {
+   "id": 147123,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BI 0006"
+  },
+  {
+   "id": 147124,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BI 0006"
+  },
+  {
+   "id": 147125,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BI 0022"
+  },
+  {
+   "id": 147126,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BI 0022"
+  },
+  {
+   "id": 147127,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BI 0095"
+  },
+  {
+   "id": 147128,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BI 0095"
+  },
+  {
+   "id": 147129,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BI 0805"
+  },
+  {
+   "id": 147130,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BI 0805"
+  },
+  {
+   "id": 147131,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BI 0807"
+  },
+  {
+   "id": 147132,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BI 0807"
+  },
+  {
+   "id": 147133,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0002"
+  },
+  {
+   "id": 147134,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0002"
+  },
+  {
+   "id": 147135,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0004"
+  },
+  {
+   "id": 147136,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0004"
+  },
+  {
+   "id": 147137,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0006"
+  },
+  {
+   "id": 147138,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0006"
+  },
+  {
+   "id": 147139,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0011"
+  },
+  {
+   "id": 147140,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0011"
+  },
+  {
+   "id": 147141,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0014"
+  },
+  {
+   "id": 147142,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0014"
+  },
+  {
+   "id": 147143,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016A"
+  },
+  {
+   "id": 147144,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016A"
+  },
+  {
+   "id": 147145,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016C"
+  },
+  {
+   "id": 147146,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016C"
+  },
+  {
+   "id": 147147,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016E"
+  },
+  {
+   "id": 147148,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016E"
+  },
+  {
+   "id": 147149,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016H"
+  },
+  {
+   "id": 147150,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016H"
+  },
+  {
+   "id": 147151,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016J"
+  },
+  {
+   "id": 147152,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016J"
+  },
+  {
+   "id": 147153,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016L"
+  },
+  {
+   "id": 147154,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016L"
+  },
+  {
+   "id": 147155,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016N"
+  },
+  {
+   "id": 147156,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016N"
+  },
+  {
+   "id": 147157,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016P"
+  },
+  {
+   "id": 147158,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016P"
+  },
+  {
+   "id": 147159,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016R"
+  },
+  {
+   "id": 147160,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016R"
+  },
+  {
+   "id": 147161,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016U"
+  },
+  {
+   "id": 147162,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016U"
+  },
+  {
+   "id": 147163,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016W"
+  },
+  {
+   "id": 147164,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016W"
+  },
+  {
+   "id": 147165,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016Z"
+  },
+  {
+   "id": 147166,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0016Z"
+  },
+  {
+   "id": 147167,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0021"
+  },
+  {
+   "id": 147168,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0021"
+  },
+  {
+   "id": 147169,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0024"
+  },
+  {
+   "id": 147170,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0024"
+  },
+  {
+   "id": 147171,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0035"
+  },
+  {
+   "id": 147172,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0035"
+  },
+  {
+   "id": 147173,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0056"
+  },
+  {
+   "id": 147174,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0056"
+  },
+  {
+   "id": 147175,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BIOL 0140"
+  },
+  {
+   "id": 147176,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BIOL 0140"
+  },
+  {
+   "id": 147177,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BUS 0095"
+  },
+  {
+   "id": 147178,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0095"
+  },
+  {
+   "id": 147179,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BUS 0144"
+  },
+  {
+   "id": 147180,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0144"
+  },
+  {
+   "id": 147181,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BUS 0159"
+  },
+  {
+   "id": 147182,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0159"
+  },
+  {
+   "id": 147183,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BUS 0203"
+  },
+  {
+   "id": 147184,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0203"
+  },
+  {
+   "id": 147185,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BUS 0215"
+  },
+  {
+   "id": 147186,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0215"
+  },
+  {
+   "id": 147187,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BUS 0241"
+  },
+  {
+   "id": 147188,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0241"
+  },
+  {
+   "id": 147189,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BUS 0250"
+  },
+  {
+   "id": 147190,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0250"
+  },
+  {
+   "id": 147191,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BUS 0260"
+  },
+  {
+   "id": 147192,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0260"
+  },
+  {
+   "id": 147193,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BUS 0265"
+  },
+  {
+   "id": 147194,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0265"
+  },
+  {
+   "id": 147195,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BUS 0270"
+  },
+  {
+   "id": 147196,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0270"
+  },
+  {
+   "id": 147197,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BUS 0273"
+  },
+  {
+   "id": 147198,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0273"
+  },
+  {
+   "id": 147199,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BUS 0276"
+  },
+  {
+   "id": 147200,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0276"
+  },
+  {
+   "id": 147201,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BUS 0280"
+  },
+  {
+   "id": 147202,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0280"
+  },
+  {
+   "id": 147203,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BUS 0284"
+  },
+  {
+   "id": 147204,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0284"
+  },
+  {
+   "id": 147205,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BUS 0841"
+  },
+  {
+   "id": 147206,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0841"
+  },
+  {
+   "id": 147207,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "BUS 0859"
+  },
+  {
+   "id": 147208,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "BUS 0859"
+  },
+  {
+   "id": 147209,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "CHEM 0001A"
+  },
+  {
+   "id": 147210,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "CHEM 0001A"
+  },
+  {
+   "id": 147211,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "CHEM 0002A"
+  },
+  {
+   "id": 147212,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "CHEM 0002A"
+  },
+  {
+   "id": 147213,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "CHEM 0003A"
+  },
+  {
+   "id": 147214,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "CHEM 0003A"
+  },
+  {
+   "id": 147215,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "CHEM 0012A"
+  },
+  {
+   "id": 147216,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "CHEM 0012A"
+  },
+  {
+   "id": 147217,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "COMM 0002"
+  },
+  {
+   "id": 147218,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "COMM 0005"
+  },
+  {
+   "id": 147219,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "COMM 0007"
+  },
+  {
+   "id": 147220,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "COMM 0007"
+  },
+  {
+   "id": 147221,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "COMM 0010"
+  },
+  {
+   "id": 147222,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "COMM 0070"
+  },
+  {
+   "id": 147223,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "COMM 0070"
+  },
+  {
+   "id": 147224,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "COMM 0072"
+  },
+  {
+   "id": 147225,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "COMM 0072"
+  },
+  {
+   "id": 147226,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "COMM 0078"
+  },
+  {
+   "id": 147227,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 147228,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "CSCI 0012"
+  },
+  {
+   "id": 147229,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "CSCI 0012"
+  },
+  {
+   "id": 147230,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "CSCI 0014"
+  },
+  {
+   "id": 147231,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "CSCI 0014"
+  },
+  {
+   "id": 147232,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "CSCI 0027"
+  },
+  {
+   "id": 147233,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "CSCI 0027"
+  },
+  {
+   "id": 147234,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "CSCI 0046"
+  },
+  {
+   "id": 147235,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "CSCI 0046"
+  },
+  {
+   "id": 147236,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "CSCI 0052"
+  },
+  {
+   "id": 147237,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "CSCI 0052"
+  },
+  {
+   "id": 147238,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "DFST 0001"
+  },
+  {
+   "id": 147239,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "DFST 0001"
+  },
+  {
+   "id": 147240,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "DFST 0003"
+  },
+  {
+   "id": 147241,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "DFST 0003"
+  },
+  {
+   "id": 147242,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "DFST 0010"
+  },
+  {
+   "id": 147243,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "DFST 0010"
+  },
+  {
+   "id": 147244,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "DFST 0095"
+  },
+  {
+   "id": 147245,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "DFST 0095"
+  },
+  {
+   "id": 147246,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 147247,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 147248,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGL 0000N"
+  },
+  {
+   "id": 147249,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGL 0000N"
+  },
+  {
+   "id": 147250,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGL 0012"
+  },
+  {
+   "id": 147251,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGL 0012"
+  },
+  {
+   "id": 147252,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGL 0019"
+  },
+  {
+   "id": 147253,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGL 0021"
+  },
+  {
+   "id": 147254,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGL 0021"
+  },
+  {
+   "id": 147255,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGL 0027"
+  },
+  {
+   "id": 147256,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGL 0027"
+  },
+  {
+   "id": 147257,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGL 0030A"
+  },
+  {
+   "id": 147258,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGL 0030A"
+  },
+  {
+   "id": 147259,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGL 0032"
+  },
+  {
+   "id": 147260,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGL 0032"
+  },
+  {
+   "id": 147261,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGL 0034"
+  },
+  {
+   "id": 147262,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGL 0034"
+  },
+  {
+   "id": 147263,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGL 0037"
+  },
+  {
+   "id": 147264,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGL 0037"
+  },
+  {
+   "id": 147265,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGL 0040"
+  },
+  {
+   "id": 147266,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGL 0040"
+  },
+  {
+   "id": 147267,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGL 0044"
+  },
+  {
+   "id": 147268,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGL 0044"
+  },
+  {
+   "id": 147269,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGL 0046A"
+  },
+  {
+   "id": 147270,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGL 0046A"
+  },
+  {
+   "id": 147271,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGL 0047A"
+  },
+  {
+   "id": 147272,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGL 0047A"
+  },
+  {
+   "id": 147273,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGL 0048"
+  },
+  {
+   "id": 147274,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGL 0048"
+  },
+  {
+   "id": 147275,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 147276,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 147277,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGR 0095"
+  },
+  {
+   "id": 147278,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGR 0095"
+  },
+  {
+   "id": 147279,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGR 0110"
+  },
+  {
+   "id": 147280,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGR 0110"
+  },
+  {
+   "id": 147281,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGR 0137"
+  },
+  {
+   "id": 147282,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGR 0137"
+  },
+  {
+   "id": 147283,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGR 0151"
+  },
+  {
+   "id": 147284,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGR 0151"
+  },
+  {
+   "id": 147285,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGR 0220"
+  },
+  {
+   "id": 147286,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ENGR 0260"
+  },
+  {
+   "id": 147287,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ENGR 0260"
+  },
+  {
+   "id": 147288,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESCI 0001"
+  },
+  {
+   "id": 147289,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESCI 0001"
+  },
+  {
+   "id": 147290,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESCI 0003"
+  },
+  {
+   "id": 147291,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESCI 0003"
+  },
+  {
+   "id": 147292,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESCI 0010"
+  },
+  {
+   "id": 147293,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESCI 0010"
+  },
+  {
+   "id": 147294,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESCI 0054B"
+  },
+  {
+   "id": 147295,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESCI 0054B"
+  },
+  {
+   "id": 147296,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESCI 0054D"
+  },
+  {
+   "id": 147297,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESCI 0054D"
+  },
+  {
+   "id": 147298,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESCI 0055C"
+  },
+  {
+   "id": 147299,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESCI 0055C"
+  },
+  {
+   "id": 147300,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESL 0800"
+  },
+  {
+   "id": 147301,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESL 0800"
+  },
+  {
+   "id": 147302,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESL 0810O"
+  },
+  {
+   "id": 147303,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESL 0810O"
+  },
+  {
+   "id": 147304,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESL 0812P"
+  },
+  {
+   "id": 147305,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESL 0812P"
+  },
+  {
+   "id": 147306,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESL 0820C"
+  },
+  {
+   "id": 147307,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESL 0820C"
+  },
+  {
+   "id": 147308,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESL 0822F"
+  },
+  {
+   "id": 147309,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESL 0822F"
+  },
+  {
+   "id": 147310,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESL 0830C"
+  },
+  {
+   "id": 147311,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESL 0830C"
+  },
+  {
+   "id": 147312,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESL 0832G"
+  },
+  {
+   "id": 147313,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESL 0832G"
+  },
+  {
+   "id": 147314,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESL 0840L"
+  },
+  {
+   "id": 147315,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESL 0840L"
+  },
+  {
+   "id": 147316,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESS 0001"
+  },
+  {
+   "id": 147317,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESS 0001"
+  },
+  {
+   "id": 147318,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESS 0006"
+  },
+  {
+   "id": 147319,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESS 0006"
+  },
+  {
+   "id": 147320,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESS 0007"
+  },
+  {
+   "id": 147321,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESS 0007"
+  },
+  {
+   "id": 147322,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESS 0010"
+  },
+  {
+   "id": 147323,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESS 0010"
+  },
+  {
+   "id": 147324,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ESS 0014"
+  },
+  {
+   "id": 147325,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ESS 0014"
+  },
+  {
+   "id": 147326,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ETHN 0011"
+  },
+  {
+   "id": 147327,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ETHN 0011"
+  },
+  {
+   "id": 147328,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ETHN 0020"
+  },
+  {
+   "id": 147329,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ETHN 0020"
+  },
+  {
+   "id": 147330,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ETHN 0045"
+  },
+  {
+   "id": 147331,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ETHN 0045"
+  },
+  {
+   "id": 147332,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ETHN 0050"
+  },
+  {
+   "id": 147333,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ETHN 0050"
+  },
+  {
+   "id": 147334,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FASH 0001"
+  },
+  {
+   "id": 147335,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FASH 0001"
+  },
+  {
+   "id": 147336,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FASH 0003"
+  },
+  {
+   "id": 147337,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FASH 0003"
+  },
+  {
+   "id": 147338,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FASH 0004B"
+  },
+  {
+   "id": 147339,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FASH 0004B"
+  },
+  {
+   "id": 147340,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FASH 0008"
+  },
+  {
+   "id": 147341,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FASH 0008"
+  },
+  {
+   "id": 147342,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FASH 0013"
+  },
+  {
+   "id": 147343,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FASH 0013"
+  },
+  {
+   "id": 147344,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FASH 0015"
+  },
+  {
+   "id": 147345,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FASH 0015"
+  },
+  {
+   "id": 147346,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FASH 0018"
+  },
+  {
+   "id": 147347,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FASH 0020"
+  },
+  {
+   "id": 147348,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FASH 0020"
+  },
+  {
+   "id": 147349,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FASH 0095"
+  },
+  {
+   "id": 147350,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FASH 0095"
+  },
+  {
+   "id": 147351,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0003"
+  },
+  {
+   "id": 147352,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0003"
+  },
+  {
+   "id": 147353,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0005"
+  },
+  {
+   "id": 147354,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0005"
+  },
+  {
+   "id": 147355,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0010"
+  },
+  {
+   "id": 147356,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0010"
+  },
+  {
+   "id": 147357,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0012"
+  },
+  {
+   "id": 147358,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0073"
+  },
+  {
+   "id": 147359,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0073"
+  },
+  {
+   "id": 147360,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0075"
+  },
+  {
+   "id": 147361,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0075"
+  },
+  {
+   "id": 147362,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0079"
+  },
+  {
+   "id": 147363,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0079"
+  },
+  {
+   "id": 147364,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0095"
+  },
+  {
+   "id": 147365,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0095"
+  },
+  {
+   "id": 147366,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0100"
+  },
+  {
+   "id": 147367,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0101"
+  },
+  {
+   "id": 147368,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0101"
+  },
+  {
+   "id": 147369,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0170"
+  },
+  {
+   "id": 147370,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0170"
+  },
+  {
+   "id": 147371,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0172"
+  },
+  {
+   "id": 147372,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0172"
+  },
+  {
+   "id": 147373,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0174"
+  },
+  {
+   "id": 147374,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0174"
+  },
+  {
+   "id": 147375,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0176"
+  },
+  {
+   "id": 147376,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0176"
+  },
+  {
+   "id": 147377,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0178"
+  },
+  {
+   "id": 147378,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0178"
+  },
+  {
+   "id": 147379,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0180"
+  },
+  {
+   "id": 147380,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0180"
+  },
+  {
+   "id": 147381,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0182"
+  },
+  {
+   "id": 147382,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0182"
+  },
+  {
+   "id": 147383,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0190"
+  },
+  {
+   "id": 147384,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0190"
+  },
+  {
+   "id": 147385,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0192"
+  },
+  {
+   "id": 147386,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0192"
+  },
+  {
+   "id": 147387,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FIRE 0241"
+  },
+  {
+   "id": 147388,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FIRE 0241"
+  },
+  {
+   "id": 147389,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FREN 0001"
+  },
+  {
+   "id": 147390,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FREN 0001"
+  },
+  {
+   "id": 147391,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "FREN 0003"
+  },
+  {
+   "id": 147392,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "FREN 0003"
+  },
+  {
+   "id": 147393,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "GEOG 0001"
+  },
+  {
+   "id": 147394,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "GEOG 0001"
+  },
+  {
+   "id": 147395,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "GEOG 0002"
+  },
+  {
+   "id": 147396,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "GEOG 0002"
+  },
+  {
+   "id": 147397,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "GEOG 0004"
+  },
+  {
+   "id": 147398,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "GEOG 0004"
+  },
+  {
+   "id": 147399,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "GEOG 0016"
+  },
+  {
+   "id": 147400,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "GEOG 0016"
+  },
+  {
+   "id": 147401,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "GEOG 0091A"
+  },
+  {
+   "id": 147402,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "GEOG 0091A"
+  },
+  {
+   "id": 147403,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "GER 0001"
+  },
+  {
+   "id": 147404,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "GER 0001"
+  },
+  {
+   "id": 147405,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HDEV 0001"
+  },
+  {
+   "id": 147406,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HDEV 0001"
+  },
+  {
+   "id": 147407,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HDEV 0003"
+  },
+  {
+   "id": 147408,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HDEV 0003"
+  },
+  {
+   "id": 147409,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HDEV 0005"
+  },
+  {
+   "id": 147410,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HDEV 0005"
+  },
+  {
+   "id": 147411,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HDEV 0009"
+  },
+  {
+   "id": 147412,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HDEV 0009"
+  },
+  {
+   "id": 147413,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HDEV 0010L"
+  },
+  {
+   "id": 147414,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HDEV 0010L"
+  },
+  {
+   "id": 147415,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HDEV 0022"
+  },
+  {
+   "id": 147416,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HDEV 0022"
+  },
+  {
+   "id": 147417,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HDEV 0044"
+  },
+  {
+   "id": 147418,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HDEV 0044"
+  },
+  {
+   "id": 147419,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HED 0002"
+  },
+  {
+   "id": 147420,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HED 0002"
+  },
+  {
+   "id": 147421,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HED 0101"
+  },
+  {
+   "id": 147422,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HED 0101"
+  },
+  {
+   "id": 147423,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HED 0113"
+  },
+  {
+   "id": 147424,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HED 0113"
+  },
+  {
+   "id": 147425,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HIST 0004B"
+  },
+  {
+   "id": 147426,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HIST 0004B"
+  },
+  {
+   "id": 147427,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HIST 0008B"
+  },
+  {
+   "id": 147428,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HIST 0008B"
+  },
+  {
+   "id": 147429,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HIST 0018B"
+  },
+  {
+   "id": 147430,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HIST 0018B"
+  },
+  {
+   "id": 147431,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HIST 0019B"
+  },
+  {
+   "id": 147432,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HIST 0019B"
+  },
+  {
+   "id": 147433,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HIST 0021"
+  },
+  {
+   "id": 147434,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HIST 0021"
+  },
+  {
+   "id": 147435,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HIST 0023"
+  },
+  {
+   "id": 147436,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HIST 0023"
+  },
+  {
+   "id": 147437,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HIST 0025"
+  },
+  {
+   "id": 147438,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HIST 0025"
+  },
+  {
+   "id": 147439,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HIST 0027"
+  },
+  {
+   "id": 147440,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HIST 0027"
+  },
+  {
+   "id": 147441,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HIST 0051"
+  },
+  {
+   "id": 147442,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HIST 0051"
+  },
+  {
+   "id": 147443,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 147444,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 147445,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HSCI 0003"
+  },
+  {
+   "id": 147446,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HSCI 0003"
+  },
+  {
+   "id": 147447,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HSCI 0030"
+  },
+  {
+   "id": 147448,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HSCI 0051"
+  },
+  {
+   "id": 147449,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HSCI 0051"
+  },
+  {
+   "id": 147450,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HSCI 0053"
+  },
+  {
+   "id": 147451,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HSCI 0053"
+  },
+  {
+   "id": 147452,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HSCI 0055"
+  },
+  {
+   "id": 147453,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HSCI 0080"
+  },
+  {
+   "id": 147454,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HSCI 0080"
+  },
+  {
+   "id": 147455,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HUM 0002"
+  },
+  {
+   "id": 147456,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HUM 0002"
+  },
+  {
+   "id": 147457,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HUM 0005"
+  },
+  {
+   "id": 147458,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HUM 0005"
+  },
+  {
+   "id": 147459,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HUM 0010"
+  },
+  {
+   "id": 147460,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HUM 0010"
+  },
+  {
+   "id": 147461,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HUM 0017"
+  },
+  {
+   "id": 147462,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HUM 0017"
+  },
+  {
+   "id": 147463,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "HUM 0021"
+  },
+  {
+   "id": 147464,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "HUM 0021"
+  },
+  {
+   "id": 147465,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "IT 0055"
+  },
+  {
+   "id": 147466,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "IT 0055"
+  },
+  {
+   "id": 147467,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "IT 0065"
+  },
+  {
+   "id": 147468,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "IT 0065"
+  },
+  {
+   "id": 147469,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "IT 0080"
+  },
+  {
+   "id": 147470,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "IT 0080"
+  },
+  {
+   "id": 147471,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "IT 0100"
+  },
+  {
+   "id": 147472,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "IT 0100"
+  },
+  {
+   "id": 147473,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "IT 0110"
+  },
+  {
+   "id": 147474,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "IT 0110"
+  },
+  {
+   "id": 147475,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "IT 0120"
+  },
+  {
+   "id": 147476,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "IT 0120"
+  },
+  {
+   "id": 147477,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "IT 0130"
+  },
+  {
+   "id": 147478,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "IT 0130"
+  },
+  {
+   "id": 147479,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "IT 0145"
+  },
+  {
+   "id": 147480,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "IT 0165"
+  },
+  {
+   "id": 147481,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "IT 0165"
+  },
+  {
+   "id": 147482,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "IT 0171"
+  },
+  {
+   "id": 147483,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "IT 0171"
+  },
+  {
+   "id": 147484,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "IT 0176"
+  },
+  {
+   "id": 147485,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ITAL 0002"
+  },
+  {
+   "id": 147486,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ITAL 0002"
+  },
+  {
+   "id": 147487,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "JPN 0002"
+  },
+  {
+   "id": 147488,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "JPN 0002"
+  },
+  {
+   "id": 147489,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "KIN 0003B"
+  },
+  {
+   "id": 147490,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "KIN 0003B"
+  },
+  {
+   "id": 147491,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "KIN 0005A"
+  },
+  {
+   "id": 147492,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "KIN 0005A"
+  },
+  {
+   "id": 147493,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "KIN 0006"
+  },
+  {
+   "id": 147494,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "KIN 0006"
+  },
+  {
+   "id": 147495,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "KIN 0009"
+  },
+  {
+   "id": 147496,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "KIN 0009"
+  },
+  {
+   "id": 147497,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "KIN 0011"
+  },
+  {
+   "id": 147498,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "KIN 0011"
+  },
+  {
+   "id": 147499,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "KIN 0080"
+  },
+  {
+   "id": 147500,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "KIN 0080"
+  },
+  {
+   "id": 147501,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "KIN 0095"
+  },
+  {
+   "id": 147502,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "KIN 0095"
+  },
+  {
+   "id": 147503,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "LGBT 0002"
+  },
+  {
+   "id": 147504,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "LGBT 0002"
+  },
+  {
+   "id": 147505,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MATH 0012"
+  },
+  {
+   "id": 147506,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MATH 0012"
+  },
+  {
+   "id": 147507,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MATH 0016A"
+  },
+  {
+   "id": 147508,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MATH 0016A"
+  },
+  {
+   "id": 147509,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MATH 0017"
+  },
+  {
+   "id": 147510,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MATH 0017"
+  },
+  {
+   "id": 147511,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MATH 0019"
+  },
+  {
+   "id": 147512,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MATH 0019"
+  },
+  {
+   "id": 147513,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MATH 0027"
+  },
+  {
+   "id": 147514,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MATH 0027"
+  },
+  {
+   "id": 147515,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MATH 0030"
+  },
+  {
+   "id": 147516,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MATH 0030"
+  },
+  {
+   "id": 147517,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MATH 0032"
+  },
+  {
+   "id": 147518,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MATH 0032"
+  },
+  {
+   "id": 147519,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MATH 0034"
+  },
+  {
+   "id": 147520,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MATH 0034"
+  },
+  {
+   "id": 147521,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MECH 0001"
+  },
+  {
+   "id": 147522,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MECH 0001"
+  },
+  {
+   "id": 147523,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MECH 0010"
+  },
+  {
+   "id": 147524,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MECH 0010"
+  },
+  {
+   "id": 147525,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MECH 0025"
+  },
+  {
+   "id": 147526,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MECH 0025"
+  },
+  {
+   "id": 147527,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MECH 0054"
+  },
+  {
+   "id": 147528,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MECH 0054"
+  },
+  {
+   "id": 147529,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MUS 0002"
+  },
+  {
+   "id": 147530,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MUS 0002"
+  },
+  {
+   "id": 147531,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MUS 0003B"
+  },
+  {
+   "id": 147532,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MUS 0003B"
+  },
+  {
+   "id": 147533,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MUS 0004B"
+  },
+  {
+   "id": 147534,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MUS 0004B"
+  },
+  {
+   "id": 147535,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MUS 0006B"
+  },
+  {
+   "id": 147536,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MUS 0006B"
+  },
+  {
+   "id": 147537,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MUS 0009A"
+  },
+  {
+   "id": 147538,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MUS 0009A"
+  },
+  {
+   "id": 147539,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MUS 0010"
+  },
+  {
+   "id": 147540,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MUS 0010"
+  },
+  {
+   "id": 147541,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MUS 0012A"
+  },
+  {
+   "id": 147542,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MUS 0012A"
+  },
+  {
+   "id": 147543,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MUS 0013"
+  },
+  {
+   "id": 147544,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MUS 0013"
+  },
+  {
+   "id": 147545,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MUS 0016"
+  },
+  {
+   "id": 147546,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MUS 0016"
+  },
+  {
+   "id": 147547,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MUS 0025"
+  },
+  {
+   "id": 147548,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MUS 0025"
+  },
+  {
+   "id": 147549,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MUS 0040A"
+  },
+  {
+   "id": 147550,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MUS 0040A"
+  },
+  {
+   "id": 147551,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MUS 0046"
+  },
+  {
+   "id": 147552,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MUS 0046"
+  },
+  {
+   "id": 147553,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MUS 0048"
+  },
+  {
+   "id": 147554,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MUS 0048"
+  },
+  {
+   "id": 147555,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MUS 0050"
+  },
+  {
+   "id": 147556,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MUS 0050"
+  },
+  {
+   "id": 147557,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "MUS 0054"
+  },
+  {
+   "id": 147558,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "MUS 0054"
+  },
+  {
+   "id": 147559,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "NUTF 0010"
+  },
+  {
+   "id": 147560,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "NUTF 0010"
+  },
+  {
+   "id": 147561,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHIL 0002"
+  },
+  {
+   "id": 147562,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHIL 0002"
+  },
+  {
+   "id": 147563,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHIL 0006"
+  },
+  {
+   "id": 147564,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHIL 0006"
+  },
+  {
+   "id": 147565,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHIL 0012"
+  },
+  {
+   "id": 147566,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHIL 0012"
+  },
+  {
+   "id": 147567,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHIL 0020"
+  },
+  {
+   "id": 147568,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHIL 0020"
+  },
+  {
+   "id": 147569,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHIL 0027"
+  },
+  {
+   "id": 147570,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHIL 0027"
+  },
+  {
+   "id": 147571,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHIL 0060"
+  },
+  {
+   "id": 147572,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHIL 0060"
+  },
+  {
+   "id": 147573,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHOT 0010"
+  },
+  {
+   "id": 147574,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHOT 0010"
+  },
+  {
+   "id": 147575,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHOT 0060A"
+  },
+  {
+   "id": 147576,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHOT 0060A"
+  },
+  {
+   "id": 147577,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHOT 0063"
+  },
+  {
+   "id": 147578,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHOT 0063"
+  },
+  {
+   "id": 147579,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHOT 0070A"
+  },
+  {
+   "id": 147580,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHOT 0070A"
+  },
+  {
+   "id": 147581,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHOT 0075"
+  },
+  {
+   "id": 147582,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHOT 0075"
+  },
+  {
+   "id": 147583,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHOT 0080"
+  },
+  {
+   "id": 147584,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHOT 0080"
+  },
+  {
+   "id": 147585,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHOT 0089"
+  },
+  {
+   "id": 147586,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHOT 0090J"
+  },
+  {
+   "id": 147587,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHOT 0090J"
+  },
+  {
+   "id": 147588,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHOT 0090N"
+  },
+  {
+   "id": 147589,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHOT 0090N"
+  },
+  {
+   "id": 147590,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHOT 0090T"
+  },
+  {
+   "id": 147591,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHOT 0090T"
+  },
+  {
+   "id": 147592,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHOT 0090W"
+  },
+  {
+   "id": 147593,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHOT 0090W"
+  },
+  {
+   "id": 147594,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHOT 0093"
+  },
+  {
+   "id": 147595,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHOT 0093"
+  },
+  {
+   "id": 147596,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHYS 0010"
+  },
+  {
+   "id": 147597,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHYS 0010"
+  },
+  {
+   "id": 147598,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHYS 0105L"
+  },
+  {
+   "id": 147599,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHYS 0105L"
+  },
+  {
+   "id": 147600,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHYS 0110L"
+  },
+  {
+   "id": 147601,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHYS 0110L"
+  },
+  {
+   "id": 147602,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHYS 0205L"
+  },
+  {
+   "id": 147603,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHYS 0205L"
+  },
+  {
+   "id": 147604,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHYS 0210L"
+  },
+  {
+   "id": 147605,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHYS 0210L"
+  },
+  {
+   "id": 147606,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PHYS 0215L"
+  },
+  {
+   "id": 147607,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PHYS 0215L"
+  },
+  {
+   "id": 147608,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "POLS 0003"
+  },
+  {
+   "id": 147609,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "POLS 0003"
+  },
+  {
+   "id": 147610,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "POLS 0005"
+  },
+  {
+   "id": 147611,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "POLS 0005"
+  },
+  {
+   "id": 147612,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "POLS 0008"
+  },
+  {
+   "id": 147613,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "POLS 0008"
+  },
+  {
+   "id": 147614,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "POLS 0012"
+  },
+  {
+   "id": 147615,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "POLS 0012"
+  },
+  {
+   "id": 147616,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "POLS 0017"
+  },
+  {
+   "id": 147617,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "POLS 0017"
+  },
+  {
+   "id": 147618,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 147619,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PSYC 0102"
+  },
+  {
+   "id": 147620,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PSYC 0102"
+  },
+  {
+   "id": 147621,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PSYC 0104"
+  },
+  {
+   "id": 147622,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PSYC 0104"
+  },
+  {
+   "id": 147623,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PSYC 0106"
+  },
+  {
+   "id": 147624,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PSYC 0106"
+  },
+  {
+   "id": 147625,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PSYC 0108"
+  },
+  {
+   "id": 147626,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PSYC 0108"
+  },
+  {
+   "id": 147627,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PSYC 0127"
+  },
+  {
+   "id": 147628,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PSYC 0127"
+  },
+  {
+   "id": 147629,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PSYC 0140"
+  },
+  {
+   "id": 147630,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PSYC 0140"
+  },
+  {
+   "id": 147631,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PSYC 0142"
+  },
+  {
+   "id": 147632,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PSYC 0142"
+  },
+  {
+   "id": 147633,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PSYC 0160"
+  },
+  {
+   "id": 147634,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PSYC 0160"
+  },
+  {
+   "id": 147635,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "PSYC 0200"
+  },
+  {
+   "id": 147636,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "PSYC 0200"
+  },
+  {
+   "id": 147637,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "RECM 0010"
+  },
+  {
+   "id": 147638,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "RECM 0010"
+  },
+  {
+   "id": 147639,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "RECM 0030"
+  },
+  {
+   "id": 147640,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "RECM 0030"
+  },
+  {
+   "id": 147641,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "RECM 0070"
+  },
+  {
+   "id": 147642,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "RECM 0070"
+  },
+  {
+   "id": 147643,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "RECM 0072"
+  },
+  {
+   "id": 147644,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "RECM 0072"
+  },
+  {
+   "id": 147645,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "RECM 0095"
+  },
+  {
+   "id": 147646,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "RECM 0095"
+  },
+  {
+   "id": 147647,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "RECM 0120"
+  },
+  {
+   "id": 147648,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "SOC 0001"
+  },
+  {
+   "id": 147649,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "SOC 0001"
+  },
+  {
+   "id": 147650,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "SOC 0003"
+  },
+  {
+   "id": 147651,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "SOC 0003"
+  },
+  {
+   "id": 147652,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "SOC 0005"
+  },
+  {
+   "id": 147653,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "SOC 0005"
+  },
+  {
+   "id": 147654,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "SOC 0010"
+  },
+  {
+   "id": 147655,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "SOC 0010"
+  },
+  {
+   "id": 147656,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "SOC 0027"
+  },
+  {
+   "id": 147657,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "SOC 0027"
+  },
+  {
+   "id": 147658,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "SOC 0095"
+  },
+  {
+   "id": 147659,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "SOC 0095"
+  },
+  {
+   "id": 147660,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "SPAN 0001"
+  },
+  {
+   "id": 147661,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "SPAN 0001"
+  },
+  {
+   "id": 147662,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "SPAN 0003"
+  },
+  {
+   "id": 147663,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "SPAN 0003"
+  },
+  {
+   "id": 147664,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "SPAN 0017"
+  },
+  {
+   "id": 147665,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "SPAN 0017"
+  },
+  {
+   "id": 147666,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "SPAN 0020"
+  },
+  {
+   "id": 147667,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "SPAN 0020"
+  },
+  {
+   "id": 147668,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "THEA 0010A"
+  },
+  {
+   "id": 147669,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "THEA 0010A"
+  },
+  {
+   "id": 147670,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "THEA 0013"
+  },
+  {
+   "id": 147671,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "THEA 0013"
+  },
+  {
+   "id": 147672,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "THEA 0015"
+  },
+  {
+   "id": 147673,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "THEA 0015"
+  },
+  {
+   "id": 147674,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "THEA 0017"
+  },
+  {
+   "id": 147675,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "THEA 0017"
+  },
+  {
+   "id": 147676,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "THEA 0022A"
+  },
+  {
+   "id": 147677,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "THEA 0022A"
+  },
+  {
+   "id": 147678,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "THEA 0022C"
+  },
+  {
+   "id": 147679,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "THEA 0022C"
+  },
+  {
+   "id": 147680,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "THEA 0023A"
+  },
+  {
+   "id": 147681,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "THEA 0023A"
+  },
+  {
+   "id": 147682,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "THEA 0023C"
+  },
+  {
+   "id": 147683,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "THEA 0023C"
+  },
+  {
+   "id": 147684,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "WELD 0002A"
+  },
+  {
+   "id": 147685,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "WELD 0002A"
+  },
+  {
+   "id": 147686,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "WELD 0003B"
+  },
+  {
+   "id": 147687,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "WELD 0003B"
+  },
+  {
+   "id": 147688,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "WMST 0001"
+  },
+  {
+   "id": 147689,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "WMST 0001"
+  },
+  {
+   "id": 147690,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "WMST 0003"
+  },
+  {
+   "id": 147691,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "WMST 0003"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (145426, 145427, 145428, 145429, 145430, 145431, 145432, 145433, 145435, 145436, 145437, 145438, 145439, 145440, 145441, 145442, 145465, 145467, 145469, 145470, 145472, 145473, 145475, 145476, 145477, 145478, 145479, 145480, 145481, 145485, 145488, 145490, 145492, 145493, 145494, 145495, 145496, 145498, 145499, 145500, 145501, 145502, 145504, 145507, 145508, 145509, 145510, 145527, 145528, 145529, 145530, 145534, 145536, 145538, 145540, 145542, 145544, 145547, 145549, 145556, 145557, 145558, 145559, 145560, 145561, 145562, 145564, 145565, 145572, 145574, 145575, 145576, 145578, 145580, 145582, 145588, 145589, 145590, 145592, 145593, 145595, 145596, 145602, 145605, 145607, 145609, 145612, 145614, 145616, 145617, 145618, 145622, 145624, 145626, 145627, 145628, 145629, 145630, 145636, 145638, 145639, 145640, 145641, 145642, 145645, 145646, 145647, 145649, 145651, 145653, 145655, 145657, 145658, 145659, 145660, 145665, 145666, 145667, 145671, 145672, 145673, 145674, 145676, 145678, 145681, 145688, 145691, 145693, 145695, 145696, 145698, 145700, 145702, 145707, 145709, 145711, 145713, 145714, 145715, 145716, 145721, 145723, 145724, 145725, 145726, 145727, 145728, 145729, 145731, 145733, 145735, 145737, 145739, 145742, 145743, 145745, 145747, 145750, 145752, 145754, 145757, 145758, 145760, 145762, 145764, 145767, 145769, 145771, 145772, 145779, 145782, 145783, 145786, 145788, 145790, 145792, 145794, 145796, 145798, 145803, 145805, 145807, 145808, 145809, 145810, 145811, 145812, 145813, 145814, 145815, 145816, 145817, 145818, 145819, 145820, 145821, 145822, 145823, 145824, 145825, 146026, 146027, 146028, 146029, 146030, 146031, 146032, 146033, 146034, 146035, 146036, 146037, 146038, 146039, 146040, 146041, 146042, 146043, 146044, 146045, 146046, 146047, 146048, 146049, 146050, 146051, 146052, 146053, 146054, 146055, 146056, 146057, 146058, 146059, 146060, 146061, 146062, 146063, 146064, 146065, 146066, 146067, 146068, 146069, 146070, 146071, 146072, 146073, 146074, 146075, 146076, 146077, 146078, 146079, 146080, 146081, 146082, 146083, 146084, 146085, 146086, 146087, 146088, 146089, 146090, 146091, 146092, 146093, 146094, 146095, 146096, 146097, 146098, 146099, 146100, 146101, 146102, 146103, 146104, 146105, 146106, 146107, 146108, 146109, 146110, 146111, 146112, 146113, 146114, 146115, 146116, 146117, 146118, 146119, 146120, 146121, 146122, 146123, 146124, 146125, 146126, 146127, 146128, 146129, 146130, 146131, 146132, 146133, 146134, 146135, 146136, 146137, 146138, 146139, 146140, 146141, 146142, 146143, 146144, 146145, 146146, 146147, 146148, 146149, 146150, 146151, 146152, 146153, 146154, 146155, 146156, 146157, 146158, 146159, 146160, 146161, 146162, 146163, 146164, 146165, 146166, 146167, 146168, 146169, 146170, 146171, 146172, 146173, 146174, 146175, 146176, 146177, 146178, 146179, 146180, 146181, 146182, 146183, 146184, 146185, 146186, 146187, 146188, 146189, 146190, 146191, 146192, 146193, 146194, 146195, 146196, 146197, 146198, 146199, 146200, 146201, 146202, 146203, 146204, 146205, 146206, 146207, 146208, 146209, 146210, 146211, 146212, 146213, 146214, 146215, 146216, 146217, 146218, 146219, 146220, 146221, 146222, 146223, 146224, 146225, 146426, 146427, 146428, 146429, 146430, 146431, 146432, 146433, 146434, 146435, 146436, 146437, 146438, 146439, 146440, 146441, 146442, 146443, 146444, 146445, 146446, 146447, 146448, 146449, 146450, 146451, 146452, 146453, 146454, 146455, 146456, 146457, 146458, 146459, 146460, 146461, 146462, 146463, 146464, 146465, 146466, 146467, 146468, 146469, 146470, 146471, 146472, 146473, 146474, 146475, 146476, 146477, 146478, 146479, 146480, 146481, 146482, 146483, 146484, 146485, 146486, 146487, 146488, 146489, 146490, 146491, 146492, 146493, 146494, 146495, 146496, 146497, 146498, 146499, 146500, 146501, 146502, 146503, 146504, 146505, 146506, 146507, 146508, 146509, 146510, 146511, 146512, 146513, 146514, 146515, 146516, 146517, 146518, 146519, 146520, 146521, 146522, 146523, 146524, 146525, 146526, 146527, 146528, 146529, 146530, 146531, 146532, 146533, 146534, 146535, 146536, 146537, 146538, 146539, 146540, 146541, 146542, 146543, 146544, 146545, 146546, 146547, 146548, 146549, 146550, 146551, 146552, 146553, 146554, 146555, 146556, 146557, 146558, 146559, 146560, 146561, 146562, 146563, 146564, 146565, 146566, 146567, 146568, 146569, 146570, 146571, 146572, 146573, 146574, 146575, 146576, 146577, 146578, 146579, 146580, 146581, 146582, 146583, 146584, 146585, 146586, 146587, 146588, 146589, 146590, 146591, 146592, 146593, 146594, 146595, 146596, 146597, 146598, 146599, 146600, 146601, 146602, 146603, 146604, 146605, 146606, 146607, 146608, 146609, 146610, 146611, 146612, 146613, 146614, 146615, 146616, 146617, 146618, 146619, 146620, 146621, 146622, 146623, 146624, 146625, 146826, 146827, 146828, 146829, 146830, 146831, 146832, 146833, 146834, 146835, 146836, 146837, 146838, 146839, 146840, 146841, 146842, 146843, 146844, 146845, 146846, 146847, 146848, 146849, 146850, 146851, 146852, 146853, 146854, 146855, 146856, 146857, 146858, 146859, 146860, 146861, 146862, 146863, 146864, 146865, 146866, 146867, 146868, 146869, 146870, 146871, 146872, 146873, 146874, 146875, 146876, 146877, 146878, 146879, 146880, 146881, 146882, 146884, 146885, 146886, 146888, 146889, 146891, 146892, 146894, 146899, 146901, 146903, 146905, 146907, 146909, 146910, 146911, 146912, 146918, 146921, 146922, 146923, 146924, 146925, 146926, 146927, 146928, 146929, 146930, 146931, 146932, 146933, 146934, 146935, 146936, 146937, 146938, 146939, 146940, 146941, 146942, 146943, 146944, 146945, 146946, 146947, 146948, 146949, 146950, 146951, 146952, 146953, 146954, 146955, 146956, 146957, 146958, 146959, 146960, 146961, 146962, 146963, 146964, 146965, 146966, 146967, 146968, 146969, 146970, 146971, 146972, 146973, 146974, 146975, 146976, 146977, 146978, 146979, 146980, 146981, 146982, 146983, 146984, 146985, 146986, 146987, 146988, 146989, 146990, 146991, 146992, 146993, 146994, 146995, 146996, 146997, 146998, 146999, 147000, 147001, 147002, 147003, 147004, 147005, 147006, 147007, 147008, 147009, 147010, 147011, 147012, 147013, 147014, 147015, 147016, 147017, 147018, 147019, 147020, 147021, 147022, 147023, 147024, 147025, 147026, 147027, 147028, 147029, 147030, 147031, 147032, 147033, 147034, 147035, 147036, 147037, 147038, 147039, 147040, 147041, 147042, 147043, 147044, 147045, 147046, 147047, 147048, 147049, 147050, 147051, 147052, 147053, 147054, 147055, 147056, 147057, 147058, 147059, 147060, 147061, 147062, 147063, 147064, 147065, 147066, 147067, 147068, 147069, 147070, 147071, 147072, 147073, 147074, 147075, 147076, 147077, 147078, 147079, 147080, 147081, 147082, 147083, 147084, 147085, 147086, 147087, 147088, 147089, 147090, 147091, 147092, 147093, 147094, 147095, 147096, 147097, 147098, 147099, 147100, 147101, 147102, 147103, 147104, 147105, 147106, 147107, 147108, 147109, 147110, 147111, 147112, 147113, 147114, 147115, 147116, 147117, 147118, 147119, 147120, 147121, 147122, 147123, 147124, 147125, 147126, 147127, 147128, 147129, 147130, 147131, 147132, 147133, 147134, 147135, 147136, 147137, 147138, 147139, 147140, 147141, 147142, 147143, 147144, 147145, 147146, 147147, 147148, 147149, 147150, 147151, 147152, 147153, 147154, 147155, 147156, 147157, 147158, 147159, 147160, 147161, 147162, 147163, 147164, 147165, 147166, 147167, 147168, 147169, 147170, 147171, 147172, 147173, 147174, 147175, 147176, 147177, 147178, 147179, 147180, 147181, 147182, 147183, 147184, 147185, 147186, 147187, 147188, 147189, 147190, 147191, 147192, 147193, 147194, 147195, 147196, 147197, 147198, 147199, 147200, 147201, 147202, 147203, 147204, 147205, 147206, 147207, 147208, 147209, 147210, 147211, 147212, 147213, 147214, 147215, 147216, 147217, 147218, 147219, 147220, 147221, 147222, 147223, 147224, 147225, 147226, 147227, 147228, 147229, 147230, 147231, 147232, 147233, 147234, 147235, 147236, 147237, 147238, 147239, 147240, 147241, 147242, 147243, 147244, 147245, 147246, 147247, 147248, 147249, 147250, 147251, 147252, 147253, 147254, 147255, 147256, 147257, 147258, 147259, 147260, 147261, 147262, 147263, 147264, 147265, 147266, 147267, 147268, 147269, 147270, 147271, 147272, 147273, 147274, 147275, 147276, 147277, 147278, 147279, 147280, 147281, 147282, 147283, 147284, 147285, 147286, 147287, 147288, 147289, 147290, 147291, 147292, 147293, 147294, 147295, 147296, 147297, 147298, 147299, 147300, 147301, 147302, 147303, 147304, 147305, 147306, 147307, 147308, 147309, 147310, 147311, 147312, 147313, 147314, 147315, 147316, 147317, 147318, 147319, 147320, 147321, 147322, 147323, 147324, 147325, 147326, 147327, 147328, 147329, 147330, 147331, 147332, 147333, 147334, 147335, 147336, 147337, 147338, 147339, 147340, 147341, 147342, 147343, 147344, 147345, 147346, 147347, 147348, 147349, 147350, 147351, 147352, 147353, 147354, 147355, 147356, 147357, 147358, 147359, 147360, 147361, 147362, 147363, 147364, 147365, 147366, 147367, 147368, 147369, 147370, 147371, 147372, 147373, 147374, 147375, 147376, 147377, 147378, 147379, 147380, 147381, 147382, 147383, 147384, 147385, 147386, 147387, 147388, 147389, 147390, 147391, 147392, 147393, 147394, 147395, 147396, 147397, 147398, 147399, 147400, 147401, 147402, 147403, 147404, 147405, 147406, 147407, 147408, 147409, 147410, 147411, 147412, 147413, 147414, 147415, 147416, 147417, 147418, 147419, 147420, 147421, 147422, 147423, 147424, 147425, 147426, 147427, 147428, 147429, 147430, 147431, 147432, 147433, 147434, 147435, 147436, 147437, 147438, 147439, 147440, 147441, 147442, 147443, 147444, 147445, 147446, 147447, 147448, 147449, 147450, 147451, 147452, 147453, 147454, 147455, 147456, 147457, 147458, 147459, 147460, 147461, 147462, 147463, 147464, 147465, 147466, 147467, 147468, 147469, 147470, 147471, 147472, 147473, 147474, 147475, 147476, 147477, 147478, 147479, 147480, 147481, 147482, 147483, 147484, 147485, 147486, 147487, 147488, 147489, 147490, 147491, 147492, 147493, 147494, 147495, 147496, 147497, 147498, 147499, 147500, 147501, 147502, 147503, 147504, 147505, 147506, 147507, 147508, 147509, 147510, 147511, 147512, 147513, 147514, 147515, 147516, 147517, 147518, 147519, 147520, 147521, 147522, 147523, 147524, 147525, 147526, 147527, 147528, 147529, 147530, 147531, 147532, 147533, 147534, 147535, 147536, 147537, 147538, 147539, 147540, 147541, 147542, 147543, 147544, 147545, 147546, 147547, 147548, 147549, 147550, 147551, 147552, 147553, 147554, 147555, 147556, 147557, 147558, 147559, 147560, 147561, 147562, 147563, 147564, 147565, 147566, 147567, 147568, 147569, 147570, 147571, 147572, 147573, 147574, 147575, 147576, 147577, 147578, 147579, 147580, 147581, 147582, 147583, 147584, 147585, 147586, 147587, 147588, 147589, 147590, 147591, 147592, 147593, 147594, 147595, 147596, 147597, 147598, 147599, 147600, 147601, 147602, 147603, 147604, 147605, 147606, 147607, 147608, 147609, 147610, 147611, 147612, 147613, 147614, 147615, 147616, 147617, 147618, 147619, 147620, 147621, 147622, 147623, 147624, 147625, 147626, 147627, 147628, 147629, 147630, 147631, 147632, 147633, 147634, 147635, 147636, 147637, 147638, 147639, 147640, 147641, 147642, 147643, 147644, 147645, 147646, 147647, 147648, 147649, 147650, 147651, 147652, 147653, 147654, 147655, 147656, 147657, 147658, 147659, 147660, 147661, 147662, 147663, 147664, 147665, 147666, 147667, 147668, 147669, 147670, 147671, 147672, 147673, 147674, 147675, 147676, 147677, 147678, 147679, 147680, 147681, 147682, 147683, 147684, 147685, 147686, 147687, 147688, 147689, 147690, 147691);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
