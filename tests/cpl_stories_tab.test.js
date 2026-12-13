@@ -17,9 +17,23 @@
 //      #cpl-stories/cards; Close reports #cpl-stories; logged out, only the sign-in gate shows;
 //   7. the tab is wired in both HTMLs (Rule 4), in the Sierra & Team Tools group, and in a11y.config.js.
 //
+// S802 (Sam, 2026-12-13, the eight asks and "use full width of the window like all recent views"):
+//   8. the columns sort, each header a button and aria-sort on the sorted one; the sort lasts the visit;
+//   9. ⭐ College lists the 116 colleges and the 2 noncredit campuses of the identity crosswalk, with counts, and filters;
+//  10. ⭐ Find a story narrows the list and Enter opens the first match's panel;
+//  11. Sharpen reveals a 0-100 slider that writes frame.sharpen and draws an SVG filter;
+//  12. additional photos: Use as the story's photo, Remove from this story; several files chosen add them all;
+//  13. the logo checkbox writes show_logo; with no logo the panel says so and offers the upload; logoSlug is exported;
+//  14. ⭐ the deck reader matches a slide to a story, skips an ambiguous Jr./Sr. slide and a small picture, uploads
+//      and saves; and ⭐ until the S802 migration applies, no write carries photos or show_logo;
+//  15. no story shows a blank: initials and "No photo yet", or "Photo did not load";
+//  16. ⭐ one sans-serif family (no Georgia or serif), the wash, and the full width (the 1400px cap dropped).
+//
 // Run: node tests/cpl_stories_tab.test.js
 const fs = require("fs");
+const path = require("path");
 const { JSDOM } = require("jsdom");
+const { TextDecoder } = require("util");
 
 const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
@@ -58,12 +72,15 @@ function load(hash, opts) {
     arrival: (tab) => { const h = w.location.hash.replace(/^#/, ""); return h.indexOf(tab + "/") === 0 ? h.slice(tab.length + 1).split("/").map(decodeURIComponent) : null; }
   };
   w.CPL_TABS = { current: () => "cpl-stories" };
+  if (!w.TextDecoder) w.TextDecoder = TextDecoder;
   w.fetch = function (url, init) {
     url = String(url); init = init || {};
     const method = init.method || "GET";
     sent.push({ url, method, headers: init.headers || {}, body: init.body });
+    if (/\/storage\/v1\/object\/authenticated\//.test(url)) return /\/logos\//.test(url) && !opts.logo ? response(400, { error: "not_found" }) : response(200, {});
+    if (/\/storage\/v1\/object\//.test(url)) return response(200, { Key: url.split("/object/")[1] });
     if (opts.missing) return response(404, { code: "PGRST205", message: "Could not find the table 'public.cpl_stories' in the schema cache" });
-    if (method === "GET") return response(200, JSON.parse(JSON.stringify(ROWS)));
+    if (method === "GET") return response(200, JSON.parse(JSON.stringify(opts.cols ? ROWS.map((r) => Object.assign({ photos: [], show_logo: false }, r, opts.cols[r.story_key] || {})) : ROWS)));
     if (opts.refuse) return response(400, { code: "23514", message: 'new row for relation "cpl_stories" violates check constraint "cpl_stories_display_name_check"' });
     const b = JSON.parse(init.body);
     return response(201, [Object.assign({ id: "33333333-3333-3333-3333-333333333333", updated_at: "2026-12-12T13:00:00Z" }, b)]);
@@ -77,6 +94,7 @@ function type(m, sel, v) {
   el.value = v; el.dispatchEvent(new m.w.Event("input", { bubbles: true })); el.dispatchEvent(new m.w.Event("change", { bubbles: true }));
   return true;
 }
+const photos = (m) => (m.M._state.draft && m.M._state.draft.photos) || [];
 const writes = (m) => m.sent.filter((x) => x.method !== "GET" && /cpl_stories/.test(x.url));
 const EMAIL = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i;
 const HELD = ["legal", "email", "full_name", "release_file"];
@@ -217,7 +235,7 @@ function bodyClean(b) {
     const o = load("#cpl-stories", { signedOut: true });
     await o.M.activate(); await settle();
     check("6: ⭐ logged out, nothing is read and only the gate shows", o.sent.length === 0 && !o.doc.querySelector(".cst-t, #cst-panel") && /team phrase/.test(o.doc.getElementById("cpl-stories-root").textContent));
-    check("6: the list table has header scopes and a labeled scroll region", !!(c.doc.querySelector('[data-view="list"]') && (click(c, '[data-view="list"]'), c.doc.querySelector('.cst-wrap[role="region"][aria-label]')) && c.doc.querySelectorAll('.cst-t th[scope="col"]').length === 6));
+    check("6: the list table has header scopes and a labeled scroll region", !!(c.doc.querySelector('[data-view="list"]') && (click(c, '[data-view="list"]'), c.doc.querySelector('.cst-wrap[role="region"][aria-label]')) && c.doc.querySelectorAll('.cst-t th[scope="col"]').length === 9));
   }
 
   // ── 7. wiring ──────────────────────────────────────────────────────────────
@@ -231,6 +249,233 @@ function bodyClean(b) {
     check("7: in the Sierra & Team Tools group after the Library", /'library', 'cpl-stories'/.test(fs.readFileSync("nav_groups.js", "utf8")));
     check("7: measured by npm run a11y", /routes: \[\{ hash: "cpl-stories"/.test(fs.readFileSync("a11y.config.js", "utf8")));
     check("7: no raw hex color in the tab's CSS", !/#[0-9A-Fa-f]{3,6}\b(?![\w-])/.test(SRC.slice(SRC.indexOf("function ensureCss"), SRC.indexOf("function counts"))));
+  }
+
+  // ── 8. sortable columns ────────────────────────────────────────────────────
+  {
+    const m = load("#cpl-stories");
+    await m.M.activate(); await settle();
+    const names = () => Array.from(m.doc.querySelectorAll(".cst-t tbody [data-open]")).map((b) => b.textContent);
+    const sortable = Array.from(m.doc.querySelectorAll(".cst-t th button[data-sort]")).map((b) => b.getAttribute("data-sort"));
+    check("8: ⭐ name, college, path, units, rating, status and updated sort from a header button", sortable.join() === "name,college,path,units,rating,status,updated", sortable.join());
+    check("8: no header is marked sorted before a press", !m.doc.querySelector(".cst-t th[aria-sort]"));
+    click(m, '[data-sort="name"]');
+    const th = () => m.doc.querySelector('[data-sort="name"]').closest("th");
+    check("8: a press sorts low to high and says so", names().join() === "Perry,Valencia P." && th().getAttribute("aria-sort") === "ascending", names().join());
+    click(m, '[data-sort="name"]');
+    check("8: ⭐ a second press reverses it", names().join() === "Valencia P.,Perry" && th().getAttribute("aria-sort") === "descending", names().join());
+    click(m, '[data-sort="units"]');
+    check("8: units sort as numbers, and only the sorted header carries aria-sort", names().join() === "Perry,Valencia P." && m.doc.querySelectorAll(".cst-t th[aria-sort]").length === 1);
+    m.w.dispatchEvent(new m.w.CustomEvent("cpl-tab-activated", { detail: { tab: "cpl-stories" } })); await settle();
+    check("8: the sort lasts the visit only", m.M._state.sort === null && !m.doc.querySelector(".cst-t th[aria-sort]"));
+  }
+
+  // ── 9. the College filter ──────────────────────────────────────────────────
+  {
+    const m = load("#cpl-stories");
+    await m.M.activate(); await settle();
+    const sel = m.doc.getElementById("cst-college"), opts = Array.from(sel.options);
+    const lab = m.doc.querySelector('label[for="cst-college"]');
+    check("9: a select labeled College", !!lab && /^College/.test(lab.textContent.trim()));
+    check("9: ⭐ All colleges and then 118 colleges", opts[0].value === "" && opts[0].textContent === "All colleges" && opts.length === 119, opts.length);
+    const dir = path.join("kb", "college_identity"), newest = fs.readdirSync(dir).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && fs.existsSync(path.join(dir, d, "crosswalk.json"))).sort().pop();
+    const cw = JSON.parse(fs.readFileSync(path.join(dir, newest, "crosswalk.json"), "utf8")).colleges
+      .filter((c) => c.entity_kind === "college" || c.entity_kind === "continuing_education").map((c) => c.college_name).sort();
+    check("9: ⭐ the list is the newest identity crosswalk's 116 colleges and 2 noncredit campuses", cw.length === 118 && JSON.stringify(m.M._colleges.slice().sort()) === JSON.stringify(cw),
+      cw.filter((c) => m.M._colleges.indexOf(c) < 0).join());
+    check("9: NOCE and SDCCE are on it", opts.some((o) => o.value === "North Orange Continuing Education") && opts.some((o) => o.value === "San Diego College of Continuing Education"));
+    const values = opts.slice(1).map((o) => o.value), sorted = values.slice().sort((a, b) => a.normalize("NFD").toLowerCase().localeCompare(b.normalize("NFD").toLowerCase()));
+    check("9: alphabetical", JSON.stringify(values) === JSON.stringify(sorted));
+    check("9: a college with stories shows its count", opts.some((o) => o.textContent === "Cabrillo College (1)") && opts.some((o) => o.textContent === "Allan Hancock College"));
+    sel.value = "Cabrillo College"; sel.dispatchEvent(new m.w.Event("change", { bubbles: true }));
+    const shownNames = Array.from(m.doc.querySelectorAll(".cst-t tbody [data-open]")).map((b) => b.textContent);
+    check("9: ⭐ it filters the list", shownNames.join() === "Perry", shownNames.join());
+    check("9: the counts on Show follow it", /All \(1\)/.test(m.doc.querySelector('[data-filter="all"]').textContent));
+    m.w.dispatchEvent(new m.w.CustomEvent("cpl-tab-activated", { detail: { tab: "cpl-stories" } })); await settle();
+    check("9: the college lasts the visit only", m.M._state.college === "" && m.doc.getElementById("cst-college").value === "");
+  }
+
+  // ── 10. Find a story ───────────────────────────────────────────────────────
+  {
+    const m = load("#cpl-stories");
+    await m.M.activate(); await settle();
+    const q = m.doc.getElementById("cst-q");
+    check("10: a search box labeled Find a story", !!q && /Find a story/.test(m.doc.querySelector('label[for="cst-q"]').textContent));
+    q.focus(); q.value = "college"; q.dispatchEvent(new m.w.Event("input", { bubbles: true }));
+    check("10: a word both stories hold keeps both and opens neither", m.doc.querySelectorAll(".cst-t tbody tr").length === 2 && !m.doc.getElementById("cst-panel"));
+    check("10: the box keeps the focus as the list narrows", m.doc.activeElement && m.doc.activeElement.id === "cst-q");
+    const q2 = m.doc.getElementById("cst-q");
+    q2.dispatchEvent(new m.w.KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+    check("10: ⭐ Enter opens the first match's panel and address", !!m.doc.getElementById("cst-panel") && /^cpl-stories\/story\//.test(m.reporters["cpl-stories"]()));
+    click(m, '[data-act="close"]');
+    const q3 = m.doc.getElementById("cst-q");
+    q3.value = "radiolog"; q3.dispatchEvent(new m.w.Event("input", { bubbles: true }));
+    check("10: ⭐ a search down to one story opens it", m.M._state.sel === "perry" && m.reporters["cpl-stories"]() === "cpl-stories/story/perry");
+    const q4 = m.doc.getElementById("cst-q");
+    q4.value = "zzzz nobody"; q4.dispatchEvent(new m.w.Event("input", { bubbles: true }));
+    check("10: no match says so", /No story matches this filter/.test(m.doc.getElementById("cpl-stories-root").textContent));
+  }
+
+  // ── 11. Sharpen ────────────────────────────────────────────────────────────
+  {
+    const m = load("#cpl-stories/story/valencia", { cols: { valencia: { photo_url: "https://map.rccd.edu/valencia.jpg" } } });
+    await m.M.activate(); await settle();
+    check("11: no slider until Sharpen is pressed", !m.doc.getElementById("cst-fr-sharpen") && m.doc.querySelector('[data-act="sharpen"]').getAttribute("aria-expanded") === "false");
+    click(m, '[data-act="sharpen"]');
+    const sl = m.doc.getElementById("cst-fr-sharpen");
+    check("11: ⭐ Sharpen reveals a 0-100 slider labeled Sharpen", !!sl && sl.min === "0" && sl.max === "100" && /^Sharpen: 0 of 100/.test(m.doc.querySelector('label[for="cst-fr-sharpen"]').textContent));
+    sl.value = "60"; sl.dispatchEvent(new m.w.Event("input", { bubbles: true }));
+    check("11: the value shows beside the label", m.doc.querySelector('[data-live="frame.sharpen"]').textContent === "60");
+    const f = m.doc.getElementById("cst-sharp-60");
+    check("11: an SVG unsharp filter is drawn for the amount", !!f && /^0 -0\.720 0 -0\.720 3\.880 -0\.720 0 -0\.720 0$/.test(f.firstChild.getAttribute("kernelMatrix")), f && f.firstChild.getAttribute("kernelMatrix"));
+    click(m, '[data-act="save"]'); await settle();
+    const b = JSON.parse(writes(m)[0].body);
+    check("11: the filter is applied to the framed photo", /filter:url\(#cst-sharp-60\)/.test(m.doc.getElementById("cst-frame-img").getAttribute("style")));
+    check("11: ⭐ the save writes frame.sharpen and leaves the photo alone", b.frame.sharpen === 60 && b.photo_path === null && b.photo_url === "https://map.rccd.edu/valencia.jpg");
+  }
+
+  // ── 12. additional photos ──────────────────────────────────────────────────
+  {
+    const more = [{ path: "stories/valencia-1-1.jpg", source: "Story deck, slide 4 (image3.jpeg)", added: "2026-12-13" }, { path: "stories/valencia-1-2.jpg", source: "Uploaded a.jpg", added: "2026-12-13" }];
+    const m = load("#cpl-stories/story/valencia", { cols: { valencia: { photos: more, photo_path: "stories/valencia-0.jpg", original_path: "stories/valencia-0.jpg" } } });
+    await m.M.activate(); await settle();
+    check("12: the strip shows each additional photo", m.doc.querySelectorAll("#cst-panel .cst-strip li").length === 2);
+    click(m, '[data-usephoto="1"]');
+    check("12: ⭐ Use as the story's photo sets photo_path, keeps the original and resets the frame",
+      m.M._state.draft.photo_path === "stories/valencia-1-2.jpg" && m.M._state.draft.original_path === "stories/valencia-0.jpg" && m.M._state.draft.frame.dx === 50);
+    click(m, '[data-rmphoto="0"]');
+    click(m, '[data-act="save"]'); await settle();
+    const b = JSON.parse(writes(m)[0].body);
+    check("12: ⭐ Remove takes it off the array only, and nothing is deleted", b.photos.length === 1 && b.photos[0].path === "stories/valencia-1-2.jpg" && m.sent.every((x) => x.method !== "DELETE"));
+    const input = m.doc.getElementById("cst-file");
+    check("12: the upload takes several files", input && input.multiple);
+    const files = [new m.w.File(["a"], "a.png", { type: "image/png" }), new m.w.File(["b"], "b.jpg", { type: "image/jpeg" })];
+    Object.defineProperty(input, "files", { value: files });
+    input.dispatchEvent(new m.w.Event("change", { bubbles: true })); await settle(); await settle();
+    const ups = m.sent.filter((x) => x.method === "POST" && /storage\/v1\/object\/cpl-library\/stories\/valencia-\d+-[12]\.(png|jpg)$/.test(x.url));
+    check("12: ⭐ choosing several uploads each and adds them all", ups.length === 2 && photos(m).length === 3, ups.length + " " + photos(m).length);
+  }
+
+  // ── 13. the college logo ───────────────────────────────────────────────────
+  {
+    const m = load("#cpl-stories/story/valencia", { cols: {} });
+    await m.M.activate(); await settle(); await settle(); await settle(); await settle(); await settle();
+    const box = m.doc.getElementById("cst-f-show_logo");
+    check("13: a checkbox says Show the college logo below the story", !!box && /Show the college logo below the story/.test(box.parentNode.textContent));
+    check("13: ⭐ with no logo on file the panel says so and offers the upload", /No logo for this college yet/.test(m.doc.getElementById("cst-panel").textContent) && !!m.doc.querySelector('[data-act="logo"]'));
+    const tried = m.sent.filter((x) => /\/authenticated\/cpl-library\/stories\/logos\//.test(x.url)).map((x) => x.url.split("/logos/")[1]);
+    check("13: the tab looks for stories/logos/<slug> as png, jpg, webp and svg", tried.join() === "chaffey-college.png,chaffey-college.jpg,chaffey-college.webp,chaffey-college.svg", tried.join());
+    check("13: logoSlug is exported and plain", m.M.logoSlug("Cañada College") === "canada-college" && m.M.logoSlug("Mt. San Antonio College") === "mt-san-antonio-college");
+    box.checked = true; box.dispatchEvent(new m.w.Event("change", { bubbles: true }));
+    click(m, '[data-act="save"]'); await settle();
+    check("13: ⭐ the checkbox writes show_logo", JSON.parse(writes(m)[0].body).show_logo === true);
+    const g = load("#cpl-stories/story/valencia", { cols: { valencia: { show_logo: true } }, logo: true });
+    await g.M.activate(); await settle(); await settle(); await settle();
+    check("13: with a logo and the box on, the preview draws it below the story", !!g.doc.querySelector('#cst-prev img.cst-logo[alt="Chaffey College logo"]'));
+  }
+
+  // ── 14. the deck ───────────────────────────────────────────────────────────
+  {
+    // A stored (method 0) zip, as a deck would be, with three slides.
+    function crcless(entries) {
+      const parts = [], cd = []; let off = 0;
+      for (const [name, data] of entries) {
+        const n = Buffer.from(name), d = Buffer.isBuffer(data) ? data : Buffer.from(data);
+        const lh = Buffer.alloc(30); lh.writeUInt32LE(0x04034b50, 0); lh.writeUInt16LE(20, 4); lh.writeUInt32LE(d.length, 18); lh.writeUInt32LE(d.length, 22); lh.writeUInt16LE(n.length, 26);
+        const ch = Buffer.alloc(46); ch.writeUInt32LE(0x02014b50, 0); ch.writeUInt32LE(d.length, 20); ch.writeUInt32LE(d.length, 24); ch.writeUInt16LE(n.length, 28); ch.writeUInt32LE(off, 42);
+        parts.push(lh, n, d); cd.push(ch, n); off += 30 + n.length + d.length;
+      }
+      const cdb = Buffer.concat(cd), e = Buffer.alloc(22);
+      e.writeUInt32LE(0x06054b50, 0); e.writeUInt16LE(entries.length, 8); e.writeUInt16LE(entries.length, 10); e.writeUInt32LE(cdb.length, 12); e.writeUInt32LE(off, 16);
+      return Buffer.concat(parts.concat([cdb, e]));
+    }
+    const png = (w, h) => { const b = Buffer.alloc(33); Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]).copy(b, 0); b.write("IHDR", 12); b.writeUInt32BE(w, 16); b.writeUInt32BE(h, 20); return b; };
+    const slide = (t) => '<?xml version="1.0"?><p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:cSld><p:spTree>' +
+      '<p:sp><p:txBody><a:p><a:r><a:t>' + t + '</a:t></a:r></a:p></p:txBody></p:sp><p:pic><p:blipFill><a:blip r:embed="rId2"/><a:srcRect l="20000" t="10000"/></p:blipFill></p:pic></p:spTree></p:cSld></p:sld>';
+    const rels = (img) => '<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/' + img + '"/></Relationships>';
+    const zip = crcless([
+      ["ppt/slides/slide1.xml", slide("Valencia P. earned 12 units at Chaffey College")], ["ppt/slides/_rels/slide1.xml.rels", rels("image1.png")],
+      ["ppt/slides/slide2.xml", slide("Santiago V., Sr. and Santiago V., Jr. at Norco College")], ["ppt/slides/_rels/slide2.xml.rels", rels("image2.png")],
+      ["ppt/slides/slide3.xml", slide("Perry, Cabrillo College")], ["ppt/slides/_rels/slide3.xml.rels", rels("image3.png")],
+      ["ppt/media/image1.png", png(1200, 900)], ["ppt/media/image2.png", png(800, 600)], ["ppt/media/image3.png", png(120, 90)]
+    ]);
+    const m = load("#cpl-stories", { cols: {} });
+    await m.M.activate(); await settle();
+    check("14: the image header reader reads a PNG's size", JSON.stringify(m.M._imageSize(new Uint8Array(png(1200, 900)))) === '{"w":1200,"h":900}');
+    const ab = zip.buffer.slice(zip.byteOffset, zip.byteOffset + zip.length);
+    const deck = await m.M._readDeck(ab);
+    check("14: ⭐ the zip reader finds each slide's words and its picture as stored", deck.slides.length === 3 && /Valencia P\./.test(deck.slides[0].text) && deck.slides[0].media[0] === "ppt/media/image1.png", JSON.stringify(deck.slides.map((s) => s.media)));
+    const more = [{ story_key: "santiagojr", display_name: "Santiago V., Jr." }, { story_key: "santiagosr", display_name: "Santiago V., Sr." }];
+    const mt = m.M._matchSlides(deck.slides, ROWS.concat(more));
+    check("14: ⭐ a slide naming one story matches it", (mt.picks.valencia || []).length === 1 && (mt.picks.perry || []).length === 1);
+    check("14: ⭐ a slide naming Jr. and Sr. is skipped and listed", mt.ambiguous.length === 1 && mt.ambiguous[0].slide === 2 && !mt.picks.santiagojr && !mt.picks.santiagosr);
+    const jr = m.M._matchSlides([{ n: 9, text: "Santiago V. Jr. finished his degree", media: ["ppt/media/x.png"] }], ROWS.concat(more));
+    check("14: a Jr. slide matches the Jr. story only", !!jr.picks.santiagojr && !jr.picks.santiagosr && !jr.ambiguous.length);
+    check("14: first name and last initial match", !!m.M._matchSlides([{ n: 1, text: "VALENCIA Perez, criminal justice", media: ["m.png"] }], ROWS).picks.valencia);
+    // The whole path: Add photos from the deck, review, Upload these.
+    more.forEach((r) => m.M._state.rows.push(Object.assign({ id: "4444" + r.story_key, college: "Norco College", photos: [], show_logo: false, status: "Draft" }, r)));
+    click(m, '[data-act="deck"]');
+    const inp = m.doc.getElementById("cst-deck-file");
+    Object.defineProperty(inp, "files", { value: [{ name: "stories.pptx", arrayBuffer: () => Promise.resolve(ab) }] });
+    inp.dispatchEvent(new m.w.Event("change", { bubbles: true }));
+    for (let i = 0; i < 8; i++) await settle();
+    const box = m.doc.querySelector(".cst-deck");
+    check("14: the review lists Valencia with a checked picture, and names the small and the ambiguous", !!box && /Valencia P\./.test(box.textContent) && box.querySelectorAll('input[data-deckpick]:checked').length === 1 &&
+      /1 under 200 pixels/.test(box.textContent) && /slide 2 \(Santiago V\., Jr\., Santiago V\., Sr\.\)|slide 2 \(Santiago V\., Sr\., Santiago V\., Jr\.\)/.test(box.textContent), box && box.textContent.slice(0, 400));
+    click(m, '[data-act="deckupload"]');
+    for (let i = 0; i < 8; i++) await settle();
+    const up = m.sent.filter((x) => x.method === "POST" && /\/object\/cpl-library\/stories\/valencia-\d+-1\.png$/.test(x.url));
+    const w = writes(m).filter((x) => /id=eq\.11111111/.test(x.url));
+    const b = w[0] && JSON.parse(w[0].body);
+    check("14: ⭐ Upload these files it in the bucket as a dropped photo would", up.length === 1);
+    check("14: ⭐ and saves it as an additional photo, the story's photo when it had none", b && b.photos.length === 1 && b.photos[0].path === b.photo_path && b.original_path === b.photo_path && /slide 1/.test(b.photos[0].source), w[0] && w[0].body);
+    check("14: a published story the deck gave a first photo becomes a draft", b && b.status === "Draft");
+    check("14: the report says what happened in words", /Uploaded 1 photos and saved 1 stories\. Skipped 1 slides that name more than one story\./.test(m.doc.querySelector(".cst-deck").textContent));
+    // Before the migration: no photos or show_logo in any write, and the deck waits.
+    const o = load("#cpl-stories/story/valencia");
+    await o.M.activate(); await settle();
+    type(o, "#cst-f-headline", "Changed.");
+    click(o, '[data-act="save"]'); await settle();
+    const ob = JSON.parse(writes(o)[0].body);
+    check("14: ⭐ before the migration applies, a write carries neither photos nor show_logo", !("photos" in ob) && !("show_logo" in ob));
+    check("14: and the panel says the choices open once it applies", /open once the database update/.test(o.doc.getElementById("cst-panel").textContent) && !o.doc.getElementById("cst-f-show_logo"));
+    check("14: the read never names a column", o.sent.filter((x) => x.method === "GET" && /rest\/v1\/cpl_stories/.test(x.url)).every((x) => /select=\*/.test(x.url)));
+  }
+
+  // ── 15. no blank photo ─────────────────────────────────────────────────────
+  {
+    const m = load("#cpl-stories");
+    await m.M.activate(); await settle();
+    const ph = m.doc.querySelector(".cst-t tbody tr .cst-noimg");
+    check("15: ⭐ a story with no photo shows its initials and No photo yet", !!ph && /VP|P/.test(ph.textContent) && /No photo yet/.test(ph.textContent) && ph.getAttribute("role") === "img");
+    check("15: initials read the name", m.M._initials("Valencia P.") === "VP" && m.M._initials("Santiago V., Jr.") === "SV" && m.M._initials("Perry") === "P");
+    const u = load("#cpl-stories", { cols: { perry: { photo_url: "https://map.rccd.edu/perry.jpg" } } });
+    await u.M.activate(); await settle();
+    const img = u.doc.querySelector('.cst-t img[src="https://map.rccd.edu/perry.jpg"]');
+    check("15: a photo_url shows as a picture", !!img);
+    img.dispatchEvent(new u.w.Event("error"));
+    check("15: ⭐ a picture that fails says Photo did not load", /Photo did not load/.test(u.doc.querySelector(".cst-t").textContent) && !u.doc.querySelector('.cst-t img[src="https://map.rccd.edu/perry.jpg"]'));
+    u.M.render();
+    check("15: and keeps saying so after a redraw", /Photo did not load/.test(u.doc.querySelector(".cst-t").textContent));
+  }
+
+  // ── 16. the look ───────────────────────────────────────────────────────────
+  {
+    const m = load("#cpl-stories/story/valencia");
+    await m.M.activate(); await settle();
+    const css = m.doc.getElementById("cst-css").textContent + m.doc.getElementById("cst-tokens").textContent;
+    check("16: ⭐ no Georgia and no serif family in the tab's CSS", !/Georgia|(^|[^-])serif/i.test(css.replace(/sans-serif/g, "")));
+    check("16: ⭐ one sans-serif family on the view and the panel", /--cst-sans:Inter,ui-sans-serif,system-ui,sans-serif/.test(css) && /#cpl-stories-root,#cpl-stories-root \*\{font-family:var\(--cst-sans\);\}/.test(css));
+    check("16: no serif in the rendered markup either", !/Georgia|font-family:\s*serif/i.test(m.doc.getElementById("cpl-stories-root").innerHTML));
+    check("16: ⭐ the white-to-blue wash, from the Library's tokens", /#tab-cpl-stories\{[^}]*linear-gradient\(90deg,var\(--lib-wash-top\) 0%,var\(--lib-wash-top\) 51%,var\(--lib-page\) 72%,var\(--lib-hero-end\) 100%\)/.test(css));
+    check("16: ⭐ the full width: the tab drops the 1400px cap, as Commons does", /#tab-cpl-stories \.main-container\{max-width:none;/.test(css));
+    check("16: the list is a fixed-layout table with a colgroup", /\.cst-t\{width:100%;[^}]*table-layout:fixed;/.test(css) && m.doc.querySelectorAll(".cst-t colgroup col").length === 9);
+    check("16: every light token has a dark counterpart", (() => {
+      const light = (css.match(/#tab-cpl-stories \{([^}]*)\}/) || [])[1] || "", dark = (css.match(/:root\[data-theme="dark"\] #tab-cpl-stories \{([^}]*)\}/) || [])[1] || "";
+      const names = (t) => (t.match(/--cst-[a-z0-9-]+/g) || []).filter((n) => n !== "--cst-sans");
+      return names(light).length > 10 && names(light).every((n) => names(dark).indexOf(n) >= 0);
+    })());
+    check("16: no glyph or emoji in the tab's text", !/[\u{1F300}-\u{1FAFF}☀-➿]/u.test(m.doc.getElementById("cpl-stories-root").textContent));
   }
 
   let fail = 0;

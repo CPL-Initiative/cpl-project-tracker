@@ -7,6 +7,9 @@ data (r-story-permission-page-held-pii-team-library-sam-2026-12-12). The tab gra
 a migration ever gives cpl_stories (or its history) a column for them, drops the no-email check, or opens the
 table beyond the team phrase and a reviewer sign-in. Adding such a column is a new decision of Sam's, and this test
 changes with it.
+
+S802 (2026-12-13) adds two columns, photos (additional photos: bucket paths and where each came from) and show_logo
+(the college logo below the story); checks 11-14 hold their shape.
 """
 import glob
 import os
@@ -64,6 +67,18 @@ def main():
     check("9: no delete policy", not re.search(r"create policy \w+ on public\.cpl_stories\w* for delete", sql))
     check("10: delete revoked from anon and authenticated",
           "revoke delete on public.cpl_stories from anon, authenticated;" in sql)
+    # S802 (Sam, 2026-12-13): additional photos and the college logo choice, added re-runnably, and the tab's own
+    # tolerance of their absence rests on their defaults.
+    s802 = os.path.join(ROOT, "kb", "migrations", "2026-12-13_s802_cpl_stories_photos_logo.sql")
+    s802_sql = open(s802, encoding="utf-8").read() if os.path.exists(s802) else ""
+    check("11: photos is added re-runnably as a jsonb array defaulting to []",
+          "alter table public.cpl_stories add column if not exists photos jsonb not null default '[]'::jsonb;" in s802_sql
+          and "check (jsonb_typeof(photos) = 'array')" in s802_sql)
+    check("12: show_logo is added re-runnably as a boolean defaulting to false",
+          "alter table public.cpl_stories add column if not exists show_logo boolean not null default false;" in s802_sql)
+    check("13: the photos array holds no email address", "photos::text !~*" in s802_sql)
+    check("14: the S802 migration has its rollback",
+          os.path.exists(s802.replace(".sql", "_rollback.sql")))
     print(f"\n{'FAIL' if failures else 'OK'}: {len(failures)} failure(s)")
     sys.exit(1 if failures else 0)
 

@@ -20,6 +20,27 @@
 //     authenticated fetch to a blob URL; photo_url (a picture already public on the MAP website) shows directly.
 //   * Every view has an address: #cpl-stories, #cpl-stories/cards, #cpl-stories/story/<story_key>. The filter lasts
 //     the visit only (tabs never remember a filter).
+//
+// Sam, 2026-12-13 (S802), eight asks: "make the columns sortable / reformat to new style white to blue background and
+// all other things like the mock showed, make all fonts on the view the same sans serif style / valencia and a few
+// other photos are not showing / add an enhance photo button to deblur with a slider as to how much / upload all the
+// photos from the ppt the same as if I dropped them in as additional photos ... i want to use the originals that
+// weren't so zoomed in / Add a filter to select those from a certain college. list all our colleges in the filter /
+// Add a checkbox to add or not the smallish college logo to the story below the text of the story / add a keyword
+// search to go right to a record", and "use full width of the window like all recent views". So:
+//   * The look is the mock's (the white-to-blue wash, its navies and lines, one sans-serif family), through tab-scoped
+//     --cst-* tokens the way commons.js scopes its --cmn-* ones; dark maps each role onto a First Light dark token.
+//     The tab drops COBI's 1400px column (commons.js's rule) and the list is a fixed-layout table across the window.
+//   * Every list column but Photo and Headline sorts; College lists the 116 colleges and the 2 noncredit campuses (NOCE,
+//     SDCCE); Find a story searches the words.
+//     Sort, college and search last the visit only.
+//   * A story with no photo shows its initials and "No photo yet"; a picture that fails shows "Photo did not load".
+//   * Sharpen is an SVG unsharp filter whose strength is frame.sharpen (0-100); the stored file never changes.
+//   * Additional photos live in photos (jsonb array of {path, source, added}); show_logo puts the college's logo
+//     (stories/logos/<college-slug>.<ext> in the same bucket) below the story text. Both columns arrive in
+//     kb/migrations/2026-12-13_s802_cpl_stories_photos_logo.sql; until it applies, the tab neither shows nor sends them.
+//   * "Add photos from the deck" reads the story deck (.pptx) in the browser: each slide's words name a story, and
+//     each picture on it is taken as stored in the deck, before the slide's crop zoomed it.
 // Tests: tests/cpl_stories_tab.test.js.
 (function () {
   "use strict";
@@ -45,10 +66,13 @@
   function fullSurname(name) { return SURNAME_RE.test(String(name || "").replace(SUFFIX_RE, "")); }
   var COLS = ["story_key", "display_name", "college", "path", "units", "units_label", "units_note", "headline", "short_story",
     "story", "full_story", "quote", "agency", "issuer", "transfer", "include_credential", "rating", "status", "status_why",
-    "look", "consent", "consent_date", "release", "release_how", "photo_path", "photo_url", "original_path", "frame", "web", "source"];
+    "look", "consent", "consent_date", "release", "release_how", "photo_path", "photo_url", "original_path", "frame", "web", "source",
+    "photos", "show_logo"];
+  // S802's two columns: sent only when the loaded rows carry them, so the tab can ship before the migration applies.
+  var LATE_COLS = ["photos", "show_logo"];
   // The fields whose change makes a published story a draft again (the mock's rule): the words and the picture, not
   // the bookkeeping.
-  var META = ["status", "status_why", "rating", "consent", "consent_date", "release", "release_how", "look", "source"];
+  var META = ["status", "status_why", "rating", "consent", "consent_date", "release", "release_how", "look", "source", "photos"];
   var STATUSES = ["Published", "Draft", "Needs a look", "Waiting on permission", "Hidden"];
   var CONSENTS = [["Not recorded", "Not recorded"], ["Asked", "Asked, waiting"], ["Given", "Agreed"], ["Declined", "Declined"], ["Withdrawn", "Withdrawn"]];
   var RELS = [["name", "Name as shown"], ["photo", "Photo"], ["story", "Story and words"], ["video", "Video or audio"]];
@@ -64,15 +88,62 @@
   ];
   var PREVIEWS = [["hero", "Desktop hero"], ["short", "Short story"], ["slide", "Slide show"], ["long", "Long-form"],
     ["web", "MAP website"], ["fact", "Fact Sheet"], ["history", "Sources and history"]];
-  var FRAME0 = { dx: 50, dy: 35, py: 35, zoom: 100, sigX: 5, sigY: 4 };
+  var FRAME0 = { dx: 50, dy: 35, py: 35, zoom: 100, sigX: 5, sigY: 4, sharpen: 0 };
   var PHOTO_TYPES = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif" };
   var VIEW_MIN = 360, PANEL_MIN = 360, PANEL_STEP = 40;
+  var LOGO_EXTS = ["png", "jpg", "webp", "svg"];
+  // Every California community college by its display name: the 116 of entity_kind "college" in the newest identity
+  // crosswalk (kb/college_identity/<date>/crosswalk.json) and its two noncredit campuses, entity_kind
+  // "continuing_education" (NOCE and SDCCE; Sam, 2026-12-13: "include the noncredit campuses noce and sdcce, so 118
+  // colleges"). tests/cpl_stories_tab.test.js fails when the list and the crosswalk part.
+  var COLLEGES = [
+    "Allan Hancock College", "American River College", "Antelope Valley College", "Bakersfield College",
+    "Barstow Community College", "Berkeley City College", "Butte College", "Cabrillo College",
+    "Calbright College Non-Credit", "Cañada College", "Cerritos College", "Cerro Coso Community College",
+    "Chabot College", "Chaffey College", "Citrus College", "City College of San Francisco",
+    "Clovis Community College", "Coalinga College", "Coastline Community College", "College of Alameda",
+    "College of Marin", "College of San Mateo", "College of the Canyons", "College of the Desert",
+    "College of the Redwoods", "College of the Sequoias", "College of the Siskiyous", "Columbia College",
+    "Compton College", "Contra Costa College", "Copper Mountain College", "Cosumnes River College",
+    "Crafton Hills College", "Cuesta College", "Cuyamaca College", "Cypress College", "De Anza College",
+    "Diablo Valley College", "East Los Angeles College", "El Camino College", "Evergreen Valley College",
+    "Feather River College", "Folsom Lake College", "Foothill College", "Fresno City College", "Fullerton College",
+    "Gavilan College", "Glendale Community College", "Golden West College", "Grossmont College", "Hartnell College",
+    "Imperial Valley College", "Irvine Valley College", "Lake Tahoe Community College", "Laney College",
+    "Las Positas College", "Lassen College", "Lemoore College", "Long Beach City College",
+    "Los Angeles City College", "Los Angeles Harbor College", "Los Angeles Mission College",
+    "Los Angeles Pierce College", "Los Angeles Southwest College", "Los Angeles Trade Technical College",
+    "Los Angeles Valley College", "Los Medanos College", "Madera College", "Mendocino College", "Merced College",
+    "Merritt College", "MiraCosta College", "Mission College", "Modesto Junior College",
+    "Monterey Peninsula College", "Moorpark College", "Moreno Valley College", "Mt. San Antonio College",
+    "Mt. San Jacinto College", "Napa Valley College", "Norco College", "North Orange Continuing Education", "Ohlone College", "Orange Coast College",
+    "Oxnard College", "Palo Verde College", "Palomar College", "Pasadena City College", "Porterville College",
+    "Reedley College", "Rio Hondo College", "Riverside City College", "Sacramento City College",
+    "Saddleback College", "San Bernardino Valley College", "San Diego City College", "San Diego College of Continuing Education", "San Diego Mesa College",
+    "San Diego Miramar College", "San Joaquin Delta College", "San Jose City College", "Santa Ana College",
+    "Santa Barbara City College", "Santa Monica College", "Santa Rosa Junior College", "Santiago Canyon College",
+    "Shasta College", "Sierra College", "Skyline College", "Solano Community College", "Southwestern College",
+    "Taft College", "Ventura College", "Victor Valley College", "West Los Angeles College", "West Valley College",
+    "Woodland Community College", "Yuba College"
+  ];
+  // The sortable columns (Sam, 2026-12-13): each a key and how a row reads for it.
+  var SORTS = {
+    name: function (r) { return String(r.display_name || "").toLowerCase(); },
+    college: function (r) { return String(r.college || "").toLowerCase(); },
+    path: function (r) { return String(r.path || "").toLowerCase(); },
+    units: function (r) { var n = parseFloat(r.units); return isFinite(n) ? n : null; },
+    rating: function (r) { return r.rating == null ? null : Number(r.rating); },
+    status: function (r) { return String(r.status || "").toLowerCase(); },
+    updated: function (r) { return r.updated_at ? String(r.updated_at) : null; }
+  };
 
   var state = {
     rows: null, loading: false, error: null, missing: false,
     view: "list", filter: "all", sel: null, draft: null, saved: null, isNew: false,
     errs: {}, msg: "", msgErr: false, busy: false, preview: "hero", mail: false, copied: "",
-    pending: null, addOpen: false, arriveKey: null, photos: {}, panelW: null, lookNew: ""
+    pending: null, addOpen: false, arriveKey: null, photos: {}, panelW: null, lookNew: "",
+    sort: null, college: "", q: "", has: { photos: false, show_logo: false }, failed: {}, sharpOpen: false,
+    logos: {}, deck: null
   };
 
   // ── storage + headers (library.js's pattern: the phrase when there is one, else a reviewer sign-in) ──────────────
@@ -157,14 +228,57 @@
       short_story: "", story: "", full_story: "", quote: "", agency: "", issuer: "", transfer: "", include_credential: false,
       rating: null, status: "Draft", status_why: "", look: [], consent: "Not recorded", consent_date: null,
       release: { name: false, photo: false, story: false, video: false }, release_how: "", photo_path: null, photo_url: null,
-      original_path: null, frame: copy(FRAME0), web: {}, source: "" };
+      original_path: null, frame: copy(FRAME0), web: {}, source: "", photos: [], show_logo: false };
+  }
+  // The name's initials for the no-photo placeholder: "Valencia P." reads VP, "Santiago V., Jr." reads SV.
+  function initials(name) {
+    var w = String(name || "").replace(SUFFIX_RE, "").split(/[\s,]+/).filter(Boolean);
+    return ((w[0] || "?").charAt(0) + (w.length > 1 ? w[w.length - 1].charAt(0) : "")).toUpperCase();
+  }
+  // Accents, case and spacing set aside, so "Canada College" finds Cañada College and a search finds "Jose" in "José".
+  function fold(t) {
+    var x = String(t == null ? "" : t);
+    if (x.normalize) x = x.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    return x.toLowerCase().replace(/\s+/g, " ").trim();
+  }
+  function photosOf(r) {
+    var a = r && Array.isArray(r.photos) ? r.photos : [];
+    return a.filter(function (p) { return p && typeof p.path === "string" && p.path; });
+  }
+  // Sharpen (Sam, 2026-12-13: "an enhance photo button to deblur with a slider as to how much"): an unsharp kernel
+  // whose center weight grows with the amount, drawn by the browser over the picture. The file is never changed.
+  function sharpAmount(r) { var n = Math.round(frameOf(r).sharpen); return Math.max(0, Math.min(100, isFinite(n) ? n : 0)); }
+  function sharpFilter(n) {
+    if (!n) return "";
+    var id = "cst-sharp-" + n;
+    if (!document.getElementById(id)) {
+      var defs = document.getElementById("cst-sharp-defs");
+      if (!defs) {
+        defs = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        defs.setAttribute("id", "cst-sharp-defs"); defs.setAttribute("aria-hidden", "true"); defs.setAttribute("focusable", "false");
+        defs.setAttribute("width", "0"); defs.setAttribute("height", "0");
+        defs.setAttribute("style", "position:absolute;width:0;height:0;overflow:hidden");
+        document.body.appendChild(defs);
+      }
+      var k = (n / 100) * 1.2, c = (1 + 4 * k).toFixed(3), e = (-k).toFixed(3);
+      var f = document.createElementNS("http://www.w3.org/2000/svg", "filter");
+      f.setAttribute("id", id); f.setAttribute("color-interpolation-filters", "sRGB");
+      var m = document.createElementNS("http://www.w3.org/2000/svg", "feConvolveMatrix");
+      m.setAttribute("order", "3"); m.setAttribute("preserveAlpha", "true"); m.setAttribute("edgeMode", "duplicate");
+      m.setAttribute("kernelMatrix", ["0", e, "0", e, c, e, "0", e, "0"].join(" "));
+      f.appendChild(m); defs.appendChild(f);
+    }
+    return "filter:url(#" + id + ");";
   }
 
   // ── what a write may carry ───────────────────────────────────────────────────────────────────────────────────────
   // payload(): the table's own columns only, so a held field can never ride along.
   function payload(d) {
     var out = {};
-    COLS.forEach(function (c) { if (Object.prototype.hasOwnProperty.call(d, c)) out[c] = d[c]; });
+    COLS.forEach(function (c) {
+      if (LATE_COLS.indexOf(c) >= 0 && !state.has[c]) return;  // the column is not there yet: never send it
+      if (Object.prototype.hasOwnProperty.call(d, c)) out[c] = d[c];
+    });
     if (out.units === "" || out.units === undefined) out.units = null;
     if (out.consent_date === "") out.consent_date = null;
     if (out.photo_url === "") out.photo_url = null;
@@ -250,6 +364,8 @@
     }).then(function (rows) {
       state.loading = false;
       state.rows = rows ? (Array.isArray(rows) ? rows : []) : null;
+      // S802's columns are used only when the table already has them (the code may land before the migration).
+      LATE_COLS.forEach(function (c) { state.has[c] = !!(state.rows && state.rows.length && state.rows.every(function (r) { return Object.prototype.hasOwnProperty.call(r, c); })); });
       openArrival();
       render();
     }).catch(function (e) {
@@ -285,11 +401,7 @@
     if (!state.draft || state.busy) return Promise.resolve();
     var d = state.draft;
     if (extra) for (var k in extra) d[k] = extra[k];
-    // The mock's rule: changing the words or picture of a published story makes it a draft until published again.
-    if (!state.isNew && state.saved && state.saved.status === "Published" && d.status === "Published" && !(extra && extra.status)) {
-      var changed = COLS.filter(function (c) { return META.indexOf(c) < 0 && JSON.stringify(d[c]) !== JSON.stringify(state.saved[c]); });
-      if (changed.length) { d.status = "Draft"; d.status_why = "Edited after it was published. Publish to update every view."; }
-    }
+    if (!state.isNew) draftRule(state.saved, d, extra);
     state.errs = precheck(d);
     if (Object.keys(state.errs).length) { say("Not saved: see the note beside the field.", true); render(); return Promise.resolve(); }
     state.busy = true; say("Saving…"); render();
@@ -315,6 +427,31 @@
     });
   }
 
+  // The mock's rule: changing the words or picture of a published story makes it a draft until published again.
+  function draftRule(saved, d, extra) {
+    if (!saved || saved.status !== "Published" || d.status !== "Published" || (extra && extra.status)) return;
+    var changed = COLS.filter(function (c) {
+      if (META.indexOf(c) >= 0 || (LATE_COLS.indexOf(c) >= 0 && !state.has[c])) return false;
+      return JSON.stringify(d[c]) !== JSON.stringify(saved[c]);
+    });
+    if (changed.length) { d.status = "Draft"; d.status_why = "Edited after it was published. Publish to update every view."; }
+  }
+  // A save outside the panel (the deck import): the same rule, precheck, payload, guard and PATCH; the list takes the
+  // row the database returns, and an open panel on that story takes it too.
+  function writeRow(saved, d) {
+    draftRule(saved, d, null);
+    var errs = precheck(d);
+    if (Object.keys(errs).length) return Promise.reject({ words: errs[Object.keys(errs)[0]] });
+    var body = payload(d);
+    return send("PATCH", TABLE_URL + "?id=eq." + encodeURIComponent(saved.id), body).then(function (rows) {
+      var row = Array.isArray(rows) ? rows[0] : rows;
+      if (!row || !row.story_key) row = Object.assign({}, saved, body);
+      state.rows = (state.rows || []).filter(function (r) { return r.story_key !== saved.story_key; }).concat([row]);
+      if (state.sel === row.story_key && !state.isNew) { state.saved = row; state.draft = copy(row); }
+      return row;
+    });
+  }
+
   // ── photos: the private bucket, read with the same headers ──────────────────────────────────────────────────────
   function photoSrc(r) {
     if (!r) return "";
@@ -332,25 +469,68 @@
       render();
     }).catch(function () { /* no picture rather than a broken one */ });
   }
-  function choosePhoto(file) {
-    if (!file) return;
-    if (!PHOTO_TYPES[file.type]) { say("A photo is a PNG, JPEG, WebP or GIF file.", true); render(); return; }
+  function choosePhoto(files) {
+    files = Array.prototype.slice.call(files || []);
+    if (!files.length) return;
+    var bad = files.filter(function (f) { return !PHOTO_TYPES[f.type]; });
+    if (bad.length) { say("A photo is a PNG, JPEG, WebP or GIF file" + (files.length > 1 ? "; " + bad.length + " of the " + files.length + " chosen are not, so none was added." : "."), true); render(); return; }
+    if (files.length > 1) { addFiles(files); return; }
+    var file = files[0];
     var url = window.URL && window.URL.createObjectURL ? window.URL.createObjectURL(file) : "";
     state.pending = { file: file, url: url, name: file.name };
     render();
+  }
+  // One upload into the private bucket, the path the story's own photo takes: stories/<story_key>-<epoch>[-<n>].<ext>.
+  function uploadFile(key, blob, type, n) {
+    var path = "stories/" + key + "-" + Date.now() + (n != null ? "-" + n : "") + "." + PHOTO_TYPES[type];
+    return window.fetch(STORAGE + "/object/" + BUCKET + "/" + encodeURI(path), {
+      method: "POST", headers: headers({ "Content-Type": type, "x-upsert": "false" }), body: blob
+    }).then(function (res) {
+      if (!res.ok) return res.text().then(function (t) { throw new Error("the store answered " + res.status + " " + String(t).slice(0, 120)); });
+      return path;
+    });
+  }
+  function addPhoto(d, path, source) {
+    if (state.has.photos) d.photos = photosOf(d).concat([{ path: path, source: source, added: today() }]);
+    if (!d.photo_path && !d.photo_url) { d.photo_path = path; if (!d.original_path) d.original_path = path; d.frame = copy(FRAME0); }
+  }
+  // Several pictures chosen or dropped at once: each is uploaded and added to the story's additional photos.
+  function addFiles(files) {
+    var d = state.draft;
+    if (!d) return;
+    if (!d.story_key) { state.errs = { story_key: "Give the story a key before its photos." }; render(); return; }
+    if (!state.has.photos) { say("Several photos at once need the database update for additional photos; choose one photo for now.", true); render(); return; }
+    state.busy = true; say("Uploading " + files.length + " photos…"); render();
+    var done = 0;
+    var chain = Promise.resolve();
+    files.forEach(function (f, i) {
+      chain = chain.then(function () {
+        return uploadFile(d.story_key, f, f.type, i + 1).then(function (path) {
+          if (window.URL && window.URL.createObjectURL) state.photos[path] = window.URL.createObjectURL(f);
+          addPhoto(d, path, "Uploaded " + String(f.name || "").slice(0, 80));
+          done++;
+        });
+      });
+    });
+    chain.then(function () {
+      state.busy = false;
+      say("Added " + done + " photos. Save to keep them with the story.");
+      render();
+    }).catch(function (e) {
+      state.busy = false;
+      say("Added " + done + " of " + files.length + " photos before one failed: " + e.message + ". Save to keep the ones added.", true);
+      render();
+    });
   }
   function usePending() {
     var p = state.pending, d = state.draft;
     if (!p || !d) return;
     if (!d.story_key) { state.errs = { story_key: "Give the story a key before its photo." }; render(); return; }
-    var path = "stories/" + d.story_key + "-" + Date.now() + "." + PHOTO_TYPES[p.file.type];
     state.busy = true; say("Uploading the photo…"); render();
-    window.fetch(STORAGE + "/object/" + BUCKET + "/" + encodeURI(path), {
-      method: "POST", headers: headers({ "Content-Type": p.file.type, "x-upsert": "false" }), body: p.file
-    }).then(function (res) {
-      if (!res.ok) return res.text().then(function (t) { throw new Error("the store answered " + res.status + " " + String(t).slice(0, 120)); });
+    uploadFile(d.story_key, p.file, p.file.type, null).then(function (path) {
       state.busy = false;
       state.photos[path] = p.url;
+      if (state.has.photos) d.photos = photosOf(d).concat([{ path: path, source: "Uploaded " + String(p.name || "").slice(0, 80), added: today() }]);
       d.photo_path = path;
       if (!d.original_path) d.original_path = path;
       d.frame = copy(FRAME0);
@@ -360,75 +540,417 @@
     }).catch(function (e) { state.busy = false; say("The photo was not uploaded: " + e.message + ".", true); render(); });
   }
 
+  // ── college logos: stories/logos/<slug>.<ext> in the same bucket, one per college ─────────────────────────────────
+  // logoSlug() is the file name a logo takes, so a folder of logos can be named to match: the college's name with
+  // accents dropped, lower-cased, and every run of other characters a single dash ("Cañada College" reads
+  // canada-college, "Mt. San Antonio College" reads mt-san-antonio-college). The tab tries .png, .jpg, .webp, .svg.
+  function logoSlug(college) { return fold(college).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
+  function logoSrc(college) {
+    var slug = logoSlug(college);
+    if (!slug) return null;
+    var v = state.logos[slug];
+    if (v === undefined) { findLogo(slug); return ""; }
+    return v;
+  }
+  function findLogo(slug) {
+    state.logos[slug] = "";
+    var i = 0;
+    (function next() {
+      if (i >= LOGO_EXTS.length) { state.logos[slug] = null; render(); return; }
+      var path = "stories/logos/" + slug + "." + LOGO_EXTS[i++];
+      window.fetch(STORAGE + "/object/authenticated/" + BUCKET + "/" + encodeURI(path), { headers: headers() }).then(function (res) {
+        if (!res.ok) throw new Error(String(res.status));
+        return res.blob();
+      }).then(function (b) {
+        state.logos[slug] = window.URL && window.URL.createObjectURL ? window.URL.createObjectURL(b) : path;
+        render();
+      }).catch(next);
+    })();
+  }
+  function uploadLogo(file) {
+    var d = state.draft;
+    if (!file || !d || !d.college) return;
+    var ext = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp" }[file.type];
+    if (!ext) { say("A logo is a PNG, JPEG or WebP file.", true); render(); return; }
+    var slug = logoSlug(d.college), path = "stories/logos/" + slug + "." + ext;
+    state.busy = true; say("Uploading " + d.college + "’s logo…"); render();
+    window.fetch(STORAGE + "/object/" + BUCKET + "/" + encodeURI(path), {
+      method: "POST", headers: headers({ "Content-Type": file.type, "x-upsert": "false" }), body: file
+    }).then(function (res) {
+      if (!res.ok) return res.text().then(function (t) { throw new Error("the store answered " + res.status + " " + String(t).slice(0, 120)); });
+      state.busy = false;
+      state.logos[slug] = window.URL && window.URL.createObjectURL ? window.URL.createObjectURL(file) : path;
+      say(d.college + "’s logo is filed for every story from the college.");
+      render();
+    }).catch(function (e) { state.busy = false; say("The logo was not uploaded: " + e.message + ".", true); render(); });
+  }
+
+  // ── the story deck (Sam, 2026-12-13: "upload all the photos from the ppt the same as if I dropped them in as
+  //    additional photos. for some that were zoomed in for our website, i want to use the originals") ─────────────────
+  // A .pptx is a zip. readZip() reads its central directory and inflates an entry with the browser's own
+  // DecompressionStream (method 8) or takes it as stored (method 0): no library, nothing leaves the page.
+  function u16(b, o) { return b[o] | (b[o + 1] << 8); }
+  function u32(b, o) { return (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16)) + b[o + 3] * 16777216; }
+  function readZip(buf) {
+    var b = new Uint8Array(buf), eocd = -1;
+    for (var i = b.length - 22; i >= Math.max(0, b.length - 22 - 65557); i--) {
+      if (u32(b, i) === 0x06054b50) { eocd = i; break; }
+    }
+    if (eocd < 0) throw new Error("this file is not a .pptx (no zip directory)");
+    var count = u16(b, eocd + 10), off = u32(b, eocd + 16), entries = {}, dec = new TextDecoder("utf-8");
+    for (var n = 0; n < count; n++) {
+      if (u32(b, off) !== 0x02014b50) throw new Error("the deck's zip directory is damaged");
+      var method = u16(b, off + 10), csize = u32(b, off + 20), nlen = u16(b, off + 28), xlen = u16(b, off + 30), clen = u16(b, off + 32);
+      var local = u32(b, off + 42), name = dec.decode(b.subarray(off + 46, off + 46 + nlen));
+      entries[name] = { method: method, csize: csize, local: local };
+      off += 46 + nlen + xlen + clen;
+    }
+    function read(name) {
+      var e = entries[name];
+      if (!e) return Promise.resolve(null);
+      var start = e.local + 30 + u16(b, e.local + 26) + u16(b, e.local + 28), raw = b.subarray(start, start + e.csize);
+      if (e.method === 0) return Promise.resolve(raw.slice());
+      if (e.method !== 8) return Promise.reject(new Error(name + " uses a zip method this page cannot read"));
+      if (typeof window.DecompressionStream !== "function") return Promise.reject(new Error("this browser cannot inflate the deck; use a current Chrome, Edge, Firefox or Safari"));
+      var ds = new window.DecompressionStream("deflate-raw"), w = ds.writable.getWriter();
+      w.write(raw); w.close();
+      return new window.Response(ds.readable).arrayBuffer().then(function (ab) { return new Uint8Array(ab); });
+    }
+    function text(name) { return read(name).then(function (x) { return x ? dec.decode(x) : null; }); }
+    return { names: Object.keys(entries), read: read, text: text };
+  }
+  // A picture's size from its header, without drawing it: PNG, JPEG, GIF and WebP. Null when the header is unknown.
+  function imageSize(b) {
+    if (b.length > 24 && b[0] === 0x89 && b[1] === 0x50) return { w: ((b[16] << 24) >>> 0) + (b[17] << 16) + (b[18] << 8) + b[19], h: ((b[20] << 24) >>> 0) + (b[21] << 16) + (b[22] << 8) + b[23] };
+    if (b.length > 10 && b[0] === 0x47 && b[1] === 0x49) return { w: u16(b, 6), h: u16(b, 8) };
+    if (b.length > 30 && b[0] === 0x52 && b[8] === 0x57 && b[12] === 0x56) {
+      var kind = String.fromCharCode(b[12], b[13], b[14], b[15]);
+      if (kind === "VP8 ") return { w: u16(b, 26) & 0x3fff, h: u16(b, 28) & 0x3fff };
+      if (kind === "VP8L") return { w: 1 + (((b[22] & 0x3f) << 8) | b[21]), h: 1 + (((b[24] & 0x0f) << 10) | (b[23] << 2) | ((b[22] & 0xc0) >> 6)) };
+      if (kind === "VP8X") return { w: 1 + (b[24] | (b[25] << 8) | (b[26] << 16)), h: 1 + (b[27] | (b[28] << 8) | (b[29] << 16)) };
+    }
+    if (b.length > 4 && b[0] === 0xff && b[1] === 0xd8) {
+      var o = 2;
+      while (o + 9 < b.length) {
+        if (b[o] !== 0xff) { o++; continue; }
+        var m = b[o + 1];
+        if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return { w: (b[o + 7] << 8) | b[o + 8], h: (b[o + 5] << 8) | b[o + 6] };
+        if (m === 0xd8 || m === 0x01 || (m >= 0xd0 && m <= 0xd7)) { o += 2; continue; }
+        o += 2 + ((b[o + 2] << 8) | b[o + 3]);
+      }
+    }
+    return null;
+  }
+  var MEDIA_TYPES = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp" };
+  function xmlDoc(t) { return new window.DOMParser().parseFromString(t, "application/xml"); }
+  function byTag(node, tag) {
+    var out = node.getElementsByTagName(tag);
+    if (!out.length) out = node.getElementsByTagNameNS("*", tag.split(":").pop());
+    return Array.prototype.slice.call(out);
+  }
+  function resolvePart(base, target) {
+    if (/^\//.test(target)) return target.slice(1);
+    var parts = base.split("/").slice(0, -1).concat(target.split("/")), out = [];
+    parts.forEach(function (p) { if (p === "..") out.pop(); else if (p && p !== ".") out.push(p); });
+    return out.join("/");
+  }
+  // Every slide's words and the pictures placed on it, each picture as the deck stores it (the slide's srcRect crop
+  // is what zoomed it; the stored file is the original).
+  function readDeck(buf) {
+    var z = readZip(buf);
+    var slides = z.names.filter(function (n) { return /^ppt\/slides\/slide\d+\.xml$/.test(n); })
+      .sort(function (a, b) { return parseInt(a.match(/(\d+)\.xml$/)[1], 10) - parseInt(b.match(/(\d+)\.xml$/)[1], 10); });
+    var out = [];
+    return slides.reduce(function (p, name) {
+      return p.then(function () {
+        var n = parseInt(name.match(/(\d+)\.xml$/)[1], 10), relName = "ppt/slides/_rels/slide" + n + ".xml.rels";
+        return Promise.all([z.text(name), z.text(relName)]).then(function (two) {
+          var doc = xmlDoc(two[0] || "<x/>"), rels = {};
+          if (two[1]) byTag(xmlDoc(two[1]), "Relationship").forEach(function (r) { rels[r.getAttribute("Id")] = resolvePart(name, r.getAttribute("Target") || ""); });
+          var text = byTag(doc, "a:t").map(function (t) { return t.textContent; }).join(" ").replace(/\s+/g, " ").trim();
+          var media = [];
+          byTag(doc, "p:pic").forEach(function (pic) {
+            byTag(pic, "a:blip").forEach(function (bl) {
+              var id = bl.getAttribute("r:embed") || bl.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships", "embed");
+              if (id && rels[id] && media.indexOf(rels[id]) < 0) media.push(rels[id]);
+            });
+          });
+          out.push({ n: n, text: text, media: media });
+        });
+      });
+    }, Promise.resolve()).then(function () { return { slides: out, zip: z }; });
+  }
+  // A slide names a story when its words hold the full name as shown, or the first name and last initial
+  // ("Valencia P"); a Jr. or Sr. story also needs its own suffix on the slide. A slide naming two stories is skipped.
+  function nameTests(r) {
+    var name = String(r.display_name || ""), suf = (SUFFIX_RE.exec(name) || [])[1] || "", base = name.replace(SUFFIX_RE, "").trim();
+    var words0 = base.replace(/[.,]/g, " ").split(/\s+/).filter(Boolean), escRe = function (t) { return fold(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); };
+    var tests = [new RegExp("(^|[^a-z0-9])" + escRe(base) + "($|[^a-z0-9])")];
+    if (words0.length > 1) tests.push(new RegExp("(^|[^a-z0-9])" + escRe(words0[0]) + " " + escRe(words0[words0.length - 1].charAt(0))));
+    return { tests: tests, suffix: suf ? new RegExp("(^|[^a-z])" + suf.toLowerCase() + "($|[^a-z])") : null, other: suf };
+  }
+  function matchSlides(slides, rows) {
+    var T = rows.map(function (r) { return { r: r, t: nameTests(r) }; }), anySuffix = /(^|[^a-z])(jr|sr)($|[^a-z])/;
+    var picks = {}, ambiguous = [], unnamed = 0;
+    slides.forEach(function (s) {
+      var text = fold(s.text);
+      var hits = T.filter(function (x) {
+        if (!x.t.tests.some(function (re) { return re.test(text); })) return false;
+        if (x.t.suffix) return x.t.suffix.test(text);
+        return true;
+      });
+      // A story without a suffix loses to its Jr. or Sr. namesake on a slide that names one.
+      if (hits.some(function (x) { return x.t.suffix; })) hits = hits.filter(function (x) { return x.t.suffix || !anySuffix.test(text); });
+      if (!hits.length) { if (s.media.length) unnamed++; return; }
+      if (hits.length > 1) { ambiguous.push({ slide: s.n, names: hits.map(function (x) { return x.r.display_name; }) }); return; }
+      var k = hits[0].r.story_key;
+      picks[k] = picks[k] || [];
+      s.media.forEach(function (m) { if (!picks[k].some(function (p) { return p.media === m; })) picks[k].push({ media: m, slide: s.n }); });
+    });
+    return { picks: picks, ambiguous: ambiguous, unnamed: unnamed };
+  }
+  // Logos and icons repeat across slides; a picture on more than 3 slides, or under 200px on a side, is skipped.
+  function deckFinds(deck, rows) {
+    var seen = {};
+    deck.slides.forEach(function (s) { s.media.forEach(function (m) { seen[m] = (seen[m] || 0) + 1; }); });
+    var m = matchSlides(deck.slides, rows), stories = [], skipped = { repeated: 0, small: 0, kind: 0, already: 0 };
+    var keys = Object.keys(m.picks);
+    return keys.reduce(function (p, key) {
+      return p.then(function () {
+        var row = byKey(key), list = [];
+        var have = photosOf(row).map(function (x) { return String(x.source || ""); });
+        return m.picks[key].reduce(function (q, pk) {
+          return q.then(function () {
+            var ext = String(pk.media.split(".").pop() || "").toLowerCase(), type = MEDIA_TYPES[ext];
+            if (!type) { skipped.kind++; return; }
+            if (seen[pk.media] > 3) { skipped.repeated++; return; }
+            var source = "Story deck, slide " + pk.slide + " (" + pk.media.split("/").pop() + ")";
+            if (have.some(function (h) { return h.indexOf(" (" + pk.media.split("/").pop() + ")") > 0 && h.indexOf("Story deck") === 0; })) { skipped.already++; return; }
+            return deck.zip.read(pk.media).then(function (bytes) {
+              if (!bytes) return;
+              var sz = imageSize(bytes);
+              if (sz && (sz.w < 200 || sz.h < 200)) { skipped.small++; return; }
+              var blob = new window.Blob([bytes], { type: type });
+              list.push({ blob: blob, type: type, source: source, size: sz, on: true,
+                url: window.URL && window.URL.createObjectURL ? window.URL.createObjectURL(blob) : "" });
+            });
+          });
+        }, Promise.resolve()).then(function () { if (list.length) stories.push({ key: key, name: row.display_name, photos: list }); });
+      });
+    }, Promise.resolve()).then(function () {
+      stories.sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
+      return { stories: stories, ambiguous: m.ambiguous, unnamed: m.unnamed, skipped: skipped, slides: deck.slides.length };
+    });
+  }
+  function openDeck(file) {
+    if (!file) return;
+    if (!state.has.photos) { state.deck = { error: "The deck's photos go in a story's additional photos, which open once the database update for them is applied." }; render(); return; }
+    state.deck = { reading: file.name }; render();
+    var rd = file.arrayBuffer ? file.arrayBuffer() : new Promise(function (ok, no) {
+      var f = new window.FileReader(); f.onload = function () { ok(f.result); }; f.onerror = function () { no(f.error); }; f.readAsArrayBuffer(file);
+    });
+    return rd.then(readDeck).then(function (deck) { return deckFinds(deck, state.rows || []); }).then(function (found0) {
+      found0.name = file.name; state.deck = found0; render();
+    }).catch(function (e) { state.deck = { error: "The deck could not be read: " + (e && e.message ? e.message : "unknown") + "." }; render(); });
+  }
+  function deckHtml() {
+    var dk = state.deck, h = '<div class="cst-box cst-deck" role="region" aria-label="Photos from the deck">';
+    if (dk.error) return h + '<p class="cst-msg err" role="alert">' + esc(dk.error) + '</p><button type="button" class="cst-w" data-act="deckclose">Close</button></div>';
+    if (dk.reading) return h + '<p class="cst-msg" role="status">Reading ' + esc(dk.reading) + "…</p></div>";
+    if (dk.report) return h + '<p class="cst-msg" role="status">' + esc(dk.report) + '</p><button type="button" class="cst-w" data-act="deckclose">Close</button></div>';
+    if (!dk.stories) {
+      return h + '<p class="cst-hint">Choose the College CPL Success Stories deck (.pptx). The page reads it here; nothing is uploaded until you press Upload these. Each slide that names a story offers its pictures as the deck stores them, before the slide zoomed them.</p>' +
+        '<div class="cst-acts"><button type="button" class="cst-w" data-act="deckpick">Choose the deck</button><button type="button" class="cst-w" data-act="deckclose">Close</button></div></div>';
+    }
+    var n = dk.stories.reduce(function (a, s) { return a + s.photos.length; }, 0), sk = dk.skipped;
+    h += "<p><strong>" + esc(dk.name) + "</strong>: " + dk.slides + " slides; " + n + " photos for " + dk.stories.length + " stories.</p>" +
+      '<p class="cst-hint">Skipped: ' + sk.small + " under 200 pixels on a side, " + sk.repeated + " repeated on more than 3 slides, " + sk.kind + " not a web picture, " +
+      sk.already + " already added from this deck; " + dk.unnamed + " slides with pictures named no story.</p>";
+    if (dk.ambiguous.length) {
+      h += '<p class="cst-hint">Slides that name more than one story, skipped: ' + dk.ambiguous.map(function (a) { return "slide " + a.slide + " (" + a.names.map(esc).join(", ") + ")"; }).join("; ") + ".</p>";
+    }
+    h += "<ul>" + dk.stories.map(function (s, i) {
+      return "<li><strong>" + esc(s.name) + '</strong><ul class="cst-strip">' + s.photos.map(function (p, j) {
+        var id = "cst-dk-" + i + "-" + j;
+        return '<li><label for="' + id + '">' + (p.url ? '<img src="' + esc(p.url) + '" alt="">' : "") +
+          '<span><input type="checkbox" id="' + id + '" data-deckpick="' + i + "|" + j + '"' + (p.on ? " checked" : "") + "> " + esc(p.source) +
+          (p.size ? ", " + p.size.w + " by " + p.size.h : "") + "</span></label></li>";
+      }).join("") + "</ul></li>";
+    }).join("") + "</ul>";
+    return h + '<div class="cst-acts"><button type="button" class="cst-w" data-act="deckupload"' + (state.busy || !n ? " disabled" : "") + ">Upload these</button>" +
+      '<button type="button" class="cst-w" data-act="deckclose">Cancel</button></div></div>';
+  }
+  // Each picked photo uploads as a dropped one would, joins the story's additional photos, and becomes its photo when
+  // it has none; each story then saves through the same payload, guard and PATCH as the panel's Save.
+  function deckUpload() {
+    var dk = state.deck;
+    if (!dk || !dk.stories || state.busy) return Promise.resolve();
+    state.busy = true; say(""); render();
+    var up = 0, saved = 0, failed = [];
+    return dk.stories.reduce(function (p, s) {
+      return p.then(function () {
+        var picked = s.photos.filter(function (x) { return x.on; }), row = byKey(s.key);
+        if (!picked.length || !row) return;
+        var d = copy(row), added = 0;
+        return picked.reduce(function (q, ph, i) {
+          return q.then(function () {
+            return uploadFile(s.key, ph.blob, ph.type, i + 1).then(function (path) {
+              if (ph.url) state.photos[path] = ph.url;
+              addPhoto(d, path, ph.source); added++; up++;
+            });
+          });
+        }, Promise.resolve()).then(function () {
+          return writeRow(row, d).then(function () { saved++; });
+        }).catch(function (e) {
+          failed.push(s.name + " (" + ((e && (e.words || e.message)) || "failed") + ")");
+          if (added) return writeRow(row, d).then(function () { saved++; }, function () { /* named above */ });
+        });
+      });
+    }, Promise.resolve()).then(function () {
+      state.busy = false;
+      dk.report = "Uploaded " + up + " photos and saved " + saved + " stories." +
+        (failed.length ? " Not finished: " + failed.join("; ") + "." : "") +
+        (dk.ambiguous.length ? " Skipped " + dk.ambiguous.length + " slides that name more than one story." : "");
+      render();
+    });
+  }
+
   // ── rendering ────────────────────────────────────────────────────────────────────────────────────────────────────
+  // The tab's tokens: the mock's palette (Main.dc.html, the Library's and the Commons' CPL/AI look) in the light theme,
+  // and in the dark theme every role mapped onto a First Light dark token, so dark invents no color (commons.js's
+  // TOKENS pattern). The wash itself is the Library's three :root tokens, which carry their own dark values.
+  var DARK = "--cst-ink:var(--text-body); --cst-strong:var(--text-strong); --cst-muted:var(--text-muted); --cst-title:var(--text-strong); " +
+    "--cst-heading:var(--text-strong); --cst-link:var(--cobalt); --cst-link-on:var(--text-strong); --cst-accent:var(--cobalt); " +
+    "--cst-line:var(--border); --cst-field:var(--border-strong); --cst-surface:var(--surface-opaque); --cst-head-bg:var(--surface-subtle); " +
+    "--cst-sel:var(--surface-2); --cst-pill-bg:var(--surface-2); --cst-pill-fg:var(--text-body); --cst-ph-bg:var(--surface-2); --cst-ph-fg:var(--text-strong);";
+  var TOKENS = [
+    "#tab-cpl-stories { --cst-ink:#17243B; --cst-strong:#17243B; --cst-muted:#58677D; --cst-title:#072C66; --cst-heading:#082B61; " +
+      "--cst-link:#0D5BC6; --cst-link-on:#082B61; --cst-accent:#1671D9; --cst-line:#D9E4EF; --cst-field:#A9C8E5; --cst-surface:#FFFFFF; " +
+      "--cst-head-bg:#F5FAFF; --cst-sel:#EAF4FE; --cst-pill-bg:#EAF4FE; --cst-pill-fg:#355A80; --cst-ph-bg:#EAF4FE; --cst-ph-fg:#355A80; " +
+      "--cst-sans:Inter,ui-sans-serif,system-ui,sans-serif; }",
+    ":root[data-theme=\"dark\"] #tab-cpl-stories { " + DARK + " }",
+    "@media (prefers-color-scheme: dark) { :root:not([data-theme=\"light\"]) #tab-cpl-stories { " + DARK + " } }"
+  ].join("\n");
+  var FONT_HREF = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap";
   function ensureCss() {
     if (document.getElementById("cst-css")) return;
+    var tk = document.createElement("style");
+    tk.id = "cst-tokens"; tk.textContent = TOKENS;
+    document.head.appendChild(tk);
+    if (!document.getElementById("cmn-font") && !document.getElementById("cst-font")) {
+      var ln = document.createElement("link"); ln.id = "cst-font"; ln.rel = "stylesheet"; ln.href = FONT_HREF; document.head.appendChild(ln);
+    }
     var st = document.createElement("style");
     st.id = "cst-css";
     st.textContent = [
-      "#" + ROOT_ID + "{color:var(--text-body);}",
-      ".cst-skip{position:absolute;left:-9999px;top:auto;}",
-      ".cst-skip:focus{left:8px;z-index:1200;background:var(--surface-opaque);padding:6px 10px;}",
-      ".cst-head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:12px;}",
-      ".cst-head h2{margin:0;font-family:Georgia,serif;font-weight:400;font-size:clamp(1.6rem,1.2rem + 1.5vw,2.3rem);color:var(--seal-blue-text);}",
-      ".cst-sub{margin:4px 0 0;color:var(--text-muted);font-size:.9rem;max-width:var(--cpl-measure,none);}",
-      ".cst-counts{display:flex;flex-wrap:wrap;gap:16px;margin:0;padding:0;list-style:none;}",
-      ".cst-counts li{font-size:.85rem;color:var(--text-muted);}",
-      ".cst-counts b{display:block;font-size:1.35rem;color:var(--text-strong);}",
+      // The full width (Sam, 2026-12-13: "use full width of the window like all recent views"): the tab drops COBI's
+      // 1400px main column, as commons.js and exhibits.js do, and the wash runs edge to edge.
+      "#tab-cpl-stories .main-container{max-width:none;padding-left:16px;padding-right:16px;}",
+      "#tab-cpl-stories{background-color:var(--lib-page);background-image:linear-gradient(90deg,var(--lib-wash-top) 0%,var(--lib-wash-top) 51%,var(--lib-page) 72%,var(--lib-hero-end) 100%);}",
+      // One sans-serif family on the whole view, the panel included (Sam: "make all fonts on the view the same").
+      "#" + ROOT_ID + ",#" + ROOT_ID + " *{font-family:var(--cst-sans);}",
+      "#" + ROOT_ID + "{color:var(--cst-ink);font-size:15px;line-height:1.5;padding:16px 0 32px;}",
+      ".cst-skip{position:absolute;left:-9999px;top:auto;display:inline-block;min-height:24px;line-height:24px;}",
+      ".cst-skip:focus{left:8px;z-index:1200;background:var(--cst-surface);padding:6px 10px;}",
+      ".cst-head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--cst-line);padding-bottom:16px;}",
+      ".cst-head h2{margin:4px 0 6px;font-weight:600;font-size:clamp(1.6rem,1.2rem + 1.5vw,2.3rem);line-height:1.15;color:var(--cst-title);}",
+      ".cst-sub{margin:4px 0 0;color:var(--cst-muted);font-size:.9rem;max-width:var(--cpl-measure,none);}",
+      ".cst-counts{display:flex;flex-wrap:wrap;gap:20px;margin:0;padding:0;list-style:none;}",
+      ".cst-counts li{font-size:.85rem;color:var(--cst-muted);}",
+      ".cst-counts b{display:block;font-size:1.4rem;color:var(--cst-heading);}",
       ".cst-bar{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:10px 0;}",
-      ".cst-lbl{font-size:.85rem;color:var(--text-muted);}",
-      ".cst-w{font:inherit;font-size:.92rem;color:var(--accent-link);background:none;border:0;padding:0 2px;min-height:24px;line-height:24px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left;}",
-      ".cst-w[aria-pressed='true']{color:var(--text-strong);font-weight:700;text-decoration-thickness:2px;}",
-      ".cst-w:disabled{color:var(--text-muted);cursor:not-allowed;}",
-      "#" + ROOT_ID + " :focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;}",
+      ".cst-find{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:flex-end;padding:12px 0 6px;}",
+      ".cst-find label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:600;color:var(--cst-muted);}",
+      ".cst-find input,.cst-find select{min-height:36px;box-sizing:border-box;border:1px solid var(--cst-field);border-radius:6px;padding:6px 9px;font-size:.92rem;color:var(--cst-strong);background:var(--cst-surface);}",
+      ".cst-find input{width:min(360px,80vw);}",
+      ".cst-find select{max-width:min(360px,80vw);}",
+      ".cst-lbl{font-size:.85rem;color:var(--cst-muted);}",
+      ".cst-w{font:inherit;font-size:.92rem;color:var(--cst-link);background:none;border:0;padding:0 2px;min-height:24px;line-height:24px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left;}",
+      ".cst-w:hover{color:var(--cst-link-on);}",
+      ".cst-w[aria-pressed='true']{color:var(--cst-link-on);font-weight:700;text-decoration-thickness:2px;}",
+      ".cst-w:disabled{color:var(--cst-muted);cursor:not-allowed;}",
+      "#" + ROOT_ID + " :focus-visible{outline:3px solid var(--cst-accent);outline-offset:2px;}",
       ".cst-msg{margin:6px 0;font-size:.92rem;}",
       ".cst-msg.err,.cst-err{color:var(--danger-text);}",
       ".cst-err{display:block;margin:3px 0 0;font-size:.85rem;}",
-      ".cst-box{margin:0 0 12px;padding:12px 14px;border:1px solid var(--border);border-radius:8px;background:var(--surface-opaque);}",
-      ".cst-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px;background:var(--surface-opaque);}",
+      ".cst-box{margin:0 0 14px;padding:14px 16px;border:1px solid var(--cst-line);border-radius:10px;background:var(--cst-surface);}",
+      // The list fits whatever width it has: beside the open panel it sets the path and the date aside, then the
+      // headline and the college, rather than scroll sideways (no horizontal scroll at desktop widths).
+      ".cst-wrap{container-type:inline-size;}",
+      "@container (max-width:900px){.cst-t .cst-k-path,.cst-t .cst-k-updated,.cst-t col.cst-c-path,.cst-t col.cst-c-updated{display:none;}}",
+      "@container (max-width:640px){.cst-t .cst-k-headline,.cst-t .cst-k-college,.cst-t col.cst-c-headline,.cst-t col.cst-c-college{display:none;}}",
+      ".cst-wrap{overflow-x:auto;border:1px solid var(--cst-line);border-radius:10px;background:var(--cst-surface);}",
       ".cst-t{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.92rem;}",
-      ".cst-t th,.cst-t td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--border);overflow-wrap:anywhere;}",
-      ".cst-t th{font-size:.8rem;color:var(--text-muted);font-weight:600;background:var(--surface-subtle);}",
-      ".cst-t tr[aria-current='true'] td{background:var(--surface-2);}",
-      ".cst-thumb{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--surface-2);display:block;}",
-      ".cst-hl{font-family:Georgia,serif;}",
-      ".cst-dim{color:var(--text-muted);font-size:.85rem;}",
-      ".cst-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:0;padding:0;list-style:none;}",
-      ".cst-card{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface-opaque);}",
-      ".cst-card[aria-current='true']{border-color:var(--focus-ring);}",
-      ".cst-card img,.cst-card .cst-noimg{width:100%;height:160px;object-fit:cover;display:block;background:var(--surface-2);}",
-      ".cst-card div{padding:10px 12px 12px;}",
+      ".cst-t th,.cst-t td{text-align:left;vertical-align:middle;padding:8px 10px;border-bottom:1px solid var(--cst-line);overflow-wrap:break-word;hyphens:auto;}",
+      ".cst-t th{font-size:.8rem;color:var(--cst-muted);font-weight:600;background:var(--cst-head-bg);}",
+      ".cst-sort{font:inherit;font-weight:600;color:var(--cst-link);background:none;border:0;padding:0;min-height:24px;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px;}",
+      ".cst-sort:hover{color:var(--cst-link-on);}",
+      "th[aria-sort] .cst-sort{color:var(--cst-link-on);text-decoration-thickness:2px;}",
+      ".cst-t tr[aria-current='true'] td{background:var(--cst-sel);}",
+      ".cst-thumb{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--cst-ph-bg);display:block;}",
+      ".cst-noimg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--cst-ph-bg);color:var(--cst-ph-fg);text-align:center;}",
+      ".cst-noimg .cst-ini{font-weight:700;font-size:1rem;line-height:1;}",
+      ".cst-noimg .cst-nowd{font-size:.68rem;line-height:1.1;}",
+      ".cst-thumb.cst-noimg{width:48px;height:auto;min-height:48px;border-radius:8px;padding:4px 2px;box-sizing:border-box;}",
+      ".cst-pill{display:inline-block;background:var(--cst-pill-bg);color:var(--cst-pill-fg);border-radius:999px;padding:2px 9px;font-size:.78rem;}",
+      ".cst-dim{color:var(--cst-muted);font-size:.85rem;}",
+      ".cst-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin:0;padding:0;list-style:none;}",
+      ".cst-card{border:1px solid var(--cst-line);border-radius:12px;overflow:hidden;background:var(--cst-surface);}",
+      ".cst-card[aria-current='true']{background:var(--cst-sel);border-color:var(--cst-accent);}",
+      ".cst-card img,.cst-card .cst-noimg{width:100%;height:170px;object-fit:cover;display:flex;}",
+      ".cst-card .cst-noimg .cst-ini{font-size:2rem;}",
+      ".cst-card .cst-noimg .cst-nowd{font-size:.85rem;}",
+      ".cst-card>div{padding:10px 12px 12px;}",
       ".cst-main{transition:margin-right .15s ease;}",
       "@media (min-width:900px){#" + ROOT_ID + ".cst-beside .cst-main{margin-right:var(--cst-panel-w,480px);}}",
-      ".cst-panel{position:fixed;right:0;bottom:0;z-index:1000;display:flex;width:min(480px,calc(100vw - 24px));background:var(--surface-opaque);border-left:1px solid var(--border-strong,var(--border));color:var(--text-body);}",
+      ".cst-panel{position:fixed;right:0;bottom:0;z-index:1000;display:flex;width:min(480px,calc(100vw - 24px));background:var(--cst-surface);border-left:1px solid var(--cst-line);color:var(--cst-ink);}",
       ".cst-pgrip{flex:0 0 12px;align-self:stretch;cursor:col-resize;touch-action:none;background:transparent;}",
-      ".cst-pgrip:hover,.cst-pgrip:focus-visible{background:var(--border);}",
+      ".cst-pgrip:hover,.cst-pgrip:focus-visible{background:var(--cst-line);}",
       ".cst-pin{flex:1 1 auto;min-width:0;overflow-y:auto;overscroll-behavior:contain;padding:0 18px 24px 8px;}",
-      ".cst-ptop{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0 10px;background:var(--surface-opaque);border-bottom:1px solid var(--border);}",
-      ".cst-ptop h3{margin:0;font-family:Georgia,serif;font-weight:400;font-size:1.3rem;color:var(--seal-blue-text);overflow-wrap:anywhere;}",
-      ".cst-sec{margin:18px 0 4px;font-size:.95rem;color:var(--seal-blue-text);border-top:1px solid var(--border);padding-top:12px;}",
+      ".cst-ptop{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0 10px;background:var(--cst-surface);border-bottom:1px solid var(--cst-line);}",
+      ".cst-ptop h3{margin:0;font-weight:600;font-size:1.3rem;color:var(--cst-title);overflow-wrap:anywhere;}",
+      ".cst-sec{margin:20px 0 6px;font-size:.95rem;color:var(--cst-heading);border-top:1px solid var(--cst-line);padding-top:14px;}",
       ".cst-f{display:block;margin:10px 0 0;}",
-      ".cst-f>span{display:block;font-size:.8rem;font-weight:600;color:var(--text-muted);margin-bottom:3px;}",
-      ".cst-f input[type=text],.cst-f input[type=date],.cst-f input[type=email],.cst-f input[type=url],.cst-f select,.cst-f textarea{width:100%;box-sizing:border-box;border:1px solid var(--border-strong,var(--border));border-radius:6px;padding:6px 8px;font:inherit;font-size:.92rem;color:var(--text-strong);background:var(--surface-opaque);}",
+      ".cst-f>span{display:block;font-size:.8rem;font-weight:600;color:var(--cst-muted);margin-bottom:4px;}",
+      ".cst-f input[type=text],.cst-f input[type=date],.cst-f input[type=email],.cst-f input[type=url],.cst-f select,.cst-f textarea{width:100%;box-sizing:border-box;border:1px solid var(--cst-field);border-radius:6px;padding:7px 9px;font-size:.92rem;color:var(--cst-strong);background:var(--cst-surface);}",
       ".cst-f textarea{min-height:110px;resize:vertical;line-height:1.45;}",
       ".cst-f input:disabled,.cst-f textarea:disabled{background:var(--surface-2);color:var(--text-muted);cursor:not-allowed;}",
-      ".cst-held{display:block;margin:3px 0 0;font-size:.82rem;color:var(--text-muted);}",
+      ".cst-held{display:block;margin:3px 0 0;font-size:.82rem;color:var(--cst-muted);}",
       ".cst-chk{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:.9rem;}",
-      ".cst-hint{margin:4px 0 0;font-size:.82rem;color:var(--text-muted);}",
+      ".cst-hint{margin:4px 0 0;font-size:.82rem;color:var(--cst-muted);}",
       ".cst-rate{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;}",
-      ".cst-rate button{min-width:36px;min-height:36px;font:inherit;border:1px solid var(--border-strong,var(--border));border-radius:6px;background:var(--surface-opaque);color:var(--text-strong);cursor:pointer;}",
-      ".cst-rate button[aria-pressed='true']{background:var(--seal-blue-text);border-color:var(--seal-blue-text);color:var(--surface-opaque);font-weight:700;}",
-      ".cst-frame{position:relative;width:100%;aspect-ratio:5/3;overflow:hidden;border-radius:8px;background:var(--surface-2);cursor:grab;touch-action:none;margin-top:6px;}",
+      ".cst-rate button{min-width:36px;min-height:36px;font-size:.92rem;border:1px solid var(--cst-field);border-radius:6px;background:var(--cst-surface);color:var(--cst-strong);cursor:pointer;}",
+      ".cst-rate button[aria-pressed='true']{background:var(--cst-link);border-color:var(--cst-link);color:var(--cst-surface);font-weight:700;}",
+      ".cst-frame{position:relative;width:100%;aspect-ratio:5/3;overflow:hidden;border-radius:8px;background:var(--cst-ph-bg);cursor:grab;touch-action:none;margin-top:6px;}",
       ".cst-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;}",
-      ".cst-sig{position:absolute;font-family:Georgia,serif;font-style:italic;font-size:.9rem;color:var(--text-strong);background:var(--surface-opaque);border:1px dashed var(--text-strong);border-radius:999px;padding:2px 10px;}",
+      ".cst-frame .cst-noimg{position:absolute;inset:0;}",
+      ".cst-frame .cst-noimg .cst-ini{font-size:2.4rem;}",
+      ".cst-frame.cst-drop{outline:3px dashed var(--cst-accent);outline-offset:-3px;}",
+      ".cst-sig{position:absolute;font-style:italic;font-size:.9rem;color:var(--cst-strong);background:var(--cst-surface);border:1px dashed var(--cst-strong);border-radius:999px;padding:2px 10px;}",
       ".cst-f input[type=range]{width:100%;}",
-      ".cst-prev{margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;background:var(--surface-subtle);overflow-wrap:anywhere;}",
+      ".cst-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:8px 0 0;padding:0;list-style:none;}",
+      ".cst-strip li{border:1px solid var(--cst-line);border-radius:8px;padding:6px;background:var(--cst-surface);}",
+      ".cst-strip li[aria-current='true']{border-color:var(--cst-accent);background:var(--cst-sel);}",
+      ".cst-strip img,.cst-strip .cst-noimg{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:6px;display:flex;}",
+      ".cst-strip .cst-w{font-size:.82rem;line-height:1.3;}",
+      ".cst-prev{margin-top:8px;border:1px solid var(--cst-line);border-radius:8px;padding:12px;background:linear-gradient(90deg,var(--lib-wash-top) 0%,var(--lib-wash-top) 51%,var(--lib-page) 72%,var(--lib-hero-end) 100%);overflow-wrap:anywhere;}",
       ".cst-prev img{max-width:100%;border-radius:6px;object-fit:cover;}",
-      ".cst-mail{white-space:pre-wrap;font-size:.9rem;line-height:1.5;border:1px solid var(--border);border-radius:8px;padding:12px;background:var(--surface-subtle);}",
+      ".cst-prev .cst-logo{display:block;max-height:40px;max-width:160px;width:auto;height:auto;object-fit:contain;border-radius:0;margin-top:10px;}",
+      ".cst-hl{color:var(--cst-strong);}",
+      ".cst-mail{white-space:pre-wrap;font-size:.9rem;line-height:1.55;border:1px solid var(--cst-line);border-radius:8px;padding:14px;background:var(--cst-head-bg);}",
       ".cst-acts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;}",
       ".cst-look{margin:8px 0 0;padding:6px 10px;border-radius:6px;background:var(--cpl-warn-bg);color:var(--cpl-warn-text);font-size:.88rem;}",
+      ".cst-deck ul{list-style:none;margin:8px 0 0;padding:0;}",
+      ".cst-deck>ul>li{padding:10px 0;border-top:1px solid var(--cst-line);}",
+      ".cst-deck .cst-strip label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--cst-muted);}",
+      ".cst-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}",
       "@media (max-width:899px){.cst-panel{top:0 !important;}}",
-      "@media (max-width:560px){.cst-panel{width:100vw !important;}.cst-pgrip{display:none;}.cst-head{display:block;}.cst-t col.cst-c-hl,.cst-t col.cst-c-units{width:0;}}",
+      // Below 560px the list is one column: each story a block, its sort controls a row of words above.
+      "@media (max-width:560px){.cst-panel{width:100vw !important;}.cst-pgrip{display:none;}.cst-head{display:block;}" +
+        ".cst-t,.cst-t tbody,.cst-t tr,.cst-t td{display:block;width:auto;}.cst-t colgroup{display:none;}" +
+        ".cst-t thead,.cst-t thead tr{display:flex;flex-wrap:wrap;gap:4px 12px;}.cst-t th{display:block;border:0;padding:6px 8px;}" +
+        ".cst-t tbody tr{border-bottom:1px solid var(--cst-line);padding:8px 0;}.cst-t td{border:0;padding:2px 10px;}" +
+        ".cst-t th.cst-nosort{display:none;}}",
       "@media (prefers-reduced-motion:reduce){.cst-main{transition:none;}}"
     ].join("\n");
     document.head.appendChild(st);
@@ -442,16 +964,52 @@
       draft: rows.filter(FILTERS[2][2]).length
     };
   }
-  function shown(rows) {
-    var f = FILTERS.filter(function (x) { return x[0] === state.filter; })[0] || FILTERS[0];
-    return rows.filter(f[2]).sort(function (a, b) {
-      return (b.rating || 0) - (a.rating || 0) || String(a.display_name).localeCompare(String(b.display_name));
+  // The College filter and the search narrow every count and the list; the status buttons narrow the list.
+  var SEARCH_FIELDS = ["display_name", "college", "path", "headline", "short_story", "story", "quote", "agency", "issuer", "story_key"];
+  function matchesFind(r) {
+    if (state.college && fold(r.college) !== fold(state.college)) return false;
+    var q = fold(state.q);
+    if (!q) return true;
+    var hay = fold(SEARCH_FIELDS.map(function (f) { return r[f] || ""; }).join(" "));
+    return q.split(" ").every(function (w) { return hay.indexOf(w) >= 0; });
+  }
+  function found(rows) { return rows.filter(matchesFind); }
+  function sortRows(list) {
+    var s = state.sort;
+    if (!s || !SORTS[s.key]) {
+      return list.sort(function (a, b) {
+        return (b.rating || 0) - (a.rating || 0) || String(a.display_name).localeCompare(String(b.display_name));
+      });
+    }
+    var get = SORTS[s.key], dir = s.dir === "desc" ? -1 : 1;
+    return list.sort(function (a, b) {
+      var x = get(a), y = get(b);
+      if (x === y) return String(a.display_name).localeCompare(String(b.display_name));
+      if (x === null) return 1;  // a blank sorts last either way
+      if (y === null) return -1;
+      if (typeof x === "number" && typeof y === "number") return (x - y) * dir;
+      return String(x).localeCompare(String(y)) * dir;
     });
   }
+  function shown(rows) {
+    var f = FILTERS.filter(function (x) { return x[0] === state.filter; })[0] || FILTERS[0];
+    return sortRows(found(rows).filter(f[2]));
+  }
+  // A story with no picture shows its initials and the words, never a blank (Sam, 2026-12-13: "valencia and a few
+  // other photos are not showing"); a picture that fails to load says so.
+  function placeholder(r, cls, why) {
+    return '<span class="' + (cls ? cls + " " : "") + 'cst-noimg" role="img" aria-label="' + esc((r.display_name || "This story") + ": " + why) + '">' +
+      '<span class="cst-ini" aria-hidden="true">' + esc(initials(r.display_name)) + '</span><span class="cst-nowd" aria-hidden="true">' + esc(why) + "</span></span>";
+  }
+  function picture(r, src, cls, style, alt) {
+    if (!src) return placeholder(r, cls, "No photo yet");
+    if (state.failed[src]) return placeholder(r, cls, "Photo did not load");
+    return '<img' + (cls ? ' class="' + cls + '"' : "") + ' src="' + esc(src) + '" alt="' + esc(alt || "") + '" data-ph="' + esc(r.story_key || "") + '" data-phcls="' + esc(cls || "") + '"' +
+      (style ? ' style="' + style + '"' : "") + ">";
+  }
   function thumb(r, cls) {
-    var src = photoSrc(r);
-    return src ? '<img class="' + cls + '" src="' + esc(src) + '" alt="" style="object-position:' + frameOf(r).dx + "% " + frameOf(r).dy + '%">'
-      : '<span class="' + cls + ' cst-noimg" aria-hidden="true"></span>';
+    var src = photoSrc(r), fr = frameOf(r);
+    return picture(r, src, cls, "object-position:" + fr.dx + "% " + fr.dy + "%;" + sharpFilter(sharpAmount(r)), "");
   }
   function headHtml(rows) {
     var c = rows ? counts(rows) : null;
@@ -461,33 +1019,72 @@
       (c ? '<ul class="cst-counts"><li><b>' + c.total + "</b>stories</li><li><b>" + c.web + "</b>on the MAP website</li><li><b>" +
         c.look + "</b>need a look</li><li><b>" + c.draft + "</b>drafts</li></ul>" : "") + "</div>";
   }
+  // The College filter: every college, alphabetical; a college with stories shows how many. A story whose college is
+  // not on the list is still offered, so no story drops out of reach.
+  function collegeOptions(rows) {
+    var n = {}, names = COLLEGES.slice(), known = {};
+    COLLEGES.forEach(function (c) { known[fold(c)] = c; });
+    rows.forEach(function (r) {
+      var k = fold(r.college);
+      if (!k) return;
+      if (!known[k]) { known[k] = r.college; names.push(r.college); }
+      n[k] = (n[k] || 0) + 1;
+    });
+    names.sort(function (a, b) { return fold(a).localeCompare(fold(b)); });
+    var cur = fold(state.college);
+    return '<option value=""' + (cur ? "" : " selected") + ">All colleges</option>" + names.map(function (c) {
+      var k = fold(c);
+      return '<option value="' + esc(c) + '"' + (k === cur ? " selected" : "") + ">" + esc(c) + (n[k] ? " (" + n[k] + ")" : "") + "</option>";
+    }).join("");
+  }
+  function findHtml(rows) {
+    return '<div class="cst-find" role="search" aria-label="Find stories">' +
+      '<label for="cst-q">Find a story<input type="search" id="cst-q" value="' + esc(state.q) + '" autocomplete="off" aria-describedby="cst-q-hint"></label>' +
+      '<label for="cst-college">College<select id="cst-college">' + collegeOptions(rows) + "</select></label>" +
+      '<span class="cst-dim" id="cst-q-hint">Searches names, colleges, paths, headlines and the stories. Enter opens the first match.</span></div>';
+  }
   function toolbar(rows) {
-    var h = '<div class="cst-bar" role="group" aria-label="Show stories"><span class="cst-lbl">Show</span>';
+    var pool = found(rows);
+    var h = findHtml(rows) + '<div class="cst-bar" role="group" aria-label="Show stories"><span class="cst-lbl">Show</span>';
     FILTERS.forEach(function (f) {
       h += '<button type="button" class="cst-w" data-filter="' + f[0] + '" aria-pressed="' + (state.filter === f[0]) + '">' +
-        esc(f[1]) + " (" + rows.filter(f[2]).length + ")</button>";
+        esc(f[1]) + " (" + pool.filter(f[2]).length + ")</button>";
     });
     h += '</div><div class="cst-bar"><span class="cst-lbl">View as</span>' +
       '<button type="button" class="cst-w" data-view="list" aria-pressed="' + (state.view === "list") + '">List</button>' +
       '<button type="button" class="cst-w" data-view="cards" aria-pressed="' + (state.view === "cards") + '">Cards</button>' +
-      '<button type="button" class="cst-w" data-act="add" aria-expanded="' + state.addOpen + '">Add a story</button></div>';
+      '<button type="button" class="cst-w" data-act="add" aria-expanded="' + state.addOpen + '">Add a story</button>' +
+      '<button type="button" class="cst-w" data-act="deck" aria-expanded="' + !!state.deck + '">Add photos from the deck</button>' +
+      '<input type="file" id="cst-deck-file" hidden accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation"></div>';
     if (state.addOpen) {
       h += '<div class="cst-box" role="region" aria-label="Add a story"><p class="cst-hint">A blank record opens beside the list as a draft. It stays a draft until it has a photo, units, a full story and the student’s permission. Spell the name as the MAP website does first, then the story deck.</p>' +
         '<div class="cst-acts"><button type="button" class="cst-w" data-act="new">Start a new story</button><button type="button" class="cst-w" data-act="add">Close</button></div></div>';
     }
+    if (state.deck) h += deckHtml();
     return h;
+  }
+  var HEADS = [["photo", "Photo", null, "64px"], ["name", "Student", "name", "14%"], ["college", "College", "college", "13%"],
+    ["path", "From and to", "path", "15%"], ["headline", "Headline", null, ""], ["units", "Units", "units", "7%"],
+    ["rating", "Feature (1-5)", "rating", "8%"], ["status", "Status and permission", "status", "15%"], ["updated", "Updated", "updated", "9%"]];
+  function headCell(h) {
+    if (!h[2]) return '<th scope="col" class="cst-nosort cst-k-' + h[0] + '">' + esc(h[1]) + "</th>";
+    var on = state.sort && state.sort.key === h[2], dir = on ? state.sort.dir : null;
+    return '<th scope="col" class="cst-k-' + h[0] + '"' + (on ? ' aria-sort="' + (dir === "desc" ? "descending" : "ascending") + '"' : "") + '>' +
+      '<button type="button" class="cst-sort" data-sort="' + h[2] + '">' + esc(h[1]) +
+      '<span class="cst-vh">' + (on ? (dir === "desc" ? ", sorted high to low; press to sort low to high" : ", sorted low to high; press to sort high to low") : ", press to sort") + "</span></button></th>";
   }
   function listHtml(rows) {
     if (!rows.length) return '<p class="cst-msg" id="cst-list" tabindex="-1">No story matches this filter.</p>';
     var h = '<div class="cst-wrap" role="region" aria-label="Stories" tabindex="0" id="cst-list"><table class="cst-t"><colgroup>' +
-      '<col style="width:64px"><col style="width:22%"><col class="cst-c-hl" style="width:32%"><col class="cst-c-units" style="width:9%"><col style="width:9%"><col style="width:24%"></colgroup>' +
-      '<thead><tr><th scope="col">Photo</th><th scope="col">Student</th><th scope="col">Headline</th><th scope="col">Units</th><th scope="col">Feature (1-5)</th><th scope="col">Status and permission</th></tr></thead><tbody>';
+      HEADS.map(function (x) { return '<col class="cst-c-' + x[0] + '"' + (x[3] ? ' style="width:' + x[3] + '"' : "") + ">"; }).join("") +
+      "</colgroup><thead><tr>" + HEADS.map(headCell).join("") + "</tr></thead><tbody>";
     rows.forEach(function (r) {
       h += '<tr' + (state.sel === r.story_key ? ' aria-current="true"' : "") + "><td>" + thumb(r, "cst-thumb") + "</td>" +
-        '<td><button type="button" class="cst-w" data-open="' + esc(r.story_key) + '">' + esc(r.display_name) + '</button><br><span class="cst-dim">' + esc(r.college) + "</span></td>" +
-        '<td class="cst-hl">' + esc(r.headline) + "</td><td>" + esc(r.units || "") + "</td><td>" + (r.rating ? esc(r.rating) : '<span class="cst-dim">Not rated</span>') + "</td>" +
-        "<td>" + esc(r.status) + '<br><span class="cst-dim">Permission: ' + esc(consentWord(r.consent)) + "</span>" +
-        (r.updated_at ? '<br><span class="cst-dim">' + esc(stamp(r.updated_at)) + "</span>" : "") + "</td></tr>";
+        '<td><button type="button" class="cst-w" data-open="' + esc(r.story_key) + '">' + esc(r.display_name) + "</button></td>" +
+        '<td class="cst-k-college">' + esc(r.college) + '</td><td class="cst-k-path">' + esc(r.path) + '</td><td class="cst-hl cst-k-headline">' + esc(r.headline) + "</td><td>" + esc(r.units || "") + "</td>" +
+        "<td>" + (r.rating ? esc(r.rating) : '<span class="cst-dim">Not rated</span>') + "</td>" +
+        '<td><span class="cst-pill">' + esc(r.status) + '</span><br><span class="cst-dim">Permission: ' + esc(consentWord(r.consent)) + "</span></td>" +
+        '<td class="cst-k-updated"><span class="cst-dim">' + esc(stamp(r.updated_at) || "Not saved") + "</span></td></tr>";
     });
     return h + "</tbody></table></div>";
   }
@@ -497,7 +1094,7 @@
     rows.forEach(function (r) {
       h += '<li class="cst-card"' + (state.sel === r.story_key ? ' aria-current="true"' : "") + ">" + thumb(r, "") +
         '<div><button type="button" class="cst-w" data-open="' + esc(r.story_key) + '">' + esc(r.display_name) + '</button> <span class="cst-dim">' + esc(r.college) + "</span>" +
-        '<p class="cst-hl" style="margin:6px 0">' + esc(r.headline) + '</p><span class="cst-dim">' + esc(r.status) + " · Feature " + (r.rating ? esc(r.rating) : "not rated") + "</span></div></li>";
+        '<p class="cst-hl" style="margin:6px 0">' + esc(r.headline) + '</p><span class="cst-pill">' + esc(r.status) + '</span> <span class="cst-dim">Feature ' + (r.rating ? esc(r.rating) : "not rated") + "</span></div></li>";
     });
     return h + "</ul>";
   }
@@ -525,22 +1122,31 @@
     return '<label class="cst-f" for="cst-fr-' + k + '"><span>' + esc(label) + ': <span data-live="frame.' + k + '">' + val + "%" + "</span></span>" +
       '<input type="range" id="cst-fr-' + k + '" data-f="frame.' + k + '" min="' + min + '" max="' + max + '" value="' + val + '"></label>';
   }
-  function frameStyle(fr) { return "object-position:" + fr.dx + "% " + fr.dy + "%;transform:scale(" + fr.zoom / 100 + ");transform-origin:" + fr.dx + "% " + fr.dy + "%"; }
+  function frameStyle(fr) {
+    return "object-position:" + fr.dx + "% " + fr.dy + "%;transform:scale(" + fr.zoom / 100 + ");transform-origin:" + fr.dx + "% " + fr.dy + "%;" +
+      sharpFilter(Math.max(0, Math.min(100, Math.round(fr.sharpen || 0))));
+  }
+  // The college's logo below the story text (Sam, 2026-12-13: "a checkbox to add or not the smallish college logo").
+  function logoHtml(d) {
+    if (!state.has.show_logo || !d.show_logo) return "";
+    var u = logoSrc(d.college);
+    return u ? '<img class="cst-logo" src="' + esc(u) + '" alt="' + esc(d.college + " logo") + '">' : "";
+  }
   function previewHtml(d) {
-    var src = photoSrc(d), fr = frameOf(d), img = function (h) { return src ? '<img src="' + esc(src) + '" alt="' + esc(d.display_name) + '" style="width:100%;height:' + h + "px;" + frameStyle(fr) + '">' : ""; };
+    var src = photoSrc(d), fr = frameOf(d), logo = logoHtml(d), img = function (h) { return src ? picture(d, src, "", "width:100%;height:" + h + "px;" + frameStyle(fr), d.display_name) : ""; };
     var who = "<strong>" + esc(d.display_name) + "</strong><br><span class=\"cst-dim\">" + esc(caption(d)) + "</span>";
     var w = webOf(d);
     switch (state.preview) {
-      case "short": return who + '<p class="cst-hl">' + esc(shortShown(d)) + "</p>";
-      case "slide": return img(160) + '<p class="cst-dim">My CPL Story · ' + esc(d.path) + '</p><p class="cst-hl" style="font-size:1.2rem">' + esc(d.headline) + "</p>" + who;
-      case "long": return img(180) + "<h4 style=\"margin:8px 0 2px\">" + esc(d.display_name) + '</h4><p class="cst-dim">' + esc(d.path) + " · " + esc(d.college) + "</p><p><strong>" + esc(caption(d)) + "</strong></p><p>" + esc(d.story) + "</p>";
+      case "short": return who + '<p class="cst-hl">' + esc(shortShown(d)) + "</p>" + logo;
+      case "slide": return img(160) + '<p class="cst-dim">My CPL Story · ' + esc(d.path) + '</p><p class="cst-hl" style="font-size:1.2rem">' + esc(d.headline) + "</p>" + who + logo;
+      case "long": return img(180) + "<h4 style=\"margin:8px 0 2px\">" + esc(d.display_name) + '</h4><p class="cst-dim">' + esc(d.path) + " · " + esc(d.college) + "</p><p><strong>" + esc(caption(d)) + "</strong></p><p>" + esc(d.story) + "</p>" + logo;
       case "web": return '<p class="cst-dim">On map.rccd.edu/cplstories today</p><p><strong>' + esc(w.name || "Not on the MAP website yet") + "</strong><br>" + esc(w.path) + "<br><em>" + esc(w.quote) + "</em><br>" + esc(w.college) + "</p>" +
         '<p class="cst-dim">The same card from this record</p><p><strong>' + esc(d.display_name) + "</strong><br>" + esc(d.path) + "<br><em>" + esc(d.quote || d.headline) + "</em><br>" + esc(caption(d)) + "</p>";
-      case "fact": return img(140) + "<p>" + esc(d.path) + '</p><p class="cst-hl">' + esc(d.quote || d.headline) + '</p><p class="cst-dim">' + esc(d.display_name) + " · " + esc(d.college) + "</p>";
+      case "fact": return img(140) + "<p>" + esc(d.path) + '</p><p class="cst-hl">' + esc(d.quote || d.headline) + '</p><p class="cst-dim">' + esc(d.display_name) + " · " + esc(d.college) + "</p>" + logo;
       case "history": return "<p><strong>Where the words came from.</strong> " + esc(d.source || "Not recorded") + "</p><p><strong>Status.</strong> " + esc(d.status) + ": " + esc(d.status_why || "no reason given") + "</p>" +
         "<p><strong>Permission.</strong> " + esc(consentWord(d.consent)) + (d.consent_date ? ", " + esc(d.consent_date) : "") + "</p><p><strong>Last saved.</strong> " + esc(stamp(d.updated_at) || "not saved yet") + (d.updated_by ? " by " + esc(d.updated_by) : "") +
         '. Each save files the record as it was in the story’s history table.</p>';
-      default: return '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center"><div>' + who + '<p class="cst-hl">' + esc(shortShown(d)) + "</p></div><div>" + img(150) + "</div></div>";
+      default: return '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center"><div>' + who + '<p class="cst-hl">' + esc(shortShown(d)) + "</p>" + logo + "</div><div>" + img(150) + "</div></div>";
     }
   }
   function mailText(d) {
@@ -596,19 +1202,42 @@
       field("Long story (story page and long-form slide)", "story", d.story, { area: true,
         hint: String(d.story || "").length + " characters. The slide fits about 600. A story stays as written until someone presses Generate." });
 
-    h += '<h4 class="cst-sec">Photo</h4><p class="cst-hint">Drag the photo to move it, or use the sliders; zoom crops in. The original stays as uploaded.</p>' +
-      '<div class="cst-frame" id="cst-frame" aria-hidden="true">' + (src ? '<img id="cst-frame-img" src="' + esc(src) + '" alt="" style="' + frameStyle(fr) + '">' : "") +
-      '<span class="cst-sig" id="cst-sig" style="left:' + fr.sigX + "%;bottom:" + fr.sigY + '%">My CPL Story</span></div>' +
-      (src ? "" : '<p class="cst-hint">No photo yet.</p>') +
+    var sharp = Math.max(0, Math.min(100, Math.round(fr.sharpen || 0)));
+    h += '<h4 class="cst-sec">Photo</h4><p class="cst-hint">Drag the photo to move it, or use the sliders; zoom crops in. Drop one or more pictures on it to add them. The original stays as uploaded.</p>' +
+      '<div class="cst-frame" id="cst-frame">' + (src ? picture(d, src, "", frameStyle(fr), "").replace("<img", '<img id="cst-frame-img"') : placeholder(d, "", "No photo yet")) +
+      '<span class="cst-sig" id="cst-sig" aria-hidden="true" style="left:' + fr.sigX + "%;bottom:" + fr.sigY + '%">My CPL Story</span></div>' +
       range("Left to right", "dx", fr.dx, 0, 100) + range("Top to bottom, desktop hero and cards", "dy", fr.dy, 0, 100) +
       range("Top to bottom, phone band", "py", fr.py, 0, 100) + range("Zoom (crop)", "zoom", fr.zoom, 100, 250) +
       range("Signature from the left", "sigX", fr.sigX, 0, 56) + range("Signature from the bottom", "sigY", fr.sigY, 0, 85) +
-      '<button type="button" class="cst-w" data-act="sigreset">Put the signature back in the corner</button>';
+      '<div class="cst-acts"><button type="button" class="cst-w" data-act="sigreset">Put the signature back in the corner</button>' +
+      '<button type="button" class="cst-w" data-act="sharpen" aria-expanded="' + !!state.sharpOpen + '" aria-controls="cst-sharp-box">Sharpen' + (sharp ? " (" + sharp + ")" : "") + "</button></div>";
+    if (state.sharpOpen) {
+      h += '<div id="cst-sharp-box"><label class="cst-f" for="cst-fr-sharpen"><span>Sharpen: <span data-live="frame.sharpen">' + sharp + "</span> of 100</span>" +
+        '<input type="range" id="cst-fr-sharpen" data-f="frame.sharpen" min="0" max="100" step="1" value="' + sharp + '"></label>' +
+        '<p class="cst-hint">Sharpening is drawn over the picture wherever the story shows. The stored photo never changes; 0 turns it off.</p></div>';
+    }
     if (d.original_path) {
       h += '<p class="cst-hint">Original kept as uploaded: ' + esc(d.original_path) + ". " +
         (d.photo_path !== d.original_path ? '<button type="button" class="cst-w" data-act="original">Go back to the original</button>' : "Framing never changes it.") + "</p>";
     }
-    h += '<label class="cst-f" for="cst-file"><span>Upload a new photo (PNG, JPEG, WebP or GIF)</span><input type="file" id="cst-file" accept="image/png,image/jpeg,image/webp,image/gif"></label>';
+    // Additional photos (Sam, 2026-12-13): every picture on file for the story, the deck's included.
+    if (state.has.photos) {
+      var more = photosOf(d);
+      h += '<h4 class="cst-sec" id="cst-more-h">Additional photos (' + more.length + ")</h4>";
+      if (!more.length) h += '<p class="cst-hint">None yet. Choose or drop several pictures here, or add them from the deck.</p>';
+      else {
+        h += '<ul class="cst-strip" aria-labelledby="cst-more-h">' + more.map(function (p, i) {
+          var u = state.photos[p.path] || (fetchPhoto(p.path), ""), cur = p.path === d.photo_path;
+          return "<li" + (cur ? ' aria-current="true"' : "") + ">" + picture(d, u, "", "", "Additional photo " + (i + 1)) +
+            '<span class="cst-dim">' + esc(p.source || "Uploaded") + "</span><br>" +
+            (cur ? '<span class="cst-dim">The story’s photo now</span>' : '<button type="button" class="cst-w" data-usephoto="' + i + '">Use as the story’s photo</button>') +
+            '<br><button type="button" class="cst-w" data-rmphoto="' + i + '">Remove from this story</button></li>';
+        }).join("") + "</ul><p class=\"cst-hint\">Remove takes a picture off this story only; the stored file stays.</p>";
+      }
+    } else {
+      h += '<p class="cst-hint">Additional photos open once the database update for them is applied.</p>';
+    }
+    h += '<label class="cst-f" for="cst-file"><span>Upload photos (PNG, JPEG, WebP or GIF; choose several to add them all)</span><input type="file" id="cst-file" multiple accept="image/png,image/jpeg,image/webp,image/gif"></label>';
     if (state.pending) {
       h += '<div class="cst-box"><strong>Use this new photo?</strong><p class="cst-hint">' + esc(state.pending.name) + '</p>' +
         (state.pending.url ? '<img src="' + esc(state.pending.url) + '" alt="The new photo" style="width:100%;aspect-ratio:5/3;object-fit:cover;border-radius:6px">' : "") +
@@ -616,6 +1245,22 @@
         '<button type="button" class="cst-w" data-act="droppending">Keep the current one</button></div></div>';
     }
     h += field("Picture already on the MAP website (https address, shown when there is no upload)", "photo_url", d.photo_url, { type: "url" });
+    h += '<h4 class="cst-sec">College logo</h4>';
+    if (state.has.show_logo) {
+      var lg = logoSrc(d.college);
+      h += '<label class="cst-chk"><input type="checkbox" id="cst-f-show_logo" data-f="show_logo"' + (d.show_logo ? " checked" : "") + "> Show the college logo below the story</label>";
+      if (!d.college) h += '<p class="cst-hint">Give the story its college first.</p>';
+      else if (lg) h += '<p class="cst-hint">' + esc(d.college) + '’s logo is on file.</p><img class="cst-logo" src="' + esc(lg) + '" alt="' + esc(d.college + " logo") + '" style="max-height:40px;max-width:160px">';
+      else if (lg === "") h += '<p class="cst-hint" role="status">Looking for ' + esc(d.college) + "’s logo…</p>";
+      else {
+        h += '<p class="cst-hint" id="cst-nologo">No logo for this college yet.</p>' +
+          '<button type="button" class="cst-w" data-act="logo" aria-describedby="cst-nologo">Add this college’s logo</button>' +
+          '<input type="file" id="cst-logo-file" hidden accept="image/png,image/jpeg,image/webp">' +
+          '<p class="cst-hint">PNG, JPEG or WebP, filed once for every story from ' + esc(d.college) + " as " + esc("stories/logos/" + logoSlug(d.college)) + ".</p>";
+      }
+    } else {
+      h += '<p class="cst-hint">The logo choice opens once the database update for it is applied.</p>';
+    }
 
     h += '<h4 class="cst-sec">Permission and media release</h4>' + select("Student agreed we may share the story", "consent", d.consent, CONSENTS) +
       field("Date", "consent_date", d.consent_date, { type: "date" }) + heldField("Student's email", "cst-held-email", "email") +
@@ -648,7 +1293,8 @@
     if (!root) return;
     ensureCss();
     root.style.cssText = "";
-    var focusId = document.activeElement && root.contains(document.activeElement) ? document.activeElement.id : null;
+    var ae = document.activeElement, focusId = ae && root.contains(ae) ? ae.id : null, caret = null;
+    try { if (focusId && (ae.type === "search" || ae.type === "text")) caret = [ae.selectionStart, ae.selectionEnd]; } catch (e) { caret = null; }
     var pin = document.getElementById("cst-pin"), scroll = pin ? pin.scrollTop : 0;
     if (!unlocked()) {
       state.sel = null; state.draft = null;
@@ -671,7 +1317,10 @@
     layout(root);
     var p2 = document.getElementById("cst-pin");
     if (p2) p2.scrollTop = scroll;
-    if (focusId) { var again = document.getElementById(focusId); if (again && again.focus) again.focus(); }
+    if (focusId) {
+      var again = document.getElementById(focusId);
+      if (again && again.focus) { again.focus(); if (caret && again.setSelectionRange) try { again.setSelectionRange(caret[0], caret[1]); } catch (e) { /* not a text box */ } }
+    }
   }
 
   // ── the sidebar beside the view (commons_subjects.js's rule): the view gives up the panel's width, a resize stops
@@ -712,14 +1361,22 @@
   }
 
   // ── actions ──────────────────────────────────────────────────────────────────────────────────────────────────────
-  function openStory(key, fromAddress) {
+  function openStory(key, fromAddress, keepFocus) {
     var r = byKey(key);
     if (!r) return;
+    if (state.sel === key && state.draft) return;
     state.sel = key; state.saved = r; state.draft = copy(r); state.isNew = false; state.errs = {}; state.msg = "";
     state.mail = false; state.pending = null; state.copied = ""; state.lookNew = "";
     if (!fromAddress) writeAddress();
     render();
-    var t = document.getElementById("cst-ptitle"); if (t && t.focus && !fromAddress) t.focus();
+    var t = document.getElementById("cst-ptitle"); if (t && t.focus && !fromAddress && !keepFocus) t.focus();
+  }
+  // The search box: Enter opens the first match; a search down to one story opens it beside the list.
+  function onFind(enter) {
+    var list = state.rows ? shown(state.rows) : [];
+    if (!fold(state.q)) return;
+    if (enter && list.length) openStory(list[0].story_key, false, false);
+    else if (list.length === 1) openStory(list[0].story_key, false, true);
   }
   function startNew() {
     state.sel = "__new"; state.saved = null; state.draft = blank(); state.isNew = true; state.errs = {}; state.msg = "";
@@ -762,7 +1419,7 @@
       var fr = frameOf(d), img = document.getElementById("cst-frame-img"), sig = document.getElementById("cst-sig"), lab = document.querySelector('[data-live="' + f + '"]');
       if (img) img.setAttribute("style", frameStyle(fr));
       if (sig) { sig.style.left = fr.sigX + "%"; sig.style.bottom = fr.sigY + "%"; }
-      if (lab) lab.textContent = fr[f.slice(6)] + "%";
+      if (lab) lab.textContent = Math.round(fr[f.slice(6)]) + (f === "frame.sharpen" ? "" : "%");
     }
     if (f === "full_story") { var h = document.querySelector('[data-live="full_story"]'); if (h) h.textContent = words(d.full_story) + " of 250 words" + (words(d.full_story) > 250 ? ". Over the limit: trim it before generating." : "."); }
     if (f === "story") { var s = document.querySelector('[data-live="story"]'); if (s) s.textContent = String(d.story || "").length + " characters. The slide fits about 600. A story stays as written until someone presses Generate."; }
@@ -787,6 +1444,12 @@
       case "sigreset": var fr = frameOf(d); fr.sigX = 5; fr.sigY = 4; d.frame = fr; render(); return;
       case "original": d.photo_path = d.original_path; d.frame = copy(FRAME0); render(); return;
       case "usephoto": usePending(); return;
+      case "sharpen": state.sharpOpen = !state.sharpOpen; render(); var sl = document.getElementById("cst-fr-sharpen"); if (sl && state.sharpOpen) sl.focus(); return;
+      case "logo": var lf = document.getElementById("cst-logo-file"); if (lf) lf.click(); return;
+      case "deck": if (state.deck) { state.deck = null; render(); return; } state.deck = {}; render(); return;
+      case "deckpick": var df = document.getElementById("cst-deck-file"); if (df) df.click(); return;
+      case "deckclose": state.deck = null; render(); return;
+      case "deckupload": deckUpload(); return;
       case "droppending": state.pending = null; render(); return;
       case "look":
         var inp = document.getElementById("cst-look-new"), n = String(inp ? inp.value : "").trim();
@@ -813,6 +1476,24 @@
       var t = e.target && e.target.closest ? e.target.closest("button") : null;
       if (!t || !root.contains(t) || t.disabled) return;
       if (t.hasAttribute("data-filter")) { state.filter = t.getAttribute("data-filter"); render(); return; }
+      if (t.hasAttribute("data-sort")) {
+        var key = t.getAttribute("data-sort"), cur = state.sort;
+        state.sort = { key: key, dir: cur && cur.key === key && cur.dir === "asc" ? "desc" : "asc" };
+        render();
+        var again = document.querySelector('[data-sort="' + key + '"]'); if (again && again.focus) again.focus();
+        return;
+      }
+      if (t.hasAttribute("data-usephoto")) {
+        var ph = photosOf(state.draft)[parseInt(t.getAttribute("data-usephoto"), 10)];
+        if (ph) { state.draft.photo_path = ph.path; if (!state.draft.original_path) state.draft.original_path = ph.path; state.draft.frame = copy(FRAME0); say("This photo is the story’s photo now. Save to keep it."); render(); }
+        return;
+      }
+      if (t.hasAttribute("data-rmphoto")) {
+        var ix = parseInt(t.getAttribute("data-rmphoto"), 10);
+        state.draft.photos = photosOf(state.draft).filter(function (x, j) { return j !== ix; });
+        say("Taken off this story; the stored file stays. Save to keep the change."); render();
+        return;
+      }
       if (t.hasAttribute("data-view")) { state.view = t.getAttribute("data-view"); writeAddress(); render(); return; }
       if (t.hasAttribute("data-open")) { openStory(t.getAttribute("data-open")); return; }
       if (t.hasAttribute("data-rate")) { var n = parseInt(t.getAttribute("data-rate"), 10); state.draft.rating = n || null; render(); return; }
@@ -823,15 +1504,49 @@
     root.addEventListener("input", function (e) {
       var el = e.target;
       if (el && el.id === "cst-look-new") { state.lookNew = el.value; return; }
+      if (el && el.id === "cst-q") { state.q = el.value; render(); onFind(false); return; }
       if (el && el.hasAttribute && el.hasAttribute("data-f") && el.type !== "checkbox" && el.tagName !== "SELECT") onField(el, true);
     });
     root.addEventListener("change", function (e) {
       var el = e.target;
       if (!el) return;
-      if (el.id === "cst-file") { choosePhoto(el.files && el.files[0]); return; }
+      if (el.id === "cst-file") { choosePhoto(el.files); return; }
+      if (el.id === "cst-college") { state.college = el.value; render(); return; }
+      if (el.id === "cst-deck-file") { openDeck(el.files && el.files[0]); return; }
+      if (el.id === "cst-logo-file") { uploadLogo(el.files && el.files[0]); return; }
+      if (el.hasAttribute && el.hasAttribute("data-deckpick")) {
+        var ij = el.getAttribute("data-deckpick").split("|"), dk = state.deck;
+        if (dk && dk.stories && dk.stories[+ij[0]]) dk.stories[+ij[0]].photos[+ij[1]].on = !!el.checked;
+        render(); return;
+      }
       if (el.hasAttribute && el.hasAttribute("data-f") && (el.type === "checkbox" || el.tagName === "SELECT")) onField(el, false);
     });
+    // A picture that fails to load says so instead of showing a broken image (the error event does not bubble).
+    root.addEventListener("error", function (e) {
+      var im = e.target;
+      if (!im || im.tagName !== "IMG" || !im.hasAttribute("data-ph")) return;
+      var src = im.getAttribute("src");
+      if (src) state.failed[src] = true;
+      var r = byKey(im.getAttribute("data-ph")) || state.draft || {};
+      var span = document.createElement("span");
+      span.innerHTML = placeholder(r, im.getAttribute("data-phcls") || "", "Photo did not load");
+      if (im.parentNode) im.parentNode.replaceChild(span.firstChild, im);
+    }, true);
+    // Drop one or more pictures on the panel's photo: one asks first, as Upload does; several are all added.
+    root.addEventListener("dragover", function (e) {
+      var fr = e.target && e.target.closest ? e.target.closest("#cst-frame") : null;
+      if (!fr) return;
+      e.preventDefault(); fr.classList.add("cst-drop");
+    });
+    root.addEventListener("dragleave", function (e) { var fr = e.target && e.target.closest ? e.target.closest("#cst-frame") : null; if (fr) fr.classList.remove("cst-drop"); });
+    root.addEventListener("drop", function (e) {
+      var fr = e.target && e.target.closest ? e.target.closest("#cst-frame") : null;
+      if (!fr) return;
+      e.preventDefault(); fr.classList.remove("cst-drop");
+      choosePhoto(e.dataTransfer && e.dataTransfer.files);
+    });
     root.addEventListener("keydown", function (e) {
+      if (e.target && e.target.id === "cst-q" && e.key === "Enter") { e.preventDefault(); onFind(true); return; }
       if (e.target && e.target.id === "cst-grip") {
         var now = state.panelW || 480;
         if (e.key === "ArrowLeft") setWidth(now + PANEL_STEP);
@@ -872,6 +1587,7 @@
   function visit() {
     var a = arrivalParts() || [];
     state.filter = "all"; state.addOpen = false; state.msg = "";
+    state.sort = null; state.college = ""; state.q = ""; state.deck = null; state.sharpOpen = false;
     state.sel = null; state.draft = null; state.saved = null; state.isNew = false; state.pending = null; state.mail = false;
     state.view = a[0] === "cards" ? "cards" : "list";
     state.arriveKey = a[0] === "story" && a[1] ? a[1] : null;
@@ -895,6 +1611,9 @@
 
   window.CPL_STORIES_TAB = {
     activate: activate, render: render, load: load, _state: state,
-    _payload: payload, _guard: guard, _precheck: precheck, _fullSurname: fullSurname, _refusal: refusal, _condense: condense, _address: address, _heldKeys: HELD_KEYS
+    _payload: payload, _guard: guard, _precheck: precheck, _fullSurname: fullSurname, _refusal: refusal, _condense: condense, _address: address, _heldKeys: HELD_KEYS,
+    // logoSlug names the logo files: stories/logos/<logoSlug(college)>.png (or .jpg, .webp, .svg).
+    logoSlug: logoSlug, _logoSlug: logoSlug, _colleges: COLLEGES, _readDeck: readDeck, _matchSlides: matchSlides, _imageSize: imageSize,
+    _sharpFilter: sharpFilter, _initials: initials
   };
 })();
