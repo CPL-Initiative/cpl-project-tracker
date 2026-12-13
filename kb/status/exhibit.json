@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 794,
-  "moniker": "SkyWren",
+  "session": 803,
+  "moniker": "SkyAvocet",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_795_handoff.md",
+  "handoff": "docs/session_804_handoff.md",
   "calls": [
     {
       "title": "Correct seven triage titles?",
@@ -87,13 +87,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-11T16:46:15Z",
+  "written_at": "2026-12-13T16:19:18Z",
   "project": "exhibit",
   "next_step": {
-    "title": "Sam's Another look rulings",
-    "text": "Pull request 4598 writes his 12 rulings, the Agriculture Safety credential and the ESL Foundations sweep rule; after it merges, give the Agriculture Safety test exception an end date or remove it."
+    "title": "Load the credentials with no common subject",
+    "text": "As of December 13, 29 credentials have no common subject, and Sam ruled one for each that day (Carpentry 16, HVAC 6, Drafting 3, Construction 3, Environmental Science 1). After the pull request on claude/exhibits-nosubj-dec13 merges, run the load in preview, then on, and read the rows live; the next nightly run should leave none without a subject."
   },
   "changes": [
+    {
+      "at": "2026-12-13T16:20:00Z",
+      "text": "Sam's session 803: Sam's December 13 rulings for the 29 credentials with no common subject are being filed as nosubj_2026-12-13, with the course prefix fix that left them unplaced."
+    },
     {
       "at": "2026-12-11T16:45:00Z",
       "text": "Sam's session 794: Pull request 4597 writes the classifier's counts on every run, and 4598 carries Sam's December 10 Another look rulings; both are cleared and wait on their tests."

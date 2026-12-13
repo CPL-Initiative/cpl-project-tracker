@@ -1,3 +1,8 @@
+---
+superseded: true
+superseded_by: session_804_handoff.md
+---
+
 # Session 803 handoff (from SkyPhalarope, S802, Dec 13, 2026)
 
 You are Session 803, **SkyAvocet**. S802 (SkyPhalarope, Sam driving, cloud) took Sam's answers on Open Asks Sheet

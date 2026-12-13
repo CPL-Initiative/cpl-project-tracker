@@ -54,13 +54,13 @@ cpl-chat's stable prompt; row cb226a48 is **off** (S492, supabase-migrate run 40
 The four corrections stand. **Deployed** from main 715788ca at 19:08Z (cpl-chat-deploy run 40383727809). The smoke after the
 switch-off (run 40396104138) passed 7y and 7z: Sierra expands MAP from the built-in rule alone. Note the column limit:
 `sierra_guidance.note` holds 300 characters (`sierra_guidance_note_len`), which failed one migrate run.
-**NEXT:** the same smoke failed 7q once: Sierra wrote *"an inactive COCI record"* though the prompt says *the catalog data*
-(Sam, 2026-09-18). 7q passed in run 373 and in #2476's branch smoke the same hour, so it reads as a slip; if it recurs, find
-where record text carries "COCI" into the program-course block and say it in her words before it reaches her.
-**NEXT (S802, 2026-12-13): the COCI slip recurs, now on 7v.** The cpl-chat deploy smoke failed 7v twice (Sierra said
-"COCI" in a follow-up): run 48368410611 (2026-12-09) and run 49045048248 (2026-12-13, the deploy of #4688's long-document
-split, unrelated to it). Two recurrences make it a real fault: find where record text carries "COCI" into the follow-up
-context and say it in her words before it reaches her; then a fresh smoke.
+**COCI in Sierra's answers (S802 to S803, 2026-12-13).** Smoke 7q slipped once (2026-10-26); 7v failed twice (runs
+48368410611, 49045048248); after #4697's deploy (run 49130355360, dispatched by Sam) 7v passed and mode 17 (Norco Quick
+Adopt) failed. Two causes: the visitor's own words echoed (below), and a library page's own text (#4716, below).
+**NEXT:** #4716 (high-risk, a Sierra Edge Function; COBIx No blockers on `1f5d3c1d`) merges; Sam or COBIx dispatches
+`cpl-chat-deploy.yml` (sessions have not); smoke 7v and 17 green twice closes this. **NEXT:** the public
+`library/cpl-opportunity` page itself says "COCI programs" to visitors; reword it. Lesson:
+[`my_cpl_stories_lessons`](../../my_cpl_stories_lessons.md), *S803*, lesson 3.
 **FOUND (S803, 2026-12-13):** no record text carried it. The visitor's own follow-up says *"COCI and the MIS program and
 course dataset"*, and run 49045048248's answer echoed it while denying it: *"I don't have access to a system called "COCI"
 or "MIS" by name"*, then answered from the catalog. The offerings rule now says that when the visitor names that system or

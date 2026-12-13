@@ -15,7 +15,7 @@ related:
 
 Workstream scratchpads. A dated section is appended at every checkpoint.
 
-96 document(s).
+97 document(s).
 
 | Title | File | Created | Updated |
 |---|---|---|---|
@@ -76,6 +76,7 @@ Workstream scratchpads. A dated section is appended at every checkpoint.
 | [MAP Custom Reports (3 new) — wiring, reconciliation & lessons](../map_custom_reports_lessons.md) | `map_custom_reports_lessons.md` | 2026-08-19 |  |
 | [MAP Users — lessons](../map_users_lessons.md) | `map_users_lessons.md` | 2026-08-05 |  |
 | [Mission Control + CO-Platform Strategy — lessons](../mission_control_lessons.md) | `mission_control_lessons.md` | 2026-06-29 |  |
+| [My CPL Stories — Decisions & Lessons](../my_cpl_stories_lessons.md) | `my_cpl_stories_lessons.md` | 2026-12-13 | 2026-12-13 |
 | [Noncredit & Learning-Partner CPL — workstream lessons](../noncredit_cpl_lessons.md) | `noncredit_cpl_lessons.md` | 2026-08-05 | 2026-12-05 |
 | [Obsidian vault hygiene — lessons](../obsidian_vault_hygiene_lessons.md) | `obsidian_vault_hygiene_lessons.md` | 2026-08-28 | 2026-08-28 |
 | [OpenClassrooms Digital Marketer → CCC CPL crosswalk — lessons](../openclassrooms_crosswalk_lessons.md) | `openclassrooms_crosswalk_lessons.md` | 2026-09-29 |  |
