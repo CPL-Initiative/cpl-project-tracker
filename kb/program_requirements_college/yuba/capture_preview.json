@@ -1,0 +1,2136 @@
+{
+ "college": "Yuba College",
+ "catalog_url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf",
+ "platform": "pdf",
+ "catalog_year": "2026-2027",
+ "programs": 104,
+ "with_closed_list": 94,
+ "started": "2026-12-13T12:31:41Z",
+ "pdf": {
+  "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf",
+  "access": "ok",
+  "status": 200,
+  "bytes": 21614245,
+  "pages_total": 198,
+  "error": null,
+  "chars_total": 1083231,
+  "pypdf_accepted": 94,
+  "sample": [
+   "p60: 'YUBA COLLEGE CATALOG 2026/2027\\n60\\nART \\nASSOCIATE IN ARTS\\nArt surrounds us every minute of each day. The AA in Art program \\ndevelops a student’s creative ability, independent thinking, and \\npotential to become a visual thinker and effective '",
+   "p119: 'YUBA COLLEGE CATALOG 2026/2027\\n119\\n(CONT’D ON NEXT PAGE)\\nGEOG-6 3 UNITS\\nIntroduction to Weather and Climate\\nTRANSFERABLE TO CSU AND UC\\nC-ID: GEOG 130\\n54 LECTURE HOURS\\nIntroduction to the Earth’s atmosphere: topics include atmospheric \\nstruc'"
+  ],
+  "extractor": "pypdf",
+  "numbers_after": {
+   "after": 0,
+   "before": 0,
+   "after_mode": false,
+   "gated": false,
+   "read": "heading"
+  },
+  "pinned": {
+   "37946": {
+    "page": 146,
+    "bound": true,
+    "through": 148,
+    "until_page": 148
+   }
+  },
+  "picks": [
+   {
+    "control_number": "07001",
+    "pages": [
+     57,
+     58,
+     59
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 57] YUBA COLLEGE CATALOG 2026/2027 57 (CONT’D FROM PREVIOUS PAGE) skills needed to develop and manage a profitable, environmentally sound and community-based small farm or agricultural business. Students use their"
+   },
+   {
+    "control_number": "07002",
+    "pages": [
+     170,
+     171,
+     172,
+     173
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 170] (A.S.) Degree in Veterinary Technology. Yuba College also offers a Certificate of Achievement in Veterinary Assisting and Animal Care. Details about each degree can be found below. Interested individuals ca"
+   },
+   {
+    "control_number": "07007",
+    "pages": [
+     77,
+     78,
+     79,
+     80
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 77] YUBA COLLEGE CATALOG 2026/2027 77 (CONT’D ON NEXT PAGE) BIOL-34 1 UNIT Active Anatomy TRANSFERABLE TO CSU 18 LECTURE HOURS Active Anatomy is designed to supplement BIOL 4 Human Anatomy. This is done primarily"
+   },
+   {
+    "control_number": "07014",
+    "pages": [
+     86,
+     87,
+     88
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 86] The AS Degree in Computer Science supports students transferring to CSU, UC and Private Institutions where course requirements do not align directly with the AS-T in Computer Science degree. The primary goal "
+   },
+   {
+    "control_number": "07023",
+    "pages": [
+     68,
+     69,
+     70,
+     71
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 68] YUBA COLLEGE CATALOG 2026/2027 68 AUTOMOTIVE TECHNOLOGY ASSOCIATE IN SCIENCE The Automotive Technology Degree prepares students with the knowledge and skills necessary to become skilled automotive technician"
+   },
+   {
+    "control_number": "07027",
+    "pages": [
+     175,
+     176,
+     177
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 0.923,
+    "opens": "[page 175] YUBA COLLEGE CATALOG 2026/2027 175 clinical pathology, and treatment of animals. Lectures demonstrate the importance of proper vocabulary usage in patient records. VETT-56 3 UNITS Shelter Medicine 54 LECTURE"
+   },
+   {
+    "control_number": "07028",
+    "pages": [
+     60,
+     61,
+     62,
+     63
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 60] YUBA COLLEGE CATALOG 2026/2027 60 ART ASSOCIATE IN ARTS Art surrounds us every minute of each day. The AA in Art program develops a student’s creative ability, independent thinking, and potential to become a"
+   },
+   {
+    "control_number": "07029",
+    "pages": [
+     137,
+     138,
+     139,
+     140
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 137] The Associate in Arts in Music for Transfer degree prepares students in basic freshman and sophomore level music study to transfer to a 4-year University to seek a Bachelor of Arts in General Music degree. "
+   },
+   {
+    "control_number": "07031",
+    "pages": [
+     61
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 61] YUBA COLLEGE CATALOG 2026/2027 61 PHOTO 35 Creative Photo Documentary ................................................... 3 PHOTO 36A Digital Photography ......................................................."
+   },
+   {
+    "control_number": "07035",
+    "pages": [
+     145,
+     146
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 145] ASSOCIATE IN SCIENCE NURSING (ASN) Yuba College offers an Associate in Science Nursing (ASN) program leading to licensure as a Registered Nurse (RN). Applicants are rated with our multi-criteria enrollment p"
+   },
+   {
+    "control_number": "07043",
+    "pages": [
+     100,
+     101,
+     102
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 100] The Associate in Arts in English for Transfer degree gives students a broad background in writing, literature, and language analysis. It prepares students for the further study of English or a related field "
+   },
+   {
+    "control_number": "07048",
+    "pages": [
+     134,
+     135,
+     136
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 0.833,
+    "opens": "[page 134] The Associate in Science in Mathematics for Transfer is designed for students for transfer into the CSU system to complete a bachelor’s degree in Mathematics or similar major. Students who complete an Associ"
+   },
+   {
+    "control_number": "07053",
+    "pages": [
+     158,
+     159,
+     160
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 158] YUBA COLLEGE CATALOG 2026/2027 158 Entrance Requirement(s): Conform to clinical agency rules and regulations, such as passing a criminal background check and drug screen (specific regulations dependent on cl"
+   },
+   {
+    "control_number": "07054",
+    "pages": [
+     52,
+     53,
+     54
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 52] YUBA COLLEGE CATALOG 2026/2027 52 4. Articulate the differences between the major criminilogical theories of the causes of crime and how those theories relate to policies toward crime and criminal behavior. 5"
+   },
+   {
+    "control_number": "07057",
+    "pages": [
+     109,
+     110,
+     111,
+     112
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 109] YUBA COLLEGE CATALOG 2026/2027 109 well as entertainment and informational programming. A significant portion of the course takes place in real-world environments, where students gain hands-on experience in "
+   },
+   {
+    "control_number": "07062",
+    "pages": [
+     121,
+     122,
+     123,
+     124
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 121] The Associate in Arts in History for Transfer degree provides students with the opportunity to complete the freshman/sophomore level classes needed for a Bachelors degree in History within the California St"
+   },
+   {
+    "control_number": "07146",
+    "pages": [
+     133,
+     134
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 133] YUBA COLLEGE CATALOG 2026/2027 133 Manufacturing Technology MANUFACTURING TECHNOLOGY/MACHINING ASSOCIATE IN SCIENCE The A.S. in Manufacturing Technology is a comprehensive program of instruction designed "
+   },
+   {
+    "control_number": "07147",
+    "pages": [
+     133,
+     134
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 133] YUBA COLLEGE CATALOG 2026/2027 133 Manufacturing Technology MANUFACTURING TECHNOLOGY/MACHINING ASSOCIATE IN SCIENCE The A.S. in Manufacturing Technology is a comprehensive program of instruction designed "
+   },
+   {
+    "control_number": "07154",
+    "pages": [
+     90,
+     91,
+     92,
+     93
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 90] The Associate in Science in Early Childhood Education (ECE) is designed for students desiring an occupational or transfer course of study, providing more depth than the ECE transfer degree (ADT). This occupa"
+   },
+   {
+    "control_number": "07159",
+    "pages": [
+     111,
+     112,
+     113,
+     114
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 111] and admission. Graduates of the Fire Fighter Academy Certificate of Achievement program will have a variety of employment opportunities in local, state, and federal firefighting positions. The courses which "
+   },
+   {
+    "control_number": "07162",
+    "pages": [
+     78,
+     79,
+     80,
+     81
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 78] YUBA COLLEGE CATALOG 2026/2027 78 REQUIRED COURSES UNITS ACCT 3 Computerized Accounting ........................................................ 3 ACCT 9 Business Payroll Procedures ............................"
+   },
+   {
+    "control_number": "10173",
+    "pages": [
+     68,
+     69,
+     70,
+     71
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 68] YUBA COLLEGE CATALOG 2026/2027 68 AUTOMOTIVE TECHNOLOGY ASSOCIATE IN SCIENCE The Automotive Technology Degree prepares students with the knowledge and skills necessary to become skilled automotive technician"
+   },
+   {
+    "control_number": "10185",
+    "pages": [
+     91,
+     92,
+     93,
+     94
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 91] YUBA COLLEGE CATALOG 2026/2027 91 CHILD DEVELOPMENT TEACHER CERTIFICATE OF ACHIEVEMENT This certificate will prepare students to work in the early education and child care field, focusing on preschool age chi"
+   },
+   {
+    "control_number": "10186",
+    "pages": [
+     92,
+     93,
+     94,
+     95
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 92] YUBA COLLEGE CATALOG 2026/2027 92 ECE 18 Curriculum and Strategies for Children with Special Needs ............... 3 ECE 27 Teaching in a Diverse Society ........................................................"
+   },
+   {
+    "control_number": "10187",
+    "pages": [
+     92,
+     93,
+     94,
+     95
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 92] TOTAL UNITS REQUIRED FOR CERTIFICATE 35 INFANT AND TODDLER CERTIFICATE OF ACHIEVEMENT This certificate will prepare students to work in the childcare field, focusing on infants and toddlers, including Californ"
+   },
+   {
+    "control_number": "10189",
+    "pages": [
+     124,
+     125,
+     126,
+     127
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 124] YUBA COLLEGE CATALOG 2026/2027 124 and often resist such forces through political and creative means of expression. (L,C) Grades are P/NP Option. Limitations on Enrollment: Not open for credit to students wit"
+   },
+   {
+    "control_number": "11011",
+    "pages": [
+     107,
+     108,
+     109
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 107] YUBA COLLEGE CATALOG 2026/2027 107 1. Resolve and execute standard pre-production skills including planning, script, script breakdown, budgeting, storyboard creation, and crew and equipment selection. 2. Uti"
+   },
+   {
+    "control_number": "13308",
+    "pages": [
+     80,
+     81,
+     82,
+     83
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 80] TOTAL UNITS REQUIRED FOR CERTIFICATE 28.5 SMALL BUSINESS MANAGEMENT CERTIFICATE OF ACHIEVEMENT The Small Business Management certificate is designed for existing and potential small business managers or entrep"
+   },
+   {
+    "control_number": "16183",
+    "pages": [
+     79,
+     80,
+     81,
+     82
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 79] The Accounting certificate provides occupational training for students seeking entry-level accounting positions. Successful completion of this certificate could lead to employment as an Account Clerk, Account"
+   },
+   {
+    "control_number": "16751",
+    "pages": [
+     78,
+     79,
+     80,
+     81
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 78] YUBA COLLEGE CATALOG 2026/2027 78 REQUIRED COURSES UNITS ACCT 3 Computerized Accounting ........................................................ 3 ACCT 9 Business Payroll Procedures ............................"
+   },
+   {
+    "control_number": "16894",
+    "pages": [
+     53,
+     54,
+     55
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 53] YUBA COLLEGE CATALOG 2026/2027 53 to identify and apply the appropriate legal action, demonstrating sound judgment based upon a deductive and/or inductive analysis. 5. Demonstrate an understanding of the prote"
+   },
+   {
+    "control_number": "19425",
+    "pages": [
+     51,
+     52,
+     53,
+     54
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 51] YUBA COLLEGE CATALOG 2026/2027 51 (CONT’D ON NEXT PAGE) List B - Select 6-7 units from the following: Any List A course not already used PSYC C1000 Introduction to Psychology ..................................."
+   },
+   {
+    "control_number": "19522",
+    "pages": [
+     172,
+     173,
+     174,
+     175
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 172] YUBA COLLEGE CATALOG 2026/2027 172 VETT 53A Vet Surgical Nursing and Anesthesia .................................................. 4 VETT 53B Veterinary Diagnostic Imaging..................................."
+   },
+   {
+    "control_number": "19613",
+    "pages": [
+     53
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 53] TOTAL UNITS REQUIRED FOR CERTIFICATE 16.5 RESERVE OFFICER LEVEL II CERTIFICATE OF ACHIEVEMENT The purpose of the Reserve Officer Level II program is to continue the student’s comprehensive introduction to law "
+   },
+   {
+    "control_number": "20164",
+    "pages": [
+     110,
+     111,
+     112,
+     113
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 110] The Fire Technology Certificate of Achievement program prepares students for a career in the fire service and provides educational training opportunities for employment with Career, Combination, and Volunte"
+   },
+   {
+    "control_number": "20167",
+    "pages": [
+     126,
+     127
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 0.714,
+    "opens": "[page 126] YUBA COLLEGE CATALOG 2026/2027 126 HUSEV-22 3 UNITS Introduction to the Development and Progression of Addictive Patterns of Behavior TRANSFERABLE TO CSU C-ID: ADS 150X 54 LECTURE HOURS This course provides "
+   },
+   {
+    "control_number": "20180",
+    "pages": [
+     156,
+     157,
+     158
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 156] YUBA COLLEGE CATALOG 2026/2027 156 and ethnic background impact the domestic and foreign politics of their states, with emphasis on issues of human security: ethnic conflict, the global North and South econo"
+   },
+   {
+    "control_number": "20191",
+    "pages": [
+     64,
+     65
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 64] YUBA COLLEGE CATALOG 2026/2027 64 ART-42B 3 UNITS Individual Problems in Ceramics II TRANSFERABLE TO CSU AND UC 27 LECTURE HOURS 81 LAB HOURS Advanced techniques and processes in which students work on self d"
+   },
+   {
+    "control_number": "20196",
+    "pages": [
+     175,
+     176,
+     177
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 175] YUBA COLLEGE CATALOG 2026/2027 175 clinical pathology, and treatment of animals. Lectures demonstrate the importance of proper vocabulary usage in patient records. VETT-56 3 UNITS Shelter Medicine 54 LECTURE"
+   },
+   {
+    "control_number": "20201",
+    "pages": [
+     69,
+     70,
+     71,
+     72
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 69] YUBA COLLEGE CATALOG 2026/2027 69 AUTOMOTIVE EMISSION TECHNICIAN CERTIFICATE OF ACHIEVEMENT The Automotive Emissions Technician Certificate prepares students with job skills needed to enter the automotive fie"
+   },
+   {
+    "control_number": "20208",
+    "pages": [
+     68,
+     69,
+     70,
+     71
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 68] The Automotive Drive Trains certificate is designed to prepare individuals for careers in the automotive industry as drivetrains technicians. The curriculum covers topics in gas, diesel, and hybrid engines. "
+   },
+   {
+    "control_number": "20209",
+    "pages": [
+     69,
+     70,
+     71,
+     72
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 69] TOTAL UNITS REQUIRED FOR CERTIFICATE 20 AUTOMOTIVE TECHNOLOGY CERTIFICATE OF ACHIEVEMENT The Automotive Technology Certificate prepares students with job skills needed to enter the automotive field. Emphasis i"
+   },
+   {
+    "control_number": "20210",
+    "pages": [
+     86,
+     87,
+     88
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 86] YUBA COLLEGE CATALOG 2026/2027 86 Computer Science COMPUTER SCIENCE ASSOCIATE IN SCIENCE FOR TRANSFER The Computer Science AS-T degree curriculum focuses on computer architecture and object oriented programmi"
+   },
+   {
+    "control_number": "20211",
+    "pages": [
+     107,
+     108
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 0.571,
+    "opens": "[page 107] YUBA COLLEGE CATALOG 2026/2027 107 1. Resolve and execute standard pre-production skills including planning, script, script breakdown, budgeting, storyboard creation, and crew and equipment selection. 2. Uti"
+   },
+   {
+    "control_number": "20214",
+    "pages": [
+     80,
+     81,
+     82,
+     83
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 80] YUBA COLLEGE CATALOG 2026/2027 80 Students who complete this program should be able to: 1. Determine and use business software application tools to analyze quantitative data and interpret the results 2. Apply "
+   },
+   {
+    "control_number": "20216",
+    "pages": [
+     79,
+     80,
+     81,
+     82
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 79] YUBA COLLEGE CATALOG 2026/2027 79 cultural perspectives. 2. Demonstrate creative thinking skills by integrating and applying appropriate concepts, technologies and decision making techniques to effectively ev"
+   },
+   {
+    "control_number": "30173",
+    "pages": [
+     52,
+     53
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 52] YUBA COLLEGE CATALOG 2026/2027 52 4. Articulate the differences between the major criminilogical theories of the causes of crime and how those theories relate to policies toward crime and criminal behavior. 5"
+   },
+   {
+    "control_number": "30716",
+    "pages": [
+     164,
+     165,
+     166,
+     167
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 164] YUBA COLLEGE CATALOG 2026/2027 164 • Obtainment of a minimum grade point average (GPA) of at least 2.0 in all CSU-transferable coursework • Completion, with a grade of “C” or better OR “P” (Pass), of each co"
+   },
+   {
+    "control_number": "30875",
+    "pages": [
+     134,
+     135
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 134] The Associate in Science in Mathematics for Transfer is designed for students for transfer into the CSU system to complete a bachelor’s degree in Mathematics or similar major. Students who complete an Associ"
+   },
+   {
+    "control_number": "31044",
+    "pages": [
+     110,
+     111,
+     112,
+     113
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 110] YUBA COLLEGE CATALOG 2026/2027 110 with EMT 1 included, background checks will be required. All clinical agencies used in the EMT 1 programs require criminal background screening. Applicants who are found to"
+   },
+   {
+    "control_number": "31620",
+    "pages": [
+     84,
+     85,
+     86
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 84] The Associate in Science in Chemistry for Transfer is designed for students who wish to transfer into the California State University (CSU) system to complete a Bachelor’s Degree in Chemistry. The AS-T Degre"
+   },
+   {
+    "control_number": "31743",
+    "pages": [
+     74,
+     75
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 74] The Associate of Science Degree in Biology is designed to prepare students for transfer to four-year institutions for pre-professional studies in medical, dental and pharmacy programs. The Biology program at"
+   },
+   {
+    "control_number": "32296",
+    "pages": [
+     89,
+     90,
+     91,
+     92
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 89] The Associate in Science in Early Childhood Education for Transfer degree provides the opportunity for students to complete their freshman/sophomore level classes needed for a Bachelor’s degree in ECE with t"
+   },
+   {
+    "control_number": "32873",
+    "pages": [
+     158,
+     159,
+     160
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 158] The Associate in Arts in Psychology for Transfer degree is designed for students for transfer into the CSU system to complete a bachelors degree in Psychology. Psychology is the study of human thought, feel"
+   },
+   {
+    "control_number": "32888",
+    "pages": [
+     127,
+     128,
+     129,
+     130
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 127] The Associate in Arts in Kinesiology for Transfer degree is designed to prepare students with the opportunity to complete their freshman/ sophomore level classes required for a Bachelor’s degree in Kinesiol"
+   },
+   {
+    "control_number": "33035",
+    "pages": [
+     50,
+     51,
+     52,
+     53
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 50] The Associate of Science in Administration of Justice for Transfer degree prepares students for upper division coursework for a bachelor’s degree in criminal justice. By design of curriculum, students will b"
+   },
+   {
+    "control_number": "33108",
+    "pages": [
+     100,
+     101,
+     102
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 100] The Associate in Arts in English for Transfer degree gives students a broad background in writing, literature, and language analysis. It prepares students for the further study of English or a related field "
+   },
+   {
+    "control_number": "33124",
+    "pages": [
+     155
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 155] The Associates in Arts in Political Science for Transfer degree is designed for students to transfer into the CSU system to complete a bachelor's degree in Political Science or similar major. The degree pro"
+   },
+   {
+    "control_number": "33129",
+    "pages": [
+     137,
+     138,
+     139,
+     140
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 137] The Associate in Arts in Music for Transfer degree prepares students in basic freshman and sophomore level music study to transfer to a 4-year University to seek a Bachelor of Arts in General Music degree. "
+   },
+   {
+    "control_number": "33620",
+    "pages": [
+     59,
+     60,
+     61,
+     62
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 59] The Associate in Arts in Studio Arts for Transfer Degree provides students with the opportunity to complete the freshman/sophomore level classes needed for a Bachelor’s degree in Studio Arts within the Calif"
+   },
+   {
+    "control_number": "35801",
+    "pages": [
+     73,
+     74,
+     75
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 73] The Associate in Science in Biology for Transfer is designed to prepare students for the automatic transfer to California State University institutions with Biology degrees. The Biology program at Yuba Colleg"
+   },
+   {
+    "control_number": "35836",
+    "pages": [
+     84,
+     85,
+     86
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 84] The Associate in Science in Chemistry for Transfer is designed for students who wish to transfer into the California State University (CSU) system to complete a Bachelor’s Degree in Chemistry. The AS-T Degre"
+   },
+   {
+    "control_number": "35850",
+    "pages": [
+     86,
+     87,
+     88
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 86] The Computer Science AS-T degree curriculum focuses on computer architecture and object oriented programming fundamentals including algorithm design, problem analysis, system design, and testing. The Compute"
+   },
+   {
+    "control_number": "36014",
+    "pages": [
+     91,
+     92,
+     93,
+     94
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 91] YUBA COLLEGE CATALOG 2026/2027 91 CHILD DEVELOPMENT TEACHER CERTIFICATE OF ACHIEVEMENT This certificate will prepare students to work in the early education and child care field, focusing on preschool age chi"
+   },
+   {
+    "control_number": "36015",
+    "pages": [
+     91,
+     92,
+     93,
+     94
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 91] YUBA COLLEGE CATALOG 2026/2027 91 CHILD DEVELOPMENT TEACHER CERTIFICATE OF ACHIEVEMENT This certificate will prepare students to work in the early education and child care field, focusing on preschool age chi"
+   },
+   {
+    "control_number": "36035",
+    "pages": [
+     93,
+     94,
+     95,
+     96
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 93] YUBA COLLEGE CATALOG 2026/2027 93 SCHOOL AGE CHILDREN CERTIFICATE OF ACHIEVEMENT The coursework within this Certificate of Achievement is required to apply and possess the California Child and School Age Empha"
+   },
+   {
+    "control_number": "36247",
+    "pages": [
+     93,
+     94,
+     95,
+     96
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 93] TOTAL UNITS REQUIRED FOR CERTIFICATE 30 SITE SUPERVISOR CERTIFICATE OF ACHIEVEMENT This Certificate of Achievement is required to possess the California Child Development (Site Supervisor) Permit issued by the"
+   },
+   {
+    "control_number": "36780",
+    "pages": [
+     161,
+     162,
+     163
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 161] YUBA COLLEGE CATALOG 2026/2027 161 (CONT’D FROM PREVIOUS PAGE) (CONT’D ON NEXT PAGE) Second Fall Semester RADT 3C Radiographic Procedures 3 ................................................................. 4 R"
+   },
+   {
+    "control_number": "36876",
+    "pages": [
+     103,
+     104,
+     105
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 103] YUBA COLLEGE CATALOG 2026/2027 103 Students who complete this program should be able to: 1. Demonstrate ability to write coherent expository essays and/or summary- responses at a level sufficient to transition"
+   },
+   {
+    "control_number": "37069",
+    "pages": [
+     127,
+     128,
+     129,
+     130
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 127] The Associate in Arts in Kinesiology for Transfer degree is designed to prepare students with the opportunity to complete their freshman/ sophomore level classes required for a Bachelor’s degree in Kinesiol"
+   },
+   {
+    "control_number": "37338",
+    "pages": [
+     120
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 120] YUBA COLLEGE CATALOG 2026/2027 120 may involve weekend trips or week-long expeditions, with potential camping in designated areas. Students will engage in identifying coastal features, interpreting processes"
+   },
+   {
+    "control_number": "37447",
+    "pages": [
+     167,
+     168,
+     169,
+     170
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 167] an opportunity to earn an AA transfer degree in Theatre. Courses are integrated around the central ideas of collaboration, individual responsibility, student-centered learning, open and respectful dialogue, "
+   },
+   {
+    "control_number": "37606",
+    "pages": [
+     92,
+     93,
+     94,
+     95
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 92] YUBA COLLEGE CATALOG 2026/2027 92 ECE 18 Curriculum and Strategies for Children with Special Needs ............... 3 ECE 27 Teaching in a Diverse Society ........................................................"
+   },
+   {
+    "control_number": "37615",
+    "pages": [
+     93,
+     94,
+     95,
+     96
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 93] YUBA COLLEGE CATALOG 2026/2027 93 SCHOOL AGE CHILDREN CERTIFICATE OF ACHIEVEMENT The coursework within this Certificate of Achievement is required to apply and possess the California Child and School Age Empha"
+   },
+   {
+    "control_number": "37616",
+    "pages": [
+     75,
+     76,
+     77
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 0.923,
+    "opens": "[page 75] YUBA COLLEGE CATALOG 2026/2027 75 (CONT’D FROM PREVIOUS PAGE) COMM C1000 Introduction to Public Speaking OR ......................................... 3 SPECH 7 Interpersonal Communication .................."
+   },
+   {
+    "control_number": "37946",
+    "pages": [
+     146,
+     147,
+     148
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 146] LVN TO RN CAREER MOBILITY PROGRAM ASSOCIATE IN SCIENCE Yuba College offers a LVN to RN Career Mobility Program with an Associate in Science Nursing (ASN) degree leading to licensure as a Registered Nurse (",
+    "pinned": true
+   },
+   {
+    "control_number": "38009",
+    "pages": [
+     148,
+     149
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 148] YUBA COLLEGE CATALOG 2026/2027 148 basis using the Merit-Based-Tool and screening process. Note: Detailed information about program requirements, enrollment criteria, enrollment applications and deadlines are"
+   },
+   {
+    "control_number": "38100",
+    "pages": [
+     103,
+     104,
+     105,
+     106
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 103] The Certificate of Competency in Interpersonal Communication prepares students who have a low-intermediate background in English with the language skills required to function at a high-intermediate level in"
+   },
+   {
+    "control_number": "38148",
+    "pages": [
+     103
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 103] The Certificate of Competency in Life Skills prepares students with beginning academic background in English with life skills needed to function at a low-intermediate level in everyday situations at work, s"
+   },
+   {
+    "control_number": "38877",
+    "pages": [
+     175,
+     176,
+     177
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 175] YUBA COLLEGE CATALOG 2026/2027 175 clinical pathology, and treatment of animals. Lectures demonstrate the importance of proper vocabulary usage in patient records. VETT-56 3 UNITS Shelter Medicine 54 LECTURE"
+   },
+   {
+    "control_number": "39257",
+    "pages": [
+     70,
+     71,
+     72,
+     73
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 70] The Transportation Engine Repair and Machining certificate prepares students with job skills need to enter the Automotive, Bus, Train, and Marine Machining field. Emphasis will be placed on performing engine "
+   },
+   {
+    "control_number": "39385",
+    "pages": [
+     175,
+     176,
+     177
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 175] YUBA COLLEGE CATALOG 2026/2027 175 clinical pathology, and treatment of animals. Lectures demonstrate the importance of proper vocabulary usage in patient records. VETT-56 3 UNITS Shelter Medicine 54 LECTURE"
+   },
+   {
+    "control_number": "39447",
+    "pages": [
+     69,
+     70,
+     71,
+     72
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 69] YUBA COLLEGE CATALOG 2026/2027 69 AUTOMOTIVE EMISSION TECHNICIAN CERTIFICATE OF ACHIEVEMENT The Automotive Emissions Technician Certificate prepares students with job skills needed to enter the automotive fie"
+   },
+   {
+    "control_number": "39581",
+    "pages": [
+     68,
+     69,
+     70,
+     71
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 68] YUBA COLLEGE CATALOG 2026/2027 68 AUTOMOTIVE TECHNOLOGY ASSOCIATE IN SCIENCE The Automotive Technology Degree prepares students with the knowledge and skills necessary to become skilled automotive technician"
+   },
+   {
+    "control_number": "41308",
+    "pages": [
+     57,
+     58,
+     59
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 57] YUBA COLLEGE CATALOG 2026/2027 57 (CONT’D FROM PREVIOUS PAGE) skills needed to develop and manage a profitable, environmentally sound and community-based small farm or agricultural business. Students use their"
+   },
+   {
+    "control_number": "41475",
+    "pages": [
+     78,
+     79,
+     80,
+     81
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 78] YUBA COLLEGE CATALOG 2026/2027 78 REQUIRED COURSES UNITS ACCT 3 Computerized Accounting ........................................................ 3 ACCT 9 Business Payroll Procedures ............................"
+   },
+   {
+    "control_number": "41502",
+    "pages": [
+     57,
+     58,
+     59
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 57] The agricultural technician certificate provides current students and graduates with the base knowledge and skills necessary to be successful in the evolving agriculture industry. The certificate will increa"
+   },
+   {
+    "control_number": "41568",
+    "pages": [
+     77,
+     78,
+     79,
+     80
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 77] The Associate in Science in Business Administration 2.0 for Transfer degree prepares students to transfer to a CSU institution by completing required major preparatory coursework in Business Administration. "
+   },
+   {
+    "control_number": "41769",
+    "pages": [
+     97,
+     98
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 97] The Associate in Science degree in Environmental Science for Transfer (AS-T) is intended to provide students with the first two years of core curriculum leading to a bachelor’s degree in Environmental Science"
+   },
+   {
+    "control_number": "42493",
+    "pages": [
+     98,
+     99
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 98] The Associate in Arts in Economics for Transfer is designed to prepare students for a seamless transfer into the California State University (CSU) system to complete a baccalaureate degree in Economics or sim"
+   },
+   {
+    "control_number": "42762",
+    "pages": [
+     165,
+     166
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 165] in Arts in Communication Studies for Transfer 2.0 degree provides a curriculum emphasizing the theory and practice of interpersonal, small group, public, and professional contexts of communication. The Asso"
+   },
+   {
+    "control_number": "43555",
+    "pages": [
+     144,
+     145
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 144] YUBA COLLEGE CATALOG 2026/2027 144 support of certified professionals. Students who complete this program may get entry-level jobs as field technicians in in a multitude of job settings, in government, agenci"
+   },
+   {
+    "control_number": "43557",
+    "pages": [
+     118,
+     119
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 118] YUBA COLLEGE CATALOG 2026/2027 118 methodology. 4. Demonstrate global awareness with an understanding of cultural pluralism. 5. Evaluate methods of inquiry and evidence used in the behavioral sciences. REQUI"
+   },
+   {
+    "control_number": "43558",
+    "pages": [
+     144,
+     145
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 144] The Soil Conservation Technician certificate provides students with the concepts, methods, and applications of field work in soil conservation. Emphasis is on techniques in data collection by following indu"
+   }
+  ],
+  "unproven": []
+ },
+ "loads": 1,
+ "pages_listed": 1,
+ "pages_answered": 1,
+ "seconds": 140.7,
+ "found": 94,
+ "by_method": {
+  "no_closed_list": 10,
+  "pdf_pages": 94
+ },
+ "shared_pages": {
+  "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=57": [
+   "07001",
+   "41308",
+   "41502"
+  ],
+  "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=77": [
+   "07007",
+   "41568"
+  ],
+  "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=86": [
+   "07014",
+   "20210",
+   "35850"
+  ],
+  "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=68": [
+   "07023",
+   "10173",
+   "20208",
+   "39581"
+  ],
+  "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=175": [
+   "07027",
+   "20196",
+   "38877",
+   "39385"
+  ],
+  "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=137": [
+   "07029",
+   "33129"
+  ],
+  "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=100": [
+   "07043",
+   "33108"
+  ],
+  "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=134": [
+   "07048",
+   "30875"
+  ],
+  "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=158": [
+   "07053",
+   "32873"
+  ],
+  "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=52": [
+   "07054",
+   "30173"
+  ],
+  "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=133": [
+   "07146",
+   "07147"
+  ],
+  "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=78": [
+   "07162",
+   "16751",
+   "41475"
+  ],
+  "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=91": [
+   "10185",
+   "36014",
+   "36015"
+  ],
+  "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=92": [
+   "10186",
+   "10187",
+   "37606"
+  ],
+  "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=107": [
+   "11011",
+   "20211"
+  ],
+  "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=80": [
+   "13308",
+   "20214"
+  ],
+  "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=79": [
+   "16183",
+   "20216"
+  ],
+  "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=53": [
+   "16894",
+   "19613"
+  ],
+  "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=110": [
+   "20164",
+   "31044"
+  ],
+  "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=69": [
+   "20201",
+   "20209",
+   "39447"
+  ],
+  "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=84": [
+   "31620",
+   "35836"
+  ],
+  "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=127": [
+   "32888",
+   "37069"
+  ],
+  "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=93": [
+   "36035",
+   "36247",
+   "37615"
+  ],
+  "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=103": [
+   "36876",
+   "38100",
+   "38148"
+  ],
+  "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=144": [
+   "43555",
+   "43558"
+  ]
+ },
+ "not_found": [],
+ "page_claimed": [],
+ "page_challenged": [],
+ "coverage_bands": {
+  "0.5-0.8": 2,
+  "0.8-1.0": 3,
+  "1.0": 89
+ },
+ "would_extract": {
+  "against": "kb/program_requirements_college/yuba",
+  "kept": 69,
+  "kept_moved": 0,
+  "programs": 16,
+  "list": [
+   {
+    "control_number": "07007",
+    "title": "Accounting",
+    "award": "A.S. Degree",
+    "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=77",
+    "coverage": 1.0,
+    "was_url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=77",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "07029",
+    "title": "Music",
+    "award": "A.A. Degree",
+    "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=137",
+    "coverage": 1.0,
+    "was_url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=137",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "07035",
+    "title": "Associate in Science Nursing (ASN)",
+    "award": "A.S. Degree",
+    "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=145",
+    "coverage": 1.0,
+    "was_url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=145",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "07053",
+    "title": "Psychology with a Focus on Social Services",
+    "award": "A.A. Degree",
+    "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=158",
+    "coverage": 1.0,
+    "was_url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=158",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "07062",
+    "title": "History",
+    "award": "A.A. Degree",
+    "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=121",
+    "coverage": 1.0,
+    "was_url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=121",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "07159",
+    "title": "Fire Fighter Academy",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=111",
+    "coverage": 1.0,
+    "was_url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=111",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "16183",
+    "title": "Accounting",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=79",
+    "coverage": 1.0,
+    "was_url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=79",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "16751",
+    "title": "Small Business Management",
+    "award": "A.S. Degree",
+    "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=78",
+    "coverage": 1.0,
+    "was_url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=78",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "16894",
+    "title": "Basic Police Academy",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=53",
+    "coverage": 1.0,
+    "was_url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=53",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "19613",
+    "title": "Reserve Officer Level II",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=53",
+    "coverage": 1.0,
+    "was_url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=53",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "20167",
+    "title": "Chemical Dependency Counselor",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=126",
+    "coverage": 0.714,
+    "was_url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=126",
+    "was_coverage": 0.714,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "20191",
+    "title": "Photographic Imaging",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=64",
+    "coverage": 1.0,
+    "was_url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=64",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "20209",
+    "title": "Automotive Technology",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=69",
+    "coverage": 1.0,
+    "was_url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=69",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "32888",
+    "title": "Kinesiology",
+    "award": "A.A- T Degree",
+    "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=127",
+    "coverage": 1.0,
+    "was_url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=127",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "36035",
+    "title": "Transitional Kindergarten and Early Education",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=93",
+    "coverage": 1.0,
+    "was_url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=93",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "37069",
+    "title": "Kinesiology",
+    "award": "A.A. Degree",
+    "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=127",
+    "coverage": 1.0,
+    "was_url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=127",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   }
+  ],
+  "held_worse_window": [],
+  "held_no_gain": [
+   {
+    "control_number": "07002",
+    "title": "Veterinary Technology",
+    "award": "A.S. Degree",
+    "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=170",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "07048",
+    "title": "Mathematics",
+    "award": "A.S. Degree",
+    "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=134",
+    "coverage": 0.833,
+    "was_coverage": 0.833
+   },
+   {
+    "control_number": "10187",
+    "title": "Infant and Toddler",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=92",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "11011",
+    "title": "Film, Television, and Electronic Media",
+    "award": "A.A. Degree",
+    "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=107",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "20201",
+    "title": "Engine Performance/Drivability and Tune-Up",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=69",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "20211",
+    "title": "Film, Television, and Electronic Media",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=107",
+    "coverage": 0.571,
+    "was_coverage": 0.571
+   },
+   {
+    "control_number": "31620",
+    "title": "Chemistry",
+    "award": "A.S. Degree",
+    "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=84",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "32296",
+    "title": "Early Childhood Education",
+    "award": "A.S. T Degree",
+    "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=89",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "37946",
+    "title": "LVN to RN Career Mobility Program",
+    "award": "A.S. Degree",
+    "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=146",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   }
+  ],
+  "held_opens_on_list": [],
+  "refused_passing": [],
+  "forced_unbound": []
+ },
+ "fingerprints": {
+  "07001": {
+   "sha256": "3fec55908d8a5efec73e8c025f77d4c42ab6adbb30150b2295015d053795cb19",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=57"
+  },
+  "07002": {
+   "sha256": "bd7a8959f72f3c3f5696e3a821bff92cfee989464fdff497155ff63829181588",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=170"
+  },
+  "07007": {
+   "sha256": "24b7b0d86506ccfdcf6a50feb393a0e79bbdd896b9f5a89858f609cce4c6c6d6",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=77"
+  },
+  "07014": {
+   "sha256": "da8df0c1bb6f5fe9772b403791ea9e699c0f35db6534a6bd8cd1c241aa03c4ce",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=86"
+  },
+  "07023": {
+   "sha256": "569283696583f841d879b4b813bf00567ea4d22ea13beec2dfa5a5407dcb9588",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=68"
+  },
+  "07027": {
+   "sha256": "a933f16725441606e318f13c850451b9a068cbf2c1a129ce16c3e38d057a338e",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=175"
+  },
+  "07028": {
+   "sha256": "f214b11b62ddd83fa345ffb35bbce6af7ff64e1bf3e1f1e6f313ebd031732a97",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=60"
+  },
+  "07029": {
+   "sha256": "cf012efe1d0d36eb2f57315327dd02961fc9624db058d0b6d9107829b2aeb51f",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=137"
+  },
+  "07031": {
+   "sha256": "c67cf97038ab281cac047b65894a9cde30e2105fb14263ae53efb1939828c23f",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=61"
+  },
+  "07035": {
+   "sha256": "4455e5f01c2ead0b2e61b721546f06abf0e0cc03a50777c5103e80984c92bafb",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=145"
+  },
+  "07043": {
+   "sha256": "46d773f3131cddf14dd66e744904a8edc63ce56165674999e2c2bf905f1071a6",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=100"
+  },
+  "07048": {
+   "sha256": "00b1d40b46314c6867115225b61e6de43279ad8bed58094b1851b98030ebd2ff",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=134"
+  },
+  "07053": {
+   "sha256": "377d7f766ff5fd0527d282c81b2609a3e566481ebc1eaf582e33173218f4c0a5",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=158"
+  },
+  "07054": {
+   "sha256": "302420861169f14d0612945e5483f0d05e6f85e238750e13c356cff946e8f9fb",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=52"
+  },
+  "07057": {
+   "sha256": "374d6e4868bc0dcf4458159f638c5ae59cf48ccc76915eda4bda02ccd9cb3c93",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=109"
+  },
+  "07062": {
+   "sha256": "90ae3e1648dcc5d2006c29b29269fc08b33d461cf15462eb87beaa10a370834f",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=121"
+  },
+  "07146": {
+   "sha256": "bbac1f41ed9ba9fd90f1dcbb846f0efd739cf936364eb6b13f416dcd5e754887",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=133"
+  },
+  "07147": {
+   "sha256": "bbac1f41ed9ba9fd90f1dcbb846f0efd739cf936364eb6b13f416dcd5e754887",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=133"
+  },
+  "07154": {
+   "sha256": "6d9220dd64bbbbfa3b3bdf7b7c466ec8bd4b41e60c19c768b7aa06fb18e238f6",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=90"
+  },
+  "07159": {
+   "sha256": "20f158554caefcca4601095cbfbbb9555da18059b068ec6a126be6b3da9319e0",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=111"
+  },
+  "07162": {
+   "sha256": "7ad38af9c58955eb36f1eae38f989e503e775b706b3b2620a6829ebf56fff903",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=78"
+  },
+  "10173": {
+   "sha256": "569283696583f841d879b4b813bf00567ea4d22ea13beec2dfa5a5407dcb9588",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=68"
+  },
+  "10185": {
+   "sha256": "0d25ab5cc0489e982b08c7227ded866042227ffd8897071a6113c424742991a8",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=91"
+  },
+  "10186": {
+   "sha256": "7b73db4d354d18118a8d6cd6c10c3ef0e6cd4256a48d0a32655c01193c4fc523",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=92"
+  },
+  "10187": {
+   "sha256": "dde6688c0b04752942c39c368bfdbf543fd931b1d96f3b68e1b387e4f05f91bf",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=92"
+  },
+  "10189": {
+   "sha256": "8a1190c7d9de82c02865a0c280f828591dc1943ecdae4905a294703fcef1582b",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=124"
+  },
+  "11011": {
+   "sha256": "f519cc1af3fb66345ab9102649afef08f3a17fa062af2aa3a6fbb235b0f7deff",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=107"
+  },
+  "13308": {
+   "sha256": "2c2095c3b4da0c05e6a155cd6aab56d630719129dd526e4be53dc0d7e27014e0",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=80"
+  },
+  "16183": {
+   "sha256": "f07387a86dcc14d56b63c000b8855473699f6cf652e29570711fa707541bb529",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=79"
+  },
+  "16751": {
+   "sha256": "7ad38af9c58955eb36f1eae38f989e503e775b706b3b2620a6829ebf56fff903",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=78"
+  },
+  "16894": {
+   "sha256": "de7391787acff01b7deaaa2e60c2c1b43159552cfadb7d8cd950a810d917d5b0",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=53"
+  },
+  "19425": {
+   "sha256": "3317a0068cc9b8fb691814b96284f41b84b9c933bd154d92f765fb4931b36281",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=51"
+  },
+  "19522": {
+   "sha256": "178b26fb05ad9951964f600e9c139596b53c5884498a3ca967c128257b602011",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=172"
+  },
+  "19613": {
+   "sha256": "67220b5853693d7457bafca79afce42de212e603690dbd32f045e7cf6bd57a50",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=53"
+  },
+  "20164": {
+   "sha256": "75dc475988a04a5034981bf3f7a0727aaf63a2e16df6d1292ef2180bc8ad9357",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=110"
+  },
+  "20167": {
+   "sha256": "4f4a41079c5dbea13f25505245781c4935c0d508dffff1cb9c46895014ed0097",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=126"
+  },
+  "20180": {
+   "sha256": "2768396e091303e74cdaef317f048108a206bc23eef369225194da0fd002af7d",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=156"
+  },
+  "20191": {
+   "sha256": "21766d09fc1ce2d0c622a32296e9b0f027c99354a75f2c4e99d52a0a249d8a2d",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=64"
+  },
+  "20196": {
+   "sha256": "a933f16725441606e318f13c850451b9a068cbf2c1a129ce16c3e38d057a338e",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=175"
+  },
+  "20201": {
+   "sha256": "8e2ab48731db1d517b9e07cf2e6d7ecb6510877ceb054145fff82e3663db2d1f",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=69"
+  },
+  "20208": {
+   "sha256": "13cbfd2654b67902ed12e2d3607dac5c8359e18b068d18d711d6188a828dde11",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=68"
+  },
+  "20209": {
+   "sha256": "22b4aa42223c6d18abb88563206c57589bde8c7fe7fd3e7ca9df7dbca7b066eb",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=69"
+  },
+  "20210": {
+   "sha256": "d1dd196b9265417c132330102085d8fb16b32fa02a074e1eb10a477d2b9d53db",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=86"
+  },
+  "20211": {
+   "sha256": "25201dd7c1c06c7a6b5783ac0d54ce1a55b6ecd4e5885d1b6e048549c11bc2da",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=107"
+  },
+  "20214": {
+   "sha256": "5572eed903910e219b3497fd83dcc1b3dca8bddcf11210f8f474b2ec44bcc820",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=80"
+  },
+  "20216": {
+   "sha256": "068bf7a2ae2520eecff1bb9c01e0d702efd530579fcf2eff2244d2e3fe3e333e",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=79"
+  },
+  "30173": {
+   "sha256": "04ea69ac0b51ef09639dd29681d9bd7afb269bcf064ad066a6bf9bf1ff3defeb",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=52"
+  },
+  "30716": {
+   "sha256": "7571010120dec764b8b04872fa39d612f2a236084823eea81079c448acafc458",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=164"
+  },
+  "30875": {
+   "sha256": "a008cb44864763305f943f349c15e540e0ed84270d9378c314cb98446e52c303",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=134"
+  },
+  "31044": {
+   "sha256": "77cf052e38fdb9100cd4f957628e238092fddc738b27e05185c8b452e80e6a18",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=110"
+  },
+  "31620": {
+   "sha256": "9fd60ba4ae81b6a28147100764a1844197882a3441841a0c11dea689fedd5a56",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=84"
+  },
+  "31743": {
+   "sha256": "001929a38b9dd2ab8069144cca51595891d7054c9ccad39e25fb991a386eea2d",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=74"
+  },
+  "32296": {
+   "sha256": "5cdff4eb74819da59487699b216b701657eaf84b63c252ecc6c860a967e5e0ea",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=89"
+  },
+  "32873": {
+   "sha256": "7cdaca6572d921bfc36da8220dd26d4ca99f2302a5d2667e246b546ff78b1022",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=158"
+  },
+  "32888": {
+   "sha256": "9a70045e6f8b595cbcf608f2ab3d6b07328600cbd67c6eb859f92da1cf9f9bc3",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=127"
+  },
+  "33035": {
+   "sha256": "f9e4bc5136b692b5c9140673d3bc334d142979536e2bcd8a9d0bdcc12db8fc61",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=50"
+  },
+  "33108": {
+   "sha256": "46d773f3131cddf14dd66e744904a8edc63ce56165674999e2c2bf905f1071a6",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=100"
+  },
+  "33124": {
+   "sha256": "19d83cb48413bd3da075706dcec4cfc6521abea180b8f7f212f794a7360f4afd",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=155"
+  },
+  "33129": {
+   "sha256": "cf012efe1d0d36eb2f57315327dd02961fc9624db058d0b6d9107829b2aeb51f",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=137"
+  },
+  "33620": {
+   "sha256": "8366c04f6af3d721d67c843f66e32049a33106387a7b98c9e0453eb73d2827cb",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=59"
+  },
+  "35801": {
+   "sha256": "2bab5e79e16fb8ad1ea69c976848bfacf53561e5f77c674c0d43be68091b40a8",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=73"
+  },
+  "35836": {
+   "sha256": "9fd60ba4ae81b6a28147100764a1844197882a3441841a0c11dea689fedd5a56",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=84"
+  },
+  "35850": {
+   "sha256": "7a49f23580105104849a03da1f05fb205acd285c7a01c70131d741c03b623aee",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=86"
+  },
+  "36014": {
+   "sha256": "0d25ab5cc0489e982b08c7227ded866042227ffd8897071a6113c424742991a8",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=91"
+  },
+  "36015": {
+   "sha256": "0d25ab5cc0489e982b08c7227ded866042227ffd8897071a6113c424742991a8",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=91"
+  },
+  "36035": {
+   "sha256": "43da0a9f0e54278c52c2bf1889f048c900f69ea7a6c1e220f8200cd028f35425",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=93"
+  },
+  "36247": {
+   "sha256": "d509da8ca925e4a411aa4f8f8cf58d907ddbdb6a8e773f42958db3e74ac9f42a",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=93"
+  },
+  "36780": {
+   "sha256": "3c9713c637a0ebf92c59dc1ff97c24207741f8402c8a32ddcb7083784cf98e2d",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=161"
+  },
+  "36876": {
+   "sha256": "5e095c1b85f461db60984593acc6f23043257fd0b0b779d074d331a01f4dc531",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=103"
+  },
+  "37069": {
+   "sha256": "9a70045e6f8b595cbcf608f2ab3d6b07328600cbd67c6eb859f92da1cf9f9bc3",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=127"
+  },
+  "37338": {
+   "sha256": "325c7ce3e9f30744ea1dea442aadee43836aa6cac15cfcb3df280eea006dfc47",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=120"
+  },
+  "37447": {
+   "sha256": "f094885c00b63b38aa2e3bde67444dab628028bc4dbfc7d0a7d3a70fd75bdc2a",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=167"
+  },
+  "37606": {
+   "sha256": "7b73db4d354d18118a8d6cd6c10c3ef0e6cd4256a48d0a32655c01193c4fc523",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=92"
+  },
+  "37615": {
+   "sha256": "43da0a9f0e54278c52c2bf1889f048c900f69ea7a6c1e220f8200cd028f35425",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=93"
+  },
+  "37616": {
+   "sha256": "5cec8f12709fb830300546052eb3e3df5f41289679c849d1524c15a1da7faa9a",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=75"
+  },
+  "37946": {
+   "sha256": "c5ac4cf8851ac36750f7029c0ec76d27ad37a810eec3dd6c2fa00eb10a853d14",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=146"
+  },
+  "38009": {
+   "sha256": "0822726a7db56b92ed9b9b122e764f643cc9ef57a5cdd97f9f335542383fd3a1",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=148"
+  },
+  "38100": {
+   "sha256": "6224ee9910a9d1db6f237d1393b1f2b313195015fc3ce58f033d331f2920b194",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=103"
+  },
+  "38148": {
+   "sha256": "012be3644b8adc4f65eed3f6b6b5ac9c51316b8575632fb2a450b8efcd8b8351",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=103"
+  },
+  "38877": {
+   "sha256": "a933f16725441606e318f13c850451b9a068cbf2c1a129ce16c3e38d057a338e",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=175"
+  },
+  "39257": {
+   "sha256": "6ab6fe1fc4f2f23d896057a0a5973e741b50ee1652db286b076af5c9cc4708f1",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=70"
+  },
+  "39385": {
+   "sha256": "a933f16725441606e318f13c850451b9a068cbf2c1a129ce16c3e38d057a338e",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=175"
+  },
+  "39447": {
+   "sha256": "8e2ab48731db1d517b9e07cf2e6d7ecb6510877ceb054145fff82e3663db2d1f",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=69"
+  },
+  "39581": {
+   "sha256": "569283696583f841d879b4b813bf00567ea4d22ea13beec2dfa5a5407dcb9588",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=68"
+  },
+  "41308": {
+   "sha256": "3fec55908d8a5efec73e8c025f77d4c42ab6adbb30150b2295015d053795cb19",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=57"
+  },
+  "41475": {
+   "sha256": "7ad38af9c58955eb36f1eae38f989e503e775b706b3b2620a6829ebf56fff903",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=78"
+  },
+  "41502": {
+   "sha256": "9cce613debc8712b6c5a2832a6d5a3907fc307bb1ade82770aec21961d916e72",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=57"
+  },
+  "41568": {
+   "sha256": "acc57d662bcf0cdb6bc87564a5083ecf98f46abf7561a3e82f4d970c0cbafc31",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=77"
+  },
+  "41769": {
+   "sha256": "d2c5a023415e0337b138cbe0d23eeffe05000e4824a8e6644d8943cd1f9a6b98",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=97"
+  },
+  "42493": {
+   "sha256": "33a838d0c98843b3fcb7275bf49a47fbb1e3b8b720f30f2fe058a39c665154dc",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=98"
+  },
+  "42762": {
+   "sha256": "f1f49a08f704a151e328113df37e23dfda61e64c1d3043f08d4c75320074d363",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=165"
+  },
+  "43555": {
+   "sha256": "21cdab0250803cfdc51435ef22966ff4ad5e5c24df68f11df6947bb7759d2e83",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=144"
+  },
+  "43557": {
+   "sha256": "c6981c92306ea4ad79412cf020c72d72d394cc5e0ac00673aff5309cc08f476e",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=118"
+  },
+  "43558": {
+   "sha256": "d3c39bcfe438b4f1bffeb17f19a22a20921f92e3fc1771d37d967e8dbf1a2803",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=144"
+  }
+ },
+ "run": "49109755227"
+}
