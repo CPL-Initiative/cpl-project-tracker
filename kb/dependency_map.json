@@ -4,10 +4,10 @@
   "supabase_tables": 512,
   "rpcs": 74,
   "edge_functions": 16,
-  "file_datasets": 1688,
+  "file_datasets": 1691,
   "external_services": 214,
-  "consumers": 835,
-  "workflows": 84,
+  "consumers": 837,
+  "workflows": 85,
   "data_js_files": 71,
   "tabs": 42
  },
@@ -587,7 +587,7 @@
      "kind": "edgefn",
      "direction": "read",
      "how": "url",
-     "line": 7925
+     "line": 7926
     },
     {
      "id": "edgefn:cpl-news-harvest",
@@ -1081,7 +1081,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 3697
+     "line": 3813
     },
     {
      "id": "module:commons_subjects.js",
@@ -1347,7 +1347,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1950
+     "line": 1957
     },
     {
      "id": "module:admin.js",
@@ -1973,7 +1973,7 @@
      "kind": "edgefn",
      "direction": "read",
      "how": "url",
-     "line": 5046
+     "line": 5047
     },
     {
      "id": "module:library/adopt/adopt.js",
@@ -2124,7 +2124,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2611
+     "line": 2618
     }
    ],
    "main_committers": []
@@ -2213,6 +2213,16 @@
       "cpl-pathways",
       "csm-workspace",
       "implementation-funding"
+     ]
+    },
+    {
+     "id": "module:cpl_stories.js",
+     "kind": "module",
+     "direction": "read",
+     "how": "url",
+     "line": 896,
+     "tabs": [
+      "cpl-stories"
      ]
     },
     {
@@ -3300,7 +3310,7 @@
      "kind": "edgefn",
      "direction": "read",
      "how": "url",
-     "line": 5957
+     "line": 5958
     },
     {
      "id": "module:first_light_tab.js",
@@ -3417,11 +3427,21 @@
      ]
     },
     {
+     "id": "module:cpl_stories.js",
+     "kind": "module",
+     "direction": "read",
+     "how": "url",
+     "line": 736,
+     "tabs": [
+      "cpl-stories"
+     ]
+    },
+    {
      "id": "module:library.js",
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 3285,
+     "line": 3290,
      "tabs": [
       "library"
      ]
@@ -3604,7 +3624,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1961
+     "line": 1968
     },
     {
      "id": "module:dashboard_filters.js",
@@ -4956,6 +4976,16 @@
      ]
     },
     {
+     "id": "module:cpl_stories.js",
+     "kind": "module",
+     "direction": "read",
+     "how": "url",
+     "line": 319,
+     "tabs": [
+      "cpl-stories"
+     ]
+    },
+    {
      "id": "module:fact-sheet/factsheet_edit.js",
      "kind": "module",
      "direction": "read",
@@ -5081,7 +5111,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2275
+     "line": 2282
     }
    ],
    "main_committers": []
@@ -5365,7 +5395,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 189
+     "line": 90
     }
    ],
    "served": false,
@@ -6594,7 +6624,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 2159
+     "line": 2166
     },
     {
      "id": "module:admin.js",
@@ -7684,7 +7714,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 4737,
+     "line": 4742,
      "tabs": [
       "library"
      ]
@@ -7846,7 +7876,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2216
+     "line": 2331
     },
     {
      "id": "module:csr_local_subjects.js",
@@ -7895,7 +7925,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 86
+     "line": 107
     },
     {
      "id": "script:scripts/next_slo_colleges.py",
@@ -8091,7 +8121,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2550
+     "line": 2557
     },
     {
      "id": "module:college_briefing.js",
@@ -10034,6 +10064,16 @@
      ]
     },
     {
+     "id": "module:cpl_stories.js",
+     "kind": "module",
+     "direction": "read",
+     "how": "global",
+     "line": 1281,
+     "tabs": [
+      "cpl-stories"
+     ]
+    },
+    {
      "id": "module:fact-sheet/cpl_stories_render.js",
      "kind": "module",
      "direction": "read",
@@ -10863,7 +10903,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 3903,
+     "line": 3908,
      "tabs": [
       "library"
      ]
@@ -10879,7 +10919,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 3278,
+     "line": 3283,
      "tabs": [
       "library"
      ]
@@ -23282,6 +23322,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:kb/receipts/story_logos": {
+   "consumers": [],
+   "producers": [
+    {
+     "by": "workflow:story-logos.yml",
+     "how": "commit-to-main"
+    }
+   ],
+   "served": false,
+   "main_committers": [
+    "workflow:story-logos.yml"
+   ]
+  },
   "file:kb/reclustering_s648_out/2026-11-13/honors_worklist.json": {
    "consumers": [
     {
@@ -26240,7 +26293,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 253
+     "line": 280
     },
     {
      "id": "script:kb/_subject_sources.py",
@@ -27396,6 +27449,19 @@
     }
    ],
    "served": true,
+   "main_committers": []
+  },
+  "file:kb/stories/logo_sources.json": {
+   "consumers": [
+    {
+     "id": "script:scripts/story_logos_file.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 28
+    }
+   ],
+   "served": false,
    "main_committers": []
   },
   "file:kb/stray_code_remint_out/2026-11-25/applied/kb_curation_delete.json": {
@@ -29152,7 +29218,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 3519,
+     "line": 3524,
      "tabs": [
       "library"
      ]
@@ -31973,6 +32039,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:scripts/story_logos_file.py": {
+   "consumers": [
+    {
+     "id": "workflow:story-logos.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:scripts/supabase_migrate.py": {
    "consumers": [
     {
@@ -32108,7 +32187,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 6553,
+     "line": 6558,
      "tabs": [
       "library"
      ]
@@ -42250,7 +42329,7 @@
      "kind": "edgefn",
      "direction": "call",
      "how": "literal",
-     "line": 6800
+     "line": 6801
     },
     {
      "id": "module:admin.js",
@@ -42545,7 +42624,7 @@
      "kind": "edgefn",
      "direction": "call",
      "how": "literal",
-     "line": 5685
+     "line": 5686
     },
     {
      "id": "edgefn:handover-try-link",
@@ -42820,7 +42899,7 @@
      "kind": "edgefn",
      "direction": "call",
      "how": "literal",
-     "line": 7468
+     "line": 7469
     }
    ],
    "main_committers": []
@@ -43101,7 +43180,7 @@
      "kind": "edgefn",
      "direction": "call",
      "how": "literal",
-     "line": 5689
+     "line": 5690
     }
    ],
    "main_committers": []
@@ -43203,6 +43282,18 @@
      "direction": "read",
      "how": "literal",
      "line": 261
+    }
+   ],
+   "main_committers": []
+  },
+  "storage:cpl-library": {
+   "consumers": [
+    {
+     "id": "script:scripts/story_logos_file.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 83
     }
    ],
    "main_committers": []
@@ -48516,7 +48607,7 @@
      "kind": "edgefn",
      "direction": "write",
      "how": "literal",
-     "line": 8198
+     "line": 8199
     },
     {
      "id": "module:sierra_training.js",
@@ -53030,7 +53121,7 @@
      "kind": "edgefn",
      "direction": "read",
      "how": "literal",
-     "line": 6990
+     "line": 6991
     }
    ],
    "main_committers": []
@@ -53054,7 +53145,7 @@
      "kind": "edgefn",
      "direction": "read",
      "how": "literal",
-     "line": 7054
+     "line": 7055
     },
     {
      "id": "module:college_briefing.js",
@@ -53458,7 +53549,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 2370,
+     "line": 2375,
      "tabs": [
       "library"
      ]
@@ -53535,7 +53626,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 2129,
+     "line": 2134,
      "tabs": [
       "library"
      ]
@@ -53704,7 +53795,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 29,
+     "line": 50,
      "tabs": [
       "cpl-stories"
      ]
@@ -53939,7 +54030,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 3347
+     "line": 3463
     },
     {
      "id": "module:cr_reference.js",
@@ -78481,7 +78572,7 @@
      "kind": "edgefn",
      "direction": "read",
      "how": "literal",
-     "line": 7139
+     "line": 7140
     },
     {
      "id": "module:sierra_training.js",
@@ -78513,7 +78604,7 @@
      "kind": "edgefn",
      "direction": "read",
      "how": "literal",
-     "line": 5367
+     "line": 5368
     },
     {
      "id": "module:sierra_training.js",
@@ -92754,6 +92845,20 @@
    "chain": [],
    "urls": []
   },
+  "story-logos.yml": {
+   "name": "Story logos",
+   "crons": [],
+   "scripts": [
+    "scripts/story_logos_file.py"
+   ],
+   "adds": [
+    "kb/receipts/story_logos/"
+   ],
+   "push": "main",
+   "deploys": [],
+   "chain": [],
+   "urls": []
+  },
   "supabase-migrate.yml": {
    "name": "Supabase migrate",
    "crons": [],
@@ -93266,6 +93371,7 @@
   "kb/status/program_discontinued.json",
   "kb/status/program_named_gaps.json",
   "kb/status/subject_decisions.json",
+  "kb/stories",
   "kb/subj4_*",
   "kb/subject_title_hunt",
   "kb/supabase_*.sql",
