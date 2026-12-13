@@ -476,3 +476,91 @@ Waiting on COBIx: #4710 @ 16fcfaa3. Hunt rows added: 3, updated 2.
 
 Let go: no PR subscription, check-in or artifact watch was taken; three background waits on runs and one on #4710's
 test have ended. The queue lock is released at the end.
+
+### The 13:12Z firing (5:12 AM PT, Dec 13)
+
+The night's sixth firing to work. The queue lock was free and no pull request was open: #4710 and #4711 had merged
+(12:50Z, 12:58Z). The only run in flight was `main`'s own Pages deploy, so this ran as S803n again. The dashboard
+run was not this firing's.
+
+Mode: single (0 PRs to land, 1 listed read waiting (Copper Mountain's five), 157 of 193 hunt rows due, 5 rotation
+captures to send; the outline queue behind Sam's Dec 10 reader hold, read from this handoff and not checked again:
+outcome not recorded). One session: no lane had 25 programs ready to read.
+
+**Copper Mountain: 5 rows replaced, live.** The 12:12Z firing's hunt row said the five listed programs sat on the same
+catalog file as filed. They do not: capture 49109767038 read the college's revised 2026-27 catalog
+(`Final-26-27-Catalog-11.18.26r1.pdf`), and the filed records came from the September 3 file. A live read at 13:14Z
+(48 rows, none checked) showed the five on run 39035222722 with no named gap and no confidence to lose. Paid read
+49114104003 (`sources_from=49109767038`, `only=18518,18520,30387,43282,44517`, $0.47, 0 errors) filed them; keep-better,
+given all 48 live runs, kept all five (each places its whole list: 35 of 35, 11 of 11, 12 of 12, 4 of 4, 7 of 7).
+Reread 49114320607 (`force=49114104003`) replaced 5, its receipt holding each row's before-values. Live SELECT at
+13:18Z: 48 rows at the college and 19,427 in the table, both as before; the five carry the read, arithmetic equal, no
+gap; 42178 Biology (`noted_figures_differ`) was not read or sent. **#4713** (high-risk by its record paths) carries the
+records, the receipt with its live read and undo, and one pin in `tests/program_reconcile_s740_copper_mountain_test.py`:
+18520 now passes with the renumber pairs and not without (the revised file lists BIOL 015; the filed pair BI 15 places
+it), so it joins 43132 and 18519 in that check. COBIx wrote No blockers on `9dbf0985`; `test` is green on it and it
+is marked ready.
+
+**Rereads by district, oldest read first: five more free captures.** Each a whole read of the 2026-27 catalog with
+`extract=0`, $0.
+
+| College | Capture | Kept | Listed | Qualifying | Outcome |
+|---|---|---|---|---|---|
+| College of the Canyons | 49114090079 | 49 | 51 | 0 | nothing read: the same catalog file as filed, no page newly found |
+| Golden West | 49114096750 | 136 | 0 | 0 | nothing to read |
+| Coastline | 49114083107 | 135 | 0 | 0 | nothing to read |
+| San Bernardino Valley | 49114068684 | 222 | 5 | 0 | nothing read: unchanged pages, unchanged coverage |
+| College of San Mateo | 49114075630 | 60 | 4 | 4 | not read: the capture is partial (241 of 277 pages answered) |
+
+College of San Mateo: the four listed programs have no filed record and no live row (60 rows live). Read 49116619936
+(`only=` the four) ended red before any model call: 30818 and 42137 have no text in the capture. Read 49116775662
+(`only=41970,42023`) priced at $0.21 and ran no extraction, because the capture is partial. Nothing was spent and no
+row changed; neither run was sent again. `claude/s803n-read-san-mateo` holds a preview alone and is not to be landed.
+
+**`main` was red from 12:50Z, and #4715 fixed it.** The merge workflow left #4713 and #4714 alone: `main`'s JS tests
+had failed since `d3a8f9a9` (#4710), lints (5), on `tests/item1_round_test.py` ("item1_hunt_rows_2026-12-02.json
+matches its builder"). #4710 filed Cerro Coso's Dec 13 capture, which `kb/_item1_round.py` reads, and the committed
+file was not rebuilt. **#4715** (`fixes-main`) commits the builder's output for that one file; it merged at about
+14:25Z on a green test. The builder's reorder of `kb/reference/area_hunt_seeds.json` was left out (the test does not
+read it). With #4713's Copper Mountain files in place the builder writes the same file. #4713 and #4714 merge by the
+workflow once `main`'s JS tests run green on #4715's merge; neither had merged when this firing closed.
+
+**Step 6, read live this firing:** Module 3.1 still reads *requested* (last saved 00:25Z Dec 13); the two Nov 12 rows
+read as before. Steps 7, 9 and 10 were not read again.
+
+**Not run:** the page finder (exhausted at the clean cohort until a reader change), any outline run, the credential
+watch (run at 06:12Z), Evergreen Valley 07516, and 155 of the 157 hunt rechecks due.
+
+#### Hunt rows (13:12Z firing)
+
+| Row | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-programs-san-mateo-partial-capture-four-not-read-s803n` (new) | capture 49114075630 answered 241 of 277 pages; four programs listed, none read | The CPL queue (nightly) | Dec 14 |
+| `hunt-programs-copper-mountain-evergreen-listed-not-read-s803n` | Copper Mountain read and live (#4713); Evergreen Valley 07516 stays | The CPL queue (nightly) | Dec 14 |
+| `hunt-programs-rotation-captures-merritt-columbia-s803n` | twenty-six colleges captured tonight; the next five named (Taft, Merced, Lemoore, Feather River, San Joaquin Delta) | The CPL queue (nightly) | Dec 14 |
+| `hunt-collect-rechecks-due-dec-9-not-run` | 2 of 157 due rows rechecked | The CPL queue (nightly) | Dec 14 |
+
+Memory, for the next checkpoint's migration: `m-collection-s803n-6`: "S803n night, 13:12Z firing of Dec 13: Copper
+Mountain read 49114104003 ($0.47) and reread 49114320607 replaced 18518, 18520, 30387, 43282 and 44517 (#4713; 48 rows
+live at 13:18Z, 19,427 in the table). Free captures at College of the Canyons, Golden West, Coastline, San Bernardino
+Valley and College of San Mateo; nothing read at the first four; San Mateo's capture answered 241 of 277 pages and its
+four listed programs were not read." `p-compare-the-catalog-file-before-ruling-out-a-pdf-reread-s803n`: "On a PDF-route
+college a preview's coverage rise pays when the capture's file differs from the filed records' file (Copper Mountain:
+the Nov 18 revision against the Sept 3 file, five of five kept). Compare url with was_url first; the same file is
+Folsom Lake's case." `p-reread-leaves-loaded-at-s803n`: "step=reread leaves loaded_at as it was, so a college reread
+tonight still sorts by its old date in the rotation's newest-loaded_at read; the rotation row's list of colleges
+captured is the guard." `p-partial-capture-prices-and-extracts-nothing-s803n`: "A read staged from a partial capture
+prices the named programs, runs no extraction and ends green, filing a preview alone (San Mateo 49116775662); read the
+capture's pages_answered against pages_listed before sending a paid read." `p-land-of-a-capture-rebuilds-item1-round-s803n`:
+"A land PR that files a college's capture.json runs python3 kb/_item1_round.py and commits
+kb/reference/item1_hunt_rows_2026-12-02.json when it moves; #4710 did not, and main's lints (5) stayed red from
+12:50Z to #4715 (about 14:25Z Dec 13), holding two cleared PRs."
+
+Mode: single (0 PRs to land, 157 hunt rows due, 5 rotation captures sent). Serving model: not measured: no
+get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0.47 paid reads (Copper Mountain); 13:12-14:30 UTC.
+Collected: 0/5 rows; outline rows 0. Substantive PRs merged: 1 (#4715, the fix to `main`; #4713 is green, cleared and marked ready, and the merge workflow
+lands it once `main` is green). Waiting on COBIx: none. Hunt rows added: 1,
+updated 3.
+
+Let go: no PR subscription, check-in or artifact watch was taken; the background waits on runs and on #4713's test
+have ended. The queue lock is released at the end.
