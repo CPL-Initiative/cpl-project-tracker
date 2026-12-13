@@ -171,7 +171,9 @@ function load() {
   const toks = ["--lib-sig-name", "--lib-sig-cap", "--lib-sig-head", "--lib-sig-mark", "--lib-chip", "--lib-sel-bg", "--lib-tip-bg", "--lib-tip-fg", "--lib-hero-title"];
   check("⭐ the hero and section tokens sit in both HTMLs, light and dark (Rule 4)",
     toks.every(function (t) { return (A.split(t + ":").length - 1) === 3 && (B.split(t + ":").length - 1) === 3; }));
-  const css = SRC.slice(SRC.indexOf("function ensureCss"), SRC.indexOf("function ensureCss") + 200000);
+  // The hero rules live in HERO_CSS (shared with the stories manager's preview, S803), just above ensureCss.
+  const cssAt = SRC.indexOf("var HERO_CSS") >= 0 ? SRC.indexOf("var HERO_CSS") : SRC.indexOf("function ensureCss");
+  const css = SRC.slice(cssAt, cssAt + 200000);
   // Sam, 2026-12-12: "Signature is cutoff on bottom--either move it up or have it overlay the section below". The hero
   // clips nothing, stacks above the section below, and the mark still hangs past its lower edge (never moved up onto a face).
   const heroRule = (css.match(/"#lib-teamhero\{[^"]*"(?:\s*\+\s*"[^"]*")*/) || [""])[0];
