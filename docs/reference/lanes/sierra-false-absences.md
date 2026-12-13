@@ -66,4 +66,4 @@ course dataset"*, and run 49045048248's answer echoed it while denying it: *"I d
 or "MIS" by name"*, then answered from the catalog. The offerings rule now says that when the visitor names that system or
 MIS, they mean the data she has: never deny it, never repeat the name (pinned in `tests/sierra_prospective_credit.test.js`
 (11)). **NEXT:** the deploy smoke after the fix merges; 7v green twice closes this.
-
+- **FOUND (S803, smoke 17, deploy run 49130355360):** 7v passed after the deploy; mode 17 (Norco Quick Adopt) failed on COCI unprompted: she read "COCI programs" off the CPL Opportunity Analysis library page and repeated it. The ban sat only in OFFERINGS_RULE (sent with catalog data). It now also rides the always-sent NAMING_RULE and names library text, records and the visitor's words. **NEXT:** deploy, then two green smokes (7v and 17).

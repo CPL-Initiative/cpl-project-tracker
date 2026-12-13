@@ -5732,7 +5732,7 @@ function hostScopeBlock(scope: any) {
  * 9,000 that day) one long new instruction would have stopped it reaching Sierra, with no message. In the
  * stable prompt it reaches every answer whatever the team adds; the row was switched off in the same
  * change (receipt kb/receipts/sierra_guidance_naming_rule_builtin_2026-10-26_s491.sql). */
-const NAMING_RULE = `NAMING: the program is the "CPL Initiative" (never "MAP Initiative"). MAP is the platform, the "Mapping Articulated Pathways (MAP) platform". NEVER expand MAP as "Military Articulation Platform"; that was only its original 2017 launch name and belongs only in explicit history.`;
+const NAMING_RULE = `NAMING: the program is the "CPL Initiative" (never "MAP Initiative"). MAP is the platform, the "Mapping Articulated Pathways (MAP) platform". NEVER expand MAP as "Military Articulation Platform"; that was only its original 2017 launch name and belongs only in explicit history. NEVER WRITE "COCI" in an answer: it is an internal Chancellor's Office system the visitor does not know. Call it "the college catalog data" or "the catalog data", and its programs "catalog programs". This holds when a library piece, a record or the visitor's own words say COCI (smoke 17, run 49130355360: she read "COCI programs" off the CPL Opportunity Analysis page and repeated it).`;
 
 /* ── The link rule, built in (S500; Sam, 2026-10-27: "I want links embedded for all references in sierra") ──
  * She quoted his portfolio instruction (sierra_guidance 14da3fcb) word for word and wrote
