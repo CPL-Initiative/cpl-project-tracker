@@ -376,6 +376,7 @@ def page_college_problem(host: str, row: dict, names: dict) -> str | None:
 # course, and one no record names carries NOT_IN_RECORDS (COBIx's load note, 2026-12-02: before this, colleges_for
 # returned [] for such a course and the row was dropped without a word).
 NOT_IN_RECORDS = "not_in_program_records"
+SAME_AS_SLOS = "objectives_same_as_slos"   # an objective row whose list is the outline's SLO list again
 NO_COLLEGE_WHY = "no loaded program record names the course, and the read names no college"
 
 
@@ -569,6 +570,12 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
             # flag finds the batch (hunt-courses-load-drops-read-load-flag: 25 rows loaded without it, #4488).
             flags = list(rows[-1].get("flags") or [])
             rows[-1]["flags"] = flags + ([r["load_flag"]] if r["load_flag"] not in flags else [])
+        if kind == "objective" and r.get("objectives_same_as_slos") is True:
+            # The outline's objectives repeat its SLO list word for word (College of San Mateo: 139 of the 418
+            # outlines read on 2026-12-13; COBIx on #4449). The objective row loads, flagged, so one filter tells
+            # a repeated list from objectives the college wrote apart; the SLO row is not flagged.
+            flags = list(rows[-1].get("flags") or [])
+            rows[-1]["flags"] = flags + ([SAME_AS_SLOS] if SAME_AS_SLOS not in flags else [])
         if college_from_file(r) and not r.get("named_by"):
             flags = list(rows[-1].get("flags") or [])
             rows[-1]["flags"] = flags + ([NOT_IN_RECORDS] if NOT_IN_RECORDS not in flags else [])
