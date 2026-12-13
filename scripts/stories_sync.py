@@ -14,7 +14,8 @@ The rules (S804, decided and recorded; the manager's own preview, previewStory()
   - The text fields come from the row: name, college, path, units, unitsLabel, unitsNote, head, story, quote and
     fullName (the display name). The shown name keeps the page's own spelling while the display name is unchanged.
   - A photo dropped in the manager (photo_path, in the private cpl-library bucket) replaces the page's photo, saved as
-    JPEG, and the page's measured framing (pos, fit) is dropped, as the preview drops it. Without one, the page's photo
+    JPEG, and once it is written the page's measured framing (pos, fit) is dropped, as the preview drops it; a photo
+    that cannot be fetched leaves the old photo and its framing as they were. Without one, the page's photo
     stands; a new story with only photo_url takes that picture.
   - src keeps its note; a new story's src names the table.
 Nothing personal beyond what the table already shows publicly is read: the held fields (full legal name, email,
@@ -107,9 +108,10 @@ def plan(page, rows, photo_on_disk=None):
         new = from_row(r, old)
         photo = None
         if r.get("photo_path"):
-            photo = {"from": "photo_path", "path": r["photo_path"]}
-            new.pop("pos", None)
-            new.pop("fit", None)
+            # The framing comes off only once the new photo is written (main(): drop_framing), so a failed fetch
+            # leaves the old photo with its own framing (COBIx on #4721).
+            photo = {"from": "photo_path", "path": r["photo_path"],
+                     "framing": {k: old[k] for k in ("pos", "fit") if k in old}}
         fields = sorted(f for f in set(old) | set(new) if old.get(f) != new.get(f))
         if fields or photo:
             changes.append({"k": k, "action": "updated", "fields": fields, "photo": photo})
@@ -127,6 +129,14 @@ def plan(page, rows, photo_on_disk=None):
         changes.append({"k": k, "action": "added", "fields": sorted(new), "photo": photo})
         out.append(new)
     return out, changes
+
+
+def drop_framing(entries, k):
+    """A written photo takes the page's default framing: the old photo's measured pos and fit come off its entry."""
+    for e in entries:
+        if e.get("k") == k:
+            e.pop("pos", None)
+            e.pop("fit", None)
 
 
 def to_jpeg(data):
@@ -198,6 +208,7 @@ def main(argv):
         try:
             (PHOTOS / ("%s.jpg" % c["k"])).write_bytes(to_jpeg(fetch_photo(c, key)))
             c["photo"]["result"] = "written"
+            drop_framing(new, c["k"])
         except Exception as e:  # a story keeps its old photo (or none) rather than failing the whole sync
             c["photo"]["result"] = "failed: %s" % str(e)[:200]
             failed.append(c["k"])

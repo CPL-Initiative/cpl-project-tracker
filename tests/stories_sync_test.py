@@ -6,7 +6,8 @@ What has to stay true:
   - a Hidden row, or consent Declined or Withdrawn, takes the story off the page, whatever its status;
   - a Published row not on the page is added at the end, with its photo_url when no photo is on disk;
   - the text comes from the row; the shown name keeps the page's spelling while the display name is unchanged;
-  - src, pos and fit are kept; a dropped photo (photo_path) replaces the photo and drops pos and fit;
+  - src, pos and fit are kept; a dropped photo (photo_path) replaces the photo and drops pos and fit only once it is
+    written, so a failed fetch keeps the old photo's framing (COBIx on #4721);
   - an unchanged Published row makes no change, so a run over an unchanged table changes nothing;
   - to_jpeg flattens a transparent PNG onto white and caps the long side;
   - the workflow is dispatch-only, on main, in live-counts, preview by default, and commits only on mode=on.
@@ -63,8 +64,11 @@ check("a Draft row's story stays exactly as it is", next(e for e in new if e["k"
 check("Hidden and consent Withdrawn come off the page", "hidden" not in keys and "withdrawn" not in keys
       and by["hidden"]["action"] == by["withdrawn"]["action"] == "removed")
 ph = next(e for e in new if e["k"] == "photo")
-check("a dropped photo replaces the photo and drops pos and fit", by["photo"]["photo"] == {"from": "photo_path", "path": "stories/photo-1.png"}
-      and "pos" not in ph and "fit" not in ph)
+check("a dropped photo is planned with the old framing kept until the photo is written",
+      by["photo"]["photo"]["path"] == "stories/photo-1.png" and ph.get("pos") == "50% 70%" and ph.get("fit") is True)
+S.drop_framing(new, "photo")
+check("once the photo is written, pos and fit come off (a failed fetch never calls drop_framing)",
+      "pos" not in ph and "fit" not in ph and new[0].get("pos") == "50% 55%")
 check("the page's spelling of a name stands while the display name is unchanged",
       next(e for e in new if e["k"] == "renamed")["name"] == "Renamed Sr." and "renamed" not in by)
 check("a new Published row is added at the end with its photo_url; a new non-Published row is not",
