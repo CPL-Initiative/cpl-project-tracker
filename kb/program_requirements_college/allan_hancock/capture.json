@@ -5,11 +5,13 @@
  "catalog_year": "2026-2027",
  "programs": 226,
  "with_closed_list": 179,
- "started": "2026-12-03T07:25:55Z",
+ "started": "2026-12-12T09:19:24Z",
  "curriqunet": {
   "catalog": 9,
   "view_prefix": "https://hancockcollege.curriqunet.com/catalog/iq/",
-  "errors": [],
+  "errors": [
+   "https://hancockcollege.curriqunet.com/Catalog/_getPage?catalogId=9&id=31091: APIRequestContext.get: socket hang up (ECONNRESET) (tried again)"
+  ],
   "sections": [
    "Degrees & Programs"
   ],
@@ -814,6 +816,156 @@
    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31406",
    "bound": false,
    "why": "the pinned page's heading ('Advanced English Language Development - Certificate of Accomplishment') does not print the program's title, or prints another award"
+  },
+  "05844": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31113",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  },
+  "05845": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31112",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  },
+  "05862": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30920",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  },
+  "07181": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30983",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  },
+  "09515": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30983",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  },
+  "10151": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31055",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  },
+  "13700": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31068",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  },
+  "15599": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30920",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  },
+  "15600": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30920",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  },
+  "17480": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31035",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  },
+  "19907": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31034",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  },
+  "19913": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30919",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  },
+  "19914": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30918",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  },
+  "19935": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31026",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  },
+  "45033": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31481",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "title_has_no_words"
+   }
   }
  },
  "catalog_lookup": {
@@ -1376,11 +1528,11 @@
   "yield_unjudged": 0,
   "yield_refused_passing": 0,
   "found_read": {
-   "tested": 138,
-   "right": 124,
+   "tested": 141,
+   "right": 127,
    "wrong": 2,
    "not_found": 12,
-   "recall": 0.899,
+   "recall": 0.901,
    "wrongs": [
     {
      "control_number": "05853",
@@ -1427,8 +1579,8 @@
    }
   }
  },
- "loads": 1378,
- "seconds": 7051.5,
+ "loads": 1379,
+ "seconds": 6974.7,
  "found": 170,
  "by_method": {
   "catalog_lookup": 10,
@@ -1760,81 +1912,10 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/allan_hancock",
-  "kept": 124,
+  "kept": 129,
   "kept_moved": 0,
-  "programs": 5,
+  "programs": 40,
   "list": [
-   {
-    "control_number": "05898",
-    "title": "Cosmetology",
-    "award": "A.S. Degree",
-    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31731",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "19934",
-    "title": "Cosmetology",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31732",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "31100",
-    "title": "Kinesiology",
-    "award": "A.A. Degree",
-    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30997",
-    "coverage": 0.244,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "43479",
-    "title": "Personal Care Attendant",
-    "award": "Noncredit program",
-    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31784",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "44646",
-    "title": "Advanced English Language Development",
-    "award": "Noncredit program",
-    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31406",
-    "coverage": 0.385,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   }
-  ],
-  "held_worse_window": [],
-  "held_no_gain": [
-   {
-    "control_number": "12065",
-    "title": "Environmental Health & Safety",
-    "award": "A.S. Degree",
-    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31758",
-    "coverage": 0.765,
-    "was_coverage": 0.765
-   }
-  ],
-  "held_opens_on_list": [],
-  "only": [
-   "05898",
-   "19934",
-   "31100",
-   "43479",
-   "44646"
-  ],
-  "not_named": [
    {
     "control_number": "05839",
     "title": "Agribusiness: Enology/Viticulture",
@@ -2236,6 +2317,61 @@
     "was_method": "sitemap_page"
    }
   ],
+  "held_worse_window": [],
+  "held_no_gain": [
+   {
+    "control_number": "12065",
+    "title": "Environmental Health & Safety",
+    "award": "A.S. Degree",
+    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31758",
+    "coverage": 0.765,
+    "was_coverage": 0.765
+   }
+  ],
+  "held_opens_on_list": [],
+  "only": [
+   "05839",
+   "05840",
+   "05870",
+   "05878",
+   "05881",
+   "05883",
+   "07176",
+   "07191",
+   "09516",
+   "10152",
+   "10158",
+   "12129",
+   "12466",
+   "12664",
+   "18574",
+   "19898",
+   "19927",
+   "30363",
+   "31713",
+   "31828",
+   "31831",
+   "31929",
+   "32574",
+   "32589",
+   "33594",
+   "35632",
+   "35691",
+   "40108",
+   "41542",
+   "42209",
+   "42211",
+   "42409",
+   "43004",
+   "43636",
+   "43637",
+   "43710",
+   "45671",
+   "45905",
+   "46058",
+   "46093"
+  ],
+  "not_named": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -2341,7 +2477,7 @@
    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30942"
   },
   "07186": {
-   "sha256": "8c42e3e3d2e64161bc36b126765f3d36fbb761c04a9a58a5d4416902f680371f",
+   "sha256": "5e7a18aae681c4d1eca5084fb6c8b38ca70ec62c4f6b1b2faf87bbf6561e61c6",
    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31027"
   },
   "07191": {
@@ -2922,9 +3058,9 @@
   }
  },
  "staged_from": {
-  "run": "47057203039",
+  "run": "48956798867",
   "proof": "text sha256 of 170 programs",
   "pages_loaded": 0
  },
- "run": "47078673351"
+ "run": "48968299341"
 }

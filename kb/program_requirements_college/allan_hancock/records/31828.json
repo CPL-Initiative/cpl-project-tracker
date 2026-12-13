@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 10018,
-    "output_tokens": 1790,
+    "output_tokens": 1782,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,44 +30,49 @@
     "model": null
    }
   ],
-  "output_tokens": 1790,
+  "output_tokens": 1782,
   "output_tokens_details": {
-   "thinking_tokens": 661
+   "thinking_tokens": 649
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.07587,
- "ms": 15657,
- "seconds": 16.0,
+ "cost_usd": 0.07571,
+ "ms": 14224,
+ "seconds": 14.4,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 6,
+   "placed": 8,
    "listed": 8,
-   "share": 0.75,
-   "missing": [
-    "ECON101",
-    "ECON102"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "ECONC2001",
+     "listed": "ECON102",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "ECONC2002",
+     "listed": "ECON101",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 3,
+   "count": 1,
    "codes": [
-    "BUS101",
-    "ECONC2001",
-    "ECONC2002"
+    "BUS101"
    ],
    "flagged": [
-    "BUS101",
-    "ECONC2001",
-    "ECONC2002"
+    "BUS101"
    ],
    "pass": true
   },
@@ -239,20 +244,21 @@
   "missing_explained": [
    {
     "code": "ECON 101",
-    "why": "not in the text; catalog prints ECON C2002 Principles of Macroeconomics instead (likely common-course renumbering)"
+    "why": "not in the text; catalog lists ECON C2002 Principles of Macroeconomics instead"
    },
    {
     "code": "ECON 102",
-    "why": "not in the text; catalog prints ECON C2001 Principles of Microeconomics instead (likely common-course renumbering)"
+    "why": "not in the text; catalog lists ECON C2001 Principles of Microeconomics instead"
    }
   ],
   "notes": [
-   "Electives line prints 3.0 units and the text says 'Complete additional CSU transferable courses as needed to achieve 60 units required for the degree: 3 units', but another line reads 'Elective units required for Business Administration 2.0 AS-T: 6'. Recorded 3 as degree_elective_units; reviewer should check the conflicting 6.",
-   "General Education row prints 28.0 units (apparently Cal-GETC 34 units less 6 double-counted units); ge_units records the 34 units printed for Cal-GETC.",
-   "Degree total 60.0 printed ('Total : 60.0'); suggested course sequence prints a total of 58.0-62.0.",
-   "The 18-unit minimum in the ADT requirements is a general rule for all ADTs, not this award's total; major total of 29 units is printed separately.",
-   "The page says the degree prepares students to transfer to CSU for a baccalaureate in Business or Business Administration; no careers are named."
+   "The page titles the program 'Business Administration 2.0 - Associate in Science for Transfer'.",
+   "Electives figures conflict: the Electives row prints 3.0, the line below says 'Elective units required for Business Administration 2.0 AS-T: 6', and the closing line says additional CSU transferable courses 'as needed to achieve 60 units required for the degree: 3 units'. Recorded 3 in degree_elective_units (29 major + 28 GE + 3 = 60); reviewer should check.",
+   "General Education row prints 28.0 while the text states Cal-GETC is 34 units; the difference reflects 6 units that may be double counted with the major. ge_units records the 34 printed for Cal-GETC.",
+   "Suggested course sequence prints 'Total : 58.0- 62.0'; the requirements section prints 'Total : 60.0', recorded as degree_total.",
+   "ECON C2002 and ECON C2001 appear to be the common-course-numbered replacements for closed-list ECON 101 and ECON 102."
   ]
  },
- "extracted_run": "38843474519"
+ "extracted_run": "48968299341",
+ "catalog_year": "2026-2027"
 }
