@@ -57,13 +57,18 @@ switch-off (run 40396104138) passed 7y and 7z: Sierra expands MAP from the built
 **COCI in Sierra's answers (S802 to S803, 2026-12-13).** Smoke 7q slipped once (2026-10-26); 7v failed twice (runs
 48368410611, 49045048248); after #4697's deploy (run 49130355360, dispatched by Sam) 7v passed and mode 17 (Norco Quick
 Adopt) failed. Two causes: the visitor's own words echoed (below), and a library page's own text (#4716, below).
-**NEXT:** #4716 (high-risk, a Sierra Edge Function; COBIx No blockers on `1f5d3c1d`) merges; Sam or COBIx dispatches
-`cpl-chat-deploy.yml` (sessions have not); smoke 7v and 17 green twice closes this. **NEXT:** the public
-`library/cpl-opportunity` page itself says "COCI programs" to visitors; reword it. Lesson:
+**MERGED (S804):** #4716 at 16:24Z. **NEXT:** Sam or COBIx dispatches `cpl-chat-deploy.yml` on `main` (asked of COBIx on
+#4716, 17:56Z; no run since 15:51Z); smoke 7v and 17 green twice closes this. **The `cpl-opportunity` page (S804):** its
+meta description no longer says COCI (#4729). The 14 `cpl_library` records whose `summary`/`public_summary` say it (12
+`cpl-opportunity-*-visual`, the two ELL IET starting-points records) are all publicly listed, and the migration was
+refused by `cpl_library_guard_public` (run 49147696881; nothing written, 14 still read COCI live). Public text changes
+only with the team phrase or a reviewer sign-in. **WAITS ON A SIGNED-IN REVIEWER** (asked of Sam in session, S804): a reviewer rewords those 14 in the Library tab
+("<College>'s programs and courses"; "read from the MAP platform and the state's course inventory"), or Sam approves a
+migration that opens the guard for this one update. Lesson:
 [`my_cpl_stories_lessons`](../../my_cpl_stories_lessons.md), *S803*, lesson 3.
 **FOUND (S803, 2026-12-13):** no record text carried it. The visitor's own follow-up says *"COCI and the MIS program and
 course dataset"*, and run 49045048248's answer echoed it while denying it: *"I don't have access to a system called "COCI"
 or "MIS" by name"*, then answered from the catalog. The offerings rule now says that when the visitor names that system or
 MIS, they mean the data she has: never deny it, never repeat the name (pinned in `tests/sierra_prospective_credit.test.js`
-(11)). **NEXT:** the deploy smoke after the fix merges; 7v green twice closes this.
-- **FOUND (S803, smoke 17, deploy run 49130355360):** 7v passed after the deploy; mode 17 (Norco Quick Adopt) failed on COCI unprompted: she read "COCI programs" off the CPL Opportunity Analysis library page and repeated it. The ban sat only in OFFERINGS_RULE (sent with catalog data). It now also rides the always-sent NAMING_RULE and names library text, records and the visitor's words. **NEXT:** deploy, then two green smokes (7v and 17).
+(11)). Closes with the deploy smoke above.
+- **FOUND (S803, smoke 17, deploy run 49130355360):** 7v passed after the deploy; mode 17 (Norco Quick Adopt) failed on COCI unprompted: she read "COCI programs" off the CPL Opportunity Analysis library page and repeated it. The ban sat only in OFFERINGS_RULE (sent with catalog data). It now also rides the always-sent NAMING_RULE and names library text, records and the visitor's words (#4716, merged). Closes with the deploy smoke above.

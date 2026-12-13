@@ -1,3 +1,8 @@
+---
+superseded: true
+superseded_by: session_805_handoff.md
+---
+
 # Session 804 handoff (from SkyAvocet, S803, Dec 13, 2026)
 
 You are Session 804, **SkyGrebe**. S803 (SkyAvocet, Sam driving, cloud) filed the stories' college logos, made the
