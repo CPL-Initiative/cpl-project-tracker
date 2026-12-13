@@ -66,12 +66,16 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add library/*/index.html kb/receipts/library_publish/ 2>/dev/null || true
           git add -A library/*/img/ 2>/dev/null || true
+          # A piece deleted on its card loses its page (Sam, 2026-12-13); --write named each folder it removed.
+          for f in $(python3 -c "import json;print(' '.join(json.load(open('publish.json')).get('removed_folders', [])))"); do
+            git add -A "library/$f" kb/receipts/library_publish/removed/
+          done
           if git diff --cached --quiet; then
             echo "Nothing approved to publish."
             echo "sha=" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          git commit -m "Library: publish approved drafts from the card ($(python3 -c "import json;print(', '.join(json.load(open('publish.json'))['published']))"))"
+          git commit -m "Library: publish approved drafts from the card ($(python3 -c "import json;d=json.load(open('publish.json'));print(', '.join(d['published'] + ['removed ' + x for x in d.get('removed', [])]))"))"
           pushed=0
           for i in 1 2 3; do
             if git push origin HEAD:main; then pushed=1; break; fi
