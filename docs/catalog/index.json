@@ -72,7 +72,7 @@
   },
   {
    "blurb": "Distilled, durable, reusable knowledge \u2014 the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).",
-   "count": 624,
+   "count": 625,
    "docs": [
     {
      "created": "2026-08-14",
@@ -5611,6 +5611,23 @@
      "title": "A view swap that does not move the hash strands the user",
      "type": "methodology",
      "updated": "2026-09-06"
+    },
+    {
+     "created": "2026-12-13",
+     "governs": [
+      "chatbox/supabase/functions/cpl-chat/index.ts",
+      "tests/sierra_prospective_credit.test.js"
+     ],
+     "path": "docs/kb-notes/methodology-a-vocabulary-ban-belongs-in-the-always-sent-rule.md",
+     "status": "published",
+     "tags": [
+      "methodology",
+      "sierra",
+      "prompts"
+     ],
+     "title": "A vocabulary ban belongs in the always-sent rule",
+     "type": "methodology",
+     "updated": "2026-12-13"
     },
     {
      "created": "2026-09-23",
@@ -12443,7 +12460,7 @@
   },
   {
    "blurb": "Workstream scratchpads. A dated section is appended at every checkpoint.",
-   "count": 96,
+   "count": 97,
    "docs": [
     {
      "created": "2026-08-14",
@@ -13820,6 +13837,31 @@
      "title": "Mission Control + CO-Platform Strategy \u2014 lessons",
      "type": null,
      "updated": ""
+    },
+    {
+     "created": "2026-12-13",
+     "governs": [
+      "cpl_stories.js",
+      "kb/stories/logo_sources.json",
+      "scripts/story_logos_file.py",
+      ".github/workflows/story-logos.yml",
+      "library.js",
+      "tests/library_team_library.test.js",
+      "chatbox/supabase/functions/cpl-chat/index.ts"
+     ],
+     "path": "docs/my_cpl_stories_lessons.md",
+     "status": null,
+     "tags": [
+      "lessons",
+      "my-cpl-stories",
+      "library",
+      "sierra",
+      "workflows",
+      "testing"
+     ],
+     "title": "My CPL Stories \u2014 Decisions & Lessons",
+     "type": null,
+     "updated": "2026-12-13"
     },
     {
      "created": "2026-08-05",
@@ -17018,7 +17060,7 @@
      ],
      "title": "CER procedures and the simpler CER tab \u2014 lane state",
      "type": null,
-     "updated": "2026-12-11"
+     "updated": "2026-12-13"
     },
     {
      "created": "2026-09-08",
@@ -18136,8 +18178,19 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 752,
+   "count": 753,
    "docs": [
+    {
+     "created": "",
+     "governs": [],
+     "n": 804,
+     "path": "docs/session_804_handoff.md",
+     "status": null,
+     "tags": [],
+     "title": "Session 804 handoff (from SkyAvocet, S803, Dec 13, 2026)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "",
      "governs": [],
@@ -30402,5 +30455,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1678
+ "total": 1681
 }

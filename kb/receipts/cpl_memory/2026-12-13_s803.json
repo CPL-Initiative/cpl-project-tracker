@@ -1,0 +1,123 @@
+{
+ "what": "cpl_memory rows for S803 (SkyAvocet, Sam's session, 2026-12-13), drafted at the S803 checkpoint. NOT RUN: the conductor applies `sql` in one execute_sql call (insert, cpl_memory_log append, verify).",
+ "drafted_at": "2026-12-13",
+ "row_count": 8,
+ "note": "3 decisions Sam made (verified, verified_by Sam; his words verbatim where he spoke in session; the nosubj ruling as COBIx relayed it), 1 milestone, 1 question, 3 pitfalls (proposed). No person's email. Each summary is at most 400 characters.",
+ "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug in ('r-story-preview-real-views-sam-2026-12-13','r-story-manager-titles-library-georgia-sam-2026-12-13','m-story-college-logos-filed-s803','q-story-save-not-on-public-pages-s803','p-service-key-workflow-needs-live-counts-env-s803','p-test-slices-source-by-function-name-s803','p-prompt-ban-in-conditional-block-s803','r-exhibits-nosubj-29-subjects-sam-2026-12-13')); delete from public.cpl_memory where slug in ('r-story-preview-real-views-sam-2026-12-13','r-story-manager-titles-library-georgia-sam-2026-12-13','m-story-college-logos-filed-s803','q-story-save-not-on-public-pages-s803','p-service-key-workflow-needs-live-counts-env-s803','p-test-slices-source-by-function-name-s803','p-prompt-ban-in-conditional-block-s803','r-exhibits-nosubj-29-subjects-sam-2026-12-13');",
+ "rows": [
+  {
+   "slug": "r-story-preview-real-views-sam-2026-12-13",
+   "kind": "decision",
+   "title": "The story manager previews each real view, not a mock of it",
+   "summary": "Sam in session, S803, 2026-12-13: \"the cpl story manager site works great! please revise the view options to show the actual view of each ... I need to be able to preview how it will really work\". Built in #4699: Team Library hero, Story slide show (?preview=1), Fact Sheet card, MAP website, Sources and history, each the real page in a frame at Desktop 1440 or Phone 390.",
+   "tags": [
+    "my-cpl-stories",
+    "library",
+    "ui"
+   ],
+   "status": "verified",
+   "source": "#4699",
+   "verified_by": "Sam"
+  },
+  {
+   "slug": "r-story-manager-titles-library-georgia-sam-2026-12-13",
+   "kind": "decision",
+   "title": "The story manager's titles take the Team Library's Georgia title format",
+   "summary": "Sam in session, S803, 2026-12-13: \"match on the manager page the same title font format as the team library, which reflects the current format scheme I am using throughout cobi.\" Built in #4699: page and panel titles take the Library's Georgia title; read it as the COBI title format for new views.",
+   "tags": [
+    "my-cpl-stories",
+    "library",
+    "ui",
+    "design-system"
+   ],
+   "status": "verified",
+   "source": "#4699",
+   "verified_by": "Sam"
+  },
+  {
+   "slug": "m-story-college-logos-filed-s803",
+   "kind": "milestone",
+   "title": "Twelve college logos filed for the stories from the MAP CPL landing pages",
+   "summary": "S803, 2026-12-13: #4696 and #4700. Story logos run 49069908515 on main filed 11 (Chaffey hand-filed 04:12Z); live SELECT on storage.objects (cpl-library, stories/logos/%) at 05:10Z read 12. Receipt kb/receipts/story_logos/2026-12-13.json. Cerritos (no landing-page logo) and San Bernardino Valley (an award graphic) need a hand upload in the tab.",
+   "tags": [
+    "my-cpl-stories",
+    "library",
+    "storage"
+   ],
+   "status": "proposed",
+   "source": "#4696; #4700; run 49069908515",
+   "verified_by": null
+  },
+  {
+   "slug": "q-story-save-not-on-public-pages-s803",
+   "kind": "question",
+   "title": "A save in the story manager does not reach the public pages; build the sync?",
+   "summary": "S803, 2026-12-13: the Team Library hero, the funding hero and the story view read scripts/innovation_showcase/stories.json, and nothing syncs cpl_stories there, so Publish changes the record only; no public view draws the college logo. Asked of Sam in session, unanswered; default: build the cpl_stories to stories.json sync (with photos) next.",
+   "tags": [
+    "my-cpl-stories",
+    "library"
+   ],
+   "status": "proposed",
+   "source": "docs/reference/lanes/my-cpl-stories.md",
+   "verified_by": null
+  },
+  {
+   "slug": "p-service-key-workflow-needs-live-counts-env-s803",
+   "kind": "pitfall",
+   "title": "A workflow that reads SUPABASE_SERVICE_KEY sits in the live-counts environment, so it has no branch dry run",
+   "summary": "S803 (#4696): lints (3)'s service-key census fails a workflow that reads the key outside the live-counts environment, which runs only from main. story-logos.yml's branch dry run was dropped. Plan such a workflow dispatch-only on main, add-only, a receipt per run, and prove it with the first real run and a live SELECT.",
+   "tags": [
+    "workflows",
+    "secrets",
+    "lints",
+    "my-cpl-stories"
+   ],
+   "status": "proposed",
+   "source": "#4696; docs/my_cpl_stories_lessons.md",
+   "verified_by": null
+  },
+  {
+   "slug": "p-test-slices-source-by-function-name-s803",
+   "kind": "pitfall",
+   "title": "A test that slices source text between function names breaks when the code moves",
+   "summary": "S803 (#4699): moving the hero CSS out of ensureCss into the shared HERO_CSS constant broke tests/library_team_library.test.js, which sliced library.js from the text ensureCss. The fix tests the shared constant. A test that reads source text reads a named export, never a span between two function names.",
+   "tags": [
+    "testing",
+    "library",
+    "my-cpl-stories"
+   ],
+   "status": "proposed",
+   "source": "#4699; docs/my_cpl_stories_lessons.md",
+   "verified_by": null
+  },
+  {
+   "slug": "p-prompt-ban-in-conditional-block-s803",
+   "kind": "pitfall",
+   "title": "Sierra's COCI ban in a context-only rule missed answers built from library text",
+   "summary": "S803: the COCI ban lived in OFFERINGS_RULE, sent only with catalog data. After deploy run 49130355360, smoke 7v passed and mode 17 failed: Sierra read \"COCI programs\" off the CPL Opportunity Analysis library page. #4716 puts the ban in the always-sent NAMING_RULE, naming records, library text and visitor words. Note: methodology-a-vocabulary-ban-belongs-in-the-always-sent-rule.",
+   "tags": [
+    "sierra",
+    "prompts",
+    "sierra-false-absences"
+   ],
+   "status": "proposed",
+   "source": "#4697; #4716; docs/kb-notes/methodology-a-vocabulary-ban-belongs-in-the-always-sent-rule.md",
+   "verified_by": null
+  },
+  {
+   "slug": "r-exhibits-nosubj-29-subjects-sam-2026-12-13",
+   "kind": "decision",
+   "title": "Sam's Common SUBJ for the 29 credentials with none: CARP 16, HVAC 6, DRAF 3, CNST 3, ENVS 1",
+   "summary": "Sam, Exhibits chat, 2026-12-13, 8:05 to 8:09 AM PT (handed over by COBIx on cobix/handoff-20261213, handoffs/20261213/exhibits-nosubj-29/): 29 credentials, 31 exhibits. Filed as nosubj_2026-12-13 (cohort exhibit-subject-nosubj13-s803@bot) on claude/exhibits-nosubj-dec13, with the course_code() prefix fix and five prefixes added to subject_discipline_map.json.",
+   "tags": [
+    "cer-procedures",
+    "exhibits",
+    "subjects"
+   ],
+   "status": "verified",
+   "source": "cobix/handoff-20261213; claude/exhibits-nosubj-dec13",
+   "verified_by": "Sam"
+  }
+ ],
+ "sql": "insert into public.cpl_memory (slug,kind,title,summary,tags,status,source,verified_by,verified_at,author,event_date) values\n('r-story-preview-real-views-sam-2026-12-13','decision','The story manager previews each real view, not a mock of it','Sam in session, S803, 2026-12-13: \"the cpl story manager site works great! please revise the view options to show the actual view of each ... I need to be able to preview how it will really work\". Built in #4699: Team Library hero, Story slide show (?preview=1), Fact Sheet card, MAP website, Sources and history, each the real page in a frame at Desktop 1440 or Phone 390.',array['my-cpl-stories','library','ui'],'verified','#4699','Sam',now(),'SkyAvocet (S803), written by the checkpoint documents worker','2026-12-13'),\n('r-story-manager-titles-library-georgia-sam-2026-12-13','decision','The story manager''s titles take the Team Library''s Georgia title format','Sam in session, S803, 2026-12-13: \"match on the manager page the same title font format as the team library, which reflects the current format scheme I am using throughout cobi.\" Built in #4699: page and panel titles take the Library''s Georgia title; read it as the COBI title format for new views.',array['my-cpl-stories','library','ui','design-system'],'verified','#4699','Sam',now(),'SkyAvocet (S803), written by the checkpoint documents worker','2026-12-13'),\n('m-story-college-logos-filed-s803','milestone','Twelve college logos filed for the stories from the MAP CPL landing pages','S803, 2026-12-13: #4696 and #4700. Story logos run 49069908515 on main filed 11 (Chaffey hand-filed 04:12Z); live SELECT on storage.objects (cpl-library, stories/logos/%) at 05:10Z read 12. Receipt kb/receipts/story_logos/2026-12-13.json. Cerritos (no landing-page logo) and San Bernardino Valley (an award graphic) need a hand upload in the tab.',array['my-cpl-stories','library','storage'],'proposed','#4696; #4700; run 49069908515',null,null,'SkyAvocet (S803), written by the checkpoint documents worker','2026-12-13'),\n('q-story-save-not-on-public-pages-s803','question','A save in the story manager does not reach the public pages; build the sync?','S803, 2026-12-13: the Team Library hero, the funding hero and the story view read scripts/innovation_showcase/stories.json, and nothing syncs cpl_stories there, so Publish changes the record only; no public view draws the college logo. Asked of Sam in session, unanswered; default: build the cpl_stories to stories.json sync (with photos) next.',array['my-cpl-stories','library'],'proposed','docs/reference/lanes/my-cpl-stories.md',null,null,'SkyAvocet (S803), written by the checkpoint documents worker','2026-12-13'),\n('p-service-key-workflow-needs-live-counts-env-s803','pitfall','A workflow that reads SUPABASE_SERVICE_KEY sits in the live-counts environment, so it has no branch dry run','S803 (#4696): lints (3)''s service-key census fails a workflow that reads the key outside the live-counts environment, which runs only from main. story-logos.yml''s branch dry run was dropped. Plan such a workflow dispatch-only on main, add-only, a receipt per run, and prove it with the first real run and a live SELECT.',array['workflows','secrets','lints','my-cpl-stories'],'proposed','#4696; docs/my_cpl_stories_lessons.md',null,null,'SkyAvocet (S803), written by the checkpoint documents worker','2026-12-13'),\n('p-test-slices-source-by-function-name-s803','pitfall','A test that slices source text between function names breaks when the code moves','S803 (#4699): moving the hero CSS out of ensureCss into the shared HERO_CSS constant broke tests/library_team_library.test.js, which sliced library.js from the text ensureCss. The fix tests the shared constant. A test that reads source text reads a named export, never a span between two function names.',array['testing','library','my-cpl-stories'],'proposed','#4699; docs/my_cpl_stories_lessons.md',null,null,'SkyAvocet (S803), written by the checkpoint documents worker','2026-12-13'),\n('p-prompt-ban-in-conditional-block-s803','pitfall','Sierra''s COCI ban in a context-only rule missed answers built from library text','S803: the COCI ban lived in OFFERINGS_RULE, sent only with catalog data. After deploy run 49130355360, smoke 7v passed and mode 17 failed: Sierra read \"COCI programs\" off the CPL Opportunity Analysis library page. #4716 puts the ban in the always-sent NAMING_RULE, naming records, library text and visitor words. Note: methodology-a-vocabulary-ban-belongs-in-the-always-sent-rule.',array['sierra','prompts','sierra-false-absences'],'proposed','#4697; #4716; docs/kb-notes/methodology-a-vocabulary-ban-belongs-in-the-always-sent-rule.md',null,null,'SkyAvocet (S803), written by the checkpoint documents worker','2026-12-13'),\n('r-exhibits-nosubj-29-subjects-sam-2026-12-13','decision','Sam''s Common SUBJ for the 29 credentials with none: CARP 16, HVAC 6, DRAF 3, CNST 3, ENVS 1','Sam, Exhibits chat, 2026-12-13, 8:05 to 8:09 AM PT (handed over by COBIx on cobix/handoff-20261213, handoffs/20261213/exhibits-nosubj-29/): 29 credentials, 31 exhibits. Filed as nosubj_2026-12-13 (cohort exhibit-subject-nosubj13-s803@bot) on claude/exhibits-nosubj-dec13, with the course_code() prefix fix and five prefixes added to subject_discipline_map.json.',array['cer-procedures','exhibits','subjects'],'verified','cobix/handoff-20261213; claude/exhibits-nosubj-dec13','Sam',now(),'SkyAvocet (S803), written by the checkpoint documents worker','2026-12-13')\non conflict (slug) do nothing;\ninsert into public.cpl_memory_log (memory_id, actor, action, note, after)\nselect id, 'SkyAvocet (S803)', 'create', 'checkpoint auto-write for S803 (2026-12-13)', to_jsonb(m)\nfrom public.cpl_memory m where m.slug in ('r-story-preview-real-views-sam-2026-12-13','r-story-manager-titles-library-georgia-sam-2026-12-13','m-story-college-logos-filed-s803','q-story-save-not-on-public-pages-s803','p-service-key-workflow-needs-live-counts-env-s803','p-test-slices-source-by-function-name-s803','p-prompt-ban-in-conditional-block-s803','r-exhibits-nosubj-29-subjects-sam-2026-12-13')\n  and not exists (select 1 from public.cpl_memory_log l where l.memory_id = m.id and l.action = 'create');\nselect m.slug, m.status, m.verified_by, length(m.summary) as summary_len, count(l.id) filter (where l.action = 'create') as creates\nfrom public.cpl_memory m left join public.cpl_memory_log l on l.memory_id = m.id\nwhere m.slug in ('r-story-preview-real-views-sam-2026-12-13','r-story-manager-titles-library-georgia-sam-2026-12-13','m-story-college-logos-filed-s803','q-story-save-not-on-public-pages-s803','p-service-key-workflow-needs-live-counts-env-s803','p-test-slices-source-by-function-name-s803','p-prompt-ban-in-conditional-block-s803','r-exhibits-nosubj-29-subjects-sam-2026-12-13')\ngroup by m.slug, m.status, m.verified_by, m.summary order by m.slug;\n"
+}

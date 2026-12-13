@@ -15,7 +15,7 @@ related:
 
 Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).
 
-624 document(s).
+625 document(s).
 
 | Title | Type | Status | Created | Updated |
 |---|---|---|---|---|
@@ -305,6 +305,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [A verdict that reports an action is checked in the store before the next step](../kb-notes/methodology-a-verdict-that-reports-an-action-is-checked-in-the-store.md) | methodology | published | 2026-10-02 | 2026-10-02 |
 | [A view must not fly where it cannot draw](../kb-notes/methodology-a-view-must-not-fly-where-it-cannot-draw.md) | methodology | published | 2026-08-25 | 2026-08-25 |
 | [A view swap that does not move the hash strands the user](../kb-notes/methodology-a-view-swap-that-does-not-move-the-hash-strands-the-user.md) | methodology | published | 2026-09-06 | 2026-09-06 |
+| [A vocabulary ban belongs in the always-sent rule](../kb-notes/methodology-a-vocabulary-ban-belongs-in-the-always-sent-rule.md) | methodology | published | 2026-12-13 | 2026-12-13 |
 | [A window saves only over the version it read](../kb-notes/methodology-a-window-saves-only-over-the-version-it-read.md) | methodology | published | 2026-09-23 | 2026-09-23 |
 | [A word in a request may have no referent yet](../kb-notes/methodology-a-word-in-a-request-may-have-no-referent-yet.md) | methodology | published | 2026-08-25 | 2026-08-25 |
 | [A write key must name exactly one thing, and you have to check](../kb-notes/methodology-a-write-key-must-name-exactly-one-thing.md) | methodology | published | 2026-08-25 | 2026-08-25 |

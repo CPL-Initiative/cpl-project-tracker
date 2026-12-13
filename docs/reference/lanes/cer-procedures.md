@@ -1,7 +1,7 @@
 ---
 title: "CER procedures and the simpler CER tab — lane state"
 created: 2026-10-18
-updated: 2026-12-11
+updated: 2026-12-13
 tags: [reference, roadmap-lane, cer, exhibit-canonicalization]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -44,7 +44,7 @@ rows retired at their recheck, every title holding a subject (worklist `no_subje
 
 **The classifier's HTTP 413 (2026-11-07 to #2925, S604) and the procedures report's Pages fix (#2924):** `docs/exhibit_canonicalization_lessons.md`, *Moved from the lane (S640)*. **#4597 (merged 2026-12-11):** `classifier_run` is written on every run (answered, error counts and a reason); a night with nothing to ask had left it null. First reading, run 48908643089 (2026-12-12T01:01Z): `ran: 6 calls answered`, 332 offered, 90 asked and answered in 6 calls, 0 errors, $1.94; 242 titles remain for later nights. Read each nightly report's `classifier_run.answered`, `errors` and `reason`.
 
-**`classifier_run` is written on every run (S794, 2026-12-11):** it read null on the Dec 9 and Dec 10 runs because all 18 waiting titles already held an answer under the night's procedures and hints, so the run asked nothing and wrote null, which also stood for "did not run". `classifier_record` in `kb/_cer_procedures.py` now always writes `ran`, `reason`, `at`, `offered`, `asked`, `answered` (calls), `titles_answered`, `error_count`, `first_error` and `errors`; a run whose every call fails ends red (`classifier_failed`). Guarded in `tests/cer_procedures_test.py`.
+**`classifier_run` is written on every run (S794):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S803 checkpoint)*; it stands (`tests/cer_procedures_test.py`).
 
 ## Titles that have left MAP (S678, 2026-11-17; nightly, Rename and Combine, the guard, S679)
 
@@ -63,7 +63,18 @@ cert-based guard on Move and an accepted combine. `kb/_build_left_map.py` writes
 
 ## The exhibit subject fill (S774, S775; 2026-12-04 to 12-05)
 
-Sam, 2026-12-04, 7:30 AM PT (`d-subject-fill-nightly-on-sam-2026-12-04`): *"601 credentials with no Common SUBJ: let the nightly fill run, and take kb/exhibit_subject_out/worklist.json in batches."* **LIVE (#4184):** `cer-procedures.yml`'s `subject_fill` defaults on, so the nightly writes; a subject already on a title never moves. Live count of `exhibit-subject-s638@bot` rows before the first nightly under the new default: 1,492 (2026-12-04T17:30Z). Batch 1 (#4185), the folded-discipline fix (#4200) and the batch 2 finding: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S776 checkpoint)*. **NEXT:** (1) the first nightly under the default runs 2026-12-05T07:47Z (the last run, 47375828557, was 2026-12-04T16:25Z, before #4184 went live): read the `exhibit-subject-s638@bot` count against 1,492 and the fill's receipt, and confirm the 4 folded-discipline fills landed; (2) the next batch: the 35 IBEW and Iron Workers titles, plus whatever the nightly leaves, each fixed at its rule's source; (3) optional: a per-run ceiling on the fill and a per-receipt undo. **Held by Sam, do not act:** the 2 exhibit *Another look* cards, the 816 unused exhibit titles, the 9 held exhibit titles.
+The fill runs nightly (Sam, 2026-12-04, `d-subject-fill-nightly-on-sam-2026-12-04`; `subject_fill` on in `cer-procedures.yml`, #4184); a subject already on a title never moves. The S774 to S775 record: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S803 checkpoint)*. **Held by Sam, do not act:** the 2 *Another look* cards, the 816 unused titles, the 9 held titles.
+
+**IN FLIGHT (S803, 2026-12-13): the 29 credentials with no Common SUBJ.** Sam ruled them in the Exhibits chat, 8:05 to
+8:09 AM PT (CARP 16, HVAC 6, DRAF 3, CNST 3, ENVS 1; 31 exhibits); COBIx handed them over on `cobix/handoff-20261213`
+(`handoffs/20261213/exhibits-nosubj-29/`). A worker files them as `nosubj_2026-12-13` in
+`kb/_exhibit_common_subjects_load.py` (cohort `exhibit-subject-nosubj13-s803@bot`) with the root-cause fix:
+`course_code()` in `kb/_exhibit_subject_fill.py` keeps multi-word and parenthesized prefixes, and five prefixes (REF A/C,
+CRPNTRY, DRAFT, CNSTR, SWM TEK) join `kb/reference/subject_discipline_map.json`. Live read about 15:50Z: none of the 29
+keys holds a subject row, so every row is an INSERT. Its PR is on `claude/exhibits-nosubj-dec13`. **NEXT:** after it
+merges, dispatch `exhibit-common-subjects-load.yml` (`filing=nosubj_2026-12-13`, `mode=preview`, then `mode=on`) and
+record a live SELECT on the cohort on the receipt; the next nightly CER procedures run (it runs the fill; "refresh
+everything" for exhibits means that run) should read the no-subject worklist 29 to 0.
 
 ## Certification naming, the fold, the subject fill and the ASE plans (S637, S638; 2026-11-11)
 
