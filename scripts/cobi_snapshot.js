@@ -207,7 +207,8 @@ async function main() {
 
   let chromium;
   try { ({ chromium } = require("playwright")); } catch (e) { ({ chromium } = require(path.join(require("child_process").execSync("npm root -g").toString().trim(), "playwright"))); }
-  const browser = await chromium.launch();
+  // COBI_CHROME names a browser to use where the installed Playwright has none of its own (a cloud container).
+  const browser = await chromium.launch(process.env.COBI_CHROME ? { executablePath: process.env.COBI_CHROME } : {});
   const ctx = await browser.newContext({ viewport: { width: a.width, height: 900 }, deviceScaleFactor: 1 });
   const phrase = a.live ? process.env.COBI_TEAM_PASS : "snapshot-only-not-a-phrase";
   await ctx.addInitScript(([p, by]) => {

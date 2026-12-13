@@ -185,8 +185,8 @@ const draftReads = (m) => m.calls.filter((c) => /cpl_library_drafts/.test(c.url)
     const seen = Array.prototype.map.call(m.doc.querySelectorAll("#le-seen option"), (o) => o.textContent);
     check("G: ⭐ Seen by offers All Colleges once the migration has applied", seen.indexOf("All Colleges") >= 0, JSON.stringify(seen));
     check("I: ⭐ Made by is its own field, beside Made for", !!m.doc.getElementById("le-madeby") && !!m.doc.getElementById("le-forkind"));
-    check("I: ⭐ the group field reads Group and offers the groups in use", /^Group$/.test(m.doc.querySelector('label[for="le-project"]').textContent) &&
-      /CPL Training Modules/.test(m.doc.getElementById("le-project-h").textContent) && m.doc.getElementById("le-project").getAttribute("list") === "lib-projects");
+    check("I: ⭐ the group field reads Group and offers the groups in use (its list, not a paragraph naming them)", /^Group$/.test(m.doc.querySelector('label[for="le-project"]').textContent) &&
+      !!m.doc.querySelector('#lib-projects option[value="CPL Training Modules"]') && m.doc.getElementById("le-project").getAttribute("list") === "lib-projects");
     check("I: ⭐ the KB fields say what they are for", /CPL Knowledge Base/.test((m.doc.getElementById("le-knowledge-h") || {}).textContent || "") &&
       /cpl-knowledge-base/.test((m.doc.getElementById("le-kbnote-h") || {}).textContent || ""));
   }
