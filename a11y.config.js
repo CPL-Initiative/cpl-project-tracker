@@ -1898,7 +1898,8 @@ async function seedCommsRegister(page, theme) {
 }
 
 // My CPL Stories with the team phrase (S801, 2026-12-12): two seeded stories in the List and one open in the editing
-// sidebar, with its held fields drawn disabled. The unseeded route reaches only the sign-in gate.
+// sidebar, with its held fields drawn disabled. The unseeded route reaches only the sign-in gate. S802 (2026-12-13): the
+// rows carry photos and show_logo, so the additional photos, the logo choice and Sharpen are measured.
 async function seedCplStories(page, theme) {
   await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "cpl-stories") location.hash = "cpl-stories"; });
   await page.waitForFunction(() => !!window.CPL_STORIES_TAB, null, { timeout: 20000 });
@@ -1913,10 +1914,11 @@ async function seedCplStories(page, theme) {
     const R = [
       { id: "s1", story_key: "seed-one", display_name: "Seed O.", college: "Seed College", path: "Seed training → Seed degree", units: "12",
         headline: "Seed headline.", short_story: "A short seed story.", story: "A long seed story.", full_story: "A full seed story.", rating: 4,
-        status: "Published", status_why: "", look: [], consent: "Not recorded", release: {}, frame: {}, web: { name: "Seed" }, updated_at: "2026-12-12T12:00:00Z" },
+        status: "Published", status_why: "", look: [], consent: "Not recorded", release: {}, frame: {}, web: { name: "Seed" }, updated_at: "2026-12-12T12:00:00Z",
+        photos: [], show_logo: true },
       { id: "s2", story_key: "seed-two", display_name: "Seed T.", college: "Seed College", path: "Seed work → Seed certificate", units: null,
         headline: "Another seed.", short_story: "", story: "", full_story: "", rating: null, status: "Needs a look", look: ["Check the units"],
-        consent: "Asked", release: {}, frame: {}, web: {}, updated_at: "2026-12-11T12:00:00Z" },
+        consent: "Asked", release: {}, frame: {}, web: {}, updated_at: "2026-12-11T12:00:00Z", photos: [], show_logo: false },
     ];
     const real = window.fetch;
     window.fetch = function (url) {
@@ -1928,7 +1930,12 @@ async function seedCplStories(page, theme) {
   await page.waitForFunction(() => !!document.querySelector("#cpl-stories-root .cst-t tbody tr"), null, { timeout: 20000 });
   await page.evaluate(() => { const b = document.querySelector('#cpl-stories-root [data-open="seed-one"]'); if (b) b.click(); });
   await page.waitForFunction(() => !!document.getElementById("cst-panel"), null, { timeout: 20000 });
-  await page.waitForTimeout(150);
+  // S802: the Sharpen slider and the deck's first step are on screen too, with the College and Find a story controls.
+  await page.evaluate(() => {
+    const s = document.querySelector('#cpl-stories-root [data-act="sharpen"]'); if (s) s.click();
+    const d = document.querySelector('#cpl-stories-root [data-act="deck"]'); if (d) d.click();
+  });
+  await page.waitForTimeout(300);
 }
 
 // The Library with the team phrase (Version 22, SkyCartwheel 2026-11-05): a ready draft with What changed and its

@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-12_s801_cpl_stories_seed.sql
-name=s801_cpl_stories_seed
+file=kb/migrations/2026-12-13_s802_cpl_stories_photos_logo.sql
+name=s802_cpl_stories_photos_logo
