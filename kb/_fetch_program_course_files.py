@@ -301,7 +301,7 @@ def fetch_all(file_types=None, limit=None, delay_ms=1200, wanted=None):
                 if not ok:
                     page.locator("#" + dom_id).click()
 
-            first = True
+            first, attempts = True, 0
             for ci, col in enumerate(colleges, 1):
                 for ft in file_types:
                     t0 = time.time()
@@ -309,6 +309,13 @@ def fetch_all(file_types=None, limit=None, delay_ms=1200, wanted=None):
                         ft_idx = next((x["i"] for x in ft_items if (x["text"] or "").strip() == ft), None)
                         if ft_idx is None:
                             raise RuntimeError("file type %r not in the combo" % ft)
+                        attempts += 1
+                        if attempts > 1:
+                            # A fresh page for every fetch: after an export the widgets can be gone
+                            # (run 49138567529 lost Skyline that way), so start from a clean load.
+                            page.goto(URL, wait_until="networkidle")
+                            pause()
+                            check_refusal("reload")
                         s1 = select(college_name, col["i"], "college pick")
                         s2 = select(ft_name, ft_idx, "file-type pick")
                         if first:
@@ -329,6 +336,8 @@ def fetch_all(file_types=None, limit=None, delay_ms=1200, wanted=None):
                                  % (download.suggested_filename, len(raw), raw[:300]))
                         first = False
                         rows = list(csv.DictReader(io.StringIO(raw)))
+                        for row in rows:  # the download names the college ("East LA"); keep its MIS code too
+                            row["CollegeCode"] = col["value"]
                         if rows:
                             if headers[ft] is None:
                                 headers[ft] = list(rows[0].keys())
@@ -341,6 +350,11 @@ def fetch_all(file_types=None, limit=None, delay_ms=1200, wanted=None):
                         raise
                     except Exception as e:
                         failures.append((col["text"], ft, str(e)[:200]))
+                        try:
+                            _log("    page now: %r %s; text %r" % (page.title(), page.url,
+                                 page.inner_text("body")[:400]))
+                        except Exception:
+                            pass
                         _log("  [%d/%d] %-34s %-20s FAILED: %s"
                              % (ci, len(colleges), col["text"][:34], ft, str(e)[:200]))
                         pause()

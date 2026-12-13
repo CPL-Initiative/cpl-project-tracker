@@ -144,6 +144,11 @@ def report(r: dict, basis: str) -> str:
 
 def read_fresh(path: str) -> list:
     rows = D.load_membership(path)
+    # A per-college download spells the headers with spaces ("Program Control Number"); the July export
+    # runs them together. The fetcher adds CollegeCode from the College combo's value.
+    for r in rows:
+        for k in [k for k in r if k and " " in k]:
+            r.setdefault(k.replace(" ", ""), r[k])
     if rows:
         miss = [k for k in NEED if k not in rows[0]]
         if miss:

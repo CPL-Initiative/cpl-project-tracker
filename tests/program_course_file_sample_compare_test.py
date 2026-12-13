@@ -61,6 +61,15 @@ with tempfile.TemporaryDirectory() as tmp:
     write(fp, fresh_rows)
     july = C.read_fresh(jp)
     fresh = C.read_fresh(fp)
+    # A per-college download: spaced headers, the college by name, CollegeCode added by the fetcher.
+    sp = os.path.join(tmp, "spaced.csv")
+    with open(sp, "w", newline="", encoding="utf-8-sig") as fh:
+        w = csv.writer(fh)
+        w.writerow(["College", "Program Control Number", "Program Status", "Course Status", "CollegeCode"])
+        w.writerow(["East LA", "N1", "Active", "Active", "111"])
+    spaced = C.read_fresh(sp)
+check(spaced and spaced[0]["ProgramControlNumber"] == "N1" and spaced[0]["CollegeCode"] == "111",
+      "a spaced-header download reads under the July file's column names")
 
 members = [("Alpha", cn) for cn in ("K0", "N1", "R1", "T1", "P1", "X1", "Z9")] + [("Gamma", "G1")]
 codes = {"Alpha": "111", "Beta": "222", "Gamma": "333"}
