@@ -201,5 +201,12 @@
   "46058",
   "46093",
   "46134"
- ]
+ ],
+ "live_select": {
+  "at": "2026-12-13T06:44Z",
+  "by": "S803n night run (Supabase MCP)",
+  "query": "select count(*) from program_requirement_records where college = 'Allan Hancock College'; and the row where control_number = '19898'",
+  "result": "170 rows (169 before the load); 19898 Environmental Health & Safety, Certificate of Achievement, is live, unchecked, extracted_run 48968299341, loaded_at 2026-12-13T06:43:56Z; the table holds 19,421 rows (19,420 before)"
+ },
+ "undo": "delete from public.program_requirement_records where college = 'Allan Hancock College' and checked = false and control_number in ('19898');"
 }

@@ -7476,5 +7476,20 @@
    "program_title": "Engineering Fundamentals",
    "control_number": "46093"
   }
- ]
+ ],
+ "live_select": {
+  "at": "2026-12-13T06:45Z",
+  "by": "S803n night run (Supabase MCP)",
+  "query": "select count(*), count(*) filter (where extracted_run = 48968299341), count(*) filter (where extracted_run = 48968299341 and checked = false), count(*) filter (where checked) from program_requirement_records where college = 'Allan Hancock College'; and run, checks->'gaps' and checks ? 'confidence' for 12129 and 30363",
+  "result": "170 rows; 38 carry read 48968299341 (the 37 replaced and 19898, inserted by load 49078048925), all 38 unchecked; no row is checked; 12129 and 30363 were not sent and still read extracted_run 38843474519 with checks.gaps [\"noted_figures_differ\"] and their confidence"
+ },
+ "undo": "the rollback line above restores each replaced row from this receipt's before-values (the 37 rows as they stood at 06:45Z Dec 13)",
+ "held_by_the_session": {
+  "keys": [
+   "12129",
+   "30363"
+  ],
+  "why": "each filed record carries noted_figures_differ and its confidence, which the reread of run 48968299341 does not carry; their filed records were restored on the branch before keep-better ran, so step=reread did not send them (the Miramar 05088 lesson, S796n)",
+  "hunt_row": "hunt-programs-hancock-12129-30363-rereads-held-s803n"
+ }
 }
