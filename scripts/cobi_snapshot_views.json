@@ -1,0 +1,47 @@
+{
+  "_about": "Views for scripts/cobi_snapshot.js. Each view: the hash COBI opens, a selector that says it has drawn, the tables it reads (with the SQL a cloud session runs through the Supabase connector to write .cobi-snapshot/fixtures/<view>/<table>.json), and the steps to capture. A table not listed answers empty. Long text is cut: a fixture row may carry <field>_len so counts still read true. Never commit a fixture or an output: both hold team-only records. \"shot\" pictures one element; \"strip\" removes selectors from the static copy. \"static_css\" adds rules to the static copy only (a scroll box whose sticky header stretches the page).",
+  "library": {
+    "hash": "#library",
+    "ready": "#libl-host table",
+    "settle": 2500,
+    "author": "Sam",
+    "tables": {
+      "cpl_library": "select json_agg(j) from (select jsonb_strip_nulls((to_jsonb(x) - 'versions' - 'brief' - 'sources') || jsonb_build_object('url', case when x.url is null then null else 'https://example.invalid/' || x.slug end, 'sources', (select jsonb_agg(case when s ? 'text' then (s - 'text') || jsonb_build_object('text', '', 'text_len', length(s->>'text')) else s end) from jsonb_array_elements(x.sources) s))) j from cpl_library x where x.retired_at is null) t",
+      "cpl_library_checks": "select json_agg(c) from cpl_library_checks c",
+      "cpl_library_division_settings": "select json_agg(s) from cpl_library_division_settings s",
+      "cpl_library_drafts": "select json_agg(jsonb_build_object('id', d.id, 'library_id', d.library_id, 'slug', d.slug, 'based_on', d.based_on, 'summary', d.summary, 'edits', d.edits, 'made_by', d.made_by, 'made_at', d.made_at, 'published_at', d.published_at, 'html', '<p>Draft text not copied into the snapshot.</p>')) from cpl_library_drafts d",
+      "cpl_library_pictures": "select '[]'::json"
+    },
+    "steps": [
+      {
+        "name": "1-list",
+        "note": "the tab as it opens"
+      },
+      {
+        "name": "2-create-open",
+        "note": "Create or Remediate open, with More about it",
+        "actions": [
+          {
+            "open": "#lib-boxfold, #ls-more"
+          }
+        ]
+      },
+      {
+        "name": "3-piece-open",
+        "note": "the newest piece open in the section below the list",
+        "actions": [
+          {
+            "eval": "(function(){var b=document.querySelector('#libl-host tbody tr button[data-baropen]'); if (b) b.click();})()",
+            "wait": 1200
+          }
+        ]
+      }
+    ],
+    "shot": "#tab-library",
+    "strip": [
+      ".cpl-tab-pane:not(#tab-library)",
+      "#lib-tips"
+    ],
+    "static_css": ".libl-wrap{contain:paint}"
+  }
+}
