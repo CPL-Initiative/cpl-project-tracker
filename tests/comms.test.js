@@ -135,7 +135,7 @@ block("(1)", function () {
     check("(1) the shell carries " + f, DASH.indexOf(f) >= 0);
   });
   check("(1) the old iframe left the shell; the curator loads only under the fold", !/<iframe[^>]*budget-support\/web\/curator\.html/.test(DASH) && /CURATOR_SRC = "budget-support\/web\/curator\.html"/.test(SRC));
-  check("(1) the tab sits in the team tools group", /'library', 'letters'/.test(NAV));
+  check("(1) the tab sits in the team tools group", /'library', (?:'cpl-stories', )?'letters'/.test(NAV));
   check("(1) RLS gates read, insert and update on the team phrase or a reviewer",
     (SQL.match(/team_pass_ok\(\) or public\.is_allowed_reviewer\(\)/g) || []).length >= 5);
   check("(1) no delete policy, and delete is revoked", !/for delete/i.test(SQL) && /revoke delete on public\.cpl_comms from anon, authenticated/.test(SQL));

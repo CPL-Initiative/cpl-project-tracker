@@ -130,6 +130,23 @@ the copy is rerun and committed. The full record moved verbatim to [`docs/librar
   typed as the Chancellor's Office or the system under College reads as Made for Chancellor's Office, and a college
   visual with a document to work from is its own piece, never the CPL Opportunity pair. Both titles fill from the
   file's name. `tests/library_start_one_door.test.js`.
+- **DECIDED (S801, 2026-12-12): Sam's fifteen Team Library fixes after Start on "Module 3.1 - Leads and Coordinators"**
+  (item 13, Sierra's read limit, is the conductor's). Every Open the draft, the In development list's and the title open
+  the newest draft (`newestDraft()`: a draft on the record before the page); the section shows one Open the draft, a
+  button with an edge, never a link in a sentence (Publish or Replace stays the one filled button). The draft opens in
+  the section at `#library/piece/<id>/draft`, written to the address bar and copied by Copy link (Sam's 12-10
+  "about:blank" ask, again). Open shrinks the List to a short window and scrolls to the section, a newer word than the
+  Dec 11 mock's list that grew in full. The draft view stamps the accessibility line from the Library's own check;
+  the stored draft carries none until `scripts/library_check.py` stamps the page (the drafter, `new_page.mjs` in
+  `library-revise-draft`, strips the starter's line; giving drafts a Not yet certified line there is open). Keywords
+  offer chips of every keyword other pieces use, and the box takes twelve keywords of 200 characters, split on commas.
+  The KB fields explain themselves. Made by is its own field beside Made for (For names the audience); Start's box
+  that read For was Seen by and now says so. Group is `project`, labeled Group, offered from the groups in use (a new
+  name starts one: CPL Training Modules). Template asks what it is for (`template_use`). Seen by gains All Colleges
+  (`all_colleges`), and `colleges` reads The colleges it is made for. Link to the file leaves Details for a piece
+  Claude drafts on its card; File it and a hand-made record keep it, and Start's paste box waits for upload-only step
+  (4). Template use and All Colleges show once the S801 migration
+  (`kb/migrations/2026-12-12_s801_library_seen_all_colleges_template_use.sql`) applies. `tests/library_s801_fixes.test.js`.
 - **Long pieces draft whole (Sam, 2026-12-10):** live (#4523, #4543); NEXT above. The bullet as it stood: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S792 checkpoint)*.
 - **Library records for the S745 sketches (CPLBrain CLAUDE.md: an artifact made to share gets a record).** PPM
   https://claude.ai/artifact/4rRKYwJaeTwXmfiYQ6DW7v and ASSIST https://claude.ai/artifact/Vi6yN9NUH2cckKJYqt7KxQ, home

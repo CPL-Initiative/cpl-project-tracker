@@ -130,11 +130,14 @@ function load(rows, onFetch) {
     await settle(); await settle();
     const c = m.calls.find((x) => /cpl_library_drafts/.test(x.url));
     check("B: Open the draft reads the one draft behind the team phrase", c && /id=eq\.d1/.test(c.url) && c.init.headers["x-team-pass"] === "open-sesame");
-    const tab = m.opened[0] || { written: "", frame: {} };
-    check("B: and opens it in a new tab", m.opened.length === 1 && /<iframe sandbox="/.test(tab.written));
+    // S801 (Sam, 2026-12-12, item 4): the draft opens in the section on this page at its own address, never a new tab
+    // with no address.
+    const frame = m.w.document.getElementById("lib-draftframe");
+    check("B: and opens it in the section on this page, at its own address", m.opened.length === 0 && !!frame &&
+      m.w.location.hash === "#library/piece/" + r.id + "/draft", m.w.location.hash);
     check("B: ⭐ inside a sandbox with no allow-same-origin, never a blob: URL that runs as this page (COBIx on #3077)",
-      /sandbox="allow-scripts allow-popups[^"]*"/.test(tab.written) && !/allow-same-origin/.test(tab.written) && tab.location === null &&
-      typeof tab.frame.srcdoc === "string" && tab.frame.srcdoc.length > 0 && !/createObjectURL\(new Blob\(\[rows\[0\]\.html/.test(SRC));
+      !!frame && /^allow-scripts allow-popups/.test(frame.getAttribute("sandbox")) && !/allow-same-origin/.test(frame.getAttribute("sandbox")) &&
+      typeof frame.srcdoc === "string" && /<p>draft<\/p>/.test(frame.srcdoc) && !/createObjectURL\(new Blob\(\[rows\[0\]\.html/.test(SRC));
   }
 
   // ── D. more changes build on the draft ───────────────────────────────────
