@@ -141,6 +141,29 @@ def course_code(course):
     return re.split(r"[\s\d]", (course or "").strip(), maxsplit=1)[0]
 
 
+def course_codes(course):
+    """Every subject code a credited course may carry, most specific first; the first token last, so a course that
+    resolved before resolves the same. A parenthesized code before the number ('Construction Technology (CNSTR) 110'
+    -> CNSTR), then the whole prefix before the number ('REF A/C 100' -> REF A/C, 'SWM TEK102' -> SWM TEK). The 29
+    credentials Sam ruled on 2026-12-13 sat with no subject because only the first token was read (COBIx,
+    cobix/handoff-20261213)."""
+    s = re.sub(r"\s+", " ", (course or "").strip())
+    out = []
+    m = re.match(r"^.*?\(([A-Z][A-Z0-9 /&-]*)\)\s*[A-Z]?\d", s)
+    if m:
+        out.append(m.group(1).strip())
+    m = re.match(r"^(.*?[A-Za-z/&)])\s*(?:\b[A-Z]?\d|\d)", s)
+    if m and "(" not in m.group(1):
+        out.append(m.group(1).strip())
+    out.append(course_code(s))
+    seen, uniq = set(), []
+    for c in out:
+        if c and c not in seen:
+            seen.add(c)
+            uniq.append(c)
+    return uniq
+
+
 class Reference:
     """Local subject code -> discipline -> the Common SUBJ the reference holds."""
 
@@ -163,6 +186,17 @@ class Reference:
             d, n = c.most_common(1)[0]
             if n >= VARIANT_SHARE * sum(c.values()):
                 self.variants[code] = d
+
+    def of_course(self, course):
+        """(subject, discipline) for a credited course: the first of course_codes() the reference maps."""
+        first = (None, None)
+        for code in course_codes(course):
+            subj, disc = self.of_code(code)
+            if subj:
+                return subj, disc
+            if disc and first == (None, None):
+                first = (subj, disc)
+        return first
 
     def of_code(self, code):
         """(subject, discipline): subject None when unmapped or the discipline has no Common SUBJ."""
@@ -221,7 +255,7 @@ def decide(title, inp, ref):
             if not course:
                 continue
             named += 1
-            subj, disc = ref.of_code(course_code(course))
+            subj, disc = ref.of_course(course)
             if subj:
                 votes[subj] += 1
                 colleges.add(college)

@@ -1223,10 +1223,12 @@ def main(argv=None):
     ap.add_argument("--save", choices=["on", "preview"], help="on writes the rows; preview reads live and writes none")
     ap.add_argument("--undo", nargs="?", const="", default=None, metavar="RECEIPT",
                     help="put back what a receipt wrote (the newest saved_*.json when none is named)")
-    ap.add_argument("--filing", choices=["production", CORR_FILING, DEC7_FILING, EMSMPL_FILING], default="production",
+    ap.add_argument("--filing", choices=["production", CORR_FILING, DEC7_FILING, EMSMPL_FILING, NOSUBJ_FILING],
+                    default="production",
                     help="production (the Dec 4 and Dec 5 files), %s (Sam's Dec 6 corrections), %s (Sam's Dec 7 "
-                         "corrections, nosubj picks and PLMB cross-references) or %s (Sam's Dec 7 emergency-preparedness "
-                         "and sheet metal/plumbing corrections)" % (CORR_FILING, DEC7_FILING, EMSMPL_FILING))
+                         "corrections, nosubj picks and PLMB cross-references), %s (Sam's Dec 7 emergency-preparedness "
+                         "and sheet metal/plumbing corrections) or %s (Sam's Dec 13 subjects for the 29 credentials "
+                         "with none)" % (CORR_FILING, DEC7_FILING, EMSMPL_FILING, NOSUBJ_FILING))
     ap.add_argument("--run-id", default=os.environ.get("GITHUB_RUN_ID", ""))
     a = ap.parse_args(argv)
     key = (os.environ.get("SUPABASE_SERVICE_KEY") or "").strip()
@@ -1242,6 +1244,8 @@ def main(argv=None):
         run_dec7(a.save, key=key, run_id=a.run_id)
     elif a.filing == EMSMPL_FILING:
         run_emsmpl(a.save, key=key, run_id=a.run_id)
+    elif a.filing == NOSUBJ_FILING:
+        run_nosubj(a.save, key=key, run_id=a.run_id)
     else:
         run(a.save, key=key, run_id=a.run_id)
     return 0
@@ -1455,6 +1459,152 @@ def run_emsmpl(mode=None, key=None, cur=None, storage=None, pick=None, catalog=N
             storage = RS.Storage(key)
         res.update(save(p, None, cur, storage=storage, run_id=run_id, now=now, out_dir=out_dir, index_path=index_path,
                         out=out, cohort=EMSMPL_COHORT, header=header))
+    return res
+
+
+# ── the Dec 13 subjects for the 29 credentials with none ──
+#
+# Sam ruled on every credential in kb/exhibit_subject_out/worklist.json (written 2026-12-12T23:28Z: 29 credentials,
+# 31 exhibits) in the Exhibits chat on 2026-12-13, 8:05 to 8:09 AM PT: CARP 16, HVAC 6, DRAF 3, CNST 3, ENVS 1. COBIx
+# handed the rulings over on cobix/handoff-20261213 (handoffs/20261213/exhibits-nosubj-29/); the CSV is committed as
+# kb/reference/exhibits_nosubj_2026-12-13/nosubj_rulings.csv (the handoff's JSON names a person's address and is not
+# copied). Each row writes subj_override and subj_source on _CREDENTIAL_REVIEW::<title> under
+# exhibit-subject-nosubj13-s804@bot, one receipt.
+#
+# The guard: these titles have no subject, so a row is written only where none is stored and the Catalog reads none
+# (an INSERT), or the Catalog already reads the ruled code (a pin insert). A stored subj_override equal to the ruled
+# code is already; any other stored value, or a Catalog subject that is another code, is skipped and listed: the
+# filing never overwrites. Inserted rows carry a null before-image, and mode=undo deletes them by the cohort.
+
+NOSUBJ_FILING = "nosubj_2026-12-13"
+NOSUBJ_CSV_PATH = os.path.join(HERE, "reference", "exhibits_nosubj_2026-12-13", "nosubj_rulings.csv")
+NOSUBJ_COHORT = "exhibit-subject-nosubj13-s804@bot"
+NOSUBJ_WORDS = "Sam, Exhibits subjects for the credentials with none, Dec 13, 2026"
+NOSUBJ_COLUMNS = ["title", "current_code", "new_code", "discipline", "action", "exhibits", "colleges", "local_courses",
+                  "basis"]
+NOSUBJ_COUNTS = {"CARP": 16, "HVAC": 6, "DRAF": 3, "CNST": 3, "ENVS": 1}
+NOSUBJ_ROWS = 29
+# The declared ceiling (Rule 10): 29 titles, two fields each.
+NOSUBJ_MAX_ROWS = 2 * NOSUBJ_ROWS
+NOSUBJ_RULING = ("Sam ruled a Common SUBJ for each of the 29 credentials with none (CARP 16, HVAC 6, DRAF 3, CNST 3, "
+                 "ENVS 1; 31 exhibits) in the Exhibits chat on 2026-12-13, 8:05 to 8:09 AM PT, handed over by COBIx on "
+                 "cobix/handoff-20261213; written only where no subject is stored and the Catalog reads none or the "
+                 "ruled code; nothing is overwritten")
+
+
+def read_nosubj(path=NOSUBJ_CSV_PATH, pick=None):
+    """The 29 rulings, checked: the columns, one row per title, no current code, the ruled counts, every code in the
+    Common Subjects Pick List."""
+    pick = current_pick_list() if pick is None else pick
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        header = next(csv.reader(f), [])
+    if header != NOSUBJ_COLUMNS:
+        raise SystemExit("REFUSING: the nosubj file's columns are %s, not %s" % (header, NOSUBJ_COLUMNS))
+    rows = read_csv(path)
+    titles = Counter(r["title"] for r in rows)
+    dup = sorted(t for t, n in titles.items() if n > 1)
+    if len(rows) != NOSUBJ_ROWS or dup:
+        raise SystemExit("REFUSING: the nosubj file holds %d rows (not %d) or a title twice: %s" % (len(rows), NOSUBJ_ROWS, dup))
+    if any(not r["title"] or r["current_code"] or not r["new_code"] for r in rows):
+        raise SystemExit("REFUSING: a nosubj row without a title or a new_code, or with a current_code")
+    got = dict(Counter(r["new_code"] for r in rows))
+    if got != NOSUBJ_COUNTS:
+        raise SystemExit("REFUSING: the nosubj codes are %s, not the ruled %s" % (got, NOSUBJ_COUNTS))
+    for r in rows:
+        if r["new_code"] not in pick:
+            raise SystemExit("REFUSING: %s: %s" % (r["title"], pick_refusal(r["new_code"])))
+    return [{"title": r["title"], "code": r["new_code"], "discipline": r["discipline"], "exhibits": r["exhibits"],
+             "colleges": r["colleges"], "local_courses": r["local_courses"]} for r in rows]
+
+
+def nosubj_plan(targets, live=None, catalog=None):
+    """The insert-only guard over the targets; `live` None plans from the file alone."""
+    ops, skipped, already = [], [], []
+    for x in targets:
+        base = dict(x, source=NOSUBJ_FILING, current_code="", subj_source=NOSUBJ_WORDS)
+        key = KEY_PREFIX + x["title"]
+        if live is None:
+            ops.append(dict(base, action="planned", rows=[
+                {"course_id": key, "field": f, "value": v, "reviewer_email": NOSUBJ_COHORT, "action": "planned",
+                 "before": None} for f, v in ((FIELD_SUBJ, x["code"]), (FIELD_SOURCE, NOSUBJ_WORDS))]))
+            continue
+        lv = live.get(x["title"]) or {}
+        cur, src = lv.get(FIELD_SUBJ), lv.get(FIELD_SOURCE)
+        stored = (cur or {}).get("value") or ""
+        shown = (catalog or {}).get(x["title"]) or ""
+        if stored:
+            if stored == x["code"]:
+                already.append({"title": x["title"], "code": x["code"], "live": stored, "from": "stored subj_override",
+                                "saved_by": public_image(cur)["reviewer_label"]})
+            else:
+                skipped.append({"title": x["title"], "expected": "none", "live": stored, "from": "stored subj_override",
+                                "why": "a subject is stored; this filing never overwrites", "live_row": public_image(cur)})
+            continue
+        action = {"": "insert", x["code"]: "pin insert"}.get(shown)
+        if action is None:
+            skipped.append({"title": x["title"], "expected": "none", "live": shown,
+                            "from": "the Catalog's articulations",
+                            "why": "the Catalog reads another subject; nothing is written", "live_row": None})
+            continue
+        rows = [{"course_id": key, "field": field, "value": value, "reviewer_email": NOSUBJ_COHORT,
+                 "action": "insert" if before is None else "update", "before": before}
+                for field, value, before in ((FIELD_SUBJ, x["code"], cur), (FIELD_SOURCE, NOSUBJ_WORDS, src))]
+        ops.append(dict(base, action=action, current_live=shown or None, rows=rows))
+    return {"ops": ops, "skipped": skipped, "already": already, "compare": {"compared": False, "titles": 0}}
+
+
+def nosubj_counts(p):
+    ops = p["ops"]
+    return {"titles written": len(ops), "rows": sum(len(o["rows"]) for o in ops), "already": len(p["already"]),
+            "skipped": len(p["skipped"]), "actions": dict(sorted(Counter(o["action"] for o in ops).items())),
+            "by_code": dict(sorted(Counter(o["code"] for o in ops).items()))}
+
+
+def nosubj_describe(p, mode, out=print):
+    c = nosubj_counts(p)
+    out("Dec 13 nosubj (%d credentials): %d title(s) to write (%s), %d already, %d skipped; %d row(s)%s"
+        % (NOSUBJ_ROWS, c["titles written"], ", ".join("%s %d" % kv for kv in c["actions"].items()) or "none",
+           c["already"], c["skipped"], c["rows"],
+           {"on": "", "preview": " (preview: nothing written)"}.get(mode, " (offline plan, no live read)")))
+    out("  by code: %s" % ", ".join("%s %d" % kv for kv in c["by_code"].items()))
+    for a in p["already"]:
+        out("  already: %s: stored %s" % (a["title"], a["live"]))
+    for s in p["skipped"]:
+        out("  skipped: %s: live %s (%s): %s" % (s["title"], s["live"], s["from"], s["why"]))
+
+
+def run_nosubj(mode=None, key=None, cur=None, storage=None, pick=None, catalog=None, run_id="", now=None,
+               out_dir=OUT_DIR, index_path=None, out=print, path=NOSUBJ_CSV_PATH):
+    targets = read_nosubj(path, pick=pick)
+    live = None
+    if mode in ("on", "preview"):
+        if cur is None:
+            if not key:
+                sys.exit("--save needs SUPABASE_SERVICE_KEY (the fresh read and the write go through it).")
+            cur = Curation(key)
+        live = cur.subjects()
+        if catalog is None:
+            catalog = catalog_subjects()
+    p = nosubj_plan(targets, live, catalog)
+    nosubj_describe(p, mode, out)
+    counts = nosubj_counts(p)
+    res = {"planned": len(p["ops"]), "rows": counts["rows"], "counts": counts, "plan": p}
+    header = {"filing": NOSUBJ_FILING, "ruling": NOSUBJ_RULING, "csv": os.path.relpath(path, ROOT),
+              "max_rows": NOSUBJ_MAX_ROWS, "counts": counts, "already": p["already"]}
+    if mode == "preview":
+        rpath = os.path.join(out_dir, "preview_%s.json" % _ts(now))
+        _write_json(rpath, dict({"mode": "preview", "at": _ts(now), "run_id": run_id, "cohort": NOSUBJ_COHORT}, **header,
+                                ops=_public_ops(p["ops"]), skipped=p["skipped"]))
+        res["report"] = rpath
+    if mode == "on" and counts["rows"] > NOSUBJ_MAX_ROWS:
+        raise SystemExit("REFUSING: the plan writes %d rows, more than the %d declared; nothing is written"
+                         % (counts["rows"], NOSUBJ_MAX_ROWS))
+    if mode == "on":
+        if storage is None and key:
+            import _receipt_store as RS
+            storage = RS.Storage(key)
+        res.update(save(p, None, cur, storage=storage, run_id=run_id, now=now, out_dir=out_dir, index_path=index_path,
+                        out=out, cohort=NOSUBJ_COHORT, header=header))
     return res
 
 
