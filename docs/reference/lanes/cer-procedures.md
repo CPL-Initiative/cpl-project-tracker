@@ -39,6 +39,7 @@ emptied the no-subject worklist, which turned three tests red (#4326, [`commons`
 Catalog reads ENVS): a one-title follow-up filing with current_code ENVS; hunt row `hunt-exhibits-g1346-subject-skip` (S781, recheck 2026-12-10); (3) DONE (S785, Dec 9): the UA Local 342 and Iron Workers hunt
 rows retired at their recheck, every title holding a subject (worklist `no_subject` 0); (4) the seven held titles stay with Sam;
 `kb/reference/exhibits_production_2026-12-05/never_reflag_pairs.csv` is reference only.
+**OPEN (#4718, Dec 13):** filing `nosubj_2026-12-13` loads Sam's 29 nosubj picks (8:05-8:09 AM PT; CARP 16, HVAC 6, DRAF 3, CNST 3, ENVS 1) under `exhibit-subject-nosubj13-s803@bot`, and the fill's `course_code()` now reads whole local prefixes, with five added to the subject map. **After merge:** dispatch `exhibit-common-subjects-load.yml` with mode=preview and then mode=on (expect 58 rows), run one live SELECT for the cohort, and expect worklist `items` 0 after the next nightly run.
 
 **The Credentials area cleanup (S766):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S776 checkpoint)*.
 
