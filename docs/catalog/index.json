@@ -14780,7 +14780,7 @@
   },
   {
    "blurb": "Scopes, plans, specs, briefs and workstream handoffs \u2014 everything in `docs/` that is not a lessons doc or a session handoff.",
-   "count": 119,
+   "count": 120,
    "docs": [
     {
      "created": "2026-05-30",
@@ -16381,6 +16381,23 @@
      "title": "Session 457b (the side session beside S457) handoff: the communications register shipped; the Library team-phrase listing is next",
      "type": null,
      "updated": ""
+    },
+    {
+     "created": "2026-12-13",
+     "governs": [],
+     "path": "docs/session_803n_2026-12-13.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session",
+      "night-run",
+      "program-requirements-harvest",
+      "course-outcomes",
+      "commons"
+     ],
+     "title": "Side session S803n, 2026-12-13 daytime: Sam's Collect re-plan carried out (tail mode, the outline restart, two bounded builds, the tail set aside)",
+     "type": null,
+     "updated": "2026-12-13"
     },
     {
      "created": "2026-07-03",
@@ -30455,5 +30472,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1681
+ "total": 1682
 }
