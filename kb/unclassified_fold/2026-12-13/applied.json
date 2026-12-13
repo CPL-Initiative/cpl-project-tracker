@@ -1,0 +1,1065 @@
+{
+  "folded": [
+    {
+      "raw": "Credit by Exam - Electrical Craft Helper",
+      "assigned": "Electrical Craft Helper",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Electrical Mathematics I",
+      "assigned": "Electrical Mathematics 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Electrical Mathematics II",
+      "assigned": "Electrical Mathematics 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Elementary Circuit Practices",
+      "assigned": "Elementary Circuit Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Energy And Utility Industry Careers",
+      "assigned": "Energy and Utility Industry Careers",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Energy Management",
+      "assigned": "Energy Management",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Equipment Of Buildings",
+      "assigned": "Equipment of Buildings",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Foundations Of Design I",
+      "assigned": "Foundations of Design 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Fundamentals Of Alternating Current",
+      "assigned": "Fundamentals of Alternating Current",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Fundamentals Of D.C. Electricity",
+      "assigned": "Fundamentals of DC Electricity",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Fundamentals Of Plumbing",
+      "assigned": "Fundamentals of Plumbing",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Fundamentals Of Solar Electricity",
+      "assigned": "Fundamentals of Solar Electricity",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Gas Heating Systems",
+      "assigned": "Gas Heating Systems",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Gas Tungsten Arc & Shielded Metal Arc Welding",
+      "assigned": "Gas Tungsten Arc and Shielded Metal Arc Welding",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Gas Tungsten Arc Welding (TIG) & Gas Metal Arc Welding (MIG)",
+      "assigned": "Gas Tungsten Arc Welding (TIG) and Gas Metal Arc Welding (MIG)",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Green Jobs for the AEC Industry Cluster",
+      "assigned": "Green Jobs for the AEC Industry Cluster",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Grounding: Fundamentals, Applications And Practices",
+      "assigned": "Grounding: Fundamentals, Applications and Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Hand And Power Tool Application",
+      "assigned": "Hand and Power Tool Application",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Handtools And Wiring Practices",
+      "assigned": "Hand Tools and Wiring Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - History Of Architecture I",
+      "assigned": "History of Architecture 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - History Of Architecture II",
+      "assigned": "History of Architecture 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Ice Storage Air Conditioning",
+      "assigned": "Ice Storage Air Conditioning",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Indoor Air Quality",
+      "assigned": "Indoor Air Quality",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Industrial Control Systems",
+      "assigned": "Industrial Control Systems",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Industrial Control Systems Practices",
+      "assigned": "Industrial Control Systems Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Industrial Electrical Principles And Practices",
+      "assigned": "Industrial Electrical Principles and Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Industrial Electronic Control Systems",
+      "assigned": "Industrial Electronic Control Systems",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Industrial Power Applications",
+      "assigned": "Industrial Power Applications",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Infrastructure Wiring Practices",
+      "assigned": "Infrastructure Wiring Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Installation Of Electrical Wiring",
+      "assigned": "Installation of Electrical Wiring",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Introduction To Arc Welding",
+      "assigned": "Introduction to Arc Welding",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Introduction To Cnc Woodworking Machining And Programming",
+      "assigned": "Introduction to CNC Woodworking Machining and Programming",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Introduction To Management In Public Works",
+      "assigned": "Introduction to Management in Public Works",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Introduction To Plumbing",
+      "assigned": "Introduction to Plumbing",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Introduction To Robotic Welding And Automation",
+      "assigned": "Introduction to Robotic Welding and Automation",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Introduction To Robotic Welding And Automation 151",
+      "assigned": "Introduction to Robotic Welding and Automation",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Introduction To Solid Waste Management",
+      "assigned": "Introduction to Solid Waste Management",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Introduction To The Electrical Codes",
+      "assigned": "Introduction to the Electrical Codes",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Issues And Practices In Public Works",
+      "assigned": "Issues and Practices in Public Works",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Leadership in Public Works",
+      "assigned": "Leadership in Public Works",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Low Voltage Electrical Practices",
+      "assigned": "Low Voltage Electrical Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Management In Public Works",
+      "assigned": "Management in Public Works",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Management In Public Works II",
+      "assigned": "Management in Public Works 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Metal Sculpting Laboratory",
+      "assigned": "Metal Sculpting Laboratory",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Metal Sculpture I",
+      "assigned": "Metal Sculpture 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Metal Sculpture II",
+      "assigned": "Metal Sculpture 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Motor Control Principles And Practices",
+      "assigned": "Motor Control Principles and Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Motor Sweeper Operator",
+      "assigned": "Motor Sweeper Operator",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Pipe And Tube Joining Processes",
+      "assigned": "Pipe and Tube Joining Processes",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Pipe Welding Horizontal(2G) and Uphill(5G)",
+      "assigned": "Pipe Welding Horizontal (2G) and Uphill (5G)",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Piping Principles And Practices",
+      "assigned": "Piping Principles and Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Plan Interpretation and Cost Estimating",
+      "assigned": "Plan Interpretation and Cost Estimating",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Plumbing Calculations And Procedures II",
+      "assigned": "Plumbing Calculations and Procedures 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Plumbing Code I",
+      "assigned": "Plumbing Code 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Plumbing Code II",
+      "assigned": "Plumbing Code 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Plumbing Code III",
+      "assigned": "Plumbing Code 3",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Plumbing Layout And Estimating I",
+      "assigned": "Plumbing Layout and Estimating 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Plumbing Layout And Estimating II",
+      "assigned": "Plumbing Layout and Estimating 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Plumbing Mathematics And Procedures II",
+      "assigned": "Plumbing Mathematics and Procedures 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Plumbing Practices And Installation",
+      "assigned": "Plumbing Practices and Installation",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Principles And Practices Of Electrical Circuits And Controls",
+      "assigned": "Principles and Practices of Electrical Circuits and Controls",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Principles Of Industrial Electric Power",
+      "assigned": "Principles of Industrial Electric Power",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Programmable Logic Controls (Plc)",
+      "assigned": "Programmable Logic Controls (PLC)",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Project Management in Public Works",
+      "assigned": "Project Management in Public Works",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Refrigeration Electrical Circuits And Controls",
+      "assigned": "Refrigeration Electrical Circuits and Controls",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Refrigeration Fundamentals",
+      "assigned": "Refrigeration Fundamentals",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Refrigeration Servicing Procedures II",
+      "assigned": "Refrigeration Servicing Procedures 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Refrigeration System Components",
+      "assigned": "Refrigeration System Components",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Refrigeration System Efficiency Factors",
+      "assigned": "Refrigeration System Efficiency Factors",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    }
+  ],
+  "superseded": [],
+  "revised": [
+    {
+      "raw": "FIRETEC 9 Principles of Fire and Emergency Services Safety & Survival HSA",
+      "assigned": "Principles of Fire and Emergency Services Safety and Survival",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-12T14:57:42.371+00:00",
+      "spellings": [
+        "FIRETEC 9 Principles of Fire and Emergency Services Safety & Survival HSA"
+      ],
+      "disagreeing": [
+        "FIRETEC 9 Principles of Fire and Emergency Services Safety & Survival HSA"
+      ],
+      "displaced": [
+        "Principles of Fire and Emergency Services Safety & Survival"
+      ],
+      "supersedes": "Principles of Fire and Emergency Services Safety & Survival"
+    },
+    {
+      "raw": "WST 110 - Wastewater Treatment 1",
+      "assigned": "Wastewater Treatment 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-12T14:48:56.584+00:00",
+      "spellings": [
+        "WST 110 - Wastewater Treatment 1"
+      ],
+      "disagreeing": [
+        "WST 110 - Wastewater Treatment 1"
+      ],
+      "displaced": [
+        "Wastewater Treatment I"
+      ],
+      "supersedes": "Wastewater Treatment I"
+    }
+  ],
+  "credential_moved": [
+    {
+      "title": "Wastewater Treatment I",
+      "records": [
+        {
+          "issuing_agency": "California Community Colleges",
+          "training_agency": null,
+          "confidence_issuer": 1.0,
+          "confidence_trainer": 0.9,
+          "classified_at": "2026-12-12",
+          "classified_by": "curator (CER unclassified-triage)",
+          "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
+          "reviewed_by": "cer-procedure-course-identity@bot"
+        }
+      ],
+      "panel_rows_left": [],
+      "to": "Wastewater Treatment 1"
+    }
+  ],
+  "credential_retired": [
+    {
+      "title": "Principles of Fire and Emergency Services Safety & Survival",
+      "records": [
+        {
+          "issuing_agency": "California Community Colleges",
+          "training_agency": null,
+          "confidence_issuer": 1.0,
+          "confidence_trainer": 0.9,
+          "classified_at": "2026-12-03",
+          "classified_by": "curator (CER unclassified-triage)",
+          "reviewed_at": "2026-12-02T05:03:51.543536+00:00",
+          "reviewed_by": "cer-procedure-course-identity@bot"
+        }
+      ],
+      "panel_rows_left": [],
+      "to": [
+        "Principles of Fire and Emergency Services Safety and Survival"
+      ]
+    }
+  ],
+  "held": [],
+  "credential_added": [
+    {
+      "raw": "Credit by Exam - Electrical Craft Helper",
+      "assigned": "Electrical Craft Helper",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Electrical Mathematics I",
+      "assigned": "Electrical Mathematics 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Electrical Mathematics II",
+      "assigned": "Electrical Mathematics 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Elementary Circuit Practices",
+      "assigned": "Elementary Circuit Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Energy And Utility Industry Careers",
+      "assigned": "Energy and Utility Industry Careers",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Energy Management",
+      "assigned": "Energy Management",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Equipment Of Buildings",
+      "assigned": "Equipment of Buildings",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Fundamentals Of Alternating Current",
+      "assigned": "Fundamentals of Alternating Current",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Fundamentals Of D.C. Electricity",
+      "assigned": "Fundamentals of DC Electricity",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Fundamentals Of Plumbing",
+      "assigned": "Fundamentals of Plumbing",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Fundamentals Of Solar Electricity",
+      "assigned": "Fundamentals of Solar Electricity",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Gas Heating Systems",
+      "assigned": "Gas Heating Systems",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Gas Tungsten Arc & Shielded Metal Arc Welding",
+      "assigned": "Gas Tungsten Arc and Shielded Metal Arc Welding",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Gas Tungsten Arc Welding (TIG) & Gas Metal Arc Welding (MIG)",
+      "assigned": "Gas Tungsten Arc Welding (TIG) and Gas Metal Arc Welding (MIG)",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Green Jobs for the AEC Industry Cluster",
+      "assigned": "Green Jobs for the AEC Industry Cluster",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Grounding: Fundamentals, Applications And Practices",
+      "assigned": "Grounding: Fundamentals, Applications and Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Hand And Power Tool Application",
+      "assigned": "Hand and Power Tool Application",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Handtools And Wiring Practices",
+      "assigned": "Hand Tools and Wiring Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - History Of Architecture II",
+      "assigned": "History of Architecture 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Ice Storage Air Conditioning",
+      "assigned": "Ice Storage Air Conditioning",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Indoor Air Quality",
+      "assigned": "Indoor Air Quality",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Industrial Control Systems",
+      "assigned": "Industrial Control Systems",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Industrial Control Systems Practices",
+      "assigned": "Industrial Control Systems Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Industrial Electrical Principles And Practices",
+      "assigned": "Industrial Electrical Principles and Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Industrial Electronic Control Systems",
+      "assigned": "Industrial Electronic Control Systems",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Industrial Power Applications",
+      "assigned": "Industrial Power Applications",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Infrastructure Wiring Practices",
+      "assigned": "Infrastructure Wiring Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Installation Of Electrical Wiring",
+      "assigned": "Installation of Electrical Wiring",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Introduction To Arc Welding",
+      "assigned": "Introduction to Arc Welding",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Introduction To Cnc Woodworking Machining And Programming",
+      "assigned": "Introduction to CNC Woodworking Machining and Programming",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Introduction To Management In Public Works",
+      "assigned": "Introduction to Management in Public Works",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Introduction To Plumbing",
+      "assigned": "Introduction to Plumbing",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Introduction To Robotic Welding And Automation",
+      "assigned": "Introduction to Robotic Welding and Automation",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Introduction To Solid Waste Management",
+      "assigned": "Introduction to Solid Waste Management",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Introduction To The Electrical Codes",
+      "assigned": "Introduction to the Electrical Codes",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Issues And Practices In Public Works",
+      "assigned": "Issues and Practices in Public Works",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Leadership in Public Works",
+      "assigned": "Leadership in Public Works",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Low Voltage Electrical Practices",
+      "assigned": "Low Voltage Electrical Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Management In Public Works",
+      "assigned": "Management in Public Works",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Management In Public Works II",
+      "assigned": "Management in Public Works 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Metal Sculpting Laboratory",
+      "assigned": "Metal Sculpting Laboratory",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Metal Sculpture I",
+      "assigned": "Metal Sculpture 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Metal Sculpture II",
+      "assigned": "Metal Sculpture 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Motor Control Principles And Practices",
+      "assigned": "Motor Control Principles and Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Motor Sweeper Operator",
+      "assigned": "Motor Sweeper Operator",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Pipe And Tube Joining Processes",
+      "assigned": "Pipe and Tube Joining Processes",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Pipe Welding Horizontal(2G) and Uphill(5G)",
+      "assigned": "Pipe Welding Horizontal (2G) and Uphill (5G)",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Piping Principles And Practices",
+      "assigned": "Piping Principles and Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Plan Interpretation and Cost Estimating",
+      "assigned": "Plan Interpretation and Cost Estimating",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Plumbing Calculations And Procedures II",
+      "assigned": "Plumbing Calculations and Procedures 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Plumbing Code I",
+      "assigned": "Plumbing Code 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Plumbing Code II",
+      "assigned": "Plumbing Code 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Plumbing Code III",
+      "assigned": "Plumbing Code 3",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Plumbing Layout And Estimating I",
+      "assigned": "Plumbing Layout and Estimating 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Plumbing Layout And Estimating II",
+      "assigned": "Plumbing Layout and Estimating 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Plumbing Mathematics And Procedures II",
+      "assigned": "Plumbing Mathematics and Procedures 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Plumbing Practices And Installation",
+      "assigned": "Plumbing Practices and Installation",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Principles And Practices Of Electrical Circuits And Controls",
+      "assigned": "Principles and Practices of Electrical Circuits and Controls",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Principles Of Industrial Electric Power",
+      "assigned": "Principles of Industrial Electric Power",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Programmable Logic Controls (Plc)",
+      "assigned": "Programmable Logic Controls (PLC)",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Project Management in Public Works",
+      "assigned": "Project Management in Public Works",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Refrigeration Electrical Circuits And Controls",
+      "assigned": "Refrigeration Electrical Circuits and Controls",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Refrigeration Fundamentals",
+      "assigned": "Refrigeration Fundamentals",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Refrigeration Servicing Procedures II",
+      "assigned": "Refrigeration Servicing Procedures 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Refrigeration System Components",
+      "assigned": "Refrigeration System Components",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Refrigeration System Efficiency Factors",
+      "assigned": "Refrigeration System Efficiency Factors",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-12T23:27:59.198427+00:00"
+    }
+  ],
+  "credential_issuer_fills": [],
+  "credential_issuer_adds": [
+    {
+      "title": "Suspension and Steering (ASE A4 Standards)",
+      "issuer": "National Institute for Automotive Service Excellence (ASE)",
+      "raw": "Noncredit Course for AUTO A4",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-11-13T20:27:20.52957+00:00"
+    },
+    {
+      "title": "Brakes (ASE A5 Standards)",
+      "issuer": "National Institute for Automotive Service Excellence (ASE)",
+      "raw": "Noncredit Course for AUTO A5",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-11-13T20:27:21.99386+00:00"
+    },
+    {
+      "title": "Heating and Air Conditioning (ASE A7 Standards)",
+      "issuer": "National Institute for Automotive Service Excellence (ASE)",
+      "raw": "Noncredit Course for AUTO A7",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-11-13T20:27:24.243527+00:00"
+    },
+    {
+      "title": "Engine Performance (ASE A8 Standards)",
+      "issuer": "National Institute for Automotive Service Excellence (ASE)",
+      "raw": "Noncredit Course for AUTO A8",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-11-13T20:27:25.290928+00:00"
+    }
+  ],
+  "credential_pruned": [],
+  "articulations_repointed": 0,
+  "title_anchors_stamped": 0,
+  "audit_pruned": 69,
+  "unified_titles_count": 6038
+}
