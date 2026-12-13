@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-13T22:53:50Z",
+ "written_at": "2026-12-13T23:13:42Z",
  "rows": [
   {
    "key": "requirements",
@@ -102,16 +102,16 @@
    ],
    "issues": [
     {
-     "n": 67,
+     "n": 103,
      "words": "titles held for a person",
-     "owner": "a curator (the classifier is unsure 60, the classifier's title has a course code left in 4, a merge would join two issuers 1, the classifier's title has a dangling word 1, the classifier's title has a method word left in 1)",
+     "owner": "a curator (the classifier is unsure 88, a merge would join two issuers 9, the classifier's title has a course code left in 4, the classifier's title has a dangling word 1, the classifier's title has a method word left in 1)",
      "carry": "unsure",
      "open": "#exhibits/held",
      "error": null
     },
     {
-     "n": 29,
-     "words": "credentials with no Common SUBJ (31 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
+     "n": 8,
+     "words": "credentials with no Common SUBJ (8 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
      "owner": "Sam (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
      "recheck_on": "2026-12-09",
      "carry": "routine",
@@ -152,7 +152,7 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-13T01:15:20Z",
+    "at": "2026-12-13T23:13:29Z",
     "every_hours": 24
    },
    "facts": {
@@ -165,14 +165,14 @@
     "confirmed": 1465,
     "records": 3400,
     "records_stamped": 2646,
-    "saved_at": "2026-12-12T23:27:59Z",
+    "saved_at": "2026-12-13T23:13:29Z",
     "fold_at": "2026-12-13T01:15:20Z",
     "map_titles": 5884,
     "unclassified": 220,
     "left_map": 374,
     "below_80": 1071,
     "below_60": 217,
-    "no_subject": 29,
+    "no_subject": 8,
     "review_list": 20,
     "returned_unacknowledged": 0
    },
@@ -355,7 +355,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-13T00:14:14Z",
+    "at": "2026-12-04T06:33:26Z",
     "every_hours": null
    },
    "facts": {
@@ -733,9 +733,9 @@
      {
       "ref": "exhibit",
       "title": "Common Exhibit Reference",
-      "n": 67,
+      "n": 103,
       "words": "titles held for a person",
-      "owner": "a curator (the classifier is unsure 60, the classifier's title has a course code left in 4, a merge would join two issuers 1, the classifier's title has a dangling word 1, the classifier's title has a method word left in 1)",
+      "owner": "a curator (the classifier is unsure 88, a merge would join two issuers 9, the classifier's title has a course code left in 4, the classifier's title has a dangling word 1, the classifier's title has a method word left in 1)",
       "open": "#exhibits/held"
      },
      {
@@ -820,8 +820,8 @@
    {
     "ref": "exhibit",
     "title": "Common Exhibit Reference",
-    "n": 29,
-    "words": "credentials with no Common SUBJ (31 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
+    "n": 8,
+    "words": "credentials with no Common SUBJ (8 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
     "owner": "Sam (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
     "open": "#exhibits/list/nosubj",
     "recheck_on": "2026-12-09"
@@ -867,13 +867,13 @@
    "procedures": [
     {
      "name": "classifier",
-     "placed": 1134,
+     "placed": 1169,
      "untouched": 961,
      "kept": 3,
      "renamed": 48,
      "moved": 0,
      "by_procedure": 19,
-     "left": 103,
+     "left": 138,
      "looked": 51
     },
     {
@@ -900,13 +900,13 @@
     },
     {
      "name": "high-school-rop",
-     "placed": 66,
+     "placed": 85,
      "untouched": 39,
      "kept": 20,
      "renamed": 5,
      "moved": 0,
      "by_procedure": 0,
-     "left": 2,
+     "left": 21,
      "looked": 25
     },
     {
@@ -955,13 +955,13 @@
     }
    ],
    "total": {
-    "placed": 1727,
+    "placed": 1781,
     "untouched": 1486,
     "kept": 24,
     "renamed": 87,
     "moved": 0,
     "by_procedure": 24,
-    "left": 106,
+    "left": 160,
     "looked": 111
    }
   },

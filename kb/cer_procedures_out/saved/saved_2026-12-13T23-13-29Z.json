@@ -1,0 +1,1531 @@
+{
+ "table": "kb_curation",
+ "mode": "save",
+ "at": "2026-12-13T23-13-29Z",
+ "run_id": "49176994769",
+ "ruling": "Open Asks Sheet 94 card 2 (Sam, 2026-10-18, 'save'): a result the classifier is sure of saves under its procedure, reversible by procedure",
+ "procedures_hash": "75e72fb99f8c",
+ "cohorts": [
+  "cer-procedure-classifier@bot",
+  "cer-procedure-high-school-rop@bot"
+ ],
+ "held_live": [],
+ "rows": [
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Refrigeration System Principles And Practices",
+   "field": "unified_title_assignment",
+   "value": "Refrigeration System Principles and Practices",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Refrigeration System Principles And Practices",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Renewable Energy Systems",
+   "field": "unified_title_assignment",
+   "value": "Renewable Energy Systems",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Renewable Energy Systems",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Report Writing For Public Works",
+   "field": "unified_title_assignment",
+   "value": "Report Writing for Public Works",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Report Writing For Public Works",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Residential Exterior Finish",
+   "field": "unified_title_assignment",
+   "value": "Residential Exterior Finish",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Residential Exterior Finish",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Residential Interior Finish",
+   "field": "unified_title_assignment",
+   "value": "Residential Interior Finish",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Residential Interior Finish",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Resistive Circuit Electrical Fundamentals",
+   "field": "unified_title_assignment",
+   "value": "Resistive Circuit Electrical Fundamentals",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Resistive Circuit Electrical Fundamentals",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Servicing Of Plumbing Fixtures And Appliances",
+   "field": "unified_title_assignment",
+   "value": "Servicing of Plumbing Fixtures and Appliances",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Servicing Of Plumbing Fixtures And Appliances",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Small Wind Energy Systems Principles And Practices",
+   "field": "unified_title_assignment",
+   "value": "Small Wind Energy Systems Principles and Practices",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Small Wind Energy Systems Principles And Practices",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Solar Energy Installation & Maintenance Principles And Practices",
+   "field": "unified_title_assignment",
+   "value": "Solar Energy Installation and Maintenance Principles and Practices",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Solar Energy Installation & Maintenance Principles And Practices",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Solar Water & Pool Heating System Practices",
+   "field": "unified_title_assignment",
+   "value": "Solar Water and Pool Heating System Practices",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Solar Water & Pool Heating System Practices",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Solar Water & Pool Heating System Principles",
+   "field": "unified_title_assignment",
+   "value": "Solar Water and Pool Heating System Principles",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Solar Water & Pool Heating System Principles",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Solid Waste Facilities",
+   "field": "unified_title_assignment",
+   "value": "Solid Waste Facilities",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Solid Waste Facilities",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Steam Plant Operation I",
+   "field": "unified_title_assignment",
+   "value": "Steam Plant Operation 1",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Steam Plant Operation I",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Steam Plant Operation II",
+   "field": "unified_title_assignment",
+   "value": "Steam Plant Operation 2",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Steam Plant Operation II",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Street Maintenance I",
+   "field": "unified_title_assignment",
+   "value": "Street Maintenance 1",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Street Maintenance I",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Street Maintenance II",
+   "field": "unified_title_assignment",
+   "value": "Street Maintenance 2",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Street Maintenance II",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Street Maintenance III",
+   "field": "unified_title_assignment",
+   "value": "Street Maintenance 3",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Street Maintenance III",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Street Maintenance Technology",
+   "field": "unified_title_assignment",
+   "value": "Street Maintenance Technology",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Street Maintenance Technology",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Survey Of Street Services",
+   "field": "unified_title_assignment",
+   "value": "Survey of Street Services",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Survey Of Street Services",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Sustainable Lighting Principles & Practices",
+   "field": "unified_title_assignment",
+   "value": "Sustainable Lighting Principles and Practices",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Sustainable Lighting Principles & Practices",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Technical Aspects Of Refrigeration System Components",
+   "field": "unified_title_assignment",
+   "value": "Technical Aspects of Refrigeration System Components",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Technical Aspects Of Refrigeration System Components",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Tungsten Arc Welding I",
+   "field": "unified_title_assignment",
+   "value": "Tungsten Arc Welding 1",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Tungsten Arc Welding I",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Waste Reduction And Recycling",
+   "field": "unified_title_assignment",
+   "value": "Waste Reduction and Recycling",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Waste Reduction And Recycling",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Wastewater Operations I",
+   "field": "unified_title_assignment",
+   "value": "Wastewater Operations 1",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Wastewater Operations I",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Wastewater Operations II",
+   "field": "unified_title_assignment",
+   "value": "Wastewater Operations 2",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Wastewater Operations II",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Wastewater Operations III",
+   "field": "unified_title_assignment",
+   "value": "Wastewater Operations 3",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Wastewater Operations III",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Wastewater Operations V",
+   "field": "unified_title_assignment",
+   "value": "Wastewater Operations 5",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Wastewater Operations V",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Wastewater Operations Vi",
+   "field": "unified_title_assignment",
+   "value": "Wastewater Operations 6",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Wastewater Operations Vi",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Water Purification I (Potable Water)",
+   "field": "unified_title_assignment",
+   "value": "Water Purification 1 (Potable Water)",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Water Purification I (Potable Water)",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Weatherization - Practical Energy Efficiency Techniques",
+   "field": "unified_title_assignment",
+   "value": "Weatherization: Practical Energy Efficiency Techniques",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Weatherization - Practical Energy Efficiency Techniques",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Welding & Related Technical Information",
+   "field": "unified_title_assignment",
+   "value": "Welding and Related Technical Information",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Welding & Related Technical Information",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Welding Laboratory - Gas & Electric",
+   "field": "unified_title_assignment",
+   "value": "Welding Laboratory: Gas and Electric",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Welding Laboratory - Gas & Electric",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Welding Related Technical Instruction III",
+   "field": "unified_title_assignment",
+   "value": "Welding Related Technical Instruction 3",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Welding Related Technical Instruction III",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Welding Related Technical Instruction IV",
+   "field": "unified_title_assignment",
+   "value": "Welding Related Technical Instruction 4",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Welding Related Technical Instruction IV",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Working Drawings And Layout I",
+   "field": "unified_title_assignment",
+   "value": "Working Drawings and Layout 1",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Working Drawings And Layout I",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - An Introduction to Microsoft Excel",
+   "field": "unified_title_assignment",
+   "value": "MS Excel I",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - An Introduction to Microsoft Excel",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Cardiopulmonary Resuscitation",
+   "field": "unified_title_assignment",
+   "value": "Cardiopulmonary Resuscitation for Healthcare Providers",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Cardiopulmonary Resuscitation",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Digital Video Production 1",
+   "field": "unified_title_assignment",
+   "value": "Digital Video Production 1",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Digital Video Production 1",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Health Occupations Bootcamp",
+   "field": "unified_title_assignment",
+   "value": "Computers in Health Occupations",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Health Occupations Bootcamp",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Health and Lifestyle",
+   "field": "unified_title_assignment",
+   "value": "Personal Health and Life Style",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Health and Lifestyle",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Introduction to Computer Science & Technology",
+   "field": "unified_title_assignment",
+   "value": "Introduction to Computer Science and Technology",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Introduction to Computer Science & Technology",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Introduction to Microsoft Powerpoint",
+   "field": "unified_title_assignment",
+   "value": "MS PowerPoint I",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Introduction to Microsoft Powerpoint",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Introduction to the Hospitality Industry",
+   "field": "unified_title_assignment",
+   "value": "Introduction to Hospitality Management",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Introduction to the Hospitality Industry",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Math for Health Occupations",
+   "field": "unified_title_assignment",
+   "value": "Computers in Health Occupations",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Math for Health Occupations",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Medical Terminology",
+   "field": "unified_title_assignment",
+   "value": "Medical Terminology",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Medical Terminology",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Nursing Assistant Clinical Experience",
+   "field": "unified_title_assignment",
+   "value": "Nursing Assistant Clinical Experience",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Nursing Assistant Clinical Experience",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Nursing Assistant Fundamentals",
+   "field": "unified_title_assignment",
+   "value": "Nursing Assistant Fundamentals",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Nursing Assistant Fundamentals",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Nursing Assistant Fundamentals Laboratory",
+   "field": "unified_title_assignment",
+   "value": "Nursing Assistant Fundamentals Laboratory",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Nursing Assistant Fundamentals Laboratory",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Quickbooks Desktop Software",
+   "field": "unified_title_assignment",
+   "value": "QuickBooks 2",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Quickbooks Desktop Software",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Routing and Switching Essentials (Cisco",
+   "field": "unified_title_assignment",
+   "value": "Switching, Routing and Wireless Essentials",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Routing and Switching Essentials (Cisco",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Sales and Marketing in the Hospitality Industry",
+   "field": "unified_title_assignment",
+   "value": "Sales and Marketing in the Hospitality Industry",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Sales and Marketing in the Hospitality Industry",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Small Business Accounting",
+   "field": "unified_title_assignment",
+   "value": "Accounting for Small Business",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Small Business Accounting",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Small Business Startup and Management",
+   "field": "unified_title_assignment",
+   "value": "Small Business Start Up and Management",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Small Business Startup and Management",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Software Development with JAVA",
+   "field": "unified_title_assignment",
+   "value": "Software Development With Java",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Software Development with JAVA",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  }
+ ],
+ "result": "written",
+ "inserted": [
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Refrigeration System Principles And Practices",
+   "field": "unified_title_assignment",
+   "value": "Refrigeration System Principles and Practices",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Refrigeration System Principles And Practices",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Renewable Energy Systems",
+   "field": "unified_title_assignment",
+   "value": "Renewable Energy Systems",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Renewable Energy Systems",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Report Writing For Public Works",
+   "field": "unified_title_assignment",
+   "value": "Report Writing for Public Works",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Report Writing For Public Works",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Residential Exterior Finish",
+   "field": "unified_title_assignment",
+   "value": "Residential Exterior Finish",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Residential Exterior Finish",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Residential Interior Finish",
+   "field": "unified_title_assignment",
+   "value": "Residential Interior Finish",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Residential Interior Finish",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Resistive Circuit Electrical Fundamentals",
+   "field": "unified_title_assignment",
+   "value": "Resistive Circuit Electrical Fundamentals",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Resistive Circuit Electrical Fundamentals",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Servicing Of Plumbing Fixtures And Appliances",
+   "field": "unified_title_assignment",
+   "value": "Servicing of Plumbing Fixtures and Appliances",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Servicing Of Plumbing Fixtures And Appliances",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Small Wind Energy Systems Principles And Practices",
+   "field": "unified_title_assignment",
+   "value": "Small Wind Energy Systems Principles and Practices",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Small Wind Energy Systems Principles And Practices",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Solar Energy Installation & Maintenance Principles And Practices",
+   "field": "unified_title_assignment",
+   "value": "Solar Energy Installation and Maintenance Principles and Practices",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Solar Energy Installation & Maintenance Principles And Practices",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Solar Water & Pool Heating System Practices",
+   "field": "unified_title_assignment",
+   "value": "Solar Water and Pool Heating System Practices",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Solar Water & Pool Heating System Practices",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Solar Water & Pool Heating System Principles",
+   "field": "unified_title_assignment",
+   "value": "Solar Water and Pool Heating System Principles",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Solar Water & Pool Heating System Principles",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Solid Waste Facilities",
+   "field": "unified_title_assignment",
+   "value": "Solid Waste Facilities",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Solid Waste Facilities",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Steam Plant Operation I",
+   "field": "unified_title_assignment",
+   "value": "Steam Plant Operation 1",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Steam Plant Operation I",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Steam Plant Operation II",
+   "field": "unified_title_assignment",
+   "value": "Steam Plant Operation 2",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Steam Plant Operation II",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Street Maintenance I",
+   "field": "unified_title_assignment",
+   "value": "Street Maintenance 1",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Street Maintenance I",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Street Maintenance II",
+   "field": "unified_title_assignment",
+   "value": "Street Maintenance 2",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Street Maintenance II",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Street Maintenance III",
+   "field": "unified_title_assignment",
+   "value": "Street Maintenance 3",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Street Maintenance III",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Street Maintenance Technology",
+   "field": "unified_title_assignment",
+   "value": "Street Maintenance Technology",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Street Maintenance Technology",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Survey Of Street Services",
+   "field": "unified_title_assignment",
+   "value": "Survey of Street Services",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Survey Of Street Services",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Sustainable Lighting Principles & Practices",
+   "field": "unified_title_assignment",
+   "value": "Sustainable Lighting Principles and Practices",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Sustainable Lighting Principles & Practices",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Technical Aspects Of Refrigeration System Components",
+   "field": "unified_title_assignment",
+   "value": "Technical Aspects of Refrigeration System Components",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Technical Aspects Of Refrigeration System Components",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Tungsten Arc Welding I",
+   "field": "unified_title_assignment",
+   "value": "Tungsten Arc Welding 1",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Tungsten Arc Welding I",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Waste Reduction And Recycling",
+   "field": "unified_title_assignment",
+   "value": "Waste Reduction and Recycling",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Waste Reduction And Recycling",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Wastewater Operations I",
+   "field": "unified_title_assignment",
+   "value": "Wastewater Operations 1",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Wastewater Operations I",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Wastewater Operations II",
+   "field": "unified_title_assignment",
+   "value": "Wastewater Operations 2",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Wastewater Operations II",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Wastewater Operations III",
+   "field": "unified_title_assignment",
+   "value": "Wastewater Operations 3",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Wastewater Operations III",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Wastewater Operations V",
+   "field": "unified_title_assignment",
+   "value": "Wastewater Operations 5",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Wastewater Operations V",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Wastewater Operations Vi",
+   "field": "unified_title_assignment",
+   "value": "Wastewater Operations 6",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Wastewater Operations Vi",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Water Purification I (Potable Water)",
+   "field": "unified_title_assignment",
+   "value": "Water Purification 1 (Potable Water)",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Water Purification I (Potable Water)",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Weatherization - Practical Energy Efficiency Techniques",
+   "field": "unified_title_assignment",
+   "value": "Weatherization: Practical Energy Efficiency Techniques",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Weatherization - Practical Energy Efficiency Techniques",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Welding & Related Technical Information",
+   "field": "unified_title_assignment",
+   "value": "Welding and Related Technical Information",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Welding & Related Technical Information",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Welding Laboratory - Gas & Electric",
+   "field": "unified_title_assignment",
+   "value": "Welding Laboratory: Gas and Electric",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Welding Laboratory - Gas & Electric",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Welding Related Technical Instruction III",
+   "field": "unified_title_assignment",
+   "value": "Welding Related Technical Instruction 3",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Welding Related Technical Instruction III",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Welding Related Technical Instruction IV",
+   "field": "unified_title_assignment",
+   "value": "Welding Related Technical Instruction 4",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Welding Related Technical Instruction IV",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Working Drawings And Layout I",
+   "field": "unified_title_assignment",
+   "value": "Working Drawings and Layout 1",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit by Exam - Working Drawings And Layout I",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - An Introduction to Microsoft Excel",
+   "field": "unified_title_assignment",
+   "value": "MS Excel I",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - An Introduction to Microsoft Excel",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Cardiopulmonary Resuscitation",
+   "field": "unified_title_assignment",
+   "value": "Cardiopulmonary Resuscitation for Healthcare Providers",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Cardiopulmonary Resuscitation",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Digital Video Production 1",
+   "field": "unified_title_assignment",
+   "value": "Digital Video Production 1",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Digital Video Production 1",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Health Occupations Bootcamp",
+   "field": "unified_title_assignment",
+   "value": "Computers in Health Occupations",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Health Occupations Bootcamp",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Health and Lifestyle",
+   "field": "unified_title_assignment",
+   "value": "Personal Health and Life Style",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Health and Lifestyle",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Introduction to Computer Science & Technology",
+   "field": "unified_title_assignment",
+   "value": "Introduction to Computer Science and Technology",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Introduction to Computer Science & Technology",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Introduction to Microsoft Powerpoint",
+   "field": "unified_title_assignment",
+   "value": "MS PowerPoint I",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Introduction to Microsoft Powerpoint",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Introduction to the Hospitality Industry",
+   "field": "unified_title_assignment",
+   "value": "Introduction to Hospitality Management",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Introduction to the Hospitality Industry",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Math for Health Occupations",
+   "field": "unified_title_assignment",
+   "value": "Computers in Health Occupations",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Math for Health Occupations",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Medical Terminology",
+   "field": "unified_title_assignment",
+   "value": "Medical Terminology",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Medical Terminology",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Nursing Assistant Clinical Experience",
+   "field": "unified_title_assignment",
+   "value": "Nursing Assistant Clinical Experience",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Nursing Assistant Clinical Experience",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Nursing Assistant Fundamentals",
+   "field": "unified_title_assignment",
+   "value": "Nursing Assistant Fundamentals",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Nursing Assistant Fundamentals",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Nursing Assistant Fundamentals Laboratory",
+   "field": "unified_title_assignment",
+   "value": "Nursing Assistant Fundamentals Laboratory",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Nursing Assistant Fundamentals Laboratory",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Quickbooks Desktop Software",
+   "field": "unified_title_assignment",
+   "value": "QuickBooks 2",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Quickbooks Desktop Software",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Routing and Switching Essentials (Cisco",
+   "field": "unified_title_assignment",
+   "value": "Switching, Routing and Wireless Essentials",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Routing and Switching Essentials (Cisco",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Sales and Marketing in the Hospitality Industry",
+   "field": "unified_title_assignment",
+   "value": "Sales and Marketing in the Hospitality Industry",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Sales and Marketing in the Hospitality Industry",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Small Business Accounting",
+   "field": "unified_title_assignment",
+   "value": "Accounting for Small Business",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Small Business Accounting",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Small Business Startup and Management",
+   "field": "unified_title_assignment",
+   "value": "Small Business Start Up and Management",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Small Business Startup and Management",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Software Development with JAVA",
+   "field": "unified_title_assignment",
+   "value": "Software Development With Java",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HS Credit by Exam - Software Development with JAVA",
+   "field": "issuing_agency_assignment",
+   "value": "Local High School",
+   "reviewer_email": "cer-procedure-high-school-rop@bot",
+   "procedure": "high-school-rop"
+  }
+ ],
+ "skipped_as_duplicate": []
+}

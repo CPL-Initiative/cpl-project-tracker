@@ -1,0 +1,1847 @@
+{
+ "table": "kb_curation",
+ "mode": "save",
+ "at": "2026-12-13T23-13-30Z",
+ "run_id": "49176994769",
+ "ruling": "Sam, in session 2026-11-11: fill the exhibits' missing subject as automatically as possible; a complete canonical ecosystem is a good one, even if imperfect; ASE MIL7 is automotive, not HVAC. Rule decided by SkyTamarind (Session 638): courses at several colleges, then one college, then the issuer family; title words, TOP and CIP never decide",
+ "rule": "A credential with no Common SUBJ takes the subject of the courses colleges credit for it (over half of them, several colleges first, then one), else its issuer family's; title words, TOP and CIP never decide; a family or certification link that names another subject holds it for a person; a subject already on the title always wins.",
+ "cohort": "exhibit-subject-s638@bot",
+ "undo": "python3 kb/_exhibit_subject_fill.py --undo (one DELETE by the cohort)",
+ "fills": [
+  {
+   "title": "Electrical Craft Helper",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Electrical Mathematics 1",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Electrical Mathematics 2",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Elementary Circuit Practices",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Energy Management",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Energy and Utility Industry Careers",
+   "subject": "CARP",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Equipment of Buildings",
+   "subject": "ARCH",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Fundamentals of Alternating Current",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Fundamentals of DC Electricity",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Fundamentals of Plumbing",
+   "subject": "PLMB",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Fundamentals of Solar Electricity",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Gas Heating Systems",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Gas Tungsten Arc Welding (TIG) and Gas Metal Arc Welding (MIG)",
+   "subject": "WELD",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Gas Tungsten Arc and Shielded Metal Arc Welding",
+   "subject": "WELD",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Green Jobs for the AEC Industry Cluster",
+   "subject": "CARP",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Grounding: Fundamentals, Applications and Practices",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Hand Tools and Wiring Practices",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Hand and Power Tool Application",
+   "subject": "CARP",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "History of Architecture 2",
+   "subject": "ARCH",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Ice Storage Air Conditioning",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Indoor Air Quality",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Industrial Control Systems",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Industrial Control Systems Practices",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Industrial Electrical Principles and Practices",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Industrial Electronic Control Systems",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Industrial Power Applications",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Infrastructure Wiring Practices",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Installation of Electrical Wiring",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Introduction to Arc Welding",
+   "subject": "WELD",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Introduction to CNC Woodworking Machining and Programming",
+   "subject": "CARP",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Introduction to Plumbing",
+   "subject": "PLMB",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Introduction to Robotic Welding and Automation",
+   "subject": "WELD",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 2
+  },
+  {
+   "title": "Introduction to Solid Waste Management",
+   "subject": "ENVS",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Introduction to the Electrical Codes",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Low Voltage Electrical Practices",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Metal Sculpting Laboratory",
+   "subject": "WELD",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Metal Sculpture 1",
+   "subject": "WELD",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Metal Sculpture 2",
+   "subject": "WELD",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Motor Control Principles and Practices",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Pipe Welding Horizontal (2G) and Uphill (5G)",
+   "subject": "WELD",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Pipe and Tube Joining Processes",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Piping Principles and Practices",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Plumbing Calculations and Procedures 2",
+   "subject": "PLMB",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Plumbing Code 1",
+   "subject": "PLMB",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Plumbing Code 2",
+   "subject": "PLMB",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Plumbing Code 3",
+   "subject": "PLMB",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Plumbing Layout and Estimating 1",
+   "subject": "PLMB",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Plumbing Layout and Estimating 2",
+   "subject": "PLMB",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Plumbing Mathematics and Procedures 2",
+   "subject": "PLMB",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Plumbing Practices and Installation",
+   "subject": "PLMB",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Principles and Practices of Electrical Circuits and Controls",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Principles of Industrial Electric Power",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Programmable Logic Controls (PLC)",
+   "subject": "ELMT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Refrigeration Electrical Circuits and Controls",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Refrigeration Fundamentals",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Refrigeration Servicing Procedures 2",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Refrigeration System Components",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Refrigeration System Efficiency Factors",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Wastewater Treatment 1",
+   "subject": "ENVS",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  }
+ ],
+ "rows": [
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electrical Craft Helper",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electrical Craft Helper",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electrical Mathematics 1",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electrical Mathematics 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electrical Mathematics 2",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electrical Mathematics 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Elementary Circuit Practices",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Elementary Circuit Practices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Energy Management",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Energy Management",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Energy and Utility Industry Careers",
+   "field": "subj_override",
+   "value": "CARP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Energy and Utility Industry Careers",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Equipment of Buildings",
+   "field": "subj_override",
+   "value": "ARCH",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Equipment of Buildings",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Fundamentals of Alternating Current",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Fundamentals of Alternating Current",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Fundamentals of DC Electricity",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Fundamentals of DC Electricity",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Fundamentals of Plumbing",
+   "field": "subj_override",
+   "value": "PLMB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Fundamentals of Plumbing",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Fundamentals of Solar Electricity",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Fundamentals of Solar Electricity",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Gas Heating Systems",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Gas Heating Systems",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Gas Tungsten Arc Welding (TIG) and Gas Metal Arc Welding (MIG)",
+   "field": "subj_override",
+   "value": "WELD",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Gas Tungsten Arc Welding (TIG) and Gas Metal Arc Welding (MIG)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Gas Tungsten Arc and Shielded Metal Arc Welding",
+   "field": "subj_override",
+   "value": "WELD",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Gas Tungsten Arc and Shielded Metal Arc Welding",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Green Jobs for the AEC Industry Cluster",
+   "field": "subj_override",
+   "value": "CARP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Green Jobs for the AEC Industry Cluster",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Grounding: Fundamentals, Applications and Practices",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Grounding: Fundamentals, Applications and Practices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Hand Tools and Wiring Practices",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Hand Tools and Wiring Practices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Hand and Power Tool Application",
+   "field": "subj_override",
+   "value": "CARP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Hand and Power Tool Application",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::History of Architecture 2",
+   "field": "subj_override",
+   "value": "ARCH",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::History of Architecture 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Ice Storage Air Conditioning",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Ice Storage Air Conditioning",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Indoor Air Quality",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Indoor Air Quality",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Industrial Control Systems",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Industrial Control Systems",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Industrial Control Systems Practices",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Industrial Control Systems Practices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Industrial Electrical Principles and Practices",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Industrial Electrical Principles and Practices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Industrial Electronic Control Systems",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Industrial Electronic Control Systems",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Industrial Power Applications",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Industrial Power Applications",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Infrastructure Wiring Practices",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Infrastructure Wiring Practices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Installation of Electrical Wiring",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Installation of Electrical Wiring",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Arc Welding",
+   "field": "subj_override",
+   "value": "WELD",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Arc Welding",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to CNC Woodworking Machining and Programming",
+   "field": "subj_override",
+   "value": "CARP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to CNC Woodworking Machining and Programming",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Plumbing",
+   "field": "subj_override",
+   "value": "PLMB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Plumbing",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Robotic Welding and Automation",
+   "field": "subj_override",
+   "value": "WELD",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Robotic Welding and Automation",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Solid Waste Management",
+   "field": "subj_override",
+   "value": "ENVS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Solid Waste Management",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to the Electrical Codes",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to the Electrical Codes",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Low Voltage Electrical Practices",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Low Voltage Electrical Practices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Metal Sculpting Laboratory",
+   "field": "subj_override",
+   "value": "WELD",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Metal Sculpting Laboratory",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Metal Sculpture 1",
+   "field": "subj_override",
+   "value": "WELD",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Metal Sculpture 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Metal Sculpture 2",
+   "field": "subj_override",
+   "value": "WELD",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Metal Sculpture 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Motor Control Principles and Practices",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Motor Control Principles and Practices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Pipe Welding Horizontal (2G) and Uphill (5G)",
+   "field": "subj_override",
+   "value": "WELD",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Pipe Welding Horizontal (2G) and Uphill (5G)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Pipe and Tube Joining Processes",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Pipe and Tube Joining Processes",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Piping Principles and Practices",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Piping Principles and Practices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbing Calculations and Procedures 2",
+   "field": "subj_override",
+   "value": "PLMB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbing Calculations and Procedures 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbing Code 1",
+   "field": "subj_override",
+   "value": "PLMB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbing Code 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbing Code 2",
+   "field": "subj_override",
+   "value": "PLMB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbing Code 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbing Code 3",
+   "field": "subj_override",
+   "value": "PLMB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbing Code 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbing Layout and Estimating 1",
+   "field": "subj_override",
+   "value": "PLMB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbing Layout and Estimating 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbing Layout and Estimating 2",
+   "field": "subj_override",
+   "value": "PLMB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbing Layout and Estimating 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbing Mathematics and Procedures 2",
+   "field": "subj_override",
+   "value": "PLMB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbing Mathematics and Procedures 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbing Practices and Installation",
+   "field": "subj_override",
+   "value": "PLMB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbing Practices and Installation",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Principles and Practices of Electrical Circuits and Controls",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Principles and Practices of Electrical Circuits and Controls",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Principles of Industrial Electric Power",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Principles of Industrial Electric Power",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Programmable Logic Controls (PLC)",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Programmable Logic Controls (PLC)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Refrigeration Electrical Circuits and Controls",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Refrigeration Electrical Circuits and Controls",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Refrigeration Fundamentals",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Refrigeration Fundamentals",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Refrigeration Servicing Procedures 2",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Refrigeration Servicing Procedures 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Refrigeration System Components",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Refrigeration System Components",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Refrigeration System Efficiency Factors",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Refrigeration System Efficiency Factors",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Wastewater Treatment 1",
+   "field": "subj_override",
+   "value": "ENVS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Wastewater Treatment 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  }
+ ],
+ "result": "written",
+ "inserted": [
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electrical Craft Helper",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electrical Craft Helper",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electrical Mathematics 1",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electrical Mathematics 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electrical Mathematics 2",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electrical Mathematics 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Elementary Circuit Practices",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Elementary Circuit Practices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Energy Management",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Energy Management",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Energy and Utility Industry Careers",
+   "field": "subj_override",
+   "value": "CARP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Energy and Utility Industry Careers",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Equipment of Buildings",
+   "field": "subj_override",
+   "value": "ARCH",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Equipment of Buildings",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Fundamentals of Alternating Current",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Fundamentals of Alternating Current",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Fundamentals of DC Electricity",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Fundamentals of DC Electricity",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Fundamentals of Plumbing",
+   "field": "subj_override",
+   "value": "PLMB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Fundamentals of Plumbing",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Fundamentals of Solar Electricity",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Fundamentals of Solar Electricity",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Gas Heating Systems",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Gas Heating Systems",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Gas Tungsten Arc Welding (TIG) and Gas Metal Arc Welding (MIG)",
+   "field": "subj_override",
+   "value": "WELD",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Gas Tungsten Arc Welding (TIG) and Gas Metal Arc Welding (MIG)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Gas Tungsten Arc and Shielded Metal Arc Welding",
+   "field": "subj_override",
+   "value": "WELD",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Gas Tungsten Arc and Shielded Metal Arc Welding",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Green Jobs for the AEC Industry Cluster",
+   "field": "subj_override",
+   "value": "CARP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Green Jobs for the AEC Industry Cluster",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Grounding: Fundamentals, Applications and Practices",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Grounding: Fundamentals, Applications and Practices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Hand Tools and Wiring Practices",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Hand Tools and Wiring Practices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Hand and Power Tool Application",
+   "field": "subj_override",
+   "value": "CARP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Hand and Power Tool Application",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::History of Architecture 2",
+   "field": "subj_override",
+   "value": "ARCH",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::History of Architecture 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Ice Storage Air Conditioning",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Ice Storage Air Conditioning",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Indoor Air Quality",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Indoor Air Quality",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Industrial Control Systems",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Industrial Control Systems",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Industrial Control Systems Practices",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Industrial Control Systems Practices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Industrial Electrical Principles and Practices",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Industrial Electrical Principles and Practices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Industrial Electronic Control Systems",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Industrial Electronic Control Systems",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Industrial Power Applications",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Industrial Power Applications",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Infrastructure Wiring Practices",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Infrastructure Wiring Practices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Installation of Electrical Wiring",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Installation of Electrical Wiring",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Arc Welding",
+   "field": "subj_override",
+   "value": "WELD",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Arc Welding",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to CNC Woodworking Machining and Programming",
+   "field": "subj_override",
+   "value": "CARP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to CNC Woodworking Machining and Programming",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Plumbing",
+   "field": "subj_override",
+   "value": "PLMB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Plumbing",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Robotic Welding and Automation",
+   "field": "subj_override",
+   "value": "WELD",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Robotic Welding and Automation",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Solid Waste Management",
+   "field": "subj_override",
+   "value": "ENVS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Solid Waste Management",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to the Electrical Codes",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to the Electrical Codes",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Low Voltage Electrical Practices",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Low Voltage Electrical Practices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Metal Sculpting Laboratory",
+   "field": "subj_override",
+   "value": "WELD",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Metal Sculpting Laboratory",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Metal Sculpture 1",
+   "field": "subj_override",
+   "value": "WELD",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Metal Sculpture 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Metal Sculpture 2",
+   "field": "subj_override",
+   "value": "WELD",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Metal Sculpture 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Motor Control Principles and Practices",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Motor Control Principles and Practices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Pipe Welding Horizontal (2G) and Uphill (5G)",
+   "field": "subj_override",
+   "value": "WELD",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Pipe Welding Horizontal (2G) and Uphill (5G)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Pipe and Tube Joining Processes",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Pipe and Tube Joining Processes",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Piping Principles and Practices",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Piping Principles and Practices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbing Calculations and Procedures 2",
+   "field": "subj_override",
+   "value": "PLMB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbing Calculations and Procedures 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbing Code 1",
+   "field": "subj_override",
+   "value": "PLMB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbing Code 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbing Code 2",
+   "field": "subj_override",
+   "value": "PLMB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbing Code 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbing Code 3",
+   "field": "subj_override",
+   "value": "PLMB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbing Code 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbing Layout and Estimating 1",
+   "field": "subj_override",
+   "value": "PLMB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbing Layout and Estimating 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbing Layout and Estimating 2",
+   "field": "subj_override",
+   "value": "PLMB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbing Layout and Estimating 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbing Mathematics and Procedures 2",
+   "field": "subj_override",
+   "value": "PLMB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbing Mathematics and Procedures 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbing Practices and Installation",
+   "field": "subj_override",
+   "value": "PLMB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbing Practices and Installation",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Principles and Practices of Electrical Circuits and Controls",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Principles and Practices of Electrical Circuits and Controls",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Principles of Industrial Electric Power",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Principles of Industrial Electric Power",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Programmable Logic Controls (PLC)",
+   "field": "subj_override",
+   "value": "ELMT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Programmable Logic Controls (PLC)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Refrigeration Electrical Circuits and Controls",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Refrigeration Electrical Circuits and Controls",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Refrigeration Fundamentals",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Refrigeration Fundamentals",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Refrigeration Servicing Procedures 2",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Refrigeration Servicing Procedures 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Refrigeration System Components",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Refrigeration System Components",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Refrigeration System Efficiency Factors",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Refrigeration System Efficiency Factors",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Wastewater Treatment 1",
+   "field": "subj_override",
+   "value": "ENVS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Wastewater Treatment 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  }
+ ],
+ "skipped_as_duplicate": []
+}

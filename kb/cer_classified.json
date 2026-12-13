@@ -15842,6 +15842,1081 @@
    "hints": "8cc91104a2",
    "asked": "2026-12-12"
   },
+  "Credit by Exam - Refrigeration System Principles And Practices": {
+   "raw_title": "Credit by Exam - Refrigeration System Principles And Practices",
+   "unified_title": "Refrigeration System Principles and Practices",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.86,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ],
+   "_notes": "Mechanism stripped and title-cased; no CCN or C-ID was confirmed, so the LATTC course title is used.",
+   "rules": "75e72fb99f8c",
+   "hints": "f309176ea2",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Renewable Energy Systems": {
+   "raw_title": "Credit by Exam - Renewable Energy Systems",
+   "unified_title": "Renewable Energy Systems",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.86,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ],
+   "_notes": "Mechanism stripped; the LATTC course title is used.",
+   "rules": "75e72fb99f8c",
+   "hints": "e666ef74c2",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Report Writing For Public Works": {
+   "raw_title": "Credit by Exam - Report Writing For Public Works",
+   "unified_title": "Report Writing for Public Works",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.86,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ],
+   "_notes": "Mechanism stripped and title-cased; the LATTC course title is used.",
+   "rules": "75e72fb99f8c",
+   "hints": "b016008beb",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Residential Electric Wiring": {
+   "raw_title": "Credit by Exam - Residential Electric Wiring",
+   "unified_title": "Residential Electric Wiring",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.82,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ],
+   "_notes": "Kept apart from the house family 'Residential Wiring' because LATTC also lists a separate 'Residential Wiring and Practices' course, so these are likely distinct courses.",
+   "rules": "75e72fb99f8c",
+   "hints": "e836f232e4",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Residential Exterior Finish": {
+   "raw_title": "Credit by Exam - Residential Exterior Finish",
+   "unified_title": "Residential Exterior Finish",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.86,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ],
+   "_notes": "Mechanism stripped; the LATTC course title is used.",
+   "rules": "75e72fb99f8c",
+   "hints": "08184d3db3",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Residential Interior Finish": {
+   "raw_title": "Credit by Exam - Residential Interior Finish",
+   "unified_title": "Residential Interior Finish",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.86,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ],
+   "_notes": "Mechanism stripped; the LATTC course title is used.",
+   "rules": "75e72fb99f8c",
+   "hints": "b346c495d2",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Residential Planning": {
+   "raw_title": "Credit by Exam - Residential Planning",
+   "unified_title": "Residential Planning",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.84,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ],
+   "_notes": "Mechanism stripped; the LATTC course title is used. The title is brief, so it is worth a check.",
+   "rules": "75e72fb99f8c",
+   "hints": "658fe65fe3",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Residential Wiring And Practices": {
+   "raw_title": "Credit by Exam - Residential Wiring And Practices",
+   "unified_title": "Residential Wiring and Practices",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.82,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ],
+   "_notes": "Kept apart from 'Residential Electric Wiring' and from the house family 'Residential Wiring'; this is a distinct LATTC course.",
+   "rules": "75e72fb99f8c",
+   "hints": "c98ed2bbc1",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Resistive Circuit Electrical Fundamentals": {
+   "raw_title": "Credit by Exam - Resistive Circuit Electrical Fundamentals",
+   "unified_title": "Resistive Circuit Electrical Fundamentals",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.86,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ],
+   "_notes": "Mechanism stripped; the LATTC course title is used.",
+   "rules": "75e72fb99f8c",
+   "hints": "f3ee437dc8",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Security And Fire Alarm Technician Certification": {
+   "raw_title": "Credit by Exam - Security And Fire Alarm Technician Certification",
+   "unified_title": "Security and Fire Alarm Technician",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.7,
+   "confidence_issuer": 0.85,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ],
+   "_notes": "This is a local course credit-by-exam, not an industry certification, so the trailing 'Certification' was dropped to avoid implying an external cert. Review against the LATTC catalog title.",
+   "rules": "75e72fb99f8c",
+   "hints": "d3b74f7ed5",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Servicing I": {
+   "raw_title": "Credit by Exam - Servicing I",
+   "unified_title": "Servicing 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.5,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals"
+   ],
+   "_notes": "Bare course title with no discipline; it is probably refrigeration/HVAC or appliance servicing at LATTC. A COCI lookup should add the subject. Roman numeral converted to Arabic.",
+   "rules": "75e72fb99f8c",
+   "hints": "a77f772bc6",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Servicing II": {
+   "raw_title": "Credit by Exam - Servicing II",
+   "unified_title": "Servicing 2",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.5,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals"
+   ],
+   "_notes": "Bare course title with no discipline; it is probably refrigeration/HVAC or appliance servicing at LATTC. A COCI lookup should add the subject. Roman numeral converted to Arabic.",
+   "rules": "75e72fb99f8c",
+   "hints": "aa09110d03",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Servicing Of Plumbing Fixtures And Appliances": {
+   "raw_title": "Credit by Exam - Servicing Of Plumbing Fixtures And Appliances",
+   "unified_title": "Servicing of Plumbing Fixtures and Appliances",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.86,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ],
+   "_notes": "Mechanism stripped and title-cased; the LATTC course title is used.",
+   "rules": "75e72fb99f8c",
+   "hints": "d18af1ce5e",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Significant Changes Nec - National Electrical Code": {
+   "raw_title": "Credit by Exam - Significant Changes Nec - National Electrical Code",
+   "unified_title": "Significant Changes in the National Electrical Code (NEC)",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.75,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ],
+   "_notes": "The duplicated NEC acronym and expansion were merged into a readable course title; the exact LATTC catalog wording is unconfirmed.",
+   "rules": "75e72fb99f8c",
+   "hints": "56c5dd790c",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Small Wind Energy Systems Principles And Practices": {
+   "raw_title": "Credit by Exam - Small Wind Energy Systems Principles And Practices",
+   "unified_title": "Small Wind Energy Systems Principles and Practices",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.86,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ],
+   "_notes": "Mechanism stripped and title-cased; the LATTC course title is used.",
+   "rules": "75e72fb99f8c",
+   "hints": "6f1bb3e447",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Small Wind Energy Systems Principles And Practices Econ": {
+   "raw_title": "Credit by Exam - Small Wind Energy Systems Principles And Practices Econ",
+   "unified_title": "Small Wind Energy Systems Principles and Practices",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.72,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ],
+   "_notes": "Mechanism stripped and 'And' lower-cased. The trailing 'Econ' looks like a truncated rider, possibly 'Economics', so it was dropped as a dangling word. Verify against the LATTC COCI course title.",
+   "rules": "75e72fb99f8c",
+   "hints": "2f926fae14",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Solar Energy Installation & Maintenance Principles And Practices": {
+   "raw_title": "Credit by Exam - Solar Energy Installation & Maintenance Principles And Practices",
+   "unified_title": "Solar Energy Installation and Maintenance Principles and Practices",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.86,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "01fc96c766",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Solar Water & Pool Heating System Practices": {
+   "raw_title": "Credit by Exam - Solar Water & Pool Heating System Practices",
+   "unified_title": "Solar Water and Pool Heating System Practices",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.86,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses",
+    "Rule 4"
+   ],
+   "_notes": "Kept separate from the Principles course, since these are distinct LATTC courses.",
+   "rules": "75e72fb99f8c",
+   "hints": "044b01ee41",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Solar Water & Pool Heating System Principles": {
+   "raw_title": "Credit by Exam - Solar Water & Pool Heating System Principles",
+   "unified_title": "Solar Water and Pool Heating System Principles",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.86,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses",
+    "Rule 4"
+   ],
+   "_notes": "Kept separate from the Practices course, since these are distinct LATTC courses.",
+   "rules": "75e72fb99f8c",
+   "hints": "208be88bae",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Solid Waste Facilities": {
+   "raw_title": "Credit by Exam - Solid Waste Facilities",
+   "unified_title": "Solid Waste Facilities",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.86,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "4b307b944d",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Special Purposes Installation": {
+   "raw_title": "Credit by Exam - Special Purposes Installation",
+   "unified_title": "Special Purposes Installation",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.8,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ],
+   "_notes": "The content after stripping the mechanism is kept verbatim. The subject area (likely electrical wiring) is unclear, so verify the course title in COCI.",
+   "rules": "75e72fb99f8c",
+   "hints": "6118dacb4d",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Steam Plant Operation I": {
+   "raw_title": "Credit by Exam - Steam Plant Operation I",
+   "unified_title": "Steam Plant Operation 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "2217fc534b",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Steam Plant Operation II": {
+   "raw_title": "Credit by Exam - Steam Plant Operation II",
+   "unified_title": "Steam Plant Operation 2",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "8ee437ded4",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Street Maintenance (Applied Calculations In Public Works)": {
+   "raw_title": "Credit by Exam - Street Maintenance (Applied Calculations In Public Works)",
+   "unified_title": "Applied Calculations in Public Works",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.7,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ],
+   "_notes": "The parenthetical appears to be the course's own title, with 'Street Maintenance' as the program label, so the course content was used. Verify in COCI.",
+   "rules": "75e72fb99f8c",
+   "hints": "b97cada3a7",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Street Maintenance I": {
+   "raw_title": "Credit by Exam - Street Maintenance I",
+   "unified_title": "Street Maintenance 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.86,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "5da1028cbf",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Street Maintenance II": {
+   "raw_title": "Credit by Exam - Street Maintenance II",
+   "unified_title": "Street Maintenance 2",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.86,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "44c3fe208d",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Street Maintenance III": {
+   "raw_title": "Credit by Exam - Street Maintenance III",
+   "unified_title": "Street Maintenance 3",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.86,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "03762b8cda",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Street Maintenance Technology": {
+   "raw_title": "Credit by Exam - Street Maintenance Technology",
+   "unified_title": "Street Maintenance Technology",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.86,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "5eb4e54178",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Street Maintenance Vi": {
+   "raw_title": "Credit by Exam - Street Maintenance Vi",
+   "unified_title": "Street Maintenance 6",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.84,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals"
+   ],
+   "_notes": "Read the title-cased 'Vi' as the Roman numeral VI and converted it to 6.",
+   "rules": "75e72fb99f8c",
+   "hints": "a921be1e67",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Street Maintenance Vii - Hazardous Materials Emergency Management": {
+   "raw_title": "Credit by Exam - Street Maintenance Vii - Hazardous Materials Emergency Management",
+   "unified_title": "Street Maintenance 7: Hazardous Materials Emergency Management",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.75,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals"
+   ],
+   "_notes": "Read 'Vii' as the Roman numeral VII and converted it to 7, keeping the course subtitle. It may instead be titled just 'Hazardous Materials Emergency Management'; verify in COCI.",
+   "rules": "75e72fb99f8c",
+   "hints": "3d9d33aaa9",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Survey Of Street Services": {
+   "raw_title": "Credit by Exam - Survey Of Street Services",
+   "unified_title": "Survey of Street Services",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "66e84571b8",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Sustainable Lighting Principles & Practices": {
+   "raw_title": "Credit by Exam - Sustainable Lighting Principles & Practices",
+   "unified_title": "Sustainable Lighting Principles and Practices",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "f3452996ca",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Technical Aspects Of Refrigeration System Components": {
+   "raw_title": "Credit by Exam - Technical Aspects Of Refrigeration System Components",
+   "unified_title": "Technical Aspects of Refrigeration System Components",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ],
+   "_notes": "Kept as the LATTC course title; a curator may fold it into the existing 'Refrigeration System Components' family.",
+   "rules": "75e72fb99f8c",
+   "hints": "965a57c56d",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Tungsten Arc Welding I": {
+   "raw_title": "Credit by Exam - Tungsten Arc Welding I",
+   "unified_title": "Tungsten Arc Welding 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.86,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "b59bb32e81",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - WELDING-GAS AND ELECTRIC IA": {
+   "raw_title": "Credit by Exam - WELDING-GAS AND ELECTRIC IA",
+   "unified_title": "Welding: Gas and Electric 1A",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.8,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals"
+   ],
+   "_notes": "The title was in capitals and is now title-cased. The course-sequence label 'IA' is rendered 1A.",
+   "rules": "75e72fb99f8c",
+   "hints": "0865d62efe",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - WELDING-GAS AND ELECTRIC IB": {
+   "raw_title": "Credit by Exam - WELDING-GAS AND ELECTRIC IB",
+   "unified_title": "Welding: Gas and Electric 1B",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.8,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals"
+   ],
+   "_notes": "The title was in capitals and is now title-cased. The course-sequence label 'IB' is rendered 1B.",
+   "rules": "75e72fb99f8c",
+   "hints": "68634650dc",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Waste Reduction And Recycling": {
+   "raw_title": "Credit by Exam - Waste Reduction And Recycling",
+   "unified_title": "Waste Reduction and Recycling",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "09cd9a69bd",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Wastewater Operations I": {
+   "raw_title": "Credit by Exam - Wastewater Operations I",
+   "unified_title": "Wastewater Operations 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.87,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "7bb2f1a213",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Wastewater Operations II": {
+   "raw_title": "Credit by Exam - Wastewater Operations II",
+   "unified_title": "Wastewater Operations 2",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.87,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "8ff3052f80",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Wastewater Operations III": {
+   "raw_title": "Credit by Exam - Wastewater Operations III",
+   "unified_title": "Wastewater Operations 3",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.87,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "b82554a369",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Wastewater Operations V": {
+   "raw_title": "Credit by Exam - Wastewater Operations V",
+   "unified_title": "Wastewater Operations 5",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.87,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "d93d91fbd1",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Wastewater Operations Vi": {
+   "raw_title": "Credit by Exam - Wastewater Operations Vi",
+   "unified_title": "Wastewater Operations 6",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.86,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "106c9998a0",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Water And Wastewater Mathematics": {
+   "raw_title": "Credit by Exam - Water And Wastewater Mathematics",
+   "unified_title": "Water and Wastewater Mathematics",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.82,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ],
+   "_notes": "Kept apart from the SWRCB-issued 'Water and Wastewater Mathematics 1' because this is a local course credit by exam (Rule 8c-2). A curator may join them.",
+   "rules": "75e72fb99f8c",
+   "hints": "cb4e9b9e15",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Water Distribution I": {
+   "raw_title": "Credit by Exam - Water Distribution I",
+   "unified_title": "Water Distribution 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.82,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals"
+   ],
+   "_notes": "Kept as the LATTC course title; it may correspond to the existing 'Water Distribution Operator 1' family.",
+   "rules": "75e72fb99f8c",
+   "hints": "abf9f3d7de",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Water Distribution Ii": {
+   "raw_title": "Credit by Exam - Water Distribution Ii",
+   "unified_title": "Water Distribution 2",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.82,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals"
+   ],
+   "_notes": "Kept as the LATTC course title; it may correspond to the existing 'Water Distribution Operator 2' family.",
+   "rules": "75e72fb99f8c",
+   "hints": "2e24ac8c3c",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Water Purification I (Potable Water)": {
+   "raw_title": "Credit by Exam - Water Purification I (Potable Water)",
+   "unified_title": "Water Purification 1 (Potable Water)",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals",
+    "mechanism-collapses"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "929366409d",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Water Treatment Ii (Potable Water)": {
+   "raw_title": "Credit by Exam - Water Treatment Ii (Potable Water)",
+   "unified_title": "Water Treatment 2 (Potable Water)",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.8,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals",
+    "mechanism-collapses"
+   ],
+   "_notes": "Local LATTC course credit by exam; kept apart from the SWRCB-issued 'Water Treatment 2' family per Rule 8c (industry credential vs local course exam). The 'Ii' casing typo is fixed to Arabic 2.",
+   "rules": "75e72fb99f8c",
+   "hints": "7ac00b2d7f",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Weatherization - Practical Energy Efficiency Techniques": {
+   "raw_title": "Credit by Exam - Weatherization - Practical Energy Efficiency Techniques",
+   "unified_title": "Weatherization: Practical Energy Efficiency Techniques",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "b74175b072",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Weatherization-Energy Efficiency Practices": {
+   "raw_title": "Credit by Exam - Weatherization-Energy Efficiency Practices",
+   "unified_title": "Weatherization: Energy Efficiency Practices",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.8,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ],
+   "_notes": "Likely a separate LATTC course from 'Practical Energy Efficiency Techniques', so it is kept distinct; faculty may merge them if they are the same course.",
+   "rules": "75e72fb99f8c",
+   "hints": "021c57a1eb",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Welding & Related Technical Information": {
+   "raw_title": "Credit by Exam - Welding & Related Technical Information",
+   "unified_title": "Welding and Related Technical Information",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "80db1dc850",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Welding Laboratory - Electric I": {
+   "raw_title": "Credit by Exam - Welding Laboratory - Electric I",
+   "unified_title": "Welding Laboratory: Electric 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.82,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals",
+    "mechanism-collapses"
+   ],
+   "_notes": "Kept as LATTC's own course title rather than joined to the house 'Electric Welding 1', because the match to that title is unconfirmed.",
+   "rules": "75e72fb99f8c",
+   "hints": "a7604c91b5",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Welding Laboratory - Electric II": {
+   "raw_title": "Credit by Exam - Welding Laboratory - Electric II",
+   "unified_title": "Welding Laboratory: Electric 2",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.82,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals",
+    "mechanism-collapses"
+   ],
+   "_notes": "Kept as LATTC's own course title rather than joined to the house 'Electric Welding 2', because the match to that title is unconfirmed.",
+   "rules": "75e72fb99f8c",
+   "hints": "ed186ba98c",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Welding Laboratory - Electric III": {
+   "raw_title": "Credit by Exam - Welding Laboratory - Electric III",
+   "unified_title": "Welding Laboratory: Electric 3",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.82,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals",
+    "mechanism-collapses"
+   ],
+   "_notes": "Kept as LATTC's own course title rather than joined to the house 'Electric Welding 3', because the match to that title is unconfirmed.",
+   "rules": "75e72fb99f8c",
+   "hints": "3373e895f6",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Welding Laboratory - Gas & Electric": {
+   "raw_title": "Credit by Exam - Welding Laboratory - Gas & Electric",
+   "unified_title": "Welding Laboratory: Gas and Electric",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "56d216dc2e",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Welding Related Technical Instruction III": {
+   "raw_title": "Credit by Exam - Welding Related Technical Instruction III",
+   "unified_title": "Welding Related Technical Instruction 3",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals",
+    "mechanism-collapses"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "66ba425ba8",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Welding Related Technical Instruction IV": {
+   "raw_title": "Credit by Exam - Welding Related Technical Instruction IV",
+   "unified_title": "Welding Related Technical Instruction 4",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals",
+    "mechanism-collapses"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "8a7d5a0929",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Welding Related Technical Instructions I": {
+   "raw_title": "Credit by Exam - Welding Related Technical Instructions I",
+   "unified_title": "Welding Related Technical Instruction 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.8,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals",
+    "mechanism-collapses",
+    "join-when-likely-one"
+   ],
+   "_notes": "'Instructions' is normalized to 'Instruction' so this title matches its series (levels 3 and 4).",
+   "rules": "75e72fb99f8c",
+   "hints": "3b714a1272",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Working Drawing II": {
+   "raw_title": "Credit by Exam - Working Drawing II",
+   "unified_title": "Working Drawing 2",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.78,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals",
+    "mechanism-collapses"
+   ],
+   "_notes": "May be the second course in the 'Working Drawings and Layout' series. It is kept separate because the wording differs; review whether to join them.",
+   "rules": "75e72fb99f8c",
+   "hints": "a13fe28699",
+   "asked": "2026-12-13"
+  },
+  "Credit by Exam - Working Drawings And Layout I": {
+   "raw_title": "Credit by Exam - Working Drawings And Layout I",
+   "unified_title": "Working Drawings and Layout 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals",
+    "mechanism-collapses"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "2c4c509d46",
+   "asked": "2026-12-13"
+  },
   "Credit by Exam CIS100-Practical PC & Career Technologies": {
    "raw_title": "Credit by Exam CIS100-Practical PC & Career Technologies",
    "unified_title": "Practical PC & Career Technologies",
@@ -19755,6 +20830,604 @@
    "_notes": "Hint accepted: the course code is stripped and the local course title is used. No CCN or C-ID anchor was verified.",
    "rules": "575c290d755b",
    "asked": "2026-10-18"
+  },
+  "HS Credit by Exam - An Introduction to Microsoft Excel": {
+   "raw_title": "HS Credit by Exam - An Introduction to Microsoft Excel",
+   "unified_title": "Introduction to Microsoft Excel",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.8,
+   "confidence_issuer": 0.7,
+   "confidence_trainer": 0.7,
+   "procedures": [
+    "Rule 5f",
+    "local-trainer-is-agency",
+    "course-identity",
+    "mechanism-collapses"
+   ],
+   "_notes": "The hint kept the mechanism and the 'HS' prefix, so it was mended. 'HS' marks a high-school articulation with no school named, so the issuer is Local High School. Not joined to the house 'Microsoft Excel 1' because the match is unconfirmed.",
+   "rules": "75e72fb99f8c",
+   "hints": "bffa947318",
+   "asked": "2026-12-13"
+  },
+  "HS Credit by Exam - Basic Food Preparation": {
+   "raw_title": "HS Credit by Exam - Basic Food Preparation",
+   "unified_title": "Basic Food Preparation",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.75,
+   "confidence_trainer": 0.7,
+   "procedures": [
+    "high-school-rop",
+    "local-trainer-is-agency",
+    "mechanism-collapses",
+    "Rule 5f",
+    "Rule 5d"
+   ],
+   "_notes": "The cx hint kept the mechanism and was set aside. 'HS' names no school, so the issuer is Local High School. The title joins the existing family Basic Food Preparation.",
+   "rules": "75e72fb99f8c",
+   "hints": "ae273af7b8",
+   "asked": "2026-12-13"
+  },
+  "HS Credit by Exam - Beginning Graphic Design": {
+   "raw_title": "HS Credit by Exam - Beginning Graphic Design",
+   "unified_title": "Graphic Design Beginning",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.75,
+   "confidence_trainer": 0.7,
+   "procedures": [
+    "high-school-rop",
+    "local-trainer-is-agency",
+    "level-words-last",
+    "mechanism-collapses",
+    "Rule 5f"
+   ],
+   "_notes": "Mechanism stripped and the level word moved to the end. 'HS' names no school, so the issuer is Local High School.",
+   "rules": "75e72fb99f8c",
+   "hints": "4c9a1164a3",
+   "asked": "2026-12-13"
+  },
+  "HS Credit by Exam - Cardiopulmonary Resuscitation": {
+   "raw_title": "HS Credit by Exam - Cardiopulmonary Resuscitation",
+   "unified_title": "Cardiopulmonary Resuscitation",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.8,
+   "confidence_issuer": 0.72,
+   "confidence_trainer": 0.7,
+   "procedures": [
+    "high-school-rop",
+    "local-trainer-is-agency",
+    "mechanism-collapses",
+    "Rule 5f"
+   ],
+   "_notes": "High-school course credit by exam, not an AHA/Red Cross card, so it is kept apart from the CPR certifications. 'HS' names no school, so the issuer is Local High School.",
+   "rules": "75e72fb99f8c",
+   "hints": "979ff1e70d",
+   "asked": "2026-12-13"
+  },
+  "HS Credit by Exam - Digital Photography": {
+   "raw_title": "HS Credit by Exam - Digital Photography",
+   "unified_title": "Digital Photography",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.75,
+   "confidence_trainer": 0.7,
+   "procedures": [
+    "high-school-rop",
+    "local-trainer-is-agency",
+    "mechanism-collapses",
+    "Rule 5f",
+    "Rule 5d"
+   ],
+   "_notes": "Joins the existing family Digital Photography. 'HS' names no school, so the issuer is Local High School.",
+   "rules": "75e72fb99f8c",
+   "hints": "46ae1ad2ef",
+   "asked": "2026-12-13"
+  },
+  "HS Credit by Exam - Digital Video Production 1": {
+   "raw_title": "HS Credit by Exam - Digital Video Production 1",
+   "unified_title": "Digital Video Production 1",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.75,
+   "confidence_trainer": 0.7,
+   "procedures": [
+    "high-school-rop",
+    "local-trainer-is-agency",
+    "mechanism-collapses",
+    "Rule 5f"
+   ],
+   "_notes": "Mechanism stripped. 'HS' names no school, so the issuer is Local High School.",
+   "rules": "75e72fb99f8c",
+   "hints": "59af79a48c",
+   "asked": "2026-12-13"
+  },
+  "HS Credit by Exam - Fire Protection Organization": {
+   "raw_title": "HS Credit by Exam - Fire Protection Organization",
+   "unified_title": "Fire Protection Organization",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.78,
+   "confidence_trainer": 0.7,
+   "procedures": [
+    "high-school-rop",
+    "local-trainer-is-agency",
+    "mechanism-collapses",
+    "Rule 5f",
+    "Rule 5d"
+   ],
+   "_notes": "Joins the existing family Fire Protection Organization, which already carries Local High School among its issuers.",
+   "rules": "75e72fb99f8c",
+   "hints": "d16b382b56",
+   "asked": "2026-12-13"
+  },
+  "HS Credit by Exam - Fundamental of Financial Investment": {
+   "raw_title": "HS Credit by Exam - Fundamental of Financial Investment",
+   "unified_title": "Fundamentals of Financial Investment",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.8,
+   "confidence_issuer": 0.75,
+   "confidence_trainer": 0.7,
+   "procedures": [
+    "high-school-rop",
+    "local-trainer-is-agency",
+    "mechanism-collapses",
+    "Rule 5f"
+   ],
+   "_notes": "Mechanism stripped and 'Fundamental' corrected to 'Fundamentals'. 'HS' names no school, so the issuer is Local High School.",
+   "rules": "75e72fb99f8c",
+   "hints": "096ae36355",
+   "asked": "2026-12-13"
+  },
+  "HS Credit by Exam - Health Occupations Bootcamp": {
+   "raw_title": "HS Credit by Exam - Health Occupations Bootcamp",
+   "unified_title": "Health Occupations Bootcamp",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.8,
+   "confidence_issuer": 0.75,
+   "confidence_trainer": 0.7,
+   "procedures": [
+    "high-school-rop",
+    "local-trainer-is-agency",
+    "mechanism-collapses",
+    "Rule 5f"
+   ],
+   "_notes": "Mechanism stripped; the aligned Mission course is unknown. 'HS' names no school, so the issuer is Local High School.",
+   "rules": "75e72fb99f8c",
+   "hints": "8fe6c42f79",
+   "asked": "2026-12-13"
+  },
+  "HS Credit by Exam - Health and Lifestyle": {
+   "raw_title": "HS Credit by Exam - Health and Lifestyle",
+   "unified_title": "Health and Lifestyle",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.8,
+   "confidence_issuer": 0.75,
+   "confidence_trainer": 0.7,
+   "procedures": [
+    "high-school-rop",
+    "local-trainer-is-agency",
+    "mechanism-collapses",
+    "Rule 5f"
+   ],
+   "_notes": "Mechanism stripped; the aligned Mission course is unknown. 'HS' names no school, so the issuer is Local High School.",
+   "rules": "75e72fb99f8c",
+   "hints": "5da421793d",
+   "asked": "2026-12-13"
+  },
+  "HS Credit by Exam - Intermediate Food Preparation": {
+   "raw_title": "HS Credit by Exam - Intermediate Food Preparation",
+   "unified_title": "Food Preparation Intermediate",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.75,
+   "confidence_trainer": 0.7,
+   "procedures": [
+    "high-school-rop",
+    "local-trainer-is-agency",
+    "level-words-last",
+    "mechanism-collapses",
+    "Rule 5f",
+    "Rule 5d"
+   ],
+   "_notes": "The level word moved to the end, joining the existing family Food Preparation Intermediate. 'HS' names no school, so the issuer is Local High School.",
+   "rules": "75e72fb99f8c",
+   "hints": "5c8ba11d6e",
+   "asked": "2026-12-13"
+  },
+  "HS Credit by Exam - Introduction to Adobe Photoshop": {
+   "raw_title": "HS Credit by Exam - Introduction to Adobe Photoshop",
+   "unified_title": "Introduction to Adobe Photoshop",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.75,
+   "confidence_trainer": 0.7,
+   "procedures": [
+    "high-school-rop",
+    "local-trainer-is-agency",
+    "mechanism-collapses",
+    "Rule 5f",
+    "Rule 5d"
+   ],
+   "_notes": "Joins the existing family Introduction to Adobe Photoshop. This is a course, not an Adobe certification. 'HS' names no school, so the issuer is Local High School.",
+   "rules": "75e72fb99f8c",
+   "hints": "b352b01124",
+   "asked": "2026-12-13"
+  },
+  "HS Credit by Exam - Introduction to American Business": {
+   "raw_title": "HS Credit by Exam - Introduction to American Business",
+   "unified_title": "Introduction to American Business",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.8,
+   "confidence_issuer": 0.75,
+   "confidence_trainer": 0.7,
+   "procedures": [
+    "high-school-rop",
+    "local-trainer-is-agency",
+    "mechanism-collapses",
+    "Rule 5f"
+   ],
+   "_notes": "Mechanism stripped. It could align to Introduction to Business, but it was kept verbatim pending a course lookup. 'HS' names no school, so the issuer is Local High School.",
+   "rules": "75e72fb99f8c",
+   "hints": "18538b8ddc",
+   "asked": "2026-12-13"
+  },
+  "HS Credit by Exam - Introduction to Cisco Networks (Cisco": {
+   "raw_title": "HS Credit by Exam - Introduction to Cisco Networks (Cisco",
+   "unified_title": "Introduction to Cisco Networks",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.72,
+   "confidence_issuer": 0.65,
+   "confidence_trainer": 0.65,
+   "procedures": [
+    "high-school-rop",
+    "local-trainer-is-agency",
+    "mechanism-collapses",
+    "Rule 5f",
+    "Rule 8c"
+   ],
+   "_notes": "The raw title is truncated: the dangling '(Cisco' was dropped. This is a high-school course credit by exam, not a Cisco certification, so Cisco is not the issuer. 'HS' names no school, so the issuer is Local High School.",
+   "rules": "75e72fb99f8c",
+   "hints": "8b446e2df5",
+   "asked": "2026-12-13"
+  },
+  "HS Credit by Exam - Introduction to Computer Hardware and Software (A+)": {
+   "raw_title": "HS Credit by Exam - Introduction to Computer Hardware and Software (A+)",
+   "unified_title": "Introduction to Computer Hardware and Software",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.78,
+   "confidence_issuer": 0.7,
+   "confidence_trainer": 0.65,
+   "procedures": [
+    "high-school-rop",
+    "local-trainer-is-agency",
+    "mechanism-collapses",
+    "Rule 5f",
+    "Rule 8c"
+   ],
+   "_notes": "The '(A+)' marks CompTIA alignment, but this is a local course exam, so per Rule 8c-2 it does not fold into CompTIA A+. 'HS' names no school, so the issuer is Local High School.",
+   "rules": "75e72fb99f8c",
+   "hints": "dd7c2764d5",
+   "asked": "2026-12-13"
+  },
+  "HS Credit by Exam - Introduction to Computer Science & Technology": {
+   "raw_title": "HS Credit by Exam - Introduction to Computer Science & Technology",
+   "unified_title": "Introduction to Computer Science and Technology",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.8,
+   "confidence_issuer": 0.75,
+   "confidence_trainer": 0.7,
+   "procedures": [
+    "high-school-rop",
+    "local-trainer-is-agency",
+    "mechanism-collapses",
+    "Rule 5f"
+   ],
+   "_notes": "Mechanism stripped and '&' spelled out as 'and'. 'HS' names no school, so the issuer is Local High School.",
+   "rules": "75e72fb99f8c",
+   "hints": "867a6797fd",
+   "asked": "2026-12-13"
+  },
+  "HS Credit by Exam - Introduction to Engineering": {
+   "raw_title": "HS Credit by Exam - Introduction to Engineering",
+   "unified_title": "Introduction to Engineering",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.72,
+   "confidence_trainer": 0.6,
+   "procedures": [
+    "high-school-rop",
+    "local-trainer-is-agency",
+    "mechanism-collapses",
+    "Rule 5f"
+   ],
+   "_notes": "Joins the existing 'Introduction to Engineering' family. The 'HS Credit by Exam' prefix was stripped. 'HS' names no school, so the issuer is the Local High School placeholder per Rule 5f-6. The cx hint kept the mechanism in the title and used the CCC issuer, so it was set aside.",
+   "rules": "75e72fb99f8c",
+   "hints": "9ed3eb03b7",
+   "asked": "2026-12-13"
+  },
+  "HS Credit by Exam - Introduction to Microsoft Powerpoint": {
+   "raw_title": "HS Credit by Exam - Introduction to Microsoft Powerpoint",
+   "unified_title": "Introduction to Microsoft PowerPoint",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.78,
+   "confidence_issuer": 0.72,
+   "confidence_trainer": 0.6,
+   "procedures": [
+    "high-school-rop",
+    "local-trainer-is-agency",
+    "mechanism-collapses",
+    "Rule 5f"
+   ],
+   "_notes": "The mechanism prefix was stripped and the casing fixed to PowerPoint. This could merge with the house family 'Microsoft PowerPoint Beginning', but it was kept separate pending review. The issuer is the generic high-school placeholder.",
+   "rules": "75e72fb99f8c",
+   "hints": "a1ce0861da",
+   "asked": "2026-12-13"
+  },
+  "HS Credit by Exam - Introduction to the Hospitality Industry": {
+   "raw_title": "HS Credit by Exam - Introduction to the Hospitality Industry",
+   "unified_title": "Introduction to the Hospitality Industry",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.72,
+   "confidence_trainer": 0.6,
+   "procedures": [
+    "high-school-rop",
+    "local-trainer-is-agency",
+    "mechanism-collapses",
+    "Rule 5f"
+   ],
+   "_notes": "Joins the house family 'Introduction to the Hospitality Industry'. The issuer is the Local High School placeholder because the row says HS without naming a school.",
+   "rules": "75e72fb99f8c",
+   "hints": "3b3396e1db",
+   "asked": "2026-12-13"
+  },
+  "HS Credit by Exam - Math for Health Occupations": {
+   "raw_title": "HS Credit by Exam - Math for Health Occupations",
+   "unified_title": "Math for Health Occupations",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.72,
+   "confidence_trainer": 0.6,
+   "procedures": [
+    "high-school-rop",
+    "local-trainer-is-agency",
+    "mechanism-collapses",
+    "Rule 5f"
+   ],
+   "_notes": "This is a new title: course content left after stripping the mechanism. The issuer is the generic high-school placeholder.",
+   "rules": "75e72fb99f8c",
+   "hints": "696bf696dd",
+   "asked": "2026-12-13"
+  },
+  "HS Credit by Exam - Medical Terminology": {
+   "raw_title": "HS Credit by Exam - Medical Terminology",
+   "unified_title": "Medical Terminology",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.92,
+   "confidence_issuer": 0.72,
+   "confidence_trainer": 0.6,
+   "procedures": [
+    "high-school-rop",
+    "local-trainer-is-agency",
+    "mechanism-collapses",
+    "Rule 5f"
+   ],
+   "_notes": "Joins the multi-issuer house family 'Medical Terminology'. The issuer is the Local High School placeholder.",
+   "rules": "75e72fb99f8c",
+   "hints": "05f4d7604b",
+   "asked": "2026-12-13"
+  },
+  "HS Credit by Exam - Nursing Assistant Clinical Experience": {
+   "raw_title": "HS Credit by Exam - Nursing Assistant Clinical Experience",
+   "unified_title": "Nursing Assistant Clinical Experience",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.72,
+   "confidence_trainer": 0.6,
+   "procedures": [
+    "high-school-rop",
+    "local-trainer-is-agency",
+    "mechanism-collapses",
+    "Rule 5f"
+   ],
+   "_notes": "This is a course-content title, not the CDPH CNA credential, so it was kept separate. The issuer is the generic high-school placeholder.",
+   "rules": "75e72fb99f8c",
+   "hints": "62233de68d",
+   "asked": "2026-12-13"
+  },
+  "HS Credit by Exam - Nursing Assistant Fundamentals": {
+   "raw_title": "HS Credit by Exam - Nursing Assistant Fundamentals",
+   "unified_title": "Nursing Assistant Fundamentals",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.72,
+   "confidence_trainer": 0.6,
+   "procedures": [
+    "high-school-rop",
+    "local-trainer-is-agency",
+    "mechanism-collapses",
+    "Rule 5f"
+   ],
+   "_notes": "This is a course-content title, distinct from the lab and clinical courses. The issuer is the generic high-school placeholder.",
+   "rules": "75e72fb99f8c",
+   "hints": "6372e2d96a",
+   "asked": "2026-12-13"
+  },
+  "HS Credit by Exam - Nursing Assistant Fundamentals Laboratory": {
+   "raw_title": "HS Credit by Exam - Nursing Assistant Fundamentals Laboratory",
+   "unified_title": "Nursing Assistant Fundamentals Laboratory",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.72,
+   "confidence_trainer": 0.6,
+   "procedures": [
+    "high-school-rop",
+    "local-trainer-is-agency",
+    "mechanism-collapses",
+    "Rule 5f"
+   ],
+   "_notes": "The lab course was kept separate from the lecture. The issuer is the generic high-school placeholder.",
+   "rules": "75e72fb99f8c",
+   "hints": "82033b9d32",
+   "asked": "2026-12-13"
+  },
+  "HS Credit by Exam - Principles of Marketing": {
+   "raw_title": "HS Credit by Exam - Principles of Marketing",
+   "unified_title": "Marketing Principles",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.72,
+   "confidence_issuer": 0.72,
+   "confidence_trainer": 0.6,
+   "procedures": [
+    "join-when-likely-one",
+    "high-school-rop",
+    "local-trainer-is-agency",
+    "Rule 5f"
+   ],
+   "_notes": "This likely names the same course as the house family 'Marketing Principles', so it was joined. Faculty may split it later. The issuer is the generic high-school placeholder.",
+   "rules": "75e72fb99f8c",
+   "hints": "c4fbfb5b9d",
+   "asked": "2026-12-13"
+  },
+  "HS Credit by Exam - Quickbooks Desktop Software": {
+   "raw_title": "HS Credit by Exam - Quickbooks Desktop Software",
+   "unified_title": "QuickBooks Desktop Software",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.75,
+   "confidence_issuer": 0.72,
+   "confidence_trainer": 0.6,
+   "procedures": [
+    "high-school-rop",
+    "local-trainer-is-agency",
+    "mechanism-collapses",
+    "Rule 5f"
+   ],
+   "_notes": "The QuickBooks casing was fixed. This is a course, not the Intuit certification. It could join 'QuickBooks Accounting' after review. The issuer is the generic high-school placeholder.",
+   "rules": "75e72fb99f8c",
+   "hints": "abb4bc748a",
+   "asked": "2026-12-13"
+  },
+  "HS Credit by Exam - Routing and Switching Essentials (Cisco": {
+   "raw_title": "HS Credit by Exam - Routing and Switching Essentials (Cisco",
+   "unified_title": "Routing and Switching Essentials",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.65,
+   "confidence_trainer": 0.6,
+   "procedures": [
+    "high-school-rop",
+    "local-trainer-is-agency",
+    "mechanism-collapses",
+    "Rule 5f"
+   ],
+   "_notes": "Joins the house family 'Routing and Switching Essentials'. The truncated '(Cisco' paren was dropped. Cisco's curriculum is a course here, not a Cisco certification. The issuer is the generic high-school placeholder.",
+   "rules": "75e72fb99f8c",
+   "hints": "82d201a500",
+   "asked": "2026-12-13"
+  },
+  "HS Credit by Exam - Sales and Marketing in the Hospitality Industry": {
+   "raw_title": "HS Credit by Exam - Sales and Marketing in the Hospitality Industry",
+   "unified_title": "Sales and Marketing in the Hospitality Industry",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.72,
+   "confidence_trainer": 0.6,
+   "procedures": [
+    "high-school-rop",
+    "local-trainer-is-agency",
+    "mechanism-collapses",
+    "Rule 5f"
+   ],
+   "_notes": "This is a new course-content title. The issuer is the generic high-school placeholder.",
+   "rules": "75e72fb99f8c",
+   "hints": "21519b26ac",
+   "asked": "2026-12-13"
+  },
+  "HS Credit by Exam - Small Business Accounting": {
+   "raw_title": "HS Credit by Exam - Small Business Accounting",
+   "unified_title": "Small Business Accounting",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.72,
+   "confidence_trainer": 0.6,
+   "procedures": [
+    "high-school-rop",
+    "local-trainer-is-agency",
+    "mechanism-collapses",
+    "Rule 5f"
+   ],
+   "_notes": "Joins the house family 'Small Business Accounting'. The issuer is the generic high-school placeholder.",
+   "rules": "75e72fb99f8c",
+   "hints": "e2a9f6be59",
+   "asked": "2026-12-13"
+  },
+  "HS Credit by Exam - Small Business Startup and Management": {
+   "raw_title": "HS Credit by Exam - Small Business Startup and Management",
+   "unified_title": "Small Business Startup and Management",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.8,
+   "confidence_issuer": 0.72,
+   "confidence_trainer": 0.6,
+   "procedures": [
+    "high-school-rop",
+    "local-trainer-is-agency",
+    "mechanism-collapses",
+    "Rule 5f"
+   ],
+   "_notes": "This is close to 'Small Business Management' but includes startup content, so it was kept separate pending review. The issuer is the generic high-school placeholder.",
+   "rules": "75e72fb99f8c",
+   "hints": "a59d8f9c26",
+   "asked": "2026-12-13"
+  },
+  "HS Credit by Exam - Software Development with JAVA": {
+   "raw_title": "HS Credit by Exam - Software Development with JAVA",
+   "unified_title": "Software Development with Java",
+   "issuing_agency": "Local High School",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.72,
+   "confidence_trainer": 0.6,
+   "procedures": [
+    "high-school-rop",
+    "local-trainer-is-agency",
+    "mechanism-collapses",
+    "Rule 5f"
+   ],
+   "_notes": "The JAVA casing was normalized. The issuer is the generic high-school placeholder.",
+   "rules": "75e72fb99f8c",
+   "hints": "8af32a1852",
+   "asked": "2026-12-13"
   },
   "HVACR DAS Journeyman": {
    "raw_title": "HVACR DAS Journeyman",

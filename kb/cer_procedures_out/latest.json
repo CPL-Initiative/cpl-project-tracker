@@ -1,13 +1,13 @@
 {
  "_about": "The CER procedures run (kb/_cer_procedures.py): what each procedure settled and held, and the titles that need a person. A pre-fill no reason holds saves under its procedure (Open Asks Sheet 94 card 2); a held one pre-fills the tab and waits for a person.",
- "_generated_at": "2026-12-12T23:27:57Z",
+ "_generated_at": "2026-12-13T23:13:27Z",
  "procedures_hash": "75e72fb99f8c",
- "queue": 289,
+ "queue": 220,
  "saved_not_folded": 0,
- "waiting": 289,
- "proposed": 130,
- "needs_you_count": 67,
- "not_yet_asked": 153,
+ "waiting": 220,
+ "proposed": 151,
+ "needs_you_count": 103,
+ "not_yet_asked": 63,
  "fold_held": 0,
  "procedures": [
   {
@@ -21,7 +21,7 @@
     "words": "it would be helpful to have a procedure that pre-seeds the common exhibit titles and issuing agencies -- all the APs should be an easy win, right?",
     "skill": "Rule 5d"
    },
-   "settled": 2,
+   "settled": 0,
    "held": 2,
    "sample": []
   },
@@ -111,8 +111,8 @@
     "words": "Sam's Cx procedure: CCN title, then C-ID, then the course's own title",
     "skill": "Rule 5c"
    },
-   "settled": 69,
-   "held": 58,
+   "settled": 35,
+   "held": 82,
    "sample": []
   },
   {
@@ -126,9 +126,30 @@
     "words": "Make it a rule (Open Asks Sheet 147 card 2: 'High school and ROP titles: settle the 96 under one rule, with the AP exams keeping their names?'); 2026-10-30: 'if there's a M-ID title aligned show it and let it determine the proposed classifyer'",
     "skill": "Rule 5c, Rule 5f"
    },
-   "settled": 0,
-   "held": 0,
-   "sample": []
+   "settled": 19,
+   "held": 12,
+   "sample": [
+    [
+     "HS Credit by Exam - An Introduction to Microsoft Excel",
+     "MS Excel I"
+    ],
+    [
+     "HS Credit by Exam - Cardiopulmonary Resuscitation",
+     "Cardiopulmonary Resuscitation for Healthcare Providers"
+    ],
+    [
+     "HS Credit by Exam - Digital Video Production 1",
+     "Digital Video Production 1"
+    ],
+    [
+     "HS Credit by Exam - Health Occupations Bootcamp",
+     "Computers in Health Occupations"
+    ],
+    [
+     "HS Credit by Exam - Health and Lifestyle",
+     "Personal Health and Life Style"
+    ]
+   ]
   },
   {
    "id": "issuer-issues-the-card",
@@ -158,7 +179,7 @@
     "skill": "Rule 5f"
    },
    "settled": 0,
-   "held": 0,
+   "held": 4,
    "sample": []
   },
   {
@@ -202,8 +223,8 @@
     "words": "Many exhibits use I, II, III and I skipped adjusting some of those to 1,2,3 for consistency.",
     "skill": "Rule 5h"
    },
-   "settled": 16,
-   "held": 17,
+   "settled": 15,
+   "held": 31,
    "sample": []
   },
   {
@@ -232,8 +253,8 @@
     "words": "the credential-merge doctrine: what folds and what stays distinct",
     "skill": "Rule 8c"
    },
-   "settled": 64,
-   "held": 35,
+   "settled": 24,
+   "held": 55,
    "sample": []
   },
   {
@@ -247,8 +268,8 @@
     "words": "it is better to over merge and give faculty the chance to pull them out rather than the other way around. It's easier to respond to a decision than to make one.",
     "skill": null
    },
-   "settled": 2,
-   "held": 8,
+   "settled": 0,
+   "held": 9,
    "sample": []
   },
   {
@@ -261,28 +282,28 @@
     "date": "2026-10-18",
     "words": "have you classify and complete common exhibit titles"
    },
-   "settled": 69,
-   "held": 67,
+   "settled": 35,
+   "held": 95,
    "sample": [
     [
-     "Credit by Exam - Electrical Craft Helper",
-     "Electrical Craft Helper"
+     "Credit by Exam - Refrigeration System Principles And Practices",
+     "Refrigeration System Principles and Practices"
     ],
     [
-     "Credit by Exam - Electrical Mathematics I",
-     "Electrical Mathematics 1"
+     "Credit by Exam - Renewable Energy Systems",
+     "Renewable Energy Systems"
     ],
     [
-     "Credit by Exam - Electrical Mathematics II",
-     "Electrical Mathematics 2"
+     "Credit by Exam - Report Writing For Public Works",
+     "Report Writing for Public Works"
     ],
     [
-     "Credit by Exam - Elementary Circuit Practices",
-     "Elementary Circuit Practices"
+     "Credit by Exam - Residential Exterior Finish",
+     "Residential Exterior Finish"
     ],
     [
-     "Credit by Exam - Energy And Utility Industry Careers",
-     "Energy and Utility Industry Careers"
+     "Credit by Exam - Residential Interior Finish",
+     "Residential Interior Finish"
     ]
    ]
   }
@@ -290,8 +311,8 @@
  "classifier_run": {
   "ran": true,
   "reason": "ran: 6 calls answered",
-  "at": "2026-12-12T23:27:57Z",
-  "offered": 243,
+  "at": "2026-12-13T23:13:27Z",
+  "offered": 153,
   "asked": 90,
   "calls": 6,
   "answered": 6,
@@ -299,15 +320,15 @@
   "error_count": 0,
   "first_error": null,
   "errors": [],
-  "cost_usd": 1.97,
+  "cost_usd": 2.04,
   "spend": {
-   "estimate_usd": 35.17,
+   "estimate_usd": 35.37,
    "limit_usd": 40.0,
    "calls_priced": 6,
    "asked": 90,
-   "remaining": 153,
+   "remaining": 63,
    "ceiling_usd": 40.0,
-   "charge_usd": 1.96941,
+   "charge_usd": 2.03769,
    "in_flight_usd": 0.0,
    "stopped": false,
    "sent": 6,
@@ -994,6 +1015,318 @@
    ]
   },
   {
+   "raw_title": "Credit by Exam - Residential Electric Wiring",
+   "why": "the classifier is unsure (0.82)",
+   "proposal": {
+    "title": "Residential Electric Wiring",
+    "issuer": "California Community Colleges",
+    "confidence": 0.82,
+    "note": "Kept apart from the house family 'Residential Wiring' because LATTC also lists a separate 'Residential Wiring and Practices' course, so these are likely distinct courses."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Residential Planning",
+   "why": "the classifier is unsure (0.84)",
+   "proposal": {
+    "title": "Residential Planning",
+    "issuer": "California Community Colleges",
+    "confidence": 0.84,
+    "note": "Mechanism stripped; the LATTC course title is used. The title is brief, so it is worth a check."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Residential Wiring And Practices",
+   "why": "the classifier is unsure (0.82)",
+   "proposal": {
+    "title": "Residential Wiring and Practices",
+    "issuer": "California Community Colleges",
+    "confidence": 0.82,
+    "note": "Kept apart from 'Residential Electric Wiring' and from the house family 'Residential Wiring'; this is a distinct LATTC course."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Security And Fire Alarm Technician Certification",
+   "why": "the classifier is unsure (0.70)",
+   "proposal": {
+    "title": "Security and Fire Alarm Technician",
+    "issuer": "California Community Colleges",
+    "confidence": 0.7,
+    "note": "This is a local course credit-by-exam, not an industry certification, so the trailing 'Certification' was dropped to avoid implying an external cert. Review against the LATTC catalog title."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Servicing I",
+   "why": "the classifier is unsure (0.50)",
+   "proposal": {
+    "title": "Servicing 1",
+    "issuer": "California Community Colleges",
+    "confidence": 0.5,
+    "note": "Bare course title with no discipline; it is probably refrigeration/HVAC or appliance servicing at LATTC. A COCI lookup should add the subject. Roman numeral converted to Arabic."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Servicing II",
+   "why": "the classifier is unsure (0.50)",
+   "proposal": {
+    "title": "Servicing 2",
+    "issuer": "California Community Colleges",
+    "confidence": 0.5,
+    "note": "Bare course title with no discipline; it is probably refrigeration/HVAC or appliance servicing at LATTC. A COCI lookup should add the subject. Roman numeral converted to Arabic."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Significant Changes Nec - National Electrical Code",
+   "why": "the classifier is unsure (0.75)",
+   "proposal": {
+    "title": "Significant Changes in the National Electrical Code (NEC)",
+    "issuer": "California Community Colleges",
+    "confidence": 0.75,
+    "note": "The duplicated NEC acronym and expansion were merged into a readable course title; the exact LATTC catalog wording is unconfirmed."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Small Wind Energy Systems Principles And Practices Econ",
+   "why": "the classifier is unsure (0.72)",
+   "proposal": {
+    "title": "Small Wind Energy Systems Principles and Practices",
+    "issuer": "California Community Colleges",
+    "confidence": 0.72,
+    "note": "Mechanism stripped and 'And' lower-cased. The trailing 'Econ' looks like a truncated rider, possibly 'Economics', so it was dropped as a dangling word. Verify against the LATTC COCI course title."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Special Purposes Installation",
+   "why": "the classifier is unsure (0.80)",
+   "proposal": {
+    "title": "Special Purposes Installation",
+    "issuer": "California Community Colleges",
+    "confidence": 0.8,
+    "note": "The content after stripping the mechanism is kept verbatim. The subject area (likely electrical wiring) is unclear, so verify the course title in COCI."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Street Maintenance (Applied Calculations In Public Works)",
+   "why": "the classifier is unsure (0.70)",
+   "proposal": {
+    "title": "Applied Calculations in Public Works",
+    "issuer": "California Community Colleges",
+    "confidence": 0.7,
+    "note": "The parenthetical appears to be the course's own title, with 'Street Maintenance' as the program label, so the course content was used. Verify in COCI."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Street Maintenance Vi",
+   "why": "the classifier is unsure (0.84)",
+   "proposal": {
+    "title": "Street Maintenance 6",
+    "issuer": "California Community Colleges",
+    "confidence": 0.84,
+    "note": "Read the title-cased 'Vi' as the Roman numeral VI and converted it to 6."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Street Maintenance Vii - Hazardous Materials Emergency Management",
+   "why": "the classifier is unsure (0.75)",
+   "proposal": {
+    "title": "Street Maintenance 7: Hazardous Materials Emergency Management",
+    "issuer": "California Community Colleges",
+    "confidence": 0.75,
+    "note": "Read 'Vii' as the Roman numeral VII and converted it to 7, keeping the course subtitle. It may instead be titled just 'Hazardous Materials Emergency Management'; verify in COCI."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - WELDING-GAS AND ELECTRIC IA",
+   "why": "the classifier is unsure (0.80)",
+   "proposal": {
+    "title": "Welding: Gas and Electric 1A",
+    "issuer": "California Community Colleges",
+    "confidence": 0.8,
+    "note": "The title was in capitals and is now title-cased. The course-sequence label 'IA' is rendered 1A."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - WELDING-GAS AND ELECTRIC IB",
+   "why": "the classifier is unsure (0.80)",
+   "proposal": {
+    "title": "Welding: Gas and Electric 1B",
+    "issuer": "California Community Colleges",
+    "confidence": 0.8,
+    "note": "The title was in capitals and is now title-cased. The course-sequence label 'IB' is rendered 1B."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Water And Wastewater Mathematics",
+   "why": "the classifier is unsure (0.82)",
+   "proposal": {
+    "title": "Water and Wastewater Mathematics",
+    "issuer": "California Community Colleges",
+    "confidence": 0.82,
+    "note": "Kept apart from the SWRCB-issued 'Water and Wastewater Mathematics 1' because this is a local course credit by exam (Rule 8c-2). A curator may join them."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Water Distribution I",
+   "why": "the classifier is unsure (0.82)",
+   "proposal": {
+    "title": "Water Distribution 1",
+    "issuer": "California Community Colleges",
+    "confidence": 0.82,
+    "note": "Kept as the LATTC course title; it may correspond to the existing 'Water Distribution Operator 1' family."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Water Distribution Ii",
+   "why": "the classifier is unsure (0.82)",
+   "proposal": {
+    "title": "Water Distribution 2",
+    "issuer": "California Community Colleges",
+    "confidence": 0.82,
+    "note": "Kept as the LATTC course title; it may correspond to the existing 'Water Distribution Operator 2' family."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Water Treatment Ii (Potable Water)",
+   "why": "the classifier is unsure (0.80)",
+   "proposal": {
+    "title": "Water Treatment 2 (Potable Water)",
+    "issuer": "California Community Colleges",
+    "confidence": 0.8,
+    "note": "Local LATTC course credit by exam; kept apart from the SWRCB-issued 'Water Treatment 2' family per Rule 8c (industry credential vs local course exam). The 'Ii' casing typo is fixed to Arabic 2."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Weatherization-Energy Efficiency Practices",
+   "why": "the classifier is unsure (0.80)",
+   "proposal": {
+    "title": "Weatherization: Energy Efficiency Practices",
+    "issuer": "California Community Colleges",
+    "confidence": 0.8,
+    "note": "Likely a separate LATTC course from 'Practical Energy Efficiency Techniques', so it is kept distinct; faculty may merge them if they are the same course."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Welding Laboratory - Electric I",
+   "why": "the classifier is unsure (0.82)",
+   "proposal": {
+    "title": "Welding Laboratory: Electric 1",
+    "issuer": "California Community Colleges",
+    "confidence": 0.82,
+    "note": "Kept as LATTC's own course title rather than joined to the house 'Electric Welding 1', because the match to that title is unconfirmed."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Welding Laboratory - Electric II",
+   "why": "the classifier is unsure (0.82)",
+   "proposal": {
+    "title": "Welding Laboratory: Electric 2",
+    "issuer": "California Community Colleges",
+    "confidence": 0.82,
+    "note": "Kept as LATTC's own course title rather than joined to the house 'Electric Welding 2', because the match to that title is unconfirmed."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Welding Laboratory - Electric III",
+   "why": "the classifier is unsure (0.82)",
+   "proposal": {
+    "title": "Welding Laboratory: Electric 3",
+    "issuer": "California Community Colleges",
+    "confidence": 0.82,
+    "note": "Kept as LATTC's own course title rather than joined to the house 'Electric Welding 3', because the match to that title is unconfirmed."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Welding Related Technical Instructions I",
+   "why": "the classifier is unsure (0.80)",
+   "proposal": {
+    "title": "Welding Related Technical Instruction 1",
+    "issuer": "California Community Colleges",
+    "confidence": 0.8,
+    "note": "'Instructions' is normalized to 'Instruction' so this title matches its series (levels 3 and 4)."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam - Working Drawing II",
+   "why": "the classifier is unsure (0.78)",
+   "proposal": {
+    "title": "Working Drawing 2",
+    "issuer": "California Community Colleges",
+    "confidence": 0.78,
+    "note": "May be the second course in the 'Working Drawings and Layout' series. It is kept separate because the wording differs; review whether to join them."
+   },
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ]
+  },
+  {
    "raw_title": "Credit by Exam-- CFPL ABT 131",
    "why": "the classifier's title has a course code left in",
    "proposal": {
@@ -1056,6 +1389,162 @@
    },
    "colleges": [
     "San Jose City College"
+   ]
+  },
+  {
+   "raw_title": "HS Credit by Exam - Basic Food Preparation",
+   "why": "a merge would join two issuers (Local High School; the reference has California Community Colleges)",
+   "proposal": {
+    "title": "Basic Food Preparation",
+    "issuer": "Local High School",
+    "confidence": 1.0,
+    "note": "Sheet 147 card 2: the aligned course (FDR 051A at Mission College) names it, M-ID RMGT M1002; the school issues it."
+   },
+   "colleges": [
+    "Mission College"
+   ]
+  },
+  {
+   "raw_title": "HS Credit by Exam - Beginning Graphic Design",
+   "why": "a merge would join two issuers (Local High School; the reference has Cleveland High School)",
+   "proposal": {
+    "title": "Graphic Design 1",
+    "issuer": "Local High School",
+    "confidence": 1.0,
+    "note": "Sheet 147 card 2: the aligned course (GDS 035 at Mission College) names it, M-ID GFCD M1300; the school issues it."
+   },
+   "colleges": [
+    "Mission College"
+   ]
+  },
+  {
+   "raw_title": "HS Credit by Exam - Digital Photography",
+   "why": "a merge would join two issuers (Local High School; the reference has California Community Colleges)",
+   "proposal": {
+    "title": "Digital Photography",
+    "issuer": "Local High School",
+    "confidence": 1.0,
+    "note": "Sheet 147 card 2: the aligned course (GDS 073 at Mission College) names it, M-ID ARTS M1354; the school issues it."
+   },
+   "colleges": [
+    "Mission College"
+   ]
+  },
+  {
+   "raw_title": "HS Credit by Exam - Fire Protection Organization",
+   "why": "the classifier is unsure (0.78)",
+   "proposal": {
+    "title": "Fire Protection Organization",
+    "issuer": "Local High School",
+    "confidence": 0.78,
+    "note": "Joins the existing family Fire Protection Organization, which already carries Local High School among its issuers."
+   },
+   "colleges": [
+    "Mission College"
+   ]
+  },
+  {
+   "raw_title": "HS Credit by Exam - Fundamental of Financial Investment",
+   "why": "the classifier is unsure (0.75)",
+   "proposal": {
+    "title": "Fundamentals of Financial Investment",
+    "issuer": "Local High School",
+    "confidence": 0.75,
+    "note": "Mechanism stripped and 'Fundamental' corrected to 'Fundamentals'. 'HS' names no school, so the issuer is Local High School."
+   },
+   "colleges": [
+    "Mission College"
+   ]
+  },
+  {
+   "raw_title": "HS Credit by Exam - Intermediate Food Preparation",
+   "why": "a merge would join two issuers (Local High School; the reference has California Community Colleges)",
+   "proposal": {
+    "title": "Food Preparation Intermediate",
+    "issuer": "Local High School",
+    "confidence": 1.0,
+    "note": "Sheet 147 card 2: the aligned course (FDR 051B at Mission College) names it, the college's own title for FDR 051B; the school issues it."
+   },
+   "colleges": [
+    "Mission College"
+   ]
+  },
+  {
+   "raw_title": "HS Credit by Exam - Introduction to Adobe Photoshop",
+   "why": "a merge would join two issuers (Local High School; the reference has California Community Colleges)",
+   "proposal": {
+    "title": "Introduction to Adobe Photoshop",
+    "issuer": "Local High School",
+    "confidence": 1.0,
+    "note": "Sheet 147 card 2: the aligned course (GDS 064 at Mission College) names it, M-ID ITIS M1063; the school issues it."
+   },
+   "colleges": [
+    "Mission College"
+   ]
+  },
+  {
+   "raw_title": "HS Credit by Exam - Introduction to American Business",
+   "why": "a merge would join two issuers (Local High School; the reference has California Community Colleges, Colton Joint Unified School District, Corona-Norco Unified School District, Riverside County Office of Education)",
+   "proposal": {
+    "title": "Introduction to Business",
+    "issuer": "Local High School",
+    "confidence": 1.0,
+    "note": "Sheet 147 card 2: the aligned course (BUS 051 at Mission College) names it, C-ID BUS 110; the school issues it."
+   },
+   "colleges": [
+    "Mission College"
+   ]
+  },
+  {
+   "raw_title": "HS Credit by Exam - Introduction to Cisco Networks (Cisco",
+   "why": "the classifier is unsure (0.65)",
+   "proposal": {
+    "title": "Introduction to Cisco Networks",
+    "issuer": "Local High School",
+    "confidence": 0.65,
+    "note": "The raw title is truncated: the dangling '(Cisco' was dropped. This is a high-school course credit by exam, not a Cisco certification, so Cisco is not the issuer. 'HS' names no school, so the issuer is Local High School."
+   },
+   "colleges": [
+    "Mission College"
+   ]
+  },
+  {
+   "raw_title": "HS Credit by Exam - Introduction to Computer Hardware and Software (A+)",
+   "why": "the classifier is unsure (0.70)",
+   "proposal": {
+    "title": "Introduction to Computer Hardware and Software",
+    "issuer": "Local High School",
+    "confidence": 0.7,
+    "note": "The '(A+)' marks CompTIA alignment, but this is a local course exam, so per Rule 8c-2 it does not fold into CompTIA A+. 'HS' names no school, so the issuer is Local High School."
+   },
+   "colleges": [
+    "Mission College"
+   ]
+  },
+  {
+   "raw_title": "HS Credit by Exam - Introduction to Engineering",
+   "why": "a merge would join two issuers (Local High School; the reference has Amador Valley High School, California Community Colleges, Dublin High School, Emerald High School, Foothill High School, Livermore High School, Long Beach Unified School District, Mission Valley Regional Occupational Program)",
+   "proposal": {
+    "title": "Introduction to Engineering",
+    "issuer": "Local High School",
+    "confidence": 1.0,
+    "note": "Sheet 147 card 2: the aligned course (EGR 010 at Mission College) names it, C-ID ENGR 110; the school issues it."
+   },
+   "colleges": [
+    "Mission College"
+   ]
+  },
+  {
+   "raw_title": "HS Credit by Exam - Principles of Marketing",
+   "why": "a merge would join two issuers (Local High School; the reference has California Community Colleges)",
+   "proposal": {
+    "title": "Marketing Principles",
+    "issuer": "Local High School",
+    "confidence": 1.0,
+    "note": "Sheet 147 card 2: the aligned course (BUS 056A at Mission College) names it, M-ID BUSI M1420; the school issues it."
+   },
+   "colleges": [
+    "Mission College"
    ]
   },
   {
