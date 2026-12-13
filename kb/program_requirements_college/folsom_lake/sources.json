@@ -1020,8 +1020,44 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "pdf_pages",
-  "coverage": 0.741,
+  "coverage": 0.986,
   "codes_found": [
+   "ANTH330",
+   "ANTH341",
+   "ART300",
+   "ART302",
+   "ART304",
+   "ART308",
+   "ART310",
+   "ART312",
+   "ART320",
+   "ART323",
+   "ART327",
+   "ART332",
+   "ART334",
+   "ART336",
+   "ART337",
+   "ART361",
+   "ART370",
+   "ART372",
+   "ART373",
+   "ART383",
+   "ART386",
+   "ART387",
+   "ART390",
+   "ART402",
+   "ART404",
+   "ART430",
+   "ARTH300",
+   "ARTH304",
+   "ARTH306",
+   "ARTH307",
+   "ARTH309",
+   "ARTH311",
+   "ARTH312",
+   "ARTH318",
+   "ARTH324",
+   "ARTH325",
    "ARTH328",
    "ARTH330",
    "ARTH332",
@@ -1133,26 +1169,29 @@
    "TAP390"
   ],
   "source": {
-   "url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=325",
-   "title": "Course Course",
-   "h1": "Course Course",
+   "url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=416",
+   "title": "Course Code Course Code Course Title Course Title Units Units",
+   "h1": "Course Code Course Code Course Title Course Title Units Units",
    "text_from": "pdf_pages",
    "label": null,
    "pages": [
-    325,
-    326,
-    327
+    416,
+    417,
+    418,
+    419
    ],
    "extractor": "pypdf",
-   "heading_named": false,
+   "heading_named": true,
    "hand_filed": {
     "fetched_by": "Sam Lee",
     "fetched_at": "2026-10-17",
     "sha256": "c086177b9efed3b9163f0a88e16893c4d892db586dee7159f3ce7127a1c46e76"
-   }
+   },
+   "text_sha": "42dfb29c6941c5cd"
   },
   "listed": 147,
-  "text_chars": 11351
+  "text_chars": 15435,
+  "text_truncated": false
  },
  {
   "control_number": "18935",
@@ -1160,7 +1199,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "pdf_pages",
-  "coverage": 0.917,
+  "coverage": 1.0,
   "codes_found": [
    "COMM311",
    "COMM315",
@@ -1170,32 +1209,35 @@
    "ENGLC1000",
    "ENGLC1001",
    "ENGRD310",
+   "ENGWR301",
    "PHIL300",
    "PHIL320",
    "PHIL325"
   ],
   "source": {
-   "url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=203",
-   "title": "It is highly recommended that students consult a counselor to",
-   "h1": "It is highly recommended that students consult a counselor to",
+   "url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=265",
+   "title": "A.A. in Interdisciplinary Studies:",
+   "h1": "A.A. in Interdisciplinary Studies:",
    "text_from": "pdf_pages",
    "label": null,
    "pages": [
-    203,
-    204,
-    205,
-    206
+    265,
+    266,
+    267,
+    268
    ],
    "extractor": "pypdf",
-   "heading_named": false,
+   "heading_named": true,
    "hand_filed": {
     "fetched_by": "Sam Lee",
     "fetched_at": "2026-10-17",
     "sha256": "c086177b9efed3b9163f0a88e16893c4d892db586dee7159f3ce7127a1c46e76"
-   }
+   },
+   "text_sha": "7d40847f21abc6b7"
   },
   "listed": 12,
-  "text_chars": 15481
+  "text_chars": 13938,
+  "text_truncated": false
  },
  {
   "control_number": "18936",
@@ -1203,8 +1245,10 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "pdf_pages",
-  "coverage": 0.944,
+  "coverage": 0.972,
   "codes_found": [
+   "ADMJ300",
+   "ADMJ302",
    "ADMJ320",
    "ANTH310",
    "ANTH319",
@@ -1274,24 +1318,29 @@
    "SWHS302"
   ],
   "source": {
-   "url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=294",
-   "title": "Course Code Course Code Course Title Course Title Units Units",
-   "h1": "Course Code Course Code Course Title Course Title Units Units",
+   "url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=125",
+   "title": "A.A. in Interdisciplinary Studies: Social and Behavioral Sciences",
+   "h1": "A.A. in Interdisciplinary Studies: Social and Behavioral Sciences",
    "text_from": "pdf_pages",
    "label": null,
    "pages": [
-    294
+    125,
+    126,
+    127,
+    128
    ],
    "extractor": "pypdf",
-   "heading_named": false,
+   "heading_named": true,
    "hand_filed": {
     "fetched_by": "Sam Lee",
     "fetched_at": "2026-10-17",
     "sha256": "c086177b9efed3b9163f0a88e16893c4d892db586dee7159f3ce7127a1c46e76"
-   }
+   },
+   "text_sha": "90205c84d06c4d96"
   },
   "listed": 71,
-  "text_chars": 3751
+  "text_chars": 12784,
+  "text_truncated": false
  },
  {
   "control_number": "18937",
@@ -2789,7 +2838,7 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "pdf_pages",
-  "coverage": 0.727,
+  "coverage": 0.773,
   "codes_found": [
    "AH311",
    "ANTH310",
@@ -2798,6 +2847,7 @@
    "CHEM400",
    "CHEM401",
    "COMM311",
+   "COMM321",
    "COMM331",
    "COMM361",
    "COMMC1000",
@@ -2826,10 +2876,12 @@
     "fetched_by": "Sam Lee",
     "fetched_at": "2026-10-17",
     "sha256": "c086177b9efed3b9163f0a88e16893c4d892db586dee7159f3ce7127a1c46e76"
-   }
+   },
+   "text_sha": "7cf3f91cac28d46d"
   },
   "listed": 22,
-  "text_chars": 16000
+  "text_chars": 16000,
+  "text_truncated": true
  },
  {
   "control_number": "36574",

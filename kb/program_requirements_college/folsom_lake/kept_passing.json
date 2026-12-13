@@ -1,0 +1,417 @@
+{
+ "run": "49109089303",
+ "programs": [
+  {
+   "control_number": "18934",
+   "title": "Interdisciplinary Studies: Arts and Humanities",
+   "award": "A.A. Degree",
+   "source_url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=416",
+   "filed_source_url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=325",
+   "cost_usd": 0.2221,
+   "usage": {
+    "input_tokens": 15155,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "iterations": [
+     {
+      "input_tokens": 15155,
+      "output_tokens": 8074,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message",
+      "model": null
+     }
+    ],
+    "output_tokens": 8074,
+    "output_tokens_details": {
+     "thinking_tokens": 1220
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "reason": "passes_less",
+   "score": {
+    "measure": "units",
+    "coverage": {
+     "placed": 145,
+     "listed": 147,
+     "share": 0.986,
+     "missing": [
+      "ENGWR301",
+      "ENGWR481"
+     ],
+     "unexplained": [],
+     "none_placed": false,
+     "pass": true
+    },
+    "invented": {
+     "count": 2,
+     "codes": [
+      "ENGL301",
+      "ENGL481"
+     ],
+     "flagged": [
+      "ENGL301",
+      "ENGL481"
+     ],
+     "pass": true
+    },
+    "arithmetic": {
+     "pass": false,
+     "status": "incomplete",
+     "computed": [
+      18.0,
+      18.0
+     ],
+     "stated": [
+      60.0,
+      60.0
+     ],
+     "against": "degree",
+     "ge": null,
+     "why": [
+      "the record names the degree total and the Local General Education Pattern or California General Education Transfer Curriculum (Cal-GETC) pattern, but no units for it"
+     ],
+     "major": {
+      "pass": true,
+      "status": "equal",
+      "computed": [
+       18.0,
+       18.0
+      ],
+      "stated": [
+       18.0,
+       18.0
+      ],
+      "against": "program",
+      "why": []
+     }
+    },
+    "repeated": {
+     "codes": [],
+     "pass": true
+    },
+    "outcomes": {
+     "program": 1,
+     "courses": 0,
+     "count": 1,
+     "not_verbatim": [],
+     "why": [],
+     "heading_printed": true,
+     "heading_without_outcomes": false,
+     "pass": true
+    },
+    "careers": {
+     "count": 0,
+     "not_verbatim": [],
+     "pass": true
+    },
+    "degree": {
+     "status": "read"
+    },
+    "pass": false
+   },
+   "filed_score": {
+    "measure": "units",
+    "coverage": {
+     "placed": 109,
+     "listed": 147,
+     "share": 0.741,
+     "missing": [
+      "ANTH330",
+      "ANTH341",
+      "ART300",
+      "ART302",
+      "ART304",
+      "ART308",
+      "ART310",
+      "ART312",
+      "ART320",
+      "ART323",
+      "ART327",
+      "ART332",
+      "ART334",
+      "ART336",
+      "ART337",
+      "ART361",
+      "ART370",
+      "ART372",
+      "ART373",
+      "ART383",
+      "ART386",
+      "ART387",
+      "ART390",
+      "ART402",
+      "ART404",
+      "ART430",
+      "ARTH300",
+      "ARTH304",
+      "ARTH306",
+      "ARTH307",
+      "ARTH309",
+      "ARTH311",
+      "ARTH312",
+      "ARTH318",
+      "ARTH324",
+      "ARTH325",
+      "ENGWR301",
+      "ENGWR481"
+     ],
+     "unexplained": [],
+     "none_placed": false,
+     "pass": true
+    },
+    "invented": {
+     "count": 2,
+     "codes": [
+      "ENGL301",
+      "ENGL481"
+     ],
+     "flagged": [
+      "ENGL301",
+      "ENGL481"
+     ],
+     "pass": true
+    },
+    "arithmetic": {
+     "pass": true,
+     "status": "equal",
+     "computed": [
+      18.0,
+      18.0
+     ],
+     "stated": [
+      18.0,
+      18.0
+     ],
+     "against": "program",
+     "why": []
+    },
+    "repeated": {
+     "codes": [],
+     "pass": true
+    },
+    "outcomes": {
+     "program": 1,
+     "courses": 0,
+     "count": 1,
+     "not_verbatim": [],
+     "why": [],
+     "heading_printed": true,
+     "heading_without_outcomes": false,
+     "pass": true
+    },
+    "careers": {
+     "count": 0,
+     "not_verbatim": [],
+     "pass": true
+    },
+    "degree": {
+     "status": "major only",
+     "why": [
+      "the record names no degree total and no general education units"
+     ]
+    },
+    "pass": true
+   }
+  },
+  {
+   "control_number": "18936",
+   "title": "Interdisciplinary Studies: Social and Behavioral Sciences",
+   "award": "A.A. Degree",
+   "source_url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=125",
+   "filed_source_url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=294",
+   "cost_usd": 0.13458,
+   "usage": {
+    "input_tokens": 12140,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "iterations": [
+     {
+      "input_tokens": 12140,
+      "output_tokens": 4301,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message",
+      "model": null
+     }
+    ],
+    "output_tokens": 4301,
+    "output_tokens_details": {
+     "thinking_tokens": 764
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "reason": "passes_less",
+   "score": {
+    "measure": "units",
+    "coverage": {
+     "placed": 69,
+     "listed": 71,
+     "share": 0.972,
+     "missing": [
+      "COMM321",
+      "SOCIC1000"
+     ],
+     "unexplained": [],
+     "none_placed": false,
+     "pass": true
+    },
+    "invented": {
+     "count": 2,
+     "codes": [
+      "COMMC1004",
+      "SOC300"
+     ],
+     "flagged": [
+      "COMMC1004",
+      "SOC300"
+     ],
+     "pass": true
+    },
+    "arithmetic": {
+     "pass": false,
+     "status": "incomplete",
+     "computed": [
+      18.0,
+      18.0
+     ],
+     "stated": [
+      60.0,
+      60.0
+     ],
+     "against": "degree",
+     "ge": null,
+     "why": [
+      "the record names the degree total and the Local General Education Pattern or Cal-GETC pattern, but no units for it"
+     ],
+     "major": {
+      "pass": true,
+      "status": "equal",
+      "computed": [
+       18.0,
+       18.0
+      ],
+      "stated": [
+       18.0,
+       18.0
+      ],
+      "against": "program",
+      "why": []
+     }
+    },
+    "repeated": {
+     "codes": [],
+     "pass": true
+    },
+    "outcomes": {
+     "program": 1,
+     "courses": 0,
+     "count": 1,
+     "not_verbatim": [],
+     "why": [],
+     "heading_printed": true,
+     "heading_without_outcomes": false,
+     "pass": true
+    },
+    "careers": {
+     "count": 0,
+     "not_verbatim": [],
+     "pass": true
+    },
+    "degree": {
+     "status": "read"
+    },
+    "pass": false
+   },
+   "filed_score": {
+    "measure": "units",
+    "coverage": {
+     "placed": 67,
+     "listed": 71,
+     "share": 0.944,
+     "missing": [
+      "ADMJ300",
+      "ADMJ302",
+      "COMM321",
+      "SOCIC1000"
+     ],
+     "unexplained": [],
+     "none_placed": false,
+     "pass": true
+    },
+    "invented": {
+     "count": 2,
+     "codes": [
+      "COMMC1004",
+      "SOC300"
+     ],
+     "flagged": [
+      "COMMC1004",
+      "SOC300"
+     ],
+     "pass": true
+    },
+    "arithmetic": {
+     "pass": true,
+     "status": "equal",
+     "computed": [
+      18.0,
+      18.0
+     ],
+     "stated": [
+      18.0,
+      18.0
+     ],
+     "against": "program",
+     "why": []
+    },
+    "repeated": {
+     "codes": [],
+     "pass": true
+    },
+    "outcomes": {
+     "program": 0,
+     "courses": 0,
+     "count": 0,
+     "not_verbatim": [],
+     "why": [],
+     "heading_printed": false,
+     "heading_without_outcomes": false,
+     "pass": true
+    },
+    "careers": {
+     "count": 0,
+     "not_verbatim": [],
+     "pass": true
+    },
+    "degree": {
+     "status": "major only",
+     "why": [
+      "the record names no degree total and no general education units"
+     ]
+    },
+    "pass": true
+   }
+  }
+ ]
+}

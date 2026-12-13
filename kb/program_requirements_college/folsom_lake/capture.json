@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 108,
  "with_closed_list": 108,
- "started": "2026-11-26T06:32:14Z",
+ "started": "2026-12-13T12:15:06Z",
  "pdf": {
   "url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf",
   "access": "hand_filed",
@@ -1607,7 +1607,7 @@
  "loads": 0,
  "pages_listed": 1,
  "pages_answered": 1,
- "seconds": 155.2,
+ "seconds": 97.6,
  "found": 107,
  "by_method": {
   "not_found": 1,
@@ -1723,18 +1723,48 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/folsom_lake",
-  "kept": 95,
+  "kept": 96,
   "kept_moved": 0,
-  "programs": 1,
+  "programs": 4,
   "list": [
    {
-    "control_number": "38736",
-    "title": "Business Analyst/Data Analytics",
+    "control_number": "18934",
+    "title": "Interdisciplinary Studies: Arts and Humanities",
     "award": "A.A. Degree",
-    "url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=176",
+    "url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=416",
+    "coverage": 0.986,
+    "was_url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=325",
+    "was_coverage": 0.741,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "18935",
+    "title": "Interdisciplinary Studies: Communication and English",
+    "award": "A.A. Degree",
+    "url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=265",
     "coverage": 1.0,
-    "was_url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=177",
+    "was_url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=203",
+    "was_coverage": 0.917,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "18936",
+    "title": "Interdisciplinary Studies: Social and Behavioral Sciences",
+    "award": "A.A. Degree",
+    "url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=125",
+    "coverage": 0.972,
+    "was_url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=294",
     "was_coverage": 0.944,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "36508",
+    "title": "Pre-Health Occupations",
+    "award": "A.S. Degree",
+    "url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=131",
+    "coverage": 0.773,
+    "was_url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=131",
+    "was_coverage": 0.727,
     "was_method": "pdf_pages"
    }
   ],
@@ -1801,50 +1831,12 @@
    }
   ],
   "only": [
-   "38736"
+   "18934",
+   "18935",
+   "18936",
+   "36508"
   ],
-  "not_named": [
-   {
-    "control_number": "18934",
-    "title": "Interdisciplinary Studies: Arts and Humanities",
-    "award": "A.A. Degree",
-    "url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=416",
-    "coverage": 0.986,
-    "was_url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=325",
-    "was_coverage": 0.741,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "18935",
-    "title": "Interdisciplinary Studies: Communication and English",
-    "award": "A.A. Degree",
-    "url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=265",
-    "coverage": 1.0,
-    "was_url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=203",
-    "was_coverage": 0.917,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "18936",
-    "title": "Interdisciplinary Studies: Social and Behavioral Sciences",
-    "award": "A.A. Degree",
-    "url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=125",
-    "coverage": 0.972,
-    "was_url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=294",
-    "was_coverage": 0.944,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "36508",
-    "title": "Pre-Health Occupations",
-    "award": "A.S. Degree",
-    "url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=131",
-    "coverage": 0.773,
-    "was_url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=131",
-    "was_coverage": 0.727,
-    "was_method": "pdf_pages"
-   }
-  ],
+  "not_named": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -2278,5 +2270,10 @@
    "url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=442"
   }
  },
- "run": "45768555107"
+ "staged_from": {
+  "run": "49108165978",
+  "proof": "text sha256 of 107 programs",
+  "pages_loaded": 0
+ },
+ "run": "49109089303"
 }

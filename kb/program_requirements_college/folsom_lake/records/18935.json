@@ -4,12 +4,12 @@
  "shape": "degree",
  "title": "Interdisciplinary Studies: Communication and English",
  "award": "A.A. Degree",
- "source_url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=203",
+ "source_url": "https://flc.losrios.edu/catalog/compiled-catalog/flc-catalog-26-27.pdf#page=265",
  "record_shape": 6,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 11944,
+  "input_tokens": 10988,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 11944,
-    "output_tokens": 1471,
+    "input_tokens": 10988,
+    "output_tokens": 1552,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 1471,
+  "output_tokens": 1552,
   "output_tokens_details": {
-   "thinking_tokens": 439
+   "thinking_tokens": 469
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.0772,
- "ms": 12712,
- "seconds": 13.3,
+ "cost_usd": 0.07499,
+ "ms": 14419,
+ "seconds": 18.6,
  "parts": null,
  "error": null,
  "score": {
@@ -109,7 +109,7 @@
  },
  "record": {
   "program": {
-   "section_heading": "Interdisciplinary Studies: Communication and English (A.A.)",
+   "section_heading": "A.A. in Interdisciplinary Studies: Communication and English",
    "measure": "units",
    "total_units": {
     "min": 18,
@@ -237,16 +237,33 @@
   "missing_explained": [
    {
     "code": "ENGWR 301",
-    "why": "catalog prints ENGL 301 College Composition and Literature instead (same title); recorded as ENGL 301"
+    "why": "catalog prints it under its new code ENGL 301 (formerly ENGWR 301), recorded as a catalog addition"
    }
   ],
   "notes": [
-   "The section's heading and description begin on page 202, which is not in the text; section_heading is reconstructed from the program name and the degree statement on page 203.",
-   "The block requires courses from three different disciplines.",
-   "Catalog prints 'ENGL 301 College Composition and Literature'; the closed list names ENGWR 301 with the same title. Likely a renamed/miscoded subject; reviewer should check.",
-   "The degree requires the program plus Local GE or Cal-GETC plus sufficient electives for a total of at least 60 units; no degree total or GE units printed as this award's own figures, so degree_total and ge_units are null.",
-   "No careers are named in the visible portion of this section."
+   "The block requires courses from three different disciplines; this constraint is not captured by the block rule.",
+   "The page states the degree requires the program plus Local GE or Cal-GETC plus sufficient electives for a total of at least 60 units; no specific degree total or GE units are printed, so degree_total and ge_units are null and electives_fill_degree is true.",
+   "ENGL 301 is the renumbered ENGWR 301 (closed list); the catalog course description confirms 'formerly known as ENGWR 301'. Its honors equivalent ENGL 481 appears only in course descriptions, not in the requirement list, so it was not added.",
+   "Learning outcomes are printed once for the program and recorded for this A.A. degree.",
+   "Possible four-year majors (English, communication, philosophy) are named but are not careers, so careers is empty."
   ]
  },
- "extracted_run": "39046850071"
+ "extracted_run": "49109089303",
+ "catalog_year": "2026-2027",
+ "source_sha": "7d40847f21abc6b7",
+ "source_codes": [
+  "COMM311",
+  "COMM315",
+  "COMM331",
+  "COMM361",
+  "COMMC1000",
+  "ENGLC1000",
+  "ENGLC1001",
+  "ENGRD310",
+  "ENGWR301",
+  "PHIL300",
+  "PHIL320",
+  "PHIL325"
+ ],
+ "source_coverage": 1.0
 }
