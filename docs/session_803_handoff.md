@@ -393,7 +393,7 @@ every night; the rotation hunt row names the colleges captured and the date to p
 
 Mode: single (1 PR waiting on COBIx, 1 filed read of 21, 157 hunt rows due, 4 rotation captures sent). Serving model:
 not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $4.48 paid reads (Los Angeles
-City $2.63, Compton $0.70, Woodland $1.15); 11:12-11:45 UTC. Collected: 1/17 rows; outline rows 0. Substantive PRs
+City $2.63, Compton $0.70, Woodland $1.15); 11:12-12:15 UTC. Collected: 1/17 rows; outline rows 0. Substantive PRs
 merged: 0. Waiting on COBIx: #4706 @ 4ca10176, #4708 @ a39399ee. Hunt rows added: 3, updated 3.
 
 Let go: no PR subscription, check-in or artifact watch was taken. The queue lock is released at the end.
