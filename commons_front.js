@@ -381,7 +381,7 @@
     function readOf(c) { return (OR && ((c.slug && OR[c.slug]) || ORN[c.name])) || {}; }
     function why(c) { var r = readOf(c); return r.words || "reason TBA: the outline read state was not built"; }
     function partOf(c) { var r = readOf(c); return r.partial && r.partial.words ? r.partial.words : ""; }
-    var nothing = LC ? CM.colleges.filter(none).map(function (c) { return { slug: X.slugOf(c), name: c.name, why: why(c), why_kind: readOf(c).why || "", partial: partOf(c) }; }).sort(function (a, b) { return a.name.localeCompare(b.name); }) : null;
+    var nothing = LC ? CM.colleges.filter(none).map(function (c) { return { slug: X.slugOf(c), bslug: c.slug || "", name: c.name, why: why(c), why_kind: readOf(c).why || "", group: readOf(c).group || "", partial: partOf(c) }; }).sort(function (a, b) { return a.name.localeCompare(b.name); }) : null;
     /* Each college's programs on one named base (spec 4.1, d-data-collection-two-bases-s648): the live read's Active
        programs and Active programs with a complete record where the live count holds the college; otherwise the figure
        it has, labeled with its base and the day its data carries. */
@@ -1605,6 +1605,64 @@
     if (!r || !r.key || !Array.isArray(r.items) || !r.items.length) return null;
     return { key: String(r.key), items: r.items.map(String) };
   }
+  /* ── Settled and parked (Sam, 2026-12-12, S802): a lightning round shows only what genuinely awaits his ruling. An item
+     already loaded, queued on COBI to load, covered by a standing ruling (the eLumen delegate ruling) or parked on an
+     outside request or COBI's hunt leaves its job's count and is listed under Settled and parked, grouped by card and
+     reason, with its view one press away. Each group: { k, status (settled · cobi · ruled · outside), reason, n, names,
+     to }. Everything here is computed from the files and live rulings on each draw, so Refresh moves an item the moment
+     it loads or is ruled. First proof: the stuck job. */
+  function exportAsk(name) {
+    var e = jobRuling("cor", name);
+    return e && !e.done_at && /export/i.test(String(e.what || "")) ? e : null;
+  }
+  var STUCK_PARK = {
+    loaded: { status: "settled", reason: "Loaded since the live count; the next count takes each off" },
+    load: { status: "cobi", reason: "A read is on file; queued on COBI to load" },
+    elumen: { status: "ruled", reason: "Covered by your eLumen delegate ruling; COBI reads as your delegate" },
+    export: { status: "outside", reason: "Your export request went out; waiting on the college" },
+    hunt: { status: "cobi", reason: "COBI keeps hunting, by your ruling" },
+    yours: { status: "outside", reason: "You are already on these with the college" }
+  };
+  var STUCK_ORDER = ["loaded", "load", "elumen", "export", "hunt", "yours"];
+  function stuckKind(c) {
+    if (c.why_kind === "loaded_since_count") return "loaded";
+    if (c.why_kind === "read_filed" || c.why_kind === "read_on_branch") return "load";
+    if (/^elumen/.test(c.group || "")) return "elumen";
+    if (exportAsk(c.name)) return "export";
+    var by = corLatest(), r = by[c.bslug] || by["name:" + normName(c.name)];
+    if (r && r.e.ruling === "keep_hunting") return "hunt";
+    if (c.group === "sam") return "yours";
+    return "";
+  }
+  function stuckSplit(list) {
+    var active = [], by = {};
+    (list || []).forEach(function (c) {
+      var k = stuckKind(c);
+      if (!k) { active.push(c); return; }
+      (by[k] = by[k] || []).push(c.name);
+    });
+    var parked = STUCK_ORDER.filter(function (k) { return by[k]; }).map(function (k) {
+      return { k: k, status: STUCK_PARK[k].status, reason: STUCK_PARK[k].reason, n: by[k].length, names: by[k], to: "#commons/bar/outlines" };
+    });
+    return { active: active, parked: parked };
+  }
+  /* A job with no groups of its own whose count runs past what awaits Sam (n above x and z) parks the rest in one group,
+     in its own COBI line's words, so every card's settled items list the same way. */
+  function parkedOf(it) {
+    if (it.parked) return it.parked;
+    if (it.park === false || it.x == null || !(it.n > 0)) return [];
+    var left = it.n - it.x - (it.z || 0);
+    /* The COBI line opens with the job's own count, which the parked line already gives: keep what follows it. */
+    var why = String(it.cobiLine || ""), semi = why.indexOf("; ");
+    why = semi > 0 && /^[\d,]/.test(why) ? why.slice(semi + 2) : why;
+    return left > 0 ? [{ k: "ruled", status: "ruled", reason: cap(why || "ruled; the work left is COBI's"), n: left, to: it.to }] : [];
+  }
+  /* The unit a parked line counts in, per job: a line never sums colleges with programs. */
+  var PARK_UNIT = { cor: ["college", "colleges"], stuck: ["college", "colleges"], topfix: ["college", "colleges"], signin: ["college", "colleges"],
+    catalogs: ["college", "colleges"], hunts: ["source", "sources"], programs: ["program", "programs"], nosubj: ["credential", "credentials"],
+    skills: ["credential", "credentials"], held: ["course", "courses"], hunt: ["course", "courses"], titles: ["title", "titles"], exhibit: ["title", "titles"] };
+  function parkCount(key, n) { var u = PARK_UNIT[key] || ["item", "items"]; return plural(n, u[0], u[1]); }
+  var STATUS_WORDS = { settled: "Settled", cobi: "Queued on COBI", ruled: "Covered by your ruling", outside: "Waiting outside" };
   /* Sam's list (numbered) and COBI's section, each in the list's order; the full open-job list stays for the card marks. */
   function splitJobs(items) {
     var out = { sam: [], cobi: [] };
@@ -1653,22 +1711,28 @@
         : "No new card: every college here has your ruling, so the work is COBI's hunt or a hand-over.",
       rule: "Which colleges you will ask yourself, and which COBI should keep hunting.",
       holds: "Nothing goes to a college from COBI. A hand-over (file or link) on a college's row clears it.",
-      x: Math.max(corT.wait.length, cor.none - corT.hunt - corT.ask), z: corT.ask,
+      x: Math.max(corT.wait.length, cor.none - corT.hunt - corT.ask - corT.exp.length), z: corT.ask,
+      parked: [corT.hunt ? { k: "hunt", status: "cobi", reason: "COBI keeps hunting, by your ruling", n: corT.hunt, to: "#collect/outlines-blocked" } : null,
+        corT.exp.length ? { k: "export", status: "outside", reason: "Your export request went out; waiting on the college", n: corT.exp.length, names: corT.exp, to: "#collect/outlines-blocked" } : null].filter(Boolean),
       cobiLine: plural(cor.none, "college", "colleges") + ", all ruled; COBI keeps hunting" });
     /* #4478 (Sam, 2026-12-09, the catalog card's third question): every college with no course outlines loaded, each
        counted stuck when no read can run (commons_data.js outlineState: a queue verdict, or the nightly scheduler has
        no read to run there), with the reason in the scheduler's or the file's own words. */
     var noL = C && C.nothing ? C.nothing : null, noN = noL ? noL.length : C ? C.outlines.stuck : 0;
     if (C && noN > 0) {
+      var SP = noL ? stuckSplit(noL) : null;
       var stuckL = C.outlines.stuckList, byFix = {};
       stuckL.forEach(function (c) { var k = c.fix || "no reason recorded"; byFix[k] = (byFix[k] || 0) + 1; });
       var fixes = Object.keys(byFix).sort(function (a, b) { return byFix[b] - byFix[a] || a.localeCompare(b); });
       var firstL = noL || stuckL;
-      add({ key: "stuck", pillar: "Collect", n: noN, to: noL ? "#commons/bar/outlines" : "#collect/outlines_stuck", name: "Colleges with no course outlines loaded",
-        metric: plural(noN, "college", "colleges") + " with no SLOs and no objectives on any Active-program course; " + fmt(stuckL.length) + " of them stuck, with no read that can run"
+      add({ key: "stuck", pillar: "Collect", n: SP ? SP.active.length : noN, to: noL ? "#commons/bar/outlines" : "#collect/outlines_stuck", name: "Colleges with no course outlines loaded",
+        metric: (SP ? fmt(SP.active.length) + " await your call; " + fmt(noN - SP.active.length) + " more are loaded, queued on COBI, covered by a ruling or parked (Settled and parked, below). In all, " : "")
+          + plural(noN, "college", "colleges") + " with no SLOs and no objectives on any Active-program course; " + fmt(stuckL.length) + " of them stuck, with no read that can run"
           + (fixes.length ? " (" + fixes.slice(0, 4).map(function (k) { return fmt(byFix[k]) + " " + k; }).join("; ") + (fixes.length > 4 ? "; " + fmt(fixes.length - 4) + " other reasons" : "") + ")" : ""),
         counted: "College Data Collection's nothing-loaded list (kb/status/commons_data.json's live outcomes) and its Course outlines stuck filter (commons_data.js outlineState: nothing loaded, and a kb/course_outcomes/queue.json verdict or no read scripts/next_slo_colleges.py can run)",
-        first: firstL.slice(0, 3).map(function (c) { return c.name; }).join(", ") + (firstL.length > 3 ? ", and " + fmt(firstL.length - 3) + " more on the view." : "."),
+        first: (SP ? SP.active : firstL).slice(0, 3).map(function (c) { return c.name + (SP && c.why ? " (" + c.why + ")" : ""); }).join(", ") + ((SP ? SP.active : firstL).length > 3 ? ", and " + fmt((SP ? SP.active : firstL).length - 3) + " more on the view." : "."),
+        x: SP ? SP.active.length : undefined, activeList: SP ? SP.active : null, parked: SP ? SP.parked : null,
+        cobiLine: SP ? plural(noN, "college", "colleges") + ", none awaiting your call; each is loaded, queued on COBI, covered by a ruling or parked" : "",
         rule: "Per college: hand over a link or file, or say COBI may read as your delegate (your eLumen ruling covers eLumen colleges).",
         holds: "A college leaves once its outlines load." });
     }
@@ -1694,7 +1758,7 @@
         outL = CVs ? Math.max(0, CVs.outlines.needed - CVs.outlines.collected) : fieldsLeft.slice(2).reduce(function (s, x) { return s + x.left; }, 0);
       var und = items.filter(function (it) { return /^(programs|stuck|catalogs|cor|hunts|topfix)$/.test(it.key) && it.recheck; })
         .map(function (it) { return it.recheck; }).sort();
-      add({ key: "catalogdata", pillar: "Collect", n: miss, to: "#commons/bar/catalogs", name: "Catalog data still to collect",
+      add({ key: "catalogdata", pillar: "Collect", n: miss, park: false, to: "#commons/bar/catalogs", name: "Catalog data still to collect",
         metric: fmt(miss) + " items: " + fmt(catL) + " from catalogs, " + fmt(outL) + " from course outlines; "
           + fieldsLeft.map(function (f) { return f.name + " " + fmt(f.left); }).join(", "),
         counted: "kb/status/commons_data.json catalog_coverage (kb/_catalog_coverage.py): four fields pooled, every item "
@@ -1973,6 +2037,7 @@
     if (!items.length) {
       box.appendChild(p([parts.cobi.length ? "Nothing waits on you. COBI is working on " + plural(parts.cobi.length, "job", "jobs") + ", listed below." : "Nothing waits on you."], "cmf-jobs-empty"));
       if (parts.cobi.length) box.appendChild(cobiSection(parts.cobi));
+      appendParked(box, all);
       PL.prompt = 0;
       if (COBI_SEC.prompt) cobiPrompt(COBI_SEC.prompt);
       return;
@@ -2010,6 +2075,7 @@
     });
     box.appendChild(el("ol", { cls: "cmf-jobs-list", id: "cmf-jobs-list" }, rows));
     if (parts.cobi.length) box.appendChild(cobiSection(parts.cobi));
+    appendParked(box, all);
     JOBS_OPEN.pick = 0;
     allLabel();
     markJob();
@@ -2033,6 +2099,54 @@
     b.addEventListener("click", function () { setCobiOpen(b.getAttribute("aria-expanded") !== "true"); });
     return el("section", { cls: "cmf-cobi", id: "cmf-cobi", "aria-labelledby": "cmf-cobi-h" }, [
       el("div", { cls: "cmf-cobi-head" }, [el("h3", { cls: "cmf-cobi-h", id: "cmf-cobi-h", text: "COBI is working on: " + plural(list.length, "job", "jobs") }), b]), body]);
+  }
+  /* ── Settled and parked: one calm, unnumbered section under COBI's, never a lightning round and never a prompt box
+     (Clarity · UI/UX's card design). Collapsed until opened, its choice kept like COBI's. Grouped by card, then by job
+     and reason, each line with its count, its colleges or items, and the view that holds them. */
+  var PARK_SEC = { scope: "priority", key: "settledParked" };
+  var CARD_TITLES = { colleges: "Colleges and catalogs", programs: "Programs", "courses-data": "Courses data", subjects: "Subjects",
+    courses: "Courses and M-IDs", exhibit: "Exhibit titles", credentials: "Credentials", cr: "Common CRs", interconnect: "Interconnect", plan: "Plan" };
+  function parkedGroups(all) {
+    var cards = [], by = {};
+    (all || []).forEach(function (it) {
+      var g = parkedOf(it);
+      if (!g.length) return;
+      var k = jobCard(it) || "other";
+      if (!by[k]) { by[k] = { card: k, title: CARD_TITLES[k] || "Other", jobs: [] }; cards.push(by[k]); }
+      by[k].jobs.push({ it: it, groups: g });
+    });
+    return cards.sort(function (a, b) { return KEYS.indexOf(a.card) - KEYS.indexOf(b.card); });
+  }
+  function appendParked(box, all) {
+    var cards = parkedGroups(all);
+    if (!cards.length) return;
+    var lines = 0;
+    cards.forEach(function (c) { c.jobs.forEach(function (j) { lines += j.groups.length; }); });
+    var open = !cardCollapsed(PARK_SEC.scope, PARK_SEC.key);
+    var b = el("button", { type: "button", cls: "cmn-word cmf-cobi-fold", id: "cmf-park-fold", "aria-expanded": open ? "true" : "false",
+      "aria-controls": "cmf-park-body", text: open ? "Collapse" : "Expand" });
+    var body = el("div", { cls: "cmf-cobi-body", id: "cmf-park-body" }, [
+      p(["Nothing here waits on you. Each item is loaded, queued on COBI, covered by a ruling of yours, or waiting on a college or on COBI's hunt. An item that comes to need your ruling returns to its job on your list; Refresh moves it."], "cmf-cobi-lead")]
+      .concat(cards.map(function (c) {
+        return el("div", { cls: "cmf-park-card", "data-card": c.card }, [el("h4", { cls: "cmf-park-h", text: c.title })].concat(c.jobs.map(function (j) {
+          return el("ul", { cls: "cmf-cobi-list cmf-park-list", "data-job": j.it.key }, j.groups.map(function (g) {
+            var to = g.to || j.it.to;
+            var link = to && to.charAt(0) === "#" ? el("a", { href: to, text: "Open the view" }) : null;
+            return el("li", { "data-park": g.k, "data-status": g.status, "data-n": String(g.n) }, [p([
+              el("span", { cls: "cmf-cobi-name", text: j.it.name }), ": " + STATUS_WORDS[g.status] + ", " + parkCount(j.it.key, g.n) + ". " + g.reason
+                + (g.names && g.names.length ? ": " + g.names.join(", ") : "") + ". ", link].filter(Boolean), "cmf-cobi-row")]);
+          }));
+        })));
+      })));
+    if (!open) body.setAttribute("hidden", "");
+    b.addEventListener("click", function () {
+      var on = b.getAttribute("aria-expanded") !== "true";
+      keepCardFold(PARK_SEC.scope, PARK_SEC.key, !on);
+      b.setAttribute("aria-expanded", on ? "true" : "false"); b.textContent = on ? "Collapse" : "Expand";
+      if (on) body.removeAttribute("hidden"); else body.setAttribute("hidden", "");
+    });
+    box.appendChild(el("section", { cls: "cmf-cobi cmf-park", id: "cmf-park", "aria-labelledby": "cmf-park-h" }, [
+      el("div", { cls: "cmf-cobi-head" }, [el("h3", { cls: "cmf-cobi-h", id: "cmf-park-h", text: "Settled and parked: " + plural(lines, "group", "groups") + " on " + plural(cards.length, "card", "cards") }), b]), body]));
   }
   /* A person's Expand or Collapse is kept; an address's opening is not. */
   function setCobiOpen(open) {
@@ -2197,6 +2311,7 @@
       });
     }));
     if (it.key === "catalogs" && C) return C.catalogs.stuckList.map(college);
+    if (it.key === "stuck" && it.activeList) return it.activeList.map(function (c) { return { key: c.slug || c.name, label: c.name, sub: c.why || "", href: c.slug ? collegeTo(c.name, c.slug) : null }; });
     if (it.key === "stuck" && C) return C.outlines.stuckList.map(college);
     if (it.key === "terms") return N.term.wanted.map(function (t) { return { key: t, label: t, sub: "Hand over this term's course file on the Courses data card.", href: null }; });
     if (it.key === "doubt" && M.doubtFile) return M.doubtFile.filter(function (id) { return !M.doubtIds || M.doubtIds[id]; }).map(function (id) { return { key: id, label: id, sub: "", href: "#coci-lookup/list/doubt" }; });
@@ -3078,10 +3193,11 @@
   /* The job's colleges by their ruling: hunt (COBI keeps hunting), ask (Sam asks) and wait (no ruling yet, by name, in
      the group's order). A ruling on a college outside the group (Butte, since #4141) counts nowhere here. */
   function corTally(colleges) {
-    var by = corLatest(), out = { hunt: 0, ask: 0, wait: [] };
+    var by = corLatest(), out = { hunt: 0, ask: 0, wait: [], exp: [] };
     (colleges || []).forEach(function (c) {
       var r = by[c.slug] || by["name:" + normName(c.college)];
-      if (r && r.e.ruling === "keep_hunting") out.hunt++;
+      if (exportAsk(c.college)) out.exp.push(c.college || c.slug);
+      else if (r && r.e.ruling === "keep_hunting") out.hunt++;
       else if (r && r.e.ruling === "sam_asks") out.ask++;
       else out.wait.push(c.college || c.slug);
     });
@@ -5675,6 +5791,8 @@
     ".cmf button.cmf-all { font-weight:400; font-size:1rem; }",
     ".cmf button.cmf-refresh { display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; min-height:44px; min-width:44px; padding:0 6px; font-weight:400; font-size:1rem; }",
     ".cmf-refresh-line { margin:4px 0 0; color:var(--cmn-ink-2); }",
+    ".cmf-park-h { margin:12px 0 4px; font-size:1rem; font-weight:600; }",
+    ".cmf-park-list li { overflow-wrap:anywhere; }",
     ".cmf-card { scroll-margin:80px 0 16px; }",
     /* A card a link opened: a static gold ring until the focus leaves it or four seconds pass. */
     ".cmf-card.cmf-jumped { outline:3px solid var(--cmn-gold); outline-offset:2px; }",
