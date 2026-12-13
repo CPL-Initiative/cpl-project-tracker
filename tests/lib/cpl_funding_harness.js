@@ -27,12 +27,18 @@
 //     `onDOMContentLoad` closure, on a microtask queue a single long
 //     synchronous test file never drains.
 //
-// So NO discipline inside the file can free a window: not close(), not nulling
-// the reference, not scoping. The only thing that reclaims one is the PROCESS
-// ENDING — which is exactly what `tests/run.js` already gives every file. That
-// is the whole argument for the split: peak memory is set by the number of
-// windows in the LARGEST file, so the cure is fewer windows per file, and there
-// is no cheaper cure to find.
+// So no discipline inside a SYNCHRONOUS file can free a window: not close(), not
+// nulling the reference, not scoping. The process ending reclaims them, which is
+// what `tests/run.js` gives every file, and that is the argument for the split:
+// peak memory is set by the number of windows in the LARGEST file.
+//
+// CORRECTED (S801, #4682; written down S803): close() DOES free a window once the
+// event loop turns. The S176 runs above never turned it, so close() looked inert.
+// A file that runs its cases as separate tasks (await a turn, close the windows,
+// then a few gc() calls with a turn between each) gets them back: one gc() left 8
+// windows alive, three with turns left none, and V8 alone waits for the heap
+// limit. tests/cpl_funding_nc_attestation.test.js is the worked example (block()
+// and runBlocks()); it peaks near 0.86 GB with fifteen booted windows.
 //
 // Budget for anyone adding to these suites: ~44 MB per booted window plus a
 // ~40 MB floor. Keep a file under ~15 windows (≈700 MB) and add a NEW suite

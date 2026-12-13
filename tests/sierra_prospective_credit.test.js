@@ -797,6 +797,8 @@ block("11. quick list, precedent lines, flyer, the college on every course line,
     !/COCI/.test(full) && !/COCI/.test(G.buildOfferingsContext(offerings, null, orange, coreKeywords, geoMap)) && !/COCI/.test(rule11) && !/COCI/.test(progRule)
     && /Program Catalog: WHICH COLLEGES AWARD THIS \(program catalog data —/.test(SRC) && !/COCI (catalog|offerings|program export|course lists)/.test(SRC)
     && /CALL THE SOURCE "THE COLLEGE CATALOG DATA" \(or "the catalog data"\), never "COCI"/.test(offRule) && (offRule.match(/COCI/g) || []).length === 1);
+  check("(11) ⭐ when the visitor names the system or MIS, Sierra answers from the catalog data and never denies it or repeats the name (S803, smoke 7v)",
+    /WHEN THE VISITOR NAMES THAT SYSTEM, OR MIS, THEMSELVES[^\n]*never say you lack access to a system by either name, and never repeat either name back/.test(offRule));
   check("(11) ⭐ the smoke fails every mode whose answer says COCI (a counted shape) and 7c reads for the quick-list table, the flyer, the college on the line, and the RPC",
     SMOKE.includes("answer should NOT match /\\bCOCI\\b/") && SMOKE.includes("7c ⭐ the QUICK LIST") && SMOKE.includes("7c ⭐ the flyer")
     && SMOKE.includes("7c ⭐ a course is named with its own college") && SMOKE.includes('/rpc/program_typical_courses') && SMOKE.includes("VOC[ -]?VN[ -]?1\\b|Vocational Nursing 1\\b"));
