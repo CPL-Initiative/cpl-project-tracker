@@ -542,6 +542,10 @@ jobs:
       - name: My CPL Stories schema (no student contact data, team gate)
         if: matrix.shard == 3
         run: python3 tests/cpl_stories_schema_test.py
+      # The sync from cpl_stories to the public story pages (S804): only Published changes a page, Hidden comes off.
+      - name: Stories sync
+        if: matrix.shard == 3
+        run: python3 tests/stories_sync_test.py
       # The Library's Public Library gate in the database (#3560, second read of #3572): the committed migration and
       # its rollback run against a throwaway Postgres the test starts itself (SKIP when no binaries are present).
       - name: Library publishing model against Postgres (set_public refuses with no passing check)
