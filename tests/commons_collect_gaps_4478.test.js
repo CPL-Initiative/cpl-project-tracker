@@ -31,11 +31,15 @@ const job = (k) => PI.items.filter((x) => x.id === k)[0];
 const cd = job("catalogdata");
 check("(A0) the builder files the split and the set-aside", !!cv.split && cv.split.catalog.needed + cv.split.outlines.needed === cv.needed && cv.set_aside >= 0, cv.split);
 if (ON_MAIN) check("(A1) the job is there, COBI's, with a recheck of its own", !!cd && cd.owner === "COBI" && cd.list === "cobi" && /^\d{4}-\d\d-\d\d$/.test(cd.recheck), cd && [cd.owner, cd.list, cd.recheck]);
-if (ON_MAIN) check("(A1) its number is the missing items statewide", cd && cd.n === cv.needed - cv.collected, cd && [cd.n, cv.needed - cv.collected]);
-const f = cv.fields, left = (k) => f[k].needed - f[k].collected, fmt = (n) => n.toLocaleString("en-US");
+/* The job is built from the committed file (scripts/build_priority_items.js reads kb/status/commons_data.json, which
+   main rebuilds), so its oracle is that file's own block, not this tree's fresh build: a PR that changes a counting
+   rule (the tail set aside, Sam, 2026-12-13) moves the fresh build before main rebuilds the committed file. */
+const cvc = ON_MAIN ? COMMITTED.catalog_coverage.statewide : cv;
+if (ON_MAIN) check("(A1) its number is the missing items statewide", cd && cd.n === cvc.needed - cvc.collected, cd && [cd.n, cvc.needed - cvc.collected]);
+const f = cvc.fields, left = (k) => f[k].needed - f[k].collected, fmt = (n) => n.toLocaleString("en-US");
 if (ON_MAIN) check("(A1) it names the four item types and the catalog/outline split", cd
-  && cd.metric.indexOf(fmt(cv.split.catalog.needed - cv.split.catalog.collected) + " from catalogs") >= 0
-  && cd.metric.indexOf(fmt(cv.split.outlines.needed - cv.split.outlines.collected) + " from course outlines") >= 0
+  && cd.metric.indexOf(fmt(cvc.split.catalog.needed - cvc.split.catalog.collected) + " from catalogs") >= 0
+  && cd.metric.indexOf(fmt(cvc.split.outlines.needed - cvc.split.outlines.collected) + " from course outlines") >= 0
   && ["programs", "plos", "slos", "objectives"].every((k) => cd.metric.indexOf(fmt(left(k))) >= 0), cd && cd.metric);
 
 const st = job("stuck");
