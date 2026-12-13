@@ -1,0 +1,61 @@
+name: Story logos
+# Files the college logos My CPL Stories shows (Sam, 2026-12-13: "the college logos are on the map cpl landing
+# pages"). The runner reaches the MAP platform host and Supabase Storage, which the agent sandbox cannot.
+#
+#   push to this workflow or its script on a claude/** branch → DRY RUN (fetch, convert, print; no secret)
+#   manual dispatch on main                                    → --write: add-only uploads to the cpl-library
+#                                                                bucket at stories/logos/<slug>, receipt committed
+# Add-only: a college that already has a logo is skipped. Undo: the receipt names every object filed.
+on:
+  push:
+    branches: ['claude/**']
+    paths:
+      - 'scripts/story_logos_file.py'
+      - 'kb/stories/logo_sources.json'
+      - '.github/workflows/story-logos.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dry-run:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - run: pip install --quiet pillow==11.0.0
+      - run: python3 scripts/story_logos_file.py
+  file:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 1
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - run: pip install --quiet pillow==11.0.0
+      - name: File the logos
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 scripts/story_logos_file.py --write
+      - name: Commit the receipt
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add kb/receipts/story_logos/ 2>/dev/null || true
+          if git diff --cached --quiet; then echo "No receipt."; exit 0; fi
+          git commit -m "Receipt: story logos (run ${{ github.run_id }})"
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch origin main && git rebase origin/main || { git rebase --abort; exit 1; }
+            sleep $((i * 5))
+          done
+          exit 1
