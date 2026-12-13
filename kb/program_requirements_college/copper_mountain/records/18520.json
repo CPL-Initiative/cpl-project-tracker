@@ -4,12 +4,12 @@
  "shape": "degree",
  "title": "Liberal Arts: Mathematics & Science",
  "award": "A.A. Degree",
- "source_url": "https://www.cmccd.edu/wp-content/uploads/2026/09/Final-26-27-Catalog-09.03.26r1.pdf#page=109",
+ "source_url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=110",
  "record_shape": 6,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 8680,
+  "input_tokens": 11308,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 8680,
-    "output_tokens": 3264,
+    "input_tokens": 11308,
+    "output_tokens": 3165,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,42 +30,37 @@
     "model": null
    }
   ],
-  "output_tokens": 3264,
+  "output_tokens": 3165,
   "output_tokens_details": {
-   "thinking_tokens": 969
+   "thinking_tokens": 881
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.1,
- "ms": 24533,
- "seconds": 25.0,
+ "cost_usd": 0.10853,
+ "ms": 23618,
+ "seconds": 24.3,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 9,
+   "placed": 11,
    "listed": 11,
-   "share": 0.818,
-   "missing": [
-    "BI15",
-    "BI23"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
    "pass": true
   },
   "invented": {
-   "count": 30,
+   "count": 28,
    "codes": [
     "ANTH1",
     "ASTRC1001",
     "ASTRC1001L",
-    "BIOL15",
     "BIOL22",
-    "BIOL23",
     "BIOL5",
     "BIOL6",
     "BIOLC1001",
@@ -95,9 +90,7 @@
     "ANTH1",
     "ASTRC1001",
     "ASTRC1001L",
-    "BIOL15",
     "BIOL22",
-    "BIOL23",
     "BIOL5",
     "BIOL6",
     "BIOLC1001",
@@ -155,6 +148,7 @@
      40.0
     ],
     "why": [],
+    "minimum": true,
     "fill": [
      2.0,
      5.0
@@ -209,7 +203,8 @@
    },
    "electives_fill_degree": true,
    "outcomes": [],
-   "careers": []
+   "careers": [],
+   "degree_total_minimum": true
   },
   "blocks": [
    {
@@ -218,8 +213,8 @@
     "minimum": 18,
     "option_group": null,
     "stated": {
-     "min": null,
-     "max": null
+     "min": 18,
+     "max": 18
     },
     "courses": [
      {
@@ -276,7 +271,7 @@
       "units": null,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": true
+      "catalog_addition": false
      },
      {
       "code": "BIOL 022",
@@ -290,7 +285,7 @@
       "units": null,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": true
+      "catalog_addition": false
      },
      {
       "code": "CH 001A",
@@ -499,25 +494,38 @@
    }
   ],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "BI 15",
-    "why": "catalog prints BIOL 015 (recorded as catalog addition); likely the same course under a renamed subject code"
-   },
-   {
-    "code": "BI 23",
-    "why": "catalog prints BIOL 023 (recorded as catalog addition); likely the same course under a renamed subject code"
-   }
-  ],
+  "missing_explained": [],
   "notes": [
-   "No units are printed beside individual courses in this section; all course units are null.",
-   "Depth of study: two courses in one subject (e.g. CH 001A & CH 001B) must be completed. Students must also complete two science courses with at least 1 lab and at least 1 transferable math course for certification.",
-   "GEOG 048A-C expanded to GEOG 048A, GEOG 048B, GEOG 048C.",
-   "CH 005 matched to closed-list CH 5 and MATH 004 to MATH 4 (zero-padding difference only). BIOL 015/BIOL 023 vs closed-list BI 15/BI 23 differ in subject code; reviewer should confirm equivalence.",
-   "degree_total recorded from 'MINIMUM TRANSFERABLE UNITS 60' printed in this award's section; ge_units from 'Minimum Cal-GETC General Education Requirements 37-40'.",
-   "No program learning outcomes are printed in this section; the PLOs on the following page belong to the A.S.-T in Mathematics.",
-   "Text names example 4-year majors (Biology, Chemistry, etc.), not careers; careers left empty."
+   "Closed-list codes matched to catalog codes printed differently: BI 15 = BIOL 015, BI 23 = BIOL 023, CH 5 = CH 005, MATH 4 = MATH 004; treated as the same courses (catalog_addition false). Reviewer should confirm.",
+   "GEOG 048A-C printed as a range; recorded as GEOG 048A, GEOG 048B, GEOG 048C.",
+   "The catalog prints no units beside any course in this section; units are null.",
+   "Block stated 18 taken from 'Select eighteen (18) units' and 'Total Units for the Major: 18'.",
+   "Additional constraints not encoded: two courses in one subject (e.g. CH 001A & CH 001B) for depth of study; two science courses with at least 1 lab and at least 1 transferable math for certification.",
+   "degree_total 60 taken from 'MINIMUM TRANSFERABLE UNITS 60' printed in this award's section; ge_units 37-40 from 'Minimum Cal-GETC General Education Requirements'. 'Transferable elective units as needed' read as electives filling the degree.",
+   "No program learning outcomes are printed for this section; the outcomes on the next page belong to the A.S.-T in Mathematics. Examples of 4-year majors (Biology, Chemistry, etc.) are transfer majors, not careers, so careers is empty."
   ]
  },
- "extracted_run": "39035222722"
+ "extracted_run": "49114104003",
+ "catalog_year": "2026-2027",
+ "source_sha": "73139c4ae1777dac",
+ "source_codes": [
+  "BI15",
+  "BI23",
+  "CH5",
+  "GEOG48A",
+  "MATH4",
+  "MATHC2220",
+  "PH4A",
+  "PH4B",
+  "PH4C"
+ ],
+ "source_coverage": 0.818,
+ "reconciled": [
+  {
+   "field": "degree_total_minimum",
+   "was": null,
+   "now": true,
+   "words": "MINIMUM TRANSFERABLE UNITS"
+  }
+ ]
 }

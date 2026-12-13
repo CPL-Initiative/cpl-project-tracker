@@ -222,7 +222,10 @@ check(not down, "no passing record turns failing: %s" % down)
 # it, the pairs are what place its courses, so it alone may pass with them and fail without.
 # 18519's arithmetic already passes (18 against the printed 18), and its four unplaced courses are PSY 3, PSY 5, SOC 2
 # and SOC 4, which its own note names beside the printed PSYC and SOCI codes: the pairs place them.
-check(set(up) <= {"43132", "18519"}, "the pairs newly pass no record but 43132 and 18519: %s" % up)
+# 18520 (Liberal Arts: Mathematics & Science), re-read from the revised catalog file of Nov 18 (read 49114104003,
+# S803n): it now lists BIOL 015, and its own note names BI 15 beside it, the pair MORE files for 18520; the pair
+# places it, so the record passes with the pairs and not without.
+check(set(up) <= {"43132", "18519", "18520"}, "the pairs newly pass no record but 43132, 18519 and 18520: %s" % up)
 
 print("%d checks, %d failures" % (checks[0], len(failures)))
 for m in failures:

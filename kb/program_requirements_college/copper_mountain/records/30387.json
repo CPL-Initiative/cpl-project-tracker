@@ -4,12 +4,12 @@
  "shape": "certificate",
  "title": "Qualified Early Childhood Educator: Teacher",
  "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
- "source_url": "https://www.cmccd.edu/wp-content/uploads/2026/09/Final-26-27-Catalog-09.03.26r1.pdf#page=90",
+ "source_url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=91",
  "record_shape": 6,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 7784,
+  "input_tokens": 7783,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 7784,
-    "output_tokens": 2736,
+    "input_tokens": 7783,
+    "output_tokens": 3150,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,45 +30,41 @@
     "model": null
    }
   ],
-  "output_tokens": 2736,
+  "output_tokens": 3150,
   "output_tokens_details": {
-   "thinking_tokens": 1194
+   "thinking_tokens": 1350
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.08586,
- "ms": 23355,
- "seconds": 23.7,
+ "cost_usd": 0.09413,
+ "ms": 25933,
+ "seconds": 26.6,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 11,
+   "placed": 12,
    "listed": 12,
-   "share": 0.917,
-   "missing": [
-    "CD10"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
    "pass": true
   },
   "invented": {
-   "count": 5,
+   "count": 4,
    "codes": [
     "CD44",
     "CD74",
-    "CDEVC1000",
     "ENGLC1000",
     "MATH16"
    ],
    "flagged": [
     "CD44",
     "CD74",
-    "CDEVC1000",
     "ENGLC1000",
     "MATH16"
    ],
@@ -103,7 +99,7 @@
    "pass": true
   },
   "careers": {
-   "count": 4,
+   "count": 2,
    "not_verbatim": [],
    "pass": true
   },
@@ -141,9 +137,7 @@
    ],
    "careers": [
     "preschool lead teachers",
-    "teachers in Head Start programs and State Preschools",
-    "early childhood educator",
-    "preschool teacher"
+    "teachers in Head Start programs and State Preschools"
    ]
   },
   "blocks": [
@@ -324,16 +318,37 @@
   "missing_explained": [
    {
     "code": "CD 10",
-    "why": "not in the text; catalog prints CDEV C1000 Child Growth and Development in its place"
+    "why": "not in the text; catalog prints CDEV C1000 Child Growth and Development (4 units) in its place, recorded as a catalog addition"
    }
   ],
   "notes": [
-   "The text begins mid-section with no printed heading; section_heading uses the program title.",
-   "Restricted Electives total 16 units (3+3+3+7); the page also says students must complete 16 GE units, apparently these same restricted electives, which count within the 44-unit certificate total. They are kept as blocks because the certificate total includes them; ge_units left null since this is a certificate, not a degree GE pattern.",
-   "Humanities or Fine Arts: the catalog prints 7 units for the group but no units beside each course; the recommended sequence shows SPAN 001 at 5 and ART 010 at 3. Rule read as choose 7 units.",
-   "Single-course restricted elective areas (Math or Science, English, Social Science) recorded as required blocks; catalog allows substitutions within elective areas with counselor review.",
-   "Recommended course sequence (four semesters) repeats the required and elective courses and is not recorded as separate blocks."
+   "The excerpt starts mid-section on page 91; no section heading is printed in the text, so the program title is used as section_heading.",
+   "Catalog prints 'MINIMUM CERTIFICATE UNITS 44' (Required Courses 28 + Restricted Electives 16).",
+   "Restricted Electives are printed as four areas (Math or Science; English or Language Arts; Social Science; Humanities or Fine Arts) totaling 16 units; each area is recorded as its own block. The single-course areas list one course each, read as required.",
+   "Humanities or Fine Arts: 'Select from the following: ART-010, MUS 010, PHIL 013, SPAN 001 ... 7' — the 7 is read as a unit minimum; individual units are not printed beside these codes in the requirements list (the sequencing map shows ART 010 at 3 and SPAN 001 at 5). Reviewer should check how 7 units are to be met (e.g., SPAN 001 plus another course).",
+   "Catalog states substitutions within elective areas are permitted if reviewed with a counselor or advisor.",
+   "Additional requirement: 'Students must complete 16 GE units to earn this certificate'; these appear to correspond to the Restricted Electives. ge_pattern and ge_units left null since no named GE pattern is given.",
+   "Codes are printed with leading zeros (CD 012, CD 075, etc.) and matched to closed-list codes CD 12, CD 75, etc.; ART-010 printed with a hyphen matched to ART 10.",
+   "Recommended course sequencing map (four semesters) repeats the same courses and is not recorded as a separate block.",
+   "Catalog year in the source file name (26-27) matches the requested year."
   ]
  },
- "extracted_run": "39035222722"
+ "extracted_run": "49114104003",
+ "catalog_year": "2026-2027",
+ "source_sha": "d01bce415da04b9b",
+ "source_codes": [
+  "ART10",
+  "CD10",
+  "CD12",
+  "CD14",
+  "CD15",
+  "CD19",
+  "CD30",
+  "CD75",
+  "MUS10",
+  "PHIL13",
+  "PSYCC1000",
+  "SPAN1"
+ ],
+ "source_coverage": 1.0
 }
