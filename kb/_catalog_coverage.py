@@ -39,6 +39,13 @@ def _n(v) -> int:
     return v if isinstance(v, int) and not isinstance(v, bool) and v > 0 else 0
 
 
+# Sam's Dec 13, 2026 re-plan (docs/rulings_sources/2026-12-13-collect-replan.md): "Re-base the Collect headline target
+# to 88.9% collected with gaps noted and the tail set aside". No figure is typed in: the tail is each college's programs
+# the gap census still lists, and the share is computed from the counts. False puts the Dec 9 target back.
+TAIL_SET_ASIDE = True
+TAIL_RULING = "r-collect-tail-set-aside-sam-2026-12-13"
+
+
 def rows_from(colleges: list, live: dict, census: dict | None, resolve, aside_keys=None) -> list:
     """One input row per college: {id, name, active, gap, gaps_noted, discontinued, set_aside, with_plos, courses,
     slos, objectives}. colleges: commons_data's college rows (id, name, slug); live: its live block; census: the gap
@@ -81,9 +88,14 @@ def college(r: dict) -> dict:
     if r.get("gap") is not None:
         collected = max(0, need - r["gap"] - (r.get("discontinued") or 0))
         noted = min(r.get("gaps_noted") or 0, collected)
-        prog = {"needed": need, "collected": collected, "complete": collected - noted, "gaps_noted": noted,
-                "set_aside": aside}
-    f = {"programs": prog or {"needed": need, "collected": 0, "complete": None, "gaps_noted": None, "set_aside": aside},
+        # Sam, 2026-12-13 (TAIL_RULING): the programs target is what is collected, complete or with a gap noted; the
+        # tail (the census's gap: no course list in the state's file, no page found) is set aside from the target and
+        # counted beside it. Program outcomes keep their target.
+        tail = max(0, need - collected) if TAIL_SET_ASIDE else 0
+        prog = {"needed": need - tail, "collected": collected, "complete": collected - noted, "gaps_noted": noted,
+                "set_aside": aside, "tail": tail}
+    f = {"programs": prog or {"needed": need, "collected": 0, "complete": None, "gaps_noted": None, "set_aside": aside,
+                              "tail": None},
          "plos": {"needed": need, "collected": min(r["with_plos"], need)},
          "slos": {"needed": r["courses"], "collected": min(r["slos"], r["courses"])},
          "objectives": {"needed": r["courses"], "collected": min(r["objectives"], r["courses"])}}
@@ -110,6 +122,8 @@ def block(rows: list, connected: int | None = None, colleges: int | None = None,
     sw["programs"]["gaps_noted"] = sum(c["fields"]["programs"]["gaps_noted"] or 0 for c in cs) if known else None
     aside = sum(c["fields"]["programs"]["set_aside"] for c in cs) if known else None
     sw["programs"]["set_aside"] = aside
+    tail = sum(c["fields"]["programs"]["tail"] or 0 for c in cs) if known else None
+    sw["programs"]["tail"] = tail
     needed = sum(sw[k]["needed"] for k in FIELDS) if known else None
     collected = sum(sw[k]["collected"] for k in FIELDS) if known else None
     # Sam, 2026-12-09 (r-split-catalog-headline-sam-2026-12-09): the pooled headline splits into the catalog items
@@ -120,7 +134,9 @@ def block(rows: list, connected: int | None = None, colleges: int | None = None,
     return {
         "rule": "Four fields pooled, every item statewide (Sam, 2026-12-06): programs complete or with a gap noted, of "
                 "Active programs less those set aside, college to confirm (Sam, 2026-12-09: letters A and D of the "
-                "not-in-catalog rounds); program outcomes, of the same; course SLOs and course objectives, each of the "
+                "not-in-catalog rounds) and less the tail set aside (Sam, 2026-12-13: the programs the gap census "
+                "still lists, counted beside the target); program outcomes, of Active programs less those set aside, "
+                "college to confirm; course SLOs and course objectives, each of the "
                 "courses on Active programs. Each college's row is its own four fields and the rows sum to the "
                 "headline. The headline splits into catalog items and course outline items (Sam, 2026-12-09). "
                 "kb/_catalog_coverage.py.",
@@ -128,6 +144,7 @@ def block(rows: list, connected: int | None = None, colleges: int | None = None,
         "words": WORDS, "split_words": SPLIT_WORDS,
         "statewide": {"needed": needed, "collected": collected,
                       "share": round(collected / needed, 4) if known and needed else None,
-                      "set_aside": aside, "split": split, "fields": sw, "connected": connected, "colleges": colleges},
+                      "set_aside": aside, "tail": tail, "tail_ruling": TAIL_RULING if TAIL_SET_ASIDE else None,
+                      "split": split, "fields": sw, "connected": connected, "colleges": colleges},
         "colleges": cs,
     }

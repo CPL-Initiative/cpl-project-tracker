@@ -325,7 +325,8 @@
      kb/status/commons_data.json's catalog_coverage (kb/_catalog_coverage.py, inside the Commons builder, so the daily
      rebuild and Refresh keep it current): four fields per college, weakest first, and the statewide headline. The
      college rows sum to the headline: each college's programs set aside, college to confirm (Sam, 2026-12-09), leave its
-     own programs and program outcomes needed. split: catalog items and course outline items (Sam, 2026-12-09). null while the block is missing or not live; the card then reads its older headline. */
+     own programs and program outcomes needed, and its tail (Sam, 2026-12-13: the programs the census still lists) leaves
+     its programs needed. split: catalog items and course outline items (Sam, 2026-12-09). null while the block is missing or not live; the card then reads its older headline. */
   var COVERAGE_FIELDS = [["programs", "Programs"], ["plos", "Program outcomes"], ["slos", "Course SLOs"], ["objectives", "Course objectives"]];
   /* The catalog items and the course outline items from the four fields (Sam, 2026-12-09), for a block built before
      the builder filed statewide.split. */
@@ -339,7 +340,7 @@
     if (!B || B.basis !== "live" || !S || typeof S.needed !== "number" || typeof S.collected !== "number" || !S.fields) return null;
     var X = window.CPL_COMMONS_DATA, slug = {};
     ((D && D.colleges) || []).forEach(function (c) { if (c) slug[String(c.id)] = X && X.slugOf ? X.slugOf(c) : (c.slug || String(c.id)); });
-    return { needed: S.needed, collected: S.collected, setAside: S.set_aside || 0, split: S.split || splitOf(S.fields), connected: S.connected, colleges: S.colleges,
+    return { needed: S.needed, collected: S.collected, setAside: S.set_aside || 0, tail: S.tail || 0, split: S.split || splitOf(S.fields), connected: S.connected, colleges: S.colleges,
       fields: S.fields, censusDay: String(B.census_at || "").slice(0, 10), readAt: B.read_at || "",
       rows: (B.colleges || []).map(function (c) { return { id: c.id, slug: slug[String(c.id)] || String(c.id), name: c.name, needed: c.needed, collected: c.collected, fields: c.fields || {} }; }) };
   }
@@ -546,7 +547,7 @@
       catalogNeed: ((D && Array.isArray(D.colleges)) ? D.colleges : []).filter(function (c) { return c && !c.harvested; })
         .map(function (c) { return { slug: c.slug || String(c.id), college: c.name, catalog_url: c.catalog_url || "" }; }),
       coverage: COV,
-      programs: { complete: progNow ? progNow.complete : R.complete, gapsNoted: progNow ? progNow.gapsNoted : R.gapsNoted || 0, active: R.active || pr.active, target: R.target, setAside: R.setAside,
+      programs: { complete: progNow ? progNow.complete : R.complete, gapsNoted: progNow ? progNow.gapsNoted : R.gapsNoted || 0, active: R.active || pr.active, target: R.target, setAside: R.setAside, tail: R.tail || 0, share: R.share,
         left: progNow ? progNow.left : R.left, from: progNow ? "census" : "headline", gain: R.gain, pace: R.pace,
         fromN: R.fromN, exact: R.exact, doneN: R.doneN, lowN: R.lowN, prevN: R.prevN,
         round: programsRound(PR),
@@ -700,10 +701,13 @@
     ]);
   }
 
+  /* A share as a percentage to one decimal, computed where it is shown ("88.9%"); "" when unknown. */
+  function pct1(x) { return typeof x === "number" && isFinite(x) ? (Math.round(x * 1000) / 10).toFixed(1) + "%" : ""; }
+
   function programsMethod(M) {
     var P = M.programs, E = M.collectEta;
     return "Phase 1 of data collection is what COBI collects itself from public college catalogs and course outlines. Its date today is set by program records: " + fmt(P.complete) + " of " + fmt(P.active) + " Active programs are complete as of " + monthDay(M.lastN) + (P.gapsNoted ? ", and " + fmt(P.gapsNoted) + " more are collected with a gap noted or a confidence bar, which count as collected" : "") + ". The date counts collected programs: what is left and the 7-day pace share that unit, and a day a counting rule moved stays out of the pace. "
-      + "The target is every Active program in its college’s current catalog: " + fmt(P.active) + " minus the " + fmt(P.setAside || 0) + " set aside for the college to confirm (no current catalog prints them), " + fmt(P.target) + ", so about " + fmt(P.left) + " are left. "
+      + "The target is every Active program in its college’s current catalog: " + fmt(P.active) + " minus the " + fmt(P.setAside || 0) + " set aside for the college to confirm (no current catalog prints them), " + fmt(P.target + (P.tail || 0)) + (P.tail ? ". The tail is set aside from the target too and counted beside it: the " + fmt(P.tail) + " programs the gap census still lists, with no course list in the state’s file or no page found (set December 13, 2026). That leaves a target of " + fmt(P.target) + ", and " + pct1(P.share) + " of Active programs are collected, complete or with a gap noted" : "") + ", so about " + fmt(P.left) + " are left. "
       + (P.gain == null ? "The daily count holds no week to measure a pace from. "
         : fmt(P.gain) + " more were collected from " + monthDay(P.fromN) + " to " + monthDay(M.lastN) + " (about " + fmt(Math.round(P.pace)) + " a day), counted on " + E.counted + " of those 7 days. ")
       + (E.doneN == null ? "The date reads TBA when that week holds a count on fewer than " + MIN_DAYS + " days, or when the count did not rise. "
@@ -748,7 +752,8 @@
        is 11px with shorter wording before an ellipsis. Full words stay as screen-reader text and in the sidebars. */
     var P = M.programs, E = M.collectEta, Q = M.curation;
     function sd(n) { return new Date(n * 86400000).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }); }
-    var colFull = E.doneN != null ? "Set by program records: about " + fmt(P.left) + " Active programs left at about " + fmt(Math.round(P.pace)) + " a day."
+    var colFull = P.left === 0 && P.tail ? "Programs are at their target: " + fmt(P.complete + (P.gapsNoted || 0)) + " of " + fmt(P.active) + " Active programs collected (" + pct1(P.share) + "), complete or with a gap noted; the tail of " + fmt(P.tail) + " is set aside."
+      : E.doneN != null ? "Set by program records: about " + fmt(P.left) + " Active programs left at about " + fmt(Math.round(P.pace)) + " a day."
       : E.why === "pace" ? "TBA: Active programs collected did not rise over the last 7 days." : "TBA: the last 7 days hold a count on fewer than " + MIN_DAYS + " days.";
     var undated = (Q.undated || []).map(function (r) { return r.name; }).join(", ");
     var curFull = Q.day != null ? (Q.last ? "Set by " + Q.last.name + ": " + fmt(Q.last.remaining) + " left at about " + fmt(Math.round(Q.last.pace)) + " a day." : "Every reference is complete.")
@@ -1770,7 +1775,7 @@
     }
     if (P.left > 0) add({ key: "programs", pillar: "Collect", n: P.left, to: "#program-requirements/list", name: "Active programs not collected yet",
       metric: fmt(P.left) + " of " + fmt(P.target) + " Active programs",
-      counted: "the Programs card: kb/status/program-requirements.json through commons_program_records.js; " + fmt(P.complete + (P.gapsNoted || 0)) + " of " + fmt(P.target) + " collected (complete, or with a gap noted), the " + fmt(P.setAside || 0) + " set aside, college to confirm, left out (Sam, 2026-12-09)",
+      counted: "the Programs card: kb/status/program-requirements.json through commons_program_records.js; " + fmt(P.complete + (P.gapsNoted || 0)) + " of " + fmt(P.target) + " collected (complete, or with a gap noted), the " + fmt(P.setAside || 0) + " set aside, college to confirm, and the tail of " + fmt(P.tail || 0) + " left out (Sam, 2026-12-13 and 2026-12-09)",
       first: "The whole list; rank by the M-ID cards each unblocks (your Nov 20 work order).",
       rule: "Mostly machine work. You rule only on pins and paid extracts.", holds: "A paid extract waits on your go.",
       x: P.round ? P.round.items.filter(function (k) { return !jobRuled("programs", P.round.key + "|" + k); }).length : undefined,
@@ -4096,7 +4101,7 @@
         big: CVs ? fmt(CVs.catalog.collected) + " of " + fmt(CVs.catalog.needed) : "TBA",
         rest: CVs ? [" catalog items collected (" + Math.round(pct(CVs.catalog.collected, CVs.catalog.needed)) + "%): programs and program outcomes"] : [" catalog items collected (the census is not live)"],
         sub: CVs ? ["Course outline items (course SLOs and objectives): " + fmt(CVs.outlines.collected) + " of " + fmt(CVs.outlines.needed) + " (" + Math.round(pct(CVs.outlines.collected, CVs.outlines.needed)) + "%)",
-            "#commons/bar/catalogs", "; all four pooled " + fmt(CV.collected) + " of " + fmt(CV.needed) + " (" + Math.round(pct(CV.collected, CV.needed)) + "%); " + COVERAGE_FIELDS.map(function (f) { var x = CV.fields[f[0]] || {}; return f[1].charAt(0).toLowerCase() + f[1].slice(1) + " " + fmt(x.collected) + " of " + fmt(x.needed); }).join(", ")
+            "#commons/bar/catalogs", "; all four pooled " + fmt(CV.collected) + " of " + fmt(CV.needed) + " (" + Math.round(pct(CV.collected, CV.needed)) + "%); " + COVERAGE_FIELDS.map(function (f) { var x = CV.fields[f[0]] || {}; return f[1].charAt(0).toLowerCase() + f[1].slice(1) + " " + fmt(x.collected) + " of " + fmt(x.needed) + (f[0] === "programs" && x.tail ? " (the tail of " + fmt(x.tail) + " set aside)" : ""); }).join(", ")
               + "; " + fmt(CV.connected) + " of " + fmt(CV.colleges) + " colleges with a saved catalog read"]
           : ["About " + fmt(P.left) + " Active programs still to finish", "#program-requirements/list"],
         after: CVs ? [meter(pct(CVs.catalog.collected, CVs.catalog.needed), fmt(CVs.catalog.collected) + " of " + fmt(CVs.catalog.needed) + " catalog items collected, " + Math.round(pct(CVs.catalog.collected, CVs.catalog.needed)) + " percent"),
@@ -4115,7 +4120,7 @@
           { ref: "outline", name: "A COR source at every college", fig: figOf(corKnown, " of " + fmt(corOf) + " colleges"), meter: meterOf(corKnown, corOf, "colleges"),
             line: ["A COR carries the course’s student learning outcomes and objectives; the ", onPage("courses-data", "Courses data"), " card counts them. A source is known when its SLOs are on file, a link is in the registry, or a route is named on COR still needed."],
             act: [["COR still needed", "#collect/outlines-blocked"], ["Hand over a file or link", "#collect"]] }].concat(CDC.checks) },
-        method: (CV ? [p(["The headline pools four fields, every item statewide (Sam, December 6, 2026). The two lines split it (Sam, December 9, 2026): catalog items are programs and program outcomes, read from college catalogs; course outline items are course SLOs and course objectives, read from course outlines of record. Programs count when complete or collected with a gap noted, out of the Active programs less the " + fmt(CV.setAside) + " set aside for the college to confirm (Sam, December 9, 2026: programs active in the CO curriculum inventory that the college’s current catalog does not print, marked likely discontinued or found on no page of a whole catalog listing read), each at its own college. Program outcomes count out of the same programs. A college with a saved catalog read is connected; that is not the same as every program collected. Course SLOs and course objectives each count out of the courses on Active programs. The live read and the nightly gap census supply every figure, and the Commons build adds them up each day and on Refresh. ",
+        method: (CV ? [p(["The headline pools four fields, every item statewide (Sam, December 6, 2026). The two lines split it (Sam, December 9, 2026): catalog items are programs and program outcomes, read from college catalogs; course outline items are course SLOs and course objectives, read from course outlines of record. Programs count when complete or collected with a gap noted, out of the Active programs less the " + fmt(CV.setAside) + " set aside for the college to confirm (Sam, December 9, 2026: programs active in the CO curriculum inventory that the college’s current catalog does not print, marked likely discontinued or found on no page of a whole catalog listing read)" + (CV.tail ? " and less the tail of " + fmt(CV.tail) + " (Sam, December 13, 2026: the programs the nightly gap census still lists, with no course list in the state’s file or no page found; they are set aside from the target and counted beside it)" : "") + ", each at its own college. Program outcomes count out of the Active programs less those set aside for the college to confirm. A college with a saved catalog read is connected; that is not the same as every program collected. Course SLOs and course objectives each count out of the courses on Active programs. The live read and the nightly gap census supply every figure, and the Commons build adds them up each day and on Refresh. ",
           a("#commons/bar/catalogs", "Open each college’s figures, weakest first"), "."])] : []).concat([p(["“Collected” means we have saved a program-requirements catalog read for the college — the catalog has been read at least once. “Not collected yet” would mean no such saved read exists; today that count is " + fmt(Cl.total - Cl.collected) + ", and catalog blocked is " + fmt(Cl.blocked) + ". Some adoption lists also include " + fmt(Cl.ce) + " continuing-education campuses, which is why ASE coverage uses " + fmt(Cl.total + Cl.ce) + " names. The statewide district count is " + fmt(Cl.districts) + ": " + fmt(Cl.districts - 1) + " districts plus Calbright. Open the ", a("#commons/bar/more", fmt(Cl.total) + "-college list"), " for the college-by-college view."])]).concat(CDC.method),
         links: [[fmt(Cl.total) + "-college list", "#collect"]] }),
       /* One denominator on the card and its job (Sam's card goals, 2026-12-02): the target, every Active program in its
@@ -4125,7 +4130,7 @@
         sub: [fmt(P.left) + " of " + fmt(P.target) + " Active programs are not collected yet", "#program-requirements/list"],
         after: [meter(pct(P.complete, P.target), fmt(P.complete) + " of " + fmt(P.target) + " complete, " + Math.round(pct(P.complete, P.target)) + " percent")],
         defs: [["Why", "each program’s required, list-choice and elective courses, so the units of credit for prior learning a student saves can be shown."],
-          ["Finished when", "every Active program in its college’s current catalog has a complete record: " + fmt(P.target) + ", the " + fmt(P.active) + " Active programs minus the " + fmt(P.setAside || 0) + " set aside for the college to confirm."],
+          ["Finished when", "every Active program in its college’s current catalog has a complete record: " + fmt(P.target) + ", the " + fmt(P.active) + " Active programs minus the " + fmt(P.setAside || 0) + " set aside for the college to confirm" + (P.tail ? " and the tail of " + fmt(P.tail) + " set aside on December 13, 2026" : "") + "."],
           ["Scale", fmt(P.active) + " Active programs at " + fmt(Cl.collected) + " colleges."]],
         stages: {
           Collect: [

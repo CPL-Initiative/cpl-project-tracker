@@ -125,8 +125,16 @@ with tempfile.TemporaryDirectory() as d:
     check("--headline records today's pair once; a second stamp the same day replaces it",
           rc == 0 and len(today) == 1 and today[0] == dict({"day": s["written_at"][:10], "active": 20282, "complete": 22, "colleges": 6},
                                     **({"gaps_noted": M.census_gaps_noted()} if M.census_gaps_noted() is not None else {}),
-                                    **({"set_aside": M.census_set_aside()} if M.census_set_aside() is not None else {}))
+                                    **({"set_aside": M.census_set_aside()} if M.census_set_aside() is not None else {}),
+                                    **({"tail": M.census_tail()} if M.census_tail() is not None else {}))
           and len(s["headline"]) in (before, before + 1), s["headline"])
+    # The tail (Sam, 2026-12-13): the census's gap rides on the headline day, and a row whose parts pass active fails.
+    check("the headline day carries the census's tail, a whole number, the census's gap",
+          M.census_tail() is None or today[0].get("tail") == M.census_tail())
+    bad = json.loads(json.dumps(s))
+    bad["headline"][-1].update(active=100, complete=60, gaps_noted=30, tail=20)
+    check("complete plus gaps_noted plus tail cannot exceed active",
+          any("tail cannot exceed active" in e for e in M.faults(bad)), M.faults(bad)[:2])
     check("--headline keeps the earlier days, oldest first",
           s["headline"][0]["day"] == "2026-10-08" and [e["day"] for e in s["headline"]] == sorted(e["day"] for e in s["headline"]), s["headline"])
 

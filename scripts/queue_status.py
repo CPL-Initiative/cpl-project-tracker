@@ -241,6 +241,12 @@ def faults(q, root=ROOT, parts=None):
             need(isinstance(g, int) and not isinstance(g, bool) and g >= 0, w + ".gaps_noted must be a whole number")
             if isinstance(g, int) and isinstance(e.get("complete"), int) and isinstance(e.get("active"), int):
                 need(e["complete"] + g <= e["active"], w + ": complete plus gaps_noted cannot exceed active")
+        if "tail" in e:
+            t = e.get("tail")
+            need(isinstance(t, int) and not isinstance(t, bool) and t >= 0, w + ".tail must be a whole number")
+            if isinstance(t, int) and isinstance(e.get("complete"), int) and isinstance(e.get("active"), int):
+                need(e["complete"] + (e.get("gaps_noted") if isinstance(e.get("gaps_noted"), int) else 0) + t <= e["active"],
+                     w + ": complete plus gaps_noted plus tail cannot exceed active")
         if "counting_change" in e:
             # A day whose collected count moved because a counting rule changed (Sam, 2026-11-30): the ETA marks it and
             # leaves its collected rise out of the 7-day pace. The words say what changed.
@@ -410,7 +416,21 @@ def census_set_aside(path=CENSUS):
     return n if isinstance(n, int) and not isinstance(n, bool) else None
 
 
-def add_headline(hist, day, active, complete, colleges, gaps_noted=None, set_aside=None):
+def census_tail(path=CENSUS):
+    """The census's gap: the Active programs it still lists with a cause (no course list in the state's file, no page
+    found), which Sam's Dec 13, 2026 re-plan sets aside from the Collect target as the tail
+    (r-collect-tail-set-aside-sam-2026-12-13; docs/rulings_sources/2026-12-13-collect-replan.md). None when the file
+    holds no live count."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            c = json.load(f)
+    except (OSError, ValueError):
+        return None
+    n = c.get("gap")
+    return n if c.get("basis") == "live" and isinstance(n, int) and not isinstance(n, bool) else None
+
+
+def add_headline(hist, day, active, complete, colleges, gaps_noted=None, set_aside=None, tail=None):
     """hist with day's entry set to the pair: replaced when the day is already there. gaps_noted is the census's
     collected-with-gaps count, which the Collections ETA counts as collected (Sam, 2026-11-28,
     r-eta-gaps-noted-count-collected-sam-2026-11-28)."""
@@ -422,6 +442,9 @@ def add_headline(hist, day, active, complete, colleges, gaps_noted=None, set_asi
     # The programs set aside, college to confirm, leave the Programs card's target (commons_program_records.js).
     if set_aside is not None:
         row["set_aside"] = set_aside
+    # The tail, set aside from the target and counted beside it (Sam, 2026-12-13; commons_program_records.js).
+    if tail is not None:
+        row["tail"] = tail
     # A counting-change mark is a person's or a session's word on the day; a rerun of the day keeps it.
     if old and old[0].get("counting_change"):
         row["counting_change"] = old[0]["counting_change"]
@@ -447,7 +470,8 @@ def census_headline(hist, path=CENSUS):
     colleges = prior[-1].get("colleges") if prior else None
     if not isinstance(colleges, int):
         return None
-    return add_headline(hist, at, uni, ok, colleges, gaps_noted=census_gaps_noted(path), set_aside=census_set_aside(path))
+    return add_headline(hist, at, uni, ok, colleges, gaps_noted=census_gaps_noted(path), set_aside=census_set_aside(path),
+                        tail=census_tail(path))
 
 
 def now_iso():
@@ -490,7 +514,7 @@ def main(argv=None):
         if a.headline:
             g = a.gaps_noted if a.gaps_noted is not None else census_gaps_noted()
             q["headline"] = add_headline(q.get("headline"), q["written_at"][:10], *a.headline, gaps_noted=g,
-                                         set_aside=census_set_aside())
+                                         set_aside=census_set_aside(), tail=census_tail())
     if a.headline_from_census:
         h = census_headline(q.get("headline"))
         if h is None:

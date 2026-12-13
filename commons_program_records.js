@@ -33,7 +33,15 @@
   /* The target is the Active programs less those set aside, college to confirm (Sam, 2026-12-09, 5:31 PM PT,
      r-set-aside-not-in-catalog-ad-sam-2026-12-09, #4478): each headline day carries the gap census's set_aside count
      (scripts/queue_status.py --headline-from-census). It replaces the typed estimate of COCI-only programs; a day written
-     before the census held that block reads 0. */
+     before the census held that block reads 0.
+     The tail (Sam, 2026-12-13, r-collect-tail-set-aside-sam-2026-12-13; docs/rulings_sources/2026-12-13-collect-replan.md:
+     the Collect headline target re-based to the share "collected with gaps noted and the tail set aside"; his figure
+     is in the source and is not repeated here): each headline day
+     from Dec 13 carries the census's gap as `tail` (the Active programs it still lists: no course list in the state's
+     file, no page found). The tail leaves the target and is counted beside it; `share` is collected over Active
+     programs, computed, never typed. A day written before Dec 13 holds no tail and keeps its own target.
+     TAIL_SET_ASIDE false puts the Dec 9 target back. */
+  var TAIL_SET_ASIDE = true;
 
   function dnum(s) { var p = String(s).slice(0, 10).split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000; }
 
@@ -42,7 +50,8 @@
     return ((PR && PR.headline) || []).filter(function (r) { return r && r.day && typeof r.complete === "number"; })
       .map(function (r) { var g = typeof r.gaps_noted === "number" ? r.gaps_noted : 0;
         return { n: dnum(r.day), day: String(r.day).slice(0, 10), active: r.active, complete: r.complete,
-          gapsNoted: g, collected: r.complete + g, setAside: typeof r.set_aside === "number" && r.set_aside > 0 ? r.set_aside : 0, countingChange: typeof r.counting_change === "string" && r.counting_change ? r.counting_change : "" }; })
+          gapsNoted: g, collected: r.complete + g, setAside: typeof r.set_aside === "number" && r.set_aside > 0 ? r.set_aside : 0,
+          tail: typeof r.tail === "number" && r.tail > 0 ? r.tail : 0, countingChange: typeof r.counting_change === "string" && r.counting_change ? r.counting_change : "" }; })
       .sort(function (a, b) { return a.n - b.n; });
   }
 
@@ -89,12 +98,14 @@
     var W = windows(by, lastN), d7 = W.fromN, d14 = W.prevFromN;
     var complete = last.complete, active = last.active;
     var gapsNoted = last.gapsNoted, collected = complete + gapsNoted;
-    var setAside = last.setAside, target = active - setAside, left = Math.max(0, target - collected);
+    var setAside = last.setAside, tail = TAIL_SET_ASIDE ? last.tail : 0;
+    var target = Math.max(0, active - setAside - tail), left = Math.max(0, target - collected);
     var gain = W.gain, span = W.span, prevGain = W.prevGain, prevSpan = W.prevSpan, pace = W.pace, prevPace = W.prevPace;
     var exact = left <= 0 ? 0 : pace > 0 ? left / pace : null;
     return {
       lastN: lastN, day: last.day, written: (PR && PR.written_at) || "",
-      complete: complete, gapsNoted: gapsNoted, collected: collected, active: active, setAside: setAside, target: target, left: left,
+      complete: complete, gapsNoted: gapsNoted, collected: collected, active: active, setAside: setAside, tail: tail,
+      share: active > 0 ? collected / active : null, target: target, left: left,
       unit: "collected", days: D,
       countingChanges: D.filter(function (d) { return d.countingChange && d7 != null && d.n > d7 && d.n <= lastN; }).length,
       gain: gain, span: span, pace: pace, fromN: d7,
