@@ -113,6 +113,7 @@ LABEL_MISS = 20              # the page's label misses the title or award: renam
 TEXT_TRUNCATED = 0.9         # conversion 10: the read's text reached the reader's cap
 TEXT_CAP = 16000             # kb/_program_requirements_pilot.py TEXT_CAP (tests pin the two together)
 SAMPLE_FLOOR = 0.5           # conversion 13: a measure on fewer programs than its old minimum keeps at least half
+SIBLING_SPLIT = "sibling_section_split"   # kb/_program_requirements_college.py sibling_sections() (S803n, #4726)
 UNMEASURED = 50              # a measure the capture could not take (none tested): half confidence, never a skip
 
 FLAG_WORDS = {
@@ -125,6 +126,8 @@ FLAG_WORDS = {
                           "before it would look a program up.",
     "small_sample": "A measure behind this record was taken on fewer programs than it once required, so it counts "
                     "for less.",
+    SIBLING_SPLIT: "The program shares its catalog page with a sister program, and this record was read from the "
+                   "page's own section for it alone, so the page split caps its bar.",
     "low_page_coverage": "The page names the program's title and award but prints under half of the courses the "
                          "state lists for it.",
     "places_none_of_list": "The page is the program's own by its title and award, and it prints none of the courses "
@@ -554,10 +557,24 @@ def assess(filed: dict | None, src: dict | None = None, lookup: dict | None = No
                 discounts["self_test_sample"] = d
         if any(k.endswith("_sample") for k in discounts):
             flags.append(flag("small_sample"))
+    apply_sibling_split(factors, flags, src)
     # The blocked-120 catalog check (Sam, 2026-11-28; kb/_catalog_check_round.py): college is the slug.
     apply_catalog_check(factors, flags, catalog_check_of(college, filed.get("control_number")
                                                           or (src or {}).get("control_number")))
     return with_confirm({BAR: bar_of(factors, discounts), FLAGS: flags, "refused": None}, confirm)
+
+
+def apply_sibling_split(factors: dict, flags: list, src: dict | None) -> None:
+    """A record read from its own section of a sister's page (source.sibling_section): the flag, and the split's 0-100
+    confidence as a cap on the bar (factor sibling_section), so the census, keep-better and the page tell it from a
+    full-page read."""
+    so = (src or {}).get("source") if isinstance((src or {}).get("source"), dict) else {}
+    ss = so.get("sibling_section") if isinstance(so.get("sibling_section"), dict) else None
+    if not ss:
+        return
+    conf = ss.get("confidence")
+    factors["sibling_section"] = int(conf) if isinstance(conf, (int, float)) else UNMEASURED
+    flags.append(flag(SIBLING_SPLIT))
 
 
 def bar_of(factors: dict, discounts: dict | None = None) -> dict:
@@ -623,6 +640,7 @@ def from_checks(checks: dict | None, filed: dict | None = None, src: dict | None
             flags.append(flag("list_incomplete"))
     if c.get("invented") is False:
         flags.append(flag("course_added"))
+    apply_sibling_split(factors, flags, src)
     apply_catalog_check(factors, flags, catalog_check_of(college, (filed or {}).get("control_number")
                                                           or (src or {}).get("control_number")))
     return with_confirm({BAR: bar_of(factors), FLAGS: flags, "refused": None}, confirm)

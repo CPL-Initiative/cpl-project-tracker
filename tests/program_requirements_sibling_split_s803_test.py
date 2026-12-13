@@ -12,10 +12,13 @@ the first page it lost that heads a section of its own, read from that section a
     the sisters share), a heading a holder reads, or a section that runs into the next sister's;
   * a page printing one list all sisters share is split anyway.
 
-Mutations this file turns red: dropping the `g.get("best")` guard in sibling_sections() (a holder that also lost a
-page is re-read: the self-recall's wrong count rises); dropping the two-award check in sibling_section() (the "AA or
-AS" fixture splits); ending a section at the text's end instead of the next sister heading (the A.S. codes ride into
-the certificate's section). Pure stdlib, no network. Run from repo root.
+Mutations this file turns red (each run against the module, #4726): dropping the `g.get("best")` guard in
+sibling_sections() (the self-recall through assign() reports wrongs); dropping the inside-a-holder filter or the award
+check on a control-number anchor (xref2; the award line); dropping award_line_at() from a section's boundary
+(unlisted_after); dropping the bare AS/AA reading (as_or_coa, as_slash_coa); dropping the `heading in used` check or
+the "names more fully" check; dropping apply_sibling_split() in the confidence bar; writing sibling_sections with the
+switch off; counting a split sister as the page's holder in sibling_held() or ncl_own(); and keeping a split whose
+holder moved (drop_orphan_splits()). Pure stdlib, no network. Run from repo root.
 """
 import copy
 import json
@@ -126,111 +129,206 @@ check(one["10002"]["best"] is None and one["10001"] == assign([acct_as, coa_wide
       "a page with one list and no sister heading splits nothing")
 
 # ── a control number anchors a section where no heading names the award ───────────────────────────────────────────
-CN_TEXT = ("Accounting, Associate in Science Degree\nProgram 10001\nACCT 101\nACCT 102\nACCT 103\nACCT 104\nBUS 100\n"
-           "Bookkeeping track\nProgram 10004\nACCT 101\nACCT 110\nACCT 111\nTotal 9 units\n")
+CN_TEXT = ("Program 10004\nBookkeeping\nACCT 101\nACCT 110\nACCT 111\nTotal 9 units\n"
+           "Accounting, Associate in Science Degree\nProgram 10001\nACCT 101\nACCT 102\nACCT 103\nACCT 104\nBUS 100\n")
 CNP = page(START + "accounting-as-6/", "Accounting, A.S.", CN_TEXT)
 book = {"control_number": "10004", "title": "Bookkeeping", "award": "Noncredit program",
         "closed_list": codes("ACCT 101", "ACCT 110", "ACCT 111")}
 cnr = assign([acct_as, book], [CNP])
 bb = (cnr.get("10004") or {}).get("best")
 check(bb is not None and bb["sibling_section"]["anchor"] == "control_number" and "BUS 100" not in bb["text"]
-      and bb["text"].startswith("Program 10004") and bb["sibling_section"]["confidence"] == 70,
-      "a section found by its control number reads from that number to the end, never the holder's courses")
+      and "ACCT 102" not in bb["text"] and bb["text"].startswith("Program 10004")
+      and bb["sibling_section"]["confidence"] == 70 and bb["sibling_section"]["foreign_codes"] == 0,
+      "a section found by its control number runs to the holder's heading, never into the holder's courses")
 
-# ── self-recall over the committed captures: every filed program keeps its page and window ───────────────────────
+
+def refused(out, cn, words):
+    return out[cn]["best"] is None and any(words in r["why"] for r in out[cn].get("sibling_refused") or [])
+
+
+# finding 1 (#4726, xref2): a control number printed inside the holder's section is a cross-reference, never a section
+XREF = page(START + "accounting-as-7/", "Accounting, A.S.",
+            "Accounting, Associate in Science Degree\nACCT 102\nACCT 103\nStudents may also earn Bookkeeping (10004)\n"
+            "ACCT 101\nACCT 110\nACCT 111\nACCT 104\nBUS 100\nTotal\n")
+check(refused(assign([acct_as, book], [XREF]), "10004", "inside a holder's section"),
+      "a control number inside the holder's section is refused (xref2)")
+# finding 1: the control-number line passes the award check too
+XAW = page(START + "accounting-as-8/", "Accounting, A.S.",
+           "Bookkeeping Certificate of Achievement 10004\nACCT 101\nACCT 110\nACCT 111\n" + AS_TEXT)
+check(refused(assign([acct_as, book], [XAW]), "10004", "names another award"),
+      "a control-number line naming another award than the program's is refused")
+
+# finding 2 (unlisted_after): a section ends at any short award line, listed or not
+UNL = page(START + "accounting-as-9/", "Accounting, A.S.", AS_TEXT + COA_TEXT +
+           "Accounting Clerk, Certificate of Accomplishment\nACCT 120 Clerk\nACCT 121 Office\nBUS 130 Excel\n")
+ub = assign([acct_as, acct_coa], [UNL])["10002"]["best"]
+check(ub is not None and "ACCT 120" not in ub["text"] and "Accomplishment" not in ub["text"]
+      and ub["sibling_section"]["foreign_codes"] == 0,
+      "a section stops at an award heading the state does not list (unlisted_after)")
+
+# finding 3 (as_or_coa): a bare AS beside the certificate is a second award
+for name, txt in (("as_or_coa", "Accounting\nAS or Certificate of Achievement\n"),
+                  ("as_slash_coa", "Accounting AS/Certificate of Achievement\n"),
+                  ("a.s._or_coa", "Accounting A.S. or Certificate of Achievement\n")):
+    pg = page(START + name + "/", "Accounting, A.S.", AS_TEXT + txt + "ACCT 101\nACCT 102\nACCT 110\nACCT 111\n")
+    check(refused(assign([acct_as, acct_coa], [pg]), "10002", "names another award"),
+          "a heading naming the A.S. beside the certificate is refused (%s)" % name)
+check(C._heading_kinds(["ENGLISH AS A SECOND LANGUAGE"]) == set(),
+      "a bare AS on a line set in capitals is a word, not an award")
+
+# finding 4: a heading a sister already reads is taken; a heading another program names more fully is its
+acct_coa2 = dict(acct_coa, control_number="10008")
+two = assign([acct_as, acct_coa, acct_coa2], [SHARED])
+check(two["10002"]["best"] is not None and refused(two, "10008", "is taken"),
+      "two records of one certificate: the first splits, the second finds its heading taken")
+tech = {"control_number": "10005", "title": "Accounting Technician", "award": acct_coa["award"],
+        "closed_list": codes("ACCT 101", "ACCT 130", "ACCT 131", "ACCT 132")}
+MISS = page(START + "accounting-as-10/", "Accounting, A.S.", AS_TEXT +
+            "Accounting Technician, Certificate of Achievement\nACCT 101\nACCT 102\nACCT 110\nACCT 111\nACCT 130\n")
+check(refused(assign([acct_as, acct_coa, tech], [MISS]), "10002", "more fully"),
+      "a certificate never takes the heading of a longer-titled sister (oneword_missing)")
+
+# finding 5: the confidence bar reads the flag and caps the bar at the split's confidence
+import _program_confidence_bar as B  # noqa: E402
+filed = {"control_number": "10002", "record": {"blocks": [], "program": {}},
+         "score": {"coverage": {"pass": True, "placed": 4, "listed": 4}, "invented": {"pass": True},
+                   "arithmetic": {"pass": True, "status": "equal"}}}
+src = {"control_number": "10002", "title": "Accounting", "award": acct_coa["award"], "method": "sitemap_page",
+       "coverage": 1.0, "source": {"url": SHARED["url"], "title": "Accounting, A.S.", "h1": "Accounting, A.S.",
+                                   "label": coa["label"], "sibling_section": coa["sibling_section"]}}
+res = B.assess(filed, src)
+plain = B.assess(filed, dict(src, source={k: v for k, v in src["source"].items() if k != "sibling_section"}))
+check(B.SIBLING_SPLIT in [f["code"] for f in res[B.FLAGS]] and res[B.BAR]["factors"].get("sibling_section") == 80
+      and res[B.BAR]["value"] is not None and res[B.BAR]["value"] <= 80
+      and B.SIBLING_SPLIT not in [f["code"] for f in plain[B.FLAGS]],
+      "a split record shows sibling_section_split and its bar is capped at 80; a full-page read shows neither")
+fc = B.from_checks({"coverage": True, "invented": True, "arithmetic": "equal"}, None, src)
+check(fc is not None and B.SIBLING_SPLIT in [f["code"] for f in fc[B.FLAGS]],
+      "a live row with no bar yet reads the flag from its source too")
+
+# finding 6: with the switch off the capture account files no sibling key
+import contextlib  # noqa: E402
+import io  # noqa: E402
+import tempfile  # noqa: E402
+def account(on):
+    os.environ[C.SIBLING_SPLIT_ENV] = "1" if on else "0"
+    d = tempfile.mkdtemp()
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            C.finish_capture("No Such College For This Test", d, [], {}, 0.0)
+        with open(os.path.join(d, "capture.json")) as f:
+            return json.load(f)
+    finally:
+        os.environ.pop(C.SIBLING_SPLIT_ENV, None)
+check("sibling_sections" not in account(False) and "sibling_sections" in account(True),
+      "SIBLING_SECTION_SPLIT=0 writes the capture account without a sibling_sections key")
+
+# finding 7: the page's one holder is the program the competition gave it; a move of the holder drops the sister
+held, beside = C.sibling_held(on)
+key = C._page_key(SHARED["url"])
+check(held.get(key) == "10001" and beside.get(key) == ["10002"],
+      "the held map names the holder alone and records the split sister beside it")
+moved = dict(on, **{"10001": {"best": dict(on["10001"]["best"], url=START + "elsewhere/", group=START + "elsewhere/")}})
+dropped = C.drop_orphan_splits(moved)
+check(dropped["10002"]["best"] is None and "moved off" in dropped["10002"]["sibling_refused"][0]["why"]
+      and C.drop_orphan_splits(on)["10002"]["best"] is not None,
+      "a pin that moves the holder drops its sister's split; a holder in place keeps it")
+recs = [C.source_record("X", dict(acct_as, shape="degree", status="Active", load_id="a"), reg, on["10001"]["best"],
+                        "sitemap_page"), rec]
+check(list(C.ncl_own(recs)) == ["10001"] and C.yielded_sisters(recs, {"10001": "20000"}) == [(1, "10001")]
+      and C.yielded_sisters(recs, {}) == [],
+      "the yield sees the holder alone, and a holder's yield takes its split sister with it")
+
+# ── self-recall over the committed captures, through assign() and its competition ──────────────────────────────────
+# Every college with page_claimed programs: its lost pages, rebuilt from the filed labels (address, title, h1) with
+# each program's own heading and its filed codes, the claimed programs' lists made up so a holder's codes can be
+# told from theirs. assign() runs with the split off and on, in three layouts (the holder's section before, between
+# and after its claimants). The oracle is the filed capture: a holder the split-off run gives its filed page is right
+# when the split-on run gives the same page and the same filed window, and wrong otherwise.
 KIND_WORDS = {"as": "Associate in Science Degree", "aa": "Associate in Arts Degree",
               "adt": "Associate in Science Degree for Transfer", "coa": "Certificate of Achievement",
               "noncredit": "Noncredit Certificate of Completion"}
-right = wrong = splits = leaks = colleges = 0
-base = C.COLLEGE_DIR
-for slug in sorted(os.listdir(base)):
+
+
+def spaced(code):
+    return code[:-3] + " " + code[-3:] if code[-3:].isdigit() and not code[-4:-3].isdigit() else code
+
+
+def heading_of(title, award, line=None):
+    """The heading's lines: a filed section_line longer than one heading line was read over two adjacent lines
+    (section_match joins them with a space), so it is printed as two again."""
+    line = line or "%s, %s" % (title, KIND_WORDS.get(P.award_kind(award), award))
+    if len(line) <= C.SECTION_LINE:
+        return [line]
+    cut = min((i for i, ch in enumerate(line) if ch == " "), key=lambda i: abs(i - len(line) // 2))
+    return [line[:cut], line[cut + 1:]]
+
+
+right = wrong = unreproduced = splits = leaks = colleges = 0
+wrong_cases = []
+for slug in sorted(os.listdir(C.COLLEGE_DIR)):
     try:
-        with open(os.path.join(base, slug, "sources.json")) as f:
+        with open(os.path.join(C.COLLEGE_DIR, slug, "sources.json")) as f:
             srcs = json.load(f)
-        with open(os.path.join(base, slug, "capture.json")) as f:
+        with open(os.path.join(C.COLLEGE_DIR, slug, "capture.json")) as f:
             cap = json.load(f)
     except (OSError, ValueError):
         continue
     claimed = [e for e in cap.get("page_claimed") or [] if e.get("pages")]
-    filed = [s for s in srcs if (s.get("source") or {}).get("url") and s.get("method") != "page_claimed"]
-    if not filed:
+    lost_any = sorted({u for e in claimed for u in e["pages"]})
+    holders = [s for s in srcs if (s.get("source") or {}).get("url") in lost_any and s.get("codes_found")]
+    if not claimed or not holders:
         continue
     colleges += 1
-    lost_any = sorted({u for e in claimed for u in e["pages"]})
-    on_page: dict = {}
-    for s in filed:
+    on_page = {}
+    for s in holders:
         on_page.setdefault(s["source"]["url"], []).append(s)
-    everyone, given, ranked, fake = [], {}, {}, {}
-    for i, e in enumerate(claimed):
-        fake[e["control_number"]] = codes(*("ZQ%s %d" % (chr(65 + i % 26) + chr(65 + i // 26 % 26), 100 + k)
-                                            for k in range(4)))
-    texts: dict = {}
-    for url in set(on_page) | set(lost_any):
-        parts = []
-        holders = on_page.get(url, [])
-        for s in holders[:1]:
-            parts.append((s["source"]["label"] or {}).get("section_line") or "%s, %s" % (
-                s["title"], KIND_WORDS.get(P.award_kind(s["award"]), s["award"])))
-            parts += [c[:-3] + " " + c[-3:] if c[-3:].isdigit() else c for c in s.get("codes_found") or []]
+    fake = {e["control_number"]: codes(*("ZQ%s %d" % (chr(65 + i % 26) + chr(65 + i // 26 % 26), 100 + k)
+                                         for k in range(4))) for i, e in enumerate(claimed)}
+    progs = [{"control_number": s["control_number"], "title": s["title"], "award": s["award"],
+              "closed_list": codes(*s["codes_found"])} for s in holders]
+    progs += [{"control_number": e["control_number"], "title": e["title"], "award": e["award"],
+               "closed_list": fake[e["control_number"]]} for e in claimed]
+    for layout in range(3):
+        pages = []
+        for url in lost_any:
+            hs = [heading_of(s["title"], s["award"], (s["source"].get("label") or {}).get("section_line"))
+                  + [spaced(c) for c in s["codes_found"]] for s in on_page.get(url, [])]
+            cs = [heading_of(e["title"], e["award"]) + [c["code"] for c in fake[e["control_number"]]]
+                  for e in claimed if url in e["pages"]]
+            blocks = (hs + cs if layout == 0 else cs + hs if layout == 1 else
+                      cs[:1] + hs + cs[1:] if len(cs) > 1 else hs[:1] + cs + hs[1:])
+            lab = (on_page.get(url) or [{}])[0].get("source") or {}
+            pages.append(page(url, lab.get("h1") or "", "\n".join(ln for b in blocks for ln in b)))
+            pages[-1]["title"] = pages[-1]["got"]["title"] = lab.get("title") or ""
+        off = assign(progs, pages, on=False)
+        on_ = assign(progs, pages, on=True)
+        for s in holders:
+            cn = s["control_number"]
+            b_off = off[cn]["best"]
+            if not b_off or b_off["url"] != s["source"]["url"]:
+                unreproduced += 1
+                continue
+            b_on = on_[cn]["best"]
+            if b_on and b_on["url"] == b_off["url"] and P.text_window(b_on["text"], b_on["found"]) == \
+                    P.text_window(b_off["text"], b_off["found"]) and not b_on.get("sibling_section") \
+                    and not on_[cn].get("sibling_refused"):
+                right += 1
+            else:
+                wrong += 1
+                wrong_cases.append((slug, cn, layout))
         for e in claimed:
-            if url in e["pages"]:
-                parts.append("%s, %s" % (e["title"], KIND_WORDS.get(P.award_kind(e["award"]), e["award"])))
-                parts += [c["code"] for c in fake[e["control_number"]]]
-        for s in holders[1:]:
-            parts.append((s["source"]["label"] or {}).get("section_line") or "%s, %s" % (
-                s["title"], KIND_WORDS.get(P.award_kind(s["award"]), s["award"])))
-            parts += [c[:-3] + " " + c[-3:] if c[-3:].isdigit() else c for c in s.get("codes_found") or []]
-        texts[url] = "\n".join(parts)
-    for s in filed:
-        cn = s["control_number"]
-        best = {"url": s["source"]["url"], "group": s["source"]["url"], "label": s["source"]["label"] or {},
-                "text": texts[s["source"]["url"]], "found": {c: [0] for c in s.get("codes_found") or []},
-                "coverage": s.get("coverage") or 0.0, "got": {}}
-        # adversarial: a holder that also lost two pages a sister lost at its college keeps its own
-        given[cn] = {"best": best, "lost": [u for u in lost_any if u != best["url"]][:2]}
-        everyone.append({"control_number": cn, "title": s["title"], "award": s["award"], "closed_list": []})
-    for s in filed:
-        # the holder's own candidate on each page it "lost", so a pass that re-reads a holder has one to read
-        cn = s["control_number"]
-        hold = {"control_number": cn, "title": s["title"], "award": s["award"],
-                "closed_list": codes(*(s.get("codes_found") or []))}
-        ranked[cn] = []
-        for url in given[cn]["lost"]:
-            found = P.find_codes(texts[url], hold["closed_list"])
-            ranked[cn].append(C.candidate_entry(page(url, "", texts[url]), hold, texts[url], found, "innerText",
-                                                P.coverage(found, hold["closed_list"])))
-    for e in claimed:
-        cn = e["control_number"]
-        prog = {"control_number": cn, "title": e["title"], "award": e["award"], "closed_list": fake[cn]}
-        everyone.append(prog)
-        cands = []
-        for url in e["pages"]:
-            pg = page(url, "", texts[url])
-            found = P.find_codes(texts[url], prog["closed_list"])
-            cands.append(C.candidate_entry(pg, prog, texts[url], found, "innerText", P.coverage(found, fake[cn])))
-        ranked[cn] = cands
-        given[cn] = {"best": None, "lost": list(e["pages"])}
-    oracle = copy.deepcopy({cn: given[cn] for cn in given if given[cn]["best"]})
-    os.environ[C.SIBLING_SPLIT_ENV] = "1"
-    out = C.sibling_sections(given, ranked, everyone)
-    os.environ.pop(C.SIBLING_SPLIT_ENV, None)
-    for cn, was in oracle.items():
-        now = out[cn]
-        if now == was and now["best"]["url"] == next(s for s in filed if s["control_number"] == cn)["source"]["url"]:
-            right += 1
-        else:
-            wrong += 1
-    for e in claimed:
-        b = out[e["control_number"]].get("best")
-        if b:
-            splits += 1
-            theirs = {c for s in on_page.get(b["url"], []) for c in s.get("codes_found") or []}
-            if P.find_codes(b["text"], codes(*sorted(theirs))):
-                leaks += 1
-print("self-recall: %d filed programs at %d colleges keep their page and window, %d do not; %d page_claimed "
-      "programs split on the committed structure, %d read a holder's course" % (right, colleges, wrong, splits, leaks))
-check(right > 3000 and wrong == 0, "every program filed on its own page keeps the same page and window")
-check(splits > 0 and leaks == 0, "the committed structure splits some sisters, and no split reads a holder's course")
+            b = on_[e["control_number"]]["best"]
+            if b and b.get("sibling_section"):
+                splits += 1
+                theirs = {c for s in on_page.get(b["url"], []) for c in s["codes_found"]}
+                if P.find_codes(b["text"], codes(*sorted(theirs))) or b["sibling_section"]["foreign_codes"]:
+                    leaks += 1
+print("self-recall: %d holder reads at %d colleges keep their filed page and window, %d do not %s; %d not reproduced "
+      "by the rebuilt pages; %d claimed programs split, %d read a holder's course"
+      % (right, colleges, wrong, wrong_cases[:5], unreproduced, splits, leaks))
+check(right > 500 and wrong == 0, "every holder keeps its filed page and window with the split on, in every layout")
+check(splits > 0 and leaks == 0, "the rebuilt pages split some sisters, and no split reads a holder's course")
 
 if FAILS:
     print("\n%d failed" % len(FAILS))
