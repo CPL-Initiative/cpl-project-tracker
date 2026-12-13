@@ -517,6 +517,14 @@ College of San Mateo: the four listed programs have no filed record and no live 
 (`only=41970,42023`) priced at $0.21 and ran no extraction, because the capture is partial. Nothing was spent and no
 row changed; neither run was sent again. `claude/s803n-read-san-mateo` holds a preview alone and is not to be landed.
 
+**`main` was red from 12:50Z, and #4715 fixed it.** The merge workflow left #4713 and #4714 alone: `main`'s JS tests
+had failed since `d3a8f9a9` (#4710), lints (5), on `tests/item1_round_test.py` ("item1_hunt_rows_2026-12-02.json
+matches its builder"). #4710 filed Cerro Coso's Dec 13 capture, which `kb/_item1_round.py` reads, and the committed
+file was not rebuilt. **#4715** (`fixes-main`) commits the builder's output for that one file; it merged at about
+14:25Z on a green test. The builder's reorder of `kb/reference/area_hunt_seeds.json` was left out (the test does not
+read it). With #4713's Copper Mountain files in place the builder writes the same file. #4713 and #4714 merge by the
+workflow once `main`'s JS tests run green on #4715's merge; neither had merged when this firing closed.
+
 **Step 6, read live this firing:** Module 3.1 still reads *requested* (last saved 00:25Z Dec 13); the two Nov 12 rows
 read as before. Steps 7, 9 and 10 were not read again.
 
@@ -543,11 +551,15 @@ Folsom Lake's case." `p-reread-leaves-loaded-at-s803n`: "step=reread leaves load
 tonight still sorts by its old date in the rotation's newest-loaded_at read; the rotation row's list of colleges
 captured is the guard." `p-partial-capture-prices-and-extracts-nothing-s803n`: "A read staged from a partial capture
 prices the named programs, runs no extraction and ends green, filing a preview alone (San Mateo 49116775662); read the
-capture's pages_answered against pages_listed before sending a paid read."
+capture's pages_answered against pages_listed before sending a paid read." `p-land-of-a-capture-rebuilds-item1-round-s803n`:
+"A land PR that files a college's capture.json runs python3 kb/_item1_round.py and commits
+kb/reference/item1_hunt_rows_2026-12-02.json when it moves; #4710 did not, and main's lints (5) stayed red from
+12:50Z to #4715 (about 14:25Z Dec 13), holding two cleared PRs."
 
 Mode: single (0 PRs to land, 157 hunt rows due, 5 rotation captures sent). Serving model: not measured: no
-get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0.47 paid reads (Copper Mountain); 13:12-13:50 UTC.
-Collected: 0/5 rows; outline rows 0. Substantive PRs merged: 0 (#4713 is green, cleared and marked ready; the merge workflow lands it). Waiting on COBIx: none. Hunt rows added: 1,
+get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0.47 paid reads (Copper Mountain); 13:12-14:30 UTC.
+Collected: 0/5 rows; outline rows 0. Substantive PRs merged: 1 (#4715, the fix to `main`; #4713 is green, cleared and marked ready, and the merge workflow
+lands it once `main` is green). Waiting on COBIx: none. Hunt rows added: 1,
 updated 3.
 
 Let go: no PR subscription, check-in or artifact watch was taken; the background waits on runs and on #4713's test
