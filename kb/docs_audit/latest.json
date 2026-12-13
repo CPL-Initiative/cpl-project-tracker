@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1696,
-    "bytes": 20007914,
+    "bytes": 20014625,
     "over_budget": 6,
     "handoff_max": 803,
     "always_loaded_files": 1,
@@ -46,12 +46,12 @@
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 573532,
+        "bytes": 574080,
         "over": 1
       },
       "handoff": {
         "files": 752,
-        "bytes": 6270088,
+        "bytes": 6276251,
         "over": 1
       }
     },
@@ -60,9 +60,9 @@
       "vault_heavy_path": 117
     },
     "vault": {
-      "files": 33989,
-      "bytes": 1953887916,
-      "heavy_bytes": 1380750817,
+      "files": 33996,
+      "bytes": 1953957937,
+      "heavy_bytes": 1380799389,
       "heavy_share": 0.707,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
@@ -229,13 +229,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 22491,
+        "bytes": 23039,
         "limit": 20000,
         "lane": "roadmap_lane",
-        "over_by": 2491,
-        "ratio": 1.12
+        "over_by": 3039,
+        "ratio": 1.15
       },
-      "message": "22,491 B is 1.1× the roadmap_lane budget (20,000 B) — candidate for compaction",
+      "message": "23,039 B is 1.2× the roadmap_lane budget (20,000 B) — candidate for compaction",
       "path": "docs/reference/lanes/program-requirements-harvest.md"
     },
     {
@@ -269,10 +269,10 @@
       "fixable": false,
       "path": "kb/program_requirements_college",
       "detail": {
-        "bytes": 164224771,
+        "bytes": 164270835,
         "kind": "dir"
       },
-      "message": "directory totals 164,224,771 B inside the vault"
+      "message": "directory totals 164,270,835 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -409,10 +409,10 @@
       "fixable": false,
       "path": "kb/status/commons_data_programs",
       "detail": {
-        "bytes": 10194377,
+        "bytes": 10196885,
         "kind": "dir"
       },
-      "message": "directory totals 10,194,377 B inside the vault"
+      "message": "directory totals 10,196,885 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
