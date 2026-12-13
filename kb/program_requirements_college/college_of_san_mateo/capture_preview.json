@@ -531,7 +531,7 @@
  },
  "loads": 294,
  "seconds": 1412.6,
- "found": 64,
+ "found": 62,
  "by_method": {
   "catalog_lookup": 2,
   "link_search": 3,
@@ -580,18 +580,8 @@
   "against": "kb/program_requirements_college/college_of_san_mateo",
   "kept": 60,
   "kept_moved": 0,
-  "programs": 4,
+  "programs": 2,
   "list": [
-   {
-    "control_number": "30818",
-    "title": "Mathematics",
-    "award": "A.S. T Degree",
-    "url": "http://catalog.collegeofsanmateo.edu/current/programs/mathematics-as-t.php",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
    {
     "control_number": "41970",
     "title": "International Business",
@@ -611,21 +601,16 @@
     "was_url": null,
     "was_coverage": 0.0,
     "was_method": "not_found"
-   },
-   {
-    "control_number": "42137",
-    "title": "Business Analytics",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "http://catalog.collegeofsanmateo.edu/current/programs/business-analytics-ca.php",
-    "coverage": 0.571,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
    }
   ],
   "held_worse_window": [],
   "held_no_gain": [],
   "held_opens_on_list": [],
+  "only": [
+   "41970",
+   "42023"
+  ],
+  "not_named": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -697,10 +682,6 @@
   "30817": {
    "sha256": "a970b4d0828735c88eadbbc5891f5b5efe01784107c472d8dd5dd11f3fa7abcd",
    "url": "http://catalog.collegeofsanmateo.edu/current/programs/sociology-aa-t.php"
-  },
-  "30818": {
-   "sha256": "73c7b2a6a37ecd2965402acb0536c6af6f23e862728cb89e85c119944a4ff873",
-   "url": "http://catalog.collegeofsanmateo.edu/current/programs/mathematics-as-t.php"
   },
   "31224": {
    "sha256": "7eee06e23e0d395d281759a66d3b5e6edcb370fd09b2574c7dbc0d3e64503d00",
@@ -814,10 +795,6 @@
    "sha256": "df6ec66ca00ed82545fc65e86b9f809a0229d6a7c0e5fa24f3034c0420e46ee4",
    "url": "https://catalog.collegeofsanmateo.edu/current/programs/entrepreneurship-and-small-business-management-ca.php"
   },
-  "42137": {
-   "sha256": "8a4c0cec92d671e7401eb93d68c35cf3dd29e5c00c7df6e4ead936f939f96aac",
-   "url": "http://catalog.collegeofsanmateo.edu/current/programs/business-analytics-ca.php"
-  },
   "42139": {
    "sha256": "439a327e71dec413c579683b45fe108d3710ab5da62b88a24ca830841f62b54b",
    "url": "http://catalog.collegeofsanmateo.edu/current/programs/business-analytics-as.php"
@@ -887,5 +864,14 @@
    "url": "http://catalog.collegeofsanmateo.edu/current/programs/proficiency-in-english-for-academic-and-career-success-peacs-ca.php"
   }
  },
- "run": "49114075630"
+ "refused_staged": [
+  "30818",
+  "42137"
+ ],
+ "staged_from": {
+  "run": "49114075630",
+  "proof": "text sha256 of 64 programs",
+  "pages_loaded": 0
+ },
+ "run": "49116775662"
 }
