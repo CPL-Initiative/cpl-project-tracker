@@ -105,7 +105,7 @@
   "2026-12-06": 0.3,
   "2026-12-08": 4.09,
   "2026-12-09": 0.21,
-  "2026-12-12": 2.72
+  "2026-12-12": 6.2
  },
  "runner_runs": {
   "38322747831": {
@@ -1947,6 +1947,11 @@
    "college": "san_diego_city",
    "usd": 0.31,
    "day": "2026-12-12"
+  },
+  "48968299341": {
+   "college": "allan_hancock",
+   "usd": 3.48,
+   "day": "2026-12-12"
   }
  },
  "runner_since": "2026-11-17",
@@ -1977,9 +1982,9 @@
    "sessions": 5,
    "not_available": 0,
    "tags": {
-    "collection": 256.0,
+    "curation": 136.0,
     "infrastructure": 109.9,
-    "curation": 136.0
+    "collection": 256.0
    },
    "untagged_usd": 0.0,
    "estimate_usd": 288.0
