@@ -136,9 +136,36 @@ def catalog_subject(title):
     return best
 
 
-def course_code(course):
-    """The subject code of a credited course: 'AUTO G160' -> AUTO, 'CIS101' -> CIS."""
+def first_token(course):
+    """The course's first word up to a space or digit: 'AUTO G160' -> AUTO, 'REF A/C 100' -> REF (the reading before
+    Dec 13, 2026; course_codes() keeps it as the fallback)."""
     return re.split(r"[\s\d]", (course or "").strip(), maxsplit=1)[0]
+
+
+def course_code(course):
+    """The local subject code of a credited course, whole (COBIx root-cause fix of Sam's Dec 13, 2026 nosubj rulings):
+    a parenthesized uppercase code when the course names one ('Construction Technology (CNSTR) 110' -> CNSTR), else
+    the course less its trailing number, whitespace collapsed ('REF A/C 100' -> REF A/C, 'SWM TEK102' -> SWM TEK,
+    'DRAFT   062' -> DRAFT, 'AUTO G160' -> AUTO, 'CIS101' -> CIS)."""
+    s = re.sub(r"\s+", " ", (course or "").strip())
+    m = re.search(r"\(([A-Z][A-Z0-9/&-]*)\)\s*[A-Za-z]?\d", s)
+    if m:
+        return m.group(1)
+    # The course number: a last word that starts with a digit or one letter and a digit ('100', 'G160', 'C1000'),
+    # else the digits a code runs into ('TEK102', 'CIS101').
+    s = re.sub(r"\s+[A-Za-z]?\d[A-Za-z0-9.-]*$", "", s)
+    s = re.sub(r"(?<=[A-Za-z/&])\d[A-Za-z0-9.-]*$", "", s).strip()
+    return s or first_token(course)
+
+
+def course_codes(course):
+    """The codes to look up, in order: the whole code, then the first word when it differs (so a code that resolved
+    before the Dec 13 fix still resolves when its longer reading is not in the map)."""
+    out = [course_code(course)]
+    old = first_token(course)
+    if old and old not in out:
+        out.append(old)
+    return out
 
 
 class Reference:
@@ -221,7 +248,11 @@ def decide(title, inp, ref):
             if not course:
                 continue
             named += 1
-            subj, disc = ref.of_code(course_code(course))
+            subj, disc = None, None
+            for code in course_codes(course):
+                subj, disc = ref.of_code(code)
+                if subj or disc:
+                    break
             if subj:
                 votes[subj] += 1
                 colleges.add(college)
