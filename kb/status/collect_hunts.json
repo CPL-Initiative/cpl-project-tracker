@@ -2,15 +2,15 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 316,
-  "frees": 29773,
+  "rows": 319,
+  "frees": 29957,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 11,
-   "courses": 29773,
+   "courses": 29957,
    "credentials": 881,
-   "other": 5115,
+   "other": 6310,
    "programs": 2313
   },
   "kinds": {
@@ -29,6 +29,10 @@
    "programs_source_stale": {
     "rows": 1,
     "frees": 1290
+   },
+   "programs_tool_gap": {
+    "rows": 11,
+    "frees": 1313
    },
    "outline_source_found": {
     "rows": 6,
@@ -78,6 +82,10 @@
     "rows": 1,
     "frees": 189
    },
+   "outline_read_remainder": {
+    "rows": 2,
+    "frees": 186
+   },
    "rechecks_not_run": {
     "rows": 3,
     "frees": 186
@@ -117,10 +125,6 @@
    "pile_mint_course_moves": {
     "rows": 1,
     "frees": 50
-   },
-   "programs_tool_gap": {
-    "rows": 9,
-    "frees": 118
    },
    "programs_filed_not_live": {
     "rows": 3,
@@ -287,10 +291,6 @@
     "frees": 2
    },
    "subject_reader_miss": {
-    "rows": 1,
-    "frees": 2
-   },
-   "outline_read_remainder": {
     "rows": 1,
     "frees": 2
    },
@@ -568,6 +568,36 @@
     "No source"
    ],
    "key": "outline_source|College of the Canyons"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-datamart-gateway-403-s803n",
+   "key": "hunt-programs-datamart-gateway-403-s803n",
+   "kind": "programs_tool_gap",
+   "college": "Statewide",
+   "source": "program-course-fetch.yml on claude/s803n-pcf-sample-test, limit=3, commit=false: runs 49138567529 and 49139864282 (PR #4727)",
+   "reason": "The Program Course File sample fetched two colleges from the CCCCO Data Mart (datamart.cccco.edu/Courses/College_MCF.aspx), then the site's Azure Application Gateway answered 403 on the fifth fetch (Skyline). The run stopped; nothing was retried and nothing was routed around. The sample's finding stands without more fetches: a fresh file gives a course list to 1 of 150 no_closed_list programs at East Los Angeles and Sierra (East Los Angeles 21183); the rest are absent from the state's file itself or list only retired courses, so a full refresh would unlock about 1% of the 1,189 (an estimate from that sample). Whether the 403 is a rate limit or a rule against automated reads was not determined: outcome not recorded. A bulk export from the Chancellor's Office would be the other road; that is an outside ask and Sam's to make.",
+   "examples": [
+    "run 49139864282: East Los Angeles and Sierra fetched, 403 from the gateway on Skyline",
+    "East Los Angeles 21183: absent in the July 16 file, 9 Active course rows in the fresh file",
+    "Sierra: 65 no_closed_list members, 0 unlocked (56 absent from the file, 9 list only Inactive courses)"
+   ],
+   "owner": "Sam",
+   "frees": {
+    "n": 1189,
+    "what": "no_closed_list programs a refresh was meant to test; about 1% would gain a list"
+   },
+   "leaves_when": "Sam rules whether to ask the Chancellor's Office for the file, or the lever is retired from the census with the sample as its reason",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S803n side session, 2026-12-13 (Sam's Dec 13 re-plan)",
+   "found_on": "2026-12-13",
+   "recheck_on": "2026-12-20"
   },
   {
    "kind": "outline_source",
@@ -1896,14 +1926,14 @@
    "kind": "programs_record_on_sibling_page",
    "college": "Statewide",
    "source": "Each college's committed capture (kb/program_requirements_college/<college>/capture.json, page_claimed) and sources.json (method page_claimed); docs/session_764_handoff.md item 3f",
-   "reason": "Item 4 of the Programs lightning round of 2026-12-02 (Sam \"keep\", 7:23 AM PT): Active programs whose catalog page is shared with a sister program. The reader gives a shared page to the program that names it most fully and files the rest page_claimed, with no record, so they count as not collected. Handoff 764 counted 178 programs at 47 colleges (about 2,840 M-ID links); the committed captures on 2026-12-07 list 249 Active page_claimed programs with no record file at 56 colleges (Orange Coast 19, Saddleback 17, Cerritos 11, Sierra 11), live rows not read. The work: split a shared page into one record per program, each from only its own title-and-award section or its own control number, never a sibling's requirements; a page that cannot be split stays page_claimed with its reason, and pages the split cannot resolve go to Sam as one pin batch.",
+   "reason": "Item 4 of the Programs lightning round of 2026-12-02 (Sam \"keep\", 7:23 AM PT): Active programs whose catalog page is shared with a sister program. The reader gives a shared page to the program that names it most fully and files the rest page_claimed, with no record, so they count as not collected. Handoff 764 counted 178 programs at 47 colleges (about 2,840 M-ID links); the committed captures on 2026-12-07 list 249 Active page_claimed programs with no record file at 56 colleges (Orange Coast 19, Saddleback 17, Cerritos 11, Sierra 11), live rows not read. The work: split a shared page into one record per program, each from only its own title-and-award section or its own control number, never a sibling's requirements; a page that cannot be split stays page_claimed with its reason, and pages the split cannot resolve go to Sam as one pin batch. Update, 2026-12-13 (S803n, the bounded build of Sam's Dec 13 re-plan; draft PR #4726): the heading split is built, reviewed by a second reader (eight findings fixed) and measured on real page text in four free captures (Sierra 49143449692 and 49147572807, Foothill 49143452176, MiraCosta 49143454349): 0 sections taken for 23 refused programs, 0 holder records changed, 0 foreign course codes. Of Sierra's 11: 1 has its own heading that the title check missed (21573), 3 share a heading or a list with a sister award, 7 are never named on the page (the page prints a renamed or 2.0 successor). The census counts 261 page_claimed today. The heading split recovers few; #4726 stays a draft. Next: size the shared-list record (one record per program from the shared list, flagged shares_page_with_sibling with a confidence) on the four captures already filed.",
    "examples": [
     "Grossmont 04992 Media Communications: Cross-Media Journalism and 04993 Audio Production, both A.A., share one page (media-communications-as-cert-achievement); neither has a record",
     "Orange Coast 03963 Display and Visual Presentation A.S. lost its four candidate pages to the fashion styling and fashion media programs; no record",
     "Allan Hancock 45971 and 45972, noncredit Early Childhood Studies programs, share page 28545/28876/31056; neither has a record (19898, named in handoff 764, has since found its own page in capture 47078673351 and waits in item 1's would_extract)"
    ],
    "found_on": "2026-12-07",
-   "recheck_on": "2026-12-12",
+   "recheck_on": "2026-12-20",
    "owner": "COBI (Programs)",
    "frees": {
     "n": 249,
@@ -2094,6 +2124,36 @@
    "rank": null,
    "what_is_unreachable": null,
    "note": "suggested owner in the Programs check: Sky fix 4c (routed, not landed)"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-sierra-san-mateo-outline-remainders-s803n",
+   "key": "hunt-courses-sierra-san-mateo-outline-remainders-s803n",
+   "kind": "outline_read_remainder",
+   "college": "Statewide",
+   "source": "Full reads 49139636265 (Sierra College) and 49139639721 (College of San Mateo); loads 49148482011 and 49148335383 (PRs #4731, #4730)",
+   "reason": "Both colleges' outlines are read and live (Sierra 1,446 rows, College of San Mateo 820, at 18:47Z Dec 13). What the reads left: at Sierra, 12 outline pages are empty frames (the page prints the course's title and no outline), 7 wanted course codes have no outline page, and 68 loaded SLO rows carry objectives_unparsed (the page prints objectives in a layout the reader did not parse); at College of San Mateo, 5 outlines filed no SLO (two print no SLO heading, two print no numbered item, one parsed nothing) and 92 wanted course codes have no outline PDF on the articulation pages. The unparsed objectives and the five San Mateo outlines are reader work on the filed pages (--reparse); the empty frames and the missing codes need another source.",
+   "examples": [
+    "Sierra DES 0001, ADVM 0066, MATH 0013: empty frames",
+    "College of San Mateo DANC 390 and DRAF 113: no Student Learning Outcome(s) heading; GEOL 100 and PALN 111: no numbered item",
+    "Sierra: objectives_unparsed on 68 rows"
+   ],
+   "owner": "COBI (Courses)",
+   "frees": {
+    "n": 184,
+    "what": "courses at two colleges with no SLOs or no objectives loaded (19 and 68 at Sierra, 5 and 92 at College of San Mateo)"
+   },
+   "leaves_when": "the reader parses the 68 and the 5 from the filed pages and loads them, and each empty frame and missing code has a source or a named reason",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S803n side session, 2026-12-13 (Sam's Dec 13 re-plan)",
+   "found_on": "2026-12-13",
+   "recheck_on": "2026-12-20"
   },
   {
    "area": "programs",
@@ -5853,6 +5913,36 @@
    "rank": null,
    "what_is_unreachable": null,
    "note": "suggested owner in the Programs check: Sky fix 4f (routed, not landed)"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-commons-tail-rule-off-six-checks-s803n",
+   "key": "hunt-commons-tail-rule-off-six-checks-s803n",
+   "kind": "programs_tool_gap",
+   "college": "Statewide",
+   "source": "PRs #4725 (the rule) and #4730 (the switch off, fixes-main; first opened as #4737), 2026-12-13; census run 49144281712",
+   "reason": "Sam's Dec 13 re-plan sets the tail aside from the Collect headline target. #4725 built it; census run 49144281712 wrote tail 2,090 on the Dec 13 headline day; programs left then read 0 and six page checks that assume programs are left failed on main from 3e8f768d. #4730 set TAIL_SET_ASIDE to false in commons_program_records.js, so the page shows the Dec 9 target again; the census keeps writing the tail and kb/_catalog_coverage.py keeps it beside the programs field. Next: in tests/commons_front.test.js (the Phase 1 date, the two S490 checks, the Collect title's words) and tests/commons_page_clarity.test.js ((3) and (7)), read the target and what is left from CPL_PROGRAM_RECORDS.compute, accept a met target (left 0, the title line 'Programs are at their target'), run them on a rebuilt kb/status/commons.json as lints (2) does, then set the switch to true in one PR.",
+   "examples": [
+    "tests/commons_front.test.js: 'the Collect Phase 1 date is the 7-day pace rule on the committed series' restates left as active - set_aside - complete - gaps_noted",
+    "tests/commons_page_clarity.test.js (T3): 'programs with no round stays on Sam's list' assumes the programs job is listed",
+    "tests/commons_catalog_coverage.test.js (C6) already tests the rule with the switch forced on"
+   ],
+   "owner": "COBI",
+   "frees": {
+    "n": 6,
+    "what": "page checks to update before the tail rule returns"
+   },
+   "leaves_when": "the six checks pass with the switch on against a headline day that carries a tail, and TAIL_SET_ASIDE is true on main",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S803n side session, 2026-12-13 (Sam's Dec 13 re-plan)",
+   "found_on": "2026-12-13",
+   "recheck_on": "2026-12-14"
   },
   {
    "area": "programs",
