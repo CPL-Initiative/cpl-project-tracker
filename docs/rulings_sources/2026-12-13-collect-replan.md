@@ -43,6 +43,7 @@ ruled is not recorded.
 - **What it leaves standing.** No outreach to a college without Sam's explicit OK. The $40 limits. Every block stays
   a hunt row.
 - **Two readings the session made, to revise if wrong.** "Ready to read" is the census's `paid_read` lever: programs
-  whose page a capture already found and no extraction has read. "Refresh everything" names no control on the
-  Commons in this repository (the funding tab has one), so the target is wired into the Commons data that `main`
-  rebuilds after every merge.
+  whose page a capture already found and no extraction has read. "Refresh everything" is read as the Commons' own
+  Refresh (`commons_refresh.js`: the live reads again, then a rebuild of the committed files) with the daily rebuild
+  behind it, so the target lives in the Commons builder (`kb/_catalog_coverage.py`) and in the headline day the
+  census writes (#4725); the funding tab's control of that name is another surface.
