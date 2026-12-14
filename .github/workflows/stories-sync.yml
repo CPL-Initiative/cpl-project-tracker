@@ -8,7 +8,13 @@ name: Stories sync
 # Only a Published row changes a page; a Hidden row, or consent Declined or Withdrawn, takes a story off. The rules:
 # scripts/stories_sync.py. Undo: git revert the commit this run makes. The job runs in `live-counts`
 # (tests/service_key_environment_test.py), which refuses any ref but main, so there is no branch run.
+#
+# Hourly (Sam, 2026-12-14: "yes, schedule the stories sync hourly"), so a Hide or a Publish in the manager reaches the
+# public pages within the hour. A scheduled run is mode=on; a run with no change commits nothing. A push made with
+# GITHUB_TOKEN starts no other workflow, so a run that commits dispatches pages.yml itself (as library-publish does).
 on:
+  schedule:
+    - cron: '23 * * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -29,6 +35,7 @@ jobs:
     environment: live-counts
     permissions:
       contents: write
+      actions: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -39,21 +46,22 @@ jobs:
           python-version: '3.11'
       - run: pip install --quiet pillow==11.0.0
       - name: Preview the sync
-        if: inputs.mode != 'on'
+        if: github.event_name != 'schedule' && inputs.mode != 'on'
         env:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: python3 scripts/stories_sync.py | tee sync.log
       - name: Run the sync
-        if: inputs.mode == 'on'
+        if: github.event_name == 'schedule' || inputs.mode == 'on'
         env:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: python3 scripts/stories_sync.py --write | tee sync.log
       - name: Summary
         if: always()
         run: |
-          { echo '### Stories sync (${{ inputs.mode }})'; echo '```'; cat sync.log 2>/dev/null || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo '### Stories sync (${{ inputs.mode || 'on, hourly' }})'; echo '```'; cat sync.log 2>/dev/null || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Commit the pages and the receipt
-        if: inputs.mode == 'on'
+        id: push
+        if: github.event_name == 'schedule' || inputs.mode == 'on'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -61,8 +69,13 @@ jobs:
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
           git commit -m "Stories sync: cpl_stories to the public story pages (run ${{ github.run_id }})"
           for i in 1 2 3; do
-            if git push origin HEAD:main; then exit 0; fi
+            if git push origin HEAD:main; then echo "pushed=1" >> "$GITHUB_OUTPUT"; exit 0; fi
             git fetch origin main && git rebase origin/main || { git rebase --abort; exit 1; }
             sleep $((i * 5))
           done
           exit 1
+      - name: Deploy Pages
+        if: steps.push.outputs.pushed == '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run pages.yml --ref main

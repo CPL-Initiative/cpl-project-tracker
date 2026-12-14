@@ -88,7 +88,7 @@ def from_row(row, old=None):
         new["unitsNote"] = row["units_note"]
     new["src"] = old.get("src") or "COBI My CPL Stories (cpl_stories), synced %s" % (row.get("updated_at") or "")[:10]
     new["fullName"] = dn
-    for k in ("fit", "pos"):
+    for k in ("fit", "pos", "photoFrom"):
         if k in old:
             new[k] = old[k]
     slug = logo_slug(row.get("college")) if row.get("show_logo") else ""
@@ -128,7 +128,7 @@ def plan(page, rows, photo_on_disk=None, logo_on_disk=None):
             continue
         new = from_row(r, old)
         photo = None
-        if r.get("photo_path"):
+        if r.get("photo_path") and not photo_synced(old, r["photo_path"], k, photo_on_disk):
             # The framing comes off only once the new photo is written (main(): drop_framing), so a failed fetch
             # leaves the old photo with its own framing (COBIx on #4721).
             photo = {"from": "photo_path", "path": r["photo_path"],
@@ -154,12 +154,22 @@ def plan(page, rows, photo_on_disk=None, logo_on_disk=None):
     return out, changes
 
 
-def drop_framing(entries, k):
-    """A written photo takes the page's default framing: the old photo's measured pos and fit come off its entry."""
+def photo_synced(entry, src, k, photo_on_disk):
+    """True when the page already holds the photo `src` names: the entry records it (photoFrom) and photos/<k>.jpg is
+    there. Without it every Published row with an upload re-fetched on every run, so the hourly sync committed and
+    redeployed Pages 24 times a day (COBIx's blocker on #4793)."""
+    return bool(src) and entry.get("photoFrom") == src and photo_on_disk(k)
+
+
+def drop_framing(entries, k, src=None):
+    """A written photo takes the page's default framing: the old photo's measured pos and fit come off its entry, and
+    the entry records the source it came from (photoFrom), so the next run does not fetch it again."""
     for e in entries:
         if e.get("k") == k:
             e.pop("pos", None)
             e.pop("fit", None)
+            if src:
+                e["photoFrom"] = src
 
 
 def drop_logo(entries, k):
@@ -262,7 +272,7 @@ def main(argv):
         try:
             (PHOTOS / ("%s.jpg" % c["k"])).write_bytes(to_jpeg(fetch_photo(c, key)))
             c["photo"]["result"] = "written"
-            drop_framing(new, c["k"])
+            drop_framing(new, c["k"], c["photo"].get("path") or c["photo"].get("url"))
         except Exception as e:  # a story keeps its old photo (or none) rather than failing the whole sync
             c["photo"]["result"] = "failed: %s" % str(e)[:200]
             failed.append(c["k"])
