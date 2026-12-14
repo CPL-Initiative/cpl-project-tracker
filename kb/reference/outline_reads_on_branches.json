@@ -57,6 +57,15 @@
    "slugs": "city_of_san_francisco"
   },
   {
+   "path": "kb/course_outcomes/ccsf/read_49321901121_p1of1.json",
+   "at": "2026-12-14T15:30:36Z",
+   "wanted": 3,
+   "slice": 3,
+   "trial": false,
+   "branch": "claude/slo-ccsf-s808",
+   "slugs": "city_of_san_francisco"
+  },
+  {
    "path": "kb/course_outcomes/clovis/read_48546903287_p1of2.json",
    "at": "2026-12-10T12:51:50Z",
    "wanted": 428,
@@ -91,6 +100,15 @@
    "trial": true,
    "branch": "claude/s791-trial-san-mateo",
    "slugs": "college_of_san_mateo"
+  },
+  {
+   "path": "kb/course_outcomes/cuesta/read_49320820407_p1of1.json",
+   "at": "2026-12-14T15:26:05Z",
+   "wanted": 4,
+   "slice": 4,
+   "trial": false,
+   "branch": "claude/slo-cuesta-s808",
+   "slugs": "cuesta"
   },
   {
    "path": "kb/course_outcomes/trial_48626250658/read.json",

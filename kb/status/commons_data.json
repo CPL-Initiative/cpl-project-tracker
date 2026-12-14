@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-14T15:45:50Z",
+ "written_at": "2026-12-14T15:52:55Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -3768,11 +3768,11 @@
      "platform": "curriqunet"
     },
     "slo_read": {
-     "run": "44252776105",
-     "at": "2026-11-18T08:08:09Z",
+     "run": "49315775018",
+     "at": "2026-12-14T15:08:19Z",
      "system": "curriqunet",
      "source_kind": "course_outline",
-     "file": "kb/course_outcomes/hancockcollege/read_44252776105_p3of3.json"
+     "file": "kb/course_outcomes/hancockcollege/read_49315775018_p1of1.json"
     },
     "plo_programs": 166,
     "ppm_member": null,
