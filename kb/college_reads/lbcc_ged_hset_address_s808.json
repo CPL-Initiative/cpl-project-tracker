@@ -1,0 +1,20 @@
+{
+ "_readme": "S808, 2026-12-14. hunt-courses-lbcc-404-pages: page read 49306487359 showed Long Beach City College's public course list prints its eight HSET courses as GED/HSET 600 to 635, but its printed links stopped at 40 (ADN and ARCHT), so the GED/HSET address was not seen. This read prints only the course list's GED/HSET links, so the outline reader's wanted list can use the address the site uses.",
+ "college": "Long Beach City College",
+ "questions": {
+  "address": "The address the public course list links for each GED/HSET course (600 to 635)."
+ },
+ "keywords": [
+  "GED/HSET 6[0-3][05]\\b"
+ ],
+ "pages": [
+  {
+   "answers": [
+    "address"
+   ],
+   "url": "https://lbcc-public.courseleaf.com/courses/",
+   "links": "(?i)ged|hset|hiset",
+   "links_cap": 20
+  }
+ ]
+}
