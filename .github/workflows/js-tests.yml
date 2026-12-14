@@ -561,6 +561,11 @@ jobs:
       - name: Library replace and restore against Postgres (a new version keeps the old one in versions)
         if: matrix.shard == 4
         run: python3 tests/library_replace_sql_proof.py
+      # The team-only lock (S808; Sam, 2026-12-13): with "Can it go in the Public Library?" No, the database refuses a
+      # listing, publish_target 'public' and a Library Pages url for every writer; the rollback refuses while one reads No.
+      - name: Library team-only lock against Postgres (a No piece is never published)
+        if: matrix.shard == 4
+        run: python3 tests/library_team_only_lock_sql_proof.py
       # Sierra hardening (#4439): the daily quota RPC, its grants, the redaction triggers on both chat tables, the
       # backfill dry run, the retention file's refusal without pg_cron and the rollback, against the same Postgres.
       - name: Sierra chat quota and redaction against Postgres (caps hold, both tables scrubbed, join kept)
