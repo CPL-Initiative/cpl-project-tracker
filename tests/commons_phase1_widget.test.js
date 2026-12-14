@@ -94,9 +94,19 @@ function sidebarRows(x) {
   check("(3) ⭐ the spike never sets the axis", lastBar > 0 ? axMax < vp(lastDay) + lastBar : true, axis);
 
   // (5)
-  check("(5) the Programs ETA is the program-records date, and Need is left over the days to it",
-    stat[8] === new Date(R.doneN * 86400000).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })
-    && stat[5] === fmt(Math.round(R.left / (R.doneN - lastN))) + "/d" && stat[6] === fmt(R.left), stat);
+  /* What is left comes from the one model (CPL_PROGRAM_RECORDS.compute), so the tail rule's switch moves the page and
+     this check together (hunt-commons-tail-rule-off-six-checks-s803n). A met target dates the headline day, reads 0 left
+     and needs no pace (TBA); the same file with the last day's tail removed leaves programs to collect, so Need is
+     checked against the days to the date on every run. */
+  const sd = (n) => new Date(n * 86400000).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+  const etaOk = (st, M, lN) => M.left > 0
+    ? st[8] === sd(M.doneN) && st[5] === fmt(Math.round(M.left / (M.doneN - lN))) + "/d" && st[6] === fmt(M.left)
+    : st[8] === sd(lN) && M.doneN === lN && st[5] === "TBA/d" && st[6] === "0";
+  check("(5) the Programs ETA is the program-records date, and Need is left over the days to it", etaOk(stat, R, lastN), stat);
+  const PRL = JSON.parse(JSON.stringify(PR)); delete PRL.headline[PRL.headline.length - 1].tail;
+  const xl = load({ "kb/status/program-requirements.json": PRL }); await xl.M.boot(); await settle();
+  const RL = xl.w.CPL_PROGRAM_RECORDS.compute(PRL), statL = Array.from(xl.d.querySelectorAll(".cmf-eta .cmf-stat tbody tr")[0].cells).map(txt);
+  check("(5) ⭐ …and with programs left, the ETA is the pace date and Need is left over the days to it", RL.left > 0 && RL.doneN > lastN && etaOk(statL, RL, lastN), statL);
 
   // (4) an ordinary day that collects with a gap: a fixture day after the last, gaps_noted up 40, no counting_change
   const next = new Date((lastN + 1) * 86400000).toISOString().slice(0, 10), lastH = H[lastDay];

@@ -190,7 +190,19 @@ function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: tr
   x = load({ files: { "kb/status/program-requirements.json": PR, "kb/status/commons_history.json": thin } });
   await x.M.boot(); await settle();
   const tba = Array.from(x.d.querySelectorAll(".cmf-eta .cmf-stat td.cmf-eta-cell")).map(txt);
-  check("(3) ⭐ a program window with a count on fewer than 5 of its days reads TBA, never a date", tba[0] === "TBA" && /fewer than 5 days/.test(txt(x.d.querySelector("#cmf-eta-collect .cmf-title1"))), tba.join(" | "));
+  /* What is left comes from the one model (CPL_PROGRAM_RECORDS.compute), so the tail rule's switch moves the page and
+     this check together (hunt-commons-tail-rule-off-six-checks-s803n). A met target (left 0, the tail set aside) says
+     so in place of the window's reason; the cell still reads TBA. The same thin week with the last day's tail removed
+     leaves programs to collect, so the TBA rule's own words are checked on every run, met target or not. */
+  const thinP = x.w.CPL_PROGRAM_RECORDS.compute(PR), title3 = txt(x.d.querySelector("#cmf-eta-collect .cmf-title1"));
+  check("(3) ⭐ a program window with a count on fewer than 5 of its days reads TBA, never a date", tba[0] === "TBA" &&
+    (thinP.left === 0 && thinP.tail ? /Programs are at their target:/.test(title3) : /fewer than 5 days/.test(title3)), tba.join(" | ") + " | left " + thinP.left);
+  const PRleft = JSON.parse(JSON.stringify(PR)); delete PRleft.headline[PRleft.headline.length - 1].tail;
+  x = load({ files: { "kb/status/program-requirements.json": PRleft, "kb/status/commons_history.json": thin } });
+  await x.M.boot(); await settle();
+  const tbaLeft = Array.from(x.d.querySelectorAll(".cmf-eta .cmf-stat td.cmf-eta-cell")).map(txt);
+  check("(3) ⭐ …and with programs left, the thin window reads TBA and names its reason", x.w.CPL_PROGRAM_RECORDS.compute(PRleft).left > 0 && tbaLeft[0] === "TBA" &&
+    /fewer than 5 days/.test(txt(x.d.querySelector("#cmf-eta-collect .cmf-title1"))), tbaLeft.join(" | "));
   // bulk curation counts: a set-aside that shrinks the universe dates a reference no person touched
   const days = []; for (let i = 7; i >= 0; i--) days.push(new Date((L - i) * 86400000).toISOString().slice(0, 10));
   const bulk = { pairs: {} };
@@ -229,7 +241,17 @@ function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: tr
   check("(6) the control is the link blue, underlined, 24px tall", /\.cmf-more \{[^}]*min-height:24px[^}]*color:var\(--cmn-link\)[^}]*text-decoration:underline/.test(SRC));
 
   // ── (7) the charts (Sam's compact widget, 2026-11-29) ──
-  check("(7) ⭐ Collect: programs solid, courses with SLOs thin with diamonds, need dashed, trend dotted, 7-day pace dash-dot", ["path.cmf-l-actual", "path.cmf-l-course", "line.cmf-l-need", "line.cmf-l-trend", "line.cmf-l-pace7"].every((q) => !!x.d.querySelector("#cmf-eta-collect .cmf-plot " + q))
+  /* The need line is the daily pace still needed, so it draws only while programs are left (CPL_PROGRAM_RECORDS.compute);
+     a met target draws none. The committed file with the last day's tail removed leaves programs to collect, so the
+     need line is checked drawn on every run, met target or not. */
+  const left7 = x.w.CPL_PROGRAM_RECORDS.compute(J("kb/status/program-requirements.json")).left;
+  const PR7 = J("kb/status/program-requirements.json"); delete PR7.headline[PR7.headline.length - 1].tail;
+  const y7 = load({ files: { "kb/status/program-requirements.json": PR7, "kb/status/commons_history.json": bulk } });
+  await y7.M.boot(); await settle();
+  check("(7) ⭐ with programs left, the Collect chart draws the dashed need line", y7.w.CPL_PROGRAM_RECORDS.compute(PR7).left > 0 && !!y7.d.querySelector("#cmf-eta-collect .cmf-plot line.cmf-l-need"));
+  check("(7) ⭐ Collect: programs solid, courses with SLOs thin with diamonds, need dashed (while programs are left), trend dotted, 7-day pace dash-dot",
+    ["path.cmf-l-actual", "path.cmf-l-course", "line.cmf-l-trend", "line.cmf-l-pace7"].every((q) => !!x.d.querySelector("#cmf-eta-collect .cmf-plot " + q))
+    && (left7 > 0) === !!x.d.querySelector("#cmf-eta-collect .cmf-plot line.cmf-l-need")
     && /\.cmf-l-need \{[^}]*stroke-dasharray:8 5/.test(SRC) && /\.cmf-l-trend \{[^}]*stroke-dasharray:2 4/.test(SRC) && /\.cmf-l-pace7 \{[^}]*stroke-dasharray:12 3 2 3/.test(SRC));
   const colCol = x.d.getElementById("cmf-eta-collect"), curCol = x.d.getElementById("cmf-eta-curate");
   check("(7) ⭐ no bars in the charts and no folded daily table", !x.d.querySelector(".cmf-eta .cmf-plot-cost, .cmf-eta rect, .cmf-eta details.cmf-tablefold") && colCol.querySelectorAll(".cmf-plot").length === 1 && curCol.querySelectorAll(".cmf-plot").length === 1);

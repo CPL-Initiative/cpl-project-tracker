@@ -9,7 +9,8 @@ table beyond the team phrase and a reviewer sign-in. Adding such a column is a n
 changes with it.
 
 S802 (2026-12-13) adds two columns, photos (additional photos: bucket paths and where each came from) and show_logo
-(the college logo below the story); checks 11-14 hold their shape.
+(the college logo below the story); checks 11-14 hold their shape. S809 (2026-12-14) adds display_order (the order
+the stories appear in); checks 15-17.
 """
 import glob
 import os
@@ -79,6 +80,14 @@ def main():
     check("13: the photos array holds no email address", "photos::text !~*" in s802_sql)
     check("14: the S802 migration has its rollback",
           os.path.exists(s802.replace(".sql", "_rollback.sql")))
+    # S809 (Sam, 2026-12-14): the order the stories appear in, a positive whole number or none.
+    s809 = os.path.join(ROOT, "kb", "migrations", "2026-12-14_s809_cpl_stories_display_order.sql")
+    s809_sql = open(s809, encoding="utf-8").read() if os.path.exists(s809) else ""
+    check("15: display_order is added re-runnably as a nullable integer, no default",
+          "alter table public.cpl_stories add column if not exists display_order integer;" in s809_sql)
+    check("16: display_order is a positive whole number or none",
+          "check (display_order is null or display_order > 0)" in s809_sql)
+    check("17: the S809 migration has its rollback", os.path.exists(s809.replace(".sql", "_rollback.sql")))
     print(f"\n{'FAIL' if failures else 'OK'}: {len(failures)} failure(s)")
     sys.exit(1 if failures else 0)
 
