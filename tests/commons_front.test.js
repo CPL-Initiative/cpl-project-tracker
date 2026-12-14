@@ -105,23 +105,41 @@ const fmt = (n) => Number(n).toLocaleString("en-US");
   const col = (h) => h.complete + (h.gaps_noted || 0), paced = {};
   PR.forEach((h, i) => { paced[dnum(h.day)] = i ? paced[dnum(PR[i - 1].day)] + (h.counting_change ? h.complete - PR[i - 1].complete : col(h) - col(PR[i - 1])) : col(h); });
   let fromN = null; for (let k = lastN - 7; k >= lastN - 14 && fromN == null; k--) if (paced[k] != null) fromN = k;
-  const pace = (paced[lastN] - paced[fromN]) / (lastN - fromN), left = last.active - (last.set_aside || 0) - last.complete - (last.gaps_noted || 0); // gaps noted count as collected (r-eta-gaps-noted-count-collected-sam-2026-11-28); the day's set-aside leaves the target (#4478)
-  const want = longDate(lastN + Math.ceil(left / pace));
+  const pace = (paced[lastN] - paced[fromN]) / (lastN - fromN);
+  /* The target and what is left come from the one model (CPL_PROGRAM_RECORDS.compute), so the tail rule's switch
+     (TAIL_SET_ASIDE, Sam's Dec 13 re-plan) moves the page and these checks together. Gaps noted count as collected
+     (r-eta-gaps-noted-count-collected-sam-2026-11-28); the set-aside (#4478) and, with the switch on, the tail leave the
+     target. A met target (left 0) is a real state: the date is the headline day and the words say so. */
+  const PM = x.w.CPL_PROGRAM_RECORDS.compute(FILES["kb/status/program-requirements.json"]);
+  const target = PM.target, left = PM.left, collected = last.complete + (last.gaps_noted || 0), met = left === 0;
+  const TAIL_ON = /var TAIL_SET_ASIDE = true;/.test(PRG);
+  check("the model's target is Active less the set-aside and, with the switch on, the tail; left is what collected has not reached",
+    target === Math.max(0, last.active - (last.set_aside || 0) - (TAIL_ON ? (last.tail || 0) : 0)) && left === Math.max(0, target - collected) && PM.tail === (TAIL_ON ? (last.tail || 0) : 0),
+    JSON.stringify({ target, left, tail: PM.tail }));
+  const wantN = met ? lastN : lastN + Math.ceil(left / pace), want = longDate(wantN);
   /* Sam's compact Phase 1 Dates widget (2026-11-29, #3998): the dates are the stat table's ETA cells, the one bold. */
   const short = (n) => new Date(n * 86400000).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
   const statRow = (k) => d.querySelectorAll(".cmf-eta .cmf-stat tbody tr")[k];
-  check("⭐ the Collect Phase 1 date is the 7-day pace rule on the committed series (" + want + "), the Programs row's ETA", txt(statRow(0).querySelector("td.cmf-eta-cell")) === short(lastN + Math.ceil(left / pace))
+  check("⭐ the Collect Phase 1 date is the 7-day pace rule on the committed series (" + want + "), the Programs row's ETA", txt(statRow(0).querySelector("td.cmf-eta-cell")) === short(wantN)
     && txt(d.querySelector("#cmf-eta-collect .cmf-title1 .cmf-sr")).indexOf("ETA " + want + ", estimated.") >= 0);
   /* PR C2 (Sam, 2026-12-01): the Programs headline is collected (complete plus gaps noted) of the target, the same
      unit the date's "left" counts, so the two agree by construction: target - collected = left. */
-  const pair = fmt(last.complete + (last.gaps_noted || 0)) + " of " + fmt(last.active - (last.set_aside || 0));
+  const pair = fmt(collected) + " of " + fmt(target);
+  const metWords = "Programs are at their target: " + fmt(collected) + " of " + fmt(last.active) + " Active programs collected";
   check("⭐ S490: the widget and the Programs card agree on what is left", txt(statRow(0)).indexOf(fmt(left)) >= 0
-    && txt(d.querySelector("#cmf-eta-collect .cmf-title1 .cmf-sr")).indexOf("about " + fmt(left) + " Active programs left") >= 0
-    && txt(d.querySelector('.cmf-card[data-key="programs"] .cmf-big')) === pair);
-  check("S490: the Colleges card's programs left to finish is the same target-based figure the date uses", txt(d.querySelector('.cmf-card[data-key="colleges"] .cmf-body')).indexOf("about " + fmt(left) + " Active programs in current catalogs left") >= 0
-    && txt(d.querySelector('.cmf-card[data-key="programs"] .cmf-more-body')).indexOf("about " + fmt(left) + " remain") >= 0);
+    && txt(d.querySelector("#cmf-eta-collect .cmf-title1 .cmf-sr")).indexOf(met && PM.tail ? metWords : "about " + fmt(left) + " Active programs left") >= 0
+    && (!met || !PM.tail || txt(d.querySelector("#cmf-eta-collect .cmf-title1 .cmf-sr")).indexOf("the tail of " + fmt(PM.tail) + " is set aside.") >= 0)
+    && txt(d.querySelector('.cmf-card[data-key="programs"] .cmf-big')) === pair, txt(d.querySelector('.cmf-card[data-key="programs"] .cmf-big')) + " | " + pair);
+  const collegesBody = txt(d.querySelector('.cmf-card[data-key="colleges"] .cmf-body')), moreBody = txt(d.querySelector('.cmf-card[data-key="programs"] .cmf-more-body'));
+  check("S490: the Colleges card's programs left to finish is the same target-based figure the date uses",
+    (met ? collegesBody.indexOf("Programs are at their target: none left to finish" + (PM.tail ? ", the tail of " + fmt(PM.tail) + " set aside" : "") + ".") >= 0 && !/every college still has some/.test(collegesBody)
+      : collegesBody.indexOf("about " + fmt(left) + " Active programs in current catalogs left") >= 0)
+    && moreBody.indexOf("about " + fmt(left) + " remain") >= 0
+    && moreBody.indexOf(fmt(last.active) + " minus the " + fmt(last.set_aside || 0) + " set aside for the college to confirm" + (PM.tail ? " and the tail of " + fmt(PM.tail) : "")) >= 0
+    && moreBody.indexOf(", " + fmt(target) + ". ") >= 0, (collegesBody.match(/Catalog blocked[^]*?\. [^.]*\./) || [""])[0]);
   check("no link opens #credentials, which is no route", !d.querySelector('a[href="#credentials"]') && d.querySelector('.cmf-card[data-key="credentials"] .cmf-links a[href="#exhibits/list"]'));
-  check("the Collect title's words say program records set its date, and the visible title is the name alone", /Set by program records:/.test(txt(d.querySelector("#cmf-eta-collect .cmf-title1 .cmf-sr")))
+  check("the Collect title's words say program records set its date (or that programs are at their target), and the visible title is the name alone",
+    (met && PM.tail ? /Programs are at their target:/ : /Set by program records:/).test(txt(d.querySelector("#cmf-eta-collect .cmf-title1 .cmf-sr")))
     && txt(d.querySelector("#cmf-eta-collect .cmf-title-l")) === "Collect Progress" && txt(d.querySelector("#cmf-eta-curate .cmf-title-l")) === "Curate Progress");
   /* The held line draws only while titles are held (the 2026-11-23 CER run held none, and the line left the card), so the
      check reads the line where it is and asks only for no lone owner line where it is not. */

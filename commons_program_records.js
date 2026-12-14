@@ -40,7 +40,8 @@
      from Dec 13 carries the census's gap as `tail` (the Active programs it still lists: no course list in the state's
      file, no page found). The tail leaves the target and is counted beside it; `share` is collected over Active
      programs, computed, never typed. A day written before Dec 13 holds no tail and keeps its own target.
-     TAIL_SET_ASIDE false puts the Dec 9 target back. */
+     TAIL_SET_ASIDE false puts the Dec 9 target back; the page checks read target and left from compute, so they hold
+     either way (S809, hunt-commons-tail-rule-off-six-checks-s803n closed). */
   var TAIL_SET_ASIDE = false;
 
   function dnum(s) { var p = String(s).slice(0, 10).split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000; }

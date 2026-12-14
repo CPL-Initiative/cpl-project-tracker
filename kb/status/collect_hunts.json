@@ -2,7 +2,7 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 319,
+  "rows": 318,
   "frees": 30031,
   "frees_by_unit": {
    "CR rows": 31055,
@@ -10,7 +10,7 @@
    "colleges": 11,
    "courses": 30031,
    "credentials": 881,
-   "other": 6310,
+   "other": 6304,
    "programs": 2296
   },
   "kinds": {
@@ -31,8 +31,8 @@
     "frees": 1290
    },
    "programs_tool_gap": {
-    "rows": 11,
-    "frees": 1313
+    "rows": 10,
+    "frees": 1307
    },
    "outline_source_found": {
     "rows": 6,
@@ -5923,36 +5923,6 @@
    "rank": null,
    "what_is_unreachable": null,
    "note": "suggested owner in the Programs check: Sky fix 4f (routed, not landed)"
-  },
-  {
-   "area": "programs",
-   "id": "hunt-commons-tail-rule-off-six-checks-s803n",
-   "key": "hunt-commons-tail-rule-off-six-checks-s803n",
-   "kind": "programs_tool_gap",
-   "college": "Statewide",
-   "source": "PRs #4725 (the rule) and #4730 (the switch off, fixes-main; first opened as #4737), 2026-12-13; census run 49144281712",
-   "reason": "Sam's Dec 13 re-plan sets the tail aside from the Collect headline target. #4725 built it; census run 49144281712 wrote tail 2,090 on the Dec 13 headline day; programs left then read 0 and six page checks that assume programs are left failed on main from 3e8f768d. #4730 set TAIL_SET_ASIDE to false in commons_program_records.js, so the page shows the Dec 9 target again; the census keeps writing the tail and kb/_catalog_coverage.py keeps it beside the programs field. Next: in tests/commons_front.test.js (the Phase 1 date, the two S490 checks, the Collect title's words) and tests/commons_page_clarity.test.js ((3) and (7)), read the target and what is left from CPL_PROGRAM_RECORDS.compute, accept a met target (left 0, the title line 'Programs are at their target'), run them on a rebuilt kb/status/commons.json as lints (2) does, then set the switch to true in one PR.",
-   "examples": [
-    "tests/commons_front.test.js: 'the Collect Phase 1 date is the 7-day pace rule on the committed series' restates left as active - set_aside - complete - gaps_noted",
-    "tests/commons_page_clarity.test.js (T3): 'programs with no round stays on Sam's list' assumes the programs job is listed",
-    "tests/commons_catalog_coverage.test.js (C6) already tests the rule with the switch forced on"
-   ],
-   "owner": "COBI",
-   "frees": {
-    "n": 6,
-    "what": "page checks to update before the tail rule returns"
-   },
-   "leaves_when": "the six checks pass with the switch on against a headline day that carries a tail, and TAIL_SET_ASIDE is true on main",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "S803n side session, 2026-12-13 (Sam's Dec 13 re-plan)",
-   "found_on": "2026-12-13",
-   "recheck_on": "2026-12-14"
   },
   {
    "area": "programs",

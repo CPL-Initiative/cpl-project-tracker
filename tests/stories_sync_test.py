@@ -135,6 +135,27 @@ try:
 except ImportError:
     print("skip to_png: Pillow not installed here")
 
+# ── the order (Sam, 2026-12-14): display_order places a story; unplaced ones keep page order after the placed ──
+opage = [entry("a"), entry("b"), entry("c"), entry("d"), entry("draftonly")]
+orows = [row("a"), row("b", display_order=2), row("c", display_order=1), row("d"), row("draftonly", status="Draft", display_order=3),
+         row("newp", display_order=None)]
+on, och = S.plan(opage, orows, photo_on_disk=lambda k: True)
+check("placed stories come first, lowest first, a Draft row's place included; the unplaced keep page order after, a new one last",
+      [e["k"] for e in on] == ["c", "b", "draftonly", "a", "d", "newp"], [e["k"] for e in on])
+rc = [c for c in och if c["action"] == "reordered"]
+check("a run that moves stories records one reordered change naming the new order",
+      len(rc) == 1 and rc[0]["order"] == [e["k"] for e in on] and rc[0]["k"] == "(order)", rc)
+on2, och2 = S.plan(on, [r for r in orows if r["story_key"] != "newp"] + [row("newp")], photo_on_disk=lambda k: True)
+check("a second run over the same order changes nothing", och2 == [] and on2 == on, och2)
+nn, nch = S.plan(opage, [row(e["k"]) for e in opage], photo_on_disk=lambda k: True)
+check("with no place set anywhere the page keeps its order and records no reorder",
+      [e["k"] for e in nn] == [e["k"] for e in opage] and not [c for c in nch if c["action"] == "reordered"], nch)
+bad = S.plan(opage, [row("a", display_order=0), row("b", display_order=True), row("c", display_order="1"), row("d", display_order=-2)],
+             photo_on_disk=lambda k: True)[0]
+check("a place that is not a positive whole number is no place", [e["k"] for e in bad] == [e["k"] for e in opage], [e["k"] for e in bad])
+check("the table read asks for display_order, and falls back without it only on a 400",
+      S.ORDER_COL == "display_order" and "e.code != 400" in open(os.path.join(ROOT, "scripts", "stories_sync.py"), encoding="utf-8").read())
+
 wf = open(os.path.join(ROOT, ".github", "workflows", "stories-sync.yml"), encoding="utf-8").read()
 check("the workflow runs hourly and by dispatch, main-only, in live-counts, a dispatch previews by default",
       "workflow_dispatch" in wf and "cron: '23 * * * *'" in wf and "refs/heads/main" in wf

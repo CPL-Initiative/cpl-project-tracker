@@ -44,6 +44,11 @@ const J = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const SAMPLE = J("tests/fixtures/priority_job_rulings/rulings_sample.json");
 const RULINGS = J("kb/reference/rulings_waiting.json");
 const PR = J("kb/status/program-requirements.json");
+/* PRL: the committed file with the last headline day's tail removed. With the tail rule on (TAIL_SET_ASIDE in
+   commons_program_records.js) the committed target can be met, and a met target lists no programs job at all, so the
+   round's rulings are checked where programs are still left (hunt-commons-tail-rule-off-six-checks-s803n). */
+const PRL = JSON.parse(JSON.stringify(PR));
+if (PRL.headline && PRL.headline.length) delete PRL.headline[PRL.headline.length - 1].tail;
 const DATA = J("kb/status/commons_data.json");
 const WORK = J("kb/exhibit_subject_out/worklist.json");
 const JOBR = RULINGS.rulings.filter((e) => e.field === "job_ruling");
@@ -53,7 +58,7 @@ const MDYY = /(^|[^\d-])\d{1,2}-\d{1,2}-\d{2}(?![\d-])/;
 function files(entries, round, more) {
   const r = JSON.parse(JSON.stringify(RULINGS));
   r.rulings = r.rulings.filter((e) => e.field !== "job_ruling").concat(entries || []);
-  const pr = Object.assign({}, PR);
+  const pr = Object.assign({}, PRL);
   delete pr.round;
   if (round) pr.round = round;
   return Object.assign({ "kb/reference/rulings_waiting.json": r, "kb/status/program-requirements.json": pr }, more || {});
@@ -245,7 +250,16 @@ function NSFIX(extra) {
   });
   const round = PR.round || { items: [] };
   const unruled = round.items.filter((k) => !JOBR.some((e) => e.item_key === "JOB:programs|" + round.key + "|" + k));
-  const pg = by("programs"), pgPage = await B.loadPage({});
+  /* With the committed target met the page lists no programs job; the rulings checks below run on PRL, the same
+     files with programs left, so they hold on every run. */
+  const pgMet = await B.loadPage({});
+  const metNow = !(pgMet.w.CPL_PROGRAM_RECORDS.compute(PR).left > 0);
+  check("(C1) the committed files list the programs job exactly while programs are left (" + (metNow ? "target met" : "programs left") + ")",
+    !!job(pgMet.F, pgMet.M, "programs") === !metNow && !!by("programs") === !metNow, [metNow, !!by("programs")]);
+  pgMet.w.close();
+  const leftFiles = { "kb/status/program-requirements.json": PRL };
+  const nowL = metNow ? await B.build({ now: "2026-12-07T00:00:00Z", head: "0123456789abcdef0123456789abcdef01234567", files: leftFiles }) : now;
+  const pg = nowL.items.find((x) => x.id === "programs"), pgPage = await B.loadPage({ files: leftFiles });
   const pgJob = job(pgPage.F, pgPage.M, "programs");
   check("(C1) ⭐ programs' x is the count of round items with no entry, and it is on Sam's list only while one is unruled",
     round.key && pgJob && pgJob.x === unruled.length && pg && (pg.list === "sam") === (unruled.length > 0), pgJob && [round.key, pgJob.x, unruled, pg && pg.list]);
