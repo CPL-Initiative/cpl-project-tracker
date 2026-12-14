@@ -1,0 +1,57 @@
+{
+  "_about": "Library check receipt (scripts/library_check.py): the cpl_library_checks rows this run inserted and each listing's before-values, written before the listing's update. Roll back a listing by writing its before-values with the service key; roll back the rows with: delete from public.cpl_library_checks where created_by = '<created_by>' (the table's owner; no role may delete a check).",
+  "at": "2026-12-14T20:14:09.168522+00:00",
+  "created_by": "library-publish.yml run 49381987113 attempt 1",
+  "checks": [
+    {
+      "id": "d064c8fc-db61-4f04-b868-92fc1ee66ea0",
+      "library_id": "d26fe02f-43e9-41b2-9c74-a90940320505",
+      "version_key": "version:1",
+      "url": "https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-innovation-showcase/",
+      "result": "fail",
+      "findings": 8,
+      "checked_at": "2026-12-14T20:14:38.428694+00:00",
+      "report_url": "https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-innovation-showcase/accessibility/20261214-201409Z.txt"
+    },
+    {
+      "id": "1b1e107f-8c70-40db-bc90-4b68728611d9",
+      "library_id": "b3ef3d84-be20-4b44-af28-116418910315",
+      "version_key": "version:1",
+      "url": "https://cpl-initiative.github.io/cpl-project-tracker/library/my-cpl-story/",
+      "result": "fail",
+      "findings": 21,
+      "checked_at": "2026-12-14T20:14:38.428694+00:00",
+      "report_url": "https://cpl-initiative.github.io/cpl-project-tracker/library/my-cpl-story/accessibility/20261214-201409Z.txt"
+    },
+    {
+      "id": "768c5659-651d-4924-ae9b-e645d4b78301",
+      "library_id": "5e29e1d3-b1fc-4340-a3d7-9378e2e4d8b9",
+      "version_key": "version:1",
+      "url": "https://cpl-initiative.github.io/cpl-project-tracker/library/noncredit-to-credit-how-noncredit-learning-can-result-in-cre-mw53clp5/",
+      "result": "pass",
+      "findings": 0,
+      "checked_at": "2026-12-14T20:14:38.428694+00:00",
+      "report_url": "https://cpl-initiative.github.io/cpl-project-tracker/library/noncredit-to-credit-how-noncredit-learning-can-result-in-cre-mw53clp5/accessibility/20261214-201409Z.txt"
+    }
+  ],
+  "listed": [],
+  "unlisted": [
+    {
+      "record_id": "5e29e1d3-b1fc-4340-a3d7-9378e2e4d8b9",
+      "slug": "noncredit-to-credit-how-noncredit-learning-can-result-in-cre-mw53clp5",
+      "why": "its page changed since its last passing check",
+      "unlisted": true,
+      "before": {
+        "public_listed": true,
+        "publish_target": null,
+        "updated_by": "library-skyloop@bot",
+        "updated_at": "2026-11-06T16:31:45.458169+00:00"
+      },
+      "update": {
+        "public_listed": false,
+        "updated_by": "library-check@bot"
+      },
+      "publish_target_restored": false
+    }
+  ]
+}

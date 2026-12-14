@@ -1,14 +1,14 @@
 {
-  "scraped_at": "2026-12-14T00:59:02.177936+00:00",
+  "scraped_at": "2026-12-14T19:11:04.152470+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
   "statewide": {
     "vets": 34565,
-    "jst": 34102,
-    "star_colleges": 84
+    "jst": 34128,
+    "star_colleges": 85
   },
-  "computed_star_colleges": 84,
+  "computed_star_colleges": 85,
   "colleges": {
     "Chaffey College": {
       "vets": 207,
@@ -77,8 +77,8 @@
     },
     "Riverside City College": {
       "vets": 1508,
-      "jst": 1105,
-      "star": false
+      "jst": 1134,
+      "star": true
     },
     "De Anza College": {
       "vets": 273,
@@ -157,7 +157,7 @@
     },
     "Santa Rosa Junior College": {
       "vets": 591,
-      "jst": 452,
+      "jst": 453,
       "star": true
     },
     "Irvine Valley College": {
@@ -227,7 +227,7 @@
     },
     "Cerro Coso Community College": {
       "vets": 158,
-      "jst": 186,
+      "jst": 187,
       "star": true
     },
     "Fullerton College": {
@@ -247,7 +247,7 @@
     },
     "Golden West College": {
       "vets": 227,
-      "jst": 179,
+      "jst": 180,
       "star": true
     },
     "Las Positas College": {
@@ -497,13 +497,18 @@
     },
     "Grossmont College": {
       "vets": 428,
-      "jst": 895,
+      "jst": 855,
       "star": true
     },
     "Los Angeles City College": {
       "vets": 330,
       "jst": 259,
       "star": true
+    },
+    "Gavilan College": {
+      "vets": 269,
+      "jst": 177,
+      "star": false
     },
     "Butte College": {
       "vets": 315,
@@ -514,11 +519,6 @@
       "vets": 144,
       "jst": 153,
       "star": true
-    },
-    "Gavilan College": {
-      "vets": 269,
-      "jst": 143,
-      "star": false
     },
     "Ohlone College": {
       "vets": 56,
@@ -545,15 +545,15 @@
       "jst": 14,
       "star": false
     },
-    "Taft College": {
-      "vets": 29,
-      "jst": 12,
-      "star": false
-    },
     "Feather River College": {
       "vets": 12,
       "jst": 12,
       "star": true
+    },
+    "Taft College": {
+      "vets": 29,
+      "jst": 12,
+      "star": false
     },
     "Imperial Valley College": {
       "vets": 561,
@@ -563,16 +563,6 @@
     "College of Marin": {
       "vets": 75,
       "jst": 1,
-      "star": false
-    },
-    "Palomar College": {
-      "vets": 1091,
-      "jst": 0,
-      "star": false
-    },
-    "Lake Tahoe Community College": {
-      "vets": 57,
-      "jst": 0,
       "star": false
     },
     "Folsom Lake College": {
@@ -585,8 +575,18 @@
       "jst": 0,
       "star": false
     },
+    "Lake Tahoe Community College": {
+      "vets": 57,
+      "jst": 0,
+      "star": false
+    },
     "California State University Los Angeles": {
       "vets": 0,
+      "jst": 0,
+      "star": false
+    },
+    "Palomar College": {
+      "vets": 1091,
       "jst": 0,
       "star": false
     }

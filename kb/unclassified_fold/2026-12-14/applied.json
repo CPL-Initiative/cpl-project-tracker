@@ -1,382 +1,725 @@
 {
   "folded": [
     {
-      "raw": "Credit by Exam - Refrigeration System Principles And Practices",
-      "assigned": "Refrigeration System Principles and Practices",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Adult Nursing Laboratory Military CPL",
+      "assigned": "Adult Nursing Laboratory",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Renewable Energy Systems",
-      "assigned": "Renewable Energy Systems",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Adult Nursing Military",
+      "assigned": "Adult Nursing",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Report Writing For Public Works",
-      "assigned": "Report Writing for Public Works",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "CJ G064N",
+      "assigned": "Police Academy: Regular Basic Course",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Residential Exterior Finish",
-      "assigned": "Residential Exterior Finish",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "COMM C1000: Public Speaking - Credit by Exam (ACE CR)",
+      "assigned": "Public Speaking",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Residential Interior Finish",
-      "assigned": "Residential Interior Finish",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "COSM G021N",
+      "assigned": "Cosmetology 1",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Resistive Circuit Electrical Fundamentals",
-      "assigned": "Resistive Circuit Electrical Fundamentals",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "COSM G022N",
+      "assigned": "Cosmetology 2",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Servicing Of Plumbing Fixtures And Appliances",
-      "assigned": "Servicing of Plumbing Fixtures and Appliances",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "COSM G023N",
+      "assigned": "Cosmetology 3",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Small Wind Energy Systems Principles And Practices",
+      "raw": "COSM G024N",
+      "assigned": "Cosmetology 4",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "California Department of Insurance Variable Life and Annuity",
+      "assigned": "California Variable Life and Variable Annuity Authority",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - (O.S.H.A.) Safety Standards: Construction & Industry",
+      "assigned": "OSHA Safety Standards: Construction and Industry",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Advance Layout And Procedures",
+      "assigned": "Layout and Procedures Advanced",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Advanced Programmable Controllers",
+      "assigned": "Programmable Controllers Advanced",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Air Conditioning And Refrigeration Principles And Practices-First Semester",
+      "assigned": "Air Conditioning and Refrigeration Principles and Practices 1",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Air Conditioning and Refrigeration Principles - Second Semester",
+      "assigned": "Air Conditioning and Refrigeration Principles 2",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Air Conditioning and Refrigeration Principles and Practices - Third Semester",
+      "assigned": "Air Conditioning and Refrigeration Principles and Practices 3",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Backflow Prevention Devices",
+      "assigned": "Backflow Prevention Devices",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Blueprint Reading And Estimating I",
+      "assigned": "Blueprint Reading and Estimating 1",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Blueprint Reading II",
+      "assigned": "Blueprint Reading 2",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Cadd For Sustainable Landscape Design bldgctq",
+      "assigned": "CADD for Sustainable Landscape Design",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Cadd Laboratory",
+      "assigned": "CADD Laboratory",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Construction I",
+      "assigned": "Construction 1",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Construction II",
+      "assigned": "Construction 2",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Construction Ia",
+      "assigned": "Construction 1A",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Construction Ib",
+      "assigned": "Construction 1B",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Construction Ic",
+      "assigned": "Construction 1C",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Contract's License Law",
+      "assigned": "Contractor's License Law",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Directed Study - Welding Gas And Electric",
+      "assigned": "Directed Study: Welding Gas and Electric",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Directed Study, Electrical Construction And Maintenance(Lab)",
+      "assigned": "Directed Study: Electrical Construction and Maintenance Lab",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Directed Study,Electrical Construction And Maintenance (Lab)",
+      "assigned": "Directed Study: Electrical Construction and Maintenance Lab",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Directed Study-Plumbing",
+      "assigned": "Directed Study: Plumbing",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Drivers License Preparation (Class \"B\")",
+      "assigned": "Driver's License Preparation (Class B)",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Energy Auditor - Residential",
+      "assigned": "Energy Auditor: Residential",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Energy Auditor - Residential Practices",
+      "assigned": "Energy Auditor: Residential Practices",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Flux Cored Arc Welding",
+      "assigned": "Flux Cored Arc Welding",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Gis Metropolitan Access Planning Systems I",
+      "assigned": "GIS Metropolitan Access Planning Systems 1",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Heating And Air Conditioning I",
+      "assigned": "Heating and Air Conditioning 1",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Heating And Air Conditioning II",
+      "assigned": "Heating and Air Conditioning 2",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Home Theater & Commercial Audio, Video Installation Theory",
+      "assigned": "Home Theater and Commercial Audio/Video Installation Theory and Practice",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Industrial Control Systems Practices A",
+      "assigned": "Industrial Control Systems Practices A",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Industrial Control Systems Practices B",
+      "assigned": "Industrial Control Systems Practices B",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Industrial Control Systems Practices C",
+      "assigned": "Industrial Control Systems Practices C",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Inspection-Public Works",
+      "assigned": "Inspection: Public Works",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Installation and Plumbing Fixtures",
+      "assigned": "Installation and Plumbing Fixtures",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Introduction To Supply Water Technology",
+      "assigned": "Introduction to Supply Water Technology",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Journeyman Electrican Exam Preparation",
+      "assigned": "Journeyman Electrician Exam Preparation",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Materials Of Construction",
+      "assigned": "Materials of Construction",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Mechanical Code I -Hvacr",
+      "assigned": "Mechanical Code 1: HVACR",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - North American Technician Excellence (Nate)-Air Conditioning Specialist Certification Preparation",
+      "assigned": "NATE Air Conditioning Specialist Certification Preparation",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - O.S.H.A. Based Safety Standards: Construction & Industry",
+      "assigned": "OSHA-Based Safety Standards: Construction and Industry",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Plumbing Code I - Buildings",
+      "assigned": "Plumbing Code 1",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Pre-Employment -Applied Trades Calculations And Measurements",
+      "assigned": "Applied Trades Calculations and Measurements",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Refrigerant Management - Epa Section 608",
+      "assigned": "Refrigerant Management (EPA Section 608)",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Residential Electric Wiring",
+      "assigned": "Residential Electric Wiring",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Residential Planning",
+      "assigned": "Residential Planning",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Residential Wiring And Practices",
+      "assigned": "Residential Wiring and Practices",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Security And Fire Alarm Technician Certification",
+      "assigned": "Security and Fire Alarm Technician Certification",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Servicing I",
+      "assigned": "Refrigeration Servicing Procedures 1",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T17:36:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Servicing II",
+      "assigned": "Refrigeration Servicing Procedures 2",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T17:36:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Significant Changes Nec - National Electrical Code",
+      "assigned": "Significant Changes in the National Electrical Code (NEC)",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Small Wind Energy Systems Principles And Practices Econ",
       "assigned": "Small Wind Energy Systems Principles and Practices",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Solar Energy Installation & Maintenance Principles And Practices",
-      "assigned": "Solar Energy Installation and Maintenance Principles and Practices",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Special Purposes Installation",
+      "assigned": "Special Purposes Installation",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Solar Water & Pool Heating System Practices",
-      "assigned": "Solar Water and Pool Heating System Practices",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Street Maintenance (Applied Calculations In Public Works)",
+      "assigned": "Street Maintenance (Applied Calculations in Public Works)",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Solar Water & Pool Heating System Principles",
-      "assigned": "Solar Water and Pool Heating System Principles",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Street Maintenance Vi",
+      "assigned": "Street Maintenance 6",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Solid Waste Facilities",
-      "assigned": "Solid Waste Facilities",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Street Maintenance Vii - Hazardous Materials Emergency Management",
+      "assigned": "Street Maintenance 7: Hazardous Materials Emergency Management",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Steam Plant Operation I",
-      "assigned": "Steam Plant Operation 1",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - WELDING-GAS AND ELECTRIC IA",
+      "assigned": "Welding: Gas and Electric 1A",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Steam Plant Operation II",
-      "assigned": "Steam Plant Operation 2",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - WELDING-GAS AND ELECTRIC IB",
+      "assigned": "Welding: Gas and Electric 1B",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Street Maintenance I",
-      "assigned": "Street Maintenance 1",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Water And Wastewater Mathematics",
+      "assigned": "Water and Wastewater Mathematics",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Street Maintenance II",
-      "assigned": "Street Maintenance 2",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Water Distribution I",
+      "assigned": "Water Distribution 1",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T17:38:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Street Maintenance III",
-      "assigned": "Street Maintenance 3",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Water Distribution Ii",
+      "assigned": "Water Distribution 2",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T17:38:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Street Maintenance Technology",
-      "assigned": "Street Maintenance Technology",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Water Treatment Ii (Potable Water)",
+      "assigned": "Water Purification 2 (Potable Water)",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Survey Of Street Services",
-      "assigned": "Survey of Street Services",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Weatherization-Energy Efficiency Practices",
+      "assigned": "Weatherization: Energy Efficiency Practices",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Sustainable Lighting Principles & Practices",
-      "assigned": "Sustainable Lighting Principles and Practices",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Welding Laboratory - Electric I",
+      "assigned": "Welding Laboratory: Electric 1",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Technical Aspects Of Refrigeration System Components",
-      "assigned": "Technical Aspects of Refrigeration System Components",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Welding Laboratory - Electric II",
+      "assigned": "Welding Laboratory: Electric 2",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Tungsten Arc Welding I",
-      "assigned": "Tungsten Arc Welding 1",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Welding Laboratory - Electric III",
+      "assigned": "Welding Laboratory: Electric 3",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Waste Reduction And Recycling",
-      "assigned": "Waste Reduction and Recycling",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Welding Related Technical Instructions I",
+      "assigned": "Welding Related Technical Instruction 1",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Wastewater Operations I",
-      "assigned": "Wastewater Operations 1",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Working Drawing II",
+      "assigned": "Working Drawing 2",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Wastewater Operations II",
-      "assigned": "Wastewater Operations 2",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam-- CFPL ABT 131",
+      "assigned": "Agricultural Practices for Food Safety",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Wastewater Operations III",
-      "assigned": "Wastewater Operations 3",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam-- CFPL ABT 134",
+      "assigned": "Environment Effects on Food Borne Pathogens",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Wastewater Operations V",
-      "assigned": "Wastewater Operations 5",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "ESOL 505 Advanced Reading and Writing for College Preparation",
+      "assigned": "Reading and Writing for College Preparation Advanced",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Wastewater Operations Vi",
-      "assigned": "Wastewater Operations 6",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "FINRA Series 63 – Uniform Securities State Law Examination",
+      "assigned": "Uniform Securities Agent State Law Examination (Series 63)",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Water Purification I (Potable Water)",
-      "assigned": "Water Purification 1 (Potable Water)",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "GD&T Measurement Machine Technology",
+      "assigned": "Geometric Dimensioning and Tolerancing (GD&T) Measurement",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Weatherization - Practical Energy Efficiency Techniques",
-      "assigned": "Weatherization: Practical Energy Efficiency Techniques",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "HS Credit by Exam - Basic Food Preparation",
+      "assigned": "Basic Food Preparation",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Welding & Related Technical Information",
-      "assigned": "Welding and Related Technical Information",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "HS Credit by Exam - Beginning Graphic Design",
+      "assigned": "Graphic Design 1",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Welding Laboratory - Gas & Electric",
-      "assigned": "Welding Laboratory: Gas and Electric",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "HS Credit by Exam - Digital Photography",
+      "assigned": "Digital Photography",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Welding Related Technical Instruction III",
-      "assigned": "Welding Related Technical Instruction 3",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "HS Credit by Exam - Fire Protection Organization",
+      "assigned": "Fire Protection Organization",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Welding Related Technical Instruction IV",
-      "assigned": "Welding Related Technical Instruction 4",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "HS Credit by Exam - Fundamental of Financial Investment",
+      "assigned": "Fundamentals of Financial Investing",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Working Drawings And Layout I",
-      "assigned": "Working Drawings and Layout 1",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "HS Credit by Exam - Intermediate Food Preparation",
+      "assigned": "Food Preparation Intermediate",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "HS Credit by Exam - An Introduction to Microsoft Excel",
-      "assigned": "MS Excel I",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "HS Credit by Exam - Introduction to Adobe Photoshop",
+      "assigned": "Introduction to Adobe Photoshop",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "HS Credit by Exam - Cardiopulmonary Resuscitation",
-      "assigned": "Cardiopulmonary Resuscitation for Healthcare Providers",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "HS Credit by Exam - Introduction to American Business",
+      "assigned": "Introduction to Business",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "HS Credit by Exam - Digital Video Production 1",
-      "assigned": "Digital Video Production 1",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "HS Credit by Exam - Introduction to Cisco Networks (Cisco",
+      "assigned": "Introduction to Cisco Networks",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "HS Credit by Exam - Health Occupations Bootcamp",
-      "assigned": "Computers in Health Occupations",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "HS Credit by Exam - Introduction to Computer Hardware and Software (A+)",
+      "assigned": "Introduction to Computer Hardware and Software",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "HS Credit by Exam - Health and Lifestyle",
-      "assigned": "Personal Health and Life Style",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "HS Credit by Exam - Introduction to Engineering",
+      "assigned": "Introduction to Engineering",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "HS Credit by Exam - Introduction to Computer Science & Technology",
-      "assigned": "Introduction to Computer Science and Technology",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "HS Credit by Exam - Principles of Marketing",
+      "assigned": "Marketing Principles",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "HS Credit by Exam - Introduction to Microsoft Powerpoint",
-      "assigned": "MS PowerPoint I",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Human Anatomy & Physiology I",
+      "assigned": "Human Anatomy and Physiology 1",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "HS Credit by Exam - Introduction to the Hospitality Industry",
-      "assigned": "Introduction to Hospitality Management",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Hyundai Express Technician",
+      "assigned": "Hyundai Express Technician",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T17:39:00+00:00"
     },
     {
-      "raw": "HS Credit by Exam - Math for Health Occupations",
-      "assigned": "Computers in Health Occupations",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Industry Training Evidence for ENGR 50",
+      "assigned": "Introduction to Electronic Systems and Measurements",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "HS Credit by Exam - Medical Terminology",
-      "assigned": "Medical Terminology",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Industry Training Evidence for VWT 45",
+      "assigned": "Food and Wine Pairing",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "HS Credit by Exam - Nursing Assistant Clinical Experience",
-      "assigned": "Nursing Assistant Clinical Experience",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "KIA University Certification Service Technician Maintenance",
+      "assigned": "Kia Elite Certification: Maintenance Technician",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T17:39:00+00:00"
     },
     {
-      "raw": "HS Credit by Exam - Nursing Assistant Fundamentals",
-      "assigned": "Nursing Assistant Fundamentals",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Lighting for Photography",
+      "assigned": "Photographic Lighting",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "HS Credit by Exam - Nursing Assistant Fundamentals Laboratory",
-      "assigned": "Nursing Assistant Fundamentals Laboratory",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Linux Operating System and Apache Web Server - CompTIA",
+      "assigned": "CompTIA Linux+",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "HS Credit by Exam - Quickbooks Desktop Software",
-      "assigned": "QuickBooks 2",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "OSHA Hazardous Waste Operations 40-hour",
+      "assigned": "Hazardous Waste Operations and Emergency Response (HAZWOPER)",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "HS Credit by Exam - Routing and Switching Essentials (Cisco",
-      "assigned": "Switching, Routing and Wireless Essentials",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Residential Construction Framing",
+      "assigned": "Residential Framing",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "HS Credit by Exam - Sales and Marketing in the Hospitality Industry",
-      "assigned": "Sales and Marketing in the Hospitality Industry",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
-    },
-    {
-      "raw": "HS Credit by Exam - Small Business Accounting",
-      "assigned": "Accounting for Small Business",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
-    },
-    {
-      "raw": "HS Credit by Exam - Small Business Startup and Management",
-      "assigned": "Small Business Start Up and Management",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
-    },
-    {
-      "raw": "HS Credit by Exam - Software Development with JAVA",
-      "assigned": "Software Development With Java",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "WST 235 Advanced Water Treatment Operator - CA-NV American Waterworks Association Advanced Water Treatment Operator Grade III Level Certification",
+      "assigned": "Advanced Water Treatment Operator (AWT3)",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     }
   ],
   "superseded": [],
@@ -386,361 +729,571 @@
   "held": [],
   "credential_added": [
     {
-      "raw": "Credit by Exam - Refrigeration System Principles And Practices",
-      "assigned": "Refrigeration System Principles and Practices",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Adult Nursing Laboratory Military CPL",
+      "assigned": "Adult Nursing Laboratory",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Renewable Energy Systems",
-      "assigned": "Renewable Energy Systems",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Adult Nursing Military",
+      "assigned": "Adult Nursing",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Report Writing For Public Works",
-      "assigned": "Report Writing for Public Works",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "CJ G064N",
+      "assigned": "Police Academy: Regular Basic Course",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Residential Exterior Finish",
-      "assigned": "Residential Exterior Finish",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "COSM G021N",
+      "assigned": "Cosmetology 1",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Residential Interior Finish",
-      "assigned": "Residential Interior Finish",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "COSM G022N",
+      "assigned": "Cosmetology 2",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Resistive Circuit Electrical Fundamentals",
-      "assigned": "Resistive Circuit Electrical Fundamentals",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "COSM G023N",
+      "assigned": "Cosmetology 3",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Servicing Of Plumbing Fixtures And Appliances",
-      "assigned": "Servicing of Plumbing Fixtures and Appliances",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "COSM G024N",
+      "assigned": "Cosmetology 4",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Small Wind Energy Systems Principles And Practices",
-      "assigned": "Small Wind Energy Systems Principles and Practices",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "California Department of Insurance Variable Life and Annuity",
+      "assigned": "California Variable Life and Variable Annuity Authority",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Solar Energy Installation & Maintenance Principles And Practices",
-      "assigned": "Solar Energy Installation and Maintenance Principles and Practices",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - (O.S.H.A.) Safety Standards: Construction & Industry",
+      "assigned": "OSHA Safety Standards: Construction and Industry",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Solar Water & Pool Heating System Practices",
-      "assigned": "Solar Water and Pool Heating System Practices",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Advance Layout And Procedures",
+      "assigned": "Layout and Procedures Advanced",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Solar Water & Pool Heating System Principles",
-      "assigned": "Solar Water and Pool Heating System Principles",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Advanced Programmable Controllers",
+      "assigned": "Programmable Controllers Advanced",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Solid Waste Facilities",
-      "assigned": "Solid Waste Facilities",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Air Conditioning And Refrigeration Principles And Practices-First Semester",
+      "assigned": "Air Conditioning and Refrigeration Principles and Practices 1",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Steam Plant Operation I",
-      "assigned": "Steam Plant Operation 1",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Air Conditioning and Refrigeration Principles - Second Semester",
+      "assigned": "Air Conditioning and Refrigeration Principles 2",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Steam Plant Operation II",
-      "assigned": "Steam Plant Operation 2",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Air Conditioning and Refrigeration Principles and Practices - Third Semester",
+      "assigned": "Air Conditioning and Refrigeration Principles and Practices 3",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Street Maintenance I",
-      "assigned": "Street Maintenance 1",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Blueprint Reading And Estimating I",
+      "assigned": "Blueprint Reading and Estimating 1",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Street Maintenance II",
-      "assigned": "Street Maintenance 2",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Cadd Laboratory",
+      "assigned": "CADD Laboratory",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Street Maintenance III",
-      "assigned": "Street Maintenance 3",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Construction I",
+      "assigned": "Construction 1",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Street Maintenance Technology",
-      "assigned": "Street Maintenance Technology",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Construction II",
+      "assigned": "Construction 2",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Survey Of Street Services",
-      "assigned": "Survey of Street Services",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Construction Ia",
+      "assigned": "Construction 1A",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Sustainable Lighting Principles & Practices",
-      "assigned": "Sustainable Lighting Principles and Practices",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Construction Ib",
+      "assigned": "Construction 1B",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Technical Aspects Of Refrigeration System Components",
-      "assigned": "Technical Aspects of Refrigeration System Components",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Construction Ic",
+      "assigned": "Construction 1C",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Tungsten Arc Welding I",
-      "assigned": "Tungsten Arc Welding 1",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Contract's License Law",
+      "assigned": "Contractor's License Law",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Waste Reduction And Recycling",
-      "assigned": "Waste Reduction and Recycling",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Directed Study - Welding Gas And Electric",
+      "assigned": "Directed Study: Welding Gas and Electric",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Wastewater Operations I",
-      "assigned": "Wastewater Operations 1",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Directed Study, Electrical Construction And Maintenance(Lab)",
+      "assigned": "Directed Study: Electrical Construction and Maintenance Lab",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Wastewater Operations II",
-      "assigned": "Wastewater Operations 2",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Directed Study-Plumbing",
+      "assigned": "Directed Study: Plumbing",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Wastewater Operations III",
-      "assigned": "Wastewater Operations 3",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Drivers License Preparation (Class \"B\")",
+      "assigned": "Driver's License Preparation (Class B)",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Wastewater Operations V",
-      "assigned": "Wastewater Operations 5",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Energy Auditor - Residential",
+      "assigned": "Energy Auditor: Residential",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Wastewater Operations Vi",
-      "assigned": "Wastewater Operations 6",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Energy Auditor - Residential Practices",
+      "assigned": "Energy Auditor: Residential Practices",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Water Purification I (Potable Water)",
-      "assigned": "Water Purification 1 (Potable Water)",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Flux Cored Arc Welding",
+      "assigned": "Flux Cored Arc Welding",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Weatherization - Practical Energy Efficiency Techniques",
-      "assigned": "Weatherization: Practical Energy Efficiency Techniques",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Gis Metropolitan Access Planning Systems I",
+      "assigned": "GIS Metropolitan Access Planning Systems 1",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Welding & Related Technical Information",
-      "assigned": "Welding and Related Technical Information",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Heating And Air Conditioning I",
+      "assigned": "Heating and Air Conditioning 1",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Welding Laboratory - Gas & Electric",
-      "assigned": "Welding Laboratory: Gas and Electric",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Heating And Air Conditioning II",
+      "assigned": "Heating and Air Conditioning 2",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Welding Related Technical Instruction III",
-      "assigned": "Welding Related Technical Instruction 3",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Home Theater & Commercial Audio, Video Installation Theory",
+      "assigned": "Home Theater and Commercial Audio/Video Installation Theory and Practice",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Welding Related Technical Instruction IV",
-      "assigned": "Welding Related Technical Instruction 4",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Industrial Control Systems Practices A",
+      "assigned": "Industrial Control Systems Practices A",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "Credit by Exam - Working Drawings And Layout I",
-      "assigned": "Working Drawings and Layout 1",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "cer-procedure-classifier@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Industrial Control Systems Practices B",
+      "assigned": "Industrial Control Systems Practices B",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "HS Credit by Exam - An Introduction to Microsoft Excel",
-      "assigned": "MS Excel I",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Industrial Control Systems Practices C",
+      "assigned": "Industrial Control Systems Practices C",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "HS Credit by Exam - Cardiopulmonary Resuscitation",
-      "assigned": "Cardiopulmonary Resuscitation for Healthcare Providers",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Inspection-Public Works",
+      "assigned": "Inspection: Public Works",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "HS Credit by Exam - Digital Video Production 1",
-      "assigned": "Digital Video Production 1",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Installation and Plumbing Fixtures",
+      "assigned": "Installation and Plumbing Fixtures",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "HS Credit by Exam - Health Occupations Bootcamp",
-      "assigned": "Computers in Health Occupations",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Introduction To Supply Water Technology",
+      "assigned": "Introduction to Supply Water Technology",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "HS Credit by Exam - Health and Lifestyle",
-      "assigned": "Personal Health and Life Style",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Journeyman Electrican Exam Preparation",
+      "assigned": "Journeyman Electrician Exam Preparation",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "HS Credit by Exam - Introduction to Computer Science & Technology",
-      "assigned": "Introduction to Computer Science and Technology",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Mechanical Code I -Hvacr",
+      "assigned": "Mechanical Code 1: HVACR",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "HS Credit by Exam - Introduction to Microsoft Powerpoint",
-      "assigned": "MS PowerPoint I",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - North American Technician Excellence (Nate)-Air Conditioning Specialist Certification Preparation",
+      "assigned": "NATE Air Conditioning Specialist Certification Preparation",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "HS Credit by Exam - Nursing Assistant Clinical Experience",
-      "assigned": "Nursing Assistant Clinical Experience",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - O.S.H.A. Based Safety Standards: Construction & Industry",
+      "assigned": "OSHA-Based Safety Standards: Construction and Industry",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "HS Credit by Exam - Nursing Assistant Fundamentals",
-      "assigned": "Nursing Assistant Fundamentals",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Pre-Employment -Applied Trades Calculations And Measurements",
+      "assigned": "Applied Trades Calculations and Measurements",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "HS Credit by Exam - Nursing Assistant Fundamentals Laboratory",
-      "assigned": "Nursing Assistant Fundamentals Laboratory",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Refrigerant Management - Epa Section 608",
+      "assigned": "Refrigerant Management (EPA Section 608)",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "HS Credit by Exam - Quickbooks Desktop Software",
-      "assigned": "QuickBooks 2",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Residential Electric Wiring",
+      "assigned": "Residential Electric Wiring",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "HS Credit by Exam - Routing and Switching Essentials (Cisco",
-      "assigned": "Switching, Routing and Wireless Essentials",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Residential Planning",
+      "assigned": "Residential Planning",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "HS Credit by Exam - Sales and Marketing in the Hospitality Industry",
-      "assigned": "Sales and Marketing in the Hospitality Industry",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Residential Wiring And Practices",
+      "assigned": "Residential Wiring and Practices",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "HS Credit by Exam - Small Business Accounting",
-      "assigned": "Accounting for Small Business",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Security And Fire Alarm Technician Certification",
+      "assigned": "Security and Fire Alarm Technician Certification",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     {
-      "raw": "HS Credit by Exam - Small Business Startup and Management",
-      "assigned": "Small Business Start Up and Management",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Servicing I",
+      "assigned": "Refrigeration Servicing Procedures 1",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T17:36:00+00:00"
     },
     {
-      "raw": "HS Credit by Exam - Software Development with JAVA",
-      "assigned": "Software Development With Java",
-      "issuer": "Local High School",
-      "reviewed_by": "cer-procedure-high-school-rop@bot",
-      "reviewed_at": "2026-12-13T23:13:29.367457+00:00"
+      "raw": "Credit by Exam - Significant Changes Nec - National Electrical Code",
+      "assigned": "Significant Changes in the National Electrical Code (NEC)",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Special Purposes Installation",
+      "assigned": "Special Purposes Installation",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Street Maintenance (Applied Calculations In Public Works)",
+      "assigned": "Street Maintenance (Applied Calculations in Public Works)",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Street Maintenance Vi",
+      "assigned": "Street Maintenance 6",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Street Maintenance Vii - Hazardous Materials Emergency Management",
+      "assigned": "Street Maintenance 7: Hazardous Materials Emergency Management",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - WELDING-GAS AND ELECTRIC IA",
+      "assigned": "Welding: Gas and Electric 1A",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - WELDING-GAS AND ELECTRIC IB",
+      "assigned": "Welding: Gas and Electric 1B",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Water And Wastewater Mathematics",
+      "assigned": "Water and Wastewater Mathematics",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Water Distribution I",
+      "assigned": "Water Distribution 1",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T17:38:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Water Distribution Ii",
+      "assigned": "Water Distribution 2",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T17:38:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Water Treatment Ii (Potable Water)",
+      "assigned": "Water Purification 2 (Potable Water)",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Weatherization-Energy Efficiency Practices",
+      "assigned": "Weatherization: Energy Efficiency Practices",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Welding Laboratory - Electric I",
+      "assigned": "Welding Laboratory: Electric 1",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Welding Laboratory - Electric II",
+      "assigned": "Welding Laboratory: Electric 2",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Welding Laboratory - Electric III",
+      "assigned": "Welding Laboratory: Electric 3",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Welding Related Technical Instructions I",
+      "assigned": "Welding Related Technical Instruction 1",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam - Working Drawing II",
+      "assigned": "Working Drawing 2",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam-- CFPL ABT 131",
+      "assigned": "Agricultural Practices for Food Safety",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Credit by Exam-- CFPL ABT 134",
+      "assigned": "Environment Effects on Food Borne Pathogens",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "ESOL 505 Advanced Reading and Writing for College Preparation",
+      "assigned": "Reading and Writing for College Preparation Advanced",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "FINRA Series 63 – Uniform Securities State Law Examination",
+      "assigned": "Uniform Securities Agent State Law Examination (Series 63)",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "GD&T Measurement Machine Technology",
+      "assigned": "Geometric Dimensioning and Tolerancing (GD&T) Measurement",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "HS Credit by Exam - Fundamental of Financial Investment",
+      "assigned": "Fundamentals of Financial Investing",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "HS Credit by Exam - Introduction to Cisco Networks (Cisco",
+      "assigned": "Introduction to Cisco Networks",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "HS Credit by Exam - Introduction to Computer Hardware and Software (A+)",
+      "assigned": "Introduction to Computer Hardware and Software",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Human Anatomy & Physiology I",
+      "assigned": "Human Anatomy and Physiology 1",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Hyundai Express Technician",
+      "assigned": "Hyundai Express Technician",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T17:39:00+00:00"
+    },
+    {
+      "raw": "Industry Training Evidence for ENGR 50",
+      "assigned": "Introduction to Electronic Systems and Measurements",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "Industry Training Evidence for VWT 45",
+      "assigned": "Food and Wine Pairing",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    {
+      "raw": "KIA University Certification Service Technician Maintenance",
+      "assigned": "Kia Elite Certification: Maintenance Technician",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T17:39:00+00:00"
+    },
+    {
+      "raw": "WST 235 Advanced Water Treatment Operator - CA-NV American Waterworks Association Advanced Water Treatment Operator Grade III Level Certification",
+      "assigned": "Advanced Water Treatment Operator (AWT3)",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     }
   ],
   "credential_issuer_fills": [],
@@ -777,6 +1330,6 @@
   "credential_pruned": [],
   "articulations_repointed": 0,
   "title_anchors_stamped": 0,
-  "audit_pruned": 54,
-  "unified_titles_count": 6092
+  "audit_pruned": 103,
+  "unified_titles_count": 6195
 }
