@@ -665,8 +665,13 @@
       R + " .lib-recacts{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 10px;}",
       R + " .lib-boxfold{margin:14px 0;}",
       R + " .lib-details dd a{display:inline-flex;align-items:center;min-height:24px;}",
-      R + " .lib-boxfold>summary{cursor:pointer;font-weight:600;color:var(--cobalt);text-decoration:underline;text-underline-offset:3px;min-height:24px;}",
+      // Start a New Document is a real button: the next step takes real focus (Sam, 2026-12-13: "I want to use typical
+      // buttons for the action items that need the real focus to take the next step").
+      R + " .lib-boxfold>summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border:1px solid var(--lib-primary-edge);border-radius:6px;background:var(--lib-primary);color:var(--lib-on-primary);font-weight:600;text-decoration:none;list-style:none;}",
+      R + " .lib-boxfold>summary::-webkit-details-marker{display:none;}",
+      R + " .lib-boxfold>summary:hover{background:var(--lib-primary-hover);}",
       R + " .lib-boxfold>summary:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;}",
+      R + " .lib-boxfold[open]>summary{margin-bottom:12px;}",
       // More about it: the new piece's optional fields, folded in the panel (2026-11-06).
       R + " .lib-more{margin:10px 0 4px;}",
       R + " .lib-more>summary{cursor:pointer;font-weight:600;color:var(--cobalt);text-decoration:underline;text-underline-offset:3px;min-height:24px;}",
@@ -5778,7 +5783,7 @@
       '<div class="lib-onefilter"><label for="lib-cfilter">Filter</label><select id="lib-cfilter">' + opt("all", "All pieces", state.cfilter) +
         opt("draft", "Draft", state.cfilter) + opt("approved", "Approved", state.cfilter) + opt("public", "In the Public Library", state.cfilter) + "</select></div></div>" +
       '<details class="lib-morefilters"' + (state.moreFilters ? " open" : "") + '><summary>More filters</summary>' + more + "</details>" +
-      '<details class="lib-boxfold" id="lib-boxfold"' + (state.boxOpen || state.pick || state.rem || state.form || state.piece ? " open" : "") + "><summary>Create or remediate a document, or find a document</summary>" +
+      '<details class="lib-boxfold" id="lib-boxfold"' + (state.boxOpen || state.pick || state.rem || state.form || state.piece ? " open" : "") + "><summary>Start a New Document</summary>" +
       datalists() + panelHtml() + "</details>" +
       (state.message && !state.msgFor ? '<p class="lib-msg' + (state.msgErr ? " err" : "") + '" role="status">' + esc(state.message) + "</p>" : "");
 
@@ -5788,7 +5793,7 @@
       // The List: the box to create or remediate, then every piece as a row; Open brings a piece up in the bar.
       // The box folds in the List (the Commons' fold): shut until opened, open while something in it is under way.
       var busyBox = !!(state.pick || state.rem || state.form || state.piece);
-      controls = '<details class="lib-boxfold" id="lib-boxfold"' + (state.boxOpen || busyBox ? " open" : "") + '><summary>Create or remediate a document, or find a document</summary>' +
+      controls = '<details class="lib-boxfold" id="lib-boxfold"' + (state.boxOpen || busyBox ? " open" : "") + '><summary>Start a New Document</summary>' +
         '<section aria-label="Create or remediate">' + datalists() + panelHtml() + "</section></details>" + '<section aria-label="Messages">' +
         (state.message && !state.msgFor ? '<p class="lib-msg' + (state.msgErr ? " err" : "") + '" role="status">' + esc(state.message) + "</p>" : "") + "</section>";
       list = listHost();

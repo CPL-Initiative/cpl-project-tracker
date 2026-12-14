@@ -16,6 +16,12 @@ presses Replace the public copy (regen.approved_at), or asked for it at once whe
              regen cleared), each a guarded update on the updated_at it read, so an edit made
              on the card since the read wins and the record is left for the next run.
 
+It also removes the public page of a piece a person deleted on its card (Sam, 2026-12-13: "delete should wipe it (the
+same version) from the public library as well"): --write deletes library/<folder>/ for each record retired since
+DELETE_SINCE whose url is that Pages folder and that no record still on the list shares, with a receipt under
+kb/receipts/library_publish/removed/; the commit's git revert restores the page. Take off the Public Library removes
+no page: the team record and its page stay for revision (Sam, same day).
+
 It writes no other file and no other table. A record whose page is not a Pages copy, or whose
 draft is missing, is skipped and named. A NEW piece (regen.new_piece, drafted on its card from the
 starter page; Sam, 2026-11-10) has no copy yet: --write makes library/<slug>/ for it, and the update
@@ -40,6 +46,10 @@ PAGES = "https://cpl-initiative.github.io/cpl-project-tracker/library/"
 RECEIPTS = ROOT / "kb" / "receipts" / "library_publish"
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 BOT = "library-publish@bot"
+REMOVED = RECEIPTS / "removed"
+# Delete on the card began removing pages on this date; a record retired before it keeps its page (a retired duplicate
+# can share a live page's folder, and pages retired earlier may still be linked from elsewhere).
+DELETE_SINCE = "2026-12-14T00:00:00+00:00"
 
 
 # ── pure ──────────────────────────────────────────────────────────────────────
@@ -73,6 +83,39 @@ def folder(record):
         if SLUG.match(f):
             return f
     return record.get("slug") or ""
+
+
+def pages_folder(record):
+    """The Library folder named by the record's url, or None when its url is not a Library Pages address. Pure."""
+    u = str(record.get("url") or "").strip()
+    rest = u[len(PAGES):] if u.startswith(PAGES) else (re.match(r"^/?library/(.*)$", u) or [None, None])[1]
+    if rest is None:
+        return None
+    f = re.split(r"[/?#]", rest, maxsplit=1)[0]
+    return f if SLUG.match(f) else None
+
+
+def removable(deleted, live, since=DELETE_SINCE):
+    """The page folders to remove for deleted pieces. Pure.
+
+    A record qualifies when it was retired at or after `since` and its url is a Library Pages folder; a folder any live
+    record (retired_at null) also points at is kept, so a page still on the list never goes. Returns sorted
+    (slug, folder) pairs, one per folder.
+    """
+    keep = {pages_folder(r) for r in live} - {None}
+    out = {}
+    for r in deleted:
+        when = str(r.get("retired_at") or "")
+        f = pages_folder(r)
+        if not when or not f or f in keep:
+            continue
+        try:
+            if datetime.fromisoformat(when.replace("Z", "+00:00")) < datetime.fromisoformat(since):
+                continue
+        except ValueError:
+            continue
+        out.setdefault(f, r.get("slug") or f)
+    return sorted((slug, f) for f, slug in out.items())
 
 
 def next_version(record):
@@ -468,8 +511,36 @@ def write_phase(today):
         (RECEIPTS / f"{today}-{r['slug']}.json").write_text(
             json.dumps(receipt(r, d, up, today), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         done.append(r["slug"])
-    print(json.dumps({"published": done, "skipped": skipped}))
+    removed = remove_phase(today)
+    print(json.dumps({"published": done, "skipped": skipped, "removed": [s for s, _ in removed],
+                      "removed_folders": [f for _, f in removed]}))
     return 0
+
+
+def remove_phase(today):
+    """Delete the page folders of pieces deleted on their card, each with a receipt. The workflow stages the deletions."""
+    import shutil
+    since = urllib.parse.quote(DELETE_SINCE)
+    deleted = api(f"cpl_library?select=id,slug,url,retired_at,updated_by&retired_at=gte.{since}") or []
+    if not deleted:
+        return []
+    live = api("cpl_library?select=slug,url&retired_at=is.null") or []
+    gone = []
+    for slug, f in removable(deleted, live):
+        d = ROOT / "library" / f
+        if not (d / "index.html").exists():
+            continue
+        files = sorted(str(p.relative_to(ROOT)) for p in d.rglob("*") if p.is_file())
+        shutil.rmtree(d)
+        REMOVED.mkdir(parents=True, exist_ok=True)
+        rec = next((r for r in deleted if r.get("slug") == slug), {})
+        (REMOVED / f"{today}-{slug}.json").write_text(json.dumps({
+            "slug": slug, "folder": f"library/{f}/", "record_id": rec.get("id"), "retired_at": rec.get("retired_at"),
+            "deleted_by": rec.get("updated_by"), "files_removed": files,
+            "undo": "git revert the commit that removed them; the record comes back with the Library's history.",
+        }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        gone.append((slug, f))
+    return gone
 
 
 def finish_phase(today, commit):
