@@ -521,6 +521,12 @@
    "new": "CNC Operator and Programmer 2",
    "kind": "rename",
    "why": "a slash joining words is written \"and\" (Sam, 2026-11-18)"
+  },
+  {
+   "old": "Home Theater and Commercial Audio/Video Installation Theory and Practice",
+   "new": "Home Theater and Commercial Audio and Video Installation Theory and Practice",
+   "kind": "rename",
+   "why": "a slash joining words is written \"and\" (Sam, 2026-11-18)"
   }
  ],
  "held": [
@@ -562,17 +568,17 @@
  ],
  "kept": [
   {
-   "title": "ASE A2 — Automatic Transmission/Transaxle",
+   "title": "ASE A2: Automatic Transmission/Transaxle",
    "kind": "official",
    "kept": [
     "Transmission/Transaxle (official)"
    ]
   },
   {
-   "title": "ASE A6 — Electrical/Electronic Systems",
+   "title": "ASE A6: Electrical/Electronic Systems",
    "kind": "official",
    "kept": [
-    "— Electrical/Electronic S (official)"
+    ": Electrical/Electronic S (official)"
    ]
   },
   {
@@ -625,7 +631,7 @@
    ]
   },
   {
-   "title": "ASE L3 — Light Duty Hybrid/Electric Vehicle Specialist",
+   "title": "ASE L3: Light Duty Hybrid/Electric Vehicle Specialist",
    "kind": "official",
    "kept": [
     "Duty Hybrid/Electric Veh (official)"
@@ -639,18 +645,18 @@
    ]
   },
   {
-   "title": "AWS B2.2/B2.2M Brazing Performance Qualification",
+   "title": "AWS B2.2/B2.2M Brazing Performance Welder Qualification",
    "kind": "code",
    "kept": [
     "AWS B2.2/B2.2M Brazin (code)"
    ]
   },
   {
-   "title": "AWS Welder Qualification — D1.1/D1.3/D17.1",
+   "title": "AWS Welder Qualification: D1.1/D1.3/D17.1",
    "kind": "code",
    "kept": [
-    "ation — D1.1/D1.3/D17.1 (code)",
-    "— D1.1/D1.3/D17.1 (code)"
+    "cation: D1.1/D1.3/D17.1 (code)",
+    "n: D1.1/D1.3/D17.1 (code)"
    ]
   },
   {
@@ -668,24 +674,17 @@
    ]
   },
   {
-   "title": "Auto Electrical/Electronic Systems (ASE A6 standards)",
-   "kind": "official",
-   "kept": [
-    "o Electrical/Electronic S (official)"
-   ]
-  },
-  {
-   "title": "Automatic Transmission/Transaxle (ASE A2 standards)",
+   "title": "Automatic Transmission/Transaxle (ASE A2 Standards)",
    "kind": "official",
    "kept": [
     "Transmission/Transaxle (A (official)"
    ]
   },
   {
-   "title": "Automatic Transmission/Transaxle (ASE A2)",
+   "title": "Automotive Electrical/Electronic Systems (ASE A6 Standards)",
    "kind": "official",
    "kept": [
-    "Transmission/Transaxle (A (official)"
+    "e Electrical/Electronic S (official)"
    ]
   },
   {
@@ -696,10 +695,10 @@
    ]
   },
   {
-   "title": "Basic Wildland Firefighter (S-130/S-190)",
+   "title": "Basic Wildland Firefighter (S-130/S-190 Bundle)",
    "kind": "code",
    "kept": [
-    "ghter (S-130/S-190) (code)"
+    "ghter (S-130/S-190 Bundle (code)"
    ]
   },
   {
@@ -738,7 +737,7 @@
    ]
   },
   {
-   "title": "Electrical/Electronic Systems (ASE A6)",
+   "title": "Electrical/Electronic Systems (ASE A6 Standards)",
    "kind": "official",
    "kept": [
     "Electrical/Electronic S (official)"
@@ -880,13 +879,6 @@
    ]
   },
   {
-   "title": "Iron Workers Apprenticeship — H08/H97",
-   "kind": "code",
-   "kept": [
-    "ceship — H08/H97 (code)"
-   ]
-  },
-  {
    "title": "Iron Workers Apprenticeship — H45/B87",
    "kind": "code",
    "kept": [
@@ -902,21 +894,21 @@
    ]
   },
   {
-   "title": "Iron Workers Apprenticeship — H65/H70",
+   "title": "Iron Workers Apprenticeship: H08/H97",
    "kind": "code",
    "kept": [
-    "ceship — H65/H70 (code)"
+    "iceship: H08/H97 (code)"
    ]
   },
   {
-   "title": "Light Duty Hybrid/Electric Vehicle Specialist (ASE L3 standards)",
-   "kind": "official",
+   "title": "Iron Workers Apprenticeship: H65/H70",
+   "kind": "code",
    "kept": [
-    "Duty Hybrid/Electric Veh (official)"
+    "iceship: H65/H70 (code)"
    ]
   },
   {
-   "title": "Light Duty Hybrid/Electric Vehicle Specialist (ASE L3)",
+   "title": "Light Duty Hybrid/Electric Vehicle Specialist (ASE L3 Standards)",
    "kind": "official",
    "kept": [
     "Duty Hybrid/Electric Veh (official)"
@@ -937,63 +929,55 @@
    ]
   },
   {
-   "title": "Medium/Heavy Truck Parts Specialist (ASE P1 standards)",
+   "title": "Military Tactical Wheeled Vehicle: Electrical/Electronic Systems (ASE MIL6)",
    "kind": "official",
    "kept": [
-    "Medium/Heavy Truck (official)"
+    ": Electrical/Electronic S (official)"
    ]
   },
   {
-   "title": "Military Tactical Wheeled Vehicle – Electrical/Electronic Systems (ASE MIL6)",
+   "title": "NWCG S-339: Division/Group Supervisor (All-Risk)",
    "kind": "official",
    "kept": [
-    "– Electrical/Electronic S (official)"
+    "39: Division/Group Superv (official)"
    ]
   },
   {
-   "title": "NWCG S-339 — Division/Group Supervisor (All-Risk)",
-   "kind": "official",
-   "kept": [
-    "9 — Division/Group Superv (official)"
-   ]
-  },
-  {
-   "title": "NWCG Wildland Fire Certifications (S-110 / IS-700 / IS-800 / P-101 / FI-110 / ICS-300 bundle)",
+   "title": "NWCG Wildland Fire Certifications (S-110 IS-700/IS-800/P-101/FI-110/ICS-300 Bundle)",
    "kind": "code",
    "kept": [
-    "tions (S-110 / IS-700 / IS- (code)",
-    "110 / IS-700 / IS-800 / P-1 (code)",
-    "700 / IS-800 / P-101 / FI-1 (code)",
-    "-800 / P-101 / FI-110 / ICS (code)",
-    "101 / FI-110 / ICS-300 bund (code)"
+    "S-110 IS-700/IS-800/P-101 (code)",
+    "S-700/IS-800/P-101/FI-110 (code)",
+    "IS-800/P-101/FI-110/ICS-3 (code)",
+    "P-101/FI-110/ICS-300 Bund (code)"
    ]
   },
   {
-   "title": "NWCG Wildland Fire Certifications (S-130 / S-219 / S-230 / S-231 / S-270 bundle)",
+   "title": "NWCG Wildland Fire Certifications (S-130/S-219/S-230/S-231/S-270 Bundle)",
    "kind": "code",
    "kept": [
-    "tions (S-130 / S-219 / S-23 (code)",
-    "-130 / S-219 / S-230 / S-23 (code)",
-    "-219 / S-230 / S-231 / S-27 (code)",
-    "-230 / S-231 / S-270 bundle (code)"
+    "tions (S-130/S-219/S-230/ (code)",
+    "(S-130/S-219/S-230/S-231/ (code)",
+    "/S-219/S-230/S-231/S-270 (code)",
+    "/S-230/S-231/S-270 Bundle (code)"
    ]
   },
   {
-   "title": "NWCG Wildland Fire Certifications (S-130/S-230/S-231/S-270)",
+   "title": "NWCG Wildland Fire Certifications (S-130/S-230/S-231/S-270 Bundle)",
    "kind": "code",
    "kept": [
     "tions (S-130/S-230/S-231/ (code)",
-    "(S-130/S-230/S-231/S-270) (code)",
-    "/S-230/S-231/S-270) (code)"
+    "(S-130/S-230/S-231/S-270 (code)",
+    "/S-230/S-231/S-270 Bundle (code)"
    ]
   },
   {
-   "title": "NWCG Wildland Fire Certifications (S-190 / S-290 / ICS-100 / ICS-700 bundle)",
+   "title": "NWCG Wildland Fire Certifications (S-190/S-290/ICS-100/ICS-700 Bundle)",
    "kind": "code",
    "kept": [
-    "tions (S-190 / S-290 / ICS- (code)",
-    "-190 / S-290 / ICS-100 / IC (code)",
-    "90 / ICS-100 / ICS-700 bund (code)"
+    "tions (S-190/S-290/ICS-10 (code)",
+    "(S-190/S-290/ICS-100/ICS- (code)",
+    "-290/ICS-100/ICS-700 Bund (code)"
    ]
   },
   {
