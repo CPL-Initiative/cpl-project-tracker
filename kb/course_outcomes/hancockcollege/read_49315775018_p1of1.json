@@ -1,0 +1,2656 @@
+{
+ "run": "49315775018",
+ "index": "kb/course_outline_index/index_43566318943.json",
+ "host": "https://hancockcollege.curriqunet.com/",
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "slugs": "allan_hancock",
+ "part": 1,
+ "of": 1,
+ "wanted": 67,
+ "slice": 67,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "2629a09aeac9be1183829d0cea92009f",
+ "not_read": [],
+ "new_only": {
+  "wanted_all": 935,
+  "already_read": 868,
+  "asked": 67,
+  "why": "a complete filed read already holds SLOs for the courses not asked again"
+ },
+ "at": "2026-12-14T15:08:19Z",
+ "complete": true,
+ "summary": {
+  "read": 67,
+  "shapes": {
+   "none": 6,
+   "paragraph": 7,
+   "list": 54
+  },
+  "status_not_200": 0,
+  "outcomes": 167
+ },
+ "rows": [
+  {
+   "code": "AT 399A",
+   "title": "Special Topics in Automotive Technology",
+   "course_id": 1578,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1578?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1578?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 5737,
+   "text_cut": false,
+   "html_chars": 654437,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [
+    "Score 80% on a comprehensive automotive mechanics test in a minimum of 4 selected areas from the list below: A. electrical B. engine performance C. brakes D. engine repair E. manual drive trains F. suspension and steering G. heating and air conditioning H. automatic transmission I. painting and refreshing J. structural/ non-structural and damage repair K. machinist L. light vehicle compressed natural gas M. parts specialist 2. Perform under A.S.E standard testing procedure 3. Describe the process for becoming involved in the A.S.E testing program"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "8e08cf56d8c1946741270e69e6bf1071"
+  },
+  {
+   "code": "BIOL 179",
+   "title": "Experimental Courses in Biology",
+   "course_id": 7590,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7590?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7590?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4110,
+   "text_cut": false,
+   "html_chars": 649663,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "BIOL 199",
+   "title": "Special Topics in Biology",
+   "course_id": 1580,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1580?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1580?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 3560,
+   "text_cut": false,
+   "html_chars": 649001,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "BUS 372",
+   "title": "Workplace Diversity",
+   "course_id": 4312,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4312?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4312?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 5477,
+   "text_cut": false,
+   "html_chars": 655587,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Recall significant business issues, theories, and applications relevant to workplace diversity."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "f2f1c3f647f847481d9d2337843db171",
+   "objectives": [
+    "analyze specific business workplace diversity practices.",
+    "apply specific business workplace diversity practices."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "6b5456d9293236e3d10c9dd39c8101ac"
+  },
+  {
+   "code": "CBIS 108",
+   "title": "Networking and Administration",
+   "course_id": 3881,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3881?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3881?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 8556,
+   "text_cut": false,
+   "html_chars": 665847,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "CBIS108 SLO1 - Evaluate computer needs in respect to system software and hardware.",
+    "CBIS108 SLO2 - Identify how computer network requirements, objects and processes interrelate.",
+    "CBIS108 SLO3 - Manage access rights and security for users, groups and objects (i.e. files, folders).",
+    "CBIS108 SLO4 - Design/implement/troubleshoot a basic network, including creating and maintaining user groups, accounts, directory structures, and establishing server management policies."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "c922ff658995f935ee6da1161cc736a1",
+   "objectives": [
+    "evaluate their own computer needs in respect to system software and hardware in regards to the Windows operating system.",
+    "utilize Windows and/or the network operating system to effectively manage their files, users, environment, and hardware.",
+    "employ Windows software utilities to troubleshoot system problems.",
+    "design and implement a basic network, including creating and maintaining user groups, accounts, and directory structures and establishing server management policies.",
+    "manage security, access rights, and permissions."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "45da8b974bc96e9930a010fa1e29a2f2"
+  },
+  {
+   "code": "CBIS 112",
+   "title": "Intro to Visual Basic Program",
+   "course_id": 3882,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3882?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3882?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 9420,
+   "text_cut": false,
+   "html_chars": 666863,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "CBIS112 SLO1 - Recall significant programming vocabulary and principles.",
+    "CBIS112 SLO2 - Develop interactive applications for business, personal and/or school needs. This development process includes analyzing the problem; developing and designing the form(s); writing, testing, and debugging the code; and documenting the application for the end user.",
+    "CBIS112 SLO3 - Show the ability to follow instructions."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "084f1d759f02ce9ce10245b07301ddf1",
+   "objectives": [
+    "develop a logical methodology in the solution of computer problems.",
+    "develop techniques of testing and debugging computer programs.",
+    "analyze the accuracy of programs during designing, writing, testing, running, and breaking.",
+    "develop minimal documentation.",
+    "plan and create interactive window applications which include familiar elements like menus, textboxes, and scrollbars.",
+    "create object-oriented/event-driven programs in which the user’s actions in respect to an object causes an event to occur."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "0c82f9178bff1698f9dd618c29afd973"
+  },
+  {
+   "code": "COS 301",
+   "title": "Intro to Cosmetology",
+   "course_id": 4856,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4856?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4856?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 9667,
+   "text_cut": false,
+   "html_chars": 670354,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "COS301 SLO1 - Demonstrate ability to effectively communicate with co-workers and management in a beauty salon operation.",
+    "COS301 SLO2 - Illustrate proficiency in introductory hair, skin and nail techniques on mannequins.",
+    "COS301 SLO3 - Demonstrate knowledge of the Cosmetology Act and State Board Rules and Regulations."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "00f6dfd0712c75267ee9fe4ff4da20d8",
+   "objectives": [
+    "analyze, evaluate, and perform the techniques for cutting hair on a mannequin to fit specified hair styles.",
+    "contrast and compare thermal versus roller hair styling techniques, evaluate the appropriate applications of each, and perform each tecnique on a manniquin.",
+    "describe and perform a permanent wave process on a mannequin.",
+    "analyze, evaluate, and perform the techniques for coloring hair on a mannequin to pre-specified standard.",
+    "analyze, evaluate, and perform a standard facial treatment process.",
+    "analyze, evaluate, and perform nail care processes to pre-specified standards.",
+    "analyze, evaluate, and demonstrate skills necessary for successful careers as cosmetologists, including proper hygiene and good grooming, professional ethics, customer relations, and general salon management practices."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "cfc27df28b37cbb5a1b4c1652bdca49d"
+  },
+  {
+   "code": "COS 302",
+   "title": "Beginning Cosmetology",
+   "course_id": 4889,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4889?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4889?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 11484,
+   "text_cut": false,
+   "html_chars": 674569,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "COS302 SLO1 - Demonstrate elementary-level ability to effectively communicate with clients, co-workers, and management in a beauty salon operation.",
+    "COS302 SLO2 - Illustrate elementary-level proficiency in basic hair, skin, and nail techniques on clients and mannequins.",
+    "COS302 SLO3 - Demonstrate elementary-level knowledge of the Cosmetology Act and State Board Rules and Regulations."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "c4a1d9265910bccac2146ae320b6cd61",
+   "objectives": [
+    "describe and evaluate the chemical compositions of specific cosmetic, nail, hair and skin care preparations, and compare and contrast the purposes of each preparation.",
+    "identify various types and classifications of bacteria commonly associated with cosmetology environments; describe how they grow and reproduce and determine proper sanitary processes for each type of bacteria.",
+    "describe types of electrical current, analyze the appropriate applications of each to cosmetology devices and evaluate the proper selection of processes which utilize specific types of current.",
+    "perform hair analysis and evaluate the appropriate chemical and non-chemical treatments appropriate to processes such as styling, waving, chemical straightening, cutting, coloring and bleaching, and scalp and hair treatments.",
+    "analyze, evaluate and perform basic wet and thermal hairstyling techniques on mannequins and patrons.",
+    "analyze, evaluate and perform basic permanent waving and chemical straightening processes on mannequins and patrons.",
+    "analyze, evaluate and perform basic haircutting techniques on mannequins and patrons.",
+    "analyze, evaluate and perform basic hair coloring and bleaching processes on mannequins and patrons.",
+    "analyze, evaluate and perform basic scalp and hair treatments on mannequins and patrons.",
+    "analyze, evaluate and perform basic facial treatment processes on patrons.",
+    "analyze, evaluate and perform electrical and manual eyebrow arching and hair removal processes on patrons.",
+    "analyze, evaluate and perform basic manicuring / pedicuring techniques on patrons.",
+    "contrast and compare operational procedures utilized by successful beauty salons."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "1af489d401a223722f02263c2e6f7370"
+  },
+  {
+   "code": "COS 303",
+   "title": "Intermediate Cosmetology",
+   "course_id": 4890,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4890?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4890?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 11386,
+   "text_cut": false,
+   "html_chars": 674972,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "COS303 SLO1 - Demonstrate intermediate-level ability to effectively communicate with clients, co-workers, and management in a beauty salon operation.",
+    "COS303 SLO2 - Illustrate intermediate-level proficiency in hair, skin, and nail techniques on clients and mannequins.",
+    "COS303 SLO3 - Demonstrate intermediate-level of knowledge of the Cosmetology Act and State Board Rules and Regulations."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "a4206ef25dfcb2928c3220cfd697e1fd",
+   "objectives": [
+    "describe and evaluate the chemical compositions of specific cosmetic, nail, hair and skin care preparations, and compare and contrast the purposes of each preparation.",
+    "identify various types and classifications of bacteria commonly associated with cosmetology environments; describe how they grow and reproduce and determine proper sanitary processes for each type of bacteria.",
+    "describe types of electrical current, analyze the appropriate applications of each to cosmetology devices and evaluate the proper selection of processes which utilize specific types of current.",
+    "perform hair analysis and evaluate the appropriate chemical and non-chemical treatments appropriate to processes such as styling, waving, chemical straightening, cutting, coloring and bleaching, and scalp and hair treatments.",
+    "analyze, evaluate and perform intermediate-level wet and thermal hair styling techniques on mannequins and patrons.",
+    "analyze, evaluate and perform intermediate-level permanent waving and chemical straightening processes on mannequins and patrons.",
+    "analyze, evaluate and perform intermediate-level hair cutting techniques on mannequins and patrons.",
+    "analyze, evaluate and perform intermediate-level hair coloring and bleaching processes on mannequins and patrons.",
+    "analyze, evaluate and perform intermediate-level scalp and hair treatments on mannequins and patrons.",
+    "analyze, evaluate and perform basic facial treatment processes on patrons.",
+    "analyze, evaluate and perform intermediate-level electrical and manual eyebrow arching and hair removal processes on patrons.",
+    "analyze, evaluate and perform intermediate-level manicuring / pedicuring techniques on patrons.",
+    "contrast and compare operational procedures utilized by successful beauty salons."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "b114c669a435ae8acda1c054ab96b771"
+  },
+  {
+   "code": "COS 304",
+   "title": "Advanced Cosmetology",
+   "course_id": 4891,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4891?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4891?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 11251,
+   "text_cut": false,
+   "html_chars": 674852,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "COS304 SLO1 - Demonstrate advanced-level ability to effectively communicate with clients, co-workers, and management in a beauty salon operation.",
+    "COS304 SLO2 - Illustrate advanced-level proficiency in hair, skin, and nail techniques on clients and mannequins.",
+    "COS304 SLO3 - Demonstrate advanced-level knowledge of the Cosmetology Act and State Board Rules and Regulations."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "ee8e8fa338cb4a146455cae3fbac0254",
+   "objectives": [
+    "describe and evaluate the chemical composition of specific cosmetic, nail, hair and skin preparations, and compare and contrast the purposes of each preparation.",
+    "identify various types and classifications of bacteria commonly associated with cosmetology environments; describe how they grow and reproduce and determine proper sanitary processes for each type of bacteria.",
+    "describe types of electrical current, analyze the appropriate applications of each to cosmetology devices and evaluate the proper selection of processes which utilize specific types of current.",
+    "perform hair analysis and evaluate the appropriate chemical and non-chemical treatments appropriate to processes such as styling, waving, chemical straightening, cutting, coloring and bleaching, and scalp and hair treatments.",
+    "analyze, evaluate, and perform advanced wet and thermal hairstyling techniques on mannequins and patrons.",
+    "analyze, evaluate, and perform advanced permanent, waving, and chemical straightening processes on mannequins and patrons.",
+    "analyze, evaluate, and perform advanced hair cutting techniques on mannequins and patrons.",
+    "analyze, evaluate, and perform advanced hair coloring and bleaching processes on mannequins and patrons.",
+    "analyze, evaluate, and perform advanced scalp and hair treatments on mannequins and patrons.",
+    "analyze, evaluate, and perform advanced facial treatment processes on patrons.",
+    "analyze, evaluate, and perform electrical and manual eyebrow arching and hair removal processes on patrons.",
+    "analyze, evaluate, and perform advanced manicuring/pedicuring techniques on patrons.",
+    "compare and contrast operational procedures utilized by successful beauty salons."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "5aa617ee8f91906ce812712c39eca19c"
+  },
+  {
+   "code": "ECS 310",
+   "title": "Art for Young Children",
+   "course_id": 4442,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4442?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4442?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7326,
+   "text_cut": false,
+   "html_chars": 662176,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "ECS310 SLO1 - Apply an understanding of the developmental stages in children's art.",
+    "ECS310 SLO2 - Critically reflect on how experiences in art encourage children's creativity, self-confidence and self-expression in the daily routines.",
+    "ECS310 SLO3 - Synthesize current teaching techniques in art which meets the needs of young children."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "ed87dcd94739bc2332b65696ea7be175",
+   "objectives": [
+    "become acquainted with the developmental stages in children's art from the first scribble through early pictures.",
+    "have an awareness of how experiences in art encourage creativity, self-confidence and self-expression in young children.",
+    "become familiar with teaching techniques in art which meet the needs of young children.",
+    "analyze the developmental stages in children's art.",
+    "evaluate the relationships between art experiences and young children's cognitive, social, emotional and physical development.",
+    "provide examples of teaching techniques in art which meet the needs of young children."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "7d3b82d9fa7c0a73eae1b15105ffec50"
+  },
+  {
+   "code": "ECS 311",
+   "title": "Creating Learning Materials",
+   "course_id": 4452,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4452?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4452?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7166,
+   "text_cut": false,
+   "html_chars": 661730,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "ECS311 SLO1 - Identify developmentally appropriate learning materials based on child development theory.",
+    "ECS311 SLO2 -Analyze different learning styles and familiar with materials and methods to maximize individual learning.",
+    "ECS311 SLO3 -Identify a variety of teaching techniques for presenting materials to diverse groups of children."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "1cf95c4b3c303ff140f2bdcb222a2017",
+   "objectives": [
+    "evaluate the suitability of a variety of learning materials using Piaget's stages of cognition as references for selection and use.",
+    "evaluate different learning styles and provide criteria for selection of materials to maximize individual progress.",
+    "identify curriculum resources within the community.",
+    "evaluate the design, appropriate care and storage for a variety of learning materials.",
+    "utilize appropriate techniques for creating learning materials.",
+    "demonstrate appropriate teaching techniques for presentation of a variety of materials."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "d479d341ae4cb4a4e080d3a0ba43e96f"
+  },
+  {
+   "code": "ECS 312",
+   "title": "Music for Early Childhood Educators ",
+   "course_id": 4449,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4449?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4449?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7296,
+   "text_cut": false,
+   "html_chars": 661388,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "ECS312 SLO1 - Analyze and evaluate current research on the importance of learning activities for children in music and movement.",
+    "ECS312 SLO2 - Analyze developmentally appropriate practices in music and movement activities for young children.",
+    "ECS312 SLO3 - Evaluate developmentally appropriate music and movement curriculum activities for diverse groups of children."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "d8bb8a7d35ff409734055d428a46f87f",
+   "objectives": [
+    "identify and analyze elements of music, such as rhythm, melody, tempo and dynamics.",
+    "demonstrate body movement in response to rhythms, chants and songs.",
+    "perform a variety of voice activities related to music.",
+    "evaluate music and associated materials in terms of its suitability for use with a diverse group of children."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "0792ad1cbf5084a29ba3d819dc5f1715"
+  },
+  {
+   "code": "ECS 313",
+   "title": "Science for Young Children ",
+   "course_id": 6389,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6389?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6389?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7261,
+   "text_cut": false,
+   "html_chars": 665352,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "ECS 313 SLO 1 - Implement research-based science curricular activities for preschool-aged children."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "d44bd74bb93242d877cdb8556f6c6204",
+   "objectives": [
+    "discuss how to promote children’s cognitive development and understanding of their world through active, hands-on exploration of science concepts and processes.",
+    "explain how to encourage all children to view themselves as competent scientific explorers.",
+    "plan developmentally appropriate methods that include play, small group projects, open-ended questioning, group discussion, problem solving, cooperative learning, and inquiry experiences to help children develop intellectual curiosity, solve problems, make decisions, and become critical thinkers.",
+    "brainstorm strategies to encourage children to feel competent in science.",
+    "explore available community resources, including cultural, for enhancing science concepts.",
+    "make and use developmentally appropriate, culturally diverse, and nonsexist activities and materials to support development of specific science concepts."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "45e341f453802cec6f4ecedf339ffb76"
+  },
+  {
+   "code": "ECS 314",
+   "title": "Engineering and Technology for Young Children ",
+   "course_id": 6391,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6391?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6391?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6980,
+   "text_cut": false,
+   "html_chars": 663757,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "ECS 314 SLO1 - Implement research-based teaching strategies in both engineering and technology to create curricular activities for preschool-aged children."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "0587d0b73adc72ec62e515851f855997",
+   "objectives": [
+    "recognize and investigate cause-and-effect relationships in everyday experiences.",
+    "explain the role of engineering and technology as a tool and resource in the early childhood classroom and evaluate environments for effectiveness of assistive technology and digital tool usage.",
+    "identify, describe, and implement teaching strategies that support positive peer relationships and interactions, child motivation, and engagement.",
+    "plan developmentally appropriate methods that include play, small group projects, open-ended questioning, group discussion, problem solving, cooperative learning, and inquiry experiences to help children develop intellectual curiosity, solve problems, make decisions, and become critical thinkers."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "f135ab14bdd4e7758511fcb2f5a76a07"
+  },
+  {
+   "code": "ECS 315",
+   "title": "Math for Young Children ",
+   "course_id": 6390,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6390?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6390?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7123,
+   "text_cut": false,
+   "html_chars": 664952,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "ECS 315 SLO1 - Implement research-based teaching strategies and provide math activites for preschool-aged children."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "1b2a224dc97f0106eea7d420ae7a2ae7",
+   "objectives": [
+    "introduce the developmental stages in children's math.",
+    "create math activities that are developmentally appropriate for young children.",
+    "describe ways to promote all children’s ability to think mathematically by providing opportunities to observe, describe, classify and order.",
+    "describe how to create indoor and outdoor environments that encourage emergent numeracy and mathematical literacy by offering children varied, meaningful and concrete learning experiences.",
+    "compare gender similarities and differences in the acquisition of math and science concepts."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "f670377505b68e2ddfc75632e9b0dda7"
+  },
+  {
+   "code": "ECS 320",
+   "title": "Administration: Staff Leadership",
+   "course_id": 4652,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4652?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4652?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7148,
+   "text_cut": false,
+   "html_chars": 665687,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "ECS320 SLO1 - Analyze leadership models and styles to utilize as a leader in an early childhood program.",
+    "ECS320 SLO2 - Develop and assess communication strategies that build trust and respect with families and staff.",
+    "ECS320 SLO3 - Understand stress reducing techniques and team building strategies to develop an atmosphere of collaboration and support in an early childhood program."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "ce360acf6cf3efa81c5818e33f8fd474",
+   "objectives": [
+    "demonstrate an understanding of the process of staff leadership.",
+    "identify communication patterns that include conflict resolution techniques.",
+    "design initial and on-going training and staff development plans.",
+    "develop techniques for conducting effective staff meetings.",
+    "identify the supervision cycle elements.",
+    "understand the leadership role in advocacy and change."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "4b64bcc124db5009f77ea18aa3bca763"
+  },
+  {
+   "code": "ECS 321",
+   "title": "Administration: Professional Ethics",
+   "course_id": 4653,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4653?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4653?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7919,
+   "text_cut": false,
+   "html_chars": 664749,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "ECS321 SLO1 - Analyze key components of the Early Childhood Education Profession.",
+    "ECS321 SLO2 - Analyze the NAEYC Code of Ethical Conduct and apply to the early childhood profession.",
+    "ECS321 SLO3 - Transmit knowledge of advocacy and the advocacy process."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "c37243fe5a0cabd822b78bc6ebcefa1e",
+   "objectives": [
+    "evaluate core professional values and strategies for assessing principles which formulate a code of ethics.",
+    "design strategies for communicating with state and federal policy makers about the implications of research findings for policies affecting young children.",
+    "design strategies for bringing overall excellence to early childhood programs through child advocacy.",
+    "develop strategies for decision-making when roles, responsibilities and values are in conflict."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "63dd6352f034b0c1cd621cf895adfae0"
+  },
+  {
+   "code": "ECS 322",
+   "title": "Administration: Parents as Partners",
+   "course_id": 4654,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4654?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4654?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7466,
+   "text_cut": false,
+   "html_chars": 663953,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "ECS322 SLO1 - Analyze the importance of building positive relationships between home and school and its affects on children’s development.",
+    "ECS322 SLO2 - Develop and assess communication strategies that build trust and respect with families.",
+    "ECS322 SLO3 - Analyze leadership strategies that build positive family relationships and enhance conferences, family education and school/family partnerships."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "1645c903680304d2d0ffd656da89bda6",
+   "objectives": [
+    "develop a philosophy that shows respect for the parental role in the child's total development and design procedures for including parents as partners in the educational experience.",
+    "apply methods of parent-staff communication that build trust, respect and support for the child, the home and school.",
+    "develop guidelines for training parents to be good teaching models as teachers aides in the classroom.",
+    "develop strategies for providing a variety of effective parent education components.",
+    "develop guidelines for productive parent-teacher conferences.",
+    "develop a philosophy that respects families from diverse backgrounds and those with special needs.",
+    "develop strategies for coping with difficult behavior in parents.",
+    "identify when it is necessary to seek outside assistance and make referrals."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "d136869168ca894355e76a9fb434ce42"
+  },
+  {
+   "code": "ELD 503",
+   "title": "Advanced Grammar",
+   "course_id": 7816,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7816?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7816?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7383,
+   "text_cut": false,
+   "html_chars": 659998,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "ELD 503 SLO2 - Utilize the Language Lab, including software and the Internet, to apply advanced grammar skills to new contexts.",
+    "ELD 503 SLO1 - Use advanced grammatical structures appropriately in a variety of contexts."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "1ad88cd0d1b84c6141f02b7e302bb58b",
+   "objectives": [
+    "recognize and comprehend advanced grammatical forms in a reading passage.",
+    "determine correct word order of advanced-level sentences.",
+    "manipulate single words or phrases within a sentence (e.g., change active voice to passive voice, negate modals, combine sentences using a relative clause).",
+    "use a variety of modal verbs in the appropriate context.",
+    "identify structural errors at the advanced level and correct them.",
+    "understand vocabulary related to advanced grammar such as modal verbs, passive voice, gerunds, infinitives, superlative and comparative adjectives, and relative clauses.",
+    "use computer software programs and the Internet to practice acquired language skills at an advanced level."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "407298c050382dc7184646d35a44a1b6"
+  },
+  {
+   "code": "ELD 512",
+   "title": "Low Advanced Conversation",
+   "course_id": 7835,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7835?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7835?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7225,
+   "text_cut": false,
+   "html_chars": 661374,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "ELD 512 SLO1 - Participate with confidence in conversations and small group discussions.",
+    "ELD 512 SLO2 - Comprehend low advanced conversations and presentations.",
+    "ELD 512 SLO3 - Deliver a prepared speech on an academic topic to class."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "16b99cf40beef78574acfafe2a42873b",
+   "objectives": [
+    "participate with confidence in conversations and small group discussions.",
+    "use low advanced vocabulary related to academic topics (e.g., sociology, health, environment, economics, ethics).",
+    "present a prepared speech.",
+    "give an impromptu speech on a familiar topic."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "eb94ac605a19641fc9c79feff5c3f577"
+  },
+  {
+   "code": "ELD 513",
+   "title": "Pronunciation",
+   "course_id": 7842,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7842?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7842?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6120,
+   "text_cut": false,
+   "html_chars": 662513,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "ELD 513 SLO1 - Discriminate and produce consonant and vowel sounds of standard North American English.",
+    "ELD 513 SLO2 - Produce appropriate Standard North American English stress, intonation, and rhythm in context."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "3994b576dd61aa7a18bb330c6fbafcab",
+   "objectives": [
+    "Discriminate and produce the sounds of Standard American English at the word and sentence level.",
+    "Use appropriate word and sentence-level stress, intonation, and rhythm.",
+    "Recognize the specific features of the English sound system that contrast with one's native language.",
+    "Utilize communication strategies to achieve a communication goal."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "c5b7b4890fdc870a587d647e05f913e4"
+  },
+  {
+   "code": "ELD 523",
+   "title": "Advanced Reading",
+   "course_id": 7839,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7839?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7839?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 8110,
+   "text_cut": false,
+   "html_chars": 663245,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "ELD 523 SLO1 - Accurately summarize and evaluate texts and describe how the text reinforces or changes their understanding of the topic.",
+    "ELD 523 SLO2 - Given an authentic text, accurately identify a text type, its purpose, its general features, and describe appropriate strategies for reading the text."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "868f8f2a5299bc3e76aae91c16fc57b4",
+   "objectives": [
+    "identify main idea and relevant supporting details in a variety of text types",
+    "determine appropriate inferences, conclusions, and generalizations from selected expository, graphic, and creative texts",
+    "state and substantiate an opinion on the content and/or style of written work",
+    "utilize structural and contextual analysis to recognize and comprehend appropriate college vocabulary",
+    "summarize textual material accurately",
+    "apply reading strategies appropriate to selected creative, expository, and graphic texts",
+    "analyze and evaluate an author’s argument"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "a693c5bb3d286ae7796e6407a51e52fc"
+  },
+  {
+   "code": "ELD 533",
+   "title": "Advanced Writing",
+   "course_id": 8253,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8253?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8253?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 9296,
+   "text_cut": false,
+   "html_chars": 667135,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Write well-developed thesis-driven essays supported by personal observation and reflection.",
+    "Demonstrate proofreading and editing skills as part of the writing process.",
+    "Appropriately utilize ideas and information from outside sources."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "04ab6482d46ac7bd10fed1cae7be92fe",
+   "objectives": [
+    "write thesis-driven essays that integrate and synthesize text with personal observation and reflection, in a clearly focused, fully developed, and logically organized manner.",
+    "read rhetorically, ie, recognize what the author is doing, introducing a topic, transitioning a new idea, giving an example to support a point, comparing two ideas, etc.",
+    "develop proofreading and editing skills so that essays exhibit few gross errors in English grammar, mechanics, word choice, and sentence structure.",
+    "synthesize ideas and information from outside sources and incorporate into properly-documented written texts."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "8f5a6c8350d2a269a3e392d2746c77c6"
+  },
+  {
+   "code": "ELDN 7426",
+   "title": "ELD Reading & Writing Lab",
+   "course_id": 8844,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8844?entityType=Course&reportId=503",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8844?entityType=Course&reportId=503",
+   "access": "public",
+   "title_printed": "Non-Credit Course Outline",
+   "chars": 5487,
+   "text_cut": false,
+   "html_chars": 648977,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "ELDN 7426 SLO 1 - Demonstrate improved confidence in reading and/or writing ability."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "1ab4fb2dc4c1422b6a3bb3558f1d7fe9",
+   "objectives": [
+    "At the end of the course, the student will be able to:",
+    "perform the reading or writing assignments of the AHC course in which the student is concurrently enrolled.",
+    "perform reading and writing skills in identified areas of weakness in the student's reading and writing abilities."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "6bf33281aeef9f55b107c90550eb1747"
+  },
+  {
+   "code": "ELDN 7501",
+   "title": "Intermediate Grammar",
+   "course_id": 7818,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7818?entityType=Course&reportId=503",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7818?entityType=Course&reportId=503",
+   "access": "public",
+   "title_printed": "Non-Credit Course Outline",
+   "chars": 8479,
+   "text_cut": false,
+   "html_chars": 652828,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "ELDN 7501 SLO1 - Use basic grammatical structures appropriately in a variety of contexts.",
+    "ELDN 7501 SLO2 - Utilize the Language Lab, including software and the Internet, to apply basic grammar skills to new contexts."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "67b4d2eb6b3e3caf21dd20dd6b380328",
+   "objectives": [
+    "At the end of the course, the student will be able to:",
+    "recognize and comprehend basic grammatical forms in a reading passage.",
+    "determine correct word order of basic sentences.",
+    "manipulate single words or phrases within a simple sentence (e.g., change an affirmative statement to negative; singular to plural; statement to question; past tense verb to present).",
+    "identify structural errors in basic sentences and correct them.",
+    "use the correct grammatical form in writing and speech for the appropriate context at a basic level.",
+    "understand vocabulary related to basic grammar such as present tense, irregular verbs, subject pronouns, and complements.",
+    "use computer software programs and the Internet to practice acquired language skills at a basic level."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "cf5692d4b3cc4ca6867c688435e56e07"
+  },
+  {
+   "code": "ELDN 7502",
+   "title": "Low Advanced Grammar",
+   "course_id": 7819,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7819?entityType=Course&reportId=503",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7819?entityType=Course&reportId=503",
+   "access": "public",
+   "title_printed": "Non-Credit Course Outline",
+   "chars": 8607,
+   "text_cut": false,
+   "html_chars": 653015,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "ELDN 7502 SLO1 - Use intermediate grammatical structures appropriately in a variety of contexts.",
+    "ELDN 7502 SLO2 - Utilize the Language Lab, including software and the Internet, to apply intermediate grammar skills to new contexts."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "7ca8a400fd0c8fe4a6b7a04b7c716dcb",
+   "objectives": [
+    "At the end of the course, the student will be able to:",
+    "recognize and comprehend intermediate grammatical forms in a reading passage.",
+    "determine correct word order of intermediate-level sentences.",
+    "manipulate single words or phrases within a simple sentence (e.g., change a statement to a question, apply appropriate quantifier with count and non-count nouns, change adjectives to adverbs).",
+    "use present, past, and present continuous verb tenses in appropriate contexts.",
+    "identify structural errors in intermediate sentences and correct them.",
+    "understand vocabulary related to intermediate grammar such as quantifiers, present participles, and reflexive pronouns.",
+    "use computer software programs and the Internet to practice acquired language skills at an intermediate level."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "6925712c2b995ea9ce4226c79ec8915b"
+  },
+  {
+   "code": "ELDN 7503",
+   "title": "Advanced Grammar",
+   "course_id": 7820,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7820?entityType=Course&reportId=503",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7820?entityType=Course&reportId=503",
+   "access": "public",
+   "title_printed": "Non-Credit Course Outline",
+   "chars": 8403,
+   "text_cut": false,
+   "html_chars": 652904,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "ELDN 7503 SLO1 - Use advanced grammatical structures appropriately in a variety of contexts.",
+    "ELDN 7503 SLO2 - Utilize the Language Lab, including software and the Internet, to apply advanced grammar skills to new contexts."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "1e9177d7d9f5452d7e3752ad23ccfb98",
+   "objectives": [
+    "At the end of the course, the student will be able to:",
+    "recognize and comprehend advanced grammatical forms in a reading passage.",
+    "determine correct word order of advanced-level sentences.",
+    "manipulate single words or phrases within a sentence (e.g., change active voice to passive voice, negate modals, combine sentences using a relative clause).",
+    "use a variety of modal verbs in the appropriate context.",
+    "identify structural errors at the advanced level and correct them.",
+    "understand vocabulary related to advanced grammar such as modal verbs, passive voice, gerunds, infinitives, superlative and comparative adjectives, and relative clauses.",
+    "use computer software programs and the Internet to practice acquired language skills at an advanced level."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "c86593e9ba6b4b4fdd8127bf72bfb9f0"
+  },
+  {
+   "code": "ELDN 7511",
+   "title": "High Intermediate Conversation",
+   "course_id": 7833,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7833?entityType=Course&reportId=503",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7833?entityType=Course&reportId=503",
+   "access": "public",
+   "title_printed": "Non-Credit Course Outline",
+   "chars": 9493,
+   "text_cut": false,
+   "html_chars": 653363,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "ELDN 7511 SLO1 - Participate with confidence in conversations and small group discussions.",
+    "ELDN 7511 SLO2 - Comprehend high intermediate conversations and presentations.",
+    "ELDN 7511 SLO3 - Deliver a prepared speech on a personal topic to class."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "426bd4d9d67b04c12e31a1b66ba29b10",
+   "objectives": [
+    "At the end of the course, the student will be able to:",
+    "participate with confidence in conversations and small group discussions.",
+    "use high intermediate vocabulary related to personal topics (e.g., hobbies, friendship, education, milestones).",
+    "present a prepared speech.",
+    "give an impromptu speech on a familiar topic."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "d011673249ac8c671841b290154086a4"
+  },
+  {
+   "code": "ELDN 7512",
+   "title": "Low Advanced Conversation",
+   "course_id": 7834,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7834?entityType=Course&reportId=503",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7834?entityType=Course&reportId=503",
+   "access": "public",
+   "title_printed": "Non-Credit Course Outline",
+   "chars": 8303,
+   "text_cut": false,
+   "html_chars": 652107,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "ELDN 7512 SLO1 - Participate with confidence in conversations and small group discussions.",
+    "ELDN 7512 SLO2 - Comprehend low advanced conversations and presentations.",
+    "ELDN 7512 SLO3 - Deliver a prepared speech on an academic topic to class."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "09fd5d4d89960d832bbaa58e2d8e61d5",
+   "objectives": [
+    "At the end of the course, the student will be able to:",
+    "participate with confidence in conversations and small group discussions.",
+    "use low advanced vocabulary related to academic topics (e.g., sociology, health, environment, economics, ethics).",
+    "present a prepared speech.",
+    "give an impromptu speech on a familiar topic."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "be1fe337638ae2af376c0dc4855ca72f"
+  },
+  {
+   "code": "ELDN 7513",
+   "title": "Pronunciation",
+   "course_id": 7895,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7895?entityType=Course&reportId=503",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7895?entityType=Course&reportId=503",
+   "access": "public",
+   "title_printed": "Non-Credit Course Outline",
+   "chars": 3084,
+   "text_cut": false,
+   "html_chars": 645331,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "ELDN 7513 SLO1 - Discriminate and produce consonant and vowel sounds of standard North American English.",
+    "ELDN 7513 SLO2 - Produce appropriate Standard North American English stress, intonation, and rhythm in context."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "d2527736c673ff1c0f6ee4b4bb83483f",
+   "objectives": [
+    "At the end of the course, the student will be able to:",
+    "discriminate and produce the sounds of Standard American English at the word and sentence level.",
+    "use appropriate word and sentence-level stress, intonation, and rhythm.",
+    "recognize the specific features of the English sound system that contrast with one's native language.",
+    "utilize communication strategies to achieve a communication goal."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "427c54d5df68d5c2a590714d9031c89b"
+  },
+  {
+   "code": "ELDN 7521",
+   "title": "High Intermediate Reading",
+   "course_id": 7821,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7821?entityType=Course&reportId=503",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7821?entityType=Course&reportId=503",
+   "access": "public",
+   "title_printed": "Non-Credit Course Outline",
+   "chars": 9400,
+   "text_cut": false,
+   "html_chars": 652799,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "ELDN7521 SLO1 - Comprehend high intermediate level passages and identify the main idea, supportive details, and conclusion.",
+    "ELDN 7521 SLO2- Read a high intermediate level passage and respond in writing using the text to support opinions at the paragraph level.",
+    "ELDN7521 SLO3- Utilize the Language Lab in order to apply high intermediate reading skills to new contexts."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "508d050bc8a85b872b424bef08e4c8d3",
+   "objectives": [
+    "At the end of the course, the student will be able to:",
+    "comprehend a variety of text types at the high intermediate level.",
+    "read a high intermediate-level passage and respond in writing using the text to support opinions at the short-paragraph level.",
+    "utilize the Language Lab in order to enhance high intermediate independent reading, vocabulary, and grammatical skills."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "9e7f5cbd1b29a0ad386dd191b1e82be8"
+  },
+  {
+   "code": "ELDN 7522",
+   "title": "Low Advanced Reading",
+   "course_id": 7823,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7823?entityType=Course&reportId=503",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7823?entityType=Course&reportId=503",
+   "access": "public",
+   "title_printed": "Non-Credit Course Outline",
+   "chars": 8690,
+   "text_cut": false,
+   "html_chars": 651347,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "ELDN 7522 SLO1 - Comprehend low advanced level passages.",
+    "ELDN 7522 SLO2 - Read a low advanced level passage and respond in writing using the text to support opinions at the paragraph level.",
+    "ELDN 7522 SL03 - Utilize the Language Lab in order to apply low advanced reading skills to new contexts."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "4a27c5800de650e9d151a68af3573800",
+   "objectives": [
+    "At the end of the course, the student will be able to:",
+    "comprehend a variety of text types at the low advanced level.",
+    "read a low advanced level passage and respond in writing using the text to support opinions at the paragraph level.",
+    "utilize the Language Lab in order to enhance low advanced independent reading, vocabulary, and grammatical skills."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "0ee6b9cf2560d42d1cd6ed9a3341124a"
+  },
+  {
+   "code": "ELDN 7523",
+   "title": "Advanced Reading",
+   "course_id": 7840,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7840?entityType=Course&reportId=503",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7840?entityType=Course&reportId=503",
+   "access": "public",
+   "title_printed": "Non-Credit Course Outline",
+   "chars": 9227,
+   "text_cut": false,
+   "html_chars": 654157,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "ELDN 7523 SLO1 - Accurately summarize and evaluate texts and describe how the text reinforces or changes their understanding of the topic.",
+    "ELDN 7523 SLO2 - Given an authentic text, accurately identify a text type, its purpose, its general features, and describe appropriate strategies for reading the text."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "88a94eb2d9cae6ad0da2ac41e30b2473",
+   "objectives": [
+    "At the end of the course, the student will be able to:",
+    "identify main idea and relevant supporting details in a variety of text types.",
+    "determine appropriate inferences, conclusions, and generalizations from selected expository, graphic, and creative texts.",
+    "state and substantiate an opinion on the content and/or style of written work.",
+    "utililze structural and contextual analysis to recognize and comprehend appropriate college vocabulary.",
+    "summarize textual material accurately.",
+    "apply reading strategies appropriate to selected creative, expository, and graphic texts.",
+    "analyze and evaluate an author's argument."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "43060760b28f8e5794df34352095f05c"
+  },
+  {
+   "code": "ELDN 7531",
+   "title": "High Intermediate Writing ",
+   "course_id": 7825,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7825?entityType=Course&reportId=503",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7825?entityType=Course&reportId=503",
+   "access": "public",
+   "title_printed": "Non-Credit Course Outline",
+   "chars": 8846,
+   "text_cut": false,
+   "html_chars": 652756,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "ELDN 7531 SLO1 - Write a well-organized paragraph or short essay (approximately 200-300 words) in English utilizing a variety of sentence types, a thesis statement, support, and a conclusion.",
+    "ELDN 7531 SLO2 - Edit sentences for common high intermediate errors in vocabulary, grammar, sentence boundaries, and mechanics.",
+    "ELDN 7531 SLO3 - Demonstrate word processing skills.",
+    "ELDN 7531 SLO4 - Utilize the Language Lab in order to enhance high intermediate writing skills."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "0a25f1251978194c33c1e5f26312398d",
+   "objectives": [
+    "At the end of the course, the student will be able to:",
+    "respond to a prompt by writing a well-organized paragraph or short essay (200-300 words) in English using a variety of sentence types, a topic sentence, supporting ideas, and a conclusion.",
+    "edit sentences for common high intermediate errors in vocabulary, grammar, sentence boundaries, and mechanics.",
+    "demonstrate word processing skills.",
+    "utilize the Language Lab in order to enhance high intermediate writing skills."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "f5bd440530ec355f9da524cbe795d588"
+  },
+  {
+   "code": "ELDN 7532",
+   "title": "Low Advanced Writing",
+   "course_id": 8478,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8478?entityType=Course&reportId=503",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8478?entityType=Course&reportId=503",
+   "access": "public",
+   "title_printed": "Non-Credit Course Outline",
+   "chars": 4382,
+   "text_cut": false,
+   "html_chars": 647540,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "ELDN 7532 SLO1 - Write a well-organized, cohesive short essay (approximately 300-500 words) in English utilizing a variety of sentence types, transitions, a thesis statement, adequate supporting ideas, and a conclusion.",
+    "ELDN 7532 SLO2 - Edit sentences for common low advanced errors in vocabulary, grammar, sentence boundaries, and mechanics.",
+    "ELDN 7532 SLO3 - Demonstrate word processing skills.",
+    "ELDN 7532 SLO4 - Utilize the Language Lab in order to enhance low advanced writing skills."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "58498c6806369d12817feb10e03e3585",
+   "objectives": [
+    "At the end of the course, the student will be able to:",
+    "respond to a prompt by writing a well-organized, cohesive short essay (300-500 words) utilizing a variety of sentence types, transitions, a thesis statement, adequate support, and a conclusion.",
+    "edit sentences for common low advanced errors in vocabulary, grammar, sentence boundaries, and mechanics.",
+    "demonstrate word processing skills.",
+    "utilize the Language Lab in order to enhance low advanced writing skills."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "3789e1c3431ee6bb439d690a8f35c579"
+  },
+  {
+   "code": "ELDN 7533",
+   "title": "Advanced Writing",
+   "course_id": 8254,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8254?entityType=Course&reportId=503",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8254?entityType=Course&reportId=503",
+   "access": "public",
+   "title_printed": "Non-Credit Course Outline",
+   "chars": 6010,
+   "text_cut": false,
+   "html_chars": 648905,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "ELDN7533 SLO1 - Write well-developed thesis-driven essays supported by personal observation and reflection.",
+    "ELDN7533 SLO2 - Demonstrate proofreading and editing skills as part of the writing process.",
+    "ELDN7533 SLO3 - Appropriately utilize ideas and information from outside sources."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "dd8298b0b5f6a09720fb85aceaa6ee3d",
+   "objectives": [
+    "At the end of the course, the student will be able to:",
+    "write thesis-driven essays that integrate and synthesize text with personal observation and reflection, in a clearly focused, fully developed, and logically organized manner.",
+    "read rhetorically, ie, recognize what the author is doing, introducing a topic, transitioning a new idea, giving an example to support a point, comparing two ideas, etc.",
+    "develop proofreading and editing skills so that essays exhibit few gross errors in English grammar, mechanics, word choice, and sentence structure.",
+    "synthesize ideas and information from outside sources and incorporate into properly-documented written texts."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "d9321ad7bf6d7cdc135294310aa5fb27"
+  },
+  {
+   "code": "EMSP 326",
+   "title": "Advanced Medical Life Support (AMLS)",
+   "course_id": 8484,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8484?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8484?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 14425,
+   "text_cut": false,
+   "html_chars": 678023,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "EMS326 SLO1 – Utilize the AMLS assessment pathway to perform systematic patient assessments, refine differential diagnoses, and apply critical thinking to prehospital care.",
+    "EMS326 SLO2 – Demonstrate advanced respiratory assessment and management techniques, including CPAP, BiPAP, and airway adjuncts for patients in respiratory distress.",
+    "EMS326 SLO3 – Interpret 12-lead ECGs and correlate findings with acute coronary syndromes, STEMI recognition, and cardiovascular emergencies in prehospital settings.",
+    "EMS326 SLO4 – Differentiate between neurologic emergencies, such as stroke, seizures, and altered mental status, and apply evidence-based EMS interventions.",
+    "EMS326 SLO5 – Analyze metabolic and toxicologic emergencies, including diabetic ketoacidosis, thyroid storm, overdoses, and poisonings, and implement appropriate prehospital management strategies.",
+    "EMS326 SLO6 – Recognize and manage environmental and endocrine emergencies, such as hypo/hyperthermia, adrenal crisis, and high-altitude illnesses, within EMS protocols.",
+    "EMS326 SLO7 – Apply prehospital pharmacologic interventions, including medication selection, dosing, and administration for respiratory, cardiac, neurologic, and metabolic emergencies.",
+    "EMS326 SLO8 – Demonstrate critical decision-making and leadership in team-based simulation scenarios, ensuring safe and effective management of critically ill medical patients."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "68432b35215269c8b672a8a71ad49ae1",
+   "objectives": [
+    "utilize the AMLS assessment pathway to perform systematic patient assessments, refine differential diagnoses, and guide prehospital treatment decisions.",
+    "recognize and manage respiratory emergencies, including COPD, asthma, pneumonia, pulmonary embolism, and acute CHF exacerbations.",
+    "interpret 12-lead ECG findings to identify acute coronary syndromes and STEMI in the prehospital setting.",
+    "differentiate between stroke, seizures, and other neurologic emergencies and apply appropriate prehospital interventions.",
+    "analyze metabolic and toxicologic emergencies, including DKA, thyroid storm, overdose, and poisoning cases.",
+    "recognize environmental emergencies such as hypothermia, hyperthermia, and altitude-related illnesses, and implement appropriate management.",
+    "apply prehospital pharmacologic interventions to manage cardiac, respiratory, neurologic, and metabolic crises.",
+    "demonstrate critical decision-making skills through team-based simulations and case studies in advanced medical emergencies."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "e69c3cd2befa6ee9322a354a35701672"
+  },
+  {
+   "code": "EMSP 327",
+   "title": "Immersive Total Patient Management Experience (ITPME)",
+   "course_id": 8491,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8491?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8491?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 10179,
+   "text_cut": false,
+   "html_chars": 666915,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "EMSP327 SLO1 – Perform comprehensive prehospital patient assessments during high-fidelity simulations, integrating findings to establish accurate field impressions and guide treatment decisions.",
+    "EMSP327 SLO2 – Demonstrate proficiency in airway management, medication administration, and advanced life support (ALS) interventions within immersive, dynamic emergency scenarios.",
+    "EMSP327 SLO3 – Apply knowledge of trauma and medical emergencies to formulate and execute effective prehospital treatment plans, ensuring appropriate triage and transport decisions.",
+    "EMSP327 SLO4 – Function as a team leader within simulated ALS response teams, demonstrating the ability to manage patient care, direct scene operations, and collaborate effectively with EMS personnel.",
+    "EMSP327 SLO5 – Utilize critical thinking and rapid problem-solving skills in high-pressure, unpredictable field scenarios to optimize patient outcomes and enhance crisis decision-making.",
+    "EMSP327 SLO6 – Accurately complete prehospital care documentation for simulated patient encounters, ensuring compliance with legal, regulatory, and professional EMS documentation standards.",
+    "EMSP327 SLO7 – Present structured case debriefings post-simulation, incorporating evidence-based practices, patient assessment rationale, and lessons learned from immersive patient management experiences.",
+    "EMSP327 SLO8 – Exhibit professionalism, ethical integrity, and adherence to HIPAA, EMS protocols, and industry standards while demonstrating leadership and effective communication in high-fidelity emergency scenarios."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "0181bd5e960f7e06375ab45af7d956fe",
+   "objectives": [
+    "demonstrate effective team-based ALS emergency response within simulated high-fidelity scenarios.",
+    "integrate psychomotor skills, clinical reasoning, and leadership to manage critical patients in live simulation settings.",
+    "apply effective airway, cardiac, trauma, and neurological interventions in dynamic real-time environments.",
+    "demonstrate rapid assessment, stabilization, and transport decision-making in high-pressure emergency scenarios.",
+    "exhibit crisis resource management skills, including communication, delegation, and situational awareness.",
+    "validate competency in stress-induced environments to ensure field readiness for internship placement.",
+    "operate safely and effectively as an ALS response unit, ensuring adherence to EMS operational protocols."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "bc52c33144231c63cf54202e772efd7b"
+  },
+  {
+   "code": "ENGL 312",
+   "title": "Reading Skills and Strategies",
+   "course_id": 4538,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4538?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4538?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 8008,
+   "text_cut": false,
+   "html_chars": 662994,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "ENGL 312 SLO1 - Accurately summarize and evaluate texts and describe how the text reinforces or changes their understanding of the topic.",
+    "ENGL 312 SLO2 - Given an authentic text, accurately identify a text type, its purpose, its general features, and describe appropriate strategies for reading the text."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "b56e72c996f8f24c66429244d34c2c6b",
+   "objectives": [
+    "identify main idea and relevant supporting details in a variety of text types",
+    "determine appropriate inferences, conclusions, and generalizations from selected expository, graphic, and creative texts",
+    "state and substantiate an opinion on the content and/or style of written work",
+    "utilize structural and contextual analysis to recognize and comprehend appropriate college vocabulary",
+    "summarize textual material accurately",
+    "analyze and evaluate an author’s argument"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "9d7bf3d0fa3f18955b160966103ded8d"
+  },
+  {
+   "code": "ENVT 157",
+   "title": "First Aid for HAZMAT Workers",
+   "course_id": 2558,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/2558?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/2558?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 5847,
+   "text_cut": false,
+   "html_chars": 661754,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "ENVT157 SLO1 - Identify and describe the various parameters of individual and integrated industrial safety program.",
+    "ENVT157 SLO2 - Describe and demonstrate the process of developing a 8CCR3203 compliant Injury, Illness and Prevention program."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "95dbd3c045583bfe1dbb916e0d3d155e",
+   "objectives": [
+    "demonstrate effective layperson CPR",
+    "demonstrate proper scene size-up",
+    "demonstrate proper disease prevention",
+    "demonstrate the steps of performing an appropriate patient assessment",
+    "demonstrate the proper treatment for medical emergencies",
+    "demonstrate the proper treatment for trauma emergencies",
+    "demonstrate the proper procedures for medically supporting HAZMAT workers and/or responders",
+    "demonstrate the ability to ascertain pre-entry and post-entry vitals as set forth by CSTI guidelines"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "b99d27a96dd69110766a5b63a68e93fb"
+  },
+  {
+   "code": "ENVT 158",
+   "title": "Hazardous Waste Minimization and Emissions Reduction",
+   "course_id": 4912,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4912?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4912?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6052,
+   "text_cut": false,
+   "html_chars": 659584,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "ENVT158 SLO1 - Identify and describe major industrial pollution point sources and emissions.",
+    "ENVT158 SLO2 - Describe the processes by which industrial waste streams and emissions may be reduced and/or managed across various industries."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "76fcf7585ce1bf3231dd1303b6271e23",
+   "objectives": [
+    "identify specific industrial-process hazardous wastes and emissions.",
+    "develop a prioritization system for industrial emissions reduction.",
+    "implement industrial emission reductions through cooperative “buy-in”."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "9c95fc55659729b9f9660d9877def670"
+  },
+  {
+   "code": "ENVT 199",
+   "title": "Special Topics in ENVT",
+   "course_id": 1601,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1601?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1601?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 5299,
+   "text_cut": false,
+   "html_chars": 655392,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Demonstrate knowledge of environmental health and safety regulations.",
+    "Describe the process by environmental health and safety regulations may be implemented in a workplace setting."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "98027e052c94f7b6592297751d961f3e",
+   "objectives": [
+    "Understand and apply current environmental health and safety policies and practices.",
+    "Demonstrate assessment and decision making to improve environmental health and safety practices.",
+    "Identify environmental health and safety regulations and their compliance requirements."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "15d82ce711554ac782c081c83b2e91a0"
+  },
+  {
+   "code": "FT 341",
+   "title": "Fire Hydraulics",
+   "course_id": 2563,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/2563?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/2563?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6438,
+   "text_cut": false,
+   "html_chars": 659722,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "FT341 SLO1 - Identify constants and variables in hydraulic formulae and perform mental calculations of hydraulics problem.",
+    "FT341 SLO2 - Define friction loss and factors that influence friction loss.",
+    "FT341 SLO3 - Identify water resources and their distribution systems."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "c2f61406347386438c9c88c314588bae",
+   "objectives": [
+    "solve problems in applied mathematics and elementary hydraulics.",
+    "analyze various pumping situations and while considering velocity and rate of flow, friction loss, and nozzle pressures, be able to determine the proper engine pressures.",
+    "identify strengths and weaknesses in water supplies and systems, based on tests of the system and insurance grading schedule criterion.",
+    "compare fire streams, their ranges, and be able to identify the best uses for each."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "56670ce085f35e34ea69b71ed9058392"
+  },
+  {
+   "code": "HLTH 7001",
+   "title": "Personal Care Attendant I",
+   "course_id": 3526,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3526?entityType=Course&reportId=503",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3526?entityType=Course&reportId=503",
+   "access": "public",
+   "title_printed": "Non-Credit Course Outline",
+   "chars": 10354,
+   "text_cut": false,
+   "html_chars": 655147,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "HLTH7001 SLO1: Understand the tasks and responsibilities associated with the role of the Person Care Attendant."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "aeb7be346f3a44947542a9bbd75206d4",
+   "objectives": [
+    "At the end of the course, the student will be able to:",
+    "describe challenges faced by consumers with dementia and their families.",
+    "describe services available to consumers and their families.",
+    "identify techniques to prevent abuse and neglect. Appropriately identify and report signs of abuse and neglect.",
+    "list reasons why a clean and orderly home is beneficial to home care consumers. Describe ways in which housekeeping in home care differs from the housekeeping in own home.",
+    "observe and document key information about safety in the home environment. Describe procedures for fire and medical emergencies."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "199d335e824d4503ad44e9a68bcc9907"
+  },
+  {
+   "code": "HLTH 7002",
+   "title": "Personal Care Attendant II",
+   "course_id": 6388,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6388?entityType=Course&reportId=503",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6388?entityType=Course&reportId=503",
+   "access": "public",
+   "title_printed": "Non-Credit Course Outline",
+   "chars": 10203,
+   "text_cut": false,
+   "html_chars": 665533,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "HLTH7002 SLO1 - Understand the tasks, roles, and responsibilities of the personal care attendant."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "d6818a802099fc75a751b961820baa9a",
+   "objectives": [
+    "At the end of the course, the student will be able to:",
+    "support the consumer's dignity while providing personal care.",
+    "demonstrate safe practices for activities of daily living.",
+    "demonstrate infection control measures in the home environment.",
+    "demonstrate safety procedures in the home environment including fire prevention and medical emergencies."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "9d9355f9d50011342649c3516d82cee1"
+  },
+  {
+   "code": "KIN 128",
+   "title": "Sport Psychology",
+   "course_id": 8856,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8856?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8856?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 12694,
+   "text_cut": false,
+   "html_chars": 679330,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "KIN128 SLO 1 - Demonstrate knowledge of theories and research that are pertinent to sport psychology.",
+    "KIN 128 SLO 2 - Apply psychological theories and techniques to optimize sport-related outcomes.",
+    "KIN 128 SLO 3 - Employ psychological techniques and interventions that apply to goal setting, coping strategies, visualization, mental health outcomes, and other relevant psychological issues."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "1952853e76ff1af4b466ab6d9c03c4d1",
+   "objectives": [
+    "define and discuss the foundations of general psychology (e.g., behavioral, cognitive, and socio-cultural) as they pertain to sport.",
+    "describe the historical and theoretical development of sport psychology and identify unique stressors experienced in the sport context.",
+    "describe the scientific method and compare scientific with non-scientific methods of understanding and analysis.",
+    "apply psychological principles and theories to personal, social, and organizational experiences in an objective way.",
+    "demonstrate critical and reflective thinking skills as applied to psychological topics.",
+    "recognize the impact of diversity (e.g., age, culture, disability, ethnicity, gender, race, sexual orientation, and socio-economic status) in sport psychology research, theory, and application."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "488a42fa4009570a09d523f770190f17"
+  },
+  {
+   "code": "PE 106",
+   "title": "Sports Officiating",
+   "course_id": 4181,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4181?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4181?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7807,
+   "text_cut": false,
+   "html_chars": 661020,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "PE106 SLO1 - Understand how exercise and sport are interrelated with rules and sportsmanship.",
+    "PE106 SLO2 - Understand various intervention and coping strategies in regards to sports officiating."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "2358dd6b478f39c8019f6284a3a4e89d",
+   "objectives": [
+    "apply the basic rules of the various sports.",
+    "interpret the basic rules of the various sports.",
+    "identify and perform the mechanics of officiating the various sports.",
+    "apply the principles of judgment as applied to sports officiating.",
+    "identify the preparation process and qualifications required to enter the field of officiating as a lifetime avocation.",
+    "use effective communication skills and position when officiating.",
+    "identify official associations and communicate their importance."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "011ebc7c1c04e43c3793f6cd3ccaf8a3"
+  },
+  {
+   "code": "PE 156",
+   "title": "Beginning Golf",
+   "course_id": 4576,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4576?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4576?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7378,
+   "text_cut": false,
+   "html_chars": 658119,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [
+    "use consistent pre-shot routines. (Mental patterns that accompany physical routines.",
+    "use vocabulary unique to golf.",
+    "select and use proper equipment to execute various basic golf shots, using sound swing concepts.",
+    "use and evaluate post-shot analysis patterns.",
+    "explain fundamental rules and etiquette of golf."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "e2b792bc47d48b33c2e2e9696302cd4f"
+  },
+  {
+   "code": "PEIA 100",
+   "title": "Intercollegiate Football",
+   "course_id": 4585,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4585?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4585?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6510,
+   "text_cut": false,
+   "html_chars": 657113,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "PEIA100 SLO1 - Identify advanced level of skill relating to intercollegiate football.",
+    "PEIA100 SLO2 - Demonstrate an increased level of physical conditioning from the beginning of the semester, in an incremental sequence relating to intercollegiate football.",
+    "PEIA100 SLO3 - Understand the roles of leadership, team play, sportsmanship and other social values related to team competition relating to intercollegiate football."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "5d38e3f610643149a8f2d2866a606a2f",
+   "objectives": [
+    "exhibit the physical skills necessary for team performance in the sport of football on the intercollegiate level.",
+    "analyze the system used by the present coach and compare it to opponents' systems as the season progresses.",
+    "employ both offensive and defensive strategies in competition.",
+    "observe training rules and exhibit the discipline and cooperation necessary for a successful team operation."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "9f4b79d214120b3ed74fcd90be0fb0d8"
+  },
+  {
+   "code": "PEIA 105",
+   "title": "Intercollegiate Soccer, Women",
+   "course_id": 4586,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4586?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4586?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7025,
+   "text_cut": false,
+   "html_chars": 658629,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "PEIA105 SLO1 - Identify advanced level of skill relating to intercollegiate soccer.",
+    "PEIA105 SLO2 - Demonstrate an increased level of physical conditioning from the beginning of the semester, in an incremental sequence relating to intercollegiate soccer.",
+    "PEIA105 SLO3 - Understand the roles of leadership, team play, sportsmanship and other social values related to team competition relating to intercollegiate soccer."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "7a52394826bd4f48c8ffce045af8d5f3",
+   "objectives": [
+    "exhibit the physical skills necessary for team performance in intercollegiate soccer.",
+    "exhibit the mental qualifications and discipline necessary for successful team play.",
+    "exhibit expertise in the following techniques - defensive skills, offensive skills, goal-keeping skills, passing skills, and ball-handling skills.",
+    "employ both offensive and defensive strategies in competition."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "df9b3d6cdbf25af01506bafc282d6c28"
+  },
+  {
+   "code": "PEIA 110",
+   "title": "Intercollegiate Soccer, Men",
+   "course_id": 4587,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4587?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4587?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7017,
+   "text_cut": false,
+   "html_chars": 658589,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "PEIA110 SLO1 - Identify advanced level of skill relating to intercollegiate soccer.",
+    "PEIA110 SLO2 - Demonstrate an increased level of physical conditioning from the beginning of the semester, in an incremental sequence relating to intercollegiate soccer.",
+    "PEIA110 SLO3 - Understand the roles of leadership, team play, sportsmanship and other social values related to team competition relating to intercollegiate soccer."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "68ad1cba577d237981af32e9c5072ddf",
+   "objectives": [
+    "exhibit the physical skills necessary for team performance in intercollegiate soccer.",
+    "exhibit the mental qualifications and discipline necessary for successful team play.",
+    "exhibit expertise in the following techniques - defensive skills, offensive skills, goal-keeping skills, passing skills, and ball-handling skills.",
+    "employ both offensive and defensive strategies in competition."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "df9b3d6cdbf25af01506bafc282d6c28"
+  },
+  {
+   "code": "PEIA 120",
+   "title": "Intercollegiate Cross-Country",
+   "course_id": 4588,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4588?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4588?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6308,
+   "text_cut": false,
+   "html_chars": 657555,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "PEIA120 SLO1 - Identify advanced level of skill relating to intercollegiate cross-country.",
+    "PEIA120 SLO2 - Demonstrate an increased level of physical conditioning from the beginning of the semester, in an incremental sequence relating to intercollegiate cross-country.",
+    "PEIA120 SLO3 - Understand the roles of leadership, team play, sportsmanship and other social values related to team competition relating to intercollegiate cross-country."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "659d962a32f588e20dea372010752100",
+   "objectives": [
+    "develop sound physical conditioning through experience and participation in cross-country.",
+    "demonstrate and compare abilities through competion against students from other community colleges.",
+    "explain rules and regulations about cross-country.",
+    "describe sound health habits.",
+    "identify and discuss moral values.",
+    "develop an appreciation of belonging to and participating on a team."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "2bb14a29312144e2d5fa7ebbce1909f4"
+  },
+  {
+   "code": "PEIA 125",
+   "title": "Intercollegiate Volleyball",
+   "course_id": 4589,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4589?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4589?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6719,
+   "text_cut": false,
+   "html_chars": 657614,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "PEIA125 SLO1 - Identify advanced level of skill relating to intercollegiate volleyball.",
+    "PEIA125 SLO2 - Demonstrate an increased level of physical conditioning from the beginning of the semester, in an incremental sequence relating to intercollegiate volleyball.",
+    "PEIA125 SLO3 - Understand the roles of leadership, team play, sportsmanship and other social values related to team competition relating to intercollegiate volleyball."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "3c8cdfe0c6375c2d4fba2bca40815118",
+   "objectives": [
+    "perform the high level of skills needed for intercollegiate competition.",
+    "identify the physical, mental, and emotional requirements needed for highly competitive team play.",
+    "demonstrate abilities in the following techniques: serving; setting; passing; and spiking.",
+    "demonstrate both offensive and defensive strategies in actual competition."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "ac1ac39bccd7eb6aad23af54884516d1"
+  },
+  {
+   "code": "PEIA 130",
+   "title": "Intercollegiate Basketball, Men",
+   "course_id": 4590,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4590?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4590?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7170,
+   "text_cut": false,
+   "html_chars": 658153,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "PEIA130 SLO1 - Identify advanced level of skill relating to intercollegiate basketball.",
+    "PEIA130 SLO2 - Demonstrate an increased level of physical conditioning from the beginning of the semester, in an incremental sequence relating to intercollegiate basketball.",
+    "PEIA130 SLO3 - Understand the roles of leadership, team play, sportsmanship and other social values related to team competition relating to intercollegiate basketball."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "2acc85b531bf135ea248b736829276a3",
+   "objectives": [
+    "demonstrate the physical skills necessary for team performance in intercollegiate basketball competition.",
+    "demonstrate the mental qualifications and discipline necessary for successful team play.",
+    "demonstrate expertise in the following techniques: a. defensive skills b. shooting skills c. passing skills d. ball handling skills e. rebounding",
+    "utilize both offensive and defensive strategies in competition."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "d81f3068018eb2c019a291cf4e697971"
+  },
+  {
+   "code": "PEIA 135",
+   "title": "Intercollegiate Basketball, Women",
+   "course_id": 4591,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4591?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4591?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7146,
+   "text_cut": false,
+   "html_chars": 658125,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "PEIA135 SLO1 - Identify advanced level of skill relating to intercollegiate basketball.",
+    "PEIA135 SLO2 - Demonstrate an increased level of physical conditioning from the beginning of the semester, in an incremental sequence relating to intercollegiate basketball.",
+    "PEIA135 SLO3 - Understand the roles of leadership, team play, sportsmanship and other social values related to team competition relating to intercollegiate basketball."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "5676056d1e16915a85da3cddae56a7bb",
+   "objectives": [
+    "demonstrate the physical skills necessary for team performance in intercollegiate basketball competition.",
+    "demonstrate the mental qualifications and discipline necessary for successful team play.",
+    "demonstrate expertise in the following techniques: a. defensive skills b. shooting skills c. passing skills d. ball handling skills e. rebounding",
+    "utilize both offensive and defensive strategies in competition."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "d81f3068018eb2c019a291cf4e697971"
+  },
+  {
+   "code": "PEIA 140",
+   "title": "Intercollegiate Baseball",
+   "course_id": 4592,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4592?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4592?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6681,
+   "text_cut": false,
+   "html_chars": 657461,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "PEIA140 SLO1 - Identify advanced level of skill relating to intercollegiate baseball.",
+    "PEIA140 SLO2 - Demonstrate an increased level of physical conditioning from the beginning of the semester, in an incremental sequence relating to intercollegiate baseball.",
+    "PEIA140 SLO3 - Understand the roles of leadership, team play, sportsmanship and other social values related to team competition relating to intercollegiate baseball."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "f1cdf894d7ef3abf43cfd3099092f7bf",
+   "objectives": [
+    "demonstrate those skills necessary for performance in intercollegiate baseball.",
+    "demonstrate the mental and emotional discipline needed for successful team play.",
+    "demonstrate a high level of proficiency in the following techniques: offensive skills and defensive skills.",
+    "construct a sound defensive and offensive system."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "0856207c71596e193d9bb419b68644d5"
+  },
+  {
+   "code": "PEIA 145",
+   "title": "Intercollegiate Softball",
+   "course_id": 4593,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4593?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4593?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6632,
+   "text_cut": false,
+   "html_chars": 657988,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "PEIA145 SLO1 - Identify advanced level of skill relating to intercollegiate softball.",
+    "PEIA145 SLO2 - Demonstrate an increased level of physical conditioning from the beginning of the semester, in an incremental sequence relating to intercollegiate softball.",
+    "PEIA145 SLO3 - Understand the roles of leadership, team play, sportsmanship and other social values related to team competition relating to intercollegiate softball."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "189e8b06c633ae38825ef4b8b3609ccf",
+   "objectives": [
+    "demonstrate a degree of proficiency in the execution of fundamental skills, strategy, and offensive and defensive tactics, which will allow the student and the team to be competitive at the community college level.",
+    "make use of the advanced skills of softball.",
+    "make use of the advanced offensive and defensive strategies necessary.",
+    "describe and demonstrate a competitive attitude.",
+    "utilize a knowledge of the advanced rules.",
+    "participate on an intercollegiate level of competition."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "5dfadbcc5e5cc904e5218ee3fc0605c5"
+  },
+  {
+   "code": "PEIA 150",
+   "title": "Intercollegiate Track, Men",
+   "course_id": 4594,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4594?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4594?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6606,
+   "text_cut": false,
+   "html_chars": 657889,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "PEIA150 SLO1 - Identify advanced level of skill relating to intercollegiate track.",
+    "PEIA150 SLO2 - Demonstrate an increased level of physical conditioning from the beginning of the semester, in an incremental sequence relating to intercollegiate track.",
+    "PEIA150 SLO3 - Understand the roles of leadership, team play, sportsmanship and other social values related to team competition relating to intercollegiate track."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "2bee83a3e781983817ed8ec9a94d6a0b",
+   "objectives": [
+    "demonstrate skills necessary to participate in track.",
+    "utilize athletic skills to compete against athletes from other two-year colleges in those events in which he/she is best qualified.",
+    "apply the rules and regulations which govern intercollegiate track competition.",
+    "describe and explain the moral values which are to be gained through competitive athletics.",
+    "describe the athletic process which will carry over to spectator interest after his/her competitive life has been completed.",
+    "utilize a strong degree of physical condition."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "cf28c304ccaacfce2cc5fd6caac0c184"
+  },
+  {
+   "code": "PEIA 155",
+   "title": "Intercollegiate Track, Women",
+   "course_id": 4595,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4595?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4595?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6612,
+   "text_cut": false,
+   "html_chars": 657962,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "PEIA155 SLO1 - Identify advanced level of skill relating to intercollegiate track.",
+    "PEIA155 SLO2 - Demonstrate an increased level of physical conditioning from the beginning of the semester, in an incremental sequence relating to intercollegiate track.",
+    "PEIA155 SLO3 - Understand the roles of leadership, team play, sportsmanship and other social values related to team competition relating to intercollegiate track."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "88b63ff9c782e21995a50cfe6fbb9478",
+   "objectives": [
+    "demonstrate skills necessary to participate in track.",
+    "utilize athletic skills to compete against athletes from other two-year colleges in those events in which he/she is best qualified.",
+    "apply the rules and regulations which govern intercollegiate track competition.",
+    "describe and explain the moral values which are to be gained through competitive athletics.",
+    "describe the athletic process which will carry over to spectator interest after his/her competitive life has been completed.",
+    "utilize a strong degree of physical condition."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "cf28c304ccaacfce2cc5fd6caac0c184"
+  },
+  {
+   "code": "PEIA 170",
+   "title": "Intercollegiate Golf",
+   "course_id": 7980,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7980?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7980?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 8523,
+   "text_cut": false,
+   "html_chars": 660312,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "PEIA170 SLO1 - Identify advanced level of skill relating to intercollegiate golf.",
+    "PEIA170 SLO2 - Demonstrate an increased level of physical conditioning from the beginning of the semester, in an incremental sequence relating to intercollegiate golf.",
+    "PEIA170 SLO3 - Understand the roles of leadership, team play, sportsmanship and other social values related to team competition relating to intercollegiate golf."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "9cfe6adab68422c0fa1ed051c19f6655",
+   "objectives": [
+    "apply physical and mental skills necessary to participate in intercollegiate competition.",
+    "apply the rules and etiquette of golf in daily practice and competition.",
+    "show proficiency in game preparation and strategy by critical thinking.",
+    "utilize pre-tournament planning for practice.",
+    "show mature and rational behavior consistent with social custom expected at various golf courses."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "a49f4304edb18ea224b37a55a1ad9a22"
+  },
+  {
+   "code": "PEIA 185",
+   "title": "Intercollegiate Swimming, Women ",
+   "course_id": 4597,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4597?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4597?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7201,
+   "text_cut": false,
+   "html_chars": 659868,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "PEIA185 SLO1- Identify advanced level of skill relevant to intercollegiate swimming.",
+    "PEIA185 SLO2- Demonstrate an increased level of physical conditioning from the beginning of the semester, in an incremental sequence; relevant to intercollegiate swimming.",
+    "PEIA185 SLO3- Understand the roles of leadership, team play, sportsmanship and other social values related to team competition in intercollegiate swimming."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "94a6f2dbfe4119b53fc1485eff58e9ea",
+   "objectives": [
+    "demonstrate refined swim stroke mechanics for each competitive swim stroke.",
+    "develop racing form for each individual swim competition.",
+    "demonstrate competitive swim starts.",
+    "demonstrate competitive swim turns.",
+    "construct a strategic plan for swim competitions.",
+    "utilize athletic skills and abilities during intercollegiate competitions.",
+    "recognize the long-term benefits of proper swim techniques.",
+    "describe the value of increasing proficiency in swimming.",
+    "apply principles of cardiovascular respiratory fitness, muscle strength and endurance to training sessions.",
+    "analyze, identify and apply principles of mental and emotional preparation based on commitment to the swim program.",
+    "apply strategies, tactics, skills, and physiological effects while performing.",
+    "demonstrate the roles of leadership, team play, sportsmanship and other social values related to swim competition."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "e3ee5db567ebd2185f06d25156d1f7ca"
+  },
+  {
+   "code": "PEIA 195",
+   "title": "Intercollegiate Conditioning ",
+   "course_id": 4599,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4599?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4599?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6938,
+   "text_cut": false,
+   "html_chars": 657130,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "PEIA195 SLO1- Understand the proper methods of increasing strength, endurance, and flexibility relevant to intercollegiate conditioning.",
+    "PEIA195 SLO2- Understand how forms of physical activities impact personal lifelong fitness relevant to intercollegiate conditioning."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "f23f6a8783dd582b4f9b59b2ed9d1d55",
+   "objectives": [
+    "Techniques",
+    "Proper limiting methods",
+    "Using spotters",
+    "Removing and replacement of weights",
+    "Strength Exercises",
+    "Shoulders -behind neck press, military press, lat-pull, shoulder shrug",
+    "Chest- bench press, wide arms, incline bench press",
+    "Back- dead lift, good morning exercise, bent over rowing",
+    "Waist- sit-ups, double leg raise, side lift",
+    "Legs- leg press, leg curl, calf raises, squat, leg flex extension",
+    "Training Methods",
+    "Sets",
+    "Repetitions",
+    "Intensity levels",
+    "Warm up and warm down",
+    "Flexibility",
+    "Types of stretches",
+    "Methods of stretching",
+    "Individual and group-based intercollegiate level skill development activities will occur throughout the term"
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "264a658b7cd3e51440ac6f46dcc5b6e6"
+  },
+  {
+   "code": "PHTO 179A",
+   "title": "Intro to View Camera",
+   "course_id": 2485,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/2485?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/2485?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 3920,
+   "text_cut": false,
+   "html_chars": 651193,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "READ 310",
+   "title": "Reading Skills and Strategies",
+   "course_id": 4453,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4453?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4453?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 8162,
+   "text_cut": false,
+   "html_chars": 664185,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "READ310 SLO1 - Accurately summarize and evaluate texts and describe how the text reinforces or changes their understanding of the topic.",
+    "READ310 SLO2 - Given an authentic text, accurately identify a text type, its purpose, its general features, and describe appropriate strategies for reading the text."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "415a1fd455e2e0010e210aef9b0f54bf",
+   "objectives": [
+    "identify main idea and relevant supporting details in a variety of text types",
+    "determine appropriate inferences, conclusions, and generalizations from selected expository, graphic, and creative texts",
+    "state and substantiate an opinion on the content and/or style of written work",
+    "utilize structural and contextual analysis to recognize and comprehend appropriate college vocabulary",
+    "summarize textual material accurately",
+    "apply reading strategies appropriate to selected creative, expository, and graphic texts",
+    "analyze and evaluate an author’s argument"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "a693c5bb3d286ae7796e6407a51e52fc"
+  },
+  {
+   "code": "SOC 122",
+   "title": "Sociology of the Hispanic Culture",
+   "course_id": 310,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/310?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/310?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7481,
+   "text_cut": false,
+   "html_chars": 663956,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [
+    "discuss important events and individuals that have had a significant impact of the shaping of American society.",
+    "discuss the cultural aspects of the Hispanic experience including family, family and religious commitment, community norms, values, and language.",
+    "analyze critically the impact of socio-economic status, health status, and generational status of Hispanics.",
+    "analyze critically the historical and current images of Chicanos.",
+    "analyze critically the impact of institutional discrimination, stereotypes, affirmative action, and language differences on specific Hispanic groups."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "08c33f73e66dbe93782fd552fb2b4f68"
+  },
+  {
+   "code": "WLDT 312",
+   "title": "Pipe Fitting & Welding",
+   "course_id": 5050,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5050?entityType=Course&reportId=296",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5050?entityType=Course&reportId=296",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6850,
+   "text_cut": false,
+   "html_chars": 666041,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "WLDT312 SLO1 - Use safe shop procedures.",
+    "WLDT312 SLO2 - Flame cut and fit pipe using standard templates. Prepare pipe for welding.",
+    "WLDT312 SLO3 - Use shop equipment and tools in a safe manner as would be required by industry."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "191b2b5c36e48351332d326a9fb1eacf",
+   "objectives": [
+    "Use safe shop procedures.",
+    "Flame cut and fit pipe using standard templates.",
+    "Prepare pipe for welding.",
+    "Develop intersection patterns for pipe.",
+    "Weld pipe in the down hand position and the up hand position.",
+    "Complete the above in accordance with industrial standards."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "681120c88edf45def261921c799a9318"
+  }
+ ]
+}
