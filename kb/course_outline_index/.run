@@ -1,8 +1,8 @@
-run=2026-12-10T10:15Z S788n San Jose City College: the public curriQunet search, Active rows, and the outline report each row names (hunt-courses-sjcc-clovis-outline-leads, #4474 ask 4)
+run=2026-12-14T07:36Z S808n City College of San Francisco reindex: index 44696736058 is of Nov 20 (1,417 of 1,469 wanted codes with an outline); read 45128775065 parsed 1,419 of 1,420 pages, so the 248 Active-program courses with no SLOs are codes the index does not hold. A fresh index before any reread.
 discover=
-index=https://sjcc.curriqunet.com/
+index=https://ccsf.curricunet.com/
 pdflist=
-slugs=san_jose_city
+slugs=city_of_san_francisco
 report=
 status=
 client=
