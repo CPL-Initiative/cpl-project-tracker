@@ -443,8 +443,10 @@ def report_id(url):
     return int(m.group(1)) if m else None
 
 
-def trigger(kind, slug, codes, host=None, index=None, trial=False, report=None):
-    """The lines of the trigger file a session writes and pushes on its claude/ branch."""
+def trigger(kind, slug, codes, host=None, index=None, trial=False, report=None, new_only=False):
+    """The lines of the trigger file a session writes and pushes on its claude/ branch. new_only: the reread of a loaded
+    college, which asks only for the courses no filed read holds SLOs for (the reader's --new-only); codes is then the
+    college's live gap, an estimate of the pages it asks for."""
     if kind == "index":
         lines = ["run=<today's date>", "discover=", "index=https://" + host + "/", "slugs=%s" % slug,
                  "report=%s" % (report or "")]
@@ -453,6 +455,8 @@ def trigger(kind, slug, codes, host=None, index=None, trial=False, report=None):
         return "kb/course_outcomes/.load", ["host=%s" % host]
     lines = ["catalog=%s" % slug] if index is None else ["index=%s" % index, "slugs=%s" % slug]
     lines.append("trial=%d" % TRIAL_PAGES if trial else "parts=%d" % max(1, math.ceil(codes / PAGES_PER_PART)))
+    if new_only and not trial:
+        lines.append("new_only=1")
     return "kb/course_outcomes/.run", lines
 
 
@@ -491,10 +495,12 @@ def queue(root=KB):
                            why="loaded: SLOs on %d of %d Active-program courses, %d left (live count %s)"
                            % (st["have"], st["of"], st["gap"], read_at or "undated"))
                 kind, where = route_of(name, folder, cen, routes) if folder and row["courses"] else (None, "no course codes")
+                # A loaded college's reread asks only for the courses no filed read holds SLOs for
+                # (hunt-courses-reread-repeats-loaded-read, #4365), so its parts follow the gap, not every code.
                 if kind == "catalog":
-                    row["trigger"] = trigger("read", slug, row["courses"])
+                    row["trigger"] = trigger("read", slug, st["gap"], new_only=True)
                 elif kind == "index" and slug in ((idx.get(where) or {}).get("coverage") or {}):
-                    row["trigger"] = trigger("read", slug, row["courses"], index=idx[where]["path"])
+                    row["trigger"] = trigger("read", slug, st["gap"], index=idx[where]["path"], new_only=True)
                 else:
                     row["why"] += "; no reread to offer: " + (where if kind is None else "no course index for %s names it" % where)
                 note = reread_note(gains.get(slug), changed.get(name)) if row["trigger"] else None
