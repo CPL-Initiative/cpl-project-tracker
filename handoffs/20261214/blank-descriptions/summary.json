@@ -1,0 +1,387 @@
+{
+ "rows": 14547,
+ "buckets": {
+  "B": 319,
+  "A": 12798,
+  "C": 1430
+ },
+ "cards": 5303,
+ "cards_with_rows": 5300,
+ "cards_A": 4758,
+ "cards_A_coci": 4665,
+ "cards_AB": 4844,
+ "top": [
+  [
+   "North Orange Continuing Education Credit",
+   742,
+   {
+    "C": 387,
+    "A": 355
+   }
+  ],
+  [
+   "North Orange Continuing Education",
+   707,
+   {
+    "C": 334,
+    "A": 373
+   }
+  ],
+  [
+   "San Diego College of Continuing Education",
+   312,
+   {
+    "A": 260,
+    "B": 52
+   }
+  ],
+  [
+   "San Diego College of Continuing Education Credit",
+   312,
+   {
+    "A": 260,
+    "B": 52
+   }
+  ],
+  [
+   "City College of San Francisco",
+   291,
+   {
+    "A": 272,
+    "C": 13,
+    "B": 6
+   }
+  ],
+  [
+   "Glendale Community College",
+   291,
+   {
+    "A": 126,
+    "C": 165
+   }
+  ],
+  [
+   "San Diego City College",
+   262,
+   {
+    "A": 254,
+    "C": 4,
+    "B": 4
+   }
+  ],
+  [
+   "Allan Hancock College",
+   251,
+   {
+    "B": 3,
+    "A": 151,
+    "C": 97
+   }
+  ],
+  [
+   "San Diego Mesa College",
+   244,
+   {
+    "A": 244
+   }
+  ],
+  [
+   "American River College",
+   239,
+   {
+    "A": 239
+   }
+  ],
+  [
+   "Orange Coast College",
+   231,
+   {
+    "A": 212,
+    "C": 19
+   }
+  ],
+  [
+   "Southwestern College",
+   227,
+   {
+    "A": 167,
+    "C": 60
+   }
+  ]
+ ],
+ "C_by_college": [
+  [
+   "North Orange Continuing Education Credit",
+   387
+  ],
+  [
+   "North Orange Continuing Education",
+   334
+  ],
+  [
+   "Glendale Community College",
+   165
+  ],
+  [
+   "Allan Hancock College",
+   97
+  ],
+  [
+   "Southwestern College",
+   60
+  ],
+  [
+   "Grossmont College",
+   53
+  ],
+  [
+   "Ohlone College",
+   43
+  ],
+  [
+   "El Camino College",
+   33
+  ],
+  [
+   "Victor Valley College",
+   32
+  ],
+  [
+   "College of Marin",
+   28
+  ],
+  [
+   "Skyline College",
+   28
+  ],
+  [
+   "Fullerton College",
+   22
+  ],
+  [
+   "Orange Coast College",
+   19
+  ],
+  [
+   "Santa Monica College",
+   18
+  ],
+  [
+   "Contra Costa College",
+   14
+  ],
+  [
+   "City College of San Francisco",
+   13
+  ],
+  [
+   "Feather River College",
+   12
+  ],
+  [
+   "Los Angeles Trade Technical College",
+   11
+  ],
+  [
+   "Sacramento City College",
+   8
+  ],
+  [
+   "Evergreen Valley College",
+   6
+  ],
+  [
+   "Crafton Hills College",
+   5
+  ],
+  [
+   "Shasta College",
+   5
+  ],
+  [
+   "Lassen College",
+   4
+  ],
+  [
+   "Long Beach City College",
+   4
+  ],
+  [
+   "San Diego City College",
+   4
+  ],
+  [
+   "Cabrillo College",
+   3
+  ],
+  [
+   "Cosumnes River College",
+   3
+  ],
+  [
+   "Los Angeles Southwest College",
+   3
+  ],
+  [
+   "Chabot College",
+   2
+  ],
+  [
+   "Diablo Valley College",
+   2
+  ],
+  [
+   "Butte College",
+   1
+  ],
+  [
+   "Cerritos College",
+   1
+  ],
+  [
+   "Cerro Coso Community College",
+   1
+  ],
+  [
+   "College of the Canyons",
+   1
+  ],
+  [
+   "College of the Redwoods",
+   1
+  ],
+  [
+   "College of the Siskiyous",
+   1
+  ],
+  [
+   "Golden West College",
+   1
+  ],
+  [
+   "Irvine Valley College",
+   1
+  ],
+  [
+   "Moorpark College",
+   1
+  ],
+  [
+   "Mt. San Antonio College",
+   1
+  ],
+  [
+   "Porterville College",
+   1
+  ],
+  [
+   "San Joaquin Delta College",
+   1
+  ]
+ ],
+ "B_by_college": [
+  [
+   [
+    "Merritt College",
+    "Peralta currIQunet (lan.curriqunet.com) "
+   ],
+   143
+  ],
+  [
+   [
+    "San Diego College of Continuing Education",
+    "currIQunet outline report found in kb/co"
+   ],
+   35
+  ],
+  [
+   [
+    "San Diego College of Continuing Education Credit",
+    "currIQunet outline report found in kb/co"
+   ],
+   35
+  ],
+  [
+   [
+    "Feather River College",
+    "currIQunet outline report found in kb/co"
+   ],
+   18
+  ],
+  [
+   [
+    "San Diego College of Continuing Education",
+    "sdcce_catalog_2011_12_pdf"
+   ],
+   17
+  ],
+  [
+   [
+    "San Diego College of Continuing Education Credit",
+    "sdcce_catalog_2011_12_pdf"
+   ],
+   17
+  ],
+  [
+   [
+    "College of Alameda",
+    "Peralta currIQunet (lan.curriqunet.com) "
+   ],
+   12
+  ],
+  [
+   [
+    "Grossmont College",
+    "grossmont_cor_docx_index"
+   ],
+   11
+  ],
+  [
+   [
+    "College of Alameda",
+    "currIQunet outline report found in kb/co"
+   ],
+   10
+  ],
+  [
+   [
+    "City College of San Francisco",
+    "currIQunet outline report found in kb/co"
+   ],
+   6
+  ],
+  [
+   [
+    "Merritt College",
+    "currIQunet outline report found in kb/co"
+   ],
+   5
+  ],
+  [
+   [
+    "San Diego City College",
+    "currIQunet outline report found in kb/co"
+   ],
+   4
+  ],
+  [
+   [
+    "Allan Hancock College",
+    "currIQunet outline report found in kb/co"
+   ],
+   3
+  ],
+  [
+   [
+    "Crafton Hills College",
+    "currIQunet outline report found in kb/co"
+   ],
+   3
+  ]
+ ],
+ "no_row_cards": [
+  "GEOG M1067",
+  "KINE M1952",
+  "KINE M1953"
+ ]
+}
