@@ -943,3 +943,22 @@ What shipped: #4132 (`0c2240fa`): the doubt row and Courses card read Sam's ruli
 - **Open (COBIx on #4748, non-blocking, a small new PR):** when the census runs on time, a found row's recheck lands a
   week past the next census. Use `census_next` directly when it is later than the recheck and not before today in the
   build's census data, or reword the code comment to "after the next census".
+
+
+## S807 SkyPlover (2026-12-14): a red main that could not reach its own fix, and a census that lost its push
+
+- **A guard that holds every PR on a red main must not hold the PR that fixes it.** `freshen()` in
+  `scripts/cobix_merge.py` refused on any red main, the `fixes-main` PR included. #4748 sat 2 behind, its `lints`
+  failing only on a report main had added (`receipt_move_gate`), so no step could give it a green full-mode `test`.
+  COBIx ran update-branch by hand; #4750 lets `freshen()` through for `fixes-main` (decide() still gates the merge).
+  A session's update-branch call was refused by the permission check twice; it was recorded and asked of COBIx on the
+  PR, never routed around.
+- **A date-bound test is a schedule monitor, and the schedule can be GitHub's fault.** The Dec 13 census cron never
+  fired: about a third of that Sunday's scheduled runs fired at all, all hours late. List the day's `event=schedule`
+  runs before suspecting the workflow.
+- **Never `pull --rebase` a commit that carries a generated file.** Run 49192627748 read 118 colleges and lost them:
+  main rebuilt `kb/status/collect_hunts.json` mid-run and the retry's rebase conflicted. The fix (#4759) is the
+  Commons job's pattern: reset to the branch, restore the run's own files, rebuild, recommit. It was proven by
+  running the step itself in scratch repos against a conflicting push, not only by a text check.
+- **A list of pairs is not an apply path.** The cer pair apply's dry run works, but nothing runs it on main or
+  carries it into Supabase, and its target files are rebuilt daily (lane `cer-procedures`, S807).
