@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 90,
  "with_closed_list": 82,
- "started": "2026-11-30T21:15:33Z",
+ "started": "2026-12-14T08:31:35Z",
  "elumen": {
   "catalog": "26-27",
   "read": "publish/content",
@@ -193,7 +193,7 @@
   }
  },
  "loads": 81,
- "seconds": 351.1,
+ "seconds": 343.3,
  "found": 71,
  "by_method": {
   "catalog_lookup": 3,
@@ -770,5 +770,5 @@
    "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/mathematics-2-0-as-t-fall-2026"
   }
  },
- "run": "46512954285"
+ "run": "49243943559"
 }
