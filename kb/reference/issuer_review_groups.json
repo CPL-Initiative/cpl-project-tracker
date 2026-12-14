@@ -49,7 +49,7 @@
    "name": "Advanced Certified Engineer",
    "rows": [
     {
-     "id": "ITC6698",
+     "id": "ITC6700",
      "issuer": "The SCO Group",
      "sources": [
       "CareerOneStop"
@@ -57,7 +57,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6889",
+     "id": "ITC6891",
      "issuer": "Xinuos",
      "sources": [
       "CareerOneStop"
@@ -372,7 +372,7 @@
    "name": "Board Certification in Family Law Trial Law",
    "rows": [
     {
-     "id": "ITC6181",
+     "id": "ITC6183",
      "issuer": "National Board of Trial Advocacy",
      "sources": [
       "CareerOneStop"
@@ -380,7 +380,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6183",
+     "id": "ITC6185",
      "issuer": "National Board of Trial Advocacy Board",
      "sources": [
       "Credential Engine"
@@ -464,7 +464,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7467",
+     "id": "ITC7469",
      "issuer": "Custom Electronic Design and Installation Association",
      "sources": [
       "CareerOneStop"
@@ -655,7 +655,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7258",
+     "id": "ITC7260",
      "issuer": "Association of Social Work Boards (ASWB)",
      "sources": [
       "Credential Engine"
@@ -676,7 +676,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6541",
+     "id": "ITC6543",
      "issuer": "SME",
      "sources": [
       "Credential Engine"
@@ -697,7 +697,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6542",
+     "id": "ITC6544",
      "issuer": "SME",
      "sources": [
       "Credential Engine"
@@ -773,7 +773,7 @@
    "name": "Certified Aviation Manager",
    "rows": [
     {
-     "id": "ITC7433",
+     "id": "ITC7435",
      "issuer": "National Business Aviation Association",
      "sources": [
       "CareerOneStop"
@@ -781,7 +781,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7434",
+     "id": "ITC7436",
      "issuer": "National Business Aviation Association (NBAA) NBAA's",
      "sources": [
       "Credential Engine"
@@ -1033,7 +1033,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC5595",
+     "id": "ITC5596",
      "issuer": "Institute for",
      "sources": [
       "Credential Engine"
@@ -1054,7 +1054,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6727",
+     "id": "ITC6729",
      "issuer": "Under Secretary of Defense for Intelligence",
      "sources": [
       "CareerOneStop"
@@ -1139,7 +1139,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC5601",
+     "id": "ITC5602",
      "issuer": "Institute of Certified E-Commerce Consultants",
      "sources": [
       "CareerOneStop"
@@ -1181,7 +1181,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC5924",
+     "id": "ITC5925",
      "issuer": "International Society of",
      "sources": [
       "Credential Engine"
@@ -1266,7 +1266,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC5677",
+     "id": "ITC5678",
      "issuer": "International Association of Interviewers",
      "sources": [
       "CareerOneStop"
@@ -1287,7 +1287,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC5894",
+     "id": "ITC5895",
      "issuer": "International Ground Source Heat Pump Association",
      "sources": [
       "CareerOneStop"
@@ -1300,7 +1300,7 @@
    "name": "Certified Group Exercise Instructor",
    "rows": [
     {
-     "id": "ITC6997",
+     "id": "ITC6999",
      "issuer": "American College of Sports Medicine",
      "sources": [
       "CareerOneStop"
@@ -1308,7 +1308,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7142",
+     "id": "ITC7144",
      "issuer": "National Council for Certified Personal Trainers",
      "sources": [
       "CareerOneStop"
@@ -1316,7 +1316,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7177",
+     "id": "ITC7179",
      "issuer": "World Instructor Training Schools",
      "sources": [
       "CareerOneStop"
@@ -1329,7 +1329,7 @@
    "name": "Certified Group Fitness Instructor",
    "rows": [
     {
-     "id": "ITC7042",
+     "id": "ITC7044",
      "issuer": "Athletics and Fitness Association of America",
      "sources": [
       "CareerOneStop"
@@ -1337,7 +1337,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7122",
+     "id": "ITC7124",
      "issuer": "National Academy of Sports Medicine",
      "sources": [
       "CareerOneStop"
@@ -1414,7 +1414,7 @@
    "name": "Certified Indoor Cycling Instructor",
    "rows": [
     {
-     "id": "ITC6240",
+     "id": "ITC6242",
      "issuer": "National Council for Certified Personal Trainers",
      "sources": [
       "CareerOneStop"
@@ -1422,7 +1422,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7102",
+     "id": "ITC7104",
      "issuer": "International Sports Sciences Association",
      "sources": [
       "CareerOneStop"
@@ -1443,7 +1443,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6472",
+     "id": "ITC6474",
      "issuer": "Polymeric Exterior Products Association",
      "sources": [
       "CareerOneStop"
@@ -1464,7 +1464,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC5602",
+     "id": "ITC5603",
      "issuer": "Institute of Certified E-Commerce Consultants",
      "sources": [
       "CareerOneStop"
@@ -1477,7 +1477,7 @@
    "name": "Certified International Trade Professional",
    "rows": [
     {
-     "id": "ITC5953",
+     "id": "ITC5954",
      "issuer": "International Trade",
      "sources": [
       "Credential Engine"
@@ -1485,7 +1485,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC5960",
+     "id": "ITC5961",
      "issuer": "International Trade Certification",
      "sources": [
       "CareerOneStop"
@@ -1562,7 +1562,7 @@
    "name": "Certified Maintenance & Reliability Professional",
    "rows": [
     {
-     "id": "ITC6580",
+     "id": "ITC6582",
      "issuer": "Society for Maintenance & Reliability Professionals",
      "sources": [
       "CareerOneStop"
@@ -1570,7 +1570,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6582",
+     "id": "ITC6584",
      "issuer": "Society for Maintenance and Reliability Professionals Certifying Organization",
      "sources": [
       "CareerOneStop"
@@ -1583,7 +1583,7 @@
    "name": "Certified Maintenance & Reliability Technician",
    "rows": [
     {
-     "id": "ITC6581",
+     "id": "ITC6583",
      "issuer": "Society for Maintenance & Reliability Professionals",
      "sources": [
       "CareerOneStop"
@@ -1591,7 +1591,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6583",
+     "id": "ITC6585",
      "issuer": "Society for Maintenance and Reliability Professionals Certifying Organization",
      "sources": [
       "CareerOneStop"
@@ -1612,7 +1612,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6543",
+     "id": "ITC6545",
      "issuer": "SME",
      "sources": [
       "Credential Engine"
@@ -1675,7 +1675,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6034",
+     "id": "ITC6036",
      "issuer": "Meeting Professionals International",
      "sources": [
       "CareerOneStop"
@@ -1752,7 +1752,7 @@
    "name": "Certified Personal Trainer",
    "rows": [
     {
-     "id": "ITC6990",
+     "id": "ITC6992",
      "issuer": "ACTION",
      "sources": [
       "CareerOneStop"
@@ -1760,7 +1760,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6999",
+     "id": "ITC7001",
      "issuer": "American College of Sports Medicine",
      "sources": [
       "CareerOneStop"
@@ -1768,7 +1768,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7123",
+     "id": "ITC7125",
      "issuer": "National Academy of Sports Medicine",
      "sources": [
       "CareerOneStop"
@@ -1776,7 +1776,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7140",
+     "id": "ITC7142",
      "issuer": "National Association of Sports Medicine",
      "sources": [
       "Credential Engine",
@@ -1785,7 +1785,7 @@
      "map_status": "articulated"
     },
     {
-     "id": "ITC7143",
+     "id": "ITC7145",
      "issuer": "National Council for Certified Personal Trainers",
      "sources": [
       "CareerOneStop"
@@ -1793,7 +1793,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7169",
+     "id": "ITC7171",
      "issuer": "National Federation of Professional Trainers",
      "sources": [
       "CareerOneStop"
@@ -1920,7 +1920,7 @@
    "name": "Certified Pre-Award Research Administrator",
    "rows": [
     {
-     "id": "ITC6510",
+     "id": "ITC6512",
      "issuer": "Research Administrators",
      "sources": [
       "Credential Engine"
@@ -1928,7 +1928,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6512",
+     "id": "ITC6514",
      "issuer": "Research Administrators Certification Council",
      "sources": [
       "CareerOneStop"
@@ -1949,7 +1949,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6439",
+     "id": "ITC6441",
      "issuer": "Organization for Transplant Professionals",
      "sources": [
       "CareerOneStop"
@@ -1970,7 +1970,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6054",
+     "id": "ITC6056",
      "issuer": "National",
      "sources": [
       "Credential Engine"
@@ -2075,7 +2075,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC5603",
+     "id": "ITC5604",
      "issuer": "Institute of Certified E-Commerce Consultants",
      "sources": [
       "CareerOneStop"
@@ -2096,7 +2096,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC5883",
+     "id": "ITC5884",
      "issuer": "International Foundation for Protection Officers",
      "sources": [
       "CareerOneStop"
@@ -2130,7 +2130,7 @@
    "name": "Certified Relocation and Transition Specialist",
    "rows": [
     {
-     "id": "ITC6055",
+     "id": "ITC6057",
      "issuer": "National",
      "sources": [
       "Credential Engine"
@@ -2138,7 +2138,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6192",
+     "id": "ITC6194",
      "issuer": "National Certification Board for Alzheimer Care",
      "sources": [
       "CareerOneStop"
@@ -2243,7 +2243,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6252",
+     "id": "ITC6254",
      "issuer": "National Electronics Service Dealers Association, Inc.",
      "sources": [
       "CareerOneStop"
@@ -2251,7 +2251,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6494",
+     "id": "ITC6496",
      "issuer": "Professional Service Association",
      "sources": [
       "CareerOneStop"
@@ -2272,7 +2272,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6227",
+     "id": "ITC6229",
      "issuer": "National Commission for the Certification of Surgical Assistants",
      "sources": [
       "CareerOneStop"
@@ -2285,7 +2285,7 @@
    "name": "Certified TestStand Developer",
    "rows": [
     {
-     "id": "ITC6044",
+     "id": "ITC6046",
      "issuer": "NI - National Instruments",
      "sources": [
       "Credential Engine"
@@ -2293,7 +2293,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6306",
+     "id": "ITC6308",
      "issuer": "National Instruments Corporation",
      "sources": [
       "CareerOneStop"
@@ -2314,7 +2314,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6440",
+     "id": "ITC6442",
      "issuer": "Organization for Transplant Professionals",
      "sources": [
       "CareerOneStop"
@@ -2348,7 +2348,7 @@
    "name": "Certified Web Administrator Associate",
    "rows": [
     {
-     "id": "ITC6858",
+     "id": "ITC6860",
      "issuer": "WebProfessionals.org",
      "sources": [
       "Credential Engine"
@@ -2356,7 +2356,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6867",
+     "id": "ITC6869",
      "issuer": "World Organization of Webmasters",
      "sources": [
       "CareerOneStop"
@@ -2369,7 +2369,7 @@
    "name": "Certified Web Associate Webmaster",
    "rows": [
     {
-     "id": "ITC6859",
+     "id": "ITC6861",
      "issuer": "WebProfessionals.org",
      "sources": [
       "Credential Engine"
@@ -2377,7 +2377,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6868",
+     "id": "ITC6870",
      "issuer": "World Organization of Webmasters",
      "sources": [
       "CareerOneStop"
@@ -2411,7 +2411,7 @@
    "name": "Certified Yoga Instructor",
    "rows": [
     {
-     "id": "ITC6241",
+     "id": "ITC6243",
      "issuer": "National Council for Certified Personal Trainers",
      "sources": [
       "CareerOneStop"
@@ -2419,7 +2419,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7107",
+     "id": "ITC7109",
      "issuer": "International Sports Sciences Association",
      "sources": [
       "CareerOneStop"
@@ -2461,7 +2461,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6503",
+     "id": "ITC6505",
      "issuer": "ROSEN",
      "sources": [
       "CareerOneStop"
@@ -2547,7 +2547,7 @@
      "map_status": "articulated"
     },
     {
-     "id": "ITC6057",
+     "id": "ITC6059",
      "issuer": "National Able Network, Inc",
      "sources": [
       "Credential Engine"
@@ -2610,7 +2610,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC5925",
+     "id": "ITC5926",
      "issuer": "International Society of",
      "sources": [
       "Credential Engine"
@@ -2812,7 +2812,7 @@
    "name": "Group Exercise Instructor",
    "rows": [
     {
-     "id": "ITC6991",
+     "id": "ITC6993",
      "issuer": "Aerobics and Fitness Association of America",
      "sources": [
       "CareerOneStop"
@@ -2820,7 +2820,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7079",
+     "id": "ITC7081",
      "issuer": "International Sports Conditioning Association",
      "sources": [
       "CareerOneStop"
@@ -2828,7 +2828,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7112",
+     "id": "ITC7114",
      "issuer": "International Sports Sciences Association",
      "sources": [
       "CareerOneStop"
@@ -2836,7 +2836,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7130",
+     "id": "ITC7132",
      "issuer": "National Aerobics & Fitness Trainers Association",
      "sources": [
       "CareerOneStop"
@@ -2844,7 +2844,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7163",
+     "id": "ITC7165",
      "issuer": "National Exercise and Sports Trainers Association",
      "sources": [
       "CareerOneStop"
@@ -2865,7 +2865,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6706",
+     "id": "ITC6708",
      "issuer": "ThinkHDI",
      "sources": [
       "Credential Engine"
@@ -2886,7 +2886,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6707",
+     "id": "ITC6709",
      "issuer": "ThinkHDI",
      "sources": [
       "Credential Engine"
@@ -2907,7 +2907,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6708",
+     "id": "ITC6710",
      "issuer": "ThinkHDI",
      "sources": [
       "Credential Engine"
@@ -3036,7 +3036,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6731",
+     "id": "ITC6733",
      "issuer": "Under Secretary of Defense for Intelligence",
      "sources": [
       "CareerOneStop"
@@ -3078,7 +3078,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6709",
+     "id": "ITC6711",
      "issuer": "ThinkHDI",
      "sources": [
       "Credential Engine"
@@ -3197,7 +3197,7 @@
    "name": "Master Certified Remodeler",
    "rows": [
     {
-     "id": "ITC6132",
+     "id": "ITC6134",
      "issuer": "National Association of the Remodeling Industry",
      "sources": [
       "CareerOneStop"
@@ -3205,7 +3205,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6134",
+     "id": "ITC6136",
      "issuer": "National Association of the Remodeling Industry (NARI) NARI Master",
      "sources": [
       "Credential Engine"
@@ -3218,7 +3218,7 @@
    "name": "Master Personal Trainer Certification",
    "rows": [
     {
-     "id": "ITC7024",
+     "id": "ITC7026",
      "issuer": "American Fitness Professionals and Associates",
      "sources": [
       "CareerOneStop"
@@ -3226,7 +3226,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7060",
+     "id": "ITC7062",
      "issuer": "International Fitness Professionals Association",
      "sources": [
       "CareerOneStop"
@@ -3255,7 +3255,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC5604",
+     "id": "ITC5605",
      "issuer": "Institute of Certified E-Commerce Consultants",
      "sources": [
       "CareerOneStop"
@@ -3276,7 +3276,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC5605",
+     "id": "ITC5606",
      "issuer": "Institute of Certified E-Commerce Consultants",
      "sources": [
       "CareerOneStop"
@@ -3516,7 +3516,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6215",
+     "id": "ITC6217",
      "issuer": "National Commission for the Certification of Crane Operators",
      "sources": [
       "CareerOneStop"
@@ -3558,7 +3558,7 @@
    "name": "NAFC Core X System",
    "rows": [
     {
-     "id": "ITC7131",
+     "id": "ITC7133",
      "issuer": "National Association for Fitness",
      "sources": [
       "Credential Engine"
@@ -3566,7 +3566,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7132",
+     "id": "ITC7134",
      "issuer": "National Association for Fitness Certification",
      "sources": [
       "CareerOneStop"
@@ -3579,7 +3579,7 @@
    "name": "National Chief Mate Unlimited OC or NC",
    "rows": [
     {
-     "id": "ITC6759",
+     "id": "ITC6761",
      "issuer": "United States Coast Guard National Maritime Center",
      "sources": [
       "CareerOneStop"
@@ -3587,7 +3587,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6841",
+     "id": "ITC6843",
      "issuer": "United States Coast Guard National Maritime Center Chief Mate",
      "sources": [
       "Credential Engine"
@@ -3813,7 +3813,7 @@
    "name": "Personal Trainer Certification",
    "rows": [
     {
-     "id": "ITC7026",
+     "id": "ITC7028",
      "issuer": "American Fitness Professionals and Associates",
      "sources": [
       "CareerOneStop"
@@ -3821,7 +3821,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7115",
+     "id": "ITC7117",
      "issuer": "International Sports Sciences Association",
      "sources": [
       "CareerOneStop"
@@ -3829,7 +3829,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7147",
+     "id": "ITC7149",
      "issuer": "National Council on Strength and Fitness (NCSF)",
      "sources": [
       "CareerOneStop",
@@ -3838,7 +3838,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7151",
+     "id": "ITC7153",
      "issuer": "National Exercise Trainers Association",
      "sources": [
       "CareerOneStop"
@@ -3896,7 +3896,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6228",
+     "id": "ITC6230",
      "issuer": "National Commission on",
      "sources": [
       "Credential Engine"
@@ -3930,7 +3930,7 @@
    "name": "Professional Drafter or Digital Design Instructor",
    "rows": [
     {
-     "id": "ITC7439",
+     "id": "ITC7441",
      "issuer": "American Design Drafting Association",
      "sources": [
       "Credential Engine"
@@ -3938,7 +3938,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7448",
+     "id": "ITC7450",
      "issuer": "American Design Drafting Association/American Digital Design Association",
      "sources": [
       "CareerOneStop"
@@ -3959,7 +3959,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7349",
+     "id": "ITC7351",
      "issuer": "IEEE Computer Society",
      "sources": [
       "CareerOneStop"
@@ -4044,7 +4044,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6041",
+     "id": "ITC6043",
      "issuer": "NAESA International",
      "sources": [
       "CareerOneStop"
@@ -4107,7 +4107,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6323",
+     "id": "ITC6325",
      "issuer": "National Radon Proficiency Program",
      "sources": [
       "CareerOneStop"
@@ -4288,7 +4288,7 @@
    "name": "SAFE Mortgage Loan Originator",
    "rows": [
     {
-     "id": "ITC6363",
+     "id": "ITC6365",
      "issuer": "Nationwide Multistate Licensing System & Registry",
      "sources": [
       "CareerOneStop"
@@ -4296,7 +4296,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6364",
+     "id": "ITC6366",
      "issuer": "Nationwide Multistate Licensing System & Registry See website for more information",
      "sources": [
       "Credential Engine"
@@ -4415,7 +4415,7 @@
    "name": "SpaceTEC Composites Certification",
    "rows": [
     {
-     "id": "ITC6613",
+     "id": "ITC6615",
      "issuer": "SpaceTEC",
      "sources": [
       "CareerOneStop"
@@ -4423,7 +4423,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6615",
+     "id": "ITC6617",
      "issuer": "SpaceTEC Partners, Inc.",
      "sources": [
       "Credential Engine"
@@ -4436,7 +4436,7 @@
    "name": "Sports Nutrition Specialist",
    "rows": [
     {
-     "id": "ITC7076",
+     "id": "ITC7078",
      "issuer": "International Fitness Professionals Association (IFPA)",
      "sources": [
       "CareerOneStop",
@@ -4445,7 +4445,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7168",
+     "id": "ITC7170",
      "issuer": "National Exercise and Sports Trainers Association",
      "sources": [
       "CareerOneStop"
@@ -4458,7 +4458,7 @@
    "name": "Standards Professional Certification",
    "rows": [
     {
-     "id": "ITC6538",
+     "id": "ITC6540",
      "issuer": "SES - The Society for Standards Professionals",
      "sources": [
       "Credential Engine"
@@ -4466,7 +4466,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6701",
+     "id": "ITC6703",
      "issuer": "The Society for Standards Professionals",
      "sources": [
       "CareerOneStop"
@@ -4479,7 +4479,7 @@
    "name": "Strength and Conditioning Certification",
    "rows": [
     {
-     "id": "ITC7031",
+     "id": "ITC7033",
      "issuer": "American Fitness Professionals and Associates",
      "sources": [
       "CareerOneStop"
@@ -4487,7 +4487,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7117",
+     "id": "ITC7119",
      "issuer": "International Sports Sciences Association",
      "sources": [
       "CareerOneStop"
@@ -4594,7 +4594,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6225",
+     "id": "ITC6227",
      "issuer": "National Commission for the Certification of Crane Operators",
      "sources": [
       "CareerOneStop"
@@ -4607,7 +4607,7 @@
    "name": "UA Energy Auditor",
    "rows": [
     {
-     "id": "ITC6267",
+     "id": "ITC6269",
      "issuer": "National Inspection Testing Certification (NITC)",
      "sources": [
       "Credential Engine"
@@ -4615,7 +4615,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6278",
+     "id": "ITC6280",
      "issuer": "National Inspection, Testing and Certification Corporation",
      "sources": [
       "CareerOneStop"
@@ -4649,7 +4649,7 @@
    "name": "WOW Certified Professional Web Developer",
    "rows": [
     {
-     "id": "ITC6862",
+     "id": "ITC6864",
      "issuer": "WebProfessionals.org WOW",
      "sources": [
       "Credential Engine"
@@ -4657,7 +4657,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6875",
+     "id": "ITC6877",
      "issuer": "World Organization of Webmasters",
      "sources": [
       "CareerOneStop"
@@ -4670,29 +4670,8 @@
    "name": "WOW Certified Web Consultant",
    "rows": [
     {
-     "id": "ITC6861",
+     "id": "ITC6863",
      "issuer": "WebProfessionals.org Small Business",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC6878",
-     "issuer": "World Organization of Webmasters",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "WOW Certified Web Developer Apprentice",
-   "rows": [
-    {
-     "id": "ITC6860",
-     "issuer": "WebProfessionals.org",
      "sources": [
       "Credential Engine"
      ],
@@ -4709,10 +4688,31 @@
    ]
   },
   {
+   "name": "WOW Certified Web Developer Apprentice",
+   "rows": [
+    {
+     "id": "ITC6862",
+     "issuer": "WebProfessionals.org",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC6882",
+     "issuer": "World Organization of Webmasters",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
    "name": "Yoga Instructor",
    "rows": [
     {
-     "id": "ITC7070",
+     "id": "ITC7072",
      "issuer": "International Fitness Professionals Association",
      "sources": [
       "CareerOneStop"
@@ -4720,7 +4720,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7097",
+     "id": "ITC7099",
      "issuer": "International Sports Conditioning Association",
      "sources": [
       "CareerOneStop"
@@ -4733,7 +4733,7 @@
    "name": "Youth Fitness Specialist Certification",
    "rows": [
     {
-     "id": "ITC7017",
+     "id": "ITC7019",
      "issuer": "American Council on Exercise",
      "sources": [
       "CareerOneStop"
@@ -4741,7 +4741,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7034",
+     "id": "ITC7036",
      "issuer": "American Fitness Professionals and Associates",
      "sources": [
       "CareerOneStop"

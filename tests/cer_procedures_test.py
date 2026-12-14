@@ -41,7 +41,7 @@ def check(name, cond, why=""):
 
 # ── the procedures file ──────────────────────────────────────────────────────
 KNOWN_LANES = {"family", "ap", "ib", "clep", "statewide", "nccer", "cslb", "journeyman", "carpenters", "ironworker",
-               "single", "identity", "school"}
+               "single", "identity", "school", "course-exam"}
 procs = cp.load_procedures()
 check("every procedure in force names who, when and their words",
       all(p["source"]["who"] and p["source"]["date"] and p["source"]["words"] for p in procs))
