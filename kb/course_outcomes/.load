@@ -1,2 +1,2 @@
-host=shasta
-run=2026-12-14T09:08Z S808n Shasta College, new-only reread (#4770; read 49236150006, 1 part, 92 of 92 outline pages answered 200, the 92 wanted courses no filed read held SLOs for; dry run 184 rows max, 92 SLO and 92 objective, 1,635 items; 0 skipped; insert-only; live at 09:06Z: 775 SLO and 774 objective rows for the college, 135,036 in the table)
+host=hancockcollege
+run=2026-12-14T15:25Z S808 Allan Hancock College, new-only reread (#4770; read 49315775018, 1 part, 67 of 67 outline pages answered 200, the 67 wanted courses no filed read held SLOs for; dry run 125 rows, 61 SLO and 64 objective, 549 items; 6 skipped with no SLO printed (Special Topics and Experimental pages; 3 load their objectives); insert-only; live at 15:24Z: 885 SLO and 887 objective rows for the college, 135,220 in the table)
