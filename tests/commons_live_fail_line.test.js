@@ -28,7 +28,13 @@ const FIX = { "kb/ccr_doubt.json": J(FIXDIR + "ccr_doubt.json"), "kb/status/comm
      loaded (ba684f89), and an empty worklist makes no live read, so the nosubj overlay had nothing to fail. One
      credential here keeps the read, its line and its job whatever the committed count reads. */
   "kb/exhibit_subject_out/worklist.json": { schema: 1, written_at: "2026-12-03T00:00:00Z",
-    items: [{ title: "AAG Industry Recognized Training", why: "no signal", issuer: "Automotive Apprenticeship Group (AAG)", exhibits: [] }] } };
+    items: [{ title: "AAG Industry Recognized Training", why: "no signal", issuer: "Automotive Apprenticeship Group (AAG)", exhibits: [] }] },
+  /* The test's own held title (S809): the committed review file's held list emptied once the 103 rulings loaded
+     (#4794, 8f5d953a), and an empty held list makes no live read and draws no exhibit job, so the held-titles overlay
+     had nothing to fail. One held title, the first of the 103 as it stood at 7cce159c, keeps the read, its line and
+     its job whatever the committed count reads. */
+  "kb/exhibits_review.json": Object.assign(J("kb/exhibits_review.json"), { held: [{ raw: "COMM C1000: Public Speaking - Credit by Exam (ACE CR)",
+    step: "Proposed", why: "the classifier is unsure (0.80)", colleges: [75, 79, 91], title: "Public Speaking", issuer: "California Community Colleges" }] }) };
 const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_front.js", "commons_subjects.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
 const REST = "https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/";
 const ME = { email: "a@rccd.edu", access_token: "tok.en.x", refresh_token: "r" };
