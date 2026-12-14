@@ -707,7 +707,9 @@
     "what": "courses"
    },
    "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
-   "recheck_on": "2026-12-13",
+   "recheck_on": "2026-12-20",
+   "recheck_was": "2026-12-13",
+   "recheck_cause": "outcome not recorded: a source was found (as of 2026-12-06) and is not loaded; nothing opens its load on a schedule, so COBI's load PR under issue #4455 moves it",
    "owner": "COBI (load PR)",
    "pillar": "Collect",
    "examples": [
@@ -738,7 +740,9 @@
     "what": "courses"
    },
    "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
-   "recheck_on": "2026-12-13",
+   "recheck_on": "2026-12-20",
+   "recheck_was": "2026-12-13",
+   "recheck_cause": "outcome not recorded: a source was found (as of 2026-12-06) and is not loaded; nothing opens its load on a schedule, so COBI's load PR under issue #4455 moves it",
    "owner": "COBI (load PR)",
    "pillar": "Collect",
    "examples": [
@@ -919,7 +923,9 @@
     "what": "courses"
    },
    "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
-   "recheck_on": "2026-12-13",
+   "recheck_on": "2026-12-20",
+   "recheck_was": "2026-12-13",
+   "recheck_cause": "outcome not recorded: a source was found (as of 2026-12-06) and is not loaded; nothing opens its load on a schedule, so COBI's load PR under issue #4455 moves it",
    "owner": "COBI (load PR)",
    "pillar": "Collect",
    "examples": [
@@ -1006,7 +1012,9 @@
     "what": "courses"
    },
    "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
-   "recheck_on": "2026-12-13",
+   "recheck_on": "2026-12-20",
+   "recheck_was": "2026-12-13",
+   "recheck_cause": "outcome not recorded: a source was found (as of 2026-12-06) and is not loaded; nothing opens its load on a schedule, so COBI's load PR under issue #4455 moves it",
    "owner": "COBI (load PR)",
    "pillar": "Collect",
    "examples": [
@@ -1037,7 +1045,9 @@
     "what": "courses"
    },
    "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
-   "recheck_on": "2026-12-13",
+   "recheck_on": "2026-12-20",
+   "recheck_was": "2026-12-13",
+   "recheck_cause": "outcome not recorded: a source was found (as of 2026-12-06) and is not loaded; nothing opens its load on a schedule, so COBI's load PR under issue #4455 moves it",
    "owner": "COBI (load PR)",
    "pillar": "Collect",
    "examples": [
@@ -1725,7 +1735,9 @@
     "what": "courses"
    },
    "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
-   "recheck_on": "2026-12-13",
+   "recheck_on": "2026-12-20",
+   "recheck_was": "2026-12-13",
+   "recheck_cause": "outcome not recorded: a source was found (as of 2026-12-06) and is not loaded; nothing opens its load on a schedule, so COBI's load PR under issue #4455 moves it",
    "owner": "COBI (load PR)",
    "pillar": "Collect",
    "examples": [

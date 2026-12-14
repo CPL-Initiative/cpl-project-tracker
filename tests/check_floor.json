@@ -508,6 +508,7 @@
     "commons_refresh.test.js": 39,
     "exhibits_list_cross_ref.test.js": 15,
     "library_start_one_door.test.js": 20,
-    "library_split_long_verbatim.test.js": 24
+    "library_split_long_verbatim.test.js": 24,
+    "library_draft_quiz_and_frame.test.js": 28
   }
 }

@@ -14,78 +14,9 @@ related:
 
 # The Library and its filer — lessons
 
-## S531 SkyOlallieberry (2026-10-30): the Chancellor's Summit address, a public page with its film
+## Moved to the archive (S806 checkpoint)
 
-- **Live** at https://cpl-initiative.github.io/cpl-project-tracker/library/chancellor-summit-address/ (#2592; CPLBrain#565).
-  Sam: *"Can I host it from git or the library itself?"*, after his Library record linked SharePoint, which only RCCD
-  opens. The page is `library_page.py`'s copy of a source in the vault, with the public header, the film (13.7 MB,
-  H.264 CRF 23, AAC 128k, faststart), captions as a default WebVTT track, and the transcript under its own heading.
-  `tests/library_pages.test.js` (8) holds a film page to that; `a11y.config.js` sweeps it light and dark.
-- **The vault encodes and the session carries.** Handoff 531 planned a tracker workflow, which would need the Drive
-  file's id in this public repo. The vault's runner (`tools/video_accessible.py`, a job with `web`) commits the web
-  MP4 to its branch; the session copies it to `library/<slug>/` and deletes it from the vault branch before review.
-- **The high end.** Sam: *"Her voice audio still has distortion on the high end, not sure you can fix that."* The
-  recording clipped at capture. An `ab_of` job rendered the loudest 40 s five ways, each at -16 LUFS so the louder
-  one never wins. Round 1's dynamic treatments moved 3-8 kHz only 1-2 dB, because the source runs compressed (LRA 4);
-  round 2 set their thresholds under the average. Sam picked *gentle* (a light de-esser and a 3 dB shelf above 6 kHz):
-  *"Ok, still has the distortion but nothing you can do about that. gentle sounds the best to me."* In the full film
-  it lowers 3-8 kHz 6.5 dB and above 8 kHz 12.2 dB (`cpl_memory` `sam-chancellor-address-gentle-high-end-2026-10-30`).
-- **Settled:** Sam repointed the address's Library record to the Pages address himself on 2026-10-31 (read by S540;
-  Sierra reads a `library/` page only through a record that links it). Still open: filing the gentle MP4s from run
-  41139746530 to CPLLibrary.
-
-## Archived
-
-The sections from S338 (2026-10-06) to S458 (2026-10-23) moved verbatim to [`library_lessons_archive`](library_lessons_archive.md) at S557.
-
-*S459 to S467 (2026-10-23 and 24) moved verbatim to [`library_lessons_archive.md`](library_lessons_archive.md) at S577.*
-
-The sections from S468 (2026-10-24) to S509 (2026-10-29) moved verbatim to
-[`library_lessons_archive_2.md`](library_lessons_archive_2.md) (SkyBeacon, 2026-11-06).
-
-*S509 and S510 (2026-10-29: the build to Version 20, the lane's S510 move, a deck's contrast) moved verbatim to
-[`library_lessons_archive_2.md`](library_lessons_archive_2.md) at the S683 Library side job's checkpoint.*
-
-*The lane's publishing-model and check-run paragraphs (parts 1 and 2 of #3560, S687 and S688) and six shipped records
-moved verbatim to [`library_lessons_archive_3.md`](library_lessons_archive_3.md) at the S690 checkpoint.*
-
-*S511 to S518 (2026-10-29: a Word document's, a PDF's, a workbook's and a chart's contrast; each picture and title box with its slide) moved verbatim to [`library_lessons_archive_3.md`](library_lessons_archive_3.md) at the S735 checkpoint.*
-
-## Moved from the lane (S512)
-
-✅ **④ A deck's contrast is checked (S510).** Each text run's color (its own, else inherited through list style, layout, master and theme) is measured against the fill the words sit on: the shape's own, else the topmost shape drawn before it covering its middle (the layout's and master's own shapes included), else the slide's background through layout and master. Below 4.5:1, or 3:1 for 18pt or 14pt bold, each slide's color pair is one *Needs you* item showing the words both ways, with the nearest passing color of the same hue ticked as the fix; *Remediate and download* writes it onto those runs. Text over a picture, chart, table, gradient or pattern is named for a person (one item). On the five team decks, 6 findings, each confirmed on a render; the first build, against the background alone, reported 72 (`docs/library_lessons.md`, S510). Tests: `library_remediate` (8), `library` (16).
-
-✅ **⑤ A Word document's contrast is checked (S511).** Each run's color (its own `w:color`, its character and paragraph styles through `basedOn`, the defaults; a theme color with its tint or shade) is measured against its highlight or shading, the paragraph's, the table cell's, else the page color. `auto` never fails. Text in a text box, on patterned shading or in a table its style shades is named for a person (one item). One *Needs you* item per color pair, the fix written as the run's `w:color`. On the team's 82 Word files the findings held on renders (white headers on `#8EAADB` in the quarterly reports, small gold on white in the guidance memo, a stray white-on-white run in the spring update). Tests: `library_remediate` (9).
-
-## Moved from the lane (S513)
-
-✅ **⑥ Headers, footers and text boxes join a Word document's contrast (S512).** Every `word/header*.xml` and `word/footer*.xml` is read beside the body, its item saying *in a header* or *in a footer* and its fix written in that part. A text box's words are measured on its own fill, or on the page when it has none; Word's VML copy in `mc:Fallback` is skipped, so nothing counts twice. A box its theme fills, or a VML-only box, is named for a person. On the team's 84 Word files: one new finding, the fact sheet's gray header line (`#888888`, 3.5:1), held on a render. Test: `library_remediate` (70).
-
-### The ELL IET and DSP pages, Version 2 (Sam's S482 asks; built S482 and S483)
-
-Both agency visuals are on the template at Version 2, each card ending in example articulations and the people in the
-conversation, and both are the public copies (Sam, Sheet 129 cards 2 and 3, *replace*, 03:53Z 2026-10-26). Sierra reads
-the ELL IET page whole: production reads 31,000 characters a page (cpl-chat-deploy run 40329644423, 13:21Z; smoke run
-40331201968, run alone, passed). The full record moved verbatim to
-[`docs/library_lessons.md`](../../library_lessons.md), *Moved from the lane (S490)*.
-
-## Moved from the lane (S514)
-
-✅ **⑦ A PDF is fixed at its source (S513).** Remediate on a dropped PDF reads its Info, catalog and XMP and changes nothing: what it carries (tags, language, title, text), the program that made it, any Library record that matches, the export steps, and *Choose the source .pptx* or *.docx*. Detail and the 55-file run: *A PDF is fixed at its source (S513)*. Tests: `library_remediate` (81), `library` block (16).
-
-## Moved from the lane (S515)
-
-✅ **⑧ A workbook is remediated (S514).** Remediate on a dropped .xlsx sets the title and lists a sheet at its default name (renamed everywhere it is referenced), alt text per picture and chart, a table with no header row (listed, never switched on), data with no table, and merged cells. Detail and the six-workbook run: [`docs/library_lessons.md`](../../library_lessons.md), *A workbook in remediation (S514)*. Tests: `library_remediate` (95), `library` block (16).
-
-## Moved from the lane (S516)
-
-✅ **⑧ A workbook is remediated (S514) and ⑨ its contrast is checked (S515):** each cell's font color against its own fill, the fix written as a new font and format so cells sharing the old one keep it; a styled table, a patterned fill, words colored inside a cell and conditional formatting are listed for a person. Detail: [`docs/library_lessons.md`](library_lessons.md), *A workbook's contrast (S515)*. Tests: `library_remediate` (109).
-
-## Moved from the lane (S517)
-
-✅ **⑩ A workbook's conditional formatting is measured (S516):** each rule's colors against every cell in its range, one item per format, fixed by a copy that only the failing rules point at. Detail: [`docs/library_lessons.md`](library_lessons.md), *A workbook's conditional formatting (S516)*. Tests: `library_remediate` (121).
-
-✅ **③ Remediation in the browser is built (S509).** Remediate on a dropped .pptx or .docx reads it here (`library_remediate.js` over the vendored `jszip.min.js` 3.10.1, MIT, loaded on demand like `docx.min.js`) and reports, as the mockup draws it, *Fixed for you*: the title (from the first slide's title or first heading, a generator's stock title counting as none), the language, table header rows, a picture on most slides (a logo) marked decorative as Office writes it; and *Needs you*: alt text per picture and chart, with its thumbnail and a draft from the slide's or section's words, or Decorative; an empty slide title; slides with no title box (one item); crowded slides' reading order (one item); a document with no headings. *Remediate and download* writes the answers into a fresh read and hands back `<name>_Remediated.<ext>`, the date code kept; *File it in the Library* opens the filing form. A chart's draft comes from its own numbers. *Draft from the picture* (Sam, 2026-10-29: *"We do a lot of MAP screenshots and hoping you can decipher them and at least take a shot at alt text"*) sends that one picture, shrunk to 1568 pixels, to the `alt-text-draft` function (S509, v1; checks the team phrase itself; writes nothing), which asks Claude; *Draft every picture* runs all. Tried on four team files; all reopen. Tests: `library_remediate`, `library` block (16).
+The sections *S531 SkyOlallieberry*, *Archived* and *Moved from the lane (S512)* to *(S517)* moved verbatim to [`library_lessons_archive_3`](library_lessons_archive_3.md), *Moved from library_lessons.md (S806 checkpoint)*.
 
 ## Moved from the lane (S518)
 
@@ -1176,3 +1107,33 @@ alone; renamed, they would work, which is worth passing to Pedro. Cerritos's lan
   not restore its page.
 - **The next step is a real button** (#4742): the one action that moves a piece forward is filled; every other control
   stays an underlined word.
+
+## S806 SkyKnot (Sam's session, 2026-12-13 to 14): the Team Library mock rulings, the draft writer's quiz and as-written flags
+
+- **A mock settles a dozen rulings in one sitting.** Sam reacted to two claude.ai mocks (proposed,
+  https://claude.ai/artifact/Cw2souqF3JmRFuaGxE3CL8; before and after,
+  https://claude.ai/artifact/1z2TUYyn1fQYP3r9Lh2uNT; linked on #4744) and ruled on the hero, the organization picker,
+  the list, the sidebar, the tracker, the Details form, the bottom draft section, the team-only lock and the
+  accessibility labels. The rulings are in the lane's *S806* block and four `cpl_memory` rows; no code shipped from
+  them yet, and the build queue is four PRs, each with before and after captures from `scripts/cobi_snapshot.js`.
+- **A draft lives below the list, not in a bar.** Sam wanted the sidebar to stay full height beside the draft, so the
+  draft is a bottom section inside the list's column and the list shrinks; a page-wide bottom bar would have run under
+  the sidebar.
+- **"Certified" needs a second person.** An automated axe-core pass is a check, never a certification: the label says
+  a person has not yet reviewed it until someone other than the maker works the five-point checklist. The Public gate
+  stays the automated pass, so certification never blocks a listing.
+- **A lock a person sets needs a server refusal.** Hiding the publish buttons for a team-only piece is the UI half;
+  the publish run and Publish now must refuse too, and the record keeps who set it and when. Existing pieces read Yes,
+  so the lock ships as its own migration PR.
+- **Flags on a request ride the jsonb already there (#4747).** `quiz` and `as_written` live in the draft request and
+  the record's `regen`, so no migration; the card's flag wins over a brief's wording, and a brief saying "verbatim" or
+  "stay as written" also turns `as_written` on.
+- **Escaping twice shows as `&amp;amp;`.** The writer escaped text that was already escaped; `decodeText` in
+  `sierra_text.mjs` and an `esc` in `new_page.mjs` that decodes first fixed it. Decode once at the boundary, escape
+  once at output.
+- **A shared class name leaks styles.** The contents list's h3 entries carried `class="sub"`, the hero subtitle's
+  class, so they rendered as subtitles; the hero's class became `cpl-contents-sub`.
+- **One chip, added at publish.** A draft carries no Ask Sierra chip; `library_publish.py --write` adds one through
+  `library_page.with_sierra()`, and `build()` strips any copy first, so a republish never stacks two.
+- **`about:srcdoc` in a copied link** comes from an in-page anchor clicked inside the sandboxed srcdoc frame; the
+  open-piece PR intercepts `#id` clicks there. Copy link itself worked.

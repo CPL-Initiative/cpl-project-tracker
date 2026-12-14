@@ -29,7 +29,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 OUT_SHOW = ROOT / "library" / "cpl-innovation-showcase" / "index.html"
 OUT_STORY = ROOT / "library" / "my-cpl-story" / "index.html"
-SHOWN = ("k", "name", "college", "path", "units", "unitsLabel", "unitsNote", "head", "story", "quote", "fit", "photo", "pos")
+SHOWN = ("k", "name", "college", "path", "units", "unitsLabel", "unitsNote", "head", "story", "quote", "fit", "photo", "pos", "logo")
 AUG8 = "2026-08-08"
 
 
@@ -109,6 +109,9 @@ def stories():
             q["photo"] = f"photos/{p['k']}.jpg"
         else:
             print(f"build: no photo for {p['k']}; the slide shows 'Photo coming'", file=sys.stderr)
+        if q.get("logo") and not (OUT_STORY.parent / q["logo"]).exists():
+            print(f"build: no logo file {q['logo']} for {p['k']}; the slide shows none", file=sys.stderr)
+            q.pop("logo")
         out.append(q)
     t = (HERE / "stories_template.html").read_text()
     t = t.replace("/*COMMON*/", (HERE / "common.css").read_text().strip())

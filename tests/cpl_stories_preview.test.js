@@ -114,7 +114,7 @@ const frame = (m) => m.doc.querySelector("#cst-prev .cst-pv iframe.cst-pvf");
 
   // ── 7. the logo ──────────────────────────────────────────────────────────────
   const prevText = m.doc.getElementById("cst-prev").textContent;
-  check("7: a checked logo box says no public view draws the logo yet", /No public view draws the college logo yet/.test(prevText));
+  check("7: a checked logo box says which view draws the logo (S807: the story slide show)", /The story slide show draws the college logo/.test(prevText));
 
   // ── 4. the story slide show ──────────────────────────────────────────────────
   click(m, '[data-pvw="desktop"]'); click(m, '[data-prev="story"]');
@@ -123,6 +123,7 @@ const frame = (m) => m.doc.querySelector("#cst-prev .cst-pv iframe.cst-pvf");
   const p = m.M.previewStory();
   check("4: ⭐ previewStory() is the page's own shape: k, name, college, head, story, quote, photo",
     p.k === "brody" && p.name === "Brody" && p.head === "One year, one degree." && p.story === ROW.story && p.quote === ROW.quote && p.photo === "photos/brody.jpg", JSON.stringify(p));
+  check("4: ⭐ with the logo box checked, previewStory() carries the logo field (S807)", "logo" in p, JSON.stringify(p));
   check("4: the shown name drops a last initial and keeps a suffix", m.M._shownName("Matthew M.") === "Matthew" && m.M._shownName("Santiago Jr.") === "Santiago Jr.");
 
   // ── 6. the Fact Sheet ────────────────────────────────────────────────────────

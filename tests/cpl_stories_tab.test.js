@@ -296,6 +296,21 @@ function bodyClean(b) {
     check("9: the college lasts the visit only", m.M._state.college === "" && m.doc.getElementById("cst-college").value === "");
   }
 
+  // 9b (S807): a story's "Barstow College" is the crosswalk's "Barstow Community College": one option, and it filters.
+  {
+    const m = load("#cpl-stories", { cols: { valencia: { college: "Barstow College" } } });
+    await m.M.activate(); await settle();
+    const sel = m.doc.getElementById("cst-college"), opts = Array.from(sel.options);
+    const bar = opts.filter((o) => /Barstow/.test(o.value));
+    check("9b: ⭐ Barstow shows once, under the crosswalk's name, with its story counted",
+      bar.length === 1 && bar[0].textContent === "Barstow Community College (1)" && opts.length === 119, bar.map((o) => o.textContent).join("|"));
+    sel.value = "Barstow Community College"; sel.dispatchEvent(new m.w.Event("change", { bubbles: true }));
+    const shown = Array.from(m.doc.querySelectorAll(".cst-t tbody [data-open]")).map((b) => b.textContent);
+    check("9b: ⭐ choosing it shows the Barstow College story", shown.join() === "Valencia P.", shown.join());
+    const ks = {}, clash = m.M._colleges.filter((c) => { const k = m.M._collegeKey(c); const hit = ks[k]; ks[k] = c; return hit; });
+    check("9b: no two listed colleges share a key", clash.length === 0, clash.join());
+  }
+
   // ── 10. Find a story ───────────────────────────────────────────────────────
   {
     const m = load("#cpl-stories");

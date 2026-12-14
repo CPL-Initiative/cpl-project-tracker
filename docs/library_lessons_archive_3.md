@@ -748,3 +748,133 @@ job)*.
   not-yet-evaluated credentials carry a CPL-AI course match chip by folded title and issuer (Certiport's Swift row held
   out; never from CIP alone). **NEXT:** COBIx's next step, scoring the 185 unreviewed credentials with issuer skill
   areas against harvested outcomes in `kb/_build_adopt_align.py` (a chip only for a clear standout at 0.20).
+
+## Moved from the lane (S806 checkpoint)
+
+From `docs/reference/lanes/library.md`, *Status*, *Next* and *Remediation*, verbatim:
+
+**S805 SkyDunlin (2026-12-13, Sam driving).**
+**Merged:** #4739, `scripts/cobi_snapshot.js` (views in `scripts/cobi_snapshot_views.json`; test `tests/cobi_snapshot_fixtures.test.js`) runs COBI's own code headless and saves each named step of a view as a PNG and a static HTML copy, from `--fixtures DIR` (JSON read live through the MCP) or `--live` on Sam's computer. Output stays in the gitignored `.cobi-snapshot/` (team-only records, never committed). First view `library`; capture https://claude.ai/artifact/BrNx29BDgPKeNLk2FzT5ug. Use and pitfalls: [`library_lessons`](../../library_lessons.md), *S805*.
+**Open:** #4740 (low-risk), the Details form cleanup from Sam's marked screenshot (labels above fields in one grid, Made for beside Seen by, keywords first, empty facts folded into *Not recorded yet*) and **Retire renamed Delete**: a listed piece is unlisted through `cpl_library_set_public()` first, then `retired_at` is set; `tests/library_details_and_delete.test.js` (13 checks). #4742 (low-risk), the fold summary as a filled button, *Start a New Document*. #4741 (high-risk; COBIx: No blockers on `ddc6eb11`): `library-publish.yml` and `scripts/library_publish.py --write` remove `library/<folder>/` for a piece deleted since `DELETE_SINCE` 2026-12-14 whose url is that folder and that no live record shares; receipts under `kb/receipts/library_publish/removed/`; governance map entry updated. **NEXT after #4741 merges, one small PR (COBIx's three non-blocking follow-ups):** wrap `remove_phase()` in try/except so a read error lands in `skipped` and never blocks that run's published drafts; page the live-record read in `remove_phase` (or filter it `&url=like.*library*`) so a live record past the PostgREST cap still protects a shared folder; one Library help line: restoring a record does not bring its page back (a `git revert` of the removal commit, named in the receipt).
+**DECIDED (Sam, 2026-12-13, in session):** Delete wipes the piece from the public library too (*"i need a way to delete a document from the list"*; *"delete should wipe it (the same version) from the public library as well"*). Take off keeps the team record and removes no page (*"take it off the public library probs shouldn't delete the original on team library. it would just remove the public view while leaving the origianl for further revision if needed"*). The one next-step action is a filled button (*"I want to use typical buttons for the action items that need the real focus to take the next step"*; CLAUDE.md).
+**The improved mock** (private, a design canvas, source in no repo): https://claude.ai/artifact/PcNhcji8rCRLhSuDxxUeYZ, the current tab beside a proposal. **NEXT:** the rest of that mock, each its own PR, before and after captured with `cobi_snapshot`: the four-step tracker and tabs bar; one status area for the four repeated status lines; the smaller hero. Topic chips (below) wait behind Sam's UI work.
+
+✅ **Four finished pointer lines** (a piece's link beside a file, any file, Start a piece, the team phrase lists publicly): verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S783 checkpoint)*.
+
+✅ **The page in Malone's look, the box's line beside its field, the public 25px target floor, the CPL Initiative overview, the JST guide, version stamps off Pages, Create as one form and DSP Version 3:** moved verbatim to [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S735 checkpoint)*.
+
+✅ **Who a piece is made for** (Sheet 120, built S459: `for_kind`, `for_category`, `for_name`; **Make a visual**): the paragraph as it stood, [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S690 checkpoint)*.
+
+✅ **New pieces and the drafter's data (Sam with Ashley Mooney, 2026-11-18; #3527, #3532):** verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S805 checkpoint)*.
+
+**LIVE (#3909, S744): a Library button opens the landing page on its exhibit** (`?Exhibit=<MAP ID>`): moved verbatim to [`docs/library_lessons.md`](../../library_lessons.md), *Moved from the lane (S753 checkpoint)*.
+
+✅ **Version 22 and the List** (2026-11-05): moved verbatim to [`docs/library_lessons.md`](../../library_lessons.md), *Moved from the lane (tender-fermi, 2026-11-10)*.
+
+- **The Microsoft 365 connector bullet** (superseded by upload only, S789): verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S789 checkpoint)*.
+
+- **PR 2, the move (call 5):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/library.md (S787 checkpoint)*.
+
+- The noncredit visual's bullet (published 2026-11-06) moved verbatim to [`docs/library_lessons.md`](../../library_lessons.md), *Moved from the lane (S605)*.
+
+- Three standing notes (the open-asks series record, a film re-render's record, Sam's sheet 47 to 49 calls) moved verbatim to
+  [`docs/library_lessons.md`](../../library_lessons.md), *Moved from the lane (SkyLoop)*.
+
+✅ **① One card per project and ② the one panel are built (S509, #2538).** Their records moved verbatim to [`docs/library_lessons.md`](../../library_lessons.md), *Moved from the lane (S650 checkpoint)*.
+
+✅ **③ Remediation in the browser (S509) and ④ ⑤ the contrast checks (S510, S511) are built.** Their summaries moved verbatim to [`docs/library_lessons.md`](../../library_lessons.md), *Moved from the lane (S653b, T9)*.
+
+✅ **⑥ to ⑰ are built** (S512 to S576): `docs/library_lessons.md`, *Moved from the lane (S667 checkpoint)*.
+
+✅ **⑪ Revise and remediate from the one box** (Sam, 2026-10-29; S520's side session): the paragraph as it stood, [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S690 checkpoint)*.
+
+**S796 (2026-12-12):** #4619 and #4617 merged; the paragraph as it stood, verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S802 checkpoint)*.
+
+**The check run, the S735 pitfalls and the publish prefill (#3865):** the check-run paragraph as it stood, verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S765 checkpoint)*.
+
+**LIVE: Publish now shows one status line (#3562):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/library.md (S786 checkpoint)*.
+
+**#3600 and the #3560 NEXT (S690):** the two paragraphs as they stood, verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S792 checkpoint 2)*.
+
+Sam's ask (2026-10-28) and his comments on mockup Version 10 are in [`docs/library_lessons.md`](../../library_lessons.md), *Moved from the lane (S510)*; his words in short: *"make it easy for a user to drag and drop their decks (or other docs) into the library and run a remediation process."*
+
+The mockup as Sam left it (Version 20) is described verbatim in [`docs/library_lessons.md`](../../library_lessons.md), *Moved from the lane (S509)*.
+
+**The Chancellor's address** is on Pages with its film: lessons S531.
+
+## Moved from library_lessons.md (S806 checkpoint)
+
+Verbatim, the oldest sections of `docs/library_lessons.md` (their headings demoted one level):
+
+### S531 SkyOlallieberry (2026-10-30): the Chancellor's Summit address, a public page with its film
+
+- **Live** at https://cpl-initiative.github.io/cpl-project-tracker/library/chancellor-summit-address/ (#2592; CPLBrain#565).
+  Sam: *"Can I host it from git or the library itself?"*, after his Library record linked SharePoint, which only RCCD
+  opens. The page is `library_page.py`'s copy of a source in the vault, with the public header, the film (13.7 MB,
+  H.264 CRF 23, AAC 128k, faststart), captions as a default WebVTT track, and the transcript under its own heading.
+  `tests/library_pages.test.js` (8) holds a film page to that; `a11y.config.js` sweeps it light and dark.
+- **The vault encodes and the session carries.** Handoff 531 planned a tracker workflow, which would need the Drive
+  file's id in this public repo. The vault's runner (`tools/video_accessible.py`, a job with `web`) commits the web
+  MP4 to its branch; the session copies it to `library/<slug>/` and deletes it from the vault branch before review.
+- **The high end.** Sam: *"Her voice audio still has distortion on the high end, not sure you can fix that."* The
+  recording clipped at capture. An `ab_of` job rendered the loudest 40 s five ways, each at -16 LUFS so the louder
+  one never wins. Round 1's dynamic treatments moved 3-8 kHz only 1-2 dB, because the source runs compressed (LRA 4);
+  round 2 set their thresholds under the average. Sam picked *gentle* (a light de-esser and a 3 dB shelf above 6 kHz):
+  *"Ok, still has the distortion but nothing you can do about that. gentle sounds the best to me."* In the full film
+  it lowers 3-8 kHz 6.5 dB and above 8 kHz 12.2 dB (`cpl_memory` `sam-chancellor-address-gentle-high-end-2026-10-30`).
+- **Settled:** Sam repointed the address's Library record to the Pages address himself on 2026-10-31 (read by S540;
+  Sierra reads a `library/` page only through a record that links it). Still open: filing the gentle MP4s from run
+  41139746530 to CPLLibrary.
+
+### Archived
+
+The sections from S338 (2026-10-06) to S458 (2026-10-23) moved verbatim to [`library_lessons_archive`](library_lessons_archive.md) at S557.
+
+*S459 to S467 (2026-10-23 and 24) moved verbatim to [`library_lessons_archive.md`](library_lessons_archive.md) at S577.*
+
+The sections from S468 (2026-10-24) to S509 (2026-10-29) moved verbatim to
+[`library_lessons_archive_2.md`](library_lessons_archive_2.md) (SkyBeacon, 2026-11-06).
+
+*S509 and S510 (2026-10-29: the build to Version 20, the lane's S510 move, a deck's contrast) moved verbatim to
+[`library_lessons_archive_2.md`](library_lessons_archive_2.md) at the S683 Library side job's checkpoint.*
+
+*The lane's publishing-model and check-run paragraphs (parts 1 and 2 of #3560, S687 and S688) and six shipped records
+moved verbatim to [`library_lessons_archive_3.md`](library_lessons_archive_3.md) at the S690 checkpoint.*
+
+*S511 to S518 (2026-10-29: a Word document's, a PDF's, a workbook's and a chart's contrast; each picture and title box with its slide) moved verbatim to [`library_lessons_archive_3.md`](library_lessons_archive_3.md) at the S735 checkpoint.*
+
+### Moved from the lane (S512)
+
+✅ **④ A deck's contrast is checked (S510).** Each text run's color (its own, else inherited through list style, layout, master and theme) is measured against the fill the words sit on: the shape's own, else the topmost shape drawn before it covering its middle (the layout's and master's own shapes included), else the slide's background through layout and master. Below 4.5:1, or 3:1 for 18pt or 14pt bold, each slide's color pair is one *Needs you* item showing the words both ways, with the nearest passing color of the same hue ticked as the fix; *Remediate and download* writes it onto those runs. Text over a picture, chart, table, gradient or pattern is named for a person (one item). On the five team decks, 6 findings, each confirmed on a render; the first build, against the background alone, reported 72 (`docs/library_lessons.md`, S510). Tests: `library_remediate` (8), `library` (16).
+
+✅ **⑤ A Word document's contrast is checked (S511).** Each run's color (its own `w:color`, its character and paragraph styles through `basedOn`, the defaults; a theme color with its tint or shade) is measured against its highlight or shading, the paragraph's, the table cell's, else the page color. `auto` never fails. Text in a text box, on patterned shading or in a table its style shades is named for a person (one item). One *Needs you* item per color pair, the fix written as the run's `w:color`. On the team's 82 Word files the findings held on renders (white headers on `#8EAADB` in the quarterly reports, small gold on white in the guidance memo, a stray white-on-white run in the spring update). Tests: `library_remediate` (9).
+
+### Moved from the lane (S513)
+
+✅ **⑥ Headers, footers and text boxes join a Word document's contrast (S512).** Every `word/header*.xml` and `word/footer*.xml` is read beside the body, its item saying *in a header* or *in a footer* and its fix written in that part. A text box's words are measured on its own fill, or on the page when it has none; Word's VML copy in `mc:Fallback` is skipped, so nothing counts twice. A box its theme fills, or a VML-only box, is named for a person. On the team's 84 Word files: one new finding, the fact sheet's gray header line (`#888888`, 3.5:1), held on a render. Test: `library_remediate` (70).
+
+### The ELL IET and DSP pages, Version 2 (Sam's S482 asks; built S482 and S483)
+
+Both agency visuals are on the template at Version 2, each card ending in example articulations and the people in the
+conversation, and both are the public copies (Sam, Sheet 129 cards 2 and 3, *replace*, 03:53Z 2026-10-26). Sierra reads
+the ELL IET page whole: production reads 31,000 characters a page (cpl-chat-deploy run 40329644423, 13:21Z; smoke run
+40331201968, run alone, passed). The full record moved verbatim to
+[`docs/library_lessons.md`](../../library_lessons.md), *Moved from the lane (S490)*.
+
+### Moved from the lane (S514)
+
+✅ **⑦ A PDF is fixed at its source (S513).** Remediate on a dropped PDF reads its Info, catalog and XMP and changes nothing: what it carries (tags, language, title, text), the program that made it, any Library record that matches, the export steps, and *Choose the source .pptx* or *.docx*. Detail and the 55-file run: *A PDF is fixed at its source (S513)*. Tests: `library_remediate` (81), `library` block (16).
+
+### Moved from the lane (S515)
+
+✅ **⑧ A workbook is remediated (S514).** Remediate on a dropped .xlsx sets the title and lists a sheet at its default name (renamed everywhere it is referenced), alt text per picture and chart, a table with no header row (listed, never switched on), data with no table, and merged cells. Detail and the six-workbook run: [`docs/library_lessons.md`](../../library_lessons.md), *A workbook in remediation (S514)*. Tests: `library_remediate` (95), `library` block (16).
+
+### Moved from the lane (S516)
+
+✅ **⑧ A workbook is remediated (S514) and ⑨ its contrast is checked (S515):** each cell's font color against its own fill, the fix written as a new font and format so cells sharing the old one keep it; a styled table, a patterned fill, words colored inside a cell and conditional formatting are listed for a person. Detail: [`docs/library_lessons.md`](library_lessons.md), *A workbook's contrast (S515)*. Tests: `library_remediate` (109).
+
+### Moved from the lane (S517)
+
+✅ **⑩ A workbook's conditional formatting is measured (S516):** each rule's colors against every cell in its range, one item per format, fixed by a copy that only the failing rules point at. Detail: [`docs/library_lessons.md`](library_lessons.md), *A workbook's conditional formatting (S516)*. Tests: `library_remediate` (121).
+
+✅ **③ Remediation in the browser is built (S509).** Remediate on a dropped .pptx or .docx reads it here (`library_remediate.js` over the vendored `jszip.min.js` 3.10.1, MIT, loaded on demand like `docx.min.js`) and reports, as the mockup draws it, *Fixed for you*: the title (from the first slide's title or first heading, a generator's stock title counting as none), the language, table header rows, a picture on most slides (a logo) marked decorative as Office writes it; and *Needs you*: alt text per picture and chart, with its thumbnail and a draft from the slide's or section's words, or Decorative; an empty slide title; slides with no title box (one item); crowded slides' reading order (one item); a document with no headings. *Remediate and download* writes the answers into a fresh read and hands back `<name>_Remediated.<ext>`, the date code kept; *File it in the Library* opens the filing form. A chart's draft comes from its own numbers. *Draft from the picture* (Sam, 2026-10-29: *"We do a lot of MAP screenshots and hoping you can decipher them and at least take a shot at alt text"*) sends that one picture, shrunk to 1568 pixels, to the `alt-text-draft` function (S509, v1; checks the team phrase itself; writes nothing), which asks Claude; *Draft every picture* runs all. Tried on four team files; all reopen. Tests: `library_remediate`, `library` block (16).

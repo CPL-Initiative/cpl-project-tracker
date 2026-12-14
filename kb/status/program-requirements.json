@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-13T18:50:50Z",
-  "session": 804,
-  "moniker": "SkyGrebe",
+  "written_at": "2026-12-14T01:06:09Z",
+  "session": 806,
+  "moniker": "SkyKnot",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_805_handoff.md",
+  "handoff": "docs/session_807_handoff.md",
   "next_step": {
-    "title": "Reopen collection and try the Clovis reader",
-    "text": "Collection reopens Dec 13 UTC. Clovis's host could not be reached from the sandbox, so try its objectives-heading reader after Dec 13 UTC, then reread it, and run the guest read for Glendale and Merced in the outcomes sidebar."
+    "title": "Land the waiting PRs, then build the Library's open piece",
+    "text": "Once the main fix (#4748) merges, the merge workflow lands #4743, #4745 and #4747; then the open-piece PR in library.js."
   },
   "round": {
     "_what": "The Programs job's current round of Sam's rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -1147,6 +1147,10 @@
     {
       "at": "2026-11-28T15:20:00Z",
       "text": "Cerritos 02235 and Madera 39810 wait on a person: Cerritos 02235 was confirmed by Sam on Oct 15 and is left as he confirmed it, and Madera 39810's page counts a course it does not print."
+    },
+    {
+      "at": "2026-12-14T01:06Z",
+      "text": "Main's tests fixed for found course-outline sources whose recheck passed with no census (#4748); no harvest data changed this run."
     }
   ],
   "headline": [
@@ -1567,6 +1571,15 @@
       "gaps_noted": 2234,
       "set_aside": 163,
       "tail": 2090
+    },
+    {
+      "day": "2026-12-14",
+      "active": 20282,
+      "complete": 15795,
+      "colleges": 118,
+      "gaps_noted": 2234,
+      "set_aside": 163,
+      "tail": 2090
     }
   ],
   "next_run": {
@@ -1575,8 +1588,8 @@
     "at": "2026-12-14T06:12:00Z"
   },
   "harvest": {
-    "day": "2026-12-12",
-    "gaps": 2909,
+    "day": "2026-12-14",
+    "gaps": 2890,
     "parts": {
       "links": {
         "catalog": [
@@ -1597,21 +1610,21 @@
         20282
       ],
       "coci": [
-        17829,
+        17836,
         20282
       ],
       "outcomes": {
         "slo": [
-          58487,
+          59420,
           88736
         ],
         "plo": [
-          17829,
+          17836,
           20282
         ]
       },
       "careers": [
-        16861,
+        16868,
         20282
       ]
     }

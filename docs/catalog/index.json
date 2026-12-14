@@ -17334,7 +17334,7 @@
      ],
      "title": "Library / where decks, films and documents live \u2014 lane state",
      "type": null,
-     "updated": "2026-12-13"
+     "updated": "2026-12-14"
     },
     {
      "created": "2026-08-28",
@@ -18197,8 +18197,19 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 755,
+   "count": 756,
    "docs": [
+    {
+     "created": "",
+     "governs": [],
+     "n": 807,
+     "path": "docs/session_807_handoff.md",
+     "status": null,
+     "tags": [],
+     "title": "Session 807 handoff (from SkyKnot, S806, Dec 14, 2026)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "",
      "governs": [],
@@ -30496,5 +30507,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1684
+ "total": 1685
 }

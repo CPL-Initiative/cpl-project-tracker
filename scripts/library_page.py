@@ -56,7 +56,34 @@ SIERRA_LOOK = ("<style>:root{--sierra-bar-bg:var(--cplh-bg);--sierra-bar-ink:var
 SIERRA = ("<!-- Ask Sierra: a chip in the bottom-right corner opens Sierra in a side bar, as on the"
           " CPL Library. -->\n"
           '<script src="../../sierra/sidebar.js" defer></script>')
+# Every copy of the chip, its note and its look, wherever a page carries one: build() and with_sierra() strip them before
+# adding one, so a page rebuilt from its own published copy, or published from a draft, carries exactly one (Sam,
+# 2026-12-13: drafts carry none, since COBI shows its own Ask Sierra beside a draft).
+SIERRA_ANY = re.compile(
+    r"[ \t]*<!-- Ask Sierra:.*?-->[ \t]*\n?"
+    r"|[ \t]*<script\b[^>]*\bsrc=\"[^\"]*sierra/sidebar\.js(?:\?v=[0-9a-f]+)?\"[^>]*>\s*</script>[ \t]*\n?"
+    r"|<style>:root\{--sierra-bar-bg:.*?</style>\n?", re.S | re.I)
 HEAD_LINE = re.compile(r"^\s*(<title>.*?</title>|<meta\b[^>]*>|<link\b[^>]*>)\s*$", re.I)
+
+
+def without_sierra(page):
+    """The page with no Ask Sierra chip, note or look. Pure."""
+    return SIERRA_ANY.sub("", page or "")
+
+
+def with_sierra(page):
+    """The page with exactly one Ask Sierra look (before </head>) and one chip (last in <body>). Pure."""
+    page = without_sierra(page)
+    i = page.lower().find("</head>")
+    if i >= 0:
+        page = page[:i] + SIERRA_LOOK + "\n" + page[i:]
+    j = page.lower().rfind("</body>")
+    if j < 0:
+        return page + ("" if page.endswith("\n") or not page else "\n") + SIERRA + "\n"
+    pre = page[:j]
+    if pre and not pre.endswith("\n"):
+        pre += "\n"
+    return pre + SIERRA + "\n" + page[j:]
 
 
 def body_of(src):
@@ -67,7 +94,7 @@ def body_of(src):
 
 
 def build(slug, src):
-    lines = body_of(src).split("\n")
+    lines = without_sierra(body_of(src)).split("\n")
     head = []
     while lines and (HEAD_LINE.match(lines[0]) or not lines[0].strip()):
         if lines[0].strip():

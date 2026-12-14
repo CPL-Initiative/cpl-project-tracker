@@ -1036,7 +1036,7 @@
   // The College filter and the search narrow every count and the list; the status buttons narrow the list.
   var SEARCH_FIELDS = ["display_name", "college", "path", "headline", "short_story", "story", "quote", "agency", "issuer", "story_key"];
   function matchesFind(r) {
-    if (state.college && fold(r.college) !== fold(state.college)) return false;
+    if (state.college && collegeKey(r.college) !== collegeKey(state.college)) return false;
     var q = fold(state.q);
     if (!q) return true;
     var hay = fold(SEARCH_FIELDS.map(function (f) { return r[f] || ""; }).join(" "));
@@ -1088,21 +1088,26 @@
       (c ? '<ul class="cst-counts"><li><b>' + c.total + "</b>stories</li><li><b>" + c.web + "</b>on the MAP website</li><li><b>" +
         c.look + "</b>need a look</li><li><b>" + c.draft + "</b>drafts</li></ul>" : "") + "</div>";
   }
+  // One key per college: a story written "Barstow College" is the crosswalk's "Barstow Community College", so the
+  // filter shows it once (lane my-cpl-stories, S807). No two of the 118 names differ only by "Community".
+  function collegeKey(t) {
+    return fold(t).replace(/\bcommunity\b/g, " ").replace(/\s+/g, " ").trim();
+  }
   // The College filter: every college, alphabetical; a college with stories shows how many. A story whose college is
   // not on the list is still offered, so no story drops out of reach.
   function collegeOptions(rows) {
     var n = {}, names = COLLEGES.slice(), known = {};
-    COLLEGES.forEach(function (c) { known[fold(c)] = c; });
+    COLLEGES.forEach(function (c) { known[collegeKey(c)] = c; });
     rows.forEach(function (r) {
-      var k = fold(r.college);
+      var k = collegeKey(r.college);
       if (!k) return;
       if (!known[k]) { known[k] = r.college; names.push(r.college); }
       n[k] = (n[k] || 0) + 1;
     });
     names.sort(function (a, b) { return fold(a).localeCompare(fold(b)); });
-    var cur = fold(state.college);
+    var cur = collegeKey(state.college);
     return '<option value=""' + (cur ? "" : " selected") + ">All colleges</option>" + names.map(function (c) {
-      var k = fold(c);
+      var k = collegeKey(c);
       return '<option value="' + esc(c) + '"' + (k === cur ? " selected" : "") + ">" + esc(c) + (n[k] ? " (" + n[k] + ")" : "") + "</option>";
     }).join("");
   }
@@ -1224,6 +1229,7 @@
     var p = { k: d.story_key || "preview", name: shownName(d.display_name) || base.name || "", college: d.college || "", path: d.path || "",
       units: d.units == null ? "" : String(d.units), unitsNote: d.units_note || "", unitsLabel: d.units_label || "", head: d.headline || "",
       story: d.story || "", quote: d.quote || "", photo: up || base.photo || d.photo_url || "" };
+    if (d.show_logo && d.college) p.logo = logoSrc(d.college) || "";  // the page draws it after the college (S807)
     if (base.fit && !up) p.fit = true;
     if (base.pos && !up) p.pos = base.pos;
     Object.keys(p).forEach(function (k) { if (p[k] === "") delete p[k]; });
@@ -1312,7 +1318,7 @@
   }
   function previewHtml(d) {
     var phone = state.pvWidth === "phone", p = previewStory() || {};
-    var logoNote = state.has.show_logo && d.show_logo ? '<p class="cst-dim">No public view draws the college logo yet, so the view above shows none. The logo on file:</p>' + logoHtml(d) : "";
+    var logoNote = state.has.show_logo && d.show_logo ? '<p class="cst-dim">The story slide show draws the college logo after the college line once the story is published; the hero, the Fact Sheet and the MAP website show none. The logo on file:</p>' + logoHtml(d) : "";
     loadPublished();
     switch (state.preview) {
       case "story":
@@ -1812,7 +1818,7 @@
     activate: activate, render: render, load: load, _state: state,
     _payload: payload, _guard: guard, _precheck: precheck, _fullSurname: fullSurname, _refusal: refusal, _condense: condense, _address: address, _heldKeys: HELD_KEYS,
     // logoSlug names the logo files: stories/logos/<logoSlug(college)>.png (or .jpg, .webp, .svg).
-    logoSlug: logoSlug, _logoSlug: logoSlug, _colleges: COLLEGES, _readDeck: readDeck, _matchSlides: matchSlides, _imageSize: imageSize,
+    logoSlug: logoSlug, _logoSlug: logoSlug, _colleges: COLLEGES, _collegeKey: collegeKey, _readDeck: readDeck, _matchSlides: matchSlides, _imageSize: imageSize,
     _sharpFilter: sharpFilter, _initials: initials,
     // The story view reads the record being edited from here when it is opened as the preview (?preview=1).
     previewStory: previewStory, _heroDoc: heroDoc, _factDoc: factDoc, _heroCss: HERO_CSS, _heroFrame: HERO_FRAME, _shownName: shownName

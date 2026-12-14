@@ -779,3 +779,7 @@ Sam, 2026-12-04, 7:30 AM PT (`d-subject-fill-nightly-on-sam-2026-12-04`): *"601 
 ## Moved from docs/INDEX.md update history (S805 checkpoint)
 
 - 2026-12-11 (S794 SkyWren, Sam's session, full checkpoint): red `main` fixed (#4591), the merge gate's freshen and carry rule (#4595; known bug: `behind` is never reported), the sign-in code box (#4599), #4580 and #4557 merged; open in the wave: #4596 (Fix 1, draft), #4597 (classifier counts), #4598 (Dec 10 *Another look* rulings), #4600 (sign-in confirm card). Notes: `methodology-mergeable-state-behind-needs-the-up-to-date-rule` (new), `methodology-a-rerun-tests-the-original-merge` (a label run). Handoff 795 (SkyFinch).
+
+## Moved from docs/INDEX.md update history (S806 checkpoint)
+
+- 2026-12-11 (S795 SkyFinch, Sam's session, full checkpoint): 21 PRs merged; the gate's freshen keys on compare `behind_by` (#4606); the MUSC unfold applied and re-keyed (#4581, #4607; runs 48852834554, 48854123845); Sam's sign-in confirm fixes (#4609); handoff `session_796_handoff.md`.

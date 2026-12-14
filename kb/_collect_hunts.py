@@ -472,6 +472,15 @@ def build(root=ROOT):
         elif x["kind"] in CENSUS_KINDS and census_next and x["recheck_on"] < census_next:
             x["recheck_was"], x["recheck_cause"] = x["recheck_on"], STALE_CAUSE[x["kind"]] % (x["found_on"], census_next)
             x["recheck_on"] = census_next
+        elif x["kind"] == "outline_source_found":
+            # A found, unloaded source waits on a load PR no schedule opens (#4455). Its row says so from the start
+            # and takes the first census Sunday after both its find's recheck and the next census: a date taken
+            # from the files alone, so --check stays deterministic and the date moves when a census lands (main went
+            # red on 2026-12-14 when six finds' 2026-12-13 rechecks passed with no cause and no census had landed).
+            # When the census runs on time this lands a week past the next census, on purpose: telling a stale
+            # census_next from a current one needs today's date, which --check must not read (COBIx on #4748, S807).
+            x["recheck_was"], x["recheck_cause"] = x["recheck_on"], STALE_CAUSE[x["kind"]] % x["found_on"]
+            x["recheck_on"] = next_census({"at": max(x["recheck_on"], census_next or "")})
         elif x["kind"] in STALE_CAUSE and x["kind"] not in CENSUS_KINDS and x["recheck_on"] < RECHECK_FLOOR:
             x["recheck_was"], x["recheck_cause"] = x["recheck_on"], STALE_CAUSE[x["kind"]] % x["found_on"]
             x["recheck_on"] = RECHECK_FLOOR
