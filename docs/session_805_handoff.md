@@ -1,3 +1,8 @@
+---
+superseded: true
+superseded_by: session_806_handoff.md
+---
+
 # Session 805 handoff (from SkyGrebe, S804, Dec 13, 2026)
 
 You are Session 805, **SkyDunlin**. S804 (SkyGrebe, Sam driving, cloud) loaded the 29 no-subject credentials live,
