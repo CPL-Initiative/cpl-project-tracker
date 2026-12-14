@@ -2,9 +2,11 @@
 //
 // Guards what the rebuild must not get wrong:
 //   - the view tabs carry the gold look and aria-pressed, and Memory is a link to #memory, never a second tab;
-//   - one 13px size everywhere but the 32px title, and the pale cobalt header strip on both tables;
+//   - one 14px size everywhere but the title (14px since the list and top, 2026-12-13), and the pale cobalt header strip
+//     on both tables;
 //   - Find a document: its label, its placeholder, Browse to attach inside it, and Drop to add a document;
-//   - the List's six columns, None for a piece in no group, the Public tag on the title (never in Status), Video for film;
+//   - the List's three columns since 2026-12-13 (Piece, Status, Next step; tests/library_list_and_top.test.js), the group
+//     and kind under the title, the Public tag on the title (never in Status), Video for film;
 //   - the Cards count the List's rows: every piece draws a card;
 //   - Open puts a piece in the bottom bar; Copy link copies the piece's own address (#library/piece/<id>) and says
 //     "Link copied to clipboard" for about two seconds; the team note shows until the piece is published;
@@ -93,7 +95,7 @@ function load(hash, opts) {
     !!mem && mem.getAttribute("href") === "#memory" && !m.root.querySelector('[data-view="memory"]'));
 
   // ── One size, the title, the header strip ──
-  check("⭐ one 13px text size in the root", /--lib-fs:13px/.test(css));
+  check("⭐ one 14px text size in the root", /--lib-fs:14px/.test(css));
   const ht = doc.querySelector("#lib-teamhero h2.lib-hero-title");
   check("the title is Team Library, in the hero above the root, with no gold rule and no welcome line (the Team Library mock, 2026-12-11)",
     !!ht && ht.textContent === "Team Library" && !m.root.querySelector("h2.lib-h.lib-top") && !doc.querySelector("#lib-teamhero .title-accent") &&
@@ -119,13 +121,14 @@ function load(hash, opts) {
 
   // ── The List ──
   const heads = Array.prototype.map.call(doc.querySelectorAll("#lib-list thead th"), function (th) { const b = th.querySelector(".libl-sort"); return (b && b.firstChild ? b.firstChild.nodeValue : th.textContent).trim(); });
-  check("⭐ the List's columns: Title, Group, Kind, Made for, Status, Updated (Group: Sam, 2026-12-12)", heads.join("|") === "Title|Group|Kind|Made for|Status|Updated", JSON.stringify(heads));
+  check("⭐ the List's columns: Piece, Status, Next step (the Team Library mock, Sam, 2026-12-13)", heads.join("|") === "Piece|Status|Next step", JSON.stringify(heads));
   const rowOf = function (t) { return Array.prototype.filter.call(doc.querySelectorAll("#lib-list tbody tr"), function (tr) { return tr.textContent.indexOf(t) >= 0; })[0]; };
   const cell = function (t, i) { return rowOf(t).querySelectorAll("td")[i].textContent.trim(); };
-  check("⭐ a piece in no group reads None", cell("Summit film", 1) === "None" && cell("A memo", 1) === "ELL IET CPL");
-  check("⭐ a film's Kind reads Video", cell("Summit film", 2) === "Video", cell("Summit film", 2));
+  const meta = function (t) { const n = rowOf(t).querySelector("td .lib-pmeta"); return n ? n.textContent : ""; };
+  check("⭐ a piece's group reads under its title, and a piece in no group names none", /ELL IET CPL/.test(meta("A memo")) && !/ELL IET CPL|None/.test(meta("Summit film")), meta("Summit film"));
+  check("⭐ a film's kind reads Video", /^Video/.test(meta("Summit film")), meta("Summit film"));
   check("⭐ In the Public Library or Team only is a tag after the title, never a Status", /In the Public Library/.test(rowOf("Starting Points").querySelector("td .lib-pubtag").textContent) &&
-    !/Public/.test(cell("Starting Points", 4)) && rowOf("A memo").querySelector("td .lib-pubtag").textContent === "Team only");
+    !/In the Public Library/.test(cell("Starting Points", 1)) && rowOf("A memo").querySelector("td .lib-pubtag").textContent === "Team only");
   check("the title is bold text and no link", !!rowOf("A memo").querySelector("td b.libl-tplain") && !rowOf("A memo").querySelector("td a"));
   const words = function (t) { return Array.prototype.map.call(rowOf(t).querySelectorAll(".lib-rowacts > button"), function (b) { return b.firstChild.nodeValue; }).join("|"); };
   check("row actions on one line: Open, Take off the Public Library or Publish, and Replace file",
@@ -133,7 +136,8 @@ function load(hash, opts) {
     !!rowOf("A memo").querySelector('[data-barrep="k3"]'), words("A memo") + " / " + words("Starting Points"));
   check("the list says no Not in a project band", !/Not in a project/.test(m.root.textContent));
   check("the quieter top: no count chips and no tool-link row", !m.root.querySelector(".lib-count .lib-chip") && !m.root.querySelector(".lib-tools"));
-  check("Rules for the Library is one line that opens", !!m.root.querySelector("details.lib-rules > summary") && /Rules for the Library/.test(m.root.querySelector("details.lib-rules > summary").textContent));
+  // The Rules for the Library fold gave way to the Guide in the sidebar (Sam, 2026-12-13; tests/library_list_and_top.test.js).
+  check("Rules for the Library is gone; the Guide sits beside Find", !m.root.querySelector("details.lib-rules") && !!m.root.querySelector("#lib-actfind [data-guide]"));
   check("the Knowledge Base wording names no own sign-in", !/own sign-in/i.test(SRC) && !/own sign-in/i.test(m.root.textContent));
   check("⭐ nothing uploads to Storage", !/\/storage\/v1/.test(SRC) && m.calls.every(function (c) { return !/\/storage\//.test(c.url); }));
 
