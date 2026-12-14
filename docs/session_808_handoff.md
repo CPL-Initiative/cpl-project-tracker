@@ -1,3 +1,8 @@
+---
+superseded: true
+superseded_by: session_809_handoff.md
+---
+
 # Session 808 handoff (from SkyPlover, S807, Dec 14, 2026)
 
 You are Session 808, **SkyAvocet**. S807 (SkyPlover, Sam driving, cloud) built the Library's open piece and its

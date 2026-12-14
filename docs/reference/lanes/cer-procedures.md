@@ -1,7 +1,7 @@
 ---
 title: "CER procedures and the simpler CER tab — lane state"
 created: 2026-10-18
-updated: 2026-12-13
+updated: 2026-12-14
 tags: [reference, roadmap-lane, cer, exhibit-canonicalization]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -31,19 +31,12 @@ delta plan (#4234; `kb/cred_rename_out/2026-12-05-2/`); note 2, the common subje
 **LIVE (#4263, #4269), the Dec 6 subject corrections (run 47723646383, 83 titles):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S778 checkpoint)*.
 **Moved (S779):** the #4304 MERGED and #4299 OPEN lines as S778 left them: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S779 checkpoint)*.
 **Moved (S778):** #4295's ASE entry paragraph (plan `ase-bundle-a6-t6-l3-2026-12-07`, the `overrules` field, apply run 47837175470) and the #4299 OPEN line as S777 left it: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S778 checkpoint)*.
-**LOADED (#4299, `148fc0a6`; #4304, `e27aa6f3`; S779):** the dec7 filing (25 corrections, 59 nosubj picks, 23 PLMB
-cross-reference rows in `cross_ref_subjects`) loaded at 20:20Z (run 47909477406); `emergency_smpl_2026-12-07` at 20:58Z
-(run 47916692926), and a live SELECT finds 92 rows for `exhibit-subject-emsmpl-s777@bot` (92 expected). That load
-emptied the no-subject worklist, which turned three tests red (#4326, [`commons`](commons.md)). **NEXT:** (1) add the
-59 nosubj picks to `kb/reference/nosubj_subject_rulings.json`; (2) G1346 (Sam's target FIRE, the filing expected BIOL, the
-Catalog reads ENVS): a one-title follow-up filing with current_code ENVS; hunt row `hunt-exhibits-g1346-subject-skip` (S781, recheck 2026-12-10); (3) DONE (S785, Dec 9): the UA Local 342 and Iron Workers hunt
-rows retired at their recheck, every title holding a subject (worklist `no_subject` 0); (4) the seven held titles stay with Sam;
-`kb/reference/exhibits_production_2026-12-05/never_reflag_pairs.csv` is reference only.
-**OPEN (#4718, Dec 13):** filing `nosubj_2026-12-13` loads Sam's 29 nosubj picks (8:05-8:09 AM PT; CARP 16, HVAC 6, DRAF 3, CNST 3, ENVS 1) under `exhibit-subject-nosubj13-s803@bot`, and the fill's `course_code()` now reads whole local prefixes, with five added to the subject map. **After merge:** dispatch `exhibit-common-subjects-load.yml` with mode=preview and then mode=on (expect 58 rows), run one live SELECT for the cohort, and expect worklist `items` 0 after the next nightly run.
+**LOADED (#4299, #4304; S779):** the dec7 filing and `emergency_smpl_2026-12-07`; the paragraph verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S808 checkpoint)*. Its open NEXT: (1) the 59 nosubj picks into `kb/reference/nosubj_subject_rulings.json`; (2) G1346's one-title filing (`hunt-exhibits-g1346-subject-skip`); (4) the seven held titles stay with Sam.
+**#4718 (the 29 nosubj picks) merged and loaded (S804):** its OPEN line as S803 left it, verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S808 checkpoint)*.
 
 **The Credentials area cleanup (S766):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S776 checkpoint)*.
 
-**The classifier's HTTP 413 (2026-11-07 to #2925, S604) and the procedures report's Pages fix (#2924):** `docs/exhibit_canonicalization_lessons.md`, *Moved from the lane (S640)*. **#4597 (merged 2026-12-11):** `classifier_run` is written on every run (answered, error counts and a reason); a night with nothing to ask had left it null. First reading, run 48908643089 (2026-12-12T01:01Z): `ran: 6 calls answered`, 332 offered, 90 asked and answered in 6 calls, 0 errors, $1.94; 242 titles remain for later nights. Read each nightly report's `classifier_run.answered`, `errors` and `reason`.
+**The classifier's HTTP 413 (2026-11-07 to #2925, S604) and the procedures report's Pages fix (#2924):** `docs/exhibit_canonicalization_lessons.md`, *Moved from the lane (S640)*. **#4597 (merged 2026-12-11) and its first reading:** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S808 checkpoint)*. Read each nightly report's `classifier_run.answered`, `errors` and `reason`.
 
 **`classifier_run` is written on every run (S794):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S803 checkpoint)*; it stands (`tests/cer_procedures_test.py`).
 
@@ -66,17 +59,14 @@ cert-based guard on Move and an accepted combine. `kb/_build_left_map.py` writes
 
 The fill runs nightly (Sam, 2026-12-04, `d-subject-fill-nightly-on-sam-2026-12-04`; `subject_fill` on in `cer-procedures.yml`, #4184); a subject already on a title never moves. The S774 to S775 record: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S803 checkpoint)*. **Held by Sam, do not act:** the 2 *Another look* cards, the 816 unused titles, the 9 held titles.
 
-**IN FLIGHT (S803, 2026-12-13): the 29 credentials with no Common SUBJ.** Sam ruled them in the Exhibits chat, 8:05 to
-8:09 AM PT (CARP 16, HVAC 6, DRAF 3, CNST 3, ENVS 1; 31 exhibits); COBIx handed them over on `cobix/handoff-20261213`
-(`handoffs/20261213/exhibits-nosubj-29/`). A worker files them as `nosubj_2026-12-13` in
-`kb/_exhibit_common_subjects_load.py` (cohort `exhibit-subject-nosubj13-s803@bot`) with the root-cause fix:
-`course_code()` in `kb/_exhibit_subject_fill.py` keeps multi-word and parenthesized prefixes, and five prefixes (REF A/C,
-CRPNTRY, DRAFT, CNSTR, SWM TEK) join `kb/reference/subject_discipline_map.json`. Live read about 15:50Z: none of the 29
-keys holds a subject row, so every row is an INSERT. **LOADED (S804):** #4718 merged; preview run 49141804834 (29
-inserts, 58 rows), then `mode=on` run 49142269160 wrote 58 rows, 0 skipped (receipt
-`kb/exhibit_subject_out/production/saved_2026-12-13T17-50-14Z.json`). Live SELECT 17:51Z: 29 `subj_override` and 29
-`subj_source` rows under `exhibit-subject-nosubj13-s803@bot` (CARP, CNST, DRAF, ENVS, HVAC). **NEXT:** the next nightly
-CER procedures run (it runs the fill) should read the no-subject worklist 29 to 0; record that count here.
+**LOADED (S804): the 29 credentials with no Common SUBJ** (58 rows, `exhibit-subject-nosubj13-s803@bot`, run 49142269160): the paragraph verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S808 checkpoint)*. **NEXT:** read the nightly CER procedures run's no-subject worklist (expect 29 to 0) and record the count here.
+
+## The 103 held exhibit titles (#4791, S808, 2026-12-14)
+
+**RULED (Sam, 2026-12-14, in the Exhibits chat):** all 103 held titles; 97 kept in one batch at 8:35 AM PT, rows 57, 58, 66, 67, 95 and 98 one at a time, 9:36 to 9:39 AM PT. COBIx staged them on `cobix/handoff-20261214` and filed issue #4791: (a) load them, (b) fix the path that held them.
+- **(a) #4794, merged 18:21Z:** `kb/migrations/2026-12-14_s808_held_titles_103.sql`, one `unified_title_assignment` row per raw title as `_UNCLASSIFIED::<raw>` under Sam's email, add-only (`ON CONFLICT (course_id, field) DO NOTHING`, declared max 103); `_rollback.sql` deletes only rows still holding what the load wrote; `_receipt.json` carries the pre-read (S808, ~17:55Z: no row on the 103 keys or the 11 alias keys; no merge row names a kept title). Applied by supabase-migrate run 49359269163 (18:22Z); live SELECT ~18:30Z: 103 rows (97 at 16:35Z, 2 each at 17:36Z, 17:38Z, 17:39Z), on the receipt.
+- **The 11 alias rows** in COBIx's staged JSON are not loaded (#4791 names only the 103). DECIDED default: a follow-up add-only file after #4794 applies; asked of COBIx on #4791.
+- **(b) #4795, draft, COBIx No blockers on `6871fec1`:** F1 a `course-exam-title` rule procedure (Credit by Exam and Industry Training Evidence titles settle on the aligned course's name); F2 no issuer-conflict hold for a local issuer; F3 the aligned course title tidied; F4 tighter title matching (M-ID title a hint unless it names the course in its own words); F5 one-letter course codes (`COSM G021N`); F6 Sam's Hyundai and Kia names in `RULED_NAMES`. Dry run on Sam's 103: held 103 to 63, 40 settle to his kept title, 0 mis-settled; nothing else in the queue of 166 moves. Test `tests/held_titles_4791_test.py` (36). **NEXT:** mark it ready.
 
 ## Certification naming, the fold, the subject fill and the ASE plans (S637, S638; 2026-11-11)
 
@@ -110,12 +100,7 @@ precedence) moved verbatim to `docs/exhibit_canonicalization_lessons.md`, *Moved
 
 ## The redesign (2026-10-30, side session beside S531)
 
-Sam, 2026-10-30: *"Have a good look at the current CER and notice how crowded it is and not intuitive to navigate. It is
-now part of our Catalog Commons overall project and I want you to help me make it much more manageable and simple."*
-Design record: mock-up https://claude.ai/artifact/6fTBpjkrGseEb7h3gaPnSM (version 26), source
-`docs/visuals/2026-10-30-cer-exhibits-redesign-mockup.html` (#2595, merged). Built so far: the high school and ROP
-rule and the CPL-AI dialog (#2601); the Exhibits tab's Review queue (SkyRowanberry, 2026-10-31, below). What Sam ruled in the
-mock-up, each his words in the lessons doc (`docs/cer_v2_redesign_lessons.md`, 2026-10-30):
+The opening record (Sam's words of 2026-10-30, mock-up https://claude.ai/artifact/6fTBpjkrGseEb7h3gaPnSM, source `docs/visuals/2026-10-30-cer-exhibits-redesign-mockup.html`): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S808 checkpoint)*.
 
 **The List view** (S540, S541; live): its record moved verbatim to `docs/library_lessons.md` (*Moved from the lane, SkyFern*).
 

@@ -1169,3 +1169,13 @@ the same spot; the merge keeps both, in order.
 - **A red `main` holds even a green PR's `fast` job:** #4765 fails only on `tests/priority_job_rulings.test.js`, which
   fails on `main` too (signin on Sam's list with eleven colleges and no `job_ruling` entry). Fix `main` first
   (`fixes-main`), then the queue moves.
+
+## S808 SkyAvocet (2026-12-14, Sam driving)
+
+**A model-written contents list collides with the link gate.** Module 4.1's draft was refused because the model wrote
+its own list of `#heading` links and the new-page allowlist took only https: and mailto:. The fix is at the source, both
+ways: COBI builds the list from the h2s (`contents.mjs`), the drafter is told never to write one, and an exact
+`#<id>` passes both gates (`new_page.mjs`, `library_publish.py`, the rule ending `\Z`). Sam's ruling: main headings
+only, two columns, no numbers, regular weight, for every long piece, and a template once Module 4.1 looks right
+(#4786, #4789; drafter deployed by cpl-chat-deploy run 49336327274). A check that asks for what the builder never builds
+is a false ask: checkDoc now asks for no list below two h2s.
