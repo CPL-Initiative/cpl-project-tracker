@@ -783,3 +783,8 @@ Sam, 2026-12-04, 7:30 AM PT (`d-subject-fill-nightly-on-sam-2026-12-04`): *"601 
 ## Moved from docs/INDEX.md update history (S806 checkpoint)
 
 - 2026-12-11 (S795 SkyFinch, Sam's session, full checkpoint): 21 PRs merged; the gate's freshen keys on compare `behind_by` (#4606); the MUSC unfold applied and re-keyed (#4581, #4607; runs 48852834554, 48854123845); Sam's sign-in confirm fixes (#4609); handoff `session_796_handoff.md`.
+
+## Moved from docs/INDEX.md update history (S807 checkpoint)
+
+- 2026-12-12 (S800 SkyWren, Sam's session, full checkpoint): #4666 (the P2 config plan, applied 20:17Z, run 49020719368), #4670 (a confirmed p2 attestation counts `nc_transition`), #4667 (stamp pin live) and #4672 (funding lane trim) recorded; #4671 open; the My CPL Stories manager mock and Sam's four rulings on it in the library lane; library and funding lanes compacted (verbatim in `library_lessons_archive_3` and `cpl_funding_lessons`); no KB note; handoff `session_801_handoff.md` (SkyHeron).
+- 2026-12-12 (S797 SkyHeron, Sam's session, full checkpoint at WARN): #4657 (Cuyamaca's first outline load, 1,434 rows live), #4655 and #4656 (a picture's size on the page, `cpl_library_pictures.shown_pct`), #4658 (phone hero crops) recorded; #4659 (the funding page's four-part square and story hero) open with its config wording receipt to apply after merge; carries #4653's lane text; one KB note, `methodology-saved-text-and-code-default-change-together`; handoff `session_798_handoff.md` (SkyPlover).

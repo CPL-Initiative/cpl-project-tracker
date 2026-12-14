@@ -1147,3 +1147,25 @@ put one guard in each copy and one test (`library_split_long_verbatim` R) that f
 Lesson: when a review names a bug pattern, sweep the repo for the pattern before closing it, and pin each copy in one
 test so a later edit to any one shows. Also: two parallel PRs on one test file (#4745, #4747) each appended a block at
 the same spot; the merge keeps both, in order.
+
+## S807 SkyPlover, full checkpoint (2026-12-14): the open piece, the team-only lock, the accessibility line
+
+- **A lock belongs in the database, not the button.** #4762 put the team-only rule in a trigger
+  (`cpl_library_team_only()`), so every writer (COBI, the publish run, the check run, a session's SQL) meets the same
+  refusal; #4763 only hides the controls and shows PostgREST's message when a write is refused. Reading the ruling
+  against the code changed its scope: both publish buttons put a page on Pages, so No blocks Internal as well as
+  Public. A page already on Pages keeps its address after No until Delete removes it.
+- **A docstring can make a PR high-risk.** #4763 was UI work, but its one line in `scripts/library_publish.py` put it on
+  `HIGH_RISK_PATHS`, so it waited for COBIx. Keep a UI PR's edits out of the publish scripts when the change can wait.
+- **A shared component's limits are part of its contract.** `CPL_COMMONS_SUBJECTS.sidebar` has a 360px minimum; the
+  ruling asked for 320px, so #4761 drew its own small grip rather than bend the shared one.
+- **A sandboxed srcdoc frame needs its anchors handled from outside.** Without `allow-same-origin` a contents link
+  inside the draft navigated the frame to `about:srcdoc#id`, which is the address Copy link once picked up; #4761
+  injects a click handler into the srcdoc that scrolls within the frame.
+- **An accessibility line on a folder the check run skips** needs the same engine and stamp, not a second one:
+  `scripts/library_a11y_line.py` wraps `library_check.py`'s and labels the result automated-only (#4764).
+- **PITFALL: a handoff with a `Spend:` line needs `python3 kb/_build_spend_daily.py --sessions-only` in the same PR.**
+  #4760 went red on the `fast` job's STALE line until that rebuild was committed.
+- **A red `main` holds even a green PR's `fast` job:** #4765 fails only on `tests/priority_job_rulings.test.js`, which
+  fails on `main` too (signin on Sam's list with eleven colleges and no `job_ruling` entry). Fix `main` first
+  (`fixes-main`), then the queue moves.
