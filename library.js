@@ -2829,6 +2829,8 @@
   // holds all three to one answer on a real page.
   var SIERRA_MAX = 34000;
   var SIERRA_ENT = { amp: "&", lt: "<", gt: ">", quot: "\"", apos: "'", nbsp: " ", middot: "\u00b7", ndash: "\u2013", mdash: "\u2014", rsquo: "\u2019", lsquo: "\u2018", rdquo: "\u201d", ldquo: "\u201c", hellip: "\u2026" };
+  // A numeric reference past U+10FFFF reads as nothing: String.fromCodePoint throws on it (COBIx on #4756).
+  function codePoint(n) { return n >= 0 && n <= 0x10FFFF ? String.fromCodePoint(n) : ""; }
   function sierraText(html) {
     var body = String(html || "")
       .replace(/<!-- cpl-public-header:start[\s\S]*?<!-- cpl-public-header:end -->/g, " ")
@@ -2838,8 +2840,8 @@
       .replace(/<!--[\s\S]*?-->/g, " ")
       .replace(/<\/(p|div|li|h[1-6]|tr|section|article|td|th)>/gi, "$& \n")
       .replace(/<[^>]+>/g, " ")
-      .replace(/&#(\d+);/g, function (_m, n) { return String.fromCodePoint(Number(n)); })
-      .replace(/&#x([0-9a-f]+);/gi, function (_m, n) { return String.fromCodePoint(parseInt(n, 16)); })
+      .replace(/&#(\d+);/g, function (_m, n) { return codePoint(Number(n)); })
+      .replace(/&#x([0-9a-f]+);/gi, function (_m, n) { return codePoint(parseInt(n, 16)); })
       .replace(/&([a-z]+);/gi, function (m, n) { var v = SIERRA_ENT[n.toLowerCase()]; return v === undefined ? m : v; });
     return body.split("\n").map(function (l) { return l.replace(/\s+/g, " ").trim(); }).filter(Boolean).join("\n");
   }
@@ -2859,8 +2861,8 @@
       .replace(/<h([23])\b/gi, "\n" + SIERRA_MARK + "$1<h$1")
       .replace(/<\/(p|div|li|h[1-6]|tr|section|article|td|th)>/gi, "$& \n")
       .replace(/<[^>]+>/g, " ")
-      .replace(/&#(\d+);/g, function (_m, n) { return String.fromCodePoint(Number(n)); })
-      .replace(/&#x([0-9a-f]+);/gi, function (_m, n) { return String.fromCodePoint(parseInt(n, 16)); })
+      .replace(/&#(\d+);/g, function (_m, n) { return codePoint(Number(n)); })
+      .replace(/&#x([0-9a-f]+);/gi, function (_m, n) { return codePoint(parseInt(n, 16)); })
       .replace(/&([a-z]+);/gi, function (m, n) { var v = SIERRA_ENT[n.toLowerCase()]; return v === undefined ? m : v; });
     var blocks = [{ level: 0, heading: "", lines: [] }];
     body.split("\n").forEach(function (l) {

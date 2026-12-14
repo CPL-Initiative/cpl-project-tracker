@@ -58,6 +58,16 @@ function guide(withHeadings) {
   const C = await import(path.resolve("chatbox/supabase/functions/library-revise-draft/contents.mjs"));
 
   const long = guide(true), flat = guide(false);
+  // A reference past U+10FFFF (COBIx on #4756): every reader takes it as nothing and none throws.
+  const BAD = "<main><h2>One</h2><p>a&#99999999;b&#x110000;c&#x1F600;</p></main>";
+  const AE = await import(path.resolve("chatbox/supabase/functions/library-revise-draft/apply_edits.mjs"));
+  const safe = (f) => { try { return f(); } catch (e) { return "THREW " + e; } };
+  check("R: ⭐ a reference past U+10FFFF reads as nothing in the card, Sierra and the edit check (a javascript: address behind one is still counted)",
+    /abc\u{1F600}/u.test(safe(() => M._sierraText(BAD))) && /abc\u{1F600}/u.test(safe(() => JSON.stringify(M._sierraParts(BAD))).replace(/\\u\{?1f600\}?/gi, "\u{1F600}")) &&
+    /abc\u{1F600}/u.test(safe(() => L.libraryPageFull(BAD))) && /abc\u{1F600}/u.test(safe(() => JSON.stringify(L.libraryParts(BAD)))) &&
+    safe(() => AE.riskCounts('<a href="&#x110000;javascript:x()">y</a>')["a javascript:, data: or vbscript: address"]) === 1,
+    [safe(() => M._sierraText(BAD)), safe(() => L.libraryPageFull(BAD)), safe(() => JSON.stringify(AE.riskCounts('<a href="&#x110000;javascript:x()">y</a>')))].join(" | "));
+
   const whole = M._sierraText(long);
 
   // ── P. the split ─────────────────────────────────────────────────────────
