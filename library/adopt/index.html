@@ -50,6 +50,7 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
   --sierra-bar-bg: var(--surface); --sierra-bar-ink: var(--ink); --sierra-bar-heading: var(--heading); --sierra-bar-link: var(--link);
   --sierra-bar-line: var(--line); --sierra-bar-focus: var(--accent); --sierra-bar-chip-bg: var(--heading); --sierra-bar-chip-ink: var(--surface);
   --sierra-bar-shadow: var(--shadow); --sierra-bar-head-font: var(--serif);
+  --hero-link: var(--link);
   color-scheme: light;
 }
 /* Dark only when the reader picks it, never from the device setting (Sam, 2026-10-24). */
@@ -65,6 +66,8 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
   --foot-bg: #06111F; --foot-fg: #C9D7EA;
   --ring: rgba(141, 189, 245, .22); --wash: rgba(11, 22, 40, .30); --wash-0: rgba(11, 22, 40, 0); --chip: rgba(18, 35, 61, .94);
   --shadow: rgba(0, 0, 0, .35);
+  /* The hero's glow reaches #3C64A0; --link reads 3.05:1 there, --title 5.19:1. */
+  --hero-link: var(--title);
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -174,7 +177,7 @@ body.panel-open .shift { padding-right: calc(var(--gutter-r) + var(--panel-w)); 
 /* Folds (#3405, Sam 2026-11-16): the introduction starts closed, the review strip and each field group open; a review
    card shows its title and issuer until opened. The open or closed state is layout, kept in localStorage; filters never are. */
 .kpi[aria-pressed="true"] { border-color: var(--accent); border-left-color: var(--accent); box-shadow: 0 0 0 2px var(--pill-bg); }
-.fold-intro { margin-top: 6px; font-size: .9rem; }
+.fold-intro { margin-top: 6px; font-size: .9rem; color: var(--hero-link); }
 .hero.intro-closed { grid-template-columns: minmax(0, 1fr); }
 .hero.intro-closed .hero-content { padding-right: var(--gutter-r); }
 .fold-h { display: inline-flex; align-items: baseline; gap: 8px; min-height: 24px; background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: left; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; cursor: pointer; }
@@ -584,5 +587,8 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
 </footer>
 <script src="./adopt.js"></script>
 <script src="../../sierra/sidebar.js" defer></script>
+<!-- cpl-library-check: one line from this piece's own accessibility check record (scripts/library_check.py) -->
+<div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,inherit);text-decoration:underline}</style><p>Passed an automated check against WCAG 2.1 AA and Section 508 (axe-core, Dec 13, 2026). A person has not yet reviewed it. <a href="https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/accessibility/20261214-051209Z.txt">Check record</a></p></div>
+<!-- /cpl-library-check -->
 </body>
 </html>

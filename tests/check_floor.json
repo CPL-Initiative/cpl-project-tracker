@@ -453,7 +453,7 @@
     "library_revise_draft.test.js": 56,
     "library_publish_now.test.js": 43,
     "library_publishing_model.test.js": 75,
-    "library_check_footer.test.js": 17,
+    "library_check_footer.test.js": 19,
     "library_open_piece.test.js": 61,
     "library_team_only_lock_ui.test.js": 34,
     "library_one_draft_bar.test.js": 10,
