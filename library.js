@@ -4866,14 +4866,18 @@
   // columns of 2026-12-02 (Title, Group, Kind, Made for, Status, Updated), whose last columns were cut off beside the open
   // sidebar (#4761). Kind and Group read on the piece's own line under its title. Status is the step of the four-step
   // tracker (trackStep, the one mapping the sidebar's tracker reads) and sorts in workflow order, Requested to Public.
+  // Last edited (Sam, 2026-12-14: "make it so I can sort for most recent (by date last edited) items in the list"): the
+  // date the record last changed (modified(): updated_at, else made_on, else created_at); its first press sorts newest
+  // first (firstDir), a second oldest first. A piece with no date sorts last either way.
   // The widths sum to 50, so the List's floor (12px a unit, commons_list.js) is 600px: beside the open sidebar at a
   // desktop width the table fits its column, and only a narrower column scrolls it inside its own box.
   function listCols() {
     return [
       // The title opens the newest draft (Sam, 2026-12-12, item 2): a button, an underlined word at rest.
-      { h: "Piece", w: 26, v: function (r) { return r.title; }, cell: function (r) { return [titleButton(r)]; } },
-      { h: "Status", w: 9, v: function (r) { return TRACK[trackStep(r)]; }, sortBy: trackStep },
-      { h: "Next step", w: 15, v: nextStepWord, cell: function (r) { return nextStepCell(r); } }
+      { h: "Piece", w: 22, v: function (r) { return r.title; }, cell: function (r) { return [titleButton(r)]; } },
+      { h: "Status", w: 8, v: function (r) { return TRACK[trackStep(r)]; }, sortBy: trackStep },
+      { h: "Next step", w: 13, v: nextStepWord, cell: function (r) { return nextStepCell(r); } },
+      { h: "Last edited", w: 7, v: function (r) { return fmtDate(modified(r)); }, sortBy: updatedAt, firstDir: -1 }
     ];
   }
   // The next step, in words, for the step a piece is at; what the piece itself says (changes asked, in remediation, not

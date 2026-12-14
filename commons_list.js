@@ -56,6 +56,8 @@
 //   cols()[i].sortBy(r): a number the column sorts by where that differs from v(r), which still shows, filters and
 //                      downloads; the column then sorts as a number whatever v(r) is (the Courses List's Closest M-ID
 //                      shows and downloads words, and sorts by the exhibits the M-ID would unlock).
+//   cols()[i].firstDir: -1 where a column's first press sorts high to low (a date column: newest first, the Library's
+//                      Last edited, Sam, 2026-12-14); left out, a first press sorts low to high.
 //   sortFor(L)         The sort levels the List opens on for its state (the Courses List's Needs an M-ID pile opens on
 //                      the exhibits each closest M-ID would unlock), until a person presses a header or Clear the sort;
 //                      their choice then holds for the visit. Null or [] keeps L.sort.
@@ -751,14 +753,14 @@
         // column says "Sorted ascending" or "Sorted descending" under it, and a screen reader hears what a press does.
         var dirWord = up ? "ascending" : "descending";
         var b = el("button", S.quiet ? { type: "button", cls: P + "sort" } : { type: "button", cls: P + "sort", title: "Press to sort by this column; Shift and press to sort within the sort already set" },
-          S.quiet ? [c.h, el("span", { cls: CL.vh, text: ", sort " + (on && up ? "descending" : "ascending") })] : [c.h + sortWords]);
+          S.quiet ? [c.h, el("span", { cls: CL.vh, text: ", sort " + (on ? (up ? "descending" : "ascending") : (c.firstDir < 0 ? "descending" : "ascending")) })] : [c.h + sortWords]);
         b.addEventListener("click", function (e) {
           L.ai = false;
           // A press makes the sort the person's own: it starts from the sort on screen and holds for the visit.
           L.sort = JSON.parse(JSON.stringify(lvs)); L.sortMine = true;
           if (e.shiftKey) {
-            if (on) L.sort[lvIdx].dir = -L.sort[lvIdx].dir; else L.sort.push({ col: i, dir: 1 });
-          } else L.sort = [{ col: i, dir: on && L.sort.length === 1 ? -L.sort[0].dir : 1 }];
+            if (on) L.sort[lvIdx].dir = -L.sort[lvIdx].dir; else L.sort.push({ col: i, dir: c.firstDir < 0 ? -1 : 1 });
+          } else L.sort = [{ col: i, dir: on && L.sort.length === 1 ? -L.sort[0].dir : (c.firstDir < 0 ? -1 : 1) }];
           redrawList();
           var nb2 = document.querySelectorAll("." + P + "sort")[i]; if (nb2) nb2.focus();
         });

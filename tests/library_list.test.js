@@ -1,7 +1,7 @@
 // The Library's List view (Sam, 2026-11-05): "Add a list view option to the Library just like our CPL Commons list
 // views and the current cards you have can be the sidebar details like in the Commons. Also use the new commons format."
 // Rebuilt to Sam's approved mock of 2026-12-02 (docs/reference/library_mock/library-mock-spec.md): the finder, one
-// filter and a count over the table; three columns since the list and top of 2026-12-13 (Piece, Status, Next step;
+// filter and a count over the table; three columns since the list and top of 2026-12-13 (Piece, Status, Next step; Last edited joined 2026-12-14;
 // tests/library_list_and_top.test.js); the title bold and no control; Open, Publish and Replace with a new
 // version on each row; no bands (a piece in no group reads None); a piece opens in the bottom bar.
 //
@@ -85,8 +85,8 @@ function load(hash, withList) {
   const heads = Array.prototype.map.call(doc.querySelectorAll("#lib-list thead th"), function (th) { const b = th.querySelector(".libl-sort"); return (b && b.firstChild ? b.firstChild.nodeValue : th.textContent).trim(); });
   // Three columns (the Team Library mock, Sam, 2026-12-13), replacing the six of 2026-12-02 (Title, Group, Kind, Made
   // for, Status, Updated); Kind and Group read on the piece's line under its title.
-  check("⭐ three columns: Piece, Status, Next step",
-    heads.join("|") === "Piece|Status|Next step", JSON.stringify(heads));
+  check("⭐ four columns: Piece, Status, Next step, Last edited (2026-12-14)",
+    heads.join("|") === "Piece|Status|Next step|Last edited", JSON.stringify(heads));
   check("every header is a th with scope col", Array.prototype.every.call(doc.querySelectorAll("#lib-list thead th"), function (th) { return th.getAttribute("scope") === "col"; }));
   check("no select column and no filter row in the quiet List", !doc.querySelector("#lib-list thead tr + tr") && !doc.querySelector('#lib-list input[type="checkbox"]'));
   const rowOf = function (title) { return Array.prototype.filter.call(doc.querySelectorAll("#lib-list tbody tr"), function (tr) { return tr.textContent.indexOf(title) >= 0; })[0]; };
