@@ -117,6 +117,11 @@ check("a logo already on disk is not fetched again: a second run changes nothing
 S.drop_logo(ln, "lg")
 check("a logo that could not be fetched comes off the entry", "logo" not in ln[0])
 check("the table read selects show_logo", "show_logo" in S.COLUMNS)
+# The closing panel's face (S808): web.closing from the manager wins; a row that never set it keeps the page's cta.
+check("web.closing true marks the entry cta", S.from_row(row("c1", web={"closing": True}), entry("c1")).get("cta") is True)
+check("web.closing false clears a cta the page had", "cta" not in S.from_row(row("c2", web={"closing": False}), entry("c2", cta=True)))
+check("a row with no closing key keeps the page's cta", S.from_row(row("c3"), entry("c3", cta=True)).get("cta") is True)
+check("the table read selects web", "web" in S.COLUMNS)
 tpl = open(os.path.join(ROOT, "scripts", "innovation_showcase", "stories_template.html"), encoding="utf-8").read()
 check("the story page draws the logo after the college line, decorative, and drops it if it fails to load",
       'lg.className="collogo"' in tpl and 'lg.alt=""' in tpl and "lg.onerror" in tpl and "colEl.appendChild(lg)" in tpl)
