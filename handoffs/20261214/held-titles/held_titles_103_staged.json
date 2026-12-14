@@ -1,5 +1,5 @@
 {
- "_what": "Staged kb_curation rows for Sam's 103 held exhibit title rulings, Dec 14, 2026 (Exhibits chat). Add-only load; undo in held_titles_103_undo.sql.",
+ "_what": "Staged kb_curation rows for Sam's 103 held exhibit title rulings, Dec 14, 2026 (Exhibits chat), plus one row per alias spelling so the alias spellings load with the same ruling. Add-only load; undo in held_titles_103_undo.sql.",
  "source": "/workspace/commons-bots/exhibits/held-titles-2026-12-14/held-103-rulings-2026-12-14.json",
  "source_sha256": "2244474c2ee94eccf33565a60d9b9c1f3b9a1f37ca35a505e9b45f4c40407b36",
  "table": "public.kb_curation",
@@ -10,8 +10,18 @@
   "reviewer_email",
   "reviewed_at"
  ],
- "aliases_note": "public.kb_curation has no alias column and no alias field is in use. aliases, issuer, colleges and how are carried on each row for reference only and are not written by the load SQL.",
- "count": 103,
+ "aliases_note": "public.kb_curation has no alias column. Each alias spelling is its own row: course_id _UNCLASSIFIED::<alias>, same field, value, reviewer_email and reviewed_at as its parent row. The aliases list on each parent row is kept for reference.",
+ "count": 114,
+ "ruled_title_rows": 103,
+ "alias_rows": 11,
+ "skipped_aliases": [
+  {
+   "parent_n": 98,
+   "alias": "KIA University Certification Service Technician Maintenance",
+   "why": "the alias key is the same as staged row 98's own key (the raw title itself)"
+  }
+ ],
+ "live_check": "Read-only SELECT on live public.kb_curation (Work Plan project, 46,092 rows) on 2026-12-14 about 9:50 AM PT: no row on any of the 103 ruled keys or any of the 12 alias keys, exact or case-insensitive.",
  "rows": [
   {
    "n": 1,
@@ -29,7 +39,8 @@
     "Norco College",
     "Riverside City College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 2,
@@ -43,7 +54,8 @@
    "colleges": [
     "Southwestern College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 3,
@@ -57,7 +69,8 @@
    "colleges": [
     "Southwestern College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 4,
@@ -71,7 +84,8 @@
    "colleges": [
     "Los Angeles Pierce College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 5,
@@ -85,7 +99,8 @@
    "colleges": [
     "Golden West College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 6,
@@ -99,7 +114,8 @@
    "colleges": [
     "Golden West College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 7,
@@ -113,7 +129,8 @@
    "colleges": [
     "Golden West College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 8,
@@ -127,7 +144,8 @@
    "colleges": [
     "Golden West College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 9,
@@ -141,7 +159,8 @@
    "colleges": [
     "Golden West College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 10,
@@ -155,7 +174,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 11,
@@ -169,7 +189,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 12,
@@ -183,7 +204,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 13,
@@ -197,7 +219,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 14,
@@ -211,7 +234,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 15,
@@ -225,7 +249,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 16,
@@ -239,7 +264,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 17,
@@ -253,7 +279,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 18,
@@ -267,7 +294,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 19,
@@ -281,7 +309,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 20,
@@ -295,7 +324,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 21,
@@ -309,7 +339,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 22,
@@ -323,7 +354,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 23,
@@ -337,7 +369,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 24,
@@ -351,7 +384,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 25,
@@ -365,7 +399,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 26,
@@ -379,7 +414,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 27,
@@ -393,7 +429,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 28,
@@ -407,7 +444,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 29,
@@ -421,7 +459,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 30,
@@ -435,7 +474,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 31,
@@ -449,7 +489,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 32,
@@ -463,7 +504,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 33,
@@ -477,7 +519,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 34,
@@ -491,7 +534,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 35,
@@ -505,7 +549,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 36,
@@ -519,7 +564,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 37,
@@ -533,7 +579,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 38,
@@ -547,7 +594,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 39,
@@ -561,7 +609,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 40,
@@ -575,7 +624,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 41,
@@ -589,7 +639,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 42,
@@ -603,7 +654,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 43,
@@ -617,7 +669,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 44,
@@ -631,7 +684,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 45,
@@ -645,7 +699,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 46,
@@ -659,7 +714,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 47,
@@ -673,7 +729,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 48,
@@ -687,7 +744,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 49,
@@ -701,7 +759,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 50,
@@ -715,7 +774,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 51,
@@ -729,7 +789,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 52,
@@ -743,7 +804,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 53,
@@ -757,7 +819,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 54,
@@ -771,7 +834,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 55,
@@ -785,7 +849,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 56,
@@ -799,7 +864,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 57,
@@ -816,7 +882,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "one-at-a-time decision"
+   "how": "one-at-a-time decision",
+   "row_kind": "ruled title"
   },
   {
    "n": 58,
@@ -833,7 +900,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "one-at-a-time decision"
+   "how": "one-at-a-time decision",
+   "row_kind": "ruled title"
   },
   {
    "n": 59,
@@ -847,7 +915,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 60,
@@ -861,7 +930,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 61,
@@ -875,7 +945,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 62,
@@ -889,7 +960,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 63,
@@ -903,7 +975,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 64,
@@ -917,7 +990,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 65,
@@ -931,7 +1005,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 66,
@@ -948,7 +1023,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "one-at-a-time decision"
+   "how": "one-at-a-time decision",
+   "row_kind": "ruled title"
   },
   {
    "n": 67,
@@ -965,7 +1041,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "one-at-a-time decision"
+   "how": "one-at-a-time decision",
+   "row_kind": "ruled title"
   },
   {
    "n": 68,
@@ -979,7 +1056,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 69,
@@ -993,7 +1071,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 70,
@@ -1007,7 +1086,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 71,
@@ -1021,7 +1101,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 72,
@@ -1035,7 +1116,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 73,
@@ -1049,7 +1131,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 74,
@@ -1063,7 +1146,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 75,
@@ -1077,7 +1161,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 76,
@@ -1091,7 +1176,8 @@
    "colleges": [
     "Los Angeles Trade Technical College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 77,
@@ -1105,7 +1191,8 @@
    "colleges": [
     "Hartnell College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 78,
@@ -1119,7 +1206,8 @@
    "colleges": [
     "Hartnell College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 79,
@@ -1133,7 +1221,8 @@
    "colleges": [
     "Woodland Community College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 80,
@@ -1147,7 +1236,8 @@
    "colleges": [
     "Los Angeles Pierce College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 81,
@@ -1161,7 +1251,8 @@
    "colleges": [
     "San Jose City College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 82,
@@ -1175,7 +1266,8 @@
    "colleges": [
     "Mission College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 83,
@@ -1189,7 +1281,8 @@
    "colleges": [
     "Mission College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 84,
@@ -1203,7 +1296,8 @@
    "colleges": [
     "Mission College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 85,
@@ -1217,7 +1311,8 @@
    "colleges": [
     "Mission College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 86,
@@ -1231,7 +1326,8 @@
    "colleges": [
     "Mission College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 87,
@@ -1245,7 +1341,8 @@
    "colleges": [
     "Mission College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 88,
@@ -1259,7 +1356,8 @@
    "colleges": [
     "Mission College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 89,
@@ -1273,7 +1371,8 @@
    "colleges": [
     "Mission College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 90,
@@ -1289,7 +1388,8 @@
    "colleges": [
     "Mission College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 91,
@@ -1303,7 +1403,8 @@
    "colleges": [
     "Mission College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 92,
@@ -1317,7 +1418,8 @@
    "colleges": [
     "Mission College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 93,
@@ -1331,7 +1433,8 @@
    "colleges": [
     "Mission College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 94,
@@ -1345,7 +1448,8 @@
    "colleges": [
     "Foothill College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 95,
@@ -1359,7 +1463,8 @@
    "colleges": [
     "Los Angeles Pierce College"
    ],
-   "how": "one-at-a-time decision"
+   "how": "one-at-a-time decision",
+   "row_kind": "ruled title"
   },
   {
    "n": 96,
@@ -1373,7 +1478,8 @@
    "colleges": [
     "Las Positas College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 97,
@@ -1387,7 +1493,8 @@
    "colleges": [
     "Las Positas College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 98,
@@ -1404,7 +1511,8 @@
    "colleges": [
     "Los Angeles Pierce College"
    ],
-   "how": "one-at-a-time decision"
+   "how": "one-at-a-time decision",
+   "row_kind": "ruled title"
   },
   {
    "n": 99,
@@ -1418,7 +1526,8 @@
    "colleges": [
     "Cabrillo College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 100,
@@ -1432,7 +1541,8 @@
    "colleges": [
     "Southwestern College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 101,
@@ -1446,7 +1556,8 @@
    "colleges": [
     "Southwestern College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 102,
@@ -1460,7 +1571,8 @@
    "colleges": [
     "San Jose City College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
   },
   {
    "n": 103,
@@ -1474,7 +1586,186 @@
    "colleges": [
     "San Bernardino Valley College"
    ],
-   "how": "batch keep of obvious calls"
+   "how": "batch keep of obvious calls",
+   "row_kind": "ruled title"
+  },
+  {
+   "n": "1a1",
+   "course_id": "_UNCLASSIFIED::Introduction to Public Speaking",
+   "field": "unified_title_assignment",
+   "value": "Public Speaking",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "aliases": [],
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Moreno Valley College",
+    "Norco College",
+    "Riverside City College"
+   ],
+   "how": "batch keep of obvious calls",
+   "row_kind": "alias of row 1",
+   "alias_of": "_UNCLASSIFIED::COMM C1000: Public Speaking - Credit by Exam (ACE CR)"
+  },
+  {
+   "n": "57a1",
+   "course_id": "_UNCLASSIFIED::Servicing I",
+   "field": "unified_title_assignment",
+   "value": "Refrigeration Servicing Procedures 1",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T17:36:00Z",
+   "aliases": [],
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "how": "one-at-a-time decision",
+   "row_kind": "alias of row 57",
+   "alias_of": "_UNCLASSIFIED::Credit by Exam - Servicing I"
+  },
+  {
+   "n": "57a2",
+   "course_id": "_UNCLASSIFIED::Servicing 1",
+   "field": "unified_title_assignment",
+   "value": "Refrigeration Servicing Procedures 1",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T17:36:00Z",
+   "aliases": [],
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "how": "one-at-a-time decision",
+   "row_kind": "alias of row 57",
+   "alias_of": "_UNCLASSIFIED::Credit by Exam - Servicing I"
+  },
+  {
+   "n": "58a1",
+   "course_id": "_UNCLASSIFIED::Servicing II",
+   "field": "unified_title_assignment",
+   "value": "Refrigeration Servicing Procedures 2",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T17:36:00Z",
+   "aliases": [],
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "how": "one-at-a-time decision",
+   "row_kind": "alias of row 58",
+   "alias_of": "_UNCLASSIFIED::Credit by Exam - Servicing II"
+  },
+  {
+   "n": "58a2",
+   "course_id": "_UNCLASSIFIED::Servicing 2",
+   "field": "unified_title_assignment",
+   "value": "Refrigeration Servicing Procedures 2",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T17:36:00Z",
+   "aliases": [],
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "how": "one-at-a-time decision",
+   "row_kind": "alias of row 58",
+   "alias_of": "_UNCLASSIFIED::Credit by Exam - Servicing II"
+  },
+  {
+   "n": "66a1",
+   "course_id": "_UNCLASSIFIED::Modern Water Works I",
+   "field": "unified_title_assignment",
+   "value": "Water Distribution 1",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T17:38:00Z",
+   "aliases": [],
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "how": "one-at-a-time decision",
+   "row_kind": "alias of row 66",
+   "alias_of": "_UNCLASSIFIED::Credit by Exam - Water Distribution I"
+  },
+  {
+   "n": "66a2",
+   "course_id": "_UNCLASSIFIED::Modern Water Works 1",
+   "field": "unified_title_assignment",
+   "value": "Water Distribution 1",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T17:38:00Z",
+   "aliases": [],
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "how": "one-at-a-time decision",
+   "row_kind": "alias of row 66",
+   "alias_of": "_UNCLASSIFIED::Credit by Exam - Water Distribution I"
+  },
+  {
+   "n": "67a1",
+   "course_id": "_UNCLASSIFIED::Modern Water Works II",
+   "field": "unified_title_assignment",
+   "value": "Water Distribution 2",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T17:38:00Z",
+   "aliases": [],
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "how": "one-at-a-time decision",
+   "row_kind": "alias of row 67",
+   "alias_of": "_UNCLASSIFIED::Credit by Exam - Water Distribution Ii"
+  },
+  {
+   "n": "67a2",
+   "course_id": "_UNCLASSIFIED::Modern Water Works 2",
+   "field": "unified_title_assignment",
+   "value": "Water Distribution 2",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T17:38:00Z",
+   "aliases": [],
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "how": "one-at-a-time decision",
+   "row_kind": "alias of row 67",
+   "alias_of": "_UNCLASSIFIED::Credit by Exam - Water Distribution Ii"
+  },
+  {
+   "n": "90a1",
+   "course_id": "_UNCLASSIFIED::Introduction to Cisco Networks (Cisco)",
+   "field": "unified_title_assignment",
+   "value": "Introduction to Cisco Networks",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "aliases": [],
+   "issuer": "Local High School",
+   "colleges": [
+    "Mission College"
+   ],
+   "how": "batch keep of obvious calls",
+   "row_kind": "alias of row 90",
+   "alias_of": "_UNCLASSIFIED::HS Credit by Exam - Introduction to Cisco Networks (Cisco"
+  },
+  {
+   "n": "98a2",
+   "course_id": "_UNCLASSIFIED::Kia Service Technician: Maintenance",
+   "field": "unified_title_assignment",
+   "value": "Kia Elite Certification: Maintenance Technician",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T17:39:00Z",
+   "aliases": [],
+   "issuer": "Kia America",
+   "colleges": [
+    "Los Angeles Pierce College"
+   ],
+   "how": "one-at-a-time decision",
+   "row_kind": "alias of row 98",
+   "alias_of": "_UNCLASSIFIED::KIA University Certification Service Technician Maintenance"
   }
  ]
 }
