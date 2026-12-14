@@ -93,6 +93,36 @@ try:
 except ImportError:
     print("skip to_jpeg: Pillow not installed here")
 
+# The college logo (S807): show_logo carries the bucket's logo to logos/<slug>.png; without it the entry has none.
+lp = [entry("lg"), entry("lgoff", logo="logos/cabrillo-college.png")]
+lr = [row("lg", show_logo=True), row("lgoff", show_logo=False), row("lgnew", show_logo=True, college="Barstow College")]
+ln, lch = S.plan(lp, lr, photo_on_disk=lambda k: True, logo_on_disk=lambda f: False)
+lby = {c["k"]: c for c in lch}
+check("show_logo names the college's logo file and plans its fetch",
+      ln[0].get("logo") == "logos/cabrillo-college.png" and lby["lg"]["fields"] == ["logo"]
+      and lby["lg"]["logo"] == {"slug": "cabrillo-college", "file": "logos/cabrillo-college.png"}, lby.get("lg"))
+check("a row without show_logo drops the entry's logo and fetches nothing",
+      "logo" not in ln[1] and lby["lgoff"]["fields"] == ["logo"] and not lby["lgoff"]["logo"], lby.get("lgoff"))
+check("a new Published row with show_logo takes the slug the logo filer uses",
+      lby["lgnew"]["logo"]["slug"] == "barstow-college" and ln[2]["logo"] == "logos/barstow-college.png", lby.get("lgnew"))
+ln2, lch2 = S.plan(ln, lr, photo_on_disk=lambda k: True, logo_on_disk=lambda f: True)
+check("a logo already on disk is not fetched again: a second run changes nothing", lch2 == [] and ln2 == ln, lch2)
+S.drop_logo(ln, "lg")
+check("a logo that could not be fetched comes off the entry", "logo" not in ln[0])
+check("the table read selects show_logo", "show_logo" in S.COLUMNS)
+tpl = open(os.path.join(ROOT, "scripts", "innovation_showcase", "stories_template.html"), encoding="utf-8").read()
+check("the story page draws the logo after the college line, decorative, and drops it if it fails to load",
+      'lg.className="collogo"' in tpl and 'lg.alt=""' in tpl and "lg.onerror" in tpl and "colEl.appendChild(lg)" in tpl)
+try:
+    from PIL import Image
+    buf = io.BytesIO()
+    Image.new("RGBA", (1200, 300), (0, 0, 0, 0)).save(buf, "PNG")
+    out = Image.open(io.BytesIO(S.to_png(buf.getvalue())))
+    check("to_png keeps transparency and caps the long side at 400", out.format == "PNG" and out.mode == "RGBA"
+          and max(out.size) == 400, (out.format, out.mode, out.size))
+except ImportError:
+    print("skip to_png: Pillow not installed here")
+
 wf = open(os.path.join(ROOT, ".github", "workflows", "stories-sync.yml"), encoding="utf-8").read()
 check("the workflow is dispatch-only, main-only, in live-counts, preview by default",
       "workflow_dispatch" in wf and "schedule" not in wf and "refs/heads/main" in wf and "environment: live-counts" in wf

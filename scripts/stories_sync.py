@@ -18,6 +18,10 @@ The rules (S804, decided and recorded; the manager's own preview, previewStory()
     that cannot be fetched leaves the old photo and its framing as they were. Without one, the page's photo
     stands; a new story with only photo_url takes that picture.
   - src keeps its note; a new story's src names the table.
+  - A row with show_logo carries its college's logo (stories/logos/<slug>.<png|jpg|webp> in the bucket, the slug of
+    story_logos_file.logo_slug) to library/my-cpl-story/logos/<slug>.png, and the entry's logo names it; a row without
+    show_logo drops the entry's logo. A logo already on disk is not fetched again; a logo the bucket does not hold
+    leaves the entry without one (S807, the lane's "a real view that draws the college logo").
 Nothing personal beyond what the table already shows publicly is read: the held fields (full legal name, email,
 release form) are not selected.
 
@@ -37,14 +41,18 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from story_logos_file import logo_slug  # noqa: E402  the one slug, shared with the logo filer and the tab
 STORIES = ROOT / "scripts" / "innovation_showcase" / "stories.json"
 BUILD = ROOT / "scripts" / "innovation_showcase" / "build.py"
 PHOTOS = ROOT / "library" / "my-cpl-story" / "photos"
+LOGOS = ROOT / "library" / "my-cpl-story" / "logos"
+LOGO_EXTS = ("png", "jpg", "webp")
 RECEIPTS = ROOT / "kb" / "receipts" / "stories_sync"
 URL = os.environ.get("SUPABASE_URL", "https://hvuwhnbuahrtptokpqfh.supabase.co").rstrip("/")
 BUCKET = "cpl-library"
 COLUMNS = ("story_key,display_name,college,path,units,units_label,units_note,headline,story,quote,status,consent,"
-           "photo_path,photo_url,updated_at")
+           "photo_path,photo_url,show_logo,updated_at")
 OFF = {"status": {"Hidden"}, "consent": {"Declined", "Withdrawn"}}
 MAX_SIDE = 1600
 # The page's field <- the row's column; units and unitsLabel/unitsNote follow the page's own shape (None, or omitted).
@@ -83,15 +91,28 @@ def from_row(row, old=None):
     for k in ("fit", "pos"):
         if k in old:
             new[k] = old[k]
+    slug = logo_slug(row.get("college")) if row.get("show_logo") else ""
+    if slug:
+        new["logo"] = "logos/%s.png" % slug
     # Keep the page's key order for a story already there; a new key goes at the end.
     order = [k for k in old if k in new] + [k for k in new if k not in old]
     return {k: new[k] for k in order}
 
 
-def plan(page, rows, photo_on_disk=None):
+def logo_need(entry, logo_on_disk):
+    """The logo a written entry still needs fetched: {"slug", "file"} when it names one not on disk, else None."""
+    f = entry.get("logo")
+    if not f or logo_on_disk(f):
+        return None
+    return {"slug": f[len("logos/"):-len(".png")], "file": f}
+
+
+def plan(page, rows, photo_on_disk=None, logo_on_disk=None):
     """(new page list, changes). `page` is stories.json's list; `rows` the table's rows; `photo_on_disk(k)` says
-    whether photos/<k>.jpg exists (a new story with no photo takes its photo_url)."""
+    whether photos/<k>.jpg exists (a new story with no photo takes its photo_url); `logo_on_disk(f)` whether the
+    page's logos/<slug>.png exists."""
     photo_on_disk = photo_on_disk or (lambda k: (PHOTOS / ("%s.jpg" % k)).exists())
+    logo_on_disk = logo_on_disk or (lambda f: (LOGOS.parent / f).exists())
     by = {r["story_key"]: r for r in rows}
     out, changes = [], []
     seen = set()
@@ -113,8 +134,9 @@ def plan(page, rows, photo_on_disk=None):
             photo = {"from": "photo_path", "path": r["photo_path"],
                      "framing": {k: old[k] for k in ("pos", "fit") if k in old}}
         fields = sorted(f for f in set(old) | set(new) if old.get(f) != new.get(f))
-        if fields or photo:
-            changes.append({"k": k, "action": "updated", "fields": fields, "photo": photo})
+        logo = logo_need(new, logo_on_disk)
+        if fields or photo or logo:
+            changes.append({"k": k, "action": "updated", "fields": fields, "photo": photo, "logo": logo})
         out.append(new)
     for r in rows:
         k = r["story_key"]
@@ -126,7 +148,8 @@ def plan(page, rows, photo_on_disk=None):
             photo = {"from": "photo_path", "path": r["photo_path"]}
         elif r.get("photo_url") and not photo_on_disk(k):
             photo = {"from": "photo_url", "url": r["photo_url"]}
-        changes.append({"k": k, "action": "added", "fields": sorted(new), "photo": photo})
+        changes.append({"k": k, "action": "added", "fields": sorted(new), "photo": photo,
+                        "logo": logo_need(new, logo_on_disk)})
         out.append(new)
     return out, changes
 
@@ -137,6 +160,24 @@ def drop_framing(entries, k):
         if e.get("k") == k:
             e.pop("pos", None)
             e.pop("fit", None)
+
+
+def drop_logo(entries, k):
+    """An entry whose logo could not be fetched shows none rather than a broken picture."""
+    for e in entries:
+        if e.get("k") == k:
+            e.pop("logo", None)
+
+
+def to_png(data, side=400):
+    from PIL import Image
+    im = Image.open(io.BytesIO(data))
+    im.load()
+    im = im.convert("RGBA")
+    im.thumbnail((side, side))
+    buf = io.BytesIO()
+    im.save(buf, "PNG", optimize=True)
+    return buf.getvalue()
 
 
 def to_jpeg(data):
@@ -179,6 +220,18 @@ def fetch_photo(ch, key):
     return _get(p["url"], {})
 
 
+def fetch_logo(slug, key):
+    """The bucket's logo for `slug`, trying each extension the tab and the filer write; raises when none is there."""
+    last = None
+    for ext in LOGO_EXTS:
+        url = URL + "/storage/v1/object/authenticated/" + BUCKET + "/stories/logos/%s.%s" % (slug, ext)
+        try:
+            return _get(url, {"Authorization": "Bearer " + key, "apikey": key})
+        except Exception as e:  # the next extension
+            last = e
+    raise last or RuntimeError("no logo")
+
+
 # ── main ──────────────────────────────────────────────────────────────────────
 def main(argv):
     write = "--write" in argv
@@ -194,8 +247,9 @@ def main(argv):
     print("table: %d rows %s; page: %d stories before, %d after" % (len(rows), json.dumps(status, sort_keys=True),
                                                                        len(page), len(new)))
     for c in changes:
-        print("  %s %s %s%s" % (c["action"], c["k"], ", ".join(c.get("fields") or []) or c.get("why", ""),
-                                ("; photo from " + c["photo"]["from"]) if c.get("photo") else ""))
+        print("  %s %s %s%s%s" % (c["action"], c["k"], ", ".join(c.get("fields") or []) or c.get("why", ""),
+                                  ("; photo from " + c["photo"]["from"]) if c.get("photo") else "",
+                                  ("; logo " + c["logo"]["slug"]) if c.get("logo") else ""))
     if not changes:
         print("nothing to carry")
     if not write:
@@ -212,6 +266,16 @@ def main(argv):
         except Exception as e:  # a story keeps its old photo (or none) rather than failing the whole sync
             c["photo"]["result"] = "failed: %s" % str(e)[:200]
             failed.append(c["k"])
+    for c in changes:
+        if not c.get("logo"):
+            continue
+        try:
+            LOGOS.mkdir(parents=True, exist_ok=True)
+            (LOGOS.parent / c["logo"]["file"]).write_bytes(to_png(fetch_logo(c["logo"]["slug"], key)))
+            c["logo"]["result"] = "written"
+        except Exception as e:  # the story shows no logo rather than failing the sync
+            c["logo"]["result"] = "failed: %s" % str(e)[:200]
+            drop_logo(new, c["k"])
     for c in changes:
         if c["action"] == "removed":
             ph = PHOTOS / ("%s.jpg" % c["k"])
