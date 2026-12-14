@@ -86,7 +86,7 @@ check("(3) a polite live region", doc.getElementById("live").getAttribute("aria-
 check("(3) Pause sits in the footer", !!doc.querySelector("footer button#pause"));
 const S = JSON.parse(html.match(/var S=(\[.*?\]);\n/)[1]);
 const src = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts/innovation_showcase/stories.json"), "utf8"));
-check("(4) every story in stories.json is on the page, Valencia first", S.length === src.length && S[0].k === "valencia");
+check("(4) every story in stories.json is on the page, in its order", S.length === src.length && S.every((p, i) => p.k === src[i].k));
 check("(4) every story has its photo", S.every((p) => p.photo && fs.existsSync(path.join(ROOT, "library/my-cpl-story", p.photo))),
   S.filter((p) => !p.photo).map((p) => p.k).join(", "));
 check("(4) the page carries no src note or full name", S.every((p) => !("src" in p) && !("fullName" in p)));

@@ -74,9 +74,11 @@ function load() {
     !!hero && hero.querySelector("h2").textContent === "Team Library" && hero.nextElementSibling === m.root);
   check("no 'Your team's Library' line and no gold bar under the title", !/Your team's Library/.test(doc.body.textContent) && !hero.querySelector(".lib-goldbar,.lib-rule"));
   const parsed = m.M._hero.parse(STORY);
+  // The count follows stories.json, never a typed number: the hourly sync adds and removes stories (S808: 37 to 36).
+  const SRC_COUNT = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "..", "scripts/innovation_showcase/stories.json"), "utf8")).length;
   const inView = (STORY.slice(STORY.indexOf("var S=")).split("\n")[0].match(/"photo":\s*"[^"]+"/g) || []).filter(function (x) { return !/_cta\./.test(x); }).length;
   check("⭐ every My CPL Story photo is read from the story view (no copy), the call to action left out",
-    !!parsed && parsed.length === inView && parsed.length === 37 && parsed.every(function (p) { return !/_cta/.test(p.photo); }), parsed && parsed.length);
+    !!parsed && parsed.length === inView && parsed.length === SRC_COUNT && parsed.every(function (p) { return !/_cta/.test(p.photo); }), parsed && parsed.length);
   const slides = doc.querySelectorAll("#lib-teamhero .lib-slide img");
   check("⭐ the hero holds one slide per story, each photo from the story view's folder",
     slides.length === parsed.length && Array.prototype.every.call(slides, function (i) { return /^library\/my-cpl-story\/photos\//.test(i.getAttribute("src")); }), slides.length);
