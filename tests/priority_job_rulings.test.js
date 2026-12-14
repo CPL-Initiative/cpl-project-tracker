@@ -30,7 +30,8 @@
 //   (D1) ⭐ one date style: actDay reads "Dec 3, 2026", and no M-D-YY date ("12-3-26") is left in the built list
 //        (metrics, prompts, sweeps, acts) or in the drawn page's text (issue T5);
 //   (C1) ⭐ the committed rulings: topfix, nosubj and signin sit under "cobi" with list_n null and an act dated by Sam
-//        (nosubj may be absent only while the committed no-subject count is 0 or its ruling has ended);
+//        (nosubj may be absent only while the committed no-subject count is 0 or its ruling has ended); a worklist
+//        title the filing does not name puts nosubj on Sam's list, and a sign-in college with no entry puts signin there;
 //        programs' x is the count of round items with no entry, and every job ruling names its date, who, source,
 //        applies_in, and his words or what he did.
 // Run from repo root: `npm test` (or `node tests/priority_job_rulings.test.js`).
@@ -225,7 +226,18 @@ function NSFIX(extra) {
     check("(C1) ⭐ worklist titles the filing does not name put nosubj on Sam's list (" + nsUnnamed.length + ")",
       x && x.list === "sam", x ? [x.list, nsUnnamed] : [x, nsUnnamed]);
   }
-  ["topfix", "nosubj", "signin"].filter((id) => id !== "nosubj" || !nsUnnamed.length).forEach((id) => {
+  /* Sign-in colleges with no entry (2026-12-14): the course outline census moves the sign-in set (run 49204036771 added
+     Victor Valley College's CurrIQunet), and a college with no entry is Sam's to rule, so signin is on his list then,
+     never under cobi. The page keys an entry "JOB:signin|<college>" (jobRuling in commons_front.js). */
+  const siBlocked = (DATA.cor_needed.groups.find((g) => g.id === "blocked") || {}).colleges || [];
+  const siUnruled = siBlocked.filter((c) => c.access === "sign_in").map((c) => c.college)
+    .filter((c) => !JOBR.some((e) => e.job === "signin" && e.item_key === "JOB:signin|" + c));
+  if (siUnruled.length) {
+    const x = by("signin");
+    check("(C1) ⭐ sign-in colleges with no entry put signin on Sam's list (" + siUnruled.length + ")",
+      x && x.list === "sam", x ? [x.list, siUnruled] : [x, siUnruled]);
+  }
+  ["topfix", "nosubj", "signin"].filter((id) => (id !== "nosubj" || !nsUnnamed.length) && (id !== "signin" || !siUnruled.length)).forEach((id) => {
     const x = by(id);
     const absentOk = id === "nosubj" && !x && nsGone;
     check("(C1) ⭐ the committed rulings put " + id + " under cobi with list_n null and Sam's act" + (id === "nosubj" ? " (or leave it off at count 0 or an ended ruling)" : ""),

@@ -1,12 +1,13 @@
 // The Library's List view (Sam, 2026-11-05): "Add a list view option to the Library just like our CPL Commons list
 // views and the current cards you have can be the sidebar details like in the Commons. Also use the new commons format."
 // Rebuilt to Sam's approved mock of 2026-12-02 (docs/reference/library_mock/library-mock-spec.md): the finder, one
-// filter and a count over the table; six columns; the title bold and no control; Open, Publish and Replace with a new
+// filter and a count over the table; three columns since the list and top of 2026-12-13 (Piece, Status, Next step;
+// tests/library_list_and_top.test.js); the title bold and no control; Open, Publish and Replace with a new
 // version on each row; no bands (a piece in no group reads None); a piece opens in the bottom bar.
 //
 // Guards what the List must not get wrong:
 //   - a bare #library opens the List (as every Commons List opens first); #library/cards the Cards; both report it;
-//   - every piece is a row, newest change first, with where it stands in words;
+//   - every piece is a row, Status in workflow order, with where it stands in words;
 //   - the filter keeps the drafts to review and the changes asked;
 //   - Open puts the piece in the bottom bar: the state line, its next step, What changed, Details with Edit details;
 //   - Ask a session to redraft in the bar opens the card's box there, and a piece found in the top box opens the bar;
@@ -82,20 +83,22 @@ function load(hash, withList) {
   const titles = rowsText().join(" | ");
   check("⭐ every piece is a row of the List", ROWS.every(function (r) { return titles.indexOf(r.title) >= 0; }), titles.slice(0, 400));
   const heads = Array.prototype.map.call(doc.querySelectorAll("#lib-list thead th"), function (th) { const b = th.querySelector(".libl-sort"); return (b && b.firstChild ? b.firstChild.nodeValue : th.textContent).trim(); });
-  // Group: Sam, 2026-12-12 (S801 item 11); Grouped with in the mock of 2026-12-02.
-  check("⭐ six columns: Title, Group, Kind, Made for, Status, Updated",
-    heads.join("|") === "Title|Group|Kind|Made for|Status|Updated", JSON.stringify(heads));
+  // Three columns (the Team Library mock, Sam, 2026-12-13), replacing the six of 2026-12-02 (Title, Group, Kind, Made
+  // for, Status, Updated); Kind and Group read on the piece's line under its title.
+  check("⭐ three columns: Piece, Status, Next step",
+    heads.join("|") === "Piece|Status|Next step", JSON.stringify(heads));
   check("every header is a th with scope col", Array.prototype.every.call(doc.querySelectorAll("#lib-list thead th"), function (th) { return th.getAttribute("scope") === "col"; }));
   check("no select column and no filter row in the quiet List", !doc.querySelector("#lib-list thead tr + tr") && !doc.querySelector('#lib-list input[type="checkbox"]'));
   const rowOf = function (title) { return Array.prototype.filter.call(doc.querySelectorAll("#lib-list tbody tr"), function (tr) { return tr.textContent.indexOf(title) >= 0; })[0]; };
   const cell = function (title, i) { const tr = rowOf(title); return tr ? tr.querySelectorAll("td")[i].textContent.trim() : ""; };
-  check("⭐ a piece in no group reads None in Group, and no band is drawn", cell("Summit deck", 1) === "None" && cell("ELL IET CPL Ideas", 1) === "ELL IET CPL" &&
-    !/Not in a project/.test(doc.getElementById("lib-list").textContent), cell("Summit deck", 1));
+  const meta = function (title) { const n = rowOf(title) && rowOf(title).querySelector("td .lib-pmeta"); return n ? n.textContent : ""; };
+  check("⭐ a piece's group reads on its line under the title, and no band is drawn", /ELL IET CPL/.test(meta("ELL IET CPL Ideas")) && !/ELL IET CPL/.test(meta("Summit deck")) &&
+    !/Not in a project/.test(doc.getElementById("lib-list").textContent), meta("Summit deck"));
   // The title opens the newest draft (Sam, 2026-12-12, S801 item 2), replacing the mock's title that was not a control.
   check("the title is bold, a button that opens the piece's newest draft, never a link out",
     !!rowOf("Summit deck").querySelector("td b.libl-tplain button[data-titleopen]") && !rowOf("Summit deck").querySelector("td:first-child a"));
   check("⭐ a listed piece carries In the Public Library after its title, a team piece Team only, never in Status",
-    /In the Public Library/.test(rowOf("ELL IET CPL Starting Points").querySelector("td .lib-pubtag.on").textContent) && !/Public/.test(cell("ELL IET CPL Starting Points", 4)) &&
+    /In the Public Library/.test(rowOf("ELL IET CPL Starting Points").querySelector("td .lib-pubtag.on").textContent) && !/In the Public Library/.test(cell("ELL IET CPL Starting Points", 1)) &&
     rowOf("A memo").querySelector("td .lib-pubtag").textContent === "Team only");
   check("each row offers Open; a listed one Take off the Public Library", /^Open/.test(rowOf("A memo").querySelector('[data-baropen="l4"]').textContent) &&
     !!rowOf("ELL IET CPL Starting Points").querySelector('[data-bartakeoff="l1"]'));
@@ -103,13 +106,14 @@ function load(hash, withList) {
     m.root.querySelector('[data-view="list"]').getAttribute("aria-pressed") === "true" && !!m.root.querySelector('[data-view="cards"]') && !!m.root.querySelector('[data-view="kb"]'));
   check("the box to create or remediate stays above the List", /Create or remediate a document/i.test(m.root.textContent));
   check("and folds shut until opened, so the List leads", !!doc.getElementById("lib-boxfold") && !doc.getElementById("lib-boxfold").open);
-  const order = rowsText().map(function (t) { return /Starting Points/.test(t) ? "l1" : /Ideas/.test(t) ? "l2" : /Summit deck/.test(t) ? "l3" : /A memo/.test(t) ? "l4" : /Adopt guide/.test(t) ? "l5" : ""; });
-  check("⭐ last modified first, across every piece (Sam, 2026-11-05)", order.join() === "l1,l2,l3,l4,l5", JSON.stringify(order));
+  const STEPS = ["Requested", "Drafting", "Review", "Public"];
+  const at = Array.prototype.map.call(doc.querySelectorAll("#lib-list tbody tr"), function (tr) { return STEPS.indexOf(tr.querySelectorAll("td")[1].textContent.trim()); });
+  check("⭐ Status in workflow order, across every piece (2026-12-13)", at.every(function (x, i) { return x >= 0 && (!i || x >= at[i - 1]); }), JSON.stringify(at));
   const cards = load("#library/cards", false);
   await cards.M.activate(); await settle();
   const ctitles = Array.prototype.map.call(cards.doc.querySelectorAll("#lib-register .lib-title"), function (h) { return h.textContent; });
   check("⭐ the Cards hold one card per piece, so their count is the List's", ctitles.length === doc.querySelectorAll("#lib-list tbody tr").length, JSON.stringify(ctitles));
-  check("the sort reads Updated, newest first", m.M._state.ls.sort[0].col === 5 && m.M._state.ls.sort[0].dir === -1 && !/>Seen by</.test(doc.querySelector("#lib-list thead").innerHTML));
+  check("the sort reads Status, Requested first", m.M._state.ls.sort[0].col === 1 && m.M._state.ls.sort[0].dir === 1 && !/>Seen by</.test(doc.querySelector("#lib-list thead").innerHTML));
 
   const st = m.M._state;
   st.ls.f = "ready"; m.M.render();
@@ -163,7 +167,7 @@ function load(hash, withList) {
   // 2026-12-02). jsdom has no layout, so these pin the rules.
   const css = Array.prototype.map.call(doc.querySelectorAll("style"), function (s) { return s.textContent; }).join("\n");
   check("⭐ the List's rows take the one text size", /#library-root \.libl-table\{font-size:var\(--lib-row-font\);line-height:var\(--lib-row-lh\);\}/.test(css) &&
-    /--lib-fs:13px;--lib-row-font:13px/.test(css));
+    /--lib-fs:14px;--lib-row-font:14px/.test(css));  // 14px since the list and top (Sam, 2026-12-13)
   check("the header strip is the pale cobalt token on the List", /#library-root \.libl-table thead th\{[^}]*background:var\(--lib-head-bg\)/.test(css));
   check("the List grows with its rows above the section, with no inner scroll", /#library-root \.libl-wrap,#library-root \.libl-split > \.libl-wrap\{max-height:none!important;height:auto!important;\}/.test(css));
 

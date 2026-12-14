@@ -1,13 +1,14 @@
 # Session 808 handoff (from SkyPlover, S807, Dec 14, 2026)
 
-You are Session 808, **SkyAvocet**. S807 (SkyPlover, Sam driving, cloud) unstuck a red `main` whose fix could not
-reach a green `test`, closed COBIx's follow-ups on #4747 and #4748, shipped two My CPL Stories items, and fixed the
-outline census's lost push. This was a **light** Rule 9 checkpoint: no Roadmap row moved, no re-mint or data receipt.
-Skipped: steps 2 and 3 (no KB or user-facing README change), 5 (no KB note; the learnings are in
-`docs/commons_lessons.md` and `docs/library_lessons.md`, *S807*) and 7 (the pipeline did not move). No Conductor
-settings block: conductor mode is retired (Sam, 2026-11-15).
+You are Session 808, **SkyAvocet**. S807 (SkyPlover, Sam driving, cloud) built the Library's open piece and its
+team-only lock (a database trigger and the UI), put the accessibility line on three Pages folders, and got the outline
+census pushing again. This is a **full** Rule 9 checkpoint (it rewrites #4760's light one). Skipped: steps 2 and 3 (no
+KB or user-facing README change; the README lists no Library layout), 5 (no KB note; the learnings are in
+`docs/library_lessons.md`, *S807 full*) and 7 (the pipeline did not move). The conductor writes the `cpl_memory` rows
+and stamps `kb/status/program-requirements.json`. No Conductor settings block: conductor mode is retired for Sam's
+sessions (Sam, 2026-11-15).
 
-Spend: not available; 2026-12-14T01:30Z to 2026-12-14T03:20Z.
+Spend: not available; 2026-12-14T00:40Z to 2026-12-14T06:00Z.
 
 ## Standing block
 
@@ -16,58 +17,66 @@ Spend: not available; 2026-12-14T01:30Z to 2026-12-14T03:20Z.
 2. **Merge rules** ([`branch_policy`](reference/branch_policy.md#ending-the-reviewmerge-loop-sam-2026-12-03)): the
    `cobix-merge.yml` workflow merges, never a session. High-risk waits for COBIx's `No blockers on <head>`; low-risk
    merges on non-draft plus a green `test`. Merge `main` in only on `dirty`, pushed once. Never push to a cleared PR.
-   No PR commits a generated status file or rebuilds the dependency map. Since #4750 the workflow freshens a
-   `fixes-main` PR on a red main.
+   No PR commits a generated status file or rebuilds the dependency map. The workflow freshens a `fixes-main` PR on a
+   red main (#4750).
 3. **Work order:** collection first (`r-collection-first-sam-2026-11-20`), fixes ranked by the M-ID cards they
    unblock (`r-collect-for-mids-work-order-sam-2026-11-20`).
-4. **Merge order now:** #4743 (S805's checkpoint; `main` merged in at 9ab672a3, now only `docs/session_806_handoff.md`
-   and its Dec 13 docs-audit report), then this checkpoint's PR. #4726 is a draft (S803n).
+4. **Merge order now:** (a) the `fixes-main` PR on `claude/fix-main-priority-signin` (**check it first**: `main` is
+   red); (b) #4765; (c) #4766; (d) #4743 (S805's checkpoint); then this checkpoint's PR. #4726 is a draft (S803n).
+
+## Red main (check first)
+
+`tests/priority_job_rulings.test.js` C1 fails on `main` (`ffab4d2b`): `signin` is now on Sam's list with x=11, eleven
+sign-in colleges with no `job_ruling` entry. A worker opened a `fixes-main` PR on `claude/fix-main-priority-signin`.
+Read its state; if it stalled, finish it (label `fixes-main`) before any load PR. #4765's `fast` fails only on this.
 
 ## Shipped in S807
 
-- **Merged:** #4748 (fixes-main; COBIx freshened it), #4750 (`freshen()` lets a `fixes-main` PR through on a red
-  main), #4751 (comment: why a found source's recheck can land a week past the next census), #4752 (one Barstow in the
-  stories College filter), #4753 (the story slide show draws the college logo), #4756 and #4757 (every numeric
-  character reference past U+10FFFF reads as nothing: draft writer, edit check, cpl-chat, `library.js`), #4759 (a
-  rejected census push rebuilds on main, never rebases). Also through the queue: #4745, #4747, #4749.
-- **#4745:** `dirty` against #4747 in `tests/library_publish_test.py`; both blocks kept, `main` merged in once.
-- **The census:** run 49192627748 read 118 colleges and lost its push (generated-file rebase conflict). Rerun
-  **49204036771** dispatched 03:15Z on #4759's merge.
+- **Merged:** #4745, #4747, #4748, #4749, #4750, #4751, #4752, #4753, #4756, #4757, #4759, #4760 (the light
+  checkpoint), and since then:
+- **#4761** a Library piece opens in a resizable sidebar beside the list (320px min, leaves 360px, covers below
+  900px), the four-step tracker, the draft under the list with *Publish to Internal Library*, *Ask for changes* (chips)
+  and *Publish to Public Library*; `quiz`, `as_written` and `parts` reach the draft writer; contents anchors stay in
+  the srcdoc frame.
+- **#4762 and #4763** the team-only lock: `cpl_library.public_allowed` (default true) with who and when; trigger
+  `cpl_library_team_only_trg` refuses a listing, a public target or a Pages url on a No piece, for every writer;
+  applied by run 49212282068, live read 72 Yes, 0 No. No blocks Internal too. Start asks *Can it go in the Public
+  Library?*; No hides every publish control.
+- **#4764** `scripts/library_a11y_line.py` put the automated-only accessibility line on three Pages folders.
+- **Open:** #4765 (Adopt's Dark *Show the introduction* control to 5.19:1 via `--hero-link`; adopt stamped), #4766
+  (the list and top: Choose your Organization, status chips, three sortable columns, the Guide; `npm run a11y` not run).
+- **The census:** rerun 49204036771 committed `2a7d4cd4` on main; `collect_hunts.json` holds 319 rows.
 
-## Decisions (S807, recorded; none of Sam's this run)
+## Decisions (S807)
 
-- `d-freshen-fixes-main-on-red-s807`: the merge workflow freshens a `fixes-main` PR on a red main.
-- `d-census-push-rebuild-not-rebase-s807`: a rejected census push resets, restores its files and rebuilds.
-- `d-cer-pair-apply-needs-runner-path-s807`: the pair apply waits on a workflow mode and a Supabase carry.
-- A session's update-branch on #4748 was refused by the permission check twice; recorded, asked of COBIx, not routed.
+- Sam's 2026-12-13 Team Library rulings are carried out in #4761 to #4766 (rows `r-library-*-sam-2026-12-13`).
+- The team-only lock's No blocks Internal as well as Public (both buttons put the page on Pages); recorded in the lane.
+- `d-freshen-fixes-main-on-red-s807`, `d-census-push-rebuild-not-rebase-s807`, `d-cer-pair-apply-needs-runner-path-s807`.
+- A permission-check refusal (update-branch on #4748) was recorded and asked of COBIx, never routed around.
 
 ## Docs to read, in order
 
 1. Rule 8's `cpl_memory` query: tags `library`, `collection`, `commons`, `cer-procedures`, `my-cpl-stories`.
-2. Lanes: [`library`](reference/lanes/library.md) (*S806*, *S807*), [`commons`](reference/lanes/commons.md) (*S807*),
+2. Lanes: [`library`](reference/lanes/library.md) (*S807*), [`commons`](reference/lanes/commons.md) (*S807*),
    [`cer-procedures`](reference/lanes/cer-procedures.md), [`my-cpl-stories`](reference/lanes/my-cpl-stories.md),
    [`sierra-false-absences`](reference/lanes/sierra-false-absences.md),
    [`program-requirements-harvest`](reference/lanes/program-requirements-harvest.md).
-3. Lessons: `docs/commons_lessons.md` and `docs/library_lessons.md`, *S807*.
+3. Lessons: `docs/library_lessons.md` (*S807 full*), `docs/commons_lessons.md` (*S807*).
 
 ## Priority work (from the lanes' NEXT lines)
 
-1. **commons (collection):** read census rerun 49204036771: its commit on main and the hunt rows' recheck dates. If it
-   failed again, read the push step's log before anything else.
-2. **library:** the open-piece PR in `library.js` (sidebar, four-step tracker, Details form, record, bottom section, Ask
-   for changes with chips; send `quiz` and `as_written`; intercept `#id` clicks in the srcdoc frame; hide older
-   drafts' Sierra chip). #4745 is merged, so nothing blocks it. Then the team-only lock (a migration, its own PR), the
-   accessibility labels and line, and the list and top. Before and after captures from `scripts/cobi_snapshot.js`
-   on #4744 for each.
-3. **cer-procedures:** the pair apply needs a runner path first: a `pairs` mode in `cred-rename-apply.yml` (preview,
-   then apply, on main, in the daily-dashboard group) and a carry into Supabase so the daily rebuild keeps it. S807's
-   dry run: 146 applied, 7 held, 68 new keys, 84 articulations re-issued. Then the all-family view.
-4. **sierra-false-absences:** `cpl-chat-deploy.yml` on `main` waits on Sam or COBIx (a go-live); it now also carries
-   #4757's guard.
-5. **my-cpl-stories:** the one `show_logo` row shows its logo once it is Published and `stories-sync.yml` runs
-   `mode=on`; logos by hand for Cerritos and San Bernardino Valley.
-6. **program-requirements-harvest:** the `outline_source` hunt rows; no college outreach without Sam's OK.
-7. **implementation-funding** waits: COBI sends the Nudge only after Governance maps the sender.
+1. **Red main:** the `fixes-main` PR above.
+2. **commons (collection):** the next scheduled census run should push on its own (#4759's code); if it fails, read
+   the push step's log first.
+3. **library:** #4765 and #4766 through the queue (run `npm run a11y` on the COBI Library view for #4766); then the
+   human accessibility review (a five-point checklist, a reviewer other than the maker, who and when on the record,
+   the Certified label), then the line on decks and documents; then topic chips, #4477 step (2), the S786 to S789
+   open items. Before and after captures from `scripts/cobi_snapshot.js` on #4744.
+4. **cer-procedures:** the pair apply needs a runner path first: a `pairs` mode in `cred-rename-apply.yml` and a
+   Supabase carry; then the reviewed apply and the 71 `left_map_keep` rows INSERT-only after a fresh live read.
+5. **sierra-false-absences:** `cpl-chat-deploy.yml` on `main` waits on Sam or COBIx (a go-live); it carries #4757.
+6. **my-cpl-stories:** the `show_logo` row shows its logo once Published and `stories-sync.yml` runs `mode=on`.
+7. **program-requirements-harvest:** the `outline_source` hunt rows; no college outreach without Sam's OK.
 
 ## Open asks for Sam
 
@@ -75,20 +84,20 @@ None new. S804's stands: the 14 COCI Library records wait for a reviewer's edit.
 
 ## Patterns that worked
 
+- Put a lock in the database (a trigger), then hide the controls; every writer meets the same refusal.
+- A handoff with a `Spend:` line needs `python3 kb/_build_spend_daily.py --sessions-only` in the same PR.
+- When a review names a bug pattern, `git grep` it and pin every copy in one test.
 - When a gate deadlocks, ask COBIx on the PR at once and fix the gate at its source in a new small PR.
-- Prove a workflow's shell by running it in scratch git repos against the failure, not only by a text check.
-- When a review names a bug pattern, `git grep` the pattern and pin every copy in one test.
 
 ## Safety patterns to honor
 
-- A permission-check refusal is recorded, never routed around (S807: update-branch on #4748).
-- Never `pull --rebase` a commit that carries a generated file.
-- `.cobi-snapshot/` holds team-only records: never commit it.
+- A permission-check refusal is recorded, never routed around.
+- A UI PR that touches a publish script's docstring turns high-risk; keep such edits apart.
+- Never `pull --rebase` a commit that carries a generated file. `.cobi-snapshot/` is never committed.
 
 ## Held at sign-off
 
-S807 holds PR subscriptions only while it runs; it drops every subscription and check-in at sign-off (any on #4759,
-and the 03:28Z check-in `trig_01E5DNCw25HuBqpNtFP7ST3h`). None is carried into S808.
+The conductor drops every PR subscription and check-in at sign-off; none is carried into S808.
 
 Next moniker: **SkyAvocet**.
 

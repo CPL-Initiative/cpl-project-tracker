@@ -205,7 +205,8 @@
     // current cards you have can be the sidebar details like in the Commons"): commons_list.js draws it from LIST_SPEC;
     // ls is its state for the visit, engine the instance.
     // Last modified first, as the Cards are (Sam, 2026-11-05: "sort the items in the Library by modified date descending").
-    ls: { sort: [{ col: 5, dir: -1 }], wrap: true }, engine: null, listLoading: false, listErr: null, boxOpen: false,
+    // The list and top (the Team Library mock, Sam, 2026-12-13): Status opens in workflow order, Requested first.
+    ls: { sort: [{ col: 1, dir: 1 }], wrap: true }, engine: null, listLoading: false, listErr: null, boxOpen: false,
     // Publish now, per record, for the visit only: { busy, started, said, err, link }.
     pubNow: {},
     // The publishing model (#3560): checks by record and version key (null until read, false when the table is absent),
@@ -225,7 +226,11 @@
     arrivePiece: null, arriveDraft: false,
     // The draft view (S801, Sam's items 1, 2 and 4, 2026-12-12): the draft shown in the bar, read once per visit by id
     // ({ html, slug, check, err }); its address is #library/piece/<id>/draft.
-    draftView: {}, kwPick: true
+    draftView: {}, kwPick: true,
+    // The list and top (the Team Library mock, Sam, 2026-12-13): the organization chosen at the top (CPL until a person
+    // picks another), the status chip pressed (a step of TRACK by index, or null for All), and the Guide open in the
+    // sidebar. Each lasts the visit: nothing is stored (Sam, 2026-10-21), and a new visit starts at CPL and All.
+    org: "cpl", chip: null, guide: false
   };
 
   // ── storage + headers ───────────────────────────────────────────────────────
@@ -721,9 +726,7 @@
       R + " table.lib-versions th," + R + " table.lib-versions td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border);vertical-align:top;overflow-wrap:anywhere;}",
       R + " table.lib-versions thead th{font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);background:var(--surface-subtle);}",
       R + " .lib-empty{padding:28px 16px;text-align:center;color:var(--text-muted);border:1px dashed var(--border-strong);border-radius:8px;margin-top:20px;}",
-      R + " .lib-how{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);display:grid;gap:8px;}",
-      R + " .lib-how p{margin:0;max-width:var(--cpl-measure,none);}",
-      R + " .lib-how a," + R + " .lib-form a{color:var(--cobalt);}",
+      R + " .lib-form a{color:var(--cobalt);}",
       R + " .lib-dev{margin:18px 0 6px;display:grid;gap:10px;}",
       R + " .lib-devitem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;padding:14px;background:var(--surface-opaque);border:1px solid var(--border-strong);border-radius:8px;}",
       R + " .lib-devitem p{margin:2px 0 0;}",
@@ -847,7 +850,9 @@
       // ── Sam's approved mock (2026-12-02) ──
       // One common size: all ordinary text is 13px; the Library title alone stays large. A remediation slide keeps the
       // sizes its own file drew.
-      R + "{font-size:var(--lib-fs);--lib-fs:13px;--lib-row-font:13px;--lib-row-lh:1.45;}",
+      // One type style (the Team Library mock, Sam, 2026-12-13): 14px sans throughout the tab; only the Team Library
+      // title, in the hero above the root, stays serif.
+      R + "{font-size:var(--lib-fs);--lib-fs:14px;--lib-row-font:14px;--lib-row-lh:1.45;}",
       R + " :not(.lib-top):not([style*=cqw]){font-size:var(--lib-fs) !important;}",
       // Everything clickable is normal-weight cobalt; underlined only where it opens a bar.
       R + " .lib-word{font-weight:400;color:var(--accent-link);}",
@@ -892,9 +897,6 @@
       R + " table.lib-versions thead th{background:var(--lib-head-bg);color:var(--text-strong);text-transform:none;letter-spacing:0;}",
       R + " table.lib-versions th," + R + " table.lib-versions td{text-align:center;}",
       R + " table.lib-versions th:first-child," + R + " table.lib-versions td:first-child{text-align:left;}",
-      R + " .lib-rules{margin:0;}",
-      R + " .lib-rules>summary{cursor:pointer;color:var(--text-muted);min-height:24px;}",
-      R + " .lib-rules[open]{display:grid;gap:8px;}",
       // The bottom bar: slides up over the page's foot, about half the window, resizable; the list stays above it.
       R + ".lib-hasbar{padding-bottom:var(--lib-bar-h,50vh);}",
       R + " .lib-bbar," + R + " .lib-fbar{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;flex-direction:column;min-width:0;box-sizing:border-box;" +
@@ -1077,6 +1079,44 @@
       "@media (max-width:899px){" + R + " .lib-bbar.lib-side{position:fixed;top:0;right:0;bottom:0;z-index:900;height:auto;max-height:none;margin:0;" +
         "width:min(var(--lib-side-w,440px),calc(100vw - 12px));max-width:calc(100vw - 12px);box-shadow:-12px 0 32px color-mix(in srgb,var(--text-strong) 16%,transparent);}}",
       "@media (max-width:560px){" + R + " .lib-bbar.lib-side{width:100vw;max-width:100vw;left:0;}" + R + " .lib-sgrip{display:none;}" + R + " .lib-rec{grid-template-columns:minmax(0,1fr);}}",
+      // ── The list and top (the Team Library mock, Sam, 2026-12-13) ──
+      // One type style: the sans the site sets for body text, on every heading, title and control in the root.
+      R + "{font-family:'Source Sans 3',Arial,sans-serif;}",
+      R + " :is(h2,h3,h4,h5,h6,.lib-bt,.lib-title,.lib-flag .n,.lib-tile .big,button,input,select,textarea,summary,legend){font-family:inherit !important;}",
+      // Choose your Organization, above the hero: a label over a select, in the tab's one type.
+      "#lib-orgpick{display:grid;gap:4px;max-width:420px;margin:0 0 12px;font-family:'Source Sans 3',Arial,sans-serif;font-size:14px;color:var(--text-body);}",
+      "#lib-orgpick label{font-weight:600;color:var(--text-strong);}",
+      "#lib-orgpick select{min-height:36px;padding:4px 8px;font:inherit;color:var(--text-body);background:var(--surface-opaque);border:1px solid var(--border-strong);border-radius:4px;max-width:100%;}",
+      "#lib-orgpick select:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;}",
+      // The action row: Start a New Document, then Find and the Guide; an open box takes the row and Find waits under it.
+      R + " .lib-actrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;align-items:end;margin:14px 0;}",
+      R + " .lib-actrow:has(> .lib-boxfold[open]){grid-template-columns:minmax(0,1fr);}",
+      R + " .lib-actrow > .lib-boxfold{margin:0;min-width:0;}",
+      R + " .lib-actfind{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 16px;min-width:0;}",
+      R + " .lib-actfind .lib-find{flex:1 1 260px;}",
+      R + " .lib-guidebtn{align-self:flex-end;min-height:40px;}",
+      R + " .lib-guidebtn[aria-expanded=true]{font-weight:700;text-decoration:none;}",
+      // The status chips: underlined words, the pressed one bold with a cobalt bar under it and aria-pressed.
+      R + " .lib-stchips{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 14px;margin:0 0 10px;}",
+      R + " .lib-stchip{min-height:24px;padding:2px 2px 3px;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;font:inherit;color:var(--text-body);" +
+        "text-decoration:underline;text-underline-offset:3px;cursor:pointer;}",
+      R + " .lib-stchip[aria-pressed=true]{color:var(--seal-blue-text);font-weight:700;text-decoration:none;border-bottom-color:var(--cobalt);}",
+      R + " .lib-stchip:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;}",
+      R + " .lib-stchips .libl-fselwrap{flex:0 1 240px;margin-left:auto;}",
+      R + " .libl-bar[hidden]{display:none;}",
+      // Three columns, left aligned; the row's words wrap inside Next step, so nothing is cut off beside the sidebar.
+      R + " .libl-table th," + R + " .libl-table td{text-align:left;}",
+      R + " .lib-pmeta{display:block;margin-top:2px;color:var(--text-muted);}",
+      R + " .lib-nextw{display:block;color:var(--text-strong);}",
+      R + " .libl-table .lib-rowacts{flex-wrap:wrap;white-space:normal;gap:2px 12px;}",
+      // The Guide in the sidebar.
+      R + " .lib-guidebody{display:grid;gap:10px;align-content:start;}",
+      R + " .lib-guidebody p{margin:0;}",
+      R + " .lib-guidebody h4{margin:8px 0 0;font-weight:700;color:var(--text-strong);}",
+      R + " .lib-guidebody a{color:var(--accent-link);}",
+      R + " ol.lib-gsteps{margin:0;padding-left:1.4em;display:grid;gap:6px;}",
+      // A phone: the open piece fills the screen in place of the hero and the list, and the chooser goes with them.
+      "@media (max-width:560px){#tab-library.lib-secopen #lib-orgpick{display:none;}" + R + " .lib-actrow{grid-template-columns:minmax(0,1fr);}" + R + " .lib-stchip{min-height:44px;}" + R + " .lib-guidebtn{min-height:44px;}}",
       "@media (prefers-reduced-motion:reduce){" + R + " *{transition:none!important;animation:none!important;}}"
     ].join("\n");
     var st = document.createElement("style");
@@ -1201,7 +1241,46 @@
   }
 
   // ── matching + grouping ─────────────────────────────────────────────────────
+  // ── Choose your Organization (Sam, 2026-12-13, r-library-choose-organization-sam-2026-12-13) ──
+  // The sites of cobi_orgs.js (window.CPL_ORGS.ORGS), read from there and never copied; CPL is first and the default. A
+  // piece belongs to an organization through cpl_library.division, the division whose settings it follows (the
+  // publishing model, #3560): CPL is the division 'cobi', which every record carries by default, and each other
+  // organization is the division of its own id. A record with no division reads as CPL's.
+  function orgList() {
+    var O = window.CPL_ORGS && window.CPL_ORGS.ORGS;
+    return Array.isArray(O) && O.length ? O : [{ id: "cpl", label: "CPL" }];
+  }
+  function orgDivision(id) { return id === "cpl" ? "cobi" : String(id || "cobi"); }
+  function inOrg(r) { return String((r && r.division) || "cobi") === orgDivision(state.org || "cpl"); }
+  function orgWord(id) {
+    var o = orgList().filter(function (x) { return x.id === id; })[0];
+    return o ? o.label + (o.full ? " \u2014 " + o.full : "") : String(id);
+  }
+  function ensureOrgPick() {
+    var hero = document.getElementById("lib-teamhero"), root = document.getElementById(ROOT_ID);
+    var anchor = hero || root;
+    if (!anchor || !anchor.parentNode) return;
+    var box = document.getElementById("lib-orgpick");
+    if (!box) {
+      box = document.createElement("div");
+      box.className = "lib-orgpick";
+      box.id = "lib-orgpick";
+      box.innerHTML = '<label for="lib-org">Choose your Organization</label><select id="lib-org"></select>';
+      anchor.parentNode.insertBefore(box, anchor);
+      box.querySelector("select").addEventListener("change", function (e) {
+        state.org = e.target.value || "cpl";
+        state.chip = null;
+        render();
+        var again = document.getElementById("lib-org"); if (again) again.focus();
+      });
+    } else if (box.nextSibling !== anchor) anchor.parentNode.insertBefore(box, anchor);
+    var sel = box.querySelector("select");
+    sel.innerHTML = orgList().map(function (o) { return opt(o.id, orgWord(o.id), state.org); }).join("");
+    sel.value = state.org;
+  }
+
   function matches(r) {
+    if (!inOrg(r)) return false;
     if (state.kind !== "all" && r.kind !== state.kind) return false;
     if (state.seen !== "all" && (r.seen_by || "unset") !== state.seen) return false;
     if (state.status !== "all" && (r.status || "unset") !== state.status) return false;
@@ -4772,7 +4851,7 @@
     return "";
   }
   function listRowsAll() {
-    return (state.rows || []).filter(function (r) { return !r.retired_at; });
+    return (state.rows || []).filter(function (r) { return !r.retired_at && inOrg(r); });
   }
   function kindWord(r) { return KIND[r.kind] || r.kind || ""; }
   // Grouped with (Sam, 2026-12-02): the free-text cpl_library.project, or None.
@@ -4780,22 +4859,43 @@
   // Public is a tag on the title, never a Status value (Sam, 2026-12-02).
   // The Team Library mock (2026-12-11): every title carries its tag, In the Public Library or Team only.
   function publicTag(r) { return r ? '<span class="lib-pubtag' + (r.public_listed ? ' on">In the Public Library' : '">Team only') + "</span>" : ""; }
+  // The list as three columns (the Team Library mock, Sam, 2026-12-13): Piece, Status and Next step. It replaces the six
+  // columns of 2026-12-02 (Title, Group, Kind, Made for, Status, Updated), whose last columns were cut off beside the open
+  // sidebar (#4761). Kind and Group read on the piece's own line under its title. Status is the step of the four-step
+  // tracker (trackStep, the one mapping the sidebar's tracker reads) and sorts in workflow order, Requested to Public.
+  // The widths sum to 50, so the List's floor (12px a unit, commons_list.js) is 600px: beside the open sidebar at a
+  // desktop width the table fits its column, and only a narrower column scrolls it inside its own box.
   function listCols() {
     return [
-      // Sam's mock (2026-12-02): Title, Grouped with, Kind, Made for, Status, Updated. Status is the workflow state.
-      // The Team Library mock (Sam, 2026-12-11): the title is bold text; Open, on the row's own line, opens Details.
-      // The title opens the newest draft (Sam, 2026-12-12, item 2: "clicking on library doc name should open the most
-      // recent draft"), replacing the mock's bold title that was not a control: a button, an underlined word at rest.
-      { h: "Title", w: 34, v: function (r) { return r.title; }, cell: function (r) { return [titleButton(r)]; } },
-      // Group (Sam, 2026-12-12, item 11: "Need to be able to assign the material to a group"): cpl_library.project.
-      { h: "Group", w: 14, v: groupedWord },
-      { h: "Kind", w: 8, v: kindWord },
-      { h: "Made for", w: 18, v: function (r) { return r.for_kind ? forKindWord(r) + (r.for_name ? ": " + r.for_name : "") : ""; } },
-      { h: "Status", w: 9, v: function (r) { return r.status ? statusWord(r) : "Not set"; } },
-      // Updated sorts as a date, never as text (the Team Library mock, 2026-12-11).
-      { h: "Updated", w: 9, v: function (r) { return modified(r).slice(0, 10); }, sortBy: updatedAt }
+      // The title opens the newest draft (Sam, 2026-12-12, item 2): a button, an underlined word at rest.
+      { h: "Piece", w: 26, v: function (r) { return r.title; }, cell: function (r) { return [titleButton(r)]; } },
+      { h: "Status", w: 9, v: function (r) { return TRACK[trackStep(r)]; }, sortBy: trackStep },
+      { h: "Next step", w: 15, v: nextStepWord, cell: function (r) { return nextStepCell(r); } }
     ];
   }
+  // The next step, in words, for the step a piece is at; what the piece itself says (changes asked, in remediation, not
+  // filed) comes first.
+  function nextStepWord(r) {
+    var stands = standsWord(r), at = trackStep(r);
+    if (stands && stands !== "Requested" && stands !== "Draft to review") return stands;
+    if (at === 0) return "Make the draft";
+    if (at === 1) return "Drafting now";
+    if (at === 2) return "Review the draft";
+    if (r.public_listed) return topicsOf(r).length ? "Nothing needed" : "Add tags";
+    if (teamOnly(r)) return "Nothing needed; team only";
+    return canPublishNow(r) ? "Publish to the Public Library" : "Nothing needed";
+  }
+  // The cell: the step in words, then the row's own words (Open; Publish or Take off the Public Library; Replace file).
+  function nextStepCell(r) {
+    var w = document.createElement("span");
+    w.className = "lib-nextw";
+    w.textContent = nextStepWord(r);
+    var d = document.createElement("div");
+    d.className = "lib-rowacts";
+    d.innerHTML = rowWords(r);
+    return [w, d];
+  }
+  function kindLine(r) { return [kindWord(r), r.project && String(r.project).trim() ? String(r.project).trim() : ""].filter(Boolean).join(" \u00b7 "); }
   function updatedAt(r) { var x = Date.parse(modified(r)); return isFinite(x) ? x : null; }
   function titleWhat(r) {
     var n = newestDraft(r);
@@ -4811,6 +4911,8 @@
   }
   function listPass(r, L) {
     var f = L.f, rs = regenState(r);
+    // The status chip pressed above the list (a step of TRACK), beside whatever More filters names.
+    if (state.chip != null && trackStep(r) !== state.chip) return false;
     if (!f) return true;
     if (f.indexOf("st:") === 0) return r.status === f.slice(3);
     if (f === "ready") return rs === "ready";
@@ -4959,7 +5061,7 @@
   function listSpec() {
     return {
       prefix: "libl-", frPrefix: "libl-fr-",
-      noun: { many: "pieces", region: "Every piece in the Library", keyHeader: "Title", file: "cpl-library",
+      noun: { many: "pieces", region: "Every piece in the Library", keyHeader: "Piece", file: "cpl-library",
         placeholder: FIND_PLACEHOLDER, findLabel: "Find a document" },
       state: function () { return state.ls; },
       rows: listRowsAll, cols: listCols,
@@ -4968,22 +5070,21 @@
       // The quieter List (Sam's mock, 2026-12-02): the finder, one filter and a count over the table; the title bold and
       // no control; Open, Publish and Replace with a new version on each row; no bands, so a piece in no group reads
       // None in its Grouped with column; the newest change first.
-      quiet: true, noSelect: true, plainTitle: true, filterSelect: { label: "Filter" },
+      quiet: true, noSelect: true, plainTitle: true, filterSelect: { label: "More filters" },
       filters: LIST_FILTERS, filterPass: listPass,
-      sortFor: function () { return [{ col: 5, dir: -1 }]; },
+      // Status in workflow order until a person presses a heading (the Team Library mock, Sam, 2026-12-13).
+      sortFor: function () { return [{ col: 1, dir: 1 }]; },
       hay: function (r) { return [r.title, r.project, r.occasion, r.file_name, r.summary, KIND[r.kind], r.made_by, r.version, r.for_name, forKindWord(r), standsWord(r)].join(" "); },
-      // After the title: its tag (In the Public Library or Team only), Open below while its section is open, the row's
-      // words on one line, then the keywords Sierra finds it by (the Team Library mock, 2026-12-11).
+      // After the title: its tag (In the Public Library or Team only), Open below while its section is open, its kind and
+      // set on a line of their own, then the keywords Sierra finds it by. The row's words sit in Next step (2026-12-13).
       titleSubs: function (r) {
         var tag = document.createElement("span");
         tag.className = "lib-pubtag" + (r.public_listed ? " on" : "");
         tag.textContent = r.public_listed ? "In the Public Library" : "Team only";
         var out = [tag];
         if (inBar(r)) { var s = document.createElement("span"); s.className = "lib-seltag"; s.textContent = "Open below"; out.push(s); }
-        var d = document.createElement("div");
-        d.className = "lib-rowacts";
-        d.innerHTML = rowWords(r);
-        out.push(d);
+        var kl = kindLine(r);
+        if (kl) { var d = document.createElement("span"); d.className = "lib-pmeta"; d.textContent = kl; out.push(d); }
         var k = document.createElement("div");
         k.className = "lib-kwline";
         k.innerHTML = kwLine(r);
@@ -4991,6 +5092,25 @@
         return out;
       }
     };
+  }
+  // The status chips (the Team Library mock, Sam, 2026-12-13): one per step of the tracker and All, each with its count
+  // computed from the records loaded for the chosen organization. A chip is a filter: pressing it shows the pieces it
+  // counts (a figure opens what it counts, Sam, 2026-11-05); the pressed one says so by aria-pressed and its weight and
+  // bar, never by color alone. More filters and Clear filters join the row once the List draws (decorateFind).
+  function chipCounts() {
+    var n = [0, 0, 0, 0], all = listRowsAll();
+    all.forEach(function (r) { n[trackStep(r)] += 1; });
+    return { steps: n, all: all.length };
+  }
+  function chipsHtml() {
+    var c = chipCounts();
+    var one = function (key, label, count) {
+      var on = key === "all" ? state.chip == null : state.chip === key;
+      return '<button type="button" class="lib-stchip" data-stchip="' + key + '" aria-pressed="' + on + '">' + esc(label) +
+        ' <span class="lib-stn">(' + count + ")</span></button>";
+    };
+    return '<div class="lib-stchips" id="lib-stchips" role="group" aria-label="Show pieces by status">' +
+      TRACK.map(function (w, i) { return one(i, w, c.steps[i]); }).join("") + one("all", "All", c.all) + "</div>";
   }
   function listEngine() {
     if (!state.engine && window.CPL_COMMONS_LIST) state.engine = window.CPL_COMMONS_LIST.create(listSpec());
@@ -5003,7 +5123,7 @@
     openBar(id, "view");
   }
   function listHost() {
-    if (window.CPL_COMMONS_LIST) return '<div id="lib-list" class="lib-list"></div>';
+    if (window.CPL_COMMONS_LIST) return chipsHtml() + '<div id="lib-list" class="lib-list"></div>';
     if (!state.listLoading && !state.listErr) {
       state.listLoading = true;
       var T = window.CPL_TABS;
@@ -5137,6 +5257,7 @@
   function openBar(id, mode) {
     var r = byId(id);
     if (!r) return;
+    state.guide = false;
     if (mode !== "draft") leaveDraftHash();
     if (!state.bar || state.bar.id !== id) { state.full = false; state.pubDraft = null; }
     state.bar = { id: id, mode: mode || "view" };
@@ -5610,7 +5731,43 @@
         : '<li' + (i < at ? ' class="done"' : "") + ">" + esc(w) + '<span class="lib-vh">' + (i < at ? ", done" : ", to come") + "</span></li>";
     }).join("") + "</ol>";
   }
+  // ── The Guide (the Team Library mock, Sam, 2026-12-13) ──
+  // How the Team Library works, in the same sidebar an open piece uses (its grip, its width, its frozen top row). It
+  // takes the place of the Rules for the Library fold that sat under the list; that fold's words are here.
+  function guideBtn() {
+    return '<button type="button" class="lib-word lib-guidebtn" data-guide="1" aria-expanded="' + !!(state.guide && !state.bar) + '">Guide</button>';
+  }
+  function guideHtml() {
+    var w = Math.min(sideNow(), sideMax());
+    var step = function (name, text) { return "<li><b>" + name + ".</b> " + text + "</li>"; };
+    return '<aside class="lib-bbar lib-side lib-guide" id="lib-bar" aria-labelledby="lib-bar-t">' +
+      '<span class="lib-sgrip" data-sidegrip="1" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="lib-bar"' +
+        ' aria-label="Resize the sidebar: drag, or use the Left and Right arrow keys" aria-valuemin="' + SIDE_MIN + '" aria-valuemax="' + sideMax() + '" aria-valuenow="' + w + '"></span>' +
+      '<div class="lib-sin"><div class="lib-bhead"><h3 class="lib-bt" id="lib-bar-t" tabindex="-1">How the Team Library works</h3>' +
+        '<div class="lib-bacts"><span class="lib-closeword"><button type="button" class="lib-word" data-guideclose="1">Close<span class="lib-vh"> the Guide</span></button></span></div></div>' +
+      '<div class="lib-bbody lib-guidebody">' +
+        "<p>The Library holds every piece the team makes: pages, decks, documents and films. Each piece keeps one record here and moves through four steps, shown in the Status column and as the tracker at the top of an open piece.</p>" +
+        '<ol class="lib-gsteps">' +
+          step("Requested", "Press Start a New Document, give the piece a title, and paste or drop what it is based on. Answer the questions it asks first: whether it can go in the Public Library (choose team only for anything sensitive; a team-only piece cannot be published until someone allows it), Keep the document's words as written (for contracts, regulations, memos and quotes) and Include a quiz (a short Take a Quiz section at the end).") +
+          step("Drafting", "Press Make the draft. Claude writes the page a part at a time, and a bar shows the time left. Keep the tab open until the draft is stored.") +
+          step("Review", "Open the draft to read it under the list. Ask for changes to fix anything: click a common fix or say it in your own words, and Claude drafts the changes on top in about a minute. Every earlier draft stays in the record.") +
+          step("Public", "Publish to Internal Library gives the piece its own address for the team. Publish to Public Library lists it where anyone can find it and Sierra can link it.") +
+        "</ol>" +
+        "<h4>Accessibility</h4>" +
+        "<p>Claude checks the accessibility of every piece it drafts. The Public Library lists a piece once a passing accessibility check record exists for that version; until then it stays team only, and people need the phrase to open it. Take off the Public Library takes a piece off the Public Library and leaves it in the Library.</p>" +
+        "<h4>Finding a piece</h4>" +
+        "<p>Choose your Organization at the top shows that organization's pieces. Use the status chips, the find box, More filters or the column headings to narrow and sort the list. Add tags to a piece so Sierra and the team can find it, and put related pieces in a set of documents. Mark a piece as a Template in its Details, and it shows first when someone starts a new draft.</p>" +
+        "<h4>Changing a piece</h4>" +
+        "<p>To change a piece already here, press " + esc(REDRAFT) + " on it and say what to change: Claude drafts a web page with a public copy on the piece in about a minute, and a session rebuilds a deck, a document or a file on SharePoint. Each new version is its own file, and the earlier ones stay. With Kind: Keep the original file type, Claude remediates the file itself in this browser; a PDF's pictures come with its words, placed under the steps they show, to cover, crop or leave out before you publish.</p>" +
+        "<h4>Where the files live</h4>" +
+        "<p>The file lives on the MAP team's SharePoint site: approved pieces in the " +
+          '<a href="' + LIBRARY_FOLDER + '" target="_blank" rel="noopener">CPLLibrary folder</a>, drafts in its Drafts folder. The repos keep only the source that rebuilds each piece.</p>' +
+        "<h4>The Knowledge Base</h4>" +
+        "<p>A piece whose substance is knowledge (a training-facts page, a guide, an explainer's argument) gets a note in the public CPL Knowledge Base through its curation pipeline, and the record links it; a deck, a film or a data piece does not.</p>" +
+      "</div></div></aside>";
+  }
   function barHtml() {
+    if (state.guide && !state.bar) return guideHtml();
     var r = state.bar && byId(state.bar.id);
     if (!r) { state.bar = null; state.full = false; return ""; }
     var mode = state.bar.mode;
@@ -5711,6 +5868,17 @@
     // Clear filters (the Team Library mock, 2026-12-11): the search and the filter back to every piece, any section shut.
     var bar = host.querySelector(".libl-bar");
     if (bar && !bar.querySelector("[data-clearfilters]")) bar.insertAdjacentHTML("beforeend", '<button type="button" class="lib-word lib-clearf" data-clearfilters="1">Clear filters</button>');
+    // The list and top (the Team Library mock, Sam, 2026-12-13): Find a document joins the action row before the Guide,
+    // and More filters and Clear filters close the status chips' row, so the List's own bar is left empty and hidden.
+    // The List keeps its handlers on the nodes it made, and its redraws find More filters by id wherever it sits.
+    var act = document.getElementById("lib-actfind"), chips = document.getElementById("lib-stchips");
+    if (act) act.insertBefore(box, act.firstChild);
+    if (chips && bar) {
+      var fl = bar.querySelector("#libl-filters"), clr = bar.querySelector("[data-clearfilters]");
+      if (fl) chips.appendChild(fl);
+      if (clr) chips.appendChild(clr);
+    }
+    if (bar && act && !bar.children.length) bar.hidden = true;
   }
 
   // ── The Team Library hero (Sam's rulings 2 and 3 on #4501; the Team Library mock, 2026-12-11) ──────────────────────
@@ -5873,7 +6041,10 @@
     "data-fromit": "Starts a new piece that copies this one's purpose and audience.",
     "data-restore": "Puts this earlier version back as the current one; the history records who did it.",
     "data-browse": "Opens your files, so you can choose one to add or remediate.",
-    "data-clearfilters": "Clears the search and the filter, and closes any open section.",
+    "data-clearfilters": "Clears the search, the status chip and the filter, and closes any open section.",
+    "data-guide": "Opens How the Team Library works in the sidebar beside the list.",
+    "data-guideclose": "Closes the Guide and gives the list its width back.",
+    "data-stchip": "Shows only the pieces at this step; All shows every piece.",
     "data-view": "Shows the Library in this view.",
     "data-kind": "Shows only pieces of this kind.",
     "data-madefor": "Shows only pieces made for this audience.",
@@ -6036,6 +6207,7 @@
     // The Team Library mock (Sam, 2026-12-11): the hero above the root carries the title, Team Library, with no gold
     // rule and no welcome line; the view tabs follow it.
     ensureHero();
+    ensureOrgPick();
     var head = "";
     // Three views as tabs (Sam, Open Asks Sheet 121 card 1, 2026-10-23, and the mock): the List, the Cards and the
     // Knowledge Base reading portal. Memory is the site's own tab, linked, not a second one here.
@@ -6103,7 +6275,7 @@
     var controls = '<section aria-label="Find in the Library"><div class="lib-top-controls">' +
       findBoxHtml('<input id="lib-q" type="search" autocomplete="off" placeholder="' + esc(FIND_PLACEHOLDER) + '" value="' + esc(state.q) + '">') +
       '<div class="lib-onefilter"><label for="lib-cfilter">Filter</label><select id="lib-cfilter">' + opt("all", "All pieces", state.cfilter) +
-        opt("draft", "Draft", state.cfilter) + opt("approved", "Approved", state.cfilter) + opt("public", "In the Public Library", state.cfilter) + "</select></div></div>" +
+        opt("draft", "Draft", state.cfilter) + opt("approved", "Approved", state.cfilter) + opt("public", "In the Public Library", state.cfilter) + "</select></div>" + guideBtn() + "</div>" +
       '<details class="lib-morefilters"' + (state.moreFilters ? " open" : "") + '><summary>More filters</summary>' + more + "</details>" +
       '<details class="lib-boxfold" id="lib-boxfold"' + (state.boxOpen || state.pick || state.rem || state.form || state.piece ? " open" : "") + "><summary>Start a New Document</summary>" +
       datalists() + panelHtml() + "</details>" +
@@ -6115,20 +6287,15 @@
       // The List: the box to create or remediate, then every piece as a row; Open brings a piece up in the bar.
       // The box folds in the List (the Commons' fold): shut until opened, open while something in it is under way.
       var busyBox = !!(state.pick || state.rem || state.form || state.piece);
-      controls = '<details class="lib-boxfold" id="lib-boxfold"' + (state.boxOpen || busyBox ? " open" : "") + '><summary>Start a New Document</summary>' +
-        '<section aria-label="Create or remediate">' + datalists() + panelHtml() + "</section></details>" + '<section aria-label="Messages">' +
+      // The action row (the Team Library mock, Sam, 2026-12-13): Start a New Document, the one filled button; Find a
+      // document; and the Guide. Find moves here from the List's own bar once the List draws (decorateFind). While the
+      // box is open it takes the row's width and Find and the Guide wait under it, so the button never moves.
+      controls = '<div class="lib-actrow" id="lib-actrow"><details class="lib-boxfold" id="lib-boxfold"' + (state.boxOpen || busyBox ? " open" : "") + '><summary>Start a New Document</summary>' +
+        '<section aria-label="Create or remediate">' + datalists() + panelHtml() + "</section></details>" +
+        '<div class="lib-actfind" id="lib-actfind">' + guideBtn() + "</div></div>" + '<section aria-label="Messages">' +
         (state.message && !state.msgFor ? '<p class="lib-msg' + (state.msgErr ? " err" : "") + '" role="status">' + esc(state.message) + "</p>" : "") + "</section>";
       list = listHost();
     }
-
-    // Rules for the Library (Sam's mock): one short line under the list; the procedures open under it when wanted.
-    var how = '<footer class="lib-how"><details class="lib-rules"><summary>Rules for the Library</summary>' +
-      "<p>The Library keeps one record per piece, and the file lives on the MAP team's SharePoint site: approved pieces in the " +
-      '<a href="' + LIBRARY_FOLDER + '" target="_blank" rel="noopener">CPLLibrary folder</a>, drafts in its Drafts folder. ' +
-      "The repos keep only the source that rebuilds each piece.</p>" +
-      "<p>Create or Remediate a Document saves a new piece as a Requested record when you press Start, and Claude checks the accessibility of every piece it drafts; with Kind: Keep the original file type, it remediates the file itself in this browser. A PDF's pictures (the screens in a deck saved as PDF) come with its words: Claude places each under the steps it shows, and the card shows every picture to cover, crop or leave out before you publish. To change a piece already here, press " + REDRAFT + " on it: say what to change, and Claude drafts it on the card in about a minute (a web page with a public copy) or a session rebuilds it (a deck, a document, a file on SharePoint). The card then shows what changed and its accessibility check; Replace the public copy makes it public. Each new version is its own file, and the earlier ones stay.</p>" +
-      "<p>Publish lists a piece in the Public Library, where anyone can find it and Sierra can link it, once a passing accessibility check record exists for that version; until then it stays team only, and people need the phrase to open it. Take off the Public Library takes it off the Public Library and leaves it in the Library. Mark a piece as a Template in its Details, and it shows first when someone starts a new draft.</p>" +
-      "<p>A piece whose substance is knowledge (a training-facts page, a guide, an explainer's argument) gets a note in the public CPL Knowledge Base through its curation pipeline, and the record links it; a deck, a film or a data piece does not.</p></details></footer>";
 
     // A full repaint (a filter click, Retire's question) must not wipe what was
     // typed into an open form. Restore only into the SAME form: the edit ids are
@@ -6143,8 +6310,8 @@
     if (state.detReset) { Object.keys(typed).forEach(function (id) { if (id.indexOf("le-") === 0) delete typed[id]; }); state.detReset = false; sameEdit = false; }
     // An open piece: the list's column (the list, then the draft when it is open) and the sidebar beside it.
     var side = barHtml();
-    root.innerHTML = side ? head + '<div class="lib-split"><div class="lib-main">' + controls + list + draftSecHtml() + how + "</div>" + side + "</div>" + fullHtml()
-      : head + controls + list + fullHtml() + how;
+    root.innerHTML = side ? head + '<div class="lib-split"><div class="lib-main">' + controls + list + draftSecHtml() + "</div>" + side + "</div>" + fullHtml()
+      : head + controls + list + fullHtml();
     paintSideW();
     var lh = document.getElementById("lib-list"), E = lh && listEngine();
     if (E) { E.render(lh); decorateFind(lh); fitList(); }
@@ -6690,6 +6857,17 @@
       if (!b || !root.contains(b)) return;
       var v;
       if ((v = b.getAttribute("data-askchip"))) { askChip(b); return; }
+      // A status chip filters the list to the step it counts; All, or the chip already pressed, shows every piece.
+      if ((v = b.getAttribute("data-stchip"))) {
+        state.chip = v === "all" || String(state.chip) === v ? null : +v;
+        state.ls.limit = undefined;
+        render();
+        var cb = document.querySelector('[data-stchip="' + (state.chip == null ? "all" : state.chip) + '"]'); if (cb) cb.focus();
+        return;
+      }
+      // The Guide opens How the Team Library works in the sidebar, in place of an open piece (one sidebar at a time).
+      if (b.getAttribute("data-guide")) { closeBar(); state.guide = true; render(); focusBar(); return; }
+      if (b.getAttribute("data-guideclose")) { state.guide = false; render(); var gb = root.querySelector("[data-guide]"); if (gb) gb.focus(); return; }
       if ((v = b.getAttribute("data-baropen"))) {
         if (state.view === "list") openInList(v); else openBar(v, "view");
         say(""); render(); showBar();
@@ -6714,7 +6892,7 @@
         if (kwIn) { if (kwIn.scrollIntoView) kwIn.scrollIntoView({ block: "center" }); try { kwIn.focus({ preventScroll: true }); } catch (e1) { kwIn.focus(); } }
       }
       else if (b.getAttribute("data-clearfilters")) {
-        var CL0 = state.ls; CL0.f = ""; CL0.q = ""; CL0.limit = undefined; closeBar(); say(""); render();
+        var CL0 = state.ls; CL0.f = ""; CL0.q = ""; CL0.limit = undefined; state.chip = null; closeBar(); state.guide = false; say(""); render();
         var qf = document.getElementById("libl-find"); if (qf) qf.focus();
       }
       else if ((v = b.getAttribute("data-bartakeoff"))) { openBar(v, "takeoff"); say(""); render(); showBar(); }
@@ -6916,6 +7094,9 @@
         else return;
         e.preventDefault(); return;
       }
+      if (e.key === "Escape" && state.guide && !state.bar && e.target.closest && e.target.closest("#lib-bar")) {
+        state.guide = false; render(); var gb0 = root.querySelector("[data-guide]"); if (gb0) gb0.focus(); return;
+      }
       if (e.key !== "Escape" || !state.bar) return;
       if (e.target.closest && e.target.closest("#lib-full")) { state.full = false; render(); focusBar(); }
       else if (e.target.closest && e.target.closest("#lib-bar")) { var gone = closeBar(); render(); var back = gone && root.querySelector('[data-baropen="' + gone + '"]'); if (back) back.focus(); }
@@ -6932,6 +7113,8 @@
       if (e && e.detail && e.detail.tab === "library") {
         state.view = viewFromHash(); state.tpl = false; state.pubAsk = null;
         state.ls.f = ""; state.ls.q = ""; state.ls.sortMine = false; closeBar(); state.kw = null;
+        // The organization, the status chip and the Guide start fresh on each visit too (2026-12-13).
+        state.org = "cpl"; state.chip = null; state.guide = false;
         load();
       }
     });
