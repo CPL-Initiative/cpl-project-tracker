@@ -524,7 +524,11 @@ def write_phase(today):
         (RECEIPTS / f"{today}-{r['slug']}.json").write_text(
             json.dumps(receipt(r, d, up, today), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         done.append(r["slug"])
-    removed = remove_phase(today)
+    try:
+        removed = remove_phase(today)
+    except Exception as e:  # noqa: BLE001 — a failed removal read never undoes the publishes above (COBIx on #4741)
+        skipped.append(f"remove phase: {type(e).__name__}: {e}")
+        removed = []
     print(json.dumps({"published": done, "skipped": skipped, "removed": [s for s, _ in removed],
                       "removed_folders": [f for _, f in removed]}))
     return 0
@@ -537,7 +541,7 @@ def remove_phase(today):
     deleted = api(f"cpl_library?select=id,slug,url,retired_at,updated_by&retired_at=gte.{since}") or []
     if not deleted:
         return []
-    live = api("cpl_library?select=slug,url&retired_at=is.null") or []
+    live = api("cpl_library?select=slug,url&retired_at=is.null&url=like.*library*") or []  # only Library-page urls
     gone = []
     for slug, f in removable(deleted, live):
         d = ROOT / "library" / f
