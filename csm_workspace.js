@@ -638,7 +638,7 @@
     if (rd) return readyWords(r, rd);
     var dr = draftedOf(r);
     if (dr) return draftedWords(dr);
-    if (n === 5 && !heldOpen(r).length) return r.gate.blocked ? "No email from the team. The college is held by its CPL Coordinator in MAP, which Sam follows up."
+    if (n === 5 && !heldOpen(r).length) return r.gate.blocked ? "No email from the team. The college is held by its CPL Coordinator in MAP, which the CPL Initiative team follows up."
       : "Nothing to send yet. A condition is still being read.";
     if (n === 7) { var q = lastSent(r, "qualify"); return "Nothing to do. The qualifying email went out" + (q && q.created_at ? " " + shortDate(q.created_at) : "") + "."; }
     var w = WENT[n], ns = lastSent(r, w[0]);

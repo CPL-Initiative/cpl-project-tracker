@@ -12,7 +12,7 @@
 //   (T2) ⭐ with no entry, or an entry for another lever, topfix stays on Sam's list with x 1;
 //   (T3) ⭐ programs leaves his list when every item of program-requirements.json's round has an entry, and stays with
 //        x = the items without one otherwise;
-//   (T4) the "Sam acted on this" line shows the date, his words and "waiting on <applies_in>";
+//   (T4) the "Acted on this" line shows the date, his words and "waiting on <applies_in>";
 //   (T5) ⭐ the live read asks kb_curation for no job_ruling entry;
 //   (T6) every lightning prompt's first line names its job key;
 //   (T7) topfix names a paid run only for a paid lever (reader_page_search is free: rule.levers.kind).
@@ -138,9 +138,9 @@ function NSFIX(extra) {
   check("(T1) ⭐ the built file lists topfix under cobi with list_n null", ti && ti.list === "cobi" && ti.list_n === null, ti && [ti.list, ti.list_n]);
   check("(T3) ⭐ programs with every round item ruled: x 0, cobi true, listed under cobi", p1 && p1.x === 0 && p1.cobi === true && pi && pi.list === "cobi" && pi.list_n === null,
     p1 && [p1.x, p1.cobi, pi && pi.list]);
-  const line = (ti && ti.prompt || "").split("\n").filter((l) => /^Sam acted on this /.test(l))[0] || "";
+  const line = (ti && ti.prompt || "").split("\n").filter((l) => /^Acted on this /.test(l))[0] || "";
   const day = F.droplist.longDay(SAMPLE.topfix.date);
-  check("(T4) ⭐ the Sam acted on this line names the date, his words and what it waits on",
+  check("(T4) ⭐ the Acted on this line names the date, his words and what it waits on",
     line.indexOf(day) > 0 && line.indexOf("sample: go on the free reader fix") > 0 && /waiting on #9001\.$/.test(line), [day, line]);
   check("(T4) the COBI is working on line says what the job waits on", /waiting on #9001/.test(t1 && t1.cobiLine || "") && /waiting on #9002, #9003/.test(p1 && p1.cobiLine || ""),
     [t1 && t1.cobiLine, p1 && p1.cobiLine]);
@@ -263,7 +263,7 @@ function NSFIX(extra) {
   check("(D1) ⭐ no M-D-YY date is left in the built list's metrics, prompts and acts", !hit, hit && builtText.slice(Math.max(0, hit.index - 60), hit.index + 20));
   const drawn = pgPage.w.document.body.textContent || "";
   const hit2 = drawn.match(MDYY);
-  check("(D1) ⭐ no M-D-YY date is left in the drawn page's text", /Sam acted on this [A-Z][a-z]{2} \d{1,2}, \d{4}/.test(drawn) && !hit2, hit2 ? drawn.slice(Math.max(0, hit2.index - 60), hit2.index + 20) : drawn.length);
+  check("(D1) ⭐ no M-D-YY date is left in the drawn page's text", /Acted on this [A-Z][a-z]{2} \d{1,2}, \d{4}/.test(drawn) && !hit2, hit2 ? drawn.slice(Math.max(0, hit2.index - 60), hit2.index + 20) : drawn.length);
   const acted = Array.from(pgPage.w.document.querySelectorAll("[data-acted]")).map((e) => e.getAttribute("data-acted"));
   check("(D1) data-acted keeps the ISO date", acted.every((s) => /^\d{4}-\d{2}-\d{2}$/.test(s)), acted.slice(0, 5));
   pgPage.w.close();

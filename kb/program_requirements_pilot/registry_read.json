@@ -14,7 +14,7 @@
    "sequence_access": "refused",
    "sequence_host": "programmap.bakersfieldcollege.edu",
    "sequence_url": "https://www.bakersfieldcollege.edu/academics/program-mapper.html",
-   "sequence_note": "programmap.bakersfieldcollege.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-08 (one load), as every Program Mapper host read so far has: the refusal is the mapper service's. The college's own Program Pathways Mapper page answers and says each program shows a semester-by-semester path. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "programmap.bakersfieldcollege.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-08 (one load), as every Program Mapper host read so far has: the refusal is the mapper service's. The college's own Program Pathways Mapper page answers and says each program shows a semester-by-semester path. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog.",
    "sequence_checked_run": "college-page-read run 37810652946"
   },
   "Cabrillo College": {
@@ -38,7 +38,7 @@
    "sequence_access": null,
    "sequence_host": "programmap.cerritos.edu",
    "sequence_url": null,
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_checked_run": null
   },
   "Chaffey College": {
@@ -50,7 +50,7 @@
    "sequence_access": null,
    "sequence_host": "programmap.chaffey.edu",
    "sequence_url": null,
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_checked_run": null
   },
   "Citrus College": {
@@ -74,7 +74,7 @@
    "sequence_access": null,
    "sequence_host": "programmap.coastline.edu",
    "sequence_url": null,
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_checked_run": null
   },
   "El Camino College": {
@@ -86,13 +86,13 @@
    "sequence_access": null,
    "sequence_host": "programmap.elcamino.edu",
    "sequence_url": null,
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_checked_run": null
   },
   "Foothill College": {
    "sequence_url": null,
    "sequence_host": "foothill.programmapper.com",
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_access": null,
    "sequence_source": "none_found",
    "catalog_platform": "courseleaf",
@@ -119,7 +119,7 @@
    "sequence_url": null,
    "census_run_id": "census-20261018T140715Z-s2of4",
    "sequence_host": "pathways.fullcoll.edu",
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_access": null,
    "sequence_source": "none_found",
    "catalog_platform": "courseleaf",
@@ -146,7 +146,7 @@
    "sequence_access": null,
    "sequence_host": "programmap.lbcc.edu",
    "sequence_url": null,
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_checked_run": null
   },
   "Modesto Junior College": {
@@ -158,7 +158,7 @@
    "sequence_access": null,
    "sequence_host": "programmap.mjc.edu",
    "sequence_url": null,
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_checked_run": null
   },
   "Monterey Peninsula College": {
@@ -215,7 +215,7 @@
    "sequence_url": null,
    "census_run_id": "census-20261018T140721Z-s4of4",
    "sequence_host": "programmap.orangecoastcollege.edu",
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_access": null,
    "sequence_source": "none_found",
    "catalog_platform": "courseleaf",
@@ -278,7 +278,7 @@
    "sequence_access": "refused",
    "sequence_host": "san-diego-miramar.programmapper.com",
    "sequence_url": null,
-   "sequence_note": "Miramar's Program Pathways Mapper, linked from sdmiramar.edu/program-mapper, answered all seven of the reader's requests 403 Forbidden on 2026-10-04 (sequence run 37197332656), and the 17 other mapper hosts probed that day did the same: the refusal is the mapper service's. The pilot's sequence for Fire Technology A.S. (05100) is not yet read. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Miramar's Program Pathways Mapper, linked from sdmiramar.edu/program-mapper, answered all seven of the reader's requests 403 Forbidden on 2026-10-04 (sequence run 37197332656), and the 17 other mapper hosts probed that day did the same: the refusal is the mapper service's. The pilot's sequence for Fire Technology A.S. (05100) is not yet read. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened.",
    "sequence_checked_run": "program-sequence-ppm run 37197332656"
   },
   "San Joaquin Delta College": {
@@ -290,7 +290,7 @@
    "sequence_access": null,
    "sequence_host": "programmap.deltacollege.edu",
    "sequence_url": null,
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_checked_run": null
   },
   "Santa Barbara City College": {
@@ -299,7 +299,7 @@
    "sequence_url": null,
    "census_run_id": "census-20261018T140721Z-s3of4",
    "sequence_host": "degree-map.sbcc.edu",
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_access": null,
    "sequence_source": "none_found",
    "catalog_platform": "courseleaf",
@@ -320,7 +320,7 @@
   "Sierra College": {
    "sequence_url": null,
    "sequence_host": "programmap.sierracollege.edu",
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_access": null,
    "sequence_source": "none_found",
    "catalog_platform": "courseleaf",
@@ -362,7 +362,7 @@
    "sequence_access": "refused",
    "sequence_host": "programmap.wlac.edu",
    "sequence_url": "https://www.wlac.edu/academics/pathways/program-mapper",
-   "sequence_note": "programmap.wlac.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-08 (one load, S344), as every Program Mapper host read so far has: the refusal is the mapper service's. The college's own Program Mapper page says each degree shows a planned sequence of required and elective classes. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "programmap.wlac.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-08 (one load, S344), as every Program Mapper host read so far has: the refusal is the mapper service's. The college's own Program Mapper page says each degree shows a planned sequence of required and elective classes. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog.",
    "sequence_checked_run": "college-page-read run 37799874023"
   },
   "Cypress College": {
@@ -374,7 +374,7 @@
    "sequence_access": "refused",
    "sequence_host": "programmap.cypresscollege.edu",
    "sequence_url": "https://programmap.cypresscollege.edu/academics",
-   "sequence_note": "programmap.cypresscollege.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "programmap.cypresscollege.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened.",
    "sequence_checked_run": "program-sequence-ppm run 37198225537"
   },
   "Cuyamaca College": {
@@ -398,7 +398,7 @@
    "sequence_access": "refused",
    "sequence_host": "programmap.moorparkcollege.edu",
    "sequence_url": "https://programmap.moorparkcollege.edu/",
-   "sequence_note": "programmap.moorparkcollege.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "programmap.moorparkcollege.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened.",
    "sequence_checked_run": "program-sequence-ppm run 37198225537"
   },
   "MiraCosta College": {
@@ -422,7 +422,7 @@
    "sequence_access": null,
    "sequence_host": "programmap.goldenwestcollege.edu",
    "sequence_url": null,
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_checked_run": null
   },
   "Napa Valley College": {
@@ -434,7 +434,7 @@
    "sequence_access": "refused",
    "sequence_host": "napa-valley.programmapper.com",
    "sequence_url": "https://napa-valley.programmapper.com/academics",
-   "sequence_note": "napa-valley.programmapper.com answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "napa-valley.programmapper.com answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened.",
    "sequence_checked_run": "program-sequence-ppm run 37198225537"
   },
   "College of the Sequoias": {
@@ -470,7 +470,7 @@
    "sequence_access": null,
    "sequence_host": "programmap.evc.edu",
    "sequence_url": null,
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_checked_run": null
   },
   "San Bernardino Valley College": {
@@ -494,7 +494,7 @@
    "sequence_access": "refused",
    "sequence_host": "programmap.venturacollege.edu",
    "sequence_url": "https://programmap.venturacollege.edu/academics",
-   "sequence_note": "programmap.venturacollege.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "programmap.venturacollege.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened.",
    "sequence_checked_run": "program-sequence-ppm run 37198225537"
   },
   "Oxnard College": {
@@ -506,7 +506,7 @@
    "sequence_access": "refused",
    "sequence_host": "oxnard.programmapper.org",
    "sequence_url": "https://oxnard.programmapper.org/",
-   "sequence_note": "oxnard.programmapper.org answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "oxnard.programmapper.org answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened.",
    "sequence_checked_run": "program-sequence-ppm run 37198225537"
   },
   "Santa Ana College": {
@@ -542,7 +542,7 @@
    "sequence_access": null,
    "sequence_host": "programmap.palomar.edu",
    "sequence_url": null,
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_checked_run": null
   },
   "Saddleback College": {
@@ -554,7 +554,7 @@
    "sequence_access": null,
    "sequence_host": "learningpathways.saddleback.edu",
    "sequence_url": null,
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_checked_run": null
   },
   "Allan Hancock College": {
@@ -578,7 +578,7 @@
    "sequence_access": "refused",
    "sequence_host": "programmap.reedleycollege.edu",
    "sequence_url": "https://programmap.reedleycollege.edu/",
-   "sequence_note": "programmap.reedleycollege.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "programmap.reedleycollege.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened.",
    "sequence_checked_run": "program-sequence-ppm run 37198225537"
   },
   "Chabot College": {
@@ -590,7 +590,7 @@
    "sequence_access": null,
    "sequence_host": "chabot.programmapper.com",
    "sequence_url": null,
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_checked_run": null
   },
   "College of Alameda": {
@@ -626,7 +626,7 @@
    "sequence_access": "refused",
    "sequence_host": "programmap.imperial.edu",
    "sequence_url": "https://programmap.imperial.edu/academics",
-   "sequence_note": "programmap.imperial.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "programmap.imperial.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened.",
    "sequence_checked_run": "program-sequence-ppm run 37198225537"
   },
   "Laney College": {
@@ -638,7 +638,7 @@
    "sequence_access": null,
    "sequence_host": "mapsforsuccess.laney.edu",
    "sequence_url": null,
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_checked_run": null
   },
   "Las Positas College": {
@@ -650,7 +650,7 @@
    "sequence_access": "refused",
    "sequence_host": "las-positas.programmapper.ws",
    "sequence_url": "https://las-positas.programmapper.ws/academics",
-   "sequence_note": "las-positas.programmapper.ws answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "las-positas.programmapper.ws answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened.",
    "sequence_checked_run": "program-sequence-ppm run 37198225537"
   },
   "Madera College": {
@@ -662,7 +662,7 @@
    "sequence_access": "refused",
    "sequence_host": "programmap.maderacollege.edu",
    "sequence_url": "https://programmap.maderacollege.edu/academics",
-   "sequence_note": "programmap.maderacollege.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "programmap.maderacollege.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened.",
    "sequence_checked_run": "program-sequence-ppm run 37198225537"
   },
   "Merritt College": {
@@ -686,7 +686,7 @@
    "sequence_access": null,
    "sequence_host": "berkeley-city.programmapper.com",
    "sequence_url": null,
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_checked_run": null
   },
   "Gavilan College": {
@@ -698,7 +698,7 @@
    "sequence_access": null,
    "sequence_host": "gavilan.programmapper.com",
    "sequence_url": null,
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_checked_run": null
   },
   "Antelope Valley College": {
@@ -734,7 +734,7 @@
    "sequence_access": "refused",
    "sequence_host": "mypath.contracosta.edu",
    "sequence_url": "https://mypath.contracosta.edu/academics",
-   "sequence_note": "mypath.contracosta.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "mypath.contracosta.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened.",
    "sequence_checked_run": "program-sequence-ppm run 37198225537"
   },
   "Lemoore College": {
@@ -746,7 +746,7 @@
    "sequence_access": null,
    "sequence_host": "programmap.lemoorecollege.edu",
    "sequence_url": null,
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_checked_run": null
   },
   "College of the Redwoods": {
@@ -782,7 +782,7 @@
    "sequence_access": null,
    "sequence_host": "programmap.ltcc.edu",
    "sequence_url": null,
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_checked_run": null
   },
   "College of Marin": {
@@ -830,7 +830,7 @@
    "sequence_access": null,
    "sequence_host": "programmaps.missioncollege.edu",
    "sequence_url": null,
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_checked_run": null
   },
   "Clovis Community College": {
@@ -842,7 +842,7 @@
    "sequence_access": null,
    "sequence_host": "programmap.cloviscollege.edu",
    "sequence_url": null,
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_checked_run": null
   },
   "Barstow Community College": {
@@ -878,7 +878,7 @@
    "sequence_access": "refused",
    "sequence_host": "programmap.compton.edu",
    "sequence_url": "https://programmap.compton.edu/academics",
-   "sequence_note": "programmap.compton.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "programmap.compton.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened.",
    "sequence_checked_run": "program-sequence-ppm run 37198225537"
   },
   "Lassen College": {
@@ -926,7 +926,7 @@
    "sequence_access": "refused",
    "sequence_host": "canyons.programmapper.ws",
    "sequence_url": "https://canyons.programmapper.ws/",
-   "sequence_note": "canyons.programmapper.ws answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "canyons.programmapper.ws answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened.",
    "sequence_checked_run": "program-sequence-ppm run 37198225537"
   },
   "Los Angeles City College": {
@@ -938,7 +938,7 @@
    "sequence_access": null,
    "sequence_host": "programmap.lacitycollege.edu",
    "sequence_url": null,
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_checked_run": null
   },
   "Los Angeles Harbor College": {
@@ -950,7 +950,7 @@
    "sequence_access": "refused",
    "sequence_host": "la-harbor.programmapper.com",
    "sequence_url": "https://www.lahc.edu/academics/program-mapper",
-   "sequence_note": "la-harbor.programmapper.com answered 403 Forbidden to the CPL Initiative's reader on 2026-10-08 (one load), as every Program Mapper host read so far has: the refusal is the mapper service's. The college's own Program Mapper page answers and says each program shows a term-by-term sample map; its Program Mapper Programs page lists none. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "la-harbor.programmapper.com answered 403 Forbidden to the CPL Initiative's reader on 2026-10-08 (one load), as every Program Mapper host read so far has: the refusal is the mapper service's. The college's own Program Mapper page answers and says each program shows a term-by-term sample map; its Program Mapper Programs page lists none. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog.",
    "sequence_checked_run": "college-page-read run 37810652946"
   },
   "Los Angeles Pierce College": {
@@ -962,7 +962,7 @@
    "sequence_access": null,
    "sequence_host": "programmapper.piercecollege.edu",
    "sequence_url": null,
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_checked_run": null
   },
   "Shasta College": {
@@ -986,7 +986,7 @@
    "sequence_access": "refused",
    "sequence_host": "programmap.lavc.edu",
    "sequence_url": "https://www.lavc.edu/academics/pathways/program-mapper",
-   "sequence_note": "programmap.lavc.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-08 (one load), as every Program Mapper host read so far has: the refusal is the mapper service's. The college's own Program Pathways Mapper page answers and says the mapper gives a semester-by-semester guide for each degree and certificate. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "programmap.lavc.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-08 (one load), as every Program Mapper host read so far has: the refusal is the mapper service's. The college's own Program Pathways Mapper page answers and says the mapper gives a semester-by-semester guide for each degree and certificate. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog.",
    "sequence_checked_run": "college-page-read run 37811253611"
   },
   "Santa Rosa Junior College": {
@@ -998,7 +998,7 @@
    "sequence_access": null,
    "sequence_host": "programmap.santarosa.edu",
    "sequence_url": null,
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_checked_run": null
   },
   "Yuba College": {
@@ -1022,7 +1022,7 @@
    "sequence_access": null,
    "sequence_host": "programmap.elac.edu",
    "sequence_url": null,
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_checked_run": null
   },
   "College of San Mateo": {
@@ -1033,7 +1033,7 @@
    "sequence_access": null,
    "sequence_checked_run": null,
    "sequence_host": "programmap.collegeofsanmateo.edu",
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_source": "none_found",
    "sequence_url": null
   },
@@ -1045,7 +1045,7 @@
    "sequence_access": null,
    "sequence_checked_run": null,
    "sequence_host": "programmapper.skylinecollege.edu",
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_source": "none_found",
    "sequence_url": null
   },
@@ -1057,7 +1057,7 @@
    "sequence_access": null,
    "sequence_checked_run": null,
    "sequence_host": "programmapper.coalingacollege.edu",
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_source": "none_found",
    "sequence_url": null
   },
@@ -1105,7 +1105,7 @@
    "sequence_access": "refused",
    "sequence_checked_run": "program-sequence-ppm run 37198225537",
    "sequence_host": "programmapper.westvalley.edu",
-   "sequence_note": "programmapper.westvalley.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "programmapper.westvalley.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened.",
    "sequence_source": "ppm",
    "sequence_url": "https://programmapper.westvalley.edu/academics"
   },
@@ -1129,7 +1129,7 @@
    "sequence_access": null,
    "sequence_checked_run": null,
    "sequence_host": "pathwaysmap.portervillecollege.edu",
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_source": "none_found",
    "sequence_url": null
   },
@@ -1141,7 +1141,7 @@
    "sequence_access": "unreached",
    "sequence_checked_run": "college-page-read run 37810862182",
    "sequence_host": "flc.losrios.edu",
-   "sequence_note": "A web search (2026-10-08) finds the college's program maps page (flc.losrios.edu/academics/programs-and-majors/program-maps), with maps as PDFs on mapmaker.losrios.edu. The page answered the reader 404 Not Found on 2026-10-08, as the college's homepage does. The reader does not work around it. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "A web search (2026-10-08) finds the college's program maps page (flc.losrios.edu/academics/programs-and-majors/program-maps), with maps as PDFs on mapmaker.losrios.edu. The page answered the reader 404 Not Found on 2026-10-08, as the college's homepage does. The reader does not work around it. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog.",
    "sequence_source": "unknown",
    "sequence_url": null
   },
@@ -1153,7 +1153,7 @@
    "sequence_access": null,
    "sequence_checked_run": null,
    "sequence_host": "program-maps.deanza.edu",
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_source": "unknown",
    "sequence_url": null
   },
@@ -1165,7 +1165,7 @@
    "sequence_access": "unreached",
    "sequence_checked_run": "college-page-read run 37810862182",
    "sequence_host": "crc.losrios.edu",
-   "sequence_note": "A web search (2026-10-08) finds the college's program maps page (crc.losrios.edu/student-resources/counseling/program-maps), with maps as PDFs on mapmaker.losrios.edu. The page answered the reader 404 Not Found on 2026-10-08, as the college's homepage does. The reader does not work around it. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "A web search (2026-10-08) finds the college's program maps page (crc.losrios.edu/student-resources/counseling/program-maps), with maps as PDFs on mapmaker.losrios.edu. The page answered the reader 404 Not Found on 2026-10-08, as the college's homepage does. The reader does not work around it. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog.",
    "sequence_source": "unknown",
    "sequence_url": null
   },
@@ -1177,7 +1177,7 @@
    "sequence_access": "unreached",
    "sequence_checked_run": "college-page-read run 37810862182",
    "sequence_host": "scc.losrios.edu",
-   "sequence_note": "A web search (2026-10-08) finds the college's program maps page (scc.losrios.edu/student-resources/counseling-and-transfer/program-maps), with maps as PDFs on mapmaker.losrios.edu. The page answered the reader 404 Not Found on 2026-10-08, as the college's homepage does. The reader does not work around it. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "A web search (2026-10-08) finds the college's program maps page (scc.losrios.edu/student-resources/counseling-and-transfer/program-maps), with maps as PDFs on mapmaker.losrios.edu. The page answered the reader 404 Not Found on 2026-10-08, as the college's homepage does. The reader does not work around it. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog.",
    "sequence_source": "unknown",
    "sequence_url": null
   },
@@ -1201,7 +1201,7 @@
    "sequence_access": "unreached",
    "sequence_checked_run": "college-page-read run 37810862182",
    "sequence_host": "arc.losrios.edu",
-   "sequence_note": "The other Los Rios colleges publish program maps as PDFs on mapmaker.losrios.edu, and a web search (2026-10-08) finds Program Roadmaps listed on the college's Academics page. That page answered the reader 404 Not Found on 2026-10-08, as the college's homepage does. The reader does not work around it. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "The other Los Rios colleges publish program maps as PDFs on mapmaker.losrios.edu, and a web search (2026-10-08) finds Program Roadmaps listed on the college's Academics page. That page answered the reader 404 Not Found on 2026-10-08, as the college's homepage does. The reader does not work around it. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog.",
    "sequence_source": "unknown",
    "sequence_url": null
   },
@@ -1214,7 +1214,7 @@
    "sequence_access": null,
    "sequence_host": "programmap.lattc.edu",
    "sequence_url": null,
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_checked_run": null
   },
   "Los Angeles Mission College": {
@@ -1226,7 +1226,7 @@
    "sequence_access": "refused",
    "sequence_host": "la-mission.programmapper.ws",
    "sequence_url": "https://www.lamc.edu/academics/pathways/program-mapper",
-   "sequence_note": "la-mission.programmapper.ws answered 403 Forbidden to the CPL Initiative's reader on 2026-10-08 (one load), as every Program Mapper host read so far has: the refusal is the mapper service's. The college's own Program Mapper page (www.lamc.edu/academics/pathways/program-mapper) answers and links it. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "la-mission.programmapper.ws answered 403 Forbidden to the CPL Initiative's reader on 2026-10-08 (one load), as every Program Mapper host read so far has: the refusal is the mapper service's. The college's own Program Mapper page (www.lamc.edu/academics/pathways/program-mapper) answers and links it. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog.",
    "sequence_checked_run": "college-page-read run 37811253611"
   },
   "College of the Desert": {
@@ -1262,7 +1262,7 @@
    "sequence_access": null,
    "sequence_host": "programmap.lasc.edu",
    "sequence_url": null,
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_checked_run": null
   },
   "Ohlone College": {
@@ -1286,7 +1286,7 @@
    "sequence_access": null,
    "sequence_host": "pasadena-city.programmapper.ws",
    "sequence_url": null,
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_checked_run": null
   },
   "Glendale Community College": {
@@ -1298,7 +1298,7 @@
    "sequence_access": null,
    "sequence_host": "programmap.glendale.edu",
    "sequence_url": null,
-   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host's front page once a run, keeps its name, and never retries a refusal another way.",
    "sequence_checked_run": null
   },
   "Cuesta College": {
@@ -1310,7 +1310,7 @@
    "sequence_access": "refused",
    "sequence_host": "programmap.cuesta.edu",
    "sequence_url": "https://programmap.cuesta.edu/academics",
-   "sequence_note": "programmap.cuesta.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "programmap.cuesta.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened.",
    "sequence_checked_run": "program-sequence-ppm run 37198225537"
   },
   "Cañada College": {
@@ -1322,7 +1322,7 @@
    "sequence_access": "refused",
    "sequence_host": "canada.programmapper.ws",
    "sequence_url": "https://canada.programmapper.ws/academics",
-   "sequence_note": "canada.programmapper.ws answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "canada.programmapper.ws answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened.",
    "sequence_checked_run": "program-sequence-ppm run 37198225537"
   },
   "Hartnell College": {
@@ -1334,7 +1334,7 @@
    "sequence_access": "refused",
    "sequence_host": "pm.hartnell.edu",
    "sequence_url": "https://pm.hartnell.edu/academics",
-   "sequence_note": "pm.hartnell.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "pm.hartnell.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened.",
    "sequence_checked_run": "program-sequence-ppm run 37198225537"
   },
   "Crafton Hills College": {
@@ -1370,7 +1370,7 @@
    "sequence_access": "refused",
    "sequence_host": "merced.programmapper.com",
    "sequence_url": "https://www.mccd.edu/schools-programs/discover-your-path/program-pathways-mapper/",
-   "sequence_note": "merced.programmapper.com answered 403 Forbidden to the CPL Initiative's reader on 2026-10-08 (one load), as every Program Mapper host read so far has: the refusal is the mapper service's. The college's own Program Pathways Mapper page answers and says each pathway's maps show a semester-by-semester path. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "merced.programmapper.com answered 403 Forbidden to the CPL Initiative's reader on 2026-10-08 (one load), as every Program Mapper host read so far has: the refusal is the mapper service's. The college's own Program Pathways Mapper page answers and says each pathway's maps show a semester-by-semester path. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog.",
    "sequence_checked_run": "college-page-read run 37810652946"
   },
   "North Orange Continuing Education": {
@@ -1418,7 +1418,7 @@
    "sequence_access": "refused",
    "sequence_host": "jaguarspot.sjcc.edu",
    "sequence_url": "https://jaguarspot.sjcc.edu/academics",
-   "sequence_note": "jaguarspot.sjcc.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened (Sam, open-asks sheet 29 card 3, 2026-10-04).",
+   "sequence_note": "jaguarspot.sjcc.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-04, as did every program map host probed that day (17 of 17). The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened.",
    "sequence_checked_run": "program-sequence-ppm run 37198225537"
   }
  }

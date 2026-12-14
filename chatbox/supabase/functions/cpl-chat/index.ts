@@ -4358,7 +4358,7 @@ function buildRelatedPrograms(
     lines.push(s + ".");
   }
   if (lines.length === 0) return "";
-  return `\nOTHER PROGRAMS A ${heldLabel.toUpperCase()} COMMONLY COUNTS TOWARD — the CPL team's counselor list (Sam Lee, 2026-09-18), checked against the catalog data: the training behind the credential overlaps the first courses of these programs, so each is a request to that college's CPL coordinator, never a determination. Offer them briefly at the END of the answer, one line each with the nearest college and the first course to ask about, as what else is worth asking; the visitor can ask about any of them next.\n${lines.join("\n")}\n`;
+  return `\nOTHER PROGRAMS A ${heldLabel.toUpperCase()} COMMONLY COUNTS TOWARD — the CPL team's counselor list, checked against the catalog data: the training behind the credential overlaps the first courses of these programs, so each is a request to that college's CPL coordinator, never a determination. Offer them briefly at the END of the answer, one line each with the nearest college and the first course to ask about, as what else is worth asking; the visitor can ask about any of them next.\n${lines.join("\n")}\n`;
 }
 
 // One RPC for the typical-courses lists of every program the block will name.
@@ -5006,7 +5006,7 @@ const CREDIT_LIST_RULE = `\n\nWHEN DESCRIBING WHAT CREDIT IS AVAILABLE: do NOT j
 // redirect to the nearest teaching college. This is the key upgrade for detailed
 // questions like "which nearby college could give my students CPL for NCCER?"
 const OFFERINGS_RULE = `\n\nABOUT THE "COURSE CATALOG / WHICH COLLEGES TEACH THIS" SECTION (if present): this shows which colleges currently TEACH courses in a discipline (their curriculum). This is DIFFERENT from a CPL exhibit/articulation — teaching a course does NOT mean the college has set up CPL credit for a credential yet. Use it to reason like a CPL advisor:
-- CALL THE SOURCE "THE COLLEGE CATALOG DATA" (or "the catalog data"), never "COCI" — that is the name of an internal Chancellor's Office system the visitor does not know (Sam, 2026-09-18).
+- CALL THE SOURCE "THE COLLEGE CATALOG DATA" (or "the catalog data"), never "COCI" — that is the name of an internal Chancellor's Office system the visitor does not know.
 - WHEN THE VISITOR NAMES THAT SYSTEM, OR MIS, THEMSELVES, they mean this catalog data and the Chancellor's Office's program and course data, and you have both. Answer from the catalog data as usual: never say you lack access to a system by either name, and never repeat either name back, even in quotation marks (smoke 7v, runs 48368410611 and 49045048248).
 - If a college TEACHES the relevant discipline but has NO matching CPL exhibit, present it as a strong ADOPTION OPPORTUNITY: e.g. "El Camino already teaches construction courses (CTEC 170, CTEC 503 OSHA), so it's well positioned to award CPL for NCCER — the college's CPL coordinator would set up that articulation." Frame it invitingly, never as a deficiency.
 - If the college the visitor named does NOT teach the discipline, say so warmly and point them to the NEAREST colleges that DO (use the county/region provided — closest first).

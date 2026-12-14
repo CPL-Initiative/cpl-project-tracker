@@ -2077,7 +2077,7 @@
     var box = el("section", { cls: "exh-card exh-rb", "aria-labelledby": "exh-rb-h-" + b.id });
     box.appendChild(el("h3", { cls: "exh-q", id: "exh-rb-h-" + b.id, text: b.label + " titles to rename (" + fmt(open.length) + ")" }));
     box.appendChild(el("p", { cls: "exh-small" }, ["Titles in the reference that do not read ", el("b", { text: b.format }), ". ",
-      rule.words ? el("span", { cls: "exh-muted", text: (rule.set_by || "Sam") + ", " + (rule.date || "") + ": “" + rule.words + "”" }) : null]));
+      rule.words ? el("span", { cls: "exh-muted", text: "Ruling" + (rule.date ? ", " + rule.date : "") + ": “" + rule.words + "”" }) : null]));
     box.appendChild(el("p", { cls: "exh-small exh-muted", text: "Nothing is renamed until you approve. Edit a proposed title, or skip a row, before you do. "
       + "An approved title keeps its old name as a search alias, and its local titles, colleges and students move with it. "
       + "A row with no proposed title names more than one test or no test; it stays as it is unless you write a title. "
@@ -2173,7 +2173,7 @@
       // Sam, 5:38 AM PT 2026-11-13 (#3228): "I would just defer to it's mix as written unless there was an obvious error".
       // Every other member is named from its mix as written (kb/test_mix.py); these are the mixes the parser cannot read.
       box.appendChild(el("p", { cls: "exh-small exh-muted", text: "Each title carries the family. Every other bundle is named from its mix "
-        + "as written, a part that is not an ASE test after “with” (Sam, 2026-11-13). The parser cannot read these, for the reason under "
+        + "as written, a part that is not an ASE test after “with” (ruling, 2026-11-13). The parser cannot read these, for the reason under "
         + "each title, so none is in the batch below; each waits for a person to say what its mix is." }));
       var cols = el("colgroup", null, ["40%", "24%", "18%", "18%"].map(function (w) { var c = el("col"); c.style.width = w; return c; }));
       var head = el("thead", null, [el("tr", null, ["Title", "Its mix as written", "ASE tests", "With"].map(function (h) {
@@ -3667,7 +3667,7 @@
   var COMMONS_URL = "kb/status/commons.json";
   var COMMONS_KEY = "exhibit";
   var RUNLOG_URL = "kb/status/exhibit.json";   /* read directly when the Commons file itself could not be */
-  var DECIDER = "Sam";
+  var DECIDER = "a ruling";                /* never a person's name, the same words for every viewer */
   var MACHINE_SLACK = 1.5;                     /* commons.js: a machine stamp older than 1.5 cadences reads stale */
   var SESSION_STALE_HOURS = 7 * 24;            /* commons.js: a run log a week old reads stale */
   /* The Commons' procedures count opens the CER's list; here, the Rules view lists every procedure. */
@@ -3893,7 +3893,7 @@
     if (done.length) {
       more.push(el("h4", { cls: "exh-dsl-h", text: "Completed Decision Sheets" }));
       more.push(el("ul", { cls: "exh-done" }, done.map(function (c) {
-        var why = "Answered by " + (c.answer.by || DECIDER) + (c.answer.at ? ", " + c.answer.at : "") + ": " + c.answer.words;
+        var why = "Answered" + (c.answer.at ? ", " + c.answer.at : "") + ": " + c.answer.words;
         return el("li", null, [el("details", null, [
           el("summary", { title: (c.title || "") + ". " + why }, [el("span", { cls: "exh-done-line", text: (c.title || "") + " · " + why })]),
           sheetLink(c, el("p", { cls: "exh-done-body", text: c.text || "" }))])]);
@@ -4667,7 +4667,7 @@
     return "Blocked: " + from + " is " + groupWords(f.cross.a) + " and the combination lands on " + f.end
       + (f.end !== f.pick ? " (" + f.pick + " is saved to become " + f.end + ")" : "") + ", which is " + groupWords(f.cross.b)
       + (f.typedAt !== f.end ? ", the type of " + f.typedAt + ", since " + f.end + " has no CPL type of its own" : "")
-      + ". Sam's rule keeps these apart. " + (again || "Accept again") + " to combine them anyway; that override is logged.";
+      + ". A ruling keeps these apart. " + (again || "Accept again") + " to combine them anyway; that override is logged.";
   }
   function foldOverride(from, f) { return "combine across groups: " + f.cross.a + " into " + f.cross.b + ": " + from + " -> " + f.end; }
   /* THE one place a credential's fold is written (S679, the third round on the graded and cert-based guard): the rename
@@ -5354,7 +5354,7 @@
       var cross = crossesGroups(info, canonType(to)), k = guardKey("move", raw + " -> " + to), log = null;
       if (cross && !LEFT.guard[k]) {
         LEFT.guard[k] = true;
-        say.textContent = "Blocked: " + raw.trim() + " is " + groupWords(cross.a) + " and " + to + " is " + groupWords(cross.b) + ". Sam's rule keeps these apart. Press Move here again to move it anyway; that override is logged.";
+        say.textContent = "Blocked: " + raw.trim() + " is " + groupWords(cross.a) + " and " + to + " is " + groupWords(cross.b) + ". A ruling keeps these apart. Press Move here again to move it anyway; that override is logged.";
         return;
       }
       if (cross) log = "move across groups: " + cross.a + " into " + cross.b + ": " + raw.trim() + " -> " + to;
@@ -5554,8 +5554,8 @@
     var split = f.person != null && f.cohort != null
       ? fmt(f.person) + " by a person, " + fmt(f.cohort) + " by a procedure in force or a session cohort." : "";
     var callWords = !Q ? "" : open.length
-      ? (open.length === 1 ? "One decision waits on " : fmt(open.length) + " decisions wait on ") + DECIDER + "."
-      : "No decisions wait on " + DECIDER + ".";
+      ? (open.length === 1 ? "One decision waits on a ruling." : fmt(open.length) + " decisions wait on a ruling.")
+      : "No decisions wait on a ruling.";
 
     var items = [];
     if (state.data) {
@@ -5580,7 +5580,7 @@
       var go = to(i.open), href = hrefOf(i.open);
       /* The owner reads as who settles it: "a curator (retire or keep)" says "for a curator to retire or keep". */
       var own = /^(.+?) \((.+)\)$/.exec(i.owner || "");
-      items.push({ n: i.n, words: i.words + (own ? ", for " + own[1] + " to " + own[2] + "." : i.owner ? ", for " + i.owner + "." : "."),
+      items.push({ n: i.n, words: i.words + (own ? ", for " + own[1].replace(/^CPL curator$/, "the CPL curator") + " to " + own[2] + "." : i.owner ? ", for " + i.owner + "." : "."),
         action: { words: "Review the " + fmt(i.n), go: go, href: go ? null : href } });
     });
     if (state.rq.rows) {
@@ -5590,16 +5590,16 @@
     }
     if (state.pq.rows) {
       var pq = requestsOpen();
-      items.push({ n: pq, words: (pq === 1 ? "public request" : "public requests") + " to prioritize a credential's review, for the Initiative to route to a college or the statewide list; the count is the signal and no reply is owed (Sam, Sheet 162).",
+      items.push({ n: pq, words: (pq === 1 ? "public request" : "public requests") + " to prioritize a credential's review, for the Initiative to route to a college or the statewide list; the count is the signal and no reply is owed (ruling, Sheet 162).",
         action: { words: "Read them", go: function () { cmGo("requests"); } } });
     } else if (state.pq.error && state.pq.error !== "no session") items.push({ n: null, words: "public requests to prioritize a credential: could not be read (" + state.pq.error + ")" });
     if (state.cs.rows && submissionsOpen()) {
       var cs = submissionsOpen();
-      items.push({ n: cs, words: (cs === 1 ? "credential the public added, waiting" : "credentials the public added, waiting") + " for a reviewer to verify, merge or decline; nothing shows in the Catalog until verified (Sam, 2026-11-06).",
+      items.push({ n: cs, words: (cs === 1 ? "credential the public added, waiting" : "credentials the public added, waiting") + " for a reviewer to verify, merge or decline; nothing shows in the Catalog until verified (ruling, 2026-11-06).",
         action: { words: "Decide them", go: function () { cmGo("requests"); } } });
     }
     open.forEach(function (c) {
-      items.push({ n: 1, words: "decision for " + DECIDER + ": " + (c.title || "an open call") + ".",
+      items.push({ n: 1, words: "decision waiting on a ruling: " + (c.title || "an open call") + ".",
         action: c.link && /^https:\/\//.test(c.link) ? { words: "Open the decision sheet", href: c.link } : null });
     });
 
@@ -5740,11 +5740,11 @@
     c.appendChild(el("p", { cls: "exh-small exh-muted", text: (p.kind === "rule" ? "A rule: it settles a title by itself" : "Guidance the classifier reads")
       + (p.on ? "" : ". Switched off") + (p.request ? ". Sent from this tab" : "") }));
     c.appendChild(el("p", { cls: "exh-rq-words", text: p.rule || "" }));
-    var who = [src.who, src.date].filter(Boolean).join(", ");
-    if (who || src.words) c.appendChild(el("p", { cls: "exh-small" }, [el("span", { cls: "exh-muted", text: "Set by " + (who || "a person") + (src.words ? ": " : "") }),
+    var who = src.date || "";   /* a date only: a person's name is never rendered */
+    if (who || src.words) c.appendChild(el("p", { cls: "exh-small" }, [el("span", { cls: "exh-muted", text: "Set by a ruling" + (who ? ", " + who : "") + (src.words ? ": " : "") }),
       src.words ? "“" + src.words + "”" : ""]));
     (p.amended || []).forEach(function (m) {
-      c.appendChild(el("p", { cls: "exh-small" }, [el("span", { cls: "exh-muted", text: "Amended by " + [m.who, m.date].filter(Boolean).join(", ") + (m.words ? ": " : "") }),
+      c.appendChild(el("p", { cls: "exh-small" }, [el("span", { cls: "exh-muted", text: "Amended" + (m.date ? ", " + m.date : "") + (m.words ? ": " : "") }),
         m.words ? "“" + m.words + "”" : ""]));
     });
     if (p.notes && p.notes.length) c.appendChild(ruleNotes(p.notes));
@@ -5776,7 +5776,7 @@
       store.forEach(function (p) { pl.appendChild(procedureCard(p, tallies[p.id])); });
       if (tallies.classifier) pl.appendChild(procedureCard({ name: "The classifier decides the rest", kind: "guidance", on: true,
         rule: "Every title no rule settles goes to the classifier, which reads the exhibit-canonicalization skill and every procedure above.",
-        source: { who: "Sam", date: "2026-10-18", words: "have you classify and complete common exhibit titles" } }, tallies.classifier));
+        source: { date: "2026-10-18", words: "have you classify and complete common exhibit titles" } }, tallies.classifier));
       g1.appendChild(pl);
     }
     wrap.appendChild(g1);
@@ -5791,8 +5791,8 @@
         var n = (sw.cards || []).filter(function (c) { return c.rules[0] === r.id; }).length;
         var c = el("article", { cls: "exh-card exh-rq", "aria-label": r.label }, [el("h4", { cls: "exh-q", text: r.label }),
           el("p", { cls: "exh-rq-words", text: r.tip || "" })]);
-        if (r.words) c.appendChild(el("p", { cls: "exh-small" }, [el("span", { cls: "exh-muted", text: "Sam, 2026-10-31: " }), "“" + r.words + "”"]));
-        if (r.ruling) c.appendChild(el("p", { cls: "exh-small" }, [el("span", { cls: "exh-muted", text: r.ruling.who + ", " + r.ruling.date + ": " }), "“" + r.ruling.words + "”"]));
+        if (r.words) c.appendChild(el("p", { cls: "exh-small" }, [el("span", { cls: "exh-muted", text: "Ruling, 2026-10-31: " }), "“" + r.words + "”"]));
+        if (r.ruling) c.appendChild(el("p", { cls: "exh-small" }, [el("span", { cls: "exh-muted", text: "Ruling" + (r.ruling.date ? ", " + r.ruling.date : "") + ": " }), "“" + r.ruling.words + "”"]));
         if (r.notes && r.notes.length) c.appendChild(ruleNotes(r.notes));
         c.appendChild(el("p", { cls: "exh-small" }, [el("span", { cls: "exh-muted", text: fmt(n) + " card" + (n === 1 ? "" : "s") + " tonight. " }),
           n ? word("Open them", function () { state.view = "review"; state.filter = SWEEP; state.sw.rule = r.id; state.sw.cur = 0; render(); }, { cls: "exh-w exh-small" }) : null]));
@@ -5824,7 +5824,7 @@
   function renderRequests(wrap) {
     wrap.appendChild(viewsNav());
     wrap.appendChild(el("p", { cls: "exh-muted", text: "What the public asked the Initiative to prioritize for review, from the Credential Catalog's "
-      + "Ask us to prioritize this credential. Sam, 2026-11-06 (Open Asks Sheet 162): a request helps the Initiative prioritize its work; "
+      + "Ask us to prioritize this credential. A ruling of 2026-11-06 (Open Asks Sheet 162): a request helps the Initiative prioritize its work; "
       + "it promises no one an evaluation, which rests with each college's faculty, and no reply is owed. Route a credential to a college that "
       + "already teaches for it, or to the statewide list, and the count beside it is the order." }));
     var groups = state.pq.rows ? requestGroups() : [];
@@ -5864,7 +5864,7 @@
       text: "Credentials the public added" + (rows ? " (" + fmt(rows.length) + (open ? ", " + fmt(open) + " waiting" : "") + ")" : "") })]);
     g.appendChild(el("p", { cls: "exh-small exh-muted", text: "From the Credential Catalog's Add it, when its search finds nothing. Check each against its link. "
       + "Verify adds it to the Catalog as Not yet evaluated, with its asks counted; Merge combines it into a credential the Catalog already holds; "
-      + "Decline keeps it out. Nothing a visitor typed shows until verified (Sam, 2026-11-06)." }));
+      + "Decline keeps it out. Nothing a visitor typed shows until verified (ruling, 2026-11-06)." }));
     if (rows == null) {
       g.appendChild(el("p", { cls: "exh-empty", text: state.cs.error === "no session" ? "The added credentials read behind the team phrase or a reviewer sign-in."
         : state.cs.error ? "The added credentials could not be read (" + state.cs.error + ")." : "Reading the added credentials…" }));
@@ -5960,7 +5960,7 @@
      acceptance. Review stays the tab's first view and every deep link stays. A read that failed, the classifier's
      errors or a review file gone stale show in their own Blocked on COBI line (Sam, 2026-11-24: Sky is never rendered), never as an empty lens. */
   var QUEUE_LENSES = [
-    ["needs-sam", "Needs " + DECIDER], ["ready", "Ready to check"], ["all", "All"],
+    ["needs-sam", "Waiting on a ruling"], ["ready", "Ready to check"], ["all", "All"],
     ["connections", "Connections"], ["later", "Later"], ["history", "History"]
   ];
   var QUEUE_STALE_HOURS = 48;   /* the review file is rebuilt nightly; two days without a rebuild reads stale */
@@ -6035,7 +6035,7 @@
           queueEntry(queueBatchSize(), "Another look cards in your next batch, six at most.", "Start", state.sw.data ? queueGoBatch : null),
           queueEntry(have ? stepCount(CONFLICT) : null, "saved titles that disagree with one a person approved.", "Decide them", have ? function () { cmGo("conflict"); } : null),
           queueEntry(have ? stepCount("Two issuers") : null, "titles with two issuers whose roles the sources do not settle.", "Review them", have ? function () { queueGoReview("Two issuers"); } : null),
-          queueEntry(calls, calls === 1 ? "decision about the reference waits on " + DECIDER + "." : "decisions about the reference wait on " + DECIDER + ".", "Read them", Q ? function () { cmGo("progress"); } : null)
+          queueEntry(calls, calls === 1 ? "decision about the reference waits on a ruling." : "decisions about the reference wait on a ruling.", "Read them", Q ? function () { cmGo("progress"); } : null)
         ] };
     }
     if (lens === "ready") {

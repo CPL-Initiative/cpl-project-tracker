@@ -84,11 +84,11 @@ const PIN22 = [["Santa Rosa Junior College", "santa_rosa_junior"], ["Santa Barba
     && +parts[2] + +parts[3] + +parts[4] === LG.count), live && [live.n, LG.count, live.metric]);
   const lines = it ? it.prompt.split("\n") : [];
   /* Changed with the drop-when-ruled PR: the 22 ruled colleges leave Sam's list, so the prompt is the sweep note (it
-     opened "COBI, lightning round" with "Sam acted on this" and "Start with: No new card" before). */
+     opened "COBI, lightning round" with "Acted on this" and "Start with: No new card" before). */
   check("(R2) ⭐ the prompt is a sweep note for the Courses bot, never a lightning round", /^COBI Courses bot, sweep: Course outlines \(COR\)/.test(lines[0] || "")
     && !/lightning round/i.test(it.prompt) && !/job \d+ of \d+/.test(it.prompt), lines[0]);
   check("(R2) the prompt carries the metric", lines.indexOf("Metric: " + want + ".") >= 0, lines);
-  check("(R2) ⭐ the prompt names Sam's latest act, the owner and the recheck date", lines.some((l) => /^Sam acted on this [A-Z][a-z]{2} \d{1,2}, \d{4}: /.test(l))
+  check("(R2) ⭐ the prompt names Sam's latest act, the owner and the recheck date", lines.some((l) => /^Acted on this [A-Z][a-z]{2} \d{1,2}, \d{4}: /.test(l))
     && lines.indexOf("Owner: COBI. Recheck Dec 9, 2026.") >= 0, lines);
   check("(R3) ⭐ a ruling job with nothing awaiting Sam carries a sweep prompt, unnumbered", it && it.needs_sam.ruling === true && it.needs_sam.awaiting === false && it.needs_sam.why
     && /^COBI Courses bot, sweep: on CPL Commons \(Collect\), under COBI is working on: Course outlines \(COR\)/.test(it.sweep_prompt || ""), it && [it.needs_sam, it.sweep_prompt && it.sweep_prompt.split("\n")[0]]);
@@ -239,7 +239,7 @@ const PIN22 = [["Santa Rosa Junior College", "santa_rosa_junior"], ["Santa Barba
   const lead = PD.querySelector(".cmf-cobi-lead"), crow = PD.querySelector('#cmf-cobi-list > li[data-job="cor"]');
   check("(D7) ⭐ expanded, the first line says nothing here waits on Sam", lead && lead.textContent === "Nothing here waits on you. A job comes back to your list as soon as something new needs your ruling.", lead && lead.textContent);
   const rowText = crow && crow.querySelector(".cmf-cobi-row").textContent;
-  check("(D7) ⭐ the row reads in Clarity's words", /^Course outlines \(COR\): no source found yet\. 22 colleges, all ruled; COBI keeps hunting\. Owner: COBI\. Recheck Dec 9, 2026\. Sam acted on this [A-Z][a-z]{2} \d{1,2}, 2026\.$/.test(rowText || ""), rowText);
+  check("(D7) ⭐ the row reads in Clarity's words", /^Course outlines \(COR\): no source found yet\. 22 colleges, all ruled; COBI keeps hunting\. Owner: COBI\. Recheck Dec 9, 2026\. Acted on this [A-Z][a-z]{2} \d{1,2}, 2026\.$/.test(rowText || ""), rowText);
   check("(D7) the row names its owner and recheck date as data", crow && crow.getAttribute("data-owner") === "COBI" && crow.getAttribute("data-recheck") === "2026-12-09");
   const links = crow ? Array.from(crow.querySelectorAll(".cmf-cobi-row a")) : [];
   check("(D7) the job name is the row's one link", links.length === 1 && links[0].textContent === "Course outlines (COR): no source found yet");

@@ -70,13 +70,14 @@
   }
 
   // The HTML for one filled hook: a "Latest Update" badge + body + a meta line
-  // ("<author> · <date> (<rel>)"). Body is escaped (item_updates is reviewer-
-  // written, but treat as untrusted).
+  // ("<date> · <rel>"). Body is escaped (item_updates is reviewer-written, but
+  // treat as untrusted). The author is never shown: the column holds a staff
+  // email, no public author-to-role map exists (team_members reads need sign-in),
+  // and the line reads the same for every viewer (S809, 2026-12-14).
   function blockHtml(u) {
     var when = fmtDate(u.created_at);
     var rel = relTime(u.created_at);
     var meta = [];
-    if (u.author) meta.push(escapeHtml(u.author));
     if (when) meta.push(when + (rel ? " · " + rel : ""));
     if (u.edited_at) meta.push("edited");
     return (
@@ -140,7 +141,7 @@
   function fetchUpdates() {
     return fetch(
       SUPABASE_URL +
-        "/rest/v1/item_updates?select=id,item_type,item_id,body,author,created_at,edited_at&order=created_at.desc",
+        "/rest/v1/item_updates?select=id,item_type,item_id,body,created_at,edited_at&order=created_at.desc",
       { headers: { apikey: SUPABASE_ANON } }
     )
       .then(function (r) { return r.ok ? r.json() : []; })

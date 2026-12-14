@@ -337,14 +337,14 @@
   function refreshCalls() {
     var root = document.getElementById(ROOT_ID), Q = state.progress && state.progress.queue;
     if (!root || !Q || !Array.isArray(Q.calls)) return;
-    var who = Q.decider || "Sam";
+    var who = "a ruling";   /* never a person's name: Q.decider is not rendered */
     Array.prototype.forEach.call(root.querySelectorAll("[data-call]"), function (card) {
       var c = Q.calls[Number(card.getAttribute("data-call"))];
       if (!c) return;
       var done = callAnswered(c), label = card.querySelector(".prh-sec-label");
       card.classList.toggle("prh-pg-answered", done);
       card.classList.toggle("prh-pg-call", !done);
-      if (label) { label.textContent = ""; if (done) label.appendChild(doneMark()); label.appendChild(document.createTextNode(done ? "Answered" : "Needs " + who + "'s call")); }
+      if (label) { label.textContent = ""; if (done) label.appendChild(doneMark()); label.appendChild(document.createTextNode(done ? "Answered" : "Waiting on a ruling")); }
       Array.prototype.forEach.call(card.querySelectorAll(".prh-callrec[data-key]"), function (d) {
         var k = d.getAttribute("data-key").split("|");
         d.classList.toggle("prh-answered", refAnswered({ college: k[0], control_number: k.slice(1).join("|") }));
@@ -2750,7 +2750,7 @@
     var procList = procs.map(function (r) { return short(r.college) + (r.procedure.v != null ? " v" + r.procedure.v : ""); });
     var x = {
       R: R, P: P1, A: A, B: B, Q: Q, active: G.active == null ? null : G.active, errors: G.errors || {}, now: now,
-      decider: (Q && Q.decider) || "Sam",
+      decider: "a ruling",   /* never a person's name, the same words for every viewer */
       withUrl: R.filter(function (r) { return r.catalog_url; }).length,
       currentYear: R.filter(function (r) { return r.catalog_year === CURRENT_YEAR; }).length,
       censusDay: dayOf(latest(R.map(function (r) { return r.census_checked_at; }))),
@@ -2920,7 +2920,7 @@
     ].filter(function (i) { return i.n == null || i.n > 0; });
     open.forEach(function (c) {
       var i = calls.indexOf(c);
-      items.push({ n: 1, words: "decision for " + x.decider + ": " + (c.title || "an open call") + ".",
+      items.push({ n: 1, words: "decision waiting on a ruling: " + (c.title || "an open call") + ".",
         action: c.link && /^https:\/\//.test(c.link) ? { words: "Open the decision sheet", href: c.link }
           : { words: "Answer it", go: function () { goToCall(i); } } });
     });
@@ -2936,8 +2936,8 @@
         sheet ? { words: "Decision record", href: sheet.link } : null].filter(Boolean),
       progress: { n: x.complete, of: x.active, short: "complete", words: "active programs harvested complete",
         recently: [recently, within].filter(Boolean).join(" "),
-        calls: Q ? (open.length ? (open.length === 1 ? "One decision waits on " : fmt(open.length) + " decisions wait on ") + x.decider + "."
-          : "No decisions wait on " + x.decider + ".") : "",
+        calls: Q ? (open.length ? (open.length === 1 ? "One decision waits on a ruling." : fmt(open.length) + " decisions wait on a ruling.")
+          : "No decisions wait on a ruling.") : "",
         error: (x.errors && x.errors.active) || null },
       attention: { items: items, empty: "Nothing in the harvest waits on a person.",
         next: Q && Q.next_step && Q.next_step.title ? Q.next_step.title + (Q.next_step.text ? ". " + Q.next_step.text : "") : "" },
@@ -2999,15 +2999,15 @@
     });
     return { calls: calls.length, open: open, first: first < 0 ? 0 : first };
   }
-  function todoLabel(t, who) {
-    return t.open ? who + "'s to-dos (" + t.open + ")" : who + "'s to-dos: all answered";
+  function todoLabel(t) {
+    return t.open ? "To-dos (" + t.open + ")" : "To-dos: all answered";
   }
   function todoLine() {
     var G = state.progress, Q = G && G.queue;
     if (!Q || !Array.isArray(Q.calls) || !Q.calls.length) return null;
-    var who = Q.decider || "Sam", t = todoCount(Q);
+    var t = todoCount(Q);
     var go = el("button", { cls: "prh-todo-go" + (t.open ? "" : " prh-todo-clear"), id: "prh-todo-go", type: "button",
-      text: todoLabel(t, who) });
+      text: todoLabel(t) });
     go.addEventListener("click", goToTodos);
     return el("p", { cls: "prh-todo" }, [go,
       el("span", { cls: "prh-todo-what", text: "The calls on the Progress view and the records they name" })]);
@@ -3016,7 +3016,7 @@
     var go = document.getElementById("prh-todo-go"), Q = state.progress && state.progress.queue;
     if (!go || !Q) return;
     var t = todoCount(Q);
-    go.textContent = todoLabel(t, Q.decider || "Sam");
+    go.textContent = todoLabel(t);
     go.className = "prh-todo-go" + (t.open ? "" : " prh-todo-clear");
   }
   function goToTodos() {

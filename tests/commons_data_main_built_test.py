@@ -150,17 +150,21 @@ EXHIBIT_FILES = ["kb/exhibits_review.json", "kb/exhibits_review_courses.json", "
                  "kb/reference/issuer_review_groups.json", "kb/exhibit_cert_links.json",
                  "kb/exhibit_side_by_side.json", "kb/side_by_side.json"]
 # The Exhibits add is written out path by path so tests/pages_allowlist.test.js can check each is decided.
-adds = re.findall(r"git add[^\n]*", script)
+adds = re.findall(r"git add[^\n]*", script)  # "git add $staged" re-stages only what the rebuild staged (the names scrub, S809)
 check("stages the Commons files the cards read, and nothing else",
       sorted(adds) == sorted(["git add -A kb/status/commons_data_programs", "git add kb/status/collect_hunts.json",
                               "git add kb/status/commons_data.json", "git add kb/status/priority_items.json",
                               "git add kb/status/local_subject_titles.json", "git add kb/status/held_subject_codes.json",
-                              "git add " + " ".join(EXHIBIT_FILES), "git add kb/status/commons.json",
+                              "git add " + " ".join(EXHIBIT_FILES), "git add kb/status/commons.json", "git add $staged",
                               "git add kb/reference/rulings_waiting.json",
                               "git add kb/reference/outline_reads_on_branches.json"]), adds)
 ex = re.search(r'EXHIBITS="([^"]*)"', script)
 check("the Exhibits group stages its review files, the credential catalog, the cert links and the side by side",
       ex is not None and ex.group(1).split() == EXHIBIT_FILES, ex and ex.group(1))
+seg = script[script.find("public_pages_no_names_test.py --scrub"):script.find("git diff --cached --quiet")]
+check("the names scrub runs on the rebuilt status files after the last builder and before the commit, and never stops the job (S809)",
+      script.find("node scripts/build_priority_items.js") < script.find("python3 tests/public_pages_no_names_test.py --scrub $staged")
+      < script.find("git diff --cached --quiet") and "exit 1" not in seg and "git add $staged" in seg and "git diff --cached --name-only -- 'kb/status/*.json'" in script, seg)
 order = ["python3 scripts/close_job_rulings.py", "python3 kb/_build_local_subject_titles.py --if-changed", "python3 kb/_held_subject_codes.py --if-changed",
          "if exhibits; then", "python3 kb/_build_commons_data_status.py --quiet", "python3 kb/_collect_hunts.py ||",
          "python3 kb/_build_commons_status.py --out kb/status/commons.json --if-changed --quiet",
@@ -303,6 +307,8 @@ def scratch():
     write(seed, "kb/_collect_hunts.py", HUNTS)
     for rel, body in STAND_INS.items():
         write(seed, rel, body)
+    # The real names check (S809): the job runs it on the rebuilt status files before its commit.
+    write(seed, "tests/public_pages_no_names_test.py", open(os.path.join(REPO, "tests/public_pages_no_names_test.py"), encoding="utf-8").read())
     write(seed, "src/a.txt", "a1\n")
     for rel in SEED_ORDER:
         subprocess.run([sys.executable, rel], cwd=seed, check=True)

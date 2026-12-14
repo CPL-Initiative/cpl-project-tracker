@@ -5306,7 +5306,7 @@ window.CPL_PATHWAYS_ROEP = {
      "url": null,
      "checked_run": "program-sequence-ppm run 37197332656",
      "status": "refused",
-     "text": "Miramar's Program Pathways Mapper, linked from sdmiramar.edu/program-mapper, answered all seven of the reader's requests 403 Forbidden on 2026-10-04 (sequence run 37197332656), and the 17 other mapper hosts probed that day did the same: the refusal is the mapper service's. The pilot's sequence for Fire Technology A.S. (05100) is not yet read. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened (Sam, open-asks sheet 29 card 3, 2026-10-04)."
+     "text": "Miramar's Program Pathways Mapper, linked from sdmiramar.edu/program-mapper, answered all seven of the reader's requests 403 Forbidden on 2026-10-04 (sequence run 37197332656), and the 17 other mapper hosts probed that day did the same: the refusal is the mapper service's. The pilot's sequence for Fire Technology A.S. (05100) is not yet read. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened."
     },
     "checks": {
      "checked": true,
@@ -6225,7 +6225,7 @@ window.CPL_PATHWAYS_ROEP = {
      "url": null,
      "checked_run": "program-sequence-ppm run 37197332656",
      "status": "refused",
-     "text": "Miramar's Program Pathways Mapper, linked from sdmiramar.edu/program-mapper, answered all seven of the reader's requests 403 Forbidden on 2026-10-04 (sequence run 37197332656), and the 17 other mapper hosts probed that day did the same: the refusal is the mapper service's. The pilot's sequence for Fire Technology A.S. (05100) is not yet read. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened (Sam, open-asks sheet 29 card 3, 2026-10-04)."
+     "text": "Miramar's Program Pathways Mapper, linked from sdmiramar.edu/program-mapper, answered all seven of the reader's requests 403 Forbidden on 2026-10-04 (sequence run 37197332656), and the 17 other mapper hosts probed that day did the same: the refusal is the mapper service's. The pilot's sequence for Fire Technology A.S. (05100) is not yet read. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened."
     },
     "checks": {
      "checked": true,
@@ -7796,7 +7796,7 @@ window.CPL_PATHWAYS_ROEP = {
      "url": null,
      "checked_run": "program-sequence-ppm run 37197332656",
      "status": "refused",
-     "text": "Miramar's Program Pathways Mapper, linked from sdmiramar.edu/program-mapper, answered all seven of the reader's requests 403 Forbidden on 2026-10-04 (sequence run 37197332656), and the 17 other mapper hosts probed that day did the same: the refusal is the mapper service's. The pilot's sequence for Fire Technology A.S. (05100) is not yet read. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened (Sam, open-asks sheet 29 card 3, 2026-10-04)."
+     "text": "Miramar's Program Pathways Mapper, linked from sdmiramar.edu/program-mapper, answered all seven of the reader's requests 403 Forbidden on 2026-10-04 (sequence run 37197332656), and the 17 other mapper hosts probed that day did the same: the refusal is the mapper service's. The pilot's sequence for Fire Technology A.S. (05100) is not yet read. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened."
     },
     "checks": {
      "checked": true,
@@ -8343,7 +8343,7 @@ window.CPL_PATHWAYS_ROEP = {
      "url": null,
      "checked_run": "program-sequence-ppm run 37197332656",
      "status": "refused",
-     "text": "Miramar's Program Pathways Mapper, linked from sdmiramar.edu/program-mapper, answered all seven of the reader's requests 403 Forbidden on 2026-10-04 (sequence run 37197332656), and the 17 other mapper hosts probed that day did the same: the refusal is the mapper service's. The pilot's sequence for Fire Technology A.S. (05100) is not yet read. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened (Sam, open-asks sheet 29 card 3, 2026-10-04)."
+     "text": "Miramar's Program Pathways Mapper, linked from sdmiramar.edu/program-mapper, answered all seven of the reader's requests 403 Forbidden on 2026-10-04 (sequence run 37197332656), and the 17 other mapper hosts probed that day did the same: the refusal is the mapper service's. The pilot's sequence for Fire Technology A.S. (05100) is not yet read. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog, and asks this host's front page once a run whether it has opened."
     },
     "checks": {
      "checked": true,
@@ -18098,7 +18098,7 @@ window.CPL_PATHWAYS_ROEP = {
      "url": "https://www.wlac.edu/academics/pathways/program-mapper",
      "checked_run": "college-page-read run 37799874023",
      "status": "refused",
-     "text": "programmap.wlac.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-08 (one load, S344), as every Program Mapper host read so far has: the refusal is the mapper service's. The college's own Program Mapper page says each degree shows a planned sequence of required and elective classes. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog (Sam, open-asks sheet 29 card 3, 2026-10-04)."
+     "text": "programmap.wlac.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-08 (one load, S344), as every Program Mapper host read so far has: the refusal is the mapper service's. The college's own Program Mapper page says each degree shows a planned sequence of required and elective classes. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog."
     },
     "checks": {
      "checked": true,
@@ -19159,7 +19159,7 @@ window.CPL_PATHWAYS_ROEP = {
      "url": "https://www.wlac.edu/academics/pathways/program-mapper",
      "checked_run": "college-page-read run 37799874023",
      "status": "refused",
-     "text": "programmap.wlac.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-08 (one load, S344), as every Program Mapper host read so far has: the refusal is the mapper service's. The college's own Program Mapper page says each degree shows a planned sequence of required and elective classes. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog (Sam, open-asks sheet 29 card 3, 2026-10-04)."
+     "text": "programmap.wlac.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-08 (one load, S344), as every Program Mapper host read so far has: the refusal is the mapper service's. The college's own Program Mapper page says each degree shows a planned sequence of required and elective classes. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog."
     },
     "checks": {
      "checked": true,
@@ -19954,7 +19954,7 @@ window.CPL_PATHWAYS_ROEP = {
      "url": "https://www.wlac.edu/academics/pathways/program-mapper",
      "checked_run": "college-page-read run 37799874023",
      "status": "refused",
-     "text": "programmap.wlac.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-08 (one load, S344), as every Program Mapper host read so far has: the refusal is the mapper service's. The college's own Program Mapper page says each degree shows a planned sequence of required and elective classes. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog (Sam, open-asks sheet 29 card 3, 2026-10-04)."
+     "text": "programmap.wlac.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-08 (one load, S344), as every Program Mapper host read so far has: the refusal is the mapper service's. The college's own Program Mapper page says each degree shows a planned sequence of required and elective classes. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog."
     },
     "checks": {
      "checked": true,
@@ -20139,7 +20139,7 @@ window.CPL_PATHWAYS_ROEP = {
      "url": "https://www.wlac.edu/academics/pathways/program-mapper",
      "checked_run": "college-page-read run 37799874023",
      "status": "refused",
-     "text": "programmap.wlac.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-08 (one load, S344), as every Program Mapper host read so far has: the refusal is the mapper service's. The college's own Program Mapper page says each degree shows a planned sequence of required and elective classes. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog (Sam, open-asks sheet 29 card 3, 2026-10-04)."
+     "text": "programmap.wlac.edu answered 403 Forbidden to the CPL Initiative's reader on 2026-10-08 (one load, S344), as every Program Mapper host read so far has: the refusal is the mapper service's. The college's own Program Mapper page says each degree shows a planned sequence of required and elective classes. The reader keeps its name and never retries a refusal another way. It looks for the sequence on the college's own pages and in its catalog."
     },
     "checks": {
      "checked": true,

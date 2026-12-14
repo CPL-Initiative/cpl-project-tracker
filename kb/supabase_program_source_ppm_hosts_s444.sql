@@ -80,6 +80,6 @@ with v(college, host) as (values
 )
 update public.program_source_registry r
    set sequence_host = v.host,
-       sequence_note = 'Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools (supplied by Sam, 2026-10-21; recorded by S444 SkyBlueOak). Not yet asked: the reader asks this host''s front page once a run, keeps its name, and never retries a refusal another way (Sam, open-asks sheet 29 card 3, 2026-10-04).'
+       sequence_note = 'Listed as a Program Pathways Mapper member at programmapper.org/ppm-schools. Not yet asked: the reader asks this host''s front page once a run, keeps its name, and never retries a refusal another way.'
   from v
  where r.college = v.college and r.sequence_host is null and r.sequence_note is null;

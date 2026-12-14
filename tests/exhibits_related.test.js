@@ -194,7 +194,7 @@ function item(d, title) { return Array.from(panel(d).querySelectorAll(".exh-rel-
   tile.click(); await settle();
   const bcard = t.d.querySelector("section.exh-rb");
   check("the batch is one card, named for its issuer and count", bcard && txt(bcard.querySelector("h3")) === "ASE titles to rename (4)" && t.d.querySelectorAll("section.exh-rb").length === 1);
-  check("it says the format and Sam's words", /<Official cert name> \(ASE <code>\)/.test(txt(bcard)) && /Sam, 2026-11-11: “Use the cert's official name first/.test(txt(bcard)));
+  check("it says the format and the ruling's words, naming no one", /<Official cert name> \(ASE <code>\)/.test(txt(bcard)) && !/\bSam\b/.test(txt(bcard)) && /Ruling, 2026-11-11: “Use the cert's official name first/.test(txt(bcard)));
   check("it names the issuers that wait", /Waiting until this one is decided: CompTIA, AWS, NCCER\./.test(txt(t.d.getElementById("exhibits-root"))));
   const heads = Array.from(bcard.querySelectorAll("thead th")).map(txt);
   check("the table has a header cell for every column, each scoped", heads.join("|") === "Current title|Proposed title|Local titles|Colleges|Students|Decision"
@@ -352,7 +352,7 @@ function item(d, title) { return Array.from(panel(d).querySelectorAll(".exh-rel-
   t.M.render(); await settle();
   const notes = t.d.querySelector(".exh-rule-notes");
   check("the Rules view shows the ruling and the rule's notes, the three paths numbered",
-    notes && notes.querySelectorAll("ol li").length === 3 && /Sam, 2026-11-11: “official name first”/.test(txt(t.d.getElementById("exhibits-root"))));
+    notes && notes.querySelectorAll("ol li").length === 3 && /Ruling, 2026-11-11: “official name first”/.test(txt(t.d.getElementById("exhibits-root"))));
   t = load({ signedIn: true });
   await t.M.boot(); await settle();
   t.d.querySelectorAll(".exh-step")[5] && stepTile(t.d, "Another look").click(); await settle();

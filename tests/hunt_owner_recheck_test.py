@@ -144,7 +144,8 @@ check("(4) each row carries both counts with their sources; the no-page-found co
 check("(6) no hunt row or folded seed names Sky as its owner (built and as written)",
       not any(re.search(r"\bSky\b", str(o)) for d in (rows, written["rows"]) for r in d
               for o in [r.get("owner")] + [a.get("owner") for a in r.get("also") or []]))
-check("(6) the owner shown for a seed that says Sky is COBI", H.shown_owner("Sky, as Sam's eLumen delegate") == "COBI, as Sam's eLumen delegate")
+check("(6) the owner shown for a seed that says Sky is COBI, and a person's name reads as the role",
+      H.shown_owner("Sky, as Sam's eLumen delegate") == "COBI, as the CPL curator's eLumen delegate", H.shown_owner("Sky, as Sam's eLumen delegate"))
 
 # (5) the Commons' named waiting rows.
 CS = load("build_commons_status", "kb/_build_commons_status.py")
@@ -157,8 +158,8 @@ src = open(os.path.join(ROOT, "kb", "_build_commons_status.py"), encoding="utf-8
 for words in ("old titles no MAP exhibit uses any more", "credentials with no Common SUBJ"):
     i = src.index('"words": "' + words)
     block = src[i:src.index("},", i)]
-    check("(5) the '%s' row names Sam as owner and carries recheck_on" % words,
-          '"owner": "Sam (' in block and '"recheck_on": RECHECK_DEFAULT' in block, block[:200])
+    check("(5) the '%s' row names the CPL curator (a role, never a person) as owner and carries recheck_on" % words,
+          '"owner": CURATOR + " (' in block and '"owner": "Sam' not in block and '"recheck_on": RECHECK_DEFAULT' in block, block[:200])
 
 # (7) COBIx on #4472: a found, unloaded source waits on a load PR no schedule opens, so its row never carries a
 # passed recheck without a cause, and a census-dated row says its date is the census's.

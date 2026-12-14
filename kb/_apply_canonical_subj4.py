@@ -52,6 +52,34 @@ FIELD_NOTES = "canonical_subj4_notes"
 SUBJ4_RE = re.compile(r"^[A-Z]{4}$")
 
 
+# No person's name in a note the Commons renders (S809, 2026-12-14): a ruling's maker reads as the ruling or the
+# curator's role. The same rules as neutralWords in canonical_subj4.js; applied on every sync, so a note written
+# with a name in kb_curation lands clean in the seed.
+_NEUTRAL_RULES = [
+    (re.compile(r"\(Sam, (\d{4}-\d{2}-\d{2}) rulings"), r"(\1 rulings"),
+    (re.compile(r"\(Sam, "), "(ruling, "),
+    (re.compile(r"\bSam's (?=(?:Open Asks )?Sheet\b)"), ""),
+    (re.compile(r"\bSam, (?=(?:Open Asks )?Sheet\b)"), ""),
+    (re.compile(r"\bSam's (\d{4}-\d{2}-\d{2}) (ruling|word|steps?)\b"), r"the \1 \2"),
+    (re.compile(r"\bSam's (ruling|rulings|word|pick|steps?|cards?|call)\b"), r"the \1"),
+    (re.compile(r"\bwhat Sam rules\b"), "what the ruling says"),
+    (re.compile(r"\bon his (?=(?:Open Asks )?Sheet\b)"), "on "),
+    (re.compile(r"\bSam's\b"), "the CPL curator's"),
+    (re.compile(r"\bSam\b"), "the CPL curator"),
+]
+
+
+def neutral_note(text):
+    """A note with no person's name in it; None and "" pass through."""
+    if not text:
+        return text
+    out = str(text)
+    for rx, sub in _NEUTRAL_RULES:
+        out = rx.sub(sub, out)
+    # A rewritten name that opened a sentence opens it capitalized.
+    return re.sub(r"(^|[.!?]\s+)the\b", lambda m: m.group(1) + "The", out)
+
+
 def record_former(entry, discipline, new_code, at, by, note):
     """Keep the code a save replaces (Sam, 2026-11-23: "I don't anticipate that we would change the 4-character codes
     year to year...but it could happen so we might need a formerly XXXX and Title"). Appends {code, title, until, by,
@@ -134,7 +162,7 @@ def main():
             continue
         entry = disciplines[d]
         canon = rec.get(FIELD_CANON)
-        notes = rec.get(FIELD_NOTES)
+        notes = neutral_note(rec.get(FIELD_NOTES))
         if canon is not None:
             canon_norm = canon.strip().upper() if canon else None
             if canon_norm and not SUBJ4_RE.match(canon_norm):

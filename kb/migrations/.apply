@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-14_s808_held_titles_103.sql
-name=s808_held_titles_103
+file=kb/migrations/2026-12-14_s809_strip_name_attributions.sql
+name=s809_strip_name_attributions

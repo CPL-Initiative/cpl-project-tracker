@@ -686,7 +686,7 @@ def census(universe: list[dict], committed: dict, records: dict | None, registry
         "tab_only": {"cause": TAB_ONLY[0], "what": TAB_ONLY[1], "programs": len(tab_only),
                      "members": sorted(tab_only, key=lambda x: (x["college"], x["control_number"]))},
         "collected_with_gaps": {"what": "collected with its gaps named (checks.gaps) or with a confidence bar and its "
-                                        "flags (Sam, 2026-11-28: no hard gates), counted as collected",
+                                        "flags (ruling, 2026-11-28: no hard gates), counted as collected",
                                 "programs": len(collected),
                                 "by_gap": dict(collections.Counter(g for c in collected for g in c["gaps"])),
                                 "by_flag": dict(sorted(collections.Counter(
@@ -744,7 +744,7 @@ def census(universe: list[dict], committed: dict, records: dict | None, registry
         named = [g for g in labeled_all if g.get("college_named")]
         out["college_named_gaps"] = {
             "what": "named as a gap in the college's own file (named_gaps_*.json), with no live row: collected with the "
-                    "gap noted (Sam, 2026-11-28: no hard gates), its cause kept; no further read is owed",
+                    "gap noted (ruling, 2026-11-28: no hard gates), its cause kept; no further read is owed",
             "programs": len(named),
             "by_reason": dict(sorted(collections.Counter(g["college_named"] for g in named).items())),
             "by_cause": dict(sorted(collections.Counter(g["cause"] for g in named).items())),
@@ -808,7 +808,7 @@ def render_md(r: dict, when: str) -> str:
         L += ["Collected with a named gap, out of the gap: %d (%s)." % (r["collected_with_gaps"]["programs"], ", ".join(
             "%s %d" % kv for kv in sorted(r["collected_with_gaps"]["by_gap"].items()))), ""]
         if r["collected_with_gaps"].get("by_flag"):
-            L += ["Their public flags (Sam, 2026-11-28: no hard gates; one record may carry several): %s." % ", ".join(
+            L += ["Their public flags (ruling, 2026-11-28: no hard gates; one record may carry several): %s." % ", ".join(
                 "%s %d" % kv for kv in sorted(r["collected_with_gaps"]["by_flag"].items())), ""]
     if r["outside_universe"]:
         L += ["Read by the harvest but outside the universe: " + ", ".join(

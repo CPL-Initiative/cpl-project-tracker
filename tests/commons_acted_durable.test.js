@@ -1,13 +1,13 @@
 // Sam's acts stay on the Commons once filed (Sam, 2026-12-03, 5:58 AM PT; his Dec 1 3:34 PM PT and Dec 2 3:20 and
-// 3:22 PM PT rulings, r-priority-list-marks-sam-2026-12-02): "Sam acted on this Mon D, YYYY" reads from durable records,
+// 3:22 PM PT rulings, r-priority-list-marks-sam-2026-12-02): "Acted on this Mon D, YYYY" reads from durable records,
 // not only from in-flight live reads, and a card carries it even when the job behind it has left the list.
 //
 // Booted over the REAL committed files, with no held-list fixture, so the gap that stayed green under
 // commons_ruled_marker.test.js's HELD_FIX fails here.
-//   (A1) ⭐ the doubt list item shows "Sam acted on this Dec 2, 2026" from kb/ccr_doubt.json settled (KINE M1656, M1806),
+//   (A1) ⭐ the doubt list item shows "Acted on this Dec 2, 2026" from kb/ccr_doubt.json settled (KINE M1656, M1806),
 //        with no live read needed; every earlier settled ruling sits in the collapsed "Earlier actions";
-//   (A2) ⭐ its Prompt Bot opens its acts with "Sam acted on this Dec 2, 2026" and asks only the next need;
-//   (A3) ⭐ the Subjects card shows "Sam acted on this Dec 1, 2026" from kb/reference/rulings_waiting.json, held job absent;
+//   (A2) ⭐ its Prompt Bot opens its acts with "Acted on this Dec 2, 2026" and asks only the next need;
+//   (A3) ⭐ the Subjects card shows "Acted on this Dec 1, 2026" from kb/reference/rulings_waiting.json, held job absent;
 //   (A4) ⭐ a held-exhibit-title save marks the exhibit item and the Exhibit titles card on its date;
 //   (A5) the general guard: every job or card a durable record names an act for renders the marker.
 // Run from repo root: `npm test` (or `node tests/commons_acted_durable.test.js`).
@@ -98,8 +98,8 @@ const cardActed = (x, k) => { const c = card(x, k); return c && c.querySelector(
     newest === "2026-12-02" && latest.join() === "KINE M1656,KINE M1806", newest + " " + latest.join());
   const dj = job(x, "doubt");
   const acted = dj && dj.querySelector(".cmf-job-acted");
-  check("(A1) ⭐ the doubt list item renders Sam acted on this Dec 2, 2026 from settled, with no live read",
-    acted && lead(acted).indexOf("Sam acted on this " + actDay(newest) + ":") === 0, dj ? lead(acted) || txt(dj) : "no doubt job");
+  check("(A1) ⭐ the doubt list item renders Acted on this Dec 2, 2026 from settled, with no live read",
+    acted && lead(acted).indexOf("Acted on this " + actDay(newest) + ":") === 0, dj ? lead(acted) || txt(dj) : "no doubt job");
   const more = acted && acted.querySelector("details.cmf-acted-more");
   const lis = more ? Array.from(more.querySelectorAll("li")).map(txt) : [];
   const earlier = settled.slice(1);
@@ -113,8 +113,8 @@ const cardActed = (x, k) => { const c = card(x, k); return c && c.querySelector(
   if (dj) { click(x, dj.querySelector(".cmf-job-pick")); await settle(); }
   const note = (x.d.getElementById("cmf-note") || {}).textContent || "";
   const lines = note.split("\n");
-  check("(A2) ⭐ the doubt job's Bot Prompt opens with Sam acted on this Dec 2, 2026 and asks only the next need",
-    /^COBI, lightning round: job \d+ of \d+/.test(lines[0]) && lines[1].indexOf("Sam acted on this " + actDay(newest) + ": ") === 0
+  check("(A2) ⭐ the doubt job's Bot Prompt opens with Acted on this Dec 2, 2026 and asks only the next need",
+    /^COBI, lightning round: job \d+ of \d+/.test(lines[0]) && lines[1].indexOf("Acted on this " + actDay(newest) + ": ") === 0
       && /\nJob: .*what is still open\./.test(note) && /\nNext need: Curate: needs action; Connect: waits on Curate\.\n/.test(note)
       && !/I can rule on:/.test(note), lines.slice(0, 3).join(" / "));
 
@@ -124,8 +124,8 @@ const cardActed = (x, k) => { const c = card(x, k); return c && c.querySelector(
   const wDates = waiting.map((e) => e.date).sort();
   check("(A3) the held job is off the list (the remaining held courses are shell titles a decision never routes)", !job(x, "held"));
   const sa = cardActed(x, "subjects");
-  check("(A3) ⭐ the Subjects card renders Sam acted on this Dec 1, 2026 from the " + waiting.length + " rulings_waiting.json entries",
-    waiting.length > 0 && sa && lead(sa).indexOf("Sam acted on this " + actDay(wDates[wDates.length - 1]) + ":") === 0
+  check("(A3) ⭐ the Subjects card renders Acted on this Dec 1, 2026 from the " + waiting.length + " rulings_waiting.json entries",
+    waiting.length > 0 && sa && lead(sa).indexOf("Acted on this " + actDay(wDates[wDates.length - 1]) + ":") === 0
       && sa.querySelectorAll("details.cmf-acted-more li").length === waiting.length - 1, sa ? lead(sa) : "no marker on the Subjects card");
   check("(A3) the statewide Accounting Replace is among the Subjects card's acts",
     (F.cardActs ? F.cardActs("subjects") : []).some((a) => /acct/i.test(a.what)), (F.cardActs ? F.cardActs("subjects") : []).length);
@@ -138,15 +138,15 @@ const cardActed = (x, k) => { const c = card(x, k); return c && c.querySelector(
     ((x.w.CPL_COMMONS_FRONT.cardActs ? x.w.CPL_COMMONS_FRONT.cardActs("exhibit") : [])).forEach((a) => { (byJob.exhibit = byJob.exhibit || []).push(a.date); });
     const bad = [];
     Object.keys(byJob).forEach((j) => {
-      const d = actDay(byJob[j].sort().pop()), want = "Sam acted on this " + d + ":";
+      const d = actDay(byJob[j].sort().pop()), want = "Acted on this " + d + ":";
       const li = job(x, j);
       if (li && lead(li.querySelector(".cmf-job-acted")).indexOf(want) !== 0) bad.push("job " + j + ": " + lead(li.querySelector(".cmf-job-acted")));
       const k = x.w.CPL_COMMONS_FRONT.JOB_CARD[j] || (x.w.CPL_COMMONS_FRONT.ACT_CARD || {})[j];
       if (!k) bad.push("job " + j + " has no card");
-      else if (card(x, k) && lead(cardActed(x, k)).indexOf("Sam acted on this ") !== 0) bad.push("card " + k + " has no marker for job " + j);
+      else if (card(x, k) && lead(cardActed(x, k)).indexOf("Acted on this ") !== 0) bad.push("card " + k + " has no marker for job " + j);
       else if (!card(x, k) && k.indexOf("bar/") !== 0) bad.push("card " + k + " is not on the page");
     });
-    check("(A5) ⭐ " + label + ": every job and card a durable record names an act for renders Sam acted on this Mon D, YYYY", !bad.length, bad.join(" | "));
+    check("(A5) ⭐ " + label + ": every job and card a durable record names an act for renders Acted on this Mon D, YYYY", !bad.length, bad.join(" | "));
   }
   guard(x, "the committed files");
 
@@ -159,10 +159,10 @@ const cardActed = (x, k) => { const c = card(x, k); return c && c.querySelector(
     await x.M.boot(); await settle();
     const ej = job(x, "exhibit"), ec = cardActed(x, "exhibit");
     check("(A4) ⭐ a held exhibit title saved Dec 3, 2026 marks its list item and the Exhibit titles card",
-      (!ej || /^Sam acted on this [A-Z][a-z]{2} \d{1,2}, \d{4}:/.test(lead(ej.querySelector(".cmf-job-acted"))))
+      (!ej || /^Acted on this [A-Z][a-z]{2} \d{1,2}, \d{4}:/.test(lead(ej.querySelector(".cmf-job-acted"))))
         /* A row on the card and the card lead with the card's newest act; since the nosubj rulings (Dec 4 and 5) sit on the same card, the save is one of its
            acts rather than always the newest. */
-        && /^Sam acted on this [A-Z][a-z]{2} \d{1,2}, \d{4}:/.test(lead(ec))
+        && /^Acted on this [A-Z][a-z]{2} \d{1,2}, \d{4}:/.test(lead(ec))
         && x.w.CPL_COMMONS_FRONT.cardActs("exhibit").some((a) => a.date === "2026-12-03" && /^named /.test(a.what)), (ej ? lead(ej.querySelector(".cmf-job-acted")) : "no exhibit job") + " / " + lead(ec));
     guard(x, "with an exhibit save");
   }

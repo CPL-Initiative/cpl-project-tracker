@@ -2,7 +2,7 @@
   "schema": 1,
   "session": 808,
   "moniker": "SkyAvocet",
-  "run": "Sam's session",
+  "run": "a session",
   "decider": "Sam",
   "handoff": "docs/session_809_handoff.md",
   "calls": [
@@ -96,19 +96,19 @@
   "changes": [
     {
       "at": "2026-12-14T18:30:00Z",
-      "text": "Sam's session 808 loaded Sam's rulings on all 103 held exhibit titles (pull request 4794, migrate run 49359269163); a live read shows 103 rows. Pull request 4795 fixes the path that held them: 40 of the 103 would now settle to his title and none to another."
+      "text": "Session 808 loaded the rulings on all 103 held exhibit titles (pull request 4794, migrate run 49359269163); a live read shows 103 rows. Pull request 4795 fixes the path that held them: 40 of the 103 would now settle to his title and none to another."
     },
     {
       "at": "2026-12-13T17:51:00Z",
-      "text": "Sam's session 804 loaded the 29 credentials with no common subject live: 58 rows (29 subjects, 29 sources: CARP, CNST, DRAF, ENVS, HVAC), run 49142269160, with no row skipped."
+      "text": "Session 804 loaded the 29 credentials with no common subject live: 58 rows (29 subjects, 29 sources: CARP, CNST, DRAF, ENVS, HVAC), run 49142269160, with no row skipped."
     },
     {
       "at": "2026-12-13T16:20:00Z",
-      "text": "Sam's session 803: Sam's December 13 rulings for the 29 credentials with no common subject are being filed as nosubj_2026-12-13, with the course prefix fix that left them unplaced."
+      "text": "Session 803: the December 13 rulings for the 29 credentials with no common subject are being filed as nosubj_2026-12-13, with the course prefix fix that left them unplaced."
     },
     {
       "at": "2026-12-11T16:45:00Z",
-      "text": "Sam's session 794: Pull request 4597 writes the classifier's counts on every run, and 4598 carries Sam's December 10 Another look rulings; both are cleared and wait on their tests."
+      "text": "Session 794: Pull request 4597 writes the classifier's counts on every run, and 4598 carries the December 10 Another look rulings; both are cleared and wait on their tests."
     },
     {
       "at": "2026-12-09T08:05:00Z",
@@ -116,7 +116,7 @@
     },
     {
       "at": "2026-12-07T17:07:34Z",
-      "text": "Sam's emergency prep and sheet metal and plumbing filing merged (4304): 48 primary subject changes, nothing loaded yet. Its load waits for the Dec 7 filing (4299), which is cleared and waits on its test."
+      "text": "The emergency prep and sheet metal and plumbing filing merged (4304): 48 primary subject changes, nothing loaded yet. Its load waits for the Dec 7 filing (4299), which is cleared and waits on its test."
     },
     {
       "at": "2026-12-07T17:07:34Z",
@@ -124,11 +124,11 @@
     },
     {
       "at": "2026-12-07T14:13:34Z",
-      "text": "Sam's Dec 4 ASE title is applied (4295, run 47837175470): ASE Bundle: A6 or T6 + L3, through a plan that names the one saved value it overrules. 5 applied, 0 held, 677 already done; one credential key moved. The dashboard rebuild, run 47839433031, refreshes the credential reference file."
+      "text": "The Dec 4 ASE title is applied (4295, run 47837175470): ASE Bundle: A6 or T6 + L3, through a plan that names the one saved value it overrules. 5 applied, 0 held, 677 already done; one credential key moved. The dashboard rebuild, run 47839433031, refreshes the credential reference file."
     },
     {
       "at": "2026-12-07T00:41:06Z",
-      "text": "Sam's Dec 6 subject corrections are live (run 47723646383): 24 updates, 56 inserts and 3 pin inserts, one title already right and none skipped, so 83 titles and 166 rows. A live read shows the stored subject and its source on all 83. The receipt in kb/exhibit_subject_out/production undoes it in one run."
+      "text": "The Dec 6 subject corrections are live (run 47723646383): 24 updates, 56 inserts and 3 pin inserts, one title already right and none skipped, so 83 titles and 166 rows. A live read shows the stored subject and its source on all 83. The receipt in kb/exhibit_subject_out/production undoes it in one run."
     },
     {
       "at": "2026-12-05T03:44:00Z",
@@ -136,7 +136,7 @@
     },
     {
       "at": "2026-12-05T03:18:00Z",
-      "text": "Sam's 557 common exhibit title changes became one ruled plan (4206) and were applied: 555 renamed, 1 held for the ASE bundle title, 1 done through its Review card. One of 519 saved rows could not move because the new title already had one."
+      "text": "The 557 common exhibit title changes became one ruled plan (4206) and were applied: 555 renamed, 1 held for the ASE bundle title, 1 done through its Review card. One of 519 saved rows could not move because the new title already had one."
     },
     {
       "at": "2026-12-05T01:05:00Z",
@@ -148,11 +148,11 @@
     },
     {
       "at": "2026-12-04T17:03:00Z",
-      "text": "The nightly exhibit subject fill writes by default (4184), on Sam's ruling of Dec 4; 1,492 fill rows were live before its first run under the new default."
+      "text": "The nightly exhibit subject fill writes by default (4184), on the ruling of Dec 4; 1,492 fill rows were live before its first run under the new default."
     },
     {
       "at": "2026-11-18T23:44:00Z",
-      "text": "Opened for review: a Same subject list under each Exhibits Review card's related titles, on Sam's ask of Nov 18 (PR 3528)."
+      "text": "Opened for review: a Same subject list under each Exhibits Review card's related titles, on the ask of Nov 18 (PR 3528)."
     }
   ]
 }

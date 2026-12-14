@@ -248,7 +248,7 @@ function cellText(li, title) {
   check("a settled procedure with a count and one without both draw", /114 reading procedures/.test(cellText(req, "Settled procedures")) && /A misread is fixed/.test(cellText(req, "Settled procedures")));
   check("the calls cell lists the run log's call with its sheet link", /1 open/.test(cellText(req, "Decision Sheet Library")) && req.querySelector('.cmn-cell a[href="https://claude.ai/artifact/JmaUvTxUqqrL4aPaq2rizi"]'));
   check("a call answered on its sheet stays listed with his words and leaves the open count (Sam, 2026-10-21)",
-    /1 open/.test(cellText(req, "Decision Sheet Library")) && /Answered by Sam, 2026-10-21: Later: keep this on ice\./.test(cellText(req, "Decision Sheet Library")));
+    /1 open/.test(cellText(req, "Decision Sheet Library")) && /Answered, 2026-10-21: Later: keep this on ice\./.test(cellText(req, "Decision Sheet Library")));
   check("a sheet link opens in a new tab", req.querySelector('.cmn-cell a[href^="https://"]').getAttribute("target") === "_blank");
   // Sam, 2026-11-01: "Change the Decisions Waiting on Sam label to Decision Sheet Library and bold the label that notes how
   // many I have waiting on me and if it's 0, make the 0 green. add a label over all the completed sheets called Completed
@@ -259,7 +259,7 @@ function cellText(li, title) {
   const doneH = lib.querySelector(".cmn-done-h"), doneLi = lib.querySelectorAll(".cmn-done li");
   check("⭐ answered sheets sit under Completed Decision Sheets, one line each that opens", !!doneH && txt(doneH) === "Completed Decision Sheets"
     && doneLi.length === 1 && !!doneLi[0].querySelector("details > summary .cmn-done-line")
-    && /The second reader .* · Answered by Sam, 2026-10-21: Later: keep this on ice\./.test(txt(doneLi[0].querySelector("summary")))
+    && /The second reader .* · Answered, 2026-10-21: Later: keep this on ice\./.test(txt(doneLi[0].querySelector("summary")))
     && !!doneLi[0].querySelector('details a[href="https://claude.ai/artifact/RmbXT7Ay2955zcpg1hfHzu"]'));
   check("an open call stays listed in full above, outside Completed Decision Sheets",
     !!lib.querySelector('ul:not(.cmn-done) a[href="https://claude.ai/artifact/JmaUvTxUqqrL4aPaq2rizi"]') && !lib.querySelector("ul:not(.cmn-done) details"));

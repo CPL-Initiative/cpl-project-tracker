@@ -64,14 +64,14 @@ NIGHTLY = 1                 # a read fault or a hunt flag is rechecked by the ne
 # kb/reference/college_collection_paths.json (PATH_OWNER, by path_state), else the source hunt.
 OWNER = {"outline_source": "COBI (the source hunt)", "outline_source_found": "COBI (load PR)", "outline_reread": "COBI (the source hunt)",
          "outline_verdict": "COBI (the source hunt)", "outline_read_fault": "COBI (reader fix)",
-         "outline_no_gain": "COBI (the source hunt)", "outline_trial_quiet": "COBI (reader fix)", "outline_trial_blocked": "Sam's lightning round", "outline_by_hand": "Sam's lightning round",
+         "outline_no_gain": "COBI (the source hunt)", "outline_trial_quiet": "COBI (reader fix)", "outline_trial_blocked": "The CPL curator's lightning round", "outline_by_hand": "The CPL curator's lightning round",
          "outline_index": "COBI (the nightly SLO read)"}
 PATHS = os.path.join("kb", "reference", "college_collection_paths.json")
 PATH_OWNER = {"route_found_not_built": "COBI (build the reader for the route found)",
               "route_known_never_run": "COBI (run the known route)",
               "read_not_loaded": "COBI (load PR)", "handover_not_loaded": "COBI (load PR)",
               "blocked": "COBI (the source hunt: the site blocks our reader)",
-              "sam_hunting": "Sam (hunting a source)",
+              "sam_hunting": "CPL curator (hunting a source)",
               "none_found": "COBI (the source hunt: nothing public found yet)"}
 
 
@@ -88,10 +88,33 @@ def path_states(root):
 ACTIONS = ["Paste a URL", "Name a contact", "Needs a sign-in", "No source"]
 
 
+# A rendered owner names a role, never a person (2026-12-14: public pages show no one's name in an attribution; the
+# words are the same for every viewer). Applied in order; the last line catches any other mention.
+PERSON_OWNER = [
+    (r"^Malone Dunlavy\b", "The MAP team"),
+    (r"\bMAP / Pedro\b", "MAP"),
+    (r"\bSam/COBIx\b", "the CPL curator or COBIx"),
+    (r"^Sam's\b", "The CPL curator's"),
+    (r"\bSam's\b", "the CPL curator's"),
+    (r"^Sam\b(?= \(|$)", "CPL curator"),
+    (r"\bSam (rules|picked|has)\b", r"a curator \1"),
+    (r"\bSam\b", "the CPL curator"),
+]
+
+
+def neutral_owner(owner):
+    """An owner with every person's name replaced by the role that does the work."""
+    s = str(owner or "")
+    for a, b in PERSON_OWNER:
+        s = re.sub(a, b, s)
+    return s
+
+
 def shown_owner(owner):
     """The owner as a page shows it: "Sky" is an internal name, so a rendered owner says COBI (CLAUDE.md naming;
-    COBIx approved "COBI" as the page owner, 2026-12-02, S764). Ids, lanes and handoffs keep Sky."""
-    return re.sub(r"\bSky\b", "COBI", str(owner or "")) or "COBI"
+    COBIx approved "COBI" as the page owner, 2026-12-02, S764). Ids, lanes and handoffs keep Sky. A person's name
+    reads as the role (neutral_owner)."""
+    return neutral_owner(re.sub(r"\bSky\b", "COBI", str(owner or ""))) or "COBI"
 
 
 def _scheduler():
@@ -557,7 +580,7 @@ def build(root=ROOT):
         k["rows"] += 1
         k["frees"] += x["frees"]["n"]
     return {"_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the "
-                     "date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and "
+                     "date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and "
                      "4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
             "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck "
                      "date is %d days after the reason was recorded; a row with no recorded date says so." % RECHECK_DAYS,

@@ -77,6 +77,8 @@ ISO = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?Z$")
 DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 # Outward-ish text on a COBI view: plain words (CLAUDE.md, presentation rules).
 GLYPH = re.compile("[←-⇿☀-➿⬀-⯿\U0001f300-\U0001faff]")
+# A rendered run-log field names no person (2026-12-14: public pages show what was ruled and when, never who).
+PERSON = re.compile(r"\bSam\b")
 
 
 def part_ids(src=None):
@@ -106,6 +108,8 @@ def faults(q, root=ROOT, parts=None):
             out.append(where + " carries a glyph; use words")
         if "**" in v or re.match(r"^\s*[-*•]\s", v):
             out.append(where + " carries markdown; the view shows plain text")
+        if where != "decider" and not where.endswith(".by") and PERSON.search(v):
+            out.append(where + " names a person; a public page says what was ruled and when, never who (Acted on, ruling, a curator)")
 
     if not isinstance(q, dict):
         return ["the file must hold one JSON object"]
