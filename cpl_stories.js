@@ -67,12 +67,13 @@
   var COLS = ["story_key", "display_name", "college", "path", "units", "units_label", "units_note", "headline", "short_story",
     "story", "full_story", "quote", "agency", "issuer", "transfer", "include_credential", "rating", "status", "status_why",
     "look", "consent", "consent_date", "release", "release_how", "photo_path", "photo_url", "original_path", "frame", "web", "source",
-    "photos", "show_logo"];
-  // S802's two columns: sent only when the loaded rows carry them, so the tab can ship before the migration applies.
-  var LATE_COLS = ["photos", "show_logo"];
+    "photos", "show_logo", "display_order"];
+  // S802's two columns and S809's display_order: sent only when the loaded rows carry them, so the tab can ship before
+  // the migration applies.
+  var LATE_COLS = ["photos", "show_logo", "display_order"];
   // The fields whose change makes a published story a draft again (the mock's rule): the words and the picture, not
   // the bookkeeping.
-  var META = ["status", "status_why", "rating", "consent", "consent_date", "release", "release_how", "look", "source", "photos"];
+  var META = ["status", "status_why", "rating", "consent", "consent_date", "release", "release_how", "look", "source", "photos", "display_order"];
   var STATUSES = ["Published", "Draft", "Needs a look", "Waiting on permission", "Hidden"];
   var CONSENTS = [["Not recorded", "Not recorded"], ["Asked", "Asked, waiting"], ["Given", "Agreed"], ["Declined", "Declined"], ["Withdrawn", "Withdrawn"]];
   var RELS = [["name", "Name as shown"], ["photo", "Photo"], ["story", "Story and words"], ["video", "Video or audio"]];
@@ -205,7 +206,10 @@
     errs: {}, msg: "", msgErr: false, busy: false, preview: "hero", mail: false, copied: "",
     pending: null, addOpen: false, arriveKey: null, photos: {}, panelW: null, lookNew: "",
     sort: null, college: "", q: "", has: { photos: false, show_logo: false }, failed: {}, sharpOpen: false,
-    logos: {}, deck: null, pvWidth: "desktop", pub: null, pubLoading: false
+    logos: {}, deck: null, pvWidth: "desktop", pub: null, pubLoading: false,
+    // The Order view (Sam, 2026-12-14): the story keys in the order being set, whether it differs from the saved one,
+    // and a save on its way. Null until the view opens; a visit starts it fresh.
+    order: null
   };
 
   // ── storage + headers (library.js's pattern: the phrase when there is one, else a reviewer sign-in) ──────────────
@@ -403,7 +407,7 @@
   }
   function address() {
     if (state.sel && !state.isNew) return TAB + "/story/" + encodeURIComponent(state.sel);
-    return state.view === "cards" ? TAB + "/cards" : TAB;
+    return state.view === "cards" ? TAB + "/cards" : state.view === "order" ? TAB + "/order" : TAB;
   }
   function writeAddress() {
     try {
@@ -1030,6 +1034,15 @@
       ".cst-hl{color:var(--cst-strong);}",
       ".cst-mail{white-space:pre-wrap;font-size:.9rem;line-height:1.55;border:1px solid var(--cst-line);border-radius:8px;padding:14px;background:var(--cst-head-bg);}",
       ".cst-acts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;}",
+      // The Order view (S809): one row a story, its place, picture, name and the three moves; the rows wrap on a phone.
+      ".cst-ord h3{margin:4px 0 6px;font-size:1.05rem;color:var(--cst-heading);}",
+      ".cst-ordl{list-style:none;margin:12px 0 0;padding:0;border:1px solid var(--cst-line);border-radius:10px;background:var(--cst-surface);}",
+      ".cst-ordi{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 12px;border-bottom:1px solid var(--cst-line);}",
+      ".cst-ordi:last-child{border-bottom:0;}",
+      ".cst-ordn{min-width:2ch;text-align:right;font-weight:700;color:var(--cst-strong);font-variant-numeric:tabular-nums;}",
+      ".cst-ordw{flex:1 1 14rem;min-width:0;}",
+      ".cst-orda{display:flex;flex-wrap:wrap;gap:4px 14px;}",
+      ".cst-orda .cst-w:disabled{color:var(--cst-muted);text-decoration:none;cursor:default;}",
       ".cst-look{margin:8px 0 0;padding:6px 10px;border-radius:6px;background:var(--cpl-warn-bg);color:var(--cpl-warn-text);font-size:.88rem;}",
       ".cst-deck ul{list-style:none;margin:8px 0 0;padding:0;}",
       ".cst-deck>ul>li{padding:10px 0;border-top:1px solid var(--cst-line);}",
@@ -1149,6 +1162,7 @@
     h += '</div><div class="cst-bar"><span class="cst-lbl">View as</span>' +
       '<button type="button" class="cst-w" data-view="list" aria-pressed="' + (state.view === "list") + '">List</button>' +
       '<button type="button" class="cst-w" data-view="cards" aria-pressed="' + (state.view === "cards") + '">Cards</button>' +
+      '<button type="button" class="cst-w" data-view="order" aria-pressed="' + (state.view === "order") + '">Order</button>' +
       '<button type="button" class="cst-w" data-act="add" aria-expanded="' + state.addOpen + '">Add a story</button>' +
       '<button type="button" class="cst-w" data-act="deck" aria-expanded="' + !!state.deck + '">Add photos from the deck</button>' +
       '<input type="file" id="cst-deck-file" hidden accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation"></div>';
@@ -1195,6 +1209,98 @@
     return h + "</ul>";
   }
 
+  // ── The Order view (Sam, 2026-12-14: "add a place i can set the order the stories appear in the various views") ──
+  // Every story but a Hidden one, in the order the public views show them. The Team Library hero, the funding page's
+  // hero and the My CPL Story slide show all read the one story view, so one order sets all three; Save the order
+  // writes display_order (1 first) on each story whose place moved, and the Stories sync carries it to the pages
+  // (scripts/stories_sync.py place_order). The order opens as it stands: the saved places first, then the public page's
+  // own order, then the rest by name. Moving is Move up, Move down and Move to top, words, never arrows; nothing is
+  // written until Save the order.
+  function orderable(rows) { return rows.filter(function (r) { return r.status !== "Hidden" && r.story_key; }); }
+  function placeOf(r) { var v = r && r.display_order; return typeof v === "number" && v > 0 && Math.floor(v) === v ? v : null; }
+  function startOrder(rows) {
+    var list = orderable(rows), pubKeys = Object.keys(state.pub || {}), at = {};
+    pubKeys.forEach(function (k, n) { at[k] = n; });
+    var rank = function (r) { var p = placeOf(r); return p != null ? [0, p] : at[r.story_key] != null ? [1, at[r.story_key]] : [2, 0]; };
+    list.sort(function (a, b) {
+      var x = rank(a), y = rank(b);
+      return x[0] - y[0] || x[1] - y[1] || String(a.display_name).localeCompare(String(b.display_name));
+    });
+    return { keys: list.map(function (r) { return r.story_key; }), dirty: false, busy: false };
+  }
+  function orderState(rows) {
+    var o = state.order;
+    if (!o) o = state.order = startOrder(rows);
+    // A story added or hidden since the view opened joins at the end or leaves.
+    var live = {}; orderable(rows).forEach(function (r) { live[r.story_key] = true; });
+    o.keys = o.keys.filter(function (k) { return live[k]; });
+    Object.keys(live).forEach(function (k) { if (o.keys.indexOf(k) < 0) o.keys.push(k); });
+    return o;
+  }
+  function orderHtml(rows) {
+    var o = orderState(rows), ready = !!state.has.display_order, n = o.keys.length;
+    var h = '<section class="cst-ord" id="cst-list" aria-labelledby="cst-ord-h"><h3 id="cst-ord-h">The order the stories appear in</h3>' +
+      '<p class="cst-hint">The Team Library hero, the funding page hero and the My CPL Story slide show show the published stories in this order, first to last. ' +
+      "A story that is not published keeps its place for when it is. The Fact Sheet picks four stories at random from the MAP website, and the MAP website keeps its own order.</p>" +
+      (ready ? "" : '<p class="cst-msg" role="status">Saving an order needs the database update that adds a place to each story. It is on its way; you can arrange the list now.</p>') +
+      '<ol class="cst-ordl">';
+    o.keys.forEach(function (k, i) {
+      var r = byKey(k) || {};
+      var name = esc(r.display_name || k);
+      h += '<li class="cst-ordi"><span class="cst-ordn" aria-hidden="true">' + (i + 1) + "</span>" + thumb(r, "cst-thumb") +
+        '<span class="cst-ordw"><button type="button" class="cst-w" data-open="' + esc(k) + '">' + name + '</button> <span class="cst-dim">' + esc(r.college || "") + "</span>" +
+        '<br><span class="cst-pill">' + esc(r.status || "") + "</span>" + (r.status === "Published" ? "" : ' <span class="cst-dim">Not on the pages until published</span>') + "</span>" +
+        '<span class="cst-orda" role="group" aria-label="Move ' + name + '">' +
+        '<button type="button" class="cst-w" id="cst-ord-top-' + esc(k) + '" data-ord="top" data-key="' + esc(k) + '"' + (i === 0 ? " disabled" : "") + ">Move to top<span class=\"cst-vh\"> " + name + "</span></button>" +
+        '<button type="button" class="cst-w" id="cst-ord-up-' + esc(k) + '" data-ord="up" data-key="' + esc(k) + '"' + (i === 0 ? " disabled" : "") + ">Move up<span class=\"cst-vh\"> " + name + "</span></button>" +
+        '<button type="button" class="cst-w" id="cst-ord-down-' + esc(k) + '" data-ord="down" data-key="' + esc(k) + '"' + (i === n - 1 ? " disabled" : "") + ">Move down<span class=\"cst-vh\"> " + name + "</span></button></span></li>";
+    });
+    h += "</ol>" + '<div class="cst-acts"><button type="button" class="cst-go" data-act="ordersave"' + (!ready || !o.dirty || o.busy ? " disabled" : "") + ">" + (o.busy ? "Saving the order…" : "Save the order") + "</button>" +
+      (o.dirty && !o.busy ? '<button type="button" class="cst-w" data-act="orderundo">Undo the moves</button>' : "") + "</div>" +
+      '<p class="cst-dim" id="cst-ord-status" role="status">' + esc(o.said || (o.dirty ? "Moved; not saved yet." : "")) + "</p></section>";
+    return h;
+  }
+  function moveStory(key, how) {
+    var o = state.order;
+    if (!o || o.busy) return;
+    var i = o.keys.indexOf(key);
+    if (i < 0) return;
+    var to = how === "top" ? 0 : how === "up" ? i - 1 : i + 1;
+    if (to < 0 || to >= o.keys.length || to === i) return;
+    o.keys.splice(i, 1); o.keys.splice(to, 0, key);
+    o.dirty = true; o.said = "";
+    render();
+    // Focus stays with the story moved: on the same word if it is still usable, else Move down or Move up.
+    var pick = ["cst-ord-" + how + "-" + key, "cst-ord-down-" + key, "cst-ord-up-" + key].map(function (id) { return document.getElementById(id); })
+      .filter(function (b) { return b && !b.disabled; })[0];
+    if (pick) pick.focus();
+    var st = document.getElementById("cst-ord-status");
+    if (st) st.textContent = (byKey(key) || {}).display_name + " is number " + (to + 1) + " of " + o.keys.length + ". Moved; not saved yet.";
+  }
+  // Save the order: a PATCH of display_order alone on each story whose place moved, through send() and its guard.
+  function saveOrder() {
+    var o = state.order;
+    if (!o || o.busy || !o.dirty || !state.has.display_order) return Promise.resolve();
+    var moves = o.keys.map(function (k, i) { return { r: byKey(k), place: i + 1 }; }).filter(function (m) { return m.r && m.r.id && placeOf(m.r) !== m.place; });
+    o.busy = true; o.said = ""; render();
+    var who = whoWrites(), bad = 0;
+    return Promise.all(moves.map(function (m) {
+      return send("PATCH", TABLE_URL + "?id=eq." + encodeURIComponent(m.r.id), { display_order: m.place, updated_by: who }).then(function (rows) {
+        var row = Array.isArray(rows) ? rows[0] : rows;
+        var got = row && row.story_key ? row : Object.assign({}, m.r, { display_order: m.place });
+        state.rows = (state.rows || []).map(function (r) { return r.story_key === got.story_key ? got : r; });
+        // The open story takes its new place too, so its next save does not write the old one back.
+        if (state.saved && state.saved.story_key === got.story_key) { state.saved.display_order = got.display_order; if (state.draft) state.draft.display_order = got.display_order; }
+      }, function () { bad += 1; });
+    })).then(function () {
+      o.busy = false;
+      o.dirty = bad > 0;
+      o.said = bad ? bad + " of " + moves.length + " stories did not save their place. Save the order again." :
+        "Saved the order. The public pages take it the next time the Stories sync runs (every hour).";
+      render();
+    });
+  }
+
   // The editing sidebar's fields. A held field is drawn disabled with no data-f, so no handler can read it.
   function err(f) { return state.errs[f] ? '<span class="cst-err" role="alert">' + esc(state.errs[f]) + "</span>" : ""; }
   function field(label, f, value, opts) {
@@ -1238,6 +1344,8 @@
       var at = String(html).indexOf("var S="), m = {};
       try { if (at >= 0) JSON.parse(html.slice(at + 6).split("\n")[0].replace(/;\s*$/, "")).forEach(function (p) { if (p && p.k) m[p.k] = p; }); } catch (e) { m = {}; }
       state.pub = m; state.pubLoading = false; refreshPreview();
+      // The Order view opened before the page was read starts again from the page's own order, unless moved already.
+      if (state.view === "order" && state.order && !state.order.dirty) { state.order = null; render(); }
     }, function () { state.pub = {}; state.pubLoading = false; });
   }
   // The name a public view shows: the first name, the last initial dropped (Matthew M. reads Matthew; Santiago Jr. stays).
@@ -1544,7 +1652,7 @@
     var rows = state.rows, list = shown(rows);
     root.innerHTML = '<div class="cst-main">' + headHtml(rows) + toolbar(rows) +
       (state.msg && !state.draft ? '<p class="cst-msg' + (state.msgErr ? " err" : "") + '" role="status">' + esc(state.msg) + "</p>" : "") +
-      (state.view === "cards" ? cardsHtml(list) : listHtml(list)) + "</div>" + panelHtml();
+      (state.view === "order" ? orderHtml(rows) : state.view === "cards" ? cardsHtml(list) : listHtml(list)) + "</div>" + panelHtml();
     layout(root);
     fitPreviews();
     var p2 = document.getElementById("cst-pin");
@@ -1693,6 +1801,8 @@
         var m = mailText(d), text = "Subject: " + m.subject + "\n\n" + m.body;
         try { if (window.navigator.clipboard) window.navigator.clipboard.writeText(text); } catch (e) { /* the text stays on screen */ }
         state.copied = "Copied. Paste it into your email."; render(); return;
+      case "ordersave": saveOrder(); return;
+      case "orderundo": state.order = null; say(""); render(); return;
       case "asked":
         d.consent = "Asked"; d.consent_date = today(); d.status = "Waiting on permission";
         d.status_why = "Asked the student for permission on " + stamp(new Date().toISOString()) + ".";
@@ -1726,7 +1836,8 @@
         say("Taken off this story; the stored file stays. Save to keep the change."); render();
         return;
       }
-      if (t.hasAttribute("data-view")) { state.view = t.getAttribute("data-view"); writeAddress(); render(); return; }
+      if (t.hasAttribute("data-view")) { state.view = t.getAttribute("data-view"); if (state.view === "order") loadPublished(); writeAddress(); render(); return; }
+      if (t.hasAttribute("data-ord")) { moveStory(t.getAttribute("data-key"), t.getAttribute("data-ord")); return; }
       if (t.hasAttribute("data-open")) { openStory(t.getAttribute("data-open")); return; }
       if (t.hasAttribute("data-rate")) { var n = parseInt(t.getAttribute("data-rate"), 10); state.draft.rating = n || null; autosaveSoon(300); render(); return; }
       if (t.hasAttribute("data-prev")) { state.preview = t.getAttribute("data-prev"); render(); return; }
@@ -1825,7 +1936,9 @@
     state.filter = "all"; state.addOpen = false; state.msg = "";
     state.sort = null; state.college = ""; state.q = ""; state.deck = null; state.sharpOpen = false;
     state.sel = null; state.draft = null; state.saved = null; state.isNew = false; state.pending = null; state.mail = false;
-    state.view = a[0] === "cards" ? "cards" : "list";
+    state.view = a[0] === "cards" ? "cards" : a[0] === "order" ? "order" : "list";
+    state.order = null;
+    if (state.view === "order") loadPublished();
     state.arriveKey = a[0] === "story" && a[1] ? a[1] : null;
   }
   function activate() {
