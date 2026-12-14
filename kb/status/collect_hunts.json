@@ -3850,7 +3850,7 @@
      "source": "Course outcomes read 47279910629 (lbcc-public.courseleaf.com/courses/, four slices), loaded by run 47296008734",
      "reason": "25 of 1,381 course pages answer 404; 1,356 answer 200. The load (2,588 rows) skipped 34 pages with no outcomes to file: these 25 and 9 pages that print none. 8 of the 25 are HSET courses and 7 carry a common course number (ANTHC 1001, BIOLC 1001, SOCIC 1000 and their H and L forms), which the public site may print at another address. Each becomes an outline reread when its page is found.",
      "owner": "The CPL queue (nightly)",
-     "recheck_on": "2026-12-11"
+     "recheck_on": "2026-12-15"
     },
     {
      "key": "hunt-courses-lbcc-cor-w1-remainder",
