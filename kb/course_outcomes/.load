@@ -1,2 +1,2 @@
-host=sierra
-run=2026-12-13T18:50Z S803n Sierra College, first outline load (#4449; read 49139636265, 2 parts, 769 of 769 outline pages answered 200; dry run exactly 1,446 rows, SLO and objective, 13,308 items; 12 skipped as empty frames (the page prints a title and no outline); insert-only; 0 live rows for the college at 18:00Z; every row flagged source_sierra_outline_page at confidence 70; objectives_unparsed on 68)
+host=shasta
+run=2026-12-14T09:08Z S808n Shasta College, new-only reread (#4770; read 49236150006, 1 part, 92 of 92 outline pages answered 200, the 92 wanted courses no filed read held SLOs for; dry run 184 rows max, 92 SLO and 92 objective, 1,635 items; 0 skipped; insert-only; live at 09:06Z: 775 SLO and 774 objective rows for the college, 135,036 in the table)

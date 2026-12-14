@@ -527,14 +527,20 @@ def _shasta_with_reread(tmp, part2_complete):
     """Shasta's filed read, plus a reread (a newer run, objectives on every row) whose part 2 may be unfinished."""
     dst = os.path.join(tmp, "shasta")
     os.makedirs(dst)
-    for p in glob.glob(os.path.join(OUT, "shasta", "read_*_p*of*.json")):
-        shutil.copy(p, dst)
+    # The first filed read alone, its two parts (S808n: a new-only reread of one part sits beside it since Dec 14, and
+    # the fixture needs a part 2 to leave unfinished).
+    filed = glob.glob(os.path.join(OUT, "shasta", "read_*_p*of*.json"))
+    first = min(int(json.load(open(p))["run"]) for p in filed)
+    for p in sorted(filed):
         d = json.load(open(p))
+        if int(d["run"]) != first:
+            continue
+        shutil.copy(p, dst)
         d["run"] = str(int(d["run"]) + 1)
         if d["part"] == 2:
             d["complete"] = part2_complete
         json.dump(d, open(os.path.join(dst, "read_%s_p%dof%d.json" % (d["run"], d["part"], d["of"])), "w"))
-    return int(d["run"])
+    return first + 1
 
 
 @check("PARTIAL REREAD: a kind= load refuses a read whose newest run has an unfinished part, naming it")
