@@ -1,4 +1,4 @@
-index=kb/course_outline_index/index_48632195826.json
-slugs=sierra
-parts=2
-run=2026-12-13T17:25Z S803n Sierra College full read (#4449; Sam's Dec 13 re-plan): all 769 courses with an outline in index 48632195826, two parts of about 400 pages, one at a time. Trial 49136699898 filed 11 of 12 with SLOs and objectives; DES 0001 is an empty frame (the page prints no outline). No load
+catalog=long_beach_city
+parts=1
+new_only=1
+run=2026-12-14T16:30Z S808 (SkyAvocet) Long Beach City College new-only reread with #4785's GED/HSET alias (hunt-courses-lbcc-404-pages): only the wanted courses no complete filed read holds SLOs for; the eight HSET courses are tried at /courses/gedhset-NNN/ after their HSET address answers 404. No load from this push; the load waits on #4785
