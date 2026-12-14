@@ -121,7 +121,7 @@ function load(hash, opts) {
 
   // ── The List ──
   const heads = Array.prototype.map.call(doc.querySelectorAll("#lib-list thead th"), function (th) { const b = th.querySelector(".libl-sort"); return (b && b.firstChild ? b.firstChild.nodeValue : th.textContent).trim(); });
-  check("⭐ the List's columns: Piece, Status, Next step (the Team Library mock, Sam, 2026-12-13)", heads.join("|") === "Piece|Status|Next step", JSON.stringify(heads));
+  check("⭐ the List's columns: Piece, Status, Next step (the Team Library mock, Sam, 2026-12-13), then Last edited (Sam, 2026-12-14)", heads.join("|") === "Piece|Status|Next step|Last edited", JSON.stringify(heads));
   const rowOf = function (t) { return Array.prototype.filter.call(doc.querySelectorAll("#lib-list tbody tr"), function (tr) { return tr.textContent.indexOf(t) >= 0; })[0]; };
   const cell = function (t, i) { return rowOf(t).querySelectorAll("td")[i].textContent.trim(); };
   const meta = function (t) { const n = rowOf(t).querySelector("td .lib-pmeta"); return n ? n.textContent : ""; };
