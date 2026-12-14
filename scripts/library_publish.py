@@ -216,7 +216,7 @@ def main_problems(page):
             elif re.match(r"^aria-[a-z]+$", an):
                 pass
             elif an == "href" and name == "a":
-                if not re.match(r"^(https://|mailto:|#[A-Za-z][A-Za-z0-9_-]*$)", _decode(av), re.I):
+                if not re.match(r"^(https://|mailto:|#[A-Za-z][A-Za-z0-9_-]*\Z)", _decode(av), re.I):
                     out.append("a link that is not https:, mailto: or a #heading on the page")
             elif an == "target" and name == "a":
                 if av != "_blank":

@@ -129,6 +129,11 @@ function guide(withHeadings) {
   check("K: and asks for the contents list while it is missing", k1.fix.some((x) => /^Add a contents list at the top that links each main heading/.test(x)));
   const k2 = run(withList);
   check("K: with the list, it passes", k2.pass.indexOf("a contents list links each main heading") >= 0 && !k2.fix.some((x) => /contents list/.test(x)), JSON.stringify(k2.fix));
+  // One main heading and several h3s: withContents builds no list, so the check asks for none (COBIx on #4786).
+  const oneH2 = long.replace(/<h2>/g, "<h3>").replace(/<\/h2>/g, "</h3>").replace("<h3>", "<h2>").replace("</h3>", "</h2>");
+  const k1b = run(oneH2);
+  check("K: ⭐ a long page with one main heading is not asked for a contents list, and the drafter builds none",
+    (oneH2.match(/<h2>/g) || []).length === 1 && !k1b.fix.some((x) => /contents list/.test(x)) && C.withContents(oneH2) === oneH2, JSON.stringify(k1b.fix));
   const k3 = run(flat);
   check("K: ⭐ a long page with no headings keeps today's shorten message", k3.fix.some((x) => /past 34,000 she skips the middle of the page\. Shorten repeated wording/.test(x)));
   const huge = guide(true).replace("<h2>Faculty review</h2>", "<h2>Faculty review</h2>\n" + para(99, 400));

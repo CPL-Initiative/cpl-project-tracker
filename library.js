@@ -3271,11 +3271,13 @@
         // 2026-12-14).
         var linked = {};
         Array.prototype.forEach.call(doc.querySelectorAll('nav a[href^="#"]'), function (a) { linked[a.getAttribute("href").slice(1)] = true; });
-        var missing = Array.prototype.filter.call(doc.querySelectorAll("h2"), function (h) {
-          return !h.closest("nav, header.cplh") && (h.textContent || "").trim() && !(h.id && linked[h.id]);
-        }).length;
+        var mains = Array.prototype.filter.call(doc.querySelectorAll("h2"), function (h) {
+          return !h.closest("nav, header.cplh") && (h.textContent || "").trim();
+        });
+        // Fewer than two main headings: the drafter builds no list (contents.mjs), so none is asked for (COBIx on #4786).
+        var missing = mains.length < 2 ? 0 : mains.filter(function (h) { return !(h.id && linked[h.id]); }).length;
         if (missing) fix.push((Object.keys(linked).length ? missing + (missing === 1 ? " heading is" : " headings are") + " missing from the contents list" : "Add a contents list at the top that links each main heading") + ", so a screen reader can move through a page this long.");
-        else pass.push("a contents list links each main heading");
+        else if (mains.length >= 2) pass.push("a contents list links each main heading");
       }
     }
     return { fix: fix, pass: pass };
