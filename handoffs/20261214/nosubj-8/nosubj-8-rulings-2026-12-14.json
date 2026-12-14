@@ -1,0 +1,79 @@
+{
+  "_what": "Sam's Dec 14, 2026 nosubj ruling for all 8 open nosubj credentials (clears kb/exhibit_subject_out/worklist.json from 8 to 0).",
+  "schema": 1,
+  "written_at": "2026-12-14T22:25:00Z",
+  "worklist_written_at": "2026-12-13T23:13:30Z",
+  "decided_by": "slee@cccco.edu",
+  "decided_at": "2026-12-14T22:18:00Z",
+  "total_credentials": 8,
+  "total_exhibits": 8,
+  "counts_by_code": {
+    "CNST": 8
+  },
+  "kb_curation_rows": [
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Introduction to Management in Public Works",
+      "field": "subj_override",
+      "value": "CNST",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T22:18:00Z",
+      "note": "Sam nosubj ruling Dec 14, 2026, 2:18 PM PT (\"use construction\": ST MAIN batch -> CNST)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Issues and Practices in Public Works",
+      "field": "subj_override",
+      "value": "CNST",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T22:18:00Z",
+      "note": "Sam nosubj ruling Dec 14, 2026, 2:18 PM PT (\"use construction\": ST MAIN batch -> CNST)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Leadership in Public Works",
+      "field": "subj_override",
+      "value": "CNST",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T22:18:00Z",
+      "note": "Sam nosubj ruling Dec 14, 2026, 2:18 PM PT (\"use construction\": ST MAIN batch -> CNST)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Management in Public Works",
+      "field": "subj_override",
+      "value": "CNST",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T22:18:00Z",
+      "note": "Sam nosubj ruling Dec 14, 2026, 2:18 PM PT (\"use construction\": ST MAIN batch -> CNST)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Management in Public Works 2",
+      "field": "subj_override",
+      "value": "CNST",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T22:18:00Z",
+      "note": "Sam nosubj ruling Dec 14, 2026, 2:18 PM PT (\"use construction\": ST MAIN batch -> CNST)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Motor Sweeper Operator",
+      "field": "subj_override",
+      "value": "CNST",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T22:18:00Z",
+      "note": "Sam nosubj ruling Dec 14, 2026, 2:18 PM PT (\"use construction\": ST MAIN batch -> CNST)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Plan Interpretation and Cost Estimating",
+      "field": "subj_override",
+      "value": "CNST",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T22:18:00Z",
+      "note": "Sam nosubj ruling Dec 14, 2026, 2:18 PM PT (\"use construction\": ST MAIN batch -> CNST)"
+    },
+    {
+      "entity_key": "_CREDENTIAL_REVIEW::Project Management in Public Works",
+      "field": "subj_override",
+      "value": "CNST",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T22:18:00Z",
+      "note": "Sam nosubj ruling Dec 14, 2026, 2:18 PM PT (\"use construction\": ST MAIN batch -> CNST)"
+    }
+  ]
+}
