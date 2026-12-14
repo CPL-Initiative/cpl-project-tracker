@@ -2,7 +2,7 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 322,
+  "rows": 321,
   "frees": 30031,
   "frees_by_unit": {
    "CR rows": 31055,
@@ -19,7 +19,7 @@
     "frees": 31055
    },
    "reader_fix": {
-    "rows": 10,
+    "rows": 9,
     "frees": 1804
    },
    "outline_source": {
@@ -8442,10 +8442,11 @@
    "kind": "wrong_live_row",
    "college": "Lemoore College",
    "source": "Free capture 49243943559 (claude/s808n-capture-lemoore, capture_preview.json, would_extract)",
-   "reason": "Lemoore College 43533 Information Technology Specialist (Certificate of Achievement) has a filed record read from the catalog page of another program, Networking Fundamentals (coverage 0.667). The Dec 14 capture gives it its own 2026-27 page, information-technology-specialist-fall-2023, at coverage 1.0. Tail mode sends no keep-better reread, and a wrong live row is a hunt row. Next: read the live row's checks, then one paid read with sources_from=49243943559 and only=43533 (under $1) and step=reread if the new record places the whole list. Whether the live row's courses are wrong was not checked tonight.",
+   "reason": "Lemoore College 43533 Information Technology Specialist (Certificate of Achievement) has a filed record read from the catalog page of another program, Networking Fundamentals (coverage 0.667). The Dec 14 capture gives it its own 2026-27 page, information-technology-specialist-fall-2023, at coverage 1.0. Tail mode sends no keep-better reread, and a wrong live row is a hunt row. Next: read the live row's checks, then one paid read with sources_from=49243943559 and only=43533 (under $1) and step=reread if the new record places the whole list. Update, the 10:12Z firing of 2026-12-14 (S808n): the live row was read at 10:24Z and is the other program's. Its record's section heading is 'Networking Fundamentals (COA)', its four outcomes are the networking certificate's (the first: take the CompTIA Network+ certification exam), its checks read 6 listed and 4 placed (confidence 67), and its own reader's note says the page title differs from the program asked for. The state's Program Course File lists CIS 7 and COMP 4 for 43533 and the filed page prints neither. Tail mode sends no reread from the queue, so the row stays live as it is and this row stays open for the one paid read above.",
    "examples": [
     "43533 filed page: .../catalog/26-27/program/networking-fundamentals-coa-spring-2021 (coverage 0.667)",
-    "43533 captured page: .../catalog/26-27/program/information-technology-specialist-fall-2023 (coverage 1.0)"
+    "43533 captured page: .../catalog/26-27/program/information-technology-specialist-fall-2023 (coverage 1.0)",
+    "Live row, 2026-12-14 10:24Z: section_heading 'Networking Fundamentals (COA)'; checks listed 6, placed 4; CIS 7 and COMP 4 not on the filed page"
    ],
    "found_on": "2026-12-14",
    "recheck_on": "2026-12-15",
@@ -9568,35 +9569,6 @@
    ],
    "pillar": "Build",
    "from": "COBIx review of #4094, 2026-12-02; added by Sky"
-  },
-  {
-   "area": "courses",
-   "id": "hunt-courses-new-only-empty-part-no-file-s808n",
-   "key": "hunt-courses-new-only-empty-part-no-file-s808n",
-   "kind": "reader_fix",
-   "college": "Statewide",
-   "source": "COBIx's review of #4770 (2026-12-14, heads 8919ef20 and e2e12461), items 2 and 3, both non-blocking",
-   "reason": "Two follow-ups to the new-only reread, neither built. (1) kb/_course_outcomes_read.py returns with no file when a part's number is past the asked courses; scripts/next_slo_colleges.py and the loader's whole_run_problem then read that run as never filed whole. The gap trigger sets parts from the live gap, so no gap college sends an empty part today. The fix writes an empty slice marked complete for that part. (2) building_outcomes in kb/_build_commons_status.py adds a new-only slice's whole summary.outcomes, so a course both reads hold with SLOs would count its outcomes twice; the reader skips held courses, so the overlap is empty in practice. The fix counts outcomes per course key. Both go in one small follow-up PR with a test each.",
-   "examples": [
-    "kb/_course_outcomes_read.py: '--new-only: part N of M has no course to read; no file written'",
-    "Shasta's reread ran as 1 part for 92 courses (run 49236150006), so no part was empty",
-    "COBIx on #4770: 'Follow-up only'"
-   ],
-   "found_on": "2026-12-14",
-   "recheck_on": "2026-12-17",
-   "owner": "COBI (Courses)",
-   "frees": {
-    "n": 0,
-    "what": "courses"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "S808n night run, the 08:12Z firing of 2026-12-14"
   },
   {
    "area": "sierra",
