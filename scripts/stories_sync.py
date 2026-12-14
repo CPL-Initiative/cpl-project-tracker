@@ -52,7 +52,7 @@ RECEIPTS = ROOT / "kb" / "receipts" / "stories_sync"
 URL = os.environ.get("SUPABASE_URL", "https://hvuwhnbuahrtptokpqfh.supabase.co").rstrip("/")
 BUCKET = "cpl-library"
 COLUMNS = ("story_key,display_name,college,path,units,units_label,units_note,headline,story,quote,status,consent,"
-           "photo_path,photo_url,show_logo,updated_at")
+           "photo_path,photo_url,show_logo,web,updated_at")
 OFF = {"status": {"Hidden"}, "consent": {"Declined", "Withdrawn"}}
 MAX_SIDE = 1600
 # The page's field <- the row's column; units and unitsLabel/unitsNote follow the page's own shape (None, or omitted).
@@ -91,6 +91,10 @@ def from_row(row, old=None):
     for k in ("fit", "pos"):
         if k in old:
             new[k] = old[k]
+    # The closing panel's face (the manager writes web.closing). A row that never set it keeps the page's choice.
+    web = row.get("web") or {}
+    if (web.get("closing") if "closing" in web else old.get("cta")):
+        new["cta"] = True
     slug = logo_slug(row.get("college")) if row.get("show_logo") else ""
     if slug:
         new["logo"] = "logos/%s.png" % slug
