@@ -64,6 +64,8 @@ create table if not exists public.s809_name_attr_backup_records (
 alter table public.s809_name_attr_backup_registry enable row level security;
 alter table public.s809_name_attr_backup_records enable row level security;
 revoke all on public.s809_name_attr_backup_registry, public.s809_name_attr_backup_records from public, anon, authenticated;
+grant select on public.s809_name_attr_backup_registry to service_role;
+grant select on public.s809_name_attr_backup_records to service_role;
 
 insert into public.s809_name_attr_backup_registry (college, sequence_note)
 select college, sequence_note from public.program_source_registry
