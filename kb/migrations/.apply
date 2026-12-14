@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-14_s808_library_team_only_lock.sql
-name=s808_library_team_only_lock
+file=kb/migrations/2026-12-14_s808_held_titles_103.sql
+name=s808_held_titles_103
