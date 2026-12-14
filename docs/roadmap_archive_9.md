@@ -788,3 +788,7 @@ Sam, 2026-12-04, 7:30 AM PT (`d-subject-fill-nightly-on-sam-2026-12-04`): *"601 
 
 - 2026-12-12 (S800 SkyWren, Sam's session, full checkpoint): #4666 (the P2 config plan, applied 20:17Z, run 49020719368), #4670 (a confirmed p2 attestation counts `nc_transition`), #4667 (stamp pin live) and #4672 (funding lane trim) recorded; #4671 open; the My CPL Stories manager mock and Sam's four rulings on it in the library lane; library and funding lanes compacted (verbatim in `library_lessons_archive_3` and `cpl_funding_lessons`); no KB note; handoff `session_801_handoff.md` (SkyHeron).
 - 2026-12-12 (S797 SkyHeron, Sam's session, full checkpoint at WARN): #4657 (Cuyamaca's first outline load, 1,434 rows live), #4655 and #4656 (a picture's size on the page, `cpl_library_pictures.shown_pct`), #4658 (phone hero crops) recorded; #4659 (the funding page's four-part square and story hero) open with its config wording receipt to apply after merge; carries #4653's lane text; one KB note, `methodology-saved-text-and-code-default-change-together`; handoff `session_798_handoff.md` (SkyPlover).
+
+## Moved from lanes/program-requirements-harvest (S808n night, 2026-12-14)
+
+Mission's saved address (24-25 in its path) is the 2026-27 catalog (page read 49086451315; its hunt row is dropped).
