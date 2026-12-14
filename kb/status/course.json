@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 802,
-  "moniker": "SkyPhalarope",
+  "session": 808,
+  "moniker": "SkyAvocet",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_803_handoff.md",
+  "handoff": "docs/session_809_handoff.md",
   "calls": [
     {
       "title": "Confirm Kinesiology's 627 where the descriptions and TOP both agree?",
@@ -103,13 +103,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-13T01:35:36Z",
+  "written_at": "2026-12-14T18:29:39Z",
   "project": "course",
   "next_step": {
-    "title": "Find outlines for the five colleges still stuck",
-    "text": "Copper Mountain, Imperial Valley, Madera, Napa Valley and Victor Valley have no course outlines loaded and no read that can run; find a source for each, then load it with a receipt and a live count."
+    "title": "Work the outline source hunt rows",
+    "text": "The new-only rereads are done at five colleges. Next come the outline source hunt rows, and the ten Long Beach City College courses that answer 404 and are not on its list."
   },
   "changes": [
+    {
+      "at": "2026-12-14T16:15:00Z",
+      "text": "Sam's session 808 loaded the new-only outline rereads: Allan Hancock 123 rows, Cuesta 4, City College of San Francisco 2, and Long Beach City College's eight GED/HSET courses, 16 rows."
+    },
     {
       "at": "2026-12-13T00:20:00Z",
       "text": "Settled and parked is live (4689): the Commons lightning-round cards show only items awaiting Sam, and settled or parked items move to a calm section grouped by card, job and reason. Colleges with no course outlines loaded went from 34 to 5 active; a college loaded after the count reads its own reason (Cuyamaca)."

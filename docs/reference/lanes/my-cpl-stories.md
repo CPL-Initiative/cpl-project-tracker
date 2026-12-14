@@ -1,7 +1,7 @@
 ---
 title: "My CPL Stories / the team's story manager — lane state"
 created: 2026-12-12
-updated: 2026-12-13
+updated: 2026-12-14
 tags: [reference, roadmap-lane, library, my-cpl-stories]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -19,8 +19,33 @@ most. Split out of the [Library lane](library.md) at S801. Lessons: [`my_cpl_sto
 
 ## Status
 
-🔨 **In progress (S803, 2026-12-13): 37 stories live; the manager v2 and its real-view previews live; 12 college logos
-filed. A save in the manager does not yet reach the public pages.**
+🔨 **In progress (S808, 2026-12-14): 37 stories in the table, 36 on the public pages (Valencia hidden); the first real
+sync ran; an hourly sync and the closing panel's face are in flight.**
+
+**S808 SkyAvocet (2026-12-14, Sam driving).**
+- **Hide is status Hidden (same save path).** A public page changes only when `stories-sync.yml` runs. Sam hid Valencia
+  P. (Chaffey College) at 17:22Z pending consent: the story came from a Chaffey CPL handout, and whether Chaffey got her
+  consent is not known. `mode=on` run 49348244677 (preview 49347989110 showed that one change) removed her and her photo
+  (commit `73df339f`, receipt `kb/receipts/stories_sync/2026-12-14_49348244677.json`); Pages dispatched (run 49349123556).
+- **Consent is not recorded on any row:** all 37 read *Not recorded*. Sam: *"we have most permissions; just haven't
+  recorded them on here yet"*. NEEDS SAM: record the permissions in the manager; learn from Chaffey whether Valencia
+  consented.
+- **#4790 (merged):** Sam: *"the save, publish, hide buttons are way down on the bottom and the save should be a normal
+  button and we need another save button on top--though it should really auto save on entry."* Save, Publish to every
+  view and Hide sit in the panel's frozen top row and at its foot; Save is the one filled button (`.cst-go`, 6.3:1 Light
+  and Dark); a saved story autosaves 1.5 s after typing stops (0.3 s on a list, checkbox, slider or rating); a new story
+  waits for its first Save. Test `tests/cpl_stories_tab.test.js` 17.
+- **#4792 (open, COBIx No blockers, waiting on a green `main`):** Sam: *"Use Rocio's story for any the had valencia's
+  previously...but it would be better to get hard coded pages wiored into our cpl mnanager"*. The closing panel's face
+  is `__CTAFACE__`, filled by `build.py cta_face()` from the story whose `stories.json` entry carries `cta`; the manager's
+  **Closing panel** checkbox writes `web.closing` (no migration) and `stories_sync.py` carries it as `cta`. Rocio is
+  marked; `photos/valencia_cta.jpg` is removed.
+- **#4793 (merged 18:22Z):** `stories-sync.yml` runs hourly (`'23 * * * *'`), dispatches Pages after a run that commits,
+  and has a failure-watch entry. COBIx's blocker fixed with `photoFrom`/`photo_synced`, so an unchanged upload is never
+  fetched again (No blockers on `cdd6d7cd`). Non-blocking: a photo that keeps failing would commit every hour; fix only
+  if it shows.
+- **#4796 (open, `fixes-main`):** `tests/library_team_library.test.js` expected 37 stories and
+  `tests/innovation_showcase_pages.test.js` expected Valencia first; both now read `stories.json`.
 
 **DECIDED (Sam, 2026-12-12, S801, in session): the manager is a COBI tab behind the team phrase or a magic link.**
 *"add it as a cobi view accessible from the side menu to team phrase on majic link only"*. **The PII fields are held:**
@@ -74,18 +99,19 @@ with them. **"Keep Garet":** the MAP website spelling stands; the funding page's
 
 ## Next
 
-- **SHIPPED (S804): the sync from `cpl_stories` to the public pages** (#4721, #4728): `scripts/stories_sync.py` and the
-  dispatch-only `stories-sync.yml` (`mode=preview` default, `mode=on`). Only a Published row changes a page; a story on
-  the page whose row is not Published stays as it is; Hidden or consent Declined/Withdrawn removes it and its photo; a
-  new Published row is appended; `photo_path` (private `cpl-library` bucket) replaces the photo as JPEG. It runs
-  `build.py` and writes `kb/receipts/stories_sync/<date>_<run>.json`. DECIDED (S804): it changes pages from Published
-  rows only, never "Published only", which would have removed 13 stories now on the pages. Preview run 49141331186:
-  37 rows (Published 24, Needs a look 11, Draft 2), nothing to carry; `mode=on` not run (a no-op). **NEXT:** the first
-  real `mode=on` once a row changes, then a daily schedule.
+- **LIVE (S804, #4721, #4728; first real run S808): the sync from `cpl_stories` to the public pages.**
+  `scripts/stories_sync.py` (`mode=preview` default, `mode=on`): only a Published row changes a page; a story whose row
+  is not Published stays as it is; Hidden or consent Declined/Withdrawn removes it and its photo; a new Published row is
+  appended; `photo_path` replaces the photo as JPEG; it runs `build.py` and writes
+  `kb/receipts/stories_sync/<date>_<run>.json`. DECIDED (S804): never "Published only", which would remove 13 stories.
+  **NEXT:** read the first hourly runs after #4793 (a run with no change commits nothing).
 - **DONE (S807, #4753):** the story slide show draws the college logo. `stories_sync.py` carries a Published row's
   `show_logo` logo from `stories/logos/<slug>` to `library/my-cpl-story/logos/<slug>.png`; the template draws it after the
   college line, `alt=""`. **NEXT:** the one `show_logo` row (Needs a look, live read 02:1xZ Dec 14) shows once it is
   Published and `stories-sync.yml` runs `mode=on`. SVG logos are not fetched (none filed; COBIx's note on #4753).
+- **NEXT (Sam):** record each story's permission in the manager (all 37 read *Not recorded*), and ask Chaffey whether
+  Valencia consented; she stays Hidden until then.
+- **NEXT:** #4792 and #4796 through the queue; then the closing panel's face is the manager's checkbox.
 - **NEXT:** logos by hand in the tab for Cerritos (no landing-page settings) and San Bernardino Valley (its slot holds
   an award graphic).
 - **DONE (S807, #4752):** one Barstow in the College filter: `collegeKey()` drops "Community", so *Barstow College*

@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 804,
-  "moniker": "SkyGrebe",
+  "session": 808,
+  "moniker": "SkyAvocet",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_805_handoff.md",
+  "handoff": "docs/session_809_handoff.md",
   "calls": [
     {
       "title": "Correct seven triage titles?",
@@ -87,13 +87,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-13T18:50:50Z",
+  "written_at": "2026-12-14T18:29:39Z",
   "project": "exhibit",
   "next_step": {
-    "title": "Read the nightly no-subject count",
-    "text": "The next nightly CER procedures run should read the no-subject worklist at 0, down from 29. Record that count in the cer-procedures lane."
+    "title": "Finish the held titles",
+    "text": "Load the 11 alias rows once COBIx answers on issue 4791, and mark pull request 4795 (fixes F1 to F6) ready. Then read the nightly no-subject count."
   },
   "changes": [
+    {
+      "at": "2026-12-14T18:30:00Z",
+      "text": "Sam's session 808 loaded Sam's rulings on all 103 held exhibit titles (pull request 4794, migrate run 49359269163); a live read shows 103 rows. Pull request 4795 fixes the path that held them: 40 of the 103 would now settle to his title and none to another."
+    },
     {
       "at": "2026-12-13T17:51:00Z",
       "text": "Sam's session 804 loaded the 29 credentials with no common subject live: 58 rows (29 subjects, 29 sources: CARP, CNST, DRAF, ENVS, HVAC), run 49142269160, with no row skipped."

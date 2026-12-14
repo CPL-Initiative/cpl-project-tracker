@@ -2,14 +2,14 @@
   "schema": 1,
   "project": "program-requirements",
   "written_at": "2026-12-14T03:18:13Z",
-  "session": 807,
-  "moniker": "SkyPlover",
+  "session": 808,
+  "moniker": "SkyAvocet",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_808_handoff.md",
+  "handoff": "docs/session_809_handoff.md",
   "next_step": {
-    "title": "Read the outline census rerun, then build the Library's open piece",
-    "text": "Census rerun 49204036771 carries the fixed push step: check its commit on main and the hunt rows' recheck dates. Then the open-piece pull request in library.js."
+    "title": "Work the outline source hunt rows",
+    "text": "The new-only outline rereads are live at Shasta, Allan Hancock, Cuesta, City College of San Francisco and Long Beach City College. Next come the outline source hunt rows; no college outreach without Sam's OK."
   },
   "round": {
     "_what": "The Programs job's current round of Sam's rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,10 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-14T16:15:00Z",
+      "text": "Sam's session 808 loaded the new-only outline rereads at four colleges (Allan Hancock 123 rows, Cuesta 4, City College of San Francisco 2, Long Beach City College 16)."
+    },
     {
       "at": "2026-12-14T03:15:00Z",
       "text": "Sam's session 807 found why the outline census of Dec 13 never ran (GitHub dropped most of that Sunday's schedules) and why its rerun lost its results (a generated file conflicted on the push). Pull request 4759 fixed the push; the census is running again."
