@@ -121,7 +121,7 @@ Sunday in Pacific time, so no rotation capture either.
 - **The queue's reread was not run as offered.** `--next` named City College of San Francisco's four-part reread. Its
   last read parsed 1,419 of 1,420 pages, so the reread repeats loaded pages (#4365, COBIx's Blockers).
 - **A mistake, caught in three minutes.** Before reading #4365 this firing pushed a full Shasta reread (run
-  49233827212, 07:16:34Z). It was cancelled at 07:19:15Z, before the runner committed anything, and `claude/slo-shasta` was reset. The check
+  49233827212, 07:16:34Z). It was canceled at 07:19:15Z, before the runner committed anything, and `claude/slo-shasta` was reset. The check
   that would have caught it: read the college's hunt rows before sending a read the queue offers.
 - **The fix, #4770.** The reader's `--new-only` (`new_only=1` in the trigger) asks only for the wanted courses no
   complete filed read holds SLOs for, and counts the skip in the read's head. The queue's gap trigger carries it,
@@ -157,7 +157,7 @@ outline may have gained them. A rebuilt index that repeats the old one is not la
 
 `d-outline-reread-new-only-s808n`: "S808n, 2026-12-14, #4770: a gap college's outline reread asks only for the wanted courses no complete filed read holds SLOs for (reader --new-only, trigger new_only=1). Shasta's first one read 92 pages instead of 861, all with SLOs (run 49236150006)."
 `f-ccsf-index-rebuild-frees-nothing-s808n`: "2026-12-14: City College of San Francisco's fresh outline index (run 49234138683) holds no code the Nov 20 index lacked. The 154 Active-program courses 'not in the index' are absent from the host's Active list."
-`p-read-hunt-rows-before-a-queued-read-s808n`: "Before sending a read the outline queue offers, read the college's hunt rows and closed PRs. S808n pushed a full Shasta reread, found #4365, and cancelled it in three minutes."
+`p-read-hunt-rows-before-a-queued-read-s808n`: "Before sending a read the outline queue offers, read the college's hunt rows and closed PRs. S808n pushed a full Shasta reread, found #4365, and canceled it in three minutes."
 
 ### Open at the close, and what is held
 
