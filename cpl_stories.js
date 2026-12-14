@@ -459,15 +459,15 @@
     });
   }
   // Insert or PATCH only. There is no delete in this tab: Hide sets status Hidden.
-  function save(extra) {
+  function save(extra, quiet) {
     if (!state.draft || state.busy) return Promise.resolve();
     var d = state.draft;
     if (extra) for (var k in extra) d[k] = extra[k];
     if (!state.isNew) draftRule(state.saved, d, extra);
     state.errs = precheck(d);
     if (Object.keys(state.errs).length) { say("Not saved: see the note beside the field.", true); render(); return Promise.resolve(); }
-    state.busy = true; say("Saving…"); render();
-    var body = payload(d);
+    state.busy = true; say(quiet ? "Saving your edits…" : "Saving…"); render();
+    var body = payload(d), sent = JSON.stringify(d);
     var req = state.isNew ? send("POST", TABLE_URL, body)
       : send("PATCH", TABLE_URL + "?id=eq." + encodeURIComponent(state.saved.id), body);
     return req.then(function (rows) {
@@ -476,7 +476,10 @@
       var list = (state.rows || []).filter(function (r) { return r.story_key !== (state.saved ? state.saved.story_key : row.story_key); });
       list.push(row);
       state.rows = list;
+      // Words typed while the save was on its way stay in the draft, and the next autosave carries them.
+      var typed = JSON.stringify(state.draft) !== sent ? state.draft : null;
       state.busy = false; state.isNew = false; state.sel = row.story_key; state.saved = row; state.draft = copy(row);
+      if (typed) { for (var tk in typed) if (tk !== "id" && tk !== "updated_at" && tk !== "story_key") state.draft[tk] = typed[tk]; autosaveSoon(); }
       say("Saved " + stamp(row.updated_at || new Date().toISOString()) + ".");
       writeAddress(); render();
     }).catch(function (r) {
@@ -489,6 +492,20 @@
     });
   }
 
+  // Autosave (Sam, 2026-12-14: "it should really auto save on entry"): a saved story saves itself AUTOSAVE_MS after the
+  // last keystroke, or at once on a list, checkbox or slider change. A new story waits for its first Save, since its
+  // name and key make the row. Nothing saves while a save is on its way; the save then carries what was typed meanwhile.
+  var AUTOSAVE_MS = 1500, autosaveTimer = null;
+  function autosaveSoon(ms) {
+    if (autosaveTimer) clearTimeout(autosaveTimer);
+    autosaveTimer = setTimeout(function () {
+      autosaveTimer = null;
+      if (!state.draft || state.isNew || !state.saved) return;
+      if (state.busy) { autosaveSoon(); return; }
+      if (JSON.stringify(state.draft) === JSON.stringify(state.saved)) return;
+      save(null, true);
+    }, ms == null ? AUTOSAVE_MS : ms);
+  }
   // The mock's rule: changing the words or picture of a published story makes it a draft until published again.
   function draftRule(saved, d, extra) {
     if (!saved || saved.status !== "Published" || d.status !== "Published" || (extra && extra.status)) return;
@@ -973,7 +990,12 @@
       ".cst-pgrip{flex:0 0 12px;align-self:stretch;cursor:col-resize;touch-action:none;background:transparent;}",
       ".cst-pgrip:hover,.cst-pgrip:focus-visible{background:var(--cst-line);}",
       ".cst-pin{flex:1 1 auto;min-width:0;overflow-y:auto;overscroll-behavior:contain;padding:0 18px 24px 8px;}",
-      ".cst-ptop{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0 10px;background:var(--cst-surface);border-bottom:1px solid var(--cst-line);}",
+      ".cst-ptop{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 12px;padding:12px 0 10px;background:var(--cst-surface);border-bottom:1px solid var(--cst-line);}",
+      ".cst-ptop .cst-acts{flex-basis:100%;margin-top:4px;align-items:center;}",
+      ".cst-ptop .cst-sync{flex-basis:100%;margin:0;}",
+      ".cst-go{font:inherit;font-size:.92rem;font-weight:600;color:var(--cst-surface);background:var(--cst-link);border:1px solid var(--cst-link);border-radius:6px;padding:0 16px;min-height:32px;cursor:pointer;}",
+      ".cst-go:hover{background:var(--cst-link-on);border-color:var(--cst-link-on);}",
+      ".cst-go:disabled{background:var(--cst-muted);border-color:var(--cst-muted);cursor:not-allowed;}",
       "#" + ROOT_ID + " .cst-ptop h3{margin:0;font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:1.6rem;line-height:1.05;letter-spacing:-.02em;color:var(--lib-hero-title);overflow-wrap:anywhere;}",
       ".cst-sec{margin:20px 0 6px;font-size:.95rem;color:var(--cst-heading);border-top:1px solid var(--cst-line);padding-top:14px;}",
       ".cst-f{display:block;margin:10px 0 0;}",
@@ -1366,7 +1388,9 @@
       ' aria-valuemin="' + PANEL_MIN + '" aria-valuenow="' + (state.panelW || 480) + '"></span><div class="cst-pin" id="cst-pin">' +
       '<div class="cst-ptop"><h3 id="cst-ptitle" tabindex="-1">' + esc(d.display_name || "New story") + "</h3><span>" +
       (dirty ? '<button type="button" class="cst-w" data-act="undo">Undo edits</button> ' : "") +
-      '<button type="button" class="cst-w" data-act="close">Close</button></span></div>';
+      '<button type="button" class="cst-w" data-act="close">Close</button></span>' + actsHtml("top") +
+      '<p class="cst-hint cst-sync">' + (state.isNew ? "Save once to start; after that, edits save themselves." : "Edits save themselves as you type.") +
+      " Publish and Hide reach the public pages when the Stories sync runs.</p></div>";
     if (state.msg) h += '<p class="cst-msg' + (state.msgErr ? " err" : "") + '" role="status">' + esc(state.msg) + "</p>";
     h += '<p class="cst-hint">Permission: ' + esc(consentWord(d.consent)) + (d.updated_at ? ". Last saved " + esc(stamp(d.updated_at)) : ". Not saved yet") + ".</p>";
 
@@ -1482,11 +1506,17 @@
       field("Quote on the card", "web.quote", w.quote) + field("College on the card", "web.college", w.college);
     h += '<h4 class="cst-sec">Source</h4>' + field("Where the words came from (the MAP website, the story deck slide)", "source", d.source);
 
-    h += '<div class="cst-acts"><button type="button" class="cst-w" data-act="save"' + (state.busy ? " disabled" : "") + ">Save</button>" +
-      '<button type="button" class="cst-w" data-act="publish"' + (state.busy ? " disabled" : "") + ">Publish to every view</button>" +
-      (state.isNew ? "" : '<button type="button" class="cst-w" data-act="hide"' + (state.busy ? " disabled" : "") + ">Hide</button>") + "</div>" +
-      '<p class="cst-hint">Hide keeps the story and takes it off every view; nothing here deletes a story.</p></div></aside>';
+    h += actsHtml("bottom") + '<p class="cst-hint">Hide keeps the story and takes it off every view; nothing here deletes a story.</p></div></aside>';
     return h;
+  }
+  // Save, Publish and Hide, at the top of the panel (in its frozen top row) and again at the foot (Sam, 2026-12-14: "the
+  // save should be a normal button and we need another save button on top--though it should really auto save on
+  // entry"). Save is the one filled button; a saved story also saves itself as it is edited (autosave below).
+  function actsHtml(where) {
+    var dis = state.busy ? " disabled" : "";
+    return '<div class="cst-acts" data-acts="' + where + '"><button type="button" class="cst-go" data-act="save"' + dis + ">Save</button>" +
+      '<button type="button" class="cst-w" data-act="publish"' + dis + ">Publish to every view</button>" +
+      (state.isNew ? "" : '<button type="button" class="cst-w" data-act="hide"' + dis + ">Hide</button>") + "</div>";
   }
 
   function render() {
@@ -1612,6 +1642,7 @@
     }
     if (f === "story_key") d._keyTyped = true;
     if (f === "consent" && v === "Given" && !d.consent_date) d.consent_date = today();
+    autosaveSoon(live && el.type !== "range" ? AUTOSAVE_MS : 300);
     if (live) { refreshLive(f); return; }
     render();
   }
@@ -1697,7 +1728,7 @@
       }
       if (t.hasAttribute("data-view")) { state.view = t.getAttribute("data-view"); writeAddress(); render(); return; }
       if (t.hasAttribute("data-open")) { openStory(t.getAttribute("data-open")); return; }
-      if (t.hasAttribute("data-rate")) { var n = parseInt(t.getAttribute("data-rate"), 10); state.draft.rating = n || null; render(); return; }
+      if (t.hasAttribute("data-rate")) { var n = parseInt(t.getAttribute("data-rate"), 10); state.draft.rating = n || null; autosaveSoon(300); render(); return; }
       if (t.hasAttribute("data-prev")) { state.preview = t.getAttribute("data-prev"); render(); return; }
       if (t.hasAttribute("data-pvw")) { state.pvWidth = t.getAttribute("data-pvw"); render(); return; }
       if (t.hasAttribute("data-unlook")) { var i = parseInt(t.getAttribute("data-unlook"), 10); state.draft.look = (state.draft.look || []).filter(function (x, j) { return j !== i; }); render(); return; }
