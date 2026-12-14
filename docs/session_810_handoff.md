@@ -112,3 +112,13 @@ Next moniker: **SkyGodwit**.
 
 > *Greetings, you are SkyGodwit (Session 810), see SkyCurlew's handoff — `docs/session_810_handoff.md` — let's keep
 > rolling with our queue.*
+
+## Late addendum (S809, emergency context checkpoint, 22:16Z)
+
+The S809 conductor wrote this at the context EMERGENCY line. Nothing beyond it was refreshed after the checkpoint above.
+- **#4805 (names), high-risk:** COBIx: "No blockers" on 73c8b840. Two fixes were pushed after that review: 6893a88a (pages_allowlist DYNAMIC entry for commons-data-main.yml's `$staged` restage) and 6701d720 (`grant select ... to service_role` on the two backup tables; `supabase_table_grants_test` failed without it). Both change the PR's own diff, so COBIx's verdict does not carry over. **NEXT:** when `test` is green on the head, post "Ready for COBIx review on <head SHA>" once.
+- **COBIx's non-blocking follow-ups on #4805**, for a small follow-up PR after it merges:
+  1. The part B rollback sets `item_updates.edited_at = null`. Restore it from the runner's backup table instead.
+  2. `--scrub` re-serializes JSON with the default separators. Keep the source file's separators.
+  3. Sierra's change goes out on the normal cpl-chat-deploy path. COBIx does not deploy.
+- **Subscriptions:** this session dropped all of them at sign-off. #4805 waits on SkyGodwit.
