@@ -609,6 +609,10 @@
       R + " .lib-btn[disabled]{opacity:.6;cursor:default;}",
       R + " .lib-pubsum{color:var(--text-muted);}",
       R + " .lib-pubwarn{color:var(--text-body);font-weight:600;}",
+      // The team-only lock: the plain line where the publish buttons would be, and the confirmation in Details.
+      R + " .lib-teamonly{margin:6px 0;color:var(--text-body);font-weight:600;}",
+      R + " .lib-lockask{margin:6px 0 0;}",
+      R + " .lib-lockq{margin:10px 0;}",
       R + " .lib-confirm{color:var(--text-strong);font-weight:600;}",
       R + " .lib-tpls{margin:.5rem 0;}",
       R + " .lib-check{display:flex;gap:8px;align-items:center;}",
@@ -1169,6 +1173,13 @@
 
   // write(url, { method, body }): each caller names its method beside the table
   // address, which is also how kb/_build_dependency_map.py sees the write edge.
+  // A refusal's own words: PostgREST sends JSON whose message carries the reason (a trigger's raise, the team-only
+  // lock's included), so the person reads the reason itself, never the JSON around it.
+  function plainError(t) {
+    var text = String(t || "");
+    try { var j = JSON.parse(text); if (j && typeof j.message === "string" && j.message) text = j.message + (j.hint ? " " + j.hint : ""); } catch (e) { /* not JSON */ }
+    return text.slice(0, 300);
+  }
   function write(url, req) {
     state.busy = true; render();
     return window.fetch(url, {
@@ -1181,7 +1192,7 @@
         return res.text().then(function (t) {
           var why = res.status === 401 || res.status === 403
             ? "The team phrase was refused. Unlock again from the About menu and retry."
-            : "The write was refused (" + res.status + "). " + String(t || "").slice(0, 200);
+            : "The write was refused (" + res.status + "). " + plainError(t);
           throw new Error(why);
         });
       }
@@ -1301,6 +1312,7 @@
     if (empty.length) rows.push(["Not recorded yet", esc(empty.join(", ").replace(/^./, function (c) { return c.toUpperCase(); }) + ".")]);
     if (r.note) rows.push(["Note", esc(r.note)]);
     accessRows(r).forEach(function (x) { rows.push(x); });
+    if (lockReady()) rows.push([esc(LOCK_Q), esc(lockRecord(r))]);
     if (!inPlace) rows.push(["Public Library", publicCell(r)]);
     if (!inPlace) rows.push(["Record", esc("Added by " + (r.added_by || "unknown") + (r.updated_by ? "; last edited by " + r.updated_by : "") + ".")]);
     var dl = function (list) { return list.map(function (x) { return "<dt>" + x[0] + "</dt><dd>" + x[1] + "</dd>"; }).join(""); };
@@ -1346,6 +1358,62 @@
   // The migration is in once the records carry its columns and the check records read.
   function publishingReady() {
     return !!(state.checks && (state.rows || []).some(function (r) { return r && Object.prototype.hasOwnProperty.call(r, "publish_target"); }));
+  }
+  // ── The team-only lock (lane: "Team-only lock"; the server half is #4762) ──────────────────────────────────────────
+  // "Can it go in the Public Library?" is answered at Start; No keeps the piece off the Library's pages. The trigger
+  // cpl_library_team_only() is the lock: it refuses a listing, publish_target 'public' and a Library Pages url on a No
+  // piece, unlists a listed piece set to No, and stamps public_allowed_by and _at from updated_by, so every write of
+  // public_allowed sends updated_by. Hiding the publish buttons here is presentation. A record read before the
+  // migration applies carries no public_allowed: it reads Yes (the column's default), and the question stays hidden
+  // until the records carry the column, so nothing is sent that the table would refuse.
+  function lockReady() {
+    return (state.rows || []).some(function (r) { return r && Object.prototype.hasOwnProperty.call(r, "public_allowed"); });
+  }
+  function teamOnly(r) { return !!r && r.public_allowed === false; }
+  var TEAM_ONLY_LINE = "Team only: this piece is not published to the Library's pages.";
+  var LOCK_Q = "Can it go in the Public Library?";
+  // The record's line: the answer, then who set it and when.
+  function lockRecord(r) {
+    var by = r.public_allowed_by, at = r.public_allowed_at;
+    var words = teamOnly(r) ? "Team only" : "Yes, it can go in the Public Library";
+    if (!by && !at) return words + (teamOnly(r) ? "." : " (the answer every piece had before the question was asked).");
+    return words + (by ? ", set by " + by : ", set") + (at ? ", " + stamp(String(at)) : "") + ".";
+  }
+  // The Details row: the answer and a word to change it, then the confirmation in place.
+  function lockCtl(r) {
+    var ask = state.lockAsk && state.lockAsk.id === r.id ? state.lockAsk : null;
+    var now = '<span class="lib-lockans" id="le-lock-' + esc(r.id) + '">' + esc(teamOnly(r) ? "No, team only" : "Yes") + "</span>";
+    if (!ask) return now + " " + word("data-lockask", r.id, teamOnly(r) ? "Change to Yes" : "Change to No", false, ": " + r.title);
+    var text = ask.to
+      ? "Allow this piece in the Public Library? Both publish buttons come back, and anyone on the team can then publish it to the Library's pages."
+      : "Keep this piece team only? It is not published to the Library's pages, and it comes off the Public Library if it is listed there. " +
+        "A page already published stays at its address until you Delete the piece.";
+    return now + '<div class="lib-lockask" role="group" aria-labelledby="le-lockq-' + esc(r.id) + '"><p class="lib-line" id="le-lockq-' + esc(r.id) + '">' + esc(text) + "</p>" +
+      '<div class="lib-bwords">' + word("data-lockyes", r.id, ask.to ? "Allow it" : "Keep it team only", false, ": " + r.title) + word("data-lockno", r.id, "Cancel") + "</div></div>";
+  }
+  // The confirmed change: one PATCH of public_allowed with updated_by, so the record says who set it.
+  function setLock(id) {
+    var r = byId(id), ask = state.lockAsk;
+    if (!r || !ask || ask.id !== id) return;
+    var n = document.getElementById("le-by");
+    var by = storedAuthor() || (n ? n.value.trim() : "");
+    if (!by) { sayOn(id, "Add your name, so the record says who set the answer.", true); render(); return; }
+    var wasListed = !!r.public_listed;
+    write(TABLE_URL + "?id=eq." + encodeURIComponent(id), { method: "PATCH", body: { public_allowed: !!ask.to, updated_by: by } }).then(function () {
+      state.lockAsk = null;
+      sayOn(id, ask.to ? "It can go in the Public Library now." : "Team only now." + (wasListed ? " It is off the Public Library." : ""));
+      return load();
+    }).catch(function (e) { state.busy = false; sayOn(id, e.message, true); render(); });
+  }
+  // The Start form's question: a real choice, with nothing ticked until someone answers.
+  function startLockHtml() {
+    if (!lockReady()) return "";
+    var row = function (v, label) {
+      return '<label class="lib-check"><input type="radio" name="lsp-pub" id="lsp-' + v + '" value="' + v + '" required' +
+        (state.startPub === (v === "yes") ? " checked" : "") + "> " + esc(label) + "</label>";
+    };
+    return '<fieldset class="lib-uses lib-lockq" id="lsp-q"><legend>' + esc(LOCK_Q) + ' <span class="lib-hint">(required)</span></legend>' +
+      row("yes", "Yes") + row("no", "No, keep it team only") + "</fieldset>";
   }
   function settingsFor(r) { return state.settings[(r && r.division) || "cobi"] || state.settings.cobi || DEFAULT_SETTINGS; }
   // The versions a check covers, the rule the migration's header states for the check run. Listing reads the page's key
@@ -1478,6 +1546,7 @@
         '<div class="lib-actions-row"><button type="button" class="lib-btn" data-unpub="' + esc(r.id) + '"' + (state.busy ? " disabled" : "") + ">Remove from the Public Library</button></div>" +
         '<p class="lib-hint">Removing it leaves it in the Internal Library.</p>';
     }
+    if (teamOnly(r)) return esc(TEAM_ONLY_LINE);
     if (!r.url) return esc(draftsOnCard(r) ? "Not listed. Publish to Public Library on its card lists it once its page is up and its accessibility check passes." : publicReach(r));
     var gate = publicGate(r);
     // A piece waiting on its check offers the listing form once the check passes (second read of #3572).
@@ -2473,19 +2542,21 @@
       var ask = !!(state.pubAsk && state.pubAsk.id === r.id);
       // The order under the draft (the Team Library mock, 2026-12-13): Publish to Internal Library, the one filled
       // button; Ask for changes; Publish to Public Library.
-      next.push(openDraftWord(r),
+      // Team only (the lock): neither publish button; Ask for changes stays, and one plain line says why.
+      if (teamOnly(r)) next.push(openDraftWord(r), '<p class="lib-teamonly">' + esc(TEAM_ONLY_LINE) + "</p>", word("data-revise", r.id, "Ask for changes", false, "to " + r.title));
+      else next.push(openDraftWord(r),
         '<form data-regenokform="' + esc(r.id) + '">' + nameOrField("ro-by-", r.id) + picsGate(r, ask && state.pubAsk.pics) +
           (ask ? draftPublicConfirm(r)
             : '<button type="submit" class="lib-btn primary"' + (state.busy ? " disabled" : "") + ">Publish to Internal Library</button>" +
               word("data-revise", r.id, "Ask for changes", false, "to " + r.title) +
               word("data-pubask", r.id, "Publish to Public Library", false, r.title)) + "</form>");
-      why = "Ask for changes says what to add, cut or reword, and Claude drafts it on top of this draft. Publish to Internal Library puts the page at its own address on the CPL Initiative's site for the team to share. Publish to Public Library does the same, and the Public Library lists it once its accessibility check passes.";
+      why = teamOnly(r) ? "Ask for changes says what to add, cut or reword, and Claude drafts it on top of this draft." : "Ask for changes says what to add, cut or reword, and Claude drafts it on top of this draft. Publish to Internal Library puts the page at its own address on the CPL Initiative's site for the team to share. Publish to Public Library does the same, and the Public Library lists it once its accessibility check passes.";
       if (g.based_on_draft) extra = changedHtml(r);
     } else if (rs === "approved") {
       if (!pubActive(r)) line = esc((g.approved_by ? "Approved by " + g.approved_by + (g.approved_at ? ", " + stamp(g.approved_at) : "") : "Approved") +
         ". The next scheduled run puts it on its page (every three hours), in the Internal Library" +
         (r.publish_target === "public" ? "; the Public Library lists it once its accessibility check passes." : "."));
-      next.push(openDraftWord(r), publishNowWord(r));
+      next.push(openDraftWord(r), teamOnly(r) ? '<p class="lib-teamonly">' + esc(TEAM_ONLY_LINE) + "</p>" : publishNowWord(r));
     }
     var msg = msgHtml(r);
     return '<div class="lib-state" id="lib-st-' + esc(r.id) + '" tabindex="-1" aria-label="Where ' + esc(r.title) + ' stands"' + (!rs || rs === "waiting" ? ' data-newdrop="' + esc(r.id) + '"' : "") + ">" +
@@ -2682,14 +2753,14 @@
       other = otherWaysHtml(r, here);
     } else if (rs === "ready") {
       line = esc(readyLine(r));
-      next.push(openDraftWord(r),
+      next.push(openDraftWord(r), teamOnly(r) ? '<p class="lib-teamonly">' + esc(TEAM_ONLY_LINE) + "</p>" :
         '<form data-regenokform="' + esc(r.id) + '">' + nameOrField("ro-by-", r.id) + picsGate(r) +
           '<button type="submit" class="lib-btn primary"' + (state.busy ? " disabled" : "") + ">Replace the public copy</button></form>",
         word("data-revise", r.id, "Ask for more changes", false, r.title));
       extra = changedHtml(r);
     } else if (rs === "approved") {
       if (!pubActive(r)) line = regenWords(r);
-      next.push(openDraftWord(r), publishNowWord(r), word("data-keep", r.id, "Keep " + (publicVersion(r) ? "Version " + publicVersion(r) : "the public copy") + " instead"));
+      next.push(openDraftWord(r), teamOnly(r) ? "" : publishNowWord(r), word("data-keep", r.id, "Keep " + (publicVersion(r) ? "Version " + publicVersion(r) : "the public copy") + " instead"));
     }
     var msg = msgHtml(r);
     return '<div class="lib-state" id="lib-st-' + esc(r.id) + '" tabindex="-1" aria-label="Where ' + esc(r.title) + ' stands">' +
@@ -4445,6 +4516,12 @@
     }
     var focus = function (id) { render(); var n = document.getElementById(id); if (n) n.focus(); };
     if (!f.by) { sayPanel("Add your name, so the request says who asked for it."); focus("ls-by"); return; }
+    // The team-only lock: a real answer, Yes or No, before anything is saved.
+    var pubPick = document.querySelector('input[name="lsp-pub"]:checked');
+    if (pubPick) state.startPub = pubPick.value === "yes";
+    var lockOn = lockReady();
+    if (lockOn && typeof state.startPub !== "boolean") { sayPanel("Answer " + LOCK_Q + " with Yes or No."); focus("lsp-yes"); return; }
+    var lock = lockOn ? { public_allowed: state.startPub, updated_by: f.by } : { updated_by: f.by };
     if (fp) { sayPanel(fp); render(); return; }
     // A college visual is its CPL Opportunity pair only when it carries no working title of its own, or the pair's
     // own title; a piece with its own title (Foothill's Sheet Metal CPL Opportunities, 2026-11-18) is a separate piece
@@ -4455,7 +4532,7 @@
     // 2026-12-12) or a name MAP does not know, it is a piece of its own, which asks for its working title.
     if (f.kind === "visual" && madeFor.for_kind === "college" && !separate && !startDocs(srcs) && pairCollege(madeFor.for_name) &&
         (!f.title || isPairTitle(f.title, madeFor.for_name))) {
-      rememberAuthor(f.by); makePair(madeFor.for_name, f.occasion, f.by); return;
+      rememberAuthor(f.by); makePair(madeFor.for_name, f.occasion, f.by, lock); return;
     }
     if (!f.title && f.kind === "visual" && madeFor.for_kind === "college" && !separate && !startDocs(srcs) && !pairCollege(madeFor.for_name)) {
       sayPanel("Pick the college from MAP's list (start typing its name) for its CPL Opportunity page and workbook, or give the piece a working title of its own.");
@@ -4482,7 +4559,9 @@
       for_kind: madeFor.for_kind, for_category: madeFor.for_category, for_name: madeFor.for_name,
       // Made by (item 9) and Group (item 11): typed, or whoever asked for it as the maker.
       made_by: (f.made_by || f.by).slice(0, 300), project: f.project ? f.project.slice(0, 200) : null,
-      sources: state.src.ls || []
+      sources: state.src.ls || [],
+      // The team-only lock's answer and who gave it (the trigger stamps who and when from updated_by).
+      public_allowed: lock.public_allowed, updated_by: lock.updated_by
     } }).then(function (saved) {
       var row = Array.isArray(saved) ? saved[0] : saved;
       var id = row && row.id;
@@ -4492,7 +4571,7 @@
       say("Requested: " + f.title + " (" + (KIND[f.kind] || f.kind) + "). " + (note ? note + " " : "") + "Claude starts drafting it on its card now; Copy the brief still hands it to a session.");
       // The panel empties for the next piece (render restores typed values, so the fields are cleared first).
       Array.prototype.forEach.call(document.querySelectorAll("[id^='ls-'], #lc-instr, #lc-link"), function (n) { if (n.tagName !== "DETAILS" && n.id !== "ls-by") n.value = n.tagName === "SELECT" ? (n.id === "ls-seen" ? "team" : "") : ""; });
-      state.pick = null; state.use = null; state.useChosen = null; state.titleFill = null; state.piece = null; state.pieceUse = null; delete state.forPick.ls; state.src.ls = []; state.moreOpen = false;
+      state.pick = null; state.use = null; state.useChosen = null; state.titleFill = null; state.piece = null; state.pieceUse = null; delete state.forPick.ls; state.src.ls = []; state.moreOpen = false; state.startPub = null;
       return load().then(function () { if (id) draftOnStart(id, f.by, note); });
     }).catch(function (e) { state.busy = false; sayPanel(e.message); render(); });
   }
@@ -4583,7 +4662,7 @@
     var f = state.newMore || {};
     return '<div class="lib-grid">' +
       '<div class="lib-field wide"><label for="ls-title">Working title</label><input id="ls-title" type="text" required placeholder="What colleges can expect from the 2026-27 funding" value="' + esc(state.titleFill || "") + '"></div>' +
-      '<div class="lib-field"><label for="ls-by">Your name</label><input id="ls-by" type="text" required value="' + esc(storedAuthor()) + '"></div></div>' +
+      '<div class="lib-field"><label for="ls-by">Your name</label><input id="ls-by" type="text" required value="' + esc(storedAuthor()) + '"></div></div>' + startLockHtml() +
       '<details class="lib-more" id="ls-more"' + (state.moreOpen || state.forPick.ls ? " open" : "") + '><summary>More about it (optional)</summary><div class="lib-grid">' +
       '<div class="lib-field"><label for="ls-kind">Kind</label><select id="ls-kind">' + opt("", "From the instructions", f.kind) + opt("visual", "Visual (a page opened in a browser)", f.kind) + opt("deck", "Deck", f.kind) +
       opt("spreadsheet", "Spreadsheet", f.kind) + opt("film", "Video", f.kind) + opt("document", "Document (Word, PDF)", f.kind) +
@@ -4792,6 +4871,7 @@
     // Knowledge Base choice is gone from the form (the record keeps whatever it holds).
     var fields =
       detRow("Seen by", "le-seen", '<select id="le-seen">' + seenOptions(r.seen_by || "", "Not set") + "</select>") +
+      (lockReady() ? detRow(LOCK_Q, null, lockCtl(r)) : "") +
       '<div class="lib-detrow lib-detfor"><dt class="lib-vh">Who it is made specifically for</dt><dd>' + forFields("le", r, "Made specifically for") + "</dd></div>" +
       detRow("Part of a set of documents", "le-project", groupInput("le", r.project || "", true)) +
       detRow("Add a tag that helps Sierra and the team find it", "le-kwadd",
@@ -4986,7 +5066,7 @@
   }
   // Details opens the piece's workflow panel in the bar (Sam, #4456: the title opens the piece itself).
   function barOpenWord(r) { return barWord("data-baropen", r.id, "Details", "of " + r.title); }
-  function canPublishNow(r) { return !!(r && r.url) && !r.public_listed && (!waitsToList(r) || publicGate(r).ok) && !isNewPiece(r); }
+  function canPublishNow(r) { return !!(r && r.url) && !teamOnly(r) && !r.public_listed && (!waitsToList(r) || publicGate(r).ok) && !isNewPiece(r); }
   function canReplace(r) { return !!(r && r.url) && !draftsOnCard(r) && !isNewPiece(r); }
   // The row's words, on one line (the Team Library mock, 2026-12-11): Open on every piece; Take off the Public Library on
   // a listed piece, or Publish; Replace file on a piece that already has a link and is not waiting on a Claude draft.
@@ -5767,6 +5847,9 @@
   // sentence shows on hover, on keyboard focus and on a long press on a phone, and a screen reader hears it through
   // aria-describedby. A press that showed the sentence does not act; a tap acts as usual.
   var TIP_ATTR = {
+    "data-lockask": "Asks you to confirm a change to whether this piece can go in the Public Library.",
+    "data-lockyes": "Saves the answer, with your name and the time, on the record.",
+    "data-lockno": "Leaves the answer as it is.",
     "data-baropen": "Opens this piece's details in a section under the list.",
     "data-barkw": "Opens this piece's details at its keywords, the words Sierra finds it by, so you can add or remove them.",
     "data-bartakeoff": "Opens the step that takes this piece off the Public Library.",
@@ -6170,7 +6253,7 @@
   }
 
   // A college's visual (Sam, Sheet 120 cards 1 and 4): its record pair is written at once.
-  function makePair(name, occasion, by) {
+  function makePair(name, occasion, by, lock) {
     if (!name) { sayPanel("Name the college the visual is for."); render(); return; }
     var college = state.names && state.names.length ? mapCollege(name) : name;
     if (!college) { sayPanel("Pick the college from MAP's list (start typing its name), so the filter matches the CPL Pathways pick."); render(); return; }
@@ -6179,11 +6262,12 @@
     // The pair's slugs are fixed, so a second pair would overwrite the first: the person chooses instead.
     if (have.length) { askDuplicate(have.filter(function (r) { return r.slug === pair[0].slug; })[0] || have[0]); return; }
     state.dupOk = null; state.dupAsk = null;
+    if (lock) pair.forEach(function (x) { Object.keys(lock).forEach(function (k) { if (lock[k] !== undefined) x[k] = lock[k]; }); });
     write(TABLE_URL, { method: "POST", body: pair[0] }).then(function () {
       return write(TABLE_URL, { method: "POST", body: pair[1] });
     }).then(function () {
       say("Made. " + college + "'s CPL Opportunity page and its workbook are in the Library, Made for College. List the page publicly when it is ready.");
-      delete state.forPick.ls; state.src.ls = [];
+      delete state.forPick.ls; state.src.ls = []; state.startPub = null;
       return load();
     }).catch(function (e) { state.busy = false; sayPanel(e.message); render(); });
   }
@@ -6486,6 +6570,8 @@
       var tb = e.target.getAttribute && e.target.getAttribute("data-tplbox");
       if (tb) { var tw = document.getElementById(tb + "-tpluse-w"); if (tw) { tw.hidden = !e.target.checked; if (e.target.checked) { var tu = document.getElementById(tb + "-tpluse"); if (tu) tu.focus(); } } }
       if (e.target.closest && e.target.closest("form.lib-detform") && e.target.id !== "le-by" && e.target.id !== "le-kwadd") paintDirty();
+      // The Start form's team-only question, kept for the visit so a repaint shows the answer given.
+      if (e.target.name === "lsp-pub") { state.startPub = e.target.value === "yes"; return; }
       // Include a quiz and Keep the document's words as written, kept for the visit so a repaint shows them as ticked.
       var rf0 = e.target.getAttribute && e.target.getAttribute("data-reqflag");
       if (rf0) { var rr0 = byId(rf0); if (rr0) state.reqFlags[rf0] = flagsFor(rr0); return; }
@@ -6679,6 +6765,9 @@
       else if ((v = b.getAttribute("data-piccover"))) applyPicEdit(v, "cover");
       else if ((v = b.getAttribute("data-piccrop"))) applyPicEdit(v, "crop");
       else if (b.getAttribute("data-piccancel")) { state.picEdit = null; render(); }
+      else if ((v = b.getAttribute("data-lockask"))) { var lr = byId(v); state.lockAsk = lr ? { id: v, to: teamOnly(lr) } : null; render(); var ly = document.querySelector('[data-lockyes="' + v + '"]'); if (ly) ly.focus(); }
+      else if ((v = b.getAttribute("data-lockyes"))) setLock(v);
+      else if ((v = b.getAttribute("data-lockno"))) { state.lockAsk = null; render(); var la = document.querySelector('[data-lockask="' + v + '"]'); if (la) la.focus(); }
       else if (b.id === "lib-go") { state.dupAsk = null; state.dupOk = null; startPanel(); }
       else if ((v = b.getAttribute("data-dupopen"))) { state.dupAsk = null; state.dupOk = null; openCardBox(v); }
       else if ((v = b.getAttribute("data-dupver"))) { state.dupAsk = null; state.dupOk = null; setPiece(v, "version"); say(""); render(); landOnBox("la-url"); }
