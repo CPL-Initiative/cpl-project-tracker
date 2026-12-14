@@ -1,2 +1,2 @@
-host=shasta
-run=2026-12-14T09:08Z S808n Shasta College, new-only reread (#4770; read 49236150006, 1 part, 92 of 92 outline pages answered 200, the 92 wanted courses no filed read held SLOs for; dry run 184 rows max, 92 SLO and 92 objective, 1,635 items; 0 skipped; insert-only; live at 09:06Z: 775 SLO and 774 objective rows for the college, 135,036 in the table)
+host=cuesta
+run=2026-12-14T15:50Z S808 Cuesta College, new-only reread (#4770; read 49320820407, 1 part, 4 of 4 outline pages answered 200, the 4 wanted courses no filed read held SLOs for; dry run 6 rows, 2 SLO and 4 objective, 20 items; ATCH 269 (an internship) and LIBT 247 (independent study) print no SLO section and load their objectives; insert-only; live at 15:49Z: 677 SLO and 679 objective rows for the college, 135,343 in the table)
