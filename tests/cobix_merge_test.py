@@ -475,6 +475,10 @@ check("holds: not behind main (behind_by 0)", not f(behind=0)[0])
 check("holds: behind_by unread (None) fails open, never freshens", not f(behind=None)[0])
 check("holds: `test` has not failed (still running or green)", not f(failed=False)[0])
 check("holds: main is red", not f(red=True)[0])
+check("freshens a fixes-main PR on a red main (S807: #4748 could not otherwise reach a green `test`)",
+      f(pr=PR(mergeable_state="unstable", labels=[{"name": "fixes-main"}]), red=True)[0])
+check("holds: a fixes-main PR labeled hold, on a red main",
+      not f(pr=PR(labels=[{"name": "fixes-main"}, {"name": "hold"}]), red=True)[0])
 check("holds: no clearance on a high-risk PR", not f(comments=[])[0])
 check("holds: labeled hold", not f(pr=PR(labels=[{"name": "hold"}]))[0])
 check("holds: a draft", not f(pr=PR(draft=True))[0])

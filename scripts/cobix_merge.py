@@ -377,7 +377,10 @@ def freshen(pr: dict, test_failed: bool, comments: list[dict], files: list, main
         return False, "not behind main"
     if not test_failed:
         return False, "`test` has not failed on the head"
-    if main_red:
+    # A red main holds every freshen but the fixes-main PR's own: it is the one merge that turns main green, and its
+    # `test` reads a stale main until it is brought up (S807: #4748 sat 2 behind, its `lints` failing only on a report
+    # main added, while this guard held it). decide() still needs its full-mode `test` green on the new head.
+    if main_red and "fixes-main" not in {l.get("name") for l in pr.get("labels") or []}:
         return False, "main is red: freshening would bring in the failure"
     ok, why = decide(pr, True, comments, files, False, carried, reviews, commits, True)
     if not ok:
