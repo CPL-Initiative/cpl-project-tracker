@@ -58,7 +58,7 @@ RECEIPTS = ROOT / "kb" / "receipts" / "stories_sync"
 URL = os.environ.get("SUPABASE_URL", "https://hvuwhnbuahrtptokpqfh.supabase.co").rstrip("/")
 BUCKET = "cpl-library"
 COLUMNS = ("story_key,display_name,college,path,units,units_label,units_note,headline,story,quote,status,consent,"
-           "photo_path,photo_url,show_logo,updated_at")
+           "photo_path,photo_url,show_logo,web,updated_at")
 # The S809 column, read when the table has it: the sync keeps working in the window between the merge and the
 # migration's apply (supabase-migrate.yml applies only from main, after the merge).
 ORDER_COL = "display_order"
@@ -100,6 +100,10 @@ def from_row(row, old=None):
     for k in ("fit", "pos", "photoFrom"):
         if k in old:
             new[k] = old[k]
+    # The closing panel's face (the manager writes web.closing). A row that never set it keeps the page's choice.
+    web = row.get("web") or {}
+    if (web.get("closing") if "closing" in web else old.get("cta")):
+        new["cta"] = True
     slug = logo_slug(row.get("college")) if row.get("show_logo") else ""
     if slug:
         new["logo"] = "logos/%s.png" % slug
