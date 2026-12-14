@@ -167,6 +167,38 @@ check(all(f != "kept-page" for _, f in got), "a folder a live record points at i
 check(lp.pages_folder({"url": "https://claude.ai/artifact/x"}) is None, "a claude.ai address names no folder")
 check("REMOVED / f" in src and "removed_folders" in src, "--write writes a receipt per removed page and names its folder")
 
+# COBIx's follow-ups on #4741: a failed removal read lands in skipped, and the live read asks only for Library urls.
+check("removed = remove_phase(today)" in src and "except Exception" in src.split("removed = remove_phase(today)")[1][:400]
+      and 'skipped.append(f"remove phase:' in src, "write_phase keeps a remove_phase error in skipped")
+check("retired_at=is.null&url=like.*library*" in src, "the live-record read asks only for rows whose url names the Library")
+_api, _today = lp.api, None
+try:
+    def _boom(*a, **k):
+        raise OSError("read failed")
+    lp.api = _boom
+    raised = False
+    try:
+        lp.remove_phase("2026-12-14")
+    except OSError:
+        raised = True
+    check(raised, "remove_phase itself still raises, so write_phase is what catches it")
+    import io, contextlib, json
+    calls = []
+    def _rows_then_boom(path, *a, **k):
+        calls.append(path)
+        if len(calls) == 1:
+            return []
+        raise OSError("read failed")
+    lp.api = _rows_then_boom
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        rc = lp.write_phase("2026-12-14")
+    got = json.loads(out.getvalue().strip().splitlines()[-1])
+    check(rc == 0 and got["removed"] == [] and any("remove phase: OSError" in x for x in got["skipped"]),
+          "a removal read error is reported in skipped and the run still finishes " + repr(got))
+finally:
+    lp.api = _api
+
 if fails:
     print("\n%d check(s) failed" % len(fails))
     sys.exit(1)
