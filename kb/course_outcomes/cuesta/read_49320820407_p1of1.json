@@ -1,0 +1,180 @@
+{
+ "run": "49320820407",
+ "index": "kb/course_outline_index/index_42434939730.json",
+ "host": "https://cuesta.curriqunet.com/",
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "slugs": "cuesta",
+ "part": 1,
+ "of": 1,
+ "wanted": 4,
+ "slice": 4,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "2629a09aeac9be1183829d0cea92009f",
+ "not_read": [],
+ "new_only": {
+  "wanted_all": 681,
+  "already_read": 677,
+  "asked": 4,
+  "why": "a complete filed read already holds SLOs for the courses not asked again"
+ },
+ "at": "2026-12-14T15:26:05Z",
+ "complete": true,
+ "summary": {
+  "read": 4,
+  "shapes": {
+   "none": 2,
+   "list": 2
+  },
+  "status_not_200": 0,
+  "outcomes": 4
+ },
+ "rows": [
+  {
+   "code": "ATCH 269",
+   "title": "AUTOMOTIVE TECHNOLOGY INTERNSHIP",
+   "course_id": 184,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/184?entityType=Course&reportId=441",
+   "named_by": [
+    "cuesta"
+   ],
+   "status": 200,
+   "final_url": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/184?entityType=Course&reportId=441",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 3283,
+   "text_cut": false,
+   "html_chars": 646888,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [
+    "Upon completion of this course, the student should be able to: 1. Compare and contrast the automotive educational situations with the situations actually found in industry. 2. Analyze workplace situations and make intelligent decisions relating to the most efficient and safe way to accomplish a given task. 3. Complete necessary record keeping and documentation for automotive repairs as specified by the CA Bureau of Automotive Repair. 4. Make informed decisions relating to career choices and opportunities as an automotive technician."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "8214ff85266a31b442b50d6116f09405"
+  },
+  {
+   "code": "BSNC 501",
+   "title": "GED PREPARATION - MATH/SCIENCE",
+   "course_id": 8978,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8978?entityType=Course&reportId=441",
+   "named_by": [
+    "cuesta"
+   ],
+   "status": 200,
+   "final_url": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8978?entityType=Course&reportId=441",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4244,
+   "text_cut": false,
+   "html_chars": 657845,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Apply knowledge and skills to meet the GED exam requirements for science.",
+    "Apply knowledge and skills to meet the GED exam requirements for mathematical reasoning."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "759c9eb4d53262df581ed37980c2ba24",
+   "objectives": [
+    "Accurately complete mathematical computations.",
+    "Utilize the language of math to solve word problems.",
+    "Operate the TI-30XS calculator to complete math computations.",
+    "Apply basic concepts skills to answer GED Science Exam questions.",
+    "Explain scientific charts and graphs",
+    "Interpret scientific evidence and tables of scientific data"
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "b460ec675dd585d614df13d6605818fd"
+  },
+  {
+   "code": "BSNC 502",
+   "title": "GED PREPARATION - LANGUAGE ARTS/SOCIAL STUDIES",
+   "course_id": 8979,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8979?entityType=Course&reportId=441",
+   "named_by": [
+    "cuesta"
+   ],
+   "status": 200,
+   "final_url": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8979?entityType=Course&reportId=441",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4267,
+   "text_cut": false,
+   "html_chars": 656566,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Apply knowledge and critical thinking skills to meet GED exam requirements for Language Arts.",
+    "Apply knowledge and critical thinking skills to meet GED exam requirements for Social Studies."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "77e5c47086fd58cec93d0046d9f42dce",
+   "objectives": [
+    "Develop reading and critical thinking skills.",
+    "Practice and improve correct English usage.",
+    "Apply critical thinking skills to answer GED Language Arts and Social Studies Exam questions.",
+    "Apply reading comprehension and writing skills.",
+    "Analyze words, events, and ideas in social studies contexts."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "593fc10a6e261966db5b51f1eaac15f9"
+  },
+  {
+   "code": "LIBT 247",
+   "title": "INDEPENDENT STUDIES: LIBRARY/INFORMATION TECHNOLOGY",
+   "course_id": 2456,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/2456?entityType=Course&reportId=441",
+   "named_by": [
+    "cuesta"
+   ],
+   "status": 200,
+   "final_url": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/2456?entityType=Course&reportId=441",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4335,
+   "text_cut": false,
+   "html_chars": 650220,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [
+    "Demonstrate the ability to critically analyze assigned information.",
+    "Upon completion of this Independent Study, the student will be able to demonstrate through written essays, performance, and verbal explanation, enhanced understanding and/or skills in the area of Library/Information Technology to which the study applies.",
+    "In skills areas of the chosen technological field the student will demonstrate measurable skill improvement over that with which the study was begun as evaluated by the instructor.",
+    "In technical knowledge areas, the student will demonstrate, through completion of an appropriate written essay, measurable increase in breadth and depth of understanding of the field in which the study was undertaken."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "757fe89c3ec7f7206226b20c8a0890e7"
+  }
+ ]
+}

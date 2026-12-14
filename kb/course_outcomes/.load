@@ -1,2 +1,2 @@
-host=ccsf
-run=2026-12-14T16:08Z S808 City College of San Francisco, new-only reread (#4770; read 49321901121, 1 part, 3 of 3 outline pages answered 200, the 3 wanted courses no filed read held SLOs for; dry run 2 rows, 2 SLO, 8 items; ENGL 1B's page (1,711 characters) prints an empty SLO section and is skipped; CCSF prints no objectives; insert-only; live at 16:07Z: 1,419 SLO rows for the college, 135,347 in the table)
+host=cuesta
+run=2026-12-14T15:50Z S808 Cuesta College, new-only reread (#4770; read 49320820407, 1 part, 4 of 4 outline pages answered 200, the 4 wanted courses no filed read held SLOs for; dry run 6 rows, 2 SLO and 4 objective, 20 items; ATCH 269 (an internship) and LIBT 247 (independent study) print no SLO section and load their objectives; insert-only; live at 15:49Z: 677 SLO and 679 objective rows for the college, 135,343 in the table)
