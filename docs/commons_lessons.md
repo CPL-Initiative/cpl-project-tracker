@@ -927,3 +927,19 @@ What shipped: #4132 (`0c2240fa`): the doubt row and Courses card read Sam's ruli
 - **`git add -A` after a dry run commits its plan.** `kb/pile_mint_out/<date>_v3/plan.json` rode into a hunt-row PR
   and COBIx blocked it (`_pile_mint_apply.py` lands whatever plan it is pointed at). Stage paths by name after a
   dry run, or delete its output first.
+
+## S806 SkyKnot (2026-12-14): a date-bound test went red when a schedule missed
+
+- **`main`'s JS tests went red at 00:00Z on 2026-12-14** in `tests/hunt_owner_recheck_test.py` (7): six
+  `outline_source_found` rows (Ventura, Moorpark, Oxnard, Imperial Valley, Compton, Coalinga) carried recheck
+  2026-12-13 with no `recheck_cause`. The Sunday 2026-12-13 census never ran (the last `course-outline-census` runs
+  were 12-06 and 12-08), so `census_next` was stale and the rule pointed at a date already past.
+- **Fix (#4748, `fixes-main`):** in `kb/_collect_hunts.py` a found row always carries its cause and takes the first
+  census Sunday after both its recheck and the newest census.
+- **Lesson:** a rule that computes a fixed future date from a schedule, checked by a test that compares to today,
+  goes red the day the schedule misses. Derive the date from what actually ran, never from what was meant to run.
+- **Open:** why the 2026-12-13 census did not run; read the `course-outline-census` workflow's schedule and its runs
+  before the next Sunday.
+- **Open (COBIx on #4748, non-blocking, a small new PR):** when the census runs on time, a found row's recheck lands a
+  week past the next census. Use `census_next` directly when it is later than the recheck and not before today in the
+  build's census data, or reword the code comment to "after the next census".

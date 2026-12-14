@@ -1,7 +1,7 @@
 ---
 title: cpl-project-tracker docs — Index
 created: 2026-05-27
-updated: 2026-12-13
+updated: 2026-12-14
 tags: [meta, index, obsidian-target]
 kb-status: internal
 obsidian-folder: cpl-project-tracker
@@ -72,8 +72,8 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Lessons docs | 97 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 120 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 81 | [`catalog/reference.md`](catalog/reference.md) |
-| Session handoffs | 754 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1683** | |
+| Session handoffs | 755 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
+| **total** | **1684** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -124,11 +124,11 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- 2026-12-14 (S806 SkyKnot, Sam's session, full checkpoint): Sam's Team Library mock rulings (lane *S806*; four `cpl_memory` rows); #4740, #4741, #4742 merged; #4745 (COBIx's follow-ups) and #4747 (the draft writer's `quiz` and `as_written` flags, one Ask Sierra chip at publish) open; #4748 (`fixes-main`: the missed Dec 13 census reddened `hunt_owner_recheck_test`); Library lane compacted (text to `library_lessons_archive_3`); no KB note; handoff `session_807_handoff.md` (SkyPlover).
+- 2026-12-13 (S805 SkyDunlin, Sam's session, full checkpoint at WARN): #4739 (`scripts/cobi_snapshot.js`, a COBI view captured as PNGs and static copies); #4740 (Library Details cleanup, Retire renamed Delete), #4741 (the publish run removes a deleted piece's public folder; COBIx cleared), #4742 (Start a New Document as a filled button); Library lane compacted to 19,970 B; handoff `session_806_handoff.md`.
 - 2026-12-13 (S804 SkyGrebe, Sam's session, full checkpoint): #4718's 29 no-subject credentials loaded live (run 49142269160, 58 rows); #4721 and #4728 (the `cpl_stories` to public pages sync, preview a no-op); #4716 merged, deploy waits on a dispatch; #4729 (page meta lost COCI; the 14-record migration refused by the public-text guard); lanes cer-procedures, sierra-false-absences, my-cpl-stories; handoff 805 (SkyDunlin).
 - 2026-12-13 (S803 SkyAvocet, Sam's session, full checkpoint at WARN): #4696 and #4700 (12 college logos for the stories, run 49069908515), #4699 (the story preview shows the real views; Library Georgia titles), #4697 and open #4716 (Sierra never says COCI; the ban moves to the always-sent rule), #4698 (funding harness summary); the 29 no-subject credentials in flight; lanes my-cpl-stories, sierra-false-absences, cer-procedures (compacted, text to `roadmap_archive_9`) and implementation-funding; new `my_cpl_stories_lessons` and `methodology-a-vocabulary-ban-belongs-in-the-always-sent-rule`; handoff 804 (SkyGrebe).
 - 2026-12-13 (S802 SkyPhalarope, Sam's session, full checkpoint): Sheet 201 answered (funding text "leave", Library item 13 "split"); #4686, #4687, #4688 (Library fixes, Seen by All Colleges, the long-document split on Sierra's read); #4689 (Commons Settled and parked, `stuck` 34 to 5); #4691 (37 stories live); #4693 (stories v2, waiting); #4694 (red `main`: the pin held a code-derived file). New note: `methodology-a-data-pin-must-exclude-files-derived-from-code`.
 - 2026-12-12 (S801 SkyHeron, Sam's session, full checkpoint): #4675 (one P2 `NC_PERIOD` per language), #4678 and #4682 (two red `main`s: a carried-over retired word, a suite past the 2 GB heap), My CPL Stories as table #4676, `.apply` #4683, seed #4677 and tab #4679 (new lane `my-cpl-stories`), #4680 (Library Start without a stand-alone Remediate); note `methodology-a-jsdom-window-frees-once-its-block-yields-the-event-loop`.
 - 2026-12-12 (S800 SkyWren, Sam's session, full checkpoint): #4666 (the P2 config plan, applied 20:17Z, run 49020719368), #4670 (a confirmed p2 attestation counts `nc_transition`), #4667 (stamp pin live) and #4672 (funding lane trim) recorded; #4671 open; the My CPL Stories manager mock and Sam's four rulings on it in the library lane; library and funding lanes compacted (verbatim in `library_lessons_archive_3` and `cpl_funding_lessons`); no KB note; handoff `session_801_handoff.md` (SkyHeron).
 - 2026-12-12 (S797 SkyHeron, Sam's session, full checkpoint at WARN): #4657 (Cuyamaca's first outline load, 1,434 rows live), #4655 and #4656 (a picture's size on the page, `cpl_library_pictures.shown_pct`), #4658 (phone hero crops) recorded; #4659 (the funding page's four-part square and story hero) open with its config wording receipt to apply after merge; carries #4653's lane text; one KB note, `methodology-saved-text-and-code-default-change-together`; handoff `session_798_handoff.md` (SkyPlover).
-- 2026-12-11 (S795 SkyFinch, Sam's session, full checkpoint): 21 PRs merged; the gate's freshen keys on compare `behind_by` (#4606); the MUSC unfold applied and re-keyed (#4581, #4607; runs 48852834554, 48854123845); Sam's sign-in confirm fixes (#4609); handoff `session_796_handoff.md`.
-- 2026-12-11 (S794 SkyWren, Sam's session, full checkpoint): red `main` fixed (#4591), the merge gate's freshen and carry rule (#4595; known bug: `behind` is never reported), the sign-in code box (#4599), #4580 and #4557 merged; open in the wave: #4596 (Fix 1, draft), #4597 (classifier counts), #4598 (Dec 10 *Another look* rulings), #4600 (sign-in confirm card). Notes: `methodology-mergeable-state-behind-needs-the-up-to-date-rule` (new), `methodology-a-rerun-tests-the-original-merge` (a label run). Handoff 795 (SkyFinch).
