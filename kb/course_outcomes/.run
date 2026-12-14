@@ -1,5 +1,5 @@
-index=kb/course_outline_index/index_43566318943.json
-slugs=allan_hancock
+index=kb/course_outline_index/index_44696736058.json
+slugs=city_of_san_francisco
 parts=1
 new_only=1
-run=2026-12-14T15:05Z S808 (SkyAvocet) Allan Hancock College new-only reread (d-outline-reread-new-only-s808n; hunt-courses-new-only-rereads-three-hosts-s808n): only the wanted courses no complete filed read holds SLOs for (67 measured on main). No load from this push
+run=2026-12-14T15:52Z S808 (SkyAvocet) City College of San Francisco new-only reread (d-outline-reread-new-only-s808n; hunt-courses-new-only-rereads-three-hosts-s808n): only the wanted courses no complete filed read holds SLOs for (3 measured on main: BIO 32L, SC 11L, ENGL 1B). No load from this push
