@@ -1,0 +1,1125 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "shasta",
+ "load_run": "49250758268",
+ "reads": [
+  "kb/course_outcomes/shasta/read_49236150006_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "posted": 184,
+ "inserted": 184,
+ "kept": 0,
+ "skipped": 0,
+ "skipped_rows": [],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 147692,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "ART 80B"
+  },
+  {
+   "id": 147693,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "ART 80B"
+  },
+  {
+   "id": 147694,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "BSOT 120"
+  },
+  {
+   "id": 147695,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "BSOT 120"
+  },
+  {
+   "id": 147696,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "BSOT 121"
+  },
+  {
+   "id": 147697,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "BSOT 121"
+  },
+  {
+   "id": 147698,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "BSOT 122"
+  },
+  {
+   "id": 147699,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "BSOT 122"
+  },
+  {
+   "id": 147700,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "BSOT 123"
+  },
+  {
+   "id": 147701,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "BSOT 123"
+  },
+  {
+   "id": 147702,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "BSOT 124"
+  },
+  {
+   "id": 147703,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "BSOT 124"
+  },
+  {
+   "id": 147704,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "BSOT 130"
+  },
+  {
+   "id": 147705,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "BSOT 130"
+  },
+  {
+   "id": 147706,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "CIS 21"
+  },
+  {
+   "id": 147707,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "CIS 21"
+  },
+  {
+   "id": 147708,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "CIS 64"
+  },
+  {
+   "id": 147709,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "CIS 64"
+  },
+  {
+   "id": 147710,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "CIS 7"
+  },
+  {
+   "id": 147711,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "CIS 7"
+  },
+  {
+   "id": 147712,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "CIS 73"
+  },
+  {
+   "id": 147713,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "CIS 73"
+  },
+  {
+   "id": 147714,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "CIS 76"
+  },
+  {
+   "id": 147715,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "CIS 76"
+  },
+  {
+   "id": 147716,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "CIS 86"
+  },
+  {
+   "id": 147717,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "CIS 86"
+  },
+  {
+   "id": 147718,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "CIS 87"
+  },
+  {
+   "id": 147719,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "CIS 87"
+  },
+  {
+   "id": 147720,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "ENGR 1A"
+  },
+  {
+   "id": 147721,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "ENGR 1A"
+  },
+  {
+   "id": 147722,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "ENGR 1B"
+  },
+  {
+   "id": 147723,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "ENGR 1B"
+  },
+  {
+   "id": 147724,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "ENGR 2"
+  },
+  {
+   "id": 147725,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "ENGR 2"
+  },
+  {
+   "id": 147726,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "ENGR 22"
+  },
+  {
+   "id": 147727,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "ENGR 22"
+  },
+  {
+   "id": 147728,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "ENGR 24"
+  },
+  {
+   "id": 147729,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "ENGR 24"
+  },
+  {
+   "id": 147730,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "ENGR 29"
+  },
+  {
+   "id": 147731,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "ENGR 29"
+  },
+  {
+   "id": 147732,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "ENGR 33"
+  },
+  {
+   "id": 147733,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "ENGR 33"
+  },
+  {
+   "id": 147734,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FAID 130"
+  },
+  {
+   "id": 147735,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FAID 130"
+  },
+  {
+   "id": 147736,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 105"
+  },
+  {
+   "id": 147737,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 105"
+  },
+  {
+   "id": 147738,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 106"
+  },
+  {
+   "id": 147739,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 106"
+  },
+  {
+   "id": 147740,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 109"
+  },
+  {
+   "id": 147741,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 109"
+  },
+  {
+   "id": 147742,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 116"
+  },
+  {
+   "id": 147743,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 116"
+  },
+  {
+   "id": 147744,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 135"
+  },
+  {
+   "id": 147745,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 135"
+  },
+  {
+   "id": 147746,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 136"
+  },
+  {
+   "id": 147747,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 136"
+  },
+  {
+   "id": 147748,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 137"
+  },
+  {
+   "id": 147749,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 137"
+  },
+  {
+   "id": 147750,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 138"
+  },
+  {
+   "id": 147751,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 138"
+  },
+  {
+   "id": 147752,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 145"
+  },
+  {
+   "id": 147753,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 145"
+  },
+  {
+   "id": 147754,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 147"
+  },
+  {
+   "id": 147755,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 147"
+  },
+  {
+   "id": 147756,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 148"
+  },
+  {
+   "id": 147757,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 148"
+  },
+  {
+   "id": 147758,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 149"
+  },
+  {
+   "id": 147759,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 149"
+  },
+  {
+   "id": 147760,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 151"
+  },
+  {
+   "id": 147761,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 151"
+  },
+  {
+   "id": 147762,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 152"
+  },
+  {
+   "id": 147763,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 152"
+  },
+  {
+   "id": 147764,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 153"
+  },
+  {
+   "id": 147765,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 153"
+  },
+  {
+   "id": 147766,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 154"
+  },
+  {
+   "id": 147767,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 154"
+  },
+  {
+   "id": 147768,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 165"
+  },
+  {
+   "id": 147769,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 165"
+  },
+  {
+   "id": 147770,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 166"
+  },
+  {
+   "id": 147771,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 166"
+  },
+  {
+   "id": 147772,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 182"
+  },
+  {
+   "id": 147773,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 182"
+  },
+  {
+   "id": 147774,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 183"
+  },
+  {
+   "id": 147775,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 183"
+  },
+  {
+   "id": 147776,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 186"
+  },
+  {
+   "id": 147777,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 186"
+  },
+  {
+   "id": 147778,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 187"
+  },
+  {
+   "id": 147779,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 187"
+  },
+  {
+   "id": 147780,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 189"
+  },
+  {
+   "id": 147781,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 189"
+  },
+  {
+   "id": 147782,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 191"
+  },
+  {
+   "id": 147783,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 191"
+  },
+  {
+   "id": 147784,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 192"
+  },
+  {
+   "id": 147785,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 192"
+  },
+  {
+   "id": 147786,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 193"
+  },
+  {
+   "id": 147787,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 193"
+  },
+  {
+   "id": 147788,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 194"
+  },
+  {
+   "id": 147789,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 194"
+  },
+  {
+   "id": 147790,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 70"
+  },
+  {
+   "id": 147791,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 70"
+  },
+  {
+   "id": 147792,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 71"
+  },
+  {
+   "id": 147793,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 71"
+  },
+  {
+   "id": 147794,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 72"
+  },
+  {
+   "id": 147795,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 72"
+  },
+  {
+   "id": 147796,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 74"
+  },
+  {
+   "id": 147797,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 74"
+  },
+  {
+   "id": 147798,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 79"
+  },
+  {
+   "id": 147799,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 79"
+  },
+  {
+   "id": 147800,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FIRS 86"
+  },
+  {
+   "id": 147801,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FIRS 86"
+  },
+  {
+   "id": 147802,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FTWO 115"
+  },
+  {
+   "id": 147803,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FTWO 115"
+  },
+  {
+   "id": 147804,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FTWO 117"
+  },
+  {
+   "id": 147805,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FTWO 117"
+  },
+  {
+   "id": 147806,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FTWO 118"
+  },
+  {
+   "id": 147807,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FTWO 118"
+  },
+  {
+   "id": 147808,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FTWO 121"
+  },
+  {
+   "id": 147809,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FTWO 121"
+  },
+  {
+   "id": 147810,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FTWO 122"
+  },
+  {
+   "id": 147811,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FTWO 122"
+  },
+  {
+   "id": 147812,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FTWO 130"
+  },
+  {
+   "id": 147813,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FTWO 130"
+  },
+  {
+   "id": 147814,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FTWO 133"
+  },
+  {
+   "id": 147815,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FTWO 133"
+  },
+  {
+   "id": 147816,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FTWO 137"
+  },
+  {
+   "id": 147817,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FTWO 137"
+  },
+  {
+   "id": 147818,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FTWO 153"
+  },
+  {
+   "id": 147819,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FTWO 153"
+  },
+  {
+   "id": 147820,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FTWO 156"
+  },
+  {
+   "id": 147821,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FTWO 156"
+  },
+  {
+   "id": 147822,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FTWP 108"
+  },
+  {
+   "id": 147823,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FTWP 108"
+  },
+  {
+   "id": 147824,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FTWP 109"
+  },
+  {
+   "id": 147825,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FTWP 109"
+  },
+  {
+   "id": 147826,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FTWP 110"
+  },
+  {
+   "id": 147827,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FTWP 110"
+  },
+  {
+   "id": 147828,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FTWP 111"
+  },
+  {
+   "id": 147829,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FTWP 111"
+  },
+  {
+   "id": 147830,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FTWP 114"
+  },
+  {
+   "id": 147831,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FTWP 114"
+  },
+  {
+   "id": 147832,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "FTWP 115"
+  },
+  {
+   "id": 147833,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "FTWP 115"
+  },
+  {
+   "id": 147834,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "HEOC 102"
+  },
+  {
+   "id": 147835,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "HEOC 102"
+  },
+  {
+   "id": 147836,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "HEOC 130"
+  },
+  {
+   "id": 147837,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "HEOC 130"
+  },
+  {
+   "id": 147838,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "HEOC 131"
+  },
+  {
+   "id": 147839,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "HEOC 131"
+  },
+  {
+   "id": 147840,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "INDE 40"
+  },
+  {
+   "id": 147841,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "INDE 40"
+  },
+  {
+   "id": 147842,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "INDE 41"
+  },
+  {
+   "id": 147843,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "INDE 41"
+  },
+  {
+   "id": 147844,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "INDE 42"
+  },
+  {
+   "id": 147845,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "INDE 42"
+  },
+  {
+   "id": 147846,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "INDE 43"
+  },
+  {
+   "id": 147847,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "INDE 43"
+  },
+  {
+   "id": 147848,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "INDE 44"
+  },
+  {
+   "id": 147849,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "INDE 44"
+  },
+  {
+   "id": 147850,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "INDE 46"
+  },
+  {
+   "id": 147851,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "INDE 46"
+  },
+  {
+   "id": 147852,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "INDE 47"
+  },
+  {
+   "id": 147853,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "INDE 47"
+  },
+  {
+   "id": 147854,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "INDE 49"
+  },
+  {
+   "id": 147855,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "INDE 49"
+  },
+  {
+   "id": 147856,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "INDE 51"
+  },
+  {
+   "id": 147857,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "INDE 51"
+  },
+  {
+   "id": 147858,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "MUS 21A"
+  },
+  {
+   "id": 147859,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "MUS 21A"
+  },
+  {
+   "id": 147860,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "MUS 25A"
+  },
+  {
+   "id": 147861,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "MUS 25A"
+  },
+  {
+   "id": 147862,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "MUS 29"
+  },
+  {
+   "id": 147863,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "MUS 29"
+  },
+  {
+   "id": 147864,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "MUS 30"
+  },
+  {
+   "id": 147865,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "MUS 30"
+  },
+  {
+   "id": 147866,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "PE 76A"
+  },
+  {
+   "id": 147867,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "PE 76A"
+  },
+  {
+   "id": 147868,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "PE 76B"
+  },
+  {
+   "id": 147869,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "PE 76B"
+  },
+  {
+   "id": 147870,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "PE 76C"
+  },
+  {
+   "id": 147871,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "PE 76C"
+  },
+  {
+   "id": 147872,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "PEAT 3"
+  },
+  {
+   "id": 147873,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "PEAT 3"
+  },
+  {
+   "id": 147874,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "PEAT 35"
+  },
+  {
+   "id": 147875,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "PEAT 35"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (147692, 147693, 147694, 147695, 147696, 147697, 147698, 147699, 147700, 147701, 147702, 147703, 147704, 147705, 147706, 147707, 147708, 147709, 147710, 147711, 147712, 147713, 147714, 147715, 147716, 147717, 147718, 147719, 147720, 147721, 147722, 147723, 147724, 147725, 147726, 147727, 147728, 147729, 147730, 147731, 147732, 147733, 147734, 147735, 147736, 147737, 147738, 147739, 147740, 147741, 147742, 147743, 147744, 147745, 147746, 147747, 147748, 147749, 147750, 147751, 147752, 147753, 147754, 147755, 147756, 147757, 147758, 147759, 147760, 147761, 147762, 147763, 147764, 147765, 147766, 147767, 147768, 147769, 147770, 147771, 147772, 147773, 147774, 147775, 147776, 147777, 147778, 147779, 147780, 147781, 147782, 147783, 147784, 147785, 147786, 147787, 147788, 147789, 147790, 147791, 147792, 147793, 147794, 147795, 147796, 147797, 147798, 147799, 147800, 147801, 147802, 147803, 147804, 147805, 147806, 147807, 147808, 147809, 147810, 147811, 147812, 147813, 147814, 147815, 147816, 147817, 147818, 147819, 147820, 147821, 147822, 147823, 147824, 147825, 147826, 147827, 147828, 147829, 147830, 147831, 147832, 147833, 147834, 147835, 147836, 147837, 147838, 147839, 147840, 147841, 147842, 147843, 147844, 147845, 147846, 147847, 147848, 147849, 147850, 147851, 147852, 147853, 147854, 147855, 147856, 147857, 147858, 147859, 147860, 147861, 147862, 147863, 147864, 147865, 147866, 147867, 147868, 147869, 147870, 147871, 147872, 147873, 147874, 147875);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
