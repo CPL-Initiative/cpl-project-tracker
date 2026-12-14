@@ -323,3 +323,31 @@ Nothing waits on COBIx. #4726 stays a draft by decision. No PR subscription, che
 none is held. Branches with no PR, by design: as the 08:12Z firing listed. The queue lock is released at the end.
 
 Mode: single (4 programs ready to read, floor 25; no lane at 25; no outline read due tonight). Serving model: not measured: no get_session; configured: as set on the routine form. Cost: model cost not measured + $0 paid reads; 11:12-11:30 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 0.
+
+### The 12:12Z firing (4:12 AM PT, Dec 14)
+
+One session, no worker agents. Queue lock `S808n 2026-12-14T12:12Z`. No session was live: the only open PR, #4726, was
+last updated on Dec 13, the newest PR update was the 11:12Z firing's merge at 11:23Z, 49 minutes before, and no run was
+in flight. Not the night's first firing, so no dashboard dispatch. No to-do was marked done since Dec 13
+(`queue_todo_done`, read at 12:20Z). Issue #3358 was last updated at 10:44Z, before the 11:12Z firing read it.
+
+**Open PRs.** #4726 stays a draft by decision (`hunt-programs-job4-item4-shared-pages`). #4777 (the 11:12Z section)
+merged. Nothing else is open.
+
+**Programs (tail mode).** `python3 scripts/programs_ready_to_read.py` printed 4 ready to read (census of 2026-12-14
+09:16Z; floor 25), 30 more waiting on a reader change. No capture and no paid read was sent.
+
+**Course outlines.** Shasta's read and the index run were the night's one full read and one preparation run, so none
+was sent. Allan Hancock's new-only reread (67 courses) is next, on `hunt-courses-new-only-rereads-three-hosts-s808n`.
+
+**Steps 6 to 10, read at 12:20Z.** No re-analysis request since Dec 10. The Library holds the same four `requested`
+rows as at 11:20Z, none changed since Dec 13 22:49Z. No piece was drafted.
+
+**Hunt rows.** None added or changed. No memory row. No vault note: nothing changed in this firing.
+
+### Open at the close, and what is held (12:12Z firing)
+
+Nothing waits on COBIx. #4726 stays a draft by decision. No PR subscription, check-in or artifact watch was taken, so
+none is held. Branches with no PR, by design: as the 08:12Z firing listed. The queue lock is released at the end.
+
+Mode: single (4 programs ready to read, floor 25; no lane at 25; no outline read due tonight). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model cost not measured + $0 paid reads; 12:12-12:30 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 0.
