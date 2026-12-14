@@ -66,9 +66,10 @@ check("Hidden and consent Withdrawn come off the page", "hidden" not in keys and
 ph = next(e for e in new if e["k"] == "photo")
 check("a dropped photo is planned with the old framing kept until the photo is written",
       by["photo"]["photo"]["path"] == "stories/photo-1.png" and ph.get("pos") == "50% 70%" and ph.get("fit") is True)
-S.drop_framing(new, "photo")
-check("once the photo is written, pos and fit come off (a failed fetch never calls drop_framing)",
-      "pos" not in ph and "fit" not in ph and new[0].get("pos") == "50% 55%")
+S.drop_framing(new, "photo", "stories/photo-1.png")
+S.drop_framing(new, "newone", "https://example.org/new.png")
+check("once the photo is written, pos and fit come off and its source is recorded (a failed fetch never calls drop_framing)",
+      "pos" not in ph and "fit" not in ph and new[0].get("pos") == "50% 55%" and ph.get("photoFrom") == "stories/photo-1.png")
 check("the page's spelling of a name stands while the display name is unchanged",
       next(e for e in new if e["k"] == "renamed")["name"] == "Renamed Sr." and "renamed" not in by)
 check("a new Published row is added at the end with its photo_url; a new non-Published row is not",
@@ -77,8 +78,14 @@ check("a new Published row is added at the end with its photo_url; a new non-Pub
 nw = new[-1]
 check("a new story's entry is the page's shape", nw["name"] == "Newone" and nw["fullName"] == "Newone Q." and nw["units"] == "6"
       and nw["src"].startswith("COBI My CPL Stories") and "unitsLabel" not in nw)
-again, ch2 = S.plan(new, [r for r in rows if r["story_key"] != "photo"], photo_on_disk=lambda k: True)
-check("a second run over the same table changes nothing", ch2 == [] and again == new, ch2)
+again, ch2 = S.plan(new, rows, photo_on_disk=lambda k: True)
+check("a second run over the same table changes nothing, the uploaded photo included (COBIx on #4793)",
+      ch2 == [] and again == new, ch2)
+re_up = [dict(r, photo_path="stories/photo-2.png") if r["story_key"] == "photo" else r for r in rows]
+_, ch3 = S.plan(new, re_up, photo_on_disk=lambda k: True)
+check("a new upload is fetched again", [c["k"] for c in ch3] == ["photo"] and ch3[0]["photo"]["path"] == "stories/photo-2.png", ch3)
+_, ch4 = S.plan(new, rows, photo_on_disk=lambda k: k != "photo")
+check("a photo recorded but missing from disk is fetched again", [c["k"] for c in ch4] == ["photo"], ch4)
 tbd = S.from_row(row("tbd", units=None, units_label="Units: TBD"), entry("tbd", units=None, unitsLabel="Units: TBD"))
 check("units TBD stays null with its label", tbd["units"] is None and tbd["unitsLabel"] == "Units: TBD")
 
@@ -129,10 +136,14 @@ except ImportError:
     print("skip to_png: Pillow not installed here")
 
 wf = open(os.path.join(ROOT, ".github", "workflows", "stories-sync.yml"), encoding="utf-8").read()
-check("the workflow is dispatch-only, main-only, in live-counts, preview by default",
-      "workflow_dispatch" in wf and "schedule" not in wf and "refs/heads/main" in wf and "environment: live-counts" in wf
-      and "default: preview" in wf)
-check("the workflow writes only on mode=on", "--write" in wf and "inputs.mode == 'on'" in wf)
+check("the workflow runs hourly and by dispatch, main-only, in live-counts, a dispatch previews by default",
+      "workflow_dispatch" in wf and "cron: '23 * * * *'" in wf and "refs/heads/main" in wf
+      and "environment: live-counts" in wf and "default: preview" in wf)
+check("the workflow writes only on mode=on or the hourly run",
+      "--write" in wf and wf.count("github.event_name == 'schedule' || inputs.mode == 'on'") == 2
+      and "github.event_name != 'schedule' && inputs.mode != 'on'" in wf)
+check("a run that pushed deploys Pages (a GITHUB_TOKEN push starts no workflow)",
+      "gh workflow run pages.yml --ref main" in wf and "steps.push.outputs.pushed == '1'" in wf and "actions: write" in wf)
 
 print("\n%d/%d checks passed" % (count[0] - len(fails), count[0]))
 sys.exit(1 if fails else 0)

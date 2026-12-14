@@ -1,0 +1,91 @@
+{
+ "_what": "Receipt for kb/migrations/2026-12-14_s808_held_titles_103.sql (S808): Sam's rulings on all 103 held exhibit titles, Dec 14, 2026, in the Exhibits chat (97 kept in one batch at 8:35 AM PT; rows 57, 58, 66, 67, 95, 98 one at a time 9:36-9:39 AM PT), relayed by COBIx on issue #4791.",
+ "migration": "kb/migrations/2026-12-14_s808_held_titles_103.sql",
+ "rollback": "kb/migrations/2026-12-14_s808_held_titles_103_rollback.sql",
+ "issue": "#4791",
+ "source": "cobix/handoff-20261214:handoffs/20261214/held-titles/held_titles_103_load.sql (byte-for-byte the VALUES; header gains the pre-read and paths)",
+ "table": "public.kb_curation",
+ "declared_rows": "-- declared-rows: public.kb_curation 103 max",
+ "shape": "INSERT only, ON CONFLICT (course_id, field) DO NOTHING; field unified_title_assignment; reviewer_email slee@cccco.edu (a person's save); reviewed_at the time of each ruling",
+ "approval": "Sam, 2026-12-14 8:35-9:39 AM PT, the Exhibits chat; COBIx's note #4791",
+ "pre_read": {
+  "at": "2026-12-14 ~17:55Z",
+  "by": "S808 conductor, Supabase execute_sql",
+  "keys_read": 114,
+  "rows_on_those_keys": 0,
+  "merge_confirm_rows_naming_a_kept_title": 0,
+  "keys_already_saved": []
+ },
+ "rows": 103,
+ "distinct_keys": 103,
+ "distinct_titles": 102,
+ "by_reviewed_at": {
+  "2026-12-14T16:35:00Z": 97,
+  "2026-12-14T17:36:00Z": 2,
+  "2026-12-14T17:38:00Z": 2,
+  "2026-12-14T17:39:00Z": 2
+ },
+ "aliases_not_loaded": {
+  "count": 11,
+  "why": "#4791 and the handoff README say the load writes only the 103 ruled rows; the staged JSON also carries 11 alias rows (one per alias spelling, same value). Held for COBIx's word on the issue; a follow-up add-only file loads them if wanted.",
+  "rows": [
+   {
+    "course_id": "_UNCLASSIFIED::Introduction to Public Speaking",
+    "value": "Public Speaking",
+    "of": "alias of row 1"
+   },
+   {
+    "course_id": "_UNCLASSIFIED::Servicing I",
+    "value": "Refrigeration Servicing Procedures 1",
+    "of": "alias of row 57"
+   },
+   {
+    "course_id": "_UNCLASSIFIED::Servicing 1",
+    "value": "Refrigeration Servicing Procedures 1",
+    "of": "alias of row 57"
+   },
+   {
+    "course_id": "_UNCLASSIFIED::Servicing II",
+    "value": "Refrigeration Servicing Procedures 2",
+    "of": "alias of row 58"
+   },
+   {
+    "course_id": "_UNCLASSIFIED::Servicing 2",
+    "value": "Refrigeration Servicing Procedures 2",
+    "of": "alias of row 58"
+   },
+   {
+    "course_id": "_UNCLASSIFIED::Modern Water Works I",
+    "value": "Water Distribution 1",
+    "of": "alias of row 66"
+   },
+   {
+    "course_id": "_UNCLASSIFIED::Modern Water Works 1",
+    "value": "Water Distribution 1",
+    "of": "alias of row 66"
+   },
+   {
+    "course_id": "_UNCLASSIFIED::Modern Water Works II",
+    "value": "Water Distribution 2",
+    "of": "alias of row 67"
+   },
+   {
+    "course_id": "_UNCLASSIFIED::Modern Water Works 2",
+    "value": "Water Distribution 2",
+    "of": "alias of row 67"
+   },
+   {
+    "course_id": "_UNCLASSIFIED::Introduction to Cisco Networks (Cisco)",
+    "value": "Introduction to Cisco Networks",
+    "of": "alias of row 90"
+   },
+   {
+    "course_id": "_UNCLASSIFIED::Kia Service Technician: Maintenance",
+    "value": "Kia Elite Certification: Maintenance Technician",
+    "of": "alias of row 98"
+   }
+  ]
+ },
+ "undo": "apply kb/migrations/2026-12-14_s808_held_titles_103_rollback.sql: deletes only rows still holding exactly what this load wrote; then revert the nightly fold's kb/unified_titles.json entries for these raws",
+ "live_select": "(after apply) select count(*) from public.kb_curation where field='unified_title_assignment' and reviewer_email='slee@cccco.edu' and reviewed_at in ('2026-12-14T16:35:00Z','2026-12-14T17:36:00Z','2026-12-14T17:38:00Z','2026-12-14T17:39:00Z') and course_id like '\\_UNCLASSIFIED::%'"
+}
