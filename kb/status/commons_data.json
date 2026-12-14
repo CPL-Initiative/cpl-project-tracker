@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-14T09:17:38Z",
+ "written_at": "2026-12-14T10:51:37Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -14871,11 +14871,11 @@
      "platform": "pdf"
     },
     "slo_read": {
-     "run": "43168135589",
-     "at": "2026-11-12T07:42:29Z",
+     "run": "49236150006",
+     "at": "2026-12-14T07:43:32Z",
      "system": "curriqunet",
      "source_kind": "course_outline",
-     "file": "kb/course_outcomes/shasta/read_43168135589_p2of2.json"
+     "file": "kb/course_outcomes/shasta/read_49236150006_p1of1.json"
     },
     "plo_programs": 87,
     "ppm_member": null,
