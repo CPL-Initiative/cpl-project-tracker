@@ -257,8 +257,10 @@ def footer_of(page):
 
 # ── What to check ─────────────────────────────────────────────────────────────────────────────────────────────────
 def waits_to_list(record):
+    """A piece published to the Public Library and not listed yet. A team-only piece ("Can it go in the Public
+    Library?" reads No; Sam, 2026-12-13) never waits: the database refuses its listing (cpl_library_team_only_trg)."""
     return bool(record and record.get("publish_target") == "public" and not record.get("public_listed")
-                and not record.get("retired_at"))
+                and not record.get("retired_at") and record.get("public_allowed") is not False)
 
 
 # The key and url shapes cpl_library_checks accepts (its version_key and url checks): a row outside them would refuse
@@ -667,6 +669,9 @@ def list_phase(check_file, now=None):
         c = certified_check(fresh, checks, page)
         if not c or c.get("id") != n.get("check_id"):
             waiting.append({"slug": fresh["slug"], "why": "its page is not the page this run's check saw"})
+            continue
+        if fresh.get("public_allowed") is False:
+            waiting.append({"slug": fresh["slug"], "why": "it is team-only: \"Can it go in the Public Library?\" reads No"})
             continue
         if waits_to_list(fresh) and not has_public_summary(fresh):
             waiting.append({"slug": fresh["slug"], "why": "it needs a public summary"})
