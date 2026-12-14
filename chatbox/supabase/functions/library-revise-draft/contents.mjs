@@ -7,13 +7,15 @@
 // budget, or with fewer than two headings, comes back as it was. The card's check (library.js checkDoc) asks for the
 // same list. Plain JavaScript with no imports, so Deno (the edge function) and Node (the test) both load it.
 
-import { readingText, SIERRA_MAX } from "./sierra_text.mjs";
+import { decodeText, readingText, SIERRA_MAX } from "./sierra_text.mjs";
 
 const CONTENTS_RE = /<nav\b[^>]*\bclass="cpl-contents"[\s\S]*?<\/nav>\s*/i;
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const words = (inner) => String(inner || "").replace(/<[^>]+>/g, " ")
-  .replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&").replace(/\s+/g, " ").trim();
-const slug = (t) => String(t || "").toLowerCase().replace(/&[a-z]+;/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "section";
+// A heading's words as plain text: every character reference read back before esc writes the link, so "counselor&#x27;s"
+// shows as counselor's (a draft on 2026-12-13 showed "The counselor&#x27;s goal": only &nbsp; and &amp; were read back,
+// and esc escaped the rest a second time).
+const words = (inner) => decodeText(String(inner || "").replace(/<[^>]+>/g, " ")).replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
+const slug = (t) => String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "section";
 
 export function withContents(html) {
   let page = String(html || "").replace(CONTENTS_RE, "");
@@ -42,12 +44,17 @@ export function withContents(html) {
   });
   if (list.length < 2) return String(html || "");
   const nav = '<nav class="cpl-contents" aria-labelledby="cpl-contents-h"><h2 id="cpl-contents-h">Contents</h2><ol>' +
-    list.map((h) => '<li' + (h.level === 3 ? ' class="sub" style="margin-left:1.5em"' : "") + '><a href="#' + esc(h.id) + '">' + esc(h.text) + "</a></li>").join("") +
+    list.map((h) => '<li' + (h.level === 3 ? ' class="cpl-contents-sub" style="margin-left:1.5em"' : "") + '><a href="#' + esc(h.id) + '">' + esc(h.text) + "</a></li>").join("") +
     "</ol></nav>\n";
   // At the top of the piece: after its h1 when the h1 sits in <main>, else at the start of <main>.
+  // A page in the starter's pattern carries its h1 in the hero, whose type is large: there the list opens the body
+  // div, in the body's font, rather than sitting inside the hero.
   const h1 = /<\/h1>\s*/i.exec(region);
+  const heroAt = region.search(/<div class="hero"/i), bodyDiv = /<div class="body">\s*/i.exec(region);
   let body;
-  if (h1) body = region.slice(0, h1.index + h1[0].length) + nav + region.slice(h1.index + h1[0].length);
+  if (h1 && heroAt >= 0 && heroAt < h1.index && bodyDiv && bodyDiv.index > h1.index)
+    body = region.slice(0, bodyDiv.index + bodyDiv[0].length) + nav + region.slice(bodyDiv.index + bodyDiv[0].length);
+  else if (h1) body = region.slice(0, h1.index + h1[0].length) + nav + region.slice(h1.index + h1[0].length);
   else {
     const open = mainAt >= 0 ? /^<main\b[^>]*>\s*/i.exec(region) : null;
     const at = open ? open[0].length : 0;

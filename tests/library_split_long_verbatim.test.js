@@ -92,7 +92,7 @@ function guide(withHeadings) {
   check("P/C: ⭐ the contents list matches the headings, in order", links.length === SECTIONS.length &&
     heads.map((h) => h.id).join() === links.join() && heads.map((h) => h.textContent).join("|") === SECTIONS.join("|"));
   check("C: the list sits at the top, right after the h1, and nests the h3s", /<\/h1>\s*<nav class="cpl-contents"/.test(withList) &&
-    doc.querySelectorAll("nav.cpl-contents li.sub").length === 2 && doc.querySelector("nav.cpl-contents").getAttribute("aria-labelledby") === "cpl-contents-h");
+    doc.querySelectorAll("nav.cpl-contents li.cpl-contents-sub").length === 2 && doc.querySelector("nav.cpl-contents").getAttribute("aria-labelledby") === "cpl-contents-h");
   check("C: ⭐ no word Sierra reads changes", T.readingText(withList) === T.readingText(long));
   check("C: run again, it keeps one list", C.withContents(withList) === withList);
   check("C: a page with no headings, or within the budget, comes back as it was",
