@@ -39,6 +39,13 @@ const HERO = '<div class="hero"><div class="hero-in"><div class="eyebrow">Guide<
   const T = await import(path.join(DIR, "sierra_text.mjs"));
   const starter = fs.readFileSync("library/" + N.STARTER_SLUG + "/index.html", "utf8");
 
+  // ── Z. a reference past U+10FFFF (COBIx on #4747) ───────────────────────
+  let zN, zT;
+  try { zN = N.decodeEntities("a&#99999999;b&#x110000;c&#x1F600;"); } catch (e) { zN = e; }
+  try { zT = T.decodeText("a&#99999999;b&#x110000;c&#x1F600;"); } catch (e) { zT = e; }
+  check("Z: ⭐ decodeEntities reads a reference past U+10FFFF as nothing, never throws", zN === "abc\u{1F600}", String(zN));
+  check("Z: ⭐ decodeText reads a reference past U+10FFFF as nothing, never throws", zT === "abc\u{1F600}", String(zT));
+
   // ── A. the quiz ─────────────────────────────────────────────────────────
   const main = '<main id="main">' + HERO + '<div class="body"><section aria-labelledby="h-a"><h2 id="h-a">Steps</h2><p>Faculty review each request.</p></section>' + QUIZ + "</div></main>";
   check("A: ⭐ the quiz's markup passes the allowlist", N.mainProblems(main).length === 0, N.mainProblems(main).join("; "));
