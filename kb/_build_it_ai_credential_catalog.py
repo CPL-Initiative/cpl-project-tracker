@@ -740,6 +740,20 @@ def _add(rows, index, issuer, name, fields, source, merge=None):
     return hit
 
 
+# F6 (Sam's 103 rulings, 2026-12-14, #4791): Sam ruled these names for two Pierce College exhibits (rows 95 and 98) at
+# 9:39 AM PT. COBIx could not read either on the issuer's own page, so they carry his ruling as their source, not an
+# issuer site, and no URL. With them on file the Exhibits review stops flagging needs_official_name for both.
+RULED_SOURCE = "Sam's ruling (#4791)"
+RULED_NAMES = [
+    {"issuer": "Hyundai Motor America", "name": "Hyundai Express Technician", "kind": "certification", "aliases": [],
+     "ruled": "Sam kept Hyundai Express Technician, issuer Hyundai Motor America, 2026-12-14 (#4791, row 95)."},
+    {"issuer": "Kia America", "name": "Kia Elite Certification: Maintenance Technician", "kind": "certification",
+     "aliases": ["KIA University Certification Service Technician Maintenance", "Kia Service Technician: Maintenance"],
+     "ruled": "Sam ruled Kia Elite Certification: Maintenance Technician, issuer Kia America, with two alias "
+              "spellings, 2026-12-14 (#4791, row 98)."},
+]
+
+
 def official_exam_lists():
     """AP, CLEP and IB exam names from the readers that fold MAP's titles under them."""
     sys.path.insert(0, HERE)
@@ -876,6 +890,13 @@ def build(root=ROOT, allow_all_merges=False):
             add_wide(exam_list["issuer"], name,
                      {"kind": "exam", "status": "retired" if retired else "active"},
                      exam_list["source"])
+    # The official names a person ruled where no issuer page could be read (F6, #4791). `aliases` are the spellings
+    # the ruling folds under the name; the Exhibits review reads them as the issuer's own spelling (official_names).
+    for r in RULED_NAMES:
+        hit = add_wide(r["issuer"], r["name"], {"kind": r["kind"], "status": "active", "notes": r["ruled"]},
+                       RULED_SOURCE)
+        if r.get("aliases"):
+            hit["aliases"] = sorted(set(hit.get("aliases") or []) | set(r["aliases"]))
     for c in cos["certifications"]:
         if not c.get("name") or not c.get("org"):
             continue
