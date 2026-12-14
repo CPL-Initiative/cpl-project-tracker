@@ -91,7 +91,7 @@ check("D ⭐ the line's text and link meet AA 4.5:1 on the page's background in 
 //    materials; scripts/library_a11y_line.py stamps them). Each keeps one line, in his words, linking a committed report
 //    that passed, and the page still has the content that report recorded. After an edit, rerun the script.
 //    library/adopt/ is not here: it did not pass (Dark, the introduction toggle's contrast), so it carries no label yet.
-const STAMPED = ["chancellor-summit-address", "cpl-opportunity", "ell-healthcare-pathways-cpl-starting-points"];
+const STAMPED = ["adopt", "chancellor-summit-address", "cpl-opportunity", "ell-healthcare-pathways-cpl-starting-points"];
 const SITE = "https://cpl-initiative.github.io/cpl-project-tracker/";
 const LABEL = /^Passed an automated check against WCAG 2\.1 AA and Section 508 \(axe-core, [A-Z][a-z]{2} \d{1,2}, \d{4}\)\. A person has not yet reviewed it\. Check record$/;
 STAMPED.forEach(function (f) {
