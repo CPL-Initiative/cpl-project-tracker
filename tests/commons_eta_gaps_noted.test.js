@@ -38,5 +38,21 @@ assert.strictEqual(R0.setAside, 0, "a day with no set_aside sets none aside");
 // The committed file: the 696 come off what is left.
 const pr = require("../kb/status/program-requirements.json");
 const L = P.compute(pr), last = pr.headline[pr.headline.length - 1];
-assert.strictEqual(L.left, Math.max(0, last.active - (last.set_aside || 0) - last.complete - (last.gaps_noted || 0)));
+// The tail (Sam's Dec 13 re-plan) leaves the target only while commons_program_records.js sets it aside (TAIL_SET_ASIDE);
+// a met target reads 0 left, never a negative.
+const TAIL_ON = /var TAIL_SET_ASIDE = true;/.test(require("fs").readFileSync(require.resolve("../commons_program_records.js"), "utf8"));
+assert.strictEqual(L.tail, TAIL_ON ? (last.tail || 0) : 0, "the tail is set aside exactly when the switch is on");
+assert.strictEqual(L.left, Math.max(0, last.active - (last.set_aside || 0) - L.tail - last.complete - (last.gaps_noted || 0)));
+// With the switch on, a day's tail comes off the target and what is left, and a met target is 0 left.
+const HT = H.slice(); HT[HT.length - 1] = Object.assign({}, HT[HT.length - 1], { set_aside: 161, tail: 500 });
+const RT = P.compute({ headline: HT });
+if (TAIL_ON) {
+  assert.strictEqual(RT.target, 20282 - 161 - 500, "the tail leaves the target");
+  assert.strictEqual(RT.left, 20282 - 161 - 500 - (15700 + 696), "and what is left");
+  const HM = H.slice(); HM[HM.length - 1] = Object.assign({}, HM[HM.length - 1], { set_aside: 161, tail: 20282 - 161 - 15700 - 696 + 50 });
+  assert.strictEqual(P.compute({ headline: HM }).left, 0, "a met target is 0 left, never negative");
+  assert.strictEqual(P.compute({ headline: HM }).exact, 0, "and needs no days");
+} else {
+  assert.strictEqual(RT.target, 20282 - 161, "with the switch off the tail stays in the target");
+}
 console.log("ok   commons ETA: gaps-noted programs count as collected");
