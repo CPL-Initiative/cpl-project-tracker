@@ -189,13 +189,14 @@ with tempfile.TemporaryDirectory() as _tmp:
     _w("read_1_p1of2.json", {"run": "1", "slugs": "a", "summary": {"outcomes": 2}, "rows": [_row("A 1"), _row("A 2")]})
     _w("read_1_p2of2.json", {"run": "1", "slugs": "a", "summary": {"outcomes": 1}, "rows": [_row("A 3"), _row("A 4", ())]})
     _whole = B.building_outcomes(_tmp)["facts"]
-    _w("read_2_p1of1.json", {"run": "2", "slugs": "a", "summary": {"outcomes": 2}, "new_only": {"asked": 2},
+    # The new-only slice's summary counts all three of its rows, A 1 among them, which the whole read already holds.
+    _w("read_2_p1of1.json", {"run": "2", "slugs": "a", "summary": {"outcomes": 3}, "new_only": {"asked": 2},
                              "rows": [_row("A 4"), _row("A 5"), _row("A 1")]})
     _added = B.building_outcomes(_tmp)["facts"]
     _w("read_3_p1of1.json", {"run": "3", "slugs": "a", "summary": {"outcomes": 9}, "rows": [_row("A 1"), _row("A 9")]})
     _reread = B.building_outcomes(_tmp)["facts"]
 check("outcomes: a new-only reread beside a whole read adds its new courses and the count never falls; a course both "
-      "hold is counted once (COBIx on #4770)",
+      "hold is counted once, its outcomes too (COBIx on #4770)",
       _whole["courses"] == 3 and _added["courses"] == 5 and _added["reads"] == 3 and _added["outcomes"] == 5, (_whole, _added))
 check("outcomes: a later whole reread still supersedes the reads before it, the new-only one included",
       _reread["courses"] == 2 and _reread["reads"] == 1 and _reread["outcomes"] == 9, _reread)
