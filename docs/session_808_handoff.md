@@ -410,3 +410,59 @@ Nothing waits on COBIx. #4726 stays a draft by decision. No PR subscription, che
 none is held. Branches with no PR, by design: as the 08:12Z firing listed. The queue lock is released at the end.
 
 Mode: single (4 programs ready to read, floor 25; no lane at 25; no outline read due tonight; 170 hunt rows past their recheck date). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model cost not measured + $0 paid reads; 13:12-13:50 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 0 (10 updated, 3 dropped).
+
+### The 14:12Z firing (6:12 AM PT, Dec 14)
+
+One session, no worker agents. Queue lock `night session_808_handoff.md 2026-12-14T14:12Z`. No session was live: the
+only open PR, #4726, was last updated on Dec 13, the newest PR update was the 13:12Z firing's merge at 13:24Z, 48
+minutes before, and no run was in flight. Not the night's first firing, so no dashboard dispatch. `main`'s checks were
+green at `7e8e97c7`. No to-do was marked done since Dec 13 (`queue_todo_done`). Issue #3358 was last updated at 10:44Z.
+
+**Open PRs.** #4726 stays a draft by decision (`hunt-programs-job4-item4-shared-pages`). #4779 (the 13:12Z section)
+merged. Nothing else is open.
+
+**Programs (tail mode).** `python3 scripts/programs_ready_to_read.py` printed 4 ready to read (census of 2026-12-14
+09:16Z; floor 25), 30 more waiting on a reader change. No capture and no paid read was sent.
+
+**Course outlines.** The night's one full read and one preparation run were spent, so no outline read was sent.
+
+**Long Beach City College's 25 outline pages that answered 404, rechecked (`hunt-courses-lbcc-404-pages`).**
+- Seven are closed with a recorded reason. ANTHC 1001, 1001H and 1001L, BIOLC 1001 and 1001L, SOCIC 1000 and 1000H are
+  a second printed form of common-numbered courses the same read (47279910629) opened at HTTP 200 and loaded: ANTH
+  C1001, BIOL C1001, SOCI C1000 and their H and L forms. Live SELECT on Dec 14: SLO rows on all seven, none under the
+  run-together code.
+- College page read 49306487359 (plan `kb/college_reads/lbcc_404_recheck_s808n.json`, ten pages from a runner; the
+  session cannot reach the host) opened the public course list at HTTP 200. It prints the eight HSET courses as
+  **GED/HSET 600 to 635**, so the reader asked for an address the site does not use. The nine subject addresses the plan
+  guessed answer 404: the site has no subject pages, so the address of a GED/HSET course is not yet read.
+- The keyword search of that list matched none of the other ten (ADN 11AL, ARCHT 64, CHIN 2, CONST 284, COSA 55, COSA
+  60, COSA 660, ESL 612, KINPP 17, PSYCH 41). Whether the college retired them: outcome not recorded.
+- **NEXT:** read one GED/HSET course link from the list for its address, teach the wanted list the GED/HSET code and
+  the run-together common number, then a new-only reread of the eight.
+
+**Steps 6 to 10.** The Library holds the same four `requested` rows, none changed since Dec 13 22:49Z. No piece was
+drafted. The credential watch read no issuer in this firing (Microsoft, Snowflake, CompTIA, ISC2 and ISACA are next,
+on `hunt-credentials-watch-not-run-since-nov-15`).
+
+**Hunt rows past their date.** 157 of the file's 212 entries carried a recheck date of Dec 14 or earlier at this
+firing's start. This firing rechecked one; the rest: outcome not recorded
+(`hunt-collect-rechecks-due-dec-9-not-run`). El Camino College's 65 pages that answered 404 were compared with that
+read's loaded courses and none has a loaded twin, so they need a runner read.
+
+### Hunt rows, the 14:12Z firing
+
+| Row | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-courses-lbcc-404-pages` (updated) | 25 to 18: seven are loaded under their common number; eight HSET courses are listed as GED/HSET; ten are not on the list | The CPL queue | Dec 15 |
+
+### Memory, for the next checkpoint's migration
+
+`f-lbcc-hset-listed-as-ged-hset-s808n`: "2026-12-14, page read 49306487359: Long Beach City College's public outline list prints its eight HSET courses as GED/HSET 600 to 635, so the outline reader's HSET address answers 404. Seven other 404s were run-together common numbers (ANTHC 1001 is ANTH C1001), already loaded."
+
+### Open at the close, and what is held (14:12Z firing)
+
+Nothing waits on COBIx. #4780 (this section, the read plan and the hunt row; low-risk) is the merge workflow's. #4726
+stays a draft by decision. No PR subscription, check-in or artifact watch was taken, so none is held. Branches with no
+PR, by design: as the 08:12Z firing listed. The queue lock is released at the end.
+
+Mode: single (4 programs ready to read, floor 25; no lane at 25; no outline read due tonight). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model cost not measured + $0 paid reads; 14:12-14:45 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 0 (1 updated).

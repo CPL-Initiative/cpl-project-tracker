@@ -1,0 +1,110 @@
+{
+ "_readme": "S808n night run, 2026-12-14 (the 14:12Z firing). A recheck of hunt-courses-lbcc-404-pages. Read 47279910629 found 25 of Long Beach City College's 1,381 course pages answering 404. Seven of them are a second printed form of a common-numbered course the same read loaded (ANTHC 1001 is ANTH C1001), read from the filed read with no page opened. This read asks whether the public course list still names the other 18, and at what address.",
+ "college": "Long Beach City College",
+ "questions": {
+  "index": "Which subject pages the public course list links for ADN, ARCHT, CHIN, CONST, COSA, ESL, HSET, KINPP, PSYCH.",
+  "subject": "Whether the subject's page names the course the read could not open, and under what code."
+ },
+ "keywords": [
+  "CONST[- ]?284\\b",
+  "ESL[- ]?612\\b",
+  "HSET[- ]?600\\b",
+  "HSET[- ]?605\\b",
+  "HSET[- ]?610\\b",
+  "HSET[- ]?615\\b",
+  "HSET[- ]?620\\b",
+  "HSET[- ]?625\\b",
+  "HSET[- ]?630\\b",
+  "HSET[- ]?635\\b",
+  "KINPP[- ]?17\\b",
+  "PSYCH[- ]?41\\b",
+  "ADN[- ]?11AL\\b",
+  "ARCHT[- ]?64\\b",
+  "CHIN[- ]?2\\b",
+  "COSA[- ]?55\\b",
+  "COSA[- ]?60\\b",
+  "COSA[- ]?660\\b"
+ ],
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lbcc-public.courseleaf.com/courses/",
+   "links": "/courses/(adn|archt|chin|const|cosa|esl|hset|kinpp|psych)",
+   "links_cap": 40
+  },
+  {
+   "answers": [
+    "subject"
+   ],
+   "url": "https://lbcc-public.courseleaf.com/courses/adn/",
+   "links": "/courses/adn",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "subject"
+   ],
+   "url": "https://lbcc-public.courseleaf.com/courses/archt/",
+   "links": "/courses/archt",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "subject"
+   ],
+   "url": "https://lbcc-public.courseleaf.com/courses/chin/",
+   "links": "/courses/chin",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "subject"
+   ],
+   "url": "https://lbcc-public.courseleaf.com/courses/const/",
+   "links": "/courses/const",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "subject"
+   ],
+   "url": "https://lbcc-public.courseleaf.com/courses/cosa/",
+   "links": "/courses/cosa",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "subject"
+   ],
+   "url": "https://lbcc-public.courseleaf.com/courses/esl/",
+   "links": "/courses/esl",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "subject"
+   ],
+   "url": "https://lbcc-public.courseleaf.com/courses/hset/",
+   "links": "/courses/hset",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "subject"
+   ],
+   "url": "https://lbcc-public.courseleaf.com/courses/kinpp/",
+   "links": "/courses/kinpp",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "subject"
+   ],
+   "url": "https://lbcc-public.courseleaf.com/courses/psych/",
+   "links": "/courses/psych",
+   "links_cap": 60
+  }
+ ]
+}
