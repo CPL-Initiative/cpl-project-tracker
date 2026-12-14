@@ -1,0 +1,182 @@
+{
+ "run": "49321901121",
+ "index": "kb/course_outline_index/index_44696736058.json",
+ "host": "https://ccsf.curricunet.com/",
+ "system": "curricunet",
+ "source_kind": "course_outline",
+ "slugs": "city_of_san_francisco",
+ "part": 1,
+ "of": 1,
+ "wanted": 3,
+ "slice": 3,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": null,
+ "parser_fingerprint": "2629a09aeac9be1183829d0cea92009f",
+ "not_read": [],
+ "new_only": {
+  "wanted_all": 1422,
+  "already_read": 1419,
+  "asked": 3,
+  "why": "a complete filed read already holds SLOs for the courses not asked again"
+ },
+ "at": "2026-12-14T15:30:36Z",
+ "complete": true,
+ "summary": {
+  "read": 3,
+  "shapes": {
+   "list": 2,
+   "none": 1
+  },
+  "status_not_200": 0,
+  "outcomes": 8
+ },
+ "rows": [
+  {
+   "code": "BIO 32L",
+   "title": "Marine Biology Laboratory",
+   "course_id": 14378,
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/14378?entityType=Course&reportId=28",
+   "named_by": [
+    "city_of_san_francisco"
+   ],
+   "status": 200,
+   "final_url": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/14378?entityType=Course&reportId=28",
+   "access": "public",
+   "chars": 4384,
+   "text_cut": false,
+   "html_chars": 645521,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "STUDENT LEARNING OUTCOMES",
+   "lead": "Upon completion of this course, a student will be able to:",
+   "outcomes": [
+    "Apply an understanding of science and natural principles to modern life so students may critically analyze and understand information affecting their surroundings.",
+    "Dissect and identify the external and internal anatomy of common marine organisms.",
+    "Identify the major groups of organisms found in marine ecosystems.",
+    "Evaluate the interactions between organisms and their marine environment through ecological principles."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "148d1cc874a93ef02e09708bd36b3f71",
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "section_heads": [
+    "COURSE OUTLINE",
+    "APPROVAL",
+    "EFFECTIVE",
+    "COURSE OUTLINE",
+    "HOURS",
+    "UNITS",
+    "REQUISITE",
+    "REPEATABILITY",
+    "DISCIPLINE",
+    "CATALOG DESCRIPTION",
+    "STUDENT LEARNING OUTCOMES",
+    "CONTENTS",
+    "ASSIGNMENTS",
+    "REPRESENTATIVE TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "ENGL 1B",
+   "title": "Writing about Literature",
+   "course_id": 9930,
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/9930?entityType=Course&reportId=28",
+   "named_by": [
+    "city_of_san_francisco"
+   ],
+   "status": 200,
+   "final_url": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/9930?entityType=Course&reportId=28",
+   "access": "public",
+   "chars": 1711,
+   "text_cut": false,
+   "html_chars": 641846,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": "STUDENT LEARNING OUTCOMES",
+   "lead": "Upon completion of this course, a student will be able to:",
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "section_heads": [
+    "COURSE OUTLINE",
+    "APPROVAL",
+    "EFFECTIVE",
+    "COURSE OUTLINE",
+    "HOURS",
+    "UNITS",
+    "REQUISITE",
+    "REPEATABILITY",
+    "DISCIPLINE",
+    "CATALOG DESCRIPTION",
+    "STUDENT LEARNING OUTCOMES",
+    "CONTENTS",
+    "ASSIGNMENTS",
+    "REPRESENTATIVE TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "SC 11L",
+   "title": "Physical Science Laboratory",
+   "course_id": 14384,
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/14384?entityType=Course&reportId=28",
+   "named_by": [
+    "city_of_san_francisco"
+   ],
+   "status": 200,
+   "final_url": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/14384?entityType=Course&reportId=28",
+   "access": "public",
+   "chars": 5634,
+   "text_cut": false,
+   "html_chars": 646788,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "STUDENT LEARNING OUTCOMES",
+   "lead": "Upon completion of this course, a student will be able to:",
+   "outcomes": [
+    "Investigate physical phenomena through a variety of scientific inquiry techniques.",
+    "Analyze and evaluate data from experiments designed to investigate physical phenomena.",
+    "Apply scientific principles, theories, or models to predict and explain the behavior of physical phenomena.",
+    "Communicate results and interpretations of scientific experiments effectively."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "4081b96160f37e0e4defa0b3ccb97805",
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "section_heads": [
+    "COURSE OUTLINE",
+    "APPROVAL",
+    "EFFECTIVE",
+    "COURSE OUTLINE",
+    "HOURS",
+    "UNITS",
+    "REQUISITE",
+    "REPEATABILITY",
+    "DISCIPLINE",
+    "CATALOG DESCRIPTION",
+    "STUDENT LEARNING OUTCOMES",
+    "CONTENTS",
+    "UNITS",
+    "ASSIGNMENTS",
+    "OUT-OF-CLASS",
+    "REPRESENTATIVE TEXTBOOKS"
+   ]
+  }
+ ]
+}
