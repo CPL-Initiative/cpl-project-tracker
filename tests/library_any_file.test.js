@@ -292,6 +292,18 @@ const posts = (m) => m.writes.filter((x) => x.method === "POST" && /\/rest\/v1\/
     const passed = bypass.filter((x) => np.mainProblems(wrap(x)).length === 0);
     check("F ⭐ every bypass COBIx found is refused by the allowlist", passed.length === 0, JSON.stringify(passed));
     check("F a plain page with the starter's classes, a link and an ampersand passes", np.mainProblems(wrap('<div class="cards"><p class="card" aria-label="Step">Log in &amp; open <a href="https://map.rccd.edu/" target="_blank" rel="noopener">MAP</a>.<br></p></div>')).length === 0);
+    // An in-page anchor to a heading passes (Sam, 2026-12-14: a module's own contents list was refused as "a link that is
+    // not https: or mailto:"); a bare #, a # with a scheme or space after it, or one built from entities is still refused.
+    const execFileSyncA = require("child_process").execFileSync;
+    const anchorOk = '<h2 id="learning-outcomes">L</h2><p><a href="#learning-outcomes">Learning outcomes</a></p>';
+    const anchorBad = ['<a href="#">x</a>', '<a href="#a javascript:x">x</a>', '<a href="#a&#58;b">x</a>', '<a href="#x/../y">x</a>'];
+    check("F ⭐ a #heading link on the page passes the allowlist; odd fragments do not",
+      np.mainProblems(wrap(anchorOk)).length === 0 && anchorBad.every((x) => np.mainProblems(wrap(x)).length > 0),
+      JSON.stringify([np.mainProblems(wrap(anchorOk))].concat(anchorBad.map((x) => np.mainProblems(wrap(x))))));
+    const pyAnchor = execFileSyncA("python3", ["-c", "import sys,json;sys.path.insert(0,'scripts');import library_publish as lp;print(json.dumps([len(lp.main_problems(x))>0 for x in json.load(sys.stdin)]))"],
+      { input: JSON.stringify([wrap(anchorOk)].concat(anchorBad.map(wrap))) }).toString();
+    check("F ⭐ library_publish.py agrees: the #heading link passes, the odd fragments are refused",
+      JSON.stringify(JSON.parse(pyAnchor)) === JSON.stringify([false].concat(anchorBad.map(() => true))), pyAnchor);
     const { execFileSync } = require("child_process");
     const py = execFileSync("python3", ["-c", "import sys,json;sys.path.insert(0,'scripts');import library_publish as lp;print(json.dumps([len(lp.main_problems(x))>0 for x in json.load(sys.stdin)]))"],
       { input: JSON.stringify(bypass.map(wrap).concat([wrap('<p class="card">ok</p>')])) }).toString();
