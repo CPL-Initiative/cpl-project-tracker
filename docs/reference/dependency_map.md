@@ -50,7 +50,7 @@ closes the PR path only; THIS lane stays open by design.
 | `program-course-fetch.yml` | `23 8 * * 0` | main | `kb/reference/coci_program_course_file.csv`, `kb/reference/coci_program_file.csv`, `kb/program_course_graph.json` |
 | `projects-seed-apply.yml` | dispatch-only | main | `kb/projects_validation.md`, `kb/projects_seed_plan.md`, `kb/projects_seed_out/` |
 | `receipt-slim.yml` | dispatch-only | main | `kb/receipts`, `kb/row_audit`, `.github/repo_size_exceptions.txt` |
-| `stories-sync.yml` | dispatch-only | main | `scripts/innovation_showcase/stories.json`, `library/my-cpl-story/`, `library/cpl-innovation-showcase/`, `kb/receipts/stories_sync/` |
+| `stories-sync.yml` | `23 * * * *` | main | `scripts/innovation_showcase/stories.json`, `library/my-cpl-story/`, `library/cpl-innovation-showcase/`, `kb/receipts/stories_sync/` |
 | `story-logos.yml` | dispatch-only | main | `kb/receipts/story_logos/` |
 | `weekly-reflections-summary.yml` | `0 15 * * 1` | main (cron checkout) | `reflections/summary.json` |
 | `workplan-goals-seed-apply.yml` | dispatch-only | main | `kb/workplan_goals_validation.md`, `kb/workplan_goals_seed_plan.md`, `kb/workplan_goals_seed_out/` |
@@ -1505,7 +1505,6 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/reference/exhibits_production_2026-12-04/cip_top.csv` | scripts: `kb/_exhibit_cip_fill.py` | — |
 | `kb/reference/exhibits_production_2026-12-07/cross_references.csv` | scripts: `kb/_exhibit_common_subjects_load.py` | — |
 | `kb/reference/exhibits_production_2026-12-07/nosubj_assignments.csv` | scripts: `kb/_exhibit_common_subjects_load.py` | — |
-| `kb/reference/exhibits_production_2026-12-13/nosubj_rulings.csv` | scripts: `kb/_exhibit_common_subjects_load.py` | — |
 | `kb/reference/handout_logos.json` | scripts: `kb/_build_regional_cpl_opportunity.py` | — |
 | `kb/reference/industry_cer_join_check.json` | scripts: `kb/_build_it_ai_credential_catalog.py` | — |
 | `kb/reference/industry_credential_skills.json` | scripts: `kb/_build_adopt_align.py`, `kb/_build_it_ai_credential_catalog.py` | — |
@@ -1768,7 +1767,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `raci.js` | pages: `CPL_Dashboard.html` | — |
 | `read*.json` | scripts: `scripts/next_slo_colleges.py` | — |
 | `read_*.json` | scripts: `kb/_build_commons_data_status.py`, `kb/_build_commons_status.py`, `kb/_prefix_alias_census.py`, `scripts/next_slo_colleges.py` | — |
-| `read_*_p*of*.json` | scripts: `kb/_course_outcomes_load.py`, `scripts/cor_drop_intake.py` | — |
+| `read_*_p*of*.json` | scripts: `kb/_course_outcomes_load.py`, `kb/_course_outcomes_read.py`, `scripts/cor_drop_intake.py` | — |
 | `receipt_*.json` | scripts: `kb/retired_titles.py` | — |
 | `reflections/build_reflections_summary.py` | workflows: `weekly-reflections-summary.yml` | — |
 | `reflections/summary.json` | scripts: `reflections/build_reflections_summary.py` | committed by: `weekly-reflections-summary.yml` |
@@ -2056,6 +2055,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/harvest_ncl_lookup_census_test.py` | workflows: `js-tests.yml` | — |
 | `tests/harvest_no_closed_list_diagnosis_test.py` | workflows: `js-tests.yml` | — |
 | `tests/held_subject_codes_test.py` | workflows: `js-tests.yml` | — |
+| `tests/held_titles_4791_test.py` | workflows: `js-tests.yml` | — |
 | `tests/history_rewrite_workflow_test.py` | workflows: `js-tests.yml` | — |
 | `tests/honors_mints_redraw_test.py` | workflows: `js-tests.yml` | — |
 | `tests/honors_of_rows_check_test.py` | workflows: `js-tests.yml` | — |
@@ -2659,7 +2659,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `x` | scripts: `kb/_verify_cos_sync_lanes.py` |
 | `x.example.org` | modules: `a11y.config.js` |
 | `yc.yccd.edu` | tabs: `map-queue`, `map-users` |
-| `|mailto:` | scripts: `scripts/library_publish.py` |
+| `|mailto:|#[A-Za-z][A-Za-z0-9_-]*` | scripts: `scripts/library_publish.py` |
 | `…` | tabs: `cpl-news`, `gr-priorities` · modules: `funding-model/edit_page.js` |
 
 ## Stale-copy risk
