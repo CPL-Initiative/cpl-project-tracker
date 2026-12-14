@@ -5,7 +5,7 @@
 //   - the hero reads Team Library and cycles every My CPL Story photo, read from the story view itself (no copy),
 //     its caption by the story view's own rule, with a Pause control;
 //   - the List's headers are underlined words with aria-sort on the sorted column and the words "Sorted ...", no arrow
-//     glyph, and Updated sorts as a date, not as text;
+//     glyph (the Updated column and its date sort left with the six columns, 2026-12-13);
 //   - each row: a tag after the title, Open, Take off or Publish, Replace file, and "Sierra finds it by" with at most
 //     12 keyword chips;
 //   - one Details section: Save and Cancel appear only after a change, Your name is required, Retire sits in its
@@ -99,16 +99,12 @@ function load() {
   // ── The List's headers ──
   const ths = Array.prototype.slice.call(doc.querySelectorAll("#lib-list thead th"));
   const sorted = ths.filter(function (th) { return th.hasAttribute("aria-sort"); });
-  check("⭐ only the sorted column carries aria-sort", sorted.length === 1 && sorted[0].getAttribute("aria-sort") === "descending", sorted.length);
+  // The list and top (Sam, 2026-12-13) opens on Status in workflow order; the Updated column and its date sort went with
+  // the six columns (tests/library_list_and_top.test.js guards the Status sort both ways).
+  check("⭐ only the sorted column carries aria-sort", sorted.length === 1 && sorted[0].getAttribute("aria-sort") === "ascending", sorted.length);
   check("and says Sorted in words beside an underlined word, with no arrow glyph",
-    /Sorted descending/.test(sorted[0].textContent) && !/[←-⇿▲-▿]/.test(doc.querySelector("#lib-list thead").textContent));
+    /Sorted ascending/.test(sorted[0].textContent) && !/[\u2190-\u21ff\u25b2-\u25bf]/.test(doc.querySelector("#lib-list thead").textContent));
   check("every header is a button word", ths.every(function (th) { return !!th.querySelector("button.libl-sort"); }));
-  const order = function () { return Array.prototype.map.call(doc.querySelectorAll("#lib-list tbody tr"), function (tr) { return /listed flyer/.test(tr.textContent) ? "a1" : /Team memo/.test(tr.textContent) ? "a2" : "a3"; }).join(); };
-  check("⭐ Updated sorts as a date: newest first, and September last", order() === "a1,a2,a3", order());
-  const upd = ths.filter(function (th) { return /^Updated/.test(th.textContent.trim()); })[0];
-  click(m.w, upd.querySelector("button")); await settle();
-  check("a click on Updated turns the order, September first", order() === "a3,a2,a1", order());
-  click(m.w, doc.querySelector("#lib-list thead th:nth-child(" + (ths.indexOf(upd) + 1) + ") button")); await settle();
 
   // ── Each row ──
   const rowOf = function (t) { return Array.prototype.filter.call(doc.querySelectorAll("#lib-list tbody tr"), function (tr) { return tr.textContent.indexOf(t) >= 0; })[0]; };
@@ -119,7 +115,12 @@ function load() {
   check("⭐ row actions on one row: Open, Take off the Public Library, Replace file", words(fl) === "Open|Take off the Public Library|Replace file", words(fl));
   check("a team piece offers Publish in its place", /^Open\|Publish/.test(words(memo)), words(memo));
   check("⭐ 'Sierra finds it by', then Edit keywords, then the chips",
-    /^Sierra finds it by\s*Edit keywords/.test(fl.querySelector(".lib-kwline").textContent.trim()) && !!fl.querySelector(".lib-kwline [data-barkw] + ul.lib-kwchips, .lib-kwline [data-barkw] ~ ul.lib-kwchips"));
+    /^Sierra finds it by\s*Edit keywords/.test(fl.querySelector(".lib-kwline").textContent.trim()) && (function () {
+      // Read as two steps: jsdom's selector engine misses ".lib-kwline [data-barkw] + ul.lib-kwchips" in the three-column
+      // row although the nodes are there (2026-12-13).
+      const u = fl.querySelector(".lib-kwline [data-barkw] + ul");
+      return !!u && u.classList.contains("lib-kwchips");
+    })());
   check("⭐ at most 12 chips", fl.querySelectorAll(".lib-kwline .lib-kwchips li").length === 12, fl.querySelectorAll(".lib-kwline .lib-kwchips li").length);
   check("a piece with no keywords says so", /No keywords yet/.test(rowOf("Old deck").querySelector(".lib-kwline").textContent));
 
