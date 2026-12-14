@@ -4,12 +4,12 @@
 // pull. Aggregate, small-cell-suppressed counts ONLY (see
 // docs/kb-notes/adr-funding-priority-metrics-privacy.md). Do not hand-edit.
 window.CPL_FUNDING_PERF = {
- "as_of": "2026-12-13",
+ "as_of": "2026-12-14",
  "basis": "MAP View_StudentAggregatedValues_APIDataset — distinct students per college; Test students and test colleges excluded; P2 = transcribed CPL units >= 6, P3 = any transcribed CPL, PE = any eligible CPL units identified, PA = any APPLIED CPL units (the middle funnel rung: eligible -> applied -> transcribed; unlike eligible it does not carry the ACE/JST skill-level duplication, and unlike eligible it is an action the college took), PP = portal-origin (Potential Student = Yes) with any transcribed CPL (the CPL Student Portal / Landing Page metric; small & mostly test until launch), PPA = APPLIED units among those same portal-origin students — the measure the Access metric asks for, and NOT a subset of PA: pe/pa/p2/p3 all EXCLUDE Potential Student = Yes, so PA and PPA describe disjoint cohorts (per MAP). PAC/PTC = APPLIED/TRANSCRIBED units for students whose Counselor step is checked (Counselor_Verified), both cohorts; present only when the pull carries that column. NC_PE/NC_PA/NC_PT = the same three rungs among students whose LocID2 resolves to a known noncredit origin (present only when the pull carries LocID2; see the `origination` block for the per-origin scoped cuts). *_u keys are UNIT sums over exactly the same students as their count (first row per college+student, matching the count dedupe); statewide unit sums are the plain sum of the per-college sums, NOT sid-deduped, because units are awarded per college",
  "suppress_below": 10,
  "statewide": {
-  "pe": 56708,
-  "pa": 48960,
+  "pe": 56710,
+  "pa": 48962,
   "ppa": 124,
   "p2": 5400,
   "p3": 20800,
@@ -17,8 +17,8 @@ window.CPL_FUNDING_PERF = {
   "ppe": 136,
   "pac": 9156,
   "ptc": 8439,
-  "pe_u": 1743056.0,
-  "pa_u": 279337.45,
+  "pe_u": 1743066.0,
+  "pa_u": 279347.45,
   "ppa_u": 762.0,
   "ppe_u": 7437.0,
   "pac_u": 72946.7,
@@ -1995,10 +1995,10 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "Riverside": {
-   "pe": 1124,
-   "pe_u": 50273.0,
-   "pa": 1103,
-   "pa_u": 5726.0,
+   "pe": 1126,
+   "pe_u": 50283.0,
+   "pa": 1105,
+   "pa_u": 5736.0,
    "ppa": 0,
    "ppa_u": 0.0,
    "p2": 22,
@@ -4177,8 +4177,8 @@ window.CPL_FUNDING_PERF = {
     "p3_suppressed": true
    },
    "Military": {
-    "pe": 1100,
-    "pa": 1079,
+    "pe": 1102,
+    "pa": 1081,
     "p3": 923
    }
   },
@@ -4848,8 +4848,8 @@ window.CPL_FUNDING_PERF = {
    "p3_suppressed": true
   },
   "Military": {
-   "pe": 33189,
-   "pa": 29457,
+   "pe": 33191,
+   "pa": 29459,
    "p3": 2773
   },
   "Military | Other": {
@@ -4905,13 +4905,13 @@ window.CPL_FUNDING_PERF = {
   "source": "View_CreditDistributionByCollege_APIDataset",
   "note": "MAP's own per-college totals, which include Test/Potential rows we exclude — so a small positive gap is expected. A ratio near 2.0 would mean our per-student rows are partitions, not repeats, and the first-seen reducer is dropping units.",
   "ours": {
-   "pe_u": 1743056.0,
-   "pa_u": 279337.45,
+   "pe_u": 1743066.0,
+   "pa_u": 279347.45,
    "p3_u": 120342.65
   },
   "map": {
-   "pe_u": 1750493.0,
-   "pa_u": 280099.45,
+   "pe_u": 1750503.0,
+   "pa_u": 280109.45,
    "p3_u": 120396.15
   },
   "ratio": {
@@ -5037,7 +5037,7 @@ window.CPL_FUNDING_PERF = {
   "Folsom Lake": false,
   "Cosumnes River": false
  },
- "vet_star_as_of": "2026-12-13",
+ "vet_star_as_of": "2026-12-14",
  "vet_star_threshold": 0.75,
  "vet_star_n": 84,
  "vet_jst": {

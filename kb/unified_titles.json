@@ -64601,5 +64601,437 @@
     "classified_by": "curator (CER unclassified-triage)",
     "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
     "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Refrigeration System Principles And Practices": {
+    "unified_title": "Refrigeration System Principles and Practices",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Renewable Energy Systems": {
+    "unified_title": "Renewable Energy Systems",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Report Writing For Public Works": {
+    "unified_title": "Report Writing for Public Works",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Residential Exterior Finish": {
+    "unified_title": "Residential Exterior Finish",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Residential Interior Finish": {
+    "unified_title": "Residential Interior Finish",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Resistive Circuit Electrical Fundamentals": {
+    "unified_title": "Resistive Circuit Electrical Fundamentals",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Servicing Of Plumbing Fixtures And Appliances": {
+    "unified_title": "Servicing of Plumbing Fixtures and Appliances",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Small Wind Energy Systems Principles And Practices": {
+    "unified_title": "Small Wind Energy Systems Principles and Practices",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Solar Energy Installation & Maintenance Principles And Practices": {
+    "unified_title": "Solar Energy Installation and Maintenance Principles and Practices",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Solar Water & Pool Heating System Practices": {
+    "unified_title": "Solar Water and Pool Heating System Practices",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Solar Water & Pool Heating System Principles": {
+    "unified_title": "Solar Water and Pool Heating System Principles",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Solid Waste Facilities": {
+    "unified_title": "Solid Waste Facilities",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Steam Plant Operation I": {
+    "unified_title": "Steam Plant Operation 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Steam Plant Operation II": {
+    "unified_title": "Steam Plant Operation 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Street Maintenance I": {
+    "unified_title": "Street Maintenance 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Street Maintenance II": {
+    "unified_title": "Street Maintenance 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Street Maintenance III": {
+    "unified_title": "Street Maintenance 3",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Street Maintenance Technology": {
+    "unified_title": "Street Maintenance Technology",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Survey Of Street Services": {
+    "unified_title": "Survey of Street Services",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Sustainable Lighting Principles & Practices": {
+    "unified_title": "Sustainable Lighting Principles and Practices",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Technical Aspects Of Refrigeration System Components": {
+    "unified_title": "Technical Aspects of Refrigeration System Components",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Tungsten Arc Welding I": {
+    "unified_title": "Tungsten Arc Welding 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Waste Reduction And Recycling": {
+    "unified_title": "Waste Reduction and Recycling",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Wastewater Operations I": {
+    "unified_title": "Wastewater Operations 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Wastewater Operations II": {
+    "unified_title": "Wastewater Operations 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Wastewater Operations III": {
+    "unified_title": "Wastewater Operations 3",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Wastewater Operations V": {
+    "unified_title": "Wastewater Operations 5",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Wastewater Operations Vi": {
+    "unified_title": "Wastewater Operations 6",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Water Purification I (Potable Water)": {
+    "unified_title": "Water Purification 1 (Potable Water)",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Weatherization - Practical Energy Efficiency Techniques": {
+    "unified_title": "Weatherization: Practical Energy Efficiency Techniques",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Welding & Related Technical Information": {
+    "unified_title": "Welding and Related Technical Information",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Welding Laboratory - Gas & Electric": {
+    "unified_title": "Welding Laboratory: Gas and Electric",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Welding Related Technical Instruction III": {
+    "unified_title": "Welding Related Technical Instruction 3",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Welding Related Technical Instruction IV": {
+    "unified_title": "Welding Related Technical Instruction 4",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Credit by Exam - Working Drawings And Layout I": {
+    "unified_title": "Working Drawings and Layout 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "HS Credit by Exam - An Introduction to Microsoft Excel": {
+    "unified_title": "MS Excel I",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-high-school-rop@bot"
+  },
+  "HS Credit by Exam - Cardiopulmonary Resuscitation": {
+    "unified_title": "Cardiopulmonary Resuscitation for Healthcare Providers",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-high-school-rop@bot"
+  },
+  "HS Credit by Exam - Digital Video Production 1": {
+    "unified_title": "Digital Video Production 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-high-school-rop@bot"
+  },
+  "HS Credit by Exam - Health Occupations Bootcamp": {
+    "unified_title": "Computers in Health Occupations",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-high-school-rop@bot"
+  },
+  "HS Credit by Exam - Health and Lifestyle": {
+    "unified_title": "Personal Health and Life Style",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-high-school-rop@bot"
+  },
+  "HS Credit by Exam - Introduction to Computer Science & Technology": {
+    "unified_title": "Introduction to Computer Science and Technology",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-high-school-rop@bot"
+  },
+  "HS Credit by Exam - Introduction to Microsoft Powerpoint": {
+    "unified_title": "MS PowerPoint I",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-high-school-rop@bot"
+  },
+  "HS Credit by Exam - Introduction to the Hospitality Industry": {
+    "unified_title": "Introduction to Hospitality Management",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-high-school-rop@bot"
+  },
+  "HS Credit by Exam - Math for Health Occupations": {
+    "unified_title": "Computers in Health Occupations",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-high-school-rop@bot"
+  },
+  "HS Credit by Exam - Medical Terminology": {
+    "unified_title": "Medical Terminology",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-high-school-rop@bot"
+  },
+  "HS Credit by Exam - Nursing Assistant Clinical Experience": {
+    "unified_title": "Nursing Assistant Clinical Experience",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-high-school-rop@bot"
+  },
+  "HS Credit by Exam - Nursing Assistant Fundamentals": {
+    "unified_title": "Nursing Assistant Fundamentals",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-high-school-rop@bot"
+  },
+  "HS Credit by Exam - Nursing Assistant Fundamentals Laboratory": {
+    "unified_title": "Nursing Assistant Fundamentals Laboratory",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-high-school-rop@bot"
+  },
+  "HS Credit by Exam - Quickbooks Desktop Software": {
+    "unified_title": "QuickBooks 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-high-school-rop@bot"
+  },
+  "HS Credit by Exam - Routing and Switching Essentials (Cisco": {
+    "unified_title": "Switching, Routing and Wireless Essentials",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-high-school-rop@bot"
+  },
+  "HS Credit by Exam - Sales and Marketing in the Hospitality Industry": {
+    "unified_title": "Sales and Marketing in the Hospitality Industry",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-high-school-rop@bot"
+  },
+  "HS Credit by Exam - Small Business Accounting": {
+    "unified_title": "Accounting for Small Business",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-high-school-rop@bot"
+  },
+  "HS Credit by Exam - Small Business Startup and Management": {
+    "unified_title": "Small Business Start Up and Management",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-high-school-rop@bot"
+  },
+  "HS Credit by Exam - Software Development with JAVA": {
+    "unified_title": "Software Development With Java",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+    "reviewed_by": "cer-procedure-high-school-rop@bot"
   }
 }
