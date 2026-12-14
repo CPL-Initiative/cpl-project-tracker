@@ -5,7 +5,7 @@
   "_generated_by": "kb/_seed_subject_discipline_map.py",
   "_generated_at": "2026-05-20",
   "_classified_by": "claude-opus-4-7 (subject->discipline draft)",
-  "count": 324,
+  "count": 325,
   "map": {
     "AB": "Auto Body Technology",
     "ACC": "Business",
@@ -312,6 +312,7 @@
     "SPEECH": "Communication Studies",
     "SPORT": "Physical Education",
     "STAT": "Mathematics",
+    "STMAIN": "Construction Technology",
     "SWMTEK": "Environmental Technologies",
     "TA": "Theater Arts",
     "TAP": "Theater Arts",
