@@ -316,7 +316,15 @@ with tempfile.TemporaryDirectory() as tmp:
 check("the kb files that carry local subject codes are byte-identical after a preview", digest() == was)
 
 # ── the titles the Catalog does not hold yet, and the held titles' hunt row ─
-NIC = L.not_in_catalog(T, L.catalog_titles())
+# The four were added to the Catalog by the 2026-12-14 daily run (8f5d953a: kb/credentials.json,
+# credential_reference_data.js and kb/unified_titles.json), so the live Catalog lacks none. The rule is pinned
+# against the live Catalog less those four, as it stood before that run; the live Catalog must now hold every target.
+FOUR = ["Adult Nursing", "Adult Nursing Laboratory", "Agricultural Practices for Food Safety",
+        "Environment Effects on Food Borne Pathogens"]
+LIVE_CAT = L.catalog_titles()
+check("the live Catalog holds the four since the 2026-12-14 daily run, so no target is missing from it",
+      all(t in LIVE_CAT for t in FOUR) and L.not_in_catalog(T, LIVE_CAT) == [], L.not_in_catalog(T, LIVE_CAT))
+NIC = L.not_in_catalog(T, LIVE_CAT - set(FOUR))
 check("the preview lists the four targets the Catalog does not hold yet",
       [(x["title"], x["group_ids"]) for x in NIC] == [
           ("Adult Nursing", ["G0101"]), ("Adult Nursing Laboratory", ["G0102"]),
@@ -391,8 +399,9 @@ P5 = L.plan(T5, {}, {})
 check("with nothing live, the Dec 5 plan inserts 453 titles, 906 rows",
       len(P5["ops"]) == 453 and all(o["action"] == "insert" for o in P5["ops"])
       and sum(len(o["rows"]) for o in P5["ops"]) == 906)
-NIC5 = L.not_in_catalog(T5, L.catalog_titles())
-check("every new Dec 5 title is already known to the Catalog", [x["title"] for x in NIC5] == [x["title"] for x in NIC])
+NIC5 = L.not_in_catalog(T5, LIVE_CAT - set(FOUR))
+check("every new Dec 5 title is already known to the Catalog", [x["title"] for x in NIC5] == [x["title"] for x in NIC]
+      and L.not_in_catalog(T5, LIVE_CAT) == [])
 
 # Unknown source labels still refuse.
 for label in ("Sam (typed)", "Exhibits 70+", "sam"):
