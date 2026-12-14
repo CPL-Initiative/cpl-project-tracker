@@ -351,3 +351,62 @@ Nothing waits on COBIx. #4726 stays a draft by decision. No PR subscription, che
 none is held. Branches with no PR, by design: as the 08:12Z firing listed. The queue lock is released at the end.
 
 Mode: single (4 programs ready to read, floor 25; no lane at 25; no outline read due tonight). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model cost not measured + $0 paid reads; 12:12-12:30 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 0.
+
+### The 13:12Z firing (5:12 AM PT, Dec 14)
+
+One session, no worker agents. Queue lock `S808n 2026-12-14T13:12Z`. No session was live: the only open PR, #4726, was
+last updated on Dec 13, the newest PR update was the 12:12Z firing's merge at 12:22Z, 50 minutes before, and no run was
+in flight. Not the night's first firing, so no dashboard dispatch. `main`'s JS tests were green at `2bf856b3`. No to-do
+was marked done since Dec 13 (`queue_todo_done`). Issue #3358 was last updated at 10:44Z.
+
+**Open PRs.** #4726 stays a draft by decision (`hunt-programs-job4-item4-shared-pages`). #4778 (the 12:12Z section)
+merged. Nothing else is open.
+
+**A correction to the 11:12Z and 12:12Z sections.** They say no hunt row was due. Read from `recheck_on` in
+`kb/reference/area_hunt_seeds.json`, 170 of 199 rows carried a recheck date of Dec 14 or earlier at this firing's
+start (the oldest Dec 4), 13 of them owned by the queue and dated Dec 14. This firing rechecked eleven on evidence and
+left the rest: outcome not recorded (`hunt-collect-rechecks-due-dec-9-not-run` carries the count).
+
+**Programs (tail mode).** `python3 scripts/programs_ready_to_read.py` printed 4 ready to read (census of 2026-12-14
+09:16Z; floor 25), 30 more waiting on a reader change. No capture and no paid read was sent.
+
+**Course outlines.** The night's one full read and one preparation run were spent, so none was sent. Calbright's
+eLumen guest view was rechecked with the recorded method, run locally: the sign-in worked, 5 departments, 0 courses.
+
+**Step 10, the credential watch.** Two issuers read, no change: Databricks (the same eight certifications, four
+accreditations and three badges as filed) and Google's grow.google certificates. Google Cloud's certification page
+came back with its title alone and was not read. No change means no commit and no PR.
+
+**Steps 6 to 9.** The Library holds the same four `requested` rows, none changed since Dec 13 22:49Z, and no revise
+request since 12:20Z. No piece was drafted.
+
+**American River College.** The capture's refusal is explained: the provenance record's `copy_url` is the college's
+own address, so the file it serves now differs from the one pinned on Nov 24. The college replaced the PDF again. The
+next step (retire the record, file a new one for the pin step, one free capture) waits for Thursday's rotation.
+
+### Hunt rows, the 13:12Z firing
+
+| Row | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-programs-hancock-read-filed-not-loaded-s796n` (dropped) | #4702 merged on Dec 13 | | |
+| `hunt-programs-berkeley-city-read-filed-not-loaded-s803n` (dropped) | #4708 merged on Dec 13 | | |
+| `hunt-courses-ccsf-gap-reindex` (dropped) | the index ran (49234138683) and freed no course; `hunt-courses-new-only-rereads-three-hosts-s808n` carries the reread | | |
+| `hunt-programs-american-river-hand-filed-hash-differs-s803n` (updated) | the college replaced its catalog PDF; a new provenance record and pin are owed | Sky (Programs) | Dec 17 |
+| `hunt-programs-southwestern-catalog-challenge-s796n`, `hunt-programs-marin-capture-short-s796n`, `hunt-programs-san-mateo-partial-capture-four-not-read-s803n` (updated) | no capture today under tail mode; first in Thursday's rotation | The CPL queue | Dec 17 |
+| `hunt-programs-copper-mountain-evergreen-listed-not-read-s803n` (updated) | Copper Mountain landed (#4713); Evergreen Valley 07516 still has no page that names Engineering | The CPL queue | Dec 17 |
+| `hunt-courses-elumen-guest-calbright` (updated) | 5 departments, 0 courses in the guest view | Sky, as Sam's eLumen delegate | Dec 17 |
+| `hunt-credentials-watch-not-run-since-nov-15` (updated) | Databricks and Google read, no change; Microsoft, Snowflake, CompTIA, ISC2 and ISACA next | The CPL queue | Dec 15 |
+| `hunt-courses-santiago-canyon-outline-host` (updated) | not rechecked: outcome not recorded | The CPL queue | Dec 15 |
+| `hunt-collect-rechecks-due-dec-9-not-run`, `hunt-collect-s794n-0912z-collection-steps-not-run` (updated) | 170 of 199 due; eleven rechecked | The CPL queue | Dec 15 |
+
+### Memory, for the next checkpoint's migration
+
+`p-count-due-hunt-rows-from-recheck-on-s808n`: "Count the hunt rows due from recheck_on across every row of kb/reference/area_hunt_seeds.json. On 2026-12-14 two firings recorded none due while 170 of 199 were; the 13:12Z firing rechecked eleven."
+`f-american-river-catalog-pdf-replaced-again-s808n`: "2026-12-14: American River College's hand-filed record points copy_url at the college's own address, so the Dec 13 hash refusal means the college replaced the 2026-27 catalog PDF after the Nov 24 pin (8,050,566 bytes, run 45341899083)."
+
+### Open at the close, and what is held (13:12Z firing)
+
+Nothing waits on COBIx. #4726 stays a draft by decision. No PR subscription, check-in or artifact watch was taken, so
+none is held. Branches with no PR, by design: as the 08:12Z firing listed. The queue lock is released at the end.
+
+Mode: single (4 programs ready to read, floor 25; no lane at 25; no outline read due tonight; 170 hunt rows past their recheck date). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model cost not measured + $0 paid reads; 13:12-13:50 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 0 (10 updated, 3 dropped).
