@@ -202,5 +202,40 @@ check("the workflow offers the Dec 13 filing in its options and its guard",
       wf.count("nosubj_2026-12-13") >= 3 and '--filing "$FILING"' in wf)
 check("the loader's --filing takes it (an offline plan)", L.main(["--filing", L.NOSUBJ13_FILING]) == 0)
 
+# ── the Dec 14 ST MAIN ruling (Sam, 2:18 PM PT, "use construction"), the same reader, guard and save ──
+S14 = L.NOSUBJ14
+t14 = L.read_nosubj13(spec=S14)
+check("Dec 14: 8 rulings, all CNST, all LATTC ST MAIN, with the Dec 14 words",
+      len(t14) == 8 and {t["code"] for t in t14} == {"CNST"} and all(t["subj_source"] == S14["words"] for t in t14))
+rows14 = list(csv.DictReader(open(S14["csv"], encoding="utf-8")))
+check("Dec 14: every local course is ST MAIN at LATTC",
+      all(r["local_courses"].startswith("ST MAIN") and r["colleges"] == "Los Angeles Trade Technical College"
+          for r in rows14))
+check("Dec 14: a wrong code count is refused",
+      "codes count" in _refuses(lambda: L.read_nosubj13(path=write_variant([dict(r, new_code="CARP") if i == 0 else r
+                                                                              for i, r in enumerate(rows14)]),
+                                                         spec=S14)))
+cur14 = FakeCuration()
+st14, out14, idx14 = FakeStorage(), tempfile.mkdtemp(), tempfile.mkdtemp()
+L.NOSUBJ13_MAX_ROWS = 1  # the Dec 14 filing keeps its own ceiling
+res14 = L.run_nosubj13("on", cur=cur14, catalog={}, storage=st14, run_id="14", out_dir=out14,
+                       index_path=os.path.join(idx14, "index"), out=lambda *_: None, spec=S14)
+L.NOSUBJ13_MAX_ROWS = 58
+check("Dec 14: the save inserts 16 rows (8 titles) under its own cohort",
+      res14["written"] == 16 and {r["reviewer_email"] for r in cur14.rows.values()} == {S14["cohort"]}, res14)
+rec14 = json.load(open(res14["receipt"], encoding="utf-8"))
+check("Dec 14: the receipt names the filing, the cohort and the file",
+      rec14["filing"] == L.NOSUBJ14_FILING and rec14["cohort"] == S14["cohort"]
+      and rec14["csv"] == ["kb/reference/exhibits_production_2026-12-14/nosubj_rulings.csv"])
+u14 = L.undo(cur14, os.path.basename(res14["receipt"]), storage=st14, out_dir=out14,
+             index_path=os.path.join(idx14, "index"), out=lambda *_: None)
+check("Dec 14: the undo deletes all 16 inserts", u14["restored"] == 16 and not cur14.rows, u14)
+check("Dec 14: the workflow and --filing offer it",
+      wf.count("nosubj_2026-12-14") >= 3 and L.main(["--filing", L.NOSUBJ14_FILING]) == 0)
+inp = FILL.load_inputs()
+ref = FILL.Reference(inp["subj_map"], inp["csr"], inp.get("aliases"))
+check("Dec 14: the subject map resolves the ST MAIN prefix to CNST (the root-cause fix)",
+      all(ref.of_code(FILL.course_codes(c)[0])[0] == "CNST" for c in ("ST MAIN 240", "ST MAIN205", "ST MAIN 254")))
+
 print("\n%d checks, %d failed" % (count[0], len(fails)))
 sys.exit(1 if fails else 0)
