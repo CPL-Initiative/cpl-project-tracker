@@ -123,4 +123,4 @@ recount); the generators' `#commons/data` links to `#collect`. Guard `tests/comm
 
 **RULED (Sam, 2026-12-09, #4478) `r-split-catalog-headline-sam-2026-12-09`, merged S791 (#4545, #4544):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S802 checkpoint)*. The `stuck` job is now five active colleges; settled and parked ones moved out (S802, below).
 
-**S807 (2026-12-14):** the census push fix (#4759; why, in `commons_lessons` *S807*). **NEXT:** read rerun 49204036771.
+**S807 (2026-12-14):** the census push fix (#4759; why, in `commons_lessons` *S807*) worked: rerun 49204036771 committed `2a7d4cd4` on main (`collect_hunts.json` now 319 rows); the 01:53Z scheduled run 49194632217 had failed at push on the pre-#4759 code. **NEXT:** the next scheduled census run should push on its own; if it fails, read the push step's log first.
