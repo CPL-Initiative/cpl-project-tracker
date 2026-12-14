@@ -43,7 +43,8 @@ function check(name, cond, why) { results.push([name, !!cond, why]); }
   // The SQL rebuilds the page on the server from Draft 1 (the card's draft in the same starter frame) by fromDraft1's
   // steps; a Draft 1 made the way the card makes one must come out as this page, whatever its own words were.
   const { fromDraft1 } = await import(path.join(DIR, "build.mjs"));
-  const d1 = np.buildNewPage(fs.readFileSync(path.join(ROOT, "library", np.STARTER_SLUG, "index.html"), "utf8"), SLUG,
+  const d1 = np.buildNewPage(fs.readFileSync(path.join(ROOT, "library", np.STARTER_SLUG, "index.html"), "utf8")
+    .replace(/\/\* cpl-contents \(S808\) \*\/[\s\S]*?\/\* \/cpl-contents \*\/\n/, ""), SLUG,
     { title: "Confirm & Qualify", description: 'A "page" & more', published: "Published by the Chancellor's Office. Draft 1.",
       main: '<main id="main"><div class="hero"><h1>Confirm</h1></div><section aria-labelledby="g"><h2 id="g">Guides</h2><p>x</p></section></main>' }).html;
   check("(1) from Draft 1, the server's steps make exactly this page (fromDraft1)", fromDraft1(d1) === html);

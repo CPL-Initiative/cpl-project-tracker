@@ -2,7 +2,7 @@
 //
 // A piece whose words must stay as written and whose text runs past SIERRA_MAX keeps every word: Sierra reads it a
 // part at a time at its own h2 and h3 headings (cpl-chat's libraryParts), and the page opens with a list that links
-// each heading, so a screen reader can move through it. This step adds the list and gives each heading an id; it
+// each main (h2) heading, so a screen reader can move through it. This step adds the list and gives each heading an id; it
 // changes no word of the piece, and Sierra skips the list (her reading text drops every <nav>). A page within the
 // budget, or with fewer than two headings, comes back as it was. The card's check (library.js checkDoc) asks for the
 // same list. Plain JavaScript with no imports, so Deno (the edge function) and Node (the test) both load it.
@@ -42,10 +42,16 @@ export function withContents(html) {
     list.push({ level: Number(lvl), id, text });
     return "<h" + lvl + attrs + ">" + inner + "</h" + lvl + ">";
   });
-  if (list.length < 2) return String(html || "");
-  const nav = '<nav class="cpl-contents" aria-labelledby="cpl-contents-h"><h2 id="cpl-contents-h">Contents</h2><ol>' +
-    list.map((h) => '<li' + (h.level === 3 ? ' class="cpl-contents-sub" style="margin-left:1.5em"' : "") + '><a href="#' + esc(h.id) + '">' + esc(h.text) + "</a></li>").join("") +
-    "</ol></nav>\n";
+  if (list.filter((h) => h.level === 2).length < 2) return String(html || "");
+  // The list itself (Sam, 2026-12-14, on a Library draft: "just include the primary headers in non-bold font and save
+  // space by making two columns to list them in and remove the numbers"): the h2s only, an unnumbered list in the
+  // body's regular weight, in two columns that fold to one on a narrow screen. The look is the starter's CSS
+  // (nav.cpl-contents ul: columns 2 14em), never a style attribute, which the publish allowlist refuses. Each h3 keeps
+  // its id.
+  const nav = '<nav class="cpl-contents" aria-labelledby="cpl-contents-h"><h2 id="cpl-contents-h">Contents</h2>' +
+    '<ul class="cpl-contents-list">' +
+    list.filter((h) => h.level === 2).map((h) => '<li><a href="#' + esc(h.id) + '">' + esc(h.text) + "</a></li>").join("") +
+    "</ul></nav>\n";
   // At the top of the piece: after its h1 when the h1 sits in <main>, else at the start of <main>.
   // A page in the starter's pattern carries its h1 in the hero, whose type is large: there the list opens the body
   // div, in the body's font, rather than sitting inside the hero.

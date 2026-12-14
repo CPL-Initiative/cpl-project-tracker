@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-14T16:16:56Z",
+ "written_at": "2026-12-14T16:37:30Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -9849,11 +9849,11 @@
      "platform": "courseleaf"
     },
     "slo_read": {
-     "run": "47279910629",
-     "at": "2026-12-04T07:52:00Z",
+     "run": "49326428411",
+     "at": "2026-12-14T15:55:41Z",
      "system": "courseleaf",
      "source_kind": "course_outline",
-     "file": "kb/course_outcomes/lbcc_public/read_47279910629_p4of4.json"
+     "file": "kb/course_outcomes/lbcc_public/read_49326428411_p1of1.json"
     },
     "plo_programs": 347,
     "ppm_member": {
@@ -9874,7 +9874,7 @@
    "census_passing": 296,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 1158 of 1188 Active-program courses, 30 left (live count 2026-12-14T16:11:20Z); its newest read (run 47279910629) shows a read fault, 25 pages not HTTP 200: look at the read; it is not ranked lower",
+    "why": "loaded: SLOs on 1158 of 1188 Active-program courses, 30 left (live count 2026-12-14T16:11:20Z); its newest read (run 49326428411) shows a read fault, 17 pages not HTTP 200: look at the read; it is not ranked lower",
     "runnable": true
    }
   },

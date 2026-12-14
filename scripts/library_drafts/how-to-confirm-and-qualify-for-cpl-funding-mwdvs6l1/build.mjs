@@ -39,7 +39,10 @@ export function pieces() {
 }
 
 export function build() {
-  const starter = fs.readFileSync(path.join(ROOT, "library", STARTER_SLUG, "index.html"), "utf8");
+  // The frame as it stood when this piece was stored (2026-11-13): the contents-list rule the starter gained on
+  // 2026-12-14 (S808) postdates it, so the stored page and its receipt's md5 stay as they were.
+  const starter = fs.readFileSync(path.join(ROOT, "library", STARTER_SLUG, "index.html"), "utf8")
+    .replace(/\/\* cpl-contents \(S808\) \*\/[\s\S]*?\/\* \/cpl-contents \*\/\n/, "");
   const p = pieces();
   const built = buildNewPage(starter, SLUG, { title: TITLE, description: DESCRIPTION, main: p.main, published: PUBLISHED });
   if (built.error) throw new Error(built.error);

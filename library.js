@@ -3267,14 +3267,17 @@
         var longest = Math.max.apply(null, sp.parts.map(function (p) { return p.text.length; }));
         if (big) fix.push("Sierra reads this page a part at a time at its headings, and the section " + (big.start ? "“" + big.start + "”" : "before the first heading") + " runs " + big.text.length.toLocaleString("en-US") + " characters by itself, past " + SIERRA_MAX.toLocaleString("en-US") + ". Add a heading inside it so she reads every word.");
         else pass.push("Sierra reads it in " + sp.parts.length + " parts at its own headings, every word (the longest " + longest.toLocaleString("en-US") + " of " + SIERRA_MAX.toLocaleString("en-US") + " characters)");
-        // The contents list: every h2 and h3 of the piece has an id a link in a nav points to.
+        // The contents list: every h2 of the piece has an id a link in a nav points to (the main headings only, Sam,
+        // 2026-12-14).
         var linked = {};
         Array.prototype.forEach.call(doc.querySelectorAll('nav a[href^="#"]'), function (a) { linked[a.getAttribute("href").slice(1)] = true; });
-        var missing = Array.prototype.filter.call(doc.querySelectorAll("h2,h3"), function (h) {
-          return !h.closest("nav, header.cplh") && (h.textContent || "").trim() && !(h.id && linked[h.id]);
-        }).length;
-        if (missing) fix.push((Object.keys(linked).length ? missing + (missing === 1 ? " heading is" : " headings are") + " missing from the contents list" : "Add a contents list at the top that links each heading") + ", so a screen reader can move through a page this long.");
-        else pass.push("a contents list links each heading");
+        var mains = Array.prototype.filter.call(doc.querySelectorAll("h2"), function (h) {
+          return !h.closest("nav, header.cplh") && (h.textContent || "").trim();
+        });
+        // Fewer than two main headings: the drafter builds no list (contents.mjs), so none is asked for (COBIx on #4786).
+        var missing = mains.length < 2 ? 0 : mains.filter(function (h) { return !(h.id && linked[h.id]); }).length;
+        if (missing) fix.push((Object.keys(linked).length ? missing + (missing === 1 ? " heading is" : " headings are") + " missing from the contents list" : "Add a contents list at the top that links each main heading") + ", so a screen reader can move through a page this long.");
+        else if (mains.length >= 2) pass.push("a contents list links each main heading");
       }
     }
     return { fix: fix, pass: pass };

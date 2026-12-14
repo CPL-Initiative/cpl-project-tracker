@@ -98,11 +98,21 @@ function guide(withHeadings) {
   const withList = C.withContents(long);
   const doc = new JSDOM(withList).window.document;
   const links = Array.from(doc.querySelectorAll("nav.cpl-contents a")).map((a) => a.getAttribute("href").slice(1));
-  const heads = Array.from(doc.querySelectorAll("main h2, main h3")).filter((h) => !h.closest("nav"));
-  check("P/C: ⭐ the contents list matches the headings, in order", links.length === SECTIONS.length &&
-    heads.map((h) => h.id).join() === links.join() && heads.map((h) => h.textContent).join("|") === SECTIONS.join("|"));
-  check("C: the list sits at the top, right after the h1, and nests the h3s", /<\/h1>\s*<nav class="cpl-contents"/.test(withList) &&
-    doc.querySelectorAll("nav.cpl-contents li.cpl-contents-sub").length === 2 && doc.querySelector("nav.cpl-contents").getAttribute("aria-labelledby") === "cpl-contents-h");
+  // The main headings only (Sam, 2026-12-14): the h2s are listed, in order; each h3 still carries an id.
+  const heads = Array.from(doc.querySelectorAll("main h2")).filter((h) => !h.closest("nav"));
+  const mains = SECTIONS.filter((x, i) => i % 3 !== 2);
+  check("P/C: ⭐ the contents list matches the main (h2) headings, in order", links.length === mains.length &&
+    heads.map((h) => h.id).join() === links.join() && heads.map((h) => h.textContent).join("|") === mains.join("|") &&
+    Array.from(doc.querySelectorAll("main h3")).every((h) => h.id));
+  const ul = doc.querySelector("nav.cpl-contents ul.cpl-contents-list");
+  check("C: ⭐ the list sits at the top, right after the h1: unnumbered, no style attribute, no h3 entries",
+    /<\/h1>\s*<nav class="cpl-contents"/.test(withList) && ul && !doc.querySelector("nav.cpl-contents ol") &&
+    !doc.querySelector("nav.cpl-contents [style]") && !doc.querySelector("nav.cpl-contents li.cpl-contents-sub") &&
+    doc.querySelector("nav.cpl-contents").getAttribute("aria-labelledby") === "cpl-contents-h");
+  // The two columns and the regular weight are the starter's CSS, so every new piece's frame carries them.
+  const starterCss = fs.readFileSync("library/noncredit-to-credit-how-noncredit-learning-can-result-in-cre-mw53clp5/index.html", "utf8");
+  check("C: ⭐ the starter's CSS sets the list in two columns that fold on a narrow screen, unnumbered, in regular weight",
+    /nav\.cpl-contents ul\{columns:2 14em;[^}]*list-style:none[^}]*\}/.test(starterCss) && /nav\.cpl-contents a\{[^}]*font-weight:400/.test(starterCss));
   check("C: ⭐ no word Sierra reads changes", T.readingText(withList) === T.readingText(long));
   check("C: run again, it keeps one list", C.withContents(withList) === withList);
   check("C: a page with no headings, or within the budget, comes back as it was",
@@ -116,9 +126,14 @@ function guide(withHeadings) {
   const k1 = run(long);
   check("K: ⭐ a long page with headings passes Sierra's count by parts", k1.pass.some((x) => /^Sierra reads it in \d+ parts at its own headings, every word/.test(x)) &&
     !k1.fix.some((x) => /skips the middle/.test(x)), JSON.stringify(k1));
-  check("K: and asks for the contents list while it is missing", k1.fix.some((x) => /^Add a contents list at the top that links each heading/.test(x)));
+  check("K: and asks for the contents list while it is missing", k1.fix.some((x) => /^Add a contents list at the top that links each main heading/.test(x)));
   const k2 = run(withList);
-  check("K: with the list, it passes", k2.pass.indexOf("a contents list links each heading") >= 0 && !k2.fix.some((x) => /contents list/.test(x)), JSON.stringify(k2.fix));
+  check("K: with the list, it passes", k2.pass.indexOf("a contents list links each main heading") >= 0 && !k2.fix.some((x) => /contents list/.test(x)), JSON.stringify(k2.fix));
+  // One main heading and several h3s: withContents builds no list, so the check asks for none (COBIx on #4786).
+  const oneH2 = long.replace(/<h2>/g, "<h3>").replace(/<\/h2>/g, "</h3>").replace("<h3>", "<h2>").replace("</h3>", "</h2>");
+  const k1b = run(oneH2);
+  check("K: ⭐ a long page with one main heading is not asked for a contents list, and the drafter builds none",
+    (oneH2.match(/<h2>/g) || []).length === 1 && !k1b.fix.some((x) => /contents list/.test(x)) && C.withContents(oneH2) === oneH2, JSON.stringify(k1b.fix));
   const k3 = run(flat);
   check("K: ⭐ a long page with no headings keeps today's shorten message", k3.fix.some((x) => /past 34,000 she skips the middle of the page\. Shorten repeated wording/.test(x)));
   const huge = guide(true).replace("<h2>Faculty review</h2>", "<h2>Faculty review</h2>\n" + para(99, 400));

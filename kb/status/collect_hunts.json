@@ -3819,22 +3819,20 @@
   {
    "kind": "outline_read_fault",
    "college": "Long Beach City College",
-   "source": "Course outlines, read run 47279910629",
-   "reason": "its newest read (run 47279910629) shows a read fault, 25 pages not HTTP 200: look at the read; it is not ranked lower",
-   "found_on": "2026-12-04",
+   "source": "Course outlines, read run 49326428411",
+   "reason": "its newest read (run 49326428411) shows a read fault, 17 pages not HTTP 200: look at the read; it is not ranked lower",
+   "found_on": "2026-12-14",
    "frees": {
     "n": 30,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py reread_gains() over the filed reads and load receipts",
    "examples": [
-    "BIOLC 1001 (HTTP 404)",
-    "CONST 284 (HTTP 404)",
-    "ESL 612 (HTTP 404)"
+    "ADN 11AL (HTTP 404)",
+    "ANTHC 1001 (HTTP 404)",
+    "ANTHC 1001H (HTTP 404)"
    ],
    "recheck_on": "2026-12-06",
-   "recheck_was": "2026-12-05",
-   "recheck_cause": "outcome not recorded: no newer read of this college has been filed since the faulted read of 2026-12-04, and the reader fix that read needs is COBI's",
    "owner": "COBI (reader fix)",
    "pillar": "Build",
    "actions": [
