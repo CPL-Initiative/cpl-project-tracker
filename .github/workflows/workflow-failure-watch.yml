@@ -47,6 +47,7 @@ on:
       - "Repo size guard"
       - "Secret scan"
       - "Source CPL Stories"
+      - "Stories sync"
       - "Weekly reflections summary (public-safe)"
       - "cos-authority-sync"
       - "moc-crosswalk-sync"
