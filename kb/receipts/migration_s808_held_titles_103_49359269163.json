@@ -1,0 +1,769 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-14_s808_held_titles_103.sql",
+ "name": "s808_held_titles_103",
+ "version": "20261214182804",
+ "sha256": "2083079848c6208eb3a68566ddb78f897270d550e5e2dd273e1ef6ee7b878531",
+ "run": "49359269163",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.kb_curation": 103
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.kb_curation": "public.kb_curation_backup_m20261214182804"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source",
+  "declared_max": {
+   "public.kb_curation": {
+    "max": 103,
+    "key": [
+     "course_id",
+     "field"
+    ],
+    "literal_rows": 103
+   }
+  },
+  "max_note": "add-only: any count from 0 to the max loads; each skipped row is named with its reason under load.skipped; rows past the max went to public.load_overflow, never the live table, and are named under load.overflow"
+ },
+ "status": 201,
+ "response": "[{\"migrate_report\":{\"max\":{\"public.kb_curation\":103},\"loaded\":{\"public.kb_curation\":103},\"skipped\":[],\"inserted\":[{\"key\":{\"field\":\"unified_title_assignment\",\"course_id\":\"_UNCLASSIFIED::COMM C1000: Public Speaking - Credit by Exam (ACE CR)\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"unified_title_assignment\",\"course_id\":\"_UNCLASSIFIED::Adult Nursing Laboratory Military CPL\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"unified_title_assignment\",\"course_id\":\"_UNCLASSIFIED::Adult Nursing Military\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"unified_title_assignment\",\"course_id\":\"_UNCLASSIFIED::California Department of Insurance Variable Life and Annuity\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"unified_title_assignment\",\"course_id\":\"_UNCLASSIFIED::CJ G064N\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"unified_title_assignment\",\"course_id\":\"_UNCLASSIFIED::COSM G021N\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"unified_title_assignment\",\"course_id\":\"_UNCLASSIFIED::COSM G022N\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"unified_title_assignment\",\"course_id\":\"_UNCLASSIFIED::COSM G023N\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"unified_title_assignment\",\"course_id\":\"_UNCLASSIFIED::COSM G024N\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"unified_title_assignment\",\"course_id\":\"_UNCLASSIFIED::Credit by Exam - (O.S.H.A.) Safety Standards: Construction & Industry\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"unified_title_assignment\",\"course_id\":\"_UNCLASSIFIED::Credit by Exam - Advance Layout And Procedures\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"unified_title_assignment\",\"course_id\":\"_UNCLASSIFIED::Credit by Exam - Advanced Programmable Controllers\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"unified_title_assignment\",\"course_id\":\"_UNCLASSIFIED::Credit by Exam - Air Conditioning and Refrigeration Principles - Second Semester\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"unified_title_assignment\",\"course_id\":\"_UNCLASSIFIED::Credit by Exam - Air Conditioning and Refrigeration Principles and Practices - Third Semester\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"unified_title_assignment\",\"course_id\":\"_UNCLASSIFIED::Credit by Exam - Air Conditioning And Refrigeration Principles And Practices-First Semester\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"unified_title_assignment\",\"course_id\":\"_UNCLASSIFIED::Credit by Exam - Backflow Prevention Devices\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"unified_title_assignment\",\"course_id\":\"_UNCLASSIFIED::Credit by Exam - Blueprint Reading And Estimating I\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"unified_title_assignment\",\"course_id\":\"_UNCLASSIFIED::Credit by Exam - Blueprint Reading II\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"unified_title_assignment\",\"course_id\":\"_UNCLASSIFIED::Credit by Exam - Cadd For Sustainable Landscape Design bldgctq\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"unified_title_assignment\",\"course_id\":\"_UNCLASSIFIED::Credit by Exam - Cadd Laboratory\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"unified_title_assignment\",\"course_id\":\"_UNCLASSIFIED::Credit by Exam - Construction I\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"unified_title_assignment\",\"course_id\":\"_UNCLASSIFIED::Credit by Exam - Construction Ia\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"unified_title_assignment\",\"course_id\":\"_UNCLASSIFIED::Credit by Exam - Construction Ib\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"unified_title_assignment\",\"course_id\":\"_UNCLASSIFIED::Credit by Exam - Construction Ic\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"unified_title_assignment\",\"course_id\":\"_UNCLASSIFIED::Credit by Exam - Construction II\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"unified_title_assignment\",\"course_id\":\"_UNCLASSIFIED::Credit by Exam - Contract's License Law\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"unified_title_assignment\",\"course_id\":\"_UNCLASSIFIED::Credit by Exam - Directed Study - Weld",
+ "load": {
+  "max": {
+   "public.kb_curation": 103
+  },
+  "loaded": {
+   "public.kb_curation": 103
+  },
+  "skipped": [],
+  "inserted": [
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::COMM C1000: Public Speaking - Credit by Exam (ACE CR)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Adult Nursing Laboratory Military CPL"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Adult Nursing Military"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::California Department of Insurance Variable Life and Annuity"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::CJ G064N"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::COSM G021N"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::COSM G022N"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::COSM G023N"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::COSM G024N"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - (O.S.H.A.) Safety Standards: Construction & Industry"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Advance Layout And Procedures"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Advanced Programmable Controllers"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Air Conditioning and Refrigeration Principles - Second Semester"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Air Conditioning and Refrigeration Principles and Practices - Third Semester"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Air Conditioning And Refrigeration Principles And Practices-First Semester"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Backflow Prevention Devices"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Blueprint Reading And Estimating I"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Blueprint Reading II"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Cadd For Sustainable Landscape Design bldgctq"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Cadd Laboratory"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Construction I"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Construction Ia"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Construction Ib"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Construction Ic"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Construction II"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Contract's License Law"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Directed Study - Welding Gas And Electric"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Directed Study, Electrical Construction And Maintenance(Lab)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Directed Study,Electrical Construction And Maintenance (Lab)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Directed Study-Plumbing"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Drivers License Preparation (Class \"B\")"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Energy Auditor - Residential"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Energy Auditor - Residential Practices"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Flux Cored Arc Welding"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Gis Metropolitan Access Planning Systems I"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Heating And Air Conditioning I"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Heating And Air Conditioning II"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Home Theater & Commercial Audio, Video Installation Theory"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Industrial Control Systems Practices A"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Industrial Control Systems Practices B"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Industrial Control Systems Practices C"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Inspection-Public Works"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Installation and Plumbing Fixtures"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Introduction To Supply Water Technology"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Journeyman Electrican Exam Preparation"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Materials Of Construction"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Mechanical Code I -Hvacr"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - North American Technician Excellence (Nate)-Air Conditioning Specialist Certification Preparation"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - O.S.H.A. Based Safety Standards: Construction & Industry"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Plumbing Code I - Buildings"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Pre-Employment -Applied Trades Calculations And Measurements"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Refrigerant Management - Epa Section 608"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Residential Electric Wiring"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Residential Planning"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Residential Wiring And Practices"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Security And Fire Alarm Technician Certification"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Servicing I"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Servicing II"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Significant Changes Nec - National Electrical Code"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Small Wind Energy Systems Principles And Practices Econ"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Special Purposes Installation"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Street Maintenance (Applied Calculations In Public Works)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Street Maintenance Vi"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Street Maintenance Vii - Hazardous Materials Emergency Management"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Water And Wastewater Mathematics"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Water Distribution I"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Water Distribution Ii"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Water Treatment Ii (Potable Water)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Weatherization-Energy Efficiency Practices"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Welding Laboratory - Electric I"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Welding Laboratory - Electric II"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Welding Laboratory - Electric III"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Welding Related Technical Instructions I"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - WELDING-GAS AND ELECTRIC IA"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - WELDING-GAS AND ELECTRIC IB"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam - Working Drawing II"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam-- CFPL ABT 131"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Credit by Exam-- CFPL ABT 134"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::ESOL 505 Advanced Reading and Writing for College Preparation"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::FINRA Series 63 \u2013 Uniform Securities State Law Examination"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::GD&T Measurement Machine Technology"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::HS Credit by Exam - Basic Food Preparation"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::HS Credit by Exam - Beginning Graphic Design"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::HS Credit by Exam - Digital Photography"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::HS Credit by Exam - Fire Protection Organization"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::HS Credit by Exam - Fundamental of Financial Investment"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::HS Credit by Exam - Intermediate Food Preparation"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::HS Credit by Exam - Introduction to Adobe Photoshop"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::HS Credit by Exam - Introduction to American Business"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::HS Credit by Exam - Introduction to Cisco Networks (Cisco"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::HS Credit by Exam - Introduction to Computer Hardware and Software (A+)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::HS Credit by Exam - Introduction to Engineering"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::HS Credit by Exam - Principles of Marketing"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Human Anatomy & Physiology I"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Hyundai Express Technician"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Industry Training Evidence for ENGR 50"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Industry Training Evidence for VWT 45"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::KIA University Certification Service Technician Maintenance"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Lighting for Photography"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Linux Operating System and Apache Web Server - CompTIA"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::OSHA Hazardous Waste Operations 40-hour"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Residential Construction Framing"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::WST 235 Advanced Water Treatment Operator - CA-NV American Waterworks Association Advanced Water Treatment Operator Grade III Level Certification"
+    },
+    "table": "public.kb_curation"
+   }
+  ],
+  "overflow": []
+ },
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}
