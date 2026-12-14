@@ -2702,15 +2702,15 @@
    "source": "Course outcomes read 47279910629 (lbcc-public.courseleaf.com/courses/, four slices), loaded by run 47296008734",
    "reason": "25 of 1,381 course pages answer 404; 1,356 answer 200. The load (2,588 rows) skipped 34 pages with no outcomes to file: these 25 and 9 pages that print none. 8 of the 25 are HSET courses and 7 carry a common course number (ANTHC 1001, BIOLC 1001, SOCIC 1000 and their H and L forms), which the public site may print at another address. Each becomes an outline reread when its page is found.",
    "examples": [
-    "ANTHC 1001, ANTHC 1001H, ANTHC 1001L",
-    "HSET 600, HSET 605, HSET 610",
-    "COSA 55, COSA 60, COSA 660"
+    "GED/HSET 600, 605, 610, 615, 620: the public course list prints the eight HSET courses under the code GED/HSET",
+    "ANTHC 1001 is ANTH C1001, loaded by the same read (also BIOLC 1001, SOCIC 1000 and their H and L forms): seven closed",
+    "ADN 11AL, ARCHT 64, CHIN 2: not named on the public course list"
    ],
    "found_on": "2026-12-04",
-   "recheck_on": "2026-12-11",
+   "recheck_on": "2026-12-15",
    "owner": "The CPL queue (nightly)",
    "frees": {
-    "n": 25,
+    "n": 18,
     "what": "courses"
    },
    "actions": [
@@ -2720,7 +2720,8 @@
     "No source"
    ],
    "pillar": "Collect",
-   "from": "S773n night run, the 08:12Z firing, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))"
+   "from": "S773n night run, the 08:12Z firing, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))",
+   "recheck_note": "S808n, 2026-12-14 (the 14:12Z firing). Seven of the 25 are closed with a recorded reason: ANTHC 1001, 1001H and 1001L, BIOLC 1001 and 1001L, SOCIC 1000 and 1000H are a second printed form of common-numbered courses the same read opened at HTTP 200 and loaded (ANTH C1001, BIOL C1001, SOCI C1000 and their H and L forms; live SELECT 2026-12-14: SLO rows on all seven, none under the run-together code). 18 are left. College page read 49306487359 (plan kb/college_reads/lbcc_404_recheck_s808n.json) opened lbcc-public.courseleaf.com/courses/ at HTTP 200: the list prints the eight HSET courses as GED/HSET 600 to 635, so the reader asked for an address the site does not use; their address is not yet read (the nine guessed subject addresses, /courses/hset/ among them, answer 404: the site has no subject pages). The keyword search of that list matched none of the other ten (ADN 11AL, ARCHT 64, CHIN 2, CONST 284, COSA 55, COSA 60, COSA 660, ESL 612, KINPP 17, PSYCH 41); its ADN and ARCHT links show ADN 11A and 11B and no ARCHT 64. NEXT: read one GED/HSET course link from the list for its address, teach the wanted list the GED/HSET code and the run-together common number, then a new-only reread of the eight. The ten the list does not name: whether the college retired them is not recorded."
   },
   {
    "area": "programs",
