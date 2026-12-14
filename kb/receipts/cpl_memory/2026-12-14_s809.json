@@ -1,0 +1,163 @@
+{
+ "what": "cpl_memory rows for S809 (SkyCurlew, Sam's session, 2026-12-14), drafted at the S809 checkpoint. NOT RUN: the conductor applies `sql` in one execute_sql call (insert, cpl_memory_log append, verify).",
+ "drafted_at": "2026-12-14",
+ "row_count": 11,
+ "note": "4 decisions Sam made (verified, verified_by Sam; his words verbatim where he spoke, one relayed and marked so), 7 proposed rows. No person's email. Each summary is at most 400 characters.",
+ "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug in ('r-library-last-edited-sort-sam-2026-12-14','r-story-order-in-manager-sam-2026-12-14','d-story-order-one-for-all-views-s809','r-public-pages-no-names-sam-2026-12-14','r-names-check-scrubs-rebuild-sam-2026-12-14','d-our-process-role-titles-s809','m-commons-programs-tail-set-aside-again-s809','p-held-list-test-empties-when-rulings-load-s809','q-stories-sync-400-fallback-removal-s809','f-library-versions-link-9px-s809','q-public-names-leftovers-s809')); delete from public.cpl_memory where slug in ('r-library-last-edited-sort-sam-2026-12-14','r-story-order-in-manager-sam-2026-12-14','d-story-order-one-for-all-views-s809','r-public-pages-no-names-sam-2026-12-14','r-names-check-scrubs-rebuild-sam-2026-12-14','d-our-process-role-titles-s809','m-commons-programs-tail-set-aside-again-s809','p-held-list-test-empties-when-rulings-load-s809','q-stories-sync-400-fallback-removal-s809','f-library-versions-link-9px-s809','q-public-names-leftovers-s809');",
+ "rows": [
+  {
+   "slug": "r-library-last-edited-sort-sam-2026-12-14",
+   "kind": "decision",
+   "title": "The Team Library list sorts by Last edited, newest first on the first press",
+   "summary": "Sam, S809, 2026-12-14: \"make it so I can sort for most recent (by date last edited) items in the list\". #4801: library.js listCols gains Last edited (Piece 22, Status 8, Next step 13, Last edited 7); its first press sorts newest first through an opt-in firstDir: -1 in commons_list.js; other lists keep ascending.",
+   "tags": [
+    "library"
+   ],
+   "status": "verified",
+   "source": "#4801",
+   "verified_by": "Sam",
+   "event_date": "2026-12-14"
+  },
+  {
+   "slug": "r-story-order-in-manager-sam-2026-12-14",
+   "kind": "decision",
+   "title": "The story manager sets the order the stories appear in",
+   "summary": "Sam, S809, 2026-12-14: \"on the story manager, add a place i can set the order the stories appear in the various views\". #4802: cpl_stories.display_order and an Order view (Move to top, up, down; Save the order); stories_sync.py sorts by it. Applied by supabase-migrate run 49398282531.",
+   "tags": [
+    "my-cpl-stories",
+    "library"
+   ],
+   "status": "verified",
+   "source": "#4802",
+   "verified_by": "Sam",
+   "event_date": "2026-12-14"
+  },
+  {
+   "slug": "d-story-order-one-for-all-views-s809",
+   "kind": "decision",
+   "title": "One shared story order for every view, not one per view",
+   "summary": "S809, 2026-12-14: the story order is one list on cpl_stories.display_order that the slide show, the hero and the Fact Sheet all follow. A per-view order would make the team keep three lists in step. Session decision, reversible if Sam asks for per-view order.",
+   "tags": [
+    "my-cpl-stories"
+   ],
+   "status": "proposed",
+   "source": "#4802",
+   "verified_by": null,
+   "event_date": "2026-12-14"
+  },
+  {
+   "slug": "r-public-pages-no-names-sam-2026-12-14",
+   "kind": "decision",
+   "title": "No person's name in an internal note or attribution on a public page",
+   "summary": "Sam, S809, 2026-12-14: \"Public pages must not show people's names in internal notes or attributions. Role contacts ... and My CPL Story student names stay.\" Built in #4805 (open, high-risk): neutral wording on about 40 page files, one migration with rollback, tests/public_pages_no_names_test.py failing PR CI on a hit.",
+   "tags": [
+    "governance",
+    "commons",
+    "public-pages"
+   ],
+   "status": "verified",
+   "source": "#4805",
+   "verified_by": "Sam",
+   "event_date": "2026-12-14"
+  },
+  {
+   "slug": "r-names-check-scrubs-rebuild-sam-2026-12-14",
+   "kind": "decision",
+   "title": "A name in a rebuilt file never stops the Commons rebuild or Refresh everything",
+   "summary": "Sam, S809, 2026-12-14 (relayed in session, not verbatim): a name in a rebuilt file must not stop the Commons rebuild or Refresh everything. commons-data-main.yml runs the names check with --scrub: it rewrites the hit to its neutral form, logs a ::notice per removal and exits 0. Only PR CI fails on a hit (#4805).",
+   "tags": [
+    "commons",
+    "governance"
+   ],
+   "status": "verified",
+   "source": "#4805",
+   "verified_by": "Sam",
+   "event_date": "2026-12-14"
+  },
+  {
+   "slug": "d-our-process-role-titles-s809",
+   "kind": "decision",
+   "title": "Our Process names roles: the project lead, the account administrator",
+   "summary": "S809, 2026-12-14: our_process.js names roles in place of people, \"the project lead\" and \"the account administrator\" (#4805). Sam has not confirmed the titles; they stand as a session decision he can revise.",
+   "tags": [
+    "governance"
+   ],
+   "status": "proposed",
+   "source": "#4805",
+   "verified_by": null,
+   "event_date": "2026-12-14"
+  },
+  {
+   "slug": "m-commons-programs-tail-set-aside-again-s809",
+   "kind": "milestone",
+   "title": "The Commons programs target is met with the tail set aside",
+   "summary": "S809, 2026-12-14, #4804: TAIL_SET_ASIDE = true in commons_program_records.js. The programs target is 18,029 with the 2,090-program tail set aside, and it is met, so the programs job leaves the list. Ten test files read compute and also load a tail-removed copy. Hunt row hunt-commons-tail-rule-off-six-checks-s803n dropped (totals 195, programs 83).",
+   "tags": [
+    "commons",
+    "program-requirements-harvest",
+    "collection"
+   ],
+   "status": "proposed",
+   "source": "#4804",
+   "verified_by": null,
+   "event_date": "2026-12-14"
+  },
+  {
+   "slug": "p-held-list-test-empties-when-rulings-load-s809",
+   "kind": "pitfall",
+   "title": "A test built on a committed held list goes red once the rulings load",
+   "summary": "S809, 2026-12-14, #4800: main's JS tests were red from 098cd50f. Loading Sam's 103 held-title rulings emptied the committed held list that commons_live_fail_line.test.js read. The fix gave the test its own held title and checks exhibit targets against the live Catalog. A test names its own fixture, never a list a load will empty.",
+   "tags": [
+    "commons",
+    "cer-procedures",
+    "testing"
+   ],
+   "status": "proposed",
+   "source": "#4800",
+   "verified_by": null,
+   "event_date": "2026-12-14"
+  },
+  {
+   "slug": "q-stories-sync-400-fallback-removal-s809",
+   "kind": "question",
+   "title": "Remove stories_sync.py's HTTP 400 fallback now that display_order exists",
+   "summary": "S809, 2026-12-14: stories_sync.py retries without display_order on HTTP 400 so it could run before the #4802 migration applied. It applied (supabase-migrate run 49398282531), so the fallback now hides a real error. COBIx's non-blocking note on #4802: remove it in a follow-up PR, after a live SELECT of display_order.",
+   "tags": [
+    "my-cpl-stories"
+   ],
+   "status": "proposed",
+   "source": "#4802",
+   "verified_by": null,
+   "event_date": "2026-12-14"
+  },
+  {
+   "slug": "f-library-versions-link-9px-s809",
+   "kind": "fact",
+   "title": "The Library open piece's versions table squeezes its Open Version link to about 9px",
+   "summary": "S809, 2026-12-14: on main, the Library open piece's versions table squeezes the \"Open Version 2\" link to about 9px wide at 1440px. Found while checking #4801; not caused by it. It joins the next npm run a11y pass on the COBI Library view.",
+   "tags": [
+    "library",
+    "a11y"
+   ],
+   "status": "proposed",
+   "source": "#4801 check",
+   "verified_by": null,
+   "event_date": "2026-12-14"
+  },
+  {
+   "slug": "q-public-names-leftovers-s809",
+   "kind": "question",
+   "title": "What #4805 leaves for the no-names rule",
+   "summary": "S809, 2026-12-14: after #4805, Sierra's cpl-chat index.ts change is not deployed (COBIx schedules it); item_updates id 53 (project 4.1.1) still names three staff; kb/discipline_canonical_subj4.json keeps reviewed_by emails (served, not rendered); ccc_colleges_ceo_2026.json and cid_articulations.json cite \"supplied by Sam\".",
+   "tags": [
+    "governance",
+    "public-pages"
+   ],
+   "status": "proposed",
+   "source": "#4805 body",
+   "verified_by": null,
+   "event_date": "2026-12-14"
+  }
+ ],
+ "sql": "insert into public.cpl_memory (slug,kind,title,summary,tags,status,source,verified_by,verified_at,author,event_date) values\n('r-library-last-edited-sort-sam-2026-12-14','decision','The Team Library list sorts by Last edited, newest first on the first press','Sam, S809, 2026-12-14: \"make it so I can sort for most recent (by date last edited) items in the list\". #4801: library.js listCols gains Last edited (Piece 22, Status 8, Next step 13, Last edited 7); its first press sorts newest first through an opt-in firstDir: -1 in commons_list.js; other lists keep ascending.',array['library'],'verified','#4801','Sam',now(),'SkyCurlew (S809), written by the checkpoint documents worker','2026-12-14'),\n('r-story-order-in-manager-sam-2026-12-14','decision','The story manager sets the order the stories appear in','Sam, S809, 2026-12-14: \"on the story manager, add a place i can set the order the stories appear in the various views\". #4802: cpl_stories.display_order and an Order view (Move to top, up, down; Save the order); stories_sync.py sorts by it. Applied by supabase-migrate run 49398282531.',array['my-cpl-stories','library'],'verified','#4802','Sam',now(),'SkyCurlew (S809), written by the checkpoint documents worker','2026-12-14'),\n('d-story-order-one-for-all-views-s809','decision','One shared story order for every view, not one per view','S809, 2026-12-14: the story order is one list on cpl_stories.display_order that the slide show, the hero and the Fact Sheet all follow. A per-view order would make the team keep three lists in step. Session decision, reversible if Sam asks for per-view order.',array['my-cpl-stories'],'proposed','#4802',null,null,'SkyCurlew (S809), written by the checkpoint documents worker','2026-12-14'),\n('r-public-pages-no-names-sam-2026-12-14','decision','No person''s name in an internal note or attribution on a public page','Sam, S809, 2026-12-14: \"Public pages must not show people''s names in internal notes or attributions. Role contacts ... and My CPL Story student names stay.\" Built in #4805 (open, high-risk): neutral wording on about 40 page files, one migration with rollback, tests/public_pages_no_names_test.py failing PR CI on a hit.',array['governance','commons','public-pages'],'verified','#4805','Sam',now(),'SkyCurlew (S809), written by the checkpoint documents worker','2026-12-14'),\n('r-names-check-scrubs-rebuild-sam-2026-12-14','decision','A name in a rebuilt file never stops the Commons rebuild or Refresh everything','Sam, S809, 2026-12-14 (relayed in session, not verbatim): a name in a rebuilt file must not stop the Commons rebuild or Refresh everything. commons-data-main.yml runs the names check with --scrub: it rewrites the hit to its neutral form, logs a ::notice per removal and exits 0. Only PR CI fails on a hit (#4805).',array['commons','governance'],'verified','#4805','Sam',now(),'SkyCurlew (S809), written by the checkpoint documents worker','2026-12-14'),\n('d-our-process-role-titles-s809','decision','Our Process names roles: the project lead, the account administrator','S809, 2026-12-14: our_process.js names roles in place of people, \"the project lead\" and \"the account administrator\" (#4805). Sam has not confirmed the titles; they stand as a session decision he can revise.',array['governance'],'proposed','#4805',null,null,'SkyCurlew (S809), written by the checkpoint documents worker','2026-12-14'),\n('m-commons-programs-tail-set-aside-again-s809','milestone','The Commons programs target is met with the tail set aside','S809, 2026-12-14, #4804: TAIL_SET_ASIDE = true in commons_program_records.js. The programs target is 18,029 with the 2,090-program tail set aside, and it is met, so the programs job leaves the list. Ten test files read compute and also load a tail-removed copy. Hunt row hunt-commons-tail-rule-off-six-checks-s803n dropped (totals 195, programs 83).',array['commons','program-requirements-harvest','collection'],'proposed','#4804',null,null,'SkyCurlew (S809), written by the checkpoint documents worker','2026-12-14'),\n('p-held-list-test-empties-when-rulings-load-s809','pitfall','A test built on a committed held list goes red once the rulings load','S809, 2026-12-14, #4800: main''s JS tests were red from 098cd50f. Loading Sam''s 103 held-title rulings emptied the committed held list that commons_live_fail_line.test.js read. The fix gave the test its own held title and checks exhibit targets against the live Catalog. A test names its own fixture, never a list a load will empty.',array['commons','cer-procedures','testing'],'proposed','#4800',null,null,'SkyCurlew (S809), written by the checkpoint documents worker','2026-12-14'),\n('q-stories-sync-400-fallback-removal-s809','question','Remove stories_sync.py''s HTTP 400 fallback now that display_order exists','S809, 2026-12-14: stories_sync.py retries without display_order on HTTP 400 so it could run before the #4802 migration applied. It applied (supabase-migrate run 49398282531), so the fallback now hides a real error. COBIx''s non-blocking note on #4802: remove it in a follow-up PR, after a live SELECT of display_order.',array['my-cpl-stories'],'proposed','#4802',null,null,'SkyCurlew (S809), written by the checkpoint documents worker','2026-12-14'),\n('f-library-versions-link-9px-s809','fact','The Library open piece''s versions table squeezes its Open Version link to about 9px','S809, 2026-12-14: on main, the Library open piece''s versions table squeezes the \"Open Version 2\" link to about 9px wide at 1440px. Found while checking #4801; not caused by it. It joins the next npm run a11y pass on the COBI Library view.',array['library','a11y'],'proposed','#4801 check',null,null,'SkyCurlew (S809), written by the checkpoint documents worker','2026-12-14'),\n('q-public-names-leftovers-s809','question','What #4805 leaves for the no-names rule','S809, 2026-12-14: after #4805, Sierra''s cpl-chat index.ts change is not deployed (COBIx schedules it); item_updates id 53 (project 4.1.1) still names three staff; kb/discipline_canonical_subj4.json keeps reviewed_by emails (served, not rendered); ccc_colleges_ceo_2026.json and cid_articulations.json cite \"supplied by Sam\".',array['governance','public-pages'],'proposed','#4805 body',null,null,'SkyCurlew (S809), written by the checkpoint documents worker','2026-12-14')\non conflict (slug) do nothing;\ninsert into public.cpl_memory_log (memory_id, actor, action, note, after)\nselect id, 'SkyCurlew (S809)', 'create', 'checkpoint auto-write for S809 (2026-12-14)', to_jsonb(m)\nfrom public.cpl_memory m where m.slug in ('r-library-last-edited-sort-sam-2026-12-14','r-story-order-in-manager-sam-2026-12-14','d-story-order-one-for-all-views-s809','r-public-pages-no-names-sam-2026-12-14','r-names-check-scrubs-rebuild-sam-2026-12-14','d-our-process-role-titles-s809','m-commons-programs-tail-set-aside-again-s809','p-held-list-test-empties-when-rulings-load-s809','q-stories-sync-400-fallback-removal-s809','f-library-versions-link-9px-s809','q-public-names-leftovers-s809')\n  and not exists (select 1 from public.cpl_memory_log l where l.memory_id = m.id and l.action = 'create');\nselect m.slug, m.status, m.verified_by, length(m.summary) as summary_len, count(l.id) filter (where l.action = 'create') as creates\nfrom public.cpl_memory m left join public.cpl_memory_log l on l.memory_id = m.id\nwhere m.slug in ('r-library-last-edited-sort-sam-2026-12-14','r-story-order-in-manager-sam-2026-12-14','d-story-order-one-for-all-views-s809','r-public-pages-no-names-sam-2026-12-14','r-names-check-scrubs-rebuild-sam-2026-12-14','d-our-process-role-titles-s809','m-commons-programs-tail-set-aside-again-s809','p-held-list-test-empties-when-rulings-load-s809','q-stories-sync-400-fallback-removal-s809','f-library-versions-link-9px-s809','q-public-names-leftovers-s809')\ngroup by m.slug, m.status, m.verified_by, m.summary order by m.slug;\n"
+}

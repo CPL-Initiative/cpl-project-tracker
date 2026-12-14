@@ -391,3 +391,19 @@ Verbatim from `docs/reference/lanes/governance-team-enablement.md`; conductor mo
 - **What cost time:** a red `main` held every PR behind it. #4544 retired 442 exhibit titles, and a test pinned the Commons universe at a floor the retirement legitimately lowered (#4561 reads retired titles through `kb/retired_titles.py`). A floor keyed to a count that a curation step shrinks is the same failure as pinning a figure the cron regenerates.
 - **The write path narrowed:** database writes go only through `kb/migrations` and `.apply`, one file at a time, so memory rows queue behind each other (#4559, then this checkpoint's file). Draft them early.
 - **Files on another machine are not files:** the Delta PLO book and the Programs check files sat on the Programs machine. Ask for a pushed branch at the start; a patch in the scratchpad dies with the container (#4510 PR 4's wording is now committed under `docs/reference/lanes/funding_patches/`).
+
+## S809 SkyCurlew (2026-12-14, Sam driving): no person's name on a public page
+
+**Sam's ruling:** *"Public pages must not show people's names in internal notes or attributions. Role contacts ... and
+My CPL Story student names stay."* The names had spread through four channels at once: page code (`DECIDER` fallbacks,
+"Sam acted"), generated status files, Supabase text (registry notes, record display text, item updates, curation notes,
+a Library occasion) and Sierra's built-in rules. #4805 fixes all four at their sources and adds a check that reads every
+string a published page can render.
+
+**A check on a rebuilt file rewrites; it does not stop the rebuild.** Sam's follow-up the same day: a name in a rebuilt
+file must not stop the Commons rebuild or Refresh everything. The check fails PR CI, where a person can fix the source,
+and runs with `--scrub` in `commons-data-main.yml`, where nobody is watching: it rewrites the hit to its neutral form,
+logs a `::notice`, and exits 0. A guard that halts an unattended job trades a wording slip for a stale public page.
+
+**A role title the session chose is still a choice.** `our_process.js` now says *the project lead* and *the account
+administrator*. Sam has not confirmed the titles; they stand as a decision he can revise.

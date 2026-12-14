@@ -17276,7 +17276,7 @@
      ],
      "title": "Governance & team enablement \u2014 lane state",
      "type": null,
-     "updated": "2026-12-11"
+     "updated": "2026-12-14"
     },
     {
      "created": "2026-08-28",
@@ -18197,8 +18197,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 758,
+   "count": 759,
    "docs": [
+    {
+     "created": "2026-12-14",
+     "governs": [],
+     "n": 810,
+     "path": "docs/session_810_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-810"
+     ],
+     "title": "Session 810 handoff (from SkyCurlew, S809, Dec 14, 2026)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "2026-12-14",
      "governs": [],
@@ -30532,5 +30546,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1687
+ "total": 1688
 }

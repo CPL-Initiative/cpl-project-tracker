@@ -72,8 +72,8 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Lessons docs | 97 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 120 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 81 | [`catalog/reference.md`](catalog/reference.md) |
-| Session handoffs | 758 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1687** | |
+| Session handoffs | 759 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
+| **total** | **1688** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -124,6 +124,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- 2026-12-14 (S809 SkyCurlew, Sam's session, full checkpoint): #4800 (`fixes-main`, tests read the live Catalog), #4801 (Library *Last edited* sort), #4802 (one story order, `display_order`, migration applied), #4804 (programs tail set aside, target met at 18,029); #4805 open (no person's name on a public page, `--scrub` in the rebuild); handoff `session_810_handoff.md`.
 - 2026-12-14 (S808 SkyAvocet, Sam's session, full checkpoint at WARN): new-only outline rereads live at Allan Hancock, Cuesta, City College of San Francisco and Long Beach City College (#4781 to #4787); a long Library piece's contents list from its h2s (#4786, #4789); Valencia hidden and synced off (run 49348244677), Save and autosave (#4790), the hourly stories sync (#4793); Sam's 103 held exhibit titles loaded (#4794, run 49359269163, 103 rows live); handoff `session_809_handoff.md`.
 - 2026-12-14 (S807 SkyPlover, Sam's session, full checkpoint): #4761 (a Library piece opens in a resizable sidebar, its draft under the list, the request flags), #4762 and #4763 (the team-only lock: `cpl_library.public_allowed` and a trigger, then the UI), #4764 (the accessibility line on three Pages folders, `scripts/library_a11y_line.py`); #4765 and #4766 open; the census rerun committed on main; red `main` on `tests/priority_job_rulings.test.js` with a `fixes-main` PR in flight; no KB note; handoff `session_808_handoff.md` (SkyAvocet).
 - 2026-12-14 (S807 SkyPlover, Sam's session, light checkpoint): the red main's fix could not reach a green test (#4750: freshen a fixes-main PR on a red main); the census lost its push (#4759: rebuild, never rebase); #4752 and #4753 (My CPL Stories); #4756 and #4757 (the character-reference guard everywhere); four `cpl_memory` rows; handoff `session_808_handoff.md`.
@@ -131,4 +132,3 @@ Authoritative external sources we've cached:
 - 2026-12-13 (S805 SkyDunlin, Sam's session, full checkpoint at WARN): #4739 (`scripts/cobi_snapshot.js`, a COBI view captured as PNGs and static copies); #4740 (Library Details cleanup, Retire renamed Delete), #4741 (the publish run removes a deleted piece's public folder; COBIx cleared), #4742 (Start a New Document as a filled button); Library lane compacted to 19,970 B; handoff `session_806_handoff.md`.
 - 2026-12-13 (S804 SkyGrebe, Sam's session, full checkpoint): #4718's 29 no-subject credentials loaded live (run 49142269160, 58 rows); #4721 and #4728 (the `cpl_stories` to public pages sync, preview a no-op); #4716 merged, deploy waits on a dispatch; #4729 (page meta lost COCI; the 14-record migration refused by the public-text guard); lanes cer-procedures, sierra-false-absences, my-cpl-stories; handoff 805 (SkyDunlin).
 - 2026-12-13 (S803 SkyAvocet, Sam's session, full checkpoint at WARN): #4696 and #4700 (12 college logos for the stories, run 49069908515), #4699 (the story preview shows the real views; Library Georgia titles), #4697 and open #4716 (Sierra never says COCI; the ban moves to the always-sent rule), #4698 (funding harness summary); the 29 no-subject credentials in flight; lanes my-cpl-stories, sierra-false-absences, cer-procedures (compacted, text to `roadmap_archive_9`) and implementation-funding; new `my_cpl_stories_lessons` and `methodology-a-vocabulary-ban-belongs-in-the-always-sent-rule`; handoff 804 (SkyGrebe).
-- 2026-12-13 (S802 SkyPhalarope, Sam's session, full checkpoint): Sheet 201 answered (funding text "leave", Library item 13 "split"); #4686, #4687, #4688 (Library fixes, Seen by All Colleges, the long-document split on Sierra's read); #4689 (Commons Settled and parked, `stuck` 34 to 5); #4691 (37 stories live); #4693 (stories v2, waiting); #4694 (red `main`: the pin held a code-derived file). New note: `methodology-a-data-pin-must-exclude-files-derived-from-code`.

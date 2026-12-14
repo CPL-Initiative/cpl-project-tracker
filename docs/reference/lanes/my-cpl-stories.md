@@ -19,8 +19,8 @@ most. Split out of the [Library lane](library.md) at S801. Lessons: [`my_cpl_sto
 
 ## Status
 
-🔨 **In progress (S808, 2026-12-14): 37 stories in the table, 36 on the public pages (Valencia hidden); the first real
-sync ran; an hourly sync and the closing panel's face are in flight.**
+🔨 **In progress (S809, 2026-12-14): 37 stories in the table, 36 on the public pages (Valencia hidden); the sync runs
+hourly; the manager sets one story order (#4802); the closing panel's face (#4792) waits on a `main` merge.**
 
 **S808 SkyAvocet (2026-12-14, Sam driving).**
 - **Hide is status Hidden (same save path).** A public page changes only when `stories-sync.yml` runs. Sam hid Valencia
@@ -35,7 +35,7 @@ sync ran; an hourly sync and the closing panel's face are in flight.**
   view and Hide sit in the panel's frozen top row and at its foot; Save is the one filled button (`.cst-go`, 6.3:1 Light
   and Dark); a saved story autosaves 1.5 s after typing stops (0.3 s on a list, checkbox, slider or rating); a new story
   waits for its first Save. Test `tests/cpl_stories_tab.test.js` 17.
-- **#4792 (open, COBIx No blockers, waiting on a green `main`):** Sam: *"Use Rocio's story for any the had valencia's
+- **#4792 (open, COBIx No blockers carried to `70b59c29`, reads `dirty`):** Sam: *"Use Rocio's story for any the had valencia's
   previously...but it would be better to get hard coded pages wiored into our cpl mnanager"*. The closing panel's face
   is `__CTAFACE__`, filled by `build.py cta_face()` from the story whose `stories.json` entry carries `cta`; the manager's
   **Closing panel** checkbox writes `web.closing` (no migration) and `stories_sync.py` carries it as `cta`. Rocio is
@@ -44,8 +44,10 @@ sync ran; an hourly sync and the closing panel's face are in flight.**
   and has a failure-watch entry. COBIx's blocker fixed with `photoFrom`/`photo_synced`, so an unchanged upload is never
   fetched again (No blockers on `cdd6d7cd`). Non-blocking: a photo that keeps failing would commit every hour; fix only
   if it shows.
-- **#4796 (open, `fixes-main`):** `tests/library_team_library.test.js` expected 37 stories and
+- **#4796 (merged 18:37Z, `fixes-main`):** `tests/library_team_library.test.js` expected 37 stories and
   `tests/innovation_showcase_pages.test.js` expected Valencia first; both now read `stories.json`.
+
+**S809 SkyCurlew (2026-12-14, Sam driving): one order for the stories (#4802, merged; migration applied, supabase-migrate run 49398282531, receipt `kb/receipts/migration_s809_cpl_stories_display_order_49398282531.json`).** Sam: *"on the story manager, add a place i can set the order the stories appear in the various views"*. `cpl_stories.display_order` and an **Order** view in the manager (Move to top, up, down; Save the order); `scripts/stories_sync.py` sorts the stories by it. **DECIDED (S809): one shared order for every view** (the slide show, the hero, the Fact Sheet), not one per view; reverse it if Sam asks for a per-view order. **NEXT:** a live SELECT of `display_order` on the receipt; then remove `stories_sync.py`'s HTTP 400 fallback (COBIx's non-blocking note on #4802), a small follow-up PR. **#4792 reads `dirty`** (COBIx No blockers carried to `70b59c29`): merge `main` in once, push, and let the workflow merge it.
 
 **DECIDED (Sam, 2026-12-12, S801, in session): the manager is a COBI tab behind the team phrase or a magic link.**
 *"add it as a cobi view accessible from the side menu to team phrase on majic link only"*. **The PII fields are held:**
@@ -111,7 +113,7 @@ with them. **"Keep Garet":** the MAP website spelling stands; the funding page's
   Published and `stories-sync.yml` runs `mode=on`. SVG logos are not fetched (none filed; COBIx's note on #4753).
 - **NEXT (Sam):** record each story's permission in the manager (all 37 read *Not recorded*), and ask Chaffey whether
   Valencia consented; she stays Hidden until then.
-- **NEXT:** #4792 and #4796 through the queue; then the closing panel's face is the manager's checkbox.
+- **NEXT:** #4792: merge `main` in once (it reads `dirty`); then the closing panel's face is the manager's checkbox.
 - **NEXT:** logos by hand in the tab for Cerritos (no landing-page settings) and San Bernardino Valley (its slot holds
   an award graphic).
 - **DONE (S807, #4752):** one Barstow in the College filter: `collegeKey()` drops "Community", so *Barstow College*

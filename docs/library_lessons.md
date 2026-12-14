@@ -1179,3 +1179,11 @@ ways: COBI builds the list from the h2s (`contents.mjs`), the drafter is told ne
 only, two columns, no numbers, regular weight, for every long piece, and a template once Module 4.1 looks right
 (#4786, #4789; drafter deployed by cpl-chat-deploy run 49336327274). A check that asks for what the builder never builds
 is a false ask: checkDoc now asks for no list below two h2s.
+
+## S809 SkyCurlew (2026-12-14, Sam driving)
+
+**A date column sorts newest first on its first press.** Sam wanted *"most recent (by date last edited)"*. A shared list
+that sorts ascending on the first press shows the oldest piece first, which is never what a date column is for. #4801
+added an opt-in `firstDir: -1` to `commons_list.js` and set it on *Last edited* only, so every other list keeps its
+behavior. An a11y finding already on `main` surfaced while checking it: the open piece's versions table squeezes the
+*Open Version 2* link to about 9px at 1440px; it joins the next `npm run a11y` pass on the Library view.
