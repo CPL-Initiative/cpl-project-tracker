@@ -43,7 +43,7 @@ import { applyEdits, frameKept, parseAnswer, unstamp } from "./apply_edits.mjs";
 import { pageFolderFor, PAGES, SLUG } from "./page_url.mjs";
 import { readingText, SIERRA_MAX } from "./sierra_text.mjs";
 import { withContents } from "./contents.mjs";
-import { assembleMain, buildNewPage, checkPart, checkPlan, cutOffError, googleExport, MAX_SECTIONS, parseNewAnswer, parsePart, parsePlan, STARTER_SLUG } from "./new_page.mjs";
+import { assembleMain, buildNewPage, checkPart, checkPlan, cutOffError, flagRules, googleExport, MAX_SECTIONS, parseNewAnswer, parsePart, parsePlan, partRules, planRules, QUIZ_ID, quizProblems, requestFlags, STARTER_SLUG, withoutSierra, withQuizSection } from "./new_page.mjs";
 import { MAX_PICTURES, PICTURE_RULES, placePictures } from "./pictures.mjs";
 import { collegesNamed, exhibitsFor, referenceBlock, VERIFIED_URL } from "./reference_data.mjs";
 import { MAX_TURNS, runTool, STUDENT_RULE, suppressEdits, suppressInHtml, suppressText, TOOL_RULES, TOOLS } from "./cobi_data.mjs";
@@ -93,12 +93,18 @@ Answer with JSON alone, no fence and no preface:
 Rules for the edits:
 - Each "old" is copied character for character from the page and occurs in it exactly once. Make it long enough to be unique, and no longer than it needs to be.
 - Change only what the request asks for, and what that change makes necessary elsewhere on the page (a heading that names a changed figure, a total that follows from it).
-- Keep the page's structure: the public header, the theme script, the Ask Sierra chip, the styles' tokens, every heading level, every alt text and aria label. Add no outside script.
+- Keep the page's structure: the public header, the theme script, the styles' tokens, every heading level, every alt text and aria label. Add no outside script. The draft carries no Ask Sierra chip: COBI shows its own beside a draft and puts the chip back when the page is published, so add none.
 - Never invent a figure, a date, a name or a link. A link given in the reference data from COBI is stated and may be used. A number comes from the request or a pasted document, stated there; if a change needs a figure you were not given, leave the passage as it stands and say so in the summary.
 - Write as the Chancellor's Office writes: plain words, active voice, the student as the subject, American spelling. The program is the CPL Initiative; the platform is the MAP platform (Mapping Articulated Pathways). No emoji, no business words (leverage, utilize, robust).
 - Staff names, titles and work emails may appear when the request or the documents call for them (Sam, 2026-11-18). Never a student's name, email or ID.
 - Keep the page accessible: text you add sits in the same elements and classes as the text around it, so its contrast and sizes follow.
 - Keep the page inside Sierra's reading budget, which the request states. She reads a page whole only up to that many characters of its text and skips the middle of a longer one. When your change would take the page past it, make room by shortening wording the page repeats, never by dropping a fact, and say in the summary what you shortened. When the request says the words stay as written, keep every word instead and give each of the document's own sections a real h2 or h3 heading: Sierra then reads the page a section at a time, and the page opens with a contents list built from those headings.`;
+
+// A revision asked with Include a quiz or Keep the words as written (Sam, 2026-12-13).
+const EDIT_QUIZ = `
+- For a revision: when the page has no section headed "Take a Quiz", add it with one edit as the last section of the page's body; when it has one, keep it, and change a question only where your other edits change what it asks about.`;
+const EDIT_AS_WRITTEN = `
+- For a revision, the document is the page as it stands and any document pasted: an edit may add a heading, the structure or an accessibility fix the request asks for, and changes no sentence of the document's.`;
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
@@ -123,6 +129,8 @@ Deno.serve(async (req) => {
   if (!g || !g.requested_at) return reply(409, { error: "Ask for the revision first: Revise and remediate, with what to change." });
   if (g.ready_at) return reply(409, { error: "A draft is already on the card. Ask for more changes to start a new one." });
   const pasted = (Array.isArray(r.sources) ? r.sources : []).filter((x: any) => x && !x.url && x.text);
+  // Include a quiz, and Keep the document's words as written (Sam, 2026-12-13): the card's flags, else the stored ones.
+  const flags = requestFlags(body, g, r.brief && r.brief.say, r.refresh_note);
   const linked = (Array.isArray(r.sources) ? r.sources : []).filter((x: any) => x && x.url);
   const brief = r.brief && typeof r.brief === "object" ? r.brief : {};
   if (isNew ? !(brief.say || r.refresh_note || pasted.length) : !(r.refresh_note || pasted.length || linked.some((x: any) => googleExport(x.url))))
@@ -173,7 +181,7 @@ Deno.serve(async (req) => {
     (ref.block ? `\n${ref.block}` : "") +
     "\nAnswer with the JSON.";
 
-  const asked = await askModel(INSTRUCTIONS + STUDENT_RULE + TOOL_RULES + (pictures.length ? PICTURE_RULES : ""), userContent(ask, pictures), cred);
+  const asked = await askModel(INSTRUCTIONS + flagRules(flags) + (flags.quiz ? EDIT_QUIZ : "") + (flags.as_written ? EDIT_AS_WRITTEN : "") + STUDENT_RULE + TOOL_RULES + (pictures.length ? PICTURE_RULES : ""), userContent(ask, pictures), cred);
   if (asked.error) return reply(502, { error: asked.error });
   const out = asked.out, text = asked.text;
   const ans = parseAnswer(text);
@@ -191,6 +199,8 @@ Deno.serve(async (req) => {
   if (lost.length) return reply(422, { error: "The draft was not stored: it dropped " + lost.join(", ") + ".", summary: ans.summary });
   // Past Sierra's budget, the page opens with a contents list that links its headings (Sheet 201 card 2).
   done.html = withContents(done.html);
+  // No Ask Sierra in a draft (Sam, 2026-12-13): COBI shows its own; publishing puts one back.
+  done.html = withoutSierra(done.html);
 
   // The draft's length as Sierra reads it rides on the request, so the card can say it.
   const sierra = { before: sierraBefore, after: readingText(done.html).length, max: SIERRA_MAX };
@@ -199,7 +209,7 @@ Deno.serve(async (req) => {
     body: JSON.stringify({
       library_id: r.id, slug: r.slug, html: done.html, based_on: basedOn, made_by: by, model: MODEL,
       summary: ans.summary || null, edits: done.applied,
-      request: { reference_colleges: ref.colleges, refresh_note: r.refresh_note || null, sources: pasted.map((x: any) => x.title || "pasted").concat(linked.map((x: any) => x.title || x.url)), regen: g, sierra, pictures: pics.placed,
+      request: { reference_colleges: ref.colleges, refresh_note: r.refresh_note || null, sources: pasted.map((x: any) => x.title || "pasted").concat(linked.map((x: any) => x.title || x.url)), regen: g, sierra, pictures: pics.placed, quiz: flags.quiz, as_written: flags.as_written,
         // Each edit as Was and Now, so the card's What changed shows them (Version 22).
         pairs: (Array.isArray(ans.edits) ? ans.edits : []).slice(0, 40).map((e: any) => ({ was: String(e?.old ?? "").slice(0, 400), now: String(e?.new ?? "").slice(0, 400) })) },
     }),
@@ -207,7 +217,7 @@ Deno.serve(async (req) => {
   if (!ins.ok) return reply(502, { error: "The draft could not be stored (" + ins.status + ")." });
   const draft = (await ins.json())[0];
 
-  const regen = { ...g, ...(isNew ? { new_piece: true } : {}), ready_at: new Date().toISOString(), draft_id: draft.id, draft_url: null, drafted_by: by, drafted_with: "library-revise-draft" };
+  const regen = { ...g, ...(isNew ? { new_piece: true } : {}), quiz: flags.quiz, as_written: flags.as_written, ready_at: new Date().toISOString(), draft_id: draft.id, draft_url: null, drafted_by: by, drafted_with: "library-revise-draft" };
   const up = await rest(`cpl_library?id=eq.${id}`, cred, { method: "PATCH", body: JSON.stringify({ regen, updated_by: by }) });
   if (!up.ok) return reply(502, { error: "The draft is stored, but the card could not be updated (" + up.status + ")." });
   return reply(200, { draft_id: draft.id, summary: ans.summary, edits: done.applied, replaces_now: g.publish === "replace", new_piece: isNew || undefined, pictures: pics.placed.length, sierra, model: MODEL, usage: out?.usage || null });
@@ -379,10 +389,12 @@ function stepContent(ask: string, pictures: any[], step: string): unknown {
 async function draftStep(step: string, body: any, ctx: any, r: any, g: any, brief: any, pasted: any[], linked: any[], google: { read: any[]; closed: string[] }, by: string, cred: Record<string, string>) {
   const rules = STUDENT_RULE + TOOL_RULES + (ctx.pictures.length ? PICTURE_RULES : "");
   if (step === "plan") {
-    const asked = await askModel(PLAN_INSTRUCTIONS + SHARED_RULES + rules, stepContent(ctx.ask, ctx.pictures, "Answer with the plan's JSON."), cred);
+    const asked = await askModel(PLAN_INSTRUCTIONS + SHARED_RULES + planRules(ctx.flags) + rules, stepContent(ctx.ask, ctx.pictures, "Answer with the plan's JSON."), cred);
     if (asked.error) return reply(502, { error: asked.error });
     const p = parsePlan(asked.text);
     if (p.error) return reply(502, { error: p.error + " Try again." });
+    // The quiz is the plan's last section, written like any part (Sam, 2026-12-13: Include a quiz).
+    if (ctx.flags.quiz) p.plan = withQuizSection(p.plan);
     return reply(200, { step: "plan", plan: p.plan, usage: asked.out?.usage || null });
   }
   const c = checkPlan(body?.plan);
@@ -392,12 +404,20 @@ async function draftStep(step: string, body: any, ctx: any, r: any, g: any, brie
     const k = Number(body?.index);
     if (!Number.isInteger(k) || k < 0 || k >= plan.sections.length) return reply(400, { error: "Send the part's index in the plan." });
     const sec = plan.sections[k];
+    const isQuiz = sec.id === QUIZ_ID;
+    // The quiz draws from the page itself: the card may send the parts already written, checked here, and their text
+    // goes to the quiz's writer; without them it draws from the plan.
+    const written = isQuiz && Array.isArray(body?.parts) ? body.parts.slice(0, k).filter((h: unknown, i: number) => !checkPart(h, plan.sections[i]).error) : [];
+    const pageText = written.length ? readingText(written.join("\n")).slice(0, 40_000) : "";
     const say = `The page's plan:\n${JSON.stringify({ title: plan.title, sections: plan.sections })}\n\n` +
+      (pageText ? `The page's sections as written, which the quiz draws from:\n<page-text>\n${pageText}\n</page-text>\n\n` : "") +
       `Write section ${k + 1} of ${plan.sections.length}: id ${sec.id}, heading "${sec.heading}". It covers: ${sec.covers || "what its heading says"}\n\nAnswer with the section's JSON.`;
-    const asked = await askModel(PART_INSTRUCTIONS + SHARED_RULES + rules, stepContent(ctx.ask, ctx.pictures, say), cred);
+    const asked = await askModel(PART_INSTRUCTIONS + SHARED_RULES + partRules(ctx.flags, isQuiz) + rules, stepContent(ctx.ask, ctx.pictures, say), cred);
     if (asked.error) return reply(502, { error: asked.error });
     const part = parsePart(asked.text, sec);
     if (part.error) return reply(502, { error: part.error + " Try again." });
+    const qbad = isQuiz ? quizProblems(part.html) : [];
+    if (qbad.length) return reply(502, { error: "The quiz came back with " + qbad.join(", ") + ". Try again." });
     return reply(200, { step: "part", index: k, html: part.html, usage: asked.out?.usage || null });
   }
   if (step === "assemble") {
@@ -407,8 +427,14 @@ async function draftStep(step: string, body: any, ctx: any, r: any, g: any, brie
     for (let k = 0; k < parts.length; k++) {
       const one = checkPart(parts[k], plan.sections[k]);
       if (one.error) return reply(422, { error: "Section " + (k + 1) + ": " + one.error });
+      if (plan.sections[k].id === QUIZ_ID) {
+        const qbad = quizProblems(one.html);
+        if (qbad.length) return reply(422, { error: "Section " + (k + 1) + ": the quiz has " + qbad.join(", ") + "." });
+      }
       kept.push(one.html as string);
     }
+    // A plan that carries the quiz keeps it stored, whatever flag this call sent.
+    if (plan.sections.some((x: any) => x.id === QUIZ_ID)) ctx.flags = { ...ctx.flags, quiz: true };
     const ans = { title: plan.title, description: plan.description, published: plan.published, summary: plan.summary, main: assembleMain(plan, kept) };
     return storeNew(r, g, brief, pasted, linked, google, by, cred, ctx, ans, { parts: kept.length }, null);
   }
@@ -435,10 +461,11 @@ async function draftNew(r: any, g: any, brief: any, pasted: any[], linked: any[]
     (unopened.length ? `\nDocuments linked on the card, not opened here: ${unopened.map((x: any) => x.title || x.url).join("; ")}. Say in the summary if the page needs one of them.\n` : "") +
     (ref.block ? `\n${ref.block}` : "") +
     "\nAnswer with the JSON.";
-  const ctx = { starter, starterUrl, ask, pictures, ref };
+  const flags = requestFlags(body, g, brief.say, r.refresh_note);
+  const ctx = { starter, starterUrl, ask, pictures, ref, flags };
   const step = typeof body?.step === "string" ? body.step : "";
   if (step) return draftStep(step, body, ctx, r, g, brief, pasted, linked, google, by, cred);
-  const asked = await askModel(NEW_INSTRUCTIONS + STUDENT_RULE + TOOL_RULES + (pictures.length ? PICTURE_RULES : ""), userContent(ask, pictures), cred);
+  const asked = await askModel(NEW_INSTRUCTIONS + flagRules(flags) + STUDENT_RULE + TOOL_RULES + (pictures.length ? PICTURE_RULES : ""), userContent(ask, pictures), cred);
   if (asked.error) return reply(502, { error: asked.error });
   const ans = parseNewAnswer(asked.text);
   if (ans.error) return reply(502, { error: ans.error + " Try again." });
@@ -460,6 +487,8 @@ async function storeNew(r: any, g: any, brief: any, pasted: any[], linked: any[]
   const lost = frameKept(starter, built.html);
   if (lost.length) return reply(422, { error: "The draft was not stored: it dropped " + lost.join(", ") + ".", summary: ans.summary });
   built.html = withContents(built.html as string);
+  // No Ask Sierra in a draft (Sam, 2026-12-13): COBI shows its own; publishing puts one back.
+  built.html = withoutSierra(built.html as string);
   const sierra = { before: 0, after: readingText(built.html).length, max: SIERRA_MAX };
   const ins = await rest("cpl_library_drafts", cred, {
     method: "POST",
@@ -468,12 +497,12 @@ async function storeNew(r: any, g: any, brief: any, pasted: any[], linked: any[]
       summary: ans.summary || null, edits: 0,
       request: { new_piece: true, brief: brief.say || null, refresh_note: r.refresh_note || null,
         sources: pasted.map((x: any) => x.title || "pasted").concat(linked.map((x: any) => x.title || x.url)),
-        google_closed: google.closed, regen: g, sierra, title: ans.title, pictures: pics.placed, reference_colleges: ref.colleges, ...(stepped ? { drafted_in_parts: stepped.parts } : {}) },
+        google_closed: google.closed, regen: g, sierra, title: ans.title, pictures: pics.placed, reference_colleges: ref.colleges, quiz: ctx.flags.quiz, as_written: ctx.flags.as_written, ...(stepped ? { drafted_in_parts: stepped.parts } : {}) },
     }),
   });
   if (!ins.ok) return reply(502, { error: "The draft could not be stored (" + ins.status + ")." });
   const draft = (await ins.json())[0];
-  const regen = { ...g, new_piece: true, ready_at: new Date().toISOString(), draft_id: draft.id, draft_url: null, drafted_by: by, drafted_with: "library-revise-draft" };
+  const regen = { ...g, new_piece: true, quiz: ctx.flags.quiz, as_written: ctx.flags.as_written, ready_at: new Date().toISOString(), draft_id: draft.id, draft_url: null, drafted_by: by, drafted_with: "library-revise-draft" };
   const up = await rest(`cpl_library?id=eq.${r.id}`, cred, { method: "PATCH", body: JSON.stringify({ regen, updated_by: by }) });
   if (!up.ok) return reply(502, { error: "The draft is stored, but the card could not be updated (" + up.status + ")." });
   return reply(200, { draft_id: draft.id, summary: ans.summary, new_piece: true, title: ans.title, google_closed: google.closed, pictures: pics.placed.length, sierra, model: MODEL, usage, parts: stepped ? stepped.parts : undefined });

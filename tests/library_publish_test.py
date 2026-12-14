@@ -167,6 +167,37 @@ check(all(f != "kept-page" for _, f in got), "a folder a live record points at i
 check(lp.pages_folder({"url": "https://claude.ai/artifact/x"}) is None, "a claude.ai address names no folder")
 check("REMOVED / f" in src and "removed_folders" in src, "--write writes a receipt per removed page and names its folder")
 
+# ── The quiz and the Ask Sierra chip (Sam, 2026-12-13, Session 806) ──────────────────────────────────────────────
+# A draft may end with a Take a Quiz section (fieldsets of radio choices, answers in details); the publisher's own
+# allowlist must take it, and still refuse any other input or a form. A draft carries no Ask Sierra chip (COBI shows
+# its own beside a draft); the published page gets exactly one, however many the page held.
+import library_page as lpg  # noqa: E402
+QUIZ = ('<main id="main"><div class="hero"><h1>T</h1></div><div class="body"><section aria-labelledby="h-take-a-quiz">'
+        '<h2 id="h-take-a-quiz">Take a Quiz</h2><fieldset class="card"><legend>1. Who decides?</legend>'
+        '<label><input type="radio" name="q1" value="a"> Faculty</label><label><input type="radio" name="q1" value="b"> A dean</label>'
+        '<details><summary>Show the answer</summary><p>Faculty, in the discipline.</p></details></fieldset></section></div></main>')
+check(lp.main_problems(QUIZ) == [], "the quiz's markup passes the publisher's allowlist " + repr(lp.main_problems(QUIZ)))
+check(lp.main_problems(QUIZ.replace('type="radio"', 'type="text"')) != [], "an input that is not a radio button is refused")
+check(lp.main_problems(QUIZ.replace('<input type="radio" name="q1" value="a">', '<input name="q1" value="a">')) != [],
+      "an input with no type is refused")
+check(lp.main_problems(QUIZ.replace('value="a"', 'value="a" onclick="x()"')) != [], "a handler on an input is refused")
+check(lp.main_problems(QUIZ.replace("<fieldset", "<form><fieldset").replace("</fieldset>", "</fieldset></form>")) != [],
+      "a form is refused")
+PAGE = "<!doctype html>\n<html><head><title>T</title></head><body>\n<main id=\"main\"><h1>T</h1></main>\n</body></html>\n"
+one = lpg.with_sierra(PAGE)
+twice = lpg.with_sierra(lpg.with_sierra(one) + "")
+for name, page in (("a draft with no chip", one), ("a page published twice", twice),
+                   ("a page that already held two", lpg.with_sierra(one.replace("</body>", lpg.SIERRA + "\n</body>")))):
+    check(page.count("sierra/sidebar.js") == 1 and page.count("--sierra-bar-bg") == 1,
+          "with_sierra: " + name + " ends with exactly one chip and one look")
+check(one.index("--sierra-bar-bg") < one.index("</head>") and one.index("</main>") < one.index("sidebar.js") < one.index("</body>"), "the look sits in <head> and the chip after the page's content")
+check(lpg.without_sierra(one).count("sidebar.js") == 0 and "--sierra-bar" not in lpg.without_sierra(one), "without_sierra takes the chip and its look away")
+built = lpg.build("x-y", "<title>T</title>\n<main id=\"main\"><h1>T</h1></main>\n" + lpg.SIERRA_LOOK + "\n" + lpg.SIERRA)
+check(built.count("sierra/sidebar.js") == 1 and built.count("--sierra-bar-bg") == 1,
+      "build(): a source that already carries the chip and look comes out with one of each")
+psrc = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts", "library_publish.py")).read()
+check("lp.with_sierra(d[\"html\"])" in psrc, "--write puts the one chip on every page it publishes")
+
 if fails:
     print("\n%d check(s) failed" % len(fails))
     sys.exit(1)
