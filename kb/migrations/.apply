@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-13_s804_library_no_coci_wording.sql
-name=s804_library_no_coci_wording
+file=kb/migrations/2026-12-14_s808_library_team_only_lock.sql
+name=s808_library_team_only_lock

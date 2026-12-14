@@ -199,6 +199,54 @@ try:
 finally:
     lp.api = _api
 
+# ── The team-only lock (Sam, 2026-12-13; docs/reference/lanes/library.md) ──────────────────────────────────────────
+# "Can it go in the Public Library?" No: the run writes no Pages copy (a Pages address is open to anyone who has it),
+# and names, counts and explains the skip. A missing answer reads Yes, as existing pieces do.
+check(lp.team_only({"public_allowed": False}), "a piece whose answer is No is team-only")
+check(not lp.team_only({"public_allowed": True}) and not lp.team_only({}) and not lp.team_only(None),
+      "Yes, or no answer yet, is not team-only")
+why = lp.team_only_reason({"slug": "team-memo", "public_allowed": False, "public_allowed_by": "Ashley",
+                           "public_allowed_at": "2026-12-14T10:00:00+00:00"})
+check(why.startswith("team-memo: team-only") and "reads No" in why and "Ashley" in why and "no Pages copy" in why,
+      "the skip names the piece, the answer, who set it and what the run did not do: " + why)
+_api = lp.api
+try:
+    import io, contextlib, json, urllib.error
+    LOCKED = {**R, "slug": "team-memo", "url": lp.PAGES + "team-memo/", "public_allowed": False,
+              "public_allowed_by": "Ashley", "public_allowed_at": "2026-12-14T10:00:00+00:00"}
+    seen = []
+
+    def _locked(path, *a, **k):
+        seen.append(path)
+        if path.startswith("cpl_library?select=") and "regen=not.is.null" in path:
+            return [LOCKED]
+        if path.startswith("cpl_library_drafts"):
+            raise AssertionError("a team-only piece's draft was read for publishing")
+        return []
+    lp.api = _locked
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        rc = lp.write_phase("2026-12-14")
+    got = json.loads(out.getvalue().strip().splitlines()[-1])
+    check(rc == 0 and got["published"] == [] and got["team_only"] == ["team-memo"] and got["skipped_count"] == 1
+          and any(x.startswith("team-memo: team-only") for x in got["skipped"]),
+          "--write skips a team-only piece, names it and counts it: " + repr(got))
+    check("public_allowed" in seen[0], "--write reads the lock with the records")
+
+    def _no_column(path, *a, **k):
+        if "public_allowed" in path:
+            raise urllib.error.HTTPError(path, 400, "column cpl_library.public_allowed does not exist", None, None)
+        return []
+    lp.api = _no_column
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        rc = lp.write_phase("2026-12-14")
+    got = json.loads(out.getvalue().strip().splitlines()[-1])
+    check(rc == 0 and any("no public_allowed column yet" in x for x in got["skipped"]),
+          "before the migration applies, the run reads without the lock and says so: " + repr(got))
+finally:
+    lp.api = _api
+
 # ── The quiz and the Ask Sierra chip (Sam, 2026-12-13, Session 806) ──────────────────────────────────────────────
 # A draft may end with a Take a Quiz section (fieldsets of radio choices, answers in details); the publisher's own
 # allowlist must take it, and still refuse any other input or a form. A draft carries no Ask Sierra chip (COBI shows

@@ -180,6 +180,10 @@ drop trigger if exists cpl_library_unlist_new_page_trg on public.cpl_library;
 create trigger cpl_library_unlist_new_page_trg before update on public.cpl_library
   for each row execute function public.cpl_library_unlist_on_new_page();
 
+-- The team-only lock (S808, 2026-12-14): public_allowed, public_allowed_by, public_allowed_at and
+-- cpl_library_team_only_trg, which refuses a listing, publish_target 'public' or a Library Pages url for a piece whose
+-- answer to "Can it go in the Public Library?" is No, ride kb/migrations/2026-12-14_s808_library_team_only_lock.sql
+-- (they need publish_target, which the publishing model adds after this file).
 -- The public read: listed pieces only, public fields only. Open to anon on purpose,
 -- because the public page and Sierra both read it.
 -- Who a piece is made for travels with it (Sam, Open Asks Sheet 120 card 4,

@@ -325,6 +325,12 @@ w = rec("w", publish_target="public", public_summary="For the public.")
 check(lc.should_list(w, chk(w)) and not lc.should_list(w, chk(w, "fail")) and not lc.should_list(w, chk(w, url=P + "z/"))
       and not lc.should_list(dict(w, public_listed=True), chk(w)) and not lc.should_list(dict(w, publish_target="internal"), chk(w))
       and not lc.should_list(w, chk(w, key="version:1")), "B should_list: public, unlisted, passed at its own url and key")
+# The team-only lock (Sam, 2026-12-13): a piece whose answer to "Can it go in the Public Library?" is No never waits to
+# list and is never listed by the run, whatever its checks say; a missing answer reads Yes.
+check(not lc.waits_to_list(dict(w, public_allowed=False)) and not lc.should_list(dict(w, public_allowed=False), chk(w))
+      and lc.waits_to_list(dict(w, public_allowed=True)) and lc.should_list(dict(w, public_allowed=True), chk(w)),
+      "B should_list: a team-only piece never lists, a Yes piece does")
+check('"why": "it is team-only' in open(lc.__file__).read(), "B --list names a team-only piece in waiting with its reason")
 check(lc.engine_result({"targets": {"a": {"pass": True, "findings": 0}}}, "a")["pass"] is False,
       "a page the engine reported only in Light is a fail, never a pass")
 check(lc.page_key(rec("u", version="  ")) == "page", "a blank version reads page")

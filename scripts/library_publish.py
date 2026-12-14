@@ -22,6 +22,9 @@ DELETE_SINCE whose url is that Pages folder and that no record still on the list
 kb/receipts/library_publish/removed/; the commit's git revert restores the page. Take off the Public Library removes
 no page: the team record and its page stay for revision (Sam, same day).
 
+A team-only piece ("Can it go in the Public Library?" reads No; Sam, 2026-12-13) gets no Pages copy at all: it is
+skipped, named and counted (team_only, skipped_count), since a Pages address is open to anyone who has it.
+
 It writes no other file and no other table. A record whose page is not a Pages copy, or whose
 draft is missing, is skipped and named. A NEW piece (regen.new_piece, drafted on its card from the
 starter page; Sam, 2026-11-10) has no copy yet: --write makes library/<slug>/ for it, and the update
@@ -116,6 +119,26 @@ def removable(deleted, live, since=DELETE_SINCE):
             continue
         out.setdefault(f, r.get("slug") or f)
     return sorted((slug, f) for f, slug in out.items())
+
+
+# The team-only lock (Sam, 2026-12-13, on the Team Library mock; docs/reference/lanes/library.md): "Can it go in the
+# Public Library?" is asked at Start, and No hides both publish buttons and the server refuses. Both buttons put the
+# page at library/<folder>/ on GitHub Pages, which anyone with the address can open, so this run writes no Pages copy
+# of a piece whose answer is No: it skips the piece, names it and says why. The database refuses a listing or a
+# publish_target of 'public' for it (cpl_library_team_only_trg). A missing value reads Yes, as existing pieces do.
+LOCK_COLS = "public_allowed,public_allowed_by,public_allowed_at"
+
+
+def team_only(record):
+    """True when the record's answer to "Can it go in the Public Library?" is No. Pure."""
+    return (record or {}).get("public_allowed") is False
+
+
+def team_only_reason(record):
+    """The skip line for a team-only piece. Pure."""
+    who = ", ".join(str(x) for x in ((record or {}).get("public_allowed_by"), (record or {}).get("public_allowed_at")) if x)
+    return ("%s: team-only (\"Can it go in the Public Library?\" reads No%s), so no Pages copy is written; "
+            "its draft stays on its card" % ((record or {}).get("slug"), ", set by " + who if who else ""))
 
 
 def next_version(record):
@@ -463,11 +486,16 @@ def api(path, method="GET", body=None, headers=None):
 
 
 def write_phase(today):
-    rows = api("cpl_library?select=id,slug,title,url,version,versions,refresh_note,rebuild_from,regen,updated_at,status,made_on,home,file_type"
-               "&regen=not.is.null&retired_at=is.null")
-    done, skipped = [], []
+    cols = "id,slug,title,url,version,versions,refresh_note,rebuild_from,regen,updated_at,status,made_on,home,file_type"
+    rows, lock_note = read_due_rows(cols)
+    done, skipped, team_only_skips = [], [], []
     for r in rows:
         if not due(r):
+            continue
+        if team_only(r):
+            why = team_only_reason(r)
+            skipped.append(why)
+            team_only_skips.append(r.get("slug"))
             continue
         fo = folder(r)
         if not SLUG.match(fo or ""):
@@ -529,9 +557,28 @@ def write_phase(today):
     except Exception as e:  # noqa: BLE001 — a failed removal read never undoes the publishes above (COBIx on #4741)
         skipped.append(f"remove phase: {type(e).__name__}: {e}")
         removed = []
-    print(json.dumps({"published": done, "skipped": skipped, "removed": [s for s, _ in removed],
+    if lock_note:
+        skipped.append(lock_note)
+    print(json.dumps({"published": done, "skipped": skipped, "skipped_count": len(skipped),
+                      "team_only": team_only_skips, "removed": [s for s, _ in removed],
                       "removed_folders": [f for _, f in removed]}))
     return 0
+
+
+def read_due_rows(cols):
+    """The records with a request on their card, with the team-only lock when the database has it. -> (rows, note).
+
+    The lock's columns ride kb/migrations/2026-12-14_s807_library_team_only_lock.sql, applied from main after its PR
+    merges. Until then PostgREST answers 400 for the unknown column; the run reads without it, where every piece reads
+    Yes (the column's default), and says so in its output."""
+    import urllib.error
+    try:
+        return api(f"cpl_library?select={cols},{LOCK_COLS}&regen=not.is.null&retired_at=is.null"), ""
+    except urllib.error.HTTPError as e:
+        if e.code != 400:
+            raise
+        rows = api(f"cpl_library?select={cols}&regen=not.is.null&retired_at=is.null")
+        return rows, "team-only lock: the database has no public_allowed column yet, so every piece read Yes"
 
 
 def remove_phase(today):
