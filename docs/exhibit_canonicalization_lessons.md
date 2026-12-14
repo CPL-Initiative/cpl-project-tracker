@@ -1299,3 +1299,12 @@ Verbatim from `docs/reference/lanes/cer-procedures.md`, compacted under the lane
   run rebuilds it: dispatch it in the same sitting as the apply.
 - **The runner reads only "N/M checks passed" counts.** #4299's test printed its count in another shape and the
   runner read it as nothing; head 427ea4c0 prints the shape the runner parses.
+
+## S808 SkyAvocet (2026-12-14): the 103 held titles (#4791)
+
+Sam ruled every held title in one sitting (97 kept at 8:35 AM PT, six one at a time). COBIx split the work: (a) load
+the rulings, (b) fix the path that held them. #4794 loads 103 `unified_title_assignment` rows add-only with an undo that
+deletes only unchanged rows. #4795 measured each fix against Sam's own answers: 40 of the 103 now settle to his title
+and 0 to any other, and the issue's ~55 estimate dropped to 32 for F1 once guards stopped four mis-settles. **Lesson:**
+score a fix on the human's rulings it was built from, and count mis-settles beside settles; a rule that settles more but
+names one title wrongly costs more review than it saves.

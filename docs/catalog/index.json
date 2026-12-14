@@ -17079,7 +17079,7 @@
      ],
      "title": "CER procedures and the simpler CER tab \u2014 lane state",
      "type": null,
-     "updated": "2026-12-13"
+     "updated": "2026-12-14"
     },
     {
      "created": "2026-09-08",
@@ -17427,7 +17427,7 @@
      ],
      "title": "My CPL Stories / the team's story manager \u2014 lane state",
      "type": null,
-     "updated": "2026-12-13"
+     "updated": "2026-12-14"
     },
     {
      "created": "2026-08-28",
@@ -17492,7 +17492,7 @@
      ],
      "title": "Program requirements harvest \u2014 lane state",
      "type": null,
-     "updated": "2026-12-12"
+     "updated": "2026-12-14"
     },
     {
      "created": "2026-08-28",
@@ -18197,8 +18197,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 757,
+   "count": 758,
    "docs": [
+    {
+     "created": "2026-12-14",
+     "governs": [],
+     "n": 809,
+     "path": "docs/session_809_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-809"
+     ],
+     "title": "Session 809 handoff (from SkyAvocet, S808, Dec 14, 2026)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "",
      "governs": [],
@@ -30518,5 +30532,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1686
+ "total": 1687
 }

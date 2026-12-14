@@ -87,5 +87,7 @@
   ]
  },
  "undo": "apply kb/migrations/2026-12-14_s808_held_titles_103_rollback.sql: deletes only rows still holding exactly what this load wrote; then revert the nightly fold's kb/unified_titles.json entries for these raws",
- "live_select": "(after apply) select count(*) from public.kb_curation where field='unified_title_assignment' and reviewer_email='slee@cccco.edu' and reviewed_at in ('2026-12-14T16:35:00Z','2026-12-14T17:36:00Z','2026-12-14T17:38:00Z','2026-12-14T17:39:00Z') and course_id like '\\_UNCLASSIFIED::%'"
+ "live_select": "(after apply) select count(*) from public.kb_curation where field='unified_title_assignment' and reviewer_email='slee@cccco.edu' and reviewed_at in ('2026-12-14T16:35:00Z','2026-12-14T17:36:00Z','2026-12-14T17:38:00Z','2026-12-14T17:39:00Z') and course_id like '\\_UNCLASSIFIED::%'",
+  "applied": {"run": 49359269163, "at": "2026-12-14T18:22Z"},
+  "live_select_result": {"at": "2026-12-14 ~18:30Z", "rows": 103, "by_reviewed_at": {"16:35Z": 97, "17:36Z": 2, "17:38Z": 2, "17:39Z": 2}}
 }

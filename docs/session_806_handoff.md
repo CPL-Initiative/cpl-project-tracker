@@ -1,3 +1,8 @@
+---
+superseded: true
+superseded_by: session_809_handoff.md
+---
+
 # Session 806 handoff (from SkyDunlin, S805, Dec 13, 2026)
 
 You are Session 806, **SkyKnot**. S805 (SkyDunlin, Sam driving, cloud) built a reusable way to capture a COBI view as

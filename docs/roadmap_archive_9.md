@@ -792,3 +792,44 @@ Sam, 2026-12-04, 7:30 AM PT (`d-subject-fill-nightly-on-sam-2026-12-04`): *"601 
 ## Moved from lanes/program-requirements-harvest (S808n night, 2026-12-14)
 
 Mission's saved address (24-25 in its path) is the 2026-27 catalog (page read 49086451315; its hunt row is dropped).
+
+
+
+## Moved from docs/INDEX.md update history (S808 checkpoint)
+
+- 2026-12-12 (S801 SkyHeron, Sam's session, full checkpoint): #4675 (one P2 `NC_PERIOD` per language), #4678 and #4682 (two red `main`s: a carried-over retired word, a suite past the 2 GB heap), My CPL Stories as table #4676, `.apply` #4683, seed #4677 and tab #4679 (new lane `my-cpl-stories`), #4680 (Library Start without a stand-alone Remediate); note `methodology-a-jsdom-window-frees-once-its-block-yields-the-event-loop`.
+
+## Moved from lanes/cer-procedures.md (S808 checkpoint, 2026-12-14)
+
+**LOADED (#4299, `148fc0a6`; #4304, `e27aa6f3`; S779):** the dec7 filing (25 corrections, 59 nosubj picks, 23 PLMB
+cross-reference rows in `cross_ref_subjects`) loaded at 20:20Z (run 47909477406); `emergency_smpl_2026-12-07` at 20:58Z
+(run 47916692926), and a live SELECT finds 92 rows for `exhibit-subject-emsmpl-s777@bot` (92 expected). That load
+emptied the no-subject worklist, which turned three tests red (#4326, [`commons`](commons.md)). **NEXT:** (1) add the
+59 nosubj picks to `kb/reference/nosubj_subject_rulings.json`; (2) G1346 (Sam's target FIRE, the filing expected BIOL, the
+Catalog reads ENVS): a one-title follow-up filing with current_code ENVS; hunt row `hunt-exhibits-g1346-subject-skip` (S781, recheck 2026-12-10); (3) DONE (S785, Dec 9): the UA Local 342 and Iron Workers hunt
+rows retired at their recheck, every title holding a subject (worklist `no_subject` 0); (4) the seven held titles stay with Sam;
+`kb/reference/exhibits_production_2026-12-05/never_reflag_pairs.csv` is reference only.
+**OPEN (#4718, Dec 13):** filing `nosubj_2026-12-13` loads Sam's 29 nosubj picks (8:05-8:09 AM PT; CARP 16, HVAC 6, DRAF 3, CNST 3, ENVS 1) under `exhibit-subject-nosubj13-s803@bot`, and the fill's `course_code()` now reads whole local prefixes, with five added to the subject map. **After merge:** dispatch `exhibit-common-subjects-load.yml` with mode=preview and then mode=on (expect 58 rows), run one live SELECT for the cohort, and expect worklist `items` 0 after the next nightly run.
+**The classifier's HTTP 413 (2026-11-07 to #2925, S604) and the procedures report's Pages fix (#2924):** `docs/exhibit_canonicalization_lessons.md`, *Moved from the lane (S640)*. **#4597 (merged 2026-12-11):** `classifier_run` is written on every run (answered, error counts and a reason); a night with nothing to ask had left it null. First reading, run 48908643089 (2026-12-12T01:01Z): `ran: 6 calls answered`, 332 offered, 90 asked and answered in 6 calls, 0 errors, $1.94; 242 titles remain for later nights. Read each nightly report's `classifier_run.answered`, `errors` and `reason`.
+**IN FLIGHT (S803, 2026-12-13): the 29 credentials with no Common SUBJ.** Sam ruled them in the Exhibits chat, 8:05 to
+8:09 AM PT (CARP 16, HVAC 6, DRAF 3, CNST 3, ENVS 1; 31 exhibits); COBIx handed them over on `cobix/handoff-20261213`
+(`handoffs/20261213/exhibits-nosubj-29/`). A worker files them as `nosubj_2026-12-13` in
+`kb/_exhibit_common_subjects_load.py` (cohort `exhibit-subject-nosubj13-s803@bot`) with the root-cause fix:
+`course_code()` in `kb/_exhibit_subject_fill.py` keeps multi-word and parenthesized prefixes, and five prefixes (REF A/C,
+CRPNTRY, DRAFT, CNSTR, SWM TEK) join `kb/reference/subject_discipline_map.json`. Live read about 15:50Z: none of the 29
+keys holds a subject row, so every row is an INSERT. **LOADED (S804):** #4718 merged; preview run 49141804834 (29
+inserts, 58 rows), then `mode=on` run 49142269160 wrote 58 rows, 0 skipped (receipt
+`kb/exhibit_subject_out/production/saved_2026-12-13T17-50-14Z.json`). Live SELECT 17:51Z: 29 `subj_override` and 29
+`subj_source` rows under `exhibit-subject-nosubj13-s803@bot` (CARP, CNST, DRAF, ENVS, HVAC). **NEXT:** the next nightly
+CER procedures run (it runs the fill) should read the no-subject worklist 29 to 0; record that count here.
+Sam, 2026-10-30: *"Have a good look at the current CER and notice how crowded it is and not intuitive to navigate. It is
+now part of our Catalog Commons overall project and I want you to help me make it much more manageable and simple."*
+Design record: mock-up https://claude.ai/artifact/6fTBpjkrGseEb7h3gaPnSM (version 26), source
+`docs/visuals/2026-10-30-cer-exhibits-redesign-mockup.html` (#2595, merged). Built so far: the high school and ROP
+rule and the CPL-AI dialog (#2601); the Exhibits tab's Review queue (SkyRowanberry, 2026-10-31, below). What Sam ruled in the
+mock-up, each his words in the lessons doc (`docs/cer_v2_redesign_lessons.md`, 2026-10-30):
+
+## Moved from lanes/program-requirements-harvest.md (S808 checkpoint, 2026-12-14)
+
+**Open from S792 (2026-12-10):** Clovis fails check 11 (objectives heading) and needs a reader fix and a paid reread; **BLOCKED (S801):** its host is unreachable from the sandbox, so the reader could not be tried (`b-clovis-objectives-heading-unseen-s801`); trial it after Dec 13 UTC. The outcomes sidebar (#4564, merged): NEXT a guest read for Glendale and Merced (fix or drop Merced's *C. SLO C* first); the Ventura district reader waits on Sam's reader hold (#4449 section 6). **BLOCKED: Delta's 2026-27 PLO book** (16 Active programs; file like #4458, confidence 90, the file hash): its staged folder is on the Programs machine, out of a cloud session's reach; Sam was asked for a pushed branch. **Standing from S791:** the outline readers queued behind COBI's work (`d-outline-readers-queued-behind-cobi-s791`); read harvest-gap-census run 48676109835, then build the catalog-only census. The S792 paragraph as it stood (the nine COR loads, since live): [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/program-requirements-harvest (S797 checkpoint)*.
+**S793 to S803n before the re-plan** (Chaffey's outline reader and first load, the COR waves w2a and w2b, San Diego Mesa, Miramar, Allan Hancock, Southwestern's challenge, Pasadena's draft): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/program-requirements-harvest (S803n records)*; each open item keeps its hunt row. **RULED, tail mode (Sam, 2026-12-13, relayed in session; [source](../../rulings_sources/2026-12-13-collect-replan.md)):** a paid program read fires only at 25 or more programs ready to read (`python3 scripts/programs_ready_to_read.py`) or when a hunt row frees a batch; free rotation captures run on Monday's and Thursday's first firing only; no keep-better reread is dispatched; the outline lane runs first (his Dec 10 reader hold, `d-outline-readers-queued-behind-cobi-s791`, is lifted for it): Sierra (1,446 rows, load 49148482011, #4731) and College of San Mateo (820 rows, load 49148335383, #4730) are read and live at 18:47Z Dec 13, their remainders in `hunt-courses-sierra-san-mateo-outline-remainders-s803n`; **NEXT** the new-only rereads (#4770; Shasta's 92 courses live, #4772), one a night (`hunt-courses-new-only-rereads-three-hosts-s808n`), then the `outline_source` hunt rows; no outreach to a college without his OK. **The two bounded builds reported little to gain:** the Program Course File sample (#4727) unlocks 1 of 150 `no_closed_list` programs, and the Data Mart's gateway answered 403 on the fifth fetch (`hunt-programs-datamart-gateway-403-s803n`, owner Sam); the sibling-page heading split (#4726, a draft by decision) took 0 sections for 23 programs on real page text (`hunt-programs-job4-item4-shared-pages`; **NEXT** size the shared-list record). **The Collect headline's tail rule** (#4725, `r-collect-tail-set-aside-sam-2026-12-13`) is built and switched off by #4730: **NEXT** `hunt-commons-tail-rule-off-six-checks-s803n`. The session's record: [`session_803n_2026-12-13`](../../session_803n_2026-12-13.md). **Rereads by district (S803n, Dec 13), 26 colleges captured:** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *(S803n, Dec 13 re-plan)*; open: `hunt-programs-san-mateo-partial-capture-four-not-read-s803n`. Dec 14's five captures read whole, no paid read (`hunt-programs-rotation-captures-merritt-columbia-s803n`). **NEXT** in the rotation, Thursday Dec 17: the next five by newest `loaded_at`; Porterville after the 06773 guard. San Jose City 18738's refused read is a pin that does not bind on a page title opening with its department (`hunt-programs-sjcc-18738-only-refused-s796n`, owner Sky (Programs)). **Pasadena:** draft #4568; after #4564 merges, rebase it, add PCC to `WANT` in `tests/cor_export_requests_dec9_test.py`, mark it ready. #4567 (the Outlines card states) is cleared.
