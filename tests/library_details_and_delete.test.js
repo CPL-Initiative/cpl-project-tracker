@@ -74,9 +74,18 @@ function load() {
   const kwBox = doc.getElementById("le-kwadd"), kwList = doc.getElementById("le-kw");
   check("the keyword box comes before the piece's keywords", !!(kwBox.compareDocumentPosition(kwList) & m.w.Node.DOCUMENT_POSITION_FOLLOWING));
   check("no 'No keywords yet' line in the form", !/No keywords yet/.test(doc.querySelector("form.lib-detform dl").textContent.replace(kwBox.placeholder, "")));
-  check("KB note waits until Knowledge is yes", doc.getElementById("le-kbnote-row").hidden);
-  const k = doc.getElementById("le-knowledge"); k.value = "yes"; k.dispatchEvent(new m.w.Event("change", { bubbles: true }));
-  check("and shows once it is", !doc.getElementById("le-kbnote-row").hidden);
+  // The KB choice left the Details form (Sam, 2026-12-13, the Team Library mock).
+  check("the Details form has no Knowledge Base choice", !doc.getElementById("le-knowledge") && !doc.getElementById("le-kbnote"));
+  {
+    // Saving a change from the form leaves the record's Knowledge Base fields as they are (no knowledge, no kb_note sent).
+    doc.getElementById("le-forcat").value = "Union";  // Other, picked above, asks for its category
+    const mb = doc.getElementById("le-madeby"); mb.value = "Ashley"; mb.dispatchEvent(new m.w.Event("input", { bubbles: true }));
+    doc.querySelector("form.lib-detform").dispatchEvent(new m.w.Event("submit", { bubbles: true, cancelable: true })); await settle();
+    const p = m.writes.filter((x) => x.method === "PATCH")[0];
+    check("and a save from it sends no Knowledge Base fields, so the record keeps them", !!p && p.body.made_by === "Ashley" && !("knowledge" in p.body) && !("kb_note" in p.body),
+      JSON.stringify(m.writes).slice(0, 300) + " " + ((doc.querySelector(".lib-msg") || {}).textContent || ""));
+    m.writes.length = 0;
+  }
   const rec = doc.querySelector(".lib-dethead");
   const recText = doc.querySelector(".lib-details").textContent;
   check("the record has its own heading, and an empty fact is one line", !!rec && rec.textContent === "The record" && /Not recorded yet/.test(recText) && !/ApprovedNone recorded/.test(recText), recText.slice(recText.indexOf("The record"), recText.indexOf("The record") + 300));

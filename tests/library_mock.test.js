@@ -141,10 +141,14 @@ function load(hash, opts) {
   click(m.w, rowOf("A memo").querySelector('[data-baropen="k3"]'));
   await settle();
   const bar = doc.getElementById("lib-bar");
-  check("⭐ Open puts the piece in the section under the list", !!bar && /A memo/.test(doc.getElementById("lib-bar-t").textContent));
-  check("the section has no grip and is never fixed over the list", !!bar && !bar.querySelector("[data-bargrip]") &&
-    /#library-root \.lib-bbar,#library-root \.lib-fbar\{position:static;/.test(css));
-  check("its head: Back to list, the step and the title, Close", !!bar.querySelector('.lib-bback [data-barback="k3"]') && /^Details/.test(doc.getElementById("lib-bar-t").textContent));
+  check("⭐ Open puts the piece in the sidebar beside the list", !!bar && /A memo/.test(doc.getElementById("lib-bar-t").textContent) &&
+    !!bar.closest(".lib-split") && !!doc.querySelector(".lib-split > .lib-main .libl-wrap, .lib-split > .lib-main #lib-list"));
+  check("the sidebar has the side grip, never the old bottom bar's, and sits beside the list (sticky), not fixed over it at desktop width",
+    !!bar && !bar.querySelector("[data-bargrip]") && !!bar.querySelector("[data-sidegrip]") && /#library-root \.lib-bbar\.lib-side\{position:sticky;/.test(css));
+  // The open piece's sidebar (Sam, 2026-12-13): no Back to list or Back to top; its frozen top row holds the step, the
+  // title and Close.
+  check("its head: the step and the title, Close; no Back to list", !bar.querySelector("[data-barback]") && /^Details/.test(doc.getElementById("lib-bar-t").textContent) &&
+    !!bar.querySelector('.lib-bhead [data-barclose="k3"]') && !/Back to (list|top)/.test(bar.textContent));
   check("⭐ an unpublished piece carries the team note", !!bar && /Team only until published\. People need the phrase to open it\./.test(bar.textContent));
   check("the bar offers Close, Open full page and Copy link", !!bar.querySelector('[data-barclose="k3"]') && !!bar.querySelector('[data-barfull="k3"]') && !!bar.querySelector("[data-barcopy]"));
   check("Copy link is blue with no underline", /\.lib-copy\{[^}]*text-decoration:none/.test(css));

@@ -214,6 +214,9 @@
     // The bottom bar (Sam's approved mock, 2026-12-02): the piece open in it and its mode (view, publish, replace), its
     // height once dragged, the taller full-page bar, the Publish step's fields, the job whose progress it shows, the
     // piece a draft is being made for, and the Cards' one filter.
+    // The open piece's sidebar width once dragged (the Team Library mock, 2026-12-13), and the request's two choices
+    // (Include a quiz, Keep the document's words as written) ticked on a card before its draft is made, by record.
+    sideW: null, reqFlags: {},
     bar: null, barH: null, full: false, pubDraft: null, pubFields: null, job: null, drafting: null, draftJob: null, cfilter: "all", pubOnly: false,
     // Replace with a new version (S782): the panel's draft ({ id, url, label, note, by, title, err }) and its settings
     // (kb/reference/library_replace_config.json; null until read, false when it could not be read).
@@ -1027,6 +1030,49 @@
       R + " .lib-kwpick li{display:inline-flex;}",
       R + " .lib-kwpick .lib-word{padding:0 8px;border:1px solid var(--border);border-radius:999px;color:var(--text-strong);}",
       "#lib-tips{display:none;}",
+      // ── The open piece (the Team Library mock, 2026-12-13) ──
+      // The list's column and the sidebar side by side; the sidebar keeps the window's height beside the list and the
+      // draft, its top row frozen while its body scrolls; the list shrinks to a short window while a piece is open.
+      R + " .lib-split{display:flex;align-items:flex-start;min-width:0;}",
+      R + " .lib-main{flex:1 1 auto;min-width:0;}",
+      R + " .lib-bbar.lib-side{position:sticky;top:0;flex:0 0 var(--lib-side-w,440px);width:var(--lib-side-w,440px);min-width:320px;max-width:calc(100% - 360px);" +
+        "height:100vh;max-height:100dvh;margin:0 0 0 12px;display:flex;flex-direction:row;border:0;border-left:1px solid var(--border);border-radius:0;background:var(--surface-opaque);box-sizing:border-box;}",
+      R + " .lib-sgrip{flex:0 0 10px;align-self:stretch;cursor:col-resize;touch-action:none;background:transparent;}",
+      R + " .lib-sgrip:hover," + R + " .lib-sgrip:focus-visible{background:var(--lib-sel-bg);}",
+      R + " .lib-sgrip:focus-visible{outline:2px solid var(--focus-ring);outline-offset:-2px;}",
+      R + " .lib-sin{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;}",
+      R + " .lib-side .lib-bhead{flex:0 0 auto;grid-template-columns:minmax(0,1fr);gap:4px;}",
+      R + " .lib-side .lib-bacts{justify-content:flex-start;flex-wrap:wrap;}",
+      R + " .lib-side .lib-bbody{flex:1 1 auto;min-height:0;overflow-y:auto;padding:12px 14px 40px;}",
+      R + " .lib-side .lib-details dl.lib-dets{grid-template-columns:minmax(0,1fr);}",
+      // The four steps: a bar over each word, the step now in bold with the word Now above it.
+      R + " .lib-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0;padding:0;list-style:none;}",
+      R + " .lib-track li{padding-top:6px;border-top:4px solid var(--border);color:var(--text-muted);overflow-wrap:anywhere;}",
+      R + " .lib-track li.done{border-top-color:var(--lib-primary);color:var(--text-strong);}",
+      R + " .lib-track li.now{border-top-color:var(--lib-primary);border-top-width:6px;color:var(--text-strong);font-weight:700;}",
+      R + " .lib-stepnow{display:block;font-weight:400;color:var(--text-muted);}",
+      // The draft under the list, in the list's column.
+      R + " .lib-draftsec{margin-top:18px;border:1px solid var(--border);border-top:2px solid var(--lib-primary);border-radius:0 0 8px 8px;padding:0 0 16px;}",
+      R + " .lib-dtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;padding:10px 16px;background:var(--lib-head-bg);}",
+      R + " .lib-draftsec > p," + R + " .lib-draftsec > .lib-doc," + R + " .lib-draftsec > .lib-dnext{margin:12px 16px 0;}",
+      R + " .lib-draftsec .lib-draftframe{width:calc(100% - 32px);height:70vh;}",
+      R + " .lib-draftsec .lib-btn.primary," + R + " .lib-side .lib-btn.primary{min-height:40px;padding:8px 18px;border:1px solid var(--lib-primary-edge);border-radius:6px;background:var(--lib-primary);color:var(--lib-on-primary);font-weight:600;text-decoration:none;}",
+      R + " .lib-draftsec .lib-btn.primary:hover," + R + " .lib-side .lib-btn.primary:hover{background:var(--lib-primary-hover);}",
+      R + " .lib-flagboxes{display:grid;gap:2px;margin:0 0 10px;}",
+      R + " .lib-flagboxes .lib-hint{margin:0 0 6px 26px;}",
+      // Ask for changes: one-click fixes, 6px corners like the tags.
+      R + " .lib-askchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px;}",
+      R + " .lib-askchip{min-height:32px;padding:0 10px;border:1px solid var(--border-strong);border-radius:6px;background:var(--surface-opaque);color:var(--text-strong);font:inherit;cursor:pointer;}",
+      R + " .lib-askchip[aria-pressed=true]{border-color:var(--lib-primary);font-weight:600;background:var(--lib-sel-bg);}",
+      R + " .lib-askchip:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;}",
+      R + " .lib-kwchips.edit li," + R + " .lib-kwpick .lib-word{border-radius:6px;}",
+      R + " .lib-rec{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:6px 12px;margin:0 0 8px;}",
+      R + " .lib-rec dd{margin:0;}",
+      R + " .lib-moredet summary{cursor:pointer;color:var(--accent-link);text-decoration:underline;text-underline-offset:3px;min-height:24px;}",
+      // Below 900px the sidebar covers the list; below 560px it fills the screen and the grip goes.
+      "@media (max-width:899px){" + R + " .lib-bbar.lib-side{position:fixed;top:0;right:0;bottom:0;z-index:900;height:auto;max-height:none;margin:0;" +
+        "width:min(var(--lib-side-w,440px),calc(100vw - 12px));max-width:calc(100vw - 12px);box-shadow:-12px 0 32px color-mix(in srgb,var(--text-strong) 16%,transparent);}}",
+      "@media (max-width:560px){" + R + " .lib-bbar.lib-side{width:100vw;max-width:100vw;left:0;}" + R + " .lib-sgrip{display:none;}" + R + " .lib-rec{grid-template-columns:minmax(0,1fr);}}",
       "@media (prefers-reduced-motion:reduce){" + R + " *{transition:none!important;animation:none!important;}}"
     ].join("\n");
     var st = document.createElement("style");
@@ -1212,6 +1258,23 @@
       (state.edit === r.id ? editForm(r) : "");
     return recActs + detailsList(r);
   }
+  // A time as people read it: the date, then the hour and minute in this browser's time zone.
+  function whenWords(iso) {
+    var d = iso ? new Date(iso) : null;
+    if (!d || !isFinite(d.getTime())) return "";
+    var h = d.getHours(), mm = d.getMinutes();
+    return MONTHS[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear() + ", " + ((h % 12) || 12) + ":" + (mm < 10 ? "0" : "") + mm + (h < 12 ? " AM" : " PM");
+  }
+  function addedWords(r) {
+    var a = whenWords(r.created_at), e = whenWords(r.updated_at);
+    return "Added by " + (r.added_by || "unknown") + (a ? ", " + a : "") + (r.updated_by || e ? "; last edited" + (r.updated_by ? " by " + r.updated_by : "") + (e ? ", " + e : "") : "") + ".";
+  }
+  function accessWords(r) {
+    var st = settingsFor(r), c = latestCheck(r);
+    if (!publishingReady()) return "Not yet certified. The check record is not available yet.";
+    if (!c) return "Not yet checked against " + st.standard + ".";
+    return (c.result === "pass" ? "Passed" : "Did not pass") + " its check against " + c.standard + " (" + c.tool_or_reviewer + ", " + fmtDate(String(c.checked_at).slice(0, 10)) + ").";
+  }
   function detailsList(r, inPlace) {
     var home = homeOf(r);
     var where = r.url
@@ -1232,15 +1295,21 @@
     if (r.figures || !inPlace) rows.push(["Figures", esc(r.figures || "Not recorded.")]); else empty.push("figures");
     if (!inPlace) rows.push(["Knowledge", knowledgeCell(r)]);
     if (r.refresh_note) rows.push(["Changes to make", esc(r.refresh_note)]);
-    if (sourceList(r).length) rows.push(["Documents to work from", srcListHtml(sourceList(r))]);
+    if (sourceList(r).length && !inPlace) rows.push(["Documents to work from", srcListHtml(sourceList(r))]);
     if (regenState(r)) rows.push(["Rebuild", regenWords(r)]);
     if (r.rebuild_from || !inPlace) rows.push(["Rebuild from", r.rebuild_from ? "<code>" + esc(r.rebuild_from) + "</code>" : "Not recorded."]); else empty.push("the source it rebuilds from");
     if (empty.length) rows.push(["Not recorded yet", esc(empty.join(", ").replace(/^./, function (c) { return c.toUpperCase(); }) + ".")]);
     if (r.note) rows.push(["Note", esc(r.note)]);
     accessRows(r).forEach(function (x) { rows.push(x); });
     if (!inPlace) rows.push(["Public Library", publicCell(r)]);
-    rows.push(["Record", esc("Added by " + (r.added_by || "unknown") + (r.updated_by ? "; last edited by " + r.updated_by : "") + ".")]);
-    var html = "<dl>" + rows.map(function (x) { return "<dt>" + x[0] + "</dt><dd>" + x[1] + "</dd>"; }).join("");
+    if (!inPlace) rows.push(["Record", esc("Added by " + (r.added_by || "unknown") + (r.updated_by ? "; last edited by " + r.updated_by : "") + ".")]);
+    var dl = function (list) { return list.map(function (x) { return "<dt>" + x[0] + "</dt><dd>" + x[1] + "</dd>"; }).join(""); };
+    // The open piece's record (the Team Library mock, 2026-12-13): Where it lives, Based on (the documents it is drafted
+    // from; Works from in the mock before), Accessibility, and Added and edited with times; the rest folds under More
+    // Details.
+    var top = inPlace ? [rows[0], ["Based on", sourceList(r).length ? srcListHtml(sourceList(r)) : "Not recorded."],
+      ["Accessibility", esc(accessWords(r))], ["Added and edited", esc(addedWords(r))]] : null;
+    var html = inPlace ? '<dl class="lib-rec">' + dl(top) + '</dl><details class="lib-moredet"><summary>More Details</summary><dl>' + dl(rows.slice(1)) : "<dl>" + dl(rows);
     var vs = Array.isArray(r.versions) ? r.versions : [];
     var hist = state.repCfg ? versionHistory(r) : "";
     if (hist) html += "<dt>" + esc(RW("history_heading")) + "</dt><dd>" + hist + "</dd>";
@@ -1256,7 +1325,7 @@
           return '<tr' + (cur ? ' class="lib-vcur"' : "") + '><th scope="row">' + label + (cur ? " \u00b7 Current" : "") + "</th><td>" + esc(filedWhen(v)) + "</td><td>" + esc(v.size || "") + "</td><td>" + esc(cur ? "Current" : v.status || "") + "</td></tr>";
         }).join("") + "</tbody></table></div></dd>";
     }
-    html += "</dl>";
+    html += inPlace ? "</dl></details>" : "</dl>";
     return html;
   }
 
@@ -1478,15 +1547,16 @@
   // (la- add, ls- start, le- edit); the type picked since the form opened lives in
   // state.forPick[p], so a repaint shows the fields that type needs.
   function forKindPicked(p, r) { return state.forPick[p] != null ? state.forPick[p] : ((r && r.for_kind) || ""); }
-  function forFields(p, r) {
+  function forFields(p, r, label) {
     r = r || {};
     var kind = forKindPicked(p, r);
-    var sel = '<div class="lib-field"><label for="' + p + '-forkind">Made for</label><select id="' + p + '-forkind">' + opt("", "Not set", kind) +
+    var sel = '<div class="lib-field"><label for="' + p + '-forkind">' + esc(label || "Made for") + '</label><select id="' + p + '-forkind">' + opt("", "Not set", kind) +
       FOR_ORDER.map(function (k) { return opt(k, FOR_KIND[k], kind); }).join("") + "</select></div>";
     var cat = kind === "other"
       ? '<div class="lib-field"><label for="' + p + '-forcat">Category</label><input id="' + p + '-forcat" type="text" required maxlength="80" value="' + esc(r.for_category || "") + '" placeholder="Foundation, union, school district"></div>'
       : "";
-    var list = kind === "college" ? ' list="lib-names-colleges"' : kind === "district" ? ' list="lib-names-districts"' : "";
+    // Any other kind offers the names already used and takes a new one (Building Trades Meeting, the mock's example).
+    var list = kind === "college" ? ' list="lib-names-colleges"' : kind === "district" ? ' list="lib-names-districts"' : kind ? ' list="lib-for-names"' : "";
     var name = kind
       ? '<div class="lib-field"><label for="' + p + '-forname">' + (kind === "college" ? "College" : kind === "district" ? "District" : kind === "community" ? "Cohort or group" : "Name") + '</label><input id="' + p + '-forname" type="text" maxlength="200"' + list + ' value="' + esc(r.for_name || "") + '" placeholder="' + (kind === "college" ? "Start typing the college\'s name" : kind === "community" ? "Optional: a cohort, program or group" : "The entity\'s name") + '"></div>'
       : "";
@@ -1512,8 +1582,10 @@
   }
   // Group (item 11): cpl_library.project, offered from the groups already in use; a name typed that no piece has yet
   // starts a new group (CPL Training Modules was the first asked for).
-  function groupInput(p, v) {
+  function groupInput(p, v, asSet) {
     var names = projectNames();
+    // In Details it is Part of a set of documents (the Team Library mock, 2026-12-13): optional, the hint in the box.
+    if (asSet) return '<input id="' + p + '-project" type="text" list="lib-projects" maxlength="200" autocomplete="off" value="' + esc(v || "") + '" placeholder="Optional. Pick a set, or type a name to start one">';
     return '<input id="' + p + '-project" type="text" list="lib-projects" maxlength="200" autocomplete="off" value="' + esc(v || "") + '" placeholder="CPL Training Modules" aria-describedby="' + p + '-project-h">' +
       '<span class="lib-hint" id="' + p + '-project-h">' + (names.length ? "Pick one of " + names.length + " groups" : "Type a name") + ", or type a new name to start one.</span>";
   }
@@ -1537,7 +1609,9 @@
   }
   function datalists() {
     var list = function (id, names) { return '<datalist id="' + id + '">' + names.map(function (n) { return '<option value="' + esc(n) + '">'; }).join("") + "</datalist>"; };
-    var projects = list("lib-projects", projectNames());
+    var forNames = {};
+    (state.rows || []).forEach(function (r) { if (r.for_name && r.for_kind !== "college" && r.for_kind !== "district") forNames[r.for_name] = true; });
+    var projects = list("lib-projects", projectNames()) + list("lib-for-names", Object.keys(forNames).sort());
     if (!state.names || !state.names.length) return projects;
     return projects + list("lib-names-colleges", collegeNames()) + list("lib-names-districts", districtNames());
   }
@@ -1805,8 +1879,30 @@
   // rule, which Sam confirmed the same day: the action that finishes a step is a filled .lib-btn.primary; every other
   // action stays an underlined lib-word.
   var MAKE_DRAFT = "Make the draft";
+  // The request's two choices (Sam, 2026-12-13): Include a quiz, and Keep the document's words as written. Ticked here
+  // before the draft is made, kept for the visit in state.reqFlags, and sent as booleans (quiz, as_written) on every
+  // call to library-revise-draft (plan, part, assemble and a revision); the function stores them on the record's regen,
+  // so a later redraft starts from what the record says.
+  var QUIZ_SECTION_ID = "h-take-a-quiz";
+  function savedFlags(r) {
+    var g = (r && r.regen) || {}, b = (r && r.brief) || {};
+    return { quiz: g.quiz === true || b.quiz === true, as_written: g.as_written === true || b.as_written === true };
+  }
+  function flagsFor(r) {
+    var id = r && r.id, q = id && document.getElementById("dn-quiz-" + id), a = id && document.getElementById("dn-asis-" + id);
+    var f = (id && state.reqFlags[id]) || savedFlags(r);
+    return { quiz: q ? !!q.checked : !!f.quiz, as_written: a ? !!a.checked : !!f.as_written };
+  }
+  function flagBoxes(r) {
+    var f = state.reqFlags[r.id] || savedFlags(r), id = esc(r.id);
+    return '<div class="lib-flagboxes">' +
+      '<label class="lib-check" for="dn-quiz-' + id + '"><input type="checkbox" id="dn-quiz-' + id + '" data-reqflag="' + id + '"' + (f.quiz ? " checked" : "") + "> Include a quiz</label>" +
+      '<span class="lib-hint">Claude writes a short Take a Quiz section at the end, drawn from the page itself.</span>' +
+      '<label class="lib-check" for="dn-asis-' + id + '"><input type="checkbox" id="dn-asis-' + id + '" data-reqflag="' + id + '"' + (f.as_written ? " checked" : "") + "> Keep the document's words as written</label>" +
+      '<span class="lib-hint">For contracts, regulations, memos and anything quoted: Claude adds only headings, the contents list and accessibility fixes.</span></div>';
+  }
   function makeDraftForm(r) {
-    return '<form data-draftnowform="' + esc(r.id) + '">' + nameOrField("dn-by-", r.id) +
+    return '<form data-draftnowform="' + esc(r.id) + '">' + flagBoxes(r) + nameOrField("dn-by-", r.id) +
       '<button type="submit" class="lib-btn primary"' + (state.busy ? " disabled" : "") + ">" + MAKE_DRAFT + "</button></form>";
   }
   // Other ways to make it: the session route, kept behind one word (Sam, #4456). Closed where Make the draft works,
@@ -1838,10 +1934,12 @@
     var n = document.getElementById("dn-by-" + id), by = byName || (n ? n.value.trim() : "") || storedAuthor();
     if (!by) { sayOn(id, "Add your name, so the record says who asked for the draft.", true); render(); return; }
     rememberAuthor(by);
+    var flags = flagsFor(r);
+    state.reqFlags[id] = flags;
     var h = headers({ "Content-Type": "application/json" }), tok = reviewerToken();
     if (tok && !teamPhrase()) h.Authorization = "Bearer " + tok;
     state.busy = true; state.drafting = id; state.retryFor = null; sayOn(id, (lead ? lead + " " : "") + (isNewPiece(r) ? "Claude is drafting " + r.title + " from its brief and documents." : "Claude is drafting the changes to " + r.title + ". This takes about a minute.")); render(); focusState(id);
-    var run = isNewPiece(r) ? draftInParts(id, by, h) : window.fetch(REVISE_DRAFT_URL, { method: "POST", headers: h, body: JSON.stringify({ id: id, by: by }) })
+    var run = isNewPiece(r) ? draftInParts(id, by, h, flags) : window.fetch(REVISE_DRAFT_URL, { method: "POST", headers: h, body: JSON.stringify({ id: id, by: by, quiz: flags.quiz, as_written: flags.as_written }) })
       .then(function (res) { return res.json().then(function (j) { return { ok: res.ok, j: j || {} }; }); });
     return run
       .then(function (o) {
@@ -1860,10 +1958,11 @@
   // each section in its own call, then assembles and checks the page and stores it; every call answers inside the edge
   // window. The parts wait here, in this tab, until the last step stores the draft, so closing the tab drops them and
   // Make the draft starts again. The bar counts the steps and estimates the time left from the parts already written.
-  function draftInParts(id, by, h) {
+  function draftInParts(id, by, h, flags) {
     var job = state.draftJob = { id: id, phase: "plan", total: 0, done: 0, started: Date.now(), partMs: [] };
+    flags = flags || { quiz: false, as_written: false };
     function post(extra) {
-      var payload = { id: id, by: by };
+      var payload = { id: id, by: by, quiz: !!flags.quiz, as_written: !!flags.as_written };
       Object.keys(extra).forEach(function (k) { payload[k] = extra[k]; });
       return window.fetch(REVISE_DRAFT_URL, { method: "POST", headers: h, body: JSON.stringify(payload) })
         .then(function (res) { return res.json().then(function (j) { return { ok: res.ok, j: j || {} }; }); });
@@ -1880,7 +1979,10 @@
           return post({ step: "assemble", plan: plan, parts: parts });
         }
         var t0 = Date.now();
-        return post({ step: "part", plan: plan, index: k }).then(function (p) {
+        // The quiz draws from the page: its part goes with the parts already written (the function checks each).
+        var one = { step: "part", plan: plan, index: k };
+        if (plan.sections[k] && plan.sections[k].id === QUIZ_SECTION_ID) one.parts = parts.slice(0, k);
+        return post(one).then(function (p) {
           if (!p.ok) return p;
           parts[k] = p.j.html; job.done = k + 1; job.partMs.push(Date.now() - t0); render();
           return next(k + 1);
@@ -2007,19 +2109,39 @@
     var head = '<p class="lib-line">' + esc(isNewPiece(r) ? "Draft " + draftNumber(r) + " of " + r.title + ". Nothing is public until you publish it."
       : publicVersion(r) ? "The draft of Version " + (publicVersion(r) + 1) + ". Version " + publicVersion(r) + " stays public until you replace it."
       : "The draft. The public copy stays as it is until you replace it.") + " Copy link gives the team this draft's address; they need the phrase.</p>" +
-      (older ? '<p class="lib-pubwarn">A newer draft is on the record. ' + openDraftWord(r) + "</p>" : "") +
-      '<div class="lib-bwords">' + barWord("data-barmode", "view", "Details and next steps", "of " + r.title) + "</div>";
+      (older ? '<p class="lib-pubwarn">A newer draft is on the record. ' + openDraftWord(r) + "</p>" : "");
     if (!v || v.loading) return head + '<p class="lib-line" role="status">Reading the draft&hellip;</p>';
     if (v.err) return head + '<p class="lib-msg err" role="alert">' + esc(v.err) + "</p>";
     return head + '<iframe class="lib-doc lib-draftframe" id="lib-draftframe" title="The draft of ' + esc(r.title) + '" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>' +
       '<p class="lib-hint" id="lib-draftcert" role="status">' + esc(v.check ? certLine(v.check) : "Checking the draft's accessibility\u2026") + "</p>";
+  }
+  // What COBI shows of a draft, and only here (the stored draft is never changed). An older draft may still carry the
+  // Ask Sierra chip a draft no longer gets (Sam, 2026-12-13): COBI shows its own Ask Sierra beside the draft, so the
+  // preview drops the chip's note, script and look (the patterns of withoutSierra in library-revise-draft/new_page.mjs).
+  // The frame's sandbox has no allow-same-origin, so this page cannot reach into it: a contents link (#id) would follow
+  // the frame's <base> out to about:srcdoc or a new tab (Sam's Copy link report). A small script in the preview scrolls
+  // to the id inside the frame instead.
+  var PREVIEW_SIERRA = [/[ \t]*<!-- Ask Sierra:[\s\S]*?-->[ \t]*\n?/g,
+    /[ \t]*<script\b[^>]*\bsrc="[^"]*sierra\/sidebar\.js(?:\?v=[0-9a-f]+)?"[^>]*>\s*<\/script>[ \t]*\n?/gi,
+    /<style>:root\{--sierra-bar-bg:[\s\S]*?<\/style>\n?/g];
+  var ANCHOR_SCRIPT = '<script data-cpl-anchors>document.addEventListener("click",function(e){' +
+    'var a=e.target&&e.target.closest?e.target.closest("a[href]"):null,h=a?a.getAttribute("href")||"":"";' +
+    'if(h.charAt(0)!=="#")return;e.preventDefault();var id="";try{id=decodeURIComponent(h.slice(1));}catch(x){id=h.slice(1);}' +
+    'var t=id?document.getElementById(id)||document.getElementsByName(id)[0]:null;' +
+    'if(!id){window.scrollTo(0,0);return;}if(!t)return;t.scrollIntoView();' +
+    'if(t.focus){if(!t.hasAttribute("tabindex"))t.setAttribute("tabindex","-1");try{t.focus({preventScroll:true});}catch(x){t.focus();}}},true);<\/script>';
+  function previewDoc(html) {
+    var page = String(html || "");
+    PREVIEW_SIERRA.forEach(function (re) { page = page.replace(re, ""); });
+    var i = page.toLowerCase().lastIndexOf("</body>");
+    return i >= 0 ? page.slice(0, i) + ANCHOR_SCRIPT + page.slice(i) : page + ANCHOR_SCRIPT;
   }
   // Fill the draft frame after a paint; a frame whose page has not changed keeps it.
   function fillDraftFrame() {
     var f = document.getElementById("lib-draftframe"), r = state.bar && byId(state.bar.id), id = state.bar && state.bar.draft, v = id && state.draftView[id];
     if (!f || !r || !v || v.html == null) return;
     var rec = r;
-    var doc = draftDoc(v.check ? withCertLine(v.html, v.check) : v.html, (rec && pagesFolder(rec.url)) || v.slug);
+    var doc = draftDoc(previewDoc(v.check ? withCertLine(v.html, v.check) : v.html), (rec && pagesFolder(rec.url)) || v.slug);
     if (f.srcdoc !== doc) f.srcdoc = doc;
   }
   // Open brings the section into view (Sam, 2026-12-12, item 3: "open button on rows does not shrink the listview and
@@ -2027,7 +2149,8 @@
   // shrinks to a short window of rows while a section is open (the CSS on .lib-hasbar), its open row scrolled into that
   // window, and the page scrolls to the section's head.
   function showBar() {
-    var bar = document.getElementById("lib-bar");
+    // The draft, when it is open, is the section to bring into view; otherwise the sidebar, which sits beside the list.
+    var bar = (state.bar && state.bar.mode === "draft" && document.getElementById("lib-draftsec")) || document.getElementById("lib-bar");
     if (!bar) return;
     var wrap = document.querySelector("#" + ROOT_ID + " .libl-wrap"), row = wrap && wrap.querySelector('[data-baropen="' + state.bar.id + '"]');
     var tr = row && row.closest ? row.closest("tr") : null;
@@ -2300,6 +2423,8 @@
   function openDraftWord(r) {
     var n = newestDraft(r);
     if (!n || n.page) return "";
+    // The draft open under the list needs no second Open the draft beside it.
+    if (n.draft && inDraftView(r) && state.bar.draft === n.draft) return "";
     if (n.draft) return '<button type="button" class="lib-btn lib-opendraft" data-draftopen="' + esc(n.draft) + '" data-draftfor="' + esc(r.id) + '"' +
       (state.busy ? " disabled" : "") + '>Open the draft<span class="lib-vh"> of ' + esc(r.title) + "</span></button>";
     return '<a class="lib-btn lib-opendraft" href="' + esc(n.url) + '" target="_blank" rel="noopener">Open the draft<span class="lib-vh"> of ' + esc(r.title) + "</span></a>";
@@ -2346,11 +2471,13 @@
       // The two publish buttons (#3560). Public opens its confirmation inside the same form, so the name and the
       // pictures box carry over; the form's one submit then publishes to the library the confirmation names.
       var ask = !!(state.pubAsk && state.pubAsk.id === r.id);
+      // The order under the draft (the Team Library mock, 2026-12-13): Publish to Internal Library, the one filled
+      // button; Ask for changes; Publish to Public Library.
       next.push(openDraftWord(r),
-        word("data-revise", r.id, "Ask for changes", false, "to " + r.title),
         '<form data-regenokform="' + esc(r.id) + '">' + nameOrField("ro-by-", r.id) + picsGate(r, ask && state.pubAsk.pics) +
           (ask ? draftPublicConfirm(r)
             : '<button type="submit" class="lib-btn primary"' + (state.busy ? " disabled" : "") + ">Publish to Internal Library</button>" +
+              word("data-revise", r.id, "Ask for changes", false, "to " + r.title) +
               word("data-pubask", r.id, "Publish to Public Library", false, r.title)) + "</form>");
       why = "Ask for changes says what to add, cut or reword, and Claude drafts it on top of this draft. Publish to Internal Library puts the page at its own address on the CPL Initiative's site for the team to share. Publish to Public Library does the same, and the Public Library lists it once its accessibility check passes.";
       if (g.based_on_draft) extra = changedHtml(r);
@@ -2585,6 +2712,42 @@
     if (mode === "change") return !(g.based_on_url && !g.based_on_draft);
     return true;
   }
+  // Ask for changes on a draft (the Team Library mock, 2026-12-13): one click adds a common fix to What to change, a
+  // second click takes it out; the quiz's own fixes show when the draft has a quiz, and Add a quiz when it has none.
+  // Add a quiz and Remove the quiz also set the request's quiz flag, sent with the revision.
+  var ASK_FIXES = ["Format the contents list as one plain list", "Fix stray codes in the text, such as &#x27;", "Use plainer words"];
+  var ASK_QUIZ = ["Make the quiz harder", "Make the quiz easier", "Add a question", "Remove the quiz"];
+  var ASK_ADD_QUIZ = "Add a quiz";
+  function askChipsOn(r, mode) { return (isNewPiece(r) && mode !== "fresh") || mode === "more"; }
+  function askChipHtml(id, text, typed) {
+    var on = String(typed || "").indexOf(text + ".") >= 0;
+    return '<button type="button" class="lib-askchip" data-askchip="' + esc(id) + '" data-asktext="' + esc(text) + '" aria-pressed="' + on + '">' + esc(text) + "</button>";
+  }
+  function askChipsHtml(r, typed) {
+    var id = r.id, quiz = savedFlags(r).quiz;
+    var list = quiz ? ASK_QUIZ : [ASK_ADD_QUIZ];
+    return '<p class="lib-hint" id="cb-fix-h-' + esc(id) + '">Click a common fix to add it, or say it in your own words.</p>' +
+      '<div class="lib-askchips" role="group" aria-labelledby="cb-fix-h-' + esc(id) + '">' + ASK_FIXES.map(function (t) { return askChipHtml(id, t, typed); }).join("") + "</div>" +
+      '<p class="lib-hint" id="cb-quiz-h-' + esc(id) + '">' + (quiz ? "For the quiz:" : "This draft has no quiz:") + "</p>" +
+      '<div class="lib-askchips" role="group" aria-labelledby="cb-quiz-h-' + esc(id) + '">' + list.map(function (t) { return askChipHtml(id, t, typed); }).join("") + "</div>";
+  }
+  // A chip clicked: its words go into What to change, or come out if they are there; the quiz flag follows the words.
+  function askChip(btn) {
+    var id = btn.getAttribute("data-askchip"), text = btn.getAttribute("data-asktext") + ".", t = document.getElementById("cb-instr-" + id);
+    if (!t) return;
+    var v = t.value, at = v.indexOf(text);
+    if (at >= 0) t.value = (v.slice(0, at) + v.slice(at + text.length)).replace(/\s{2,}/g, " ").trim();
+    else t.value = (v.trim() ? v.trim() + " " : "") + text;
+    btn.setAttribute("aria-pressed", String(at < 0));
+    try { t.focus({ preventScroll: true }); } catch (e) { t.focus(); }
+  }
+  // The quiz flag a revision sends: the record's, unless What to change adds or removes the quiz.
+  function askFlags(r, instr) {
+    var f = savedFlags(r), out = { quiz: f.quiz, as_written: f.as_written };
+    if (String(instr || "").indexOf("Remove the quiz.") >= 0) out.quiz = false;
+    else if (String(instr || "").indexOf(ASK_ADD_QUIZ + ".") >= 0) out.quiz = true;
+    return out;
+  }
   function cardBoxHtml(r, box) {
     var g = r.regen || {}, pv = publicVersion(r), mode = box.mode, here = boxDraftsHere(r, mode === "fresh" ? "revise" : mode);
     var isNew = isNewPiece(r);
@@ -2610,6 +2773,7 @@
       (asked.length ? '<div><p class="why">Asked so far</p>' + asked.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") + "</div>" : "") +
       '<div class="lib-field"><label for="cb-instr-' + esc(r.id) + '">' + (isNew && mode === "fresh" ? "What to do differently" : "What to change") + '</label><textarea id="cb-instr-' + esc(r.id) + '" rows="3" placeholder="The wording, the figures, the layout, what to add or cut">' +
       esc(box.prefill || (mode === "change" ? (r.refresh_note || "") : "")) + "</textarea></div>" +
+      (askChipsOn(r, mode) ? askChipsHtml(r, box.prefill || "") : "") +
       (docs.length ? '<div><p class="why">Documents to work from</p><ul class="lib-srcs">' + docs.map(function (x, i) {
         return "<li>" + srcWords(x) + ' <button type="button" class="lib-word" data-srcdel="cb:' + i + '">Remove<span class="lib-vh"> ' + esc(x.title) + "</span></button></li>";
       }).join("") + "</ul></div>" : "") +
@@ -2641,7 +2805,8 @@
     if (state.piece) clearPiece();
     state.pick = null; state.use = null;
     ensureShown(r);
-    if (state.view === "list") openInList(id);
+    // Ask for changes under an open draft keeps the draft open above its box.
+    if (state.view === "list" && !inDraftView(r)) openInList(id);
     state.cardBox = { id: id, mode: mode || (regenState(r) === "ready" ? "more" : regenState(r) === "waiting" ? "change" : "revise"), prefill: prefill || "" };
     state.cbDocs = false; state.cbName = false; state.pics.cb = [];
     // More changes start clean: the documents the draft was made from are already in it, and handing them over
@@ -2719,6 +2884,9 @@
     var regen = box.mode === "fresh" ? { requested_at: new Date().toISOString(), requested_by: by, publish: "show" } : moreRegen(r, by);
     // A new piece that starts over keeps the list of its earlier drafts, so the next one is numbered after them.
     if (box.mode === "fresh" && isNewPiece(r)) { var kept = moreRegen(r, by).earlier; if (kept && kept.length) regen.earlier = kept; }
+    var flags = askFlags(r, instr);
+    regen.quiz = flags.quiz; regen.as_written = flags.as_written;
+    state.reqFlags[id] = flags;
     var body = { refresh_note: note || null, sources: list, regen: regen, updated_by: by };
     state.cardBox = null; state.src.cb = []; state.pics.cb = [];
     return write(TABLE_URL + "?id=eq." + encodeURIComponent(id), { method: "PATCH", body: body }).then(function () {
@@ -4356,6 +4524,9 @@
   // by its link, based_on_url, goes to a session), and every earlier draft stays listed under regen.earlier.
   function moreRegen(r, by) {
     var g = r.regen || {}, out = { requested_at: new Date().toISOString(), requested_by: by, publish: "show" };
+    // A new request keeps the record's two choices, so a redraft drafts with them as the first draft did.
+    if (typeof g.quiz === "boolean") out.quiz = g.quiz;
+    if (typeof g.as_written === "boolean") out.as_written = g.as_written;
     if (regenState(r) !== "ready" && !g.based_on_draft && !g.based_on_url) return out;
     var base = regenState(r) === "ready" ? { draft_id: g.draft_id || null, draft_url: g.draft_url || null } : { draft_id: g.based_on_draft || null, draft_url: g.based_on_url || null };
     if (base.draft_id) out.based_on_draft = base.draft_id; else if (base.draft_url) out.based_on_url = base.draft_url;
@@ -4573,7 +4744,7 @@
   }
   // The piece's record inside the bottom bar: its state, its next step and its Details. The bar's head carries Open
   // full page and Copy link, and its words carry Publish, so the record keeps File it and the brief.
-  function panelCard(r) {
+  function panelCard(r, noState) {
     var kicker = [kindWord(r), fmtDate(r.made_on)];
     if (r.version) kicker.push(/^\d+$/.test(r.version) ? "Version " + r.version : r.version);
     var size = sizeWord(r), fl = cardFlags(r);
@@ -4591,7 +4762,8 @@
       (fl.length ? '<ul class="lib-flags" aria-label="Needs attention">' + fl.map(function (f) { return "<li>" + esc(flagText(f, r)) + "</li>"; }).join("") + "</ul>" : "") +
       (words ? '<div class="lib-next">' + words + '<span class="lib-copyslot" id="lib-c-' + esc(r.id) + '"></span></div>' : "") +
       (r.status === "requested" && state.briefShown[r.id] ? '<label class="lib-vh" for="lib-b-' + esc(r.id) + '">The brief to paste into a new session</label><textarea class="lib-brief" id="lib-b-' + esc(r.id) + '" readonly>' + esc(briefText(r)) + "</textarea>" : "") +
-      stateBlock(r) +
+      // While the draft is open under the list, its next steps sit under it there (the Team Library mock, 2026-12-13).
+      (noState ? "" : stateBlock(r)) +
       '<div class="lib-details" id="lib-d-' + esc(r.id) + '">' + detailsSection(r) + "</div></div>";
   }
   // ── One Details section (the Team Library mock, 2026-12-11) ──
@@ -4600,12 +4772,12 @@
   // submitEdit's PATCH, as Edit details did; the keywords Sierra finds it by write through cpl_library_set_public(), the
   // one path the database takes for a public field (its guard refuses any other), keeping the piece's listing as it is.
   function kwDraft(r) {
-    if (!state.kw || state.kw.id !== r.id) state.kw = { id: r.id, list: topicsOf(r) };
+    if (!state.kw || state.kw.id !== r.id) state.kw = { id: r.id, list: tagSort(topicsOf(r)) };
     return state.kw.list;
   }
   function kwEditorHtml(r) {
     var list = kwDraft(r);
-    return list.length ? '<ul class="lib-kwchips edit" id="le-kwlist" aria-label="Keywords">' + list.map(function (k, n) {
+    return list.length ? '<ul class="lib-kwchips edit" id="le-kwlist" aria-label="Tags on this piece">' + list.map(function (k, n) {
       return "<li><span>" + esc(k) + '</span><button type="button" class="lib-word" data-kwdel="' + n + '">Remove<span class="lib-vh"> ' + esc(k) + "</span></button></li>";
     }).join("") + "</ul>" : "";
   }
@@ -4615,33 +4787,26 @@
   function detailsSection(r) {
     var ask = state.retireAsk === r.id;
     var sel = function (id, opts, cur) { return '<select id="' + id + '">' + opts.map(function (o) { return opt(o[0], o[1], cur); }).join("") + "</select>"; };
-    var k = r.knowledge === true ? "yes" : r.knowledge === false ? "no" : "";
+    // The form, no group headings, in the mock's order (Sam, 2026-12-13): Seen by; Made specifically for; Part of a set of
+    // documents; the tag box; Made by. Then Status, the file's link and Template, which the record still needs. The
+    // Knowledge Base choice is gone from the form (the record keeps whatever it holds).
     var fields =
-      detRow("Status", "le-status", sel("le-status", [["", "Not set"], ["requested", "Requested"], ["draft", "Draft"], ["approved", "Approved"], ["presented", "Presented"]], r.status || "")) +
       detRow("Seen by", "le-seen", '<select id="le-seen">' + seenOptions(r.seen_by || "", "Not set") + "</select>") +
-      // Made for sits beside Seen by: both say who the piece is for (Sam's marks, 2026-12-13).
-      '<div class="lib-detrow lib-detfor"><dt class="lib-vh">Who it is made for</dt><dd>' + forFields("le", r) + "</dd></div>" +
-      // Made by (Sam, 2026-12-12, item 9): who made the material, its own field.
-      detRow("Made by", "le-madeby", madeByInput("le", r.made_by || "")) +
-      detRow("Group", "le-project", groupInput("le", r.project || "")) +
-      // The box first, the piece's keywords under it, then the ones other pieces use (Sam's marks, 2026-12-13).
-      detRow("Keywords Sierra finds it by", "le-kwadd",
-        '<input id="le-kwadd" type="text" autocomplete="off" maxlength="' + KW_BOX_MAX + '" placeholder="' + (kwDraft(r).length ? "Add a keyword or phrase" : "No keywords yet. Type one, or several separated by commas") + ', then press Enter" aria-describedby="le-kw-h">' +
-        '<span class="lib-hint" id="le-kw-h">Up to ' + KW_MAX + " keywords. Sierra also matches the title and whom it was made for.</span>" +
+      '<div class="lib-detrow lib-detfor"><dt class="lib-vh">Who it is made specifically for</dt><dd>' + forFields("le", r, "Made specifically for") + "</dd></div>" +
+      detRow("Part of a set of documents", "le-project", groupInput("le", r.project || "", true)) +
+      detRow("Add a tag that helps Sierra and the team find it", "le-kwadd",
+        '<input id="le-kwadd" type="text" autocomplete="off" maxlength="' + KW_BOX_MAX + '" placeholder="Type a tag, then press Enter" aria-describedby="le-kw-h">' +
+        '<span class="lib-hint" id="le-kw-h">A comma or Enter adds it. Up to ' + KW_MAX + " tags. Sierra also matches the title and whom it was made for.</span>" +
         '<div id="le-kw">' + kwEditorHtml(r) + "</div>" +
         '<div id="le-kwpick">' + kwPickHtml(r) + "</div>", true) +
+      detRow("Made by", "le-madeby", madeByInput("le", r.made_by || "")) +
+      detRow("Status", "le-status", sel("le-status", [["", "Not set"], ["requested", "Requested"], ["draft", "Draft"], ["approved", "Approved"], ["presented", "Presented"]], r.status || "")) +
       // Link to the file (Sam, 2026-12-12, item 15): a piece Claude drafts on its card takes its address when it is
       // published, so it shows no box; a piece made elsewhere keeps the box.
       (r.url
         ? detRow("Link to the file", "le-url", '<input id="le-url" type="url" readonly aria-describedby="le-url-h" value="' + esc(r.url) + '"><span class="lib-hint" id="le-url-h">' + esc(RW("edit_link_note")) + "</span>", true)
         : draftsOnCard(r) ? ""
         : detRow("Link to the file", "le-url", '<input id="le-url" type="url" value="" placeholder="https://studentrcc.sharepoint.com/...">', true)) +
-      // The KB fields, explained (Sam, 2026-12-12, item 6); KB note shows once Knowledge is yes or it holds a note.
-      detRow("Knowledge", "le-knowledge", sel("le-knowledge", [["", "Not decided"], ["yes", "Yes, it teaches something"], ["no", "No: a deck, video or data piece"]], k) +
-        '<span class="lib-hint" id="le-knowledge-h">' + esc(KB_WHY) + "</span>") +
-      '<div class="lib-detrow" id="le-kbnote-row"' + (k === "yes" || r.kb_note ? "" : " hidden") + '><dt><label for="le-kbnote">KB note</label></dt><dd>' +
-        '<input id="le-kbnote" type="text" maxlength="300" aria-describedby="le-kbnote-h" value="' + esc(r.kb_note || "") + '" placeholder="The note\'s path in cpl-knowledge-base, or its link">' +
-        '<span class="lib-hint" id="le-kbnote-h">' + esc(KB_NOTE_WHY) + "</span></dd></div>" +
       (publishingReady() ? '<div class="lib-detrow wide lib-dettpl"><dt class="lib-vh">Template</dt><dd>' + templateFields("le", r) + "</dd></div>" : "");
     var acts = (r.public_listed ? barWord("data-bartakeoff", r.id, "Take off the Public Library", ": " + r.title) : canPublishNow(r) ? barWord("data-barpub", r.id, "Publish", r.title) : "") +
       (canReplace(r) ? barWord("data-barrep", r.id, "Replace with a new version", "of " + r.title) : "") +
@@ -4658,7 +4823,7 @@
   function detDirty() {
     var form = document.querySelector("form.lib-detform"), r = form && byId(form.getAttribute("data-editform"));
     if (!r) return false;
-    var kwNow = kwDraft(r).join("\u0001") !== topicsOf(r).join("\u0001");
+    var kwNow = kwDraft(r).join("\u0001") !== tagSort(topicsOf(r)).join("\u0001");
     return kwNow || Array.prototype.some.call(form.querySelectorAll("input:not(#le-by):not(#le-kwadd),select"), function (n) {
       if (n.readOnly) return false;
       return n.type === "checkbox" ? n.checked !== n.defaultChecked : n.tagName === "SELECT" ? !(n.options[n.selectedIndex] || {}).defaultSelected : n.value !== n.defaultValue;
@@ -4669,13 +4834,22 @@
     if (d) d.hidden = !detDirty();
   }
   // A keyword typed, or several separated by commas or semicolons; each is added once, up to KW_MAX.
+  // A tag another piece already uses keeps that piece's spelling (the Team Library mock, 2026-12-13: "an existing
+  // spelling wins"), matched without regard to case; the piece's tags read in alphabetical order.
+  function tagSort(list) { return list.sort(function (a, b) { return a.localeCompare(b, "en", { sensitivity: "base" }); }); }
   function kwAddWords(r, text) {
-    var list = kwDraft(r);
+    var list = kwDraft(r), known = {};
+    (state.rows || []).forEach(function (x) {
+      if (!x || x.id === r.id || x.retired_at) return;
+      topicsOf(x).forEach(function (k) { var t = String(k).trim().replace(/\s+/g, " "); if (t && !known[t.toLowerCase()]) known[t.toLowerCase()] = t; });
+    });
     String(text || "").split(/[,;\n]/).forEach(function (w) {
       var v = w.trim().replace(/\s+/g, " ").slice(0, KW_ONE_MAX);
+      if (v && known[v.toLowerCase()]) v = known[v.toLowerCase()];
       var have = list.some(function (x) { return x.toLowerCase() === v.toLowerCase(); });
       if (v && !have && list.length < KW_MAX) list.push(v);
     });
+    tagSort(list);
   }
   function kwAdd(input) {
     var r = byId(state.kw && state.kw.id);
@@ -4855,10 +5029,10 @@
       return '<li><button type="button" class="lib-word" data-kwpick="' + esc(k) + '"' + (full ? " disabled" : "") + ">" + esc(k) + '<span class="lib-vh">: add it</span></button></li>';
     };
     var SHOWN = 8, more = list.slice(SHOWN);
-    return '<p class="lib-hint" id="le-kwpick-h">' + (full ? "This piece has " + KW_MAX + " keywords, the most it holds; remove one to add another." : "Add one that other pieces use:") + "</p>" +
+    return '<p class="lib-hint" id="le-kwpick-h">' + (full ? "This piece has " + KW_MAX + " tags, the most it holds; remove one to add another." : "Tags already in use, click to add:") + "</p>" +
       '<ul class="lib-kwpick" aria-labelledby="le-kwpick-h">' + list.slice(0, SHOWN).map(li).join("") + "</ul>" +
       (more.length ? '<details class="lib-kwmore"><summary>Show ' + more.length + " more</summary>" +
-        '<ul class="lib-kwpick" aria-label="More keywords other pieces use">' + more.map(li).join("") + "</ul></details>" : "");
+        '<ul class="lib-kwpick" aria-label="More tags other pieces use">' + more.map(li).join("") + "</ul></details>" : "");
   }
   function kwRepaint(r) {
     var box = document.getElementById("le-kw"); if (box) box.innerHTML = kwEditorHtml(r);
@@ -4874,7 +5048,7 @@
   }
   function compactCard(r, cls) {
     return '<article class="' + cls + ' lib-compact" aria-labelledby="lib-tc-' + esc(r.id) + '"><div class="lib-body"><h3 class="lib-title" id="lib-tc-' + esc(r.id) + '">' +
-      esc(r.title) + publicTag(r) + '</h3><p class="lib-line">Open in the bar below.</p></div></article>';
+      esc(r.title) + publicTag(r) + '</h3><p class="lib-line">Open in the sidebar.</p></div></article>';
   }
   // Leaving the draft view puts the address back to the view's own, so a later copy of the address names what shows.
   function leaveDraftHash() {
@@ -5311,23 +5485,85 @@
       '<div class="lib-bwords"><button type="button" class="lib-btn primary" data-unpub="' + esc(r.id) + '"' + (state.busy ? " disabled" : "") + ">Take off the Public Library</button>" +
       barWord("data-barmode", "view", "Cancel") + "</div></div>";
   }
+  // ── The open piece (the Team Library mock Sam approved, 2026-12-13) ──
+  // A piece opens in a sidebar beside the list, never over it: it resizes from its inner edge (drag, or the Left and
+  // Right arrow keys on the grip; Home returns it to its own width), its top row (the title, Copy link, Close) stays
+  // put while its body scrolls, it is never narrower than SIDE_MIN, and a resize stops where VIEW_MIN of the list is
+  // left. Below 900px it covers the list, as every sidebar does (r-sidebars-resize-and-frozen-top-sam-2026-11-22;
+  // the same rules as CPL_COMMONS_SUBJECTS.sidebar, whose panel starts at 360px and is laid out over a fixed page).
+  var SIDE_MIN = 320, SIDE_DEF = 440, SIDE_STEP = 40, VIEW_MIN = 360, SIDE_COVER = 900;
+  function sideAvail() {
+    var root = document.getElementById(ROOT_ID), w = root && root.getBoundingClientRect ? root.getBoundingClientRect().width : 0;
+    return Math.round(w || window.innerWidth || 1280);
+  }
+  // The widest the sidebar may be: below 900px the window less a margin (it covers the list there), else what leaves
+  // VIEW_MIN of the list beside it; never below SIDE_MIN.
+  function sideMax(avail, vw) {
+    vw = vw || window.innerWidth || 1280;
+    if (vw < SIDE_COVER) return Math.max(SIDE_MIN, vw - 12);
+    return Math.max(SIDE_MIN, (avail || sideAvail()) - VIEW_MIN);
+  }
+  function sideClamp(w, avail, vw) { return Math.max(SIDE_MIN, Math.min(sideMax(avail, vw), Math.round(w))); }
+  function sideNow() { return state.sideW || Math.min(SIDE_DEF, sideMax()); }
+  function paintSideW() {
+    var root = document.getElementById(ROOT_ID);
+    if (!root) return;
+    if (state.sideW) root.style.setProperty("--lib-side-w", sideClamp(state.sideW) + "px"); else root.style.removeProperty("--lib-side-w");
+    var g = root.querySelector("[data-sidegrip]");
+    if (g) { g.setAttribute("aria-valuemax", String(sideMax())); g.setAttribute("aria-valuenow", String(Math.min(sideNow(), sideMax()))); }
+  }
+  function setSideW(w) { state.sideW = w == null ? null : sideClamp(w); paintSideW(); }
+  // The four steps a piece moves through, the one it is at marked by a word and aria-current, never by color alone.
+  var TRACK = ["Requested", "Drafting", "Review", "Public"];
+  function trackStep(r) {
+    var rs = regenState(r);
+    if (state.drafting === r.id || (state.draftJob && state.draftJob.id === r.id)) return 1;
+    if (rs === "ready") return 2;
+    if (rs === "approved" || r.public_listed || r.status === "presented" || (r.url && r.status !== "requested" && r.status !== "draft")) return 3;
+    if (r.status === "draft" || (r.url && !rs)) return 2;
+    return 0;
+  }
+  function trackerHtml(r) {
+    var at = trackStep(r);
+    return '<ol class="lib-track" aria-label="Where ' + esc(r.title) + ' stands">' + TRACK.map(function (w, i) {
+      return i === at ? '<li class="now" aria-current="step"><span class="lib-stepnow">Now</span>' + esc(w) + "</li>"
+        : '<li' + (i < at ? ' class="done"' : "") + ">" + esc(w) + '<span class="lib-vh">' + (i < at ? ", done" : ", to come") + "</span></li>";
+    }).join("") + "</ol>";
+  }
   function barHtml() {
     var r = state.bar && byId(state.bar.id);
     if (!r) { state.bar = null; state.full = false; return ""; }
     var mode = state.bar.mode;
     if (mode === "takeoff" && !r.public_listed) mode = state.bar.mode = "view";
     var own = state.message && state.msgFor === r.id ? "" : (state.message && !state.msgFor ? '<p class="lib-msg' + (state.msgErr ? " err" : "") + '" role="status">' + esc(state.message) + "</p>" : "");
-    return '<section class="lib-bbar" id="lib-bar" aria-labelledby="lib-bar-t">' +
-      '<div class="lib-bhead"><div class="lib-bback">' + barWord("data-barback", r.id, "Back to list") + "</div>" +
-        '<h3 class="lib-bt" id="lib-bar-t" tabindex="-1"><span class="lib-kick">' + esc(SECTION_WORDS[mode] || "Details") + "</span>" + esc(r.title) + publicTag(r) + "</h3>" +
-        '<div class="lib-bacts">' + (mode === "view" ? copyCtl(r, "bar") + (r.url ? barWord("data-barfull", r.id, newestDraft(r) && !newestDraft(r).page ? "Open the published page" : "Open full page", "of " + r.title) : "")
-          : mode === "draft" ? copyCtl(r, "bar") : "") +
-        '<span class="lib-closeword">' + barWord("data-barclose", r.id, "Close", "the section for " + r.title) + "</span></div></div>" +
-      (r.public_listed ? "" : '<p class="lib-bnote">' + esc(TEAM_NOTE + " " + SHARE_NOTE) + "</p>") +
-      '<div class="lib-bbody">' + metaLine(r, true) + own +
-        (mode === "draft" ? draftViewHtml(r) : publishProgress(r) + redraftProgress(r)) +
+    var w = Math.min(sideNow(), sideMax()), dnext = draftNextHere(r);
+    return '<aside class="lib-bbar lib-side" id="lib-bar" aria-labelledby="lib-bar-t">' +
+      '<span class="lib-sgrip" data-sidegrip="1" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="lib-bar"' +
+        ' aria-label="Resize the sidebar: drag, or use the Left and Right arrow keys" aria-valuemin="' + SIDE_MIN + '" aria-valuemax="' + sideMax() + '" aria-valuenow="' + w + '"></span>' +
+      '<div class="lib-sin"><div class="lib-bhead">' +
+        '<h3 class="lib-bt" id="lib-bar-t" tabindex="-1"><span class="lib-kick">' + esc(SECTION_WORDS[mode === "draft" ? "view" : mode] || "Details") + "</span>" + esc(r.title) + publicTag(r) + "</h3>" +
+        '<div class="lib-bacts">' + (mode === "view" || mode === "draft" ? copyCtl(r, "bar") + (r.url ? barWord("data-barfull", r.id, newestDraft(r) && !newestDraft(r).page ? "Open the published page" : "Open full page", "of " + r.title) : "") : "") +
+        '<span class="lib-closeword">' + barWord("data-barclose", r.id, "Close", "the sidebar for " + r.title) + "</span></div></div>" +
+      '<div class="lib-bbody">' + trackerHtml(r) +
+        (r.public_listed ? "" : '<p class="lib-bnote">' + esc(TEAM_NOTE + " " + SHARE_NOTE) + "</p>") + metaLine(r, true) + own +
+        (mode === "draft" ? "" : publishProgress(r) + redraftProgress(r)) +
         (mode === "publish" ? barPubForm(r) : mode === "replace" ? replacePanel(r) : mode === "takeoff" ? takeoffPanel(r) : "") +
-        (mode === "view" ? panelCard(r) : "") + "</div></section>";
+        (mode === "view" || mode === "draft" ? panelCard(r, dnext) : "") + "</div></div></aside>";
+  }
+  // The draft opens in a section under the list, in the list's column: the list shrinks to a short window above it and
+  // the sidebar stays beside both at full height (never a bar of its own). Under the draft, its next steps: Publish to
+  // Internal Library (the one filled button), Ask for changes and Publish to Public Library.
+  function draftNextHere(r) {
+    var n = r && state.bar && state.bar.mode === "draft" && newestDraft(r);
+    return !!(n && n.draft && n.draft === state.bar.draft);
+  }
+  function draftSecHtml() {
+    var r = state.bar && state.bar.mode === "draft" && byId(state.bar.id);
+    if (!r) return "";
+    return '<section class="lib-draftsec" id="lib-draftsec" aria-labelledby="lib-draftsec-t">' +
+      '<div class="lib-dtop"><h3 class="lib-bt" id="lib-draftsec-t" tabindex="-1">' + esc((isNewPiece(r) ? "Draft " + draftNumber(r) + " of " : "The draft of ") + r.title) + "</h3>" +
+        '<div class="lib-bacts">' + copyCtl(r, "draft") + barWord("data-barmode", "view", "Close", "the draft of " + r.title) + "</div></div>" +
+      draftViewHtml(r) + (draftNextHere(r) ? '<div class="lib-dnext"><p class="lib-hint">Your next step</p>' + stateBlock(r) + "</div>" : "") + "</section>";
   }
   // What the taller bar shows: the document itself, in a sandboxed frame (no access to this page or its storage), a
   // player for a video file, or an image; a site that will not show in a frame still opens on its own.
@@ -5537,13 +5773,13 @@
     "data-barpub": "Opens the Publish step, filled in from the record; a piece is listed once its accessibility check has passed.",
     "data-barrep": "Opens the step to put a new version in place; the current file stays in the history as an earlier version.",
     "data-barback": "Scrolls back up to the row you opened; on a phone it closes the section and returns to that row.",
-    "data-barclose": "Closes this section and returns to the row you opened.",
+    "data-barclose": "Closes the sidebar and gives the list its width back.",
     "data-barfull": "Shows the piece itself in a section under this one.",
     "data-fullclose": "Closes the piece's full page and leaves its details open.",
     "data-barcopy": "Copies a link that opens this piece's details; teammates need the phrase to open it.",
     "data-barmode": "Closes this step without saving anything and goes back to the piece's details.",
     "data-barpiece": "Opens this piece's details in a section under the list.",
-    "data-kwdel": "Takes this keyword off the piece; nothing changes until you save.",
+    "data-kwdel": "Takes this tag off the piece; nothing changes until you save.",
     "data-detcancel": "Discards your changes and shows the record as it was.",
     "data-unpub": "Takes the piece off the Public Library; the team keeps the record, and people need the phrase to open it.",
     "data-retire": "Delete: asks first, then takes the piece off the list; the history keeps a copy.",
@@ -5567,7 +5803,8 @@
     "data-request": "Opens the request this piece is waiting on.",
     "data-draftopen": "Opens the newest draft in the section under the list, at an address you can copy for the team.",
     "data-titleopen": "Opens this piece's newest draft, or its page when no draft is newer.",
-    "data-kwpick": "Adds this keyword, used on another piece, to this one.",
+    "data-kwpick": "Adds this tag, used on another piece, to this one.",
+    "data-askchip": "Adds these words to What to change; press it again to take them out.",
     "data-draftretry": "Tries the draft again from the same request.",
     "data-change": "Opens the request again, so you can change what you asked for.",
     "data-keep": "Keeps the public copy as it is and closes the draft.",
@@ -5819,9 +6056,13 @@
     var sameEdit = painted.edit === state.edit;
     var focusId = document.activeElement && document.activeElement.id;
     // The open Details section edits the record in place, so its typed values survive a repaint like Edit details' did.
-    if (state.bar && state.bar.mode === "view") state.edit = state.bar.id;
+    if (state.bar && (state.bar.mode === "view" || state.bar.mode === "draft")) state.edit = state.bar.id;
     if (state.detReset) { Object.keys(typed).forEach(function (id) { if (id.indexOf("le-") === 0) delete typed[id]; }); state.detReset = false; sameEdit = false; }
-    root.innerHTML = head + controls + list + barHtml() + fullHtml() + how;
+    // An open piece: the list's column (the list, then the draft when it is open) and the sidebar beside it.
+    var side = barHtml();
+    root.innerHTML = side ? head + '<div class="lib-split"><div class="lib-main">' + controls + list + draftSecHtml() + how + "</div>" + side + "</div>" + fullHtml()
+      : head + controls + list + fullHtml() + how;
+    paintSideW();
     var lh = document.getElementById("lib-list"), E = lh && listEngine();
     if (E) { E.render(lh); decorateFind(lh); fitList(); }
     fillDraftFrame();
@@ -5830,7 +6071,8 @@
       var n = document.getElementById(id); if (n) n.value = typed[id];
     });
     painted = { form: !!state.form, formFor: state.formFor, edit: state.edit };
-    if (state.bar) root.classList.add("lib-hasbar");
+    // The list shrinks to a short window only while the draft is open under it; beside the sidebar it keeps its rows.
+    if (state.bar && state.bar.mode === "draft") root.classList.add("lib-hasbar");
     var pane = document.getElementById("tab-library");
     if (pane) pane.classList.toggle("lib-secopen", !!state.bar);
     paintDirty();
@@ -5988,8 +6230,9 @@
     rememberAuthor(by);
     var body = { status: g("le-status") || null, seen_by: g("le-seen") || null, updated_by: by,
       for_kind: madeFor.for_kind, for_category: madeFor.for_category, for_name: madeFor.for_name,
-      knowledge: knowledgeValue(g("le-knowledge"), g("le-kbnote")), kb_note: g("le-kbnote") || null,
       project: g("le-project") || null };
+    // The Knowledge Base fields left the Details form (Sam, 2026-12-13): a form without them leaves the record's as they are.
+    if (document.getElementById("le-knowledge")) { body.knowledge = knowledgeValue(g("le-knowledge"), g("le-kbnote")); body.kb_note = g("le-kbnote") || null; }
     // Made by (item 9) when the form shows it.
     if (document.getElementById("le-madeby")) body.made_by = g("le-madeby") || null;
     // A record with a link keeps it: the field is read-only, and Replace with a new version changes the file (S782).
@@ -6008,7 +6251,7 @@
     // by go through cpl_library_set_public() only when they changed.
     var inPlace = !!document.querySelector('form.lib-detform[data-editform="' + id + '"]');
     var kw = inPlace && state.kw && state.kw.id === id ? state.kw.list.slice() : null;
-    var kwChanged = !!kw && kw.join("\u0001") !== topicsOf(r).join("\u0001");
+    var kwChanged = !!kw && kw.join("\u0001") !== tagSort(topicsOf(r)).join("\u0001");
     var fieldsChanged = !inPlace || Array.prototype.some.call(document.querySelectorAll('form.lib-detform input:not(#le-by):not(#le-kwadd),form.lib-detform select'), function (n) {
       if (n.readOnly) return false;
       return n.type === "checkbox" ? n.checked !== n.defaultChecked : n.tagName === "SELECT" ? !(n.options[n.selectedIndex] || {}).defaultSelected : n.value !== n.defaultValue;
@@ -6178,7 +6421,7 @@
     } catch (e) { fallback(); }
   }
 
-  function focusBar() { var t = document.getElementById("lib-bar-t"); if (t) { try { t.focus({ preventScroll: true }); } catch (e) { t.focus(); } } }
+  function focusBar() { var t = (state.bar && state.bar.mode === "draft" && document.getElementById("lib-draftsec-t")) || document.getElementById("lib-bar-t"); if (t) { try { t.focus({ preventScroll: true }); } catch (e) { t.focus(); } } }
   var painted = { form: false, formFor: null, edit: null };
   var wired = false;
   function wire(root) {
@@ -6243,6 +6486,9 @@
       var tb = e.target.getAttribute && e.target.getAttribute("data-tplbox");
       if (tb) { var tw = document.getElementById(tb + "-tpluse-w"); if (tw) { tw.hidden = !e.target.checked; if (e.target.checked) { var tu = document.getElementById(tb + "-tpluse"); if (tu) tu.focus(); } } }
       if (e.target.closest && e.target.closest("form.lib-detform") && e.target.id !== "le-by" && e.target.id !== "le-kwadd") paintDirty();
+      // Include a quiz and Keep the document's words as written, kept for the visit so a repaint shows them as ticked.
+      var rf0 = e.target.getAttribute && e.target.getAttribute("data-reqflag");
+      if (rf0) { var rr0 = byId(rf0); if (rr0) state.reqFlags[rf0] = flagsFor(rr0); return; }
       if (e.target.id === "le-knowledge") {
         var kbRow = document.getElementById("le-kbnote-row"), kbIn = document.getElementById("le-kbnote");
         if (kbRow) kbRow.hidden = e.target.value !== "yes" && !(kbIn && kbIn.value);
@@ -6357,6 +6603,7 @@
       var b = e.target.closest ? e.target.closest("button") : null;
       if (!b || !root.contains(b)) return;
       var v;
+      if ((v = b.getAttribute("data-askchip"))) { askChip(b); return; }
       if ((v = b.getAttribute("data-baropen"))) {
         if (state.view === "list") openInList(v); else openBar(v, "view");
         say(""); render(); showBar();
@@ -6533,6 +6780,20 @@
     });
     window.addEventListener("resize", fitList);
     window.addEventListener("resize", placeBars);
+    window.addEventListener("resize", paintSideW);
+    // The open piece's sidebar resizes from its inner (left) edge, so a drag to the left widens it.
+    root.addEventListener("pointerdown", function (e) {
+      var g = e.target.closest ? e.target.closest("[data-sidegrip]") : null;
+      if (!g || (e.button !== undefined && e.button !== 0)) return;
+      e.preventDefault();
+      var side = document.getElementById("lib-bar"), startX = e.clientX;
+      var startW = (side && side.getBoundingClientRect().width) || sideNow();
+      try { g.setPointerCapture(e.pointerId); } catch (err) { /* an older engine */ }
+      var move = function (ev) { setSideW(startW - (ev.clientX - startX)); };
+      var up = function () { document.removeEventListener("pointermove", move); ["pointerup", "pointercancel"].forEach(function (t) { document.removeEventListener(t, up); }); };
+      document.addEventListener("pointermove", move);
+      ["pointerup", "pointercancel"].forEach(function (t) { document.addEventListener(t, up); });
+    });
     // The bar resizes from its top edge: drag it, or focus it and use the arrow keys (Home returns it to half the
     // window). Escape closes the taller bar first, then the bar.
     root.addEventListener("pointerdown", function (e) {
@@ -6547,7 +6808,16 @@
       ["pointerup", "pointercancel"].forEach(function (t) { document.addEventListener(t, up); });
     });
     root.addEventListener("keydown", function (e) {
-      if (e.target && e.target.id === "le-kwadd" && e.key === "Enter") { e.preventDefault(); kwAdd(e.target); return; }
+      // Enter or a comma adds what is typed in the tag box as a tag.
+      if (e.target && e.target.id === "le-kwadd" && (e.key === "Enter" || e.key === ",")) { e.preventDefault(); kwAdd(e.target); return; }
+      var sg = e.target.closest ? e.target.closest("[data-sidegrip]") : null;
+      if (sg) {
+        if (e.key === "ArrowLeft") setSideW(sideNow() + SIDE_STEP);
+        else if (e.key === "ArrowRight") setSideW(sideNow() - SIDE_STEP);
+        else if (e.key === "Home") setSideW(null);
+        else return;
+        e.preventDefault(); return;
+      }
       var g = e.target.closest ? e.target.closest("[data-bargrip]") : null;
       if (g) {
         var now = state.barH || Math.round((window.innerHeight || 800) * 0.5);
@@ -6671,6 +6941,7 @@
     _sourcesText: sourcesText,
     _ensureSierraBar: ensureSierraBar,
     _newestDraft: newestDraft, _certLine: certLine, _withCertLine: withCertLine, _otherKeywords: otherKeywords, _kwBoxMax: function () { return KW_BOX_MAX; },
+    _sideClamp: sideClamp, _previewDoc: previewDoc,
     _pageLink: pageLink, _safeWords: SAFE_WORDS, _copyToast: COPY_TOAST, _teamNote: TEAM_NOTE, _shareNote: SHARE_NOTE,
     _replaceConfigUrl: REPLACE_CONFIG_URL, _currentVersion: currentVersion,
     _hero: { show: heroShow, stop: heroStop, state: hero, frame: HERO_FRAME, css: HERO_CSS, caption: storyCaption, parse: parseStories }, _tipFor: tipFor
