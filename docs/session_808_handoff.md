@@ -167,3 +167,78 @@ workflow's. #4726 stays a draft by decision. The vault note is CPLBrain #1007. B
 No PR subscription, check-in or artifact watch was taken, so none is held. The queue lock is released at the end.
 
 Mode: single (4 programs ready to read, floor 25; one outline reread due and declined as offered; no lane at 25). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model cost not measured + $0 paid reads; 07:12-07:55 UTC. Collected: 0/0 rows; outline rows 0 (92 Shasta courses read, not loaded). Substantive PRs merged: 0. Waiting on COBIx: #4770 @ 8919ef20. Hunt rows added: 1 (3 updated).
+
+### The 08:12Z firing (12:12 AM PT, Dec 14)
+
+One session, no worker agents. Queue lock `S808n 2026-12-14T08:12Z`. No session was live: the 07:12Z firing had released
+the lock, and the PR updates in the half hour before were its push and COBIx's review. The dashboard had a good run on
+Dec 14 UTC (49208018566), so none was dispatched. `main`'s JS tests were green at `9b71789a`.
+
+**Open PRs, each disposed of.**
+- **#4770 (the new-only reread), merged at `fad4c1bc`.** COBIx's Blockers on `8919ef20`: a new-only read would have made
+  the Commons *Course outcomes* card drop every course it did not ask again (Shasta 775 to 92). Fixed on `e2e12461`:
+  `building_outcomes` counts a read whose head carries `new_only` beside its key's newest whole read, a course both
+  hold counts once, and a later whole reread still supersedes both. The other readers of `read_*.json` add across
+  reads. COBIx's No blockers on `e2e12461` came at 08:25Z and the merge workflow merged it.
+- **#4771 (the 07:12Z night section), merged.** Its `fast` job failed on American spelling (one word in the section);
+  fixed in one commit.
+- **#4743 (S805's checkpoint).** The merge workflow kept merging `main` in, and each merge left the docs index and the
+  session spend file behind. Both were rebuilt on the branch (`dab269de`); its `test` was running at the close. If a
+  later merge of `main` turns it red again, the next firing runs `python3 kb/_build_docs_index.py` and
+  `python3 kb/_build_spend_daily.py --sessions-only` on the branch and pushes once.
+- **#4726 (the sibling-page split)** stays a draft by decision; its pointer is `hunt-programs-job4-item4-shared-pages`.
+
+**Course outlines: Shasta College is live (#4772).** The read from run 49236150006 moved to `claude/slo-shasta-s808n`,
+off `main`. The standing test passed 28 of 28 after its partial-reread fixture was pinned to Shasta's first two-part
+read (it copies Shasta's filed files and needs a part 2). Load 49250758268 posted 184 rows and inserted 184 (92 SLO, 92
+objective), kept 0, skipped 0, ids 147692 to 147875. Live SELECT at 09:09Z: 867 SLO rows on 867 courses and 866
+objective rows for Shasta College (775 and 774 at 09:06Z), 135,220 rows in `course_outcomes` (135,036 before). The
+receipt carries the SELECT and the undo line. No second full read was sent tonight: Allan Hancock (67), Cuesta (4) and
+City College of San Francisco (3) are on `hunt-courses-new-only-rereads-three-hosts-s808n`, one host a night.
+
+**Programs (tail mode).** `python3 scripts/programs_ready_to_read.py` printed 4 ready to read (census of 2026-12-14
+07:17Z; floor 25), 30 more waiting on a reader change. No paid read was sent. This was Monday's first firing in
+Pacific time, so the five colleges the lane named took a free capture each (`extract=0`), all whole reads of the
+2026-27 catalog:
+
+| College | Run | Pages answered | Kept | Listed |
+|---|---|---|---|---|
+| Taft | 49243925673 | 170 of 170 | 66 | 1, its page and coverage unchanged |
+| Merced | 49243934853 | 188 of 191 listed | 163 | 7 with higher coverage on unchanged pages; 2 held |
+| Lemoore | 49243943559 | 77 of 77 | 70 | 1: 43533 takes its own page (1.0, was 0.667 on another program's page) |
+| Feather River | 49243953931 | 81 of 81 | 50 | none |
+| San Joaquin Delta | 49243963204 | 247 of 247 | 225 | 4 at coverage 0; 33018 on a page not found before; 3 held |
+
+Tail mode sends no keep-better reread, so no listed program was read. Delta 33018 reaches the next harvest gap
+census. The five `claude/s808n-capture-*` branches hold `capture_preview.json` alone and are not to be landed.
+
+**Steps 6, 7 and 9, read at 08:26Z.** No Exhibits-tab rule and no re-analysis request is open. The Library holds four
+rows with status `requested`, each with a draft marked ready. Module 3.1's instructions were saved at 22:36Z Dec 13,
+after its draft of Dec 12; S807 built the pieces they name with Sam (#4761: the quiz, the contents anchors). Whether a
+new draft is still owed: outcome not recorded. No piece was drafted tonight.
+
+### Hunt rows, the 08:12Z firing
+
+| Row | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-courses-shasta-new-only-read-unlanded-s808n` (dropped) | the 92 courses are live | | |
+| `hunt-courses-new-only-rereads-three-hosts-s808n` (new) | Allan Hancock, Cuesta and City College of San Francisco: new-only rereads due, one a night | The CPL queue | Dec 15 |
+| `hunt-courses-new-only-empty-part-no-file-s808n` (new) | COBIx's two follow-ups on #4770: an empty part files nothing; outcomes summed per slice | Sky (Courses) | Dec 17 |
+| `hunt-programs-lemoore-43533-reads-networking-page-s808n` (new) | Lemoore 43533's live row was read from another program's page | Sky (Programs) | Dec 15 |
+| `hunt-programs-rotation-captures-merritt-columbia-s803n` (updated) | Monday's five captures; the next five on Thursday Dec 17 | The CPL queue | Dec 17 |
+| `hunt-courses-reread-repeats-loaded-read` (updated) | #4770 merged; the wanted list still leaves out courses no program record names | Sky (Courses) | Dec 15 |
+
+### Memory, for the next checkpoint's migration
+
+`m-shasta-new-only-outline-load-s808n`: "2026-12-14, #4772: Shasta College's new-only outline reread is live. Load 49250758268 inserted 184 rows (92 SLO, 92 objective, ids 147692 to 147875); live SELECT at 09:09Z: 867 SLO and 866 objective rows, 135,220 in course_outcomes."
+`p-fixture-copies-live-read-files-s808n`: "A test fixture that copies a college's filed read files breaks when a new read lands beside them. The standing test's partial-reread fixture is pinned to Shasta's first two-part read (#4772). Run the standing test on the load branch before writing .load."
+`f-new-only-read-adds-on-the-outcomes-card-s808n`: "COBIx on #4770: a read that holds part of a college must add to the whole read on every 'newest read wins' consumer. building_outcomes was the only one; it now counts a new_only read beside the newest whole read."
+
+### Open at the close, and what is held (08:12Z firing)
+
+#4772 (Shasta's load, low-risk, ready) and this section's PR are the merge workflow's. #4743's `test` was running.
+Nothing waits on COBIx. No PR subscription, check-in or artifact watch was taken, so none is held. Branches with no PR,
+by design: the five `claude/s808n-capture-*` branches (previews, evidence only), `claude/slo-shasta` (superseded by
+`claude/slo-shasta-s808n`) and `claude/slo-ccsf-reindex-s808n`. The queue lock is released at the end.
+
+Mode: single (4 programs ready to read, floor 25; no lane at 25; one outline load due and landed). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model cost not measured + $0 paid reads; 08:12-09:25 UTC. Collected: 184/0 rows; outline rows 184. Substantive PRs merged: 1 (#4770). Waiting on COBIx: none. Hunt rows added: 3 (2 updated, 1 dropped).
