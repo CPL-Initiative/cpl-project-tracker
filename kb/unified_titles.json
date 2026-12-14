@@ -65033,5 +65033,829 @@
     "classified_by": "curator (CER unclassified-triage)",
     "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
     "reviewed_by": "cer-procedure-high-school-rop@bot"
+  },
+  "Adult Nursing Laboratory Military CPL": {
+    "unified_title": "Adult Nursing Laboratory",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Adult Nursing Military": {
+    "unified_title": "Adult Nursing",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "CJ G064N": {
+    "unified_title": "Police Academy: Regular Basic Course",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "COMM C1000: Public Speaking - Credit by Exam (ACE CR)": {
+    "unified_title": "Public Speaking",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "COSM G021N": {
+    "unified_title": "Cosmetology 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "COSM G022N": {
+    "unified_title": "Cosmetology 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "COSM G023N": {
+    "unified_title": "Cosmetology 3",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "COSM G024N": {
+    "unified_title": "Cosmetology 4",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "California Department of Insurance Variable Life and Annuity": {
+    "unified_title": "California Variable Life and Variable Annuity Authority",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - (O.S.H.A.) Safety Standards: Construction & Industry": {
+    "unified_title": "OSHA Safety Standards: Construction and Industry",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Advance Layout And Procedures": {
+    "unified_title": "Layout and Procedures Advanced",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Advanced Programmable Controllers": {
+    "unified_title": "Programmable Controllers Advanced",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Air Conditioning And Refrigeration Principles And Practices-First Semester": {
+    "unified_title": "Air Conditioning and Refrigeration Principles and Practices 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Air Conditioning and Refrigeration Principles - Second Semester": {
+    "unified_title": "Air Conditioning and Refrigeration Principles 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Air Conditioning and Refrigeration Principles and Practices - Third Semester": {
+    "unified_title": "Air Conditioning and Refrigeration Principles and Practices 3",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Backflow Prevention Devices": {
+    "unified_title": "Backflow Prevention Devices",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Blueprint Reading And Estimating I": {
+    "unified_title": "Blueprint Reading and Estimating 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Blueprint Reading II": {
+    "unified_title": "Blueprint Reading 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Cadd For Sustainable Landscape Design bldgctq": {
+    "unified_title": "CADD for Sustainable Landscape Design",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Cadd Laboratory": {
+    "unified_title": "CADD Laboratory",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Construction I": {
+    "unified_title": "Construction 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Construction II": {
+    "unified_title": "Construction 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Construction Ia": {
+    "unified_title": "Construction 1A",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Construction Ib": {
+    "unified_title": "Construction 1B",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Construction Ic": {
+    "unified_title": "Construction 1C",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Contract's License Law": {
+    "unified_title": "Contractor's License Law",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Directed Study - Welding Gas And Electric": {
+    "unified_title": "Directed Study: Welding Gas and Electric",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Directed Study, Electrical Construction And Maintenance(Lab)": {
+    "unified_title": "Directed Study: Electrical Construction and Maintenance Lab",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Directed Study,Electrical Construction And Maintenance (Lab)": {
+    "unified_title": "Directed Study: Electrical Construction and Maintenance Lab",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Directed Study-Plumbing": {
+    "unified_title": "Directed Study: Plumbing",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Drivers License Preparation (Class \"B\")": {
+    "unified_title": "Driver's License Preparation (Class B)",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Energy Auditor - Residential": {
+    "unified_title": "Energy Auditor: Residential",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Energy Auditor - Residential Practices": {
+    "unified_title": "Energy Auditor: Residential Practices",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Flux Cored Arc Welding": {
+    "unified_title": "Flux Cored Arc Welding",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Gis Metropolitan Access Planning Systems I": {
+    "unified_title": "GIS Metropolitan Access Planning Systems 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Heating And Air Conditioning I": {
+    "unified_title": "Heating and Air Conditioning 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Heating And Air Conditioning II": {
+    "unified_title": "Heating and Air Conditioning 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Home Theater & Commercial Audio, Video Installation Theory": {
+    "unified_title": "Home Theater and Commercial Audio/Video Installation Theory and Practice",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Industrial Control Systems Practices A": {
+    "unified_title": "Industrial Control Systems Practices A",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Industrial Control Systems Practices B": {
+    "unified_title": "Industrial Control Systems Practices B",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Industrial Control Systems Practices C": {
+    "unified_title": "Industrial Control Systems Practices C",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Inspection-Public Works": {
+    "unified_title": "Inspection: Public Works",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Installation and Plumbing Fixtures": {
+    "unified_title": "Installation and Plumbing Fixtures",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Introduction To Supply Water Technology": {
+    "unified_title": "Introduction to Supply Water Technology",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Journeyman Electrican Exam Preparation": {
+    "unified_title": "Journeyman Electrician Exam Preparation",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Materials Of Construction": {
+    "unified_title": "Materials of Construction",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Mechanical Code I -Hvacr": {
+    "unified_title": "Mechanical Code 1: HVACR",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - North American Technician Excellence (Nate)-Air Conditioning Specialist Certification Preparation": {
+    "unified_title": "NATE Air Conditioning Specialist Certification Preparation",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - O.S.H.A. Based Safety Standards: Construction & Industry": {
+    "unified_title": "OSHA-Based Safety Standards: Construction and Industry",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Plumbing Code I - Buildings": {
+    "unified_title": "Plumbing Code 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Pre-Employment -Applied Trades Calculations And Measurements": {
+    "unified_title": "Applied Trades Calculations and Measurements",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Refrigerant Management - Epa Section 608": {
+    "unified_title": "Refrigerant Management (EPA Section 608)",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Residential Electric Wiring": {
+    "unified_title": "Residential Electric Wiring",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Residential Planning": {
+    "unified_title": "Residential Planning",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Residential Wiring And Practices": {
+    "unified_title": "Residential Wiring and Practices",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Security And Fire Alarm Technician Certification": {
+    "unified_title": "Security and Fire Alarm Technician Certification",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Servicing I": {
+    "unified_title": "Refrigeration Servicing Procedures 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T17:36:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Servicing II": {
+    "unified_title": "Refrigeration Servicing Procedures 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T17:36:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Significant Changes Nec - National Electrical Code": {
+    "unified_title": "Significant Changes in the National Electrical Code (NEC)",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Small Wind Energy Systems Principles And Practices Econ": {
+    "unified_title": "Small Wind Energy Systems Principles and Practices",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Special Purposes Installation": {
+    "unified_title": "Special Purposes Installation",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Street Maintenance (Applied Calculations In Public Works)": {
+    "unified_title": "Street Maintenance (Applied Calculations in Public Works)",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Street Maintenance Vi": {
+    "unified_title": "Street Maintenance 6",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Street Maintenance Vii - Hazardous Materials Emergency Management": {
+    "unified_title": "Street Maintenance 7: Hazardous Materials Emergency Management",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - WELDING-GAS AND ELECTRIC IA": {
+    "unified_title": "Welding: Gas and Electric 1A",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - WELDING-GAS AND ELECTRIC IB": {
+    "unified_title": "Welding: Gas and Electric 1B",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Water And Wastewater Mathematics": {
+    "unified_title": "Water and Wastewater Mathematics",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Water Distribution I": {
+    "unified_title": "Water Distribution 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T17:38:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Water Distribution Ii": {
+    "unified_title": "Water Distribution 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T17:38:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Water Treatment Ii (Potable Water)": {
+    "unified_title": "Water Purification 2 (Potable Water)",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Weatherization-Energy Efficiency Practices": {
+    "unified_title": "Weatherization: Energy Efficiency Practices",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Welding Laboratory - Electric I": {
+    "unified_title": "Welding Laboratory: Electric 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Welding Laboratory - Electric II": {
+    "unified_title": "Welding Laboratory: Electric 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Welding Laboratory - Electric III": {
+    "unified_title": "Welding Laboratory: Electric 3",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Welding Related Technical Instructions I": {
+    "unified_title": "Welding Related Technical Instruction 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam - Working Drawing II": {
+    "unified_title": "Working Drawing 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam-- CFPL ABT 131": {
+    "unified_title": "Agricultural Practices for Food Safety",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Credit by Exam-- CFPL ABT 134": {
+    "unified_title": "Environment Effects on Food Borne Pathogens",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "ESOL 505 Advanced Reading and Writing for College Preparation": {
+    "unified_title": "Reading and Writing for College Preparation Advanced",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "FINRA Series 63 – Uniform Securities State Law Examination": {
+    "unified_title": "Uniform Securities Agent State Law Examination (Series 63)",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "GD&T Measurement Machine Technology": {
+    "unified_title": "Geometric Dimensioning and Tolerancing (GD&T) Measurement",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "HS Credit by Exam - Basic Food Preparation": {
+    "unified_title": "Basic Food Preparation",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "HS Credit by Exam - Beginning Graphic Design": {
+    "unified_title": "Graphic Design 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "HS Credit by Exam - Digital Photography": {
+    "unified_title": "Digital Photography",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "HS Credit by Exam - Fire Protection Organization": {
+    "unified_title": "Fire Protection Organization",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "HS Credit by Exam - Fundamental of Financial Investment": {
+    "unified_title": "Fundamentals of Financial Investing",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "HS Credit by Exam - Intermediate Food Preparation": {
+    "unified_title": "Food Preparation Intermediate",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "HS Credit by Exam - Introduction to Adobe Photoshop": {
+    "unified_title": "Introduction to Adobe Photoshop",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "HS Credit by Exam - Introduction to American Business": {
+    "unified_title": "Introduction to Business",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "HS Credit by Exam - Introduction to Cisco Networks (Cisco": {
+    "unified_title": "Introduction to Cisco Networks",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "HS Credit by Exam - Introduction to Computer Hardware and Software (A+)": {
+    "unified_title": "Introduction to Computer Hardware and Software",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "HS Credit by Exam - Introduction to Engineering": {
+    "unified_title": "Introduction to Engineering",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "HS Credit by Exam - Principles of Marketing": {
+    "unified_title": "Marketing Principles",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Human Anatomy & Physiology I": {
+    "unified_title": "Human Anatomy and Physiology 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Hyundai Express Technician": {
+    "unified_title": "Hyundai Express Technician",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T17:39:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Industry Training Evidence for ENGR 50": {
+    "unified_title": "Introduction to Electronic Systems and Measurements",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Industry Training Evidence for VWT 45": {
+    "unified_title": "Food and Wine Pairing",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "KIA University Certification Service Technician Maintenance": {
+    "unified_title": "Kia Elite Certification: Maintenance Technician",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T17:39:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Lighting for Photography": {
+    "unified_title": "Photographic Lighting",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Linux Operating System and Apache Web Server - CompTIA": {
+    "unified_title": "CompTIA Linux+",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "OSHA Hazardous Waste Operations 40-hour": {
+    "unified_title": "Hazardous Waste Operations and Emergency Response (HAZWOPER)",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Residential Construction Framing": {
+    "unified_title": "Residential Framing",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "WST 235 Advanced Water Treatment Operator - CA-NV American Waterworks Association Advanced Water Treatment Operator Grade III Level Certification": {
+    "unified_title": "Advanced Water Treatment Operator (AWT3)",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-14",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-14T16:35:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
   }
 }

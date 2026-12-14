@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-14T19:01:46Z",
+ "written_at": "2026-12-14T19:21:51Z",
  "rows": [
   {
    "key": "requirements",
@@ -90,9 +90,9 @@
    "status_file": "kb/status/exhibit.json",
    "pair": [
     {
-     "n": 3256,
+     "n": 3359,
      "of": 6258,
-     "words": "titles carry a review stamp, counting 166 titles MAP carries with no entry yet; 3,045 credentials, 2,697 of 3,451 records stamped",
+     "words": "titles carry a review stamp, counting 63 titles MAP carries with no entry yet; 3,126 credentials, 2,778 of 3,532 records stamped",
      "open": "#exhibits/list"
     }
    ],
@@ -152,23 +152,23 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-14T00:59:49Z",
+    "at": "2026-12-14T19:13:54Z",
     "every_hours": 24
    },
    "facts": {
-    "titles": 6092,
-    "backlog": 166,
-    "stamped": 3256,
-    "person": 1465,
+    "titles": 6195,
+    "backlog": 63,
+    "stamped": 3359,
+    "person": 1568,
     "cohort": 1791,
-    "credentials": 3045,
-    "confirmed": 1465,
-    "records": 3451,
-    "records_stamped": 2697,
+    "credentials": 3126,
+    "confirmed": 1568,
+    "records": 3532,
+    "records_stamped": 2778,
     "saved_at": "2026-12-13T23:13:29Z",
-    "fold_at": "2026-12-14T00:59:49Z",
+    "fold_at": "2026-12-14T19:13:54Z",
     "map_titles": 5884,
-    "unclassified": 166,
+    "unclassified": 63,
     "left_map": 374,
     "below_80": 1071,
     "below_60": 217,
@@ -263,7 +263,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-14T01:07:31+00:00",
+    "at": "2026-12-14T19:19:15+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -355,7 +355,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-14T01:10:40Z",
+    "at": "2026-12-04T06:33:26Z",
     "every_hours": null
    },
    "facts": {
@@ -481,7 +481,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-14T00:59:46Z",
+    "at": "2026-12-14T19:13:51Z",
     "every_hours": 24
    },
    "facts": {
@@ -1130,7 +1130,7 @@
   "at": "2026-12-14T01:08:25Z"
  },
  "credential_list": {
-  "of": 3045,
+  "of": 3126,
   "credit": 1576,
   "one": 1228,
   "two5": 252,
@@ -1138,7 +1138,7 @@
   "eleven": 40,
   "max": 32,
   "lines": 4228,
-  "at": "2026-12-14T01:01:20+00:00",
+  "at": "2026-12-14T19:15:08+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {
