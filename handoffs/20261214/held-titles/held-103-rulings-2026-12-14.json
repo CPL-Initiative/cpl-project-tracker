@@ -1,0 +1,1573 @@
+{
+ "generated": "2026-12-14",
+ "source_held_list": "kb/exhibits_review.json written 2026-12-14T01:08:23Z",
+ "count": 103,
+ "rows": [
+  {
+   "n": 1,
+   "key": "_UNCLASSIFIED::COMM C1000: Public Speaking - Credit by Exam (ACE CR)",
+   "field": "unified_title_assignment",
+   "value": "Public Speaking",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Moreno Valley College",
+    "Norco College",
+    "Riverside City College"
+   ],
+   "aliases": [
+    "Introduction to Public Speaking"
+   ],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 2,
+   "key": "_UNCLASSIFIED::Adult Nursing Laboratory Military CPL",
+   "field": "unified_title_assignment",
+   "value": "Adult Nursing Laboratory",
+   "issuer": "American Council on Education (ACE)",
+   "colleges": [
+    "Southwestern College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 3,
+   "key": "_UNCLASSIFIED::Adult Nursing Military",
+   "field": "unified_title_assignment",
+   "value": "Adult Nursing",
+   "issuer": "American Council on Education (ACE)",
+   "colleges": [
+    "Southwestern College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 4,
+   "key": "_UNCLASSIFIED::California Department of Insurance Variable Life and Annuity",
+   "field": "unified_title_assignment",
+   "value": "California Variable Life and Variable Annuity Authority",
+   "issuer": "California Department of Insurance (CDI)",
+   "colleges": [
+    "Los Angeles Pierce College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 5,
+   "key": "_UNCLASSIFIED::CJ G064N",
+   "field": "unified_title_assignment",
+   "value": "Police Academy: Regular Basic Course",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Golden West College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 6,
+   "key": "_UNCLASSIFIED::COSM G021N",
+   "field": "unified_title_assignment",
+   "value": "Cosmetology 1",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Golden West College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 7,
+   "key": "_UNCLASSIFIED::COSM G022N",
+   "field": "unified_title_assignment",
+   "value": "Cosmetology 2",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Golden West College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 8,
+   "key": "_UNCLASSIFIED::COSM G023N",
+   "field": "unified_title_assignment",
+   "value": "Cosmetology 3",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Golden West College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 9,
+   "key": "_UNCLASSIFIED::COSM G024N",
+   "field": "unified_title_assignment",
+   "value": "Cosmetology 4",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Golden West College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 10,
+   "key": "_UNCLASSIFIED::Credit by Exam - (O.S.H.A.) Safety Standards: Construction & Industry",
+   "field": "unified_title_assignment",
+   "value": "OSHA Safety Standards: Construction and Industry",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 11,
+   "key": "_UNCLASSIFIED::Credit by Exam - Advance Layout And Procedures",
+   "field": "unified_title_assignment",
+   "value": "Layout and Procedures Advanced",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 12,
+   "key": "_UNCLASSIFIED::Credit by Exam - Advanced Programmable Controllers",
+   "field": "unified_title_assignment",
+   "value": "Programmable Controllers Advanced",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 13,
+   "key": "_UNCLASSIFIED::Credit by Exam - Air Conditioning and Refrigeration Principles - Second Semester",
+   "field": "unified_title_assignment",
+   "value": "Air Conditioning and Refrigeration Principles 2",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 14,
+   "key": "_UNCLASSIFIED::Credit by Exam - Air Conditioning and Refrigeration Principles and Practices - Third Semester",
+   "field": "unified_title_assignment",
+   "value": "Air Conditioning and Refrigeration Principles and Practices 3",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 15,
+   "key": "_UNCLASSIFIED::Credit by Exam - Air Conditioning And Refrigeration Principles And Practices-First Semester",
+   "field": "unified_title_assignment",
+   "value": "Air Conditioning and Refrigeration Principles and Practices 1",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 16,
+   "key": "_UNCLASSIFIED::Credit by Exam - Backflow Prevention Devices",
+   "field": "unified_title_assignment",
+   "value": "Backflow Prevention Devices",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 17,
+   "key": "_UNCLASSIFIED::Credit by Exam - Blueprint Reading And Estimating I",
+   "field": "unified_title_assignment",
+   "value": "Blueprint Reading and Estimating 1",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 18,
+   "key": "_UNCLASSIFIED::Credit by Exam - Blueprint Reading II",
+   "field": "unified_title_assignment",
+   "value": "Blueprint Reading 2",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 19,
+   "key": "_UNCLASSIFIED::Credit by Exam - Cadd For Sustainable Landscape Design bldgctq",
+   "field": "unified_title_assignment",
+   "value": "CADD for Sustainable Landscape Design",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 20,
+   "key": "_UNCLASSIFIED::Credit by Exam - Cadd Laboratory",
+   "field": "unified_title_assignment",
+   "value": "CADD Laboratory",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 21,
+   "key": "_UNCLASSIFIED::Credit by Exam - Construction I",
+   "field": "unified_title_assignment",
+   "value": "Construction 1",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 22,
+   "key": "_UNCLASSIFIED::Credit by Exam - Construction Ia",
+   "field": "unified_title_assignment",
+   "value": "Construction 1A",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 23,
+   "key": "_UNCLASSIFIED::Credit by Exam - Construction Ib",
+   "field": "unified_title_assignment",
+   "value": "Construction 1B",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 24,
+   "key": "_UNCLASSIFIED::Credit by Exam - Construction Ic",
+   "field": "unified_title_assignment",
+   "value": "Construction 1C",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 25,
+   "key": "_UNCLASSIFIED::Credit by Exam - Construction II",
+   "field": "unified_title_assignment",
+   "value": "Construction 2",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 26,
+   "key": "_UNCLASSIFIED::Credit by Exam - Contract's License Law",
+   "field": "unified_title_assignment",
+   "value": "Contractor's License Law",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 27,
+   "key": "_UNCLASSIFIED::Credit by Exam - Directed Study - Welding Gas And Electric",
+   "field": "unified_title_assignment",
+   "value": "Directed Study: Welding Gas and Electric",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 28,
+   "key": "_UNCLASSIFIED::Credit by Exam - Directed Study, Electrical Construction And Maintenance(Lab)",
+   "field": "unified_title_assignment",
+   "value": "Directed Study: Electrical Construction and Maintenance Lab",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 29,
+   "key": "_UNCLASSIFIED::Credit by Exam - Directed Study,Electrical Construction And Maintenance (Lab)",
+   "field": "unified_title_assignment",
+   "value": "Directed Study: Electrical Construction and Maintenance Lab",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 30,
+   "key": "_UNCLASSIFIED::Credit by Exam - Directed Study-Plumbing",
+   "field": "unified_title_assignment",
+   "value": "Directed Study: Plumbing",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 31,
+   "key": "_UNCLASSIFIED::Credit by Exam - Drivers License Preparation (Class \"B\")",
+   "field": "unified_title_assignment",
+   "value": "Driver's License Preparation (Class B)",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 32,
+   "key": "_UNCLASSIFIED::Credit by Exam - Energy Auditor - Residential",
+   "field": "unified_title_assignment",
+   "value": "Energy Auditor: Residential",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 33,
+   "key": "_UNCLASSIFIED::Credit by Exam - Energy Auditor - Residential Practices",
+   "field": "unified_title_assignment",
+   "value": "Energy Auditor: Residential Practices",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 34,
+   "key": "_UNCLASSIFIED::Credit by Exam - Flux Cored Arc Welding",
+   "field": "unified_title_assignment",
+   "value": "Flux Cored Arc Welding",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 35,
+   "key": "_UNCLASSIFIED::Credit by Exam - Gis Metropolitan Access Planning Systems I",
+   "field": "unified_title_assignment",
+   "value": "GIS Metropolitan Access Planning Systems 1",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 36,
+   "key": "_UNCLASSIFIED::Credit by Exam - Heating And Air Conditioning I",
+   "field": "unified_title_assignment",
+   "value": "Heating and Air Conditioning 1",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 37,
+   "key": "_UNCLASSIFIED::Credit by Exam - Heating And Air Conditioning II",
+   "field": "unified_title_assignment",
+   "value": "Heating and Air Conditioning 2",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 38,
+   "key": "_UNCLASSIFIED::Credit by Exam - Home Theater & Commercial Audio, Video Installation Theory",
+   "field": "unified_title_assignment",
+   "value": "Home Theater and Commercial Audio/Video Installation Theory and Practice",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 39,
+   "key": "_UNCLASSIFIED::Credit by Exam - Industrial Control Systems Practices A",
+   "field": "unified_title_assignment",
+   "value": "Industrial Control Systems Practices A",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 40,
+   "key": "_UNCLASSIFIED::Credit by Exam - Industrial Control Systems Practices B",
+   "field": "unified_title_assignment",
+   "value": "Industrial Control Systems Practices B",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 41,
+   "key": "_UNCLASSIFIED::Credit by Exam - Industrial Control Systems Practices C",
+   "field": "unified_title_assignment",
+   "value": "Industrial Control Systems Practices C",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 42,
+   "key": "_UNCLASSIFIED::Credit by Exam - Inspection-Public Works",
+   "field": "unified_title_assignment",
+   "value": "Inspection: Public Works",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 43,
+   "key": "_UNCLASSIFIED::Credit by Exam - Installation and Plumbing Fixtures",
+   "field": "unified_title_assignment",
+   "value": "Installation and Plumbing Fixtures",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 44,
+   "key": "_UNCLASSIFIED::Credit by Exam - Introduction To Supply Water Technology",
+   "field": "unified_title_assignment",
+   "value": "Introduction to Supply Water Technology",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 45,
+   "key": "_UNCLASSIFIED::Credit by Exam - Journeyman Electrican Exam Preparation",
+   "field": "unified_title_assignment",
+   "value": "Journeyman Electrician Exam Preparation",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 46,
+   "key": "_UNCLASSIFIED::Credit by Exam - Materials Of Construction",
+   "field": "unified_title_assignment",
+   "value": "Materials of Construction",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 47,
+   "key": "_UNCLASSIFIED::Credit by Exam - Mechanical Code I -Hvacr",
+   "field": "unified_title_assignment",
+   "value": "Mechanical Code 1: HVACR",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 48,
+   "key": "_UNCLASSIFIED::Credit by Exam - North American Technician Excellence (Nate)-Air Conditioning Specialist Certification Preparation",
+   "field": "unified_title_assignment",
+   "value": "NATE Air Conditioning Specialist Certification Preparation",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 49,
+   "key": "_UNCLASSIFIED::Credit by Exam - O.S.H.A. Based Safety Standards: Construction & Industry",
+   "field": "unified_title_assignment",
+   "value": "OSHA-Based Safety Standards: Construction and Industry",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 50,
+   "key": "_UNCLASSIFIED::Credit by Exam - Plumbing Code I - Buildings",
+   "field": "unified_title_assignment",
+   "value": "Plumbing Code 1",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 51,
+   "key": "_UNCLASSIFIED::Credit by Exam - Pre-Employment -Applied Trades Calculations And Measurements",
+   "field": "unified_title_assignment",
+   "value": "Applied Trades Calculations and Measurements",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 52,
+   "key": "_UNCLASSIFIED::Credit by Exam - Refrigerant Management - Epa Section 608",
+   "field": "unified_title_assignment",
+   "value": "Refrigerant Management (EPA Section 608)",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 53,
+   "key": "_UNCLASSIFIED::Credit by Exam - Residential Electric Wiring",
+   "field": "unified_title_assignment",
+   "value": "Residential Electric Wiring",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 54,
+   "key": "_UNCLASSIFIED::Credit by Exam - Residential Planning",
+   "field": "unified_title_assignment",
+   "value": "Residential Planning",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 55,
+   "key": "_UNCLASSIFIED::Credit by Exam - Residential Wiring And Practices",
+   "field": "unified_title_assignment",
+   "value": "Residential Wiring and Practices",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 56,
+   "key": "_UNCLASSIFIED::Credit by Exam - Security And Fire Alarm Technician Certification",
+   "field": "unified_title_assignment",
+   "value": "Security and Fire Alarm Technician Certification",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 57,
+   "key": "_UNCLASSIFIED::Credit by Exam - Servicing I",
+   "field": "unified_title_assignment",
+   "value": "Refrigeration Servicing Procedures 1",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [
+    "Servicing I",
+    "Servicing 1"
+   ],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T17:36:00Z",
+   "ruling": "keep",
+   "how": "one-at-a-time decision"
+  },
+  {
+   "n": 58,
+   "key": "_UNCLASSIFIED::Credit by Exam - Servicing II",
+   "field": "unified_title_assignment",
+   "value": "Refrigeration Servicing Procedures 2",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [
+    "Servicing II",
+    "Servicing 2"
+   ],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T17:36:00Z",
+   "ruling": "keep",
+   "how": "one-at-a-time decision"
+  },
+  {
+   "n": 59,
+   "key": "_UNCLASSIFIED::Credit by Exam - Significant Changes Nec - National Electrical Code",
+   "field": "unified_title_assignment",
+   "value": "Significant Changes in the National Electrical Code (NEC)",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 60,
+   "key": "_UNCLASSIFIED::Credit by Exam - Small Wind Energy Systems Principles And Practices Econ",
+   "field": "unified_title_assignment",
+   "value": "Small Wind Energy Systems Principles and Practices",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 61,
+   "key": "_UNCLASSIFIED::Credit by Exam - Special Purposes Installation",
+   "field": "unified_title_assignment",
+   "value": "Special Purposes Installation",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 62,
+   "key": "_UNCLASSIFIED::Credit by Exam - Street Maintenance (Applied Calculations In Public Works)",
+   "field": "unified_title_assignment",
+   "value": "Street Maintenance (Applied Calculations in Public Works)",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 63,
+   "key": "_UNCLASSIFIED::Credit by Exam - Street Maintenance Vi",
+   "field": "unified_title_assignment",
+   "value": "Street Maintenance 6",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 64,
+   "key": "_UNCLASSIFIED::Credit by Exam - Street Maintenance Vii - Hazardous Materials Emergency Management",
+   "field": "unified_title_assignment",
+   "value": "Street Maintenance 7: Hazardous Materials Emergency Management",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 65,
+   "key": "_UNCLASSIFIED::Credit by Exam - Water And Wastewater Mathematics",
+   "field": "unified_title_assignment",
+   "value": "Water and Wastewater Mathematics",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 66,
+   "key": "_UNCLASSIFIED::Credit by Exam - Water Distribution I",
+   "field": "unified_title_assignment",
+   "value": "Water Distribution 1",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [
+    "Modern Water Works I",
+    "Modern Water Works 1"
+   ],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T17:38:00Z",
+   "ruling": "keep",
+   "how": "one-at-a-time decision"
+  },
+  {
+   "n": 67,
+   "key": "_UNCLASSIFIED::Credit by Exam - Water Distribution Ii",
+   "field": "unified_title_assignment",
+   "value": "Water Distribution 2",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [
+    "Modern Water Works II",
+    "Modern Water Works 2"
+   ],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T17:38:00Z",
+   "ruling": "keep",
+   "how": "one-at-a-time decision"
+  },
+  {
+   "n": 68,
+   "key": "_UNCLASSIFIED::Credit by Exam - Water Treatment Ii (Potable Water)",
+   "field": "unified_title_assignment",
+   "value": "Water Purification 2 (Potable Water)",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 69,
+   "key": "_UNCLASSIFIED::Credit by Exam - Weatherization-Energy Efficiency Practices",
+   "field": "unified_title_assignment",
+   "value": "Weatherization: Energy Efficiency Practices",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 70,
+   "key": "_UNCLASSIFIED::Credit by Exam - Welding Laboratory - Electric I",
+   "field": "unified_title_assignment",
+   "value": "Welding Laboratory: Electric 1",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 71,
+   "key": "_UNCLASSIFIED::Credit by Exam - Welding Laboratory - Electric II",
+   "field": "unified_title_assignment",
+   "value": "Welding Laboratory: Electric 2",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 72,
+   "key": "_UNCLASSIFIED::Credit by Exam - Welding Laboratory - Electric III",
+   "field": "unified_title_assignment",
+   "value": "Welding Laboratory: Electric 3",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 73,
+   "key": "_UNCLASSIFIED::Credit by Exam - Welding Related Technical Instructions I",
+   "field": "unified_title_assignment",
+   "value": "Welding Related Technical Instruction 1",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 74,
+   "key": "_UNCLASSIFIED::Credit by Exam - WELDING-GAS AND ELECTRIC IA",
+   "field": "unified_title_assignment",
+   "value": "Welding: Gas and Electric 1A",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 75,
+   "key": "_UNCLASSIFIED::Credit by Exam - WELDING-GAS AND ELECTRIC IB",
+   "field": "unified_title_assignment",
+   "value": "Welding: Gas and Electric 1B",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 76,
+   "key": "_UNCLASSIFIED::Credit by Exam - Working Drawing II",
+   "field": "unified_title_assignment",
+   "value": "Working Drawing 2",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 77,
+   "key": "_UNCLASSIFIED::Credit by Exam-- CFPL ABT 131",
+   "field": "unified_title_assignment",
+   "value": "Agricultural Practices for Food Safety",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Hartnell College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 78,
+   "key": "_UNCLASSIFIED::Credit by Exam-- CFPL ABT 134",
+   "field": "unified_title_assignment",
+   "value": "Environment Effects on Food Borne Pathogens",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Hartnell College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 79,
+   "key": "_UNCLASSIFIED::ESOL 505 Advanced Reading and Writing for College Preparation",
+   "field": "unified_title_assignment",
+   "value": "Reading and Writing for College Preparation Advanced",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Woodland Community College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 80,
+   "key": "_UNCLASSIFIED::FINRA Series 63 \u2013 Uniform Securities State Law Examination",
+   "field": "unified_title_assignment",
+   "value": "Uniform Securities Agent State Law Examination (Series 63)",
+   "issuer": "North American Securities Administrators Association (NASAA)",
+   "colleges": [
+    "Los Angeles Pierce College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 81,
+   "key": "_UNCLASSIFIED::GD&T Measurement Machine Technology",
+   "field": "unified_title_assignment",
+   "value": "Geometric Dimensioning and Tolerancing (GD&T) Measurement",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "San Jose City College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 82,
+   "key": "_UNCLASSIFIED::HS Credit by Exam - Basic Food Preparation",
+   "field": "unified_title_assignment",
+   "value": "Basic Food Preparation",
+   "issuer": "Local High School",
+   "colleges": [
+    "Mission College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 83,
+   "key": "_UNCLASSIFIED::HS Credit by Exam - Beginning Graphic Design",
+   "field": "unified_title_assignment",
+   "value": "Graphic Design 1",
+   "issuer": "Local High School",
+   "colleges": [
+    "Mission College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 84,
+   "key": "_UNCLASSIFIED::HS Credit by Exam - Digital Photography",
+   "field": "unified_title_assignment",
+   "value": "Digital Photography",
+   "issuer": "Local High School",
+   "colleges": [
+    "Mission College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 85,
+   "key": "_UNCLASSIFIED::HS Credit by Exam - Fire Protection Organization",
+   "field": "unified_title_assignment",
+   "value": "Fire Protection Organization",
+   "issuer": "Local High School",
+   "colleges": [
+    "Mission College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 86,
+   "key": "_UNCLASSIFIED::HS Credit by Exam - Fundamental of Financial Investment",
+   "field": "unified_title_assignment",
+   "value": "Fundamentals of Financial Investing",
+   "issuer": "Local High School",
+   "colleges": [
+    "Mission College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 87,
+   "key": "_UNCLASSIFIED::HS Credit by Exam - Intermediate Food Preparation",
+   "field": "unified_title_assignment",
+   "value": "Food Preparation Intermediate",
+   "issuer": "Local High School",
+   "colleges": [
+    "Mission College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 88,
+   "key": "_UNCLASSIFIED::HS Credit by Exam - Introduction to Adobe Photoshop",
+   "field": "unified_title_assignment",
+   "value": "Introduction to Adobe Photoshop",
+   "issuer": "Local High School",
+   "colleges": [
+    "Mission College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 89,
+   "key": "_UNCLASSIFIED::HS Credit by Exam - Introduction to American Business",
+   "field": "unified_title_assignment",
+   "value": "Introduction to Business",
+   "issuer": "Local High School",
+   "colleges": [
+    "Mission College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 90,
+   "key": "_UNCLASSIFIED::HS Credit by Exam - Introduction to Cisco Networks (Cisco",
+   "field": "unified_title_assignment",
+   "value": "Introduction to Cisco Networks",
+   "issuer": "Local High School",
+   "colleges": [
+    "Mission College"
+   ],
+   "aliases": [
+    "Introduction to Cisco Networks (Cisco)"
+   ],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 91,
+   "key": "_UNCLASSIFIED::HS Credit by Exam - Introduction to Computer Hardware and Software (A+)",
+   "field": "unified_title_assignment",
+   "value": "Introduction to Computer Hardware and Software",
+   "issuer": "Local High School",
+   "colleges": [
+    "Mission College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 92,
+   "key": "_UNCLASSIFIED::HS Credit by Exam - Introduction to Engineering",
+   "field": "unified_title_assignment",
+   "value": "Introduction to Engineering",
+   "issuer": "Local High School",
+   "colleges": [
+    "Mission College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 93,
+   "key": "_UNCLASSIFIED::HS Credit by Exam - Principles of Marketing",
+   "field": "unified_title_assignment",
+   "value": "Marketing Principles",
+   "issuer": "Local High School",
+   "colleges": [
+    "Mission College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 94,
+   "key": "_UNCLASSIFIED::Human Anatomy & Physiology I",
+   "field": "unified_title_assignment",
+   "value": "Human Anatomy and Physiology 1",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Foothill College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 95,
+   "key": "_UNCLASSIFIED::Hyundai Express Technician",
+   "field": "unified_title_assignment",
+   "value": "Hyundai Express Technician",
+   "issuer": "Hyundai Motor America",
+   "colleges": [
+    "Los Angeles Pierce College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T17:39:00Z",
+   "ruling": "keep",
+   "how": "one-at-a-time decision"
+  },
+  {
+   "n": 96,
+   "key": "_UNCLASSIFIED::Industry Training Evidence for ENGR 50",
+   "field": "unified_title_assignment",
+   "value": "Introduction to Electronic Systems and Measurements",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Las Positas College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 97,
+   "key": "_UNCLASSIFIED::Industry Training Evidence for VWT 45",
+   "field": "unified_title_assignment",
+   "value": "Food and Wine Pairing",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Las Positas College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 98,
+   "key": "_UNCLASSIFIED::KIA University Certification Service Technician Maintenance",
+   "field": "unified_title_assignment",
+   "value": "Kia Elite Certification: Maintenance Technician",
+   "issuer": "Kia America",
+   "colleges": [
+    "Los Angeles Pierce College"
+   ],
+   "aliases": [
+    "KIA University Certification Service Technician Maintenance",
+    "Kia Service Technician: Maintenance"
+   ],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T17:39:00Z",
+   "ruling": "keep",
+   "how": "one-at-a-time decision"
+  },
+  {
+   "n": 99,
+   "key": "_UNCLASSIFIED::Lighting for Photography",
+   "field": "unified_title_assignment",
+   "value": "Photographic Lighting",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "Cabrillo College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 100,
+   "key": "_UNCLASSIFIED::Linux Operating System and Apache Web Server - CompTIA",
+   "field": "unified_title_assignment",
+   "value": "CompTIA Linux+",
+   "issuer": "CompTIA",
+   "colleges": [
+    "Southwestern College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 101,
+   "key": "_UNCLASSIFIED::OSHA Hazardous Waste Operations 40-hour",
+   "field": "unified_title_assignment",
+   "value": "Hazardous Waste Operations and Emergency Response (HAZWOPER)",
+   "issuer": "U.S. Occupational Safety and Health Administration (OSHA)",
+   "colleges": [
+    "Southwestern College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 102,
+   "key": "_UNCLASSIFIED::Residential Construction Framing",
+   "field": "unified_title_assignment",
+   "value": "Residential Framing",
+   "issuer": "California Community Colleges",
+   "colleges": [
+    "San Jose City College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  },
+  {
+   "n": 103,
+   "key": "_UNCLASSIFIED::WST 235 Advanced Water Treatment Operator - CA-NV American Waterworks Association Advanced Water Treatment Operator Grade III Level Certification",
+   "field": "unified_title_assignment",
+   "value": "Advanced Water Treatment Operator (AWT3)",
+   "issuer": "California-Nevada Section, American Water Works Association (CA-NV AWWA)",
+   "colleges": [
+    "San Bernardino Valley College"
+   ],
+   "aliases": [],
+   "reviewed_by": "slee@cccco.edu",
+   "reviewed_at": "2026-12-14T16:35:00Z",
+   "ruling": "keep",
+   "how": "batch keep of obvious calls"
+  }
+ ]
+}
