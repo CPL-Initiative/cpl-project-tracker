@@ -502,6 +502,45 @@ function bodyClean(b) {
     check("16: no glyph or emoji in the tab's text", !/[\u{1F300}-\u{1FAFF}☀-➿]/u.test(m.doc.getElementById("cpl-stories-root").textContent));
   }
 
+  // ── 17. Save on top, a filled Save, and autosave (Sam, 2026-12-14) ───────────
+  // "the save should be a normal button and we need another save button on top--though it should really auto save on entry"
+  {
+    const m = load("#cpl-stories/story/valencia");
+    await m.M.activate(); await settle();
+    const top = m.doc.querySelector('.cst-ptop [data-acts="top"]'), bottom = m.doc.querySelector('[data-acts="bottom"]');
+    check("17: ⭐ Save, Publish and Hide sit in the panel's frozen top row and again at its foot",
+      top && bottom && ["save", "publish", "hide"].every((a) => top.querySelector('[data-act="' + a + '"]') && bottom.querySelector('[data-act="' + a + '"]')));
+    check("17: ⭐ Save is the one filled button (cst-go); Publish and Hide stay underlined words",
+      top.querySelector('[data-act="save"]').className === "cst-go" && top.querySelector('[data-act="publish"]').className === "cst-w" &&
+      /\.cst-go\{[^}]*background:var\(--cst-link\)/.test(m.doc.head.innerHTML));
+    check("17: the top row says edits save themselves and when the public pages change",
+      /Edits save themselves as you type\. Publish and Hide reach the public pages when the Stories sync runs\./.test(m.doc.querySelector(".cst-ptop").textContent));
+    const before = writes(m).length;
+    type(m, "#cst-f-headline", "Her work counted twice.");
+    await settle();
+    check("17: no write the moment a key is pressed", writes(m).length === before);
+    await new Promise((r) => setTimeout(r, 1700)); await settle();
+    const w1 = writes(m).slice(before);
+    check("17: ⭐ an edit saves itself about 1.5 seconds after the typing stops: one PATCH carrying the words",
+      w1.length === 1 && w1[0].method === "PATCH" && JSON.parse(w1[0].body).headline === "Her work counted twice.", JSON.stringify(w1.map((x) => x.method)));
+    // Words typed while a save is on its way stay, and the next autosave carries them.
+    type(m, "#cst-f-headline", "First words.");
+    click(m, '[data-act="save"]');
+    type(m, "#cst-f-headline", "Typed during the save.");
+    await settle();
+    check("17: ⭐ words typed while a save is on its way are kept", m.M._state.draft.headline === "Typed during the save.", m.M._state.draft.headline);
+    await new Promise((r) => setTimeout(r, 1700)); await settle();
+    const last = writes(m).slice(-1)[0];
+    check("17: and the next autosave carries them", JSON.parse(last.body).headline === "Typed during the save.", last && last.body.slice(0, 120));
+    // A new story waits for its first Save.
+    const n = load("#cpl-stories");
+    await n.M.activate(); await settle();
+    click(n, '[data-act="add"]'); click(n, '[data-act="new"]');
+    type(n, "#cst-f-display_name", "Jordan E.");
+    await new Promise((r) => setTimeout(r, 1700)); await settle();
+    check("17: a new story does not save itself before its first Save", writes(n).length === 0 && /Save once to start/.test(n.doc.querySelector(".cst-ptop").textContent));
+  }
+
   let fail = 0;
   for (const [name, ok, why] of results) { console.log((ok ? "PASS " : "FAIL ") + name + (ok || why === undefined ? "" : "  -- " + why)); if (!ok) fail++; }
   console.log("cpl_stories_tab.test.js: " + (results.length - fail) + "/" + results.length + " checks passed");
