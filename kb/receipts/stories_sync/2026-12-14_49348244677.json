@@ -1,0 +1,22 @@
+{
+ "at": "2026-12-14T17:30:19Z",
+ "run_id": "49348244677",
+ "rows": 37,
+ "by_status": {
+  "Published": 24,
+  "Needs a look": 10,
+  "Draft": 2,
+  "Hidden": 1
+ },
+ "before": 37,
+ "after": 36,
+ "changes": [
+  {
+   "k": "valencia",
+   "action": "removed",
+   "why": "status Hidden, consent Not recorded",
+   "photo_removed": true
+  }
+ ],
+ "undo": "git revert the commit that carries this receipt"
+}
