@@ -134,15 +134,31 @@ const goalLine = (x, k, metric) => x.d.querySelector('.cmf-card[data-key="' + k 
   /* ── (G6) one denominator for Programs ── */
   /* The Programs job wherever the Priority List draws it: Sam's numbered list, or the row under "COBI is working on"
      once its round is ruled (#4313). */
-  const progJob = x.d.querySelector('#cmf-jobs-list > li[data-job="programs"] .cmf-job-m, #cmf-cobi-list > li[data-job="programs"] .cmf-cobi-row');
-  const progSub = txt(cardOf(x, "programs").querySelector(".cmf-subline"));
+  /* What is left comes from the one model (CPL_PROGRAM_RECORDS.compute), so the tail rule's switch (TAIL_SET_ASIDE) moves
+     the page and this check together (hunt-commons-tail-rule-off-six-checks-s803n). The job is listed only while
+     programs are left; a met target takes it off and the card reads 0 of the target. The same file with the last day's
+     tail removed leaves programs to collect, so the job and the card are checked to agree on every run. */
   const of = (s) => { const m = /([\d,]+) of ([\d,]+)/.exec(s || ""); return m ? m[1] + "/" + m[2] : null; };
-  const target = /of ([\d,]+)/.exec(txt(cardOf(x, "programs").querySelector(".cmf-big")))[1];
-  check("(G6) ⭐ the Programs job and the card's line under its headline read the same count of the same target", progJob && of(txt(progJob)) === of(progSub) && of(progSub).split("/")[1] === target,
-    txt(progJob) + " | " + progSub + " | target " + target);
-  /* The target is the Active programs less the census's set-aside (#4478); with none on the headline yet it is all 20,282. */
+  const progParts = (xx) => ({
+    job: xx.d.querySelector('#cmf-jobs-list > li[data-job="programs"] .cmf-job-m, #cmf-cobi-list > li[data-job="programs"] .cmf-cobi-row'),
+    sub: txt(cardOf(xx, "programs").querySelector(".cmf-subline")),
+    target: /of ([\d,]+)/.exec(txt(cardOf(xx, "programs").querySelector(".cmf-big")))[1] });
   const PRJ = J("kb/status/program-requirements.json"), lastDay = PRJ.headline[PRJ.headline.length - 1];
-  check("(G6) the job never counts against all Active programs once programs are set aside", !(lastDay.set_aside > 0) || !/20,282/.test(txt(progJob)), txt(progJob));
+  const PM = x.w.CPL_PROGRAM_RECORDS.compute(PRJ), here = progParts(x);
+  check("(G6) ⭐ the Programs job and the card's line under its headline read the same count of the same target",
+    here.target === PM.target.toLocaleString("en-US") && (PM.left > 0
+      ? here.job && of(txt(here.job)) === of(here.sub) && of(here.sub).split("/")[1] === here.target
+      : !here.job && of(here.sub) === "0/" + here.target),
+    txt(here.job) + " | " + here.sub + " | target " + here.target + " | left " + PM.left);
+  const PRL = clone(PRJ); delete PRL.headline[PRL.headline.length - 1].tail;
+  const xl = load({ "kb/status/program-requirements.json": PRL });
+  await xl.M.boot(); await settle();
+  const lp = progParts(xl), LM = xl.w.CPL_PROGRAM_RECORDS.compute(PRL);
+  check("(G6) ⭐ …and with programs left, the job is listed and reads the card's count of the same target",
+    LM.left > 0 && lp.job && of(txt(lp.job)) === of(lp.sub) && of(lp.sub) === LM.left.toLocaleString("en-US") + "/" + LM.target.toLocaleString("en-US") && lp.target === LM.target.toLocaleString("en-US"),
+    txt(lp.job) + " | " + lp.sub + " | target " + lp.target);
+  /* The target is the Active programs less the census's set-aside (#4478); with none on the headline yet it is all 20,282. */
+  check("(G6) the job never counts against all Active programs once programs are set aside", !(lastDay.set_aside > 0) || (!!lp.job && !/20,282/.test(txt(lp.job))), txt(lp.job));
   /* Sam, 2026-12-07, 11:13 AM PT (relayed by COBIx on #4313): a job under "COBI is working on" keeps its Prompt Bot so he
      can nudge the owning area bot, and the numbering still covers only his own jobs. */
   const progCobi = x.d.querySelector('#cmf-cobi-list > li[data-job="programs"]');
