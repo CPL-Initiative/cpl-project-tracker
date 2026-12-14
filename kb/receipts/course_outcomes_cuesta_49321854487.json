@@ -1,0 +1,83 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "cuesta",
+ "load_run": "49321854487",
+ "reads": [
+  "kb/course_outcomes/cuesta/read_49320820407_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "posted": 6,
+ "inserted": 4,
+ "kept": 2,
+ "skipped": 2,
+ "skipped_rows": [
+  {
+   "course_code": "ATCH 269",
+   "status": 200,
+   "shape": "none",
+   "course_id": 184,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 1 objective(s) load as their own row"
+  },
+  {
+   "course_code": "LIBT 247",
+   "status": 200,
+   "shape": "none",
+   "course_id": 2456,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 148002,
+   "kind": "objective",
+   "college": "Cuesta College",
+   "course_code": "BSNC 501"
+  },
+  {
+   "id": 148003,
+   "kind": "slo",
+   "college": "Cuesta College",
+   "course_code": "BSNC 501"
+  },
+  {
+   "id": 148004,
+   "kind": "objective",
+   "college": "Cuesta College",
+   "course_code": "BSNC 502"
+  },
+  {
+   "id": 148005,
+   "kind": "slo",
+   "college": "Cuesta College",
+   "course_code": "BSNC 502"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (148002, 148003, 148004, 148005);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "live_select": {
+  "at": "2026-12-14T16:05Z",
+  "by": "S808 (Supabase MCP)",
+  "query": "select kind, count(*) as n, count(*) filter (where id between 148002 and 148005) as from_this_load, (select count(*) from course_outcomes) as table_rows from course_outcomes where college = 'Cuesta College' group by kind;",
+  "result": {
+   "slo": {
+    "n": 679,
+    "from_this_load": 2
+   },
+   "objective": {
+    "n": 681,
+    "from_this_load": 2
+   },
+   "table_rows": 135347
+  },
+  "before": {
+   "at": "2026-12-14T15:49Z",
+   "slo": 677,
+   "objective": 679,
+   "table_rows": 135343
+  }
+ },
+ "undo": "Run the rollback line above (4 ids, 148002 to 148005); it removes this load alone. The two objective rows of ATCH 269 and LIBT 247 were already live (kept)."
+}
