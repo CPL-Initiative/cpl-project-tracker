@@ -29,6 +29,7 @@ Usage (runner): python3 kb/_course_outcomes_read.py --index kb/course_outline_in
 from __future__ import annotations
 
 import argparse
+import glob
 import gzip
 import hashlib
 import html.parser
@@ -775,6 +776,35 @@ def page_stem(row: dict) -> str:
     is two to four colleges' pages."""
     stem = re.sub(r"[^A-Za-z0-9]+", "_", row["code"])
     return "%s_%s" % (stem, row["course_id"]) if row.get("row_college") else stem
+
+
+def _read_key(row: dict) -> tuple:
+    """A course's key across reads of one host: its code, its outline id and, on a shared-code host, its college."""
+    return (row.get("code"), str(row.get("course_id") or ""), row.get("row_college") or "")
+
+
+def filed_with_outcomes(host_dir: str, objectives_count: bool = False, void=()) -> dict:
+    """_read_key -> the run that read it, for every course a complete filed slice under host_dir (never a trial, never a
+    run queue.json's never_load names) printed SLOs for; on an objectives-only host, objectives. A slice not filed
+    complete counts for nothing, so a read that stopped is asked again whole."""
+    out: dict[tuple, str] = {}
+    for path in sorted(glob.glob(os.path.join(host_dir, "read_*_p*of*.json"))):
+        d = json.load(open(path))
+        if not d.get("complete") or str(d.get("run")) in void:
+            continue
+        for row in d.get("rows") or []:
+            if row.get("status") == 200 and (row.get("outcomes") or (objectives_count and row.get("objectives"))):
+                out.setdefault(_read_key(row), str(d.get("run")))
+    return out
+
+
+def new_only(courses: list[dict], have: dict) -> tuple[list[dict], dict]:
+    """(the wanted courses no filed read holds SLOs for, the count line the read's head carries). The reread of a loaded
+    college asks only for these (hunt-courses-reread-repeats-loaded-read; #4365: City College of San Francisco's
+    reread asked for 1,422 loaded pages to find 2 new courses). A course a read answered with no SLOs is asked again."""
+    left = [c for c in courses if _read_key(c) not in have]
+    return left, {"wanted_all": len(courses), "already_read": len(courses) - len(left), "asked": len(left),
+                  "why": "a complete filed read already holds SLOs for the courses not asked again"}
 
 
 def wanted_courses(index: dict, slugs: list[str]) -> list[dict]:
@@ -2989,6 +3019,8 @@ def main(argv=None) -> int:
     ap.add_argument("--of", type=int, default=1)
     ap.add_argument("--delay", type=int, default=int(os.environ.get("CENSUS_DELAY_MS", "3000")))
     ap.add_argument("--reparse", default="", help="a trial folder: parse its filed pages again, no load")
+    ap.add_argument("--new-only", action="store_true",
+                    help="a reread: ask only for the wanted courses no complete filed read holds SLOs for")
     ap.add_argument("--strip-page-files", default="", help="a folder: remove page files from outcomes-only reads")
     a = ap.parse_args(argv)
     if a.strip_page_files:
@@ -3027,12 +3059,24 @@ def main(argv=None) -> int:
                              "parsed objectives by eye into the host's recall file, then python3 "
                              "tests/citrus_courseleaf_objectives_test.py." % (index["url"], rc["why"]))
     courses = wanted_courses(index, [s for s in a.slugs.split(",") if s])
+    host = index.get("host") or host_slug(index["url"])
+    skipped = None
+    if a.new_only and not a.trial:
+        qpath = os.path.join(OUT_DIR, "queue.json")
+        void = {str(k) for k in ((json.load(open(qpath)).get("never_load") or {}) if os.path.exists(qpath) else {})}
+        courses, skipped = new_only(courses, filed_with_outcomes(
+            os.path.join(OUT_DIR, host), urllib.parse.urlparse(index["url"]).netloc.lower() in OBJECTIVES_ONLY_HOSTS, void))
+        # Every skip counted and printed with its reason.
+        print("--new-only: %d of %d wanted courses are not asked again (%s); %d asked" % (
+            skipped["already_read"], skipped["wanted_all"], skipped["why"], skipped["asked"]), flush=True)
+        if a.part > max(1, len(courses)):
+            print("--new-only: part %d of %d has no course to read; no file written" % (a.part, a.of), flush=True)
+            return 0
     if a.trial:
         todo = spread(courses, a.trial)
     else:
         todo = [c for i, c in enumerate(courses) if i % a.of == a.part - 1]
     run = os.environ.get("GITHUB_RUN_ID", "local")
-    host = index.get("host") or host_slug(index["url"])
     print("wanted %d courses with an outline; this run reads %d" % (len(courses), len(todo)), flush=True)
 
     out_dir = os.path.join(OUT_DIR, "trial_%s" % run) if a.trial else os.path.join(OUT_DIR, host)
@@ -3053,6 +3097,9 @@ def main(argv=None) -> int:
             # On a shared-code host, the codes a college's records name that the index holds only under another
             # college's rows: named, never read for that college (S703).
             "not_read": shared_code_unread(index, [s for s in a.slugs.split(",") if s])}
+    if skipped:
+        # A reread that asked only for the courses no filed read holds SLOs for; "wanted" above counts those asked.
+        head["new_only"] = skipped
     rows: list[dict] = []
 
     def save(done: bool):

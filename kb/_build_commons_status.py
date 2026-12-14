@@ -787,22 +787,32 @@ def building_outcomes(root):
     if not found:
         raise FileNotFoundError("kb/course_outcomes/*/read_*.json")
     # A later read of the same colleges supersedes an earlier one (the objectives reread, S649): count each folder's
-    # set of colleges once, from its newest run's slices, whatever the slugs order or part count, so a reread never
-    # doubles the card.
-    newest = {}
+    # set of colleges once, from its newest whole read's slices, whatever the slugs order or part count, so a reread
+    # never doubles the card. A new-only reread (its head carries "new_only": it asked only for the courses no filed
+    # read held SLOs for) holds part of the college, so it adds to the whole read before it and never replaces it
+    # (COBIx on #4770: Shasta's 92-course reread would have moved the card from 775 courses to 92).
+    by_key = {}
     for f in found:
         with open(f, encoding="utf-8") as fh:
             d = json.load(fh)
         key = (os.path.dirname(f), frozenset(x for x in str(d.get("slugs") or "").split(",") if x))
         run = int(d["run"]) if str(d.get("run") or "").isdigit() else 0
-        if key not in newest or run > newest[key][0]:
-            newest[key] = (run, [])
-        if run == newest[key][0]:
-            newest[key][1].append((f, d))
-    chosen = sorted((f, d) for _, docs in newest.values() for f, d in docs)
-    files = [f for f, _ in chosen]
+        by_key.setdefault(key, {}).setdefault(run, []).append((f, d))
+    chosen = []  # (file, read, adds): adds marks a new-only slice counted beside its key's whole read
+    for runs in by_key.values():
+        whole = [r for r, docs in runs.items() if not any(d.get("new_only") for _, d in docs)]
+        base = max(whole) if whole else None
+        for r, docs in runs.items():
+            if r == base:
+                chosen.extend((f, d, False) for f, d in docs)
+            elif any(d.get("new_only") for _, d in docs) and (base is None or r > base):
+                chosen.extend((f, d, True) for f, d in docs)
+    chosen.sort(key=lambda x: (x[2], x[0]))  # each key's whole read first, so a new-only row meets the courses it holds
+    files = sorted(f for f, _, _ in chosen)
     outcomes, courses, colleges, latest = 0, 0, set(), ""
-    for f, d in chosen:
+    held = {}  # folder and colleges -> the course keys already counted there
+    for f, d, adds in chosen:
+        seen = held.setdefault((os.path.dirname(f), frozenset(x for x in str(d.get("slugs") or "").split(",") if x)), set())
         sm = d.get("summary") or {}
         o = sm.get("outcomes")
         if isinstance(o, int):
@@ -811,7 +821,12 @@ def building_outcomes(root):
             # A page read as groups (SDCCD's colleges, Irvine Valley's untitled entries) files its outcomes there.
             if isinstance(r, dict) and (r.get("outcomes") or any(isinstance(g, dict) and g.get("outcomes")
                                                                  for g in r.get("groups") or [])):
-                courses += 1
+                ck = (r.get("code"), str(r.get("course_id") or ""), r.get("row_college") or "") if r.get("code") else None
+                # A course is counted once: a new-only row for a course its whole read already counted adds nothing.
+                if not (adds and ck and ck in seen):
+                    courses += 1
+                if ck:
+                    seen.add(ck)
                 for c in r.get("named_by") or []:
                     colleges.add(c)
         at = str(d.get("at") or "")

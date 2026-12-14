@@ -48,6 +48,50 @@ def _():
         "Identify relevant economic data used in manual and computerized systems."], got
 
 
+@check("GUARD: a new-only reread asks only for the wanted courses no complete filed read holds SLOs for (#4365)")
+def _():
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        def slice_(run, part, of, complete, rows):
+            with open(os.path.join(d, "read_%s_p%dof%d.json" % (run, part, of)), "w") as f:
+                json.dump({"run": run, "part": part, "of": of, "complete": complete, "rows": rows}, f)
+        slice_("10", 1, 2, True, [{"code": "A 1", "course_id": 1, "status": 200, "outcomes": ["x"]},
+                                    {"code": "A 2", "course_id": 2, "status": 200, "outcomes": []},        # empty SLO section
+                                    {"code": "A 3", "course_id": 3, "status": 503, "outcomes": ["x"]},     # not answered
+                                    {"code": "A 6", "course_id": 6, "status": 200, "outcomes": [], "objectives": ["o"]}])
+        slice_("10", 2, 2, False, [{"code": "A 4", "course_id": 4, "status": 200, "outcomes": ["x"]}])     # slice stopped
+        slice_("99", 1, 1, True, [{"code": "A 5", "course_id": 5, "status": 200, "outcomes": ["x"]}])      # never_load
+        os.makedirs(os.path.join(d, "trial_7"))
+        have = reader.filed_with_outcomes(d, void={"99"})
+        assert set(have) == {("A 1", "1", "")}, have
+        wanted = [{"code": "A %d" % i, "course_id": i} for i in range(1, 8)]
+        left, counts = reader.new_only(wanted, have)
+        assert [c["code"] for c in left] == ["A 2", "A 3", "A 4", "A 5", "A 6", "A 7"], left
+        assert counts["wanted_all"] == 7 and counts["already_read"] == 1 and counts["asked"] == 6, counts
+        # An objectives-only host counts a course its read printed objectives for.
+        assert ("A 6", "6", "") in reader.filed_with_outcomes(d, objectives_count=True, void={"99"})
+        # On a shared-code host the same code at another college is another course.
+        shared = reader.new_only([{"code": "A 1", "course_id": 1, "row_college": "west"}], have)[0]
+        assert len(shared) == 1, shared
+
+
+@check("GUARD: City College of San Francisco's new-only reread asks for the 3 courses #4365 named, never its 1,419 loaded pages")
+def _():
+    index = json.load(open(os.path.join(ROOT, "kb", "course_outline_index", "index_44696736058.json")))
+    courses = reader.wanted_courses(index, ["city_of_san_francisco"])
+    have = reader.filed_with_outcomes(os.path.join(ROOT, "kb", "course_outcomes", "ccsf"))
+    left, counts = reader.new_only(courses, have)
+    assert counts["already_read"] >= 1419 and counts["asked"] == len(left) < 100, counts
+    assert not {"BIO 32L", "SC 11L"} - {c["code"] for c in courses} or {"BIO 32L", "SC 11L"} <= {c["code"] for c in left}, left[:5]
+
+
+@check("the read workflow passes new_only=1 to the reader as --new-only, on a full read only")
+def _():
+    y = open(os.path.join(ROOT, ".github", "workflows", "course-outcomes-read.yml")).read()
+    assert "s/^new_only=//p" in y and "args+=(--new-only)" in y, "the workflow does not pass new_only"
+    assert y.index('args+=(--trial "$trial")') < y.index("args+=(--new-only)"), "new_only must sit on the full-read branch"
+
+
 TRIAL = os.path.join(ROOT, "kb", "course_outcomes", "trial_38317539422")
 
 
