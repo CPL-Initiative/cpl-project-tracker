@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "built_from": {
-  "audit": "2026-12-14T01:07:43+00:00",
-  "unified_titles": 6092
+  "audit": "2026-12-14T19:19:25+00:00",
+  "unified_titles": 6195
  },
  "rule": {
   "graded": [
@@ -27,7 +27,7 @@
   "nothing_points_with_twin": 0,
   "nothing_points_no_twin": 55,
   "nothing_points_no_twin_only_local": 45,
-  "with_twin": 103
+  "with_twin": 105
  },
  "titles": {
   "AAG Industry Recognized Training": {
@@ -1360,9 +1360,12 @@
    "where": [
     "course-credit listing"
    ],
-   "twin": null,
+   "twin": {
+    "title": "Credit by Exam - Blueprint Reading II",
+    "how": "already under the same title"
+   },
    "reviewed": false,
-   "only_local": true
+   "only_local": false
   },
   "Carpenter’s Training Center CTCNC CARP 108": {
    "canonical": "Blueprint Reading 3",
@@ -2286,9 +2289,12 @@
    "where": [
     "course-credit listing"
    ],
-   "twin": null,
+   "twin": {
+    "title": "Credit by Exam - Materials Of Construction",
+    "how": "already under the same title"
+   },
    "reviewed": false,
-   "only_local": true
+   "only_local": false
   },
   "Carpenter’s Training Center CTCNC CARP 861": {
    "canonical": "Layout Procedures for Millwrights",
@@ -5390,6 +5396,14 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
+  "Adult Nursing": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Adult Nursing Laboratory": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Advanced Acoustical Ceiling Installation": {
    "type": "Portfolio Review",
    "group": "graded"
@@ -5490,6 +5504,10 @@
    "type": "Industry Certification",
    "group": "cert"
   },
+  "Advanced Water Treatment Operator (AWT3)": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Advertising for Small Business": {
    "type": "Credit By Exam",
    "group": "graded"
@@ -5517,6 +5535,10 @@
   "Agricultural Computer Applications": {
    "type": "Credit By Exam",
    "group": "graded"
+  },
+  "Agricultural Practices for Food Safety": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Agricultural Safety": {
    "type": "CPL type not recorded",
@@ -5579,6 +5601,18 @@
    "group": ""
   },
   "Air Conditioning and Refrigeration Mechanics": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Air Conditioning and Refrigeration Principles 2": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Air Conditioning and Refrigeration Principles and Practices 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Air Conditioning and Refrigeration Principles and Practices 3": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -5699,6 +5733,10 @@
    "group": ""
   },
   "Applied Refrigeration and Air Conditioning Principles": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Applied Trades Calculations and Measurements": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -6522,6 +6560,10 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Blueprint Reading and Estimating 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Blueprint Reading for Electricians": {
    "type": "Portfolio Review",
    "group": "graded"
@@ -6763,6 +6805,10 @@
    "group": ""
   },
   "CAD/CAM Engineering Advanced": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "CADD Laboratory": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -7105,6 +7151,10 @@
   "California State Fire Officer Certification": {
    "type": "Industry Certification",
    "group": "cert"
+  },
+  "California Variable Life and Variable Annuity Authority": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "California Water": {
    "type": "Credit By Exam and Industry Certification (mixed)",
@@ -8002,6 +8052,26 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Construction 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Construction 1A": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Construction 1B": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Construction 1C": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Construction 2": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Construction Apprenticeship": {
    "type": "Industry Certification",
    "group": "cert"
@@ -8078,6 +8148,10 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Contractor's License Law": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Conveyors for Millwrights": {
    "type": "Industry Certification",
    "group": "cert"
@@ -8105,6 +8179,22 @@
   "Corrections Firearms Training": {
    "type": "Industry Certification",
    "group": "cert"
+  },
+  "Cosmetology 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Cosmetology 2": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Cosmetology 3": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Cosmetology 4": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Cosmetology License": {
    "type": "Industry Certification",
@@ -8706,6 +8796,18 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
+  "Directed Study: Electrical Construction and Maintenance Lab": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Directed Study: Plumbing": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Directed Study: Welding Gas and Electric": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Directory Services": {
    "type": "Credit By Exam",
    "group": "graded"
@@ -8763,6 +8865,10 @@
    "group": "graded"
   },
   "Driver Assist Technology": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Driver's License Preparation (Class B)": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -9246,6 +9352,14 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Energy Auditor: Residential": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Energy Auditor: Residential Practices": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Energy Conservation Codes and Standards": {
    "type": "Industry Certification",
    "group": "cert"
@@ -9327,6 +9441,10 @@
    "group": "cert"
   },
   "Entrepreneurship: Foundations and Fundamentals": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Environment Effects on Food Borne Pathogens": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -10014,6 +10132,10 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Flux Cored Arc Welding": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Flux Cored Arc Welding (FCAW)": {
    "type": "Credit By Exam",
    "group": "graded"
@@ -10037,6 +10159,10 @@
   "Food Service Management Supervision": {
    "type": "Credit By Exam",
    "group": "graded"
+  },
+  "Food and Wine Pairing": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Foods for Healthy Lifestyles": {
    "type": "Credit By Exam",
@@ -10198,6 +10324,10 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
+  "Fundamentals of Financial Investing": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Fundamentals of Nursing Laboratory": {
    "type": "Credit By Exam",
    "group": "graded"
@@ -10243,6 +10373,10 @@
    "group": "cert"
   },
   "GIAC Certified Forensic Examiner (GCFE) or Certified Forensic Analyst (GCFA)": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "GIS Metropolitan Access Planning Systems 1": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -10377,6 +10511,10 @@
   "Generic Portfolio Review: San Bernardino Valley College (Water Supply Technology)": {
    "type": "Portfolio Review",
    "group": "graded"
+  },
+  "Geometric Dimensioning and Tolerancing (GD&T) Measurement": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Geometrical Dimensioning and Tolerancing": {
    "type": "CPL type not recorded",
@@ -10622,6 +10760,14 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
+  "Heating and Air Conditioning 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Heating and Air Conditioning 2": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Heavy Machinery Electrical Systems": {
    "type": "Credit By Exam",
    "group": "graded"
@@ -10702,6 +10848,10 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
+  "Home Theater and Commercial Audio/Video Installation Theory and Practice": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Homeland Security Program": {
    "type": "Industry Certification",
    "group": "cert"
@@ -10742,6 +10892,10 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
+  "Human Anatomy and Physiology 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Human Anatomy and Physiology 3": {
    "type": "CPL type not recorded",
    "group": ""
@@ -10773,6 +10927,10 @@
   "Hydraulics and Pneumatics": {
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
+  },
+  "Hyundai Express Technician": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "I-300: Intermediate ICS": {
    "type": "CPL type not recorded",
@@ -11070,6 +11228,18 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Industrial Control Systems Practices A": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Industrial Control Systems Practices B": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Industrial Control Systems Practices C": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Industrial Electrical Principles and Practices": {
    "type": "CPL type not recorded",
    "group": ""
@@ -11127,6 +11297,14 @@
    "group": ""
   },
   "Infrastructure Wiring Practices": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Inspection: Public Works": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Installation and Plumbing Fixtures": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -11450,6 +11628,10 @@
    "type": "Portfolio Review, Industry Certification and Standardized Assessment (mixed)",
    "group": "mixed"
   },
+  "Introduction to Cisco Networks": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Introduction to Commercial Baking": {
    "type": "CPL type not recorded",
    "group": ""
@@ -11463,6 +11645,10 @@
    "group": ""
   },
   "Introduction to Computer Hardware Systems 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Introduction to Computer Hardware and Software": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -11629,6 +11815,10 @@
   "Introduction to Electronic Circuit and Schematic Design": {
    "type": "Industry Certification",
    "group": "cert"
+  },
+  "Introduction to Electronic Systems and Measurements": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Introduction to Electronics": {
    "type": "CPL type not recorded",
@@ -12049,6 +12239,10 @@
   "Introduction to Supply Chain Management": {
    "type": "Military",
    "group": "cert"
+  },
+  "Introduction to Supply Water Technology": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Introduction to Systems and Network Cybersecurity": {
    "type": "CPL type not recorded",
@@ -12510,6 +12704,10 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Journeyman Electrician Exam Preparation": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Juvenile Law and Procedures": {
    "type": "Credit By Exam",
    "group": "graded"
@@ -12543,6 +12741,10 @@
    "group": "graded"
   },
   "Keyboarding Intermediate": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Kia Elite Certification: Maintenance Technician": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -12625,6 +12827,10 @@
   "Layout and Leveling Construction Site Practice": {
    "type": "Industry Certification",
    "group": "cert"
+  },
+  "Layout and Procedures Advanced": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Leadership": {
    "type": "Other",
@@ -12933,6 +13139,10 @@
   "McDonald's Operations Supervisor MDP": {
    "type": "Industry Certification",
    "group": "cert"
+  },
+  "Mechanical Code 1: HVACR": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Mechanical Design 1": {
    "type": "CPL type not recorded",
@@ -13470,6 +13680,10 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "NATE Air Conditioning Specialist Certification Preparation": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "NATE Ground Source Heat Pump Loop Installer": {
    "type": "CPL type not recorded",
    "group": ""
@@ -13794,9 +14008,17 @@
    "type": "Standardized Assessment",
    "group": "cert"
   },
+  "OSHA Safety Standards: Construction and Industry": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "OSHA Safety Training": {
    "type": "Credit By Exam",
    "group": "graded"
+  },
+  "OSHA-Based Safety Standards: Construction and Industry": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Observation and Assessment in Early Childhood": {
    "type": "Credit By Exam",
@@ -14354,6 +14576,10 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
+  "Police Academy: Regular Basic Course": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Police Ethics and Leadership": {
    "type": "CPL type not recorded",
    "group": ""
@@ -14670,6 +14896,10 @@
    "type": "Industry Certification",
    "group": "cert"
   },
+  "Programmable Controllers Advanced": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Programmable Logic Controllers": {
    "type": "Credit By Exam",
    "group": "graded"
@@ -14802,6 +15032,10 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
+  "Reading and Writing for College Preparation Advanced": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Real Estate Appraisal": {
    "type": "Industry Certification",
    "group": "cert"
@@ -14862,6 +15096,10 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Refrigerant Management (EPA Section 608)": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Refrigerant Usage Certification and R-410A Safety": {
    "type": "CPL type not recorded",
    "group": ""
@@ -14881,6 +15119,10 @@
   "Refrigeration Service": {
    "type": "Credit By Exam",
    "group": "graded"
+  },
+  "Refrigeration Servicing Procedures 1": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Refrigeration Servicing Procedures 2": {
    "type": "CPL type not recorded",
@@ -14978,6 +15220,10 @@
    "type": "Portfolio Review",
    "group": "graded"
   },
+  "Residential Electric Wiring": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Residential Electrical Apprenticeship": {
    "type": "CPL type not recorded",
    "group": ""
@@ -15014,6 +15260,10 @@
    "type": "Industry Certification",
    "group": "cert"
   },
+  "Residential Planning": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Residential Plans Examiner": {
    "type": "CPL type not recorded",
    "group": ""
@@ -15021,6 +15271,10 @@
   "Residential Wiring": {
    "type": "Credit By Exam and Portfolio Review (mixed)",
    "group": "graded"
+  },
+  "Residential Wiring and Practices": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Resistive Circuit Electrical Fundamentals": {
    "type": "CPL type not recorded",
@@ -15194,6 +15448,10 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Security and Fire Alarm Technician Certification": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Self Defense": {
    "type": "Credit By Exam, Industry Certification and Other (mixed)",
    "group": "mixed"
@@ -15305,6 +15563,10 @@
   "Showcase and Loose Store Fixtures": {
    "type": "Portfolio Review",
    "group": "graded"
+  },
+  "Significant Changes in the National Electrical Code (NEC)": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Single Camera Production": {
    "type": "Credit By Exam",
@@ -15470,6 +15732,10 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Special Purposes Installation": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Specialist Course Module G": {
    "type": "CPL type not recorded",
    "group": ""
@@ -15586,6 +15852,10 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
+  "Street Maintenance (Applied Calculations in Public Works)": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Street Maintenance 1": {
    "type": "CPL type not recorded",
    "group": ""
@@ -15595,6 +15865,14 @@
    "group": ""
   },
   "Street Maintenance 3": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Street Maintenance 6": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Street Maintenance 7: Hazardous Materials Emergency Management": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -16330,6 +16608,10 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
+  "Uniform Securities Agent State Law Examination (Series 63)": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "United States History Since 1865": {
    "type": "CPL type not recorded",
    "group": ""
@@ -16562,6 +16844,14 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Water Distribution 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Water Distribution 2": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Water Distribution Operator 1": {
    "type": "CPL type not recorded",
    "group": ""
@@ -16583,6 +16873,10 @@
    "group": ""
   },
   "Water Purification 1 (Potable Water)": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Water Purification 2 (Potable Water)": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -16622,6 +16916,10 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Water and Wastewater Mathematics": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Water and Wastewater Mathematics 1": {
    "type": "CPL type not recorded",
    "group": ""
@@ -16643,6 +16941,10 @@
    "group": ""
   },
   "Waterworks Mathematics Advanced": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Weatherization: Energy Efficiency Practices": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -16746,7 +17048,23 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Welding Laboratory: Electric 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Welding Laboratory: Electric 2": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Welding Laboratory: Electric 3": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Welding Laboratory: Gas and Electric": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Welding Related Technical Instruction 1": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -16773,6 +17091,14 @@
   "Welding for HVAC/R": {
    "type": "Credit By Exam",
    "group": "graded"
+  },
+  "Welding: Gas and Electric 1A": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Welding: Gas and Electric 1B": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Western Civilization 2": {
    "type": "Credit By Exam",
@@ -16873,6 +17199,10 @@
   "Worker Safety and Tool Skills for Pile Drivers": {
    "type": "Industry Certification",
    "group": "cert"
+  },
+  "Working Drawing 2": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Working Drawings and Layout 1": {
    "type": "CPL type not recorded",

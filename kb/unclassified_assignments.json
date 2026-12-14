@@ -1,8 +1,8 @@
 {
   "_about": "CER unclassified-triage assignments synced from Supabase kb_curation (_UNCLASSIFIED::<raw_title> namespace). Each entry assigns a raw MAP exhibit title a unified credential title (+ optional issuer). RECORDED here for durability/review; the fold into kb/unified_titles.json + kb/credentials.json is PR-3 (dry-run-first, since it mutates the curated credential KB).",
   "_synced_from": "Supabase project hvuwhnbuahrtptokpqfh, table public.kb_curation",
-  "_synced_at": "2026-12-14T00:59:48Z",
-  "count": 3354,
+  "_synced_at": "2026-12-14T19:13:54Z",
+  "count": 3457,
   "assignments": {
     "1st Receiver Ops & Decon": {
       "issuing_agency": "",
@@ -4387,6 +4387,16 @@
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-06-03T17:12:43.443936+00:00"
     },
+    "Adult Nursing Laboratory Military CPL": {
+      "unified_title": "Adult Nursing Laboratory",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "Adult Nursing Military": {
+      "unified_title": "Adult Nursing",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "Adult and Pediatric First Aid/CPR/AED Certificate": {
       "unified_title": "First Aid, CPR, and AED",
       "reviewed_by": "exhibits-production-s776@bot",
@@ -6025,6 +6035,11 @@
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-06-03T17:28:52.076094+00:00"
     },
+    "CJ G064N": {
+      "unified_title": "Police Academy: Regular Basic Course",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "CJ-1 High School Articulation: Law Enforcement": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "map@rccd.edu",
@@ -7614,6 +7629,11 @@
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-06-03T17:55:58.840521+00:00"
     },
+    "COMM C1000: Public Speaking - Credit by Exam (ACE CR)": {
+      "unified_title": "Public Speaking",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "COMPTIA LINUX+": {
       "issuing_agency": "CompTIA",
       "reviewed_by": "map@rccd.edu",
@@ -7646,6 +7666,26 @@
       "reviewed_at": "2026-11-11T01:17:00.574+00:00",
       "unified_title": "Hairstyling Services/Haircutting 2",
       "supersedes": "Hairstyling Services/Haircutting II"
+    },
+    "COSM G021N": {
+      "unified_title": "Cosmetology 1",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "COSM G022N": {
+      "unified_title": "Cosmetology 2",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "COSM G023N": {
+      "unified_title": "Cosmetology 3",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "COSM G024N": {
+      "unified_title": "Cosmetology 4",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     "CPA – C++ CERTIFIED ASSOCIATE PROGRAMMER": {
       "unified_title": "C++ Certified Associate Programmer (CPA)",
@@ -7965,6 +8005,11 @@
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
       "unified_title": "California Life Agent License"
+    },
+    "California Department of Insurance Variable Life and Annuity": {
+      "unified_title": "California Variable Life and Variable Annuity Authority",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     "California EMT Certificate and American Heart Association BLS Providers card": {
       "issuing_agency": "California Emergency Medical Services Authority (EMSA)",
@@ -8676,6 +8721,11 @@
       "unified_title": "Water Supply",
       "supersedes": "Credit by Exam"
     },
+    "Credit by Exam - (O.S.H.A.) Safety Standards: Construction & Industry": {
+      "unified_title": "OSHA Safety Standards: Construction and Industry",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "Credit by Exam - ACADEMIC PLANNING": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "slee@cccco.edu",
@@ -8687,6 +8737,16 @@
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
       "unified_title": "Acetylene Welding, Cutting and Brazing"
+    },
+    "Credit by Exam - Advance Layout And Procedures": {
+      "unified_title": "Layout and Procedures Advanced",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "Credit by Exam - Advanced Programmable Controllers": {
+      "unified_title": "Programmable Controllers Advanced",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     "Credit by Exam - Advanced Residential Construction": {
       "issuing_agency": "California Community Colleges",
@@ -8712,6 +8772,11 @@
       "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
       "unified_title": "Air Conditioning and Refrigeration Mechanics"
     },
+    "Credit by Exam - Air Conditioning And Refrigeration Principles And Practices-First Semester": {
+      "unified_title": "Air Conditioning and Refrigeration Principles and Practices 1",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "Credit by Exam - Air Conditioning Project Management": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-classifier@bot",
@@ -8723,6 +8788,16 @@
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
       "unified_title": "Air Conditioning System Principles and Practices"
+    },
+    "Credit by Exam - Air Conditioning and Refrigeration Principles - Second Semester": {
+      "unified_title": "Air Conditioning and Refrigeration Principles 2",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "Credit by Exam - Air Conditioning and Refrigeration Principles and Practices - Third Semester": {
+      "unified_title": "Air Conditioning and Refrigeration Principles and Practices 3",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     "Credit by Exam - Alternating Current Practices": {
       "issuing_agency": "California Community Colleges",
@@ -8802,6 +8877,11 @@
       "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
       "unified_title": "Architectural Drawing 4"
     },
+    "Credit by Exam - Backflow Prevention Devices": {
+      "unified_title": "Backflow Prevention Devices",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "Credit by Exam - Basic Blueprint Reading And Core Construction Skills": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-classifier@bot",
@@ -8850,11 +8930,21 @@
       "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
       "unified_title": "Blueprint Reading and Estimating"
     },
+    "Credit by Exam - Blueprint Reading And Estimating I": {
+      "unified_title": "Blueprint Reading and Estimating 1",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "Credit by Exam - Blueprint Reading I": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
       "unified_title": "Blueprint Reading 1"
+    },
+    "Credit by Exam - Blueprint Reading II": {
+      "unified_title": "Blueprint Reading 2",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     "Credit by Exam - Building Codes I: International Residential Code (Irc)": {
       "issuing_agency": "California Community Colleges",
@@ -8903,6 +8993,16 @@
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
       "unified_title": "CADD for Sustainable Landscape Design"
+    },
+    "Credit by Exam - Cadd For Sustainable Landscape Design bldgctq": {
+      "unified_title": "CADD for Sustainable Landscape Design",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "Credit by Exam - Cadd Laboratory": {
+      "unified_title": "CADD Laboratory",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     "Credit by Exam - CalAPS - Fire Protection Organization": {
       "issuing_agency": "CalAPS",
@@ -9000,6 +9100,31 @@
       "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
       "unified_title": "Conduit Bending Laboratory"
     },
+    "Credit by Exam - Construction I": {
+      "unified_title": "Construction 1",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "Credit by Exam - Construction II": {
+      "unified_title": "Construction 2",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "Credit by Exam - Construction Ia": {
+      "unified_title": "Construction 1A",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "Credit by Exam - Construction Ib": {
+      "unified_title": "Construction 1B",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "Credit by Exam - Construction Ic": {
+      "unified_title": "Construction 1C",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "Credit by Exam - Construction Materials": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-classifier@bot",
@@ -9012,11 +9137,41 @@
       "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
       "unified_title": "Construction Wiring Principles and Practices"
     },
+    "Credit by Exam - Contract's License Law": {
+      "unified_title": "Contractor's License Law",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "Credit by Exam - Cooling Towers, Evaporative Condensers And Chemical Treatment": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-12-12T01:01:56.903462+00:00",
       "unified_title": "Cooling Towers, Evaporative Condensers and Chemical Treatment"
+    },
+    "Credit by Exam - Directed Study - Welding Gas And Electric": {
+      "unified_title": "Directed Study: Welding Gas and Electric",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "Credit by Exam - Directed Study, Electrical Construction And Maintenance(Lab)": {
+      "unified_title": "Directed Study: Electrical Construction and Maintenance Lab",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "Credit by Exam - Directed Study,Electrical Construction And Maintenance (Lab)": {
+      "unified_title": "Directed Study: Electrical Construction and Maintenance Lab",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "Credit by Exam - Directed Study-Plumbing": {
+      "unified_title": "Directed Study: Plumbing",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "Credit by Exam - Drivers License Preparation (Class \"B\")": {
+      "unified_title": "Driver's License Preparation (Class B)",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     "Credit by Exam - ESL 083 F (High Intermediate Reading and Writing)": {
       "issuing_agency": "California Community Colleges",
@@ -9120,6 +9275,16 @@
       "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
       "unified_title": "Energy and Utility Industry Careers"
     },
+    "Credit by Exam - Energy Auditor - Residential": {
+      "unified_title": "Energy Auditor: Residential",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "Credit by Exam - Energy Auditor - Residential Practices": {
+      "unified_title": "Energy Auditor: Residential Practices",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "Credit by Exam - Energy Management": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-classifier@bot",
@@ -9131,6 +9296,11 @@
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
       "unified_title": "Equipment of Buildings"
+    },
+    "Credit by Exam - Flux Cored Arc Welding": {
+      "unified_title": "Flux Cored Arc Welding",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     "Credit by Exam - Foundations Of Design I": {
       "issuing_agency": "California Community Colleges",
@@ -9180,6 +9350,11 @@
       "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
       "unified_title": "Gas Tungsten Arc Welding (TIG) and Gas Metal Arc Welding (MIG)"
     },
+    "Credit by Exam - Gis Metropolitan Access Planning Systems I": {
+      "unified_title": "GIS Metropolitan Access Planning Systems 1",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "Credit by Exam - Green Jobs for the AEC Industry Cluster": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-classifier@bot",
@@ -9204,6 +9379,16 @@
       "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
       "unified_title": "Hand Tools and Wiring Practices"
     },
+    "Credit by Exam - Heating And Air Conditioning I": {
+      "unified_title": "Heating and Air Conditioning 1",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "Credit by Exam - Heating And Air Conditioning II": {
+      "unified_title": "Heating and Air Conditioning 2",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "Credit by Exam - History Of Architecture I": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-classifier@bot",
@@ -9215,6 +9400,11 @@
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
       "unified_title": "History of Architecture 2"
+    },
+    "Credit by Exam - Home Theater & Commercial Audio, Video Installation Theory": {
+      "unified_title": "Home Theater and Commercial Audio/Video Installation Theory and Practice",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     "Credit by Exam - Ice Storage Air Conditioning": {
       "issuing_agency": "California Community Colleges",
@@ -9240,6 +9430,21 @@
       "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
       "unified_title": "Industrial Control Systems Practices"
     },
+    "Credit by Exam - Industrial Control Systems Practices A": {
+      "unified_title": "Industrial Control Systems Practices A",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "Credit by Exam - Industrial Control Systems Practices B": {
+      "unified_title": "Industrial Control Systems Practices B",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "Credit by Exam - Industrial Control Systems Practices C": {
+      "unified_title": "Industrial Control Systems Practices C",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "Credit by Exam - Industrial Electrical Principles And Practices": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-classifier@bot",
@@ -9264,11 +9469,21 @@
       "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
       "unified_title": "Infrastructure Wiring Practices"
     },
+    "Credit by Exam - Inspection-Public Works": {
+      "unified_title": "Inspection: Public Works",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "Credit by Exam - Installation Of Electrical Wiring": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
       "unified_title": "Installation of Electrical Wiring"
+    },
+    "Credit by Exam - Installation and Plumbing Fixtures": {
+      "unified_title": "Installation and Plumbing Fixtures",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     "Credit by Exam - Intro to Process Technology": {
       "issuing_agency": "California Community Colleges",
@@ -9318,6 +9533,11 @@
       "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
       "unified_title": "Introduction to Solid Waste Management"
     },
+    "Credit by Exam - Introduction To Supply Water Technology": {
+      "unified_title": "Introduction to Supply Water Technology",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "Credit by Exam - Introduction To The Electrical Codes": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-classifier@bot",
@@ -9335,6 +9555,11 @@
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
       "unified_title": "Issues and Practices in Public Works"
+    },
+    "Credit by Exam - Journeyman Electrican Exam Preparation": {
+      "unified_title": "Journeyman Electrician Exam Preparation",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     "Credit by Exam - Leadership in Public Works": {
       "issuing_agency": "California Community Colleges",
@@ -9414,6 +9639,16 @@
       "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
       "unified_title": "Management in Public Works 2"
     },
+    "Credit by Exam - Materials Of Construction": {
+      "unified_title": "Materials of Construction",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "Credit by Exam - Mechanical Code I -Hvacr": {
+      "unified_title": "Mechanical Code 1: HVACR",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "Credit by Exam - Metal Sculpting Laboratory": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-classifier@bot",
@@ -9443,6 +9678,16 @@
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
       "unified_title": "Motor Sweeper Operator"
+    },
+    "Credit by Exam - North American Technician Excellence (Nate)-Air Conditioning Specialist Certification Preparation": {
+      "unified_title": "NATE Air Conditioning Specialist Certification Preparation",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "Credit by Exam - O.S.H.A. Based Safety Standards: Construction & Industry": {
+      "unified_title": "OSHA-Based Safety Standards: Construction and Industry",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     "Credit by Exam - Pipe And Tube Joining Processes": {
       "issuing_agency": "California Community Colleges",
@@ -9480,6 +9725,11 @@
       "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
       "unified_title": "Plumbing Code 1"
     },
+    "Credit by Exam - Plumbing Code I - Buildings": {
+      "unified_title": "Plumbing Code 1",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "Credit by Exam - Plumbing Code II": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-classifier@bot",
@@ -9516,6 +9766,11 @@
       "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
       "unified_title": "Plumbing Practices and Installation"
     },
+    "Credit by Exam - Pre-Employment -Applied Trades Calculations And Measurements": {
+      "unified_title": "Applied Trades Calculations and Measurements",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "Credit by Exam - Principles And Practices Of Electrical Circuits And Controls": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-classifier@bot",
@@ -9539,6 +9794,11 @@
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
       "unified_title": "Project Management in Public Works"
+    },
+    "Credit by Exam - Refrigerant Management - Epa Section 608": {
+      "unified_title": "Refrigerant Management (EPA Section 608)",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     "Credit by Exam - Refrigeration Electrical Circuits And Controls": {
       "issuing_agency": "California Community Colleges",
@@ -9588,6 +9848,11 @@
       "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
       "unified_title": "Report Writing for Public Works"
     },
+    "Credit by Exam - Residential Electric Wiring": {
+      "unified_title": "Residential Electric Wiring",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "Credit by Exam - Residential Exterior Finish": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-classifier@bot",
@@ -9600,11 +9865,36 @@
       "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
       "unified_title": "Residential Interior Finish"
     },
+    "Credit by Exam - Residential Planning": {
+      "unified_title": "Residential Planning",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "Credit by Exam - Residential Wiring And Practices": {
+      "unified_title": "Residential Wiring and Practices",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "Credit by Exam - Resistive Circuit Electrical Fundamentals": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
       "unified_title": "Resistive Circuit Electrical Fundamentals"
+    },
+    "Credit by Exam - Security And Fire Alarm Technician Certification": {
+      "unified_title": "Security and Fire Alarm Technician Certification",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "Credit by Exam - Servicing I": {
+      "unified_title": "Refrigeration Servicing Procedures 1",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T17:36:00+00:00"
+    },
+    "Credit by Exam - Servicing II": {
+      "unified_title": "Refrigeration Servicing Procedures 2",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T17:36:00+00:00"
     },
     "Credit by Exam - Servicing Of Plumbing Fixtures And Appliances": {
       "issuing_agency": "California Community Colleges",
@@ -9612,11 +9902,21 @@
       "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
       "unified_title": "Servicing of Plumbing Fixtures and Appliances"
     },
+    "Credit by Exam - Significant Changes Nec - National Electrical Code": {
+      "unified_title": "Significant Changes in the National Electrical Code (NEC)",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "Credit by Exam - Small Wind Energy Systems Principles And Practices": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
       "unified_title": "Small Wind Energy Systems Principles and Practices"
+    },
+    "Credit by Exam - Small Wind Energy Systems Principles And Practices Econ": {
+      "unified_title": "Small Wind Energy Systems Principles and Practices",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     "Credit by Exam - Solar Energy Installation & Maintenance Principles And Practices": {
       "issuing_agency": "California Community Colleges",
@@ -9642,6 +9942,11 @@
       "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
       "unified_title": "Solid Waste Facilities"
     },
+    "Credit by Exam - Special Purposes Installation": {
+      "unified_title": "Special Purposes Installation",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "Credit by Exam - Steam Plant Operation I": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-classifier@bot",
@@ -9653,6 +9958,11 @@
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
       "unified_title": "Steam Plant Operation 2"
+    },
+    "Credit by Exam - Street Maintenance (Applied Calculations In Public Works)": {
+      "unified_title": "Street Maintenance (Applied Calculations in Public Works)",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     "Credit by Exam - Street Maintenance I": {
       "issuing_agency": "California Community Colleges",
@@ -9677,6 +9987,16 @@
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
       "unified_title": "Street Maintenance Technology"
+    },
+    "Credit by Exam - Street Maintenance Vi": {
+      "unified_title": "Street Maintenance 6",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "Credit by Exam - Street Maintenance Vii - Hazardous Materials Emergency Management": {
+      "unified_title": "Street Maintenance 7: Hazardous Materials Emergency Management",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     "Credit by Exam - Survey Of Street Services": {
       "issuing_agency": "California Community Colleges",
@@ -9707,6 +10027,16 @@
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-07-07T20:44:36.394656+00:00",
       "unified_title": "Water Distribution Operator I"
+    },
+    "Credit by Exam - WELDING-GAS AND ELECTRIC IA": {
+      "unified_title": "Welding: Gas and Electric 1A",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "Credit by Exam - WELDING-GAS AND ELECTRIC IB": {
+      "unified_title": "Welding: Gas and Electric 1B",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     "Credit by Exam - Waste Reduction And Recycling": {
       "issuing_agency": "California Community Colleges",
@@ -9758,6 +10088,21 @@
       "unified_title": "Wastewater Treatment and Disposal 2",
       "supersedes": "Wastewater Treatment and Disposal II"
     },
+    "Credit by Exam - Water And Wastewater Mathematics": {
+      "unified_title": "Water and Wastewater Mathematics",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "Credit by Exam - Water Distribution I": {
+      "unified_title": "Water Distribution 1",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T17:38:00+00:00"
+    },
+    "Credit by Exam - Water Distribution Ii": {
+      "unified_title": "Water Distribution 2",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T17:38:00+00:00"
+    },
     "Credit by Exam - Water Distribution Operator I (WATER 140)": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "slee@cccco.edu",
@@ -9777,6 +10122,11 @@
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
       "unified_title": "Water Purification 1 (Potable Water)"
+    },
+    "Credit by Exam - Water Treatment Ii (Potable Water)": {
+      "unified_title": "Water Purification 2 (Potable Water)",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     "Credit by Exam - Water Treatment Plant Operation Processes I (WATER 150)": {
       "issuing_agency": "California Community Colleges",
@@ -9804,11 +10154,31 @@
       "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
       "unified_title": "Weatherization: Practical Energy Efficiency Techniques"
     },
+    "Credit by Exam - Weatherization-Energy Efficiency Practices": {
+      "unified_title": "Weatherization: Energy Efficiency Practices",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "Credit by Exam - Welding & Related Technical Information": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
       "unified_title": "Welding and Related Technical Information"
+    },
+    "Credit by Exam - Welding Laboratory - Electric I": {
+      "unified_title": "Welding Laboratory: Electric 1",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "Credit by Exam - Welding Laboratory - Electric II": {
+      "unified_title": "Welding Laboratory: Electric 2",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "Credit by Exam - Welding Laboratory - Electric III": {
+      "unified_title": "Welding Laboratory: Electric 3",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     "Credit by Exam - Welding Laboratory - Gas & Electric": {
       "issuing_agency": "California Community Colleges",
@@ -9827,6 +10197,16 @@
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
       "unified_title": "Welding Related Technical Instruction 4"
+    },
+    "Credit by Exam - Welding Related Technical Instructions I": {
+      "unified_title": "Welding Related Technical Instruction 1",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "Credit by Exam - Working Drawing II": {
+      "unified_title": "Working Drawing 2",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     "Credit by Exam - Working Drawings And Layout I": {
       "issuing_agency": "California Community Colleges",
@@ -10117,6 +10497,11 @@
       "unified_title": "Patient-Centered Care 3 and Transition to Professional Practice: 30-UO",
       "supersedes": "Patient-Centered Care 3 and Transition to Professional Practice"
     },
+    "Credit by Exam-- CFPL ABT 131": {
+      "unified_title": "Agricultural Practices for Food Safety",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "Credit by Exam-- CFPL ABT 132": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "slee@cccco.edu",
@@ -10129,6 +10514,11 @@
       "reviewed_by": "slee@cccco.edu",
       "reviewed_at": "2026-11-13T12:35:03.722245+00:00",
       "unified_title": "Facility Management for Food Safety"
+    },
+    "Credit by Exam-- CFPL ABT 134": {
+      "unified_title": "Environment Effects on Food Borne Pathogens",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     "Credit by Exam-Elementary American Sign Language 1": {
       "issuing_agency": "California Community Colleges",
@@ -11061,6 +11451,11 @@
       "unified_title": "ESL - Comprehensive 5",
       "supersedes": "ESL - Comprehensive V"
     },
+    "ESOL 505 Advanced Reading and Writing for College Preparation": {
+      "unified_title": "Reading and Writing for College Preparation Advanced",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "ESOL 570 Accelerated Academic English for Nonnative Speakers III (Non-credit version for ESOL 70)": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "slee@cccco.edu",
@@ -11633,6 +12028,11 @@
       "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
       "unified_title": "FINRA Series 6: Investment Company and Variable Contracts Products Representative"
     },
+    "FINRA Series 63 – Uniform Securities State Law Examination": {
+      "unified_title": "Uniform Securities Agent State Law Examination (Series 63)",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "FIRE 32 Fire Prevention Technology": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-course-identity@bot",
@@ -12165,6 +12565,11 @@
       "reviewed_at": "2026-10-31T16:34:31.159053+00:00",
       "unified_title": "Esthetician Training"
     },
+    "GD&T Measurement Machine Technology": {
+      "unified_title": "Geometric Dimensioning and Tolerancing (GD&T) Measurement",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "GEOG 1 Physical Geology": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-course-identity@bot",
@@ -12434,17 +12839,42 @@
       "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
       "unified_title": "MS Excel I"
     },
+    "HS Credit by Exam - Basic Food Preparation": {
+      "unified_title": "Basic Food Preparation",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "HS Credit by Exam - Beginning Graphic Design": {
+      "unified_title": "Graphic Design 1",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "HS Credit by Exam - Cardiopulmonary Resuscitation": {
       "issuing_agency": "Local High School",
       "reviewed_by": "cer-procedure-high-school-rop@bot",
       "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
       "unified_title": "Cardiopulmonary Resuscitation for Healthcare Providers"
     },
+    "HS Credit by Exam - Digital Photography": {
+      "unified_title": "Digital Photography",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "HS Credit by Exam - Digital Video Production 1": {
       "issuing_agency": "Local High School",
       "reviewed_by": "cer-procedure-high-school-rop@bot",
       "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
       "unified_title": "Digital Video Production 1"
+    },
+    "HS Credit by Exam - Fire Protection Organization": {
+      "unified_title": "Fire Protection Organization",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "HS Credit by Exam - Fundamental of Financial Investment": {
+      "unified_title": "Fundamentals of Financial Investing",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     "HS Credit by Exam - Health Occupations Bootcamp": {
       "issuing_agency": "Local High School",
@@ -12458,11 +12888,41 @@
       "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
       "unified_title": "Personal Health and Life Style"
     },
+    "HS Credit by Exam - Intermediate Food Preparation": {
+      "unified_title": "Food Preparation Intermediate",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "HS Credit by Exam - Introduction to Adobe Photoshop": {
+      "unified_title": "Introduction to Adobe Photoshop",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "HS Credit by Exam - Introduction to American Business": {
+      "unified_title": "Introduction to Business",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "HS Credit by Exam - Introduction to Cisco Networks (Cisco": {
+      "unified_title": "Introduction to Cisco Networks",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "HS Credit by Exam - Introduction to Computer Hardware and Software (A+)": {
+      "unified_title": "Introduction to Computer Hardware and Software",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "HS Credit by Exam - Introduction to Computer Science & Technology": {
       "issuing_agency": "Local High School",
       "reviewed_by": "cer-procedure-high-school-rop@bot",
       "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
       "unified_title": "Introduction to Computer Science and Technology"
+    },
+    "HS Credit by Exam - Introduction to Engineering": {
+      "unified_title": "Introduction to Engineering",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     "HS Credit by Exam - Introduction to Microsoft Powerpoint": {
       "issuing_agency": "Local High School",
@@ -12505,6 +12965,11 @@
       "reviewed_by": "cer-procedure-high-school-rop@bot",
       "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
       "unified_title": "Nursing Assistant Fundamentals Laboratory"
+    },
+    "HS Credit by Exam - Principles of Marketing": {
+      "unified_title": "Marketing Principles",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     "HS Credit by Exam - Quickbooks Desktop Software": {
       "issuing_agency": "Local High School",
@@ -13202,6 +13667,11 @@
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
       "unified_title": "Horticultural & Landscape Photography"
     },
+    "Human Anatomy & Physiology I": {
+      "unified_title": "Human Anatomy and Physiology 1",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "Human Anatomy & Physiology III": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-classifier@bot",
@@ -13226,6 +13696,11 @@
       "reviewed_at": "2026-11-01T22:14:48.299+00:00",
       "unified_title": "Human Resources Management",
       "supersedes": "Human Resource Management"
+    },
+    "Hyundai Express Technician": {
+      "unified_title": "Hyundai Express Technician",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T17:39:00+00:00"
     },
     "IB Biology": {
       "issuing_agency": "International Baccalaureate Organization (IBO)",
@@ -14696,6 +15171,11 @@
       "reviewed_at": "2026-11-13T20:23:52.284015+00:00",
       "unified_title": "CPR for Healthcare Providers"
     },
+    "Industry Training Evidence for ENGR 50": {
+      "unified_title": "Introduction to Electronic Systems and Measurements",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "Industry Training Evidence for FST 1": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "slee@cccco.edu",
@@ -14767,6 +15247,11 @@
       "reviewed_by": "slee@cccco.edu",
       "reviewed_at": "2026-11-13T20:26:46.708598+00:00",
       "unified_title": "Zumba 1"
+    },
+    "Industry Training Evidence for VWT 45": {
+      "unified_title": "Food and Wine Pairing",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     "Industry for AJ 50": {
       "issuing_agency": "California Community Colleges",
@@ -15834,6 +16319,11 @@
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-06-02T18:25:47.237638+00:00"
     },
+    "KIA University Certification Service Technician Maintenance": {
+      "unified_title": "Kia Elite Certification: Maintenance Technician",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T17:39:00+00:00"
+    },
     "Keyboarding I - Credit by Exam (BUS-145)": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-classifier@bot",
@@ -15952,6 +16442,16 @@
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
       "unified_title": "Licensed Marriage and Family Therapist (LMFT)"
+    },
+    "Lighting for Photography": {
+      "unified_title": "Photographic Lighting",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "Linux Operating System and Apache Web Server - CompTIA": {
+      "unified_title": "CompTIA Linux+",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     "MATH 203 Intermediate Algebra": {
       "issuing_agency": "California Community Colleges",
@@ -17722,6 +18222,11 @@
       "reviewed_at": "2026-10-31T17:02:50.665064+00:00",
       "unified_title": "OSHA Safety Training"
     },
+    "OSHA Hazardous Waste Operations 40-hour": {
+      "unified_title": "Hazardous Waste Operations and Emergency Response (HAZWOPER)",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "OSHA Safety Training 30-Hour Card": {
       "issuing_agency": "U.S. Occupational Safety and Health Administration (OSHA)",
       "reviewed_by": "program-requirements-harvest-s333@bot",
@@ -19224,6 +19729,11 @@
       "reviewed_at": "2026-10-31T14:01:01.108182+00:00",
       "unified_title": "Residential Construction 2"
     },
+    "Residential Construction Framing": {
+      "unified_title": "Residential Framing",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
     "Residential Electrical Apprenticeship": {
       "issuing_agency": "",
       "reviewed_by": "map@rccd.edu",
@@ -20100,6 +20610,11 @@
       "reviewed_at": "2026-12-12T14:48:56.584+00:00",
       "unified_title": "Wastewater Treatment 1",
       "supersedes": "Wastewater Treatment I"
+    },
+    "WST 235 Advanced Water Treatment Operator - CA-NV American Waterworks Association Advanced Water Treatment Operator Grade III Level Certification": {
+      "unified_title": "Advanced Water Treatment Operator (AWT3)",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-14T16:35:00+00:00"
     },
     "Water Supply Technology Portfolio Student 1": {
       "unified_title": "Generic Portfolio Review — San Bernardino Valley College (Water Supply Technology)",
