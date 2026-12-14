@@ -1,8 +1,8 @@
--- declared-rows: public.kb_curation 103 max
--- Undo of held_titles_103_load.sql. Deletes only the rows that load inserted, and only while each still holds exactly
--- what it wrote (same key, field, value, reviewer_email slee@cccco.edu and reviewed_at). A row changed since, or a
--- row that was already on a key before the load, is left alone. Per docs/reference/data_write_rollback.md, read live
--- first and set the declared count to the rows still as written.
+-- declared-rows: public.kb_curation 114 max
+-- Undo of held_titles_103_load.sql. Deletes only the rows that load inserted (the 103 ruled titles and the alias rows),
+-- and only while each still holds exactly what the load wrote (same key, field, value, reviewer_email slee@cccco.edu and
+-- reviewed_at). A row changed since, or a row that was already on a key before the load, is left alone. Per
+-- docs/reference/data_write_rollback.md, read live first and set the declared count to the rows still as written.
 -- The nightly fold does not unfold a raw it already filed: after this, revert that run's kb/unified_titles.json entries
 -- for these raws.
 delete from public.kb_curation k
@@ -109,7 +109,18 @@ delete from public.kb_curation k
   ('_UNCLASSIFIED::Linux Operating System and Apache Web Server - CompTIA', 'CompTIA Linux+', 'slee@cccco.edu', '2026-12-14T16:35:00Z'),
   ('_UNCLASSIFIED::OSHA Hazardous Waste Operations 40-hour', 'Hazardous Waste Operations and Emergency Response (HAZWOPER)', 'slee@cccco.edu', '2026-12-14T16:35:00Z'),
   ('_UNCLASSIFIED::Residential Construction Framing', 'Residential Framing', 'slee@cccco.edu', '2026-12-14T16:35:00Z'),
-  ('_UNCLASSIFIED::WST 235 Advanced Water Treatment Operator - CA-NV American Waterworks Association Advanced Water Treatment Operator Grade III Level Certification', 'Advanced Water Treatment Operator (AWT3)', 'slee@cccco.edu', '2026-12-14T16:35:00Z')
+  ('_UNCLASSIFIED::WST 235 Advanced Water Treatment Operator - CA-NV American Waterworks Association Advanced Water Treatment Operator Grade III Level Certification', 'Advanced Water Treatment Operator (AWT3)', 'slee@cccco.edu', '2026-12-14T16:35:00Z'),
+  ('_UNCLASSIFIED::Introduction to Public Speaking', 'Public Speaking', 'slee@cccco.edu', '2026-12-14T16:35:00Z'),
+  ('_UNCLASSIFIED::Servicing I', 'Refrigeration Servicing Procedures 1', 'slee@cccco.edu', '2026-12-14T17:36:00Z'),
+  ('_UNCLASSIFIED::Servicing 1', 'Refrigeration Servicing Procedures 1', 'slee@cccco.edu', '2026-12-14T17:36:00Z'),
+  ('_UNCLASSIFIED::Servicing II', 'Refrigeration Servicing Procedures 2', 'slee@cccco.edu', '2026-12-14T17:36:00Z'),
+  ('_UNCLASSIFIED::Servicing 2', 'Refrigeration Servicing Procedures 2', 'slee@cccco.edu', '2026-12-14T17:36:00Z'),
+  ('_UNCLASSIFIED::Modern Water Works I', 'Water Distribution 1', 'slee@cccco.edu', '2026-12-14T17:38:00Z'),
+  ('_UNCLASSIFIED::Modern Water Works 1', 'Water Distribution 1', 'slee@cccco.edu', '2026-12-14T17:38:00Z'),
+  ('_UNCLASSIFIED::Modern Water Works II', 'Water Distribution 2', 'slee@cccco.edu', '2026-12-14T17:38:00Z'),
+  ('_UNCLASSIFIED::Modern Water Works 2', 'Water Distribution 2', 'slee@cccco.edu', '2026-12-14T17:38:00Z'),
+  ('_UNCLASSIFIED::Introduction to Cisco Networks (Cisco)', 'Introduction to Cisco Networks', 'slee@cccco.edu', '2026-12-14T16:35:00Z'),
+  ('_UNCLASSIFIED::Kia Service Technician: Maintenance', 'Kia Elite Certification: Maintenance Technician', 'slee@cccco.edu', '2026-12-14T17:39:00Z')
  ) d(course_id, value, reviewer_email, reviewed_at)
  where k.course_id = d.course_id and k.field = 'unified_title_assignment'
    and k.value = d.value and k.reviewer_email = d.reviewer_email
