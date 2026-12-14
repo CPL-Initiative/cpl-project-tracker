@@ -1,0 +1,41 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "ccsf",
+ "load_run": "49323451541",
+ "reads": [
+  "kb/course_outcomes/ccsf/read_49321901121_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "posted": 2,
+ "inserted": 2,
+ "kept": 0,
+ "skipped": 1,
+ "skipped_rows": [
+  {
+   "course_code": "ENGL 1B",
+   "status": 200,
+   "shape": "none",
+   "course_id": 9930,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 148007,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "BIO 32L"
+  },
+  {
+   "id": 148008,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "SC 11L"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (148007, 148008);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
