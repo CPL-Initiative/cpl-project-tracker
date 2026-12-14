@@ -122,15 +122,30 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add kb/course_outline_census/
-          if [ "${{ github.ref_name }}" = main ]; then
-            python3 kb/_collect_hunts.py || echo "::warning::collect_hunts rebuild failed; commons-data-main.yml rebuilds it"
-            git add kb/status/collect_hunts.json
-          fi
+          # A rejected push takes the branch as it stands, lays this run's census files on it and rebuilds the hunts
+          # from that tree: never a rebase into a conflict. kb/status/collect_hunts.json is generated, and main
+          # rebuilds it on every commit, so a rebase of it conflicts (run 49192627748, 2026-12-14: 118 colleges read,
+          # the push lost). Only a census run writes kb/course_outline_census/, so this run's copy is the one to keep.
+          stage() {
+            git add kb/course_outline_census/
+            if [ "${{ github.ref_name }}" = main ]; then
+              python3 kb/_collect_hunts.py || echo "::warning::collect_hunts rebuild failed; commons-data-main.yml rebuilds it"
+              git add kb/status/collect_hunts.json
+            fi
+          }
+          stage
           if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
           git commit -m "Course outline census (run ${{ github.run_id }})"
-          for i in 1 2 3 4; do
+          census=$(git rev-parse HEAD)
+          for i in 1 2 3 4 5; do
             git push origin HEAD:${{ github.ref_name }} && exit 0
-            sleep $((i * 15)); git pull --rebase -q origin ${{ github.ref_name }} || exit 1
+            sleep $((i * 15))
+            git fetch -q origin "+refs/heads/${{ github.ref_name }}:refs/remotes/origin/${{ github.ref_name }}"
+            git reset -q --hard "origin/${{ github.ref_name }}"
+            git checkout "$census" -- kb/course_outline_census/
+            stage
+            if git diff --cached --quiet; then echo "The branch already carries this census."; exit 0; fi
+            git commit -q -m "Course outline census (run ${{ github.run_id }})"
           done
+          echo "Push failed after 5 attempts."
           exit 1

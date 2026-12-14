@@ -86,6 +86,9 @@ _wf = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".gith
 check("(6) the census workflow runs weekly on the day next_census names, and on a dispatch",
       "cron: '13 10 * * 0'" in _wf and "workflow_dispatch:" in _wf and H.CENSUS_WEEKDAY == 6
       and "kb/_collect_hunts.py" in _wf)
+check("(6) a rejected census push takes the branch as it stands and rebuilds the hunts, never a rebase (run 49192627748)",
+      "pull --rebase" not in _wf and 'git reset -q --hard "origin/${{ github.ref_name }}"' in _wf
+      and 'git checkout "$census" -- kb/course_outline_census/' in _wf and _wf.count("stage\n") >= 2)
 check("(3) a verdict carries its own date, and its passed recheck its cause",
       by["Verdict C"]["found_on"] == "2026-11-01" and by["Verdict C"]["recheck_was"] == "2026-11-08"
       and by["Verdict C"]["recheck_on"] == H.RECHECK_FLOOR and by["Verdict C"]["recheck_cause"].startswith("outcome not recorded"), by["Verdict C"])
