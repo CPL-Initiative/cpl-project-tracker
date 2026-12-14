@@ -2,13 +2,13 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 319,
-  "frees": 29957,
+  "rows": 320,
+  "frees": 30049,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 11,
-   "courses": 29957,
+   "courses": 30049,
    "credentials": 881,
    "other": 6310,
    "programs": 2313
@@ -117,6 +117,10 @@
    "outline_read_fault": {
     "rows": 5,
     "frees": 286
+   },
+   "unlanded_read": {
+    "rows": 2,
+    "frees": 94
    },
    "programs_addenda_unread": {
     "rows": 1,
@@ -283,10 +287,6 @@
     "frees": 3
    },
    "programs_item1_other_program_page": {
-    "rows": 1,
-    "frees": 2
-   },
-   "unlanded_read": {
     "rows": 1,
     "frees": 2
    },
@@ -2292,7 +2292,7 @@
     "City College of San Francisco read 48058005429: 1,422 pages for 2 new courses"
    ],
    "found_on": "2026-12-09",
-   "recheck_on": "2026-12-13",
+   "recheck_on": "2026-12-15",
    "owner": "COBI (Courses)",
    "frees": {
     "n": 151,
@@ -2306,7 +2306,7 @@
    ],
    "pillar": "Collect",
    "from": "S785n night run, the 06:12Z firing of 2026-12-09",
-   "recheck_note": "S796n, 2026-12-12 (the 06:12Z firing): the outline queue again offers City College of San Francisco the four-part reread on index_44696736058 (python3 scripts/next_slo_colleges.py --next). Not started, for the reason this row gives; no index run and no small load was started either, and the reader change that asks only for courses with no SLOs sits behind the Dec 10 reader hold (d-outline-readers-queued-behind-cobi-s791)."
+   "recheck_note": "S796n, 2026-12-12 (the 06:12Z firing): the outline queue again offers City College of San Francisco the four-part reread on index_44696736058 (python3 scripts/next_slo_colleges.py --next). Not started, for the reason this row gives; no index run and no small load was started either, and the reader change that asks only for courses with no SLOs sits behind the Dec 10 reader hold (d-outline-readers-queued-behind-cobi-s791). | S808n, 2026-12-14 (the 07:12Z firing): #4770 builds the reread this row asks for. The reader's --new-only (new_only=1 in the trigger) asks only for the wanted courses no complete filed read holds SLOs for; measured on main's files it asks for 92 of 861 at Shasta, 67 of 935 at Allan Hancock, 4 of 681 at Cuesta and 3 of 1,422 at City College of San Francisco. #4770 touches the read workflow, so it waits on COBIx. The wanted list still comes from the loaded program records; the state's Active-program courses no record names (City College of San Francisco's 44) stay unasked until the wanted list takes them, which keeps this row open."
   },
   {
    "area": "programs",
@@ -2816,6 +2816,35 @@
      "recheck_on": "2026-12-06"
     }
    ]
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-shasta-new-only-read-unlanded-s808n",
+   "key": "hunt-courses-shasta-new-only-read-unlanded-s808n",
+   "kind": "unlanded_read",
+   "college": "Shasta College",
+   "source": "Read 49236150006 on the branch claude/slo-shasta (head b58ee30d), run with #4770's reader (new_only=1) on index_42972399224",
+   "reason": "Shasta College's new-only reread asked for the 92 wanted courses no filed read held SLOs for (769 of 861 were not asked again). All 92 pages answered HTTP 200 and printed SLOs: 371 SLOs and 1,264 objectives. The read sits on a branch that carries #4770's unmerged commit, so no load was written from it and no row is live. It leaves when #4770 merges, the read file moves to a branch off main, the standing test passes and kb/course_outcomes/.load (host=shasta) loads it.",
+   "examples": [
+    "ART 80B (read 49236150006)",
+    "BSOT 120 (read 49236150006)",
+    "CIS 21 (read 49236150006)"
+   ],
+   "found_on": "2026-12-14",
+   "recheck_on": "2026-12-15",
+   "owner": "COBI (Courses), the queue's next firing",
+   "frees": {
+    "n": 92,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S808n night run, the 07:12Z firing of 2026-12-14 (#4770)"
   },
   {
    "kind": "outline_reread",
@@ -7164,7 +7193,7 @@
     "CNST 130B (CNST M1132)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-13",
+   "recheck_on": "2026-12-14",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -7180,7 +7209,7 @@
      "source": "Live read 2026-12-09T06:20Z (coci_program_courses on Active programs against course_outcomes, kind slo: 1,563 courses, 1,315 with SLOs, 248 without), set against kb/course_outline_index/index_44696736058.json (built Nov 20) and read 45128775065 (Nov 23); COBIx on #4365",
      "reason": "City College of San Francisco's 248 Active-program courses with no SLOs, split by cause. 154 are not in the Nov 20 outline index under that code at all (AIRC 103, AIRC 104, AIRC 105, AIRC 106). 49 are on the index's own missing list: wanted, with no outline found (BCST 163, BSEN 74, BTEC 21A, BTEC 21B). 44 are in the index and were never asked for, because the read takes its wanted list from the loaded program records and the state's course list names more (ACCT 57, AMS 5, AMSL 2A, ART 140D). 1 was read and prints an empty SLO section (ENGL 1B). A reread on the same index repeats the Nov 23 read (#4365: four slices, two new courses), so none of the four groups leaves by a reread. It leaves when the index is rebuilt and the read's wanted list takes the state's Active-program courses, or each group has a recorded reason.",
      "owner": "COBI (Courses)",
-     "recheck_on": "2026-12-13"
+     "recheck_on": "2026-12-20"
     },
     {
      "key": "hunt-courses-ccsf-gap-reindex",
@@ -7204,7 +7233,7 @@
     "SC 11L (part 3 of read 48058005429)"
    ],
    "found_on": "2026-12-08",
-   "recheck_on": "2026-12-13",
+   "recheck_on": "2026-12-15",
    "owner": "COBI (Courses)",
    "frees": {
     "n": 2,
@@ -7218,7 +7247,7 @@
    ],
    "pillar": "Collect",
    "from": "S785n night run, the 06:12Z firing of 2026-12-09",
-   "recheck_note": "S796n, 2026-12-12 (the 06:12Z firing): the outline queue again offers City College of San Francisco the four-part reread on index_44696736058 (python3 scripts/next_slo_colleges.py --next). Not started, for the reason this row gives; no index run and no small load was started either, and the reader change that asks only for courses with no SLOs sits behind the Dec 10 reader hold (d-outline-readers-queued-behind-cobi-s791)."
+   "recheck_note": "S796n, 2026-12-12 (the 06:12Z firing): the outline queue again offers City College of San Francisco the four-part reread on index_44696736058 (python3 scripts/next_slo_colleges.py --next). Not started, for the reason this row gives; no index run and no small load was started either, and the reader change that asks only for courses with no SLOs sits behind the Dec 10 reader hold (d-outline-readers-queued-behind-cobi-s791). | S808n, 2026-12-14 (the 07:12Z firing): with #4770's new-only reread the queue's trigger for City College of San Francisco asks for 3 courses (BIO 32L, SC 11L and ENGL 1B, whose SLO section printed empty) instead of 1,422. Not started tonight: #4770 waits on COBIx. The next firing after it merges writes the trigger python3 scripts/next_slo_colleges.py --college city_of_san_francisco prints, then the load."
   },
   {
    "area": "programs",
