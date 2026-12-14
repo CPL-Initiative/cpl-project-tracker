@@ -15479,6 +15479,21 @@
      "updated": ""
     },
     {
+     "created": "2026-12-03",
+     "governs": [],
+     "path": "docs/roadmap_archive_9.md",
+     "status": null,
+     "tags": [
+      "archive",
+      "roadmap",
+      "project-memory",
+      "session-history"
+     ],
+     "title": "CPL Project Tracker \u2014 Roadmap Archive, part 9",
+     "type": null,
+     "updated": ""
+    },
+    {
      "created": "2026-07-23",
      "governs": [],
      "path": "docs/cpl_portal_video_handoff.md",
@@ -16280,16 +16295,6 @@
      "title": "Regulatory Action Proposal \u2014 conforming \u00a755050 to Ed. Code Article 9",
      "type": null,
      "updated": "2026-08-26"
-    },
-    {
-     "created": "",
-     "governs": [],
-     "path": "docs/roadmap_archive_9.md",
-     "status": null,
-     "tags": [],
-     "title": "roadmap_archive_9",
-     "type": null,
-     "updated": ""
     },
     {
      "created": "2026-06-10",

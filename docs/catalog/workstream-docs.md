@@ -56,6 +56,7 @@ Scopes, plans, specs, briefs and workstream handoffs — everything in `docs/` t
 | [CPL Project Tracker — Roadmap Archive, part 6](../roadmap_archive_6.md) | `roadmap_archive_6.md` | 2026-10-25 |  |
 | [CPL Project Tracker — Roadmap Archive, part 7](../roadmap_archive_7.md) | `roadmap_archive_7.md` | 2026-11-03 |  |
 | [CPL Project Tracker — Roadmap Archive, part 8](../roadmap_archive_8.md) | `roadmap_archive_8.md` | 2026-11-24 |  |
+| [CPL Project Tracker — Roadmap Archive, part 9](../roadmap_archive_9.md) | `roadmap_archive_9.md` | 2026-12-03 |  |
 | [CPL Student Portal video — continuation capsule (SkyVid → next)](../cpl_portal_video_handoff.md) | `cpl_portal_video_handoff.md` | 2026-07-23 |  |
 | [Cross-Disciplinary Shared-COR Course Identity — Re-mint Scope](../research_workexp_crossdisc_remint_scope.md) | `research_workexp_crossdisc_remint_scope.md` | 2026-06-09 |  |
 | [Dashboard card metrics — consistency recommendations (Sam's recommend list)](../dashboard_card_metrics_recommendations.md) | `dashboard_card_metrics_recommendations.md` | 2026-06-29 |  |
@@ -100,7 +101,6 @@ Scopes, plans, specs, briefs and workstream handoffs — everything in `docs/` t
 | [Public/private repo split — scope](../public_private_repo_split_scope.md) | `public_private_repo_split_scope.md` | 2026-08-19 |  |
 | [Re-loading map_student_credit with its credit columns](../map_student_credit_reload.md) | `map_student_credit_reload.md` | 2026-08-10 | 2026-08-10 |
 | [Regulatory Action Proposal — conforming §55050 to Ed. Code Article 9](../t5_55050_regulatory_action_proposal.md) | `t5_55050_regulatory_action_proposal.md` | 2026-08-26 | 2026-08-26 |
-| [roadmap_archive_9](../roadmap_archive_9.md) | `roadmap_archive_9.md` |  |  |
 | [Rules-based official-ID folds — the severed evidence index + tiered fold rule (the SPAN 200 case)](../official_id_fold_scope.md) | `official_id_fold_scope.md` | 2026-06-10 |  |
 | [S748 readers — notes for the next session (holds by key, Sierra and Skyline)](../s748_readers_NOTES.md) | `s748_readers_NOTES.md` | 2026-11-28 |  |
 | [SB 135 sweep — all 16 CPL revisions against Ed. Code §78093–78093.2](../gr_sb135_row_sweep.md) | `gr_sb135_row_sweep.md` | 2026-08-25 | 2026-08-25 |
