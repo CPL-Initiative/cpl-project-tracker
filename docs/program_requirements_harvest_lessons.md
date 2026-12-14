@@ -746,3 +746,11 @@ Free captures that gained nothing: Shasta 18146, 18147, 18152 (rule A, no text; 
 - **Calbright (#4571):** the 2026-27 catalog's 50 program outcomes and clock hours; the noncredit IT Support Program pairs with Active 38573, not 46480 (Sam); 41215 and 42862 may be COCI-only. A signed-in hunt recheck (run 48709371888) found 5 departments and 0 courses, so Calbright stays on the Outlines list.
 - **The receipt gate fails a stale branch point after a daily commit;** merging `main` into the branch fixes it, with no other change.
 - **COR waves:** w2a loaded (run 48716583029); w2b dispatched (run 48720928723).
+
+## S808 SkyAvocet (2026-12-14): the new-only rereads, live
+
+The new-only reread (#4770) finished its first round in one day: Allan Hancock 123 of 125 rows (#4781), Cuesta 4
+(#4782), City College of San Francisco 2 SLO (#4783), Long Beach City College's eight GED/HSET courses 16 of 17 rows
+(#4785, #4787). **Lesson:** when a host prints a subject in its own spelling (LBCC lists HSET as GED/HSET), the route
+template takes an alias and retries after a 404 (`kb/cor_route_templates.py`), rather than a per-course hand fix. Ten
+LBCC courses still answer 404 and are not on the college's list; whether the college retired them is not recorded.

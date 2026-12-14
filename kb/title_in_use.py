@@ -35,6 +35,8 @@ not follow fails a test. The rule, in words (the JS comment above relAligned say
       11 local titles against Firefighter 1A's 2); a most-used title must name the same levels.
   (g) A card whose own title is already in the reference keeps it: only a statewide title with the same words and
       the same levels is named, never a most-used one.
+  (i) Outside an ASE test, a statewide title holds at least half the card's words, and the card more than half of
+      the statewide title's (Flux Cored Arc Welding never names Introduction to Gas Tungsten Arc Welding; #4791).
   (h) The issuer is the card box's (issuer_for: a title in ASE's form reads ASE), except where the caller passes
       own_issuer: a credit-by-exam card keeps its college issuer (kb/_build_exhibits_review.py).
   Order, both sides: local titles descending, colleges descending, then the lowercased title by code point.
@@ -186,6 +188,14 @@ def level_tokens(title):
     return out
 
 
+def both_halves(card, cand):
+    """(i)'s word test for a statewide title outside an ASE test: it holds at least half the card's words and the card
+    holds more than half of its own. Two shared words were enough before (Sam's 103 rulings, 2026-12-14, #4791): Flux
+    Cored Arc Welding and Welding Gas and Electric were both named Introduction to Gas Tungsten Arc Welding."""
+    n = len(card & cand)
+    return bool(card) and n * 2 >= len(card) and n * 2 > len(cand)
+
+
 def words_within(card, cand):
     """(d)'s word test: every word of the candidate's own title is a word of the card's title."""
     return bool(card) and bool(cand) and cand <= card
@@ -246,7 +256,8 @@ def aligned(got, card_title, card_issuer, statewide, index=None):
 
     # (f) the same levels; a card naming none may reach a statewide title that names one, under (c)'s lead alone.
     sw = sorted((x for x in near if x["o"]["t"] in statewide
-                 and (not levels or level_tokens(x["o"]["t"]) == levels)), key=by_use)
+                 and (not levels or level_tokens(x["o"]["t"]) == levels)
+                 and (got["family"] or both_halves(mine, x["o"]["words"]))), key=by_use)
     if in_ref:
         # (g) a card already on a reference title keeps it, unless a statewide title has the same words and levels.
         sw = [x for x in sw if rel_words(x["o"]["t"]) == mine and level_tokens(x["o"]["t"]) == levels]

@@ -1,0 +1,296 @@
+{
+ "what": "cpl_memory rows for S808 (SkyAvocet, Sam's session, 2026-12-14) and the S808n night firings' rows, drafted at the S808 checkpoint. NOT RUN: the conductor applies `sql` in one execute_sql call (insert, cpl_memory_log append, verify).",
+ "drafted_at": "2026-12-14",
+ "row_count": 20,
+ "note": "4 decisions Sam made (verified, verified_by Sam; his words verbatim), 16 proposed rows (10 from the S808n night sections of docs/session_808_handoff.md, verbatim). No person's email. Each summary is at most 400 characters.",
+ "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug in ('d-outline-reread-new-only-s808n','f-ccsf-index-rebuild-frees-nothing-s808n','p-read-hunt-rows-before-a-queued-read-s808n','m-shasta-new-only-outline-load-s808n','p-fixture-copies-live-read-files-s808n','f-new-only-read-adds-on-the-outcomes-card-s808n','f-lemoore-43533-live-row-is-networking-s808n','p-count-due-hunt-rows-from-recheck-on-s808n','f-american-river-catalog-pdf-replaced-again-s808n','f-lbcc-hset-listed-as-ged-hset-s808n','r-library-contents-list-main-headings-sam-2026-12-14','r-stories-closing-panel-rocio-sam-2026-12-14','r-story-manager-save-top-autosave-sam-2026-12-14','q-valencia-consent-chaffey-s808','f-story-hide-reaches-pages-on-sync-s808','p-content-tests-read-the-content-file-s808','r-held-exhibit-titles-103-sam-2026-12-14','d-held-titles-aliases-follow-up-s808','f-held-titles-fixes-settle-40-of-103-s808','m-new-only-rereads-four-hosts-live-s808')); delete from public.cpl_memory where slug in ('d-outline-reread-new-only-s808n','f-ccsf-index-rebuild-frees-nothing-s808n','p-read-hunt-rows-before-a-queued-read-s808n','m-shasta-new-only-outline-load-s808n','p-fixture-copies-live-read-files-s808n','f-new-only-read-adds-on-the-outcomes-card-s808n','f-lemoore-43533-live-row-is-networking-s808n','p-count-due-hunt-rows-from-recheck-on-s808n','f-american-river-catalog-pdf-replaced-again-s808n','f-lbcc-hset-listed-as-ged-hset-s808n','r-library-contents-list-main-headings-sam-2026-12-14','r-stories-closing-panel-rocio-sam-2026-12-14','r-story-manager-save-top-autosave-sam-2026-12-14','q-valencia-consent-chaffey-s808','f-story-hide-reaches-pages-on-sync-s808','p-content-tests-read-the-content-file-s808','r-held-exhibit-titles-103-sam-2026-12-14','d-held-titles-aliases-follow-up-s808','f-held-titles-fixes-settle-40-of-103-s808','m-new-only-rereads-four-hosts-live-s808');",
+ "rows": [
+  {
+   "slug": "d-outline-reread-new-only-s808n",
+   "kind": "decision",
+   "title": "A gap college's outline reread asks only for courses no filed read holds SLOs for",
+   "summary": "S808n, 2026-12-14, #4770: a gap college's outline reread asks only for the wanted courses no complete filed read holds SLOs for (reader --new-only, trigger new_only=1). Shasta's first one read 92 pages instead of 861, all with SLOs (run 49236150006).",
+   "tags": [
+    "collection",
+    "course-outcomes",
+    "program-requirements-harvest"
+   ],
+   "status": "proposed",
+   "source": "docs/session_808_handoff.md (S808n night)",
+   "verified_by": null,
+   "event_date": "2026-12-14"
+  },
+  {
+   "slug": "f-ccsf-index-rebuild-frees-nothing-s808n",
+   "kind": "fact",
+   "title": "City College of San Francisco's rebuilt outline index frees no course",
+   "summary": "2026-12-14: City College of San Francisco's fresh outline index (run 49234138683) holds no code the Nov 20 index lacked. The 154 Active-program courses 'not in the index' are absent from the host's Active list.",
+   "tags": [
+    "collection",
+    "course-outcomes"
+   ],
+   "status": "proposed",
+   "source": "docs/session_808_handoff.md (S808n night)",
+   "verified_by": null,
+   "event_date": "2026-12-14"
+  },
+  {
+   "slug": "p-read-hunt-rows-before-a-queued-read-s808n",
+   "kind": "pitfall",
+   "title": "Read the college's hunt rows and closed PRs before sending a queued outline read",
+   "summary": "Before sending a read the outline queue offers, read the college's hunt rows and closed PRs. S808n pushed a full Shasta reread, found #4365, and canceled it in three minutes.",
+   "tags": [
+    "collection",
+    "course-outcomes",
+    "hunt-rows"
+   ],
+   "status": "proposed",
+   "source": "docs/session_808_handoff.md (S808n night)",
+   "verified_by": null,
+   "event_date": "2026-12-14"
+  },
+  {
+   "slug": "m-shasta-new-only-outline-load-s808n",
+   "kind": "milestone",
+   "title": "Shasta College's new-only outline reread is live (184 rows)",
+   "summary": "2026-12-14, #4772: Shasta College's new-only outline reread is live. Load 49250758268 inserted 184 rows (92 SLO, 92 objective, ids 147692 to 147875); live SELECT at 09:09Z: 867 SLO and 866 objective rows, 135,220 in course_outcomes.",
+   "tags": [
+    "collection",
+    "course-outcomes"
+   ],
+   "status": "proposed",
+   "source": "docs/session_808_handoff.md (S808n night)",
+   "verified_by": null,
+   "event_date": "2026-12-14"
+  },
+  {
+   "slug": "p-fixture-copies-live-read-files-s808n",
+   "kind": "pitfall",
+   "title": "A fixture that copies a college's filed reads breaks when a new read lands",
+   "summary": "A test fixture that copies a college's filed read files breaks when a new read lands beside them. The standing test's partial-reread fixture is pinned to Shasta's first two-part read (#4772). Run the standing test on the load branch before writing .load.",
+   "tags": [
+    "collection",
+    "course-outcomes",
+    "tests"
+   ],
+   "status": "proposed",
+   "source": "docs/session_808_handoff.md (S808n night)",
+   "verified_by": null,
+   "event_date": "2026-12-14"
+  },
+  {
+   "slug": "f-new-only-read-adds-on-the-outcomes-card-s808n",
+   "kind": "fact",
+   "title": "A partial read adds to the whole read on every newest-read-wins consumer",
+   "summary": "COBIx on #4770: a read that holds part of a college must add to the whole read on every 'newest read wins' consumer. building_outcomes was the only one; it now counts a new_only read beside the newest whole read.",
+   "tags": [
+    "commons",
+    "course-outcomes",
+    "cobix"
+   ],
+   "status": "proposed",
+   "source": "docs/session_808_handoff.md (S808n night)",
+   "verified_by": null,
+   "event_date": "2026-12-14"
+  },
+  {
+   "slug": "f-lemoore-43533-live-row-is-networking-s808n",
+   "kind": "fact",
+   "title": "Lemoore 43533's live record was read from another program's page",
+   "summary": "2026-12-14 10:24Z: Lemoore College 43533 (Information Technology Specialist) holds a live record read from the Networking Fundamentals page (6 listed, 4 placed). The Dec 14 capture 49243943559 gives it its own page at coverage 1.0.",
+   "tags": [
+    "collection",
+    "program-requirements-harvest"
+   ],
+   "status": "proposed",
+   "source": "docs/session_808_handoff.md (S808n night)",
+   "verified_by": null,
+   "event_date": "2026-12-14"
+  },
+  {
+   "slug": "p-count-due-hunt-rows-from-recheck-on-s808n",
+   "kind": "pitfall",
+   "title": "Count due hunt rows from recheck_on across the whole file",
+   "summary": "Count the hunt rows due from recheck_on across every row of kb/reference/area_hunt_seeds.json. On 2026-12-14 two firings recorded none due while 170 of 199 were; the 13:12Z firing rechecked eleven.",
+   "tags": [
+    "collection",
+    "hunt-rows"
+   ],
+   "status": "proposed",
+   "source": "docs/session_808_handoff.md (S808n night)",
+   "verified_by": null,
+   "event_date": "2026-12-14"
+  },
+  {
+   "slug": "f-american-river-catalog-pdf-replaced-again-s808n",
+   "kind": "fact",
+   "title": "American River College replaced its 2026-27 catalog PDF after the pin",
+   "summary": "2026-12-14: American River College's hand-filed record points copy_url at the college's own address, so the Dec 13 hash refusal means the college replaced the 2026-27 catalog PDF after the Nov 24 pin (8,050,566 bytes, run 45341899083).",
+   "tags": [
+    "collection",
+    "program-requirements-harvest"
+   ],
+   "status": "proposed",
+   "source": "docs/session_808_handoff.md (S808n night)",
+   "verified_by": null,
+   "event_date": "2026-12-14"
+  },
+  {
+   "slug": "f-lbcc-hset-listed-as-ged-hset-s808n",
+   "kind": "fact",
+   "title": "Long Beach City College lists its HSET courses as GED/HSET",
+   "summary": "2026-12-14, page read 49306487359: Long Beach City College's public outline list prints its eight HSET courses as GED/HSET 600 to 635, so the outline reader's HSET address answers 404. Seven other 404s were run-together common numbers (ANTHC 1001 is ANTH C1001), already loaded.",
+   "tags": [
+    "collection",
+    "course-outcomes"
+   ],
+   "status": "proposed",
+   "source": "docs/session_808_handoff.md (S808n night)",
+   "verified_by": null,
+   "event_date": "2026-12-14"
+  },
+  {
+   "slug": "r-library-contents-list-main-headings-sam-2026-12-14",
+   "kind": "decision",
+   "title": "A long Library piece's contents list: main headings, two columns, no numbers, built by COBI",
+   "summary": "Sam, S808, 2026-12-14: every long piece's contents list is its main (h2) headings only, two columns, no numbers, regular weight, built by COBI from the headings; the model never writes one. \"every long piece would be good. I want to use this as a template once it looks good.\" Built #4786, #4789; drafter deployed (cpl-chat-deploy 49336327274).",
+   "tags": [
+    "library"
+   ],
+   "status": "verified",
+   "source": "#4786, #4789",
+   "verified_by": "Sam",
+   "event_date": "2026-12-14"
+  },
+  {
+   "slug": "r-stories-closing-panel-rocio-sam-2026-12-14",
+   "kind": "decision",
+   "title": "The stories' closing panel shows Rocio, chosen in the CPL Story manager",
+   "summary": "Sam, S808, 2026-12-14: \"Use Rocio's story for any the had valencia's previously...but it would be better to get hard coded pages wiored into our cpl mnanager\". #4792: the closing panel's face is the story whose web.closing is set in the manager (carried as cta in stories.json); Rocio is marked; valencia_cta.jpg removed.",
+   "tags": [
+    "my-cpl-stories"
+   ],
+   "status": "verified",
+   "source": "#4792",
+   "verified_by": "Sam",
+   "event_date": "2026-12-14"
+  },
+  {
+   "slug": "r-story-manager-save-top-autosave-sam-2026-12-14",
+   "kind": "decision",
+   "title": "The story manager: a filled Save at top and bottom, and autosave",
+   "summary": "Sam, S808, 2026-12-14: \"the save, publish, hide buttons are way down on the bottom and the save should be a normal button and we need another save button on top--though it should really auto save on entry.\" #4790: Save, Publish, Hide top and bottom; Save filled; a saved story autosaves 1.5 s after typing; a new one waits for its first Save.",
+   "tags": [
+    "my-cpl-stories",
+    "ui"
+   ],
+   "status": "verified",
+   "source": "#4790",
+   "verified_by": "Sam",
+   "event_date": "2026-12-14"
+  },
+  {
+   "slug": "q-valencia-consent-chaffey-s808",
+   "kind": "question",
+   "title": "Did Chaffey get Valencia's consent, and which story permissions are on file?",
+   "summary": "S808, 2026-12-14: Sam hid Valencia P. (Chaffey College) pending consent; her story came from a Chaffey CPL handout. Sync run 49348244677 removed her from the pages. All 37 rows read consent Not recorded. Sam: \"we have most permissions; just haven't recorded them on here yet\". Open: Chaffey's answer, and Sam recording permissions in the manager.",
+   "tags": [
+    "my-cpl-stories",
+    "consent"
+   ],
+   "status": "proposed",
+   "source": "Sam in session, S808",
+   "verified_by": null,
+   "event_date": "2026-12-14"
+  },
+  {
+   "slug": "f-story-hide-reaches-pages-on-sync-s808",
+   "kind": "fact",
+   "title": "A story's Hide reaches the public pages only when stories-sync runs",
+   "summary": "S808, 2026-12-14: Hide in the story manager is status Hidden on the same save path; the public pages read their built copy and change only when stories-sync.yml runs mode=on (run 49348244677, commit 73df339f; Pages 49349123556). #4793 makes the sync hourly ('23 * * * *') and skips an unchanged photo (photo_synced).",
+   "tags": [
+    "my-cpl-stories"
+   ],
+   "status": "proposed",
+   "source": "#4790, #4793",
+   "verified_by": null,
+   "event_date": "2026-12-14"
+  },
+  {
+   "slug": "p-content-tests-read-the-content-file-s808",
+   "kind": "pitfall",
+   "title": "A test of curated content reads its file, never a count or a position",
+   "summary": "S808, 2026-12-14: removing one story turned main red: library_team_library expected 37 stories and innovation_showcase_pages expected Valencia first. #4796 (fixes-main) makes both read stories.json. A test over curated content must read the content's own file.",
+   "tags": [
+    "my-cpl-stories",
+    "tests",
+    "fixes-main"
+   ],
+   "status": "proposed",
+   "source": "#4796",
+   "verified_by": null,
+   "event_date": "2026-12-14"
+  },
+  {
+   "slug": "r-held-exhibit-titles-103-sam-2026-12-14",
+   "kind": "decision",
+   "title": "Sam ruled all 103 held exhibit titles; loaded add-only",
+   "summary": "Sam, 2026-12-14, Exhibits chat: all 103 held titles, 97 kept at 8:35 AM PT, rows 57, 58, 66, 67, 95, 98 one at a time 9:36-9:39 AM PT (COBIx #4791). #4794 loaded 103 unified_title_assignment rows add-only with an undo; supabase-migrate 49359269163 at 18:22Z; live SELECT ~18:30Z: 103 rows.",
+   "tags": [
+    "cer-procedures",
+    "exhibits",
+    "held-titles"
+   ],
+   "status": "verified",
+   "source": "#4791, #4794",
+   "verified_by": "Sam",
+   "event_date": "2026-12-14"
+  },
+  {
+   "slug": "d-held-titles-aliases-follow-up-s808",
+   "kind": "decision",
+   "title": "The 11 held-title alias rows load in a follow-up add-only file",
+   "summary": "S808, 2026-12-14: COBIx's staged JSON for #4791 carries 11 alias rows (one per alias spelling, the parent's value) that #4794 did not load, since #4791 names only the 103. Default: a follow-up add-only file after #4794 applied; asked of COBIx on #4791. Sam's to revise.",
+   "tags": [
+    "cer-procedures",
+    "exhibits",
+    "held-titles"
+   ],
+   "status": "proposed",
+   "source": "#4794",
+   "verified_by": null,
+   "event_date": "2026-12-14"
+  },
+  {
+   "slug": "f-held-titles-fixes-settle-40-of-103-s808",
+   "kind": "fact",
+   "title": "#4795's F1-F6 settle 40 of Sam's 103 held titles to his title, 0 to another",
+   "summary": "S808, 2026-12-14: #4795 (COBIx's #4791 part b) dry-run on the queue that held the 103: held 103 to 63, 40 settle to Sam's kept title, 0 mis-settled, nothing else of 166 moves. F1 course-exam-title rule, F2 no hold for a local issuer, F3 tidy course title, F4 tighter matching, F5 one-letter codes, F6 Hyundai and Kia names.",
+   "tags": [
+    "cer-procedures",
+    "exhibits",
+    "held-titles"
+   ],
+   "status": "proposed",
+   "source": "#4795",
+   "verified_by": null,
+   "event_date": "2026-12-14"
+  },
+  {
+   "slug": "m-new-only-rereads-four-hosts-live-s808",
+   "kind": "milestone",
+   "title": "New-only outline rereads live at four more colleges",
+   "summary": "S808, 2026-12-14: Allan Hancock 123 of 125 rows (61 SLO, 62 objective; #4781), Cuesta 4 rows (#4782), City College of San Francisco BIO 32L and SC 11L (#4783), Long Beach City College's GED/HSET 600-635, 16 of 17 rows (#4785 HSET to GEDHSET route alias, #4787). LBCC's 10 other 404s are not on the college's list.",
+   "tags": [
+    "collection",
+    "course-outcomes",
+    "program-requirements-harvest"
+   ],
+   "status": "proposed",
+   "source": "#4781, #4782, #4783, #4785, #4787",
+   "verified_by": null,
+   "event_date": "2026-12-14"
+  }
+ ],
+ "sql": "insert into public.cpl_memory (slug,kind,title,summary,tags,status,source,verified_by,verified_at,author,event_date) values\n('d-outline-reread-new-only-s808n','decision','A gap college''s outline reread asks only for courses no filed read holds SLOs for','S808n, 2026-12-14, #4770: a gap college''s outline reread asks only for the wanted courses no complete filed read holds SLOs for (reader --new-only, trigger new_only=1). Shasta''s first one read 92 pages instead of 861, all with SLOs (run 49236150006).',array['collection','course-outcomes','program-requirements-harvest'],'proposed','docs/session_808_handoff.md (S808n night)',null,null,'S808n night routine, written by the S808 checkpoint','2026-12-14'),\n('f-ccsf-index-rebuild-frees-nothing-s808n','fact','City College of San Francisco''s rebuilt outline index frees no course','2026-12-14: City College of San Francisco''s fresh outline index (run 49234138683) holds no code the Nov 20 index lacked. The 154 Active-program courses ''not in the index'' are absent from the host''s Active list.',array['collection','course-outcomes'],'proposed','docs/session_808_handoff.md (S808n night)',null,null,'S808n night routine, written by the S808 checkpoint','2026-12-14'),\n('p-read-hunt-rows-before-a-queued-read-s808n','pitfall','Read the college''s hunt rows and closed PRs before sending a queued outline read','Before sending a read the outline queue offers, read the college''s hunt rows and closed PRs. S808n pushed a full Shasta reread, found #4365, and canceled it in three minutes.',array['collection','course-outcomes','hunt-rows'],'proposed','docs/session_808_handoff.md (S808n night)',null,null,'S808n night routine, written by the S808 checkpoint','2026-12-14'),\n('m-shasta-new-only-outline-load-s808n','milestone','Shasta College''s new-only outline reread is live (184 rows)','2026-12-14, #4772: Shasta College''s new-only outline reread is live. Load 49250758268 inserted 184 rows (92 SLO, 92 objective, ids 147692 to 147875); live SELECT at 09:09Z: 867 SLO and 866 objective rows, 135,220 in course_outcomes.',array['collection','course-outcomes'],'proposed','docs/session_808_handoff.md (S808n night)',null,null,'S808n night routine, written by the S808 checkpoint','2026-12-14'),\n('p-fixture-copies-live-read-files-s808n','pitfall','A fixture that copies a college''s filed reads breaks when a new read lands','A test fixture that copies a college''s filed read files breaks when a new read lands beside them. The standing test''s partial-reread fixture is pinned to Shasta''s first two-part read (#4772). Run the standing test on the load branch before writing .load.',array['collection','course-outcomes','tests'],'proposed','docs/session_808_handoff.md (S808n night)',null,null,'S808n night routine, written by the S808 checkpoint','2026-12-14'),\n('f-new-only-read-adds-on-the-outcomes-card-s808n','fact','A partial read adds to the whole read on every newest-read-wins consumer','COBIx on #4770: a read that holds part of a college must add to the whole read on every ''newest read wins'' consumer. building_outcomes was the only one; it now counts a new_only read beside the newest whole read.',array['commons','course-outcomes','cobix'],'proposed','docs/session_808_handoff.md (S808n night)',null,null,'S808n night routine, written by the S808 checkpoint','2026-12-14'),\n('f-lemoore-43533-live-row-is-networking-s808n','fact','Lemoore 43533''s live record was read from another program''s page','2026-12-14 10:24Z: Lemoore College 43533 (Information Technology Specialist) holds a live record read from the Networking Fundamentals page (6 listed, 4 placed). The Dec 14 capture 49243943559 gives it its own page at coverage 1.0.',array['collection','program-requirements-harvest'],'proposed','docs/session_808_handoff.md (S808n night)',null,null,'S808n night routine, written by the S808 checkpoint','2026-12-14'),\n('p-count-due-hunt-rows-from-recheck-on-s808n','pitfall','Count due hunt rows from recheck_on across the whole file','Count the hunt rows due from recheck_on across every row of kb/reference/area_hunt_seeds.json. On 2026-12-14 two firings recorded none due while 170 of 199 were; the 13:12Z firing rechecked eleven.',array['collection','hunt-rows'],'proposed','docs/session_808_handoff.md (S808n night)',null,null,'S808n night routine, written by the S808 checkpoint','2026-12-14'),\n('f-american-river-catalog-pdf-replaced-again-s808n','fact','American River College replaced its 2026-27 catalog PDF after the pin','2026-12-14: American River College''s hand-filed record points copy_url at the college''s own address, so the Dec 13 hash refusal means the college replaced the 2026-27 catalog PDF after the Nov 24 pin (8,050,566 bytes, run 45341899083).',array['collection','program-requirements-harvest'],'proposed','docs/session_808_handoff.md (S808n night)',null,null,'S808n night routine, written by the S808 checkpoint','2026-12-14'),\n('f-lbcc-hset-listed-as-ged-hset-s808n','fact','Long Beach City College lists its HSET courses as GED/HSET','2026-12-14, page read 49306487359: Long Beach City College''s public outline list prints its eight HSET courses as GED/HSET 600 to 635, so the outline reader''s HSET address answers 404. Seven other 404s were run-together common numbers (ANTHC 1001 is ANTH C1001), already loaded.',array['collection','course-outcomes'],'proposed','docs/session_808_handoff.md (S808n night)',null,null,'S808n night routine, written by the S808 checkpoint','2026-12-14'),\n('r-library-contents-list-main-headings-sam-2026-12-14','decision','A long Library piece''s contents list: main headings, two columns, no numbers, built by COBI','Sam, S808, 2026-12-14: every long piece''s contents list is its main (h2) headings only, two columns, no numbers, regular weight, built by COBI from the headings; the model never writes one. \"every long piece would be good. I want to use this as a template once it looks good.\" Built #4786, #4789; drafter deployed (cpl-chat-deploy 49336327274).',array['library'],'verified','#4786, #4789','Sam',now(),'SkyAvocet (S808), written by the checkpoint documents worker','2026-12-14'),\n('r-stories-closing-panel-rocio-sam-2026-12-14','decision','The stories'' closing panel shows Rocio, chosen in the CPL Story manager','Sam, S808, 2026-12-14: \"Use Rocio''s story for any the had valencia''s previously...but it would be better to get hard coded pages wiored into our cpl mnanager\". #4792: the closing panel''s face is the story whose web.closing is set in the manager (carried as cta in stories.json); Rocio is marked; valencia_cta.jpg removed.',array['my-cpl-stories'],'verified','#4792','Sam',now(),'SkyAvocet (S808), written by the checkpoint documents worker','2026-12-14'),\n('r-story-manager-save-top-autosave-sam-2026-12-14','decision','The story manager: a filled Save at top and bottom, and autosave','Sam, S808, 2026-12-14: \"the save, publish, hide buttons are way down on the bottom and the save should be a normal button and we need another save button on top--though it should really auto save on entry.\" #4790: Save, Publish, Hide top and bottom; Save filled; a saved story autosaves 1.5 s after typing; a new one waits for its first Save.',array['my-cpl-stories','ui'],'verified','#4790','Sam',now(),'SkyAvocet (S808), written by the checkpoint documents worker','2026-12-14'),\n('q-valencia-consent-chaffey-s808','question','Did Chaffey get Valencia''s consent, and which story permissions are on file?','S808, 2026-12-14: Sam hid Valencia P. (Chaffey College) pending consent; her story came from a Chaffey CPL handout. Sync run 49348244677 removed her from the pages. All 37 rows read consent Not recorded. Sam: \"we have most permissions; just haven''t recorded them on here yet\". Open: Chaffey''s answer, and Sam recording permissions in the manager.',array['my-cpl-stories','consent'],'proposed','Sam in session, S808',null,null,'SkyAvocet (S808), written by the checkpoint documents worker','2026-12-14'),\n('f-story-hide-reaches-pages-on-sync-s808','fact','A story''s Hide reaches the public pages only when stories-sync runs','S808, 2026-12-14: Hide in the story manager is status Hidden on the same save path; the public pages read their built copy and change only when stories-sync.yml runs mode=on (run 49348244677, commit 73df339f; Pages 49349123556). #4793 makes the sync hourly (''23 * * * *'') and skips an unchanged photo (photo_synced).',array['my-cpl-stories'],'proposed','#4790, #4793',null,null,'SkyAvocet (S808), written by the checkpoint documents worker','2026-12-14'),\n('p-content-tests-read-the-content-file-s808','pitfall','A test of curated content reads its file, never a count or a position','S808, 2026-12-14: removing one story turned main red: library_team_library expected 37 stories and innovation_showcase_pages expected Valencia first. #4796 (fixes-main) makes both read stories.json. A test over curated content must read the content''s own file.',array['my-cpl-stories','tests','fixes-main'],'proposed','#4796',null,null,'SkyAvocet (S808), written by the checkpoint documents worker','2026-12-14'),\n('r-held-exhibit-titles-103-sam-2026-12-14','decision','Sam ruled all 103 held exhibit titles; loaded add-only','Sam, 2026-12-14, Exhibits chat: all 103 held titles, 97 kept at 8:35 AM PT, rows 57, 58, 66, 67, 95, 98 one at a time 9:36-9:39 AM PT (COBIx #4791). #4794 loaded 103 unified_title_assignment rows add-only with an undo; supabase-migrate 49359269163 at 18:22Z; live SELECT ~18:30Z: 103 rows.',array['cer-procedures','exhibits','held-titles'],'verified','#4791, #4794','Sam',now(),'SkyAvocet (S808), written by the checkpoint documents worker','2026-12-14'),\n('d-held-titles-aliases-follow-up-s808','decision','The 11 held-title alias rows load in a follow-up add-only file','S808, 2026-12-14: COBIx''s staged JSON for #4791 carries 11 alias rows (one per alias spelling, the parent''s value) that #4794 did not load, since #4791 names only the 103. Default: a follow-up add-only file after #4794 applied; asked of COBIx on #4791. Sam''s to revise.',array['cer-procedures','exhibits','held-titles'],'proposed','#4794',null,null,'SkyAvocet (S808), written by the checkpoint documents worker','2026-12-14'),\n('f-held-titles-fixes-settle-40-of-103-s808','fact','#4795''s F1-F6 settle 40 of Sam''s 103 held titles to his title, 0 to another','S808, 2026-12-14: #4795 (COBIx''s #4791 part b) dry-run on the queue that held the 103: held 103 to 63, 40 settle to Sam''s kept title, 0 mis-settled, nothing else of 166 moves. F1 course-exam-title rule, F2 no hold for a local issuer, F3 tidy course title, F4 tighter matching, F5 one-letter codes, F6 Hyundai and Kia names.',array['cer-procedures','exhibits','held-titles'],'proposed','#4795',null,null,'SkyAvocet (S808), written by the checkpoint documents worker','2026-12-14'),\n('m-new-only-rereads-four-hosts-live-s808','milestone','New-only outline rereads live at four more colleges','S808, 2026-12-14: Allan Hancock 123 of 125 rows (61 SLO, 62 objective; #4781), Cuesta 4 rows (#4782), City College of San Francisco BIO 32L and SC 11L (#4783), Long Beach City College''s GED/HSET 600-635, 16 of 17 rows (#4785 HSET to GEDHSET route alias, #4787). LBCC''s 10 other 404s are not on the college''s list.',array['collection','course-outcomes','program-requirements-harvest'],'proposed','#4781, #4782, #4783, #4785, #4787',null,null,'SkyAvocet (S808), written by the checkpoint documents worker','2026-12-14')\non conflict (slug) do nothing;\ninsert into public.cpl_memory_log (memory_id, actor, action, note, after)\nselect id, 'SkyAvocet (S808)', 'create', 'checkpoint auto-write for S808 and S808n (2026-12-14)', to_jsonb(m)\nfrom public.cpl_memory m where m.slug in ('d-outline-reread-new-only-s808n','f-ccsf-index-rebuild-frees-nothing-s808n','p-read-hunt-rows-before-a-queued-read-s808n','m-shasta-new-only-outline-load-s808n','p-fixture-copies-live-read-files-s808n','f-new-only-read-adds-on-the-outcomes-card-s808n','f-lemoore-43533-live-row-is-networking-s808n','p-count-due-hunt-rows-from-recheck-on-s808n','f-american-river-catalog-pdf-replaced-again-s808n','f-lbcc-hset-listed-as-ged-hset-s808n','r-library-contents-list-main-headings-sam-2026-12-14','r-stories-closing-panel-rocio-sam-2026-12-14','r-story-manager-save-top-autosave-sam-2026-12-14','q-valencia-consent-chaffey-s808','f-story-hide-reaches-pages-on-sync-s808','p-content-tests-read-the-content-file-s808','r-held-exhibit-titles-103-sam-2026-12-14','d-held-titles-aliases-follow-up-s808','f-held-titles-fixes-settle-40-of-103-s808','m-new-only-rereads-four-hosts-live-s808')\n  and not exists (select 1 from public.cpl_memory_log l where l.memory_id = m.id and l.action = 'create');\nselect m.slug, m.status, m.verified_by, length(m.summary) as summary_len, count(l.id) filter (where l.action = 'create') as creates\nfrom public.cpl_memory m left join public.cpl_memory_log l on l.memory_id = m.id\nwhere m.slug in ('d-outline-reread-new-only-s808n','f-ccsf-index-rebuild-frees-nothing-s808n','p-read-hunt-rows-before-a-queued-read-s808n','m-shasta-new-only-outline-load-s808n','p-fixture-copies-live-read-files-s808n','f-new-only-read-adds-on-the-outcomes-card-s808n','f-lemoore-43533-live-row-is-networking-s808n','p-count-due-hunt-rows-from-recheck-on-s808n','f-american-river-catalog-pdf-replaced-again-s808n','f-lbcc-hset-listed-as-ged-hset-s808n','r-library-contents-list-main-headings-sam-2026-12-14','r-stories-closing-panel-rocio-sam-2026-12-14','r-story-manager-save-top-autosave-sam-2026-12-14','q-valencia-consent-chaffey-s808','f-story-hide-reaches-pages-on-sync-s808','p-content-tests-read-the-content-file-s808','r-held-exhibit-titles-103-sam-2026-12-14','d-held-titles-aliases-follow-up-s808','f-held-titles-fixes-settle-40-of-103-s808','m-new-only-rereads-four-hosts-live-s808')\ngroup by m.slug, m.status, m.verified_by, m.summary order by m.slug;\n"
+}

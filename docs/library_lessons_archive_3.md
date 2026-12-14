@@ -899,3 +899,7 @@ follow-ups closed: #4756 and #4757 guard every numeric character reference past 
 `sierra_text.mjs`, `apply_edits.mjs`, cpl-chat's `libraryPageFull`/`libraryParts`, `library.js`), so one bad reference no
 longer 500s a draft or a Sierra turn; cpl-chat's copy goes live at its next deploy. **NEXT** unchanged: the open-piece
 PR in `library.js` (S806's list).
+
+## Moved from the lane (S808 checkpoint)
+
+**Open:** #4765 (low-risk, head `ab0f3cf6`): Adopt's Dark *Show the introduction* control was 3.05:1, now a `--hero-link` token (Dark: `--title`, 5.19:1); adopt stamped (`library/adopt/accessibility/20261214-051209Z.txt`); section E includes adopt (floor 19); its `fast` fails only on the red-main test. #4766 (low-risk, head `53a9acef`, `test` green): *Choose your Organization* (filters `cpl_library.division`; CPL is `cobi`, the default; the others are empty today), status chips with counts, three sortable columns Piece, Status, Next step (Status in workflow order through `trackStep`, default ascending; Updated gone; Kind and set under the title), a Guide button that opens *How the Team Library works* in the sidebar and replaces the Rules fold, one 14px sans type (the Team Library title and the hero's story signature stay serif). `npm run a11y` was not run on it.

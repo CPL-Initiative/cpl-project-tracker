@@ -84,3 +84,22 @@ neither, so the whole 14-row COCI rewording rolled back (run 49147696881). The d
 migration touches `cpl_library`, read the rows' `public_listed`: a listed row's public text is a reviewer's edit in the
 Library tab. A permission guard is never opened from inside a migration without Sam's say.
 
+## S808 SkyAvocet (2026-12-14, Sam driving)
+
+**Lesson 4: Hide is a status, so the public page moves only when the sync runs.** Sam hid Valencia P. (Chaffey College)
+pending consent; the manager saved status Hidden at 17:22Z and the pages kept her until `stories-sync.yml` ran `mode=on`
+(run 49348244677, commit `73df339f`). A preview first (49347989110) showed that one change. #4793 puts the sync on an
+hourly schedule so a save reaches the pages within the hour.
+
+**Lesson 5: a face written into a template outlives its consent.** The closing panel's photo was Valencia's, written
+into `stories_template.html`; hiding her row could not change it. #4792 makes the face a field the manager sets
+(`web.closing`, carried as `cta`), so a person changes it without a code change (Sam: *"it would be better to get hard
+coded pages wiored into our cpl mnanager"*).
+
+**Lesson 6: two tests named a story by position and count.** Removing one story turned `main` red in
+`library_team_library` (37 stories) and `innovation_showcase_pages` (Valencia first). #4796 makes both read
+`stories.json`. A test of curated content reads the content's own file.
+
+**Lesson 7: an hourly sync must not re-fetch an unchanged photo.** COBIx's blocker on #4793: the photo fetch ran on
+every pass. `photoFrom`/`photo_synced` record what was carried, so an unchanged upload is skipped; a photo that keeps
+failing would still commit hourly (watch it).

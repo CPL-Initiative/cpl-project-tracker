@@ -75,6 +75,15 @@
       "source": {"who": "Sam", "date": "2026-10-31", "words": "Make it a rule (Open Asks Sheet 147 card 2: 'High school and ROP titles: settle the 96 under one rule, with the AP exams keeping their names?'); 2026-10-30: 'if there's a M-ID title aligned show it and let it determine the proposed classifyer'", "skill": "Rule 5c, Rule 5f"}
     },
     {
+      "id": "course-exam-title",
+      "name": "A credit-by-exam title takes its course's own name",
+      "kind": "rule",
+      "on": true,
+      "rule": "A Credit by Exam title for one course (Credit by Exam - Construction I, Industry Training Evidence for ENGR 50) takes the name of the course it is aligned to when the title names that course, tidied as Sam keeps it: title case for a title in capitals, level numerals in Arabic, and for &, a colon for a dash, the level word last. California Community Colleges issues it. A school's title, two aligned courses, a name the course does not share, an abbreviation with periods, or a title the classifier already named another way stays with a person.",
+      "lanes": ["course-exam"],
+      "source": {"who": "Sam", "date": "2026-12-14", "words": "Sam's 103 held-title rulings, relayed by COBIx on issue #4791: the Credit by Exam titles he kept take the course's own name, tidied", "skill": "Rule 5c, Rule 5g"}
+    },
+    {
       "id": "issuer-issues-the-card",
       "name": "The issuer issues the card",
       "kind": "guidance",
@@ -103,7 +112,7 @@
       "name": "Name the ASE test",
       "kind": "guidance",
       "on": true,
-      "rule": "An exhibit based on an ASE certification takes the certification's official name, then its code in parentheses: Medium/Heavy Truck Parts Specialist (ASE P1), Heating and Air Conditioning (ASE A7). The program name does not lead, so Automotive Technology (...) is out. A noncredit course titled for a certification folds under the certification, not under the program. A course code names a test only when the course's own title agrees with it (Las Positas's AUTO P1 is Powertrains, not the parts test). A title already in the reference under an older form (ASE A7 — Heating and Air Conditioning, Automotive Technology (ASE A7 Heating and Air Conditioning)) is renamed only by the approved rename batch.",
+      "rule": "An exhibit based on an ASE certification takes the certification's official name, then its code in parentheses: Medium/Heavy Truck Parts Specialist (ASE P1), Heating and Air Conditioning (ASE A7). The program name does not lead, so Automotive Technology (...) is out. A noncredit course titled for a certification folds under the certification, not under the program. A course code names a test only when the course's own title agrees with it (Las Positas's AUTO P1 is Powertrains, not the parts test). A title already in the reference under an older form (ASE A7 — Heating and Air Conditioning, Automotive Technology (ASE A7 Heating and Air Conditioning)) is renamed only by the approved rename batch. The code in parentheses is the certification's own code: a college's course code never goes there (COSM G021N is Cosmetology 1, never Cosmetology (COSM G021N)).",
       "source": {"who": "Sam", "date": "2026-10-31", "words": "Auto exhibits are most often aligned with ASE cert titles and I started adding those to later exhibit titles in parens after the title", "skill": "Rule 5h"},
       "amended": [{"who": "Sam", "date": "2026-11-11", "words": "Use the cert's official name first and the code in parentheses: \"Medium/Heavy Truck Parts Specialist (ASE P1)\". Don't put the program name in front, so \"Automotive Technology (...)\" is out. Students search by the cert name, and colleges adopt by it."}],
       "notes": ["Why a noncredit course with a certification's title can qualify for CPL. There are three paths.", "Credit by exam, mirrored: credit and noncredit faculty agree on the assessment evidence, and the student is registered in the mirrored credit course and gets a grade.", "Credit by exam, not mirrored: the student gets a CX CPL notation and a grade on the credit course.", "Industry certification: the student earns the certification, possibly after the noncredit course, and gets credit through an existing articulation.", "All three point to the same canonical certification title, so a cert-named noncredit title folds under the certification, not under the program."]
