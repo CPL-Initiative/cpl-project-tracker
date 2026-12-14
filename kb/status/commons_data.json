@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-13T20:36:43Z",
+ "written_at": "2026-12-14T05:20:31Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -9437,7 +9437,7 @@
    "census_passing": 158,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 653 of 763 Active-program courses, 110 left (live count 2026-12-13T19:15:13Z); no reread to offer: the census's lan.curriqunet.com outline printed no SLO heading",
+    "why": "loaded: SLOs on 653 of 763 Active-program courses, 110 left (live count 2026-12-13T19:15:13Z); no reread to offer: the census's peralta.curriqunet.com outline printed no SLO heading",
     "runnable": false
    }
   },
@@ -12251,7 +12251,7 @@
    "census_passing": 80,
    "slo_next": {
     "state": "skip",
-    "why": "the census recorded refused at www.curricunet.com",
+    "why": "the census recorded unreached at www.curricunet.com",
     "runnable": false
    }
   },
@@ -12347,7 +12347,7 @@
    "census_passing": 150,
    "slo_next": {
     "state": "skip",
-    "why": "the census recorded refused at www.curricunet.com",
+    "why": "the census recorded unreached at www.curricunet.com",
     "runnable": false
    }
   },
@@ -13054,8 +13054,8 @@
    "census_passing": 208,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 663 of 689 Active-program courses, 26 left (live count 2026-12-13T19:15:13Z); no reread to offer: the census recorded sign_in at reedley.curriqunet.com",
-    "runnable": false
+    "why": "loaded: SLOs on 663 of 689 Active-program courses, 26 left (live count 2026-12-13T19:15:13Z)",
+    "runnable": true
    }
   },
   {
@@ -13475,7 +13475,7 @@
    "census_passing": 230,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 927 of 1015 Active-program courses, 88 left (live count 2026-12-13T19:15:13Z); no reread to offer: the census's saddleback.curriqunet.com outline printed no SLO heading",
+    "why": "loaded: SLOs on 927 of 1015 Active-program courses, 88 left (live count 2026-12-13T19:15:13Z); no reread to offer: the census recorded sign_in at saddleback.curriqunet.com",
     "runnable": false
    }
   },
@@ -15632,7 +15632,7 @@
    "census_passing": 177,
    "slo_next": {
     "state": "skip",
-    "why": "the census's victorvalley.curriqunet.com outline printed no SLO heading",
+    "why": "the census recorded sign_in at victorvalley.curriqunet.com",
     "runnable": false
    }
   },
@@ -23649,6 +23649,19 @@
       "access": "sign_in"
      },
      {
+      "college": "Victor Valley College",
+      "id": 14,
+      "slug": "victor_valley",
+      "courses": 842,
+      "slo": 0,
+      "obj": 0,
+      "link": true,
+      "system": "CurrIQunet",
+      "gap": 842,
+      "note": "Its CurrIQunet behind a sign-in.",
+      "access": "sign_in"
+     },
+     {
       "college": "Ohlone College",
       "id": 88,
       "slug": "ohlone",
@@ -23658,8 +23671,8 @@
       "link": false,
       "system": "CurricUNET",
       "gap": 739,
-      "note": "Its CurricUNET refused automated reading.",
-      "access": "refused"
+      "note": "Its CurricUNET did not answer.",
+      "access": "unreached"
      },
      {
       "college": "Napa Valley College",
@@ -23688,8 +23701,8 @@
       "access": "refused"
      }
     ],
-    "count": 4,
-    "courses": 2694
+    "count": 5,
+    "courses": 3536
    },
    {
     "id": "on_file_no_link",
@@ -24805,18 +24818,6 @@
     "url": null,
     "colleges": [
      {
-      "college": "Victor Valley College",
-      "id": 14,
-      "slug": "victor_valley",
-      "courses": 842,
-      "slo": 0,
-      "obj": 0,
-      "link": true,
-      "system": "CurrIQunet",
-      "gap": 842,
-      "note": "The census or a read recorded that its public view prints no SLOs."
-     },
-     {
       "college": "Hartnell College",
       "id": 61,
       "slug": "hartnell",
@@ -24840,8 +24841,8 @@
       "note": "The census or a read recorded that its public view prints no SLOs."
      }
     ],
-    "count": 3,
-    "courses": 1846
+    "count": 2,
+    "courses": 1004
    },
    {
     "id": "source_found",
@@ -25569,8 +25570,8 @@
     },
     "victor_valley": {
      "why": "group",
-     "group": "no_slos_link",
-     "words": "COR source known, no course SLOs on Active-program courses",
+     "group": "blocked",
+     "words": "Behind a sign-in, refused, or unreachable",
      "name": "Victor Valley College"
     },
     "woodland_community": {
