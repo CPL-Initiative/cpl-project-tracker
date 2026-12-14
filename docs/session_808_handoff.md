@@ -243,3 +243,53 @@ by design: the five `claude/s808n-capture-*` branches (previews, evidence only),
 `claude/slo-shasta-s808n`) and `claude/slo-ccsf-reindex-s808n`. The queue lock is released at the end.
 
 Mode: single (4 programs ready to read, floor 25; no lane at 25; one outline load due and landed). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model cost not measured + $0 paid reads; 08:12-09:25 UTC. Collected: 184/0 rows; outline rows 184. Substantive PRs merged: 1 (#4770). Waiting on COBIx: #4772 @ fc5c1703. Hunt rows added: 3 (2 updated, 1 dropped).
+
+### The 10:12Z firing (2:12 AM PT, Dec 14)
+
+One session, no worker agents. Queue lock `S808n 2026-12-14T10:12Z`. No session was live: the newest PR update was the
+08:12Z firing's Ready line at 09:24Z, 48 minutes before, and no run was in flight. Not the night's first firing, so no
+dashboard dispatch. No to-do was marked done since Dec 13 (`queue_todo_done`, read at 10:22Z).
+
+**Open PRs at the start.** #4772 (Shasta's load, high-risk by the gate, green, ready) merged at `37e1e45b` at
+10:38Z on COBIx's No blockers on `fc5c1703`. #4726 stays a draft by decision (`hunt-programs-job4-item4-shared-pages`).
+
+**Programs (tail mode).** `python3 scripts/programs_ready_to_read.py` printed 4 ready to read (census of 2026-12-14
+09:16Z; floor 25), 30 more waiting on a reader change. No capture and no paid read was sent.
+
+**Course outlines.** The night's one full read was Shasta's, and the 07:12Z firing's index run was its one preparation
+run, so none was sent. The queue's next offer is City College of San Francisco's new-only reread (3 courses), on
+`hunt-courses-new-only-rereads-three-hosts-s808n` with Allan Hancock first.
+
+**The two follow-ups from the review of #4770, built (#4775).** (1) `kb/_course_outcomes_read.py --new-only`: a part
+past the asked courses files `read_<run>_p<N>of<M>.json` with no rows, marked complete, and opens no browser. (2)
+`building_outcomes` counts a new-only slice's outcomes per course, so a course the whole read already holds adds
+nothing. A test each (`course_outcomes_read_test.py` 36/36, `commons_status_build_test.py` 168/168);
+`bash scripts/check_generated.sh` current. It touches the outline reader, so it is high-risk; COBIx's No blockers on
+`9437093e` came at 10:37Z and the merge workflow merged it at `d7daedbe`.
+
+**Lemoore College 43533, the live row read.** At 10:24Z the row in `program_requirement_records` is the networking
+certificate's: section heading "Networking Fundamentals (COA)", four outcomes on network certification, checks 6
+listed and 4 placed (confidence 67), and the reader's own note that the page title differs from the program asked
+for. The state's Program Course File lists CIS 7 and COMP 4, and the filed page prints neither. Tail mode sends no
+reread from the queue, so the row stays live as it is and its hunt row carries the finding.
+
+**Steps 6 to 10.** The Library holds the same four `requested` rows as at 08:26Z; no piece was drafted.
+
+### Hunt rows, the 10:12Z firing
+
+| Row | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-courses-new-only-empty-part-no-file-s808n` (dropped) | both follow-ups merged in #4775 | | |
+| `hunt-programs-lemoore-43533-reads-networking-page-s808n` (updated) | the live row is the networking certificate's; one paid read under $1 is the next step | Sky (Programs) | Dec 15 |
+
+### Memory, for the next checkpoint's migration
+
+`f-lemoore-43533-live-row-is-networking-s808n`: "2026-12-14 10:24Z: Lemoore College 43533 (Information Technology Specialist) holds a live record read from the Networking Fundamentals page (6 listed, 4 placed). The Dec 14 capture 49243943559 gives it its own page at coverage 1.0."
+
+### Open at the close, and what is held (10:12Z firing)
+
+Nothing waits on COBIx: #4772 and #4775 merged at 10:38Z. #4776 (this section, low-risk) is the merge workflow's. #4726
+stays a draft by decision. No PR subscription, check-in or artifact watch was taken, so none is held. Branches with no
+PR, by design: as the 08:12Z firing listed. The queue lock is released at the end.
+
+Mode: single (4 programs ready to read, floor 25; no lane at 25; no outline read due tonight). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model cost not measured + $0 paid reads; 10:12-10:55 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 2 (#4772, #4775). Waiting on COBIx: none. Hunt rows added: 0 (1 updated, 1 dropped).
