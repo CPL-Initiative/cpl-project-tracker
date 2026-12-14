@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-14T00:05:23Z",
+ "written_at": "2026-12-14T01:10:32Z",
  "rows": [
   {
    "key": "requirements",
@@ -90,9 +90,9 @@
    "status_file": "kb/status/exhibit.json",
    "pair": [
     {
-     "n": 3202,
+     "n": 3256,
      "of": 6258,
-     "words": "titles carry a review stamp, counting 220 titles MAP carries with no entry yet; 2,994 credentials, 2,646 of 3,400 records stamped",
+     "words": "titles carry a review stamp, counting 166 titles MAP carries with no entry yet; 3,045 credentials, 2,697 of 3,451 records stamped",
      "open": "#exhibits/list"
     }
    ],
@@ -152,23 +152,23 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-13T23:13:29Z",
+    "at": "2026-12-14T00:59:49Z",
     "every_hours": 24
    },
    "facts": {
-    "titles": 6038,
-    "backlog": 220,
-    "stamped": 3202,
+    "titles": 6092,
+    "backlog": 166,
+    "stamped": 3256,
     "person": 1465,
-    "cohort": 1737,
-    "credentials": 2994,
+    "cohort": 1791,
+    "credentials": 3045,
     "confirmed": 1465,
-    "records": 3400,
-    "records_stamped": 2646,
+    "records": 3451,
+    "records_stamped": 2697,
     "saved_at": "2026-12-13T23:13:29Z",
-    "fold_at": "2026-12-13T01:15:20Z",
+    "fold_at": "2026-12-14T00:59:49Z",
     "map_titles": 5884,
-    "unclassified": 220,
+    "unclassified": 166,
     "left_map": 374,
     "below_80": 1071,
     "below_60": 217,
@@ -263,7 +263,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-13T01:21:45+00:00",
+    "at": "2026-12-14T01:07:31+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -355,7 +355,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-13T01:25:30Z",
+    "at": "2026-12-04T06:33:26Z",
     "every_hours": null
    },
    "facts": {
@@ -481,7 +481,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-13T01:15:15Z",
+    "at": "2026-12-14T00:59:46Z",
     "every_hours": 24
    },
    "facts": {
@@ -494,7 +494,7 @@
     "modal": 0,
     "shared": [],
     "missed_alignment": 0,
-    "scanned_at": "2026-12-13",
+    "scanned_at": "2026-12-14",
     "procedures_on": 6
    },
    "sources": [
@@ -868,12 +868,12 @@
     {
      "name": "classifier",
      "placed": 1169,
-     "untouched": 961,
+     "untouched": 996,
      "kept": 3,
      "renamed": 48,
      "moved": 0,
      "by_procedure": 19,
-     "left": 138,
+     "left": 103,
      "looked": 51
     },
     {
@@ -901,12 +901,12 @@
     {
      "name": "high-school-rop",
      "placed": 85,
-     "untouched": 39,
+     "untouched": 58,
      "kept": 20,
      "renamed": 5,
      "moved": 0,
      "by_procedure": 0,
-     "left": 21,
+     "left": 2,
      "looked": 25
     },
     {
@@ -956,12 +956,12 @@
    ],
    "total": {
     "placed": 1781,
-    "untouched": 1486,
+    "untouched": 1540,
     "kept": 24,
     "renamed": 87,
     "moved": 0,
     "by_procedure": 24,
-    "left": 160,
+    "left": 106,
     "looked": 111
    }
   },
@@ -1061,6 +1061,35 @@
  "docket": [],
  "batches": [
   {
+   "kind": "another-look",
+   "n": 2,
+   "of": 2,
+   "open": "#exhibits/another-look/batch",
+   "title": "Another look at 2 exhibit titles",
+   "teaches": "Keep what works, correct what does not; each answer teaches the next nightly sweep.",
+   "stop": "The batch ends when its cards are decided.",
+   "rules": [
+    "numerals"
+   ],
+   "cards": [
+    {
+     "id": "b7d2ec80e636",
+     "current": "MS Excel I",
+     "keys": [
+      "_UNCLASSIFIED::HS Credit by Exam - An Introduction to Microsoft Excel"
+     ]
+    },
+    {
+     "id": "23a6b7ab7259",
+     "current": "MS PowerPoint I",
+     "keys": [
+      "_UNCLASSIFIED::HS Credit by Exam - Introduction to Microsoft Powerpoint"
+     ]
+    }
+   ],
+   "at": "2026-12-14T01:08:25Z"
+  },
+  {
    "kind": "job",
    "ref": "exhibit",
    "n": 374,
@@ -1072,17 +1101,36 @@
   }
  ],
  "next_batch": {
-  "kind": "job",
-  "ref": "exhibit",
-  "n": 374,
-  "title": "Common Exhibit Reference",
-  "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, or keep one a college may enter again",
-  "teaches": "Sam (retire or keep each, as curator)",
-  "open": "#exhibits/list/left",
-  "reason": "keep_call"
+  "kind": "another-look",
+  "n": 2,
+  "of": 2,
+  "open": "#exhibits/another-look/batch",
+  "title": "Another look at 2 exhibit titles",
+  "teaches": "Keep what works, correct what does not; each answer teaches the next nightly sweep.",
+  "stop": "The batch ends when its cards are decided.",
+  "rules": [
+   "numerals"
+  ],
+  "cards": [
+   {
+    "id": "b7d2ec80e636",
+    "current": "MS Excel I",
+    "keys": [
+     "_UNCLASSIFIED::HS Credit by Exam - An Introduction to Microsoft Excel"
+    ]
+   },
+   {
+    "id": "23a6b7ab7259",
+    "current": "MS PowerPoint I",
+    "keys": [
+     "_UNCLASSIFIED::HS Credit by Exam - Introduction to Microsoft Powerpoint"
+    ]
+   }
+  ],
+  "at": "2026-12-14T01:08:25Z"
  },
  "credential_list": {
-  "of": 2994,
+  "of": 3045,
   "credit": 1576,
   "one": 1228,
   "two5": 252,
@@ -1090,7 +1138,7 @@
   "eleven": 40,
   "max": 32,
   "lines": 4228,
-  "at": "2026-12-13T01:16:46+00:00",
+  "at": "2026-12-14T01:01:20+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {

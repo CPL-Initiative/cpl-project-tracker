@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "built_from": {
-  "audit": "2026-12-13T01:21:58+00:00",
-  "unified_titles": 6038
+  "audit": "2026-12-14T01:07:43+00:00",
+  "unified_titles": 6092
  },
  "rule": {
   "graded": [
@@ -5306,6 +5306,10 @@
    "type": "Industry Certification",
    "group": "cert"
   },
+  "Accounting for Small Business": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Acetylene Welding, Cutting and Brazing": {
    "type": "CPL type not recorded",
    "group": ""
@@ -7118,6 +7122,10 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Cardiopulmonary Resuscitation for Healthcare Providers": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Care and Prevention of Athletic Injuries": {
    "type": "Portfolio Review",
    "group": "graded"
@@ -7926,6 +7934,10 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Computers in Health Occupations": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Concealed, Glue-Up, and Staple-Up Ceiling Systems": {
    "type": "Portfolio Review",
    "group": "graded"
@@ -8681,6 +8693,10 @@
   "Digital Video 1": {
    "type": "Credit By Exam",
    "group": "graded"
+  },
+  "Digital Video Production 1": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Dining Room Service and Management": {
    "type": "CPL type not recorded",
@@ -11466,6 +11482,10 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
+  "Introduction to Computer Science and Technology": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Introduction to Computer and Information Science": {
    "type": "Credit By Exam",
    "group": "graded"
@@ -12738,6 +12758,14 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "MS Excel I": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "MS PowerPoint I": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "MSSC Certified Production Technician (CPT): Machinist": {
    "type": "Credit By Exam, Portfolio Review, Industry Certification and Military (mixed)",
    "group": "mixed"
@@ -13646,6 +13674,18 @@
    "type": "Other",
    "group": "cert"
   },
+  "Nursing Assistant Clinical Experience": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Nursing Assistant Fundamentals": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Nursing Assistant Fundamentals Laboratory": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Nursing Care of Children and Families": {
    "type": "CPL type not recorded",
    "group": ""
@@ -14053,6 +14093,10 @@
   "Personal Finance": {
    "type": "Credit By Exam",
    "group": "graded"
+  },
+  "Personal Health and Life Style": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Personal Health and Wellness": {
    "type": "Industry Certification and Military (mixed)",
@@ -14734,6 +14778,10 @@
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
   },
+  "QuickBooks 2": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "QuickBooks Accounting": {
    "type": "CPL type not recorded",
    "group": ""
@@ -14846,6 +14894,10 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Refrigeration System Principles and Practices": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Refrigeration and Air Conditioning Control Systems": {
    "type": "CPL type not recorded",
    "group": ""
@@ -14871,6 +14923,14 @@
    "group": "graded"
   },
   "Remote Sensing and Digital Image Processing": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Renewable Energy Systems": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Report Writing for Public Works": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -14930,6 +14990,10 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Residential Exterior Finish": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Residential Framing": {
    "type": "Portfolio Review",
    "group": "graded"
@@ -14937,6 +15001,10 @@
   "Residential Insulation and Weatherization": {
    "type": "Industry Certification",
    "group": "cert"
+  },
+  "Residential Interior Finish": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Residential Mechanical Inspector": {
    "type": "CPL type not recorded",
@@ -14953,6 +15021,10 @@
   "Residential Wiring": {
    "type": "Credit By Exam and Portfolio Review (mixed)",
    "group": "graded"
+  },
+  "Resistive Circuit Electrical Fundamentals": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Resources and Services for Older Adults": {
    "type": "CPL type not recorded",
@@ -15094,6 +15166,10 @@
    "type": "Standardized Assessment",
    "group": "cert"
   },
+  "Sales and Marketing in the Hospitality Industry": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Sanding, Stains, and Finish Preparation": {
    "type": "Industry Certification",
    "group": "cert"
@@ -15151,6 +15227,10 @@
    "group": "mixed"
   },
   "Server Systems": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Servicing of Plumbing Fixtures and Appliances": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -15270,7 +15350,15 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
+  "Small Business Start Up and Management": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Small Engine Repair and Maintenance": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Small Wind Energy Systems Principles and Practices": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -15298,13 +15386,33 @@
    "type": "Other",
    "group": "cert"
   },
+  "Software Development With Java": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Solar Energy Installation and Maintenance Principles and Practices": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Solar Installer Level 1": {
    "type": "Portfolio Review",
    "group": "graded"
   },
+  "Solar Water and Pool Heating System Practices": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Solar Water and Pool Heating System Principles": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Solid Surface Material, Fabrication, and Installation": {
    "type": "Industry Certification",
    "group": "cert"
+  },
+  "Solid Waste Facilities": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Solid and Stone Surfaces": {
    "type": "Portfolio Review",
@@ -15450,6 +15558,14 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
+  "Steam Plant Operation 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Steam Plant Operation 2": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Strategies and Tactics": {
    "type": "Credit By Exam",
    "group": "graded"
@@ -15469,6 +15585,22 @@
   "Street Dance 4": {
    "type": "Credit By Exam",
    "group": "graded"
+  },
+  "Street Maintenance 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Street Maintenance 2": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Street Maintenance 3": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Street Maintenance Technology": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Strength and Conditioning for Performance": {
    "type": "Military",
@@ -15562,6 +15694,10 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Survey of Street Services": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Suspended Ceilings": {
    "type": "Portfolio Review",
    "group": "graded"
@@ -15590,6 +15726,10 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
+  "Sustainable Lighting Principles and Practices": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Sustainable Materials Management and Zero Waste in Business": {
    "type": "CPL type not recorded",
    "group": ""
@@ -15611,6 +15751,10 @@
    "group": ""
   },
   "Swimming 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Switching, Routing and Wireless Essentials": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -15679,6 +15823,10 @@
    "group": "graded"
   },
   "Tech of Smartphones and Mobile": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Technical Aspects of Refrigeration System Components": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -15881,6 +16029,10 @@
   "Tube and Clamp Scaffold": {
    "type": "Industry Certification",
    "group": "cert"
+  },
+  "Tungsten Arc Welding 1": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Turbines": {
    "type": "Industry Certification",
@@ -16354,7 +16506,31 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
+  "Waste Reduction and Recycling": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Wastewater Collection Systems": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Wastewater Operations 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Wastewater Operations 2": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Wastewater Operations 3": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Wastewater Operations 5": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Wastewater Operations 6": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -16403,6 +16579,10 @@
    "group": ""
   },
   "Water Distribution Systems": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Water Purification 1 (Potable Water)": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -16463,6 +16643,10 @@
    "group": ""
   },
   "Waterworks Mathematics Advanced": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Weatherization: Practical Energy Efficiency Techniques": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -16562,6 +16746,18 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Welding Laboratory: Gas and Electric": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Welding Related Technical Instruction 3": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Welding Related Technical Instruction 4": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Welding Theory 1": {
    "type": "Other",
    "group": "cert"
@@ -16569,6 +16765,10 @@
   "Welding Theory 2": {
    "type": "Other",
    "group": "cert"
+  },
+  "Welding and Related Technical Information": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Welding for HVAC/R": {
    "type": "Credit By Exam",
@@ -16673,6 +16873,10 @@
   "Worker Safety and Tool Skills for Pile Drivers": {
    "type": "Industry Certification",
    "group": "cert"
+  },
+  "Working Drawings and Layout 1": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Workplace Effectiveness": {
    "type": "CPL type not recorded",

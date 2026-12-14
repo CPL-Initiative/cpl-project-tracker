@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-13T01:22:34Z",
+ "generated_at": "2026-12-14T01:08:25Z",
  "generated_by": "kb/_sweep_exhibit_titles.py",
  "rules": [
   {
@@ -54,12 +54,67 @@
  ],
  "counts": {
   "ase": 0,
-  "numerals": 0,
+  "numerals": 2,
   "language": 0,
   "course-code": 0,
   "level": 0,
   "fold": 0
  },
- "local_titles": 0,
- "cards": []
+ "local_titles": 2,
+ "cards": [
+  {
+   "current": "MS Excel I",
+   "proposed": "MS Excel 1",
+   "rules": [
+    "numerals"
+   ],
+   "why": [
+    "Roman numerals become Arabic"
+   ],
+   "locals": [
+    {
+     "raw": "HS Credit by Exam - An Introduction to Microsoft Excel",
+     "colleges": [
+      "Mission College"
+     ],
+     "course": "CAP 062B",
+     "credit": "1 hour in Introduction to Microsoft Excel"
+    }
+   ],
+   "id": "b7d2ec80e636",
+   "issuer": "Local High School",
+   "proposed_exists": false,
+   "proposed_locals": 0,
+   "proposed_issuer": "",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "MS PowerPoint I",
+   "proposed": "MS PowerPoint 1",
+   "rules": [
+    "numerals"
+   ],
+   "why": [
+    "Roman numerals become Arabic"
+   ],
+   "locals": [
+    {
+     "raw": "HS Credit by Exam - Introduction to Microsoft Powerpoint",
+     "colleges": [
+      "Mission College"
+     ],
+     "course": "CAP 046D",
+     "credit": "1 hour in Introduction to Microsoft Powerpoint"
+    }
+   ],
+   "id": "23a6b7ab7259",
+   "issuer": "Local High School",
+   "proposed_exists": false,
+   "proposed_locals": 0,
+   "proposed_issuer": "",
+   "current_locals": 1,
+   "moves_all": true
+  }
+ ]
 }

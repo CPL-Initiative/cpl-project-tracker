@@ -1,23 +1,23 @@
 {
  "schema": 1,
  "_about": "The Exhibits tab's Review queue (kb/_build_exhibits_review.py): one record per title the CER procedures held, with its proposed canonical title and where that came from, its exhibits, where it is articulated and who could adopt it. Students per title are a reviewer-only read (exhibit_title_students).",
- "written_at": "2026-12-13T23:13:33Z",
+ "written_at": "2026-12-14T01:08:23Z",
  "sources": {
   "procedures_run": "2026-12-13T23:13:27Z",
-  "suggestions": "2026-12-13T01:22:22Z",
-  "statewide": "2026-12-13T01:13:19",
-  "audit": "2026-12-13T01:21:58+00:00",
+  "suggestions": "2026-12-14T01:08:12Z",
+  "statewide": "2026-12-14T00:58:05",
+  "audit": "2026-12-14T01:07:43+00:00",
   "assignments": {
    "read": "live",
-   "at": "2026-12-13T23:13:30Z",
+   "at": "2026-12-14T01:08:18Z",
    "decided": []
   }
  },
  "tiles": {
   "names": {
-   "n": 6038,
+   "n": 6092,
    "of": 6258,
-   "waiting": 220
+   "waiting": 166
   },
   "aligned": {
    "n": 76,
@@ -633,7 +633,7 @@
   "Villa Park High School"
  ],
  "no_cr": {
-  "of": 3368,
+  "of": 3365,
   "owners_read": "2026-10-26T23:35Z",
   "rows": [
    {
