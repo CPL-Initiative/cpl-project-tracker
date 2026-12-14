@@ -164,8 +164,12 @@ with tempfile.TemporaryDirectory() as root:
     check("⭐ GUARD: a receipt with a live gap is listed in state gap with its gap, never done",
           by["Elpass"]["state"] == "gap" and by["Elpass"]["gap"] == 12 and "18 of 30" in by["Elpass"]["why"]
           and by["Eltrial"]["state"] == "gap" and by["Eltrial"]["gap"] == 28, (by["Elpass"], by["Eltrial"]))
-    check("a gap row on a catalog route offers the reread",
-          by["Elpass"]["trigger"] == ("kb/course_outcomes/.run", ["catalog=elpass", "parts=1"]), by["Elpass"])
+    check("GUARD: a gap row on a catalog route offers the reread, and it asks only for courses no filed read holds "
+          "SLOs for (new_only=1; #4365's reread repeated 1,422 loaded pages for 2 new courses)",
+          by["Elpass"]["trigger"] == ("kb/course_outcomes/.run", ["catalog=elpass", "parts=1", "new_only=1"]), by["Elpass"])
+    check("a first read and a trial never carry new_only",
+          "new_only=1" not in M.trigger("read", "x", 900)[1] and "new_only=1" not in M.trigger("read", "x", 900, trial=True, new_only=True)[1]
+          and M.trigger("read", "x", 900, index="i.json", new_only=True)[1] == ["index=i.json", "slugs=x", "parts=3", "new_only=1"])
     tq = M.todo(rows)
     gaps = [r["college"] for r in tq if r["state"] == "gap"]
     check("the gaps come after the colleges with no rows yet, largest gap first",

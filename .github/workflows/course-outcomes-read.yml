@@ -137,7 +137,9 @@ jobs:
           if [ -n "$catalog" ]; then args=(--catalog "$catalog")
           else args=(--index "$index"); [ -n "$slugs" ] && args+=(--slugs "$slugs"); fi
           if [ "${{ needs.plan.outputs.mode }}" = trial ]; then args+=(--trial "$trial")
-          else args+=(--part "${{ matrix.part }}" --of "${parts:-1}"); fi
+          else args+=(--part "${{ matrix.part }}" --of "${parts:-1}")
+               # new_only=1: a loaded college's reread asks only for the courses no filed read holds SLOs for (#4365).
+               if [ "$(sed -n 's/^new_only=//p' kb/course_outcomes/.run)" = 1 ]; then args+=(--new-only); fi; fi
           python3 kb/_course_outcomes_read.py "${args[@]}"
 
       - name: Keep only parsed outcomes from an outcomes-only host
