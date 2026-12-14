@@ -145,6 +145,14 @@ ANSWERS = {FH.replace("{CODE}", "ART-015A"): 404, FH.replace("{CODE}", "ART-15A"
 ASKED = []
 
 
+LB = "https://lbcc-public.courseleaf.com/courses/{code}/"
+check("(4c) a subject a host spells another way is tried after a 404: Long Beach's HSET 605 at gedhset-605 (S808)",
+      T.course_url_alternates(LB, "HSET 605") == ["https://lbcc-public.courseleaf.com/courses/gedhset-605/"]
+      and T.course_url_alternates(LB, "HSET 635") == ["https://lbcc-public.courseleaf.com/courses/gedhset-635/"]
+      and T.course_url_alternates(LB, "ENGL 1") == []
+      and T.course_url_alternates(FH, "HSET 605") == [] and T.subject_alias(FH, "HSET 605") is None,
+      (T.course_url_alternates(LB, "HSET 605"), T.course_url_alternates(FH, "HSET 605")))
+
 def fake_load(reader, url):
     ASKED.append(url)
     status = ANSWERS[url]

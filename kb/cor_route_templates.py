@@ -75,15 +75,34 @@ def common_number_bare(code: str) -> str | None:
     return "%s %s" % (m.group("subj"), m.group("num"))
 
 
+# A subject the records spell one way and a host's catalog another, by host: Long Beach City College's records name
+# HSET 600 to 635 where its course list prints GED/HSET 600 and links /courses/gedhset-600/ (page reads 49306487359
+# and 49324324245, S808; read 47279910629 answered 404 on all eight). Tried only after the records' spelling answers 404.
+SUBJECT_ALIASES = {"lbcc-public.courseleaf.com": {"HSET": "GEDHSET"}}
+
+
+def subject_alias(template: str, code: str) -> str | None:
+    """The code with its subject spelled as the template's host prints it (HSET 605 -> GEDHSET 605 on Long Beach's
+    catalog), or None where the host records no other spelling for that subject."""
+    m = re.match(r"https?://([^/]+)", template)
+    words = re.sub(r"[^A-Za-z0-9 ]", "", code).split()
+    alias = SUBJECT_ALIASES.get((m.group(1) if m else "").lower(), {}).get(words[0].upper() if words else "")
+    return " ".join([alias] + words[1:]) if alias else None
+
+
 def course_url_alternates(template: str, code: str) -> list[str]:
     """The other spellings of one course's address, tried in order when the first answers 404: the number's
     leading zeros dropped (Foothill's records name ART 015A where its outline lives at ART-15A; read 47057296881,
     all 50 zero-padded codes answered 404), and a common course number without its C (Citrus College prints ENGL
-    C1000 at ENGL-1000; read 48075657356 answered 404 on 35 such codes, S783). Empty when neither applies."""
+    C1000 at ENGL-1000; read 48075657356 answered 404 on 35 such codes, S783), and a subject a host spells another way
+    (SUBJECT_ALIASES: Long Beach's HSET 605 at gedhset-605, S808). Empty when none applies."""
     words = re.sub(r"[^A-Za-z0-9 ]", "", code).split()
     bare = [ZERO_PAD.sub("", w) for w in words]
     out = [] if bare == words else [course_url(template, " ".join(bare))]
     common = common_number_bare(code)
     if common:
         out.append(course_url(template, common))
+    aliased = subject_alias(template, code)
+    if aliased:
+        out.append(course_url(template, aliased))
     return out
