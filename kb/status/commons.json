@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-14T17:47:47Z",
+ "written_at": "2026-12-14T18:36:58Z",
  "rows": [
   {
    "key": "requirements",
@@ -138,8 +138,8 @@
    ],
    "procedures": [
     {
-     "n": 16,
-     "words": "in force: 8 rules applied by code, 8 read by the classifier",
+     "n": 17,
+     "words": "in force: 9 rules applied by code, 8 read by the classifier",
      "open": "#exhibits/rules",
      "error": null
     },
@@ -355,7 +355,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-13T23:13:43Z",
+    "at": "2026-12-13T23:29:02Z",
     "every_hours": null
    },
    "facts": {
@@ -517,9 +517,9 @@
    ],
    "pair": [
     {
-     "n": 7490,
+     "n": 7492,
      "of": null,
-     "words": "credentials from 1,503 issuers",
+     "words": "credentials from 1,505 issuers",
      "open": "#exhibits"
     }
    ],
@@ -527,8 +527,8 @@
     "issuer-published"
    ],
    "facts": {
-    "credentials": 7490,
-    "issuers": 1503,
+    "credentials": 7492,
+    "issuers": 1505,
     "in_map": 220,
     "articulated": 171,
     "with_issuer_skills": 223,
