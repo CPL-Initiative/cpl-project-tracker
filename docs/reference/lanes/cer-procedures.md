@@ -60,7 +60,7 @@ cert-based guard on Move and an accepted combine. `kb/_build_left_map.py` writes
 
 **IN FLIGHT (S766): credential cleanup batch 1 and Sierra's 89 ghost rows:** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S775 checkpoint)*.
 
-**NEXT:** (1) the pair apply: rebuild the list first if its inputs moved (`python3 kb/exhibit_blocker_rules.py`), dry run `python3 kb/_cred_rename_apply.py --pairs kb/exhibit_blocker_rules_list.json` with the runner's MAP snapshot, then the reviewed apply; then the 71 `left_map_keep` rows INSERT-only under `exhibits-rules-s683@bot` after a fresh live read. Rule 2's 4 other keeps wait until `exhibit_repoint.Index.key_of` maps every key to itself. (2) #3524 and #3522 in a plain session. (3) Read the first nightly's receipt and the leftover count once Sam's first decisions land.
+**NEXT:** (1) the pair apply needs a runner path first (S807, `d-cer-pair-apply-needs-runner-path-s807`): no `--pairs` mode in `cred-rename-apply.yml`, no Supabase carry. Build both, then the reviewed apply; then the 71 `left_map_keep` rows INSERT-only under `exhibits-rules-s683@bot` after a fresh live read. Rule 2's 4 other keeps wait until `exhibit_repoint.Index.key_of` maps every key to itself. (2) #3524 and #3522 in a plain session. (3) Read the first nightly's receipt and the leftover count once Sam's first decisions land.
 
 ## The exhibit subject fill (S774, S775; 2026-12-04 to 12-05)
 

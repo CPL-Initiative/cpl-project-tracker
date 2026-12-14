@@ -82,11 +82,14 @@ with them. **"Keep Garet":** the MAP website spelling stands; the funding page's
   rows only, never "Published only", which would have removed 13 stories now on the pages. Preview run 49141331186:
   37 rows (Published 24, Needs a look 11, Draft 2), nothing to carry; `mode=on` not run (a no-op). **NEXT:** the first
   real `mode=on` once a row changes, then a daily schedule.
-- **NEXT:** a real view that draws the college logo (none does today; `show_logo` and the 12 logos are stored).
+- **DONE (S807, #4753):** the story slide show draws the college logo. `stories_sync.py` carries a Published row's
+  `show_logo` logo from `stories/logos/<slug>` to `library/my-cpl-story/logos/<slug>.png`; the template draws it after the
+  college line, `alt=""`. **NEXT:** the one `show_logo` row (Needs a look, live read 02:1xZ Dec 14) shows once it is
+  Published and `stories-sync.yml` runs `mode=on`. SVG logos are not fetched (none filed; COBIx's note on #4753).
 - **NEXT:** logos by hand in the tab for Cerritos (no landing-page settings) and San Bernardino Valley (its slot holds
   an award graphic).
-- **NEXT:** one name for Barstow: the story says *Barstow College*, the tab's crosswalk list *Barstow Community
-  College*, so the College filter shows it twice.
+- **DONE (S807, #4752):** one Barstow in the College filter: `collegeKey()` drops "Community", so *Barstow College*
+  counts under the crosswalk's *Barstow Community College*; no two of the 118 names collide (tested).
 - **NEXT:** Sam drops the deck into *Add photos from the deck*; photos for the five stories with none.
 - The release wording needs the Chancellor's Office's review before any release field opens.
 - The public permission page and the held PII fields (full name, email, release form) stay held until Sam decides
