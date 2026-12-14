@@ -103,3 +103,67 @@ Next moniker: **SkyAvocet**.
 
 > *Greetings, you are SkyAvocet (Session 808), see SkyPlover's handoff — `docs/session_808_handoff.md` — let's keep
 > rolling with our queue.*
+
+## Night run (S808n), 2026-12-14
+
+**The 07:12Z firing (11:12 PM PT, Dec 13).** One session, no worker agents. Queue lock `S808n 2026-12-14T07:12Z`. No
+session was live: S807 signed off at 06:35Z, and #4743's updates were the merge workflow merging `main` in. The
+dashboard had two good runs on Dec 14 UTC, so none was dispatched. `main`'s JS tests were green at `ce5ff5a9`.
+
+**Open PRs at the start.** #4743 (S805's checkpoint, low-risk, ready): left to the merge workflow. #4726 (the
+sibling-page split, a draft by decision): its pointer is `hunt-programs-job4-item4-shared-pages`.
+
+**Programs (tail mode).** `python3 scripts/programs_ready_to_read.py` printed 4 ready to read (census of 2026-12-13
+20:35Z; floor 25), 30 more waiting on a reader change. No capture and no paid read was sent; this firing fell on
+Sunday in Pacific time, so no rotation capture either.
+
+**Course outlines (step 11).**
+- **The queue's reread was not run as offered.** `--next` named City College of San Francisco's four-part reread. Its
+  last read parsed 1,419 of 1,420 pages, so the reread repeats loaded pages (#4365, COBIx's Blockers).
+- **A mistake, caught in three minutes.** Before reading #4365 this firing pushed a full Shasta reread (run
+  49233827212, 07:16:34Z). It was cancelled at 07:19:15Z, before the runner committed anything, and `claude/slo-shasta` was reset. The check
+  that would have caught it: read the college's hunt rows before sending a read the queue offers.
+- **The fix, #4770.** The reader's `--new-only` (`new_only=1` in the trigger) asks only for the wanted courses no
+  complete filed read holds SLOs for, and counts the skip in the read's head. The queue's gap trigger carries it,
+  with `parts` from the live gap. Measured on `main`'s files: Shasta 92 of 861, Allan Hancock 67 of 935, Cuesta 4 of
+  681, City College of San Francisco 3 of 1,422 (BIO 32L, SC 11L, ENGL 1B). It touches the read workflow, so it is
+  high-risk and waits on COBIx.
+- **City College of San Francisco's index, rebuilt and not landed.** Run 49234138683 (branch
+  `claude/slo-ccsf-reindex-s808n`, no PR) holds 1,855 Active codes against 1,857 on Nov 20: none new, two gone. The
+  154 courses "not in the index" are absent from the host's Active list itself, so a rebuilt index frees none of them.
+- **Shasta College, read and not live.** The new-only reread (run 49236150006, on `claude/slo-shasta`, which carries
+  #4770's commit) asked for 92 courses and skipped 769: all 92 pages answered HTTP 200 with SLOs, 371 SLOs and 1,264
+  objectives. No `.load` was written from that branch. **NEXT:** once #4770 merges, move
+  `kb/course_outcomes/shasta/read_49236150006_p1of1.json` to a branch off `main`, run
+  `python3 tests/course_outcomes_objectives_standing_test.py`, write `.load` (`host=shasta`), and record the live
+  SELECT. Then the same reread at Allan Hancock (67), City College of San Francisco (3) and Cuesta (4), one host a
+  firing.
+- No trial and no second index. No eLumen guest read.
+
+**Decisions (Sam's to revise).** A reread the queue offers is not sent while it repeats loaded pages; the reader
+changes instead (`d-outline-reread-new-only-s808n`). A course a read answered with no SLOs is asked again, since its
+outline may have gained them. A rebuilt index that repeats the old one is not landed.
+
+### Hunt rows (kb/reference/area_hunt_seeds.json)
+
+| Row | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-courses-shasta-new-only-read-unlanded-s808n` (new) | Shasta's 92 courses are read and wait on #4770 before the load | Sky (Courses), the next firing | Dec 15 |
+| `hunt-courses-reread-repeats-loaded-read` (updated) | #4770 builds the new-only reread; the wanted list still leaves out courses no program record names | Sky (Courses) | Dec 15 |
+| `hunt-courses-ccsf-248-no-slo-split` (updated) | the fresh index holds no new code, so the 154 and the 49 are not an index fault | Sky (Courses) | Dec 20 |
+| `hunt-courses-ccsf-two-new-outlines-unlanded` (updated) | the new-only trigger asks for exactly BIO 32L, SC 11L and ENGL 1B; after #4770 | Sky (Courses) | Dec 15 |
+
+### Memory, for the next checkpoint's migration
+
+`d-outline-reread-new-only-s808n`: "S808n, 2026-12-14, #4770: a gap college's outline reread asks only for the wanted courses no complete filed read holds SLOs for (reader --new-only, trigger new_only=1). Shasta's first one read 92 pages instead of 861, all with SLOs (run 49236150006)."
+`f-ccsf-index-rebuild-frees-nothing-s808n`: "2026-12-14: City College of San Francisco's fresh outline index (run 49234138683) holds no code the Nov 20 index lacked. The 154 Active-program courses 'not in the index' are absent from the host's Active list."
+`p-read-hunt-rows-before-a-queued-read-s808n`: "Before sending a read the outline queue offers, read the college's hunt rows and closed PRs. S808n pushed a full Shasta reread, found #4365, and cancelled it in three minutes."
+
+### Open at the close, and what is held
+
+#4770 (the new-only reread, high-risk): waiting on COBIx at `8919ef20`. #4743 (S805's checkpoint) is the merge
+workflow's. #4726 stays a draft by decision. The vault note is CPLBrain #1007. Branches with no PR, by design:
+`claude/slo-shasta` (the read to move after #4770) and `claude/slo-ccsf-reindex-s808n` (the index, evidence only).
+No PR subscription, check-in or artifact watch was taken, so none is held. The queue lock is released at the end.
+
+Mode: single (4 programs ready to read, floor 25; one outline reread due and declined as offered; no lane at 25). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model cost not measured + $0 paid reads; 07:12-07:55 UTC. Collected: 0/0 rows; outline rows 0 (92 Shasta courses read, not loaded). Substantive PRs merged: 0. Waiting on COBIx: #4770 @ 8919ef20. Hunt rows added: 1 (3 updated).
