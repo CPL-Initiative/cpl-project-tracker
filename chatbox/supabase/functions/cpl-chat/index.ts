@@ -6649,6 +6649,9 @@ function matchLibraryByText(query: string, pieces: any[], texts: Map<string, str
 }
 
 const LIBRARY_ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: "\"", apos: "'", nbsp: " ", middot: "·", ndash: "–", mdash: "—", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", hellip: "…" };
+// A numeric reference past U+10FFFF reads as nothing: String.fromCodePoint throws on it, and one bad reference in a
+// Library page must not fail the turn (COBIx on #4756, the same guard as the draft writer's decoders).
+const libraryCodePoint = (n: number): string => (n >= 0 && n <= 0x10FFFF ? String.fromCodePoint(n) : "");
 // A page's reading text: no head, script, style, svg or nav, no public header (its
 // logo and links out, between its markers or as header.cplh) and no accessibility
 // check line (scripts/library_check.py stamps it between its markers on every page);
@@ -6668,8 +6671,8 @@ function libraryPageFull(html: string): string {
     .replace(/<!--[\s\S]*?-->/g, " ")
     .replace(/<\/(p|div|li|h[1-6]|tr|section|article|td|th)>/gi, "$& \n")
     .replace(/<[^>]+>/g, " ")
-    .replace(/&#(\d+);/g, (_m, n) => String.fromCodePoint(Number(n)))
-    .replace(/&#x([0-9a-f]+);/gi, (_m, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&#(\d+);/g, (_m, n) => libraryCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_m, n) => libraryCodePoint(parseInt(n, 16)))
     .replace(/&([a-z]+);/gi, (m, n) => LIBRARY_ENTITIES[n.toLowerCase()] ?? m);
   const text = body.split("\n").map((l) => l.replace(/\s+/g, " ").trim()).filter(Boolean).join("\n");
   if (text.length <= LIBRARY_PAGE_MAX) return text;
@@ -6694,8 +6697,8 @@ function libraryParts(html: string, max = LIBRARY_TEXT_MAX): any {
     .replace(/<h([23])\b/gi, "\n" + LIBRARY_MARK + "$1<h$1")
     .replace(/<\/(p|div|li|h[1-6]|tr|section|article|td|th)>/gi, "$& \n")
     .replace(/<[^>]+>/g, " ")
-    .replace(/&#(\d+);/g, (_m, n) => String.fromCodePoint(Number(n)))
-    .replace(/&#x([0-9a-f]+);/gi, (_m, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&#(\d+);/g, (_m, n) => libraryCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_m, n) => libraryCodePoint(parseInt(n, 16)))
     .replace(/&([a-z]+);/gi, (m, n) => LIBRARY_ENTITIES[n.toLowerCase()] ?? m);
   let blocks: any[] = [{ level: 0, heading: "", lines: [] }];
   for (let l of body.split("\n")) {
