@@ -84,6 +84,7 @@ function load() {
   // Delete, a team-only piece: one PATCH, no unlisting.
   click(m.w, doc.querySelector('.lib-detacts [data-retire="a2"]')); await settle();
   check("Delete asks first and writes nothing yet", /Delete this piece\?/.test(m.root.textContent) && m.writes.length === 0);
+  check("a team-only piece's ask says nothing of a public page", !/public page/.test(m.root.textContent));
   click(m.w, doc.querySelector('[data-retireyes="a2"]')); await settle();
   check("a team-only piece: one PATCH that sets retired_at", m.writes.length === 1 && m.writes[0].method === "PATCH" && !!m.writes[0].body.retired_at, JSON.stringify(m.writes).slice(0, 200));
 
@@ -92,6 +93,7 @@ function load() {
   await open("a1");
   click(m.w, doc.querySelector('.lib-detacts [data-retire="a1"]')); await settle();
   check("the ask names the Public Library for a listed piece", /leaves the list and the Public Library/.test(m.root.textContent));
+  check("the ask says a restore does not bring the public page back", /Restoring it does not bring its public page back/.test(m.root.textContent));
   click(m.w, doc.querySelector('[data-retireyes="a1"]')); await settle(); await settle();
   check("a listed piece comes off the Public Library first, then off the list",
     m.writes.length === 2 && /rpc\/cpl_library_set_public/.test(m.writes[0].url) && m.writes[0].body.p_listed === false && m.writes[0].body.p_slug === "listed-flyer" &&

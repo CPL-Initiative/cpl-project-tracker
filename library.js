@@ -1567,7 +1567,7 @@
       '<div class="lib-actions-row"><button type="submit" class="lib-btn primary"' + (state.busy ? " disabled" : "") + ">Save</button>" +
       '<button type="button" class="lib-btn" data-editcancel="1">Cancel</button>' +
       (ask
-        ? '<span>Delete this piece? It leaves the list; the history keeps a copy, so it can be restored.</span><button type="button" class="lib-btn" data-retireyes="' + esc(r.id) + '">Delete</button><button type="button" class="lib-btn" data-retireno="1">Keep it</button>'
+        ? '<span>' + esc(deleteAsk(r)) + '</span><button type="button" class="lib-btn" data-retireyes="' + esc(r.id) + '">Delete</button><button type="button" class="lib-btn" data-retireno="1">Keep it</button>'
         : '<button type="button" class="lib-btn" data-retire="' + esc(r.id) + '">Delete</button>') +
       "</div></form>";
   }
@@ -2829,6 +2829,8 @@
   // holds all three to one answer on a real page.
   var SIERRA_MAX = 34000;
   var SIERRA_ENT = { amp: "&", lt: "<", gt: ">", quot: "\"", apos: "'", nbsp: " ", middot: "\u00b7", ndash: "\u2013", mdash: "\u2014", rsquo: "\u2019", lsquo: "\u2018", rdquo: "\u201d", ldquo: "\u201c", hellip: "\u2026" };
+  // A numeric reference past U+10FFFF reads as nothing: String.fromCodePoint throws on it (COBIx on #4756).
+  function codePoint(n) { return n >= 0 && n <= 0x10FFFF ? String.fromCodePoint(n) : ""; }
   function sierraText(html) {
     var body = String(html || "")
       .replace(/<!-- cpl-public-header:start[\s\S]*?<!-- cpl-public-header:end -->/g, " ")
@@ -2838,8 +2840,8 @@
       .replace(/<!--[\s\S]*?-->/g, " ")
       .replace(/<\/(p|div|li|h[1-6]|tr|section|article|td|th)>/gi, "$& \n")
       .replace(/<[^>]+>/g, " ")
-      .replace(/&#(\d+);/g, function (_m, n) { return String.fromCodePoint(Number(n)); })
-      .replace(/&#x([0-9a-f]+);/gi, function (_m, n) { return String.fromCodePoint(parseInt(n, 16)); })
+      .replace(/&#(\d+);/g, function (_m, n) { return codePoint(Number(n)); })
+      .replace(/&#x([0-9a-f]+);/gi, function (_m, n) { return codePoint(parseInt(n, 16)); })
       .replace(/&([a-z]+);/gi, function (m, n) { var v = SIERRA_ENT[n.toLowerCase()]; return v === undefined ? m : v; });
     return body.split("\n").map(function (l) { return l.replace(/\s+/g, " ").trim(); }).filter(Boolean).join("\n");
   }
@@ -2859,8 +2861,8 @@
       .replace(/<h([23])\b/gi, "\n" + SIERRA_MARK + "$1<h$1")
       .replace(/<\/(p|div|li|h[1-6]|tr|section|article|td|th)>/gi, "$& \n")
       .replace(/<[^>]+>/g, " ")
-      .replace(/&#(\d+);/g, function (_m, n) { return String.fromCodePoint(Number(n)); })
-      .replace(/&#x([0-9a-f]+);/gi, function (_m, n) { return String.fromCodePoint(parseInt(n, 16)); })
+      .replace(/&#(\d+);/g, function (_m, n) { return codePoint(Number(n)); })
+      .replace(/&#x([0-9a-f]+);/gi, function (_m, n) { return codePoint(parseInt(n, 16)); })
       .replace(/&([a-z]+);/gi, function (m, n) { var v = SIERRA_ENT[n.toLowerCase()]; return v === undefined ? m : v; });
     var blocks = [{ level: 0, heading: "", lines: [] }];
     body.split("\n").forEach(function (l) {
@@ -4644,7 +4646,7 @@
     var acts = (r.public_listed ? barWord("data-bartakeoff", r.id, "Take off the Public Library", ": " + r.title) : canPublishNow(r) ? barWord("data-barpub", r.id, "Publish", r.title) : "") +
       (canReplace(r) ? barWord("data-barrep", r.id, "Replace with a new version", "of " + r.title) : "") +
       word("data-fromit", r.id, "Start something new from it") +
-      (ask ? '<span>Delete this piece? It leaves the list' + (r.public_listed ? " and the Public Library" : "") + '; the history keeps a copy, so it can be restored.</span>' + barWord("data-retireyes", r.id, "Delete", r.title) + barWord("data-retireno", "1", "Keep it")
+      (ask ? '<span>' + esc(deleteAsk(r)) + '</span>' + barWord("data-retireyes", r.id, "Delete", r.title) + barWord("data-retireno", "1", "Keep it")
         : barWord("data-retire", r.id, "Delete", r.title));
     return '<form class="lib-detform" data-editform="' + esc(r.id) + '" novalidate><dl class="lib-dets">' + fields + "</dl>" +
       '<div class="lib-dirty" id="le-dirty" hidden><div class="lib-field"><label for="le-by">Your name</label><input id="le-by" type="text" required autocomplete="name" value="' + esc(storedAuthor()) + '"></div>' +
@@ -4797,6 +4799,14 @@
     var l = window.location;
     return l.origin + l.pathname + l.search + (r ? (inDraftView(r) ? draftHash(r) : pieceHash(r)) : viewHash(state.view));
   }
+  // The Delete ask (S805; COBIx's follow-up on #4741, S806): a listed piece leaves the Public Library too, and the
+  // publish run removes its page, so restoring the record brings back the record and not the page.
+  function deleteAsk(r) {
+    return "Delete this piece? It leaves the list" + (r.public_listed ? " and the Public Library" : "") +
+      "; the history keeps a copy, so it can be restored." +
+      (r.public_listed ? " Restoring it does not bring its public page back." : "");
+  }
+
   function barWord(attr, id, label, title) {
     return '<button type="button" class="lib-word" ' + attr + '="' + esc(id) + '">' + esc(label) + (title ? '<span class="lib-vh"> ' + esc(title) + "</span>" : "") + "</button>";
   }
