@@ -22,6 +22,11 @@ The rules (S804, decided and recorded; the manager's own preview, previewStory()
     story_logos_file.logo_slug) to library/my-cpl-story/logos/<slug>.png, and the entry's logo names it; a row without
     show_logo drops the entry's logo. A logo already on disk is not fetched again; a logo the bucket does not hold
     leaves the entry without one (S807, the lane's "a real view that draws the college logo").
+  - The order (Sam, 2026-12-14: "add a place i can set the order the stories appear in the various views"): a row's
+    display_order, set in the manager's Order view, places its story; the placed stories come first, lowest number
+    first, and a story with no place keeps its page order after them. Every view that reads the story view (the Team
+    Library hero, the funding page hero, the My CPL Story slide show) shows them in this order. A run that only moves
+    stories records one "reordered" change naming the new order.
 Nothing personal beyond what the table already shows publicly is read: the held fields (full legal name, email,
 release form) are not selected.
 
@@ -35,6 +40,7 @@ import json
 import os
 import subprocess
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -53,6 +59,9 @@ URL = os.environ.get("SUPABASE_URL", "https://hvuwhnbuahrtptokpqfh.supabase.co")
 BUCKET = "cpl-library"
 COLUMNS = ("story_key,display_name,college,path,units,units_label,units_note,headline,story,quote,status,consent,"
            "photo_path,photo_url,show_logo,updated_at")
+# The S809 column, read when the table has it: the sync keeps working in the window between the merge and the
+# migration's apply (supabase-migrate.yml applies only from main, after the merge).
+ORDER_COL = "display_order"
 OFF = {"status": {"Hidden"}, "consent": {"Declined", "Withdrawn"}}
 MAX_SIDE = 1600
 # The page's field <- the row's column; units and unitsLabel/unitsNote follow the page's own shape (None, or omitted).
@@ -151,7 +160,21 @@ def plan(page, rows, photo_on_disk=None, logo_on_disk=None):
         changes.append({"k": k, "action": "added", "fields": sorted(new), "photo": photo,
                         "logo": logo_need(new, logo_on_disk)})
         out.append(new)
-    return out, changes
+    ordered = place_order(out, by)
+    if [e["k"] for e in ordered] != [e["k"] for e in out]:
+        changes.append({"k": "(order)", "action": "reordered", "why": "the order set in the manager",
+                        "order": [e["k"] for e in ordered]})
+    return ordered, changes
+
+
+def place_order(entries, by):
+    """The page list in the manager's order: an entry whose row holds a display_order (a positive whole number) sorts
+    by it, lowest first; every other entry keeps its place in `entries`, after the placed ones. Ties keep page order."""
+    def place(e):
+        v = (by.get(e["k"]) or {}).get(ORDER_COL)
+        return v if isinstance(v, int) and not isinstance(v, bool) and v > 0 else None
+    idx = {e["k"]: n for n, e in enumerate(entries)}
+    return sorted(entries, key=lambda e: (0, place(e), idx[e["k"]]) if place(e) is not None else (1, 0, idx[e["k"]]))
 
 
 def photo_synced(entry, src, k, photo_on_disk):
@@ -216,7 +239,13 @@ def _get(url, headers):
 
 def read_rows(key):
     h = {"Authorization": "Bearer " + key, "apikey": key, "Range-Unit": "items", "Range": "0-999"}
-    rows = json.loads(_get(URL + "/rest/v1/cpl_stories?select=" + COLUMNS + "&order=story_key", h))
+    try:
+        rows = json.loads(_get(URL + "/rest/v1/cpl_stories?select=" + COLUMNS + "," + ORDER_COL + "&order=story_key", h))
+    except urllib.error.HTTPError as e:
+        if e.code != 400:
+            raise
+        print("display_order is not in the table yet; the page keeps its order")
+        rows = json.loads(_get(URL + "/rest/v1/cpl_stories?select=" + COLUMNS + "&order=story_key", h))
     if len(rows) >= 1000:
         raise SystemExit("REFUSING: 1,000 or more story rows; paginate before syncing")
     return rows
