@@ -112,16 +112,16 @@ const draftReads = (m) => m.calls.filter((c) => /cpl_library_drafts/.test(c.url)
     check("D: ⭐ the draft opens in the section on this page, in its sandbox", !!frame && !/allow-same-origin/.test(frame.getAttribute("sandbox")) && /draft aaaaaaaa-0000-0000-0000-000000000002/.test(frame.srcdoc));
     check("D: ⭐ the draft has an address, #library/piece/<id>/draft", m.w.location.hash === "#library/piece/" + PUBV + "/draft", m.w.location.hash);
     check("D: the tab reports that address for a sign-in link", m.reporters.library && m.reporters.library() === "library/piece/" + PUBV + "/draft");
-    click(m.w, m.doc.querySelector("#lib-bar [data-barcopy]")); await settle();
+    click(m.w, m.doc.querySelector("#lib-draftsec [data-barcopy]")); await settle();
     check("D: ⭐ Copy link copies the draft's address", m.copied[0] === "https://example.org/cpl-project-tracker/#library/piece/" + PUBV + "/draft", JSON.stringify(m.copied));
-    check("C: ⭐ the page scrolls to the section", m.scrolled.indexOf("lib-bar") >= 0, JSON.stringify(m.scrolled));
+    check("C: ⭐ the page scrolls to the draft's section under the list", m.scrolled.indexOf("lib-draftsec") >= 0, JSON.stringify(m.scrolled));
     check("C: ⭐ the root is marked while a section is open", m.doc.getElementById("library-root").classList.contains("lib-hasbar"));
     const css = (m.doc.getElementById("lib-css") || {}).textContent || "";
     check("C: ⭐ and the List shrinks to a short window that scrolls inside itself",
       /#library-root\.lib-hasbar \.libl-wrap,#library-root\.lib-hasbar \.libl-split > \.libl-wrap\{max-height:min\(40vh,380px\)!important;[^}]*overflow-y:auto;\}/.test(css));
 
     // Details from the draft view, then the one Open the draft (item 7) opens the newest again (item 1).
-    click(m.w, m.doc.querySelector('#lib-bar [data-barmode="view"]')); await settle();
+    click(m.w, m.doc.querySelector('#lib-draftsec [data-barmode="view"]')); await settle();
     check("D: leaving the draft view puts the address back", m.w.location.hash === "#library", m.w.location.hash);
     const bar = m.doc.getElementById("lib-bar");
     const opens = bar.querySelectorAll("[data-draftopen], a.lib-opendraft");
@@ -185,10 +185,11 @@ const draftReads = (m) => m.calls.filter((c) => /cpl_library_drafts/.test(c.url)
     const seen = Array.prototype.map.call(m.doc.querySelectorAll("#le-seen option"), (o) => o.textContent);
     check("G: ⭐ Seen by offers All Colleges once the migration has applied", seen.indexOf("All Colleges") >= 0, JSON.stringify(seen));
     check("I: ⭐ Made by is its own field, beside Made for", !!m.doc.getElementById("le-madeby") && !!m.doc.getElementById("le-forkind"));
-    check("I: ⭐ the group field reads Group and offers the groups in use (its list, not a paragraph naming them)", /^Group$/.test(m.doc.querySelector('label[for="le-project"]').textContent) &&
+    // Group reads Part of a set of documents in Details since the Team Library mock (Sam, 2026-12-13).
+    check("I: ⭐ the group field reads Part of a set of documents and offers the sets in use (its list, not a paragraph naming them)", /^Part of a set of documents$/.test(m.doc.querySelector('label[for="le-project"]').textContent) &&
       !!m.doc.querySelector('#lib-projects option[value="CPL Training Modules"]') && m.doc.getElementById("le-project").getAttribute("list") === "lib-projects");
-    check("I: ⭐ the KB fields say what they are for", /CPL Knowledge Base/.test((m.doc.getElementById("le-knowledge-h") || {}).textContent || "") &&
-      /cpl-knowledge-base/.test((m.doc.getElementById("le-kbnote-h") || {}).textContent || ""));
+    // The KB choice left the Details form (Sam, 2026-12-13); Start and the Cards' Edit keep their own.
+    check("I: ⭐ the Details form carries no KB choice", !m.doc.getElementById("le-knowledge") && !m.doc.getElementById("le-kbnote"));
   }
   {
     const m = load("#library", { migrated: true });

@@ -104,8 +104,13 @@ const buttonWords = (el) => Array.prototype.map.call(el.querySelectorAll("button
     const m = loadModule(); await m.M.activate(); await tick();
     const f = form(m);
     const words = f ? buttonWords(f) : [];
+    // The order under the draft (the Team Library mock, 2026-12-13): Publish to Internal Library, Ask for changes,
+    // Publish to Public Library; the two publish choices are still the only publish words.
+    const pubWords = words.filter((w) => /^Publish/.test(w));
     check("A ⭐ a ready draft offers exactly Publish to Internal Library and Publish to Public Library",
-      words.length === 2 && words[0] === "Publish to Internal Library" && /^Publish to Public Library/.test(words[1]), words.join(" | "));
+      pubWords.length === 2 && pubWords[0] === "Publish to Internal Library" && /^Publish to Public Library/.test(pubWords[1]), words.join(" | "));
+    check("A ⭐ in the mock's order: Publish to Internal Library, Ask for changes, Publish to Public Library",
+      words.length === 3 && words[0] === "Publish to Internal Library" && /^Ask for changes/.test(words[1]) && /^Publish to Public Library/.test(words[2]), words.join(" | "));
     check("A Internal is the form's submit, Public opens its confirmation", !!f && !!f.querySelector('button[type="submit"]') &&
       f.querySelector('button[type="submit"]').textContent === "Publish to Internal Library" && !!f.querySelector('button[data-pubask="n1"]'));
     check("A ⭐ Publish it and List publicly are gone from the tab", !/Publish it\b/.test(m.root.textContent) && !/List publicly/.test(m.root.textContent));
