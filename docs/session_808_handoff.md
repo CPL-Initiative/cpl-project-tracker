@@ -183,7 +183,7 @@ Dec 14 UTC (49208018566), so none was dispatched. `main`'s JS tests were green a
 - **#4771 (the 07:12Z night section), merged.** Its `fast` job failed on American spelling (one word in the section);
   fixed in one commit.
 - **#4743 (S805's checkpoint).** The merge workflow kept merging `main` in, and each merge left the docs index and the
-  session spend file behind. Both were rebuilt on the branch (`dab269de`); its `test` was running at the close. If a
+  session spend file behind. Both were rebuilt on the branch (`dab269de`); it merged at about 09:15Z. If a
   later merge of `main` turns it red again, the next firing runs `python3 kb/_build_docs_index.py` and
   `python3 kb/_build_spend_daily.py --sessions-only` on the branch and pushes once.
 - **#4726 (the sibling-page split)** stays a draft by decision; its pointer is `hunt-programs-job4-item4-shared-pages`.
@@ -236,9 +236,10 @@ new draft is still owed: outcome not recorded. No piece was drafted tonight.
 
 ### Open at the close, and what is held (08:12Z firing)
 
-#4772 (Shasta's load, low-risk, ready) and this section's PR are the merge workflow's. #4743's `test` was running.
-Nothing waits on COBIx. No PR subscription, check-in or artifact watch was taken, so none is held. Branches with no PR,
+#4772 (Shasta's load, ready) waits on COBIx at `fc5c1703`: the gate classes it high-risk because it changes one fixture
+in the standing test, which `cor-wave-intake.yml` runs; the Ready line is posted and the load is already live. #4773
+(this section) and #4743 merged. No PR subscription, check-in or artifact watch was taken, so none is held. Branches with no PR,
 by design: the five `claude/s808n-capture-*` branches (previews, evidence only), `claude/slo-shasta` (superseded by
 `claude/slo-shasta-s808n`) and `claude/slo-ccsf-reindex-s808n`. The queue lock is released at the end.
 
-Mode: single (4 programs ready to read, floor 25; no lane at 25; one outline load due and landed). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model cost not measured + $0 paid reads; 08:12-09:25 UTC. Collected: 184/0 rows; outline rows 184. Substantive PRs merged: 1 (#4770). Waiting on COBIx: none. Hunt rows added: 3 (2 updated, 1 dropped).
+Mode: single (4 programs ready to read, floor 25; no lane at 25; one outline load due and landed). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: model cost not measured + $0 paid reads; 08:12-09:25 UTC. Collected: 184/0 rows; outline rows 184. Substantive PRs merged: 1 (#4770). Waiting on COBIx: #4772 @ fc5c1703. Hunt rows added: 3 (2 updated, 1 dropped).
