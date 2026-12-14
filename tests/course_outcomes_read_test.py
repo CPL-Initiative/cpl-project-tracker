@@ -85,6 +85,36 @@ def _():
     assert not {"BIO 32L", "SC 11L"} - {c["code"] for c in courses} or {"BIO 32L", "SC 11L"} <= {c["code"] for c in left}, left[:5]
 
 
+@check("GUARD: a new-only part past the asked courses files an empty slice marked complete, so the run reads as filed "
+       "whole (COBIx on #4770)")
+def _():
+    import contextlib
+    import io
+    import tempfile
+    index = os.path.join(ROOT, "kb", "course_outline_index", "index_44696736058.json")
+    held = reader.OUT_DIR
+    with tempfile.TemporaryDirectory() as d:
+        # The recall count and queue.json are read from the real folder's copies; the slice is written to the copy.
+        for name in os.listdir(held):
+            if os.path.isfile(os.path.join(held, name)):
+                with open(os.path.join(held, name), "rb") as src, open(os.path.join(d, name), "wb") as dst:
+                    dst.write(src.read())
+        reader.OUT_DIR = d
+        try:
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                rc = reader.main(["--index", index, "--slugs", "city_of_san_francisco", "--part", "9000", "--of", "9000",
+                                  "--new-only"])
+        finally:
+            reader.OUT_DIR = held
+        assert rc == 0 and "an empty slice is filed complete" in out.getvalue(), out.getvalue()[-400:]
+        filed = [f for f in os.listdir(os.path.join(d, "ccsf")) if f.startswith("read_")]
+        assert filed == ["read_local_p9000of9000.json"] or len(filed) == 1, filed
+        doc = json.load(open(os.path.join(d, "ccsf", filed[0])))
+        assert doc["complete"] is True and doc["rows"] == [] and doc["part"] == 9000 and doc["of"] == 9000, doc
+        assert doc["slice"] == 0 and doc["new_only"]["asked"] == doc["wanted"] > 0, doc
+        assert doc["summary"]["read"] == 0 and doc["summary"]["outcomes"] == 0, doc["summary"]
+
+
 @check("the read workflow passes new_only=1 to the reader as --new-only, on a full read only")
 def _():
     y = open(os.path.join(ROOT, ".github", "workflows", "course-outcomes-read.yml")).read()

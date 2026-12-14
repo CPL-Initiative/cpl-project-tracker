@@ -3060,7 +3060,7 @@ def main(argv=None) -> int:
                              "tests/citrus_courseleaf_objectives_test.py." % (index["url"], rc["why"]))
     courses = wanted_courses(index, [s for s in a.slugs.split(",") if s])
     host = index.get("host") or host_slug(index["url"])
-    skipped = None
+    skipped, empty_part = None, False
     if a.new_only and not a.trial:
         qpath = os.path.join(OUT_DIR, "queue.json")
         void = {str(k) for k in ((json.load(open(qpath)).get("never_load") or {}) if os.path.exists(qpath) else {})}
@@ -3069,9 +3069,9 @@ def main(argv=None) -> int:
         # Every skip counted and printed with its reason.
         print("--new-only: %d of %d wanted courses are not asked again (%s); %d asked" % (
             skipped["already_read"], skipped["wanted_all"], skipped["why"], skipped["asked"]), flush=True)
-        if a.part > max(1, len(courses)):
-            print("--new-only: part %d of %d has no course to read; no file written" % (a.part, a.of), flush=True)
-            return 0
+        # A part past the asked courses reads nothing. It still files its slice, empty and complete, so the queue and
+        # the loader's whole_run_problem read the run as filed whole (COBIx on #4770).
+        empty_part = a.part > max(1, len(courses))
     if a.trial:
         todo = spread(courses, a.trial)
     else:
@@ -3110,6 +3110,12 @@ def main(argv=None) -> int:
             out["outline_counts"] = outline_reader_counts(rows)
         with open(path, "w") as f:
             json.dump(out, f, indent=1, ensure_ascii=False)
+
+    if empty_part:
+        save(True)
+        print("--new-only: part %d of %d has no course to read; an empty slice is filed complete" % (a.part, a.of), flush=True)
+        print("wrote", os.path.relpath(path, os.path.dirname(HERE)))
+        return 0
 
     from playwright.sync_api import sync_playwright  # runner only
     with sync_playwright() as p:

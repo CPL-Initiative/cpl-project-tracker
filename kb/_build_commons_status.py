@@ -815,16 +815,21 @@ def building_outcomes(root):
         seen = held.setdefault((os.path.dirname(f), frozenset(x for x in str(d.get("slugs") or "").split(",") if x)), set())
         sm = d.get("summary") or {}
         o = sm.get("outcomes")
-        if isinstance(o, int):
+        if isinstance(o, int) and not adds:
             outcomes += o
         for r in d.get("rows") or []:
             # A page read as groups (SDCCD's colleges, Irvine Valley's untitled entries) files its outcomes there.
             if isinstance(r, dict) and (r.get("outcomes") or any(isinstance(g, dict) and g.get("outcomes")
                                                                  for g in r.get("groups") or [])):
                 ck = (r.get("code"), str(r.get("course_id") or ""), r.get("row_college") or "") if r.get("code") else None
-                # A course is counted once: a new-only row for a course its whole read already counted adds nothing.
+                # A course is counted once: a new-only row for a course its whole read already counted adds nothing,
+                # to the courses or to the outcomes. A new-only slice's outcomes are counted per course for that
+                # reason, never from its summary (COBIx on #4770).
                 if not (adds and ck and ck in seen):
                     courses += 1
+                    if adds:
+                        outcomes += len(r.get("outcomes") or []) + sum(
+                            len(g.get("outcomes") or []) for g in r.get("groups") or [] if isinstance(g, dict))
                 if ck:
                     seen.add(ck)
                 for c in r.get("named_by") or []:
