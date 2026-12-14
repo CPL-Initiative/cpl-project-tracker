@@ -124,10 +124,14 @@ except ImportError:
     print("skip to_png: Pillow not installed here")
 
 wf = open(os.path.join(ROOT, ".github", "workflows", "stories-sync.yml"), encoding="utf-8").read()
-check("the workflow is dispatch-only, main-only, in live-counts, preview by default",
-      "workflow_dispatch" in wf and "schedule" not in wf and "refs/heads/main" in wf and "environment: live-counts" in wf
-      and "default: preview" in wf)
-check("the workflow writes only on mode=on", "--write" in wf and "inputs.mode == 'on'" in wf)
+check("the workflow runs hourly and by dispatch, main-only, in live-counts, a dispatch previews by default",
+      "workflow_dispatch" in wf and "cron: '23 * * * *'" in wf and "refs/heads/main" in wf
+      and "environment: live-counts" in wf and "default: preview" in wf)
+check("the workflow writes only on mode=on or the hourly run",
+      "--write" in wf and wf.count("github.event_name == 'schedule' || inputs.mode == 'on'") == 2
+      and "github.event_name != 'schedule' && inputs.mode != 'on'" in wf)
+check("a run that pushed deploys Pages (a GITHUB_TOKEN push starts no workflow)",
+      "gh workflow run pages.yml --ref main" in wf and "steps.push.outputs.pushed == '1'" in wf and "actions: write" in wf)
 
 print("\n%d/%d checks passed" % (count[0] - len(fails), count[0]))
 sys.exit(1 if fails else 0)
