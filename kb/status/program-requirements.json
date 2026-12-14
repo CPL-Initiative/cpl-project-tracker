@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-14T01:06:09Z",
-  "session": 806,
-  "moniker": "SkyKnot",
+  "written_at": "2026-12-14T03:18:13Z",
+  "session": 807,
+  "moniker": "SkyPlover",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_807_handoff.md",
+  "handoff": "docs/session_808_handoff.md",
   "next_step": {
-    "title": "Land the waiting PRs, then build the Library's open piece",
-    "text": "Once the main fix (#4748) merges, the merge workflow lands #4743, #4745 and #4747; then the open-piece PR in library.js."
+    "title": "Read the outline census rerun, then build the Library's open piece",
+    "text": "Census rerun 49204036771 carries the fixed push step: check its commit on main and the hunt rows' recheck dates. Then the open-piece pull request in library.js."
   },
   "round": {
     "_what": "The Programs job's current round of Sam's rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,10 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-14T03:15:00Z",
+      "text": "Sam's session 807 found why the outline census of Dec 13 never ran (GitHub dropped most of that Sunday's schedules) and why its rerun lost its results (a generated file conflicted on the push). Pull request 4759 fixed the push; the census is running again."
+    },
     {
       "at": "2026-12-12T23:39:00Z",
       "text": "Sam's session 801 could not try the Clovis objectives reader: the college's host is unreachable from the sandbox. The trial waits until after Dec 13 UTC."

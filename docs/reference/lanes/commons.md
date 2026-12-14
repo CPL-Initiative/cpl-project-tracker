@@ -122,3 +122,5 @@ recount); the generators' `#commons/data` links to `#collect`. Guard `tests/comm
 **DECIDED (S761)** `d-course-key-folded-s761` supersedes `d-course-key-normalized-s648`: [`course_key_collisions`](../../../kb/reports/course_key_collisions.md).
 
 **RULED (Sam, 2026-12-09, #4478) `r-split-catalog-headline-sam-2026-12-09`, merged S791 (#4545, #4544):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S802 checkpoint)*. The `stuck` job is now five active colleges; settled and parked ones moved out (S802, below).
+
+**S807 (2026-12-14):** the census push fix (#4759; why, in `commons_lessons` *S807*). **NEXT:** read rerun 49204036771.

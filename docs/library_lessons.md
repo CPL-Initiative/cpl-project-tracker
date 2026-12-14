@@ -1137,3 +1137,13 @@ alone; renamed, they would work, which is worth passing to Pedro. Cerritos's lan
   `library_page.with_sierra()`, and `build()` strips any copy first, so a republish never stacks two.
 - **`about:srcdoc` in a copied link** comes from an in-page anchor clicked inside the sandboxed srcdoc frame; the
   open-piece PR intercepts `#id` clicks there. Copy link itself worked.
+
+
+## S807 SkyPlover (2026-12-14): one bug, five copies
+
+COBIx's note on #4747 named `String.fromCodePoint` throwing past U+10FFFF in two decoders. #4756 fixed those two, and
+COBIx's review found two more; a `git grep fromCodePoint` over shipped code found a fifth pair in `library.js`. #4757
+put one guard in each copy and one test (`library_split_long_verbatim` R) that fails if any single file is reverted.
+Lesson: when a review names a bug pattern, sweep the repo for the pattern before closing it, and pin each copy in one
+test so a later edit to any one shows. Also: two parallel PRs on one test file (#4745, #4747) each appended a block at
+the same spot; the merge keeps both, in order.

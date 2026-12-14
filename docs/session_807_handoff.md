@@ -1,3 +1,8 @@
+---
+superseded: true
+superseded_by: session_808_handoff.md
+---
+
 # Session 807 handoff (from SkyKnot, S806, Dec 14, 2026)
 
 You are Session 807, **SkyPlover**. S806 (SkyKnot, Sam driving, cloud) took Sam's rulings on a Team Library mock,
