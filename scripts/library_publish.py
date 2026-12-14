@@ -568,7 +568,7 @@ def write_phase(today):
 def read_due_rows(cols):
     """The records with a request on their card, with the team-only lock when the database has it. -> (rows, note).
 
-    The lock's columns ride kb/migrations/2026-12-14_s807_library_team_only_lock.sql, applied from main after its PR
+    The lock's columns ride kb/migrations/2026-12-14_s808_library_team_only_lock.sql, applied from main after its PR
     merges. Until then PostgREST answers 400 for the unknown column; the run reads without it, where every piece reads
     Yes (the column's default), and says so in its output."""
     import urllib.error
