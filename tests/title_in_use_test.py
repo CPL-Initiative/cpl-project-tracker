@@ -114,7 +114,9 @@ FIX = {
         UNION: {"kind": "mid", "id": "STMF M1010", "title": "Union Heritage", "code": "STMF 10", "college": "American River College"},
         ELEV: {"kind": "local", "id": "the course ELEVA 108", "title": "Advanced Topics in Elevators", "code": "ELEVA 108",
                "college": "American River College"},
-        UNKNOWN: {"kind": "mid", "id": "XMPL M1000", "title": "Example Course", "code": "XMPL 1", "college": "Norco College"},
+        # The college's own course, not an M-ID: an M-ID title in other words than the course's is a hint since #4791
+        # (F4), and this case is about the course gate's evidence, not the M-ID.
+        UNKNOWN: {"kind": "course", "id": "XMPL M1000", "title": "Example Course", "code": "XMPL 1", "college": "Norco College"},
         AJ61: {"kind": "cid", "id": "AJ 124", "title": "Legal Aspects of Evidence", "code": "AJ 61", "college": "Cosumnes River College"}}},
     "kb/unified_titles.json": dict(
         [("FF1 local %d" % i, {"unified_title": "Firefighter 1"}) for i in range(11)]

@@ -180,7 +180,10 @@ def procedures_hash(procs):
 # ── the quality gate ─────────────────────────────────────────────────────────
 
 _CONN = r"(?:for|and|of|the|by|or|with|to|in|a|an|at)"
-_CODE_LEFT = re.compile(r"\b[A-Z]{2,8}(?:\s[A-Z]{2,4})?[\s-]?\d{1,4}[A-Z]{0,2}\b")
+# F5 (Sam's 103 rulings, 2026-12-14, #4791): a number may carry one letter before it, as LATTC's noncredit codes do
+# (COSM G021N, CJ G064N); "Cosmetology (COSM G021N)" passed the gate. Two digits at least after that letter, so an
+# ASE test code (ASE A1) is never read as a course code.
+_CODE_LEFT = re.compile(r"\b[A-Z]{2,8}(?:\s[A-Z]{2,4})?[\s-]?(?:[A-Z]\d{2,4}|\d{1,4})[A-Z]{0,2}\b")
 _KEEPS_NUMBER = re.compile(r"\b(?:Level|Part|Period|Class|Grade|Unit|Module|Book|Year)\s", re.I)
 
 
@@ -232,25 +235,162 @@ def _title_case(t):
     return t
 
 
-_STOP = {"the", "of", "and", "in", "for", "a", "an", "to", "with", "on", "or", "i", "ii", "iii",
-         "introduction", "intro", "principles", "fundamentals", "elementary", "beginning",
-         "intermediate", "advanced", "basic", "credit", "exam", "course"}
+# The identity join's distinctive words. Named _ID_* since F4 (#4791): the classifier's _STOP and _words below once
+# shared these names, so shares_words read the classifier's stop list, never this one.
+_ID_STOP = {"the", "of", "and", "in", "for", "a", "an", "to", "with", "on", "or", "i", "ii", "iii",
+            "introduction", "intro", "principles", "fundamentals", "elementary", "beginning",
+            "intermediate", "advanced", "basic", "credit", "exam", "course"}
 
 
-def _words(t):
-    return {w for w in re.findall(r"[a-z]+", (t or "").lower()) if len(w) > 2 and w not in _STOP}
+def _id_words(t):
+    return {w for w in re.findall(r"[a-z]+", (t or "").lower()) if len(w) > 2 and w not in _ID_STOP}
 
 
 def shares_words(raw, title):
     """The (subject, number) join can land on another college's course: HIST 035
     History of African Americans joined Western Civilization II. A raw title
     that describes its course must share at least half the identity title's
-    words; a raw title that is only a code has nothing to check."""
-    mine = _words(re.sub(r"^[A-Z]{2,8}[\s-]?\d{1,4}[A-Z]{0,2}\s*:?", "", raw.strip()))
-    theirs = _words(title)
-    if len(mine) < 2 or not theirs:
+    words; a raw title that is only a code has nothing to check.
+
+    F4 (Sam's 103 rulings, 2026-12-14, #4791): a raw with one distinctive word passed every title, so "Credit by
+    Exam - Construction Ia" took M-ID CARP M1072's "Construction Equipment Operator IA" (Sam kept Construction 1A).
+    One word now must be in the identity title, and the title may add at most one word of its own."""
+    mine = _id_words(course_name(raw))
+    theirs = _id_words(title)
+    if not mine or not theirs:
         return True
+    if len(mine) == 1:
+        return mine <= theirs and len(theirs - mine) <= 1
     return len(mine & theirs) * 2 >= len(theirs)
+
+
+def course_name(raw):
+    """The words a raw title gives its course: a leading course code and a credit-by-exam frame out
+    ("Credit by Exam - Construction Ia" -> "Construction Ia")."""
+    t = re.sub(r"^[A-Z]{2,8}[\s-]?\d{1,4}[A-Z]{0,2}\s*:?", "", (raw or "").strip())
+    m = _COURSE_EXAM.match(t)
+    return m.group("rest") if m else t
+
+
+def hint_only(raw, title, in_reference=()):
+    """F4 (#4791): an M-ID title is a hint beside the classifier's, never the shown title, unless it names the course
+    in the course's own words (the same distinctive words, order aside) or is already a title in the reference. The
+    M-ID layer is staging (IDENTITY_KINDS leaves it out). Measured on the 32 of Sam's 103 rulings with an M-ID
+    alignment: COBIx's half-the-words test still showed "Water Supply Systems" for Introduction To Supply Water
+    Technology (row 44) and hid Refrigeration Servicing Procedures 2, the live title Sam kept for Servicing II (row 58).
+    Rows 22, 23, 43, 44, 47, 51, 56, 60 and 69 show the classifier's title now; 58 keeps the M-ID's."""
+    if title in (in_reference or ()):
+        return False
+    mine, theirs = _id_words(course_name(raw)), _id_words(title)
+    return bool(mine) and bool(theirs) and mine != theirs
+
+
+# ── F1: a credit-by-exam title takes its course's own name ───────────────────
+# Sam's 103 rulings, 2026-12-14, #4791: of the 103 held titles, the LATTC "Credit by Exam - <course>" family was held
+# on the classifier's 0.50 to 0.84 though the answer is the course's own name, tidied the way Sam kept it: title case
+# for a title in capitals, level numerals in Arabic (Construction IC -> Construction 1C, Second Semester -> 2), "and"
+# for "&", a colon for a dash, the level word last (Programmable Controllers Advanced).
+COURSE_EXAM_PROC = "course-exam-title"
+_COURSE_EXAM = re.compile(r"^\s*(?:HS\s+)?(?:Credit\s*by\s*Exam|Industry\s+Training\s+Evidence\s+for)\s*[-–:]*\s*"
+                          r"(?P<rest>\S.*?)\s*$", re.I)
+_ROMAN_NUM = {"i": "1", "ii": "2", "iii": "3", "iv": "4", "v": "5", "vi": "6", "vii": "7", "viii": "8", "ix": "9",
+              "x": "10"}
+_ORDINAL = {"first": "1", "second": "2", "third": "3", "fourth": "4"}
+_SEMESTER = re.compile(r"\s*[-–—:,]?\s*\b(first|second|third|fourth)\s+semester\b", re.I)
+_DOTTED = re.compile(r"\b[A-Za-z]\.[A-Za-z]\.")
+_SMALL_WORDS = {"and", "of", "the", "for", "in", "to", "an", "or", "with", "on", "at"}
+DOUBT = 0.5   # the classifier's own "cannot place it" (Servicing I: "bare course title with no discipline")
+
+
+def _roman_tokens(t):
+    toks = t.split(" ")
+    out = []
+    for i, tok in enumerate(toks):
+        m = re.match(r"^(\W*)([A-Za-z]+)(\W*)$", tok)
+        if not m:
+            out.append(tok)
+            continue
+        lead, core, trail = m.groups()
+        low = core.lower()
+        last = i == len(toks) - 1 or bool(trail)
+        # A level numeral ends the title or a part of it (Street Maintenance VII - Hazardous ...), never a word
+        # inside one; X is left alone (Generation X).
+        if low in _ROMAN_NUM and low != "x" and (last or (i + 1 < len(toks) and toks[i + 1][:1] in "-–—:(")) \
+                and core[:1].isupper() and i:
+            out.append(lead + _ROMAN_NUM[low] + trail)
+        elif i and last and re.fullmatch(r"(i{1,3}|iv)([a-c])", low) and core[:1].isupper():
+            # A section letter after a level: Construction IC, Welding - Gas and Electric IA.
+            r = re.fullmatch(r"(i{1,3}|iv)([a-c])", low)
+            out.append(lead + _ROMAN_NUM[r.group(1)] + r.group(2).upper() + trail)
+        else:
+            out.append(tok)
+    return " ".join(out)
+
+
+def tidy_course_title(t):
+    """A course's own title as Sam keeps it (F1, F3; Sam's 103 rulings, 2026-12-14, #4791)."""
+    import _normalize_common_titles as nct
+    t = " ".join((t or "").replace("\xa0", " ").split())
+    if not t:
+        return t
+    letters = [c for c in t if c.isalpha()]
+    if letters and sum(c.isupper() for c in letters) / len(letters) > 0.85:
+        t = nct.title_case(t)
+    t = _SEMESTER.sub(lambda m: " " + _ORDINAL[m.group(1).lower()], t)
+    t = re.sub(r"\s*&\s*", " and ", t)
+    t = re.sub(r"\s+[-–—]+\s*|\s*[-–—]+\s+|\s*[–—]+\s*", " - ", t)   # a hyphen inside a word stays (SY0-701)
+    t = _roman_tokens(t)
+    t = re.sub(r"\s+-\s+", ": ", t)
+    words = t.split(" ")
+    t = " ".join(w.lower() if (0 < i < len(words) - 1 and w.lower() in _SMALL_WORDS) else w
+                 for i, w in enumerate(words))
+    t = re.sub(r"^Advance\s", "Advanced ", t)
+    return restyle_title(t)
+
+
+def title_key(t):
+    """Two spellings of one course name read alike: case, "&", punctuation, numerals and level-word order aside."""
+    words = re.findall(r"[a-z0-9]+", tidy_course_title(t).lower().replace("'", ""))
+    return tuple(w for w in words if w not in {"and"})
+
+
+def course_exam_proposal(raw, aligned, record=None):
+    """F1, the course-exam-title rule: a "Credit by Exam - <course name>" title (or "Industry Training Evidence for
+    <code>") whose aligned course has that name settles on the course's tidied title, issuer California Community
+    Colleges, ahead of the classifier. None for a school's title (the high school rule names its school), two aligned
+    courses, a name the course does not share, a dotted abbreviation (O.S.H.A.: a spelling call), or where the
+    classifier already answered another title or said it cannot place it (DOUBT): two signals that disagree go to a
+    person (Contract's License Law, Servicing I)."""
+    m = _COURSE_EXAM.match(raw or "")
+    a = (aligned or {}).get(raw)
+    if not m or not a or a.get("ambiguous") or not a.get("title") or SCHOOL.search(raw) or is_military_code(raw):
+        return None
+    rest, course = m.group("rest"), a["title"]
+    subj = (a.get("code") or "").split()[0].lower() if a.get("code") else ""
+    if subj and rest.lower().endswith(" " + subj):
+        rest = rest[:-len(subj) - 1]   # "Cadd For Sustainable Landscape Design bldgctq": the subject typed after
+    code = " ".join((a.get("code") or "").split()).lower()
+    by_code = bool(code) and " ".join(rest.split()).lower().endswith(code)
+    if not by_code and title_key(rest) != title_key(course):
+        return None
+    if _DOTTED.search(course):
+        return None
+    title = tidy_course_title(course)
+    if record:
+        said = (record.get("unified_title") or "").strip()
+        if said and title_key(said) != title_key(title):
+            return None
+        if (record.get("confidence_title") or 0) <= DOUBT:
+            return None
+        if said:
+            # The course names it and the classifier agrees: the classifier's spelling, its level word last, keeps
+            # the apostrophe a course record drops (Driver's License Preparation (Class B), row 31).
+            title = restyle_title(said)
+    kind = {"ccn": "CCN", "cid": "C-ID", "mid": "M-ID"}.get(a.get("kind"))
+    anchor = "%s %s" % (kind, a["id"]) if kind else "the college's own title"
+    return {"title": title, "issuer": ISSUER_CCC, "via": "course-exam", "confidence": 1.0,
+            "note": "#4791 F1: the exam is for %s at %s (%s), so it takes the course's own name; issuer = CCC."
+                    % (a.get("code"), a.get("college"), anchor)}
 
 
 def identity_proposal(raw, suggestions):
@@ -335,14 +475,30 @@ def settle(waiting, lanes, suggestions, owners):
     return settled, hints, held
 
 
+def local_issuer(name):
+    """A college or a school issues a local course, never a certification: California Community Colleges, Local High
+    School, a high school, a district, a county office of education or an ROP (HS_ROP)."""
+    name = (name or "").strip()
+    return name == ISSUER_CCC or bool(name and (HS_ROP.search(name) or _ROP_SPELLED.search(name)))
+
+
+_ROP_SPELLED = re.compile(r"\bregional occupational (?:program|center)s?\b", re.I)   # Mission Valley Regional ...
+
+
 def issuer_conflicts(proposals, cred_issuers):
     """raw → why, where a proposal's title is an existing credential issued by
-    someone else: saving it would join two issuers under one title."""
+    someone else: saving it would join two issuers under one title.
+
+    F2 (Sam's 103 rulings, 2026-12-14, #4791): a college's or a school's own course joining a title another body
+    issues is Rule 4's "same credential, multiple certifying bodies", which the CER triage already writes as an
+    additional issuing agency (Blueprint Reading 2: CCC beside CTCNC; Introduction to Engineering: CCC beside three
+    high schools). Sam kept all 11 such rows. The hold stays when the proposer is itself a certifying body that is
+    not on the title (CompTIA proposing a title another vendor issues)."""
     out = {}
     for raw, rec in proposals.items():
         have = cred_issuers.get(rec["title"])
         mine = (rec.get("issuer") or "").strip()
-        if have and mine and mine not in have:
+        if have and mine and mine not in have and not local_issuer(mine):
             out[raw] = "a merge would join two issuers (%s; the reference has %s)" % (
                 mine, ", ".join(sorted(have)))
     return out
@@ -959,7 +1115,19 @@ def run(classify_n=0, dry_run=False, key=None, call=post, now=None, catalog=True
                if os.path.exists(SUGGESTIONS) else {})
     cred_issuers = load_cred_issuers()
 
+    cache = json.load(open(CLASSIFIED, encoding="utf-8")) if os.path.exists(CLASSIFIED) else {}
+    records = cache.get("records", {})
+
     settled, hints, held = settle(waiting, lanes, suggestions, owners)
+    # F1, the course-exam-title rule (#4791), ahead of the classifier: a credit-by-exam title whose aligned course
+    # names it settles on the course's own tidied name. It passes the same quality gate as every rule.
+    if "course-exam" in owners:
+        for raw in waiting:
+            if raw in settled or raw in held:
+                continue
+            ce = course_exam_proposal(raw, aligned, records.get(raw))
+            if ce and not residue(ce["title"], ce["issuer"], ce["via"]):
+                settled[raw] = dict(ce, procedure=owners["course-exam"])
     if catalog:
         for raw, h in catalog_hints([r for r in waiting if r not in settled], cards).items():
             hints.setdefault(raw, []).append(h)
@@ -969,8 +1137,6 @@ def run(classify_n=0, dry_run=False, key=None, call=post, now=None, catalog=True
                                                 "issuer": settled[raw].get("issuer", "")}]}
         hints.setdefault(raw, []).append(settled.pop(raw))
 
-    cache = json.load(open(CLASSIFIED, encoding="utf-8")) if os.path.exists(CLASSIFIED) else {}
-    records = cache.get("records", {})
     # Asked once; asked again only while unsure, when the procedures or the
     # title's hints have changed since. A record from before hints were
     # fingerprinted (the 2026-10-18 first pass) had every hint but the catalog's.

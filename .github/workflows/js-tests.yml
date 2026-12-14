@@ -2137,6 +2137,11 @@ jobs:
       - name: CER procedures run settles, holds, and saves only what is sure
         if: matrix.shard == 5
         run: python3 tests/cer_procedures_test.py
+      # Fixes F1 to F6 for the held exhibit titles (Sam's 103 rulings, 2026-12-14, #4791): each guarded by one of
+      # his rows.
+      - name: Held exhibit titles, fixes F1 to F6 (#4791)
+        if: matrix.shard == 5
+        run: python3 tests/held_titles_4791_test.py
       # The classifier's standing rules fit the Edge Function's MAX_RULES (COBIx #2921, S604): from
       # 2026-11-07 every call came back HTTP 413 and the waiting titles showed only as a count.
       - name: CER classifier rules fit the Edge Function's limit

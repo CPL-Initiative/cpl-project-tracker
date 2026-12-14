@@ -1693,6 +1693,12 @@
     return Object.keys(out).sort().join(" ");
   }
   function wordsKey(t) { return Object.keys(relWords(t)).sort().join(" "); }
+  /* (i) kb/title_in_use.py both_halves: a statewide title shares at least half the card's words, and the card more
+     than half of the title's (Flux Cored Arc Welding never names Introduction to Gas Tungsten Arc Welding; #4791). */
+  function bothHalves(card, cand) {
+    var kc = Object.keys(card), n = kc.filter(function (k) { return cand[k]; }).length;
+    return !!kc.length && n * 2 >= kc.length && n * 2 > Object.keys(cand).length;
+  }
   /* (d) every word of the candidate's own title is a word of the card's. */
   function wordsWithin(card, cand) {
     var kc = Object.keys(cand);
@@ -1727,7 +1733,8 @@
         && (!code || parenCode(x.o.t) === code);
     });
     // (f) the same levels; a card naming none may reach a statewide title that names one, under (c)'s lead alone.
-    var sw = near.filter(function (x) { return relStatewide(x.o.t) && (!levels || levelKey(x.o.t) === levels); }).sort(useCmp);
+    // (i) outside an ASE test, the statewide title holds half the card's words and the card more than half of its own (#4791).
+    var sw = near.filter(function (x) { return relStatewide(x.o.t) && (!levels || levelKey(x.o.t) === levels) && (got.family || bothHalves(mine, x.o.words || relWords(x.o.t))); }).sort(useCmp);
     // (g) a card already on a reference title keeps it, unless a statewide title has the same words and levels.
     if (inRef) sw = sw.filter(function (x) { return wordsKey(x.o.t) === mineKey && levelKey(x.o.t) === levels; });
     if (sw.length) {

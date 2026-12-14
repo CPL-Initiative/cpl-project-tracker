@@ -1,5 +1,5 @@
 {
- "_about": "ONE rule, two implementations: the title in use for a held exhibit (Sam, in session, 2026-11-12: \"being able to suggest the best canonical title based on what's in use\"). kb/title_in_use.py (the Review proposal, kb/_build_exhibits_review.py) and exhibits.js relatedFor + relAligned (the Review card's line, #3160) must give every case below the same answer and hold the same constants. tests/title_in_use_test.py runs the Python side, tests/title_in_use_parity.test.js the JS side. Change the rule in both files and here, or a test fails. `related` is a kb/exhibits_related.json-shaped object: titles [title, issuer index, local titles, colleges, 0 in the reference or 1 proposed, earlier titles]. `expect` is null (nothing named) or {kind, title}; kind is self, in_use_statewide or in_use_most_used. A case may carry own_issuer: true (a credit-by-exam card keeps its own issuer; issuer_for is not applied). A case may carry expect_order: the first titles of relatedFor's rows, in order, which pins the one tie-break: local titles descending, then the lowercased title by code point.",
+ "_about": "ONE rule, two implementations: the title in use for a held exhibit (Sam, in session, 2026-11-12: \"being able to suggest the best canonical title based on what's in use\"). kb/title_in_use.py (the Review proposal, kb/_build_exhibits_review.py) and exhibits.js relatedFor + relAligned (the Review card's line, #3160) must give every case below the same answer and hold the same constants. tests/title_in_use_test.py runs the Python side, tests/title_in_use_parity.test.js the JS side. Change the rule in both files and here, or a test fails. `related` is a kb/exhibits_related.json-shaped object: titles [title, issuer index, local titles, colleges, 0 in the reference or 1 proposed, earlier titles]. `expect` is null (nothing named) or {kind, title}; kind is self, in_use_statewide or in_use_most_used. A case may carry own_issuer: true (a credit-by-exam card keeps its own issuer; issuer_for is not applied). A case may carry expect_order: the first titles of relatedFor's rows, in order, which pins the one tie-break: local titles descending, then the lowercased title by code point. (i), Sam's 103 rulings of 2026-12-14 (#4791): outside an ASE test a statewide title holds at least half the card's words and the card more than half of its own.",
  "constants": {
   "popular_min": 3,
   "statewide_lead": 3,
@@ -239,6 +239,13 @@
     4,
     3,
     0
+   ],
+   [
+    "Introduction to Gas Tungsten Arc Welding",
+    0,
+    2,
+    3,
+    0
    ]
   ]
  },
@@ -248,7 +255,8 @@
   "Fire Inspector 1A",
   "Fire Inspector 1B",
   "ASE A5 — Brakes",
-  "SMAW Welding"
+  "SMAW Welding",
+  "Introduction to Gas Tungsten Arc Welding"
  ],
  "cases": [
   {
@@ -455,6 +463,33 @@
    "expect": {
     "kind": "in_use_statewide",
     "title": "ASE A5 — Brakes"
+   }
+  },
+  {
+   "why": "#4791 row 34 (i): LATTC's Flux Cored Arc Welding shares two words with the statewide Introduction to Gas Tungsten Arc Welding, another process; it names nothing (Sam kept Flux Cored Arc Welding)",
+   "title": "Flux Cored Arc Welding",
+   "raw": "Credit by Exam - Flux Cored Arc Welding",
+   "issuer": "California Community Colleges",
+   "own_issuer": true,
+   "expect": null
+  },
+  {
+   "why": "#4791 row 27 (i): Welding Gas and Electric holds half of Gas Tungsten Arc Welding's words, not more; it names nothing",
+   "title": "Welding Gas and Electric",
+   "raw": "Credit by Exam - Directed Study - Welding Gas And Electric",
+   "issuer": "California Community Colleges",
+   "own_issuer": true,
+   "expect": null
+  },
+  {
+   "why": "(i)'s control: a card in the statewide title's own words still names it",
+   "title": "Gas Tungsten Arc Welding",
+   "raw": "Credit by Exam - Gas Tungsten Arc Welding",
+   "issuer": "California Community Colleges",
+   "own_issuer": true,
+   "expect": {
+    "kind": "in_use_statewide",
+    "title": "Introduction to Gas Tungsten Arc Welding"
    }
   }
  ]

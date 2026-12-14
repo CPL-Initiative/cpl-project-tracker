@@ -72,6 +72,7 @@ import cert_naming  # noqa: E402
 import credential_aliases  # noqa: E402
 import exhibit_paths  # noqa: E402
 import title_in_use  # noqa: E402
+import _cer_procedures as cer  # noqa: E402  (the quality gate and the course-title tidy, #4791 F3/F4)
 
 SCHEMA = 1
 OUT = "kb/exhibits_review.json"
@@ -166,7 +167,7 @@ def course_title_fits(ex, issuer=""):
     return False, "%d credit recommendations" % n
 
 
-def proposal_of(item, aligned, course_ok=True):
+def proposal_of(item, aligned, course_ok=True, in_reference=()):
     """The proposed canonical title, its issuer, where it came from, and the alternates a person
     should see beside it. `course_ok` (course_title_fits) says whether the aligned course's title may name it; when
     it may not, the classifier's or the procedure's title leads (a course title stands only when nothing else is)."""
@@ -180,11 +181,26 @@ def proposal_of(item, aligned, course_ok=True):
                 "issuer": first.get("issuer", ""), "from": "the reference, reviewed by a person",
                 "saved": first.get("title", ""), "alternates": standing[1:], "source": SRC_REFERENCE}
     alternates = [p.get("title", "") for p in props[1:] if p.get("title")]
+    raw = item.get("raw_title") or ""
+    if aligned and first.get("title") and aligned.get("kind") == "mid" and cer.hint_only(raw, aligned["title"], in_reference):
+        # F4 (Sam's 103 rulings, 2026-12-14, #4791): an M-ID title that is not the course's own words nor a title in
+        # the reference is a hint beside the classifier's title, never the shown one (row 22: Construction Ia was
+        # shown M-ID CARP M1072's Construction Equipment Operator IA; Sam kept Construction 1A).
+        if course_ok:   # a course title the gate set aside is never offered (course_title_fits)
+            alternates.insert(0, aligned["title"])
+        aligned = None
     if aligned and (course_ok or not first.get("title")):
-        if first.get("title") and first["title"] != aligned["title"]:
-            alternates.insert(0, first["title"])
-        return {"title": aligned["title"], "issuer": first.get("issuer", ""),
-                "from": basis_of(aligned), "alternates": alternates, "source": SRC_COURSE}
+        # F3 (#4791): the course title goes out tidied the way Sam keeps one (ADVANCED PROGRAMMABLE CONTROLLERS ->
+        # Programmable Controllers Advanced, Construction I -> Construction 1), then through the procedures run's
+        # own quality gate; a tidied title that still fails it yields to the classifier's title.
+        shown = cer.tidy_course_title(aligned["title"])
+        if cer.residue(shown, cer.ISSUER_CCC, "course") and first.get("title"):
+            alternates.insert(0, shown)
+        else:
+            if first.get("title") and first["title"] != shown:
+                alternates.insert(0, first["title"])
+            return {"title": shown, "issuer": first.get("issuer", ""),
+                    "from": basis_of(aligned), "alternates": alternates, "source": SRC_COURSE}
     who = first.get("procedure") or "the classifier"
     return {"title": first.get("title", ""), "issuer": first.get("issuer", ""),
             "from": who if who.startswith("the ") else "the " + who + " rule",
@@ -203,6 +219,10 @@ def official_names(catalog):
         iss, name = _norm_name(c.get("issuer")), (c.get("name") or "").strip()
         if iss and name:
             out.setdefault(iss, {}).setdefault(" ".join(name.lower().split()), name)
+            # F6 (#4791): a ruled name's alias spellings read as that name (Kia Service Technician: Maintenance is
+            # Kia Elite Certification: Maintenance Technician, Sam's ruling of 2026-12-14).
+            for alias in c.get("aliases") or []:
+                out[iss].setdefault(" ".join(str(alias).lower().split()), name)
     return out
 
 
@@ -1092,7 +1112,7 @@ def build(root, live=None):
         aligned = aligned_all.get(raw) if step != CONFLICT else None
         first = n.get("proposal") or (n.get("proposals") or [{}])[0] or {}
         course_ok, course_why = course_title_fits(ex, first.get("issuer", "")) if aligned else (True, "")
-        prop = proposal_of(n, aligned, course_ok)
+        prop = proposal_of(n, aligned, course_ok, in_reference)
         mine = local_courses(ex, cindex, descs)
         if step != CONFLICT:
             got = leftover_code_proposal(prop, ex, mine, index, raw, wording=step == WORDING, tags=tags_on_file,
