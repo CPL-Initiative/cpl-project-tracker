@@ -87,6 +87,34 @@ const pairs = bg.length === 2 && muted.length === 2 && link.length === 2
 check("D ⭐ the line's text and link meet AA 4.5:1 on the page's background in Light and in Dark",
   pairs.length === 4 && pairs.every((x) => ratio(x[0], x[1]) >= 4.5), JSON.stringify(pairs.map((x) => [x[0], x[1], ratio(x[0], x[1]).toFixed(2)])));
 
+// E. The folders the check run does not plan carry the automated-only label (Sam, 2026-12-13: the line goes on all
+//    materials; scripts/library_a11y_line.py stamps them). Each keeps one line, in his words, linking a committed report
+//    that passed, and the page still has the content that report recorded. After an edit, rerun the script.
+//    library/adopt/ is not here: it did not pass (Dark, the introduction toggle's contrast), so it carries no label yet.
+const STAMPED = ["chancellor-summit-address", "cpl-opportunity", "ell-healthcare-pathways-cpl-starting-points"];
+const SITE = "https://cpl-initiative.github.io/cpl-project-tracker/";
+const LABEL = /^Passed an automated check against WCAG 2\.1 AA and Section 508 \(axe-core, [A-Z][a-z]{2} \d{1,2}, \d{4}\)\. A person has not yet reviewed it\. Check record$/;
+STAMPED.forEach(function (f) {
+  const rel = "library/" + f + "/index.html";
+  const html = fs.readFileSync(path.join(ROOT, rel), "utf8");
+  const dd = new JSDOM(html).window.document;
+  const ls = dd.querySelectorAll(".cpl-check-line");
+  const pp = ls[0] && ls[0].querySelector("p");
+  const aa = pp && pp.querySelector("a");
+  check("E ⭐ " + f + " carries one accessibility line in the automated-only label", ls.length === 1 && !!pp &&
+    LABEL.test(pp.textContent.trim()), pp ? pp.textContent : "no line");
+  const href = aa ? aa.getAttribute("href") : "";
+  const rep = href.startsWith(SITE) ? href.slice(SITE.length) : "";
+  const okRep = /^library\/[a-z0-9-]+\/accessibility\/\d{8}-\d{6}Z\.txt$/.test(rep) && rep.startsWith("library/" + f + "/") &&
+    fs.existsSync(path.join(ROOT, rep));
+  const text = okRep ? fs.readFileSync(path.join(ROOT, rep), "utf8") : "";
+  const sha = execFileSync("python3", ["-c", "import sys; sys.path.insert(0, 'scripts'); import library_check as lc; " +
+    "print(lc.content_hash(open(sys.argv[1]).read()))", rel], { cwd: ROOT, stdio: "pipe" }).toString().trim();
+  check("E ⭐ " + f + "'s line links a committed report that passed, for the page as it is now", okRep &&
+    /^Result: Passed$/m.test(text) && text.includes("Page content sha256 (the accessibility line taken out): " + sha),
+    "report " + (rep || href) + "; page sha " + sha + "; rerun python3 scripts/library_a11y_line.py " + f);
+});
+
 fs.rmSync(tmp, { recursive: true, force: true });
 let failedN = 0;
 results.forEach(function (r) { if (!r[1]) failedN++; console.log((r[1] ? "ok   " : "FAIL ") + r[0] + (r[1] || !r[2] ? "" : "\n       " + r[2])); });
