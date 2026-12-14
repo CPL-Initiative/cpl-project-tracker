@@ -9,10 +9,13 @@ const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: "\"", apos: "'", nbsp: " ",
 
 // Text with its character references read back (&#x27; to ', &amp; to &): the one decoder readingText and the
 // contents list (contents.mjs) share, so a heading's words are escaped once, never twice.
+// A reference past U+10FFFF reads as nothing: String.fromCodePoint throws on it, and one bad reference in a model's
+// answer must not become an uncaught 500 (COBIx on #4747).
+const codePoint = (n) => (n >= 0 && n <= 0x10FFFF ? String.fromCodePoint(n) : "");
 export function decodeText(s) {
   return String(s ?? "")
-    .replace(/&#(\d+);/g, (_m, n) => String.fromCodePoint(Number(n)))
-    .replace(/&#x([0-9a-f]+);/gi, (_m, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&#(\d+);/g, (_m, n) => codePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_m, n) => codePoint(parseInt(n, 16)))
     .replace(/&([a-z]+);/gi, (m, n) => ENTITIES[n.toLowerCase()] ?? m);
 }
 
