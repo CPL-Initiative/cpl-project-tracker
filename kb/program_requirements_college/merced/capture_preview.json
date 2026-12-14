@@ -1,0 +1,2222 @@
+{
+ "college": "Merced College",
+ "catalog_url": "https://catalog.mccd.edu/",
+ "platform": "coursedog",
+ "catalog_year": "2026-2027",
+ "programs": 182,
+ "with_closed_list": 172,
+ "started": "2026-12-14T08:26:34Z",
+ "route": "site (a Coursedog catalog reads from its site; a PDF procedure step is set aside unless route=pdf)",
+ "coursedog": {
+  "root": "https://catalog.mccd.edu",
+  "index_program_links": [
+   {
+    "text": "Accounting (AA)",
+    "href": "https://catalog.mccd.edu/programs/05000.AA"
+   },
+   {
+    "text": "Accounting (CT)",
+    "href": "https://catalog.mccd.edu/programs/05000.CT"
+   },
+   {
+    "text": "Administration in Early Childhood Education (CT)",
+    "href": "https://catalog.mccd.edu/programs/13012.CT"
+   },
+   {
+    "text": "Administration of Justice (AA)",
+    "href": "https://catalog.mccd.edu/programs/21075.1"
+   },
+   {
+    "text": "Administration of Justice (AST)",
+    "href": "https://catalog.mccd.edu/programs/21075.AST"
+   },
+   {
+    "text": "Administrative Medical Office Professional (AA)",
+    "href": "https://catalog.mccd.edu/programs/05007.AA"
+   },
+   {
+    "text": "Administrative Medical Office Professional (CN)",
+    "href": "https://catalog.mccd.edu/programs/05007.CN"
+   },
+   {
+    "text": "Administrative Office Professional (AA)",
+    "href": "https://catalog.mccd.edu/programs/05008.AA"
+   }
+  ],
+  "index_program_links_n": 191,
+  "index_program_links_marked": [
+   {
+    "text": "Accounting (AA)",
+    "href": "https://catalog.mccd.edu/programs/05000.AA"
+   },
+   {
+    "text": "Accounting (CT)",
+    "href": "https://catalog.mccd.edu/programs/05000.CT"
+   },
+   {
+    "text": "Administration in Early Childhood Education (CT)",
+    "href": "https://catalog.mccd.edu/programs/13012.CT"
+   },
+   {
+    "text": "Administration of Justice (AA)",
+    "href": "https://catalog.mccd.edu/programs/21075.1"
+   },
+   {
+    "text": "Administration of Justice (AST)",
+    "href": "https://catalog.mccd.edu/programs/21075.AST"
+   },
+   {
+    "text": "Administrative Medical Office Professional (AA)",
+    "href": "https://catalog.mccd.edu/programs/05007.AA"
+   },
+   {
+    "text": "Administrative Medical Office Professional (CN)",
+    "href": "https://catalog.mccd.edu/programs/05007.CN"
+   },
+   {
+    "text": "Administrative Office Professional (AA)",
+    "href": "https://catalog.mccd.edu/programs/05008.AA"
+   }
+  ],
+  "search": "https://app.coursedog.com/api/v1/cm/merced_colleague_ethos/programs/search/%24filters?catalogId=QTM2GIg9kimBOfyC8Dbb&skip=0&limit=250&sortBy=catalogDisplayName%2CtranscriptDescription%2ClongName%2Cname&effectiveDatesRange=2026-12-14%2C2026-12-14&columns=name%2Ctype%2CdegreeDesignation%2Ccontacts%2ClongName%2CcatalogDisplayName%2CtranscriptDescription%2CcatalogDescription%2CcatalogImageUrl%2CcipCode%2Ccampus%2Clevel",
+  "listed": 191,
+  "programs": 188,
+  "errors": [],
+  "index_hrefs_used": 188,
+  "requisites_suffix": "requisites-ojrrt",
+  "program_pages": 188,
+  "direct": 181,
+  "missed": [],
+  "challenged": [],
+  "catalog": [
+   {
+    "code": "05000.AA",
+    "name": "Accounting (AA)",
+    "control_number": "03471"
+   },
+   {
+    "code": "05000.CT",
+    "name": "Accounting (CT)",
+    "control_number": "20804"
+   },
+   {
+    "code": "13012.CT",
+    "name": "Administration in Early Childhood Education (CT)",
+    "control_number": "38916"
+   },
+   {
+    "code": "21075.AST",
+    "name": "Administration of Justice (AST)",
+    "control_number": "31120"
+   },
+   {
+    "code": "05007.AA",
+    "name": "Administrative Medical Office Professional (AA)",
+    "control_number": "03478"
+   },
+   {
+    "code": "05007.CN",
+    "name": "Administrative Medical Office Professional (CN)",
+    "control_number": "19501"
+   },
+   {
+    "code": "05008.AA",
+    "name": "Administrative Office Professional (AA)",
+    "control_number": "03476"
+   },
+   {
+    "code": "05008.CN",
+    "name": "Administrative Office Professional (CN)",
+    "control_number": "19499"
+   },
+   {
+    "code": "49190.NC",
+    "name": "Adult Literacy (NC)",
+    "control_number": "40176"
+   },
+   {
+    "code": "01120.CM",
+    "name": "Agricultural Leadership (CM)",
+    "control_number": "45766"
+   },
+   {
+    "code": "01100.AST",
+    "name": "Agriculture Animal Science (AST)",
+    "control_number": "40215"
+   },
+   {
+    "code": "01000.AS",
+    "name": "Agriculture Business (AS)",
+    "control_number": "19759"
+   },
+   {
+    "code": "01000.AST",
+    "name": "Agriculture Business (AST)",
+    "control_number": "33885"
+   },
+   {
+    "code": "01000.CN",
+    "name": "Agriculture Business (CN)",
+    "control_number": "19494"
+   },
+   {
+    "code": "01051.AS",
+    "name": "Agriculture Education (AS)",
+    "control_number": "43197"
+   },
+   {
+    "code": "01160.AST",
+    "name": "Agriculture Plant Science (AST)",
+    "control_number": "40215"
+   },
+   {
+    "code": "NC.CBE.AGT.CP",
+    "name": "Agriculture Systems (NC)",
+    "control_number": "44165"
+   },
+   {
+    "code": "01100.AS",
+    "name": "Animal Science (AS)",
+    "control_number": "03468"
+   },
+   {
+    "code": "01100.CN",
+    "name": "Animal Science (CN)",
+    "control_number": "19492"
+   },
+   {
+    "code": "22001.AAT",
+    "name": "Anthropology (AAT)",
+    "control_number": "33207"
+   },
+   {
+    "code": "07022.AS",
+    "name": "Applied AI and Cloud Computing (AS)",
+    "control_number": "42692"
+   },
+   {
+    "code": "07022.CT",
+    "name": "Applied AI and Cloud Computing (CT)",
+    "control_number": "43058"
+   },
+   {
+    "code": "07074.CM",
+    "name": "Applied Computer AI Systems Professional (CM)",
+    "control_number": "41411"
+   },
+   {
+    "code": "10110.AA",
+    "name": "Art (AA)",
+    "control_number": "03494"
+   },
+   {
+    "code": "12402.CN",
+    "name": "Athletic Training (CN)"
+   },
+   {
+    "code": "09480.CN",
+    "name": "Automotive Electric & Hybrid Systems Technician (CN)",
+    "control_number": "46060"
+   },
+   {
+    "code": "09003.AS",
+    "name": "Automotive Master Technician (AS)",
+    "control_number": "07722"
+   },
+   {
+    "code": "09008.CT",
+    "name": "Automotive Master Technician (CT)",
+    "control_number": "20812"
+   },
+   {
+    "code": "09010.CN",
+    "name": "Automotive Technology Level 1 (CN)",
+    "control_number": "10439"
+   },
+   {
+    "code": "09002.CT",
+    "name": "Automotive Technology Level 2 (CT)",
+    "control_number": "10438"
+   },
+   {
+    "code": "09250.CM",
+    "name": "Basic Electronics (CM)",
+    "control_number": "19502"
+   },
+   {
+    "code": "49160.NC",
+    "name": "Basic Skills for Adults With Disabilities (NC)",
+    "control_number": "24412"
+   },
+   {
+    "code": "04100.AST",
+    "name": "Biology (AST)",
+    "control_number": "35569"
+   },
+   {
+    "code": "04130.CN",
+    "name": "Biotechnology (CN)",
+    "control_number": "19654"
+   },
+   {
+    "code": "04137.AS",
+    "name": "Biotechnology Pre-Professional (AS)",
+    "control_number": "35038"
+   },
+   {
+    "code": "04135.AS",
+    "name": "Biotechnology-Industry (AS)",
+    "control_number": "12308"
+   },
+   {
+    "code": "05101.AST",
+    "name": "Business Administration 2.0 (AST)",
+    "control_number": "31742"
+   },
+   {
+    "code": "49011.CT",
+    "name": "Cal-GETC (CT)",
+    "control_number": "45026"
+   },
+   {
+    "code": "CVC.OEI",
+    "name": "California Virtual College (CVC)"
+   },
+   {
+    "code": "19100.AST",
+    "name": "Chemistry (AST)",
+    "control_number": "33622"
+   },
+   {
+    "code": "13010.AA",
+    "name": "Child Development (AA)"
+   },
+   {
+    "code": "49162.NC",
+    "name": "College Preparation Skills (NC)"
+   },
+   {
+    "code": "49161.NC",
+    "name": "College Success (NC)"
+   },
+   {
+    "code": "09401.AS",
+    "name": "Commercial Refrigeration Technician (AS)",
+    "control_number": "16245"
+   },
+   {
+    "code": "09401.CT",
+    "name": "Commercial Refrigeration Technician (CT)",
+    "control_number": "20811"
+   },
+   {
+    "code": "15603.AAT",
+    "name": "Communication Studies 2.0 (AAT)",
+    "control_number": "43347"
+   },
+   {
+    "code": "01453.CN",
+    "name": "Compact Power Equipment (CN)",
+    "control_number": "16653"
+   },
+   {
+    "code": "07204.CN",
+    "name": "Computer Programming (CM)"
+   },
+   {
+    "code": "07200.AST",
+    "name": "Computer Science (AST)",
+    "control_number": "31816"
+   },
+   {
+    "code": "07201.AS",
+    "name": "Computer Technology and Information Systems (AS)",
+    "control_number": "41472"
+   },
+   {
+    "code": "07020.NC",
+    "name": "Computer Technology Essentials (NC)"
+   },
+   {
+    "code": "09104.CM",
+    "name": "Computer-Aided Design & 3D Modeling (CM)",
+    "control_number": "31181"
+   },
+   {
+    "code": "21078.NC",
+    "name": "Court Interpreter (NC)",
+    "control_number": "24382"
+   },
+   {
+    "code": "21150.AA",
+    "name": "Criminal Justice (AA)",
+    "control_number": "03516"
+   },
+   {
+    "code": "21150.CT",
+    "name": "Criminal Justice (CT)",
+    "control_number": "20815"
+   },
+   {
+    "code": "01150.AS",
+    "name": "Crop Science (AS)",
+    "control_number": "03465"
+   },
+   {
+    "code": "01150.CN",
+    "name": "Crop Science (CN)",
+    "control_number": "20801"
+   },
+   {
+    "code": "01151.AS",
+    "name": "Crop Science Advanced (AS)"
+   },
+   {
+    "code": "13160.CT",
+    "name": "Culinary Management (CT)"
+   },
+   {
+    "code": "05200.CO",
+    "name": "Customer Service Academy (CO)"
+   },
+   {
+    "code": "07202.AS",
+    "name": "Cybersecurity (AS)",
+    "control_number": "42691"
+   },
+   {
+    "code": "07202.CT",
+    "name": "Cybersecurity (CT)",
+    "control_number": "43044"
+   },
+   {
+    "code": "12600.CT",
+    "name": "Dental Assisting (CT)",
+    "control_number": "45853"
+   },
+   {
+    "code": "12800.CT",
+    "name": "Diagnostic Medical Sonography (CT)",
+    "control_number": "19508"
+   },
+   {
+    "code": "12700.AS",
+    "name": "Diagnostic Radiologic Technology (AS)",
+    "control_number": "03505"
+   },
+   {
+    "code": "12700.CF",
+    "name": "Diagnostic Radiologic Technology (CF)",
+    "control_number": "19507"
+   },
+   {
+    "code": "01200.AS",
+    "name": "Diesel Equipment Technology (AS)",
+    "control_number": "03485"
+   },
+   {
+    "code": "01200.CT",
+    "name": "Diesel Equipment Technology (CT)",
+    "control_number": "19495"
+   },
+   {
+    "code": "13181.CN",
+    "name": "Dietetic Services Supervisor/Dietary Manager (CN)",
+    "control_number": "17936"
+   },
+   {
+    "code": "06100.AA",
+    "name": "Digital Arts (AA)"
+   },
+   {
+    "code": "09171.CM",
+    "name": "Drone Media (CM)"
+   },
+   {
+    "code": "09170.CM",
+    "name": "Drone Technology (CM)"
+   },
+   {
+    "code": "13010.AST",
+    "name": "Early Childhood Education (AST)",
+    "control_number": "31867"
+   },
+   {
+    "code": "13013.CM",
+    "name": "Early Childhood Educator I",
+    "control_number": "45388"
+   },
+   {
+    "code": "13014.CN",
+    "name": "Early Childhood Educator II",
+    "control_number": "45131"
+   },
+   {
+    "code": "13016.CT",
+    "name": "Early Intervention Assistant Specialization (CT)",
+    "control_number": "22932"
+   },
+   {
+    "code": "22200.AAT",
+    "name": "Economics (AAT)",
+    "control_number": "35530"
+   },
+   {
+    "code": "09250.AS",
+    "name": "Electronics Technician (AS)",
+    "control_number": "16242"
+   },
+   {
+    "code": "49811.AAT",
+    "name": "Elementary Teacher Education: Integrated Programs (AAT)",
+    "control_number": "45852"
+   },
+   {
+    "code": "12100.CE",
+    "name": "Emergency Medical Technician (CE)"
+   },
+   {
+    "code": "05250.CO",
+    "name": "Emerging Leaders Institute (CO)"
+   },
+   {
+    "code": "09300.AS",
+    "name": "Engineering (AS)",
+    "control_number": "03483"
+   },
+   {
+    "code": "09010.CT",
+    "name": "Engineering (CT)",
+    "control_number": "44678"
+   },
+   {
+    "code": "09350.AS",
+    "name": "Engineering Technology (AS)",
+    "control_number": "07718"
+   },
+   {
+    "code": "15200.AAT",
+    "name": "English (AAT)",
+    "control_number": "32211"
+   },
+   {
+    "code": "01351.AS",
+    "name": "Environmental Horticulture (AS)",
+    "control_number": "03466"
+   },
+   {
+    "code": "01350.CN",
+    "name": "Environmental Horticulture (CN)",
+    "control_number": "20802"
+   },
+   {
+    "code": "01225.AS",
+    "name": "Equine Science and Management (AS)",
+    "control_number": "07708"
+   },
+   {
+    "code": "01225.CN",
+    "name": "Equine Science and Management (CN)",
+    "control_number": "19493"
+   },
+   {
+    "code": "49195.NC",
+    "name": "ESL Advanced Skills (NC)"
+   },
+   {
+    "code": "49196.NC",
+    "name": "ESL Begining Skills Program (NC)",
+    "control_number": "31644"
+   },
+   {
+    "code": "49198.NC",
+    "name": "ESL Intermediate Skills Program (NC)",
+    "control_number": "31645"
+   },
+   {
+    "code": "49310.NC",
+    "name": "ESL Workforce Training (NC)"
+   },
+   {
+    "code": "49301.NC",
+    "name": "Essential Skills for Employment and Job Retention (NC)"
+   },
+   {
+    "code": "13021.CT",
+    "name": "Families in Crisis Specialization (CT)",
+    "control_number": "22930"
+   },
+   {
+    "code": "21400.AS",
+    "name": "Fire Technology (AS)",
+    "control_number": "03519"
+   },
+   {
+    "code": "21400.CT",
+    "name": "Fire Technology (CT)",
+    "control_number": "20817"
+   },
+   {
+    "code": "12401.CN",
+    "name": "Fitness Specialist (CN)"
+   },
+   {
+    "code": "11200.AA",
+    "name": "French (AA)",
+    "control_number": "03497"
+   },
+   {
+    "code": "09402.CE",
+    "name": "Fundamentals of Commercial and Residential Electrical (CE)"
+   },
+   {
+    "code": "01040.AS",
+    "name": "General Agriculture (AS)",
+    "control_number": "19758"
+   },
+   {
+    "code": "01050.CN",
+    "name": "General Agriculture (CN)",
+    "control_number": "19491"
+   },
+   {
+    "code": "05150.AA",
+    "name": "General Business (AA)",
+    "control_number": "03470"
+   },
+   {
+    "code": "05150.CT",
+    "name": "General Business (CT)",
+    "control_number": "19497"
+   },
+   {
+    "code": "22250.AAT",
+    "name": "Geography (AAT)",
+    "control_number": "33880"
+   },
+   {
+    "code": "19400.AST",
+    "name": "Geology (AST)",
+    "control_number": "31861"
+   },
+   {
+    "code": "22061.CN",
+    "name": "Geospatial Technology & Applications: Agriculture (CN)",
+    "control_number": "44429"
+   },
+   {
+    "code": "22062.CN",
+    "name": "Geospatial Technology & Applications: Env & Earth Sci (CN)",
+    "control_number": "44416"
+   },
+   {
+    "code": "22063.CN",
+    "name": "Geospatial Technology & Applications: Social Sci (CN)",
+    "control_number": "44431"
+   },
+   {
+    "code": "11400.AA",
+    "name": "German (AA)",
+    "control_number": "03498"
+   },
+   {
+    "code": "12300.AA",
+    "name": "Health Sciences (AA)",
+    "control_number": "07729"
+   },
+   {
+    "code": "22300.AAT",
+    "name": "History (AAT)",
+    "control_number": "32642"
+   },
+   {
+    "code": "21500.AA",
+    "name": "Human Services (AA)",
+    "control_number": "03530"
+   },
+   {
+    "code": "21500.CT",
+    "name": "Human Services (CT)",
+    "control_number": "19370"
+   },
+   {
+    "code": "09400.AS",
+    "name": "HVAC Technician (AS)",
+    "control_number": "16244"
+   },
+   {
+    "code": "09400.CN",
+    "name": "HVAC Technician (CN)",
+    "control_number": "19505"
+   },
+   {
+    "code": "09510.AS",
+    "name": "Industrial Electrical Technician (AS)",
+    "control_number": "07724"
+   },
+   {
+    "code": "09510.CT",
+    "name": "Industrial Electrical Technician (CT)",
+    "control_number": "19506"
+   },
+   {
+    "code": "09550.AS",
+    "name": "Industrial Maintenance Technology (AS)"
+   },
+   {
+    "code": "09550.CT",
+    "name": "Industrial Maintenance Technology (CT)",
+    "control_number": "20809"
+   },
+   {
+    "code": "13026.CT",
+    "name": "Infant/Toddler Care (CT)",
+    "control_number": "22926"
+   },
+   {
+    "code": "09650.AS",
+    "name": "Instrumentation and Process Control Technology (AS)",
+    "control_number": "07720"
+   },
+   {
+    "code": "09650.CT",
+    "name": "Instrumentation and Process Control Technology (CT)",
+    "control_number": "20808"
+   },
+   {
+    "code": "09786.CE",
+    "name": "Introductory Pipe Welding Technology (CE)"
+   },
+   {
+    "code": "07024.CM",
+    "name": "IT Security Foundations Certificate (CM)",
+    "control_number": "41385"
+   },
+   {
+    "code": "07082.CM",
+    "name": "IT Support Professional (CM)",
+    "control_number": "41428"
+   },
+   {
+    "code": "12400.AAT",
+    "name": "Kinesiology (AAT)"
+   },
+   {
+    "code": "07300.AS",
+    "name": "Management Information Systems (AS)",
+    "control_number": "07716"
+   },
+   {
+    "code": "05450.AA",
+    "name": "Management/Supervisory Training (AA)",
+    "control_number": "03474"
+   },
+   {
+    "code": "05450.CN",
+    "name": "Management/Supervisory Training (CN)",
+    "control_number": "20805"
+   },
+   {
+    "code": "05460.AS",
+    "name": "Marketing (AS)",
+    "control_number": "07713"
+   },
+   {
+    "code": "05460.CN",
+    "name": "Marketing (CN)",
+    "control_number": "20806"
+   },
+   {
+    "code": "17401.AST",
+    "name": "Mathematics 2.0 (AST)",
+    "control_number": "31139"
+   },
+   {
+    "code": "49166.NC",
+    "name": "Mathematics College Preparatory Basic Skills (NC)"
+   },
+   {
+    "code": "49167.NC",
+    "name": "Mathematics College Preparatory Skills II (NC)"
+   },
+   {
+    "code": "01450.AS",
+    "name": "Mechanized Agriculture Technology (AS)",
+    "control_number": "07710"
+   },
+   {
+    "code": "01450.CT",
+    "name": "Mechanized Agriculture Technology (CT)",
+    "control_number": "19496"
+   },
+   {
+    "code": "10100.NC",
+    "name": "Medical Assistant (NC)",
+    "control_number": "24015"
+   },
+   {
+    "code": "13051.CM",
+    "name": "Multi-Language Learner Specilization (CM)",
+    "control_number": "45669"
+   },
+   {
+    "code": "10400.AA",
+    "name": "Music (AA)",
+    "control_number": "19668"
+   },
+   {
+    "code": "10400.AAT",
+    "name": "Music (AAT)",
+    "control_number": "32886"
+   },
+   {
+    "code": "07023.AS",
+    "name": "Networking Technology (AS)",
+    "control_number": "16243"
+   },
+   {
+    "code": "07023.CT",
+    "name": "Networking Technology (CT)",
+    "control_number": "19503"
+   },
+   {
+    "code": "00000.9",
+    "name": "Non-Credit"
+   },
+   {
+    "code": "99999.NC",
+    "name": "Non-Credit - Undecided"
+   },
+   {
+    "code": "12150.CO",
+    "name": "Nursing Assistant (CO)"
+   },
+   {
+    "code": "12500.AS",
+    "name": "Nursing, Registered (AS)",
+    "control_number": "03501"
+   },
+   {
+    "code": "12550.AA",
+    "name": "Nursing, Vocational (AA)",
+    "control_number": "03502"
+   },
+   {
+    "code": "12550.CT",
+    "name": "Nursing, Vocational (CT)",
+    "control_number": "19373"
+   },
+   {
+    "code": "13160.AST",
+    "name": "Nutrition and Dietetics (AST)",
+    "control_number": "35572"
+   },
+   {
+    "code": "13161.AS",
+    "name": "Nutrition and Foods (AS)",
+    "control_number": "03507"
+   },
+   {
+    "code": "13161.CT",
+    "name": "Nutrition and Foods (CT)",
+    "control_number": "19368"
+   },
+   {
+    "code": "12510.AS",
+    "name": "Paramedicine: Pre-Professional (AS)"
+   },
+   {
+    "code": "12510.CT",
+    "name": "Paramedicine: Pre-Professional (CT)"
+   },
+   {
+    "code": "01052.CT",
+    "name": "Pest Control Advisor (CT)",
+    "control_number": "16654"
+   },
+   {
+    "code": "15400.AAT",
+    "name": "Philosophy (AAT)",
+    "control_number": "32312"
+   },
+   {
+    "code": "10500.AA",
+    "name": "Photography (AA)",
+    "control_number": "07728"
+   },
+   {
+    "code": "10500.CN",
+    "name": "Photography (CN)",
+    "control_number": "20814"
+   },
+   {
+    "code": "19800.AST",
+    "name": "Physics 2.0 (AST)",
+    "control_number": "31943"
+   },
+   {
+    "code": "09785.CM",
+    "name": "Pipe Welding Technology (CM)",
+    "control_number": "42573"
+   },
+   {
+    "code": "22070.AAT",
+    "name": "Political Science (AAT)",
+    "control_number": "40266"
+   },
+   {
+    "code": "09475.NC",
+    "name": "Professional Truck Driving Class A CDL Training (NC)",
+    "control_number": "40213"
+   },
+   {
+    "code": "20500.AA",
+    "name": "Psychology (AA)",
+    "control_number": "03514"
+   },
+   {
+    "code": "20500.AAT",
+    "name": "Psychology (AAT)",
+    "control_number": "30631"
+   },
+   {
+    "code": "12837.AST",
+    "name": "Public Health (AST)",
+    "control_number": "45001"
+   },
+   {
+    "code": "49199.NC",
+    "name": "Reading and Writing College Preparatory Basic Skills (NC)",
+    "control_number": "32944"
+   },
+   {
+    "code": "05600.CE",
+    "name": "Real Estate Salesperson License (CE)",
+    "control_number": "20807"
+   },
+   {
+    "code": "12500.CT",
+    "name": "Registered Nursing Lvn to Rn Option (CT)",
+    "control_number": "42642"
+   },
+   {
+    "code": "13031.CT",
+    "name": "School-Age Care Specialization (CT)",
+    "control_number": "22928"
+   },
+   {
+    "code": "09520.CE",
+    "name": "Skilled Trades Career Pathways: Pre-Apprentic Training (CE)"
+   },
+   {
+    "code": "05700.AS",
+    "name": "Small Business Entrepreneurship (AS)",
+    "control_number": "03473"
+   },
+   {
+    "code": "05700.CT",
+    "name": "Small Business Entrepreneurship (CT)",
+    "control_number": "19498"
+   },
+   {
+    "code": "22600.AA",
+    "name": "Social and Behavioral Science (AA)",
+    "control_number": "17928"
+   },
+   {
+    "code": "22010.AAT",
+    "name": "Social Justice Studies, Ethnic Studies (AAT)"
+   },
+   {
+    "code": "05725.CE",
+    "name": "Social Media (CE)"
+   },
+   {
+    "code": "22650.AAT",
+    "name": "Sociology (AAT)",
+    "control_number": "33625"
+   },
+   {
+    "code": "11600.AAT",
+    "name": "Spanish (AAT)",
+    "control_number": "32207"
+   },
+   {
+    "code": "10550.AAT",
+    "name": "Studio Arts (AAT)",
+    "control_number": "32987"
+   },
+   {
+    "code": "07021.CM",
+    "name": "System Administrator Certificate (CM)",
+    "control_number": "41427"
+   },
+   {
+    "code": "08600.CM",
+    "name": "Teaching Online Education (CM)",
+    "control_number": "44715"
+   },
+   {
+    "code": "07744.NC",
+    "name": "Technical Office Occupations (NC)",
+    "control_number": "24014"
+   },
+   {
+    "code": "10600.AA",
+    "name": "Theatre Arts (AA)",
+    "control_number": "03496"
+   },
+   {
+    "code": "10600.AAT",
+    "name": "Theatre Arts (AAT)",
+    "control_number": "32614"
+   },
+   {
+    "code": "19050.AST",
+    "name": "UCTP: Chemistry (AS-T)",
+    "control_number": "40854"
+   },
+   {
+    "code": "99999.0",
+    "name": "Undecided"
+   },
+   {
+    "code": "05800.CE",
+    "name": "Virtual Office Professional (CE)"
+   },
+   {
+    "code": "09800.AA",
+    "name": "Welding Technology (AA)",
+    "control_number": "03493"
+   },
+   {
+    "code": "09810.CN",
+    "name": "Welding Technology (CN)",
+    "control_number": "20813"
+   }
+  ]
+ },
+ "pages_read": 188,
+ "pages_listed": 191,
+ "pages_answered": 188,
+ "listing_failed": 0,
+ "child_pages": 0,
+ "banner_h1": null,
+ "catalog_lookup": {
+  "self_test": {
+   "tested": 165,
+   "hits": 152,
+   "recall": 0.921,
+   "false": 0,
+   "false_off_own": 0,
+   "false_no_claims": 0,
+   "shared": 0,
+   "false_matches": [],
+   "no_claims_matches": [],
+   "searches": true,
+   "score": 92,
+   "sample": 1.0,
+   "catalog_list": {
+    "tested": 165,
+    "on_list": 153,
+    "recall": 0.927,
+    "missed": [
+     "19507",
+     "20802",
+     "31644",
+     "37390",
+     "40213",
+     "41411",
+     "42692",
+     "43058",
+     "44165",
+     "44416",
+     "44431",
+     "45669"
+    ],
+    "files_not_listed": true,
+    "score": 93,
+    "above_floor": false
+   }
+  },
+  "programs": 10,
+  "by_result": {
+   "found": 7,
+   "not_matched": 3
+  },
+  "found": 7,
+  "found_active": 7,
+  "found_pages": 7,
+  "found_programs": [
+   {
+    "control_number": "03471",
+    "title": "Accounting",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "url": "https://catalog.mccd.edu/programs/05000.AA/requisites-ojrrt",
+    "h1": "Accounting (AA) associate in arts",
+    "page_title": "05000.AA Program | Merced College Catalog",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "03502",
+    "title": "Nursing, Vocational",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "url": "https://catalog.mccd.edu/programs/12550.AA/requisites-ojrrt",
+    "h1": "Nursing, Vocational (AA) associate in arts",
+    "page_title": "12550.AA Program | Merced College Catalog",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "03516",
+    "title": "Criminal Justice",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "url": "https://catalog.mccd.edu/programs/21150.AA/requisites-ojrrt",
+    "h1": "Criminal Justice (AA) associate in arts",
+    "page_title": "21150.AA Program | Merced College Catalog",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "03519",
+    "title": "Fire Technology",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "url": "https://catalog.mccd.edu/programs/21400.AS/requisites-ojrrt",
+    "h1": "Fire Technology (AS) associate in science",
+    "page_title": "21400.AS Program | Merced College Catalog",
+    "awards": [
+     "as"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "07716",
+    "title": "Management Information Systems",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "url": "https://catalog.mccd.edu/programs/07300.AS/requisites-ojrrt",
+    "h1": "Management Information Systems (AS) associate in science",
+    "page_title": "07300.AS Program | Merced College Catalog",
+    "awards": [
+     "as"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "07729",
+    "title": "Health Sciences",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "url": "https://catalog.mccd.edu/programs/12300.AA/requisites-ojrrt",
+    "h1": "Health Sciences (AA) associate in arts",
+    "page_title": "12300.AA Program | Merced College Catalog",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "31181",
+    "title": "Computer-Aided Design and 3D Modeling",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "status": "Active",
+    "url": "https://catalog.mccd.edu/programs/09104.CM/requisites-ojrrt",
+    "h1": "Computer-Aided Design & 3D Modeling (CM) certificate",
+    "page_title": "09104.CM Program | Merced College Catalog",
+    "awards": [
+     "certificate"
+    ],
+    "filed": true
+   }
+  ],
+  "other_programs": [
+   {
+    "control_number": "17878",
+    "title": "CSU General Education (CSU-GE-Breadth)",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "absent_from_catalog_list"
+   },
+   {
+    "control_number": "17879",
+    "title": "Intersegmental General Education Transfer Curriculum (IGETC)",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "absent_from_catalog_list"
+   },
+   {
+    "control_number": "45026",
+    "title": "Cal-GETC",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "title_has_no_words"
+   }
+  ],
+  "yields": [],
+  "yield_unjudged": 0,
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 148,
+   "right": 136,
+   "wrong": 2,
+   "not_found": 10,
+   "recall": 0.919,
+   "wrongs": [
+    {
+     "control_number": "03476",
+     "title": "Administrative Office Professional",
+     "award": "A.A. Degree",
+     "found": "https://catalog.mccd.edu/programs/05008.AA/requisites-ojrrt",
+     "read_from": "https://catalog.mccd.edu/programs/05007.AA/requisites-ojrrt"
+    },
+    {
+     "control_number": "19499",
+     "title": "Administrative Office Professional",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://catalog.mccd.edu/programs/05008.CN/requisites-ojrrt",
+     "read_from": "https://catalog.mccd.edu/programs/05007.CN/requisites-ojrrt"
+    }
+   ],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "03476",
+     "title": "Administrative Office Professional",
+     "award": "A.A. Degree",
+     "found": "https://catalog.mccd.edu/programs/05008.AA/requisites-ojrrt",
+     "read_from": "https://catalog.mccd.edu/programs/05007.AA/requisites-ojrrt"
+    },
+    {
+     "control_number": "19499",
+     "title": "Administrative Office Professional",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://catalog.mccd.edu/programs/05008.CN/requisites-ojrrt",
+     "read_from": "https://catalog.mccd.edu/programs/05007.CN/requisites-ojrrt"
+    }
+   ],
+   "raw_wrong": 2,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 92,
+   "filed": 7,
+   "unfiled": {}
+  }
+ },
+ "loads": 196,
+ "seconds": 1580.6,
+ "found": 172,
+ "by_method": {
+  "catalog_lookup": 7,
+  "no_closed_list": 3,
+  "not_found": 7,
+  "sitemap_page": 165
+ },
+ "shared_pages": {},
+ "not_found": [
+  {
+   "control_number": "03469",
+   "title": "Biological Science",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://catalog.mccd.edu/programs/21075.AST/requisites-ojrrt",
+    "label": {
+     "award": 1,
+     "title": 0.5
+    },
+    "field": "innerText",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.0,
+    "net": 0,
+    "listed": 2,
+    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
+    "error": null,
+    "chars": {
+     "body": 1901,
+     "content": 324935,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "17943",
+   "title": "International Studies",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "url": "https://catalog.mccd.edu/programs/15603.AAT/requisites-ojrrt",
+    "label": {
+     "award": 1,
+     "title": 0.5
+    },
+    "field": "innerText",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.0,
+    "net": 0,
+    "listed": 1,
+    "why": "coarse net: the page's code tokens name 0 of 1 listed courses",
+    "error": null,
+    "chars": {
+     "body": 1491,
+     "content": 324537,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "30638",
+   "title": "Communication Studies",
+   "award": "A.A- T Degree",
+   "near_miss": {
+    "url": "https://catalog.mccd.edu/programs/15603.AAT/requisites-ojrrt",
+    "label": {
+     "award": 1,
+     "title": 1.0
+    },
+    "field": "innerText",
+    "coverage": 0.4,
+    "body": 0.4,
+    "content": 0.2,
+    "net": 6,
+    "listed": 15,
+    "why": "coverage 0.40 in innerText, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 1491,
+     "content": 324537,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "33174",
+   "title": "Elementary Teacher Education",
+   "award": "A.A- T Degree",
+   "near_miss": {
+    "url": "https://catalog.mccd.edu/programs/49811.AAT/requisites-ojrrt",
+    "label": {
+     "award": 1,
+     "title": 1.0
+    },
+    "field": "innerText",
+    "coverage": 0.784,
+    "body": 0.784,
+    "content": 0.73,
+    "net": 29,
+    "listed": 37,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 3427,
+     "content": 326414,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "40072",
+   "title": "Agriculture Animal Science",
+   "award": "A.S. T Degree",
+   "near_miss": {
+    "url": "https://catalog.mccd.edu/programs/01100.AST/requisites-ojrrt",
+    "label": {
+     "award": 1,
+     "title": 1.0
+    },
+    "field": "innerText",
+    "coverage": 0.933,
+    "body": 0.933,
+    "content": 0.6,
+    "net": 14,
+    "listed": 15,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 2246,
+     "content": 325262,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "40858",
+   "title": "UCTP: Physics",
+   "award": "A.S. T Degree",
+   "near_miss": {
+    "url": "https://catalog.mccd.edu/programs/19800.AST/requisites-ojrrt",
+    "label": {
+     "award": 1,
+     "title": 0.5
+    },
+    "field": "innerText",
+    "coverage": 0.8,
+    "body": 0.8,
+    "content": 0.7,
+    "net": 8,
+    "listed": 10,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 1601,
+     "content": 324641,
+     "tabs": 0
+    },
+    "tab_panels": [],
+    "page_checks": true
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "44160",
+   "title": "Agriculture Systems – Agriculture Foundation",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "near_miss": {
+    "url": "https://catalog.mccd.edu/programs/NC.CBE.AGT.CP/requisites-ojrrt",
+    "label": {
+     "award": 1,
+     "title": 0.75
+    },
+    "field": "innerText",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.0,
+    "net": 0,
+    "listed": 5,
+    "why": "coarse net: the page's code tokens name 0 of 5 listed courses",
+    "error": null,
+    "chars": {
+     "body": 949,
+     "content": 324026,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
+  }
+ ],
+ "page_claimed": [],
+ "page_challenged": [],
+ "coverage_bands": {
+  "0.5-0.8": 18,
+  "0.8-1.0": 36,
+  "1.0": 106
+ },
+ "would_extract": {
+  "against": "kb/program_requirements_college/merced",
+  "kept": 163,
+  "kept_moved": 0,
+  "programs": 7,
+  "list": [
+   {
+    "control_number": "03530",
+    "title": "Human Services",
+    "award": "A.A. Degree",
+    "url": "https://catalog.mccd.edu/programs/21500.AA/requisites-ojrrt",
+    "coverage": 0.833,
+    "was_url": "https://catalog.mccd.edu/programs/21500.AA/requisites-ojrrt",
+    "was_coverage": 0.792,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "17928",
+    "title": "Social and Behavioral Science",
+    "award": "A.A. Degree",
+    "url": "https://catalog.mccd.edu/programs/22600.AA/requisites-ojrrt",
+    "coverage": 0.743,
+    "was_url": "https://catalog.mccd.edu/programs/22600.AA/requisites-ojrrt",
+    "was_coverage": 0.657,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "19368",
+    "title": "Nutrition and Foods",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.mccd.edu/programs/13161.CT/requisites-ojrrt",
+    "coverage": 0.929,
+    "was_url": "https://catalog.mccd.edu/programs/13161.CT/requisites-ojrrt",
+    "was_coverage": 0.786,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "19370",
+    "title": "Human Services",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://catalog.mccd.edu/programs/21500.CT/requisites-ojrrt",
+    "coverage": 0.773,
+    "was_url": "https://catalog.mccd.edu/programs/21500.CT/requisites-ojrrt",
+    "was_coverage": 0.727,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "33625",
+    "title": "Sociology",
+    "award": "A.A- T Degree",
+    "url": "https://catalog.mccd.edu/programs/22650.AAT/requisites-ojrrt",
+    "coverage": 0.783,
+    "was_url": "https://catalog.mccd.edu/programs/22650.AAT/requisites-ojrrt",
+    "was_coverage": 0.565,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "40215",
+    "title": "Agriculture Plant Science",
+    "award": "A.S. T Degree",
+    "url": "https://catalog.mccd.edu/programs/01160.AST/requisites-ojrrt",
+    "coverage": 1.0,
+    "was_url": "https://catalog.mccd.edu/programs/01160.AST/requisites-ojrrt",
+    "was_coverage": 0.941,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "41857",
+    "title": "Social Justice Studies, Ethnic Studies",
+    "award": "A.A- T Degree",
+    "url": "https://catalog.mccd.edu/programs/22010.AAT/requisites-ojrrt",
+    "coverage": 0.92,
+    "was_url": "https://catalog.mccd.edu/programs/22010.AAT/requisites-ojrrt",
+    "was_coverage": 0.76,
+    "was_method": "sitemap_page"
+   }
+  ],
+  "held_worse_window": [],
+  "held_no_gain": [
+   {
+    "control_number": "03476",
+    "title": "Administrative Office Professional",
+    "award": "A.A. Degree",
+    "url": "https://catalog.mccd.edu/programs/05008.AA/requisites-ojrrt",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "19499",
+    "title": "Administrative Office Professional",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.mccd.edu/programs/05008.CN/requisites-ojrrt",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   }
+  ],
+  "held_opens_on_list": [],
+  "refused_passing": [],
+  "forced_unbound": []
+ },
+ "fingerprints": {
+  "03465": {
+   "sha256": "d08eb2a919c93922f1b1f550f7d6af6e1a1c26215b414bbe9332bfa760681596",
+   "url": "https://catalog.mccd.edu/programs/01150.AS/requisites-ojrrt"
+  },
+  "03466": {
+   "sha256": "4a1725c0589faef7964619212b686d35d5ce385b6fae48fa0c6c6005bbc2aff5",
+   "url": "https://catalog.mccd.edu/programs/01351.AS/requisites-ojrrt"
+  },
+  "03468": {
+   "sha256": "23829f1d9943d9d07a050e2a5f686b23f67d792e3e5e63ebfbb2e659bc9f7755",
+   "url": "https://catalog.mccd.edu/programs/01100.AS/requisites-ojrrt"
+  },
+  "03470": {
+   "sha256": "906b170ab7904301bb4986496887ff1cd10f2fad2240b42057fdb81157ab91cd",
+   "url": "https://catalog.mccd.edu/programs/05150.AA/requisites-ojrrt"
+  },
+  "03471": {
+   "sha256": "8aecf82da237456383e4c1dda941e78e9118ca56830944af55c0d43fb841010f",
+   "url": "https://catalog.mccd.edu/programs/05000.AA/requisites-ojrrt"
+  },
+  "03473": {
+   "sha256": "0778cbb6150af8d0a88a00cadb9dd1baea5bb786196aad6d3fe38ef6731c5801",
+   "url": "https://catalog.mccd.edu/programs/05700.AS/requisites-ojrrt"
+  },
+  "03474": {
+   "sha256": "c7c45a2570699ae4b51913ce20d10977e607e23bc54be04fc0e31cfe5e909a6f",
+   "url": "https://catalog.mccd.edu/programs/05450.AA/requisites-ojrrt"
+  },
+  "03476": {
+   "sha256": "e9bcfee12b4b96832f3803b39900f0b974bfd0e4cddd258b748c83fca6b8c8a7",
+   "url": "https://catalog.mccd.edu/programs/05008.AA/requisites-ojrrt"
+  },
+  "03478": {
+   "sha256": "068ce039d251452c4806403d3e560f2d98ef58199a8fbec3a8a5b937df552409",
+   "url": "https://catalog.mccd.edu/programs/05007.AA/requisites-ojrrt"
+  },
+  "03483": {
+   "sha256": "e62cb1c4c825656b8e9cf25c67a39559282309f62ff40e3914c717fd4ddb7cc5",
+   "url": "https://catalog.mccd.edu/programs/09300.AS/requisites-ojrrt"
+  },
+  "03485": {
+   "sha256": "808483063aedf50fd2517fa514c2aea23df46f62f206ca502d7e2508872693a9",
+   "url": "https://catalog.mccd.edu/programs/01200.AS/requisites-ojrrt"
+  },
+  "03493": {
+   "sha256": "758f109ac9673e7081a4f305d71c97a3492422cea0444a9e518c7b0d1f1a45b8",
+   "url": "https://catalog.mccd.edu/programs/09800.AA/requisites-ojrrt"
+  },
+  "03494": {
+   "sha256": "256d8abbd723b79ebcea6964517dcb63a288d17d30429b5c184a0febae3b9f46",
+   "url": "https://catalog.mccd.edu/programs/10110.AA/requisites-ojrrt"
+  },
+  "03496": {
+   "sha256": "15b643a513d34f2d0f5e0f468d6a8dd1d09d52b9ac16b6f85a7247bd191f22b9",
+   "url": "https://catalog.mccd.edu/programs/10600.AA/requisites-ojrrt"
+  },
+  "03497": {
+   "sha256": "f0ec738e0f43c18779c22bb705b2baf6c894311bd56c20fac7c31ef26b0eb0b9",
+   "url": "https://catalog.mccd.edu/programs/11200.AA/requisites-ojrrt"
+  },
+  "03498": {
+   "sha256": "e6efaa6071e791cf41ccfb495a131b8a6acb6da68e206e5b2da5382db77ec75f",
+   "url": "https://catalog.mccd.edu/programs/11400.AA/requisites-ojrrt"
+  },
+  "03501": {
+   "sha256": "b17c37343448c01d77dc411ab70c9e7ab07565805ace19812096bc0d877e0811",
+   "url": "https://catalog.mccd.edu/programs/12500.AS/requisites-ojrrt"
+  },
+  "03502": {
+   "sha256": "75bf6cf0773baaa19619f2242b8ea50553ce20e96547eb58c117c70e34979119",
+   "url": "https://catalog.mccd.edu/programs/12550.AA/requisites-ojrrt"
+  },
+  "03505": {
+   "sha256": "3636298e4c923b5a625d4df25fbefe6c319dc35a0d63e50861f18bc1d9087fd3",
+   "url": "https://catalog.mccd.edu/programs/12700.AS/requisites-ojrrt"
+  },
+  "03507": {
+   "sha256": "8924c514fc5d5f6db4d4cb6feb1f763d95994131c2060bdd6b73499832ad8dd6",
+   "url": "https://catalog.mccd.edu/programs/13161.AS/requisites-ojrrt"
+  },
+  "03514": {
+   "sha256": "d83cc1719118d9052620147643035a8a93da6fb6ba098776f9dab2b1ea90877d",
+   "url": "https://catalog.mccd.edu/programs/20500.AA/requisites-ojrrt"
+  },
+  "03515": {
+   "sha256": "032ae527c90b6160b4081909dc45bd0f51c1e64eb72d107c30790080b272257c",
+   "url": "https://catalog.mccd.edu/programs/13010.AA/requisites-ojrrt"
+  },
+  "03516": {
+   "sha256": "767d173e3f084b98869fe791b0809d81712b0cfd0862ab2e170402f059c9e080",
+   "url": "https://catalog.mccd.edu/programs/21150.AA/requisites-ojrrt"
+  },
+  "03519": {
+   "sha256": "0f5ff591f9b2cb5e80ee05323a79e00dba4fd3f4b52e380d8a32f01f5dae54da",
+   "url": "https://catalog.mccd.edu/programs/21400.AS/requisites-ojrrt"
+  },
+  "03530": {
+   "sha256": "baa650c96bf46582e82a6807ae7778738ef09be253cc628f29e3a3a20fd0730e",
+   "url": "https://catalog.mccd.edu/programs/21500.AA/requisites-ojrrt"
+  },
+  "07708": {
+   "sha256": "b917089bc272c3d82de0061d8e479b336f45de5eab4d5bb132e9637c8f70d18a",
+   "url": "https://catalog.mccd.edu/programs/01225.AS/requisites-ojrrt"
+  },
+  "07710": {
+   "sha256": "b0823b9368f03c580b9a5792a98e5cb4d6e096e8e347a954caed4ed35d349e7d",
+   "url": "https://catalog.mccd.edu/programs/01450.AS/requisites-ojrrt"
+  },
+  "07713": {
+   "sha256": "cbaec76b02dde802af6ebe2a1b2e6cf4e641026bb5ded3643f622169c5f96ba3",
+   "url": "https://catalog.mccd.edu/programs/05460.AS/requisites-ojrrt"
+  },
+  "07716": {
+   "sha256": "8349ece2feb4057e4b5c618e7e1e0b565c0a999e42b522b21739d51d529a6536",
+   "url": "https://catalog.mccd.edu/programs/07300.AS/requisites-ojrrt"
+  },
+  "07718": {
+   "sha256": "dd1a9015b76caf82e7c6bc8666b01aa982490958f00a091049a617b65589cd01",
+   "url": "https://catalog.mccd.edu/programs/09350.AS/requisites-ojrrt"
+  },
+  "07720": {
+   "sha256": "6ef11576ad2850a9ac23dcb387451899b7baa0248678bacb2822744b32721dec",
+   "url": "https://catalog.mccd.edu/programs/09650.AS/requisites-ojrrt"
+  },
+  "07723": {
+   "sha256": "7215c714ef5d58d7d51e417686bd32e5b480516ca9d21c308fb9319bae1fbf30",
+   "url": "https://catalog.mccd.edu/programs/09550.AS/requisites-ojrrt"
+  },
+  "07724": {
+   "sha256": "96b849757bd8dc998d3a42c6ae98ca0aac8c43f4691149179a137b5e672f8cb6",
+   "url": "https://catalog.mccd.edu/programs/09510.AS/requisites-ojrrt"
+  },
+  "07728": {
+   "sha256": "30efc63b3ddaec2681f9719975e5d160317981fa01095d40a4d11a3dfb35366a",
+   "url": "https://catalog.mccd.edu/programs/10500.AA/requisites-ojrrt"
+  },
+  "07729": {
+   "sha256": "e2b9c1160c1b9d54e4979b8011c728b620f9ba64615ed25ee168eff7299db57e",
+   "url": "https://catalog.mccd.edu/programs/12300.AA/requisites-ojrrt"
+  },
+  "10438": {
+   "sha256": "af058f2484c0f55ad52f2e92665d98a6ac019afbfb926af983fa0006d22ba4f3",
+   "url": "https://catalog.mccd.edu/programs/09002.CT/requisites-ojrrt"
+  },
+  "10439": {
+   "sha256": "e371959e99e7693d5b96d99976b17d539d5389bde63623ffc4dfce2f52afc544",
+   "url": "https://catalog.mccd.edu/programs/09010.CN/requisites-ojrrt"
+  },
+  "12308": {
+   "sha256": "6ec6c545c0c0be5b192d015417a672e9284f288d2f81252975e66a1ffeaff2ff",
+   "url": "https://catalog.mccd.edu/programs/04135.AS/requisites-ojrrt"
+  },
+  "16242": {
+   "sha256": "7c73d5f287ac41315e709943c0e798cac09d44ca6211a30fb0b5fe00b82f3fb2",
+   "url": "https://catalog.mccd.edu/programs/09250.AS/requisites-ojrrt"
+  },
+  "16243": {
+   "sha256": "4da26621a9271b3fc88449aff91fbaa3c1f7dbb20f363738f7dcd8fb047aae98",
+   "url": "https://catalog.mccd.edu/programs/07023.AS/requisites-ojrrt"
+  },
+  "16244": {
+   "sha256": "1633dcd97ec32e026cde4997f41473042371c34aca45c89404c9cab06ac9727d",
+   "url": "https://catalog.mccd.edu/programs/09400.AS/requisites-ojrrt"
+  },
+  "16245": {
+   "sha256": "53485d1b0479ce0ae5df55bd3be086239c3c146e94ec40ecf34875956ff86c20",
+   "url": "https://catalog.mccd.edu/programs/09401.AS/requisites-ojrrt"
+  },
+  "16653": {
+   "sha256": "c28c55e034f41401de090e647fc418350df209ff11600b14fa7508f626279297",
+   "url": "https://catalog.mccd.edu/programs/01453.CN/requisites-ojrrt"
+  },
+  "16654": {
+   "sha256": "979e813bc2ec49d64abc39ca3833df1105c3a949a64113e202cf2065373eff48",
+   "url": "https://catalog.mccd.edu/programs/01052.CT/requisites-ojrrt"
+  },
+  "17928": {
+   "sha256": "042e97364038d062baea0cf35403be442d21ffb14a1beef32501d3f42fab7ebe",
+   "url": "https://catalog.mccd.edu/programs/22600.AA/requisites-ojrrt"
+  },
+  "17936": {
+   "sha256": "5e7fdb70ec5f32432ba65ad87daae468f0e7faf4114f64a5b87b47643ace97f2",
+   "url": "https://catalog.mccd.edu/programs/13181.CN/requisites-ojrrt"
+  },
+  "19368": {
+   "sha256": "0f087308ea9d8ad69fa811e89eea817256abf2105913f67991f38e00e7287d76",
+   "url": "https://catalog.mccd.edu/programs/13161.CT/requisites-ojrrt"
+  },
+  "19370": {
+   "sha256": "8ddca5448c17021f74e20ee9247741a8a8286904804df7637435f08efe57aea1",
+   "url": "https://catalog.mccd.edu/programs/21500.CT/requisites-ojrrt"
+  },
+  "19373": {
+   "sha256": "d08ab8593fbad11a050dc0e014aa2c9d5c6e56b5d1a937193c3fed89e98f526f",
+   "url": "https://catalog.mccd.edu/programs/12550.CT/requisites-ojrrt"
+  },
+  "19491": {
+   "sha256": "54dc570d186c573d2253df371b1ab772691ba73e8ce83c76f8ffb07c8d5ad0de",
+   "url": "https://catalog.mccd.edu/programs/01050.CN/requisites-ojrrt"
+  },
+  "19492": {
+   "sha256": "22d370f06a2d876cb6b32dbb544583c741886e60a669fa3222d2f15ac4a66aba",
+   "url": "https://catalog.mccd.edu/programs/01100.CN/requisites-ojrrt"
+  },
+  "19493": {
+   "sha256": "fb2efd9fb130b826a747ee1c76feee8a67db6090e2cdab317f7f683ec8ad88df",
+   "url": "https://catalog.mccd.edu/programs/01225.CN/requisites-ojrrt"
+  },
+  "19494": {
+   "sha256": "e2f96d52e17881c5bf0465d472d19745470b173502976c928ed00caf730a8060",
+   "url": "https://catalog.mccd.edu/programs/01000.CN/requisites-ojrrt"
+  },
+  "19495": {
+   "sha256": "5f8bfcbecc38e92c90f96a564c923a6aed8266226f7965c79c6c83110627bcc4",
+   "url": "https://catalog.mccd.edu/programs/01200.CT/requisites-ojrrt"
+  },
+  "19496": {
+   "sha256": "0054b143b6ac3e90b57e8235cabed7fc9990c1cff026af691ff462197e19510d",
+   "url": "https://catalog.mccd.edu/programs/01450.CT/requisites-ojrrt"
+  },
+  "19497": {
+   "sha256": "f767a4e0c6ac465ea49ecff82b3e8740c101ee9888ddd9f85cd39b730a3c2a67",
+   "url": "https://catalog.mccd.edu/programs/05150.CT/requisites-ojrrt"
+  },
+  "19498": {
+   "sha256": "b040b946ce020772ebe337ad458d66add5c7cec684c71e1bb4139051d567c4b9",
+   "url": "https://catalog.mccd.edu/programs/05700.CT/requisites-ojrrt"
+  },
+  "19499": {
+   "sha256": "4f38baf48d48dea57b935f061daa15a0d3ea9ac7bae050af75e2173d28b2eb79",
+   "url": "https://catalog.mccd.edu/programs/05008.CN/requisites-ojrrt"
+  },
+  "19501": {
+   "sha256": "d139588f2a148c39d3acb6abc4447bf269c8dc8fd1d9bede35206a2809e544e3",
+   "url": "https://catalog.mccd.edu/programs/05007.CN/requisites-ojrrt"
+  },
+  "19502": {
+   "sha256": "dc65e074033007ccde1067034f53cabf3a2d0504450b55345dc665dead73a87d",
+   "url": "https://catalog.mccd.edu/programs/09250.CM/requisites-ojrrt"
+  },
+  "19503": {
+   "sha256": "9b435abef1cddf9c707069ab2fe8001b7d652903119e20a183ec18c49879dbfd",
+   "url": "https://catalog.mccd.edu/programs/07023.CT/requisites-ojrrt"
+  },
+  "19505": {
+   "sha256": "c7e84287d1c72ef8dca10b91d2eac161e5b432aee4e180880be525486b57ba0f",
+   "url": "https://catalog.mccd.edu/programs/09400.CN/requisites-ojrrt"
+  },
+  "19506": {
+   "sha256": "e6c7bf72ada7b6547525b7db82f4ac3a50363580d019ab3e2acfc29bc85b0cd5",
+   "url": "https://catalog.mccd.edu/programs/09510.CT/requisites-ojrrt"
+  },
+  "19507": {
+   "sha256": "3bbdfd5493d974e93461d3961c999c92420f188011d2198475994a7d55038e38",
+   "url": "https://catalog.mccd.edu/programs/12700.CF/requisites-ojrrt"
+  },
+  "19508": {
+   "sha256": "f6288b26d13273e0fee30d6051028bcdb67a64a3c42e1a1ce579e1b5982e87c8",
+   "url": "https://catalog.mccd.edu/programs/12800.CT/requisites-ojrrt"
+  },
+  "19654": {
+   "sha256": "9bae5a5fd9639db5dd4d44dca181b5ee2f029206a4e3d92aa830c532de8bb664",
+   "url": "https://catalog.mccd.edu/programs/04130.CN/requisites-ojrrt"
+  },
+  "19668": {
+   "sha256": "6cef0f0b471d20baeb48ec9742821424aef57e52eac8fd6d90458b0e72cc5019",
+   "url": "https://catalog.mccd.edu/programs/10400.AA/requisites-ojrrt"
+  },
+  "19758": {
+   "sha256": "01790e91731372e5c730d7e544313edb74b90f44ffc9ccbfb940afc6263fba70",
+   "url": "https://catalog.mccd.edu/programs/01040.AS/requisites-ojrrt"
+  },
+  "19759": {
+   "sha256": "7a217db79fd382658081b27fc5cdf4f692ffcae876093b5b5aa586d1758d4aad",
+   "url": "https://catalog.mccd.edu/programs/01000.AS/requisites-ojrrt"
+  },
+  "20801": {
+   "sha256": "a4c2560e8abc4755330aa6e1a184ac379632850ef3fc12f3ae6f82b3f23c80dd",
+   "url": "https://catalog.mccd.edu/programs/01150.CN/requisites-ojrrt"
+  },
+  "20802": {
+   "sha256": "803533cc76679bf8f561c7fb615d55097b9c5685d4a360851bf83b0b60d81864",
+   "url": "https://catalog.mccd.edu/programs/01350.CN/requisites-ojrrt"
+  },
+  "20804": {
+   "sha256": "d5b38e85a7a87a9f4dd48ef6c72fbb252a563d94297b81e8d91942873b04062e",
+   "url": "https://catalog.mccd.edu/programs/05000.CT/requisites-ojrrt"
+  },
+  "20805": {
+   "sha256": "c1aecce0438403e0dbc88b298138de961db9100036f58c567c76cd844da9fd33",
+   "url": "https://catalog.mccd.edu/programs/05450.CN/requisites-ojrrt"
+  },
+  "20806": {
+   "sha256": "c80ce01ec018324108644d0aa93a0bc41984e9bdc72763f8cb2f23d5db385daf",
+   "url": "https://catalog.mccd.edu/programs/05460.CN/requisites-ojrrt"
+  },
+  "20808": {
+   "sha256": "736004c47924d420e97504d02c4e9a670acd8e040975e750058a40509b24ad8a",
+   "url": "https://catalog.mccd.edu/programs/09650.CT/requisites-ojrrt"
+  },
+  "20809": {
+   "sha256": "4d207581ca74a8b050c64f4d9f498a166d1f61d77e85e0cda211e102cf846a97",
+   "url": "https://catalog.mccd.edu/programs/09550.CT/requisites-ojrrt"
+  },
+  "20811": {
+   "sha256": "d965733c0d7e93bb4e600c78bde5be58dd68eb5cdeaa7a4c17af71e38d058c21",
+   "url": "https://catalog.mccd.edu/programs/09401.CT/requisites-ojrrt"
+  },
+  "20812": {
+   "sha256": "665316cd7fc62df97a0635b1a6515d4d76d076ed39787743e70d93e13771f919",
+   "url": "https://catalog.mccd.edu/programs/09008.CT/requisites-ojrrt"
+  },
+  "20813": {
+   "sha256": "2965873b570db63c01ffb2759c04c4d31eb538afa0852720ada074ae4607c4a2",
+   "url": "https://catalog.mccd.edu/programs/09810.CN/requisites-ojrrt"
+  },
+  "20814": {
+   "sha256": "ec33e7b4b422564aff0124afb7ca788c17f5f4b05764bba10be8f32dd1f2bd2f",
+   "url": "https://catalog.mccd.edu/programs/10500.CN/requisites-ojrrt"
+  },
+  "20815": {
+   "sha256": "6a1ad7dd4f546407dfc10d8c684b9cda702a6ff8e84b9a2888798f3287e815d0",
+   "url": "https://catalog.mccd.edu/programs/21150.CT/requisites-ojrrt"
+  },
+  "20817": {
+   "sha256": "d74079a5cf0433fd991401b570b9cf53b951fe99cf6bb377cf49cae7c7cae39c",
+   "url": "https://catalog.mccd.edu/programs/21400.CT/requisites-ojrrt"
+  },
+  "22926": {
+   "sha256": "53ca36285ebbef1664234a14ddbd97d7dca21567c85f7dbe1650d7a59673829e",
+   "url": "https://catalog.mccd.edu/programs/13026.CT/requisites-ojrrt"
+  },
+  "22928": {
+   "sha256": "9f5c7f6a72a81dd2e84c5b1c220c0ced4578bf6025097cbe63f67b0645ef65b1",
+   "url": "https://catalog.mccd.edu/programs/13031.CT/requisites-ojrrt"
+  },
+  "22930": {
+   "sha256": "07c48edaf9fff0fbf3777e52adc0b77c9d2028b5707f35e7d5a0578292aa5dea",
+   "url": "https://catalog.mccd.edu/programs/13021.CT/requisites-ojrrt"
+  },
+  "22932": {
+   "sha256": "a98d3053776b22c491f3ef1c6d07413354a7138a06947f301f8c3861c45f6f22",
+   "url": "https://catalog.mccd.edu/programs/13016.CT/requisites-ojrrt"
+  },
+  "24014": {
+   "sha256": "413cefec04d54d413d39b978dc8e9f41aca67901f2e7b30921539c436bdca122",
+   "url": "https://catalog.mccd.edu/programs/07744.NC/requisites-ojrrt"
+  },
+  "24015": {
+   "sha256": "b9a9917b82deeb72cd472846e975801e71c8119982cfeffb2ff83fb675bce8ed",
+   "url": "https://catalog.mccd.edu/programs/10100.NC/requisites-ojrrt"
+  },
+  "24382": {
+   "sha256": "2cf6da37c6e6715237d844051bc95bbce30fcb4816d145de77fef3d6f07e4ba9",
+   "url": "https://catalog.mccd.edu/programs/21078.NC/requisites-ojrrt"
+  },
+  "24412": {
+   "sha256": "453ecc4d13c862357e102cf110fe8ee9f1f6a0c01dd65f828e68d8327cdd6d3c",
+   "url": "https://catalog.mccd.edu/programs/49160.NC/requisites-ojrrt"
+  },
+  "30631": {
+   "sha256": "bdd054c18d73e35412f044b87ec5fbfab2bc274257134d4738f174740746b226",
+   "url": "https://catalog.mccd.edu/programs/20500.AAT/requisites-ojrrt"
+  },
+  "31120": {
+   "sha256": "7b643e61fa9d6374d8979bca534404d90166a4882050ff60a55d686e633cb35b",
+   "url": "https://catalog.mccd.edu/programs/21075.AST/requisites-ojrrt"
+  },
+  "31181": {
+   "sha256": "44d5f4198772a987d00b4020b3cc8e69f9d6a7f3f54c395804d1637ed3ab08bc",
+   "url": "https://catalog.mccd.edu/programs/09104.CM/requisites-ojrrt"
+  },
+  "31644": {
+   "sha256": "654e7ef865b53a21a3fb4940d8cbb31b742f42534a29e27e09c20c0e135fdd42",
+   "url": "https://catalog.mccd.edu/programs/49196.NC/requisites-ojrrt"
+  },
+  "31645": {
+   "sha256": "3841e2c5cd9a6da393e70667ce6a2ff368448f285486656a6f6d1ce7d7eabe72",
+   "url": "https://catalog.mccd.edu/programs/49198.NC/requisites-ojrrt"
+  },
+  "31816": {
+   "sha256": "190a57d174a8460cd992acd12ebea88ea461b5a41fa325ac2040d391072a38bb",
+   "url": "https://catalog.mccd.edu/programs/07200.AST/requisites-ojrrt"
+  },
+  "31861": {
+   "sha256": "5dbff7b9f470c207f9874a3fc7ae7c8a3d61ef8e571b450ec02fe77e4bb9053f",
+   "url": "https://catalog.mccd.edu/programs/19400.AST/requisites-ojrrt"
+  },
+  "31867": {
+   "sha256": "2019bdff04294fbd5a593a2f6200858cedb7cd21d5ef9004c529dbfed1d8f5c9",
+   "url": "https://catalog.mccd.edu/programs/13010.AST/requisites-ojrrt"
+  },
+  "32191": {
+   "sha256": "f0db9f5b1809edb9986b5add31aabcbc00c2eb2d03a26c105722b197728f011f",
+   "url": "https://catalog.mccd.edu/programs/12400.AAT/requisites-ojrrt"
+  },
+  "32207": {
+   "sha256": "dcd226232e19d419d1ea65811ee9b4d2da47d3f8a7e57286a8e5065c672c0887",
+   "url": "https://catalog.mccd.edu/programs/11600.AAT/requisites-ojrrt"
+  },
+  "32211": {
+   "sha256": "78bddd2a868014a677e3e8cf264d889d18e6624da53ef56118029aa4d7025cd4",
+   "url": "https://catalog.mccd.edu/programs/15200.AAT/requisites-ojrrt"
+  },
+  "32312": {
+   "sha256": "9aee13bf9e860f58adfc06e3e1ce2e5cdbc578cf0f222aedec5d009794ae36b3",
+   "url": "https://catalog.mccd.edu/programs/15400.AAT/requisites-ojrrt"
+  },
+  "32614": {
+   "sha256": "9e2d095a8e13588fbbffa6155c28500357326d89dd48d7c3e4a5d5a89142f1aa",
+   "url": "https://catalog.mccd.edu/programs/10600.AAT/requisites-ojrrt"
+  },
+  "32642": {
+   "sha256": "7a3a0781296682b7dc4dec11ef93355e57c87420b88edce0ae7f454910dfff73",
+   "url": "https://catalog.mccd.edu/programs/22300.AAT/requisites-ojrrt"
+  },
+  "32886": {
+   "sha256": "14aacaf8e6f70cce81860db04c2e2d4f7abf15c3445974c6ee3fe12474c83b1a",
+   "url": "https://catalog.mccd.edu/programs/10400.AAT/requisites-ojrrt"
+  },
+  "32944": {
+   "sha256": "736d819bc5b7a8c4e94ccd4596aef406eee4ca2f4f3e0097c1cc6eb76f917384",
+   "url": "https://catalog.mccd.edu/programs/49199.NC/requisites-ojrrt"
+  },
+  "32987": {
+   "sha256": "eac61c0b9eecd8cea769b754d9f20f4ed0bde88d874a32237502089558a85ff5",
+   "url": "https://catalog.mccd.edu/programs/10550.AAT/requisites-ojrrt"
+  },
+  "33207": {
+   "sha256": "8fe2bdf8e6602ee7961bf34a3a92417f689dfcf8e27609e4d232c9146e43d53e",
+   "url": "https://catalog.mccd.edu/programs/22001.AAT/requisites-ojrrt"
+  },
+  "33622": {
+   "sha256": "35c1f406f23a955a7090bf643e626b48a4c2fe327bd4a7931ec575a35562d37c",
+   "url": "https://catalog.mccd.edu/programs/19100.AST/requisites-ojrrt"
+  },
+  "33625": {
+   "sha256": "73e761487ecfb49995bdec8acb50228eef06c2d1cd18cbe3a6a3f9477352c408",
+   "url": "https://catalog.mccd.edu/programs/22650.AAT/requisites-ojrrt"
+  },
+  "33880": {
+   "sha256": "e7141a608a52d28d6b267e605c2f024b323fa8d58e25db0d32b13b734bbba3a3",
+   "url": "https://catalog.mccd.edu/programs/22250.AAT/requisites-ojrrt"
+  },
+  "33885": {
+   "sha256": "254b3da340ace02f099af98a6804d673d1d1d54c9eb1bf9d9b923ce467c576b7",
+   "url": "https://catalog.mccd.edu/programs/01000.AST/requisites-ojrrt"
+  },
+  "35038": {
+   "sha256": "fd67e5caba783d0b8f0d274ac3a139c891a54e5bafca23101d5e1c5fb5732494",
+   "url": "https://catalog.mccd.edu/programs/04137.AS/requisites-ojrrt"
+  },
+  "35530": {
+   "sha256": "73b151e220154f17fe084ddcf4a07fac878881b1dfd007df7adbafb02843f010",
+   "url": "https://catalog.mccd.edu/programs/22200.AAT/requisites-ojrrt"
+  },
+  "35569": {
+   "sha256": "07336ea5700dc53aa48ec290b6444b23bc10a09ce63439d4f573f4e1ffb00190",
+   "url": "https://catalog.mccd.edu/programs/04100.AST/requisites-ojrrt"
+  },
+  "35572": {
+   "sha256": "4eb8bf800b58669a469a5b212fc1da17b90c77bebca874c047b1a48f92817886",
+   "url": "https://catalog.mccd.edu/programs/13160.AST/requisites-ojrrt"
+  },
+  "36258": {
+   "sha256": "957e972e9ce74a9b5057250a4b7c1a90a11604f9f9b2d377772f99b37348f3ed",
+   "url": "https://catalog.mccd.edu/programs/09003.AS/requisites-ojrrt"
+  },
+  "36388": {
+   "sha256": "614d92e3027e0ff2f69986cb8d78761f76433f45a5cdc143dfa2bea87e62b846",
+   "url": "https://catalog.mccd.edu/programs/49166.NC/requisites-ojrrt"
+  },
+  "37204": {
+   "sha256": "b0fccfeba3bcbc4d82deb250f31ab9d47f1926a691a5d51dfefa7c0d75a989f5",
+   "url": "https://catalog.mccd.edu/programs/06100.AA/requisites-ojrrt"
+  },
+  "37390": {
+   "sha256": "f0019581dffc9c522a43c248e59d4115584fb79c7c4a12d8ea88f2a985fb9649",
+   "url": "https://catalog.mccd.edu/programs/49167.NC/requisites-ojrrt"
+  },
+  "38831": {
+   "sha256": "a3f347c9a42ea1aea551aa77d3ebfa0d4adf072f84f44cdb03f3ee00d54a77ca",
+   "url": "https://catalog.mccd.edu/programs/09170.CM/requisites-ojrrt"
+  },
+  "38916": {
+   "sha256": "ca0afbfb11e784abe8b24880b849c3224b1af7e1b63df999b977d4b1ec6bea29",
+   "url": "https://catalog.mccd.edu/programs/13012.CT/requisites-ojrrt"
+  },
+  "39148": {
+   "sha256": "5f0369cc533c76a7ab74e88db9355c4e5f8e934826c36439d1021e64b5c0f521",
+   "url": "https://catalog.mccd.edu/programs/12401.CN/requisites-ojrrt"
+  },
+  "40176": {
+   "sha256": "501a8ec5d90beb40deb17eb038550529535326e1841ada6c98bb39b31fdb05ee",
+   "url": "https://catalog.mccd.edu/programs/49190.NC/requisites-ojrrt"
+  },
+  "40213": {
+   "sha256": "c3a489fdb4719b3e9a180463cb956c6270f42422ef7ed889978d0b6ae7c83dea",
+   "url": "https://catalog.mccd.edu/programs/09475.NC/requisites-ojrrt"
+  },
+  "40215": {
+   "sha256": "04a6aedd7996aaf353d353eae0ab086bb2807a61a49452c3dca8c98b0b2069d0",
+   "url": "https://catalog.mccd.edu/programs/01160.AST/requisites-ojrrt"
+  },
+  "40228": {
+   "sha256": "179779c04c4469203b2306e8dde56045470ba829ae00849a4b67d62d61cc6d9f",
+   "url": "https://catalog.mccd.edu/programs/49195.NC/requisites-ojrrt"
+  },
+  "40266": {
+   "sha256": "56b1100f4874208cd6b75ecb5f216f9b23faf852d74578afcba3a0050dda405d",
+   "url": "https://catalog.mccd.edu/programs/22070.AAT/requisites-ojrrt"
+  },
+  "40737": {
+   "sha256": "43f0a703d7ae3f21b5535351fe1f7a65d331106fc747923f06c10ca73053d44d",
+   "url": "https://catalog.mccd.edu/programs/49301.NC/requisites-ojrrt"
+  },
+  "40738": {
+   "sha256": "49fe205d47de01ae10743b54d52d7277523ff406449f2aa455180e9530a61e44",
+   "url": "https://catalog.mccd.edu/programs/49310.NC/requisites-ojrrt"
+  },
+  "40854": {
+   "sha256": "704813828f2cd0895b6b18d7745d71ab194ff28e9d377dd89235cf81afd9f3a9",
+   "url": "https://catalog.mccd.edu/programs/19050.AST/requisites-ojrrt"
+  },
+  "40896": {
+   "sha256": "33105d336f850beb6c42405cea00754c2edcff568ce0da332743bf3da03527b2",
+   "url": "https://catalog.mccd.edu/programs/05101.AST/requisites-ojrrt"
+  },
+  "40932": {
+   "sha256": "2ea304843b1ba82ad3177fa6f6f9660161aa1843882fb6c67e1f6bcce61a0426",
+   "url": "https://catalog.mccd.edu/programs/07020.NC/requisites-ojrrt"
+  },
+  "41050": {
+   "sha256": "f48ec7a79ff8a7cea3610fc58d66573acb7d04dd5a19baaa6076361595b0cf1e",
+   "url": "https://catalog.mccd.edu/programs/09171.CM/requisites-ojrrt"
+  },
+  "41384": {
+   "sha256": "0ae3d6b0b03eaba451813c8254a90cd6ae55dc315fbbac61827ad21af459172c",
+   "url": "https://catalog.mccd.edu/programs/13160.CT/requisites-ojrrt"
+  },
+  "41385": {
+   "sha256": "95175535dffb207a18af35ebac1057c25621fc001fe37ad267f4b2094fbb33fe",
+   "url": "https://catalog.mccd.edu/programs/07024.CM/requisites-ojrrt"
+  },
+  "41411": {
+   "sha256": "d9c064613842dd72da3fe5d84a5b04524748574f71e9191a66b11ccb9e963a53",
+   "url": "https://catalog.mccd.edu/programs/07074.CM/requisites-ojrrt"
+  },
+  "41427": {
+   "sha256": "11f556e071cee7801484c73b706facdded29c468be4a23e9c1a1c1ecd4bfce2c",
+   "url": "https://catalog.mccd.edu/programs/07021.CM/requisites-ojrrt"
+  },
+  "41428": {
+   "sha256": "adc10cad83ee8abb722b487fd02e6ea80c17b6911adaceb2c639537c0ef73201",
+   "url": "https://catalog.mccd.edu/programs/07082.CM/requisites-ojrrt"
+  },
+  "41472": {
+   "sha256": "fce0509856690eb0a76c645ea9afcfd8d4d4a8dc3be8de67bcccbdbe289be017",
+   "url": "https://catalog.mccd.edu/programs/07201.AS/requisites-ojrrt"
+  },
+  "41857": {
+   "sha256": "ce743081ecd38c21a39d461741e1c0f4c14136dbea57eaec6ff578b14ec51dd8",
+   "url": "https://catalog.mccd.edu/programs/22010.AAT/requisites-ojrrt"
+  },
+  "42460": {
+   "sha256": "68a04a25447e6f481c1f6cdc3f6a607747d32b51820a0c263a8015e1b872f489",
+   "url": "https://catalog.mccd.edu/programs/01151.AS/requisites-ojrrt"
+  },
+  "42503": {
+   "sha256": "b502808108b6856b0e54175afa8db0b43ccc5168474848f4af96435e422b184d",
+   "url": "https://catalog.mccd.edu/programs/12510.AS/requisites-ojrrt"
+  },
+  "42504": {
+   "sha256": "6a0929610ed19d9e1bf02f51685ba90a52c6c02458dbba7c5a714c4426d8965b",
+   "url": "https://catalog.mccd.edu/programs/12510.CT/requisites-ojrrt"
+  },
+  "42572": {
+   "sha256": "4c09d43526b5899842784a7b443db196bebcaadcacf86ca2718c050436487fba",
+   "url": "https://catalog.mccd.edu/programs/12402.CN/requisites-ojrrt"
+  },
+  "42573": {
+   "sha256": "4af3ab76e513b7cc7d82ed581667ea6a8baf897abf283128bf1371a56979dff7",
+   "url": "https://catalog.mccd.edu/programs/09785.CM/requisites-ojrrt"
+  },
+  "42642": {
+   "sha256": "b08308468c7667776580892162e95e1303ce925018cf090e78845da7fb30068c",
+   "url": "https://catalog.mccd.edu/programs/12500.CT/requisites-ojrrt"
+  },
+  "42691": {
+   "sha256": "7424d36af07091a7d820208b13ddc70a2e9d886e0a8374449f30e9b43b28021b",
+   "url": "https://catalog.mccd.edu/programs/07202.AS/requisites-ojrrt"
+  },
+  "42692": {
+   "sha256": "7708e0d90f0508f9ccd4f3b360bac3cc3009224d8bdaa3b58c6b72ac449a7a28",
+   "url": "https://catalog.mccd.edu/programs/07022.AS/requisites-ojrrt"
+  },
+  "42801": {
+   "sha256": "987ef422274e3db9f0a644645dc1ed2d2f8cddee2287514b3963e8c2ce6a32a1",
+   "url": "https://catalog.mccd.edu/programs/07204.CN/requisites-ojrrt"
+  },
+  "43044": {
+   "sha256": "32885ff50ab908925e4b8388d38880a90672ac441e8aa41481391c6cadc82c50",
+   "url": "https://catalog.mccd.edu/programs/07202.CT/requisites-ojrrt"
+  },
+  "43058": {
+   "sha256": "cd0655517c4cc71cbdf6b82b1cd2bdf9dbb7841cd5c060959513df096b9cd4c6",
+   "url": "https://catalog.mccd.edu/programs/07022.CT/requisites-ojrrt"
+  },
+  "43197": {
+   "sha256": "e9654ceaba59fa8c190a6abdd1e8187cf674fb72077677e48bfa7d820a2b5127",
+   "url": "https://catalog.mccd.edu/programs/01051.AS/requisites-ojrrt"
+  },
+  "43347": {
+   "sha256": "7f2af9418a68cd81f24e1ce4454e0e023c011b6081ebebf211a254a32a93628e",
+   "url": "https://catalog.mccd.edu/programs/15603.AAT/requisites-ojrrt"
+  },
+  "43465": {
+   "sha256": "de11c00dde3cac32be00916d76e48f542ee313b91d1685bc9ee512b486c73128",
+   "url": "https://catalog.mccd.edu/programs/49161.NC/requisites-ojrrt"
+  },
+  "43466": {
+   "sha256": "22f7aa946763c294273bde694980d48c78f3e694960e76c43b5dade48f876f69",
+   "url": "https://catalog.mccd.edu/programs/49162.NC/requisites-ojrrt"
+  },
+  "44165": {
+   "sha256": "927760a8368902a334f753f2e38d520eb24377ab06ade750e0b5209826b07cdb",
+   "url": "https://catalog.mccd.edu/programs/NC.CBE.AGT.CP/requisites-ojrrt"
+  },
+  "44416": {
+   "sha256": "52870fb93b1a5221ce5f814d7fb304883e52a6f07619063fce2a41057dbe8506",
+   "url": "https://catalog.mccd.edu/programs/22062.CN/requisites-ojrrt"
+  },
+  "44429": {
+   "sha256": "9d34e94e32dba36dd001f1b8796d98fb25b245c2bd553a370c0b12b5229c08a9",
+   "url": "https://catalog.mccd.edu/programs/22061.CN/requisites-ojrrt"
+  },
+  "44431": {
+   "sha256": "6ebb053c611b12f2c84d7f341bb1a4f5c6ed1a14184dd7e5d76e803eb4df56b6",
+   "url": "https://catalog.mccd.edu/programs/22063.CN/requisites-ojrrt"
+  },
+  "44678": {
+   "sha256": "f16ea6c886d4d80309139ceabeac731cd6ce83b9920cfc3ea27c5c92a4b22e8b",
+   "url": "https://catalog.mccd.edu/programs/09010.CT/requisites-ojrrt"
+  },
+  "44715": {
+   "sha256": "6ca3a26bf0a437a1c945771a6f324957ef25646100ed7cce653fe34ecbb028a2",
+   "url": "https://catalog.mccd.edu/programs/08600.CM/requisites-ojrrt"
+  },
+  "45001": {
+   "sha256": "befc053e8adca5966bd7c7f889728b5acea62d76436d728febf2c999921420e5",
+   "url": "https://catalog.mccd.edu/programs/12837.AST/requisites-ojrrt"
+  },
+  "45131": {
+   "sha256": "f80d95847062ae77c57e6ce239f6866d76a00670053774f4a680593c4a87a184",
+   "url": "https://catalog.mccd.edu/programs/13014.CN/requisites-ojrrt"
+  },
+  "45388": {
+   "sha256": "1c88a8d7a3eba7c547dfff70d5ae321336243207ebe28a0f60467c9e3a18b964",
+   "url": "https://catalog.mccd.edu/programs/13013.CM/requisites-ojrrt"
+  },
+  "45669": {
+   "sha256": "6066c5b67fdec9f3b9ecc81e949e601d3816c1efeec00754b03463df1a424f81",
+   "url": "https://catalog.mccd.edu/programs/13051.CM/requisites-ojrrt"
+  },
+  "45766": {
+   "sha256": "614e6eb69364f6a0b212b6c18ca7aba88a5ec6d925ccb807cf0c5faf0f77c219",
+   "url": "https://catalog.mccd.edu/programs/01120.CM/requisites-ojrrt"
+  },
+  "45852": {
+   "sha256": "c634563e21fc5bd3a9696e1ccf248da65a6f4c5cc8ffa3097f0b37d074258f4a",
+   "url": "https://catalog.mccd.edu/programs/49811.AAT/requisites-ojrrt"
+  },
+  "45853": {
+   "sha256": "77c29c1518d5b544551a35c38ae8bea95110706f2650048dfa3eba0131a25ee9",
+   "url": "https://catalog.mccd.edu/programs/12600.CT/requisites-ojrrt"
+  },
+  "46060": {
+   "sha256": "aed6f7d97426a1496756ca0257ddea7d6f7b56c54e6efe9133769e30244460a7",
+   "url": "https://catalog.mccd.edu/programs/09480.CN/requisites-ojrrt"
+  },
+  "46489": {
+   "sha256": "e5f1ce3df3edd81fcd689522862b1c378f1e148447f39e44b146c2f136dc2f60",
+   "url": "https://catalog.mccd.edu/programs/17401.AST/requisites-ojrrt"
+  },
+  "46490": {
+   "sha256": "b9f3f15efb175a2bb244172306ba290933c376bf6b055f69147053e0e431a4c1",
+   "url": "https://catalog.mccd.edu/programs/19800.AST/requisites-ojrrt"
+  }
+ },
+ "run": "49243934853"
+}
