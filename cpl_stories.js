@@ -1224,6 +1224,7 @@
     var p = { k: d.story_key || "preview", name: shownName(d.display_name) || base.name || "", college: d.college || "", path: d.path || "",
       units: d.units == null ? "" : String(d.units), unitsNote: d.units_note || "", unitsLabel: d.units_label || "", head: d.headline || "",
       story: d.story || "", quote: d.quote || "", photo: up || base.photo || d.photo_url || "" };
+    if (d.show_logo && d.college) p.logo = logoSrc(d.college) || "";  // the page draws it after the college (S807)
     if (base.fit && !up) p.fit = true;
     if (base.pos && !up) p.pos = base.pos;
     Object.keys(p).forEach(function (k) { if (p[k] === "") delete p[k]; });
@@ -1312,7 +1313,7 @@
   }
   function previewHtml(d) {
     var phone = state.pvWidth === "phone", p = previewStory() || {};
-    var logoNote = state.has.show_logo && d.show_logo ? '<p class="cst-dim">No public view draws the college logo yet, so the view above shows none. The logo on file:</p>' + logoHtml(d) : "";
+    var logoNote = state.has.show_logo && d.show_logo ? '<p class="cst-dim">The story slide show draws the college logo after the college line once the story is published; the hero, the Fact Sheet and the MAP website show none. The logo on file:</p>' + logoHtml(d) : "";
     loadPublished();
     switch (state.preview) {
       case "story":
