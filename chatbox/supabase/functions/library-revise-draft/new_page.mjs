@@ -14,7 +14,10 @@ export const STARTER_SLUG = "noncredit-to-credit-how-noncredit-learning-can-resu
 // cap is the page's, not one model answer's.
 const MAX_MAIN = 400000;
 
-const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// Every model string is read back to plain text before it is escaped (decodeEntities, below), so a title or foot line
+// the model wrote with "&#x27;" (copying the starter's "Chancellor&#x27;s Office") shows an apostrophe, never the
+// reference itself (Sam's draft, 2026-12-13: "The counselor&#x27;s goal").
+const esc = (s) => decodeEntities(String(s ?? "")).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 // A draft the model could not finish (Sam, 2026-12-10, S790: "tried drafting this twice but get this error"). The New
 // Exhibit Module Training Guide, 26,477 characters with 12 pictures, ran both tries to max_tokens (16,000 out of
@@ -47,9 +50,14 @@ export function parseNewAnswer(text) {
 // <img/src=x/onerror>, an entity-encoded javascript: link, <meta refresh>, <base> and data: links through). The draft is
 // built from pasted documents and Google files, so a prompt injection in one can steer the model; anything outside the
 // list refuses the draft. The same list runs again in scripts/library_publish.py before a new piece is written.
-export const ALLOWED_TAGS = ["main", "div", "section", "h1", "h2", "h3", "h4", "p", "ol", "ul", "li", "a", "strong", "em", "span", "br", "b", "i"];
-const VOID = { br: true };
-const NAMED = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", colon: ":", tab: "\t", newline: "\n", sol: "/", lpar: "(", rpar: ")", period: "." };
+// The quiz (Sam, 2026-12-13) adds fieldset, legend, label, a radio input, details and summary: each question a fieldset
+// with its legend, its choices radio buttons inside their labels, and its answer in a details a reader opens. No form,
+// no script: nothing is sent anywhere, and the page needs nothing outside itself.
+export const ALLOWED_TAGS = ["main", "div", "section", "h1", "h2", "h3", "h4", "p", "ol", "ul", "li", "a", "strong", "em", "span", "br", "b", "i",
+  "fieldset", "legend", "label", "input", "details", "summary"];
+const VOID = { br: true, input: true };
+const NAMED = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", colon: ":", tab: "\t", newline: "\n", sol: "/", lpar: "(", rpar: ")", period: ".",
+  nbsp: "\u00a0", rsquo: "\u2019", lsquo: "\u2018", rdquo: "\u201d", ldquo: "\u201c", ndash: "\u2013", mdash: "\u2014", hellip: "\u2026", middot: "\u00b7" };
 export function decodeEntities(v) {
   return String(v).replace(/&(#x[0-9a-f]+|#[0-9]+|[a-z]+);?/gi, (m, e) => {
     if (e[0] === "#") { const n = e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10); return isFinite(n) ? String.fromCodePoint(n) : ""; }
@@ -71,6 +79,8 @@ function attrProblems(tag, attrs) {
     else if (name === "href" && tag === "a") { if (!/^(https:\/\/|mailto:)/i.test(plain)) out.push("a link that is not https: or mailto:"); }
     else if (name === "target" && tag === "a") { if (val !== "_blank") out.push("a target other than _blank"); }
     else if (name === "rel" && tag === "a") { if (!/^[a-z ]+$/.test(val)) out.push("an odd rel"); }
+    else if (name === "type" && tag === "input") { if (val !== "radio") out.push("an input that is not a radio button"); }
+    else if ((name === "name" || name === "value") && tag === "input") { if (!/^[A-Za-z0-9_-]{1,40}$/.test(val)) out.push("an odd input " + name); }
     else out.push("the attribute " + name + " on <" + tag + ">");
   }
   return out;
@@ -100,6 +110,7 @@ export function mainProblems(main) {
       continue;
     }
     attrProblems(name, t[3]).forEach((p) => out.push(p));
+    if (name === "input" && !/\stype="radio"/.test(t[3])) out.push("an input that is not a radio button");
     if (!VOID[name] && !/\/\s*$/.test(t[3])) stack.push(name);
   }
   if (stack.length) out.push("tags left open");
@@ -148,6 +159,86 @@ export function buildNewPage(starter, slug, ans) {
   return { html };
 }
 
+// ── No Ask Sierra in a draft (Sam, 2026-12-13) ─────────────────────────────────────────────────────────────────
+// COBI shows its own Ask Sierra button while a draft is open, so the chip a draft inherits from the starter (or from
+// the public page it revises) doubled it. A draft carries no chip and no chip look; scripts/library_publish.py puts
+// exactly one back (scripts/library_page.py with_sierra) when the page is published.
+const SIERRA_NOTE = /[ \t]*<!-- Ask Sierra:[\s\S]*?-->[ \t]*\n?/g;
+const SIERRA_SCRIPT = /[ \t]*<script\b[^>]*\bsrc="[^"]*sierra\/sidebar\.js(?:\?v=[0-9a-f]+)?"[^>]*>\s*<\/script>[ \t]*\n?/gi;
+const SIERRA_LOOK = /<style>:root\{--sierra-bar-bg:[\s\S]*?<\/style>\n?/g;
+export function withoutSierra(html) {
+  return String(html || "").replace(SIERRA_NOTE, "").replace(SIERRA_SCRIPT, "").replace(SIERRA_LOOK, "");
+}
+
+// ── The request's two choices (Sam, 2026-12-13) ───────────────────────────────────────────────────────────────
+// "Include a quiz": a short Take a Quiz section at the end, drawn from the page. "Keep the document's words as
+// written" ("sometimes we don't want to change the language of a doc, for contracts, regulations, memos, etc."): the
+// document's words stay exactly; only headings, the contents list and accessibility fixes are added. The card sends
+// either as a request flag (quiz, as_written) on every step; the stored regen keeps them, so a redraft keeps them
+// with no flag sent. A flag the card sends wins over the stored one. The brief's own "stay as written" wording turns
+// as_written on too, as it always has.
+const AS_WRITTEN_WORDS = /\b(stays?|kept|keep|left|remains?)\b[^.\n]{0,40}\b(as written|verbatim|word for word|unchanged)\b|\bverbatim\b|\bword for word\b/i;
+export function requestFlags(body, g, ...texts) {
+  const pick = (k) => (typeof (body && body[k]) === "boolean" ? body[k] : !!(g && g[k] === true));
+  const said = texts.some((t) => AS_WRITTEN_WORDS.test(String(t || "")));
+  return { quiz: pick("quiz"), as_written: pick("as_written") || said };
+}
+
+export const QUIZ_ID = "h-take-a-quiz";
+export const QUIZ_HEADING = "Take a Quiz";
+export const AS_WRITTEN_RULE = `
+- KEEP THE DOCUMENT'S WORDS AS WRITTEN. The request asks for it: the page carries the document's own words exactly, every sentence, in its order, with nothing reworded, shortened, summarized, merged or dropped. You may add only: a real h2 or h3 heading for each of the document's own sections (in the document's own words where it has them), the structure that makes the page accessible (lists, paragraphs, labels, alt text), and, when the request asks for one, the quiz as its own section after the document. A fix the document's words seem to need is named in the summary, never made.`;
+export const QUIZ_RULE = `
+- INCLUDE A QUIZ. The request asks for one: the page ends with a section headed "${QUIZ_HEADING}" (id ${QUIZ_ID}), the last section of the body, drawn only from what the page says. It counts against Sierra's reading budget like any section.`;
+export const QUIZ_MARKUP = `
+The quiz section, exactly in this pattern:
+<section aria-labelledby="${QUIZ_ID}"><h2 id="${QUIZ_ID}">${QUIZ_HEADING}</h2><p>One plain sentence inviting the reader to check what they learned.</p>
+<fieldset class="card"><legend>1. The question, in a full sentence?</legend>
+<label><input type="radio" name="q1" value="a"> A choice</label>
+<label><input type="radio" name="q1" value="b"> Another choice</label>
+<label><input type="radio" name="q1" value="c"> A third choice</label>
+<details><summary>Show the answer</summary><p>The answer, named in words, and one or two sentences that explain why, from the page.</p></details>
+</fieldset>
+... about five questions in all (three to seven), each its own fieldset, names q1, q2 and on.
+</section>
+Rules for it: every question and answer comes from the page itself, never a fact the page does not state; one right choice per question; plain words; no glyph marks the answer; the explanation says which choice is right in words. Beside the tags listed above, the quiz alone may use fieldset, legend, label, input, details and summary, with type="radio", name and value on the input and no other attribute; no script, no form.`;
+// The rules a step's prompt adds for the request's flags.
+export function flagRules(flags) {
+  return (flags && flags.as_written ? AS_WRITTEN_RULE : "") + (flags && flags.quiz ? QUIZ_RULE + "\n" + QUIZ_MARKUP : "");
+}
+
+// The rules each step of a drafted-in-parts piece adds. The plan never plans the quiz (withQuizSection adds it last); a
+// section of the document keeps its words; the quiz section alone gets the quiz's rules and pattern.
+export function planRules(flags) {
+  return (flags && flags.as_written ? AS_WRITTEN_RULE : "") +
+    (flags && flags.quiz ? '\n- The request asks for a quiz. COBI adds a section headed "' + QUIZ_HEADING + '" after the sections you plan; plan none yourself.' : "");
+}
+export function partRules(flags, quizPart) {
+  if (quizPart) return QUIZ_RULE + "\n" + QUIZ_MARKUP + "\nThis section is the quiz: write it, drawn from the page's other sections.";
+  return flags && flags.as_written ? AS_WRITTEN_RULE : "";
+}
+
+// The plan with the quiz as its last section: any quiz section the model planned is dropped, so there is one, last.
+export function withQuizSection(plan) {
+  const secs = plan.sections.filter((x) => x.id !== QUIZ_ID && !/^take a quiz$/i.test(x.heading)).slice(0, MAX_SECTIONS);
+  secs.push({ id: QUIZ_ID, heading: QUIZ_HEADING, covers: "About five questions, each with three or four choices and its answer explained, drawn only from what the sections above say." });
+  return { ...plan, sections: secs };
+}
+
+// What a quiz section lacks; [] when it is sound.
+export function quizProblems(html) {
+  const h = String(html || ""), out = [];
+  if (!new RegExp('<h2 id="' + QUIZ_ID + '">' + QUIZ_HEADING + "</h2>").test(h)) out.push('its heading is not "' + QUIZ_HEADING + '"');
+  const qs = h.match(/<fieldset\b[\s\S]*?<\/fieldset>/g) || [];
+  if (qs.length < 3 || qs.length > 7) out.push(qs.length + " questions, not three to seven");
+  qs.forEach((q, k) => {
+    if (!/<legend>[\s\S]+?<\/legend>/.test(q)) out.push("question " + (k + 1) + " has no legend");
+    if ((q.match(/<label>\s*<input\b[^>]*\btype="radio"/g) || []).length < 2) out.push("question " + (k + 1) + " has fewer than two choices inside their labels");
+    if (!/<details><summary>Show the answer<\/summary>[\s\S]+?<\/details>/.test(q)) out.push("question " + (k + 1) + " has no answer to open");
+  });
+  return out.slice(0, 6);
+}
+
 // ── A new piece drafted a part at a time (Sam, 2026-12-10: "i want short or long pieces to draft whole, so as long as
 // we have the progress bar showing how long it might take") ─────────────────────────────────────────────────────
 // One model answer stops at its output limit, and one call to this function must answer inside the edge window, so a
@@ -172,7 +263,8 @@ export function checkPlan(o) {
   if (!/^<div class="hero">[\s\S]*<\/div>$/.test(hero)) return { error: 'The plan has no hero (<div class="hero">).' };
   const secs = Array.isArray(o.sections) ? o.sections : [];
   if (!secs.length) return { error: "The plan has no sections." };
-  if (secs.length > MAX_SECTIONS) return { error: "The plan has more than " + MAX_SECTIONS + " sections." };
+  const quizLast = secs.length && secs[secs.length - 1] && secs[secs.length - 1].id === QUIZ_ID;
+  if (secs.length > MAX_SECTIONS + (quizLast ? 1 : 0)) return { error: "The plan has more than " + MAX_SECTIONS + " sections." };
   const seen = {}, sections = [];
   for (const x of secs) {
     const id = String((x && x.id) || "").trim(), heading = String((x && x.heading) || "").trim().slice(0, 200);

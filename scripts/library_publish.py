@@ -138,8 +138,10 @@ def source_behind(record, draft):
 
 # The second gate on a new piece's page (COBIx on #3077): the drafter's allowlist (new_page.mjs mainProblems), run
 # again on the stored draft before --write, so a draft altered after the drafter checked it is still refused. Pure.
+# The quiz (Sam, 2026-12-13) adds fieldset, legend, label, a radio input, details and summary (new_page.mjs).
 ALLOWED_TAGS = {"main", "div", "section", "h1", "h2", "h3", "h4", "p", "ol", "ul", "li", "a", "strong", "em", "span",
-                "br", "b", "i"}
+                "br", "b", "i", "fieldset", "legend", "label", "input", "details", "summary"}
+VOID_TAGS = {"br", "input"}
 _TAG = re.compile(r"^<(/?)([a-z][a-z0-9]*)((?:\s[^<>]*)?)>$")
 _ATTR = re.compile(r'\s+([a-zA-Z][a-zA-Z0-9-]*)\s*=\s*"([^"<>]*)"')
 
@@ -199,9 +201,17 @@ def main_problems(page):
             elif an == "rel" and name == "a":
                 if not re.match(r"^[a-z ]+$", av):
                     out.append("an odd rel")
+            elif an == "type" and name == "input":
+                if av != "radio":
+                    out.append("an input that is not a radio button")
+            elif an in ("name", "value") and name == "input":
+                if not re.match(r"^[A-Za-z0-9_-]{1,40}$", av):
+                    out.append("an odd input %s" % an)
             else:
                 out.append("the attribute %s" % an)
-        if name != "br" and not attrs.rstrip().endswith("/"):
+        if name == "input" and not re.search(r'\stype="radio"', attrs):
+            out.append("an input that is not a radio button")
+        if name not in VOID_TAGS and not attrs.rstrip().endswith("/"):
             stack.append(name)
     if stack:
         out.append("tags left open")
@@ -499,7 +509,10 @@ def write_phase(today):
         # The new page carries Not yet certified until its own check passes (#3560 part 2): a footer copied from the
         # page it replaces never speaks for it. scripts/library_check.py writes the line from the check record.
         import library_check as lc
-        page.write_text(lc.stamp(d["html"], lc.footer_block(None, lc.DEFAULT_SETTINGS)), encoding="utf-8")
+        import library_page as lp
+        # A draft carries no Ask Sierra chip (COBI shows its own beside a draft; Sam, 2026-12-13): the published page
+        # gets exactly one, and its look, here, after the checks above ran on the draft as stored.
+        page.write_text(lc.stamp(lp.with_sierra(d["html"]), lc.footer_block(None, lc.DEFAULT_SETTINGS)), encoding="utf-8")
         for name, data in sorted(files.items()):
             out = page.parent / name
             out.parent.mkdir(parents=True, exist_ok=True)

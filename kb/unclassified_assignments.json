@@ -1,8 +1,8 @@
 {
   "_about": "CER unclassified-triage assignments synced from Supabase kb_curation (_UNCLASSIFIED::<raw_title> namespace). Each entry assigns a raw MAP exhibit title a unified credential title (+ optional issuer). RECORDED here for durability/review; the fold into kb/unified_titles.json + kb/credentials.json is PR-3 (dry-run-first, since it mutates the curated credential KB).",
   "_synced_from": "Supabase project hvuwhnbuahrtptokpqfh, table public.kb_curation",
-  "_synced_at": "2026-12-13T01:15:19Z",
-  "count": 3300,
+  "_synced_at": "2026-12-14T00:59:48Z",
+  "count": 3354,
   "assignments": {
     "1st Receiver Ops & Decon": {
       "issuing_agency": "",
@@ -9570,11 +9570,179 @@
       "reviewed_at": "2026-12-12T23:27:59.198427+00:00",
       "unified_title": "Refrigeration System Efficiency Factors"
     },
+    "Credit by Exam - Refrigeration System Principles And Practices": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Refrigeration System Principles and Practices"
+    },
+    "Credit by Exam - Renewable Energy Systems": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Renewable Energy Systems"
+    },
+    "Credit by Exam - Report Writing For Public Works": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Report Writing for Public Works"
+    },
+    "Credit by Exam - Residential Exterior Finish": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Residential Exterior Finish"
+    },
+    "Credit by Exam - Residential Interior Finish": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Residential Interior Finish"
+    },
+    "Credit by Exam - Resistive Circuit Electrical Fundamentals": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Resistive Circuit Electrical Fundamentals"
+    },
+    "Credit by Exam - Servicing Of Plumbing Fixtures And Appliances": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Servicing of Plumbing Fixtures and Appliances"
+    },
+    "Credit by Exam - Small Wind Energy Systems Principles And Practices": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Small Wind Energy Systems Principles and Practices"
+    },
+    "Credit by Exam - Solar Energy Installation & Maintenance Principles And Practices": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Solar Energy Installation and Maintenance Principles and Practices"
+    },
+    "Credit by Exam - Solar Water & Pool Heating System Practices": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Solar Water and Pool Heating System Practices"
+    },
+    "Credit by Exam - Solar Water & Pool Heating System Principles": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Solar Water and Pool Heating System Principles"
+    },
+    "Credit by Exam - Solid Waste Facilities": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Solid Waste Facilities"
+    },
+    "Credit by Exam - Steam Plant Operation I": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Steam Plant Operation 1"
+    },
+    "Credit by Exam - Steam Plant Operation II": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Steam Plant Operation 2"
+    },
+    "Credit by Exam - Street Maintenance I": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Street Maintenance 1"
+    },
+    "Credit by Exam - Street Maintenance II": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Street Maintenance 2"
+    },
+    "Credit by Exam - Street Maintenance III": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Street Maintenance 3"
+    },
+    "Credit by Exam - Street Maintenance Technology": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Street Maintenance Technology"
+    },
+    "Credit by Exam - Survey Of Street Services": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Survey of Street Services"
+    },
+    "Credit by Exam - Sustainable Lighting Principles & Practices": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Sustainable Lighting Principles and Practices"
+    },
+    "Credit by Exam - Technical Aspects Of Refrigeration System Components": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Technical Aspects of Refrigeration System Components"
+    },
+    "Credit by Exam - Tungsten Arc Welding I": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Tungsten Arc Welding 1"
+    },
     "Credit by Exam - WATER 140": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-07-07T20:44:36.394656+00:00",
       "unified_title": "Water Distribution Operator I"
+    },
+    "Credit by Exam - Waste Reduction And Recycling": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Waste Reduction and Recycling"
+    },
+    "Credit by Exam - Wastewater Operations I": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Wastewater Operations 1"
+    },
+    "Credit by Exam - Wastewater Operations II": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Wastewater Operations 2"
+    },
+    "Credit by Exam - Wastewater Operations III": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Wastewater Operations 3"
+    },
+    "Credit by Exam - Wastewater Operations V": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Wastewater Operations 5"
+    },
+    "Credit by Exam - Wastewater Operations Vi": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Wastewater Operations 6"
     },
     "Credit by Exam - Wastewater Treatment and Disposal I (WATER 160)": {
       "issuing_agency": "California Community Colleges",
@@ -9604,6 +9772,12 @@
       "unified_title": "Water Distribution Operator 2",
       "supersedes": "Water Distribution Operator II"
     },
+    "Credit by Exam - Water Purification I (Potable Water)": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Water Purification 1 (Potable Water)"
+    },
     "Credit by Exam - Water Treatment Plant Operation Processes I (WATER 150)": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "slee@cccco.edu",
@@ -9623,6 +9797,42 @@
       "reviewed_by": "cer-procedure-course-identity@bot",
       "reviewed_at": "2026-11-05T15:54:01.971023+00:00",
       "unified_title": "Waterworks Mathematics"
+    },
+    "Credit by Exam - Weatherization - Practical Energy Efficiency Techniques": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Weatherization: Practical Energy Efficiency Techniques"
+    },
+    "Credit by Exam - Welding & Related Technical Information": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Welding and Related Technical Information"
+    },
+    "Credit by Exam - Welding Laboratory - Gas & Electric": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Welding Laboratory: Gas and Electric"
+    },
+    "Credit by Exam - Welding Related Technical Instruction III": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Welding Related Technical Instruction 3"
+    },
+    "Credit by Exam - Welding Related Technical Instruction IV": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Welding Related Technical Instruction 4"
+    },
+    "Credit by Exam - Working Drawings And Layout I": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Working Drawings and Layout 1"
     },
     "Credit by Exam ACCTG 022 Payroll Accounting": {
       "issuing_agency": "California Community Colleges",
@@ -12217,6 +12427,120 @@
       "reviewed_by": "cer-procedure-course-identity@bot",
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
       "unified_title": "Introduction to Hospitality Management"
+    },
+    "HS Credit by Exam - An Introduction to Microsoft Excel": {
+      "issuing_agency": "Local High School",
+      "reviewed_by": "cer-procedure-high-school-rop@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "MS Excel I"
+    },
+    "HS Credit by Exam - Cardiopulmonary Resuscitation": {
+      "issuing_agency": "Local High School",
+      "reviewed_by": "cer-procedure-high-school-rop@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Cardiopulmonary Resuscitation for Healthcare Providers"
+    },
+    "HS Credit by Exam - Digital Video Production 1": {
+      "issuing_agency": "Local High School",
+      "reviewed_by": "cer-procedure-high-school-rop@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Digital Video Production 1"
+    },
+    "HS Credit by Exam - Health Occupations Bootcamp": {
+      "issuing_agency": "Local High School",
+      "reviewed_by": "cer-procedure-high-school-rop@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Computers in Health Occupations"
+    },
+    "HS Credit by Exam - Health and Lifestyle": {
+      "issuing_agency": "Local High School",
+      "reviewed_by": "cer-procedure-high-school-rop@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Personal Health and Life Style"
+    },
+    "HS Credit by Exam - Introduction to Computer Science & Technology": {
+      "issuing_agency": "Local High School",
+      "reviewed_by": "cer-procedure-high-school-rop@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Introduction to Computer Science and Technology"
+    },
+    "HS Credit by Exam - Introduction to Microsoft Powerpoint": {
+      "issuing_agency": "Local High School",
+      "reviewed_by": "cer-procedure-high-school-rop@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "MS PowerPoint I"
+    },
+    "HS Credit by Exam - Introduction to the Hospitality Industry": {
+      "issuing_agency": "Local High School",
+      "reviewed_by": "cer-procedure-high-school-rop@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Introduction to Hospitality Management"
+    },
+    "HS Credit by Exam - Math for Health Occupations": {
+      "issuing_agency": "Local High School",
+      "reviewed_by": "cer-procedure-high-school-rop@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Computers in Health Occupations"
+    },
+    "HS Credit by Exam - Medical Terminology": {
+      "issuing_agency": "Local High School",
+      "reviewed_by": "cer-procedure-high-school-rop@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Medical Terminology"
+    },
+    "HS Credit by Exam - Nursing Assistant Clinical Experience": {
+      "issuing_agency": "Local High School",
+      "reviewed_by": "cer-procedure-high-school-rop@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Nursing Assistant Clinical Experience"
+    },
+    "HS Credit by Exam - Nursing Assistant Fundamentals": {
+      "issuing_agency": "Local High School",
+      "reviewed_by": "cer-procedure-high-school-rop@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Nursing Assistant Fundamentals"
+    },
+    "HS Credit by Exam - Nursing Assistant Fundamentals Laboratory": {
+      "issuing_agency": "Local High School",
+      "reviewed_by": "cer-procedure-high-school-rop@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Nursing Assistant Fundamentals Laboratory"
+    },
+    "HS Credit by Exam - Quickbooks Desktop Software": {
+      "issuing_agency": "Local High School",
+      "reviewed_by": "cer-procedure-high-school-rop@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "QuickBooks 2"
+    },
+    "HS Credit by Exam - Routing and Switching Essentials (Cisco": {
+      "issuing_agency": "Local High School",
+      "reviewed_by": "cer-procedure-high-school-rop@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Switching, Routing and Wireless Essentials"
+    },
+    "HS Credit by Exam - Sales and Marketing in the Hospitality Industry": {
+      "issuing_agency": "Local High School",
+      "reviewed_by": "cer-procedure-high-school-rop@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Sales and Marketing in the Hospitality Industry"
+    },
+    "HS Credit by Exam - Small Business Accounting": {
+      "issuing_agency": "Local High School",
+      "reviewed_by": "cer-procedure-high-school-rop@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Accounting for Small Business"
+    },
+    "HS Credit by Exam - Small Business Startup and Management": {
+      "issuing_agency": "Local High School",
+      "reviewed_by": "cer-procedure-high-school-rop@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Small Business Start Up and Management"
+    },
+    "HS Credit by Exam - Software Development with JAVA": {
+      "issuing_agency": "Local High School",
+      "reviewed_by": "cer-procedure-high-school-rop@bot",
+      "reviewed_at": "2026-12-13T23:13:29.367457+00:00",
+      "unified_title": "Software Development With Java"
     },
     "HVAC 50: Principles of HVAC": {
       "issuing_agency": "California Community Colleges",
