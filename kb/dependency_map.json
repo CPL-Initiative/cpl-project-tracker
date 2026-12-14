@@ -4,10 +4,10 @@
   "supabase_tables": 512,
   "rpcs": 74,
   "edge_functions": 16,
-  "file_datasets": 1691,
+  "file_datasets": 1705,
   "external_services": 214,
-  "consumers": 837,
-  "workflows": 85,
+  "consumers": 842,
+  "workflows": 86,
   "data_js_files": 71,
   "tabs": 42
  },
@@ -342,6 +342,13 @@
      "line": 301
     },
     {
+     "id": "script:kb/_fetch_program_course_files.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "url",
+     "line": 202
+    },
+    {
      "id": "script:kb/_laccd_elumen_read.py",
      "kind": "script",
      "direction": "read",
@@ -587,7 +594,7 @@
      "kind": "edgefn",
      "direction": "read",
      "how": "url",
-     "line": 7926
+     "line": 7929
     },
     {
      "id": "edgefn:cpl-news-harvest",
@@ -601,7 +608,7 @@
      "kind": "edgefn",
      "direction": "read",
      "how": "url",
-     "line": 226
+     "line": 236
     },
     {
      "id": "edgefn:slide-script-draft",
@@ -1081,7 +1088,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 3813
+     "line": 3818
     },
     {
      "id": "module:commons_subjects.js",
@@ -1375,7 +1382,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1411
+     "line": 1416
     },
     {
      "id": "module:comms.js",
@@ -1451,6 +1458,13 @@
      "direction": "read",
      "how": "url",
      "line": 24
+    },
+    {
+     "id": "module:scripts/cobi_snapshot.js",
+     "kind": "module",
+     "direction": "read",
+     "how": "url",
+     "line": 25
     },
     {
      "id": "module:scripts/funding_sierra_note.js",
@@ -1583,7 +1597,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 39
+     "line": 48
     },
     {
      "id": "script:veteran-sprint-map/build_selfcontained.py",
@@ -2085,7 +2099,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 118
+     "line": 129
     }
    ],
    "main_committers": []
@@ -2411,7 +2425,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 420
+     "line": 422
     },
     {
      "id": "workflow:history-rewrite.yml",
@@ -3441,7 +3455,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 3290,
+     "line": 3541,
      "tabs": [
       "library"
      ]
@@ -4963,7 +4977,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 869
+     "line": 874
     },
     {
      "id": "module:cpl_pathways.js",
@@ -5139,7 +5153,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 151
+     "line": 219
     }
    ],
    "main_committers": []
@@ -7714,7 +7728,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 4742,
+     "line": 5011,
      "tabs": [
       "library"
      ]
@@ -7876,7 +7890,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2331
+     "line": 2336
     },
     {
      "id": "module:csr_local_subjects.js",
@@ -10068,7 +10082,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 1281,
+     "line": 1287,
      "tabs": [
       "cpl-stories"
      ]
@@ -10752,18 +10766,32 @@
      "line": 30
     },
     {
+     "id": "script:scripts/library_a11y_line.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 49
+    },
+    {
+     "id": "script:scripts/library_a11y_line.py",
+     "kind": "script",
+     "direction": "write",
+     "how": "literal",
+     "line": 69
+    },
+    {
      "id": "script:scripts/library_page.py",
      "kind": "script",
      "direction": "write",
      "how": "literal",
-     "line": 107
+     "line": 134
     },
     {
      "id": "script:scripts/library_publish.py",
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 423
+     "line": 504
     },
     {
      "id": "script:scripts/ui_pass.py",
@@ -10903,7 +10931,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 3908,
+     "line": 4159,
      "tabs": [
       "library"
      ]
@@ -10919,7 +10947,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 3283,
+     "line": 3534,
      "tabs": [
       "library"
      ]
@@ -12669,6 +12697,19 @@
    "consumers": [
     {
      "id": "workflow:discover-map-datasets.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/_program_course_file_sample_compare.py": {
+   "consumers": [
+    {
+     "id": "workflow:program-course-fetch.yml",
      "kind": "workflow",
      "direction": "run",
      "how": "yaml",
@@ -22493,6 +22534,19 @@
     "workflow:library-publish.yml"
    ]
   },
+  "file:kb/receipts/library_publish/removed": {
+   "consumers": [],
+   "producers": [
+    {
+     "by": "workflow:library-publish.yml",
+     "how": "commit-to-main"
+    }
+   ],
+   "served": false,
+   "main_committers": [
+    "workflow:library-publish.yml"
+   ]
+  },
   "file:kb/receipts/migration_s652_honors_two_row_delete_43607926526.json": {
    "consumers": [
     {
@@ -23321,6 +23375,19 @@
    ],
    "served": false,
    "main_committers": []
+  },
+  "file:kb/receipts/stories_sync": {
+   "consumers": [],
+   "producers": [
+    {
+     "by": "workflow:stories-sync.yml",
+     "how": "commit-to-main"
+    }
+   ],
+   "served": false,
+   "main_committers": [
+    "workflow:stories-sync.yml"
+   ]
   },
   "file:kb/receipts/story_logos": {
    "consumers": [],
@@ -24693,7 +24760,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1276
+     "line": 1281
     }
    ],
    "served": false,
@@ -24706,7 +24773,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1277
+     "line": 1282
     }
    ],
    "served": false,
@@ -24746,6 +24813,19 @@
      "direction": "read",
      "how": "literal",
      "line": 844
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/reference/exhibits_production_2026-12-13/nosubj_rulings.csv": {
+   "consumers": [
+    {
+     "id": "script:kb/_exhibit_common_subjects_load.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 1479
     }
    ],
    "served": false,
@@ -26485,11 +26565,18 @@
      "line": 51
     },
     {
+     "id": "script:scripts/programs_ready_to_read.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 21
+    },
+    {
      "id": "script:scripts/queue_status.py",
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 389
+     "line": 395
     }
    ],
    "producers": [
@@ -29121,6 +29208,19 @@
    "served": true,
    "main_committers": []
   },
+  "file:library/cpl-innovation-showcase": {
+   "consumers": [],
+   "producers": [
+    {
+     "by": "workflow:stories-sync.yml",
+     "how": "commit-to-main"
+    }
+   ],
+   "served": false,
+   "main_committers": [
+    "workflow:stories-sync.yml"
+   ]
+  },
   "file:library/cpl-innovation-showcase/index.html": {
    "consumers": [],
    "producers": [
@@ -29157,6 +29257,19 @@
    ],
    "served": true,
    "main_committers": []
+  },
+  "file:library/my-cpl-story": {
+   "consumers": [],
+   "producers": [
+    {
+     "by": "workflow:stories-sync.yml",
+     "how": "commit-to-main"
+    }
+   ],
+   "served": false,
+   "main_committers": [
+    "workflow:stories-sync.yml"
+   ]
   },
   "file:library/my-cpl-story/index.html": {
    "consumers": [],
@@ -29218,7 +29331,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 3524,
+     "line": 3775,
      "tabs": [
       "library"
      ]
@@ -29234,7 +29347,7 @@
      "kind": "workflow",
      "direction": "read",
      "how": "yaml",
-     "line": 182
+     "line": 186
     }
    ],
    "served": false,
@@ -30959,7 +31072,7 @@
      "kind": "workflow",
      "direction": "read",
      "how": "yaml",
-     "line": 74
+     "line": 70
     }
    ],
    "served": false,
@@ -31379,7 +31492,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 411
+     "line": 413
     }
    ],
    "served": false,
@@ -31445,6 +31558,19 @@
      "direction": "run",
      "how": "yaml",
      "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:scripts/cobi_snapshot_views.json": {
+   "consumers": [
+    {
+     "id": "module:scripts/cobi_snapshot.js",
+     "kind": "module",
+     "direction": "read",
+     "how": "literal",
+     "line": 200
     }
    ],
    "served": false,
@@ -31640,10 +31766,32 @@
      "direction": "read",
      "how": "literal",
      "line": 103
+    },
+    {
+     "id": "script:scripts/stories_sync.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 46
+    },
+    {
+     "id": "script:scripts/stories_sync.py",
+     "kind": "script",
+     "direction": "write",
+     "how": "literal",
+     "line": 46
+    }
+   ],
+   "producers": [
+    {
+     "by": "workflow:stories-sync.yml",
+     "how": "commit-to-main"
     }
    ],
    "served": false,
-   "main_committers": []
+   "main_committers": [
+    "workflow:stories-sync.yml"
+   ]
   },
   "file:scripts/innovation_showcase/stories_template.html": {
    "consumers": [
@@ -31652,7 +31800,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 113
+     "line": 116
     }
    ],
    "served": false,
@@ -31823,7 +31971,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 411
+     "line": 413
     }
    ],
    "served": false,
@@ -32026,10 +32174,36 @@
    "served": false,
    "main_committers": []
   },
+  "file:scripts/report.txt": {
+   "consumers": [
+    {
+     "id": "module:scripts/cobi_snapshot.js",
+     "kind": "module",
+     "direction": "write",
+     "how": "literal",
+     "line": 254
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:scripts/stamp_asset_versions.py": {
    "consumers": [
     {
      "id": "workflow:pages.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:scripts/stories_sync.py": {
+   "consumers": [
+    {
+     "id": "workflow:stories-sync.yml",
      "kind": "workflow",
      "direction": "run",
      "how": "yaml",
@@ -32187,7 +32361,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 6558,
+     "line": 6970,
      "tabs": [
       "library"
      ]
@@ -32249,7 +32423,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 201
+     "line": 204
     },
     {
      "id": "page:library/college-collections-plan/index.html",
@@ -32305,7 +32479,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 1285
+     "line": 1288
     },
     {
      "id": "page:library/ell-iet-cpl-starting-points/index.html",
@@ -35214,6 +35388,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/exhibit_subject_nosubj13_load_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/exhibits_review_build_test.py": {
    "consumers": [
     {
@@ -36012,6 +36199,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/library_team_only_lock_sql_proof.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/lints_docs_only_skip_test.py": {
    "consumers": [
     {
@@ -36788,6 +36988,19 @@
    "main_committers": []
   },
   "file:tests/program_confidence_confirm_s758_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/program_course_file_sample_compare_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -39114,6 +39327,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/programs_ready_to_read_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/queue_lock_test.py": {
    "consumers": [
     {
@@ -39695,6 +39921,19 @@
    "main_committers": []
   },
   "file:tests/stop_hook_git_check_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/stories_sync_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -42329,7 +42568,7 @@
      "kind": "edgefn",
      "direction": "call",
      "how": "literal",
-     "line": 6801
+     "line": 6804
     },
     {
      "id": "module:admin.js",
@@ -42899,7 +43138,7 @@
      "kind": "edgefn",
      "direction": "call",
      "how": "literal",
-     "line": 7469
+     "line": 7472
     }
    ],
    "main_committers": []
@@ -43288,6 +43527,13 @@
   },
   "storage:cpl-library": {
    "consumers": [
+    {
+     "id": "script:scripts/stories_sync.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 218
+    },
     {
      "id": "script:scripts/story_logos_file.py",
      "kind": "script",
@@ -48607,7 +48853,7 @@
      "kind": "edgefn",
      "direction": "write",
      "how": "literal",
-     "line": 8199
+     "line": 8202
     },
     {
      "id": "module:sierra_training.js",
@@ -53121,7 +53367,7 @@
      "kind": "edgefn",
      "direction": "read",
      "how": "literal",
-     "line": 6991
+     "line": 6994
     }
    ],
    "main_committers": []
@@ -53145,7 +53391,7 @@
      "kind": "edgefn",
      "direction": "read",
      "how": "literal",
-     "line": 7055
+     "line": 7058
     },
     {
      "id": "module:college_briefing.js",
@@ -53549,7 +53795,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 2375,
+     "line": 1402,
      "tabs": [
       "library"
      ]
@@ -53559,7 +53805,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 413
+     "line": 591
     }
    ],
    "main_committers": []
@@ -53626,7 +53872,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 2134,
+     "line": 2336,
      "tabs": [
       "library"
      ]
@@ -53799,6 +54045,13 @@
      "tabs": [
       "cpl-stories"
      ]
+    },
+    {
+     "id": "script:scripts/stories_sync.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 209
     }
    ],
    "main_committers": []
@@ -54030,7 +54283,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 3463
+     "line": 3468
     },
     {
      "id": "module:cr_reference.js",
@@ -66644,7 +66897,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1527
+     "line": 1532
     },
     {
      "id": "module:commons_subjects.js",
@@ -66949,7 +67202,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 318
+     "line": 349
     },
     {
      "id": "script:kb/_family_tag_apply.py",
@@ -78572,7 +78825,7 @@
      "kind": "edgefn",
      "direction": "read",
      "how": "literal",
-     "line": 7140
+     "line": 7143
     },
     {
      "id": "module:sierra_training.js",
@@ -91778,12 +92031,15 @@
     "tests/exhibit_subject_dec7_load_test.py",
     "tests/exhibit_fold_sets_test.py",
     "tests/exhibit_subject_emsmpl_load_test.py",
+    "tests/exhibit_subject_nosubj13_load_test.py",
     "tests/queue_lock_test.py",
     "tests/daily_scrape_fails_loudly_test.py",
     "tests/supabase_table_grants_test.py",
     "tests/cpl_stories_schema_test.py",
+    "tests/stories_sync_test.py",
     "tests/library_publishing_sql_proof.py",
     "tests/library_replace_sql_proof.py",
+    "tests/library_team_only_lock_sql_proof.py",
     "tests/sierra_chat_quota_sql_proof.py",
     "tests/sierra_redaction_backfill_sql_proof.py",
     "tests/cpl_funding_nc_transition_sql_proof.py",
@@ -92034,6 +92290,7 @@
     "tests/reader_page_checks_recall_test.py",
     "tests/program_reread_keep_better_test.py",
     "tests/harvest_no_closed_list_diagnosis_test.py",
+    "tests/program_course_file_sample_compare_test.py",
     "tests/harvest_ncl_lookup_census_test.py",
     "tests/program_requirements_seven_falses_s758_test.py",
     "tests/program_requirements_dated_reads_test.py",
@@ -92243,6 +92500,7 @@
     "tests/elumen_campus_prefix_test.py",
     "tests/course_outcomes_objectives_standing_test.py",
     "tests/next_slo_colleges_test.py",
+    "tests/programs_ready_to_read_test.py",
     "tests/cor_route_templates_test.py",
     "tests/collect_hunts_test.py",
     "tests/area_hunt_seeds_totals_test.py",
@@ -92359,6 +92617,7 @@
     "library/*/index.html",
     "kb/receipts/library_publish/",
     "library/*/img/",
+    "kb/receipts/library_publish/removed/",
     "library/**/index.html",
     "kb/receipts/library_checks/",
     "library/**/accessibility/",
@@ -92568,6 +92827,7 @@
    "scripts": [
     "scripts/install_browser.sh",
     "kb/_fetch_program_course_files.py",
+    "kb/_program_course_file_sample_compare.py",
     "kb/_build_program_course_graph.py"
    ],
    "adds": [
@@ -92841,6 +93101,23 @@
    ],
    "adds": [],
    "push": null,
+   "deploys": [],
+   "chain": [],
+   "urls": []
+  },
+  "stories-sync.yml": {
+   "name": "Stories sync",
+   "crons": [],
+   "scripts": [
+    "scripts/stories_sync.py"
+   ],
+   "adds": [
+    "scripts/innovation_showcase/stories.json",
+    "library/my-cpl-story/",
+    "library/cpl-innovation-showcase/",
+    "kb/receipts/stories_sync/"
+   ],
+   "push": "main",
    "deploys": [],
    "chain": [],
    "urls": []
@@ -93329,6 +93606,7 @@
   "kb/reference/exhibits_production_2026-12-05",
   "kb/reference/exhibits_production_2026-12-06",
   "kb/reference/exhibits_production_2026-12-07",
+  "kb/reference/exhibits_production_2026-12-13",
   "kb/reference/feed_population_units_rounded_history.json",
   "kb/reference/industry_cer_join_check.json",
   "kb/reference/issuer_key_merges.json",
