@@ -76,7 +76,7 @@ function attrProblems(tag, attrs) {
     const plain = decodeEntities(val).replace(/[\u0000-\u0020\u007f-\u009f]/g, "");
     if (name === "class" || name === "id") { if (!/^[A-Za-z0-9 _-]*$/.test(val)) out.push("a " + name + " outside letters, digits and dashes"); }
     else if (/^aria-[a-z]+$/.test(name)) { /* text only; quoted, no markup */ }
-    else if (name === "href" && tag === "a") { if (!/^(https:\/\/|mailto:)/i.test(plain)) out.push("a link that is not https: or mailto:"); }
+    else if (name === "href" && tag === "a") { if (!/^(https:\/\/|mailto:|#[A-Za-z][A-Za-z0-9_-]*$)/i.test(plain)) out.push("a link that is not https:, mailto: or a #heading on the page"); }
     else if (name === "target" && tag === "a") { if (val !== "_blank") out.push("a target other than _blank"); }
     else if (name === "rel" && tag === "a") { if (!/^[a-z ]+$/.test(val)) out.push("an odd rel"); }
     else if (name === "type" && tag === "input") { if (val !== "radio") out.push("an input that is not a radio button"); }

@@ -85,14 +85,14 @@ const HERO = '<div class="hero"><div class="hero-in"><div class="eyebrow">Guide<
   const ld = new JSDOM(listed).window.document;
   const entries = Array.from(ld.querySelectorAll("nav.cpl-contents li"));
   check("B: ⭐ no entry carries the starter's .sub (hero subtitle) class, so the entries share one size",
-    entries.length === 6 && !ld.querySelector("nav.cpl-contents .sub") && ld.querySelectorAll("nav.cpl-contents li.cpl-contents-sub").length === 3);
+    entries.length === 3 && !ld.querySelector("nav.cpl-contents .sub") && !ld.querySelector("nav.cpl-contents li.cpl-contents-sub"));
   check("B: in a hero page the list opens the body, outside the hero",
     !ld.querySelector(".hero nav.cpl-contents") && ld.querySelector(".body > nav.cpl-contents:first-child") !== null);
   check("B: the links are plain #id links to the headings (they work on the published page)",
     entries.every((li) => { const a = li.querySelector("a"); return /^#/.test(a.getAttribute("href")) && ld.getElementById(a.getAttribute("href").slice(1)); }));
   const texts = entries.map((li) => li.textContent);
   check("C: ⭐ a heading's references are read once: the list says counselor's, never &#x27;",
-    texts[0] === "The counselor's goal" && texts[2] === "Steps & forms" && texts[4] === "What “CPL” means" && !/&#x27;|&amp;|&ldquo;/.test(texts.join("|")),
+    texts[0] === "The counselor's goal" && texts[1] === "Steps & forms" && texts[2] === "What “CPL” means" && !/&#x27;|&amp;|&ldquo;/.test(texts.join("|")),
     JSON.stringify(texts));
   check("C: the heading's own markup is left as written", listed.includes("<h2 id=\"the-counselor-s-goal\">The counselor&#x27;s goal</h2>"));
   const built = N.buildNewPage(starter, "x-y", { title: "The counselor&#x27;s goal", description: "Steps &amp; forms", main,

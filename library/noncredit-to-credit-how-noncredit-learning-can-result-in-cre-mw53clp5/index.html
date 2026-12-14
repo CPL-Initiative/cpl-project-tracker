@@ -99,6 +99,13 @@ section { display: grid; gap: 16px; min-width: 0; }
 @media (max-width: 900px) { .cards, .cards.four, .where { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ask { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .cards, .cards.four, .where { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+/* cpl-contents (S808) */
+/* The contents list a long piece opens with (contents.mjs; Sam, 2026-12-14): the main headings only, unnumbered, in the body's
+   regular weight, two columns that fold to one on a narrow screen. */
+nav.cpl-contents ul{columns:2 14em;column-gap:2em;list-style:none;padding-left:0;margin:0}
+nav.cpl-contents li{break-inside:avoid;padding:.2rem 0}
+nav.cpl-contents a{font-weight:400}
+/* /cpl-contents */
 </style>
 <a class="skip-link" href="#main">Skip to the page</a>
 <!-- cpl-public-header:start (CPLBrain/04-projects/cpl-initiative/public-header; apply.py writes this block, edit here and re-apply) -->
