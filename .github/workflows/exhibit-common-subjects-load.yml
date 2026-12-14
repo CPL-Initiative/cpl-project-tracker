@@ -62,7 +62,7 @@ on:
         type: choice
         options: [preview, "on", undo]
       filing:
-        description: "production (the Dec 4 and Dec 5 files), corrections_2026-12-06 (Sam's Dec 6 corrections), dec7_2026-12-07 (Sam's Dec 7 corrections, nosubj picks and PLMB cross-references), emergency_smpl_2026-12-07 (Sam's Dec 7 emergency-prep and sheet metal/plumbing corrections) nosubj_2026-12-13 (Sam's Dec 13 picks for the 29 credentials with no common subject) or nosubj_2026-12-14 (Sam's Dec 14 ST MAIN ruling, CNST); undo ignores it"
+        description: "production (the Dec 4 and Dec 5 files), corrections_2026-12-06 (Sam's Dec 6 corrections), dec7_2026-12-07 (Sam's Dec 7 corrections, nosubj picks and PLMB cross-references), emergency_smpl_2026-12-07 (Sam's Dec 7 emergency-prep and sheet metal/plumbing corrections), nosubj_2026-12-13 (Sam's Dec 13 picks for the 29 credentials with no common subject) or nosubj_2026-12-14 (Sam's Dec 14 ST MAIN ruling, CNST); undo ignores it"
         required: false
         default: production
         type: choice

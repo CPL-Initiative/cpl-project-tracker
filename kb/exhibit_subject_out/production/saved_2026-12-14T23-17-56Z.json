@@ -325,5 +325,22 @@
  "result": "written",
  "written": 16,
  "raced": [],
- "written_at": "2026-12-14T23:17:56Z"
+ "written_at": "2026-12-14T23:17:56Z",
+ "live_check": {
+  "at": "2026-12-14T23:20:00Z",
+  "by": "S810 (Supabase MCP)",
+  "query": "select field, value, count(*) from kb_curation where reviewer_email = 'exhibit-subject-nosubj14-s810@bot' group by field, value",
+  "result": [
+   {
+    "field": "subj_override",
+    "value": "CNST",
+    "n": 8
+   },
+   {
+    "field": "subj_source",
+    "value": "Sam, nosubj ruling for the LATTC ST MAIN batch, Dec 14, 2026 2:18 PM PT (\"use construction\")",
+    "n": 8
+   }
+  ]
+ }
 }
