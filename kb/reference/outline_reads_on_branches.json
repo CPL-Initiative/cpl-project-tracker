@@ -57,15 +57,6 @@
    "slugs": "city_of_san_francisco"
   },
   {
-   "path": "kb/course_outcomes/ccsf/read_49321901121_p1of1.json",
-   "at": "2026-12-14T15:30:36Z",
-   "wanted": 3,
-   "slice": 3,
-   "trial": false,
-   "branch": "claude/slo-ccsf-s808",
-   "slugs": "city_of_san_francisco"
-  },
-  {
    "path": "kb/course_outcomes/clovis/read_48546903287_p1of2.json",
    "at": "2026-12-10T12:51:50Z",
    "wanted": 428,
@@ -102,15 +93,6 @@
    "slugs": "college_of_san_mateo"
   },
   {
-   "path": "kb/course_outcomes/cuesta/read_49320820407_p1of1.json",
-   "at": "2026-12-14T15:26:05Z",
-   "wanted": 4,
-   "slice": 4,
-   "trial": false,
-   "branch": "claude/slo-cuesta-s808",
-   "slugs": "cuesta"
-  },
-  {
    "path": "kb/course_outcomes/trial_48626250658/read.json",
    "at": "2026-12-10T19:20:13Z",
    "wanted": 721,
@@ -118,6 +100,24 @@
    "trial": true,
    "branch": "claude/s791-trial-cuyamaca",
    "slugs": "cuyamaca"
+  },
+  {
+   "path": "kb/course_outcomes/lbcc_public/read_49326428411_p1of1.json",
+   "at": "2026-12-14T15:55:41Z",
+   "wanted": 34,
+   "slice": 34,
+   "trial": false,
+   "branch": "claude/slo-lbcc-load-s808",
+   "slugs": "long_beach_city"
+  },
+  {
+   "path": "kb/course_outcomes/lbcc_public/read_49326428411_p1of1.json",
+   "at": "2026-12-14T15:55:41Z",
+   "wanted": 34,
+   "slice": 34,
+   "trial": false,
+   "branch": "claude/slo-lbcc-s808",
+   "slugs": "long_beach_city"
   },
   {
    "path": "kb/course_outcomes/trial_48627014345/read.json",
