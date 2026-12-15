@@ -251,6 +251,7 @@
     ".cplpw-card-n { display:block; font-family: var(--cmn-serif, Georgia, serif); font-size:1.85rem; line-height:1.1; color: var(--text-strong); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:5px; font-variant-numeric:tabular-nums; }",
     ".cplpw-card-l { display:block; margin-top:6px; font-weight:700; color: var(--text-strong); }",
     ".cplpw-card-s { display:block; margin-top:4px; font-size:.85rem; line-height:1.45; color: var(--text-muted); }",
+    ".cplpw-card-x { display:block; margin-top:6px; font-size:.85rem; line-height:1.45; color: var(--text-muted); }",
     ".cplpw-list { margin:10px 0 16px; min-width:0; }",
     // A program's title opens its pathway, so it reads as a link (the controls-are-underlined-words rule).
     ".cplpw-list .cplpwl-open { color: var(--cobalt); font-weight:600; text-decoration:underline; text-underline-offset:3px; text-align:left; }",
@@ -1579,7 +1580,9 @@
   var ROEP_COUNTS_SELECT = "college,control_number,counts:display->counts";
   var ROEP_RECORD_SELECT = "college,control_number,program_title,award,catalog_year,source_url,measure,record,checked,display";
   var ROEP_READ_MS = 10000;
-  var roepTable = { index: null, error: null, reading: false, platforms: {}, reviewer: false, records: {} };
+  // counted: the counts read for this index has finished, landed or failed (S816). countsFailed: every counts page
+  // failed, so no figure came from it; one failed page among several leaves countsFailed false and its rows uncounted.
+  var roepTable = { index: null, error: null, reading: false, platforms: {}, reviewer: false, records: {}, counted: false, countsFailed: false };
   // Which read of the list owns roepTable: a session change starts a new one, and an older read that answers late
   // writes nothing.
   var roepReads = 0;
@@ -1660,18 +1663,21 @@
   function readRoepCounts(index) {
     var pages = [];
     for (var i = 0; i < index.length; i += ROEP_PAGE) pages.push([index[i], index[Math.min(index.length, i + ROEP_PAGE) - 1]]);
-    var byId = {};
+    var byId = {}, failed = 0;
     function one(pg) {
       return roepGet("/program_requirement_records?select=" + ROEP_COUNTS_SELECT + roepKeyRange(pg[0], pg[1]) + "&order=college,control_number")
         .then(function (rows) { (rows || []).forEach(function (r) { if (r && r.counts) byId[roepId(r.college, r.control_number)] = r.counts; }); },
-          function () { return null; });
+          function () { failed++; return null; });
     }
     function wave(from) {
       if (from >= pages.length) return Promise.resolve();
       return Promise.all(pages.slice(from, from + ROEP_WAVE).map(one)).then(function () { return wave(from + ROEP_WAVE); });
     }
+    // Resolves with the tally, never rejects: a failed page leaves its programs uncounted and is counted here, so the
+    // cards can tell "some programs have no counts" from "the counts read failed" (S816).
     return wave(0).then(function () {
       index.forEach(function (r) { var k = roepId(r.college, r.control_number); if (byId[k]) r.counts = byId[k]; });
+      return { pages: pages.length, failed: failed };
     });
   }
   // The list of programs, and each college's catalog platform for the record's
@@ -1682,6 +1688,7 @@
     if (typeof window.fetch !== "function") return Promise.resolve();
     var token = ++roepReads;
     roepTable.reading = true;
+    roepTable.counted = false; roepTable.countsFailed = false;
     var S = window.CPL_SESSION;
     var ready = roepSession() && S && typeof S.ensureFresh === "function"
       ? Promise.resolve(S.ensureFresh()).catch(function () { return null; }) : Promise.resolve(null);
@@ -1700,9 +1707,15 @@
         roepTable.reviewer = reviewer;
         roepTable.error = null;
         roepTable.reading = false;
-        roepTable.counting = readRoepCounts(index).then(function () {
-          if (token === roepReads && roepTable.index === index) roepIndexLanded();
-        });
+        // The cards hold "Reading" only while this read is in flight: when it finishes, landed or failed, counted is
+        // set and the tab re-renders, so a program with no counts row can never hold a card on "Reading" (S816).
+        function countsDone(tally) {
+          if (token !== roepReads || roepTable.index !== index) return;
+          roepTable.counted = true;
+          roepTable.countsFailed = !tally || (tally.pages > 0 && tally.failed >= tally.pages);
+          roepIndexLanded();
+        }
+        roepTable.counting = readRoepCounts(index).then(countsDone, function () { countsDone(null); });
       }, function (e) {
         if (token !== roepReads) return;
         roepTable.index = null;
@@ -5119,10 +5132,20 @@
         clearNode(cards);
         var rs = rows(), roeps = rs.filter(function (r) { return r.kind === "roep"; });
         var maps = rs.length - roeps.length;
-        // A figure the records hold only once read waits for the read; a failed read says so, never a zero.
-        var unread = !recs && roeps.some(function (r) { return r.h == null; });
-        function fig(n) { return reading ? "Reading" : recsErr && unread ? "TBA" : unread ? "Reading" : statNum(n); }
-        function card(n, label, sub, f) {
+        // A count figure waits only while a read that fills it is in flight: the table's counts read, or this
+        // college's own records. Once those have finished it shows the number the List's chip shows (the same
+        // test on the same rows), and says how many programs have no counts yet in a line of its own. It reads TBA
+        // only when no program has counts and a read failed: a failed read says so, never a zero (S816; Sam: the
+        // statewide cards said "Reading" forever beside chips that held real totals).
+        var uncounted = roeps.filter(function (r) { return r.h == null; }).length;
+        var countsInFlight = !!roepTable.index && !roepTable.counted;
+        var recsInFlight = !state && !recs && !recsErr && typeof window.fetch === "function";
+        var waiting = uncounted > 0 && (countsInFlight || recsInFlight);
+        var noneCounted = uncounted > 0 && uncounted === roeps.length && (roepTable.countsFailed || !!recsErr);
+        function fig(n) { return reading || waiting ? "Reading" : noneCounted ? "TBA" : statNum(n); }
+        var notYet = !reading && !waiting && !noneCounted && uncounted > 0
+          ? statNum(uncounted) + (uncounted === 1 ? " program not counted yet" : " programs not counted yet") : "";
+        function card(n, label, sub, f, extra) {
           var b = document.createElement("button");
           b.type = "button"; b.className = "cplpw-card";
           b.setAttribute("aria-pressed", (f === "creds" ? L.lens === "creds" : L.lens !== "creds" && L.f === f) ? "true" : "false");
@@ -5130,6 +5153,7 @@
           b.appendChild(el("span", "cplpw-card-n", n));
           b.appendChild(el("span", "cplpw-card-l", label));
           b.appendChild(el("span", "cplpw-card-s", sub));
+          if (extra) { var x = el("span", "cplpw-card-x", extra); x.setAttribute("data-uncounted", String(uncounted)); b.appendChild(x); }
           b.addEventListener("click", function () {
             if (f === "creds") L.lens = "creds"; else { L.lens = "programs"; L.f = f; L.limit = null; }
             paintList();
@@ -5145,10 +5169,10 @@
         card(cs ? statNum(cs.here.length) : adoptState.error ? "TBA" : "Reading", "Credentials", state
           ? "Earn credit at a California community college"
           : "Earn credit at " + college + (cs ? "; " + statNum(cs.could.length) + " more it could add" : ""), "creds");
-        card(fig(count(function (r) { return r.h > 0; })), "CPL here", "Programs where a student can already earn at least one course through credit for prior learning at " + (college || "that college"), "here");
-        card(fig(count(function (r) { return r.ad > 0; })), "Could adopt", "Programs with a course another college awards credit for prior learning, and " + (college || "this one") + " could adopt", "adopt");
+        card(fig(count(function (r) { return r.h > 0; })), "CPL here", "Programs where a student can already earn at least one course through credit for prior learning at " + (college || "that college"), "here", notYet);
+        card(fig(count(function (r) { return r.ad > 0; })), "Could adopt", "Programs with a course another college awards credit for prior learning, and " + (college || "this one") + " could adopt", "adopt", notYet);
         // The fourth card counts programs too (Sam, 2026-11-06, call 1: "Yes to all"), so every card opens the List.
-        card(fig(count(function (r) { return r.c > 0; })), "For consideration", "Programs with a course a statewide credit recommendation names", "consider");
+        card(fig(count(function (r) { return r.c > 0; })), "For consideration", "Programs with a course a statewide credit recommendation names", "consider", notYet);
         // No Confirmed card: a person's confirm is a score input, never a count on the front (Sam, 2026-11-30; S758).
         // The List keeps its Confirmed filter as provenance.
       }
