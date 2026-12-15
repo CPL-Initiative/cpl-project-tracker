@@ -5253,8 +5253,10 @@
     ["in_remediation", "In remediation"], ["remediated", "Remediated"], ["template", "Templates"]];
   function standsWord(r) {
     var rs = regenState(r);
-    if (r.status === "requested") return "Requested";
+    // A requested piece whose draft is back reads Draft to review, as its tracker does (Sam, 2026-12-15: Status said
+    // Requested under a tracker at Review).
     if (rs === "ready") return "Draft to review";
+    if (r.status === "requested") return "Requested";
     if (rs === "approved") return "Replacing the public copy";
     if (rs === "waiting") return canDraftHere(r) ? "Changes asked; make the draft" : "Changes asked; a session makes it";
     if (r.refresh_note) return "Changes to make";
@@ -5342,21 +5344,33 @@
   }
   // The piece's record inside the bottom bar: its state, its next step and its Details. The bar's head carries Open
   // full page and Copy link, and its words carry Publish, so the record keeps File it and the brief.
+  // The status a piece shows in its sidebar: one line, in step with the tracker above it.
+  function statusLine(r) {
+    if (trackStep(r) === 1) return "Drafting";
+    return standsWord(r) || statusWord(r);
+  }
   function panelCard(r, noState) {
-    var kicker = [kindWord(r), fmtDate(r.made_on)];
+    // The sidebar's cleanup (Sam, 2026-12-15): the kind and the group sit, labeled, in the line above (metaLine); the
+    // status shows once, as Status:, in step with the tracker; Seen by is edited in Details below, so no chip repeats it;
+    // the brief is for a piece with no draft yet.
+    var kicker = [fmtDate(r.made_on)];
     if (r.version) kicker.push(/^\d+$/.test(r.version) ? "Version " + r.version : r.version);
-    var size = sizeWord(r), fl = cardFlags(r);
+    var size = sizeWord(r), fl = cardFlags(r), rs = regenState(r);
     var words = r.url || draftsOnCard(r) ? "" : word("data-file", r.id, "File it", r.remediation === "remediated");
-    if (r.status === "requested") words += word("data-brief", r.id, state.briefShown[r.id] ? "Copied. Copy again" : "Copy the brief", true);
-    var chips = chip(r.status ? statusWord(r) : "Status: Not set", !r.status) + (r.public_listed ? chip("In the public library") : "") +
-      chip("Seen by: " + seenWord(r), !r.seen_by) + (r.home === "not_filed" ? "" : chip(homeOf(r).label));
-    var stands = standsWord(r);
+    if (r.status === "requested" && trackStep(r) < 2 && rs !== "ready") words += word("data-brief", r.id, state.briefShown[r.id] ? "Copied. Copy again" : "Copy the brief", true);
+    // Revise (Sam, 2026-12-15: "repurposing the Start or Make the draft button into a Revise button once the draft has
+    // been created"): while the draft is open under the list, its next steps sit there, so the sidebar keeps the one
+    // filled button that opens What to change for the draft.
+    var revise = noState && rs === "ready" && !(state.cardBox && state.cardBox.id === r.id)
+      ? '<div class="lib-next"><button type="button" class="lib-btn primary" data-revise="' + esc(r.id) + '">Revise<span class="lib-vh"> ' + esc(r.title) + "</span></button></div>" : "";
+    var chips = (r.public_listed ? chip("In the public library") : "") + (r.home === "not_filed" ? "" : chip(homeOf(r).label));
     // The bar's head names the piece; this heading carries the outline (h2 the tab, h3 the piece, h4 its parts).
-    return '<div class="lib-pcard" id="lib-t-' + esc(r.id) + '"><h3 class="lib-vh">' + esc(r.title) + '</h3><p class="lib-kicker">' + esc(kicker.filter(Boolean).join(" · ")) + (size ? " · " + esc(size) : "") + "</p>" +
+    return '<div class="lib-pcard" id="lib-t-' + esc(r.id) + '"><h3 class="lib-vh">' + esc(r.title) + "</h3>" +
+      '<p class="lib-line lib-status">Status: ' + esc(statusLine(r)) + "</p>" + revise +
+      (kicker.filter(Boolean).length || size ? '<p class="lib-kicker">' + esc(kicker.filter(Boolean).join(" · ")) + (size ? (kicker.filter(Boolean).length ? " · " : "") + esc(size) : "") + "</p>" : "") +
       (r.for_kind ? '<p class="lib-for">Made for <b>' + esc(forKindWord(r)) + "</b>" + (r.for_name ? " · For <b>" + esc(r.for_name) + "</b>" : "") + "</p>" : "") +
       (r.summary ? '<p class="lib-summary">' + esc(r.summary) + "</p>" : "") +
-      (stands ? '<p class="lib-line">Where it stands: ' + esc(stands) + "</p>" : "") +
-      '<ul class="lib-chips" aria-label="Record">' + chips + "</ul>" + waitLine(r) +
+      (chips ? '<ul class="lib-chips" aria-label="Record">' + chips + "</ul>" : "") + waitLine(r) +
       (fl.length ? '<ul class="lib-flags" aria-label="Needs attention">' + fl.map(function (f) { return "<li>" + esc(flagText(f, r)) + "</li>"; }).join("") + "</ul>" : "") +
       (words ? '<div class="lib-next">' + words + '<span class="lib-copyslot" id="lib-c-' + esc(r.id) + '"></span></div>' : "") +
       (r.status === "requested" && state.briefShown[r.id] ? '<label class="lib-vh" for="lib-b-' + esc(r.id) + '">The brief to paste into a new session</label><textarea class="lib-brief" id="lib-b-' + esc(r.id) + '" readonly>' + esc(briefText(r)) + "</textarea>" : "") +
@@ -5716,10 +5730,15 @@
       else fallback();
     } catch (e) { fallback(); }
   }
-  function metaLine(r, withGroup) {
-    var parts = [kindWord(r), r.status ? statusWord(r) : "Status not set"];
-    if (r.version) parts.push(/^\d+$/.test(r.version) ? "Version " + r.version : r.version);
-    if (r.made_on) parts.push(fmtDate(r.made_on));
+  // Each part carries its label (Sam, 2026-12-15). The sidebar's card shows the status, the date and the version, so
+  // the sidebar's line names only the kind and the group; the full page keeps them all.
+  function metaLine(r, withGroup, short) {
+    var parts = ["Kind: " + (kindWord(r) || "Not set")];
+    if (!short) {
+      parts.push("Status: " + statusLine(r));
+      if (r.version) parts.push(/^\d+$/.test(r.version) ? "Version " + r.version : r.version);
+      if (r.made_on) parts.push(fmtDate(r.made_on));
+    }
     if (withGroup) parts.push("Group: " + groupedWord(r));
     return '<p class="lib-bmeta">' + esc(parts.filter(Boolean).join(" · ")) + "</p>";
   }
@@ -6149,7 +6168,8 @@
   function trackerHtml(r) {
     var at = trackStep(r);
     return '<ol class="lib-track" aria-label="Where ' + esc(r.title) + ' stands">' + TRACK.map(function (w, i) {
-      return i === at ? '<li class="now" aria-current="step"><span class="lib-stepnow">Now</span>' + esc(w) + "</li>"
+      // At Review the marker reads Ready for (Sam, 2026-12-15: "Now should be something like Ready").
+      return i === at ? '<li class="now" aria-current="step"><span class="lib-stepnow">' + (i === 2 ? "Ready for" : "Now") + "</span>" + esc(w) + "</li>"
         : '<li' + (i < at ? ' class="done"' : "") + ">" + esc(w) + '<span class="lib-vh">' + (i < at ? ", done" : ", to come") + "</span></li>";
     }).join("") + "</ol>";
   }
@@ -6203,8 +6223,8 @@
         '<h3 class="lib-bt" id="lib-bar-t" tabindex="-1"><span class="lib-kick">' + esc(SECTION_WORDS[mode === "draft" ? "view" : mode] || "Details") + "</span>" + esc(r.title) + publicTag(r) + "</h3>" +
         '<div class="lib-bacts">' + (mode === "view" || mode === "draft" ? copyCtl(r, "bar") + (r.url ? barWord("data-barfull", r.id, newestDraft(r) && !newestDraft(r).page ? "Open the published page" : "Open full page", "of " + r.title) : "") : "") +
         '<span class="lib-closeword">' + barWord("data-barclose", r.id, "Close", "the sidebar for " + r.title) + "</span></div></div>" +
-      '<div class="lib-bbody">' + trackerHtml(r) +
-        (r.public_listed ? "" : '<p class="lib-bnote">' + esc(TEAM_NOTE + " " + SHARE_NOTE) + "</p>") + metaLine(r, true) + own +
+      // The team-only note is gone from the sidebar (Sam, 2026-12-15); the Team only tag on the title says it.
+      '<div class="lib-bbody">' + trackerHtml(r) + metaLine(r, true, mode === "view" || mode === "draft") + own +
         (mode === "draft" ? "" : publishProgress(r) + redraftProgress(r)) +
         (mode === "publish" ? barPubForm(r) : mode === "replace" ? replacePanel(r) : mode === "takeoff" ? takeoffPanel(r) : "") +
         (mode === "view" || mode === "draft" ? panelCard(r, dnext) : "") + "</div></div></aside>";
@@ -6242,7 +6262,6 @@
     return '<section class="lib-fbar" id="lib-full" aria-labelledby="lib-full-t">' +
       '<div class="lib-bhead"><h3 class="lib-bt" id="lib-full-t" tabindex="-1">' + esc(r.title) + publicTag(r) + "</h3>" +
         '<div class="lib-bacts">' + copyCtl(r, "full") + barWord("data-fullclose", r.id, "Close", "the full page of " + r.title) + "</div></div>" +
-      (r.public_listed ? "" : '<p class="lib-bnote">' + esc(TEAM_NOTE + " " + SHARE_NOTE) + "</p>") +
       '<div class="lib-bbody">' + metaLine(r, true) +
         (r.summary ? '<p class="lib-summary">' + esc(r.summary) + "</p>" : "") +
         (r.for_kind ? "<p>Made for: " + esc(forLine(r)) + "</p>" : "") +

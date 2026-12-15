@@ -79,7 +79,8 @@ const barTitle = (m) => { const t = m.doc.getElementById("lib-bar-t"); return t 
 
     // ── B, C. Copy link and the bar's words ───────────────────────────────
     const bar = m.doc.getElementById("lib-bar");
-    check("C: ⭐ the bar says Copy link is the way to share", !!bar && /Copy link gives the team a link to this piece; they need the phrase\./.test(bar.textContent));
+    // Sam, 2026-12-15: the sidebar's opening note is gone; Copy link stays in its head.
+    check("C: ⭐ the bar offers Copy link in its head, with no opening note", !!bar && !!bar.querySelector(".lib-bhead [data-barcopy]") && !/Team only until published/.test(bar.textContent));
     click(m.w, bar.querySelector("[data-barcopy]")); await settle();
     check("B: ⭐ Copy link on a team-only piece copies #library/piece/<id>",
       m.copied[0] === "https://example.org/cpl-project-tracker/#library/piece/" + ID, JSON.stringify(m.copied));

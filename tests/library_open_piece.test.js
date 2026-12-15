@@ -195,6 +195,16 @@ function key(w, el, k) { el.dispatchEvent(new w.KeyboardEvent("keydown", { key: 
     check("D: the list shrinks while the draft is open", m.root.classList.contains("lib-hasbar"));
     const nowStep = side.querySelector('ol.lib-track [aria-current="step"]');
     check("C: a ready draft is at Review", !!nowStep && /Review$/.test(nowStep.textContent));
+    // The sidebar's cleanup (Sam, 2026-12-15).
+    check("S: ⭐ at Review the marker reads Ready for", !!nowStep && /^Ready for/.test(nowStep.textContent));
+    check("S: ⭐ the status shows once, as Status:, in step with the tracker", /Status: Draft to review/.test(side.textContent) &&
+      !/Where it stands/.test(side.textContent) && (side.textContent.match(/Status:/g) || []).length === 1, side.textContent.slice(0, 400));
+    check("S: the line under the tracker carries labels: Kind and Group", /Kind: [^·]+ · Group: /.test(side.querySelector(".lib-bmeta").textContent));
+    check("S: no opening team note, no Seen by chip, no Copy the brief once a draft exists",
+      !/Team only until published/.test(side.textContent) && !/Seen by: /.test(side.textContent) && !side.querySelector("[data-brief]"));
+    const rev = side.querySelector('button.lib-btn.primary[data-revise="' + NEW_ID + '"]');
+    check("S: ⭐ the sidebar's one filled button is Revise, which opens What to change", !!rev && /^Revise/.test(rev.textContent) &&
+      Array.prototype.filter.call(side.querySelectorAll("button.lib-btn.primary"), (b) => !b.closest("[hidden]")).length === 1, Array.prototype.map.call(side.querySelectorAll("button.lib-btn.primary"), (b) => b.textContent).join("|"));
     const acts = Array.prototype.map.call(sec.querySelectorAll("form[data-regenokform] button"), (b) => b.textContent.replace(/\s+/g, " ").trim());
     check("D: ⭐ under the draft: Publish to Internal Library, Ask for changes, Publish to Public Library", acts.length === 3 &&
       acts[0] === "Publish to Internal Library" && /^Ask for changes/.test(acts[1]) && /^Publish to Public Library/.test(acts[2]), acts.join(" | "));
