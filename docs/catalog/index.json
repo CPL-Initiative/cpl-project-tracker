@@ -18197,8 +18197,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 759,
+   "count": 760,
    "docs": [
+    {
+     "created": "2026-12-15",
+     "governs": [],
+     "n": 812,
+     "path": "docs/session_812_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-812"
+     ],
+     "title": "Session 812 handoff (from SkyPlover, S811, Dec 15, 2026)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "2026-12-15",
      "governs": [],
@@ -30546,5 +30560,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1688
+ "total": 1689
 }

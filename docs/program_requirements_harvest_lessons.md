@@ -754,3 +754,22 @@ The new-only reread (#4770) finished its first round in one day: Allan Hancock 1
 (#4785, #4787). **Lesson:** when a host prints a subject in its own spelling (LBCC lists HSET as GED/HSET), the route
 template takes an alias and retries after a 404 (`kb/cor_route_templates.py`), rather than a per-course hand fix. Ten
 LBCC courses still answer 404 and are not on the college's list; whether the college retired them is not recorded.
+
+## S811 SkyPlover (2026-12-15): Not complete yet, in three groups
+
+Sam (Dec 14): unblock wherever possible, on COBIx's write-up `handoffs/20261214/programs-incomplete/`.
+
+- #4817 merged: 102 hand-read records (`hand_filed_20261214`), the title read for programs with no state course list
+  (collected with a gap, `no_state_course_list_page_found`), the curriQunet reader taking *Cert of Completion* and
+  *Cert of Competency* titles, the lookup taking pins, and PDF title matching (Roman numerals, `&`, award-first
+  headings). Set-asides the catalog prints leave the rounds (ARC 40545 among them).
+- The seven loads ran after the merge (runs 49450698296 to 49450755851). A live SELECT at 03:29Z Dec 15 reads 102 rows,
+  84 public: Hancock 40 (35), Cañada 40 (33), Skyline 7 (3), American River 6 (6), Barstow 6 (5), Bakersfield 2 (1),
+  Antelope Valley 1 (1). Each receipt carries its `live_check`.
+- #4818 merged: the Collect card splits Not complete yet into still to pass, collected with a gap and set aside
+  (2,090, 2,234 and 163 before; about 1,937, 2,383 and 158 projected after the next census). COBIx's blocker was a
+  `--check` that read the committed `commons_data.json` as stale for two new fields only main's rebuild writes; the
+  check now allows fields the committed file does not have yet. Two census names that resolve to one college add.
+- Headline at the checkpoint: 20,282 active, 15,804 complete, 118 colleges.
+- **Learned:** a `--check` against a generated file a PR may not commit must accept fields that only the post-merge
+  rebuild adds, or every builder change blocks itself.

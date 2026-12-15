@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 808,
-  "moniker": "SkyAvocet",
+  "session": 811,
+  "moniker": "SkyPlover",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_809_handoff.md",
+  "handoff": "docs/session_812_handoff.md",
   "calls": [
     {
       "title": "Confirm Kinesiology's 627 where the descriptions and TOP both agree?",
@@ -103,11 +103,11 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-14T18:29:39Z",
+  "written_at": "2026-12-15T03:31:57Z",
   "project": "course",
   "next_step": {
-    "title": "Work the outline source hunt rows",
-    "text": "The new-only rereads are done at five colleges. Next come the outline source hunt rows, and the ten Long Beach City College courses that answer 404 and are not on its list."
+    "title": "Read the public outlines from a runner",
+    "text": "Every card now carries its members' catalog description where COCI holds one, and the to-do counts 537 cards. Next come the 164 public outlines and the Peralta sample, read from a runner the hosts accept."
   },
   "changes": [
     {
@@ -161,6 +161,10 @@
     {
       "at": "2026-12-04T02:45:00Z",
       "text": "The noncredit chip's second part is live (4148, 4153): CPL Pathways names the credit version of a noncredit course, and the display run 47251765331 put it on 19,182 program statements."
+    },
+    {
+      "at": "2026-12-15T01:50Z",
+      "text": "Blank card descriptions filled from their courses' COCI descriptions, 326 collected descriptions loaded and the rest marked as legacy; the to-do went from 5,303 cards to 537 (#4816)."
     }
   ]
 }

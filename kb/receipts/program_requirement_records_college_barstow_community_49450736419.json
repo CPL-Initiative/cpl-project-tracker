@@ -101,5 +101,12 @@
   "44292",
   "45801",
   "46575"
- ]
+ ],
+ "live_check": {
+  "at": "2026-12-15T03:29Z",
+  "by": "S811 SkyPlover (Supabase MCP)",
+  "query": "select count(*), count(*) filter (where (checks->'hand_filed'->>'public')::boolean) from program_requirement_records where college=<college> and checks->'hand_filed'->>'batch'='hand_filed_20261214'",
+  "rows": 6,
+  "public": 5
+ }
 }
