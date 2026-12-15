@@ -48,17 +48,20 @@ import supabase_migrate as SM  # noqa: E402
 
 # ── 1. The load names exactly the pinned titles, byte for byte ──────────────────────────────────────────────────────
 sql = open(os.path.join(ROOT, K.MIGRATION), encoding="utf-8").read()
-ROW = re.compile(r"^  \('((?:[^']|'')*)', 'left_map_decision', 'keep', 'left-map-keep-s814@bot', '((?:[^']|'')*)'\),?$")
-ids, labels = [], set()
+ROW = re.compile(r"^  \('((?:[^']|'')*)', 'left_map_decision', 'keep', 'left-map-keep-s814@bot'\),?$")
+ids = []
 for line in sql.split("\n"):
     m = ROW.match(line)
     if m:
         ids.append(m.group(1).replace("''", "'"))
-        labels.add(m.group(2).replace("''", "'"))
 raws = [i[len("_LEFT_MAP::"):] for i in ids]
-check("the load lists 374 rows, each `_LEFT_MAP::<title>`, keep, the cohort, one neutral label (Sam: \"use neutral language\")",
-      len(ids) == 374 == len(set(ids)) and all(i.startswith("_LEFT_MAP::") for i in ids) and labels == {K.LABEL}
-      and K.LABEL == "Kept under its canonical CER title (decision of 2026-12-15)" and "Sam" not in K.LABEL, (len(ids), labels))
+check("the load lists 374 rows, each `_LEFT_MAP::<title>`, keep, the cohort",
+      len(ids) == 374 == len(set(ids)) and all(i.startswith("_LEFT_MAP::") for i in ids), len(ids))
+check("the insert names four columns and never reviewer_label, a generated column Postgres refuses a value for "
+      "(428C9 on the first apply); the cohort's own label names no person (Sam: \"use neutral language\")",
+      "insert into public.kb_curation (course_id, field, value, reviewer_email) values" in sql
+      and "reviewer_label" not in sql.split("\ninsert into", 1)[1] and K.INSERT_COLUMNS == ("course_id", "field", "value", "reviewer_email")
+      and "sam" not in K.COHORT.lower(), K.INSERT_COLUMNS)
 check("its titles are the pinned 374 (sha256 of the sorted list)", K.titles_hash(raws) == K.TITLES_SHA256, K.titles_hash(raws))
 check("the file is exactly what the generator writes from those titles (escaping round-trips byte for byte)",
       K.insert_sql(raws) == sql)

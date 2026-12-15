@@ -1,0 +1,2666 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-15_s814_left_map_keep_374.sql",
+ "name": "s814_left_map_keep_374",
+ "version": "20261215191002",
+ "sha256": "6dbf3a10b851a5bfbadc828885f5016d58ced21068ac34d8da849d742e86920d",
+ "run": "49623192403",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.kb_curation": 374
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.kb_curation": "public.kb_curation_backup_m20261215191002"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source",
+  "declared_max": {
+   "public.kb_curation": {
+    "max": 374,
+    "key": [
+     "course_id",
+     "field"
+    ],
+    "literal_rows": 374
+   }
+  },
+  "max_note": "add-only: any count from 0 to the max loads; each skipped row is named with its reason under load.skipped; rows past the max went to public.load_overflow, never the live table, and are named under load.overflow"
+ },
+ "status": 201,
+ "response": "[{\"migrate_report\":{\"max\":{\"public.kb_curation\":374},\"loaded\":{\"public.kb_curation\":374},\"skipped\":[],\"inserted\":[{\"key\":{\"field\":\"left_map_decision\",\"course_id\":\"_LEFT_MAP::AAG Industry Recognized Training\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"left_map_decision\",\"course_id\":\"_LEFT_MAP::AB MILLER HIGH SCHOOL- Business and Finance\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"left_map_decision\",\"course_id\":\"_LEFT_MAP::AB MILLER HIGH SCHOOL- Global Business Design\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"left_map_decision\",\"course_id\":\"_LEFT_MAP::AP Calculus BC/AB Subscore (Score 3-5)\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"left_map_decision\",\"course_id\":\"_LEFT_MAP::AP Exam 2-D Art and Design (Score 3-5)\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"left_map_decision\",\"course_id\":\"_LEFT_MAP::AP Exam 3-D Art and Design (Score 3-5)\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"left_map_decision\",\"course_id\":\"_LEFT_MAP::AP Exam Art History (Score 3-5)\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"left_map_decision\",\"course_id\":\"_LEFT_MAP::AP Exam Biology (Score 3-5)\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"left_map_decision\",\"course_id\":\"_LEFT_MAP::AP Exam Calculus BC (Score 3-5)\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"left_map_decision\",\"course_id\":\"_LEFT_MAP::AP Exam Calculus BC (Score 3-5) \"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"left_map_decision\",\"course_id\":\"_LEFT_MAP::AP Exam Chemistry (Score 3-5)\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"left_map_decision\",\"course_id\":\"_LEFT_MAP::AP Exam Chemistry (Score 3-5) \"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"left_map_decision\",\"course_id\":\"_LEFT_MAP::AP Exam Comparative Government and Politics (Score 3-5)\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"left_map_decision\",\"course_id\":\"_LEFT_MAP::AP Exam Drawing (Score 3-5)\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"left_map_decision\",\"course_id\":\"_LEFT_MAP::AP Exam English Language and Composition (Score 3-5)\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"left_map_decision\",\"course_id\":\"_LEFT_MAP::AP Exam English Literature and Composition (Score 3-5)\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"left_map_decision\",\"course_id\":\"_LEFT_MAP::AP Exam Environmental Science (Score 3-5)\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"left_map_decision\",\"course_id\":\"_LEFT_MAP::AP Exam European History (Score 3-5)\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"left_map_decision\",\"course_id\":\"_LEFT_MAP::AP Exam Macroeconomics (Score 3-5)\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"left_map_decision\",\"course_id\":\"_LEFT_MAP::AP Exam Microeconomics (Score 3-5)\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"left_map_decision\",\"course_id\":\"_LEFT_MAP::AP Exam Physics 1: Algebra-Based (Score of 3)\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"left_map_decision\",\"course_id\":\"_LEFT_MAP::AP Exam Physics 1: Algebra-Based Score of 4 or 5\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"left_map_decision\",\"course_id\":\"_LEFT_MAP::AP Exam Physics 1: Algebra-Based Score of 4 or 5 \"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"left_map_decision\",\"course_id\":\"_LEFT_MAP::AP Exam Physics 2: Algebra-Based (Score of 3)\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"left_map_decision\",\"course_id\":\"_LEFT_MAP::AP Exam Physics 2: Algebra-Based (Score of 3) \"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"left_map_decision\",\"course_id\":\"_LEFT_MAP::AP Exam Physics 2: Algebra-Based Score of 4 or 5\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"left_map_decision\",\"course_id\":\"_LEFT_MAP::AP Exam Physics C: Electricity and Magnetism Score of 3\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"left_map_decision\",\"course_id\":\"_LEFT_MAP::AP Exam Physics C: Electricity and Magnetism Score of 4 or 5\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"left_map_decision\",\"course_id\":\"_LEFT_MAP::AP Exam Physics C: Electricity and Magnetism Score of 4 or 5 \"},\"table\":\"public",
+ "load": {
+  "max": {
+   "public.kb_curation": 374
+  },
+  "loaded": {
+   "public.kb_curation": 374
+  },
+  "skipped": [],
+  "inserted": [
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AAG Industry Recognized Training"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AB MILLER HIGH SCHOOL- Business and Finance"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AB MILLER HIGH SCHOOL- Global Business Design"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Calculus BC/AB Subscore (Score 3-5)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam 2-D Art and Design (Score 3-5)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam 3-D Art and Design (Score 3-5)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam Art History (Score 3-5)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam Biology (Score 3-5)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam Calculus BC (Score 3-5)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam Calculus BC (Score 3-5) "
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam Chemistry (Score 3-5)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam Chemistry (Score 3-5) "
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam Comparative Government and Politics (Score 3-5)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam Drawing (Score 3-5)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam English Language and Composition (Score 3-5)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam English Literature and Composition (Score 3-5)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam Environmental Science (Score 3-5)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam European History (Score 3-5)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam Macroeconomics (Score 3-5)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam Microeconomics (Score 3-5)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam Physics 1: Algebra-Based (Score of 3)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam Physics 1: Algebra-Based Score of 4 or 5"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam Physics 1: Algebra-Based Score of 4 or 5 "
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam Physics 2: Algebra-Based (Score of 3)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam Physics 2: Algebra-Based (Score of 3) "
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam Physics 2: Algebra-Based Score of 4 or 5"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam Physics C: Electricity and Magnetism Score of 3"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam Physics C: Electricity and Magnetism Score of 4 or 5"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam Physics C: Electricity and Magnetism Score of 4 or 5 "
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam Physics C: Mechanics Score of 3"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam Physics C: Mechanics Score of 4 or 5"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam Spanish Language and Culture Score of 3"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam Spanish Language and Culture Score of 4 or 5"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam United States Government and Politics"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam United States History"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam World History: Modern (Fall 2025 and after)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::AP Exam World History: Modern (prior to Fall 2025)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::ARC 291 - Strength of Architectural Materials I"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::ARROYO VALLEY HIGH SCHOOL- Supply Chain and Logistics  IS260/IS261"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::ARROYO VALLEY HIGH SCHOOL- Supply Chain and Logistics IS260/IS261"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Aerial Work Platform Initial"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Apprenticeship Carpentry, Acoustical Installer, AS"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Apprenticeship Carpentry, Acoustical Installer, CA"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Apprenticeship Carpentry, Drywall Finisher, AS"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Apprenticeship Carpentry, Drywall/Lather, AS"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Apprenticeship Carpentry, Drywall/Lather, CA"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Apprenticeship Carpentry, Millwrighting, AS"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Apprenticeship Carpentry, Millwrighting, CA"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Apprenticeship Carpentry, Tilt-Up, AS"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Apprenticeship Carpentry, Tilt-Up, CA"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Auto Service Excellence (ACE) L1"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Automotive Service and Introduction Industry Certification"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Baldy View ROP - Civil Engineering & Architecture (CEA)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Baldy View ROP - Civil Engineering and Architecture"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Baldy View ROP - EMERGENCY MEDICAL RESPONDER 1"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Baldy View ROP - Introduction to Engineering Design"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Baldy View ROP - Transportation, Distribution and Logistics"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Blueprint Reading Orientation, Basic"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Boatworks 101 Yacht Craftsmanship Lab"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Boatworks 101 Yacht Electrical Systems"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Boatworks 101 Yacht Propulsion Systems"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::CAJON HIGH SCHOOL- Business Management and Entrepreneurship (BUS Mgmt & Entr IS266/IS267)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::CAJON HIGH SCHOOL- Business Management and Entrepreneurship (BUS Mgmt & Entr IS266/IS267) "
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::CAJON HIGH SCHOOL- Global Logistics & Concepts IS262/IS263"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::CAJON HIGH SCHOOL- Introduction to Computer Information Systems  (IS662/IS663)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::CLEP Exam Financial Accounting"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::CLEP Exam Information Systems and Computer Apps (Score of 50 or higher)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::CLEP Exam Introduction to Educational Psychology (Score of 50 or higher)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::CLEP Exam Principles of Management (Score of 50 or higher)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::CLEP Exam Principles of Marketing (Score of 50 or higher)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::CNSTR 117 Industry Certification"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::COLTON HIGH SCHOOL- Anatomy and Physiology (Honors)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::CORONA HIGH SCHOOL- Automotive Technology 3A/3B"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 001"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 002"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 004"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 005"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 006"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 007"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 008"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 009"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 010"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 011"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 012"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 013"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 014"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 015"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 016"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 017"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 018"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 019"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 020"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 101"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 102"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 103"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 104"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 105"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 106"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 107"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 108"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 109"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 110"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 111"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 112"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 113"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 114"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 115"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 116"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 117"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 1201"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 1202"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 1203"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 1204"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 1205"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 1206"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 1207"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 1208"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 278"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 279"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 280"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 281"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 282"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 283"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 284"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 285"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 286"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 287"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 288"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 289"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 290"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 291"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 292"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 293"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 294"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 302"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 305"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 306"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 307"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 308"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 309"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 310"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 311"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 312"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 313"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 314"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 315"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 316"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 404"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 405"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 503"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 504"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 505"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 506"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 507"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 508"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 605"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 608"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 701"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 702"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 703"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 704"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 705"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 706"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 707"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 708"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 709"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 710"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 711"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 712"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 713"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 714"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 715"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 856"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 857"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 858"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 859"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 860"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 861"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 862"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 863"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 864"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 865"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 866"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 867"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 868"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 869"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 870"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 871"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 872"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 901"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 902"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 903"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 904"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 905"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 906"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 907"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 908"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 909"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 910"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 911"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 912"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 913"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 914"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 915"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC CARP 916"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC FA/C"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC OSHA"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Carpenter\u2019s Training Center CTCNC Work Experience"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Chaffey Joint Union - Rancho Cucamonga HS - Advanced Engineering Design II H 1&2"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Chaffey Joint Union - Rancho Cucamonga HS - Advanced Engineering Design II H 1&2\t"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Colton-Redlands-Yucaipa ROP Anatomy and Physiology Honors"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Colton-Redlands-Yucaipa ROP Anatomy and Physiology Honors "
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Confined Space Awareness"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Exam AUTO A1 Engine Repair"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Exam AUTO A1 Engine Repair "
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Exam AUTO A2 Automatic Transmissions"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Exam AUTO A3 Manual Drivetrains"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Exam AUTO A4 Suspension and Steering"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Exam AUTO A5 Brakes"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Exam AUTO A6 Electrical/Electronic Systems"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Exam AUTO A7 Heating and Air Conditioning"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Exam AUTO A8 Engine Performance"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Exam AUTO A9 Light Vehicle Diesel Engine"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Exam AUTO INTR Automotive Service and Introduction"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Exam AUTO L1 Advanced Engine Performance"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Exam AUTO L3 Light Duty Hybrid/Electric Vehicles"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Exam ESL 120A Intermediate Grammar for Reading and Writing"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Exam ESL 120B High-Intermediate Grammar for Reading and Writing"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Exam ESL 121A Intermediate Reading and Writing"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Exam ESL 121B High-Intermediate Reading and Writing"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Exam ESL 130A Beginning Grammar for Reading and Writing"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Exam ESL 130B High-Beginning Grammar for Reading and Writing"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Exam ESL 131A Beginning Reading and Writing"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Exam ESL 131B High-Beginning Reading and Writing"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Exam JAMS 12 Introduction to Photojournalism"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Exam MATH 1 Calculus I"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Exam MATH 2 Calculus II"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Exam MUS 10A Music Theory and Musicianship 3"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Exam MUS 21A Beginning Piano"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Exam MUS 21B Intermediate Piano"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Exam MUS 35 Introduction to Music Technology"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Exam PHTO 72 Introduction to Photojournalism"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Exam SPAN 1B Elementary Spanish"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Industry Certification AUTO SDR Specified Diagnostic and Repair"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Industry Training Digital Forensics Fundamentals"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Portfolio AJ 54 Investigative Report Writing"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Portfolio JAMS 12 Introduction to Photojournalism"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Portfolio JAMS 23 Digital Storytelling"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Portfolio MUS 19 Music Composition"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Portfolio MUS 25 Teaching Beginning Piano"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Portfolio MUS 27 Teaching Intermediate Piano"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Portfolio MUS 35 Introduction to Music Technology"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Credit by Portfolio PHTO 72 Introduction to Photojournalism"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Elevators Training Center Orientation"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Elevators Training Center RC100"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Elevators Training Center RC200"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Elevators Training Center RC300"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Elevators Training Center RC400"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Elevators Training Center RC500"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Elevators Training Center RC600"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Elevators Training Center RC700"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Elevators Training Center RC800"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Elevators Training Center Work Experience"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::FONTANA HIGH SCHOOL-  Fire Behavior"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::FONTANA HIGH SCHOOL- Advanced Law Enforcement"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::FONTANA HIGH SCHOOL- Emergency Medical Responder"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::FONTANA HIGH SCHOOL- Emergency Medical Technician"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::FONTANA HIGH SCHOOL- Safety & Survival"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::First Aid, CPR and AED"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Flagging Certification"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Fontana High - Law Enforcement"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Fontana Unified - Fontana Adult School - EMT Bridge"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Fontana Unified - Fontana HS  Kaiser HS - Emergency Medical Responder"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Fontana Unified - Fontana High - Fire Prevention"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Fontana Unified -Fontana HS Kaiser HS - EMT Fundamental"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Fontana Unified School District - Advanced Cyber Forensics"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Fontana Unified School District - Fontana HS - Advanced Law Enforcement"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Forklift Orientation Initial"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Fundamentals of Construction"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::GEOG 037 - Introduction to Global Positioning Systems"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::GIS 037 - Introduction to Global Positioning Systems"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::HIGH SCHOOL ARTICULATION  \u2013 DANCETQ 142 - Modern Dance Techniques II"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::HIGH SCHOOL ARTICULATION - CHAMPS HIGH SCHOOL: DANCETQ 141 Modern Dance Techniques"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::HIGH SCHOOL ARTICULATION - CHAMPS HIGH SCHOOL: DANCETQ 141 Modern Dance techniques"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::HLS Program (HLS-1,101,2,3,4)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::HLTH 106 - Women's Health Education - Credit by Exam"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Hazardous Waste Removal Initial"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::IB Exam Chemistry (Score 5-7)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::IB Exam Psychology HL (Score 5-7)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Industry Training Certification AUTO L3 Light Duty Hybrid/Electric Vehicles"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Introduction to Energy Surveying"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Iron Workers Training Center H01"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Iron Workers Training Center H07/H47/H75/77"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Iron Workers Training Center H08/H97"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Iron Workers Training Center H15"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Iron Workers Training Center H20"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Iron Workers Training Center H25"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Iron Workers Training Center H28"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Iron Workers Training Center H30"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Iron Workers Training Center H36"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Iron Workers Training Center H40"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Iron Workers Training Center H45/B87"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Iron Workers Training Center H52"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Iron Workers Training Center H54"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Iron Workers Training Center H62/H18/H95"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Iron Workers Training Center H65/70"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Iron Workers Training Center Saturday Classes"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Iron Workers Training Center Work Experience"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::JURUPA HILLS HIGH SCHOOL- Transport and Technology II"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Jurupa Hills HS - Transport & Technology I"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Jurupa Hills High - Transport and Technology I"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Learn 4 Life - Emergency Medical Responder"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::OSHA 10 Hour Norcal"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::OSHA 30 Hour Norcal"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Occupational Work Experience - Marine Technology Apprenticeship"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::PHOT 5"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::PHOT 6A"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::PHOTO 74A"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::POST - Peace Officer Standards and Training - Basic Academy Certificate plus verified 1 year full time employment as a Peace Officer"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Principles of Fire and Emergency Services Safety and Survival"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::RANCHO CUCUMONGA HIGH SCHOOL- Engineering Design II"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Rigging and Signaling"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::SAN BERNARDINO HIGH SCHOOL- PLTW Intro to Engineering Design  IS414H/IS415H"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::SAN BERNARDINO HIGH SCHOOL- PLTW Principles of Engineering  IS416H/IS417H"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::SAN GORGONIO HIGH SCHOOL- PLTW Intro to Engineering Design  IS414H/IS415H"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::SAN GORGONIO HIGH SCHOOL- PLTW Principles of Engineering  IS416H/IS417H"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::SPAN 1"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::SPAN 2"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::SUMMIT HIGH SCHOOL- Automotive Maintenance Light Repair 3"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::SUMMIT HIGH SCHOOL- Business and Finance"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::SUMMIT HIGH SCHOOL- Cyber Forensics"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::SUMMIT HIGH SCHOOL- Global Business Design"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Sacramento Electrical Training Center ELECT 110"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Sacramento Electrical Training Center ELECT 111"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Sacramento Electrical Training Center ELECT 120"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Sacramento Electrical Training Center ELECT 121"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Sacramento Electrical Training Center ELECT 130"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Sacramento Electrical Training Center ELECT 131"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Sacramento Electrical Training Center ELECT 140"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Sacramento Electrical Training Center ELECT 141"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Sacramento Electrical Training Center ELECT 150"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Sacramento Electrical Training Center ELECT 151"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Sacramento Electrical Training Center Work Experience"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Safety Certification"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Skid Steer Loader Orientation Initial"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Traffic Control"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Traffic Control Technician"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::UA Local 342 Plumbers/Pipefitters SHME 100"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::UA Local 342 Plumbers/Pipefitters SHME 101"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::UA Local 342 Plumbers/Pipefitters SHME 110"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::UA Local 342 Plumbers/Pipefitters SHME 111"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::UA Local 342 Plumbers/Pipefitters SHME 120"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::UA Local 342 Plumbers/Pipefitters SHME 121"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::UA Local 342 Plumbers/Pipefitters SHME 130"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::UA Local 342 Plumbers/Pipefitters SHME 131"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::UA Local 342 Plumbers/Pipefitters SHME 140"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::UA Local 342 Plumbers/Pipefitters SHME 141"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::UA Local 342 Plumbers/Pipefitters SHME 150"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::UA Local 342 Plumbers/Pipefitters SHME 151"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::UA Local 342 Plumbers/Pipefitters SMTEC 100"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::UA Local 342 Plumbers/Pipefitters SMTEC 101"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::UA Local 342 Plumbers/Pipefitters SMTEC 110"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::UA Local 342 Plumbers/Pipefitters SMTEC 111"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::UA Local 342 Plumbers/Pipefitters SMTEC 120"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::UA Local 342 Plumbers/Pipefitters SMTEC 121"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::UA Local 342 Plumbers/Pipefitters SMTEC 130"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::UA Local 342 Plumbers/Pipefitters SMTEC 131"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::UA Local 342 Plumbers/Pipefitters SMTEC 140"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::UA Local 342 Plumbers/Pipefitters SMTEC 141"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::UA Local 342 Plumbers/Pipefitters Work Experience"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::UPLAND HIGH SCHOOL- Automotive Technology"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Upland Unified School District - Introduction to Engineering Design PLTW"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Upland Unified School District - Principles of Engineering (PLTW)"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "left_map_decision",
+     "course_id": "_LEFT_MAP::Work Experience - LiUNA Laborers' Construction Apprenticeship"
+    },
+    "table": "public.kb_curation"
+   }
+  ],
+  "overflow": []
+ },
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}
