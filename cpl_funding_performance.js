@@ -28,7 +28,7 @@ window.CPL_FUNDING_PERF = {
   "nc_exh": 712,
   "nc_course": 0,
   "nc_cdcp": 7134,
-  "nc_transition": 0,
+  "nc_transition": 1,
   "nc_transition_coci": 0
  },
  "colleges": {
@@ -2300,7 +2300,7 @@ window.CPL_FUNDING_PERF = {
    "nc_exh": 29,
    "nc_course": 0,
    "nc_cdcp": 216,
-   "nc_transition": 0,
+   "nc_transition": 1,
    "nc_transition_coci": 0
   },
   "Santa Barbara": {

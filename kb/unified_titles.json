@@ -65857,5 +65857,485 @@
     "classified_by": "curator (CER unclassified-triage)",
     "reviewed_at": "2026-12-14T16:35:00+00:00",
     "reviewed_by": "slee@cccco.edu"
+  },
+  "HS Credit by Exam - Sustainable Operations for Hospitality Industry": {
+    "unified_title": "Foundations for Sustainability in Hospitality, Tourism and Leisure Services",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-high-school-rop@bot"
+  },
+  "HS Credit by Exam - User Experience, Interface, and Multimedia Design": {
+    "unified_title": "User Experience Design (UX)",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-high-school-rop@bot"
+  },
+  "HS Credit by Exam - Web Design and Development 1": {
+    "unified_title": "GDS045 : Web Design and Development 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-high-school-rop@bot"
+  },
+  "NAUI National Association of Underwater Instructors Diver (Scuba Diver)": {
+    "unified_title": "NAUI Scuba Diver",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Advanced Residential Construction": {
+    "unified_title": "Residential Construction Advanced",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Advanced Residential Estimating": {
+    "unified_title": "Residential Estimating Advanced",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Air Conditioning And Refrigeration Mechanics": {
+    "unified_title": "Air Conditioning and Refrigeration Mechanics",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Air Conditioning And Refrigeration Principles And Practices-First Semester": {
+    "unified_title": "Air Conditioning and Refrigeration Principles and Practices 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Air Conditioning and Refrigeration Principles - Second Semester": {
+    "unified_title": "Air Conditioning and Refrigeration Principles 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Air Conditioning and Refrigeration Principles and Practices - Third Semester": {
+    "unified_title": "Air Conditioning and Refrigeration Principles and Practices 3",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Applied Blueprint Reading": {
+    "unified_title": "Applied Blueprint Reading",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Applied Refrigeration And Air Conditioning Principles": {
+    "unified_title": "Applied Refrigeration and Air Conditioning Principles",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Architectural Design I": {
+    "unified_title": "Architectural Design 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Architectural Design II": {
+    "unified_title": "Architectural Design 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Architectural Drawing I": {
+    "unified_title": "Architectural Drawing 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Architectural Drawing II": {
+    "unified_title": "Architectural Drawing 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Architectural Drawing III": {
+    "unified_title": "Architectural Drawing 3",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Architectural Drawing IV": {
+    "unified_title": "Architectural Drawing 4",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Basic Blueprint Reading And Core Construction Skills": {
+    "unified_title": "Basic Blueprint Reading and Core Construction Skills",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Basic Blueprints And Drawings": {
+    "unified_title": "Basic Blueprints and Drawings",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Basic House Construction": {
+    "unified_title": "Basic House Construction",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Blueprint Reading And Estimating I": {
+    "unified_title": "Blueprint Reading and Estimating 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - CAD For Architects": {
+    "unified_title": "CAD for Architects",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Cadd For Building": {
+    "unified_title": "CADD for Building",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Cadd For Sustainable Landscape Design": {
+    "unified_title": "CADD for Sustainable Landscape Design",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Cadd Laboratory": {
+    "unified_title": "CADD Laboratory",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Calculations And Measurement For Woodworking Students I": {
+    "unified_title": "Calculations and Measurement for Woodworking Students 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Calculations And Measurement For Woodworking Students II": {
+    "unified_title": "Calculations and Measurement for Woodworking Students 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Carpentry And Construction For Renewable Energy Installers": {
+    "unified_title": "Carpentry and Construction for Renewable Energy Installers",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Computer-Aided Design For Architecture I": {
+    "unified_title": "Computer-Aided Design for Architecture 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Computers For Designers": {
+    "unified_title": "Computers for Designers",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Concrete Construction": {
+    "unified_title": "Concrete Construction",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Construction I": {
+    "unified_title": "Construction 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Construction II": {
+    "unified_title": "Construction 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Construction Ia": {
+    "unified_title": "Construction 1A",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Construction Ib": {
+    "unified_title": "Construction 1B",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Construction Ic": {
+    "unified_title": "Construction 1C",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Construction Materials": {
+    "unified_title": "Construction Materials",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Directed Study - Welding Gas And Electric": {
+    "unified_title": "Directed Study: Welding Gas and Electric",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Energy And Utility Industry Careers": {
+    "unified_title": "Energy and Utility Industry Careers",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Energy Auditor - Residential": {
+    "unified_title": "Energy Auditor: Residential",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Equipment Of Buildings": {
+    "unified_title": "Equipment of Buildings",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Foundations Of Design I": {
+    "unified_title": "Foundations of Design 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Gis Metropolitan Access Planning Systems I": {
+    "unified_title": "GIS Metropolitan Access Planning Systems 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Green Jobs for the AEC Industry Cluster": {
+    "unified_title": "Green Jobs for the AEC Industry Cluster",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Hand And Power Tool Application": {
+    "unified_title": "Hand and Power Tool Application",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - History Of Architecture I": {
+    "unified_title": "History of Architecture 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - History Of Architecture II": {
+    "unified_title": "History of Architecture 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Metal Sculpture I": {
+    "unified_title": "Metal Sculpture 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Metal Sculpture II": {
+    "unified_title": "Metal Sculpture 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Pre-Employment -Applied Trades Calculations And Measurements": {
+    "unified_title": "Applied Trades Calculations and Measurements",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Refrigeration Servicing Procedures II": {
+    "unified_title": "Refrigeration Servicing Procedures 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Residential Exterior Finish": {
+    "unified_title": "Residential Exterior Finish",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Residential Interior Finish": {
+    "unified_title": "Residential Interior Finish",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Residential Planning": {
+    "unified_title": "Residential Planning",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Tungsten Arc Welding I": {
+    "unified_title": "Tungsten Arc Welding 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - WELDING-GAS AND ELECTRIC IB": {
+    "unified_title": "Welding: Gas and Electric 1B",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Weatherization - Practical Energy Efficiency Techniques": {
+    "unified_title": "Weatherization: Practical Energy Efficiency Techniques",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Weatherization-Energy Efficiency Practices": {
+    "unified_title": "Weatherization: Energy Efficiency Practices",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio - Welding & Related Technical Information": {
+    "unified_title": "Welding and Related Technical Information",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-15",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
   }
 }

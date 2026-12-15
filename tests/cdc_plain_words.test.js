@@ -77,7 +77,9 @@ function seen(root) {
   await flush(E.w);
   ["costs", "full", "assumptions"].forEach((k) => { const b = E.root.querySelector('[data-eta="' + k + '"]'); if (b) b.click(); });
   await flush(E.w);
-  check("the list and the date estimate both drew", L.root.querySelector("#cdd-stamp") && E.root.querySelector("[data-eta-view]") && E.root.querySelector(".eta-costlabel"));
+  // The spend row, not a spend label: a label draws only on a bar day the billing file has, and the 30-day window
+  // moves past the file's last day on its own (2026-12-15: the window began Nov 16, the file ended Nov 15).
+  check("the list and the date estimate both drew", L.root.querySelector("#cdd-stamp") && E.root.querySelector("[data-eta-view]") && E.root.querySelector(".eta-costs"));
 
   const pages = { "the list": seen(L.root), "the date estimate": seen(E.root) };
 

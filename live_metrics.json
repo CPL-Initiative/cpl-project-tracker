@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-15T02:01:34.490Z",
+  "scraped_at": "2026-12-15T03:58:42.522Z",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "college_count": 116,
@@ -154,17 +154,17 @@
         {
           "college": "San Diego Miramar College",
           "students": 3640,
-          "units": 13244.699999999993,
-          "avgUnits": 3.6386538461538445,
+          "units": 13244.699999999995,
+          "avgUnits": 3.638653846153845,
           "transcriptionRate": 47.6,
-          "avgTranscribed": 1.7315109890109894,
+          "avgTranscribed": 1.7315109890109892,
           "criteriaMetCount": 3,
           "militaryStudents": 1725,
           "nonMilitaryStudents": 1922,
           "apprenticeStudents": 14,
           "savings": 18550795.5,
           "yearImpact": 74365669.80000004,
-          "transcribedUnits": 6302.700000000002
+          "transcribedUnits": 6302.700000000001
         },
         {
           "college": "Merced College",
