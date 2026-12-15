@@ -40,8 +40,7 @@
 // Governance: kb/governance_surface_map.json, function:library-revise-draft.
 
 import { applyEdits, frameKept, parseAnswer, unstamp } from "./apply_edits.mjs";
-import { pageFolderFor, PAGES, SLUG } from "./page_url.mjs";
-import { pagesFolder } from "./page_url.mjs";
+import { pageFolderFor, pagesFolder, PAGES, SLUG } from "./page_url.mjs";
 import { readingText, SIERRA_MAX } from "./sierra_text.mjs";
 import { withContents } from "./contents.mjs";
 import { assembleMain, basedOnId, basedOnRules, buildNewPage, checkPart, checkPlan, cutOffError, EDIT_KEEP_QUIZ, flagRules, googleExport, layoutOf, MAX_SECTIONS, parseNewAnswer, parsePart, parsePlan, partRules, planRules, QUIZ_ID, quizKeepFlags, quizProblems, requestFlags, STARTER_SLUG, withoutSierra, withQuizSection } from "./new_page.mjs";
@@ -479,7 +478,7 @@ async function draftNew(r: any, g: any, brief: any, pasted: any[], linked: any[]
   const ctx = { starter, starterUrl, ask, pictures, ref, flags, basedOnId: basedOnPiece };
   const step = typeof body?.step === "string" ? body.step : "";
   if (step) return draftStep(step, body, ctx, r, g, brief, pasted, linked, google, by, cred);
-  const asked = await askModel(NEW_INSTRUCTIONS + flagRules(flags) + (await readBasedOn(basedOnPiece, cred)) + STUDENT_RULE + TOOL_RULES + (pictures.length ? PICTURE_RULES : ""), userContent(ask, pictures), cred);
+  const asked = await askModel(NEW_INSTRUCTIONS + flagRules(flags) + STUDENT_RULE + TOOL_RULES + (pictures.length ? PICTURE_RULES : "") + (await readBasedOn(basedOnPiece, cred)), userContent(ask, pictures), cred);
   if (asked.error) return reply(502, { error: asked.error });
   const ans = parseNewAnswer(asked.text);
   if (ans.error) return reply(502, { error: ans.error + " Try again." });
