@@ -151,6 +151,28 @@ def test_pairs():
           "undo did not refuse a value a person changed since")
 
 
+def test_created_title_needs_a_credited_course():
+    """Sam, 2026-12-15: "Leave ... out unless they credit a course". A row whose new canonical would take no
+    articulation with it is held; a row whose new canonical carries one applies; nothing else moves."""
+    ut = {"Bare local": {"unified_title": "Old A", "confidence_title": 0.7, "source_exhibit_ids": ["MAPICN-B-1-001"]},
+          "Credited local": {"unified_title": "Old B", "confidence_title": 0.7, "source_exhibit_ids": ["MAPICN-C-1-001"]}}
+    creds = {"Old A": [{"issuing_agency": "X"}], "Old B": [{"issuing_agency": "X"}]}
+    arts = [{"course_id": "c1", "exhibit_id": "MAPICN-C-1-001", "exhibit_title": "Credited local",
+             "unified_title": "Old B", "issuing_agency": "X"}]
+    rs = [{"exhibit_id": "MAPICN-B-1-001", "local_title": "Bare local", "action": "repoint", "batch": "cert_twin",
+           "from": "Old A", "to": "Old A (Industry Certification)", "target_issuer": "X"},
+          {"exhibit_id": "MAPICN-C-1-001", "local_title": "Credited local", "action": "repoint", "batch": "cert_twin",
+           "from": "Old B", "to": "Old B (Industry Certification)", "target_issuer": "X"}]
+    ut1, creds1, arts1, undo, rep = xr.apply_rows(rs, ut, creds, arts, slash_plan={})
+    held = {(h["exhibit_id"], h["local_title"]): h["why"] for h in rep["held"]}
+    check(held.get(("MAPICN-B-1-001", "Bare local"), "") == xr.NO_COURSE_HOLD, "a title with no credited course was not held: %r" % held)
+    check("Old A (Industry Certification)" not in creds1 and ut1["Bare local"] == ut["Bare local"], "the held row created its title or moved its link")
+    check(list(undo["credentials_created"]) == ["Old B (Industry Certification)"] and rep["counts"]["applied"] == 1 and
+          ut1["Credited local"]["unified_title"] == "Old B (Industry Certification)" and
+          arts1[0]["unified_title"] == "Old B (Industry Certification)", "the row whose title credits a course did not apply")
+    check(app.created_without_a_course(undo) == [], "an applied plan still creates a title with no credited course")
+
+
 def _shared(n):
     """One local title carried by n exhibits, all under "Old"; "New" exists."""
     ids = ["MAPICA-SH%d-1-001" % i for i in range(n)]
@@ -612,6 +634,7 @@ def test_committed_list():
 if __name__ == "__main__":
     test_pairs()
     test_held_sibling_never_moves()
+    test_created_title_needs_a_credited_course()
     test_force_undo_skips_whole()
     test_cli_end_to_end()
     test_cli_force_undo()

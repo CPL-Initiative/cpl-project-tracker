@@ -213,7 +213,7 @@ def slash_wait(to, creds, slash_plan):
             "(Sam, 2026-11-18); rebuild the list" % (to, ruled))
 
 
-def plan(rows, ut, creds, arts, with_exhibit_grain=False, slash_plan=None):
+def plan(rows, ut, creds, arts, with_exhibit_grain=False, slash_plan=None, no_course=()):
     """Decide each applicable row's grain, or why it is held. Pure: reads, never writes.
 
     Holds first, grain after (COBIx on #3472, S679): a title-grain rewrite moves every exhibit that reads the title,
@@ -238,6 +238,8 @@ def plan(rows, ut, creds, arts, with_exhibit_grain=False, slash_plan=None):
         grain = ""
         if k in dupes:
             held = "the pair is on the list twice"
+        elif r["action"] in ("repoint", "assign") and r.get("to") in no_course:
+            held = NO_COURSE_HOLD
         elif r["action"] == "assign":
             if key:
                 held = "the local title already has a canonical (assign is for an unclassified title)"
@@ -293,13 +295,32 @@ def plan(rows, ut, creds, arts, with_exhibit_grain=False, slash_plan=None):
     return [dict(r, _key=key, _grain=grain, _held=held) for r, key, grain, held in decided]
 
 
+NO_COURSE_HOLD = "no credited course: the canonical title it would create takes no articulation with it"
+
+
 def apply_rows(rows, ut, creds, arts, with_exhibit_grain=False, today=None, slash_plan=None):
     """Apply the list's applicable rows to in-memory copies. Returns (ut, creds, arts, undo, report). The caller
-    decides whether to write; a dry run simply discards the copies. `slash_plan` as in plan()."""
+    decides whether to write; a dry run simply discards the copies. `slash_plan` as in plan().
+
+    A canonical title is created only when it credits a course (Sam, 2026-12-15: "Leave ... out unless they credit a
+    course"): a row whose new target would take no articulation with it is held, and the apply is planned again
+    without it, until every created title carries one. Holds only grow, so it ends."""
+    no_course = set()
+    while True:
+        out = _apply_rows(rows, ut, creds, arts, with_exhibit_grain, today, slash_plan, no_course)
+        undo = out[3]
+        carried = {c["after"]["unified_title"] for c in undo["articulations"]}
+        bare = {k for k in undo["credentials_created"] if k not in carried}
+        if not bare:
+            return out
+        no_course |= bare
+
+
+def _apply_rows(rows, ut, creds, arts, with_exhibit_grain, today, slash_plan, no_course):
     today = today or date.today().isoformat()
     ut, creds = copy.deepcopy(ut), copy.deepcopy(creds)
     arts = copy.deepcopy(arts)
-    decided = plan(rows, ut, creds, arts, with_exhibit_grain, slash_plan)
+    decided = plan(rows, ut, creds, arts, with_exhibit_grain, slash_plan, no_course)
     ut_before, cred_created, art_changed = {}, {}, []
     applied, held = [], []
     pair_arts = defaultdict(list)
