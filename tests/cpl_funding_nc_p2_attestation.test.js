@@ -108,7 +108,7 @@ const itemOf = (row, re) => Array.from(row.querySelectorAll(".cf-item")).find((b
     !!h && h.textContent === "Priority 2 Attestation" && sec.getAttribute("aria-labelledby") === h.id);
   check("P5: Sam's lead-in and his three examples, verbatim",
     flat(sec.querySelector(".cplfund-ncp2-lede")) ===
-      "Confirm commitment of noncredit to credit CPL transition support completed within the funding period, such as:" &&
+      "Confirm commitment of noncredit to credit CPL transition support completed within the funding period, demonstrated by one or more of the following:" &&
     Array.from(sec.querySelectorAll(".cplfund-ncp2-list li")).map(flat).join("|") === [
       "Develop a noncredit CPL course to include CPL exploration and/or CPL documentation to transition students to for-credit pathways or from credit to noncredit certificate programs.",
       "Adopt a college and career exploration counseling course to include CPL exploration and/or CPL documentation.",

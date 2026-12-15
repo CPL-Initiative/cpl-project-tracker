@@ -5094,6 +5094,9 @@
   // The three ways a college meets Noncredit Priority 2, in Sam's words (mock, 2026-12-11; How to meet it,
   // 2026-12-15), without their closing punctuation: the attestation form (NC_P2_FORM) and the How to meet it
   // passage (mc_how_nc_p2) each read them here, so the two cannot drift.
+  // The close of the intro both read (Sam, 2026-12-15: "i think demonstrated by is the right usage"); each keeps its
+  // own capitals for "Noncredit to Credit".
+  var NC_P2_INTRO_TAIL = "transition support completed within the funding period, demonstrated by one or more of the following:";
   var NC_P2_WAYS = [
     "Develop a noncredit CPL course to include CPL exploration and/or CPL documentation to transition students to " +
       "for-credit pathways or from credit to noncredit certificate programs",
@@ -5181,8 +5184,7 @@
     // attestation form's examples also read.
     { key: "mc_how_nc_p2", how: "nc_p2", title: "Meet Noncredit Priority 2: Noncredit to Credit CPL Transition Support", rows: 10,
       where: "How to meet it: the Noncredit Priority 2 attestation",
-      plain: "Confirm commitment of Noncredit to Credit CPL transition support completed within the funding period, " +
-        "demonstrated by one or more of the following:\n\n" +
+      plain: "Confirm commitment of Noncredit to Credit CPL " + NC_P2_INTRO_TAIL + "\n\n" +
         "1. " + NC_P2_WAYS[0] + ";\n" +
         "2. " + NC_P2_WAYS[1] + "; or\n" +
         "3. " + NC_P2_WAYS[2] + "." },
@@ -8138,7 +8140,9 @@
   // The Priority 2 step's words, Sam's (mock, 2026-12-11). Keep them verbatim.
   var NC_P2_FORM = {
     heading: "Priority 2 Attestation",
-    lede: "Confirm commitment of noncredit to credit CPL transition support completed within the funding period, such as:",
+    // The lede's close is NC_P2_INTRO_TAIL, shared with the How to meet it passage (Sam, 2026-12-15: "i think
+    // demonstrated by is the right usage").
+    lede: "Confirm commitment of noncredit to credit CPL " + NC_P2_INTRO_TAIL,
     // The three ways, from NC_P2_WAYS (one source with the How to meet it passage), each a sentence here.
     examples: NC_P2_WAYS.map(function (w) { return w + "."; }),
     describe: "Please describe how the college has advanced its efforts to create new opportunities through noncredit and credit CPL."
