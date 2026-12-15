@@ -45,7 +45,6 @@
   var CHIPS = 6;       // Request Quick Adopt chips before "and N more"
   var ROW_H = 44;      // the matrix row height, px (CSS .mx tbody tr)
   var OVERSCAN = 12;   // rows drawn past the viewport, each side
-  var HERO_MS = 7000;
   var PANEL_MIN = 360, PANEL_MAX = 1200, PANEL_DEFAULT = 560;
 
   // Credit status, in the public's words. The Commons keeps the curation words: awarded = Awarded somewhere,
@@ -1142,30 +1141,20 @@
     return "credential-catalog" + (n ? "-" + n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") : "");
   }
 
-  /* ── The hero photos: the Library page's cycle ───────────────────────────────────── */
-  var hero = { i: 0, timer: null, paused: false };
-  function slides() { var h = $("ad-hero"); return h ? h.querySelectorAll(".hero-slide") : []; }
-  function prime(img) { if (img && !img.getAttribute("src") && img.getAttribute("data-src")) img.setAttribute("src", img.getAttribute("data-src")); }
-  function heroShow(n) {
-    var s = slides();
-    if (s.length < 2) return;
-    var next = ((n % s.length) + s.length) % s.length;
-    prime(s[next]); prime(s[(next + 1) % s.length]);
-    Array.prototype.forEach.call(s, function (el, k) { el.classList.toggle("is-on", k === next); });
-    hero.i = next;
-  }
-  function heroStop() { if (hero.timer) window.clearInterval(hero.timer); hero.timer = null; }
-  function paintPause() { var b = $("ad-hero-pause"); if (b) b.textContent = hero.paused ? "Play photos" : "Pause photos"; }
-  function heroPlay() { heroStop(); hero.paused = false; hero.timer = window.setInterval(function () { heroShow(hero.i + 1); }, HERO_MS); paintPause(); }
-  function heroPause() { heroStop(); hero.paused = true; paintPause(); }
+  /* ── The hero: the My CPL Story students (../story_hero.js, S815) ────────────────────── */
+  var hero = null;
   function heroInit() {
-    var s = slides(), b = $("ad-hero-pause");
-    var still = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    if (s.length < 2 || still) { if (b) b.hidden = true; return; }
-    prime(s[1]);
-    if (b) { b.hidden = false; b.addEventListener("click", function () { if (hero.paused) heroPlay(); else heroPause(); }); }
-    document.addEventListener("visibilitychange", function () { if (document.hidden) heroStop(); else if (!hero.paused) heroPlay(); });
-    heroPlay();
+    var SH = window.CPL_STORY_HERO;
+    if (!SH || !$("ad-hero-slides")) return;
+    hero = SH.mount({
+      dir: "../my-cpl-story/", photo: "#ad-hero-slides", slide: "hero-slide", on: "is-on", pause: "#ad-hero-pause",
+      name: "#ad-sig-name", cap: "#ad-sig-cap", head: "#ad-sig-head",
+      ready: function () {
+        var sec = document.querySelector("section.hero"), sig = $("ad-sig");
+        if (sec) sec.classList.add("has-stories");
+        if (sig) sig.hidden = false;
+      }
+    });
   }
 
   /* ── Folds (#3405): layout, remembered; filters never are ───────────────────────── */
@@ -1432,7 +1421,7 @@
 
   window.CPL_ADOPT = { scope: scope, stdOf: stdOf, match: match, rows: rows, cols: cols, csvList: csvList, csvMatrix: csvMatrix, mapUrl: mapUrl,
     groupKey: groupKey, fieldOrder: fieldOrder, reviewRows: reviewRows, reviewCard: reviewCard, STD: STD, ASK: ASK, asked: asked,
-    adoptable: adoptable, aiCourses: aiCourses, openAdd: openAdd };
+    adoptable: adoptable, aiCourses: aiCourses, openAdd: openAdd, _hero: function () { return hero; } };
 
   if (typeof document === "undefined" || !document.getElementById("ad-list")) return;
   fetch(DATA_URL, { cache: "no-cache" })

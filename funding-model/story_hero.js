@@ -5,42 +5,17 @@
 // "looks perfect". The masthead becomes the hero: the title and the count cards on the white-to-light-blue wash, a
 // student's photo in the curve on the right, 7 seconds each with a 1.2-second fade, the story (name, caption, quote)
 // tight against the photo and the My CPL Story mark on its lower edge. The stories are read from the story view itself
-// (var S in library/my-cpl-story/index.html), as the Team Library reads them (library.js heroFill), so nothing here is
-// copied but the framing each photo needs: FRAME is library.js HERO_FRAME, and
-// tests/funding_story_hero.test.js fails when the two differ. With no script, or no stories, the masthead stays as it
-// was. Reduced motion shows one photo and no Pause.
+// (var S in library/my-cpl-story/index.html), as the Team Library reads them (library.js heroFill). Since S815
+// (2026-12-15) the read, the framing (FRAME, equal to library.js HERO_FRAME), the rotation, Pause, the hidden-tab pause
+// and reduced motion live in the one shared component, library/story_hero.js, which every public hero loads; this file
+// keeps only the funding page's layout: its CSS and the frame it draws in the masthead. With no shared script, or no
+// stories, the masthead stays as it was. Reduced motion shows one photo and no Pause.
 (function () {
   "use strict";
-  var doc = document, DIR = "../library/my-cpl-story/", MS = 7000;
-  var FRAME = {
-    valencia: { contain: true, ds: "1.2", d0: "100% 0%", bg: "black" },
-    ismael: { dy: "62%", py: "55%" }, brody: { dy: "27%", py: "29%" }, luis: { dy: "20%", py: "22%" },
-    christian: { dy: "30%", py: "30%" }, randy: { dy: "22%", py: "22%" }, matthewm: { dy: "9%", py: "16%" }, april: { dy: "60%", py: "40%" },
-    jorge: { dy: "70%", py: "30%" }, garet: { dy: "70%", py: "22%" }, corey: { dy: "80%", py: "32%" }, koa: { dy: "42%", py: "42%" },
-    santiagojr: { dy: "40%", py: "35%", ds: "1.65", ps: "1.65", d0: "56% 38%" }, santiagosr: { dy: "40%", py: "35%", ds: "1.65", ps: "1.65", d0: "28% 38%" },
-    nadine: { dy: "12%", py: "15%" }, brandon: { dy: "55%", py: "52%" }, josias: { dy: "20%", py: "22%" }, haley: { dy: "75%", py: "70%" },
-    marth: { dy: "90%", py: "42%" }, matthewh: { dy: "22%", py: "16%" }, johnn: { dy: "55%", py: "55%", ds: "1.65", ps: "1.65", d0: "45% 55%" },
-    kevin: { contain: true, bg: "kevin" }, eric: { dy: "80%", py: "32%" }, connor: { dy: "90%", py: "28%" },
-    julio: { dy: "60%", py: "60%", ds: "1.65", ps: "1.65", d0: "50% 62%" }, david: { dy: "80%", py: "42%" }, joey: { dy: "30%", py: "12%" },
-    darrell: { dy: "40%", py: "42%" }, mauricio: { dy: "40%", py: "40%" }, harold: { dy: "60%", py: "55%" }, johnr: { dy: "85%", py: "80%" },
-    jason: { dy: "30%", py: "32%" }, rocio: { dy: "40%", py: "42%" }, juan: { dy: "30%", py: "30%" }, sierra: { dy: "75%", py: "70%" },
-    doron: { dy: "80%", py: "32%" }, perry: { dy: "75%", py: "70%" }
-  };
+  var doc = document, DIR = "../library/my-cpl-story/", SH = window.CPL_STORY_HERO;
   // The phone band's own vertical framing, where a face sits too low for the 180px band (Sam, 2026-12-12: "move david
   // up if possible"). Applied as --by on the slide; every other photo keeps its FRAME dy.
   var BAND_Y = { david: "80%" };
-  function caption(p) {
-    var lead = p.units ? p.units + " units of CPL" + (p.unitsNote ? " " + p.unitsNote : "") : (p.unitsLabel && p.unitsLabel.indexOf("TBD") < 0 ? p.unitsLabel : "");
-    return lead ? lead + " at " + p.college : p.college;
-  }
-  function parse(html) {
-    var at = String(html || "").indexOf("var S=");
-    if (at < 0) return null;
-    try {
-      var S = JSON.parse(html.slice(at + 6).split("\n")[0].replace(/;\s*$/, ""));
-      return Array.isArray(S) ? S.filter(function (p) { return p && p.k && p.photo && !/_cta\./.test(p.photo); }) : null;
-    } catch (e) { return null; }
-  }
   function css() {
     if (doc.getElementById("fh-css")) return;
     var st = doc.createElement("style");
@@ -122,42 +97,24 @@
     ].join("\n");
     doc.head.appendChild(st);
   }
-  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-  function build(stories) {
+  // The masthead's frame, drawn once the stories are read: the photo curve with the mark and Pause, the story beside it.
+  function frame() {
     var sec = doc.querySelector("section.masthead"), head = sec && sec.querySelector(".head");
-    if (!head || head.querySelector(".fh-photo") || !stories || !stories.length) return;
+    if (!head || head.querySelector(".fh-photo")) return false;
     css();
     sec.classList.add("fh-hero");
     head.insertAdjacentHTML("beforeend",
       '<div class="fh-photo" id="fh-photo"><span class="fh-markwrap" aria-hidden="true"><span class="fh-mark"></span></span>' +
-      stories.map(function (p, n) {
-        var f = FRAME[p.k] || {}, v = [];
-        if (f.dy) v.push("--dy:" + f.dy); if (f.py) v.push("--py:" + f.py); if (f.ds) v.push("--ds:" + f.ds);
-        if (f.ps) v.push("--ps:" + f.ps); if (f.d0) v.push("--do:" + f.d0); if (BAND_Y[p.k]) v.push("--by:" + BAND_Y[p.k]);
-        return '<div class="fh-slide' + (f.contain ? " contain" : "") + (f.bg ? " bg-" + f.bg : "") + (n ? "" : " on") + '"' +
-          (v.length ? ' style="' + v.join(";") + '"' : "") + '><img src="' + esc(DIR + p.photo) + '" alt="" decoding="async"' + (n ? ' loading="lazy"' : "") + "></div>";
-      }).join("") +
       '<button type="button" class="fh-pause" id="fh-pause">Pause photos</button></div>' +
       '<div class="fh-sig"><p class="nm" id="fh-name"></p><p class="cap" id="fh-cap"></p><p class="hd" id="fh-head"></p></div>');
     head.style.setProperty("--sigmask", "url(" + DIR + "assets/sam_signature.png)");
-    var clips = head.querySelectorAll(".fh-slide"), i = 0, timer = null, paused = false;
-    var reduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
-    function sign(n) {
-      var p = stories[n];
-      doc.getElementById("fh-name").textContent = p.name;
-      doc.getElementById("fh-cap").textContent = caption(p);
-      doc.getElementById("fh-head").textContent = p.head || "";
-    }
-    function show(n) { clips[i].classList.remove("on"); i = n; clips[i].classList.add("on"); sign(i); }
-    function stop() { if (timer) clearInterval(timer); timer = null; }
-    function play() { stop(); if (!paused && !reduce.matches && clips.length > 1) timer = setInterval(function () { show((i + 1) % clips.length); }, MS); }
-    var pb = doc.getElementById("fh-pause");
-    if (clips.length < 2) pb.hidden = true;
-    pb.addEventListener("click", function () { paused = !paused; pb.textContent = paused ? "Play photos" : "Pause photos"; if (paused) stop(); else play(); });
-    doc.addEventListener("visibilitychange", function () { if (doc.hidden) stop(); else play(); });
-    sign(0); play();
+    return true;
   }
-  if (!window.fetch) return;
-  window.fetch(DIR + "index.html").then(function (r) { return r.ok ? r.text() : ""; }).then(function (h) { build(parse(h)); }).catch(function () {});
-  window.CPL_FUNDING_HERO = { frame: FRAME, parse: parse, caption: caption };
+  if (!SH) return;
+  SH.mount({
+    dir: DIR, ready: frame, photo: "#fh-photo", slide: "fh-slide", on: "on", pause: "#fh-pause",
+    name: "#fh-name", cap: "#fh-cap", head: "#fh-head",
+    vars: function (p) { return BAND_Y[p.k] ? ["--by:" + BAND_Y[p.k]] : []; }
+  });
+  window.CPL_FUNDING_HERO = { frame: SH.frame, parse: SH.parse, caption: SH.caption };
 })();

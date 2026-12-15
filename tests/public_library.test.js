@@ -20,7 +20,9 @@
 //   - Sam's simpler page of 2026-10-24: the struck parts stay gone, For sits beside
 //     the search, Sort opens on Most recent, cards clamp their text, the page opens
 //     Light whatever the device says, and the hero photo cycles with a pause control
-//     (or stays still for one photo or reduced motion), in Malone's look on tokens.
+//     (or stays still for one photo or reduced motion), in Malone's look on tokens;
+//   - since S815 (2026-12-15) the hero's photos are the My CPL Story students, read and
+//     cycled by the shared library/story_hero.js (tests/story_hero_shared.test.js).
 // Run from repo root: `npm test` (or `node tests/public_library.test.js`).
 const fs = require("fs");
 const path = require("path");
@@ -37,9 +39,11 @@ function block(label, fn) {
 }
 const SQL = fs.readFileSync("kb/supabase_cpl_library_public.sql", "utf8");
 const PAGE = fs.readFileSync("library/index.html", "utf8");
-// The page with only its first photo: windows that are not testing the cycle load this, so no
-// photo timer outlives them and keeps the process from exiting.
-const ONE = PAGE.replace(/\n\s*<img class="hero-slide" data-src[^>]*>/g, "");
+// The page as windows that do not test the hero load it: jsdom fetches no external script, so
+// story_hero.js never runs there and no photo timer outlives a window (S815: the page ships no
+// slides of its own; the stories fill the arc at run time).
+const ONE = PAGE;
+const SH_JS = fs.readFileSync("library/story_hero.js", "utf8");
 const PAGE_JS = fs.readFileSync("library/public_library.js", "utf8");
 const LIB = fs.readFileSync("library.js", "utf8");
 const ADMIN = fs.readFileSync("admin.js", "utf8");
@@ -530,59 +534,78 @@ block("(6d)", function () {
     check("(6d) and Light stays Light", light.d.documentElement.getAttribute("data-theme") === "light");
   });
 });
-// The cycle's checks run on fixed casts: ONE (above) keeps only the first slide, THREE adds two.
-const THREE = ONE.replace(/(<img class="hero-slide is-on"[^>]*>)/, '$1\n        <img class="hero-slide" data-src="photos/b.jpg" alt="" width="10" height="10">\n        <img class="hero-slide" data-src="photos/c.jpg" alt="" width="10" height="10">');
-// A JPEG's pixel size from its SOF marker, so the photo checks need no image library.
-function jpegSize(file) {
-  const b = fs.readFileSync(file);
-  if (b[0] !== 0xFF || b[1] !== 0xD8) return null;
-  for (let i = 2; i + 9 < b.length;) {
-    if (b[i] !== 0xFF) return null;
-    const m = b[i + 1], len = b.readUInt16BE(i + 2);
-    if (m >= 0xC0 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC) return { w: b.readUInt16BE(i + 7), h: b.readUInt16BE(i + 5) };
-    i += 2 + len;
-  }
-  return null;
+// The hero's checks run on fixed casts of stories (S815): NONE, ONE_STORY and THREE, served as the story view's
+// own page (var S=...), plus the story view as shipped.
+function storyPage(list) { return "<html><script>\nvar S=" + JSON.stringify(list) + ";\n</script></html>"; }
+const CAST = [
+  { k: "rocio", name: "Rocio", college: "West Los Angeles College", units: "16", head: "From adult school to tenure track.", photo: "photos/a.jpg" },
+  { k: "kevin", name: "Kevin", college: "Butte College", units: "", unitsLabel: "", head: "Second.", photo: "photos/b.jpg" },
+  { k: "david", name: "David", college: "Cerritos College", units: "9", head: "Third.", photo: "photos/c.jpg" }
+];
+function loadHero(opts) {
+  const dom = new JSDOM(PAGE.replace('<script src="./story_hero.js"></script>', "").replace('<script src="./public_library.js"></script>', ""), {
+    url: "https://example.org/library/", runScripts: "dangerously",
+    beforeParse: function (w) {
+      w.matchMedia = function (q) {
+        const on = !!(opts.still && /prefers-reduced-motion: reduce/.test(q));
+        return { matches: on, media: q, addEventListener: function () {}, removeEventListener: function () {}, addListener: function () {}, removeListener: function () {} };
+      };
+    }
+  });
+  const w = dom.window, calls = [];
+  w.fetch = function (url) {
+    calls.push(String(url));
+    if (/my-cpl-story\/index\.html$/.test(String(url))) return response(200, opts.page != null ? opts.page : storyPage(opts.stories || []));
+    return response(200, LISTED);
+  };
+  [SH_JS, PAGE_JS].forEach(function (src) { const s = w.document.createElement("script"); s.textContent = src; w.document.body.appendChild(s); });
+  return { w: w, d: w.document, calls: calls };
 }
 block("(6e)", function () {
   const d = new JSDOM(PAGE).window.document;
-  const slides = d.querySelectorAll("#lib-hero .hero-slide");
-  check("(6e) the hero photo is decorative: empty alt, inside a hidden frame", slides.length >= 1 && Array.prototype.every.call(slides, function (s) { return s.getAttribute("alt") === ""; }) && d.getElementById("lib-hero").getAttribute("aria-hidden") === "true");
+  check("(6e) the hero photo frame is hidden from screen readers", d.getElementById("lib-hero").getAttribute("aria-hidden") === "true");
   const btn = d.getElementById("lib-hero-pause");
   check("(6e) Pause photos is a button outside the hidden frame", !!btn && btn.tagName === "BUTTON" && !btn.closest('[aria-hidden="true"]'));
-  check("(6e) the first photo is the student from Malone's page", /src="photos\/hero-student-1\.jpg"/.test(PAGE) && fs.existsSync("library/photos/hero-student-1.jpg") && slides[0].classList.contains("is-on"));
-  // The toolkit photos (Sam, Sheet 124 card 1): every slide after the first waits in data-src,
-  // so the page loads one photo up front, and each file is a 4:3 JPEG no wider than 1,200
-  // pixels whose width and height the tag states, because one object-position serves them all.
-  const rest = Array.prototype.slice.call(slides, 1);
-  check("(6e) the page lists the toolkit photos after the student", rest.length >= 10);
-  check("(6e) only the first photo loads up front", rest.every(function (s) { return !s.getAttribute("src") && /^photos\/[a-z0-9-]+\.jpg$/.test(s.getAttribute("data-src") || ""); }));
-  const bad = Array.prototype.filter.call(slides, function (s) {
-    const f = "library/" + (s.getAttribute("src") || s.getAttribute("data-src")), z = fs.existsSync(f) && jpegSize(f);
-    return !z || z.w > 1200 || Math.abs(z.w / z.h - 4 / 3) > 0.01 || +s.getAttribute("width") !== z.w || +s.getAttribute("height") !== z.h;
-  }).map(function (s) { return s.getAttribute("src") || s.getAttribute("data-src"); });
-  check("(6e) every photo is a 4:3 JPEG on disk, at most 1,200 wide, sized as its tag says" + (bad.length ? ": " + bad.join(", ") : ""), bad.length === 0);
-  check("(6e) one object-position serves every slide: the middle", /\.hero-slide\s*\{[^}]*object-position:\s*50% 50%/.test(PAGE));
-  const one = loadThemed({ html: ONE }), m = loadThemed({ html: THREE }), still = loadThemed({ html: THREE, still: true }), live = loadThemed({ html: PAGE });
-  return settle().then(function () {
-    check("(6e) init ran in every window (so no check below passes vacuously)", [one, m, still, live].every(function (x) { return x.d.getElementById("lib-state").textContent !== "Loading the library…"; }));
-    check("(6e) one photo: nothing moves and no control shows", one.w.CPL_PUBLIC_LIBRARY._hero.state.live === false && one.d.getElementById("lib-hero-pause").hidden === true);
-    const H = m.w.CPL_PUBLIC_LIBRARY._hero, b = m.d.getElementById("lib-hero-pause");
+  check("(6e) the page ships no stock photo: the arc is empty until the stories fill it", d.querySelectorAll("#lib-hero img").length === 0 && !/photos\/hero-[a-z0-9-]+\.jpg/.test(PAGE));
+  check("(6e) the page loads the shared story hero before its own script", /<script src="\.\/story_hero\.js"><\/script>\s*<script src="\.\/public_library\.js"><\/script>/.test(PAGE));
+  check("(6e) a slide's photo takes its framing from the story's FRAME (--dy), not one fixed middle", /\.hero-slide img\s*\{[^}]*object-position:\s*50% var\(--dy, 30%\)/.test(PAGE));
+  // Every photo the story view as shipped names is on disk beside it.
+  const SH = (function () { const w = new JSDOM("", { runScripts: "outside-only" }).window; w.eval(SH_JS); return w.CPL_STORY_HERO; })();
+  const shipped = SH.parse(fs.readFileSync("library/my-cpl-story/index.html", "utf8")) || [];
+  const missing = shipped.filter(function (p) { return !fs.existsSync("library/my-cpl-story/" + p.photo); }).map(function (p) { return p.photo; });
+  check("(6e) every story photo the shipped story view names is on disk" + (missing.length ? ": " + missing.join(", ") : ""), shipped.length >= 1 && missing.length === 0);
+  const none = loadHero({ stories: [] }), one = loadHero({ stories: CAST.slice(0, 1) }), m = loadHero({ stories: CAST }),
+    still = loadHero({ stories: CAST, still: true }), live = loadHero({ page: fs.readFileSync("library/my-cpl-story/index.html", "utf8") });
+  const all = [none, one, m, still, live];
+  return Promise.all(all.map(function (x) { const h = x.w.CPL_PUBLIC_LIBRARY._hero(); return h && h.ready; })).then(settle).then(function () {
+    check("(6e) init ran in every window (so no check below passes vacuously)", all.every(function (x) { return x.d.getElementById("lib-state").textContent !== "Loading the library…" && !!x.w.CPL_PUBLIC_LIBRARY._hero(); }));
+    check("(6e) the hero reads the stories from the story view beside it", m.calls.some(function (u) { return /^my-cpl-story\/index\.html$/.test(u) || /\/my-cpl-story\/index\.html$/.test(u); }));
+    check("(6e) no stories: no photo, no ring, no story words, no control",
+      none.d.querySelectorAll("#lib-hero img").length === 0 && !none.d.querySelector("section.hero").classList.contains("has-stories") &&
+      none.d.getElementById("lib-sig").hidden === true && none.d.getElementById("lib-hero-pause").hidden === true);
+    const imgs = m.d.querySelectorAll("#lib-hero .hero-slide img");
+    check("(6e) every story photo is decorative: empty alt", imgs.length === 3 && Array.prototype.every.call(imgs, function (i) { return i.getAttribute("alt") === ""; }));
+    const sl = m.d.querySelectorAll("#lib-hero .hero-slide");
+    check("(6e) the first photo is the first story, in the manager's order", sl[0].getAttribute("data-story") === "rocio" && sl[0].classList.contains("is-on") && m.d.getElementById("lib-sig-name").textContent === "Rocio");
+    check("(6e) the story's words show under the search, with its caption", m.d.getElementById("lib-sig").hidden === false && m.d.getElementById("lib-sig-cap").textContent === "16 units of CPL at West Los Angeles College");
+    check("(6e) only the first photo loads up front; the rest wait (lazy)", !imgs[0].hasAttribute("loading") && imgs[1].getAttribute("loading") === "lazy" && imgs[2].getAttribute("loading") === "lazy");
+    check("(6e) one story: nothing moves and no control shows", one.w.CPL_PUBLIC_LIBRARY._hero().state.live === false && one.d.getElementById("lib-hero-pause").hidden === true);
+    const H = m.w.CPL_PUBLIC_LIBRARY._hero(), b = m.d.getElementById("lib-hero-pause");
     const on = function () { return Array.prototype.map.call(m.d.querySelectorAll("#lib-hero .hero-slide"), function (s) { return s.classList.contains("is-on") ? 1 : 0; }).join(""); };
-    check("(6e) three photos: they cycle, and Pause photos shows", H.state.live === true && !!H.state.timer && !b.hidden && b.textContent === "Pause photos");
-    check("(6e) the next photo loads ahead of its turn", m.d.querySelectorAll("#lib-hero .hero-slide")[1].getAttribute("src") === "photos/b.jpg");
+    check("(6e) three stories: they cycle, and Pause photos shows", H.state.live === true && !!H.state.timer && !b.hidden && b.textContent === "Pause photos");
     H.show(1);
-    check("(6e) the cycle moves one photo on at a time", on() === "010");
+    check("(6e) the cycle moves one photo on at a time, and the words follow", on() === "010" && m.d.getElementById("lib-sig-name").textContent === "Kevin");
     H.show(3);
     check("(6e) and wraps to the first", on() === "100");
     b.dispatchEvent(new m.w.MouseEvent("click", { bubbles: true }));
     check("(6e) Pause photos stops the cycle and says Play photos", H.state.timer === null && H.state.paused === true && b.textContent === "Play photos");
     b.dispatchEvent(new m.w.MouseEvent("click", { bubbles: true }));
     check("(6e) Play photos starts it again", !!H.state.timer && b.textContent === "Pause photos");
-    const S = still.w.CPL_PUBLIC_LIBRARY._hero;
+    const S = still.w.CPL_PUBLIC_LIBRARY._hero();
     check("(6e) a reader who asks for reduced motion sees one photo and no control", S.state.live === false && !S.state.timer && still.d.getElementById("lib-hero-pause").hidden === true);
-    check("(6e) the page as shipped cycles its photos and shows Pause photos", live.w.CPL_PUBLIC_LIBRARY._hero.state.live === true && live.d.getElementById("lib-hero-pause").hidden === false);
-    H.pause(); live.w.CPL_PUBLIC_LIBRARY._hero.pause(); [one, m, still, live].forEach(function (x) { x.w.close(); });
+    const L = live.w.CPL_PUBLIC_LIBRARY._hero();
+    check("(6e) the page with the shipped stories cycles them and shows Pause photos", L.state.live === true && live.d.getElementById("lib-hero-pause").hidden === false && live.d.querySelectorAll("#lib-hero .hero-slide").length === shipped.length);
+    all.forEach(function (x) { const h = x.w.CPL_PUBLIC_LIBRARY._hero(); if (h) h.stop(); x.w.close(); });
   });
 });
 block("(6f)", function () {

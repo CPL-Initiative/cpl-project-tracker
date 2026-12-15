@@ -16,9 +16,10 @@
 //                                      the receipt (#3561): each live mark consumed (id, add, drop, keep or
 //                                      position, the item, and whether it was added, dropped, moved, held or
 //                                      changed nothing), the superseded mark ids, and the thresholds before and after.
-//   library/index.html, library/adopt/index.html, cpl_pathways.js
-//                                      their copies of the hero list, rewritten from the list until they read it
-//                                      themselves, so a drop leaves every view at the next Apply.
+//   cpl_pathways.js                    its copy of the hero list, rewritten from the list until it reads it
+//                                      itself, so a drop leaves the view at the next Apply. The CPL Library and the
+//                                      Credential Catalog left the list in S815 (2026-12-15): their heroes show the
+//                                      My CPL Story students (library/story_hero.js), so nothing here writes them.
 // The workflow then runs tools/build_first_light_manifest.mjs and opens or updates ONE pull request. Sam merges.
 //
 //   node tools/first_light_apply.mjs --plan  --out plan.json   reads the marks; says what would change
@@ -146,7 +147,7 @@ function plan(marks) {
   if (!photos.length) fail("the marks would leave no hero photo; refusing");
   const keep = new Set(photos.map((p) => p.file));
   // A dropped story photo leaves disk; a dropped photo outside stories/ leaves disk too when nothing else in the
-  // checkout names it (checked in apply(), after the three views' copies are rewritten).
+  // checkout names it (checked in apply(), after CPL Pathways' copy is rewritten).
   const removeFiles = hr.dropped.filter((k) => k.indexOf(MARKS.STORY_DIR) === 0);
   const maybeRemove = hr.dropped.filter((k) => k.indexOf(MARKS.STORY_DIR) !== 0);
   // A story file on disk that the list no longer names is taken down too.
@@ -251,19 +252,7 @@ async function fetchImage(f) {
   return b;
 }
 
-// The three views' copies of the list, rewritten from it (until they read hero_photos.json themselves).
-function slideLines(photos, dir, indent) {
-  return photos.map((p, i) => indent + '<img class="hero-slide' + (i === 0 ? ' is-on" src="' : '" data-src="') + dir + p.file +
-    '" alt="" width="' + p.width + '" height="' + p.height + '">').join("\n");
-}
-function rewriteSlides(rel, dir, photos) {
-  const html = fs.readFileSync(P(rel), "utf8");
-  const re = /(<div class="hero-slides"[^>]*>\n)((?:[ \t]*<img class="hero-slide[^\n]*\n)+)/;
-  const m = re.exec(html);
-  if (!m) fail(rel + ": the hero-slides block was not found");
-  const indent = /^[ \t]*/.exec(m[2])[0];
-  fs.writeFileSync(P(rel), html.replace(re, (_a, open) => open + slideLines(photos, dir, indent) + "\n"));
-}
+// CPL Pathways' copy of the list, rewritten from it (until it reads hero_photos.json itself).
 function rewritePathways(photos) {
   const js = fs.readFileSync(P("cpl_pathways.js"), "utf8");
   const re = /var HERO_PHOTOS = \[[\s\S]*?\]\];/;
@@ -305,8 +294,6 @@ async function apply(pl) {
     writeJson(RECEIPTS + "/apply_" + pl.applied.paintings + "_" + pl.applied.photos + ".json",
       Object.assign({ applied_at: new Date().toISOString().replace(/\.\d+Z$/, "Z") }, pl.receipt));
   }
-  rewriteSlides("library/index.html", "photos/", pl.photos);
-  rewriteSlides("library/adopt/index.html", "../photos/", pl.photos);
   rewritePathways(pl.photos);
   for (const k of pl.maybeRemove || []) {
     const f = P("library/photos/" + k);
