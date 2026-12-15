@@ -2,29 +2,29 @@
  "rows": 14547,
  "buckets": {
   "B": 319,
-  "A": 12798,
-  "C": 1430
+  "A": 12838,
+  "C": 1390
  },
  "cards": 5303,
  "cards_with_rows": 5300,
- "cards_A": 4758,
+ "cards_A": 4776,
  "cards_A_coci": 4665,
- "cards_AB": 4844,
+ "cards_AB": 4862,
  "top": [
   [
    "North Orange Continuing Education Credit",
    742,
    {
-    "C": 387,
-    "A": 355
+    "C": 367,
+    "A": 375
    }
   ],
   [
    "North Orange Continuing Education",
    707,
    {
-    "C": 334,
-    "A": 373
+    "C": 314,
+    "A": 393
    }
   ],
   [
@@ -112,11 +112,11 @@
  "C_by_college": [
   [
    "North Orange Continuing Education Credit",
-   387
+   367
   ],
   [
    "North Orange Continuing Education",
-   334
+   314
   ],
   [
    "Glendale Community College",
@@ -383,5 +383,41 @@
   "GEOG M1067",
   "KINE M1952",
   "KINE M1953"
- ]
+ ],
+ "noce_followup_2026_12_14": {
+  "stuck_before_courses": 387,
+  "stuck_before_rows": 721,
+  "filled_by_year": {
+   "2025-2026": {
+    "courses": 0,
+    "rows": 0,
+    "cards": 0
+   },
+   "2024-2025": {
+    "courses": 3,
+    "rows": 6,
+    "cards": 3
+   },
+   "2023-2024": {
+    "courses": 17,
+    "rows": 34,
+    "cards": 15
+   }
+  },
+  "filled_total": {
+   "courses": 20,
+   "rows": 40,
+   "cards": 18
+  },
+  "still_stuck": {
+   "courses": 367,
+   "rows": 681
+  },
+  "cards_still_c_only": 441,
+  "c_only_cards_with_noce": 298,
+  "confidence_counts": {
+   "85": 34,
+   "55": 6
+  }
+ }
 }

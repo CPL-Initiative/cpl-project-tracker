@@ -33,7 +33,7 @@ Two counting notes:
 |---|---|---|
 | **A. Already in our collected data** | **12,798** | **4,758** |
 | A1. COCI description already in the tracker (confidence 95) | 12,512 | 4,665 |
-| A2. Course outline read or catalog capture we hold (confidence 55 to 90) | 286 | 93 more |
+| A2. Course outline read or catalog capture we hold (confidence 55 to 90) | 286 (326 after the NOCE follow-up below) | 93 more |
 | **B. Public source found, not read yet** | **319** | **4,844 with A** (86 more) |
 | **C. Still stuck** | **1,430** | **459 cards have no A or B member** (456 with local courses, plus the 3 with none) |
 
@@ -107,3 +107,60 @@ The Programs bot owns catalogs. 197 of the A2 rows come from catalog captures in
 - `probes/`: the 4 currIQunet sample reports, the Peralta historical sample, the Grossmont index and its CD 136 outline, the El Camino PDF link list, the SDCCE 2011-12 catalog and the Glendale 2023-24 catalog, as text.
 
 Hosts requested today: frc., lan., hancockcollege., sdccd. and craftonhills.curriqunet.com (robots.txt plus 1 or 2 reports each); www.grossmont.edu (robots.txt, the index, 1 file); www.elcamino.edu (robots.txt, the index, 10 division pages); www.glendale.edu (robots.txt, the catalogs page, 1 PDF); campusguides.glendale.edu (robots.txt, 1 page); sdcce.edu (robots.txt, 1 PDF); catalog.nocccd.edu (2 requests, both challenged, then stopped). All were spaced at least 1.2 seconds apart. No request went to www.curricunet.com or to any eLumen host.
+
+## Follow-up: the three NOCE catalogs Sam hand-filed (December 14, 2026, about 4:50 PM PT)
+
+Sam hand-filed three NOCE catalogs: `noce_2025-2026.pdf` (196 pages), `noce_2024-2025_final1.pdf` (192 pages) and `NOCE_2023-2024_Catalog.pdf` (168 pages). They are in `evidence/noce_catalogs/`. I made no request to catalog.nocccd.edu.
+
+**How they were parsed.** `pdftotext` without `-layout` reads the two-column pages in the right order. With `-layout`, the two columns sit side by side, which scrambles the reading order. The catalogs use two layouts. In 2025-26, the code and title share one line, and the hours follow. In 2023-24 and 2024-25, the code, the hours and the title each sit on their own line. The parser (`parse_noce_pdf.py`) handles both. It takes the description as printed, up to the funding tag ((Fee-Based), (Apportionment) and so on) or the next course. Each parsed catalog is saved as JSON next to its PDF. Each entry holds the subject, number, title, description, hours or credits, page, and any gaps.
+
+| Catalog | Parsed entries | Distinct codes | Subjects |
+|---|---|---|---|
+| 2025-2026 | 1,311 | 948 | 47 |
+| 2024-2025 | 1,207 | 826 | 47 |
+| 2023-2024 | 1,247 | 899 | 47 |
+
+The entries outnumber the codes because courses are printed again on program pages. Where a code repeats, the description is always the same. The 2025-26 PDF has 30 short or marked entries, mostly KIDS camps with the catalog's own `!NODESC` marker. None of them is a stuck NOCE course.
+
+**Matching.** I matched on subject plus number against the 387 distinct stuck NOCE courses (721 rows). I also searched the raw text of all three PDFs, in both `pdftotext` modes, for each stuck code, allowing for spacing and a hyphen between subject and number. The search found the same 20 courses and one more code, MEOC 135. MEOC 135 appears only as "(Formerly MEOC 135)" in the entry for another course, so I did not use it. Title-only look-alikes under other codes, such as BUSN 209 "Start a Home-based Business" against BUSN 470, were not used, because the match rule is subject plus number.
+
+**The five earlier samples** (BUSN 101 "How to Start a Business", ACRT 180 "ICAR / CR 2000", COMP 140 "Print Shop 15", BMGR 425 "How to Estab Small Bus-Part I" and FLOR 105 "Floral Projects") are absent from all three catalogs, including the raw text. None of the five is filled.
+
+| Catalog year (newest first) | Courses filled | Rows moved C to A2 | Cards newly given a description |
+|---|---|---|---|
+| 2025-2026 | 0 | 0 | 0 |
+| 2024-2025 | 3 (COMP 105, HLTH 164, MS 156) | 6 | 3 |
+| 2023-2024 | 17 | 34 | 15 |
+| **Total** | **20 of 387** | **40 of 721** | **18** |
+
+Of the 40 moved rows, 34 have confidence 85 because the titles agree. 6 rows (BUSN 350, BUSN 360 and HLTH 170, each under both NOCE college names) have confidence 55, because the titles barely agree. BUSN 350 is "7 Principles of a Winning Pres" in COCI and "Giving an Effective Presentation" in the catalog. BUSN 360 is "Networking Person-to-Person" in COCI and "How to be an Effective Networker" in the catalog. HLTH 170 is an abbreviated title in COCI.
+
+**Still stuck:** 367 of the 387 NOCE courses, which is 681 rows (367 under "North Orange Continuing Education Credit" and 314 under "North Orange Continuing Education").
+
+### New totals
+
+| Bucket | Local courses | Cards with at least one member here (running total) |
+|---|---|---|
+| A. Already in our collected data | 12,838 (was 12,798) | 4,776 (was 4,758) |
+| B. Public source found, not read yet | 319 | 4,862 with A (was 4,844) |
+| C. Still stuck | 1,390 (was 1,430) | 441 cards have no A or B member (was 459) |
+
+**To-do cards after Sky's steps.** The "No catalog description" to-do would go from 5,303 cards to about 441, if Sky loads the COCI member descriptions and the A2 and B descriptions, and if a card counts only when no member has a description. 298 of those 441 cards hold NOCE courses.
+
+### Would 2022-23 or earlier catalogs fill much more?
+
+Probably somewhat more, but not most of the 367. Four signs point to older courses:
+- The stuck courses are older than the NOCE courses that have descriptions. Their median COCI control number is about 402,900, against about 616,600 for NOCE rows in bucket A. Control numbers rise over time, so lower numbers are older records.
+- 362 of the 367 are not in any program in the COCI program-course file. None was offered in Fall 2025.
+- 18 whole subject codes are missing from all three catalogs: ACAR, ACRT, APR, CONS, CRPL, ECE, ECNO, ELEC, ENED, FLOR, GPHY, GUNS, MCSE, MOER, PSYC, RSST, SCDI and SHOP. Together they hold 133 of the 367 distinct stuck courses. Whole subjects that disappeared point to programs retired before 2023-24.
+- Many titles are dated, such as "Lotus 1-2-3", "ICAR / CR 2000" and "Print Shop 15".
+
+On the other side, the yield already drops as the catalogs get older. 2025-26 filled 0 courses, 2024-25 filled 3, and 2023-24 filled 17. The 2023-24 catalog is where most of the older-adult and short workshop courses appear. Earlier catalogs could add more of those. My rough estimate is a few dozen more of the 367 from 2022-23 and earlier, with low confidence because I have not seen those catalogs. If Sam wants to test it, one earlier catalog, such as 2019-20 or 2021-22, would show the yield before more are filed.
+
+The NOCE archive decision in "Only Sam can decide" is therefore smaller now. It covers the 367 courses still stuck.
+
+### Files added
+- `evidence/noce_catalogs/noce_2025-2026.json`, `noce_2024-2025_final1.json` and `NOCE_2023-2024_Catalog.json`: the parsed catalogs.
+- `evidence/noce_catalogs/txt/`: the `pdftotext` output, plain and with `-layout`.
+- `evidence/noce_catalogs/parse_noce_pdf.py`, `raw_search.py`, `variant_check.py`, `apply_noce.py`, `recount.py` and `update_outputs.py`: the scripts.
+- `evidence/blank_descriptions_2026-12-14/blank_descriptions_14547_before_noce.csv` and `summary_before_noce.json`, and `blank-descriptions-2026-12-14_before_noce.md`: copies from before this follow-up.
