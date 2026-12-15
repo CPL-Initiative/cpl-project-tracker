@@ -446,5 +446,21 @@
   "quote": "",
   "src": "web + deck s42 (units summed from 4 listed courses at 2.0)",
   "fullName": "Perry"
+ },
+ {
+  "k": "valencia",
+  "name": "Valencia",
+  "college": "Chaffey College",
+  "path": "Juvenile corrections professional → Criminal Justice student",
+  "units": "12",
+  "head": "“It’s never too late to become who you want to be.”",
+  "story": "Valencia is Chaffey College’s first female student to earn CPL through industry credentials. She became a mother young and was supposed to finish high school in 2003. It took seven tries at the GED math test; she passed in 2023. Along the way she built a career in juvenile corrections. A ChatGPT search led her to Chaffey, where the CPL counselor lead turned her industry credentials into credit for four Criminal Justice courses, a process she called remarkably easy. Now she plans to transfer to Cal State San Bernardino.",
+  "quote": "",
+  "unitsNote": "for 4 Criminal Justice courses",
+  "src": "COBI My CPL Stories (cpl_stories), synced 2026-12-14",
+  "fullName": "Valencia P.",
+  "cta": true,
+  "logo": "logos/chaffey-college.png",
+  "photoFrom": "stories/valencia-1797135007759.png"
  }
 ]

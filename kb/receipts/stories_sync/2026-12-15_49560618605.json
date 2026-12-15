@@ -1,0 +1,44 @@
+{
+ "at": "2026-12-15T14:20:11Z",
+ "run_id": "49560618605",
+ "rows": 37,
+ "by_status": {
+  "Published": 25,
+  "Needs a look": 10,
+  "Draft": 2
+ },
+ "before": 36,
+ "after": 37,
+ "changes": [
+  {
+   "k": "valencia",
+   "action": "added",
+   "fields": [
+    "college",
+    "cta",
+    "fullName",
+    "head",
+    "k",
+    "logo",
+    "name",
+    "path",
+    "quote",
+    "src",
+    "story",
+    "units",
+    "unitsNote"
+   ],
+   "photo": {
+    "from": "photo_path",
+    "path": "stories/valencia-1797135007759.png",
+    "result": "written"
+   },
+   "logo": {
+    "slug": "chaffey-college",
+    "file": "logos/chaffey-college.png",
+    "result": "written"
+   }
+  }
+ ],
+ "undo": "git revert the commit that carries this receipt"
+}
