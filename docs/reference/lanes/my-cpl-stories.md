@@ -22,7 +22,7 @@ most. Split out of the [Library lane](library.md) at S801. Lessons: [`my_cpl_sto
 🔨 **In progress (S815, 2026-12-15): all 37 `cpl_stories` rows read Published and all 37 are on the public pages;**
 a save in the manager now starts the sync itself (#4853), and the story hero is one shared component on every public
 view with a hero (#4855). Valencia P. is Published with her consent recorded; the manager sets one story order (#4802);
-the closing panel shows Rocio, chosen in the manager (#4792).
+the closing panel shows Valencia since a person's save in the manager marked her (sync run 49589820243, 16:38Z, 2026-12-15); Rocio's Dec 14 legacy `cta` mark is still underneath (S816 finding, for Sam).
 
 **S815 SkyRedshank (2026-12-15, Sam driving).**
 - **The sync, both halves (#4851, #4852, #4853, all merged).** Finding: the hourly cron `'23 * * * *'` fired once in
@@ -50,9 +50,9 @@ the closing panel shows Rocio, chosen in the manager (#4792).
   *"i set all to show the college logos and assume they will show on the hero versions just below the mini story
   (headline)"* (`r-hero-shows-college-logo-below-headline-sam-2026-12-15`). **IN REVIEW: #4859** (head
   `14779150`, high-risk): all four heroes draw it (funding, Public Library, Adopt, Team Library), 26 of 37 stories
-  carry a logo, the manager's preview does not draw it, the phone funding band grows 180 to 216px. **NEXT:** the Ready
-  line once `test` passes, COBIx, merge; check the hero on the
-  funding page, the Public Library and Adopt in Light and Dark.
+  carry a logo, the manager's preview does not draw it, the phone funding band grows 180 to 216px. **CLEARED** (COBIx
+  No blockers on `14779150`, a11y pass, S816); it merges once main's `test` is green. **NEXT:** check the hero on the
+  funding page, the Public Library and Adopt in Light and Dark; read the `stories-sync.yml` run Sam's next save starts.
 
 **S808 SkyAvocet (2026-12-14, Sam driving).**
 - **Hide is status Hidden (same save path).** A public page changes only when `stories-sync.yml` runs. Sam hid Valencia
@@ -146,7 +146,10 @@ with them. **"Keep Garet":** the MAP website spelling stands; the funding page's
   Published and `stories-sync.yml` runs `mode=on`. SVG logos are not fetched (none filed; COBIx's note on #4753).
 - **NEXT (Sam):** record the other 36 permissions in the manager (each reads *Not recorded*); tick the logo box on the
   11 stories that have it off (S815 above).
-- **NEXT:** the closing panel's face is the manager's **Closing panel** checkbox (#4792, merged S810): confirm the next sync run carries Rocio as `cta` and the panel shows her.
+- **The closing panel follows the manager (S816, #4863).** A save marked Valencia for the closing panel, and
+  `tests/innovation_showcase_pages.test.js` failed `main` because it asserted the page never says *valencia*; the guard
+  moved to the template (its closing figure holds only the placeholder), so a person's next choice cannot fail a test
+  (`test-pins-persons-choice-in-data`). **NEXT (Sam):** whether Valencia or Rocio is the closing face; clear the other mark.
 - **NEXT:** logos by hand in the tab for Cerritos (no landing-page settings) and San Bernardino Valley (its slot holds
   an award graphic).
 - **DONE (S807, #4752):** one Barstow in the College filter: `collegeKey()` drops "Community", so *Barstow College*

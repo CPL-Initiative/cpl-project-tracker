@@ -1,7 +1,7 @@
 ---
 title: My CPL Stories — Decisions & Lessons
 date: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-15
 prs: [4693, 4696, 4697, 4699, 4700, 4716, 4721, 4728, 4729]
 tags: [lessons, my-cpl-stories, library, sierra, workflows, testing]
 artifacts:
@@ -149,3 +149,10 @@ keep three lists in step; the session chose one and recorded it as a decision Sa
 - **One component, one rotation.** The hero's frame and rotation moved into `library/story_hero.js` before a third
   page copied them (#4855); the Adopt page's accessibility line is keyed to the page's sha, so an edit there reruns
   `scripts/library_a11y_line.py adopt`.
+
+## S816 SkyDunlin (2026-12-15): the closing panel follows the manager
+
+A save in the Stories manager marked Valencia for the closing panel, and the next sync (run 49589820243, 16:38Z) put
+her there, as the manager intends; Rocio's Dec 14 legacy `cta` mark is still underneath. The page was right and the
+test was wrong: `tests/innovation_showcase_pages.test.js` asserted the page never says *valencia*, so it failed `main`.
+#4863 moved the guard to the template, whose closing figure holds only the placeholder. Which face stays is Sam's.

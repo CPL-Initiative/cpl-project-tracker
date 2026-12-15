@@ -72,8 +72,8 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Lessons docs | 97 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 121 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 81 | [`catalog/reference.md`](catalog/reference.md) |
-| Session handoffs | 765 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1697** | |
+| Session handoffs | 766 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
+| **total** | **1698** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -124,6 +124,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- 2026-12-15 (S816 SkyDunlin, Sam's session, full checkpoint at WARN): #4863 (`fixes-main`: the sync mode order, the closing-panel guard on the template, the status pin's code-derived siblings); #4864 (Pathways count cards resolve), #4865 (local and canonical title words), #4866 (funding dialogs centered), #4867 (*Listed on CVC*, a live browser lookup) opened; the data source *CVC course search*; next SkyKilldeer.
 - 2026-12-15 (S815 SkyRedshank, Sam's session, full checkpoint at WARN): #4850, #4851, #4852, #4853 (`stories-sync-now` deployed, run 49591128665), #4855 (the shared story hero on the public pages), #4857 (the logo box keeps a story Published), #4848 (merged, not applied: `reviewer_label` is generated; #4858 reapplies) and #4854 (the spacing flag) merged; lanes my-cpl-stories, library, cer-procedures, implementation-funding refreshed (cer-procedures and implementation-funding compacted under 20,000 bytes); the data source *MAP's Custom Report with CR IDs*; no KB note; handoff `session_816_handoff.md` (SkyDunlin).
 - 2026-12-15 (S814 SkyTurnstone, Sam's session, full checkpoint at WARN; replaces the emergency one, #4844): #4842, #4843, #4845 merged; `library-revise-draft` deployed at Sam's go; #4846 (P2 attestation counts when submitted, card *Noncredit course attestation*), #4847 and #4848 (keep all 374 left-MAP titles) open; Sam's rulings on the 374 and on local versus canonical titles; the spacing flag queued; library and cer-procedures lanes compacted; KB note `methodology-a-count-built-from-files-moves-only-when-a-file-does`; handoff `session_815_handoff.md` (SkyRedshank).
 - 2026-12-15 (S813 SkyKnot, Sam's session, full checkpoint at the warning line): #4837 and #4838 merged (the dash's cards blue; *General Education Areas* on the Discipline card); #4839 (#4834's follow-ups) open; Library sort, focus and Close in build, sidebar mock 2 waits on Sam; Revise on a drafted piece fell to a session (lane NEXT 0); step 12's stamps not run; no KB note; handoff `session_814_handoff.md` (SkyTurnstone).
@@ -131,4 +132,3 @@ Authoritative external sources we've cached:
 - 2026-12-15 (S812 SkyDunlin, Sam's session, full checkpoint at WARN): main green again (#4825: the ETA spend test, the NAUI issuer row, the pin split); #4826 (the names check catches attributions), #4827, #4806, #4822, #4823 merged; `blank_description` 537 and the census split (1,937, 2,383, 158) read live; curriQunet capture-only waves s812a to c at $0 (59 entries would extract in a and b); Sam's dash ask (wire the Not on file yet student columns, blue for gold) tops S813's queue; lanes commons and program-requirements-harvest compacted; handoff `docs/session_813_handoff.md`.
 - 2026-12-15 (S811 SkyPlover, Sam's session, full checkpoint): #4805 merged (no names on public pages, its migration live-read 0 rows); the Library's sidebar (#4812), kept quiz (#4814, deployed) and Edit text (#4815); blank course descriptions (#4816: 5,303 cards to 537); Not complete yet (#4817, #4818; 102 hand-read records live, 84 public); #4822 open; handoff `session_812_handoff.md`.
 - 2026-12-15 (S810 SkyGodwit, Sam's session, full checkpoint): #4792 (Rocio in the closing panel) merged; #4807 and #4808 (Sam's "use construction": 8 CNST rows for LATTC ST MAIN, `STMAIN` in the subject map); #4810 (the tag box's Add word); #4809 merged (Start after the Module 3.3 demo, Made for All colleges); #4811 open (`quiz_keep` and `based_on`); the sidebar branch opens its PR next; Edit text approved. Handoff `session_811_handoff.md`.
-- 2026-12-14 (S809 SkyCurlew, Sam's session, full checkpoint): #4800 (`fixes-main`, tests read the live Catalog), #4801 (Library *Last edited* sort), #4802 (one story order, `display_order`, migration applied), #4804 (programs tail set aside, target met at 18,029); #4805 open (no person's name on a public page, `--scrub` in the rebuild); handoff `session_810_handoff.md`.

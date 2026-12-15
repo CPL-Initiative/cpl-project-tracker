@@ -824,3 +824,20 @@ in `model()` and `openFor()`; a B.S. directory card builds its own chips and pan
   and were plain on the deployed page. A path that skips a shared module's entry point skips its side effects too.
 - Request Adopt shows on 4 of the 45 B.S. directory cards (Foothill and Fresno City Dental Hygiene, Santa Monica
   Interaction Design, Modesto Respiratory Care); the rest have nothing to adopt.
+
+## S816 SkyDunlin (2026-12-15): count cards that resolve, and Listed on CVC
+
+**The cards (#4864, Sam's spec).** Statewide, CPL here, Could adopt and For consideration said *Reading* forever: the
+card waited on reads that the statewide view never starts. A card now says *Reading* only while a read that could
+fill it is in flight (`roepTable.counted`, `countsFailed`), then the number summed over the same rows as the chips, a
+line *N programs not counted yet*, and TBA only when the counts read itself failed. The lesson: a loading word names a
+read in flight, never the absence of a number. Guard `tests/cpl_pathways_table_read.test.js` (85 checks).
+
+**Listed on CVC (#4867, Sam: *"a live lookup in the visitor's browser, with no harvest and nothing stored"*).** CVC's
+course search answers with `access-control-allow-origin: *` and no key, one college per call, so the browser asks
+on sidebar open, hover (150 ms) or focus, one request in flight and newest first, kept for the visit, with a
+3-second limit. A match is the result code equal to the course code with spaces and punctuation removed. CVC names
+differ from ours (Lassen and Madera carry "Community"), so the ids were read once from CVC's College filter into
+`kb/reference/cvc_college_ids.json` (115 colleges). The session's two calls, Sam's to revise: an underlined link in
+the card's top row; under 260px a card says *CVC*, and beside Adopt the words show in the sidebar only. Guard
+`tests/cpl_pathways_cvc.test.js` (67 checks). Source entry: `docs/reference/data_sources.md`, *CVC course search*.

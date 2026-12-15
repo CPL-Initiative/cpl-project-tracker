@@ -12743,7 +12743,7 @@
      ],
      "title": "CI and merge machinery \u2014 Decisions & Lessons",
      "type": null,
-     "updated": "2026-12-11"
+     "updated": "2026-12-15"
     },
     {
      "created": "2026-07-14",
@@ -13904,7 +13904,7 @@
      ],
      "title": "My CPL Stories \u2014 Decisions & Lessons",
      "type": null,
-     "updated": "2026-12-13"
+     "updated": "2026-12-15"
     },
     {
      "created": "2026-08-05",
@@ -17468,7 +17468,7 @@
      ],
      "title": "My College (college action page) / MAP-team queue \u2014 lane state",
      "type": null,
-     "updated": "2026-10-21"
+     "updated": "2026-12-15"
     },
     {
      "created": "2026-12-12",
@@ -18253,8 +18253,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 765,
+   "count": 766,
    "docs": [
+    {
+     "created": "2026-12-15",
+     "governs": [],
+     "n": 817,
+     "path": "docs/session_817_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-817"
+     ],
+     "title": "Session 817 handoff (from SkyDunlin, S816, Dec 15, 2026)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "2026-12-15",
      "governs": [],
@@ -30686,5 +30700,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1697
+ "total": 1698
 }
