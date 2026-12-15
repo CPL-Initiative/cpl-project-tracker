@@ -159,7 +159,7 @@ const BOTS = J("kb/reference/cobi_area_bots.json");
   check("(I9) the hunts job ranks by the courses its rows free, not its row count",
     !hunts || (hunts.rank.unit === "course" && hunts.rank.n === J("kb/status/collect_hunts.json").totals.frees), hunts && hunts.rank);
   check("(I9) ⭐ each row says what ranked it, in its own line beside owner and recheck",
-    rows.every((li, i) => { const r = li.querySelector(".cmf-job-r"); return r && /^(Next big move\. )?Ranked by what it frees: .+; (a ruling a curator can make now|COBI is on it|COBI is on it, from the curator's list|waits on an outside hand)\.$/.test(r.textContent)
+    rows.every((li, i) => { const r = li.querySelector(".cmf-job-r"); return r && /^(Next big move\. )?Ranked by what it frees: .+; (a ruling a curator can make now|COBI is on it|COBI can act on it now|waits on an outside hand)\.$/.test(r.textContent)
       && r.getAttribute("data-score") === String(sam[i].rank.score); }), rows.map((li) => (li.querySelector(".cmf-job-r") || {}).textContent));
   /* S813 (#4834's follow-up): the readiness words agree with the owner line. A job owned by COBI (foldstale, on Sam's
      list with no x) never reads as a curator's ruling, on the drawn rows or in the committed priority file. */

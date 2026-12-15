@@ -1993,7 +1993,7 @@
     if (!R) return "";
     if (R.ready === 0.2) return "waits on an outside hand";
     if (R.ready !== 1) return "COBI is on it";
-    return CURATOR_OWNS.test(String(it.owner || "")) ? "a ruling a curator can make now" : "COBI is on it, from the curator's list";
+    return CURATOR_OWNS.test(String(it.owner || "")) ? "a ruling a curator can make now" : "COBI can act on it now";
   }
   function rankWords(it) {
     var R = it.rank;
