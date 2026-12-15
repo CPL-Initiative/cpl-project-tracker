@@ -1,0 +1,34 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-15_s814_left_map_keep_374.sql",
+ "name": "s814_left_map_keep_374",
+ "version": "20261215170138",
+ "sha256": "c4b765b588ea3312334358e7d047c7cdc94f4286765e04d8aa5aa859768a8aff",
+ "run": "49595021348",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.kb_curation": 374
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.kb_curation": "public.kb_curation_backup_m20261215170138"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source",
+  "declared_max": {
+   "public.kb_curation": {
+    "max": 374,
+    "key": [
+     "course_id",
+     "field"
+    ],
+    "literal_rows": 374
+   }
+  },
+  "max_note": "add-only: any count from 0 to the max loads; each skipped row is named with its reason under load.skipped; rows past the max went to public.load_overflow, never the live table, and are named under load.overflow"
+ },
+ "status": 400,
+ "response": "{\"message\":\"Failed to run sql query: ERROR:  428C9: cannot insert a non-DEFAULT value into column \\\"reviewer_label\\\"\\nDETAIL:  Column \\\"reviewer_label\\\" is a generated column.\\n\"}"
+}
