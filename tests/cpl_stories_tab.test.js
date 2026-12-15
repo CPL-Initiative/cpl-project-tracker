@@ -385,6 +385,7 @@ function bodyClean(b) {
     box.checked = true; box.dispatchEvent(new m.w.Event("change", { bubbles: true }));
     click(m, '[data-act="save"]'); await settle();
     check("13: ⭐ the checkbox writes show_logo", JSON.parse(writes(m)[0].body).show_logo === true);
+    check("13: ⭐ ticking the logo box leaves a published story Published", JSON.parse(writes(m)[0].body).status === "Published" && !/Edited after it was published/.test(writes(m)[0].body), JSON.parse(writes(m)[0].body).status);
     const g = load("#cpl-stories/story/valencia", { cols: { valencia: { show_logo: true } }, logo: true });
     await g.M.activate(); await settle(); await settle(); await settle();
     check("13: with a logo and the box on, the preview draws it below the story", !!g.doc.querySelector('#cst-prev img.cst-logo[alt="Chaffey College logo"]'));
