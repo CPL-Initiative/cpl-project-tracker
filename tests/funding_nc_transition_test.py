@@ -73,7 +73,7 @@ FIXTURE = {
     "attestations": [
         {"college": "Fresno City College", "kind": "p2", "status": "confirmed", "fiscal_year": "2026-27"},   # yes
         {"college": "Glendale Community College", "kind": "p2", "status": "self_attested",
-         "fiscal_year": "2026-27"},                                                                        # waiting
+         "fiscal_year": "2026-27"},                                                    # submitted: counts (Sam, 2026-12-15)
         {"college": "Pasadena City College", "kind": "p2", "status": "revoked", "fiscal_year": "2026-27"},   # no
         {"college": "Chaffey College", "kind": "lead", "status": "confirmed", "fiscal_year": "2026-27"},     # Lead
         {"college": "Shasta College", "kind": "p2", "status": "confirmed", "fiscal_year": "2025-26"},        # before
@@ -140,8 +140,9 @@ def main():
     check("4a: a roster institution with no commitment reads a measured 0 (Bakersfield)", nt("Bakersfield") == 0)
     check("4b: a standalone lands in origination.in_scope, never colleges",
           og.get("NOCE", {}).get("nc_transition") == 1 and "NOCE" not in cols)
+    # Sam, 2026-12-15: "yes it counts when submitted" (replacing 2026-12-12): Glendale's submitted p2 row counts too.
     check("4c: the statewide sum is the institutions with a counting commitment (Cabrillo, Cuesta, Desert, "
-          "San Francisco, NOCE, and Fresno City by attestation)", st.get("nc_transition") == 6,
+          "San Francisco, NOCE, and Fresno City and Glendale by attestation)", st.get("nc_transition") == 7,
           f"got {st.get('nc_transition')}")
     check("5a: COCI holding the control number at that college marks it (Cabrillo, any letter case)",
           cols.get("Cabrillo", {}).get("nc_transition_coci") == 1)
@@ -149,7 +150,7 @@ def main():
           cols.get("Cuesta", {}).get("nc_transition_coci") == 0 and nt("Cuesta") == 1)
     check("5c: statewide nc_transition_coci = 2 (Cabrillo, NOCE)", st.get("nc_transition_coci") == 2)
     check("6a: an unresolved college is logged and moves no figure",
-          "Nowhere Community College" in log and st.get("nc_transition") == 6)
+          "Nowhere Community College" in log and st.get("nc_transition") == 7)   # 7 with Glendale (Sam, 2026-12-15)
     check("6b: no name, email, course title, position title or control number reaches the artifact or the log",
           not any(s in text or s in log for s in SECRETS + ("CCC000111", "CCC000444")))
 
@@ -160,20 +161,23 @@ def main():
           and not B.nc_transition_counts_row(row("x", "mystery", "confirmed")))
 
     # 8. the Priority 2 attestation
+    # Sam, 2026-12-15: "yes it counts when submitted" (replacing 2026-12-12, counts once confirmed).
     check("8a: a staff-confirmed Priority 2 attestation counts (Fresno City)", nt("Fresno City") == 1)
-    check("8b: a self-attested one waits for staff (Glendale)", nt("Glendale") == 0)
+    check("8b: a submitted (self-attested) one counts at once (Glendale)", nt("Glendale") == 1)
     check("8c: a revoked one does not count (Pasadena)", nt("Pasadena") == 0)
     check("8d: a confirmed Noncredit Lead row is not Priority 2 (Chaffey)", nt("Chaffey") == 0)
     check("8e: a year before the funding period does not count (Shasta)", nt("Shasta") == 0)
     check("8f: a commitment and an attestation at one institution still count 1 (Desert)", nt("Desert") == 1)
-    check("8g: the run names the confirmed attestations it counted",
-          "and 2 confirmed Priority 2 attestation(s)" in log, log[-600:])
+    check("8g: the run names the attestations it counted",
+          "and 3 counting Priority 2 attestation(s)" in log, log[-600:])
     check("8h: the attestation's description and attestor never reach the artifact or the log",
           not any(s in text or s in log for s in ("Our transition counselor", SECRETS[0], SECRETS[1])))
     check("8i: the attestation rule, directly",
           B.nc_p2_attestation_counts({"kind": "p2", "status": "confirmed", "fiscal_year": "2027-28"})
           and not B.nc_p2_attestation_counts({"kind": "p2", "status": "confirmed", "fiscal_year": "2028-29"})
-          and not B.nc_p2_attestation_counts({"kind": "p2", "status": "self_attested", "fiscal_year": "2026-27"}))
+          and B.nc_p2_attestation_counts({"kind": "p2", "status": "self_attested", "fiscal_year": "2026-27"})
+          and not B.nc_p2_attestation_counts({"kind": "p2", "status": "rejected", "fiscal_year": "2026-27"})
+          and not B.nc_p2_attestation_counts({"kind": "p2", "status": "revoked", "fiscal_year": "2026-27"}))
 
     # 8j. the funding period agrees in all three places (COBIx's #4670 note 3)
     import re as _re

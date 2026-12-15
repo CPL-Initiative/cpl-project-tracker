@@ -98,7 +98,9 @@ check("3a: fixture: the migration's table has its 24 columns", tableCols.length 
   check("6c: a reported C counts at once; a D waiting on confirmation does not (Alameda in, Merritt out)",
     t.n === 1 && t.names.join() === "Alameda" && t.kinds.role === 1 && t.kinds.other === 0);
   const k = nctCard(T);
-  check("6d: the KPI chip reads Transition support reported, x of the same N", !!k && k.label === "Transition support reported" &&
+  // Sam, 2026-12-15, on the header card: "the label should be 'Noncredit course attestation' rather than transition
+  // support reported".
+  check("6d: the KPI chip reads Noncredit course attestation, x of the same N", !!k && k.label === "Noncredit course attestation" &&
     k.n === t.n && k.of === t.of);
   check("6e: the card names the privacy rule in words", /No staff names are collected or shown/.test(card.textContent));
   const det = drill(window, doc, "Laney");

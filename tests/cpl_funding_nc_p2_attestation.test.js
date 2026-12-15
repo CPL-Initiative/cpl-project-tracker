@@ -130,8 +130,10 @@ const itemOf = (row, re) => Array.from(row.querySelectorAll(".cf-item")).find((b
   check("P7: the submit files a kind 'p2' row in the same table, with no lead, and leaves the lead row alone",
     !!att && att.status === "self_attested" && att.kind === "p2" && !att.coordinator_name && !T._ncAttest(COLLEGE));
   det = drill(window, doc);
-  check("P8: while it waits, the Priority 2 item says so and the Lead still reads not yet on file",
-    /Noncredit Priority 2 attestation: Awaiting CPL Initiative Confirmation/.test(flat(det.querySelector(".cf-conds-nc"))) &&
+  // Sam, 2026-12-15: "yes it counts when submitted" (replacing 2026-12-12, counts once confirmed).
+  check("P8: once submitted, the Priority 2 item reads on file and the Lead still reads not yet on file",
+    /Noncredit Priority 2 attestation on file/.test(flat(det.querySelector(".cf-conds-nc"))) &&
+    !/Awaiting CPL Initiative Confirmation/.test(flat(det.querySelector(".cf-conds-nc"))) &&
     /Noncredit Lead not yet on file/.test(flat(det.querySelector(".cf-conds-nc"))));
   att.status = "confirmed";
   T.render();
