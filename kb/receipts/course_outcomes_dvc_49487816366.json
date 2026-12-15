@@ -1,0 +1,449 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "dvc",
+ "load_run": "49487816366",
+ "reads": [
+  "kb/course_outcomes/dvc/read_49486489981_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "posted": 22,
+ "inserted": 22,
+ "kept": 0,
+ "skipped": 39,
+ "skipped_rows": [
+  {
+   "course_code": "ARCHI 296",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "BIOSC 101",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "BIOSC 102",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "BIOSC 116",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "BIOSC 117",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "BIOSC 119",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "BIOSC 120",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "BIOSC 126",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "BIOSC 130",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "BIOSC 131",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "BIOSC 139",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "BIOSC 140",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "BIOSC 146",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "BIOSC 157",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "BIOSC 159",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "BIOSC 161",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "BIOSC 162",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "BIOSC 170",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "BIOSC 171",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "BIOSC 182",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ECON 220",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ECON 221",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ENGL 091NC",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ENGL 123",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "FTVE 296",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "HIST 120",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "HIST 121",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "KINES 239",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "MUSIC 114",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "PH 203",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "PH 296",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "PHYS 111",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "PLUMB 114",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "PLUMB 127",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "PLUMB 130",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "PLUMB 131",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "PLUMB 132",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "SOCIO 120",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "WRKX 180",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 148026,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ADJUS 280"
+  },
+  {
+   "id": 148027,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ADJUS 298"
+  },
+  {
+   "id": 148028,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ARTHS 100"
+  },
+  {
+   "id": 148029,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "BUSMG 168"
+  },
+  {
+   "id": 148030,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "COMM 155"
+  },
+  {
+   "id": 148031,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "COMM 298"
+  },
+  {
+   "id": 148032,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "ITAL 120"
+  },
+  {
+   "id": 148033,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "LT 101"
+  },
+  {
+   "id": 148034,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "LT 102"
+  },
+  {
+   "id": 148035,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "LT 104"
+  },
+  {
+   "id": 148036,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "LT 105"
+  },
+  {
+   "id": 148037,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "LT 106"
+  },
+  {
+   "id": 148038,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "LT 107"
+  },
+  {
+   "id": 148039,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "LT 110"
+  },
+  {
+   "id": 148040,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "LT 111"
+  },
+  {
+   "id": 148041,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "LT 121"
+  },
+  {
+   "id": 148042,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "LT 150"
+  },
+  {
+   "id": 148043,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "LT 295"
+  },
+  {
+   "id": 148044,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MATH 125"
+  },
+  {
+   "id": 148045,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "MUSIC 262"
+  },
+  {
+   "id": 148046,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "PHYS 112"
+  },
+  {
+   "id": 148047,
+   "kind": "slo",
+   "college": "Diablo Valley College",
+   "course_code": "SIGN 283"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (148026, 148027, 148028, 148029, 148030, 148031, 148032, 148033, 148034, 148035, 148036, 148037, 148038, 148039, 148040, 148041, 148042, 148043, 148044, 148045, 148046, 148047);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "undo": "Run the rollback line: it deletes ids 148026 to 148047, the 22 rows this load inserted.",
+ "live_check": {
+  "at": "2026-12-15T07:30Z",
+  "by": "S812n (Supabase MCP)",
+  "query": "select (select count(*) from course_outcomes) total, count(*) n, min(id) min_id, max(id) max_id, count(distinct course_code) courses, sum(jsonb_array_length(outcomes::jsonb)) items, min(loaded_at) loaded_at, (select count(*) from course_outcomes where college='Diablo Valley College' and kind='slo') dvc_slo from course_outcomes where college='Diablo Valley College' and read_run=49486489981;",
+  "result": {
+   "n": 22,
+   "min_id": 148026,
+   "max_id": 148047,
+   "courses": 22,
+   "items": 111,
+   "loaded_at": "2026-12-15T07:28:35Z",
+   "dvc_slo": 968,
+   "table_rows": 135387
+  },
+  "before": {
+   "at": "2026-12-15T07:25Z",
+   "dvc_slo": 946,
+   "dvc_objective": 0,
+   "table_rows": 135365
+  }
+ }
+}
