@@ -56,7 +56,7 @@ the closing panel shows Valencia since a person's save in the manager marked her
 **S817 SkyKilldeer (2026-12-15, Sam driving).**
 - **Santiago Jr.'s photo lay on its side in the funding page's hero (Sam's screenshot).** Cause: `scripts/stories_sync.py`'s
   `to_jpeg` and `to_png` saved an upload without applying its EXIF orientation, and the saved file keeps no tags.
-  **IN REVIEW: [CPL-Initiative/cpl-project-tracker#4873](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4873)**
+  **MERGED: [CPL-Initiative/cpl-project-tracker#4873](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4873)**
   (head `8db95c59`): `upright()` (Pillow `ImageOps.exif_transpose`) in both converters, four new checks in
   `tests/stories_sync_test.py`, `library/my-cpl-story/photos/santiagojr.jpg` and `santiagosr.jpg` (one picture) turned
   upright to 1200x1600, and the pair's framing moved up (`dy` 40% to 30%, `py` 35% to 27%) in `library.js` `HERO_FRAME`,
@@ -64,8 +64,15 @@ the closing panel shows Valencia since a person's save in the manager marked her
   checked by simulating the hero's CSS with Pillow, not in a browser (`stories-sync-exif-orientation`).
 - **The heroes with logos are live (#4859):** the Chaffey College logo sits below Valencia's headline on the
   funding page (Light), the Public Library (Light and Dark) and the Adopt page (Light and Dark); no broken images.
-- **NEXT:** #4873 merges (`test`, then a Ready line and COBIx if the gate reads it high-risk); after deploy, look at
-  Santiago's hero upright on the funding page; read the `stories-sync.yml` run Sam's next save starts.
+
+**S818 SkyLapwing (2026-12-15, Sam driving).**
+- **Refresh now (Sam's ask 1 of `library-three-asks-sam-2026-12-15`; #4877, merged):** a *Public pages* group on the
+  manager posts to the deployed `stories-sync-now` function, which dispatches `stories-sync.yml` on `main` (the
+  workflow commits and starts the deploy); no Edge Function or workflow change. A press inside two minutes of the last
+  one waits and retries once on its own timer. Guard `tests/cpl_stories_refresh_now.test.js`; a11y pass on
+  `cpl-stories` and `cpl-stories-dark`. Lessons: [`my_cpl_stories_lessons`](../../my_cpl_stories_lessons.md), *S818*.
+- **NEXT:** one live press of Refresh now on the deployed site and the `stories-sync.yml` run it starts (or the one Sam's
+  next save starts); a look at Santiago's hero upright on the funding page (#4873 merged).
 
 **S808 SkyAvocet (2026-12-14):** Hide is status Hidden, Valencia's consent, the frozen Save row and autosave (#4790), the closing panel's face from `cta` (#4792), the hourly sync (#4793) and #4796: verbatim in [`roadmap_archive_10`](../../roadmap_archive_10.md), *Moved from lanes/my-cpl-stories.md (S817 full checkpoint)*.
 

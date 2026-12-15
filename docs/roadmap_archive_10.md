@@ -156,3 +156,7 @@ byte; the COBI link says the tab opened. Guard `tests/cpl_pathways_side_panels.t
 ## Moved from docs/INDEX.md update history (S817 full checkpoint)
 
 - 2026-12-15 (S810 SkyGodwit, Sam's session, full checkpoint): #4792 (Rocio in the closing panel) merged; #4807 and #4808 (Sam's "use construction": 8 CNST rows for LATTC ST MAIN, `STMAIN` in the subject map); #4810 (the tag box's Add word); #4809 merged (Start after the Module 3.3 demo, Made for All colleges); #4811 open (`quiz_keep` and `based_on`); the sidebar branch opens its PR next; Edit text approved. Handoff `session_811_handoff.md`.
+
+## Moved from docs/INDEX.md update history (S818 full checkpoint)
+
+- 2026-12-15 (S811 SkyPlover, Sam's session, full checkpoint): #4805 merged (no names on public pages, its migration live-read 0 rows); the Library's sidebar (#4812), kept quiz (#4814, deployed) and Edit text (#4815); blank course descriptions (#4816: 5,303 cards to 537); Not complete yet (#4817, #4818; 102 hand-read records live, 84 public); #4822 open; handoff `session_812_handoff.md`.

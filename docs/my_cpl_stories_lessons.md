@@ -172,3 +172,10 @@ test was wrong: `tests/innovation_showcase_pages.test.js` asserted the page neve
   framed for the old one. Check the three tables beside any photo replacement.
 - **A simulated look is not a look.** The framing was checked by drawing the hero's CSS crop with Pillow; the browser
   look on the live page after deploy is still owed.
+
+## S818 SkyLapwing (2026-12-15): Refresh now reuses the deployed function
+
+Refresh now (#4877) needed no Edge Function or workflow change: `stories-sync-now`, deployed at S815 for the
+save-starts-the-sync path, already dispatches `stories-sync.yml` on `main`, so the button is one more caller. A press
+inside two minutes of the last one waits and retries once on its own timer rather than reporting a failure. Not yet
+pressed on the deployed site.

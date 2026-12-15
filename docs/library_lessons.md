@@ -1185,3 +1185,23 @@ part that could not exist (a 502 loop). Infer a document fact only from the docu
 - #4855 replaced the Public Library's eleven stock slides and the Adopt page's hero with the shared story hero (Sam's
   ruling on all public heroes). A page bound to an accessibility line by sha needs the line rerun after any edit.
 - Not verified this run: the live Team Library after #4850 and #4856, and `npm run a11y` on the changed views.
+
+## S818 SkyLapwing (2026-12-15, Sam driving): Revise in the sidebar, the whole draft, a redraft from the starter
+
+- **"I can't find the button" was a state, not a place.** Edit text needed the ready state, and Module 3.3 read
+  *Changes asked*, so it never drew. #4876 offers Edit text while changes are asked too, in the draft's sticky top row
+  and the sidebar; a new piece that holds a draft reads **Revise**, and every redrafting choice moved to the sidebar.
+- **Fewer scroll bars by fitting the frame, not widening the bars (#4878; Sam: *"i like seeing the whole draft"*).**
+  The sandboxed draft posts its height (`cpl-draft-fit`) and library.js sets the frame to it: measured exact first,
+  growth-only after, so a page that fills its window cannot loop. The height is remembered per draft for the visit so a
+  repaint keeps the page's place. Checked in a real browser with Module 3.3's real rows (30,431px). A mock on a real
+  record (Sam asked for 3.3) settled it in one round.
+- **Revise on a never-published piece redrafts from the starter** (`draftNew`, since #4523): the brief, the record's
+  documents and the changes asked. A record with no documents (Module 3.3) gets a 380-word placeholder as its newest
+  draft; the earlier drafts stay in `cpl_library_drafts` and `regen.earlier`. A draft's page admits no button, script
+  or form, so a request for export buttons can only be met by COBI controls (SC's ask, the lane's NEXT 1).
+- **Testing in a cloud session:** the full `npm test` (834 files) did not finish in over an hour; run the family
+  (`tests/library*.test.js`) plus every test that greps the changed file, and let CI run the suite.
+  `tests/library_any_file.test.js` E2 pins the box's button word.
+- **Two PRs on one file:** a second Library PR that touches `library.js` waits for the first to merge, then moves onto
+  `main` (a WIP commit or a tagged stash, `checkout -B` from `origin/main`, reapply) rather than stacking.
