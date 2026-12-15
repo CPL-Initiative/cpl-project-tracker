@@ -1,0 +1,398 @@
+{
+ "wave": "s812a",
+ "run": "49482856651",
+ "extract": false,
+ "limit_usd": 1.0,
+ "colleges": 8,
+ "total_cost_usd": 0,
+ "total_price_usd": 4.8,
+ "unpriced": 0,
+ "unfinished_allowed_usd": 0,
+ "ready": [],
+ "rows": [
+  {
+   "college": "Allan Hancock College",
+   "run": "49482856651",
+   "hosts": [
+    "hancockcollege.curriqunet.com"
+   ],
+   "would_extract": 11,
+   "price_usd": 1.1,
+   "price_why": "extract 0: capture and price only",
+   "extracted": 0,
+   "cost_usd": 0,
+   "unpriced": 0,
+   "not_sent": 0,
+   "fail_to_pass": 0,
+   "pass_to_fail": 0,
+   "lost_coverage": 0,
+   "kept": 0,
+   "new": 0,
+   "records": 212,
+   "main_records": 212,
+   "pages": {
+    "listed": 277,
+    "answered": 277,
+    "share": 1.0,
+    "partial": false,
+    "why": null
+   },
+   "outcomes": {
+    "capture": "success",
+    "extract": "skipped",
+    "file": "success"
+   },
+   "verdict": "captured",
+   "detail": {
+    "fail_to_pass": [],
+    "pass_to_fail": [],
+    "lost_coverage": [],
+    "new": [],
+    "not_sent": [],
+    "halt": null
+   },
+   "slug": "allan_hancock",
+   "attempt": 1,
+   "attempts": [
+    1
+   ],
+   "filed": true
+  },
+  {
+   "college": "Berkeley City College",
+   "run": "49482856651",
+   "hosts": [
+    "bcc.curriqunet.com"
+   ],
+   "would_extract": 24,
+   "price_usd": 2.4,
+   "price_why": "extract 0: capture and price only",
+   "extracted": 0,
+   "cost_usd": 0,
+   "unpriced": 0,
+   "not_sent": 0,
+   "fail_to_pass": 0,
+   "pass_to_fail": 0,
+   "lost_coverage": 0,
+   "kept": 0,
+   "new": 0,
+   "records": 91,
+   "main_records": 91,
+   "pages": {
+    "listed": 96,
+    "answered": 96,
+    "share": 1.0,
+    "partial": false,
+    "why": null
+   },
+   "outcomes": {
+    "capture": "success",
+    "extract": "skipped",
+    "file": "success"
+   },
+   "verdict": "captured",
+   "detail": {
+    "fail_to_pass": [],
+    "pass_to_fail": [],
+    "lost_coverage": [],
+    "new": [],
+    "not_sent": [],
+    "halt": null
+   },
+   "slug": "berkeley_city",
+   "attempt": 1,
+   "attempts": [
+    1
+   ],
+   "filed": true
+  },
+  {
+   "college": "Butte College",
+   "run": "49482856651",
+   "hosts": [
+    "butte.curriqunet.com"
+   ],
+   "would_extract": 0,
+   "price_usd": 0.0,
+   "price_why": "extract 0: capture and price only",
+   "extracted": 0,
+   "cost_usd": 0,
+   "unpriced": 0,
+   "not_sent": 0,
+   "fail_to_pass": 0,
+   "pass_to_fail": 0,
+   "lost_coverage": 0,
+   "kept": 0,
+   "new": 0,
+   "records": 166,
+   "main_records": 166,
+   "pages": {
+    "listed": 246,
+    "answered": 246,
+    "share": 1.0,
+    "partial": false,
+    "why": null
+   },
+   "outcomes": {
+    "capture": "success",
+    "extract": "skipped",
+    "file": "success"
+   },
+   "verdict": "captured",
+   "detail": {
+    "fail_to_pass": [],
+    "pass_to_fail": [],
+    "lost_coverage": [],
+    "new": [],
+    "not_sent": [],
+    "halt": null
+   },
+   "slug": "butte",
+   "attempt": 1,
+   "attempts": [
+    1
+   ],
+   "filed": true
+  },
+  {
+   "college": "Chabot College",
+   "run": "49482856651",
+   "hosts": [
+    "chabot.curriqunet.com"
+   ],
+   "would_extract": 0,
+   "price_usd": 0.0,
+   "price_why": "extract 0: capture and price only",
+   "extracted": 0,
+   "cost_usd": 0,
+   "unpriced": 0,
+   "not_sent": 0,
+   "fail_to_pass": 0,
+   "pass_to_fail": 0,
+   "lost_coverage": 0,
+   "kept": 0,
+   "new": 0,
+   "records": 236,
+   "main_records": 236,
+   "pages": {
+    "listed": 288,
+    "answered": 288,
+    "share": 1.0,
+    "partial": false,
+    "why": null
+   },
+   "outcomes": {
+    "capture": "success",
+    "extract": "skipped",
+    "file": "success"
+   },
+   "verdict": "captured",
+   "detail": {
+    "fail_to_pass": [],
+    "pass_to_fail": [],
+    "lost_coverage": [],
+    "new": [],
+    "not_sent": [],
+    "halt": null
+   },
+   "slug": "chabot",
+   "attempt": 1,
+   "attempts": [
+    1
+   ],
+   "filed": true
+  },
+  {
+   "college": "Chaffey College",
+   "run": "49482856651",
+   "hosts": [
+    "chaffey.curriqunet.com"
+   ],
+   "would_extract": 2,
+   "price_usd": 0.2,
+   "price_why": "extract 0: capture and price only",
+   "extracted": 0,
+   "cost_usd": 0,
+   "unpriced": 0,
+   "not_sent": 0,
+   "fail_to_pass": 0,
+   "pass_to_fail": 0,
+   "lost_coverage": 0,
+   "kept": 0,
+   "new": 0,
+   "records": 192,
+   "main_records": 192,
+   "pages": {
+    "listed": 204,
+    "answered": 204,
+    "share": 1.0,
+    "partial": false,
+    "why": null
+   },
+   "outcomes": {
+    "capture": "success",
+    "extract": "skipped",
+    "file": "success"
+   },
+   "verdict": "captured",
+   "detail": {
+    "fail_to_pass": [],
+    "pass_to_fail": [],
+    "lost_coverage": [],
+    "new": [],
+    "not_sent": [],
+    "halt": null
+   },
+   "slug": "chaffey",
+   "attempt": 1,
+   "attempts": [
+    1
+   ],
+   "filed": true
+  },
+  {
+   "college": "Cuesta College",
+   "run": "49482856651",
+   "hosts": [
+    "cuesta.curriqunet.com"
+   ],
+   "would_extract": 9,
+   "price_usd": 0.9,
+   "price_why": "extract 0: capture and price only",
+   "extracted": 0,
+   "cost_usd": 0,
+   "unpriced": 0,
+   "not_sent": 0,
+   "fail_to_pass": 0,
+   "pass_to_fail": 0,
+   "lost_coverage": 0,
+   "kept": 0,
+   "new": 0,
+   "records": 186,
+   "main_records": 186,
+   "pages": {
+    "listed": 210,
+    "answered": 210,
+    "share": 1.0,
+    "partial": false,
+    "why": null
+   },
+   "outcomes": {
+    "capture": "success",
+    "extract": "skipped",
+    "file": "success"
+   },
+   "verdict": "captured",
+   "detail": {
+    "fail_to_pass": [],
+    "pass_to_fail": [],
+    "lost_coverage": [],
+    "new": [],
+    "not_sent": [],
+    "halt": null
+   },
+   "slug": "cuesta",
+   "attempt": 1,
+   "attempts": [
+    1
+   ],
+   "filed": true
+  },
+  {
+   "college": "Moreno Valley College",
+   "run": "49482856651",
+   "hosts": [
+    "rccd.curriqunet.com"
+   ],
+   "would_extract": 2,
+   "price_usd": 0.2,
+   "price_why": "extract 0: capture and price only",
+   "extracted": 0,
+   "cost_usd": 0,
+   "unpriced": 0,
+   "not_sent": 0,
+   "fail_to_pass": 0,
+   "pass_to_fail": 0,
+   "lost_coverage": 0,
+   "kept": 0,
+   "new": 0,
+   "records": 144,
+   "main_records": 144,
+   "pages": {
+    "listed": 132,
+    "answered": 132,
+    "share": 1.0,
+    "partial": false,
+    "why": null
+   },
+   "outcomes": {
+    "capture": "success",
+    "extract": "skipped",
+    "file": "success"
+   },
+   "verdict": "captured",
+   "detail": {
+    "fail_to_pass": [],
+    "pass_to_fail": [],
+    "lost_coverage": [],
+    "new": [],
+    "not_sent": [],
+    "halt": null
+   },
+   "slug": "moreno_valley",
+   "attempt": 1,
+   "attempts": [
+    1
+   ],
+   "filed": true
+  },
+  {
+   "college": "San Diego City College",
+   "run": "49482856651",
+   "hosts": [
+    "sdccd.curriqunet.com"
+   ],
+   "would_extract": 0,
+   "price_usd": 0.0,
+   "price_why": "extract 0: capture and price only",
+   "extracted": 0,
+   "cost_usd": 0,
+   "unpriced": 0,
+   "not_sent": 0,
+   "fail_to_pass": 0,
+   "pass_to_fail": 0,
+   "lost_coverage": 0,
+   "kept": 0,
+   "new": 0,
+   "records": 176,
+   "main_records": 176,
+   "pages": {
+    "listed": 228,
+    "answered": 228,
+    "share": 1.0,
+    "partial": false,
+    "why": null
+   },
+   "outcomes": {
+    "capture": "success",
+    "extract": "skipped",
+    "file": "success"
+   },
+   "verdict": "captured",
+   "detail": {
+    "fail_to_pass": [],
+    "pass_to_fail": [],
+    "lost_coverage": [],
+    "new": [],
+    "not_sent": [],
+    "halt": null
+   },
+   "slug": "san_diego_city",
+   "attempt": 1,
+   "attempts": [
+    1
+   ],
+   "filed": true
+  }
+ ]
+}
