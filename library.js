@@ -637,6 +637,7 @@
       R + " .lib-items{display:grid;gap:10px;}",
       R + " .lib-item.has-thumb{grid-template-columns:176px minmax(0,1fr) auto;}",
       R + " .lib-size{font-family:inherit;font-size:.92rem;font-weight:400;color:var(--text-muted);white-space:nowrap;margin-left:8px;}",
+      R + " .lib-kwline{display:flex;align-items:center;gap:10px;}" + R + " .lib-kwline input{flex:1 1 auto;min-width:0;}",
       R + " .lib-word{display:inline-flex;align-items:center;min-height:24px;padding:0 2px;background:none;border:0;font:inherit;font-weight:600;font-size:.95rem;color:var(--cobalt);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left;white-space:nowrap;}",
       R + " .lib-word:hover{text-decoration-thickness:2px;}",
       R + " .lib-word:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;}",
@@ -4984,8 +4985,10 @@
       '<div class="lib-detrow lib-detfor"><dt class="lib-vh">Who it is made specifically for</dt><dd>' + forFields("le", r, "Made specifically for") + "</dd></div>" +
       detRow("Part of a set of documents", "le-project", groupInput("le", r.project || "", true)) +
       detRow("Add a tag that helps Sierra and the team find it", "le-kwadd",
-        '<input id="le-kwadd" type="text" autocomplete="off" maxlength="' + KW_BOX_MAX + '" placeholder="Type a tag, then press Enter" aria-describedby="le-kw-h">' +
-        '<span class="lib-hint" id="le-kw-h">A comma or Enter adds it. Up to ' + KW_MAX + " tags. Sierra also matches the title and whom it was made for.</span>" +
+        '<span class="lib-kwline"><input id="le-kwadd" type="text" autocomplete="off" maxlength="' + KW_BOX_MAX + '" placeholder="Type a tag, then press Add" aria-describedby="le-kw-h">' +
+        // An Add word beside the box (Sam, 2026-12-15: "it wasn't clear that i should do that. need an add button").
+        '<button type="button" class="lib-word lib-kwaddbtn" data-kwaddbtn="1">Add</button></span>' +
+        '<span class="lib-hint" id="le-kw-h">Add, Enter or a comma adds it. Up to ' + KW_MAX + " tags. Sierra also matches the title and whom it was made for.</span>" +
         '<div id="le-kw">' + kwEditorHtml(r) + "</div>" +
         '<div id="le-kwpick">' + kwPickHtml(r) + "</div>", true) +
       detRow("Made by", "le-madeby", madeByInput("le", r.made_by || "")) +
@@ -6065,6 +6068,7 @@
     "data-draftopen": "Opens the newest draft in the section under the list, at an address you can copy for the team.",
     "data-titleopen": "Opens this piece's newest draft, or its page when no draft is newer.",
     "data-kwpick": "Adds this tag, used on another piece, to this one.",
+    "data-kwaddbtn": "Adds the tag typed in the box.",
     "data-askchip": "Adds these words to What to change; press it again to take them out.",
     "data-draftretry": "Tries the draft again from the same request.",
     "data-change": "Opens the request again, so you can change what you asked for.",
@@ -6917,6 +6921,11 @@
           kwRepaint(kr);
           var nx = document.querySelector('[data-kwdel="' + Math.min(kn, kl.length - 1) + '"]') || document.getElementById("le-kwadd"); if (nx) nx.focus();
         }
+      }
+      // The Add word beside the tag box adds what is typed there; the box keeps the focus for the next.
+      else if (b.getAttribute("data-kwaddbtn")) {
+        var ka = document.getElementById("le-kwadd");
+        if (ka) { kwAdd(ka); var ka2 = document.getElementById("le-kwadd"); if (ka2) { try { ka2.focus({ preventScroll: true }); } catch (e5) { ka2.focus(); } } }
       }
       // A keyword another piece uses, added with one press (item 5); the box keeps the focus for the next.
       else if ((v = b.getAttribute("data-kwpick"))) {
