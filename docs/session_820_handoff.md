@@ -78,8 +78,16 @@ current; the pair ask lives on issue #4885 by Sam's own instruction).
 ## Priority work (from the lanes' NEXT lines)
 
 1. **cer-procedures, the pair apply:** confirm #4884 merged; one `cred-pairs-apply.yml` dry run on main must print
-   `e0149e7c75046f47`. COBIx checks the 66 names on #4885. Apply only on Sam's answer with that digest
-   (`mode=apply expect_digest=<it>`), then dispatch `daily-dashboard.yml` and record the receipt folder in the lane.
+   `e0149e7c75046f47`. **Sam's go (2026-12-15, after this checkpoint's first draft):** *"apply the pair re-point with
+   digest e0149e7c75046f47 once #4884 has merged and a dry run on main prints that digest. COBIx checked all 66 names
+   on #4885 and found no blockers."* So: both conditions true, dispatch `mode=apply expect_digest=e0149e7c75046f47`;
+   any other digest, stop and tell Sam. Then dispatch `daily-dashboard.yml` and record the receipt folder in the lane.
+   If S819 already applied, the lane and issue #4885 say so; never apply twice.
+   **Follow-up after the apply (Sam, same message, not blocking):** three re-issued listings must keep their issuing
+   agency: WELD M10DB on `MAPICI-A2AW-1-001` and `MAPMM-A2AA-1-001` keep ACE, and FIRE M1274 on `MAPICI-F3CF-1-001`
+   (Building Construction for Fire Protection) keeps State Fire Training; the apply moves all three to California
+   Community Colleges. Fix the three, and fix the rule at its source (`art_issuer` in `apply_rows`,
+   `kb/exhibit_repoint.py`: a new key takes the row's `target_issuer` over the listing's own).
    Follow-up (COBIx, non-blocking): the two held rows go on the nightly subject-fill and hunt list with a recheck date.
 2. **library, #4886:** post "Ready for COBIx review on <head SHA>" once `test` is green, then COBIx's verdict, the
    merge and deploy, then one live Revise on a never-published piece.
@@ -97,7 +105,6 @@ current; the pair ask lives on issue #4885 by Sam's own instruction).
 
 ## Open asks for Sam (carried, with defaults)
 
-- The pair apply: answer with digest `e0149e7c75046f47` on #4885. Default: not applied.
 - The *3..* units clip on a narrow CPL Pathways card. Default: leave.
 - The closing panel's face: Valencia or Rocio. Default: Valencia.
 - Carried: his next Stories save; the logo box on 11 stories; retry Module 4.1; the Library's human accessibility review.
