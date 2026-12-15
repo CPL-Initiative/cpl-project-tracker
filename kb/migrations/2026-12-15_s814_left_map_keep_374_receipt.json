@@ -39,5 +39,24 @@
   },
   "fix": "the insert names course_id, field, value, reviewer_email and no label (S815); the 374 titles and their sha256 are unchanged"
  },
- "live_select_after_apply": null
+ "live_select_after_apply": {
+  "at": "2026-12-15 19:10:54Z",
+  "by": "S817 conductor, Supabase execute_sql",
+  "rows_with_course_id_like__LEFT_MAP": 374,
+  "cohort_left_map_keep_s814_bot_keep_rows": 374,
+  "distinct_keys": 374,
+  "rows_from_another_reviewer": 0,
+  "reviewer_label": "left-map-keep-s814@bot (generated from reviewer_email)",
+  "titles_sha256_matches_receipt": true,
+  "note": "The sha256 of the 374 live titles, sorted and joined by newlines, equals the same hash over the run receipt's inserted keys (88027963ba2268a4c4fd718a4d2bef3828fae58f51e642f51181da5c44b8be67); those keys hash to this receipt's titles_sha256 under the generator's recipe."
+ },
+ "second_apply": {
+  "run": "supabase-migrate 49623192403",
+  "at": "2026-12-15 19:10Z",
+  "result": "applied",
+  "loaded": 374,
+  "skipped": 0,
+  "overflow": 0,
+  "run_receipt": "kb/receipts/migration_s814_left_map_keep_374_49623192403.json"
+ }
 }

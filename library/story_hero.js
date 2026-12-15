@@ -21,7 +21,7 @@
     ismael: { dy: "62%", py: "55%" }, brody: { dy: "27%", py: "29%" }, luis: { dy: "20%", py: "22%" },
     christian: { dy: "30%", py: "30%" }, randy: { dy: "22%", py: "22%" }, matthewm: { dy: "9%", py: "16%" }, april: { dy: "60%", py: "40%" },
     jorge: { dy: "70%", py: "30%" }, garet: { dy: "70%", py: "22%" }, corey: { dy: "80%", py: "32%" }, koa: { dy: "42%", py: "42%" },
-    santiagojr: { dy: "40%", py: "35%", ds: "1.65", ps: "1.65", d0: "56% 38%" }, santiagosr: { dy: "40%", py: "35%", ds: "1.65", ps: "1.65", d0: "28% 38%" },
+    santiagojr: { dy: "30%", py: "27%", ds: "1.65", ps: "1.65", d0: "56% 38%" }, santiagosr: { dy: "30%", py: "27%", ds: "1.65", ps: "1.65", d0: "28% 38%" },
     nadine: { dy: "12%", py: "15%" }, brandon: { dy: "55%", py: "52%" }, josias: { dy: "20%", py: "22%" }, haley: { dy: "75%", py: "70%" },
     marth: { dy: "90%", py: "42%" }, matthewh: { dy: "22%", py: "16%" }, johnn: { dy: "55%", py: "55%", ds: "1.65", ps: "1.65", d0: "45% 55%" },
     kevin: { contain: true, bg: "kevin" }, eric: { dy: "80%", py: "32%" }, connor: { dy: "90%", py: "28%" },

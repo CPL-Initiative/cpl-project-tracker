@@ -154,7 +154,11 @@ def test_guard(doc, idx):
             check(br.pair_group(idx, r["exhibit_id"]) == "cert", "a re-point that is not cert-based: %r" % r["exhibit_id"])
             check(not groups.get(r["to"], {}).get("graded"), "a twin that holds graded exhibits: %r" % r["to"])
             check(r["to"] == "%s (%s)" % (r["from"], r["cpl_type"]), "a twin not named course title + type: %r" % r["to"])
-            check(not r["target_exists"], "a twin that already exists as a canonical: %r" % r["to"])
+            # A twin is shared across colleges, so a pair may join one an earlier apply of this rule made; any other
+            # existing canonical is never a twin's target.
+            check(not r["target_exists"] or br.rule_made(idx, r["to"]),
+                  "a twin that already exists as a canonical this rule did not make: %r" % r["to"])
+            check(not r["from"].endswith(" (%s)" % r["cpl_type"]), "a twin of a twin: %r" % r["to"])
         if r["action"] == "confirm":
             check(r["to"] == r["from"], "a keep that moves: %r" % r["local_title"])
     check(xr.group_of("Credit By Exam") == "graded" and xr.group_of("Portfolio Review") == "graded",
@@ -245,6 +249,9 @@ def _fixture():
         "Dairy Management (Industry Certification)": {"unified_title": "Dairy Management (Industry Certification)",
                                                        "confidence_title": 0.9,
                                                        "source_exhibit_ids": ["MAPCXS-DMX-1-001"]},
+        # after an apply: the pair already sits on its twin
+        "Poultry Science IC": {"unified_title": "Poultry Science (Industry Certification)", "confidence_title": 0.9,
+                               "source_exhibit_ids": ["MAPICI-PS-1-001"]},
         "Sam's welding": {"unified_title": "Settled Welding", "confidence_title": 0.9, "reviewed_by": "samueltlee",
                           "source_exhibit_ids": ["MAPICI-SW-1-001"]},
         # leftovers
@@ -277,6 +284,8 @@ def _fixture():
              "Dairy Management": [{"issuing_agency": "California Community Colleges"}],
              "Dairy Management (Industry Certification)": [{"issuing_agency": "California Community Colleges"}],
              "Settled Welding": [{"issuing_agency": "California Community Colleges"}],
+             "Poultry Science (Industry Certification)": [{"issuing_agency": "California Community Colleges",
+                                                           "classified_by": xr.COHORT + " (cert_twin)"}],
              "Intro Auto": [{"issuing_agency": "California Community Colleges"}],
              "Fire Protection": [{"issuing_agency": "California State Fire Training (SFT)"}]}
     arts = [{"exhibit_id": "MAPICI-A2AW-1-001", "exhibit_title": "AGM 211 Advanced Agricultural Welding - Industry "
@@ -301,7 +310,8 @@ def test_rule_fixtures():
         s("MAPICI-SW-1-001", "Sam's welding"),
         s("MAPICI-A6C-1-001", "AUTO 600 Completion"), s("MAPICI-A6C-1-001", "AUTO 600 Completion "),
         s("MAPICI-ZZ-1-001", "AUTO 600 Completion"),
-        s("MAPICI-FP-1-001", "Fire Protection 1 or 1A or 2C Certification")])
+        s("MAPICI-FP-1-001", "Fire Protection 1 or 1A or 2C Certification"),
+        s("MAPICI-PS-1-001", "Poultry Science IC")])
     got = [(r["action"], r.get("to"), r["reason"].split(" ")[0]) for r in rows]
     check(got[0][:2] == ("repoint", "Advanced Agricultural Welding (Industry Certification)"),
           "the welding twin: %r" % (got[0],))
@@ -318,6 +328,11 @@ def test_rule_fixtures():
           "a pair whose exhibit id is not on the title was re-pointed")
     check(rows[9]["action"] == "person" and "specific credential" in rows[9]["reason"],
           "a title naming SFT levels 1A and 2C was re-pointed")
+    check(rows[10]["action"] == "skip" and rows[10]["reason"] == br.ON_TWIN,
+          "a pair already on its twin was re-pointed to a twin of the twin: %r" % (rows[10].get("to"),))
+    check(br.rule_made(idx, "Poultry Science (Industry Certification)"), "a twin the apply made does not read as rule-made")
+    check(not br.rule_made(idx, "Dairy Management (Industry Certification)") and not br.rule_made(idx, "No Such Title"),
+          "a canonical the apply did not make reads as rule-made")
     for named in ("Firefighter 1A Certification", "Fire Fighter 1B", "Fire Fighter II"):
         check(br.NAMED.search(named), "%r does not read as a named credential" % named)
     check(not br.NAMED.search("ENGL 1A College Composition - Industry Certification".replace("Certification", "IC")),
@@ -401,6 +416,53 @@ def test_apply_refuses_a_stale_list(committed):
     check(writes == [], "the apply wrote %d file(s) before refusing a stale list" % len(writes))
 
 
+def test_apply_binds_to_the_reviewed_digest(doc):
+    """S817, the runner path: a reviewer reads a dry run, and the apply runs only those rows. The plan digest is the
+    binding: it ignores row order, moves when any row's target or action moves, and an apply given another digest
+    refuses before any write. `doc` is a fresh rebuild, so its inputs are current and only the digest can refuse."""
+    import tempfile
+    import _cred_rename_apply as cra
+    rows = [{"exhibit_id": "E1", "local_title": "Welding", "action": "repoint", "grain": "title",
+             "from": "Welding", "to": "Welding (Industry Certification)"},
+            {"exhibit_id": "E2", "local_title": "AP Art", "action": "confirm", "grain": "title",
+             "from": "AP Art", "to": None}]
+    d = cra.pairs_digest(rows)
+    check(re.fullmatch(r"[0-9a-f]{16}", d) is not None, "the plan digest is not 16 hex characters: %r" % d)
+    check(cra.pairs_digest(list(reversed(rows))) == d, "the plan digest depends on row order")
+    moved = copy.deepcopy(rows)
+    moved[0]["to"] = "Welding (Military)"
+    check(cra.pairs_digest(moved) != d, "the plan digest did not move with a row's target")
+    check(cra.pairs_digest(rows[:1]) != d, "the plan digest did not move when a row left")
+    check(cra.created_without_a_course({"credentials_created": {"A (Other)": [], "B (Military)": []},
+                                        "articulations": [{"after": {"unified_title": "A (Other)"}}]})
+          == ["B (Military)"], "a created title with no articulation is not named")
+    writes = []
+    real_write, real_dir = cra._atomic_write_json, cra._pairs_out_dir
+    cra._atomic_write_json = lambda path, obj: writes.append(path)
+    with tempfile.TemporaryDirectory() as tmp:
+        cra._pairs_out_dir = lambda: tmp   # a receipt never lands in the tree, even when a check here fails
+        path = os.path.join(tmp, "current_list.json")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(br.dumps(doc))
+        try:
+            report = cra.pairs_main(["--pairs", path, "--dry-run"])
+            real = report["plan_digest"]
+            check(real == cra.pairs_digest(report["applied"]), "the dry run's digest is not the digest of its rows")
+            try:
+                cra.pairs_main(["--pairs", path, "--expect-digest", "0" * 16])
+                check(False, "the apply ran under a digest that is not its rows' digest")
+            except SystemExit as e:
+                check("Nothing written" in str(e) and real in str(e),
+                      "the digest refusal does not name the real digest and say nothing was written: %r" % e)
+            check(writes == [], "the apply wrote %d file(s) before refusing a wrong digest" % len(writes))
+            if report["applied"]:
+                cra.pairs_main(["--pairs", path, "--expect-digest", " " + real + " "])
+                check(any(str(w).endswith("pair_undo.json") for w in writes),
+                      "the apply under its own digest wrote no receipt")
+        finally:
+            cra._atomic_write_json, cra._pairs_out_dir = real_write, real_dir
+
+
 def main():
     idx = br.load_index()
     doc = br.build(idx)
@@ -422,6 +484,7 @@ def main():
     test_guard_matches_exhibits_js()
     test_rule_fixtures()
     test_apply_refuses_a_stale_list(committed)
+    test_apply_binds_to_the_reviewed_digest(doc)
     if FAILS:
         sys.exit("%d check(s) failed" % len(FAILS))
     print("exhibit_blocker_rules_test: all checks passed")

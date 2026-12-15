@@ -155,6 +155,9 @@ def not_on_title(idx, key, e):
     return bool(e) and e not in idx.ids_of.get(key, set())
 
 
+# The rule's fixed point: after an apply the pair sits on "<course title> (<type>)", and re-deciding it must not
+# propose "<course title> (<type>) (<type>)" (S817: a rebuild after the simulated apply proposed 92 of those).
+ON_TWIN = "already under a canonical that ends with its CPL type: its cert-based twin, nothing to move"
 NOT_ON_TITLE = "the exhibit id is not on this local title in the committed record: not a pair here"
 DUPLICATE = "the same pair as an earlier scope row: the two wordings differ only by a trailing space"
 SHADOWED = ("waits on the apply: kb/exhibit_repoint.py's Index reads this title as its same-wording key %r, so a row "
@@ -188,6 +191,15 @@ def _row(batch, s, key, action, frm, to, reason, idx, **kw):
         r["target_sam_curated"] = bool(to in idx.creds and idx.sam_curated(to))
     r.update(kw)
     return r
+
+
+def rule_made(idx, title):
+    """True when the pair apply itself wrote every kb/credentials.json row of this title and no person reviewed one:
+    a twin an earlier apply of this rule created. One twin is shared across colleges, so a later pair may join it;
+    a canonical anyone else made is never a twin's target."""
+    made = idx.creds.get(title) or []
+    return bool(made) and all(str(c.get("classified_by") or "").startswith(xr.COHORT)
+                              and not c.get("reviewed_by") for c in made)
 
 
 def pair_sam_curated(idx, key, canon):
@@ -234,6 +246,9 @@ def rule_cert_twin(idx, scope, claimed=None, incoming=None):
             continue
         if iss and not OK_ISSUER.search(iss):
             mk("person", None, "an outside licensing issuer (%s) with no cert named" % iss)
+            continue
+        if (canon or "").endswith(" (%s)" % typ):
+            mk("skip", None, ON_TWIN)
             continue
         twin = "%s (%s)" % (canon, typ)
         if groups.get(twin, Counter())["graded"] or "graded" in incoming.get(twin, ()):

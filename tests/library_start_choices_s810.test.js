@@ -27,7 +27,10 @@ check("every call to the drafting function sends quiz_keep and based_on", (src.m
 check("Make the draft saves the choices on the record, then drafts", /function saveSettingsThenDraft\(id\)/.test(src) && /classList\.contains\("lib-sbform"\)\) saveSettingsThenDraft/.test(src));
 check("Start drafts nothing: it opens the sidebar at the choices", /Set its choices here, then press Make the draft\./.test(src) && !/return draftNow\(id, by, "Requested: "/.test(src));
 check("a published piece's way in is Edit this page, a filled button", /var REDRAFT = "Edit this page";/.test(src) && /next\.push\(reviseBtn\(r\)\);/.test(src));
-check("a revision's button reads Revise the draft", /var REVISE_DRAFT = "Revise the draft";/.test(src) && /isNew \? MAKE_DRAFT : REVISE_DRAFT/.test(src));
+// Since Sam's ask of 2026-12-15 ("rename the Draft button to Revise") one function words the button: a new piece that
+// holds a draft reads Revise, a first draft Make the draft, a published piece's revision Revise the draft.
+check("a revision's button reads Revise the draft", /var REVISE_DRAFT = "Revise the draft";/.test(src) &&
+  /function draftWord\(r\) \{ return isNewPiece\(r\) \? \(hasDraft\(r\) \? REVISE : MAKE_DRAFT\) : REVISE_DRAFT; \}/.test(src));
 check("savedFlags still reads them from the brief", /b\.quiz === true/.test(src) && /b\.as_written === true/.test(src));
 check("Start's box folds after the save", /state\.boxOpen = false;\n\s+var held = state\.pics\.ls;/.test(src));
 check("opening Start closes the open sidebar", /if \(e\.target\.open && \(state\.bar \|\| state\.guide\)\) \{ closeBar\(\);/.test(src));

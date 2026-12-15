@@ -259,7 +259,7 @@ const posts = (m) => m.writes.filter((x) => x.method === "POST" && /\/rest\/v1\/
     if (ask) {
       click(m.w, ask);
       const box = m.root.querySelector('form[data-cboxform="n1"]');
-      check("E2 ⭐ it opens the box on the card, drafting here", !!box && /Changes to Draft 1 of/.test(box.textContent) && /Make the draft/.test(box.textContent) && !/Save the request|Send to a session/.test(box.textContent) && /Start over from the brief/.test(box.textContent));
+      check("E2 ⭐ it opens the box on the card, drafting here", !!box && /Changes to Draft 1 of/.test(box.textContent) && /Revise/.test(box.textContent) && !/Make the draft/.test(box.textContent) && !/Save the request|Send to a session/.test(box.textContent) && /Start over from the brief/.test(box.textContent));
       if (box) {
         m.doc.getElementById("cb-instr-n1").value = "Add a note under step 3 about the Student Contact box.";
         box.dispatchEvent(new m.w.Event("submit", { bubbles: true, cancelable: true }));

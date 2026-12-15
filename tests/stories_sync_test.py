@@ -137,6 +137,23 @@ try:
     out = Image.open(io.BytesIO(S.to_jpeg(buf.getvalue())))
     check("to_jpeg flattens transparency onto white and caps the long side", out.format == "JPEG"
           and max(out.size) == S.MAX_SIDE and out.getpixel((10, 10)) == (255, 255, 255), (out.size, out.getpixel((10, 10))))
+    # A phone portrait: sideways pixels (40 wide, 20 tall, red on the left) with the tag that says turn it. Upright,
+    # it stands 20 wide and 40 tall with the red on top; the saved file carries no tag, so the pixels must.
+    side = Image.new("RGB", (40, 20), (255, 255, 255))
+    side.paste((220, 0, 0), (0, 0, 10, 20))
+    ex = Image.Exif()
+    ex[0x0112] = 6
+    for name, conv in (("to_jpeg", S.to_jpeg), ("to_png", S.to_png)):
+        buf = io.BytesIO()
+        side.save(buf, "PNG", exif=ex)
+        up = Image.open(io.BytesIO(conv(buf.getvalue()))).convert("RGB")
+        top, bottom = (up.getpixel((10, 3)), up.getpixel((10, 36))) if up.size == (20, 40) else (None, None)
+        check("⭐ %s turns a photo upright by its orientation tag (Santiago Jr.'s reached the page sideways)" % name,
+              top is not None and top[0] > 180 and top[1] < 80 and min(bottom) > 200, (up.size, top, bottom))
+        buf = io.BytesIO()
+        side.save(buf, "PNG")
+        check("%s leaves a photo with no tag as it is" % name,
+              Image.open(io.BytesIO(conv(buf.getvalue()))).size == (40, 20))
 except ImportError:
     print("skip to_jpeg: Pillow not installed here")
 

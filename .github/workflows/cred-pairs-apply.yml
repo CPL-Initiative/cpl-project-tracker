@@ -1,0 +1,295 @@
+name: Cred-Ref — Pair Re-point Apply
+
+# Manual-dispatch only. The runner path of the pair re-point (kb/exhibit_repoint.py,
+# kb/_cred_rename_apply.py --pairs): one (MAP exhibit id + local title) pair at a time
+# moves to another canonical title, or is confirmed where it sits. No local title is
+# edited and no canonical title is renamed.
+#
+# Why a runner (S807, d-cer-pair-apply-needs-runner-path-s807): the apply rewrites
+# kb/unified_titles.json, kb/credentials.json and kb/coci_articulations.json, which the
+# daily build also rewrites on main, so a session-side apply would race the daily build
+# or be overwritten by it. Here the apply runs on main inside the daily-dashboard group.
+#
+# Three modes:
+#   dry-run  (default) fresh-syncs the reviewer overlay, rebuilds the pair list on
+#            today's records (kb/exhibit_blocker_rules.py), dry-runs the apply and
+#            prints the rows, the holds and a PLAN DIGEST. Writes nothing to main.
+#            The report and the rebuilt list are uploaded as an artifact.
+#   apply    does the same, then applies ONLY when the rows' digest equals
+#            expect_digest, the digest of the dry run a reviewer read. Records that
+#            changed in between change the digest, and the apply refuses before any
+#            write. Then it rebuilds the derived files and commits to main with the
+#            receipt kb/cred_rename_out/<date>-pairs[-N]/.
+#   undo     reverses a receipt folder (pair_undo.json) and refuses any value changed
+#            since the apply; rebuilds the derived files and commits.
+#
+# No kb_curation row moves: the source canonical keeps its key and its rows, and a
+# created canonical starts with none (66 of the 68 titles the Dec 15 rebuild creates
+# carry a credited course, so they read a Common SUBJ from it; the report names the
+# others, which the nightly subject fill lists for a person). The one database read
+# is the overlay sync, the same first step as cred-rename-apply.yml.
+#
+# statewide_data.js is not rebuilt here (Rule 1, Rule 6): after an apply or an undo,
+# dispatch daily-dashboard.yml and let it publish.
+#
+# The check job reads the inputs outside the group, so a mistyped digest or folder
+# fails in seconds instead of after a wait behind the daily build.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry-run reports and writes nothing; apply writes the reviewed rows; undo reverses a receipt"
+        required: true
+        default: dry-run
+        type: choice
+        options:
+          - dry-run
+          - apply
+          - undo
+      expect_digest:
+        description: "apply only: the plan digest the reviewed dry run printed (16 hex characters)"
+        required: false
+        default: ""
+        type: string
+      undo_folder:
+        description: "undo only: the receipt folder, e.g. kb/cred_rename_out/2026-12-16-pairs"
+        required: false
+        default: ""
+        type: string
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check the inputs fit the mode
+        env:
+          MODE: ${{ inputs.mode }}
+          EXPECT_DIGEST: ${{ inputs.expect_digest }}
+          UNDO_FOLDER: ${{ inputs.undo_folder }}
+        run: |
+          set -euo pipefail
+          case "${MODE:-}" in
+            dry-run)
+              echo "dry-run: nothing is written to main."
+              ;;
+            apply)
+              if [[ ! "${EXPECT_DIGEST:-}" =~ ^[0-9a-f]{16}$ ]]; then
+                echo "::error::apply needs expect_digest: the 16 hex characters the reviewed dry run printed as its plan digest"
+                exit 1
+              fi
+              echo "apply: the rows must hash to ${EXPECT_DIGEST}."
+              ;;
+            undo)
+              if [[ ! "${UNDO_FOLDER:-}" =~ ^kb/cred_rename_out/20[0-9]{2}-[0-9]{2}-[0-9]{2}-pairs(-[0-9]+)?$ ]]; then
+                echo "::error::undo needs undo_folder: a receipt folder such as kb/cred_rename_out/2026-12-16-pairs, with no trailing slash"
+                exit 1
+              fi
+              echo "undo: ${UNDO_FOLDER}."
+              ;;
+            *)
+              echo "::error::mode must be dry-run, apply or undo"
+              exit 1
+              ;;
+          esac
+
+  apply:
+    environment: live-counts
+    needs: check
+    runs-on: ubuntu-latest
+    concurrency:
+      group: daily-dashboard
+      cancel-in-progress: false
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      # ── Step 1: fresh-sync the overlay, so a title a reviewer curated today reads as curated ──
+      - name: Fresh-sync credential-review overlay
+        if: inputs.mode != 'undo'
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          if [ -z "${SUPABASE_SERVICE_KEY:-}" ]; then
+            echo "::error::SUPABASE_SERVICE_KEY not set; the overlay sync needs it"
+            exit 1
+          fi
+          python kb/_apply_credential_review.py
+
+      # ── Step 2: rebuild the pair list on the records as they stand now ──
+      # The committed list goes stale each time the daily build rewrites an input, and
+      # the apply refuses a stale list (COBIx on #3515). The rules re-decide every scope
+      # pair here; the digest below is what binds the apply to the reviewed rows.
+      - name: Rebuild the pair list on today's records
+        if: inputs.mode != 'undo'
+        run: python3 kb/exhibit_blocker_rules.py > /dev/null
+
+      # ── Step 3: dry run, always, before any write ──
+      - name: Dry run and plan digest
+        id: dry
+        if: inputs.mode != 'undo'
+        run: |
+          set -euo pipefail
+          python3 kb/_cred_rename_apply.py --pairs kb/exhibit_blocker_rules_list.json --dry-run \
+            --report "$RUNNER_TEMP/pair_report.json"
+          cp kb/exhibit_blocker_rules_list.json "$RUNNER_TEMP/exhibit_blocker_rules_list.json"
+          python3 - "$RUNNER_TEMP/pair_report.json" <<'EOF'
+          import collections, json, os, sys
+          rep = json.load(open(sys.argv[1], encoding="utf-8"))
+          c = rep["counts"]
+          made = sorted({a["to"] for a in rep["applied"] if a["action"] == "repoint"})
+          why = collections.Counter(h["why"].split(":")[0] for h in rep["held"])
+          lines = ["## Pair re-point dry run", "",
+                   "Plan digest: `%s`" % rep["plan_digest"], "",
+                   "%d of %d applicable rows apply, %d held. %d local-title links change, %d canonical titles are "
+                   "created, %d articulations are re-issued." % (c["applied"], c["applicable"], c["held"],
+                   c["titles_changed"], c["credentials_created"], c["articulations_reissued"]), "",
+                   "By batch: `%s`. By grain: `%s`." % (json.dumps(c["by_batch_applied"]), json.dumps(c["by_grain"])),
+                   "", "### Held", ""]
+          lines += ["- %s: %d" % (w, n) for w, n in why.most_common()] or ["None."]
+          bare = rep.get("created_without_a_course") or []
+          lines += ["", "### Created titles with no credited course (%d)" % len(bare), ""]
+          lines += ["- %s" % b for b in bare] or ["None."]
+          lines += ["", "### Re-point targets (%d)" % len(made), ""] + ["- %s" % m for m in made]
+          lines += ["", "To apply exactly these rows, dispatch this workflow with mode `apply` and expect_digest `%s`. "
+                    "The full report is the run's artifact." % rep["plan_digest"]]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write("\n".join(lines) + "\n")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write("digest=%s\napplied=%d\n" % (rep["plan_digest"], c["applied"]))
+          print("plan digest %s: %d rows apply, %d held" % (rep["plan_digest"], c["applied"], c["held"]))
+          EOF
+
+      - name: Upload the dry run's report and list
+        if: inputs.mode != 'undo'
+        uses: actions/upload-artifact@v7
+        with:
+          name: pair-repoint-dry-run
+          path: |
+            ${{ runner.temp }}/pair_report.json
+            ${{ runner.temp }}/exhibit_blocker_rules_list.json
+          retention-days: 30
+
+      # ── Step 4a: apply, only the reviewed rows ──
+      # --expect-digest refuses before any write when the rows differ from the reviewed
+      # dry run's. The script also refuses a stale list and writes its own receipt.
+      - name: Apply the reviewed pair rows
+        id: pairs
+        if: inputs.mode == 'apply'
+        env:
+          EXPECT_DIGEST: ${{ inputs.expect_digest }}
+        run: |
+          set -euo pipefail
+          python3 kb/_cred_rename_apply.py --pairs kb/exhibit_blocker_rules_list.json \
+            --expect-digest "$EXPECT_DIGEST"
+          if [ -n "$(git status --porcelain -- kb/cred_rename_out)" ]; then
+            echo "wrote=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "wrote=0" >> "$GITHUB_OUTPUT"
+            echo "::warning::Nothing applied: the list held or skipped every row. No commit."
+          fi
+
+      # ── Step 4b: undo a receipt ──
+      - name: Undo a pair apply from its receipt
+        id: undo
+        if: inputs.mode == 'undo'
+        env:
+          UNDO_FOLDER: ${{ inputs.undo_folder }}
+        run: |
+          set -euo pipefail
+          if [ ! -f "$UNDO_FOLDER/pair_undo.json" ]; then
+            echo "::error::$UNDO_FOLDER holds no pair_undo.json on main"
+            exit 1
+          fi
+          python3 kb/_cred_rename_apply.py --undo-pairs "$UNDO_FOLDER"
+          echo "wrote=1" >> "$GITHUB_OUTPUT"
+
+      # ── Step 5: rebuild what reads the three files ──
+      # The rename apply's lesson (S313, S679): a derived file left stale fails the
+      # lints job on main and on every PR. continue-on-error, so a builder crash never
+      # keeps the kb files and the receipt off main; the job still fails at the end.
+      - name: Rebuild the files derived from the credential keys
+        id: rebuild
+        if: steps.pairs.outputs.wrote == '1' || steps.undo.outputs.wrote == '1'
+        continue-on-error: true
+        run: |
+          python3 kb/_build_remint_blast_radius.py
+          python3 kb/_build_ccr_cpl.py
+          python3 kb/_build_left_map.py
+          python3 kb/_build_cpl_ai_join.py
+          python3 kb/_build_side_by_side.py
+          python3 kb/_exhibit_title_spacing.py
+          python3 kb/credential_aliases.py
+
+      # ── Step 6: commit + push ──
+      - name: Commit + push
+        id: commit
+        if: steps.pairs.outputs.wrote == '1' || steps.undo.outputs.wrote == '1'
+        env:
+          MODE: ${{ inputs.mode }}
+          DIGEST: ${{ steps.dry.outputs.digest }}
+          UNDO_FOLDER: ${{ inputs.undo_folder }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add kb/credentials.json \
+                  kb/unified_titles.json \
+                  kb/coci_articulations.json \
+                  kb/cred_rename_out/ \
+                  kb/remint_blast_worklist.json \
+                  prototype/ccr_remint_blast.json \
+                  prototype/ccr_cpl.json \
+                  kb/exhibit_left_map.json \
+                  kb/cpl_ai/exhibit_join.json \
+                  kb/side_by_side.json \
+                  kb/exhibit_side_by_side.json \
+                  kb/exhibit_title_spacing.json \
+                  kb/credential_title_moves.json
+          # The committed pair list stays as it is: tests/exhibit_blocker_rules_test.py pins it to the reviewed
+          # snapshot. This run's rebuilt list is in the dry-run artifact and its applied rows are in the receipt.
+          git checkout -- kb/exhibit_blocker_rules_list.json
+          if [ "$MODE" = "apply" ]; then
+            git add kb/credential_review_overlay.json
+            SUBJECT="Cred-Ref: pair re-point APPLY (plan digest $DIGEST)"
+            BODY="Applied the reviewed pair rows of the pair list, rebuilt on this run's records (the rows are in pair_report.json). Receipt and undo: the newest kb/cred_rename_out/<date>-pairs folder (pair_undo.json, pair_report.json, validation.md). No local title edited, no canonical renamed, no kb_curation row moved."
+          else
+            SUBJECT="Cred-Ref: pair re-point UNDO ($UNDO_FOLDER)"
+            BODY="Restored every value in $UNDO_FOLDER/pair_undo.json; a value changed since the apply is refused, never overwritten."
+          fi
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "$SUBJECT" -m "$BODY" \
+            -m "Derived files rebuilt in the same commit. Dispatch daily-dashboard.yml to publish."
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              echo "Push succeeded on attempt $attempt."
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; rebasing and retrying."
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; exit 1; }
+            sleep $((attempt * 2))
+          done
+          exit 1
+
+      - name: Fail when the derived files were not rebuilt
+        if: steps.rebuild.outcome == 'failure'
+        run: |
+          echo "::error::A derived-file builder failed; the kb files and the receipt committed. Rebuild the derived files in a PR (scripts/check_generated.sh names them)."
+          exit 1
