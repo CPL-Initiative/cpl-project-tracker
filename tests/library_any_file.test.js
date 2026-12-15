@@ -370,7 +370,7 @@ const posts = (m) => m.writes.filter((x) => x.method === "POST" && /\/rest\/v1\/
       np.googleExport("https://evil.example/document/d/1AbCdEfGhIjKlMnOpQrStUvWxYz012") === null);
     const FN = fs.readFileSync("chatbox/supabase/functions/library-revise-draft/index.ts", "utf8");
     check("F the function drafts a Requested piece with no page from the starter, and stores new_piece on the record",
-      /const isNew = r\.status === "requested" && !r\.url/.test(FN) && /draftNew\(/.test(FN) && /new_piece: true, quiz: ctx\.flags\.quiz, as_written: ctx\.flags\.as_written, ready_at/.test(FN) && /based_on: "starter "/.test(FN));
+      /const isNew = r\.status === "requested" && !r\.url/.test(FN) && /draftNew\(/.test(FN) && /new_piece: true, quiz: ctx\.flags\.quiz, as_written: ctx\.flags\.as_written, quiz_keep: ctx\.flags\.quiz_keep, based_on: ctx\.basedOnId \|\| null, ready_at/.test(FN) && /based_on: "starter "/.test(FN));
     check("F it still publishes nothing itself", !/library\/.*index\.html/.test(FN.split("draftNew(r: any")[1] || "x") && !/contents\/library/.test(FN));
   }
   // ── G. The publish run and the vendored reader ──
