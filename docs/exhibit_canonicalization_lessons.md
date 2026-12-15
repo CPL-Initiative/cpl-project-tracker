@@ -1308,3 +1308,12 @@ deletes only unchanged rows. #4795 measured each fix against Sam's own answers: 
 and 0 to any other, and the issue's ~55 estimate dropped to 32 for F1 once guards stopped four mis-settles. **Lesson:**
 score a fix on the human's rulings it was built from, and count mis-settles beside settles; a rule that settles more but
 names one title wrongly costs more review than it saves.
+
+## S810 SkyGodwit (2026-12-15): the Dec 14 nosubj ruling
+
+Sam's *"use construction"* (2026-12-14, 2:18 PM PT) settled LATTC's ST MAIN batch: #4807 filed `nosubj_2026-12-14`
+(8 `subj_override` rows, CNST, cohort `exhibit-subject-nosubj14-s810@bot`) and added `STMAIN` to
+`subject_discipline_map.json`, so the nightly fill can carry the subject to the other ST MAIN credentials on its own;
+#4808 put the live check on the receipt (live SELECT n=8). **Lesson:** a ruling on one batch reaches its siblings
+through the map the fill reads, not through more override rows; the proof is the next nightly count (11 more CNST, the
+no-subject worklist at 0), which is still to be read.

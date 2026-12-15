@@ -103,3 +103,14 @@ coded pages wiored into our cpl mnanager"*).
 **Lesson 7: an hourly sync must not re-fetch an unchanged photo.** COBIx's blocker on #4793: the photo fetch ran on
 every pass. `photoFrom`/`photo_synced` record what was carried, so an unchanged upload is skipped; a photo that keeps
 failing would still commit hourly (watch it).
+
+## S809 SkyCurlew (2026-12-14, Sam driving)
+
+**Lesson 8: one order, held by the record, beats an order per view.** Sam asked for *"a place i can set the order the
+stories appear in the various views"*. #4802 put `display_order` on `cpl_stories` and an Order view in the manager; the
+sync sorts by it, so the slide show, the hero and the Fact Sheet follow one list. A per-view order would ask the team to
+keep three lists in step; the session chose one and recorded it as a decision Sam can reverse.
+
+**Lesson 9: a fallback written for an unapplied migration is a debt with a date.** `stories_sync.py` retries without
+`display_order` on HTTP 400 so it ran before the column existed. The migration applied after the merge
+(supabase-migrate run 49398282531), so the fallback now hides a real error; COBIx asked for its removal as a follow-up.

@@ -1,0 +1,143 @@
+{
+ "what": "cpl_memory rows for S810 (SkyGodwit, Sam's session, 2026-12-14 to 15), drafted at the S810 checkpoint. NOT RUN: the conductor applies `sql` in one execute_sql call (insert, cpl_memory_log append, verify).",
+ "drafted_at": "2026-12-15",
+ "row_count": 10,
+ "note": "8 decisions Sam made (verified, verified_by Sam; his words verbatim where he spoke), 2 proposed rows. The start-drafts-nothing row supersedes Sam's 2026-11-18 ruling by his approval of the mock, said in the row. No person's email. Each summary is at most 400 characters.",
+ "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug in ('r-library-sidebar-holds-drafting-choices-sam-2026-12-15','r-library-start-drafts-nothing-sam-2026-12-15','r-library-quiz-three-way-sam-2026-12-15','r-library-based-on-templates-first-sam-2026-12-15','r-library-edit-this-page-revise-the-draft-sam-2026-12-15','r-library-edit-text-approved-sam-2026-12-15','r-library-tag-add-word-sam-2026-12-15','m-library-start-flow-made-for-colleges-s810','r-nosubj-lattc-st-main-construction-sam-2026-12-14','p-ui-branch-on-open-pr-commits-waits-s810')); delete from public.cpl_memory where slug in ('r-library-sidebar-holds-drafting-choices-sam-2026-12-15','r-library-start-drafts-nothing-sam-2026-12-15','r-library-quiz-three-way-sam-2026-12-15','r-library-based-on-templates-first-sam-2026-12-15','r-library-edit-this-page-revise-the-draft-sam-2026-12-15','r-library-edit-text-approved-sam-2026-12-15','r-library-tag-add-word-sam-2026-12-15','m-library-start-flow-made-for-colleges-s810','r-nosubj-lattc-st-main-construction-sam-2026-12-14','p-ui-branch-on-open-pr-commits-waits-s810') and author = 'SkyGodwit (S810), written by the checkpoint documents worker';",
+ "rows": [
+  {
+   "slug": "r-library-sidebar-holds-drafting-choices-sam-2026-12-15",
+   "kind": "decision",
+   "title": "Every Library drafting choice lives in the new piece's sidebar",
+   "summary": "Sam, S810, 2026-12-15: \"as i'm working with it, it might make sense to put all the choices needed to draft a new doc into the side bar. Many of the choices are repeated but don't carry over from the main entry box to the sidebar\". Approved mock https://claude.ai/artifact/Mq8wTVta5v6FZtLzq4rHy2; built on claude/library-sidebar-s810.",
+   "tags": [
+    "library"
+   ],
+   "status": "verified",
+   "source": "https://claude.ai/artifact/Mq8wTVta5v6FZtLzq4rHy2",
+   "verified_by": "Sam",
+   "event_date": "2026-12-15"
+  },
+  {
+   "slug": "r-library-start-drafts-nothing-sam-2026-12-15",
+   "kind": "decision",
+   "title": "Library Start files the record and opens the sidebar; it drafts nothing",
+   "summary": "Sam, S810, 2026-12-15, by approving the mock that says so: Start asks file, title, name and instructions, files the record and opens the sidebar; Make the draft PATCHes the record, then drafts. Supersedes Sam's 2026-11-18 \"draft once you click start\".",
+   "tags": [
+    "library"
+   ],
+   "status": "verified",
+   "source": "https://claude.ai/artifact/Mq8wTVta5v6FZtLzq4rHy2",
+   "verified_by": "Sam",
+   "event_date": "2026-12-15"
+  },
+  {
+   "slug": "r-library-quiz-three-way-sam-2026-12-15",
+   "kind": "decision",
+   "title": "A Library draft's quiz: keep the document's own, a new one, or none",
+   "summary": "Sam, S810, 2026-12-15 (approved mock): the sidebar's Quiz is a three-way choice: keep the document's own quiz (made clickable), make a new one, or none. The drafter takes quiz_keep (#4811); a document fact is read only from the documents, never the brief (COBIx note 2 on #4811).",
+   "tags": [
+    "library"
+   ],
+   "status": "verified",
+   "source": "#4811",
+   "verified_by": "Sam",
+   "event_date": "2026-12-15"
+  },
+  {
+   "slug": "r-library-based-on-templates-first-sam-2026-12-15",
+   "kind": "decision",
+   "title": "A Library draft can be Based on a chosen piece, templates first",
+   "summary": "Sam, S810, 2026-12-15 (approved mock): the sidebar's Based on lists templates first; the drafter follows the chosen piece's sections and look (based_on, #4811, library-revise-draft).",
+   "tags": [
+    "library"
+   ],
+   "status": "verified",
+   "source": "#4811",
+   "verified_by": "Sam",
+   "event_date": "2026-12-15"
+  },
+  {
+   "slug": "r-library-edit-this-page-revise-the-draft-sam-2026-12-15",
+   "kind": "decision",
+   "title": "A published Library piece shows Edit this page; a revision shows Revise the draft",
+   "summary": "Sam, S810, 2026-12-15 (approved mock): a published piece's action is Edit this page (a filled button, the next step); a piece being revised shows Revise the draft. Built on claude/library-sidebar-s810.",
+   "tags": [
+    "library"
+   ],
+   "status": "verified",
+   "source": "https://claude.ai/artifact/Mq8wTVta5v6FZtLzq4rHy2",
+   "verified_by": "Sam",
+   "event_date": "2026-12-15"
+  },
+  {
+   "slug": "r-library-edit-text-approved-sam-2026-12-15",
+   "kind": "decision",
+   "title": "Edit text: type corrections straight into a Library draft (approved, not started)",
+   "summary": "Sam, S810, 2026-12-15: \"how hard would it be to allow user to edit right in the draft?\", then \"yes, build it as mocked and add Edit text\". contenteditable in the sandboxed frame, HTML out by postMessage, sanitized, saved as a new draft version (Restore undoes), a11y rerun; public copy stays until Replace. COBIx reviews.",
+   "tags": [
+    "library"
+   ],
+   "status": "verified",
+   "source": "docs/reference/lanes/library.md (S810)",
+   "verified_by": "Sam",
+   "event_date": "2026-12-15"
+  },
+  {
+   "slug": "r-library-tag-add-word-sam-2026-12-15",
+   "kind": "decision",
+   "title": "The Library tag box gets an Add word",
+   "summary": "Sam, S810, 2026-12-15: \"need an add button\". #4810 (merged) put an Add word beside the tag box.",
+   "tags": [
+    "library"
+   ],
+   "status": "verified",
+   "source": "#4810",
+   "verified_by": "Sam",
+   "event_date": "2026-12-15"
+  },
+  {
+   "slug": "m-library-start-flow-made-for-colleges-s810",
+   "kind": "milestone",
+   "title": "Library Start after the Module 3.3 demo; Made for All colleges",
+   "summary": "S810, #4809 (merged 00:42Z Dec 15): no File it as is for a dropped file; Start's box folds; opening Start closes the previous sidebar; Made for gains All colleges (for_kind 'colleges') and A specific college. Migration 2026-12-15_s810_library_for_kind_colleges.sql via .apply; live read of cpl_library_for_ck still owed.",
+   "tags": [
+    "library"
+   ],
+   "status": "proposed",
+   "source": "#4809",
+   "verified_by": null,
+   "event_date": "2026-12-15"
+  },
+  {
+   "slug": "r-nosubj-lattc-st-main-construction-sam-2026-12-14",
+   "kind": "decision",
+   "title": "LATTC's ST MAIN credentials take the Construction common subject (CNST)",
+   "summary": "Sam, S810, 2026-12-14 2:18 PM PT: \"use construction\". #4807/#4808: 8 kb_curation subj_override rows CNST (filing nosubj_2026-12-14, cohort exhibit-subject-nosubj14-s810@bot; live SELECT n=8 on the receipt); STMAIN joins subject_discipline_map.json as Construction Technology. Nightly fill to 11 more and nosubj to 0: not yet observed.",
+   "tags": [
+    "cer-procedures",
+    "exhibit-canonicalization",
+    "common-subjects"
+   ],
+   "status": "verified",
+   "source": "#4807, #4808",
+   "verified_by": "Sam",
+   "event_date": "2026-12-14"
+  },
+  {
+   "slug": "p-ui-branch-on-open-pr-commits-waits-s810",
+   "kind": "pitfall",
+   "title": "A UI branch built on an open PR's commits opens no PR until that PR merges",
+   "summary": "S810: claude/library-sidebar-s810 was built on #4809's commits, so it waited for #4809 to merge before opening (stacked-PR rule). Keeping the Edge Function half (#4811) on its own branch kept the low-risk library.js change out of the high-risk review.",
+   "tags": [
+    "library",
+    "branch-policy"
+   ],
+   "status": "proposed",
+   "source": "docs/library_lessons.md (S810)",
+   "verified_by": null,
+   "event_date": "2026-12-15"
+  }
+ ],
+ "sql": "insert into public.cpl_memory (slug,kind,title,summary,tags,status,source,verified_by,verified_at,author,event_date) values\n('r-library-sidebar-holds-drafting-choices-sam-2026-12-15','decision','Every Library drafting choice lives in the new piece''s sidebar','Sam, S810, 2026-12-15: \"as i''m working with it, it might make sense to put all the choices needed to draft a new doc into the side bar. Many of the choices are repeated but don''t carry over from the main entry box to the sidebar\". Approved mock https://claude.ai/artifact/Mq8wTVta5v6FZtLzq4rHy2; built on claude/library-sidebar-s810.',array['library'],'verified','https://claude.ai/artifact/Mq8wTVta5v6FZtLzq4rHy2','Sam',now(),'SkyGodwit (S810), written by the checkpoint documents worker','2026-12-15'),\n('r-library-start-drafts-nothing-sam-2026-12-15','decision','Library Start files the record and opens the sidebar; it drafts nothing','Sam, S810, 2026-12-15, by approving the mock that says so: Start asks file, title, name and instructions, files the record and opens the sidebar; Make the draft PATCHes the record, then drafts. Supersedes Sam''s 2026-11-18 \"draft once you click start\".',array['library'],'verified','https://claude.ai/artifact/Mq8wTVta5v6FZtLzq4rHy2','Sam',now(),'SkyGodwit (S810), written by the checkpoint documents worker','2026-12-15'),\n('r-library-quiz-three-way-sam-2026-12-15','decision','A Library draft''s quiz: keep the document''s own, a new one, or none','Sam, S810, 2026-12-15 (approved mock): the sidebar''s Quiz is a three-way choice: keep the document''s own quiz (made clickable), make a new one, or none. The drafter takes quiz_keep (#4811); a document fact is read only from the documents, never the brief (COBIx note 2 on #4811).',array['library'],'verified','#4811','Sam',now(),'SkyGodwit (S810), written by the checkpoint documents worker','2026-12-15'),\n('r-library-based-on-templates-first-sam-2026-12-15','decision','A Library draft can be Based on a chosen piece, templates first','Sam, S810, 2026-12-15 (approved mock): the sidebar''s Based on lists templates first; the drafter follows the chosen piece''s sections and look (based_on, #4811, library-revise-draft).',array['library'],'verified','#4811','Sam',now(),'SkyGodwit (S810), written by the checkpoint documents worker','2026-12-15'),\n('r-library-edit-this-page-revise-the-draft-sam-2026-12-15','decision','A published Library piece shows Edit this page; a revision shows Revise the draft','Sam, S810, 2026-12-15 (approved mock): a published piece''s action is Edit this page (a filled button, the next step); a piece being revised shows Revise the draft. Built on claude/library-sidebar-s810.',array['library'],'verified','https://claude.ai/artifact/Mq8wTVta5v6FZtLzq4rHy2','Sam',now(),'SkyGodwit (S810), written by the checkpoint documents worker','2026-12-15'),\n('r-library-edit-text-approved-sam-2026-12-15','decision','Edit text: type corrections straight into a Library draft (approved, not started)','Sam, S810, 2026-12-15: \"how hard would it be to allow user to edit right in the draft?\", then \"yes, build it as mocked and add Edit text\". contenteditable in the sandboxed frame, HTML out by postMessage, sanitized, saved as a new draft version (Restore undoes), a11y rerun; public copy stays until Replace. COBIx reviews.',array['library'],'verified','docs/reference/lanes/library.md (S810)','Sam',now(),'SkyGodwit (S810), written by the checkpoint documents worker','2026-12-15'),\n('r-library-tag-add-word-sam-2026-12-15','decision','The Library tag box gets an Add word','Sam, S810, 2026-12-15: \"need an add button\". #4810 (merged) put an Add word beside the tag box.',array['library'],'verified','#4810','Sam',now(),'SkyGodwit (S810), written by the checkpoint documents worker','2026-12-15'),\n('m-library-start-flow-made-for-colleges-s810','milestone','Library Start after the Module 3.3 demo; Made for All colleges','S810, #4809 (merged 00:42Z Dec 15): no File it as is for a dropped file; Start''s box folds; opening Start closes the previous sidebar; Made for gains All colleges (for_kind ''colleges'') and A specific college. Migration 2026-12-15_s810_library_for_kind_colleges.sql via .apply; live read of cpl_library_for_ck still owed.',array['library'],'proposed','#4809',null,null,'SkyGodwit (S810), written by the checkpoint documents worker','2026-12-15'),\n('r-nosubj-lattc-st-main-construction-sam-2026-12-14','decision','LATTC''s ST MAIN credentials take the Construction common subject (CNST)','Sam, S810, 2026-12-14 2:18 PM PT: \"use construction\". #4807/#4808: 8 kb_curation subj_override rows CNST (filing nosubj_2026-12-14, cohort exhibit-subject-nosubj14-s810@bot; live SELECT n=8 on the receipt); STMAIN joins subject_discipline_map.json as Construction Technology. Nightly fill to 11 more and nosubj to 0: not yet observed.',array['cer-procedures','exhibit-canonicalization','common-subjects'],'verified','#4807, #4808','Sam',now(),'SkyGodwit (S810), written by the checkpoint documents worker','2026-12-14'),\n('p-ui-branch-on-open-pr-commits-waits-s810','pitfall','A UI branch built on an open PR''s commits opens no PR until that PR merges','S810: claude/library-sidebar-s810 was built on #4809''s commits, so it waited for #4809 to merge before opening (stacked-PR rule). Keeping the Edge Function half (#4811) on its own branch kept the low-risk library.js change out of the high-risk review.',array['library','branch-policy'],'proposed','docs/library_lessons.md (S810)',null,null,'SkyGodwit (S810), written by the checkpoint documents worker','2026-12-15')\non conflict (slug) do nothing;\ninsert into public.cpl_memory_log (memory_id, actor, action, note, after)\nselect id, 'SkyGodwit (S810)', 'create', 'checkpoint auto-write for S810 (2026-12-15)', to_jsonb(m)\nfrom public.cpl_memory m where m.slug in ('r-library-sidebar-holds-drafting-choices-sam-2026-12-15','r-library-start-drafts-nothing-sam-2026-12-15','r-library-quiz-three-way-sam-2026-12-15','r-library-based-on-templates-first-sam-2026-12-15','r-library-edit-this-page-revise-the-draft-sam-2026-12-15','r-library-edit-text-approved-sam-2026-12-15','r-library-tag-add-word-sam-2026-12-15','m-library-start-flow-made-for-colleges-s810','r-nosubj-lattc-st-main-construction-sam-2026-12-14','p-ui-branch-on-open-pr-commits-waits-s810')\n  and not exists (select 1 from public.cpl_memory_log l where l.memory_id = m.id and l.action = 'create');\nselect m.slug, m.status, m.verified_by, length(m.summary) as summary_len, count(l.id) filter (where l.action = 'create') as creates\nfrom public.cpl_memory m left join public.cpl_memory_log l on l.memory_id = m.id\nwhere m.slug in ('r-library-sidebar-holds-drafting-choices-sam-2026-12-15','r-library-start-drafts-nothing-sam-2026-12-15','r-library-quiz-three-way-sam-2026-12-15','r-library-based-on-templates-first-sam-2026-12-15','r-library-edit-this-page-revise-the-draft-sam-2026-12-15','r-library-edit-text-approved-sam-2026-12-15','r-library-tag-add-word-sam-2026-12-15','m-library-start-flow-made-for-colleges-s810','r-nosubj-lattc-st-main-construction-sam-2026-12-14','p-ui-branch-on-open-pr-commits-waits-s810')\ngroup by m.slug, m.status, m.verified_by, m.summary order by m.slug;"
+}
