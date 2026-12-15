@@ -110,3 +110,53 @@ byte; the COBI link says the tab opened. Guard `tests/cpl_pathways_side_panels.t
 ## Moved from docs/INDEX.md update history (S816 full checkpoint)
 
 - 2026-12-14 (S809 SkyCurlew, Sam's session, full checkpoint): #4800 (`fixes-main`, tests read the live Catalog), #4801 (Library *Last edited* sort), #4802 (one story order, `display_order`, migration applied), #4804 (programs tail set aside, target met at 18,029); #4805 open (no person's name on a public page, `--scrub` in the rebuild); handoff `session_810_handoff.md`.
+
+## Moved from lanes/cer-procedures.md (S817 full checkpoint)
+
+**MERGED, NOT APPLIED (#4848, 16:52Z):** `kb/migrations/2026-12-15_s814_left_map_keep_374.sql`, 374 add-only `kb_curation` rows `_LEFT_MAP::<raw local title>`, field `left_map_decision`, value `keep`, cohort `left-map-keep-s814@bot`, rollback file beside it. The paragraph as it stood at S814: [`roadmap_archive_10`](../../roadmap_archive_10.md), *Moved from lanes/cer-procedures.md (S815 checkpoint)*. **PITFALL (S815; `p-kb-curation-reviewer-label-is-generated-s815`):** supabase-migrate run 49595021348 refused the whole insert, `428C9`: `kb_curation.reviewer_label` is a generated column (from `reviewer_email`: a `@bot` cohort's label is its email, a person's reads *a reviewer*), so an insert names `course_id, field, value, reviewer_email` and never the label. The *neutral label* S814 asked for (`r-keep-load-row-label-neutral-language-sam-2026-12-15`) is that generated cohort label. Live read after: 0 rows `course_id like '_LEFT_MAP::%'`. **CLEARED (#4858, high-risk, COBIx No blockers on `b6adbc42`):** the same 374 rows without the column (same titles sha256, same cohort, `ON CONFLICT (course_id, field) DO NOTHING`) and one `.apply` comment line; it merges once `test` passes (main was red until #4863, 18:08Z, 2026-12-15). **NEXT, after #4858 merges and the runner applies it:** (a) one live SELECT recorded on the receipt (`live_select_after_apply`), in a small PR; (b) one join of the 374 against MAP's live exhibit titles: how many the Custom Report still lists; (c) the Commons count at 0 once the nightly writes `kb/left_map_decisions.json` (`facts.left_map` reads `kb/exhibit_audit/latest.json`); (d) whether the 71 rule-2 `left_map_keep` rows below fall inside the 374.
+
+**NEXT:** (1) the pair apply needs a runner path first (S807, `d-cer-pair-apply-needs-runner-path-s807`): no `--pairs` mode in `cred-rename-apply.yml`, no Supabase carry. Build both, then the reviewed apply; then the 71 `left_map_keep` rows INSERT-only under `exhibits-rules-s683@bot` after a fresh live read. Rule 2's 4 other keeps wait until `exhibit_repoint.Index.key_of` maps every key to itself. (2) #3524 and #3522 in a plain session. (3) Read the first nightly's receipt and the leftover count once Sam's first decisions land.
+
+## Moved from lanes/cer-procedures.md (S817 full checkpoint, five bullets)
+
+- **A credential family is a field, never a fold (#3117; the write, S639)** moved verbatim to `docs/exhibit_canonicalization_lessons_archive.md`, *Moved from the lane (S648 checkpoint)*. It stands: `kb/reference/credential_families.json` declares the family, `credential-family-apply.yml` writes it under `credential-family-s638@bot` (undo `mode=rollback`), and Sam's 31 fold rows stay beside the tags.
+- **Moved verbatim to `docs/cer_v2_redesign_lessons.md`, *Moved from the lane (S647)*:** Sierra's ghost-row delete (Sheet 183 card 6) and the S642 ghost-delete DECIDED line, the S640 and S641 read-time resolution decisions (D1 to D3), and the S643 returned-titles list.
+- **The Exhibits fixes of #3223 and #3228 (S647, #3233)** moved verbatim to `docs/exhibit_canonicalization_lessons.md`, *Moved from the lane (S649 checkpoint)*, with **DECIDED** `d-exhibits-course-title-gate-s647`; all stand.
+- **The Exhibits Review side panel (S642; #3157, #3160)** moved verbatim to `docs/cer_v2_redesign_lessons.md`, *Moved from the lane (S647 afternoon)*, with the S642 DECIDED lines `d-side-panel-folds-reuse-rename-rows-s642` and `d-alignment-line-same-issuer-s642`; all stand.
+- **DECIDED (Sam, in session S642, 2026-11-12; `sam-classifier-suggests-title-in-use-2026-11-12`, `sam-cert-title-official-name-not-mid-2026-11-12`):** the classifier proposes the title already in use (a statewide exhibit first, then the most used) before a new one; an M-ID course title fits a credit-by-exam exhibit, and an industry certification, license or training program takes its official name.
+
+## Moved from lanes/my-cpl-stories.md (S817 full checkpoint)
+
+**S808 SkyAvocet (2026-12-14, Sam driving).**
+- **Hide is status Hidden (same save path).** A public page changes only when `stories-sync.yml` runs. Sam hid Valencia
+  P. (Chaffey College) at 17:22Z pending consent: the story came from a Chaffey CPL handout, and whether Chaffey got her
+  consent is not known. `mode=on` run 49348244677 (preview 49347989110 showed that one change) removed her and her photo
+  (commit `73df339f`, receipt `kb/receipts/stories_sync/2026-12-14_49348244677.json`); Pages dispatched (run 49349123556).
+- **Consent (live read of `cpl_stories`, S813, 13:20Z Dec 15):** Valencia P. (Chaffey College) reads consent *Given*,
+  release "The college's own release", consent date 2026-12-14, saved in the manager at 23:01:48Z Dec 14, status
+  Published. A person's save settles the Chaffey question. The other 36 read *Not recorded*. Sam: *"we have most
+  permissions; just haven't recorded them on here yet"*.
+- **#4790 (merged):** Sam: *"the save, publish, hide buttons are way down on the bottom and the save should be a normal
+  button and we need another save button on top--though it should really auto save on entry."* Save, Publish to every
+  view and Hide sit in the panel's frozen top row and at its foot; Save is the one filled button (`.cst-go`, 6.3:1 Light
+  and Dark); a saved story autosaves 1.5 s after typing stops (0.3 s on a list, checkbox, slider or rating); a new story
+  waits for its first Save. Test `tests/cpl_stories_tab.test.js` 17.
+- **#4792 (merged S810; `main` merged in once, both sides of `scripts/stories_sync.py` kept: the `web` column and `display_order`):** Sam: *"Use Rocio's story for any the had valencia's
+  previously...but it would be better to get hard coded pages wiored into our cpl mnanager"*. The closing panel's face
+  is `__CTAFACE__`, filled by `build.py cta_face()` from the story whose `stories.json` entry carries `cta`; the manager's
+  **Closing panel** checkbox writes `web.closing` (no migration) and `stories_sync.py` carries it as `cta`. Rocio is
+  marked; `photos/valencia_cta.jpg` is removed.
+- **#4793 (merged 18:22Z):** `stories-sync.yml` runs hourly (`'23 * * * *'`), dispatches Pages after a run that commits,
+  and has a failure-watch entry. COBIx's blocker fixed with `photoFrom`/`photo_synced`, so an unchanged upload is never
+  fetched again (No blockers on `cdd6d7cd`). Non-blocking: a photo that keeps failing would commit every hour; fix only
+  if it shows.
+- **#4796 (merged 18:37Z, `fixes-main`):** `tests/library_team_library.test.js` expected 37 stories and
+  `tests/innovation_showcase_pages.test.js` expected Valencia first; both now read `stories.json`.
+
+## Moved from docs/INDEX.md update history (S817 full checkpoint)
+
+- 2026-12-15 (S810 SkyGodwit, Sam's session, full checkpoint): #4792 (Rocio in the closing panel) merged; #4807 and #4808 (Sam's "use construction": 8 CNST rows for LATTC ST MAIN, `STMAIN` in the subject map); #4810 (the tag box's Add word); #4809 merged (Start after the Module 3.3 demo, Made for All colleges); #4811 open (`quiz_keep` and `based_on`); the sidebar branch opens its PR next; Edit text approved. Handoff `session_811_handoff.md`.
+
+## Moved from docs/INDEX.md update history (S818 full checkpoint)
+
+- 2026-12-15 (S811 SkyPlover, Sam's session, full checkpoint): #4805 merged (no names on public pages, its migration live-read 0 rows); the Library's sidebar (#4812), kept quiz (#4814, deployed) and Edit text (#4815); blank course descriptions (#4816: 5,303 cards to 537); Not complete yet (#4817, #4818; 102 hand-read records live, 84 public); #4822 open; handoff `session_812_handoff.md`.

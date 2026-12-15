@@ -183,3 +183,7 @@ The Alameda check, verbatim as it stood in lanes/implementation-funding.md:
 The noncredit exhibit count paragraph, verbatim:
 
 **The noncredit exhibit count reads MAP's mode of learning, from a table refreshed nightly (Sam, in session 2026-11-12; Malone's finding; #3185):** `chatbox/sync_chatbox_exhibits.py` rebuilds `chatbox_exhibits` in the daily build from `View_ArticulatedMAPExhibits` with `learning_mode`, and `cpl_funding_nc_counts()` counts mode N as channel 5. Open: 289 Las Positas noncredit courses carry a blank funding category in `chatbox_college_courses`, which understates `nc_cdcp`; unmeasured statewide. The paragraph as it stood: `docs/cpl_funding_lessons_archive_4.md`, *Moved from the lane (S679 checkpoint)*.
+
+## Moved from the lane (S817)
+
+**LIVE (S800, 2026-12-12): Priority 2 (noncredit) is Noncredit to Credit CPL Transition Support and counts the attestation.** #4666 merged; its plan applied 20:17Z (run 49020719368, 10 paths, receipt `applied_2026-12-12T20-17-22Z.json`; read back on #4666). #4670 merged (COBIx No blockers on 5c1d8ab0): `funding/_build_funding_performance.py` counts a `kind='p2'`, `status='confirmed'` attestation in FY 2026-27 or 2027-28 as `nc_transition`=1; since #4846 a `self_attested` one counts too (below). #4667's pin live 19:53:58Z. Earlier P2 bullets: [lessons](../../cpl_funding_lessons.md), *Moved from the lane (S800)*. #4671 merged (the a11y fixture and memo test carry the live P2 title). Sam on the phone mock of the college rows: *"mock looks good."*

@@ -156,3 +156,26 @@ A save in the Stories manager marked Valencia for the closing panel, and the nex
 her there, as the manager intends; Rocio's Dec 14 legacy `cta` mark is still underneath. The page was right and the
 test was wrong: `tests/innovation_showcase_pages.test.js` asserted the page never says *valencia*, so it failed `main`.
 #4863 moved the guard to the template, whose closing figure holds only the placeholder. Which face stays is Sam's.
+
+## S817 SkyKilldeer (2026-12-15): a photo's orientation lives in a tag the converter drops
+
+- **Apply EXIF orientation before re-encoding.** Santiago Jr.'s photo lay on its side in the funding page's hero (Sam's
+  screenshot): a phone stores the picture sideways with an orientation tag, and `scripts/stories_sync.py`'s `to_jpeg`
+  and `to_png` re-encoded the pixels without it, so the tag was lost and the picture stayed sideways. `upright()`
+  (Pillow `ImageOps.exif_transpose`) now runs first in both converters (#4873; four checks in `tests/stories_sync_test.py`).
+  The two committed files (`santiagojr.jpg`, `santiagosr.jpg`, one picture) were turned upright to 1200x1600.
+- **A per-story frame is a measurement of one file.** The `HERO_FRAME` (`library.js`), `FRAME` (`library/story_hero.js`)
+  and `cpl_stories.js` values for the Santiago pair were measured on the sideways file; once upright the faces sat low,
+  and `dy` moved 40% to 30%, `py` 35% to 27%. When a photo changes, re-measure its frame.
+- **The sync clears framing only on the entry.** `drop_framing` clears `pos` and `fit` on the story's `stories.json`
+  entry when a new photo arrives, but the JS FRAME tables keep their old numbers, so a replaced photo can still be
+  framed for the old one. Check the three tables beside any photo replacement.
+- **A simulated look is not a look.** The framing was checked by drawing the hero's CSS crop with Pillow; the browser
+  look on the live page after deploy is still owed.
+
+## S818 SkyLapwing (2026-12-15): Refresh now reuses the deployed function
+
+Refresh now (#4877) needed no Edge Function or workflow change: `stories-sync-now`, deployed at S815 for the
+save-starts-the-sync path, already dispatches `stories-sync.yml` on `main`, so the button is one more caller. A press
+inside two minutes of the last one waits and retries once on its own timer rather than reporting a failure. Not yet
+pressed on the deployed site.

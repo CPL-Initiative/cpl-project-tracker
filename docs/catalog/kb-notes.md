@@ -15,7 +15,7 @@ related:
 
 Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).
 
-627 document(s).
+629 document(s).
 
 | Title | Type | Status | Created | Updated |
 |---|---|---|---|---|
@@ -86,7 +86,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [A crosswalk's value is the lint, not the mapping](../kb-notes/methodology-a-crosswalks-value-is-the-lint-not-the-mapping.md) | methodology | published | 2026-08-21 | 2026-08-21 |
 | [A curation table that cannot store a reason will never build a reason KB](../kb-notes/methodology-a-curation-table-that-cannot-store-a-reason.md) | methodology | published | 2026-09-20 | 2026-09-20 |
 | [A curator ruling must be attributed data, not a code branch](../kb-notes/methodology-a-curator-ruling-must-be-attributed-data.md) | methodology | published | 2026-08-21 | 2026-08-21 |
-| [A data pin must exclude files derived from code](../kb-notes/methodology-a-data-pin-must-exclude-files-derived-from-code.md) | methodology | published | 2026-12-13 | 2026-12-13 |
+| [A data pin must exclude files derived from code](../kb-notes/methodology-a-data-pin-must-exclude-files-derived-from-code.md) | methodology | published | 2026-12-13 | 2026-12-15 |
 | [A deduplication has a scope, and the scope is one measure — not the record](../kb-notes/methodology-a-deduplication-has-a-scope.md) | methodology | published | 2026-08-23 | 2026-08-23 |
 | [A default payout masks the data gap beneath it](../kb-notes/methodology-a-default-payout-masks-the-gap-beneath-it.md) | methodology | published | 2026-07-31 | 2026-07-31 |
 | [A defect that produces the value you expected is invisible](../kb-notes/methodology-a-defect-that-produces-the-expected-value-is-invisible.md) | methodology | published | 2026-08-27 | 2026-08-27 |
@@ -234,9 +234,11 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [A revoke must name every role the grant named — on this Supabase project a new function is callable by anon by name, not only through PUBLIC](../kb-notes/methodology-a-revoke-must-name-every-role-the-grant-named.md) | methodology | published | 2026-09-30 | 2026-10-03 |
 | [A rotating credential cannot be cached](../kb-notes/methodology-a-rotating-credential-cannot-be-cached.md) | methodology | published | 2026-08-15 | 2026-08-15 |
 | [A rule that is right for reading can be wrong for writing](../kb-notes/methodology-a-rule-that-is-right-for-reading-can-be-wrong-for-writing.md) | methodology | published | 2026-09-07 | 2026-09-07 |
+| [A rule that re-decides its scope needs a fixed point](../kb-notes/methodology-a-rule-that-re-decides-its-scope-needs-a-fixed-point.md) | methodology | published | 2026-12-15 | 2026-12-15 |
 | [A rule you wrote down is not a rule you applied](../kb-notes/methodology-a-rule-you-wrote-is-not-a-rule-you-applied.md) | methodology | published | 2026-08-21 | 2026-09-04 |
 | [A ruling names a record; the store may count another](../kb-notes/methodology-a-ruling-names-a-record-the-store-may-count-another.md) | methodology | published | 2026-10-19 | 2026-10-19 |
 | [A safe fallback is safe only for the caller it was written for](../kb-notes/methodology-a-safe-fallback-is-caller-specific.md) | methodology | published | 2026-08-11 | 2026-08-11 |
+| [A sandboxed frame is fitted to its page by message, exact first and growth-only after](../kb-notes/methodology-a-sandboxed-frame-is-fitted-by-message-exact-first-growth-only-after.md) | methodology | published | 2026-12-15 | 2026-12-15 |
 | [A saved setting is not the effective value — ask the model, not the config](../kb-notes/methodology-a-saved-setting-is-not-the-effective-value.md) | methodology | published | 2026-08-26 | 2026-08-26 |
 | [A scheduled workflow runs when GitHub gets to it, so place it where a late start is harmless](../kb-notes/methodology-a-cron-runs-when-github-gets-to-it.md) | methodology | published | 2026-10-29 | 2026-10-29 |
 | [A scoped question may need a different instrument, not a filter](../kb-notes/methodology-a-scoped-question-may-need-a-different-instrument.md) | methodology | published | 2026-08-19 | 2026-08-19 |

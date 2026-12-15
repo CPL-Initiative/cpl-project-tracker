@@ -1,0 +1,23 @@
+{
+  "what": "cpl_memory rows for S818 (SkyLapwing, Sam's session through the MAP account, 2026-12-15). APPLIED by the conductor before this receipt was written: four rows and their cpl_memory_log create rows, through the Supabase MCP. This receipt records them for rollback; it is not to be run again.",
+  "drafted_at": "2026-12-15",
+  "applied_by": "the S818 conductor (SkyLapwingS818), 2026-12-15",
+  "row_count": 4,
+  "note": "One ruling by Sam (verified, his words verbatim in the row: \"i like seeing the whole draft\", on the Module 3.3 scroll-bar mock), one pitfall, one question from a teammate signing SC (her words verbatim: \"i had asked for PDF and Word export buttons, but those don't appear. also, previously drafted docs don't have the edit button. if those can be added to all library docs, that would be great!\"), one session decision (proposed). Every row: author SkyLapwingS818, event_date 2026-12-15. Sam's earlier row library-three-asks-sam-2026-12-15 predates this run's checkpoint and is not counted here. The ids below are the four rows' ids as the conductor reported them, in no stated slug order. Summary lengths are checked by the verify (summary_len at most 400).",
+  "slugs": [
+    "r-library-whole-draft-fewer-scroll-bars-sam-2026-12-15",
+    "p-library-revise-on-new-piece-redrafts-from-starter-module-3-3-s818",
+    "q-library-export-and-edit-on-every-doc-sc-2026-12-15",
+    "d-library-three-asks-built-s818"
+  ],
+  "ids": [
+    "60957aad-deee-495e-bf1a-43ed0d1c7e2e",
+    "96c71011-ca8b-4781-a2a6-8a2426e5079d",
+    "880b935c-66e3-490d-ad6e-2cd3c6dd894e",
+    "98f14b36-eaa1-45de-81e2-4f6226200698"
+  ],
+  "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where author = 'SkyLapwingS818'); delete from public.cpl_memory where author = 'SkyLapwingS818';",
+  "sql": null,
+  "verify": "select m.id, m.slug, m.kind, m.status, m.event_date, length(m.summary) as summary_len, count(l.id) filter (where l.action = 'create') as creates\nfrom public.cpl_memory m left join public.cpl_memory_log l on l.memory_id = m.id\nwhere m.author = 'SkyLapwingS818'\ngroup by m.id, m.slug, m.kind, m.status, m.event_date, m.summary order by m.slug;",
+  "expect": "4 rows, the four slugs above, each summary_len <= 400 and creates = 1; r-library-whole-draft-fewer-scroll-bars-sam-2026-12-15 verified, d-library-three-asks-built-s818 proposed."
+}

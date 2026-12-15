@@ -1241,3 +1241,27 @@ no-subject worklist at 0), which is still to be read.
   fault in words, and the auditor compares stripped to stripped. The correction happens in MAP (Pedro, per Sam), and
   the flag's count falling after a data pull is the check. A new daily build step raises the step-block count in
   `tests/apply_concurrency_test.py`.
+
+## S817 SkyKilldeer (2026-12-15): the keep load is live, and the pair runner is built before the pair apply
+
+- **Done means live, recorded where the load is.** supabase-migrate run 49623192403 applied #4858's 374 `_LEFT_MAP::`
+  keep rows; the SELECT at 19:10:54Z (374 rows, 374 distinct keys, cohort `left-map-keep-s814@bot`, 0 other reviewers)
+  went onto the receipt in #4870. The follow-up measures closed one queued step without a write: of the rules list's 71
+  `left_map_keep` rows, 57 are inside the 374 and 14 left the list, so the planned INSERT under `exhibits-rules-s683@bot`
+  was moot. Measure a queued write against today's inputs before carrying it.
+- **Simulate an apply end to end in a scratch worktree before shipping its runner.** Running the pair plan, applying it
+  to a copy of the records and rebuilding showed what no unit test did: Rule 1 then proposed 92 twins of twins
+  (*Substance Abuse (Industry Certification) (Industry Certification)*), because a rule that re-decides its own scope
+  read its earlier output as new input. The fix is a fixed point (`ON_TWIN` skip, `rule_made` in
+  `kb/exhibit_blocker_rules.py`): after it a rebuild yields 0 re-points, and the 61 confirms repeat harmlessly.
+- **A workflow that runs the rename apply must rebuild and stage `kb/credential_title_moves.json`** and the files derived
+  from it, or the next build reads the old moves beside the new titles.
+- **The committed pair list is pinned to a reviewed snapshot** (`tests/exhibit_blocker_rules_test.py` holds COBIx's hashes),
+  so the runner reads a fresh plan but never commits a rebuilt list; the stale list makes the test skip its count pins
+  while the hashes differ, which is the signal that a new review is owed.
+- **A digest gate makes a dry run and an apply the same plan.** `cred-pairs-apply.yml` applies only when `expect_digest`
+  equals the dry run's `pairs_digest` (`015194f7b30a4310` on Dec 15): 146 rows (85 re-points, 61 confirms), 68 new
+  canonical names, 0 re-points touching the 374 keeps, no `kb_curation` row to move.
+- **A rule that mints canonical names waits on the person who assigns them.** Sam ruled on Dec 15 that the canonical CER
+  title is the one he assigns; no memory row records him approving Rule 1's 68 names, so the session held the apply
+  for his word (`pair-apply-held-for-sam`) and built everything up to it.
