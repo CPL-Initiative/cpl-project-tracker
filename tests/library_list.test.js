@@ -10,7 +10,7 @@
 //   - every piece is a row, Status in workflow order, with where it stands in words;
 //   - the filter keeps the drafts to review and the changes asked;
 //   - Open puts the piece in the bottom bar: the state line, its next step, What changed, Details with Edit details;
-//   - Ask a session to redraft in the bar opens the card's box there, and a piece found in the top box opens the bar;
+//   - Edit this page in the bar opens the card's box there, and a piece found in the top box opens the bar;
 //   - the Library takes the Commons look (commons_look.js names #tab-library).
 //
 // Run from repo root: `npm test` (or `node tests/library_list.test.js`).

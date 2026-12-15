@@ -17,10 +17,17 @@ function check(name, cond, why) {
 check("File it as is is offered only for a pasted link", src.indexOf("(pk.link ? '<fieldset class=\"lib-uses\">") >= 0);
 
 check("a picked file is always a document to draft from", src.indexOf('state.use = !pick.link ? "background"') >= 0);
-check("Start asks the two choices beside the public question", /startLockHtml\(\) \+ startFlagsHtml\(\)/.test(src)
-  && /id="lsf-asis"/.test(src) && /id="lsf-quiz"/.test(src));
-check("the brief carries quiz and as_written", /brief = \{ say: f\.say, requested_by: f\.by, requested_on: today\(\), quiz: flags\.quiz, as_written: flags\.as_written \}/.test(src));
-check("the draft Start begins uses them", /state\.reqFlags\[id\] = flags;/.test(src));
+// The sidebar mock (Sam, 2026-12-15, "build it as mocked"): every choice moved from Start into the new piece's sidebar.
+check("Start asks no quiz, words or public question; the sidebar does", !/startFlagsHtml\(\)/.test(src) && /function draftSettings\(r\)/.test(src) &&
+  /id="dn-pubq-/.test(src) && /id="dn-asis-/.test(src));
+check("the quiz is one choice of three: keep the document's, write a new one, none", /"dn-quizkeep-", "Keep the document's quiz"/.test(src) &&
+  /"dn-quiz-", "Write a new quiz"/.test(src) && /"dn-quiznone-", "No quiz"/.test(src));
+check("Based on lists the Library's pieces, templates first", /id="dn-based-/.test(src) && /pieceLabels\(\)\.filter/.test(src));
+check("every call to the drafting function sends quiz_keep and based_on", (src.match(/quiz_keep: !!flags\.quiz_keep, based_on: flags\.based_on \|\| null/g) || []).length === 2);
+check("Make the draft saves the choices on the record, then drafts", /function saveSettingsThenDraft\(id\)/.test(src) && /classList\.contains\("lib-sbform"\)\) saveSettingsThenDraft/.test(src));
+check("Start drafts nothing: it opens the sidebar at the choices", /Set its choices here, then press Make the draft\./.test(src) && !/return draftNow\(id, by, "Requested: "/.test(src));
+check("a published piece's way in is Edit this page, a filled button", /var REDRAFT = "Edit this page";/.test(src) && /next\.push\(reviseBtn\(r\)\);/.test(src));
+check("a revision's button reads Revise the draft", /var REVISE_DRAFT = "Revise the draft";/.test(src) && /isNew \? MAKE_DRAFT : REVISE_DRAFT/.test(src));
 check("savedFlags still reads them from the brief", /b\.quiz === true/.test(src) && /b\.as_written === true/.test(src));
 check("Start's box folds after the save", /state\.boxOpen = false;\n\s+var held = state\.pics\.ls;/.test(src));
 check("opening Start closes the open sidebar", /if \(e\.target\.open && \(state\.bar \|\| state\.guide\)\) \{ closeBar\(\);/.test(src));
