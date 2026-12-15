@@ -69,7 +69,7 @@ connected). Stages are the register's: Found, Assessed, Asked, Connected, Schedu
 - **Owner / steward:** The college (catalog owner: curriculum office). COBI holds a read copy; COCI (CCCCO) is the program list of record.
 - **Grain:** One row per college and program control number (latest read).
 - **Refresh:** Harvest waves by college; reread on a new catalog year or a failed check. No fixed schedule.
-- **How we procure or connect today:** A catalog reader per platform (CourseLeaf, Acalog, PDF and others) in GitHub Actions; filed to `kb/program_requirements_college/<slug>/`, loaded to `program_requirement_records`. The live counts per college (Active, Teachout and Approved apart) come from `kb/_commons_data_live.py`, run by the `live-counts` job of `harvest-gap-census.yml` on main alone, in the `live-counts` GitHub environment that holds the service key (restricted to main; Sam, 2026-11-13, on COBIx's recommendation); it hands the census job one artifact of counts.
+- **How we procure or connect today:** A catalog reader per platform (CourseLeaf, Acalog, PDF and others) in GitHub Actions; filed to `kb/program_requirements_college/<slug>/`, loaded to `program_requirement_records`. The live counts per college (Active, Teachout and Approved apart) come from `kb/_commons_data_live.py`, run by the `live-counts` job of `harvest-gap-census.yml` on main alone, in the `live-counts` GitHub environment that holds the service key (restricted to main; ruling, 2026-11-13, on COBIx's recommendation); it hands the census job one artifact of counts.
 - **Access and terms:** Public catalog pages; respect robots rules and firewall refusals, and never retry a refusal another way (Sam, Sheet 29 card 3; `blocked_sources`).
 - **Planned improvements:** One matrix run per wave with per-college receipts; v2 automatic reread after verify; spot-check 5 records per college; platform readers before PDF extraction.
 - **Confidence method:** Strong = 5 of 5 spot-checked records agree; partial = one differs, or an unreachable page; limited = machine checks only, or 2 or more differ (display held). The builder's `confidence()` holds the rule.
@@ -181,7 +181,7 @@ connected). Stages are the register's: Found, Assessed, Asked, Connected, Schedu
 - **Refresh:** Nightly, from the daily MAP pull; the promote fails closed on a short pull.
 - **How we procure or connect today:** The daily build fetches the MAP CustomReport with the MAP API key (`scripts/daily_build.sh`, run by `daily-dashboard.yml`); `chatbox/sync_chatbox_exhibits.py` stages it in `stg_chatbox_exhibits`, and `chatbox_exhibits_promote()` replaces `chatbox_exhibits` in one transaction.
 - **Access and terms:** Partner sync. `chatbox_exhibits` holds exhibit rows only, with no student field. The same daily CustomReport pull also carries pseudonymous per-student rows (MAP's internal student ID; no name, date of birth or real ID is fetched): they stay on the GitHub Actions runner for that run alone, never committed, and `funding/_build_funding_performance.py` reduces them to per-college counts before anything is committed or shown (`adr-funding-priority-metrics-privacy`; counts under 10 masked). The reviewer-gated `map_student_credit` holds the same grain under `adr-student-detail-aggregate-disclosure-control` until the summarize-then-delete plan retires it (the boundary above).
-- **Planned improvements:** Define the CPL completeness denominator (Sam); match exhibits to COBI courses on every target course.
+- **Planned improvements:** Define the CPL completeness denominator (CPL curator); match exhibits to COBI courses on every target course.
 - **Confidence method:** Partial: MAP is the record; counts are a sync, not a harvest.
 - **Evidence in the repo:** `scripts/daily_build.sh`, `.github/workflows/daily-dashboard.yml`, `chatbox/sync_chatbox_exhibits.py`, `kb/migrations/2026-11-12_chatbox_exhibits_refresh.sql`, `funding/_build_funding_performance.py::it carries pseudonymous per-student rows`, `kb/_sync_map_custom_reports.py::StudentMAPID`, `docs/kb-notes/adr-funding-priority-metrics-privacy.md`, `docs/kb-notes/adr-student-detail-aggregate-disclosure-control.md::reviewer-gated table`.
 
@@ -248,7 +248,7 @@ connected). Stages are the register's: Found, Assessed, Asked, Connected, Schedu
 - **Owner / steward:** The CCCCO Management Information Systems (MIS) unit; districts submit through COMIS.
 - **Grain:** One row per college, course and term (109,898 Fall 2025 course rows in the committed file; the draft said 109,418).
 - **Refresh:** Termly submission by districts; our copy is one Fall 2025 file.
-- **How we procure or connect today:** The CB file supplied to the team (`kb/reference/cb_course_basic_fall2025.csv`); Appendix A codes from the MIS Data Element Dictionary (Sam, 2026-08-08; `kb/reference/mis_district_college_codes.json`). Public aggregates: the MIS Data Mart (datamart.cccco.edu).
+- **How we procure or connect today:** The CB file supplied to the team (`kb/reference/cb_course_basic_fall2025.csv`); Appendix A codes from the MIS Data Element Dictionary (supplied 2026-08-08; `kb/reference/mis_district_college_codes.json`). Public aggregates: the MIS Data Mart (datamart.cccco.edu).
 - **Access and terms:** Course data is not student data; student-level files (SB, SX) need an agreement and fall under the student-detail ADR. COBI takes course elements only.
 - **Planned improvements:** A scheduled termly CB pull; add XB sections for "offered now"; Common Cloud's real-time feed could replace the lag (the MIS and 320 go/no-go at the end of FY 2026-27, *(COBIx, 2026-11-13; not verified in the repo)*).
 - **Confidence method:** Partial: an authoritative CO file, joined by control number (72.7% of COCI rows match a Fall 2025 CB row, since COCI includes courses not offered that term; *(COBIx, 2026-11-13; not verified in the repo)*).
@@ -469,7 +469,7 @@ connected). Stages are the register's: Found, Assessed, Asked, Connected, Schedu
 - **Refresh:** *To confirm*.
 - **How we procure or connect today:** Not yet; parked (#3217).
 - **Access and terms:** No public offerings feed found *(COBIx, 2026-11-13; not verified in the repo)*.
-- **Planned improvements:** Sam raises a feed with CVC leadership.
+- **Planned improvements:** The CPL curator raises a feed with CVC leadership.
 - **Confidence method:** Not connected.
 - **Evidence in the repo:** `docs/reference/data_sources.md::### CVC, the California Virtual Campus`.
 

@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-14T19:11:03.880Z",
+  "scraped_at": "2026-12-15T02:01:34.490Z",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "college_count": 116,
@@ -14,22 +14,22 @@
       "Avg Transcribed Units/Student >= 3"
     ],
     "leading": {
-      "count": 21,
+      "count": 20,
       "colleges": [
         {
           "college": "Chaffey College",
-          "students": 4121,
-          "units": 36465.5,
-          "avgUnits": 8.848701771414705,
-          "transcriptionRate": 90.2,
-          "avgTranscribed": 7.979859257461781,
+          "students": 4125,
+          "units": 34365.5,
+          "avgUnits": 8.331030303030303,
+          "transcriptionRate": 89.4,
+          "avgTranscribed": 7.449939393939394,
           "criteriaMetCount": 5,
-          "militaryStudents": 439,
+          "militaryStudents": 442,
           "nonMilitaryStudents": 3689,
           "apprenticeStudents": 13,
-          "savings": 38146505,
-          "yearImpact": 178414114,
-          "transcribedUnits": 32885
+          "savings": 38245115,
+          "yearImpact": 178759933,
+          "transcribedUnits": 30731
         },
         {
           "college": "Moreno Valley College",
@@ -78,13 +78,13 @@
         },
         {
           "college": "West Los Angeles College",
-          "students": 819,
-          "units": 9176,
-          "avgUnits": 11.203907203907203,
+          "students": 820,
+          "units": 9183,
+          "avgUnits": 11.198780487804878,
           "transcriptionRate": 86.3,
-          "avgTranscribed": 9.671550671550671,
+          "avgTranscribed": 9.659756097560976,
           "criteriaMetCount": 5,
-          "militaryStudents": 159,
+          "militaryStudents": 160,
           "nonMilitaryStudents": 664,
           "apprenticeStudents": 0,
           "savings": 9570945,
@@ -108,18 +108,18 @@
         },
         {
           "college": "Santiago Canyon College",
-          "students": 949,
-          "units": 17818.5,
-          "avgUnits": 18.776080084299263,
-          "transcriptionRate": 19.1,
-          "avgTranscribed": 3.577449947312961,
+          "students": 969,
+          "units": 18068,
+          "avgUnits": 18.646026831785345,
+          "transcriptionRate": 20.2,
+          "avgTranscribed": 3.76109391124871,
           "criteriaMetCount": 4,
           "militaryStudents": 374,
-          "nonMilitaryStudents": 576,
-          "apprenticeStudents": 576,
-          "savings": 34742040,
-          "yearImpact": 164200448,
-          "transcribedUnits": 3395
+          "nonMilitaryStudents": 596,
+          "apprenticeStudents": 596,
+          "savings": 36099795,
+          "yearImpact": 170861186,
+          "transcribedUnits": 3644.5
         },
         {
           "college": "San Diego City College",
@@ -184,17 +184,17 @@
         {
           "college": "City College of San Francisco",
           "students": 2938,
-          "units": 14807,
-          "avgUnits": 5.039823008849558,
-          "transcriptionRate": 1.7,
-          "avgTranscribed": 0.08475153165418652,
+          "units": 14806.5,
+          "avgUnits": 5.039652825051055,
+          "transcriptionRate": 1.8,
+          "avgTranscribed": 0.08832539142273656,
           "criteriaMetCount": 3,
           "militaryStudents": 1883,
           "nonMilitaryStudents": 1062,
           "apprenticeStudents": 9,
           "savings": 25764320,
           "yearImpact": 90556303,
-          "transcribedUnits": 249
+          "transcribedUnits": 259.5
         },
         {
           "college": "De Anza College",
@@ -315,26 +315,11 @@
           "savings": 536577.5,
           "yearImpact": 2545173,
           "transcribedUnits": 422.25
-        },
-        {
-          "college": "Santa Monica College",
-          "students": 9,
-          "units": 77,
-          "avgUnits": 8.555555555555555,
-          "transcriptionRate": 58.4,
-          "avgTranscribed": 5,
-          "criteriaMetCount": 3,
-          "militaryStudents": 4,
-          "nonMilitaryStudents": 5,
-          "apprenticeStudents": 0,
-          "savings": 43425,
-          "yearImpact": 213030,
-          "transcribedUnits": 45
         }
       ]
     },
     "advancing": {
-      "count": 88,
+      "count": 89,
       "colleges": [
         {
           "college": "Los Angeles Pierce College",
@@ -488,18 +473,18 @@
         },
         {
           "college": "Santa Ana College",
-          "students": 656,
+          "students": 657,
           "units": 2525.5,
-          "avgUnits": 3.8498475609756095,
-          "transcriptionRate": 17.1,
-          "avgTranscribed": 0.6573170731707317,
+          "avgUnits": 3.8439878234398783,
+          "transcriptionRate": 17.4,
+          "avgTranscribed": 0.6700152207001522,
           "criteriaMetCount": 1,
           "militaryStudents": 399,
-          "nonMilitaryStudents": 258,
+          "nonMilitaryStudents": 259,
           "apprenticeStudents": 12,
           "savings": 3721797.5,
           "yearImpact": 14349946,
-          "transcribedUnits": 431.2
+          "transcribedUnits": 440.2
         },
         {
           "college": "Cypress College",
@@ -833,17 +818,17 @@
         },
         {
           "college": "Solano Community College",
-          "students": 136,
-          "units": 948,
-          "avgUnits": 6.970588235294118,
-          "transcriptionRate": 1.3,
-          "avgTranscribed": 0.08823529411764706,
+          "students": 143,
+          "units": 994,
+          "avgUnits": 6.951048951048951,
+          "transcriptionRate": 1.2,
+          "avgTranscribed": 0.08391608391608392,
           "criteriaMetCount": 1,
-          "militaryStudents": 136,
+          "militaryStudents": 143,
           "nonMilitaryStudents": 0,
           "apprenticeStudents": 0,
-          "savings": 1619280,
-          "yearImpact": 5678712,
+          "savings": 1698860,
+          "yearImpact": 5957794,
           "transcribedUnits": 12
         },
         {
@@ -874,21 +859,6 @@
           "apprenticeStudents": 0,
           "savings": 1136610,
           "yearImpact": 3986019,
-          "transcribedUnits": 0
-        },
-        {
-          "college": "Porterville College",
-          "students": 87,
-          "units": 435,
-          "avgUnits": 5,
-          "transcriptionRate": 0,
-          "avgTranscribed": 0,
-          "criteriaMetCount": 1,
-          "militaryStudents": 87,
-          "nonMilitaryStudents": 0,
-          "apprenticeStudents": 0,
-          "savings": 743900,
-          "yearImpact": 2608810,
           "transcribedUnits": 0
         },
         {
@@ -950,6 +920,21 @@
           "savings": 529380,
           "yearImpact": 1856502,
           "transcribedUnits": 0
+        },
+        {
+          "college": "Santa Monica College",
+          "students": 43,
+          "units": 349,
+          "avgUnits": 8.116279069767442,
+          "transcriptionRate": 12.9,
+          "avgTranscribed": 1.0465116279069768,
+          "criteriaMetCount": 1,
+          "militaryStudents": 38,
+          "nonMilitaryStudents": 5,
+          "apprenticeStudents": 0,
+          "savings": 513985,
+          "yearImpact": 1863254,
+          "transcribedUnits": 45
         },
         {
           "college": "Columbia College",
@@ -1042,18 +1027,33 @@
           "transcribedUnits": 0
         },
         {
+          "college": "Porterville College",
+          "students": 446,
+          "units": 435,
+          "avgUnits": 0.9753363228699552,
+          "transcriptionRate": 1.1,
+          "avgTranscribed": 0.011210762331838564,
+          "criteriaMetCount": 0,
+          "militaryStudents": 110,
+          "nonMilitaryStudents": 336,
+          "apprenticeStudents": 0,
+          "savings": 743900,
+          "yearImpact": 2608810,
+          "transcribedUnits": 5
+        },
+        {
           "college": "Victor Valley College",
-          "students": 336,
-          "units": 1002,
-          "avgUnits": 2.982142857142857,
+          "students": 337,
+          "units": 1005,
+          "avgUnits": 2.9821958456973294,
           "transcriptionRate": 0,
           "avgTranscribed": 0,
           "criteriaMetCount": 0,
-          "militaryStudents": 336,
+          "militaryStudents": 337,
           "nonMilitaryStudents": 0,
           "apprenticeStudents": 0,
-          "savings": 1723080,
-          "yearImpact": 6042732,
+          "savings": 1728270,
+          "yearImpact": 6060933,
           "transcribedUnits": 0
         },
         {
@@ -1237,6 +1237,21 @@
           "transcribedUnits": 0
         },
         {
+          "college": "Cuyamaca College",
+          "students": 158,
+          "units": 0,
+          "avgUnits": 0,
+          "transcriptionRate": 0,
+          "avgTranscribed": 0,
+          "criteriaMetCount": 0,
+          "militaryStudents": 158,
+          "nonMilitaryStudents": 0,
+          "apprenticeStudents": 0,
+          "savings": 0,
+          "yearImpact": 0,
+          "transcribedUnits": 0
+        },
+        {
           "college": "Chabot College",
           "students": 155,
           "units": 15,
@@ -1249,21 +1264,6 @@
           "apprenticeStudents": 0,
           "savings": 25950,
           "yearImpact": 91005,
-          "transcribedUnits": 0
-        },
-        {
-          "college": "Cuyamaca College",
-          "students": 153,
-          "units": 0,
-          "avgUnits": 0,
-          "transcriptionRate": 0,
-          "avgTranscribed": 0,
-          "criteriaMetCount": 0,
-          "militaryStudents": 153,
-          "nonMilitaryStudents": 0,
-          "apprenticeStudents": 0,
-          "savings": 0,
-          "yearImpact": 0,
           "transcribedUnits": 0
         },
         {
@@ -1463,17 +1463,17 @@
         },
         {
           "college": "Foothill College",
-          "students": 76,
-          "units": 304,
+          "students": 77,
+          "units": 308,
           "avgUnits": 4,
           "transcriptionRate": 0,
           "avgTranscribed": 0,
           "criteriaMetCount": 0,
-          "militaryStudents": 76,
+          "militaryStudents": 77,
           "nonMilitaryStudents": 0,
           "apprenticeStudents": 0,
-          "savings": 505160,
-          "yearImpact": 1771564,
+          "savings": 512080,
+          "yearImpact": 1795832,
           "transcribedUnits": 0
         },
         {
@@ -1722,7 +1722,7 @@
           "transcribedUnits": 0
         },
         {
-          "college": "Lake Tahoe Community College",
+          "college": "Palomar College",
           "students": 0,
           "units": 0,
           "avgUnits": 0,
@@ -1752,7 +1752,7 @@
           "transcribedUnits": 0
         },
         {
-          "college": "Palomar College",
+          "college": "Lake Tahoe Community College",
           "students": 0,
           "units": 0,
           "avgUnits": 0,
@@ -1772,34 +1772,34 @@
   "metrics": [
     {
       "title": "STUDENTS SERVED",
-      "value": "63,023",
+      "value": "63,456",
       "breakdowns": [
         {
           "label": "Military",
-          "value": "34,128"
+          "value": "34,203"
         },
         {
           "label": "Workforce/Other",
-          "value": "29,024"
+          "value": "29,381"
         },
         {
           "label": "Apprentice",
-          "value": "970"
+          "value": "990"
         }
       ]
     },
     {
       "title": "ELIGIBLE UNITS",
-      "value": "280k",
+      "value": "279k",
       "avg": "4.4 avg",
       "breakdowns": [
         {
           "label": "Military",
-          "value": "157k"
+          "value": "158k"
         },
         {
           "label": "Workforce/Other",
-          "value": "133k"
+          "value": "134k"
         },
         {
           "label": "Apprentice",
@@ -1809,7 +1809,7 @@
     },
     {
       "title": "TRANSCRIBED UNITS",
-      "value": "120k",
+      "value": "119k",
       "avg": "1.9 avg",
       "breakdowns": [
         {
@@ -1818,7 +1818,7 @@
         },
         {
           "label": "Workforce/Other",
-          "value": "103k"
+          "value": "101k"
         },
         {
           "label": "Apprentice",
@@ -1828,37 +1828,37 @@
     },
     {
       "title": "SAVINGS",
-      "value": "$412M",
+      "value": "$414M",
       "breakdowns": [
         {
           "label": "Military",
-          "value": "$231M"
+          "value": "$234M"
         },
         {
           "label": "Workforce/Other",
-          "value": "$195M"
+          "value": "$199M"
         },
         {
           "label": "Apprentice",
-          "value": "$17M"
+          "value": "$19M"
         }
       ]
     },
     {
       "title": "20-YEAR IMPACT",
-      "value": "$1.64B",
+      "value": "$1.65B",
       "breakdowns": [
         {
           "label": "Military",
-          "value": "$920M"
+          "value": "$932M"
         },
         {
           "label": "Workforce/Other",
-          "value": "$778M"
+          "value": "$792M"
         },
         {
           "label": "Apprentice",
-          "value": "$70M"
+          "value": "$74M"
         }
       ]
     },
@@ -1868,12 +1868,12 @@
       "breakdowns": [
         {
           "label": "Leading Colleges",
-          "value": "21",
+          "value": "20",
           "note": "meeting at least 3 of 5 criteria"
         },
         {
           "label": "Advancing Colleges",
-          "value": "88",
+          "value": "89",
           "note": "active, building capacity"
         },
         {
@@ -1892,15 +1892,15 @@
     }
   ],
   "raw": {
-    "Students": 63023,
-    "Units": 280268.44999999995,
-    "TranscribedUnits": 120396.15,
-    "Savings": 411804810.5,
-    "YearImpact": 1639804366.3,
-    "MilitaryStudents": 34128,
-    "NonMilitaryStudents": 29024,
-    "AprenticeStudents": 970,
-    "AverageUnits": 4.4470820176760855,
-    "TranscribedAverage": 1.9103525696967774
+    "Students": 63456,
+    "Units": 278749.44999999995,
+    "TranscribedUnits": 118516.15,
+    "Savings": 413823425.5,
+    "YearImpact": 1648782698.3,
+    "MilitaryStudents": 34203,
+    "NonMilitaryStudents": 29381,
+    "AprenticeStudents": 990,
+    "AverageUnits": 4.392798947302067,
+    "TranscribedAverage": 1.8676902105395865
   }
 }

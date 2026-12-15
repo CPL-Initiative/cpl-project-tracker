@@ -41,9 +41,9 @@ const LIVE_OVERLAY = {
   foldlook: "the fold-or-keep rulings in kb/reference/foldlook_rulings.json, and any newer kb_curation field cid_pattern_fold_look rows read live (Range-paged): a ruled course leaves the count",
   exhibit: "the held exhibit title saves read live (heldLive, Range-paged): a title named since the build leaves the count",
   hunt: "the hand-overs read live (rpc commons_handover_summary): a course handed over since the build leaves the count",
-  nosubj: "the exhibit subject saves read live (kb_curation field subj_override, Range-paged) and Sam's rulings in kb/reference/nosubj_subject_rulings.json: a credential whose subject is now on file leaves the count; a ruling that is not yet loaded is annotated and does not drop the count",
+  nosubj: "the exhibit subject saves read live (kb_curation field subj_override, Range-paged) and the rulings in kb/reference/nosubj_subject_rulings.json: a credential whose subject is now on file leaves the count; a ruling that is not yet loaded is annotated and does not drop the count",
   terms: "the hand-overs read live (rpc commons_handover_summary): a term report handed over leaves the count",
-  cor: "Sam's hunt-or-ask rulings read live (kb_curation, field cor_source_ruling, course_id COR:<slug>, Range-paged) over kb/reference/cor_source_rulings.json: a ruling filed since the build moves a college between await your ruling, COBI keeps hunting and you'll ask, and never leaves the count; a hand-over or a load clears a row"
+  cor: "the hunt-or-ask rulings read live (kb_curation, field cor_source_ruling, course_id COR:<slug>, Range-paged) over kb/reference/cor_source_rulings.json: a ruling filed since the build moves a college between await your ruling, COBI keeps hunting and you'll ask, and never leaves the count; a hand-over or a load clears a row"
 };
 
 /* The SHA-256 of the fields that say whether a job moved: its metric, count, pillar states, Sam's acts and recheck
@@ -57,13 +57,15 @@ function stateHash(it) {
    whose colleges he rules on one by one (RULING_JOBS: cor, his hunt-or-ask call per college with no COR source found;
    COBIx's seven-PR note, item 4, 2026-12-06). */
 const RULING_JOBS = { cor: true };
+/* The person's part of a job names the role (commons_front.js CURATOR, "CPL curator"); an older owner may still read "Sam". */
+const CURATOR_OWNER = /^(CPL curator|Sam)\b/;
 function needsSam(it) {
   const owner = String(it.owner || "");
-  const ruling = /^decision-/.test(it.key) || RULING_JOBS[it.key] === true || (it.pillar === "Curate" && /^Sam\b/.test(owner));
+  const ruling = /^decision-/.test(it.key) || RULING_JOBS[it.key] === true || (it.pillar === "Curate" && CURATOR_OWNER.test(owner));
   /* awaiting: false once nothing on the job waits on him (the page's awaitingSam, carried as it.cobi): the job sits under
      "COBI is working on", off his numbered list, and its owner bot gets a sweep (the drop-when-ruled spec, 2026-12-07). */
   if (ruling) return { ruling: true, awaiting: it.cobi !== true, why: "A person's curation: " + String(it.rule || "the decision itself").replace(/\.$/, "") + "." };
-  if (/^Sam\b/.test(owner)) return { ruling: false, why: "No ruling; Sam's part is a hand-over or a request: " + owner + "." };
+  if (CURATOR_OWNER.test(owner)) return { ruling: false, why: "No ruling; the curator's part is a hand-over or a request: " + owner + "." };
   return { ruling: false, why: null };
 }
 

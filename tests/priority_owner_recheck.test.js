@@ -72,7 +72,7 @@ async function settle() { for (let i = 0; i < 40; i++) await tick(); }
   check("(2) ⭐ Sources COBI cannot read, COR no source found yet and the stuck outlines are COBI's, rechecked by 2026-12-09 or their rows' own date",
     by.hunts.owner === "COBI" && by.cor.owner === "COBI" && by.stuck.owner === "COBI" && by.cor.recheck === "2026-12-09" && by.stuck.recheck === "2026-12-09"
       && by.hunts.recheck === "2999-01-03", [by.hunts, by.cor, by.stuck].map((it) => it.owner + " " + it.recheck));
-  check("(2) a curation row is Sam's", ["held", "nosubj", "exhibit", "titles", "doubt", "decision-0"].every((k) => /^Sam /.test(by[k].owner)));
+  check("(2) a curation row is the CPL curator's, a role and never a name", ["held", "nosubj", "exhibit", "titles", "doubt", "decision-0"].every((k) => by[k] && /^CPL curator$/.test(by[k].owner)));
 
   // (3) the Priority List rendered from the committed files.
   await x.M.boot(); await settle();

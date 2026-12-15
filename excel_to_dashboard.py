@@ -8110,6 +8110,16 @@ def _public_curator(v):
     return "reviewer" if "@" in v else v
 
 
+# A unified-course row's reviewer credit (S809, 2026-12-14: no person's name or login on a public page). A cohort's
+# `@bot` id stays (it names a procedure, and the auto-merged chip keys on it); any person, a login like the May
+# 2026 pass's or an email, reads "human-verified". Truthiness is kept, so the Verified status is unchanged.
+def _public_reviewer(v):
+    v = str(v or "").strip()
+    if not v:
+        return v or None
+    return v if v.lower().endswith("@bot") else "human-verified"
+
+
 def _statewide_basis_titles(odir=None):
     """Unified titles based on statewide: the Fact Sheet's statewide set.
 
@@ -9313,7 +9323,7 @@ def legacy_anchor_duplicate_groups(cc, cat, sg, merge_into, rows, disc_of=None, 
         g = {"sig": v.get("common_title") or aid, "n": len(mems) + 1, "score": 1.0,
              "anchor": aid, "origin": v.get("origin"), "members": mems + [anchor]}
         if v.get("reviewed_by"):
-            g["reviewed_by"] = v["reviewed_by"]
+            g["reviewed_by"] = _public_reviewer(v["reviewed_by"])
         if v.get("reviewed_at"):
             g["reviewed_at"] = str(v["reviewed_at"])[:10]
         if v.get("_notes"):
@@ -9481,7 +9491,7 @@ def export_unified_courses():
             "validated_at", "validated_by", "ruling")) else None
 
     def reviewed_by_of(cid):
-        return (curation.get(cid) or {}).get("reviewed_by")
+        return _public_reviewer((curation.get(cid) or {}).get("reviewed_by"))
 
     def reviewed_at_of(cid):
         return ((curation.get(cid) or {}).get("reviewed_at") or "")[:10]
@@ -9708,7 +9718,7 @@ def export_unified_courses():
                      "id_system": v.get("id_system"), "locked": True,
                      "flags": {"over_merged": False, "credit_mixed": False, "top_mixed": False,
                                "ncc_mixed": False, "reviewed": True},
-                     "reviewed_by": v.get("reviewed_by"), "reviewed_at": (v.get("reviewed_at") or "")[:10],
+                     "reviewed_by": _public_reviewer(v.get("reviewed_by")), "reviewed_at": (v.get("reviewed_at") or "")[:10],
                      "adopted": [cidx(c) for c in ad], "potential": [cidx(c) for c in pot]})
 
     # CCN-ID anchor (AB 1111 Common Course Numbers) — read-only/locked reference
@@ -9894,7 +9904,7 @@ def export_unified_courses():
                                "credit_mixed": credit_mixed and not cur.get("credit_status"),
                                "top_mixed":    top_mixed    and not cur.get("top_code"),
                                "ncc_mixed": False, "reviewed": _verified},
-                     "reviewed_by": ((cur.get("validated_by") if _validated else cur.get("reviewed_by"))
+                     "reviewed_by": (_public_reviewer(cur.get("validated_by") if _validated else cur.get("reviewed_by"))
                                      if _verified else None),
                      "reviewed_at": (((cur.get("validated_at") if _validated else cur.get("reviewed_at")) or "")[:10]
                                      if _verified else ""),

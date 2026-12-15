@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-14T16:37:30Z",
+ "written_at": "2026-12-15T01:39:33Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -205,7 +205,7 @@
   "gap": 2090
  },
  "catalog_coverage": {
-  "rule": "Four fields pooled, every item statewide (Sam, 2026-12-06): programs complete or with a gap noted, of Active programs less those set aside, college to confirm (Sam, 2026-12-09: letters A and D of the not-in-catalog rounds) and less the tail set aside (Sam, 2026-12-13: the programs the gap census still lists, counted beside the target); program outcomes, of Active programs less those set aside, college to confirm; course SLOs and course objectives, each of the courses on Active programs. Each college's row is its own four fields and the rows sum to the headline. The headline splits into catalog items and course outline items (Sam, 2026-12-09). kb/_catalog_coverage.py.",
+  "rule": "Four fields pooled, every item statewide (ruling, 2026-12-06): programs complete or with a gap noted, of Active programs less those set aside, college to confirm (ruling, 2026-12-09: letters A and D of the not-in-catalog rounds) and less the tail set aside (ruling, 2026-12-13: the programs the gap census still lists, counted beside the target); program outcomes, of Active programs less those set aside, college to confirm; course SLOs and course objectives, each of the courses on Active programs. Each college's row is its own four fields and the rows sum to the headline. The headline splits into catalog items and course outline items (ruling, 2026-12-09). kb/_catalog_coverage.py.",
   "basis": "live",
   "read_at": "2026-12-14T16:11:20Z",
   "census_at": "2026-12-14 16:15Z",
@@ -22332,7 +22332,7 @@
     "group": "Harvested",
     "stage": "Connected",
     "owner": "The college (catalog owner: curriculum office). COBI holds a read copy; COCI (CCCCO) is the program list of record.",
-    "procedure_today": "A catalog reader per platform (CourseLeaf, Acalog, PDF and others) in GitHub Actions; filed to `kb/program_requirements_college/<slug>/`, loaded to `program_requirement_records`. The live counts per college (Active, Teachout and Approved apart) come from `kb/_commons_data_live.py`, run by the `live-counts` job of `harvest-gap-census.yml` on main alone, in the `live-counts` GitHub environment that holds the service key (restricted to main; Sam, 2026-11-13, on COBIx's recommendation); it hands the census job one artifact of counts.",
+    "procedure_today": "A catalog reader per platform (CourseLeaf, Acalog, PDF and others) in GitHub Actions; filed to `kb/program_requirements_college/<slug>/`, loaded to `program_requirement_records`. The live counts per college (Active, Teachout and Approved apart) come from `kb/_commons_data_live.py`, run by the `live-counts` job of `harvest-gap-census.yml` on main alone, in the `live-counts` GitHub environment that holds the service key (restricted to main; ruling, 2026-11-13, on COBIx's recommendation); it hands the census job one artifact of counts.",
     "planned_improvement": "One matrix run per wave with per-college receipts; v2 automatic reread after verify; spot-check 5 records per college; platform readers before PDF extraction.",
     "link": "docs/reference/data_dictionary.md#program-requirements",
     "evidence": [
@@ -22431,7 +22431,7 @@
     "stage": "Scheduled",
     "owner": "MAP (RCCD / InfoTech), the system of record for CPL; colleges enter exhibits.",
     "procedure_today": "The daily build fetches the MAP CustomReport with the MAP API key (`scripts/daily_build.sh`, run by `daily-dashboard.yml`); `chatbox/sync_chatbox_exhibits.py` stages it in `stg_chatbox_exhibits`, and `chatbox_exhibits_promote()` replaces `chatbox_exhibits` in one transaction.",
-    "planned_improvement": "Define the CPL completeness denominator (Sam); match exhibits to COBI courses on every target course.",
+    "planned_improvement": "Define the CPL completeness denominator (CPL curator); match exhibits to COBI courses on every target course.",
     "link": "docs/reference/data_dictionary.md#cpl--map",
     "evidence": [
      "scripts/daily_build.sh",
@@ -22493,7 +22493,7 @@
     "group": "Connected",
     "stage": "Connected",
     "owner": "The CCCCO Management Information Systems (MIS) unit; districts submit through COMIS.",
-    "procedure_today": "The CB file supplied to the team (`kb/reference/cb_course_basic_fall2025.csv`); Appendix A codes from the MIS Data Element Dictionary (Sam, 2026-08-08; `kb/reference/mis_district_college_codes.json`). Public aggregates: the MIS Data Mart (datamart.cccco.edu).",
+    "procedure_today": "The CB file supplied to the team (`kb/reference/cb_course_basic_fall2025.csv`); Appendix A codes from the MIS Data Element Dictionary (supplied 2026-08-08; `kb/reference/mis_district_college_codes.json`). Public aggregates: the MIS Data Mart (datamart.cccco.edu).",
     "planned_improvement": "A scheduled termly CB pull; add XB sections for \"offered now\"; Common Cloud's real-time feed could replace the lag (the MIS and 320 go/no-go at the end of FY 2026-27, *(COBIx, 2026-11-13; not verified in the repo)*).",
     "link": "docs/reference/data_dictionary.md#comis--mis-data",
     "evidence": [
@@ -22678,7 +22678,7 @@
     "stage": "Assessed",
     "owner": "The California Virtual Campus (Foothill-De Anza CCD, *to confirm*).",
     "procedure_today": "Not yet; parked (#3217).",
-    "planned_improvement": "Sam raises a feed with CVC leadership.",
+    "planned_improvement": "The CPL curator raises a feed with CVC leadership.",
     "link": "docs/reference/data_dictionary.md#cvc-offerings",
     "evidence": [
      "docs/reference/data_sources.md::### CVC, the California Virtual Campus"
@@ -23376,10 +23376,10 @@
    {
     "id": "sam",
     "letter": "G",
-    "title": "Sam is on these",
-    "next": "Sam asks each college or district himself. Nothing for COBI to do until he hands over a file or a link.",
+    "title": "The CPL curator is on these",
+    "next": "The CPL curator asks each college or district. Nothing for COBI to do until he hands over a file or a link.",
     "url": null,
-    "defined": "Named in kb/cor_routes.json (Sam, 2026-11-29 spec, G).",
+    "defined": "Named in kb/cor_routes.json (ruling, 2026-11-29 spec, G).",
     "colleges": [
      {
       "college": "Fullerton College",
@@ -23391,7 +23391,7 @@
       "link": false,
       "system": null,
       "gap": 1409,
-      "note": "North Orange district; Sam is trying it himself.",
+      "note": "North Orange district; the CPL curator is trying it.",
       "figures": "SLOs 0 of 1,409 Active; objectives 0."
      },
      {
@@ -23404,7 +23404,7 @@
       "link": false,
       "system": null,
       "gap": 1070,
-      "note": "North Orange district; Sam is trying it himself.",
+      "note": "North Orange district; the CPL curator is trying it.",
       "figures": "SLOs 0 of 1,070 Active; objectives 0."
      },
      {
@@ -23417,7 +23417,7 @@
       "link": false,
       "system": "CurricUNET",
       "gap": 309,
-      "note": "North Orange district; Sam is trying it himself.",
+      "note": "North Orange district; the CPL curator is trying it.",
       "figures": "SLOs 0 of 309 Active; objectives 0."
      }
     ],
@@ -23430,7 +23430,7 @@
     "title": "The Los Angeles district's COR library",
     "next": "COBI reads the district library with the reader merged in pull request 3979; the library answers plain reads with no sign-in and needs no district request. A college with SLOs loaded moves to the on-file groups, its remaining gap on its row.",
     "url": "https://portalapi-laccd.elumenapp.com/public/courses",
-    "defined": "Named in kb/cor_routes.json (Sam, 2026-11-29 spec, B; kb/cdc_integrations.json laccd_outline_library).",
+    "defined": "Named in kb/cor_routes.json (ruling, 2026-11-29 spec, B; kb/cdc_integrations.json laccd_outline_library).",
     "colleges": [],
     "count": 0,
     "courses": 0
@@ -23438,10 +23438,10 @@
    {
     "id": "elumen_live",
     "letter": "C",
-    "title": "eLumen, live catalogs: COBI collects as Sam's delegate",
-    "next": "COBI reads each college's eLumen pages with eLumen's guest sign-in, as Sam's delegate; no other bot may. A college with SLOs loaded moves to the on-file groups, its remaining gap on its row.",
+    "title": "eLumen, live catalogs: COBI collects as the CPL curator's delegate",
+    "next": "COBI reads each college's eLumen pages with eLumen's guest sign-in, as the CPL curator's delegate; no other bot may. A college with SLOs loaded moves to the on-file groups, its remaining gap on its row.",
     "url": null,
-    "defined": "Named in kb/cor_routes.json (Sam, 2026-11-29 spec, C).",
+    "defined": "Named in kb/cor_routes.json (ruling, 2026-11-29 spec, C).",
     "colleges": [],
     "count": 0,
     "courses": 0
@@ -23450,9 +23450,9 @@
     "id": "elumen_trial",
     "letter": "C",
     "title": "eLumen, trial shells",
-    "next": "COBI tries each trial shell with eLumen's guest sign-in, as Sam's delegate, after the live catalogs. No link and no SLOs on file yet.",
+    "next": "COBI tries each trial shell with eLumen's guest sign-in, as the CPL curator's delegate, after the live catalogs. No link and no SLOs on file yet.",
     "url": null,
-    "defined": "Named in kb/cor_routes.json (Sam, 2026-11-29 spec, C).",
+    "defined": "Named in kb/cor_routes.json (ruling, 2026-11-29 spec, C).",
     "colleges": [
      {
       "college": "Glendale Community College",
@@ -23517,9 +23517,9 @@
     "id": "elumen_possible",
     "letter": "C",
     "title": "eLumen, possible views",
-    "next": "COBI confirms each eLumen address, then reads it as Sam's delegate, after the trial shells.",
+    "next": "COBI confirms each eLumen address, then reads it as the CPL curator's delegate, after the trial shells.",
     "url": null,
-    "defined": "Named in kb/cor_routes.json (Sam, 2026-11-29 spec, C).",
+    "defined": "Named in kb/cor_routes.json (ruling, 2026-11-29 spec, C).",
     "colleges": [
      {
       "college": "Mendocino College",
@@ -23577,7 +23577,7 @@
     "title": "eLumen, public catalog: Palo Verde",
     "next": "COBI reads its public eLumen catalog; it is not on the hold list and has no SLOs on file.",
     "url": null,
-    "defined": "Named in kb/cor_routes.json (Sam, 2026-11-29 spec, C).",
+    "defined": "Named in kb/cor_routes.json (ruling, 2026-11-29 spec, C).",
     "colleges": [
      {
       "college": "Palo Verde College",
@@ -23601,7 +23601,7 @@
     "title": "Los Rios: program-page SLOs read, not loaded",
     "next": "Load the read filed on a date TBA. Its program pages are not official CORs and print no objectives, so each college still needs a COR for its objectives.",
     "url": null,
-    "defined": "Named in kb/cor_routes.json (Sam, 2026-11-29 spec, D; read of November 28 (plain reads of program pages)).",
+    "defined": "Named in kb/cor_routes.json (ruling, 2026-11-29 spec, D; read of November 28 (plain reads of program pages)).",
     "colleges": [],
     "count": 0,
     "courses": 0
@@ -23612,7 +23612,7 @@
     "title": "A public COR found, reader not loaded",
     "next": "Record each route in the registry from its trial, then run a reader over it, one pull request per route. The registry still reads not found for these.",
     "url": null,
-    "defined": "Named in kb/cor_routes.json (Sam, 2026-11-29 spec, E; COBI's trial of November 28).",
+    "defined": "Named in kb/cor_routes.json (ruling, 2026-11-29 spec, E; COBI's trial of November 28).",
     "colleges": [],
     "count": 0,
     "courses": 0
@@ -23623,7 +23623,7 @@
     "title": "Evergreen Valley",
     "next": "Read its public CurrIQunet outlines once to see whether they print SLOs; the census recorded none. Its registry link field is empty.",
     "url": "https://evc.curriqunet.com/",
-    "defined": "Named in kb/cor_routes.json (Sam, 2026-11-29 spec, F).",
+    "defined": "Named in kb/cor_routes.json (ruling, 2026-11-29 spec, F).",
     "colleges": [],
     "count": 0,
     "courses": 0
@@ -23632,7 +23632,7 @@
     "id": "blocked",
     "letter": "H",
     "title": "Behind a sign-in, refused, or unreachable",
-    "next": "Whether to ask these colleges is Sam's call. Nobody emails them; they show as blocked.",
+    "next": "Whether to ask these colleges is the CPL curator's call. Nobody emails them; they show as blocked.",
     "defined": "The course outline census recorded a sign-in, a refusal or no answer at the college's curriculum system.",
     "url": null,
     "colleges": [
@@ -25076,7 +25076,7 @@
     "college": "Cerro Coso Community College",
     "cor_route": "/cor (CAMS viewer, form POST)",
     "cor_access": "public",
-    "source": "Sam, 2026-11-29 spec, E",
+    "source": "ruling, 2026-11-29 spec, E",
     "on": "2026-11-28"
    },
    {
@@ -25090,7 +25090,7 @@
     "cor_url": "https://catalog.citruscollege.edu/course-outlines/",
     "cor_system": "courseleaf",
     "cor_access": "public",
-    "source": "Sam, 2026-12-07 4:54 AM PT (\"go at citrus and gavilan\"); college page read 47830799676",
+    "source": "ruling, 2026-12-07 4:54 AM PT (\"go at citrus and gavilan\"); college page read 47830799676",
     "on": "2026-12-07"
    },
    {
@@ -25115,7 +25115,7 @@
     "college": "College of the Desert",
     "cor_route": "/_web-items/documents/pdf-files/course-outlines/",
     "cor_access": "public",
-    "source": "Sam, 2026-11-29 spec, E",
+    "source": "ruling, 2026-11-29 spec, E",
     "on": "2026-11-28"
    },
    {
@@ -25152,7 +25152,7 @@
     "college": "De Anza College",
     "cor_url": "https://deanza.elumenapp.com/catalog/2025-2026/",
     "cor_system": "elumen",
-    "source": "Sam, 2026-11-29 spec, C",
+    "source": "ruling, 2026-11-29 spec, C",
     "on": "2026-11-29"
    },
    {
@@ -25184,7 +25184,7 @@
     "cor_url": "https://catalog.foothill.edu/course-outlines/",
     "cor_system": "courseleaf",
     "cor_access": "public",
-    "source": "Sam, 2026-11-29 spec, E",
+    "source": "ruling, 2026-11-29 spec, E",
     "on": "2026-11-28"
    },
    {
@@ -25192,7 +25192,7 @@
     "cor_url": "https://www.gavilan.edu/committee/curriculum/course_outline_1.php",
     "cor_system": "pdf_list",
     "cor_access": "public",
-    "source": "Sam, 2026-12-07 4:54 AM PT (\"go at citrus and gavilan\"); college page read 47830799676",
+    "source": "ruling, 2026-12-07 4:54 AM PT (\"go at citrus and gavilan\"); college page read 47830799676",
     "on": "2026-12-07"
    },
    {
@@ -25211,7 +25211,7 @@
     "college": "Lassen College",
     "cor_route": "WordPress subject pages linking a COR PDF",
     "cor_access": "public",
-    "source": "Sam, 2026-11-29 spec, E",
+    "source": "ruling, 2026-11-29 spec, E",
     "on": "2026-11-28"
    },
    {
@@ -25225,7 +25225,7 @@
     "cor_url": "https://lbcc-public.courseleaf.com/courses/",
     "cor_system": "courseleaf",
     "cor_access": "public",
-    "source": "Sam, 2026-11-29 spec, E",
+    "source": "ruling, 2026-11-29 spec, E",
     "on": "2026-11-28"
    },
    {
@@ -25280,7 +25280,7 @@
     "college": "Mt. San Jacinto College",
     "cor_route": "/catalog/documents/cor/{subj}/",
     "cor_access": "public",
-    "source": "Sam, 2026-11-29 spec, E",
+    "source": "ruling, 2026-11-29 spec, E",
     "on": "2026-11-28"
    },
    {
@@ -25357,13 +25357,13 @@
    }
   ],
   "elumen_guest": {
-   "page": "COBI may use eLumen's guest sign-in as Sam's delegate; no other bot may.",
-   "source": "Sam, 2026-11-29, 6:10 AM PT (cpl_memory r-elumen-guest-access-as-delegate-sam-2026-11-29); the note that no email asks eLumen for an API still stands",
+   "page": "COBI may use eLumen's guest sign-in as the CPL curator's delegate; no other bot may.",
+   "source": "ruling, 2026-11-29, 6:10 AM PT (cpl_memory r-elumen-guest-access-as-delegate-sam-2026-11-29); the note that no email asks eLumen for an API still stands",
    "on": "2026-11-29"
   },
   "problems": [],
   "outline_reads": {
-   "about": "Why a college's course outlines are not loaded, and which reads cover only part (Sam, 2026-12-10). Computed by kb/_outline_read_state.py from the reads on main, the load receipts, kb/reference/outline_reads_on_branches.json and kb/reference/outline_partial.json.",
+   "about": "Why a college's course outlines are not loaded, and which reads cover only part (ruling, 2026-12-10). Computed by kb/_outline_read_state.py from the reads on main, the load receipts, kb/reference/outline_reads_on_branches.json and kb/reference/outline_partial.json.",
    "sources": {
     "reads": "kb/course_outcomes/*/read*.json",
     "receipts": "kb/receipts/course_outcomes_*.json",
@@ -25410,7 +25410,7 @@
      "partial": {
       "words": "partial: its outline PDFs cover about 325 to 330 of 632 Active-program courses",
       "basis": "named",
-      "source": "Sam, 2026-12-10; kb/reference/college_collection_paths.json College of San Mateo course SLOs: upgrade_path \"About 325-330 of 632 courses; the rest need another source.\""
+      "source": "ruling, 2026-12-10; kb/reference/college_collection_paths.json College of San Mateo course SLOs: upgrade_path \"About 325-330 of 632 courses; the rest need another source.\""
      },
      "name": "College of San Mateo"
     },
@@ -25435,13 +25435,13 @@
     "cypress": {
      "why": "group",
      "group": "sam",
-     "words": "Sam is on these",
+     "words": "The CPL curator is on these",
      "name": "Cypress College"
     },
     "fullerton": {
      "why": "group",
      "group": "sam",
-     "words": "Sam is on these",
+     "words": "The CPL curator is on these",
      "name": "Fullerton College"
     },
     "glendale_community": {
@@ -25505,7 +25505,7 @@
     "north_orange_continuing_education": {
      "why": "group",
      "group": "sam",
-     "words": "Sam is on these",
+     "words": "The CPL curator is on these",
      "name": "North Orange Continuing Education"
     },
     "ohlone": {
@@ -25524,7 +25524,7 @@
      "partial": {
       "words": "partial: its SLO page lists 174 courses under older codes, part of 342 Active-program courses",
       "basis": "named",
-      "source": "Sam, 2026-12-10; kb/reference/college_collection_paths.json Palo Verde College course SLOs: www.paloverde.edu/accreditation/slo.html (174 courses, 501 SLOs, older course codes), blocker \"only part of the 362 proxy courses match\""
+      "source": "ruling, 2026-12-10; kb/reference/college_collection_paths.json Palo Verde College course SLOs: www.paloverde.edu/accreditation/slo.html (174 courses, 501 SLOs, older course codes), blocker \"only part of the 362 proxy courses match\""
      },
      "why": "group",
      "group": "elumen_palo_verde",
@@ -25547,7 +25547,7 @@
      "partial": {
       "words": "partial: its outline pages cover about 420 of 597 Active-program courses",
       "basis": "named",
-      "source": "Sam, 2026-12-10; kb/reference/college_collection_paths.json Sierra College course SLOs: upgrade_path \"About 420 of 597 courses.\", 4 of 24 sampled pages empty"
+      "source": "ruling, 2026-12-10; kb/reference/college_collection_paths.json Sierra College course SLOs: upgrade_path \"About 420 of 597 courses.\", 4 of 24 sampled pages empty"
      },
      "name": "Sierra College"
     },

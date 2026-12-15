@@ -1,6 +1,6 @@
 {
- "_scanned_at": "2026-12-14",
- "_registry_synced_at": "2026-12-14T19:13:51Z",
+ "_scanned_at": "2026-12-15",
+ "_registry_synced_at": "2026-12-15T02:02:43Z",
  "_disciplines": 247,
  "_official_ccn_prefixes": {
   "ANTH": 50,
@@ -1030,7 +1030,7 @@
    "id": "CSR0027",
    "rule": "cs6_mnemonic_noted",
    "item": "Cardiovascular Technology",
-   "evidence": "canonical CVTE not derivable from name or variants; the note records why: Common SUBJ CVTE from CVTC (S749): Sam's 2026-11-28 ruling, every official MQ discipline its own common code, COBIx's minted list (#3951): Cardiovascular Techno",
+   "evidence": "canonical CVTE not derivable from name or variants; the note records why: Common SUBJ CVTE from CVTC (S749): the 2026-11-28 ruling, every official MQ discipline its own common code, COBIx's minted list (#3951): Cardiovascular Technolo",
    "suggestion": "settled by the curator's note",
    "needs_judgment": false,
    "group": null
@@ -1039,7 +1039,7 @@
    "id": "CSR0028",
    "rule": "cs6_mnemonic_noted",
    "item": "Community College Counselor of Students with Disabilities",
-   "evidence": "canonical CDSC not derivable from name or variants; the note records why: Common SUBJ CDSC from DSCS (S749): Sam's 2026-11-28 ruling, every official MQ discipline its own common code, COBIx's minted list (#3951): Counselor of Disabled",
+   "evidence": "canonical CDSC not derivable from name or variants; the note records why: Common SUBJ CDSC from DSCS (S749): the 2026-11-28 ruling, every official MQ discipline its own common code, COBIx's minted list (#3951): Counselor of Disabled S",
    "suggestion": "settled by the curator's note",
    "needs_judgment": false,
    "group": null
@@ -1093,7 +1093,7 @@
    "id": "CSR0034",
    "rule": "cs6_mnemonic_noted",
    "item": "Homeland Security",
-   "evidence": "canonical HLMS not derivable from name or variants; the note records why: Common SUBJ HLMS from HSEC (S749): Sam's 2026-11-28 ruling, every official MQ discipline its own common code, COBIx's minted list (#3951): Homeland Security MQ.",
+   "evidence": "canonical HLMS not derivable from name or variants; the note records why: Common SUBJ HLMS from HSEC (S749): the 2026-11-28 ruling, every official MQ discipline its own common code, COBIx's minted list (#3951): Homeland Security MQ. A",
    "suggestion": "settled by the curator's note",
    "needs_judgment": false,
    "group": null
@@ -1102,7 +1102,7 @@
    "id": "CSR0035",
    "rule": "cs6_mnemonic_noted",
    "item": "Hotel and Motel Services",
-   "evidence": "canonical HOSP not derivable from name or variants; the note records why: Common SUBJ HOSP from HOTL (S776): Sam approved the Subjects bot's exhibit common-subject audit, 2026-12-06 7:13 AM PT (relayed by COBIx). Common SUBJ HOTL from",
+   "evidence": "canonical HOSP not derivable from name or variants; the note records why: Common SUBJ HOSP from HOTL (S776): the CPL curator approved the Subjects bot's exhibit common-subject audit, 2026-12-06 7:13 AM PT (relayed by COBIx). Common SU",
    "suggestion": "settled by the curator's note",
    "needs_judgment": false,
    "group": null
@@ -1129,7 +1129,7 @@
    "id": "CSR0038",
    "rule": "cs6_mnemonic_noted",
    "item": "Media Production",
-   "evidence": "canonical FMED not derivable from name or variants; the note records why: Changed to better align with disciplines. Previously Recoded FIMP -> FTVE (Sam, 2026-09-03 rulings, item 13; the fourteen readings ruled yes to all the same day",
+   "evidence": "canonical FMED not derivable from name or variants; the note records why: Changed to better align with disciplines. Previously Recoded FIMP -> FTVE (2026-09-03 rulings, item 13; the fourteen readings ruled yes to all the same day). Ap",
    "suggestion": "settled by the curator's note",
    "needs_judgment": false,
    "group": null
@@ -1174,7 +1174,7 @@
    "id": "CSR0043",
    "rule": "cs6_mnemonic_noted",
    "item": "Vision Care Technology",
-   "evidence": "canonical VSCT not derivable from name or variants; the note records why: Common SUBJ VSCT from VISN (S749): Sam's 2026-11-28 ruling, every official MQ discipline its own common code, COBIx's minted list (#3951): Vision Care Technolog",
+   "evidence": "canonical VSCT not derivable from name or variants; the note records why: Common SUBJ VSCT from VISN (S749): the 2026-11-28 ruling, every official MQ discipline its own common code, COBIx's minted list (#3951): Vision Care Technology ",
    "suggestion": "settled by the curator's note",
    "needs_judgment": false,
    "group": null

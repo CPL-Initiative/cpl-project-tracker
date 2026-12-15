@@ -132,5 +132,5 @@ def queue_issue(root):
         words = ("colleges where %d still-taught courses need their course outline from a person"
                  % s["still_taught_open"])
     return {"n": s["open"], "words": words,
-            "owner": "Sam (send the PDF to COBIx; a session files it in %s)" % FILED, "recheck_on": HUNT_RECHECK,
+            "owner": "CPL curator (send the PDF to COBIx; a session files it in %s)" % FILED, "recheck_on": HUNT_RECHECK,
             "carry": "no_procedure", "open": OPEN}

@@ -186,7 +186,7 @@ setTimeout(function () {
       /2 picks wait for a person/.test(txt(pg.querySelector(".prh-pg-within"))) && /1 collision/.test(txt(pg.querySelector(".prh-pg-within"))) && /3 on the authority's own code/.test(txt(pg.querySelector(".prh-pg-within"))));
     // ── the run status from the run log ──
     const meta = txt(pg.querySelector(".prh-pg-meta"));
-    check("the run status reads the run log: S425 SkyMadrone, one call waiting on Sam", /S425 SkyMadrone/.test(meta) && /1 call waiting on Sam/.test(meta));
+    check("the run status reads the run log: S425 SkyMadrone, one call waiting on Sam", /S425 SkyMadrone/.test(meta) && /1 call waiting on a ruling/.test(meta));
     // ── the milestones ──
     const steps = Array.prototype.map.call(pg.querySelectorAll(".prh-pg-step"), function (li) { return [txt(li.querySelector("h4")), li.className]; });
     check("four milestones in order: Every pick confirmed is retired (S758)", steps.map(function (s) { return s[0]; }).join("|") === "A code for every MQ discipline|The authority's codes adopted|The checks pass|Self-maintaining");
@@ -219,7 +219,7 @@ setTimeout(function () {
     // ── the procedures and the findings ──
     const procSec = pg.querySelector('details[data-sec="progress:procedures"]');
     check("the procedures section lists the store's eight, 6 of 8 in force", procSec && procSec.querySelectorAll("details.cs-proc").length === 8 && /6 of 8 in force/.test(txt(procSec.querySelector(".cs-sec-meta"))));
-    check("a procedure card carries its rule, its steps and its source", /CCN code when one exists/.test(txt(d.getElementById("cs-proc-authority_rule").querySelector(".cs-proc-rule"))) && d.getElementById("cs-proc-authority_rule").querySelectorAll(".cs-proc-steps li").length >= 2 && /Source: Sam, 2026-09-03/.test(txt(d.getElementById("cs-proc-authority_rule").querySelector(".cs-proc-meta"))));
+    check("a procedure card carries its rule, its steps and its source", /CCN code when one exists/.test(txt(d.getElementById("cs-proc-authority_rule").querySelector(".cs-proc-rule"))) && d.getElementById("cs-proc-authority_rule").querySelectorAll(".cs-proc-steps li").length >= 2 && /Source: the CPL curator, 2026-09-03/.test(txt(d.getElementById("cs-proc-authority_rule").querySelector(".cs-proc-meta"))));
     const findSec = pg.querySelector('details[data-sec="progress:findings"]');
     check("the findings section lists the 2 needing a judgment, not the unconfirmed or the aligned", findSec && findSec.querySelectorAll(".cs-findings li").length === 2 && /2 findings/.test(txt(findSec.querySelector(".cs-sec-meta"))));
     // ── a count opens its list (the Commons' step 3) ──

@@ -444,7 +444,7 @@
         head: function (wrap, api) {
           wrap.appendChild(api.el("p", { cls: "cs-quiet", text: "Every local subject code colleges use, A to Z: the MQ discipline the "
             + "subject map files it under, that discipline's Common SUBJ, where its courses land, and who confirmed the filing. "
-            + "Confirm records a person's yes, and Edit files a code under another discipline; the map itself changes under DR-25, Sam's, when a session applies the filings. "
+            + "Confirm records a person's yes, and Edit files a code under another discipline; the map itself changes under DR-25 when a session applies the filings. "
             + "A code's Courses opens its courses beside the list, where a signed-in reviewer moves one or several to another common subject." }));
           if (st.mapErr) { wrap.appendChild(api.el("p", { cls: "cs-caution", role: "alert", text: "The subject map could not be read (" + st.mapErr + ")." })); return false; }
           if (!st.map) { wrap.appendChild(api.el("p", { cls: "cs-quiet", text: "Reading the subject map…" })); return false; }

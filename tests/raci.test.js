@@ -388,6 +388,9 @@ const RACI_ROWS = [
   await new Promise((r) => setTimeout(r, 30));
   const eddoc = ed.window.document;
   eddoc.querySelector('[data-raci-key="project:1.1"] .raci-upd-btn').click();
+  const updMeta = eddoc.querySelector(".raci-upd-entry .raci-upd-meta");
+  check("update history never shows the author's email (S809)",
+    !!updMeta && !/@/.test(updMeta.textContent) && !/map@rccd\.edu/.test(eddoc.body.textContent));
   const editB = Array.from(eddoc.querySelectorAll(".raci-upd-act")).filter((b) => /Edit/.test(b.textContent))[0];
   check("reviewer: a prior update shows ✏️ Edit + 🗑 Delete",
     !!editB && !!Array.from(eddoc.querySelectorAll(".raci-upd-act")).filter((b) => /Delete/.test(b.textContent))[0]);

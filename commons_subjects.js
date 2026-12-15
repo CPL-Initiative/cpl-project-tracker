@@ -433,9 +433,10 @@
     return !!(sv && sv.by && s && s.email && String(sv.by).toLowerCase() === String(s.email).toLowerCase());
   }
   function savedLine(sv) {
-    var when = day(sv.at) ? ", " + day(sv.at) : "";
-    var who = filedRow(sv) ? "Filed for " + sv.decidedBy + when + "."
-      : "Saved by a person" + (sv.by && !/@bot$/.test(sv.by) ? ", " + sv.by : "") + when + ".";
+    /* No person is named (2026-12-14): a filing reads "Filed" and its date, a save "Saved by a person" and its date, the
+       same words for every viewer; decidedBy and the reviewer's address stay in the record, never on the page. */
+    var who = filedRow(sv) ? "Filed" + (day(sv.at) ? " " + day(sv.at) : "") + "."
+      : "Saved by a person" + (day(sv.at) ? ", " + day(sv.at) : "") + ".";
     var words = who + (sv.moved ? " Saved under the " + sv.moved.from
       + " band; the code’s band is now " + sv.moved.to + ", so a new Save writes under " + sv.moved.to + "." : "");
     return el("span", { cls: "csb-sub csb-saved" }, [words, sv.source && isLink(sv.source) ? " " : null,
@@ -1993,9 +1994,8 @@
   function moveCell(ctx, c) {
     var mv = MOVES[moveKey(ctx.slug, ctx.code, c.number)];
     if (!mv) return null;
-    var who = mine(mv) ? "you" : mv.decidedBy || "a person";
     var kids = [el("span", { cls: "csb-sub csb-saved", "data-moved": mv.common }, ["Moved to " + mv.common + (COMMON && COMMON[mv.common] ? " " + COMMON[mv.common] : "")
-      + " by " + who + (day(mv.at) ? ", " + day(mv.at) : "") + ". The M-ID moves at the next re-mint."])];
+      + (day(mv.at) ? ", " + day(mv.at) : "") + ". The M-ID moves at the next re-mint."])];   /* no person named, the same words for every viewer */
     if (mine(mv)) {
       var tb = el("button", { type: "button", cls: "csb-word", "data-move-undo": mv.key, "aria-label": "Take back the move of " + courseName(ctx.code, c), text: "Take it back" });
       tb.addEventListener("click", function () {
@@ -2947,7 +2947,7 @@
           " subject headings in the catalogs of the four large noncredit programs: " + (N.programs || []).map(function (p) { return p.college; }).join(", ") + ". "
           + fmt(NT.titles_in_two_or_more_programs) + " titles are printed by two or more programs. " + fmt(NT.with_common_code) + " sit under a category whose noncredit MQ discipline has a common subject code, "
           + fmt(NT.category_without_code) + " under a category with no code yet, and " + fmt(NT.no_noncredit_course_in_coci) + " have no noncredit course in COCI. "
-          + "The titles stand on Sam’s word of November 22, 2026, and are his to change. A category with no common subject code keeps none and is shown by name."]));
+          + "The titles stand on a ruling of November 22, 2026, and a curator may change them. A category with no common subject code keeps none and is shown by name."]));
         wrap.appendChild(ncTable(N));
       }
     } else if (S.view === DISAGREE) {
@@ -3530,7 +3530,7 @@
           var minted = String(x.mid || "").split(" ")[0];
           return { college: x.college, slug: slug, code: x.subject, number: x.number, title: x.title, band: x.band, top: x.top, mid: x.mid,
             minted: x.mid ? minted : "", mintedName: x.mid && COMMON ? COMMON[minted] || "" : "", key: key,
-            move: mv ? { common: mv.common, commonName: COMMON ? COMMON[mv.common] || "" : "", by: mine(mv) ? "you" : mv.decidedBy || mv.by || "a person", at: day(mv.at), mine: mine(mv) } : null };
+            move: mv ? { common: mv.common, commonName: COMMON ? COMMON[mv.common] || "" : "", by: "a person",   /* never a name and never "you": the same words for every viewer */ at: day(mv.at), mine: mine(mv) } : null };
         });
       });
     });

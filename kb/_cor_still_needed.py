@@ -64,7 +64,7 @@ SYSTEM_WORDS = {"curriqunet": "CurrIQunet", "curricunet": "CurricUNET", "elumen"
 
 DERIVED = [
     {"id": "blocked", "letter": "H", "title": "Behind a sign-in, refused, or unreachable",
-     "next": "Whether to ask these colleges is Sam's call. Nobody emails them; they show as blocked.",
+     "next": "Whether to ask these colleges is the CPL curator's call. Nobody emails them; they show as blocked.",
      "defined": "The course outline census recorded a sign-in, a refusal or no answer at the college's curriculum system."},
     {"id": "on_file_no_link", "letter": "A", "title": "Course SLOs on file, registry link empty",
      "next": "Fill the registry's COR link from the host the college's own outcomes read used. The SLOs on file count; each row names the Active-program courses still without.",

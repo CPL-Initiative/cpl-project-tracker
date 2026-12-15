@@ -230,6 +230,16 @@ jobs:
             git add kb/status/commons.json
             node scripts/build_priority_items.js || { echo "::error::scripts/build_priority_items.js failed"; exit 1; }
             git add kb/status/priority_items.json
+            # No person's name in a note or attribution on a published page (S809, 2026-12-14). Never a stop: one stray
+            # note must not freeze every data refresh (Sam, 2026-12-14). --scrub rewrites a hit to its neutral form,
+            # logs each removal as a notice, and exits 0; PR CI runs the full check and fails there.
+            # Only the status files this rebuild staged are scrubbed and staged again; nothing else joins the commit.
+            staged=$(git diff --cached --name-only -- 'kb/status/*.json' 'kb/status/**/*.json')
+            if [ -n "$staged" ]; then
+              python3 tests/public_pages_no_names_test.py --scrub $staged \
+                || echo "::warning title=Names check did not run::tests/public_pages_no_names_test.py --scrub failed; the data lands as built."
+              git add $staged
+            fi
             git diff --cached --quiet
           }
           if census_busy; then exit 0; fi

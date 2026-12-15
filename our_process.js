@@ -177,7 +177,7 @@
   .op-mockcap { font-family:var(--op-mono); font-size:10.5px; color:var(--op-ink-faint); letter-spacing:.03em; margin-top:11px; text-align:center; }
 
   .op-livecta { margin-top:40px; text-align:center; }
-  /* A control is an underlined word (Sam, 2026-10-09): the filled amber button read its
+  /* A control is an underlined word (ruling, 2026-10-09): the filled amber button read its
      link color at 2.51:1 on the fill, and the pulsing dot was a glyph with its word beside it. */
   .op-livebtn { display:inline-flex; align-items:center; min-height:24px; font-family:var(--op-mono); font-size:13px; letter-spacing:.08em; text-transform:uppercase; font-weight:600; color:var(--op-teal); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
   .op-livebtn:hover { color:var(--op-ink); }
@@ -347,30 +347,30 @@
             account can reach it, so setup is mostly a matter of access.</p>
         </div>
         <div class="op-wide op-start op-reveal">
-          <h3>Start here: Sam and Malone, before anyone else</h3>
+          <h3>Start here: the project lead and the account administrator, before anyone else</h3>
           <ol class="op-steps">
-            <li><b>Make Malone an Owner on both Claude accounts</b><span>Sam does this on the MAP team account and on the Academic Affairs pilot, so either of you can change settings on either.</span></li>
+            <li><b>Make the account administrator an Owner on both Claude accounts</b><span>The project lead does this on the MAP team account and on the Academic Affairs pilot, so either of you can change settings on either.</span></li>
             <li><b>Each sign in under your own seat</b><span>Your own email on each account you will work in. The shared MAP login stays out of new sessions.</span></li>
-            <li><b>Give Malone the GitHub access he needs to manage</b><span>Owner of the CPL-Initiative organization. On CPLBrain, Sam adds him as a collaborator until the repo moves to CPL-Initiative; after the move, his organization role covers it.</span></li>
-            <li><b>Give Malone Supabase access</b><span>Sam adds him to the Supabase organization for our project, and to the division's project once it exists, so he can add the team.</span></li>
+            <li><b>Give the account administrator the GitHub access to manage</b><span>Owner of the CPL-Initiative organization. On CPLBrain, the project lead adds the administrator as a collaborator until the repo moves to CPL-Initiative; after the move, the organization role covers it.</span></li>
+            <li><b>Give the account administrator Supabase access</b><span>The project lead adds the administrator to the Supabase organization for our project, and to the division's project once it exists, so the administrator can add the team.</span></li>
             <li><b>Try a session yourselves</b><span>Attach all three repos, link GitHub, and run python3 scripts/check_hooks_live.py. It should report the context meter as yes. Then set up the accounts below.</span></li>
           </ol>
         </div>
         <div class="op-gate">
           <div class="op-lane op-plain op-reveal" data-account="map">
-            <div class="op-lanetop"><span class="op-dot"></span><h3>The MAP team account</h3><span class="op-flag">Malone</span></div>
+            <div class="op-lanetop"><span class="op-dot"></span><h3>The MAP team account</h3><span class="op-flag">Account administrator</span></div>
             <ol class="op-steps">
               <li><b>Take the Owner role</b><span>Only an Owner edits Claude Code's managed settings and cloud environments.</span></li>
               <li><b>Invite one seat per person</b><span>No shared logins, so each session can tell who wrote what.</span></li>
               <li><b>Give the GitHub team its repos</b><span>A map-team team in CPL-Initiative: write on the Project Tracker and CPLBrain, read on the Knowledge Base, whose changes go through human review.</span></li>
               <li><b>Push the standing instructions</b><span>The three-repo check goes into the managed CLAUDE.md, so every session carries it.</span></li>
-              <li><b>Set the default cloud environment</b><span>Copy Sam's setup script, which installs the context meter and the prompt guards.</span></li>
+              <li><b>Set the default cloud environment</b><span>Copy the project lead's setup script, which installs the context meter and the prompt guards.</span></li>
             </ol>
           </div>
           <div class="op-lane op-plain op-reveal" data-account="aa">
-            <div class="op-lanetop"><span class="op-dot"></span><h3>The Academic Affairs pilot</h3><span class="op-flag">Sam and Malone</span></div>
+            <div class="op-lanetop"><span class="op-dot"></span><h3>The Academic Affairs pilot</h3><span class="op-flag">Project lead and account administrator</span></div>
             <ol class="op-steps">
-              <li><b>Create the CO's GitHub organization and repo</b><span>The CO owns it; Sam and Malone stay owners so they can make changes along the way.</span></li>
+              <li><b>Create the CO's GitHub organization and repo</b><span>The CO owns it; the project lead and the account administrator stay owners so they can make changes along the way.</span></li>
               <li><b>Commit its CLAUDE.md</b><span>From the draft in CPLBrain, with each person's name and role filled in. Paste the same text into the account's managed CLAUDE.md.</span></li>
               <li><b>Give them read access to ours</b><span>The Knowledge Base is public; add the division's GitHub accounts to CPLBrain, read-only.</span></li>
               <li><b>Set up their memory table</b><span>Run the memory table script in the division's own Supabase project.</span></li>

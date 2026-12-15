@@ -499,6 +499,11 @@ jobs:
       - name: Plain words for Sam (insider terms defined or gone)
         if: matrix.shard == 3
         run: python3 tests/plain_words_for_sam_test.py
+      # No person's name in a note or attribution on a published page (Sam, 2026-12-14): PR CI fails on a hit;
+      # Refresh everything runs the same file with --scrub and never stops on one.
+      - name: Public pages carry no person's name
+        if: matrix.shard == 3
+        run: python3 tests/public_pages_no_names_test.py
       # Exhibits production, note 2 of 3 (Sam approved the filing 2026-12-04 5:03 PM PT): the common subjects load
       # writes the deltas alone, holds the six titles, skips a person's newer save, files the receipt with every
       # before-image before the write, and undoes it. Pure-stdlib python.

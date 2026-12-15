@@ -100,9 +100,9 @@ const click = (x, el) => { el.dispatchEvent(new x.w.MouseEvent("click", { bubble
   let x = load("#commons", { files: FIX });
   await x.M.boot(); await settle();
   const want = metric(x, "held");
-  const m1 = /^1 local code; a decision frees 1 course for an M-ID; Sam acted on (\d+) more, latest Dec 1, 2026, waiting to apply$/.exec(want || "");
+  const m1 = /^1 local code; a decision frees 1 course for an M-ID; acted on (\d+) more, latest Dec 1, 2026, waiting to apply$/.exec(want || "");
   const N = m1 ? Number(m1[1]) : -1;
-  check("(R1) ⭐ job 1 reads 1 code and 1 course, Sam acted on N more, latest Dec 1, 2026, waiting to apply", N >= 1 && N <= 21, want);
+  check("(R1) ⭐ job 1 reads 1 code and 1 course, Acted on N more, latest Dec 1, 2026, waiting to apply", N >= 1 && N <= 21, want);
   const R = x.w.CPL_COMMONS_RULINGS;
   check("(R1) every held entry reads waiting while no live row exists", R.list().filter((e) => e.job === "held").every((e) => e.state === "waiting") && R.list().length === RULINGS.rulings.length);
 
@@ -110,11 +110,11 @@ const click = (x, el) => { el.dispatchEvent(new x.w.MouseEvent("click", { bubble
   click(x, job(x, "held").querySelector(".cmf-job-dv"));
   await settle();
   const marks = Array.from(x.d.querySelectorAll("#cmf-bar .cmf-ruled"));
-  check("(R2) ⭐ the ruled rows in Detailed View carry Sam acted on this Dec 1, 2026, waiting for COBI to apply", marks.length === N && N >= 1 && marks.every((m) => txt(m) === "Sam acted on this Dec 1, 2026, waiting for COBI to apply."), marks.length + " " + txt(marks[0]));
+  check("(R2) ⭐ the ruled rows in Detailed View carry Acted on this Dec 1, 2026, waiting for COBI to apply", marks.length === N && N >= 1 && marks.every((m) => txt(m) === "Acted on this Dec 1, 2026, waiting for COBI to apply."), marks.length + " " + txt(marks[0]));
   check("(R2) ⭐ each marker links its source, and the link passes safeHref", marks.length && marks.every((m) => { const a = m.querySelector("a"); return a && safeHref(a.getAttribute("href")); }));
   const unruled = Array.from(x.d.querySelectorAll("#cmf-bar tbody tr[data-item]")).filter((tr) => !tr.querySelector(".cmf-ruled")).map((tr) => tr.getAttribute("data-item")).sort();
   check("(R2) the one row with no ruling is CCSF's HLTH (Berkeley City's MMDI is released by its band save since #4082)", unruled.join(",") === "HLTH", unruled.join(","));
-  /* (R8) Sam, 2026-12-02, 3:20 and 3:22 PM PT: any action reads "Sam acted on this Mon D, YYYY"; the latest shows collapsed
+  /* (R8) Sam, 2026-12-02, 3:20 and 3:22 PM PT: any action reads "Acted on this Mon D, YYYY"; the latest shows collapsed
      and the earlier ones open under it; a job he acted on gets a prompt that opens with what he did, leaves the finished
      step out and asks only for the next need, from the same pillar states as the marks. */
   {
@@ -125,7 +125,7 @@ const click = (x, el) => { el.dispatchEvent(new x.w.MouseEvent("click", { bubble
     const lead = two.firstChild;
     const more = two.querySelector("details.cmf-acted-more");
     check("(R8) ⭐ collapsed, the marker shows the latest action; Earlier actions lists the rest with their dates",
-      txt(lead) === "Sam acted on this Dec 2, 2026" && more && !more.open && txt(more.querySelector("summary")) === "Earlier actions" &&
+      txt(lead) === "Acted on this Dec 2, 2026" && more && !more.open && txt(more.querySelector("summary")) === "Earlier actions" &&
       txt(more.querySelector("li")) === "Dec 1, 2026: Approved: PHTO files under PHOT.", txt(two));
     // The base note's examples, from the one rule (jobStates).
     const cor = F.jobStates({ key: "cor", pillar: "Collect" }), pick = F.jobStates({ key: "held", pillar: "Curate" });
@@ -152,20 +152,20 @@ const click = (x, el) => { el.dispatchEvent(new x.w.MouseEvent("click", { bubble
         return ms.length === 3 && ms.every((e) => CS[k] && CS[k][e.getAttribute("data-pillar")] === e.getAttribute("data-state")); }),
       cards.map((m) => m.getAttribute("data-card-marks") + "=" + txt(m)).join(" | "));
     const acted = job(x, "held").querySelector(".cmf-job-acted");
-    check("(R8) ⭐ the held item Sam acted on carries Sam acted on this Dec 1, 2026 collapsed, earlier actions in its expander",
-      acted && /^Sam acted on this Dec 1, 2026: approved: /.test(txt(acted.querySelector(".cmf-acted-lead"))) && (!acted.querySelector("details") || !acted.querySelector("details").open), acted && txt(acted).slice(0, 200));
+    check("(R8) ⭐ the held item Acted on carries Acted on this Dec 1, 2026 collapsed, earlier actions in its expander",
+      acted && /^Acted on this Dec 1, 2026: approved: /.test(txt(acted.querySelector(".cmf-acted-lead"))) && (!acted.querySelector("details") || !acted.querySelector("details").open), acted && txt(acted).slice(0, 200));
     const li = job(x, "held");
     click(x, li.querySelector(".cmf-job-pick"));
     await settle();
     const note = txt(x.d.getElementById("cmf-note")).replace(/ COBI, lightning/, "\nCOBI, lightning");
     const raw = x.d.getElementById("cmf-note").textContent;
-    check("(R8) ⭐ a job Sam acted on gets a prompt that opens with what he did",
-      /^COBI, lightning round: job \d+ of \d+ \(held\) on CPL Commons \(Curate\)\.\nSam acted on this Dec 1, 2026: approved: [A-Z]+ at [^;]+ files under [A-Z]+/.test(raw), raw.slice(0, 300));
+    check("(R8) ⭐ a job Acted on gets a prompt that opens with what he did",
+      /^COBI, lightning round: job \d+ of \d+ \(held\) on CPL Commons \(Curate\)\.\nActed on this Dec 1, 2026: approved: [A-Z]+ at [^;]+ files under [A-Z]+/.test(raw), raw.slice(0, 300));
     check("(R8) ⭐ it leaves the finished step out and names the next one from the pillar states",
       !/I can rule on:/.test(raw) && /\nJob: .+, what is still open\.\n/.test(raw) && raw.indexOf("\nNext need: " + F.nextNeed({ key: "held", pillar: "Curate" }) + ".\n") >= 0
         && /\nNext need: Curate: needs action; Connect: waits on Curate\.\n/.test(raw), raw);
     const fresh = F.jobNote({ key: "nojob", pillar: "Collect", name: "X", metric: "1 item", counted: "c", first: "f", rule: "r", holds: "h", to: "#x" }, 1, 1);
-    check("(R8) a job Sam has not acted on keeps the full prompt", /I can rule on: r/.test(fresh) && !/Sam acted/.test(fresh), fresh);
+    check("(R8) a job Sam has not acted on keeps the full prompt", /I can rule on: r/.test(fresh) && !/Acted/.test(fresh), fresh);
   }
 
   /* (R3) the rows land: applied, no double subtraction */
@@ -173,7 +173,7 @@ const click = (x, el) => { el.dispatchEvent(new x.w.MouseEvent("click", { bubble
   await x.M.boot(); await settle();
   const L = x.w.CPL_COMMONS_RULINGS.list();
   check("(R3) ⭐ with a live row for each key, every held entry reads applied", L.filter((e) => e.job === "held").every((e) => e.state === "applied"), L.filter((e) => e.state !== "applied").map((e) => e.item_key).join(","));
-  check("(R3) ⭐ the count does not move and the tail loses waiting", metric(x, "held") === "1 local code; a decision frees 1 course for an M-ID; Sam acted on " + N + " more, latest Dec 1, 2026", metric(x, "held"));
+  check("(R3) ⭐ the count does not move and the tail loses waiting", metric(x, "held") === "1 local code; a decision frees 1 course for an M-ID; acted on " + N + " more, latest Dec 1, 2026", metric(x, "held"));
   check("(R5) a Business row is not the Accounting ruling: those entries stay waiting", L.filter((e) => e.job === "statewide").every((e) => e.state === "waiting"));
 
   /* (R4) every item ruled: the job leaves */
@@ -187,11 +187,11 @@ const click = (x, el) => { el.dispatchEvent(new x.w.MouseEvent("click", { bubble
   /* (R5) Accounting */
   const acct = x.w.CPL_COMMONS_RULINGS.at("statewide", ["ACCT"], "", "");
   check("(R5) the four Accounting codes each have a ruling", ["ACC", "ACCT", "ACCTG", "ACTG"].every((c) => x.w.CPL_COMMONS_RULINGS.at("statewide", [c], "", "").length === 1));
-  check("(R5) the Accounting marker names the save it replaces", txt(x.w.CPL_COMMONS_RULINGS.mark(acct)) === "Sam acted on this Dec 1, 2026: Accounting. Replaces the Nov 24, 2026 Business save, waiting for COBI to apply.", txt(x.w.CPL_COMMONS_RULINGS.mark(acct)));
+  check("(R5) the Accounting marker names the save it replaces", txt(x.w.CPL_COMMONS_RULINGS.mark(acct)) === "Acted on this Dec 1, 2026: Accounting. Replaces the Nov 24, 2026 Business save, waiting for COBI to apply.", txt(x.w.CPL_COMMONS_RULINGS.mark(acct)));
   x = load("#commons", { rows: liveRows(true) });
   await x.M.boot(); await settle();
   const ap = x.w.CPL_COMMONS_RULINGS.at("statewide", ["ACCT"], "", "");
-  check("(R5) once the live row reads Accounting, the marker reads applied", ap[0] && ap[0].state === "applied" && txt(x.w.CPL_COMMONS_RULINGS.mark(ap)) === "Sam acted on this Dec 1, 2026: Accounting. Replaces the Nov 24, 2026 Business save.", txt(x.w.CPL_COMMONS_RULINGS.mark(ap)));
+  check("(R5) once the live row reads Accounting, the marker reads applied", ap[0] && ap[0].state === "applied" && txt(x.w.CPL_COMMONS_RULINGS.mark(ap)) === "Acted on this Dec 1, 2026: Accounting. Replaces the Nov 24, 2026 Business save.", txt(x.w.CPL_COMMONS_RULINGS.mark(ap)));
 
   /* (R6) a failed live read */
   x = load("#commons", { restFails: true, files: FIX });

@@ -71,9 +71,12 @@ check("setup has one card of steps per account (MAP team, Academic Affairs pilot
   setup && setup.querySelector('.op-lane[data-account="map"] .op-steps')
     && setup.querySelector('.op-lane[data-account="aa"] .op-steps')
     && Array.prototype.every.call(setup.querySelectorAll(".op-lane .op-steps"), (ol) => ol.children.length >= 4));
-check("setup opens with Sam and Malone's own steps, before the account cards",
+check("setup opens with the project lead's and account administrator's own steps, before the account cards",
   setup && setup.querySelector(".op-start") && setup.querySelectorAll(".op-start .op-steps li").length >= 4
     && (setup.querySelector(".op-start").compareDocumentPosition(setup.querySelector(".op-gate")) & 4) !== 0);
+check("setup names roles, never a person (S809: no staff names on a public page)",
+  setup && /Start here: the project lead and the account administrator/.test(setup.textContent)
+    && !/\b(Sam|Malone)\b/.test(setup.textContent));
 check("setup has the first-day steps shared by both accounts",
   setup && setup.querySelectorAll(".op-firstday .op-steps li").length >= 4);
 // Setup cards carry no state: they must not borrow the gate's automatic / human-approved colors.

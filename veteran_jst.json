@@ -1,18 +1,18 @@
 {
-  "scraped_at": "2026-12-14T19:11:04.152470+00:00",
+  "scraped_at": "2026-12-15T02:01:34.935424+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
   "statewide": {
     "vets": 34565,
-    "jst": 34128,
+    "jst": 34203,
     "star_colleges": 85
   },
   "computed_star_colleges": 85,
   "colleges": {
     "Chaffey College": {
       "vets": 207,
-      "jst": 439,
+      "jst": 442,
       "star": true
     },
     "Santiago Canyon College": {
@@ -67,7 +67,7 @@
     },
     "West Los Angeles College": {
       "vets": 147,
-      "jst": 159,
+      "jst": 160,
       "star": true
     },
     "Long Beach City College": {
@@ -242,13 +242,18 @@
     },
     "Victor Valley College": {
       "vets": 74,
-      "jst": 336,
+      "jst": 337,
       "star": true
     },
     "Golden West College": {
       "vets": 227,
       "jst": 180,
       "star": true
+    },
+    "Solano Community College": {
+      "vets": 293,
+      "jst": 143,
+      "star": false
     },
     "Las Positas College": {
       "vets": 234,
@@ -259,11 +264,6 @@
       "vets": 92,
       "jst": 141,
       "star": true
-    },
-    "Solano Community College": {
-      "vets": 293,
-      "jst": 136,
-      "star": false
     },
     "Los Angeles Mission College": {
       "vets": 103,
@@ -352,7 +352,7 @@
     },
     "Porterville College": {
       "vets": 51,
-      "jst": 87,
+      "jst": 110,
       "star": true
     },
     "Lassen College": {
@@ -385,6 +385,11 @@
       "jst": 52,
       "star": true
     },
+    "Santa Monica College": {
+      "vets": 631,
+      "jst": 38,
+      "star": false
+    },
     "Copper Mountain College": {
       "vets": 83,
       "jst": 86,
@@ -392,7 +397,7 @@
     },
     "Foothill College": {
       "vets": 301,
-      "jst": 76,
+      "jst": 77,
       "star": false
     },
     "Pasadena City College": {
@@ -449,11 +454,6 @@
       "vets": 24,
       "jst": 36,
       "star": true
-    },
-    "Santa Monica College": {
-      "vets": 631,
-      "jst": 4,
-      "star": false
     },
     "Mendocino College": {
       "vets": 61,
@@ -517,7 +517,7 @@
     },
     "Cuyamaca College": {
       "vets": 144,
-      "jst": 153,
+      "jst": 158,
       "star": true
     },
     "Ohlone College": {
@@ -575,8 +575,8 @@
       "jst": 0,
       "star": false
     },
-    "Lake Tahoe Community College": {
-      "vets": 57,
+    "Palomar College": {
+      "vets": 1091,
       "jst": 0,
       "star": false
     },
@@ -585,8 +585,8 @@
       "jst": 0,
       "star": false
     },
-    "Palomar College": {
-      "vets": 1091,
+    "Lake Tahoe Community College": {
+      "vets": 57,
       "jst": 0,
       "star": false
     }
