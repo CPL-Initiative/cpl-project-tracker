@@ -188,6 +188,22 @@ def receipt_time(v):
     return "%sT%s:%s:%sZ" % m.groups() if m else v
 
 
+def left_map_counts(root):
+    """The local exhibit titles MAP no longer lists in this exact spelling, from kb/exhibit_left_map.json, beside the
+    decisions in force in kb/left_map_decisions.json (kb/_apply_left_map.py writes it nightly from kb_curation; a
+    missing file means no decision has been recorded yet). A decision from any reviewer, a person or a session cohort,
+    takes its title out of `open`. `still_used`: named on a course-credit listing or a Common CR worklist row."""
+    titles = load_json(root, "kb/exhibit_left_map.json")["titles"]
+    try:
+        decided = load_json(root, "kb/left_map_decisions.json").get("decisions") or {}
+    except FileNotFoundError:
+        decided = {}
+    open_ = [t for t in titles if t not in decided]
+    return {"titles": len(titles), "decided": len(titles) - len(open_), "open": len(open_),
+            "still_used": sum(1 for v in titles.values() if (v or {}).get("used")),
+            "open_still_used": sum(1 for t in open_ if (titles[t] or {}).get("used"))}
+
+
 def row_exhibit(root):
     # The Exhibits tab carries the reference's queue now (Sam, Open Asks Sheet 148, 2026-10-31: link-retire);
     # the counts open its routes. Titles that left MAP stay at the CER's address, which still opens, until Exhibits
@@ -201,8 +217,12 @@ def row_exhibit(root):
     creds = load_json(root, "kb/credentials.json")
     records = [r for lst in creds.values() for r in (lst if isinstance(lst, list) else [lst])]
     rec_stamped = sum(1 for r in records if r.get("reviewed_at"))
-    left = figure(lambda: sum(1 for c in load_json(root, "kb/exhibit_audit/latest.json")["title_cards"]
-                              if "unclassified_in_map" not in c["tags"] and "stale_kb_entry" in c["tags"]))
+    # The local exhibit titles MAP no longer lists in this exact spelling (kb/exhibit_left_map.json, built from the
+    # auditor's stale_kb_entry cards), counted only while no decision is saved for them (Sam, 2026-12-15: all 374 kept,
+    # "he doesn't want any of them disregarded or relabeled"). A keep stays under its canonical CER title.
+    lm = figure(lambda: left_map_counts(root))
+    left = {"n": (lm["n"] or {}).get("open") if lm["n"] is not None else None, "error": lm["error"]}
+    lmc = lm["n"] or {}
     # The auditor's own tallies, for the tab's Progress view (S436): the titles MAP carries today,
     # the ones with no identity yet, and the classifier's title confidence below 0.80 and 0.60.
     stats = figure(lambda: load_json(root, "kb/exhibit_audit/latest.json")["stats"])
@@ -285,9 +305,13 @@ def row_exhibit(root):
              "owner": CURATOR + " (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
              "recheck_on": RECHECK_DEFAULT,
              "carry": "routine", "open": tab + "/list/nosubj", "error": nosubj["error"]},
-            {"n": left["n"], "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, "
-                                      "or keep one a college may enter again",
-             "owner": CURATOR + " (retire or keep each)", "recheck_on": RECHECK_DEFAULT,
+            {"n": left["n"], "words": "local exhibit titles MAP no longer lists in this exact spelling, with no decision "
+                                      "yet%s: each stays under its canonical CER title while it waits; keep, move or "
+                                      "remove each link" % (
+                                          " (%s of them still named on a course-credit listing or a Common CR worklist "
+                                          "row)" % fmt(lmc.get("open_still_used")) if lm["n"] is not None else ""),
+             "owner": CURATOR + " (keep, move or remove each link; the local title never changes)",
+             "recheck_on": RECHECK_DEFAULT,
              "carry": "keep_call", "open": tab + "/list/left", "error": left["error"]},
             {"n": review_n,
              "words": "renamed titles on the Exhibits review list (%s brought back, %s dead ends, %s dead retires); "
@@ -317,13 +341,16 @@ def row_exhibit(root):
                   "records": len(records), "records_stamped": rec_stamped, "saved_at": saved_at, "fold_at": fold_at,
                   "map_titles": (stats["n"] or {}).get("map_titles_in_current_dataset"),
                   "unclassified": (stats["n"] or {}).get("unclassified_in_map"),
-                  "left_map": left["n"], "below_80": below_80, "below_60": below_60,
+                  "left_map": left["n"], "left_map_titles": lmc.get("titles"), "left_map_decided": lmc.get("decided"),
+                  "left_map_still_used": lmc.get("still_used"), "left_map_open_still_used": lmc.get("open_still_used"),
+                  "below_80": below_80, "below_60": below_60,
                   "no_subject": (nosubj["n"] or {}).get("no_subject") if nosubj["n"] is not None else None,
                   "review_list": review_n, "returned_unacknowledged": unack_n},
         "sources": ["kb/unified_titles.json", "kb/credentials.json", "kb/exhibit_audit/latest.json",
                     "kb/cer_procedures_out/latest.json", "kb/cer_procedures.json", "kb/cer_procedures_out/saved/",
                     "kb/unclassified_fold/*/report.json", "kb/exhibit_subject_out/worklist.json",
-                    "kb/credential_title_moves.json", "kb/returned_titles_acknowledged.json"],
+                    "kb/credential_title_moves.json", "kb/returned_titles_acknowledged.json",
+                    "kb/exhibit_left_map.json", "kb/left_map_decisions.json"],
     }
 
 

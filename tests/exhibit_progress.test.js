@@ -98,7 +98,7 @@ async function setup(opts) {
     txt(doc.querySelector(".prh-pg-step.prh-pg-here h4")) === "Every MAP title classified");
   const cards = Array.from(doc.querySelectorAll(".prh-pg-part h4")).map(txt);
   check("cards: eight, in order", cards.join(" | ") ===
-    "The titles from MAP | The nightly procedures | Held for a person | Issuers | Merges to confirm | Review stamps | The classifier's confidence | Titles that have left MAP");
+    "The titles from MAP | The nightly procedures | Held for a person | Issuers | Merges to confirm | Review stamps | The classifier's confidence | Local exhibit titles MAP no longer lists in this exact spelling");
   const held = Array.from(doc.querySelectorAll(".prh-pg-part")).filter((c) => txt(c.querySelector("h4")) === "Held for a person")[0];
   check("held card: the reasons are counted, the fold's conflict apart",
     /3 titles held last night \(the classifier is unsure 2, a merge would join two issuers 1\); 1 saved assignment/.test(txt(held)));

@@ -4108,7 +4108,7 @@
     ["waiting", "Combinations waiting for the apply"],
     ["statewide", "Based on statewide"],
     ["local", "Local only"],
-    ["left", "A title that has left MAP"],
+    ["left", "A local exhibit title MAP no longer lists in this exact spelling"],
     ["cplai", "CPL-AI recommendations"]
   ];
   /* Outcomes match (Sam, 2026-11-01: "yes to SLO hints and the nightly harvest"): the credentials whose articulated
@@ -5253,9 +5253,9 @@
     if (!LEFT.by) return el("p", { cls: "exh-muted exh-small", role: "status", text: "Reading the auditor's titles for this filter…" });
     var names = Object.keys(LEFT.by), n = names.reduce(function (t, k) { return t + LEFT.by[k].length; }, 0);
     var box = el("div", { cls: "exh-left-sum", "data-left-summary": "" });
-    box.appendChild(el("p", { cls: "exh-muted exh-small", "data-left-count": String(n), text: fmt(n) + (n === 1 ? " old local title no MAP exhibit uses any more sits" : " old local titles no MAP exhibit uses any more sit") +
-      " in the reference, under " + fmt(names.length) + (names.length === 1 ? " canonical title" : " canonical titles") + " below. Nothing breaks while they stay. " +
-      "Open one to keep each old title under its canonical title, move it to another, or remove it from that title. The local title itself never changes." }));
+    box.appendChild(el("p", { cls: "exh-muted exh-small", "data-left-count": String(n), text: fmt(n) + (n === 1 ? " local exhibit title MAP no longer lists in this exact spelling has" : " local exhibit titles MAP no longer lists in this exact spelling have") +
+      " no decision yet. Each stays under its canonical CER title while it waits; " + fmt(names.length) + (names.length === 1 ? " canonical CER title is" : " canonical CER titles are") + " below. " +
+      "Open one to keep each local title under its canonical CER title, move its link to another, or remove its link. The local title itself never changes." }));
     if (LEFT.decErr) box.appendChild(el("p", { cls: "exh-empty", role: "alert", text: "The decisions saved today could not be read (" + LEFT.decErr + "), so a title decided today may still show." }));
     if (LEFT.map) {
       var open = leftOpen(), info = function (c) { return leftInfo(c.raw) || {}; };
@@ -5410,10 +5410,10 @@
       + ". This title stays its own credential, adopted on its own." }));
     var gone = listLeft(r);
     if (gone.length) {
-      out.push(h.heading(gone.length === 1 ? "A title that has left MAP" : "Titles that have left MAP"));
-      out.push(el2("p", { cls: "exh-muted exh-small", text: "The reference still keeps " + (gone.length === 1 ? "this old local title" : "these old local titles") +
-        " under this canonical title, and no MAP exhibit uses " + (gone.length === 1 ? "it" : "them") + " any more. Nothing breaks while " + (gone.length === 1 ? "it stays" : "they stay") +
-        ". For each, keep it under this title, move it to another, or remove it from this title. The local title itself never changes." }));
+      out.push(h.heading(gone.length === 1 ? "A local exhibit title MAP no longer lists in this exact spelling" : "Local exhibit titles MAP no longer lists in this exact spelling"));
+      out.push(el2("p", { cls: "exh-muted exh-small", text: (gone.length === 1 ? "This local exhibit title stays" : "These local exhibit titles stay") +
+        " under this canonical CER title, with no decision yet. Nothing breaks while " + (gone.length === 1 ? "it waits" : "they wait") +
+        ". For each, keep it under this canonical CER title, move its link to another, or remove its link. The local title itself never changes." }));
       out.push(el2("ul", { cls: "exh-pn-left" }, gone.map(function (t) { return leftRow(t, r.ut, r); })));
       if (LEFT.note) out.push(el2("p", { cls: "exh-small", role: "status", text: LEFT.note }));
     }
@@ -6067,8 +6067,8 @@
         ] };
     }
     if (lens === "later") {
-      return { lead: "What waits by choice. Titles that have left MAP keep their links, so a title that comes back finds its history.",
-        entries: [queueListEntry(lc, "left", "titles that have left MAP.", "Open them")],
+      return { lead: "What waits by choice. Local exhibit titles MAP no longer lists in this exact spelling stay under their canonical CER title, so a title that comes back finds its history.",
+        entries: [queueListEntry(lc, "left", "canonical CER titles with a local exhibit title MAP no longer lists in this exact spelling and no decision yet.", "Open them")],
         after: [el("p", { cls: "exh-small exh-muted", text: "Park is not yet a lasting status: Skip in Another look sets a card aside for this visit only, and the card returns on the next one." })] };
     }
     var visit = state.sw.history.length;
