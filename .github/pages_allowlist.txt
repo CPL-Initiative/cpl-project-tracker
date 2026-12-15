@@ -96,6 +96,9 @@ withhold kb/*_fold
 withhold kb/*_out
 # The #4519 retire receipt (removed title entries and repointed listing rows); kb/retired_titles.py reads it, no page does.
 withhold kb/stale_title_retires
+# The local exhibit titles with spacing to correct in MAP (S815), written nightly by kb/_exhibit_title_spacing.py for the
+# team; no page fetches it (the Exhibits List finds the same faults in the reference's own local titles).
+withhold kb/exhibit_title_spacing.json
 # The story logo sources (S803); scripts/story_logos_file.py reads them, no page does.
 withhold kb/stories
 withhold kb/subj4_*

@@ -3401,6 +3401,14 @@ jobs:
       - name: Leftover-title decisions (kb/_build_left_map.py, kb/_apply_left_map.py)
         if: matrix.shard == 3
         run: python3 tests/left_map_build_test.py
+      # The local exhibit titles with spacing to correct in MAP (S815): each fault kind, the raw spelling kept, the nine
+      # trailing-space keys, the committed file current; and spacing alone never tags a title stale_kb_entry.
+      - name: Local exhibit titles with spacing to correct in MAP (S815)
+        if: matrix.shard == 3
+        run: python3 tests/exhibit_title_spacing_test.py
+      - name: Spacing alone never makes an exhibit title stale (S815)
+        if: matrix.shard == 3
+        run: python3 tests/audit_exhibits_spacing_test.py
       # The 410 retires and 32 folds Sam approved on #4519 (kb/_retire_stale_titles_4519.py), and the fold's guard
       # that keeps a retired title out of kb/unified_titles.json (kb/retired_titles.py).
       - name: Retired old exhibit titles stay retired (#4519)

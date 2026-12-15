@@ -4109,7 +4109,8 @@
     ["statewide", "Based on statewide"],
     ["local", "Local only"],
     ["left", "A title that has left MAP"],
-    ["cplai", "CPL-AI recommendations"]
+    ["cplai", "CPL-AI recommendations"],
+    ["spacing", "A local title with spacing to correct in MAP"]
   ];
   /* Outcomes match (Sam, 2026-11-01: "yes to SLO hints and the nightly harvest"): the credentials whose articulated
      courses' SLOs match a row's at cosine 0.5 or more through distinct courses, from kb/exhibit_slo_neighbors.json
@@ -4123,6 +4124,57 @@
      the colleges holding a Strong evidence course, and opens it in the CPL-AI recommendations view. Read once a page load:
      the snapshot is frozen. A related join says so; it is a lead, never the credential's own. */
   var CPLAI_JOIN_URL = "kb/cpl_ai/exhibit_join.json";
+  /* Spacing to correct in MAP (Sam, 2026-12-15: "flag the leading and trailing stuff so i can correct on map"). A local
+     title a college typed with a tab, a line break, a non-breaking space, a space at either end, two spaces in a row or
+     a space after an opening bracket carries a flag in words naming the fault. The local title is never edited here
+     (r-local-exhibit-title-vs-canonical-cer-title-sam-2026-12-15): the flag says what to correct in MAP. The browser port
+     of kb/_exhibit_title_spacing.py (spacing_kinds, normalize_title), read off the reference's own local titles, so no
+     file is fetched; tests/exhibits_list_spacing.test.js fails when the two disagree on kb/exhibit_title_spacing.json. */
+  var SPACING_KINDS = ["tab", "line_break", "nonbreaking_space", "leading", "trailing", "doubled", "after_bracket"];
+  var SP_LINE = /[\n\r\v\f\u2028\u2029\u0085]/;
+  function spacingFaults(t) {
+    t = String(t || "");
+    var f = {};
+    if (t.indexOf("\t") >= 0) f.tab = 1;
+    if (SP_LINE.test(t)) f.line_break = 1;
+    for (var i = 0; i < t.length; i++) { var ch = t.charAt(i); if (/\s/.test(ch) && ch !== " " && ch !== "\t" && !SP_LINE.test(ch)) { f.nonbreaking_space = 1; break; } }
+    if (/^\s/.test(t)) f.leading = 1;
+    if (/\s$/.test(t)) f.trailing = 1;
+    if (/\S\s{2,}(?=\S)/.test(t)) f.doubled = 1;
+    if (/[(\[{]\s/.test(t)) f.after_bracket = 1;
+    return SPACING_KINDS.filter(function (k) { return f[k]; });
+  }
+  function spacingNormalize(t) { return String(t || "").replace(/\s+/g, " ").trim().replace(/([(\[{]) /g, "$1"); }
+  /* The words before a position: its last two words, so "ADJU 222<tab>Profiling" reads "after ADJU 222". */
+  function spAfter(t, at) {
+    var w = t.slice(0, at).trim().split(/\s+/).filter(Boolean).slice(-2).join(" ");
+    return w ? " after " + w : " at the start";
+  }
+  function spPlace(t, re, one) {
+    var g = new RegExp(re.source, "g"), m, at = [];
+    while ((m = g.exec(t))) { at.push(m.index); if (!m[0].length) g.lastIndex++; }
+    if (!at.length) return one;
+    return one + spAfter(t, at[0]) + (at.length > 1 ? " and " + (at.length - 1) + " more" : "");
+  }
+  function spacingWords(t) {
+    t = String(t || "");
+    var parts = spacingFaults(t).map(function (k) {
+      if (k === "tab") return spPlace(t, /\t/, "a tab");
+      if (k === "line_break") return spPlace(t, SP_LINE, "a line break");
+      if (k === "nonbreaking_space") return spPlace(t, /[^\S \t\n\r\v\f\u2028\u2029\u0085]/, "a non-breaking space");
+      if (k === "leading") return "a space at the start";
+      if (k === "trailing") return "a space at the end";
+      if (k === "doubled") return spPlace(t.trim(), /\s{2,}/, "two spaces in a row");
+      return "a space after an opening bracket";
+    });
+    return parts.length ? "Spacing to correct in MAP: " + parts.join("; ") : "";
+  }
+  function listSpacing(r) { return (r.raw_variants || []).map(function (v) { return v.r; }).filter(function (x) { return x && spacingFaults(x).length; }); }
+  /* A local title as the college typed it, untouched, and its flag beside it. */
+  function spacingItem(t) {
+    var w = spacingWords(t);
+    return [el("span", { cls: "exh-sp-raw", text: t })].concat(w ? [". ", el("span", { cls: "exh-sp-flag", "data-spacing": spacingFaults(t).join(" "), text: w })] : []);
+  }
   var CPJ = { data: null, error: null, loading: null };
   function listCplAiLoad() {
     if (CPJ.data || CPJ.loading) return CPJ.loading || Promise.resolve(CPJ.data);
@@ -4795,7 +4847,11 @@
     var ad = credAdopt(r) || {};
     if (name === "Title") {
       line("Local titles in MAP, as colleges typed them:");
-      list((r.raw_variants || []).map(function (v) { return v.r + (v.c != null ? " (title " + Math.round(v.c * 100) + "%)" : "") + (v.q ? ", " + String(v.q).replace(/_/g, " ") : ""); }));
+      list((r.raw_variants || []).map(function (v) {
+        var w = spacingWords(v.r);
+        return [el("span", { cls: "exh-sp-raw", text: v.r }), (v.c != null ? " (title " + Math.round(v.c * 100) + "%)" : "") + (v.q ? ", " + String(v.q).replace(/_/g, " ") : "")]
+          .concat(w ? [". ", el("span", { cls: "exh-sp-flag", "data-spacing": spacingFaults(v.r).join(" "), text: w })] : []);
+      }));
       var cl = listCertLink(r);
       if (cl && (cl.certs.length || (cl.unresolved || []).length)) {
         line(cl.relation === "aligned" ? "Aligned to this test: the college issues the course, and ASE issues only the test."
@@ -4933,6 +4989,7 @@
         if (L.f === "local" && listBasis(r) !== "Local") return false;
         if (L.f === "left" && !listLeft(r).length) return false;
         if (L.f === "cplai" && !listCplAi(r).length) return false;
+        if (L.f === "spacing" && !listSpacing(r).length) return false;
         if (L.cert && listCerts(r).indexOf(L.cert) === -1) return false;
         if (L.fam && !(famOf(r.ut) && famOf(r.ut).name === L.fam)) return false;
         return true;
@@ -5001,6 +5058,7 @@
               + fmt(sc.colleges) + (sc.colleges === 1 ? " college" : " colleges") + " so far, reaching " + fmt(sc.credentials_reached)
               + " credentials. A hint, never a decision: select a row and Move it if the match is right." }));
         }
+        if (L.f === "spacing") wrap.appendChild(listSpacingNote());
         if (L.fam) wrap.appendChild(el("p", { cls: "exh-note", id: "exh-l-famline" }, ["Showing the family " + famWords(L.fam)
           + ". Each title stays its own credential, adopted on its own. ", word("Clear", function () { L.fam = null; L.limit = LIST_LIMIT; render(); })]));
         if (L.cert) wrap.appendChild(el("p", { cls: "exh-note", id: "exh-l-certline" }, ["Showing every exhibit that holds or is aligned to "
@@ -5027,6 +5085,9 @@
           + om.slice(0, SLO_SHOW).map(listOutcomeLabel).join("; ") + (om.length > SLO_SHOW ? "; " + (om.length - SLO_SHOW) + " more" : "") }));
         var cai = listCplAiLine(r);
         if (cai) out.push(cai);
+        var sp = listSpacing(r);
+        if (sp.length) out.push(el("span", { cls: "exh-l-sub exh-l-spc", "data-spacing-row": String(sp.length), text: spacingWords(sp[0])
+          + (sp.length > 1 ? "; " + (sp.length - 1) + (sp.length === 2 ? " more local title" : " more local titles") + " to correct" : "") }));
         return out;
       },
       drawer: listDrawerFill,
@@ -5424,6 +5485,14 @@
         return el2("li", null, [word(c.title, function () { openCplAi(c.code); }, { "aria-label": "Open " + c.title + " in the CPL-AI recommendations" }),
           (c.kind === "related" ? " (a related certification)" : "") + ": " + fmt(c.pairs) + " pairs, " + fmt(c.strong) + " with Strong evidence; "
           + fmt(c.strong_colleges) + (c.strong_colleges === 1 ? " college holds" : " colleges hold") + " a Strong evidence course."]);
+      })));
+    }
+    var spl = listSpacing(r);
+    if (spl.length) {
+      out.push(h.heading(spl.length === 1 ? "A local title with spacing to correct in MAP" : "Local titles with spacing to correct in MAP"));
+      out.push(el2("p", { cls: "exh-muted exh-small", text: "The college corrects the spelling in MAP; COBI never edits a local title, and the next data pull brings the corrected one here." }));
+      out.push(el2("ul", { cls: "exh-pn-ul exh-pn-sp" }, spl.map(function (t) {
+        return el2("li", null, spacingItem(t).concat([" Once corrected it reads “" + spacingNormalize(t) + "”."]));
       })));
     }
     var members = ad && Array.isArray(ad.x) ? ad.x.map(function (x) { return { id: x[0], title: x[1], units: x[2] }; }) : [];
@@ -6286,9 +6355,26 @@
           el("tbody", null, rows)])])]);
   }
 
+  /* Every local title with spacing to correct in MAP, together, under the filter that counts its canonical CER titles. */
+  function listSpacingNote() {
+    var rows = (state.cs.rows || []).filter(function (r) { return listSpacing(r).length; });
+    var items = [];
+    rows.forEach(function (r) { listSpacing(r).forEach(function (t) { items.push({ t: t, ut: listTitle(r) }); }); });
+    items.sort(function (a, b) { return a.t < b.t ? -1 : a.t > b.t ? 1 : 0; });
+    var n = items.length;
+    var box = el("div", { cls: "exh-note exh-l-spnote", id: "exh-l-spline", "data-spacing-count": String(n) });
+    box.appendChild(el("p", { text: fmt(n) + (n === 1 ? " local title carries" : " local titles carry") + " spacing to correct in MAP, under "
+      + fmt(rows.length) + (rows.length === 1 ? " canonical CER title" : " canonical CER titles") + " below. Each is corrected in MAP; COBI never edits a local title." }));
+    box.appendChild(el("details", { cls: "exh-l-rxmore" }, [el("summary", { text: "All " + fmt(n) + (n === 1 ? " local title" : " local titles") + ", A to Z" }),
+      el("ul", { cls: "exh-pn-ul exh-pn-sp" }, items.map(function (x) { return el("li", null, spacingItem(x.t).concat([" Under " + x.ut + "."])); }))]));
+    return box;
+  }
+
   /* ── the look: First Light tokens only ── */
   var CSS = [
     ".exh-wrap { display:grid; gap:16px; min-width:0; }",
+    ".exh-sp-raw { white-space:pre-wrap; overflow-wrap:anywhere; color:var(--text-strong); }",
+    ".exh-sp-flag, .exh-l-spc { color:var(--text-strong); font-weight:600; }",
     ".exh-ss-pickrow { display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; min-width:0; margin:4px 0; }",
     ".exh-ss-pickrow select, .exh-ss-pickrow input { min-height:28px; max-width:100%; min-width:0; font:inherit; }",
     ".exh-ss-pickrow input { width:16ch; }",
@@ -6681,6 +6767,7 @@
     loadRules: loadRules, _requestRows: requestRows, _requestState: requestState, _sendRequest: sendRequest,
     _switchRequest: switchRequest, _dryRunLines: dryRunLines, _listCsv: listCsv, _listRows: listRows,
     _progressSpec: progressSpec, _credCounts: credCounts, loadCommons: loadCommons,
+    _spacingFaults: spacingFaults, _spacingNormalize: spacingNormalize, _spacingWords: spacingWords,
     _listCplAi: listCplAi, _listCplAiLoad: listCplAiLoad, _possibleDuplicate: possibleDuplicate, _cardBasis: cardBasis,
     loadRelated: loadRelated, _relatedFor: relatedFor, _relAligned: relAligned, _relWhyNot: relWhyNot, _POPULAR_MIN: POPULAR_MIN,
     _STATEWIDE_LEAD: STATEWIDE_LEAD, _REL_STOP: REL_STOP, _LOCAL_ISSUER: LOCAL_ISSUER, _relInUse: relInUse, _levelKey: levelKey, _aseOf: aseOf, _renamePlan: renamePlan, _renameRows: renameRows, _nameSourceLine: nameSourceLine, _nameSourceLevel: nameSourceLevel, _seriesLine: seriesLine,
