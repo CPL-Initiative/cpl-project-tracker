@@ -250,6 +250,7 @@
     "first_light_tab.test.js": 59,
     "funding_explainer_defaults.test.js": 18,
     "funding_model_page.test.js": 86,
+    "funding_nc_p2_how_to_meet.test.js": 15,
     "funding_one_text_update_plan.test.js": 35,
     "governance.test.js": 91,
     "governance_docs_panel.test.js": 39,

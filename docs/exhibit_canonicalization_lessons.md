@@ -1230,3 +1230,14 @@ no-subject worklist at 0), which is still to be read.
   errors in the local titles (379 tabs at Modesto Junior College, 34 doubled spaces, 4 after an opening bracket, the 9
   trailing). Sam: *"flag the leading and trailing stuff so i can correct on map"*: the fix is a flag he acts on in MAP,
   never an edit on our side, and the auditor compares stripped to stripped.
+
+## S815 SkyRedshank (2026-12-15): a merged load is not a loaded one, and spacing is flagged, never fixed
+
+- #4848 merged and the runner refused the whole insert: `kb_curation.reviewer_label` is a generated column (`428C9`).
+  One transaction, so nothing was written; a live read showed 0 `_LEFT_MAP::` rows. #4858 drops the column. Before
+  writing an insert, read the table's columns for `is_generated`; a dry run on a branch cannot catch it, since the
+  runner applies only from `main`.
+- #4854 made the spacing flag durable: a generator reads raw titles before any stripping, the Exhibits List names the
+  fault in words, and the auditor compares stripped to stripped. The correction happens in MAP (Pedro, per Sam), and
+  the flag's count falling after a data pull is the check. A new daily build step raises the step-block count in
+  `tests/apply_concurrency_test.py`.

@@ -114,6 +114,12 @@ function tableStub(opts) {
 // its title. recordTexts reads each college's catalog-record rows as the old selector's options read
 // ("<college> — <title>", and " (not yet confirmed)" for a Beta draft).
 const DRIVE = require("./cpl_pathways_drive.js");
+// The number a List chip shows ("CPL here (5,499)"), read from the chip's own words; null when no chip carries one.
+function chipN(root, label) {
+  const hit = [...root.querySelectorAll("#cplpwl-filters button, #cplpwl-filters span")].map((n) => n.textContent)
+    .map((t) => new RegExp("^" + label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + " \\(([\\d,]+)\\)$").exec(t)).find(Boolean);
+  return hit ? Number(hit[1].replace(/,/g, "")) : null;
+}
 const COLLEGES = () => [...new Set(FILE.map((p) => p.college).concat([T1.college, T2.college]))];
 function recordTexts(w, root, colleges) {
   const out = [];
@@ -486,6 +492,13 @@ function pickRecord(w, root, title) {
     check("(l) after the table answers, the card shows the table's count", cardN() === String(rows.length + maps.length), cardN());
     check("(l) and the Reading line is gone", !/Reading Cerritos College's programs/.test(root.textContent));
     check("(l) the List holds the table's programs", DRIVE.listTitles(root).indexOf("Cerritos Table Program 11") >= 0, DRIVE.listTitles(root).length);
+    // S816: the table's programs carry no counts row here; once the reads have finished the figure is a number,
+    // the chip's, with the line that says so, never "Reading" for good.
+    await settle(12);
+    const hereL = (root.querySelector('.cplpw-card[data-filter="here"] .cplpw-card-n') || {}).textContent;
+    check("(l) once the reads have finished, the CPL here figure is its chip's number, not Reading", hereL === String(chipN(root, "CPL here")) && hereL !== "Reading", [hereL, chipN(root, "CPL here")]);
+    check("(l) and the card says how many programs are not counted yet", /^\d+ programs? not counted yet$/.test((root.querySelector('.cplpw-card[data-filter="here"] .cplpw-card-x') || {}).textContent || ""),
+      (root.querySelector('.cplpw-card[data-filter="here"] .cplpw-card-x') || {}).textContent);
   }
 
   // ── (m) the list before its counts (#4391: the counts pages held the list about 12 seconds) ──
@@ -521,6 +534,110 @@ function pickRecord(w, root, title) {
     countsHold.forEach((go) => go());
     await settle(12);
     check("(m) the counts fill the figure when they land", here() === "2", here());
+    check("(m) the card and the List's chip show the same number", chipN(root, "CPL here") === 2 && here() === String(chipN(root, "CPL here")), chipN(root, "CPL here"));
+    check("(m) every program is counted, so no card carries a not-counted line", !root.querySelector(".cplpw-card-x"));
+  }
+
+  // ── (m2) a program with no counts row never holds a card on "Reading" (Sam, 2026-12-15: the statewide cards said
+  //    "Reading" forever beside chips that held real totals). Statewide never reads a college's own records, so the
+  //    figure resolves when the counts read finishes, and a line says how many programs have no counts yet. ──
+  const json = (body) => ({ ok: true, status: 200, json: () => Promise.resolve(body) });
+  const cardFig = (root, f) => (root.querySelector('.cplpw-card[data-filter="' + f + '"] .cplpw-card-n') || {}).textContent;
+  const cardLine = (root, f) => (root.querySelector('.cplpw-card[data-filter="' + f + '"] .cplpw-card-x') || {}).textContent;
+  const THREE = ["here", "adopt", "consider"];
+  // counts(r): the counts object for a row, null for a row whose counts are null, undefined for no row at all.
+  function countsStub(idx, counts, o) {
+    const hold = (o && o.hold) || null;
+    let n = 0;
+    const f = function (url, init) {
+      if (/program_source_registry/.test(url)) return Promise.resolve(json([]));
+      if (!/program_requirement_records/.test(url)) return Promise.resolve(json([]));
+      const sel = new URLSearchParams(url.split("?")[1]).get("select") || "";
+      if (/counts:display->counts/.test(sel) && !/loaded_at/.test(sel)) {
+        const page = n++;
+        if (o && o.fail && o.fail(page)) return Promise.reject(new Error("boom"));
+        const body = idx.filter((r) => !(o && o.only) || o.only(r, page)).filter((r) => counts(r) !== undefined)
+          .map((r) => ({ college: r.college, control_number: r.control_number, counts: counts(r) }));
+        return hold ? new Promise((res) => hold.push(() => res(json(body)))) : Promise.resolve(json(body));
+      }
+      if (/college=eq\./.test(url)) return Promise.resolve(json([]));
+      // The list, a page at a time by its Range, as the table answers it.
+      const m = /^(\d+)-(\d+)$/.exec((init && init.headers && init.headers.Range) || "");
+      return Promise.resolve(json(m ? idx.slice(+m[1], +m[2] + 1) : idx));
+    };
+    f.pages = () => n;
+    return f;
+  }
+  const prog = (college, n, title) => ({ college, control_number: String(n), program_title: title, award: "Associate in Science", checked: true });
+  {
+    const idx = [prog("Chaffey College", 92001, "Has CPL"), prog("Chaffey College", 92002, "Has none"), prog("Chaffey College", 92003, "No counts row"),
+      prog("Norco College", 92004, "Null counts"), prog("Norco College", 92005, "Has CPL too")];
+    const counts = (r) => r.control_number === "92003" ? undefined : r.control_number === "92004" ? null
+      : { courses: 4, here: r.control_number === "92002" ? 0 : 2, adopt: r.control_number === "92001" ? 1 : 0, consider: 0 };
+    const hold = [];
+    const w = freshWindow(countsStub(idx, counts, { hold }));
+    w.CPL_PATHWAYS_TAB.activate();
+    await settle(12);
+    const root = w.document.getElementById("cpl-pathways-root");
+    const T = w.CPL_PATHWAYS_TAB._roepTable;
+    check("(m2) statewide, while the counts are in flight, the three cards say Reading", hold.length >= 1 && T.counted === false && THREE.every((f) => cardFig(root, f) === "Reading"), THREE.map((f) => cardFig(root, f)));
+    check("(m2) and no card carries a not-counted line yet", !root.querySelector(".cplpw-card-x"));
+    hold.forEach((go) => go());
+    await settle(12);
+    check("(m2) the read finished and did not fail", T.counted === true && T.countsFailed === false, [T.counted, T.countsFailed]);
+    check("(m2) ⭐ statewide, two programs without counts no longer hold the cards on Reading", THREE.every((f) => cardFig(root, f) !== "Reading" && cardFig(root, f) !== "TBA"), THREE.map((f) => cardFig(root, f)));
+    check("(m2) ⭐ each card shows its chip's number", cardFig(root, "here") === "2" && chipN(root, "CPL here") === 2 && cardFig(root, "adopt") === "1" && chipN(root, "Could adopt") === 1
+      && cardFig(root, "consider") === "0" && chipN(root, "For consideration") === 0, THREE.map((f) => cardFig(root, f)));
+    check("(m2) ⭐ each of the three cards says how many programs are not counted yet", THREE.every((f) => cardLine(root, f) === "2 programs not counted yet"), THREE.map((f) => cardLine(root, f)));
+    check("(m2) the Pathways and Credentials cards carry no such line", !root.querySelector('.cplpw-card[data-filter=""] .cplpw-card-x') && !root.querySelector('.cplpw-card[data-filter="creds"] .cplpw-card-x'));
+    // One college: its own records answer empty here, so its figures come from the same counts.
+    DRIVE.chooseCollege(w, root, "Chaffey College");
+    await settle(12);
+    check("(m2) ⭐ one college: the card shows the number, equal to its chip, and the line counts that college's programs",
+      cardFig(root, "here") === "1" && chipN(root, "CPL here") === 1 && cardLine(root, "here") === "1 program not counted yet", [cardFig(root, "here"), chipN(root, "CPL here"), cardLine(root, "here")]);
+  }
+  // One college while the counts are in flight: Reading, then the number.
+  {
+    const idx = [prog("Chaffey College", 93001, "Has CPL"), prog("Chaffey College", 93002, "No counts row")];
+    const hold = [];
+    const w = freshWindow(countsStub(idx, (r) => r.control_number === "93002" ? undefined : { courses: 3, here: 1, adopt: 0, consider: 2 }, { hold }));
+    w.CPL_PATHWAYS_TAB.activate();
+    await settle(12);
+    const root = w.document.getElementById("cpl-pathways-root");
+    DRIVE.chooseCollege(w, root, "Chaffey College");
+    await settle(12);
+    check("(m2) one college, counts in flight: Reading", cardFig(root, "here") === "Reading" && !root.querySelector(".cplpw-card-x"), cardFig(root, "here"));
+    hold.forEach((go) => go());
+    await settle(12);
+    check("(m2) one college, counts landed: the number, its chip and the line", cardFig(root, "here") === "1" && chipN(root, "CPL here") === 1 && cardFig(root, "consider") === "1"
+      && cardLine(root, "here") === "1 program not counted yet", [cardFig(root, "here"), cardFig(root, "consider"), cardLine(root, "here")]);
+  }
+  // The counts read itself failed: TBA, never Reading forever and never a zero.
+  {
+    const idx = [prog("Chaffey College", 94001, "A"), prog("Norco College", 94002, "B")];
+    const w = freshWindow(countsStub(idx, () => ({ courses: 1, here: 1, adopt: 0, consider: 0 }), { fail: () => true }));
+    w.CPL_PATHWAYS_TAB.activate();
+    await settle(12);
+    const root = w.document.getElementById("cpl-pathways-root");
+    const T = w.CPL_PATHWAYS_TAB._roepTable;
+    check("(m2) a failed counts read is finished and marked failed", T.counted === true && T.countsFailed === true, [T.counted, T.countsFailed]);
+    check("(m2) ⭐ a failed counts read shows TBA on the three cards, with no not-counted line", THREE.every((f) => cardFig(root, f) === "TBA") && !root.querySelector(".cplpw-card-x"), THREE.map((f) => cardFig(root, f)));
+    check("(m2) the Pathways card still counts the list", cardFig(root, "") === "2", cardFig(root, ""));
+  }
+  // One counts page of two fails: the read did not fail, so the number shows and the line counts that page's programs.
+  {
+    const idx = [];
+    for (let i = 0; i < 520; i++) idx.push(prog(i < 260 ? "Chaffey College" : "Norco College", 95000 + i, "Paged Program " + i));
+    const first = {}; idx.slice(0, 500).forEach((r) => { first[r.control_number] = true; });
+    const stub = countsStub(idx, () => ({ courses: 2, here: 1, adopt: 0, consider: 0 }), { fail: (page) => page === 1, only: (r) => first[r.control_number] });
+    const w = freshWindow(stub);
+    w.CPL_PATHWAYS_TAB.activate();
+    await settle(40);
+    const root = w.document.getElementById("cpl-pathways-root");
+    const T = w.CPL_PATHWAYS_TAB._roepTable;
+    check("(m2) two counts pages were read and one failed, which is not a failed read", stub.pages() === 2 && T.counted === true && T.countsFailed === false, [stub.pages(), T.counted, T.countsFailed]);
+    check("(m2) ⭐ the card shows the programs counted, equal to its chip, and the line names the rest",
+      cardFig(root, "here") === "500" && chipN(root, "CPL here") === 500 && cardLine(root, "here") === "20 programs not counted yet", [cardFig(root, "here"), chipN(root, "CPL here"), cardLine(root, "here")]);
   }
 
   let failed = 0;

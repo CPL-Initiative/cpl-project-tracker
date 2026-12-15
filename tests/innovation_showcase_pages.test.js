@@ -79,11 +79,17 @@ check("(3) the closing slide starts inert and aria-hidden", cta.hasAttribute("in
 const ctaPick = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts/innovation_showcase/stories.json"), "utf8")).find((p) => p.cta);
 const ctaImg = cta.querySelector(".ctaface img");
 // The face comes from the story the CPL Story manager marks (cta in stories.json), never from the template (S808).
+// The guard is on the template (its closing figure holds the placeholder and no story's photo), not on a name: on
+// 2026-12-15 a save in the manager marked Valencia's story, and a check that the page never says "valencia" turned
+// main red on a choice a person made (S816).
+const TEMPLATE_FACE = (fs.readFileSync(path.join(ROOT, "scripts/innovation_showcase/stories_template.html"), "utf8")
+  .match(/class="ctaface"[^>]*>([\s\S]*?)<\/figure>/) || [])[1];
+const TEMPLATE_FACE_IS_A_PLACEHOLDER = typeof TEMPLATE_FACE === "string" && /__CTAFACE__/.test(TEMPLATE_FACE) && !/photos\/|<img/i.test(TEMPLATE_FACE);
 check("(3) the closing slide: the marked story's photo, the headline, Ask Sierra and creditforbeingyou.org in a new tab",
   !!ctaPick && ctaImg.getAttribute("src") === "photos/" + ctaPick.k + ".jpg" &&
   fs.existsSync(path.join(ROOT, "library/my-cpl-story", ctaImg.getAttribute("src"))) &&
   ctaImg.getAttribute("alt") === ctaPick.name + ", " + ctaPick.college &&
-  !/__CTAFACE__|valencia/i.test(cta.outerHTML) &&
+  !/__CTAFACE__/.test(cta.outerHTML) && TEMPLATE_FACE_IS_A_PLACEHOLDER &&
   cta.querySelector("h2").textContent === "Your CPL story starts here" &&
   /\/sierra\/$/.test(cta.querySelector("a.askchip").href) &&
   cta.querySelector("a.cfby").getAttribute("target") === "_blank");

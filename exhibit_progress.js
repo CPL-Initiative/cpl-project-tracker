@@ -94,7 +94,7 @@
       } },
     { id: "matches", title: "The reference matches MAP", needs: ["facts"],
       fact: function (x) { return plural(x.leftMap, "local exhibit title MAP no longer lists in this exact spelling waits", "local exhibit titles MAP no longer lists in this exact spelling wait") + " on a decision"; },
-      left: function (x) { return [[x.leftMap, "local exhibit title to keep, move or remove", "local exhibit titles to keep, move or remove", TO.all]]; } },
+      left: function (x) { return [[x.leftMap, "local exhibit title whose link to keep, move or remove", "local exhibit titles whose links to keep, move or remove", TO.all]]; } },
     { id: "stamped", title: "Every title stamped", needs: ["facts"],
       fact: function (x) { return fmtN(x.stamped) + " of " + fmtN(x.titles) + " carry a review stamp"; },
       left: function (x) { return [[x.titles - x.stamped, "title without a review stamp", "titles without a review stamp", TO.all]]; } }
