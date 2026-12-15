@@ -28,7 +28,7 @@ window.CPL_FUNDING_PERF = {
   "nc_exh": 712,
   "nc_course": 0,
   "nc_cdcp": 7134,
-  "nc_transition": 0,
+  "nc_transition": 1,
   "nc_transition_coci": 0
  },
  "colleges": {
@@ -2300,7 +2300,7 @@ window.CPL_FUNDING_PERF = {
    "nc_exh": 29,
    "nc_course": 0,
    "nc_cdcp": 216,
-   "nc_transition": 0,
+   "nc_transition": 1,
    "nc_transition_coci": 0
   },
   "Santa Barbara": {
@@ -5044,8 +5044,8 @@ window.CPL_FUNDING_PERF = {
   "Marin": false,
   "Folsom Lake": false,
   "Cosumnes River": false,
-  "Palomar": false,
-  "Lake Tahoe": false
+  "Lake Tahoe": false,
+  "Palomar": false
  },
  "vet_star_as_of": "2026-12-15",
  "vet_star_threshold": 0.75,
@@ -5615,13 +5615,13 @@ window.CPL_FUNDING_PERF = {
    "jst": 0,
    "pct": 0.0
   },
-  "Palomar": {
-   "vets": 1091,
+  "Lake Tahoe": {
+   "vets": 57,
    "jst": 0,
    "pct": 0.0
   },
-  "Lake Tahoe": {
-   "vets": 57,
+  "Palomar": {
+   "vets": 1091,
    "jst": 0,
    "pct": 0.0
   }

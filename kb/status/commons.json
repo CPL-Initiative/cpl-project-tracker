@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-15T03:16:04Z",
+ "written_at": "2026-12-15T03:52:40Z",
  "rows": [
   {
    "key": "requirements",
@@ -152,7 +152,7 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-15T02:02:49Z",
+    "at": "2026-12-15T03:41:19Z",
     "every_hours": 24
    },
    "facts": {
@@ -166,7 +166,7 @@
     "records": 3532,
     "records_stamped": 2778,
     "saved_at": "2026-12-13T23:13:29Z",
-    "fold_at": "2026-12-15T02:02:49Z",
+    "fold_at": "2026-12-15T03:41:19Z",
     "map_titles": 5885,
     "unclassified": 64,
     "left_map": 374,
@@ -210,9 +210,9 @@
    "status_file": "kb/status/course.json",
    "pair": [
     {
-     "n": 4020,
+     "n": 4322,
      "of": 15885,
-     "words": "cards the auditor scores 0.85 or better; 9,681 at needs review, 2,184 at needs repair, 0 not ready",
+     "words": "cards the auditor scores 0.85 or better; 11,047 at needs review, 516 at needs repair, 0 not ready",
      "open": "#coci-lookup/courses"
     }
    ],
@@ -235,7 +235,7 @@
      "open": "#coci-lookup/list/units"
     },
     {
-     "n": 5303,
+     "n": 537,
      "words": "common courses (cards) with a blank catalog description",
      "owner": "the colleges' COCI entries",
      "carry": "routine",
@@ -263,14 +263,14 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-15T02:10:22+00:00",
+    "at": "2026-12-15T03:49:07+00:00",
     "every_hours": 24
    },
    "facts": {
     "total": 15885,
-    "ready": 4020,
-    "needs_review": 9681,
-    "needs_repair": 2184,
+    "ready": 4322,
+    "needs_review": 11047,
+    "needs_repair": 516,
     "not_ready": 0,
     "cap": 0.79,
     "kept_not_counted": {
@@ -280,12 +280,12 @@
      "retired": 7
     },
     "confirmed": 296,
-    "confirmed_ready": 145,
+    "confirmed_ready": 160,
     "confirmed_kept": {
      "merged": 350
     },
     "tags": {
-     "blank_description": 5303,
+     "blank_description": 537,
      "discipline_title_mismatch": 944,
      "blank_discipline": 67,
      "seed_untouched_discipline": 9720,
@@ -355,7 +355,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-14T09:28:00Z",
+    "at": "2026-12-04T06:33:26Z",
     "every_hours": null
    },
    "facts": {
@@ -481,7 +481,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-15T02:02:43Z",
+    "at": "2026-12-15T03:41:15Z",
     "every_hours": 24
    },
    "facts": {
@@ -829,7 +829,7 @@
    {
     "ref": "course",
     "title": "Common Course Reference",
-    "n": 5303,
+    "n": 537,
     "words": "common courses (cards) with a blank catalog description",
     "owner": "the colleges' COCI entries",
     "open": "#coci-lookup/list/nodesc"
@@ -846,17 +846,6 @@
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
-   },
-   {
-    "ref": "course",
-    "title": "Common Course Reference",
-    "kind": "not_shrinking",
-    "n": 5303,
-    "was": 5303,
-    "since": "2026-12-08",
-    "words": "common courses (cards) with a blank catalog description",
-    "owner": "the colleges' COCI entries",
-    "open": "#coci-lookup/list/nodesc"
    }
   ]
  },
@@ -1138,7 +1127,7 @@
   "eleven": 40,
   "max": 32,
   "lines": 4228,
-  "at": "2026-12-15T02:04:23+00:00",
+  "at": "2026-12-15T03:42:52+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {
