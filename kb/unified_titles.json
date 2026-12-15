@@ -313,7 +313,7 @@
     "_notes": null
   },
   "ADJU 217\tSubstance Abuse - Industry Certificate": {
-    "unified_title": "Substance Abuse",
+    "unified_title": "Substance Abuse (Industry Certification)",
     "confidence_title": 0.65,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -352,7 +352,7 @@
     "_notes": null
   },
   "ADJU 222\tProfiling Terrorism - Industry Certificate": {
-    "unified_title": "Profiling Terrorism",
+    "unified_title": "Profiling Terrorism (Industry Certification)",
     "confidence_title": 0.65,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -391,7 +391,7 @@
     "_notes": null
   },
   "ADJU 310\tCommunications in Criminal Justice - Industry Certificate": {
-    "unified_title": "Communications in Criminal Justice",
+    "unified_title": "Communications in Criminal Justice (Industry Certification)",
     "confidence_title": 0.7,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -651,7 +651,7 @@
     "_notes": null
   },
   "AG 101\tLeadership in Agriculture B - Industry Certification": {
-    "unified_title": "Leadership in Agriculture B",
+    "unified_title": "Leadership in Agriculture B (Industry Certification)",
     "confidence_title": 0.7,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -677,7 +677,7 @@
     "_notes": null
   },
   "AG 120\tIntroduction to Agriculture Education - Industry Certification": {
-    "unified_title": "Introduction to Agriculture Education",
+    "unified_title": "Introduction to Agriculture Education (Industry Certification)",
     "confidence_title": 0.7,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -859,7 +859,7 @@
     "_notes": null
   },
   "AGM 200\tIntroduction to Mechanical Technology - Industry Certification": {
-    "unified_title": "Introduction to Mechanical Technology",
+    "unified_title": "Introduction to Mechanical Technology (Industry Certification)",
     "confidence_title": 0.7,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -885,7 +885,7 @@
     "_notes": null
   },
   "AGM 210\tAgricultural Welding - Industry Certification": {
-    "unified_title": "Agricultural Welding",
+    "unified_title": "Agricultural Welding (Industry Certification)",
     "confidence_title": 0.7,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -911,7 +911,7 @@
     "_notes": null
   },
   "AGM 211\tAdvanced Agricultural Welding - Industry Certification": {
-    "unified_title": "Advanced Agricultural Welding",
+    "unified_title": "Advanced Agricultural Welding (Industry Certification)",
     "confidence_title": 0.7,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -924,7 +924,7 @@
     "_notes": null
   },
   "AGM 211 Advanced Agricultural Welding - Military": {
-    "unified_title": "Advanced Agricultural Welding",
+    "unified_title": "Advanced Agricultural Welding (Military)",
     "confidence_title": 0.7,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -976,7 +976,7 @@
     "_notes": null
   },
   "AGM 214\tEquipment Service and Safety - Industry Certification": {
-    "unified_title": "Equipment Service and Safety",
+    "unified_title": "Equipment Service and Safety (Industry Certification)",
     "confidence_title": 0.7,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -1041,7 +1041,7 @@
     "_notes": null
   },
   "AGM 235\tIrrigation and Drainage": {
-    "unified_title": "Irrigation and Drainage",
+    "unified_title": "Irrigation and Drainage (Industry Certification)",
     "confidence_title": 0.75,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -1093,7 +1093,7 @@
     "_notes": null
   },
   "AGM 237\tIrrigation Wells, Pumps, and Drive Systems - Industry Certification": {
-    "unified_title": "Irrigation Wells, Pumps, and Drive Systems",
+    "unified_title": "Irrigation Wells, Pumps, and Drive Systems (Industry Certification)",
     "confidence_title": 0.7,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -1158,7 +1158,7 @@
     "_notes": "Local college course credential."
   },
   "AGM 241\tDiesel Engine Principles - Industry Certification": {
-    "unified_title": "Diesel Engine Principles",
+    "unified_title": "Diesel Engine Principles (Industry Certification)",
     "confidence_title": 0.8,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -1236,7 +1236,7 @@
     "_notes": "Local college course credential."
   },
   "AGM 262\tHydraulics/Pneumatics - Industry Certification": {
-    "unified_title": "Hydraulics and Pneumatics",
+    "unified_title": "Hydraulics and Pneumatics (Industry Certification)",
     "confidence_title": 0.8,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -1288,7 +1288,7 @@
     "_notes": "Local college course credential."
   },
   "AGM 50\tPreparation for Mechanical Technology - Industry Certification": {
-    "unified_title": "Preparation for Mechanical Technology",
+    "unified_title": "Preparation for Mechanical Technology (Industry Certification)",
     "confidence_title": 0.75,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -1366,7 +1366,7 @@
     "_notes": "Local college course credential."
   },
   "ANSC 200\tIntroduction to Animal Science - Industry Certification": {
-    "unified_title": "Introduction to Animal Science",
+    "unified_title": "Introduction to Animal Science (Industry Certification)",
     "confidence_title": 0.8,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -1405,7 +1405,7 @@
     "_notes": "Local college course credential."
   },
   "ANSC 228\tDairy Management - Industry Certification": {
-    "unified_title": "Dairy Management",
+    "unified_title": "Dairy Management (Industry Certification)",
     "confidence_title": 0.8,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -1444,7 +1444,7 @@
     "_notes": "Local college course credential."
   },
   "ANSC 230\tPoultry Science - Industry Certification": {
-    "unified_title": "Poultry Science",
+    "unified_title": "Poultry Science (Industry Certification)",
     "confidence_title": 0.8,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -1561,7 +1561,7 @@
     "_notes": "Local college course credential."
   },
   "ANSC 55\tIntroduction to Veterinary Technology - Industry Certification": {
-    "unified_title": "Introduction to Veterinary Technology",
+    "unified_title": "Introduction to Veterinary Technology (Industry Certification)",
     "confidence_title": 0.8,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -4180,7 +4180,9 @@
       "MAPSAS-AP(21-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "AP Exam 3-D Art and Design (Score 3-5)": {
     "unified_title": "AP 3-D Art and Design",
@@ -4193,7 +4195,9 @@
       "MAPSAS-A3AA-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "AP Exam Art History": {
     "unified_title": "AP Art History",
@@ -4221,7 +4225,9 @@
       "MAPSAS-AEAH1-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "AP Exam Biology": {
     "unified_title": "AP Biology",
@@ -4248,7 +4254,9 @@
       "MAPSAS-AB6-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "AP Exam Calculus AB": {
     "unified_title": "AP Calculus AB",
@@ -4300,7 +4308,9 @@
       "MAPSAS-ACB2-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "AP Exam Calculus BC (Score 3-5) ": {
     "unified_title": "AP Calculus BC",
@@ -4326,7 +4336,9 @@
       "MAPSAS-AC4-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "AP Exam Chemistry (Score 3-5) ": {
     "unified_title": "AP Chemistry",
@@ -4351,7 +4363,9 @@
       "MAPSAS-ACGA2-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "AP Exam Computer Science A (Score 3-5)": {
     "unified_title": "AP Computer Science A",
@@ -4377,7 +4391,9 @@
       "MAPSAS-AD-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "AP Exam English Language and Composition (Score 3-5)": {
     "unified_title": "AP English Language and Composition",
@@ -4390,7 +4406,9 @@
       "MAPSAS-AP(E-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "AP Exam English Literature and Composition (Score 3-5)": {
     "unified_title": "AP English Literature and Composition",
@@ -4403,7 +4421,9 @@
       "MAPSAS-AELA6-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "AP Exam Environmental Science (Score 3-5)": {
     "unified_title": "AP Environmental Science",
@@ -4416,7 +4436,9 @@
       "MAPSAS-AES3-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "AP Exam European History (Score 3-5)": {
     "unified_title": "AP European History",
@@ -4429,7 +4451,9 @@
       "MAPSAS-AP(E1-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "AP Exam Macroeconomics (Score 3-5)": {
     "unified_title": "AP Macroeconomics",
@@ -4442,7 +4466,9 @@
       "MAPSAS-AM5-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "AP Exam Microeconomics (Score 3-5)": {
     "unified_title": "AP Microeconomics",
@@ -4455,7 +4481,9 @@
       "MAPSAS-AP(M-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "AP Exam Physics 1: Algebra-Based (Score of 3)": {
     "unified_title": "AP Physics 1: Algebra-Based",
@@ -4468,7 +4496,9 @@
       "MAPSAS-AEP11-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "AP Exam Physics 1: Algebra-Based Score of 4 or 5 ": {
     "unified_title": "AP Physics 1: Algebra-Based",
@@ -4507,7 +4537,9 @@
       "MAPSAS-AEP22-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "AP Exam Physics C: Electricity and Magnetism Score of 3": {
     "unified_title": "AP Physics C: Electricity and Magnetism",
@@ -4520,7 +4552,9 @@
       "MAPSAS-AEPC-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "AP Exam Physics C: Electricity and Magnetism Score of 4 or 5 ": {
     "unified_title": "AP Physics C: Electricity and Magnetism",
@@ -4546,7 +4580,9 @@
       "MAPSAS-AEPC2-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "AP Exam Physics C: Mechanics Score of 4 or 5": {
     "unified_title": "AP Physics C: Mechanics",
@@ -4559,7 +4595,9 @@
       "MAPSAS-AEPC3-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "AP Exam Seminar": {
     "unified_title": "AP Seminar",
@@ -4585,7 +4623,9 @@
       "MAPSAS-AESL1-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "AP Exam Spanish Language and Culture Score of 4 or 5": {
     "unified_title": "AP Spanish Language and Culture",
@@ -4598,7 +4638,9 @@
       "MAPSAS-AESL2-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "AP Exam United States Government and Politics": {
     "unified_title": "AP United States Government and Politics",
@@ -4611,7 +4653,9 @@
       "MAPSAS-AP(U1-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "AP Exam United States History": {
     "unified_title": "AP United States History",
@@ -4624,7 +4668,9 @@
       "MAPSAS-AP(U-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "AP Exam World History: Modern (Fall 2025 and after)": {
     "unified_title": "AP World History: Modern",
@@ -4637,7 +4683,9 @@
       "MAPSAS-AEWH3-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Rule 3: cohort/version variants collapse to one unified title."
+    "_notes": "Rule 3: cohort/version variants collapse to one unified title.",
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "AP Exam World History: Modern (prior to Fall 2025)": {
     "unified_title": "AP World History: Modern",
@@ -4650,7 +4698,9 @@
       "MAPSAS-AP(W-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Rule 3: cohort/version variants collapse to one unified title."
+    "_notes": "Rule 3: cohort/version variants collapse to one unified title.",
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "AP Exam: Art History": {
     "unified_title": "AP Art History",
@@ -8461,7 +8511,7 @@
     "_notes": "Local college course."
   },
   "AUTEC 311\tBasic Automotive Systems - Industry Certification": {
-    "unified_title": "Basic Automotive Systems",
+    "unified_title": "Basic Automotive Systems (Industry Certification)",
     "confidence_title": 0.8,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -9525,7 +9575,9 @@
       "MAPICA-ACAI-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Carpenters apprenticeship; AS/CA suffix denotes degree vs certificate award type, not different credential."
+    "_notes": "Carpenters apprenticeship; AS/CA suffix denotes degree vs certificate award type, not different credential.",
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "Apprenticeship Carpentry, Acoustical Installer, CA": {
     "unified_title": "Carpenters Apprenticeship: Acoustical Installer",
@@ -9538,7 +9590,9 @@
       "MAPICA-ACAI1-1-001"
     ],
     "quality_flag": null,
-    "_notes": "AS/CA denotes degree vs certificate award; same underlying apprenticeship."
+    "_notes": "AS/CA denotes degree vs certificate award; same underlying apprenticeship.",
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "Apprenticeship Carpentry, Drywall Finisher, AS": {
     "unified_title": "Carpenters Apprenticeship — Drywall Finisher",
@@ -9551,7 +9605,9 @@
       "MAPICA-ACDF-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "Apprenticeship Carpentry, Drywall/Lather, AS": {
     "unified_title": "Carpenters Apprenticeship — Drywall and Lather",
@@ -9564,7 +9620,9 @@
       "MAPICA-ACDA-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "Apprenticeship Carpentry, Drywall/Lather, CA": {
     "unified_title": "Carpenters Apprenticeship — Drywall and Lather",
@@ -9577,7 +9635,9 @@
       "MAPICI-ACDC-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "Apprenticeship Carpentry, Millwrighting, AS": {
     "unified_title": "Carpenters Apprenticeship: Millwright",
@@ -9590,7 +9650,9 @@
       "MAPICA-ACMA-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "Apprenticeship Carpentry, Millwrighting, CA": {
     "unified_title": "Carpenters Apprenticeship: Millwright",
@@ -9603,7 +9665,9 @@
       "MAPICA-ACMC-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "Apprenticeship Carpentry, Tilt-Up, AS": {
     "unified_title": "Carpenters Apprenticeship — Tilt-Up",
@@ -9882,7 +9946,7 @@
     "_notes": "Course code stripped."
   },
   "Auto 603 Completion": {
-    "unified_title": "Automotive Brake Inspection",
+    "unified_title": "Automotive Brake Inspection (Industry Certification)",
     "confidence_title": 0.5,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -11023,7 +11087,7 @@
     "_notes": "BAR = California Bureau of Automotive Repair; Smog Check Inspector/Repair tech licensing."
   },
   "BIM and Sustainable Design Strategies I": {
-    "unified_title": "BIM and Sustainable Design Strategies 1",
+    "unified_title": "BIM and Sustainable Design Strategies 1 (Industry Certification)",
     "confidence_title": 0.5,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -12428,7 +12492,7 @@
     "_notes": "Local CBE; same credential as AP variant."
   },
   "CHEM 142\tPre-General Chemistry - Industry Certification": {
-    "unified_title": "Pre-General Chemistry",
+    "unified_title": "Pre-General Chemistry (Industry Certification)",
     "confidence_title": 0.6,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -12467,7 +12531,7 @@
     "_notes": "AP delivery; possibly maps to AP Chemistry but unified as local credential."
   },
   "CHEM 143\tIntroductory College Chemistry - Industry Certification": {
-    "unified_title": "Introduction to Chemistry",
+    "unified_title": "Introduction to Chemistry (Industry Certification)",
     "confidence_title": 0.6,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -13134,7 +13198,9 @@
       "MAPSAS-CEFA-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "CLEP Exam Information Systems and Computer Apps (Score of 50 or higher)": {
     "unified_title": "CLEP Information Systems",
@@ -13148,7 +13214,9 @@
     ],
     "quality_flag": null,
     "_notes": "Stripped score qualifier; expanded 'Apps' to 'Applications'.",
-    "_merge_note": "merged from credential 'CLEP Information Systems and Computer Applications' (curator)"
+    "_merge_note": "merged from credential 'CLEP Information Systems and Computer Applications' (curator)",
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "CLEP Exam Introduction to Educational Psychology (Score of 50 or higher)": {
     "unified_title": "CLEP Introduction to Educational Psychology",
@@ -13161,7 +13229,9 @@
       "MAPSAS-CEIT-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Stripped score qualifier."
+    "_notes": "Stripped score qualifier.",
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "CLEP Exam Introductory Business Law (Score of 50 or higher)": {
     "unified_title": "CLEP Introductory Business Law",
@@ -13187,7 +13257,9 @@
       "MAPSAS-CEPO5-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Stripped score qualifier."
+    "_notes": "Stripped score qualifier.",
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "CLEP Exam Principles of Marketing (Score of 50 or higher)": {
     "unified_title": "CLEP Principles of Marketing",
@@ -13200,7 +13272,9 @@
       "MAPSAS-CEPO6-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Stripped score qualifier."
+    "_notes": "Stripped score qualifier.",
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "CLEP Exam: American Government": {
     "unified_title": "CLEP American Government",
@@ -14414,7 +14488,7 @@
     "_notes": "Plural variant."
   },
   "CMPET 311\tIT Support Fundamentals 1 - Industry Certificate": {
-    "unified_title": "IT Support Fundamentals 1",
+    "unified_title": "IT Support Fundamentals 1 (Industry Certification)",
     "confidence_title": 0.7,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -14505,7 +14579,7 @@
     "_notes": "Local college course exhibit."
   },
   "CMPGR 235\tBeginning Photoshop - Industry Certificate": {
-    "unified_title": "Photoshop Beginning",
+    "unified_title": "Photoshop Beginning (Industry Certification)",
     "confidence_title": 0.75,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -19444,7 +19518,9 @@
       "MAPCXS-CBEE-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Local ESL course."
+    "_notes": "Local ESL course.",
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "Credit by Exam ESL 120B High-Intermediate Grammar for Reading and Writing": {
     "unified_title": "High-Intermediate Grammar for Reading and Writing",
@@ -19469,7 +19545,9 @@
       "MAPCXS-CBEE2-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "Credit by Exam ESL 121B High-Intermediate Reading and Writing": {
     "unified_title": "High-Intermediate Reading and Writing",
@@ -19494,7 +19572,9 @@
       "MAPCXS-CBEE4-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "Credit by Exam ESL 130B High-Beginning Grammar for Reading and Writing": {
     "unified_title": "High-Beginning Grammar for Reading and Writing",
@@ -19519,7 +19599,9 @@
       "MAPCXS-CBEE6-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "Credit by Exam ESL 131B High-Beginning Reading and Writing": {
     "unified_title": "High-Beginning Reading and Writing",
@@ -19583,7 +19665,9 @@
       "MAPCXS-CBEM2-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "Credit by Exam MUS 21A Beginning Piano": {
     "unified_title": "Piano Beginning",
@@ -19596,7 +19680,9 @@
       "MAPCXS-CBEM3-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "Credit by Exam MUS 21B Intermediate Piano": {
     "unified_title": "Piano Intermediate",
@@ -19609,7 +19695,9 @@
       "MAPCXS-CBEM5-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "Credit by Exam MUS 35 Introduction to Music Technology": {
     "unified_title": "Introduction to Music Technology",
@@ -20500,7 +20588,9 @@
       "MAPPRA-CBPJ1-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "Credit by Portfolio MUS 19 Music Composition": {
     "unified_title": "Music Composition",
@@ -20513,7 +20603,9 @@
       "MAPPRA-CBPM-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "Credit by Portfolio MUS 25 Teaching Beginning Piano": {
     "unified_title": "Teaching Beginning Piano",
@@ -20526,7 +20618,9 @@
       "MAPPRA-CBPM1-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "Credit by Portfolio MUS 27 Teaching Intermediate Piano": {
     "unified_title": "Teaching Intermediate Piano",
@@ -22211,7 +22305,7 @@
     "_notes": "Local EHS 280 course."
   },
   "EHS 280\tPrinciples of Floral Art and Design - Industry Certification": {
-    "unified_title": "Principles of Floral Art and Design",
+    "unified_title": "Principles of Floral Art and Design (Industry Certification)",
     "confidence_title": 0.75,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -22250,7 +22344,7 @@
     "_notes": "Local EHS 281 course."
   },
   "EHS 281\tAdvanced Floral Design - Industry Certification": {
-    "unified_title": "Floral Design Advanced",
+    "unified_title": "Floral Design Advanced (Industry Certification)",
     "confidence_title": 0.75,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -22315,7 +22409,7 @@
     "_notes": null
   },
   "ELTEC 212\tDigital Principles and Circuits - Industry Certification": {
-    "unified_title": "Digital Principles and Circuits",
+    "unified_title": "Digital Principles and Circuits (Industry Certification)",
     "confidence_title": 0.7,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -22354,7 +22448,7 @@
     "_notes": null
   },
   "ELTEC 221\tInstrumentation Devices and Systems - Industry Certification": {
-    "unified_title": "Instrumentation Devices and Systems",
+    "unified_title": "Instrumentation Devices and Systems (Industry Certification)",
     "confidence_title": 0.7,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -22471,7 +22565,7 @@
     "_notes": null
   },
   "ELTEC 232\tIntroduction to Programmable Logic Controllers - Industry Certification": {
-    "unified_title": "Introduction to Programmable Logic Controllers",
+    "unified_title": "Introduction to Programmable Logic Controllers (Industry Certification)",
     "confidence_title": 0.7,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -22510,7 +22604,7 @@
     "_notes": null
   },
   "ELTEC 234\tIntroduction to PACs:Programmable Automation Controllers - Industry Certification": {
-    "unified_title": "Introduction to PACS: Programmable Automation Controllers",
+    "unified_title": "Introduction to PACS: Programmable Automation Controllers (Industry Certification)",
     "confidence_title": 0.7,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -22549,7 +22643,7 @@
     "_notes": null
   },
   "ELTEC 265\tTroubleshooting Techniques - Industry Certification": {
-    "unified_title": "Troubleshooting Techniques",
+    "unified_title": "Troubleshooting Techniques (Industry Certification)",
     "confidence_title": 0.7,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -22588,7 +22682,7 @@
     "_notes": "Local ELTEC course; not OSHA-coded."
   },
   "ELTEC 320\tElectrical Safety - Industry Certification": {
-    "unified_title": "Electrical Safety",
+    "unified_title": "Electrical Safety (Industry Certification)",
     "confidence_title": 0.7,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -22900,7 +22994,7 @@
     "_notes": "Local college course."
   },
   "ENSCI 108\tEnvironmental Conservation - Industry Certification": {
-    "unified_title": "Introduction to Environmental Science",
+    "unified_title": "Introduction to Environmental Science (Industry Certification)",
     "confidence_title": 0.8,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -22926,7 +23020,7 @@
     "_notes": "Local college course."
   },
   "ENSCI 110\tCalifornia Water - Industry Certification": {
-    "unified_title": "California Water",
+    "unified_title": "California Water (Industry Certification)",
     "confidence_title": 0.8,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -24427,7 +24521,7 @@
     "_notes": "FESHE core course."
   },
   "FTECH 301\tPrinciples of Emergency Services - Industry Certification": {
-    "unified_title": "Principles of Emergency Services",
+    "unified_title": "Principles of Emergency Services (Industry Certification)",
     "confidence_title": 0.88,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -24492,7 +24586,7 @@
     "_notes": "FESHE course."
   },
   "FTECH 303\tFire Protection Systems - Industry Certification": {
-    "unified_title": "Fire Protection Systems",
+    "unified_title": "Fire Protection Systems (Industry Certification)",
     "confidence_title": 0.88,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -24531,7 +24625,7 @@
     "_notes": "FESHE core."
   },
   "FTECH 304\tBuilding Construction for Fire Protection - Industry Certification": {
-    "unified_title": "Building Construction for Fire Protection",
+    "unified_title": "Building Construction for Fire Protection (Industry Certification)",
     "confidence_title": 0.9,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -24570,7 +24664,7 @@
     "_notes": "FESHE core."
   },
   "FTECH 305\tFire Behavior and Combustion - Industry Certification": {
-    "unified_title": "Fire Behavior and Combustion",
+    "unified_title": "Fire Behavior and Combustion (Industry Certification)",
     "confidence_title": 0.9,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -24622,7 +24716,7 @@
     "_notes": "FESHE-aligned tactics & strategy course."
   },
   "FTECH 307\tFire Science Tactics & Strategy - Industry Certification": {
-    "unified_title": "Fire Science Tactics and Strategy",
+    "unified_title": "Fire Science Tactics and Strategy (Industry Certification)",
     "confidence_title": 0.85,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -24648,7 +24742,7 @@
     "_notes": "Local-named course."
   },
   "FTECH 308\tFire Service Career Development/Promotions - Industry Certification": {
-    "unified_title": "Fire Science Career Development Promotions",
+    "unified_title": "Fire Science Career Development Promotions (Industry Certification)",
     "confidence_title": 0.75,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -24726,7 +24820,7 @@
     "_notes": "Local in-service training course."
   },
   "FTECH 321A\tFire Service In-Service Training/EMS - Industry Certification": {
-    "unified_title": "Fire Service In-Service Training: EMS",
+    "unified_title": "Fire Service In-Service Training: EMS (Industry Certification)",
     "confidence_title": 0.65,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -24752,7 +24846,7 @@
     "_notes": "Section variant of FTECH 321."
   },
   "FTECH 321B\tFire Service In-Service Training/EMS - Industry Certification": {
-    "unified_title": "Fire Service In-Service Training: EMS",
+    "unified_title": "Fire Service In-Service Training: EMS (Industry Certification)",
     "confidence_title": 0.65,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -24765,7 +24859,7 @@
     "_notes": "Section variant."
   },
   "FTECH 321C\tFire Service In-Service Training/EMS": {
-    "unified_title": "Fire Service In-Service Training: EMS",
+    "unified_title": "Fire Service In-Service Training: EMS (Industry Certification)",
     "confidence_title": 0.65,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -24804,7 +24898,7 @@
     "_notes": "Section variant."
   },
   "FTECH 321X\tFire Service In-Service Training/EMS - Industry Certification": {
-    "unified_title": "Fire Service In-Service Training: EMS",
+    "unified_title": "Fire Service In-Service Training: EMS (Industry Certification)",
     "confidence_title": 0.65,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -24830,7 +24924,7 @@
     "_notes": "Local in-service training."
   },
   "FTECH 322A\tFire Service In-Service Training/Special Operations - Industry Certification": {
-    "unified_title": "Fire Service In-Service Training: Special Operations",
+    "unified_title": "Fire Service In-Service Training: Special Operations (Industry Certification)",
     "confidence_title": 0.65,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -24856,7 +24950,7 @@
     "_notes": "Section variant."
   },
   "FTECH 322B\tFire Service In-Service Training/Special Operations - Industry Certification": {
-    "unified_title": "Fire Service In-Service Training: Special Operations",
+    "unified_title": "Fire Service In-Service Training: Special Operations (Industry Certification)",
     "confidence_title": 0.65,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -24882,7 +24976,7 @@
     "_notes": "Section variant."
   },
   "FTECH 322C\tFire Service In-Service Training/Special Operations": {
-    "unified_title": "Fire Service In-Service Training: Special Operations",
+    "unified_title": "Fire Service In-Service Training: Special Operations (Industry Certification)",
     "confidence_title": 0.65,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -24921,7 +25015,7 @@
     "_notes": "Section variant."
   },
   "FTECH 322X\tFire Service In-Service Training/Special Operations - Industry Certification": {
-    "unified_title": "Fire Service In-Service Training: Special Operations",
+    "unified_title": "Fire Service In-Service Training: Special Operations (Industry Certification)",
     "confidence_title": 0.65,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -24947,7 +25041,7 @@
     "_notes": "Local in-service training."
   },
   "FTECH 323A\tFire Service In-Service Training/Command & Control - Industry Certification": {
-    "unified_title": "Fire Service In-Service Training: Command and Control",
+    "unified_title": "Fire Service In-Service Training: Command and Control (Industry Certification)",
     "confidence_title": 0.65,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -24973,7 +25067,7 @@
     "_notes": "Section variant."
   },
   "FTECH 323B\tFire Service In-Service Training/Command & Control - Industry Certification": {
-    "unified_title": "Fire Service In-Service Training: Command and Control",
+    "unified_title": "Fire Service In-Service Training: Command and Control (Industry Certification)",
     "confidence_title": 0.65,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -25012,7 +25106,7 @@
     "_notes": "Section variant."
   },
   "FTECH 323C\tFire Service In-Service Training/Command & Control - Industry Certification": {
-    "unified_title": "Fire Service In-Service Training: Command and Control",
+    "unified_title": "Fire Service In-Service Training: Command and Control (Industry Certification)",
     "confidence_title": 0.65,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -25038,7 +25132,7 @@
     "_notes": "Section variant."
   },
   "FTECH 323X\tFire Service In-Service Training/Command & Control - Industry Certification": {
-    "unified_title": "Fire Service In-Service Training: Command and Control",
+    "unified_title": "Fire Service In-Service Training: Command and Control (Industry Certification)",
     "confidence_title": 0.65,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -25064,7 +25158,7 @@
     "_notes": "Local in-service training."
   },
   "FTECH 324A\tFire Service In-Service Training/Administration - Industry Certification": {
-    "unified_title": "Fire Service In-Service Training: Administration",
+    "unified_title": "Fire Service In-Service Training: Administration (Industry Certification)",
     "confidence_title": 0.65,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -25090,7 +25184,7 @@
     "_notes": "Local in-service training."
   },
   "FTECH 324B\tFire Service In-Service Training/Administration - Industry Certification": {
-    "unified_title": "Fire Service In-Service Training: Administration",
+    "unified_title": "Fire Service In-Service Training: Administration (Industry Certification)",
     "confidence_title": 0.65,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -25103,7 +25197,7 @@
     "_notes": "Section variant."
   },
   "FTECH 324B\tFire Service In-Service Training/Administration - Internship/Apprenticeship": {
-    "unified_title": "Fire Service In-Service Training: Administration",
+    "unified_title": "Fire Service In-Service Training: Administration (Other)",
     "confidence_title": 0.65,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -25142,7 +25236,7 @@
     "_notes": "Section variant."
   },
   "FTECH 324C\tFire Service In-Service Training/Administration - Industry Certification": {
-    "unified_title": "Fire Service In-Service Training: Administration",
+    "unified_title": "Fire Service In-Service Training: Administration (Industry Certification)",
     "confidence_title": 0.65,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -25168,7 +25262,7 @@
     "_notes": "Section variant."
   },
   "FTECH 324X\tFire Service In-Service Training/Administration - Industry Certification": {
-    "unified_title": "Fire Service In-Service Training: Administration",
+    "unified_title": "Fire Service In-Service Training: Administration (Industry Certification)",
     "confidence_title": 0.65,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -25194,7 +25288,7 @@
     "_notes": "Local in-service training."
   },
   "FTECH 325A\tFire Service In-Service Training/Operations - Industry Certification": {
-    "unified_title": "Fire Service In-Service Training: Operations",
+    "unified_title": "Fire Service In-Service Training: Operations (Industry Certification)",
     "confidence_title": 0.65,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -25220,7 +25314,7 @@
     "_notes": "Section variant."
   },
   "FTECH 325B\tFire Service In-Service Training/Operations - Industry Certification": {
-    "unified_title": "Fire Service In-Service Training: Operations",
+    "unified_title": "Fire Service In-Service Training: Operations (Industry Certification)",
     "confidence_title": 0.65,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -25246,7 +25340,7 @@
     "_notes": "Section variant."
   },
   "FTECH 325C\tFire Service In-Service Training/Operations - Industry Certification": {
-    "unified_title": "Fire Service In-Service Training: Operations",
+    "unified_title": "Fire Service In-Service Training: Operations (Industry Certification)",
     "confidence_title": 0.65,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -25272,7 +25366,7 @@
     "_notes": "Section variant."
   },
   "FTECH 325X\tFire Service In-Service Training/Operations - Industry Certification": {
-    "unified_title": "Fire Service In-Service Training: Operations",
+    "unified_title": "Fire Service In-Service Training: Operations (Industry Certification)",
     "confidence_title": 0.65,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -26758,7 +26852,9 @@
       "MAPCXS-G0-I1-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "GEOG 105\tEconomic Geography - Credit by Exam": {
     "unified_title": "Global Issues",
@@ -26810,7 +26906,9 @@
       "MAPCXS-G0-I3-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "Game Audio Production 1": {
     "unified_title": "Game Audio Production 1",
@@ -26865,7 +26963,7 @@
     "_notes": "Culinary CBE course."
   },
   "Garde Manger: Intermediate Professional Culinary Cookery Graduate of NVC Cooking School": {
-    "unified_title": "Garde Manger: Intermediate Professional Culinary Cookery",
+    "unified_title": "Garde Manger: Intermediate Professional Culinary Cookery (Industry Certification)",
     "confidence_title": 0.7,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -27156,7 +27254,7 @@
     "_notes": "Portfolio variant of the same course."
   },
   "HE 110\tHealthful Living - Industry Certificate": {
-    "unified_title": "Personal Health and Wellness",
+    "unified_title": "Personal Health and Wellness (Industry Certification)",
     "confidence_title": 0.6,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -27283,7 +27381,9 @@
       "MAPCXS-HSA--1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "HIGH SCHOOL ARTICULATION - CHATSWORTH HS: MEDIART 101 Introduction to Digital Film Production": {
     "unified_title": "Introduction to Digital Film Production",
@@ -27455,7 +27555,7 @@
     "_notes": "Local CBE on web fundamentals."
   },
   "HUMSR-147\tField Studies & Seminar I - Industry Certificate": {
-    "unified_title": "Field Studies and Seminar 1",
+    "unified_title": "Field Studies and Seminar 1 (Industry Certification)",
     "confidence_title": 0.6,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -28251,7 +28351,9 @@
       "MAPSAS-IEC(-1-001"
     ],
     "quality_flag": null,
-    "_notes": "HL inferred from score range; CCC IB articulation is HL-only."
+    "_notes": "HL inferred from score range; CCC IB articulation is HL-only.",
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "IB Exam Chemistry HL": {
     "unified_title": "IB Chemistry HL",
@@ -28424,7 +28526,9 @@
       "MAPSAS-IEPH3-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Score qualifier stripped."
+    "_notes": "Score qualifier stripped.",
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "IB Exam Theatre HL": {
     "unified_title": "IB Theatre HL",
@@ -29198,7 +29302,7 @@
     "_notes": "Mechanism suffix stripped per Rule 2."
   },
   "INSPEC 026 - Non-Structural Plan Review": {
-    "unified_title": "Non-Structural Plan Review",
+    "unified_title": "Non-Structural Plan Review (Industry Certification)",
     "confidence_title": 0.7,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -31517,7 +31621,7 @@
     "_notes": "Local course; CBE phrasing/code stripped."
   },
   "LOGST 203\tIntroduction to Transportation Management - Industry Certification": {
-    "unified_title": "Introduction to Transportation Management",
+    "unified_title": "Introduction to Transportation Management (Industry Certification)",
     "confidence_title": 0.85,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -31556,7 +31660,7 @@
     "_notes": "Local college course; CPL mechanism stripped."
   },
   "LOGST 205\tIntroduction to Warehouse Management - Industry Certificate": {
-    "unified_title": "Introduction to Warehouse Management",
+    "unified_title": "Introduction to Warehouse Management (Industry Certification)",
     "confidence_title": 0.8,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -31595,7 +31699,7 @@
     "_notes": "Local college course."
   },
   "LOGST 206\tIntroduction to Purchasing and Contracting - Industry Certification": {
-    "unified_title": "Introduction to Purchasing and Contracting",
+    "unified_title": "Introduction to Purchasing and Contracting (Industry Certification)",
     "confidence_title": 0.8,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -31634,7 +31738,7 @@
     "_notes": "Local college course."
   },
   "LOGST 207\tIntroduction to Customer Service - Industry Certification": {
-    "unified_title": "Introduction to Customer Service",
+    "unified_title": "Introduction to Customer Service (Industry Certification)",
     "confidence_title": 0.8,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -31997,7 +32101,7 @@
     "_notes": null
   },
   "MATH 111\tCollege Algebra - Industry Certificate": {
-    "unified_title": "College Algebra",
+    "unified_title": "College Algebra (Industry Certification)",
     "confidence_title": 0.78,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -33623,7 +33727,7 @@
     "_notes": "Same credential, different CPL mechanism (Rule 2)."
   },
   "NURSE 270 Nursing Process: Pharmacology - Military": {
-    "unified_title": "Nursing Process: Pharmacology",
+    "unified_title": "Nursing Process: Pharmacology (Military)",
     "confidence_title": 0.9,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -33662,7 +33766,7 @@
     "_notes": null
   },
   "NURSE 271 Nursing Process: Fundamentals": {
-    "unified_title": "Nursing Process: Fundamentals",
+    "unified_title": "Nursing Process: Fundamentals (Military)",
     "confidence_title": 0.9,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -33688,7 +33792,7 @@
     "_notes": null
   },
   "NURSE 272 Nursing Process: Geriatrics": {
-    "unified_title": "Nursing Process: Geriatrics",
+    "unified_title": "Nursing Process: Geriatrics (Military)",
     "confidence_title": 0.9,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -34547,7 +34651,7 @@
     "_notes": "Local PE course CBE."
   },
   "PEC 164\tSelf Defense - Industry Certificate": {
-    "unified_title": "Self Defense",
+    "unified_title": "Self Defense (Industry Certification)",
     "confidence_title": 0.45,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -36050,7 +36154,9 @@
       "MAPCXH-RCHS-1-001"
     ],
     "quality_flag": null,
-    "_notes": "Articulated high-school engineering course."
+    "_notes": "Articulated high-school engineering course.",
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "READ 184\tCritical Reading - Credit by Exam": {
     "unified_title": "Critical Reading",
@@ -36092,7 +36198,7 @@
     "_notes": null
   },
   "REALES 1, Real Estate Principles": {
-    "unified_title": "Real Estate Principles",
+    "unified_title": "Real Estate Principles (Industry Certification)",
     "confidence_title": 0.8,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -36104,7 +36210,7 @@
     "_notes": "Real Estate Principles is a DRE-required salesperson licensing course; articulated locally."
   },
   "RLES 380\tReal Estate Principles - Industry Certification": {
-    "unified_title": "Real Estate Principles",
+    "unified_title": "Real Estate Principles (Industry Certification)",
     "confidence_title": 0.85,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -36143,7 +36249,7 @@
     "_notes": null
   },
   "RLES 382\tLegal Aspects of Real Estate - Industry Certificate": {
-    "unified_title": "Legal Aspects of Real Estate",
+    "unified_title": "Legal Aspects of Real Estate (Industry Certification)",
     "confidence_title": 0.85,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -36649,7 +36755,9 @@
       "MAPCXH-SBHS1-1-001"
     ],
     "quality_flag": null,
-    "_notes": "High school PLTW articulation."
+    "_notes": "High school PLTW articulation.",
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "SAN BERNARDINO HIGH SCHOOL- PLTW Principles of Engineering  IS416H/IS417H": {
     "unified_title": "PLTW Principles of Engineering",
@@ -36662,7 +36770,9 @@
       "MAPCXH-SBHS-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "SAN GORGONIO HIGH SCHOOL- PLTW Intro to Engineering Design  IS414H/IS415H": {
     "unified_title": "PLTW Introduction to Engineering Design",
@@ -36675,7 +36785,9 @@
       "MAPCXH-SGHS1-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "SAN GORGONIO HIGH SCHOOL- PLTW Principles of Engineering  IS416H/IS417H": {
     "unified_title": "PLTW Principles of Engineering",
@@ -36688,7 +36800,9 @@
       "MAPCXH-SGHS-1-001"
     ],
     "quality_flag": null,
-    "_notes": null
+    "_notes": null,
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "SFT CFSTES Company Officer 2A (formerly Command 1A) and ICS 300": {
     "unified_title": "Fire Officer: Company Officer 2A",
@@ -36953,7 +37067,7 @@
     "_notes": "Curator triage superseded the unreviewed machine classification 'Spanish 3' (conf 0.85)."
   },
   "SPAN 109\tSpanish for Spanish Speakers 1 - Industry Certification": {
-    "unified_title": "Spanish for Heritage Speakers 1",
+    "unified_title": "Spanish for Heritage Speakers 1 (Industry Certification)",
     "confidence_title": 0.85,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -36979,7 +37093,7 @@
     "_notes": null
   },
   "SPAN 110\tSpanish for Spanish Speakers 2 - Industry Certification": {
-    "unified_title": "Spanish for Heritage Speakers 2",
+    "unified_title": "Spanish for Heritage Speakers 2 (Industry Certification)",
     "confidence_title": 0.85,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -38886,7 +39000,9 @@
       "MAPCXH-UUSD-1-001"
     ],
     "quality_flag": null,
-    "_notes": "PLTW HS articulation course."
+    "_notes": "PLTW HS articulation course.",
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "Upland Unified School District - Principles of Engineering (PLTW)": {
     "unified_title": "PLTW Principles of Engineering",
@@ -38899,7 +39015,9 @@
       "MAPCXH-UUSD1-1-001"
     ],
     "quality_flag": null,
-    "_notes": "PLTW HS articulation course."
+    "_notes": "PLTW HS articulation course.",
+    "confirmed_by": "exhibit-repoint-s678@bot",
+    "confirmed_at": "2026-12-15"
   },
   "Using MS Windows- Credit by Exam": {
     "unified_title": "Using Microsoft Windows",
@@ -39278,7 +39396,7 @@
     "_notes": "Course title unclear from code; local welding course CBE."
   },
   "WELD 200\tArc & Gas Welding - Industry Certificate": {
-    "unified_title": "Arc and Gas Welding",
+    "unified_title": "Arc and Gas Welding (Industry Certification)",
     "confidence_title": 0.85,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -40654,7 +40772,7 @@
     "reviewed_by": "map@rccd.edu"
   },
   "FTECH 324B - Fire Service In-ServiceTraining  Administration": {
-    "unified_title": "Fire Service In-Service Training: Administration",
+    "unified_title": "Fire Service In-Service Training: Administration (Industry Certification)",
     "confidence_title": 1.0,
     "classified_at": "2026-06-03",
     "classified_by": "curator (CER unclassified-triage)",

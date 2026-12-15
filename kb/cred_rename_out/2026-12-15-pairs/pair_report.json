@@ -1,0 +1,1385 @@
+{
+  "applied": [
+    {
+      "exhibit_id": "MAPICI-A2A--1-001",
+      "local_title": "ADJU 217\tSubstance Abuse - Industry Certificate",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Substance Abuse",
+      "to": "Substance Abuse (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-A2T--1-001",
+      "local_title": "ADJU 222\tProfiling Terrorism - Industry Certificate",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Profiling Terrorism",
+      "to": "Profiling Terrorism (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-A3IC-1-001",
+      "local_title": "ADJU 310\tCommunications in Criminal Justice - Industry Certificate",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Communications in Criminal Justice",
+      "to": "Communications in Criminal Justice (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-A1IA-1-001",
+      "local_title": "AG 101\tLeadership in Agriculture B - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Leadership in Agriculture B",
+      "to": "Leadership in Agriculture B (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-A1TA-1-001",
+      "local_title": "AG 120\tIntroduction to Agriculture Education - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Introduction to Agriculture Education",
+      "to": "Introduction to Agriculture Education (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-A2TM-1-001",
+      "local_title": "AGM 200\tIntroduction to Mechanical Technology - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Introduction to Mechanical Technology",
+      "to": "Introduction to Mechanical Technology (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-A2W--1-001",
+      "local_title": "AGM 210\tAgricultural Welding - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Agricultural Welding",
+      "to": "Agricultural Welding (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-A2AW-1-001",
+      "local_title": "AGM 211\tAdvanced Agricultural Welding - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Advanced Agricultural Welding",
+      "to": "Advanced Agricultural Welding (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPMM-A2AA-1-001",
+      "local_title": "AGM 211 Advanced Agricultural Welding - Military",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Advanced Agricultural Welding",
+      "to": "Advanced Agricultural Welding (Military)"
+    },
+    {
+      "exhibit_id": "MAPICI-A2SA-1-001",
+      "local_title": "AGM 214\tEquipment Service and Safety - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Equipment Service and Safety",
+      "to": "Equipment Service and Safety (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-A2AD-1-001",
+      "local_title": "AGM 235\tIrrigation and Drainage",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Irrigation and Drainage",
+      "to": "Irrigation and Drainage (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-A2WP-1-001",
+      "local_title": "AGM 237\tIrrigation Wells, Pumps, and Drive Systems - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Irrigation Wells, Pumps, and Drive Systems",
+      "to": "Irrigation Wells, Pumps, and Drive Systems (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-A2EP-1-001",
+      "local_title": "AGM 241\tDiesel Engine Principles - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Diesel Engine Principles",
+      "to": "Diesel Engine Principles (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-A2-I-1-001",
+      "local_title": "AGM 262\tHydraulics/Pneumatics - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Hydraulics and Pneumatics",
+      "to": "Hydraulics and Pneumatics (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-A5FM-1-001",
+      "local_title": "AGM 50\tPreparation for Mechanical Technology - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Preparation for Mechanical Technology",
+      "to": "Preparation for Mechanical Technology (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-A2TA-1-001",
+      "local_title": "ANSC 200\tIntroduction to Animal Science - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Introduction to Animal Science",
+      "to": "Introduction to Animal Science (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-A2M--1-001",
+      "local_title": "ANSC 228\tDairy Management - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Dairy Management",
+      "to": "Dairy Management (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-A2S--1-001",
+      "local_title": "ANSC 230\tPoultry Science - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Poultry Science",
+      "to": "Poultry Science (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-A5TV-1-001",
+      "local_title": "ANSC 55\tIntroduction to Veterinary Technology - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Introduction to Veterinary Technology",
+      "to": "Introduction to Veterinary Technology (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-A3AS-1-001",
+      "local_title": "AUTEC 311\tBasic Automotive Systems - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Basic Automotive Systems",
+      "to": "Basic Automotive Systems (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-A6C3-1-001",
+      "local_title": "Auto 603 Completion",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Automotive Brake Inspection",
+      "to": "Automotive Brake Inspection (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICA-BASD-1-001",
+      "local_title": "BIM and Sustainable Design Strategies I",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "BIM and Sustainable Design Strategies 1",
+      "to": "BIM and Sustainable Design Strategies 1 (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-C1C--1-001",
+      "local_title": "CHEM 142\tPre-General Chemistry - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Pre-General Chemistry",
+      "to": "Pre-General Chemistry (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-C1CC-1-001",
+      "local_title": "CHEM 143\tIntroductory College Chemistry - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Introduction to Chemistry",
+      "to": "Introduction to Chemistry (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-C3SF-1-001",
+      "local_title": "CMPET 311\tIT Support Fundamentals 1 - Industry Certificate",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "IT Support Fundamentals 1",
+      "to": "IT Support Fundamentals 1 (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-C2P--1-001",
+      "local_title": "CMPGR 235\tBeginning Photoshop - Industry Certificate",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Photoshop Beginning",
+      "to": "Photoshop Beginning (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-E2OF-1-001",
+      "local_title": "EHS 280\tPrinciples of Floral Art and Design - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Principles of Floral Art and Design",
+      "to": "Principles of Floral Art and Design (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-E2FD-1-001",
+      "local_title": "EHS 281\tAdvanced Floral Design - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Floral Design Advanced",
+      "to": "Floral Design Advanced (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-E2PA-1-001",
+      "local_title": "ELTEC 212\tDigital Principles and Circuits - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Digital Principles and Circuits",
+      "to": "Digital Principles and Circuits (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-E2DA-1-001",
+      "local_title": "ELTEC 221\tInstrumentation Devices and Systems - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Instrumentation Devices and Systems",
+      "to": "Instrumentation Devices and Systems (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-E2TP-1-001",
+      "local_title": "ELTEC 232\tIntroduction to Programmable Logic Controllers - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Introduction to Programmable Logic Controllers",
+      "to": "Introduction to Programmable Logic Controllers (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-E2TP1-1-001",
+      "local_title": "ELTEC 234\tIntroduction to PACs:Programmable Automation Controllers - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Introduction to PACS: Programmable Automation Controllers",
+      "to": "Introduction to PACS: Programmable Automation Controllers (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-E2T--1-001",
+      "local_title": "ELTEC 265\tTroubleshooting Techniques - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Troubleshooting Techniques",
+      "to": "Troubleshooting Techniques (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-E3S--1-001",
+      "local_title": "ELTEC 320\tElectrical Safety - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Electrical Safety",
+      "to": "Electrical Safety (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-E1C--1-001",
+      "local_title": "ENSCI 108\tEnvironmental Conservation - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Introduction to Environmental Science",
+      "to": "Introduction to Environmental Science (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-E1W--1-001",
+      "local_title": "ENSCI 110\tCalifornia Water - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "California Water",
+      "to": "California Water (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-F3OE-1-001",
+      "local_title": "FTECH 301\tPrinciples of Emergency Services - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Principles of Emergency Services",
+      "to": "Principles of Emergency Services (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-F3PS-1-001",
+      "local_title": "FTECH 303\tFire Protection Systems - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Fire Protection Systems",
+      "to": "Fire Protection Systems (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-F3CF-1-001",
+      "local_title": "FTECH 304\tBuilding Construction for Fire Protection - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Building Construction for Fire Protection",
+      "to": "Building Construction for Fire Protection (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-F3BA-1-001",
+      "local_title": "FTECH 305\tFire Behavior and Combustion - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Fire Behavior and Combustion",
+      "to": "Fire Behavior and Combustion (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-F3ST-1-001",
+      "local_title": "FTECH 307\tFire Science Tactics & Strategy - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Fire Science Tactics and Strategy",
+      "to": "Fire Science Tactics and Strategy (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-F3SC-1-001",
+      "local_title": "FTECH 308\tFire Service Career Development/Promotions - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Fire Science Career Development Promotions",
+      "to": "Fire Science Career Development Promotions (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-F3SI-1-001",
+      "local_title": "FTECH 321A\tFire Service In-Service Training/EMS - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Fire Service In-Service Training: EMS",
+      "to": "Fire Service In-Service Training: EMS (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-F3SI1-1-001",
+      "local_title": "FTECH 321B\tFire Service In-Service Training/EMS - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Fire Service In-Service Training: EMS",
+      "to": "Fire Service In-Service Training: EMS (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-F3SI2-1-001",
+      "local_title": "FTECH 321C\tFire Service In-Service Training/EMS",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Fire Service In-Service Training: EMS",
+      "to": "Fire Service In-Service Training: EMS (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-F3SI3-1-001",
+      "local_title": "FTECH 321X\tFire Service In-Service Training/EMS - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Fire Service In-Service Training: EMS",
+      "to": "Fire Service In-Service Training: EMS (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-F3SI4-1-001",
+      "local_title": "FTECH 322A\tFire Service In-Service Training/Special Operations - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Fire Service In-Service Training: Special Operations",
+      "to": "Fire Service In-Service Training: Special Operations (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-F3SI5-1-001",
+      "local_title": "FTECH 322B\tFire Service In-Service Training/Special Operations - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Fire Service In-Service Training: Special Operations",
+      "to": "Fire Service In-Service Training: Special Operations (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-F3SI6-1-001",
+      "local_title": "FTECH 322C\tFire Service In-Service Training/Special Operations",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Fire Service In-Service Training: Special Operations",
+      "to": "Fire Service In-Service Training: Special Operations (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-F3SI7-1-001",
+      "local_title": "FTECH 322X\tFire Service In-Service Training/Special Operations - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Fire Service In-Service Training: Special Operations",
+      "to": "Fire Service In-Service Training: Special Operations (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-F3SI19-1-001",
+      "local_title": "FTECH 323A\tFire Service In-Service Training/Command & Control - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Fire Service In-Service Training: Command and Control",
+      "to": "Fire Service In-Service Training: Command and Control (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-F3SI8-1-001",
+      "local_title": "FTECH 323B\tFire Service In-Service Training/Command & Control - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Fire Service In-Service Training: Command and Control",
+      "to": "Fire Service In-Service Training: Command and Control (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-F3SI9-1-001",
+      "local_title": "FTECH 323C\tFire Service In-Service Training/Command & Control - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Fire Service In-Service Training: Command and Control",
+      "to": "Fire Service In-Service Training: Command and Control (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-F3SI10-1-001",
+      "local_title": "FTECH 323X\tFire Service In-Service Training/Command & Control - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Fire Service In-Service Training: Command and Control",
+      "to": "Fire Service In-Service Training: Command and Control (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-F3SI11-1-001",
+      "local_title": "FTECH 324A\tFire Service In-Service Training/Administration - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Fire Service In-Service Training: Administration",
+      "to": "Fire Service In-Service Training: Administration (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-F3SI12-1-001",
+      "local_title": "FTECH 324B\tFire Service In-Service Training/Administration - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Fire Service In-Service Training: Administration",
+      "to": "Fire Service In-Service Training: Administration (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPOA-F3SI-1-001",
+      "local_title": "FTECH 324B\tFire Service In-Service Training/Administration - Internship/Apprenticeship",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Fire Service In-Service Training: Administration",
+      "to": "Fire Service In-Service Training: Administration (Other)"
+    },
+    {
+      "exhibit_id": "MAPICI-F3-F-1-001",
+      "local_title": "FTECH 324B - Fire Service In-ServiceTraining  Administration",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Fire Service In-Service Training: Administration",
+      "to": "Fire Service In-Service Training: Administration (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-F3SI13-1-001",
+      "local_title": "FTECH 324C\tFire Service In-Service Training/Administration - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Fire Service In-Service Training: Administration",
+      "to": "Fire Service In-Service Training: Administration (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-F3SI14-1-001",
+      "local_title": "FTECH 324X\tFire Service In-Service Training/Administration - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Fire Service In-Service Training: Administration",
+      "to": "Fire Service In-Service Training: Administration (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-F3SI15-1-001",
+      "local_title": "FTECH 325A\tFire Service In-Service Training/Operations - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Fire Service In-Service Training: Operations",
+      "to": "Fire Service In-Service Training: Operations (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-F3SI16-1-001",
+      "local_title": "FTECH 325B\tFire Service In-Service Training/Operations - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Fire Service In-Service Training: Operations",
+      "to": "Fire Service In-Service Training: Operations (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-F3SI17-1-001",
+      "local_title": "FTECH 325C\tFire Service In-Service Training/Operations - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Fire Service In-Service Training: Operations",
+      "to": "Fire Service In-Service Training: Operations (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-F3SI18-1-001",
+      "local_title": "FTECH 325X\tFire Service In-Service Training/Operations - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Fire Service In-Service Training: Operations",
+      "to": "Fire Service In-Service Training: Operations (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-GMIP-1-001",
+      "local_title": "Garde Manger: Intermediate Professional Culinary Cookery Graduate of NVC Cooking School",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Garde Manger: Intermediate Professional Culinary Cookery",
+      "to": "Garde Manger: Intermediate Professional Culinary Cookery (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-H1L--1-001",
+      "local_title": "HE 110\tHealthful Living - Industry Certificate",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Personal Health and Wellness",
+      "to": "Personal Health and Wellness (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-HS&S-1-001",
+      "local_title": "HUMSR-147\tField Studies & Seminar I - Industry Certificate",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Field Studies and Seminar 1",
+      "to": "Field Studies and Seminar 1 (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-I0-N-1-001",
+      "local_title": "INSPEC 026 - Non-Structural Plan Review",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Non-Structural Plan Review",
+      "to": "Non-Structural Plan Review (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-L2TT-1-001",
+      "local_title": "LOGST 203\tIntroduction to Transportation Management - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Introduction to Transportation Management",
+      "to": "Introduction to Transportation Management (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPCXS-L2TW2-1-001",
+      "local_title": "LOGST 205\tIntroduction to Warehouse Management - Industry Certificate",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Introduction to Warehouse Management",
+      "to": "Introduction to Warehouse Management (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-L2TP-1-001",
+      "local_title": "LOGST 206\tIntroduction to Purchasing and Contracting - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Introduction to Purchasing and Contracting",
+      "to": "Introduction to Purchasing and Contracting (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-L2TC-1-001",
+      "local_title": "LOGST 207\tIntroduction to Customer Service - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Introduction to Customer Service",
+      "to": "Introduction to Customer Service (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-M1A--1-001",
+      "local_title": "MATH 111\tCollege Algebra - Industry Certificate",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "College Algebra",
+      "to": "College Algebra (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPMM-N2NP-1-001",
+      "local_title": "NURSE 270 Nursing Process: Pharmacology - Military",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Nursing Process: Pharmacology",
+      "to": "Nursing Process: Pharmacology (Military)"
+    },
+    {
+      "exhibit_id": "MAPMM-N2NP1-1-001",
+      "local_title": "NURSE 271 Nursing Process: Fundamentals",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Nursing Process: Fundamentals",
+      "to": "Nursing Process: Fundamentals (Military)"
+    },
+    {
+      "exhibit_id": "MAPMM-N2NP2-1-001",
+      "local_title": "NURSE 272 Nursing Process: Geriatrics",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Nursing Process: Geriatrics",
+      "to": "Nursing Process: Geriatrics (Military)"
+    },
+    {
+      "exhibit_id": "MAPICI-P1D--1-001",
+      "local_title": "PEC 164\tSelf Defense - Industry Certificate",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Self Defense",
+      "to": "Self Defense (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-R1RE-1-001",
+      "local_title": "REALES 1, Real Estate Principles",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Real Estate Principles",
+      "to": "Real Estate Principles (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-R3EP-1-001",
+      "local_title": "RLES 380\tReal Estate Principles - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Real Estate Principles",
+      "to": "Real Estate Principles (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-R3AO-1-001",
+      "local_title": "RLES 382\tLegal Aspects of Real Estate - Industry Certificate",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Legal Aspects of Real Estate",
+      "to": "Legal Aspects of Real Estate (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-S1FS-1-001",
+      "local_title": "SPAN 109\tSpanish for Spanish Speakers 1 - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Spanish for Heritage Speakers 1",
+      "to": "Spanish for Heritage Speakers 1 (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-S1FS1-1-001",
+      "local_title": "SPAN 110\tSpanish for Spanish Speakers 2 - Industry Certification",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Spanish for Heritage Speakers 2",
+      "to": "Spanish for Heritage Speakers 2 (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPICI-W2&G-1-001",
+      "local_title": "WELD 200\tArc & Gas Welding - Industry Certificate",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "grain": "title",
+      "from": "Arc and Gas Welding",
+      "to": "Arc and Gas Welding (Industry Certification)"
+    },
+    {
+      "exhibit_id": "MAPSAS-AP(21-1-001",
+      "local_title": "AP Exam 2-D Art and Design (Score 3-5)",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "AP 2D Art and Design",
+      "to": "AP 2D Art and Design"
+    },
+    {
+      "exhibit_id": "MAPSAS-A3AA-1-001",
+      "local_title": "AP Exam 3-D Art and Design (Score 3-5)",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "AP 3-D Art and Design",
+      "to": "AP 3-D Art and Design"
+    },
+    {
+      "exhibit_id": "MAPSAS-AAH3-1-001",
+      "local_title": "AP Exam Art History (Score 3-5)",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "AP Art History",
+      "to": "AP Art History"
+    },
+    {
+      "exhibit_id": "MAPSAS-AEAH1-1-001",
+      "local_title": "AP Exam Art History (Score 3-5)",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "AP Art History",
+      "to": "AP Art History"
+    },
+    {
+      "exhibit_id": "MAPSAH-AEB-1-001",
+      "local_title": "AP Exam Biology (Score 3-5)",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "AP Biology",
+      "to": "AP Biology"
+    },
+    {
+      "exhibit_id": "MAPSAS-AB6-1-001",
+      "local_title": "AP Exam Biology (Score 3-5)",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "AP Biology",
+      "to": "AP Biology"
+    },
+    {
+      "exhibit_id": "MAPSAS-ACB2-1-001",
+      "local_title": "AP Exam Calculus BC (Score 3-5)",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "AP Calculus BC",
+      "to": "AP Calculus BC"
+    },
+    {
+      "exhibit_id": "MAPSAS-AC4-1-001",
+      "local_title": "AP Exam Chemistry (Score 3-5)",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "AP Chemistry",
+      "to": "AP Chemistry"
+    },
+    {
+      "exhibit_id": "MAPSAS-ACGA2-1-001",
+      "local_title": "AP Exam Comparative Government and Politics (Score 3-5)",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "AP Comparative Government and Politics",
+      "to": "AP Comparative Government and Politics"
+    },
+    {
+      "exhibit_id": "MAPSAS-AD-1-001",
+      "local_title": "AP Exam Drawing (Score 3-5)",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "AP Drawing",
+      "to": "AP Drawing"
+    },
+    {
+      "exhibit_id": "MAPSAS-AP(E-1-001",
+      "local_title": "AP Exam English Language and Composition (Score 3-5)",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "AP English Language and Composition",
+      "to": "AP English Language and Composition"
+    },
+    {
+      "exhibit_id": "MAPSAS-AELA6-1-001",
+      "local_title": "AP Exam English Literature and Composition (Score 3-5)",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "AP English Literature and Composition",
+      "to": "AP English Literature and Composition"
+    },
+    {
+      "exhibit_id": "MAPSAS-AES3-1-001",
+      "local_title": "AP Exam Environmental Science (Score 3-5)",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "AP Environmental Science",
+      "to": "AP Environmental Science"
+    },
+    {
+      "exhibit_id": "MAPSAS-AP(E1-1-001",
+      "local_title": "AP Exam European History (Score 3-5)",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "AP European History",
+      "to": "AP European History"
+    },
+    {
+      "exhibit_id": "MAPSAS-AM5-1-001",
+      "local_title": "AP Exam Macroeconomics (Score 3-5)",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "AP Macroeconomics",
+      "to": "AP Macroeconomics"
+    },
+    {
+      "exhibit_id": "MAPSAS-AP(M-1-001",
+      "local_title": "AP Exam Microeconomics (Score 3-5)",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "AP Microeconomics",
+      "to": "AP Microeconomics"
+    },
+    {
+      "exhibit_id": "MAPSAS-AEP11-1-001",
+      "local_title": "AP Exam Physics 1: Algebra-Based (Score of 3)",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "AP Physics 1: Algebra-Based",
+      "to": "AP Physics 1: Algebra-Based"
+    },
+    {
+      "exhibit_id": "MAPSAS-AEP22-1-001",
+      "local_title": "AP Exam Physics 2: Algebra-Based Score of 4 or 5",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "AP Physics 2: Algebra-Based",
+      "to": "AP Physics 2: Algebra-Based"
+    },
+    {
+      "exhibit_id": "MAPSAS-AEPC-1-001",
+      "local_title": "AP Exam Physics C: Electricity and Magnetism Score of 3",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "AP Physics C: Electricity and Magnetism",
+      "to": "AP Physics C: Electricity and Magnetism"
+    },
+    {
+      "exhibit_id": "MAPSAS-AEPC2-1-001",
+      "local_title": "AP Exam Physics C: Mechanics Score of 3",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "AP Physics C: Mechanics",
+      "to": "AP Physics C: Mechanics"
+    },
+    {
+      "exhibit_id": "MAPSAS-AEPC3-1-001",
+      "local_title": "AP Exam Physics C: Mechanics Score of 4 or 5",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "AP Physics C: Mechanics",
+      "to": "AP Physics C: Mechanics"
+    },
+    {
+      "exhibit_id": "MAPSAS-AESL1-1-001",
+      "local_title": "AP Exam Spanish Language and Culture Score of 3",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "AP Spanish Language and Culture",
+      "to": "AP Spanish Language and Culture"
+    },
+    {
+      "exhibit_id": "MAPSAS-AESL2-1-001",
+      "local_title": "AP Exam Spanish Language and Culture Score of 4 or 5",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "AP Spanish Language and Culture",
+      "to": "AP Spanish Language and Culture"
+    },
+    {
+      "exhibit_id": "MAPSAS-AP(U1-1-001",
+      "local_title": "AP Exam United States Government and Politics",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "AP United States Government and Politics",
+      "to": "AP United States Government and Politics"
+    },
+    {
+      "exhibit_id": "MAPSAS-AP(U-1-001",
+      "local_title": "AP Exam United States History",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "AP United States History",
+      "to": "AP United States History"
+    },
+    {
+      "exhibit_id": "MAPSAS-AEWH3-1-001",
+      "local_title": "AP Exam World History: Modern (Fall 2025 and after)",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "AP World History: Modern",
+      "to": "AP World History: Modern"
+    },
+    {
+      "exhibit_id": "MAPSAS-AP(W-1-001",
+      "local_title": "AP Exam World History: Modern (prior to Fall 2025)",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "AP World History: Modern",
+      "to": "AP World History: Modern"
+    },
+    {
+      "exhibit_id": "MAPICA-ACAI-1-001",
+      "local_title": "Apprenticeship Carpentry, Acoustical Installer, AS",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "Carpenters Apprenticeship: Acoustical Installer",
+      "to": "Carpenters Apprenticeship: Acoustical Installer"
+    },
+    {
+      "exhibit_id": "MAPICA-ACAI1-1-001",
+      "local_title": "Apprenticeship Carpentry, Acoustical Installer, CA",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "Carpenters Apprenticeship: Acoustical Installer",
+      "to": "Carpenters Apprenticeship: Acoustical Installer"
+    },
+    {
+      "exhibit_id": "MAPICA-ACDF-1-001",
+      "local_title": "Apprenticeship Carpentry, Drywall Finisher, AS",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "Carpenters Apprenticeship — Drywall Finisher",
+      "to": "Carpenters Apprenticeship — Drywall Finisher"
+    },
+    {
+      "exhibit_id": "MAPICA-ACDA-1-001",
+      "local_title": "Apprenticeship Carpentry, Drywall/Lather, AS",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "Carpenters Apprenticeship — Drywall and Lather",
+      "to": "Carpenters Apprenticeship — Drywall and Lather"
+    },
+    {
+      "exhibit_id": "MAPICI-ACDC-1-001",
+      "local_title": "Apprenticeship Carpentry, Drywall/Lather, CA",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "Carpenters Apprenticeship — Drywall and Lather",
+      "to": "Carpenters Apprenticeship — Drywall and Lather"
+    },
+    {
+      "exhibit_id": "MAPICA-ACMA-1-001",
+      "local_title": "Apprenticeship Carpentry, Millwrighting, AS",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "Carpenters Apprenticeship: Millwright",
+      "to": "Carpenters Apprenticeship: Millwright"
+    },
+    {
+      "exhibit_id": "MAPICA-ACMC-1-001",
+      "local_title": "Apprenticeship Carpentry, Millwrighting, CA",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "Carpenters Apprenticeship: Millwright",
+      "to": "Carpenters Apprenticeship: Millwright"
+    },
+    {
+      "exhibit_id": "MAPSAS-CEFA-1-001",
+      "local_title": "CLEP Exam Financial Accounting",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "CLEP Financial Accounting",
+      "to": "CLEP Financial Accounting"
+    },
+    {
+      "exhibit_id": "MAPSAS-CEIS3-1-001",
+      "local_title": "CLEP Exam Information Systems and Computer Apps (Score of 50 or higher)",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "CLEP Information Systems",
+      "to": "CLEP Information Systems"
+    },
+    {
+      "exhibit_id": "MAPSAS-CEIT-1-001",
+      "local_title": "CLEP Exam Introduction to Educational Psychology (Score of 50 or higher)",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "CLEP Introduction to Educational Psychology",
+      "to": "CLEP Introduction to Educational Psychology"
+    },
+    {
+      "exhibit_id": "MAPSAS-CEPO5-1-001",
+      "local_title": "CLEP Exam Principles of Management (Score of 50 or higher)",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "CLEP Principles of Management",
+      "to": "CLEP Principles of Management"
+    },
+    {
+      "exhibit_id": "MAPSAS-CEPO6-1-001",
+      "local_title": "CLEP Exam Principles of Marketing (Score of 50 or higher)",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "CLEP Principles of Marketing",
+      "to": "CLEP Principles of Marketing"
+    },
+    {
+      "exhibit_id": "MAPCXS-CBEE-1-001",
+      "local_title": "Credit by Exam ESL 120A Intermediate Grammar for Reading and Writing",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "ESL Grammar for Reading and Writing Intermediate",
+      "to": "ESL Grammar for Reading and Writing Intermediate"
+    },
+    {
+      "exhibit_id": "MAPCXS-CBEE2-1-001",
+      "local_title": "Credit by Exam ESL 121A Intermediate Reading and Writing",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "ESL Reading and Writing Intermediate",
+      "to": "ESL Reading and Writing Intermediate"
+    },
+    {
+      "exhibit_id": "MAPCXS-CBEE4-1-001",
+      "local_title": "Credit by Exam ESL 130A Beginning Grammar for Reading and Writing",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "ESL Grammar for Reading and Writing Beginning",
+      "to": "ESL Grammar for Reading and Writing Beginning"
+    },
+    {
+      "exhibit_id": "MAPCXS-CBEE6-1-001",
+      "local_title": "Credit by Exam ESL 131A Beginning Reading and Writing",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "ESL Reading and Writing Beginning",
+      "to": "ESL Reading and Writing Beginning"
+    },
+    {
+      "exhibit_id": "MAPCXS-CBEM2-1-001",
+      "local_title": "Credit by Exam MUS 10A Music Theory and Musicianship 3",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "Music Theory and Musicianship 3",
+      "to": "Music Theory and Musicianship 3"
+    },
+    {
+      "exhibit_id": "MAPCXS-CBEM3-1-001",
+      "local_title": "Credit by Exam MUS 21A Beginning Piano",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "Piano Beginning",
+      "to": "Piano Beginning"
+    },
+    {
+      "exhibit_id": "MAPCXS-CBEM5-1-001",
+      "local_title": "Credit by Exam MUS 21B Intermediate Piano",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "Piano Intermediate",
+      "to": "Piano Intermediate"
+    },
+    {
+      "exhibit_id": "MAPPRA-CBPJ1-1-001",
+      "local_title": "Credit by Portfolio JAMS 23 Digital Storytelling",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "Digital Storytelling",
+      "to": "Digital Storytelling"
+    },
+    {
+      "exhibit_id": "MAPPRA-CBPM-1-001",
+      "local_title": "Credit by Portfolio MUS 19 Music Composition",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "Music Composition",
+      "to": "Music Composition"
+    },
+    {
+      "exhibit_id": "MAPPRA-CBPM1-1-001",
+      "local_title": "Credit by Portfolio MUS 25 Teaching Beginning Piano",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "Teaching Beginning Piano",
+      "to": "Teaching Beginning Piano"
+    },
+    {
+      "exhibit_id": "MAPCXS-G0-I1-1-001",
+      "local_title": "GEOG 037 - Introduction to Global Positioning Systems",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "Introduction to Global Positioning Systems (GPS)",
+      "to": "Introduction to Global Positioning Systems (GPS)"
+    },
+    {
+      "exhibit_id": "MAPCXS-G0-I3-1-001",
+      "local_title": "GIS 037 - Introduction to Global Positioning Systems",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "Introduction to Global Positioning Systems (GPS)",
+      "to": "Introduction to Global Positioning Systems (GPS)"
+    },
+    {
+      "exhibit_id": "MAPCXS-HSA--1-001",
+      "local_title": "HIGH SCHOOL ARTICULATION - CHAMPS HIGH SCHOOL: DANCETQ 141 Modern Dance techniques",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "Modern Dance Techniques",
+      "to": "Modern Dance Techniques"
+    },
+    {
+      "exhibit_id": "MAPSAS-IEC(-1-001",
+      "local_title": "IB Exam Chemistry (Score 5-7)",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "IB Chemistry HL",
+      "to": "IB Chemistry HL"
+    },
+    {
+      "exhibit_id": "MAPSAS-IEPH3-1-001",
+      "local_title": "IB Exam Psychology HL (Score 5-7)",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "IB Psychology HL",
+      "to": "IB Psychology HL"
+    },
+    {
+      "exhibit_id": "MAPCXH-RCHS-1-001",
+      "local_title": "RANCHO CUCUMONGA HIGH SCHOOL- Engineering Design II",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "Engineering Design 2",
+      "to": "Engineering Design 2"
+    },
+    {
+      "exhibit_id": "MAPCXH-SBHS1-1-001",
+      "local_title": "SAN BERNARDINO HIGH SCHOOL- PLTW Intro to Engineering Design  IS414H/IS415H",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "PLTW Introduction to Engineering Design",
+      "to": "PLTW Introduction to Engineering Design"
+    },
+    {
+      "exhibit_id": "MAPCXH-SBHS-1-001",
+      "local_title": "SAN BERNARDINO HIGH SCHOOL- PLTW Principles of Engineering  IS416H/IS417H",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "PLTW Principles of Engineering",
+      "to": "PLTW Principles of Engineering"
+    },
+    {
+      "exhibit_id": "MAPCXH-SGHS1-1-001",
+      "local_title": "SAN GORGONIO HIGH SCHOOL- PLTW Intro to Engineering Design  IS414H/IS415H",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "PLTW Introduction to Engineering Design",
+      "to": "PLTW Introduction to Engineering Design"
+    },
+    {
+      "exhibit_id": "MAPCXH-SGHS-1-001",
+      "local_title": "SAN GORGONIO HIGH SCHOOL- PLTW Principles of Engineering  IS416H/IS417H",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "PLTW Principles of Engineering",
+      "to": "PLTW Principles of Engineering"
+    },
+    {
+      "exhibit_id": "MAPCXH-UUSD-1-001",
+      "local_title": "Upland Unified School District - Introduction to Engineering Design PLTW",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "PLTW Introduction to Engineering Design",
+      "to": "PLTW Introduction to Engineering Design"
+    },
+    {
+      "exhibit_id": "MAPCXH-UUSD1-1-001",
+      "local_title": "Upland Unified School District - Principles of Engineering (PLTW)",
+      "batch": "left_keep",
+      "action": "confirm",
+      "grain": "title",
+      "from": "PLTW Principles of Engineering",
+      "to": "PLTW Principles of Engineering"
+    }
+  ],
+  "held": [
+    {
+      "exhibit_id": "MAPICA-3A-1-001",
+      "local_title": "3D Animation",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "why": "exhibit grain: the title is shared with 1 exhibit(s) that stay, and the dashboard reads the title alone (pass --with-exhibit-grain once it reads exhibit_unified_titles)"
+    },
+    {
+      "exhibit_id": "MAPICN-BE((-1-002",
+      "local_title": "Basic Electronics (DC) (3-hours)",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "why": "no credited course: the canonical title it would create takes no articulation with it"
+    },
+    {
+      "exhibit_id": "MAPICI-BCFF1-1-001",
+      "local_title": "Building Construction for Fire Protection",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "why": "exhibit grain: the title is shared with 1 exhibit(s) that stay, and the dashboard reads the title alone (pass --with-exhibit-grain once it reads exhibit_unified_titles)"
+    },
+    {
+      "exhibit_id": "MAPPRI-FBAC-1-001",
+      "local_title": "Fire Behavior and Combustion",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "why": "exhibit grain: the title is shared with 1 exhibit(s) that stay, and the dashboard reads the title alone (pass --with-exhibit-grain once it reads exhibit_unified_titles)"
+    },
+    {
+      "exhibit_id": "MAPICI-HCC1-1-001",
+      "local_title": "Hospitality Cost Controls",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "why": "exhibit grain: the title is shared with 1 exhibit(s) that stay, and the dashboard reads the title alone (pass --with-exhibit-grain once it reads exhibit_unified_titles)"
+    },
+    {
+      "exhibit_id": "MAPICI-HS&G-1-001",
+      "local_title": "Hospitality Supervision & Guest Relations",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "why": "exhibit grain: the title is shared with 1 exhibit(s) that stay, and the dashboard reads the title alone (pass --with-exhibit-grain once it reads exhibit_unified_titles)"
+    },
+    {
+      "exhibit_id": "MAPICI-ITFA-1-001",
+      "local_title": "Introduction to Food and Beverage Management",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "why": "exhibit grain: the title is shared with 2 exhibit(s) that stay, and the dashboard reads the title alone (pass --with-exhibit-grain once it reads exhibit_unified_titles)"
+    },
+    {
+      "exhibit_id": "MAPICI-ITHM-1-001",
+      "local_title": "Introduction to Hotel Management",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "why": "exhibit grain: the title is shared with 1 exhibit(s) that stay, and the dashboard reads the title alone (pass --with-exhibit-grain once it reads exhibit_unified_titles)"
+    },
+    {
+      "exhibit_id": "MAPOO-S(1C-1-001",
+      "local_title": "Self-Defense (KIN 121 C)",
+      "batch": "cert_twin",
+      "action": "repoint",
+      "why": "no credited course: the canonical title it would create takes no articulation with it"
+    }
+  ],
+  "counts": {
+    "rows": 216,
+    "applicable": 153,
+    "applied": 144,
+    "held": 9,
+    "by_batch_applied": {
+      "cert_twin": 83,
+      "left_keep": 61
+    },
+    "by_grain": {
+      "title": 144
+    },
+    "titles_changed": 142,
+    "credentials_created": 66,
+    "articulations_reissued": 84,
+    "articulation_pairs_reissued": 82,
+    "articulations_untouched": 4508
+  },
+  "plan_digest": "e0149e7c75046f47",
+  "created_without_a_course": []
+}

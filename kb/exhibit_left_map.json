@@ -5413,8 +5413,16 @@
    "group": "graded"
   },
   "Advanced Agricultural Welding": {
-   "type": "Credit By Exam, Industry Certification and Military (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam",
+   "group": "graded"
+  },
+  "Advanced Agricultural Welding (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
+  },
+  "Advanced Agricultural Welding (Military)": {
+   "type": "Military",
+   "group": "cert"
   },
   "Advanced Architecture": {
    "type": "CPL type not recorded",
@@ -5549,8 +5557,12 @@
    "group": ""
   },
   "Agricultural Welding": {
-   "type": "Credit By Exam and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam",
+   "group": "graded"
+  },
+  "Agricultural Welding (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Agricultural Work Experience": {
    "type": "Portfolio Review and Industry Certification (mixed)",
@@ -5861,8 +5873,12 @@
    "group": ""
   },
   "Arc and Gas Welding": {
-   "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam and Portfolio Review (mixed)",
+   "group": "graded"
+  },
+  "Arc and Gas Welding (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Archaeology: An Introduction to Prehistory": {
    "type": "Credit By Exam",
@@ -6044,7 +6060,7 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Automotive Brake Inspection": {
+  "Automotive Brake Inspection (Industry Certification)": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -6184,7 +6200,7 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "BIM and Sustainable Design Strategies 1": {
+  "BIM and Sustainable Design Strategies 1 (Industry Certification)": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -6217,8 +6233,12 @@
    "group": ""
   },
   "Basic Automotive Systems": {
-   "type": "Credit By Exam and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam",
+   "group": "graded"
+  },
+  "Basic Automotive Systems (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Basic Baking and Pastry": {
    "type": "CPL type not recorded",
@@ -6647,6 +6667,10 @@
   "Building Construction for Fire Protection": {
    "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
    "group": "mixed"
+  },
+  "Building Construction for Fire Protection (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Building Estimating 1": {
    "type": "CPL type not recorded",
@@ -7157,8 +7181,12 @@
    "group": ""
   },
   "California Water": {
-   "type": "Credit By Exam and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam",
+   "group": "graded"
+  },
+  "California Water (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "California Wines": {
    "type": "Credit By Exam",
@@ -7693,8 +7721,12 @@
    "group": ""
   },
   "College Algebra": {
-   "type": "Credit By Exam and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam",
+   "group": "graded"
+  },
+  "College Algebra (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "College Algebra for Liberal Arts": {
    "type": "Credit By Exam",
@@ -7805,8 +7837,12 @@
    "group": ""
   },
   "Communications in Criminal Justice": {
-   "type": "Portfolio Review and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Portfolio Review",
+   "group": "graded"
+  },
+  "Communications in Criminal Justice (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Community Health Worker Certificate": {
    "type": "CPL type not recorded",
@@ -8549,8 +8585,12 @@
    "group": "cert"
   },
   "Dairy Management": {
-   "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam and Portfolio Review (mixed)",
+   "group": "graded"
+  },
+  "Dairy Management (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Dairy Products, Breakfast Foods, Salads, and Appetizers": {
    "type": "Credit By Exam",
@@ -8685,8 +8725,12 @@
    "group": "graded"
   },
   "Diesel Engine Principles": {
-   "type": "Credit By Exam and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam",
+   "group": "graded"
+  },
+  "Diesel Engine Principles (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Diesel Engines": {
    "type": "Credit By Exam",
@@ -8765,8 +8809,12 @@
    "group": "graded"
   },
   "Digital Principles and Circuits": {
-   "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam and Portfolio Review (mixed)",
+   "group": "graded"
+  },
+  "Digital Principles and Circuits (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Digital Storytelling": {
    "type": "Portfolio Review",
@@ -9077,8 +9125,12 @@
    "group": "graded"
   },
   "Electrical Safety": {
-   "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam and Portfolio Review (mixed)",
+   "group": "graded"
+  },
+  "Electrical Safety (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Electrical Training Program: COMET": {
    "type": "CPL type not recorded",
@@ -9473,8 +9525,12 @@
    "group": ""
   },
   "Equipment Service and Safety": {
-   "type": "Credit By Exam and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam",
+   "group": "graded"
+  },
+  "Equipment Service and Safety (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Equipment of Buildings": {
    "type": "CPL type not recorded",
@@ -9680,7 +9736,7 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Field Studies and Seminar 1": {
+  "Field Studies and Seminar 1 (Industry Certification)": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -9755,6 +9811,10 @@
   "Fire Behavior and Combustion": {
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
+  },
+  "Fire Behavior and Combustion (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Fire CDF Academy": {
    "type": "CPL type not recorded",
@@ -9949,20 +10009,32 @@
    "group": "mixed"
   },
   "Fire Protection Systems": {
-   "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam and Portfolio Review (mixed)",
+   "group": "graded"
+  },
+  "Fire Protection Systems (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Fire Science": {
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
   },
   "Fire Science Career Development Promotions": {
-   "type": "Credit By Exam and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam",
+   "group": "graded"
+  },
+  "Fire Science Career Development Promotions (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Fire Science Tactics and Strategy": {
-   "type": "Credit By Exam and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam",
+   "group": "graded"
+  },
+  "Fire Science Tactics and Strategy (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Fire Service": {
    "type": "Credit By Exam",
@@ -9973,24 +10045,48 @@
    "group": ""
   },
   "Fire Service In-Service Training: Administration": {
-   "type": "Credit By Exam, Portfolio Review, Industry Certification and Other (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam and Portfolio Review (mixed)",
+   "group": "graded"
+  },
+  "Fire Service In-Service Training: Administration (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
+  },
+  "Fire Service In-Service Training: Administration (Other)": {
+   "type": "Other",
+   "group": "cert"
   },
   "Fire Service In-Service Training: Command and Control": {
-   "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam and Portfolio Review (mixed)",
+   "group": "graded"
+  },
+  "Fire Service In-Service Training: Command and Control (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Fire Service In-Service Training: EMS": {
-   "type": "Credit By Exam and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam",
+   "group": "graded"
+  },
+  "Fire Service In-Service Training: EMS (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Fire Service In-Service Training: Operations": {
-   "type": "Credit By Exam and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam",
+   "group": "graded"
+  },
+  "Fire Service In-Service Training: Operations (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Fire Service In-Service Training: Special Operations": {
-   "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam and Portfolio Review (mixed)",
+   "group": "graded"
+  },
+  "Fire Service In-Service Training: Special Operations (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Fire Service Knowledge, Skills, and Training": {
    "type": "CPL type not recorded",
@@ -10117,8 +10213,12 @@
    "group": "cert"
   },
   "Floral Design Advanced": {
-   "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam and Portfolio Review (mixed)",
+   "group": "graded"
+  },
+  "Floral Design Advanced (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Floral Design and Practices 1": {
    "type": "Credit By Exam",
@@ -10428,7 +10528,7 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Garde Manger: Intermediate Professional Culinary Cookery": {
+  "Garde Manger: Intermediate Professional Culinary Cookery (Industry Certification)": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -10933,8 +11033,12 @@
    "group": "graded"
   },
   "Hydraulics and Pneumatics": {
-   "type": "Credit By Exam and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam",
+   "group": "graded"
+  },
+  "Hydraulics and Pneumatics (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Hyundai Express Technician": {
    "type": "CPL type not recorded",
@@ -11192,7 +11296,7 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "IT Support Fundamentals 1": {
+  "IT Support Fundamentals 1 (Industry Certification)": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -11341,8 +11445,12 @@
    "group": "graded"
   },
   "Instrumentation Devices and Systems": {
-   "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam and Portfolio Review (mixed)",
+   "group": "graded"
+  },
+  "Instrumentation Devices and Systems (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Instrumentation and Process Control": {
    "type": "CPL type not recorded",
@@ -11501,16 +11609,24 @@
    "group": "graded"
   },
   "Introduction to Agriculture Education": {
-   "type": "Credit By Exam and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam",
+   "group": "graded"
+  },
+  "Introduction to Agriculture Education (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Introduction to American Indian Studies": {
    "type": "CPL type not recorded",
    "group": ""
   },
   "Introduction to Animal Science": {
-   "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam and Portfolio Review (mixed)",
+   "group": "graded"
+  },
+  "Introduction to Animal Science (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Introduction to Appetizers and Baking Preparation": {
    "type": "CPL type not recorded",
@@ -11633,8 +11749,12 @@
    "group": "graded"
   },
   "Introduction to Chemistry": {
-   "type": "Portfolio Review, Industry Certification and Standardized Assessment (mixed)",
+   "type": "Portfolio Review and Standardized Assessment (mixed)",
    "group": "mixed"
+  },
+  "Introduction to Chemistry (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Introduction to Cisco Networks": {
    "type": "CPL type not recorded",
@@ -11741,8 +11861,12 @@
    "group": "graded"
   },
   "Introduction to Customer Service": {
-   "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam and Portfolio Review (mixed)",
+   "group": "graded"
+  },
+  "Introduction to Customer Service (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Introduction to Dance": {
    "type": "CPL type not recorded",
@@ -11865,8 +11989,12 @@
    "group": "mixed"
   },
   "Introduction to Environmental Science": {
-   "type": "Credit By Exam and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam",
+   "group": "graded"
+  },
+  "Introduction to Environmental Science (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Introduction to Ethics": {
    "type": "CPL type not recorded",
@@ -12049,8 +12177,12 @@
    "group": ""
   },
   "Introduction to Mechanical Technology": {
-   "type": "Credit By Exam and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam",
+   "group": "graded"
+  },
+  "Introduction to Mechanical Technology (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Introduction to Mechatronics": {
    "type": "CPL type not recorded",
@@ -12093,8 +12225,12 @@
    "group": "cert"
   },
   "Introduction to PACS: Programmable Automation Controllers": {
-   "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam and Portfolio Review (mixed)",
+   "group": "graded"
+  },
+  "Introduction to PACS: Programmable Automation Controllers (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Introduction to PC Hardware": {
    "type": "CPL type not recorded",
@@ -12157,8 +12293,12 @@
    "group": "cert"
   },
   "Introduction to Programmable Logic Controllers": {
-   "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam and Portfolio Review (mixed)",
+   "group": "graded"
+  },
+  "Introduction to Programmable Logic Controllers (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Introduction to Programming Concepts and Methodologies": {
    "type": "Credit By Exam",
@@ -12177,8 +12317,12 @@
    "group": ""
   },
   "Introduction to Purchasing and Contracting": {
-   "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam and Portfolio Review (mixed)",
+   "group": "graded"
+  },
+  "Introduction to Purchasing and Contracting (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Introduction to Python Programming": {
    "type": "Credit By Exam",
@@ -12261,8 +12405,12 @@
    "group": ""
   },
   "Introduction to Transportation Management": {
-   "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam and Portfolio Review (mixed)",
+   "group": "graded"
+  },
+  "Introduction to Transportation Management (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Introduction to UI/UX Design": {
    "type": "Credit By Exam",
@@ -12273,8 +12421,12 @@
    "group": ""
   },
   "Introduction to Veterinary Technology": {
-   "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam and Portfolio Review (mixed)",
+   "group": "graded"
+  },
+  "Introduction to Veterinary Technology (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Introduction to Video Editing and Postproduction": {
    "type": "CPL type not recorded",
@@ -12293,8 +12445,12 @@
    "group": "graded"
   },
   "Introduction to Warehouse Management": {
-   "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam and Portfolio Review (mixed)",
+   "group": "graded"
+  },
+  "Introduction to Warehouse Management (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Introduction to Water Resource Management": {
    "type": "Portfolio Review",
@@ -12633,12 +12789,20 @@
    "group": "graded"
   },
   "Irrigation Wells, Pumps, and Drive Systems": {
-   "type": "Credit By Exam and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam",
+   "group": "graded"
+  },
+  "Irrigation Wells, Pumps, and Drive Systems (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Irrigation and Drainage": {
-   "type": "Credit By Exam and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam",
+   "group": "graded"
+  },
+  "Irrigation and Drainage (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Irrigation and Drainage Advanced": {
    "type": "Credit By Exam",
@@ -12853,8 +13017,12 @@
    "group": "graded"
   },
   "Leadership in Agriculture B": {
-   "type": "Credit By Exam and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam",
+   "group": "graded"
+  },
+  "Leadership in Agriculture B (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Leadership in Public Works": {
    "type": "CPL type not recorded",
@@ -12871,6 +13039,10 @@
   "Legal Aspects of Real Estate": {
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
+  },
+  "Legal Aspects of Real Estate (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Legal Procedures": {
    "type": "Credit By Exam",
@@ -13885,8 +14057,12 @@
    "group": ""
   },
   "Non-Structural Plan Review": {
-   "type": "Portfolio Review and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Portfolio Review",
+   "group": "graded"
+  },
+  "Non-Structural Plan Review (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Nondestructive Testing Technician Apprenticeship: Journeyperson": {
    "type": "CPL type not recorded",
@@ -13957,12 +14133,20 @@
    "group": "graded"
   },
   "Nursing Process: Fundamentals": {
-   "type": "Credit By Exam, Portfolio Review and Military (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam and Portfolio Review (mixed)",
+   "group": "graded"
+  },
+  "Nursing Process: Fundamentals (Military)": {
+   "type": "Military",
+   "group": "cert"
   },
   "Nursing Process: Geriatrics": {
-   "type": "Credit By Exam and Military (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam",
+   "group": "graded"
+  },
+  "Nursing Process: Geriatrics (Military)": {
+   "type": "Military",
+   "group": "cert"
   },
   "Nursing Process: Maternal-Child": {
    "type": "Credit By Exam and Portfolio Review (mixed)",
@@ -13973,8 +14157,12 @@
    "group": "graded"
   },
   "Nursing Process: Pharmacology": {
-   "type": "Credit By Exam, Portfolio Review and Military (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam and Portfolio Review (mixed)",
+   "group": "graded"
+  },
+  "Nursing Process: Pharmacology (Military)": {
+   "type": "Military",
+   "group": "cert"
   },
   "Nursing Skills / Clinical Simulation Laboratory Advanced": {
    "type": "Credit By Exam",
@@ -14333,7 +14521,11 @@
    "group": ""
   },
   "Personal Health and Wellness": {
-   "type": "Industry Certification and Military (mixed)",
+   "type": "Military",
+   "group": "cert"
+  },
+  "Personal Health and Wellness (Industry Certification)": {
+   "type": "Industry Certification",
    "group": "cert"
   },
   "Personal Trainer": {
@@ -14417,8 +14609,12 @@
    "group": ""
   },
   "Photoshop Beginning": {
-   "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam and Portfolio Review (mixed)",
+   "group": "graded"
+  },
+  "Photoshop Beginning (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Photoshop for Photographers": {
    "type": "CPL type not recorded",
@@ -14625,8 +14821,12 @@
    "group": "graded"
   },
   "Poultry Science": {
-   "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam and Portfolio Review (mixed)",
+   "group": "graded"
+  },
+  "Poultry Science (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Poured-in-Place Wall Forms": {
    "type": "Portfolio Review",
@@ -14649,8 +14849,12 @@
    "group": ""
   },
   "Pre-General Chemistry": {
-   "type": "Credit By Exam, Industry Certification and Standardized Assessment (mixed)",
+   "type": "Credit By Exam and Standardized Assessment (mixed)",
    "group": "mixed"
+  },
+  "Pre-General Chemistry (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Precalculus": {
    "type": "Credit By Exam",
@@ -14689,8 +14893,12 @@
    "group": "graded"
   },
   "Preparation for Mechanical Technology": {
-   "type": "Credit By Exam and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam",
+   "group": "graded"
+  },
+  "Preparation for Mechanical Technology (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Preparation for Veterinary Surgical and Dental Assistance": {
    "type": "Credit By Exam",
@@ -14741,8 +14949,12 @@
    "group": ""
   },
   "Principles of Emergency Services": {
-   "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam and Portfolio Review (mixed)",
+   "group": "graded"
+  },
+  "Principles of Emergency Services (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Principles of Engineering": {
    "type": "CPL type not recorded",
@@ -14761,8 +14973,12 @@
    "group": "mixed"
   },
   "Principles of Floral Art and Design": {
-   "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam and Portfolio Review (mixed)",
+   "group": "graded"
+  },
+  "Principles of Floral Art and Design (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Principles of HVAC": {
    "type": "CPL type not recorded",
@@ -14901,8 +15117,12 @@
    "group": ""
   },
   "Profiling Terrorism": {
-   "type": "Portfolio Review and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Portfolio Review",
+   "group": "graded"
+  },
+  "Profiling Terrorism (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Program Management Professional (PgMP)": {
    "type": "Industry Certification",
@@ -15069,8 +15289,12 @@
    "group": "mixed"
   },
   "Real Estate Principles": {
-   "type": "Credit By Exam and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam",
+   "group": "graded"
+  },
+  "Real Estate Principles (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Real Estate Principles and Practices": {
    "type": "Industry Certification",
@@ -15465,8 +15689,12 @@
    "group": ""
   },
   "Self Defense": {
-   "type": "Credit By Exam, Industry Certification and Other (mixed)",
+   "type": "Credit By Exam and Other (mixed)",
    "group": "mixed"
+  },
+  "Self Defense (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Self-Defense for Law Enforcement": {
    "type": "Credit By Exam",
@@ -15733,12 +15961,20 @@
    "group": ""
   },
   "Spanish for Heritage Speakers 1": {
-   "type": "Credit By Exam and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam",
+   "group": "graded"
+  },
+  "Spanish for Heritage Speakers 1 (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Spanish for Heritage Speakers 2": {
-   "type": "Credit By Exam and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam",
+   "group": "graded"
+  },
+  "Spanish for Heritage Speakers 2 (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Speaking and Listening Fluency for Academic and Professional Purposes": {
    "type": "CPL type not recorded",
@@ -15929,8 +16165,12 @@
    "group": "graded"
   },
   "Substance Abuse": {
-   "type": "Credit By Exam and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam",
+   "group": "graded"
+  },
+  "Substance Abuse (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Substance Use Disorder Counselor Certification (CCAPP/CADTP)": {
    "type": "Other",
@@ -16309,8 +16549,12 @@
    "group": "mixed"
   },
   "Troubleshooting Techniques": {
-   "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
-   "group": "mixed"
+   "type": "Credit By Exam and Portfolio Review (mixed)",
+   "group": "graded"
+  },
+  "Troubleshooting Techniques (Industry Certification)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Truck and Tractor Power Trains": {
    "type": "Credit By Exam",
