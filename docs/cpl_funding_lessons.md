@@ -1,7 +1,7 @@
 ---
 title: CPL Implementation Funding tab — workstream lessons
 created: 2026-06-11
-updated: 2026-12-12
+updated: 2026-12-15
 tags: [lessons, funding, implementation-funding, dashboard-tab, parallel-session]
 artifacts:
   - CPL_Dashboard.html / index.html (tab shell — PR #352)
@@ -715,3 +715,18 @@ Superseded by the S795 change (#4618: the noncredit attestation now serves Prior
 - **A vocabulary guard must judge the change, not the whole text.** `funding_config_edit_apply_test` turned `main` red at 20:29Z on *accrues*, a retired word already in the live text that the plan only carried along. #4678 (`fixes-main`, 22:10Z) counts only the retired words a plan adds. The live text still carries *accrues* (`mc_nc`, `elig_intro`) and *baseline requirements* (`x_lede`, `memo_lead`); rewording it is text colleges see, so it waits on Sam.
 - **A suite that boots windows synchronously keeps them all.** `tests/cpl_funding_nc_attestation.test.js` reached 2.3 GB and aborted at the 2 GB heap (on `main` too), flaking an unrelated PR's lints. #4682 runs each block as its own task and closes its windows: 857 MB peak. Note: [`methodology-a-jsdom-window-frees-once-its-block-yields-the-event-loop`](kb-notes/methodology-a-jsdom-window-frees-once-its-block-yields-the-event-loop.md).
 - **A PR red from main's fixed failure needs a fresh run.** A re-run of failed jobs reuses the old merge ref ([`methodology-a-rerun-tests-the-original-merge`](kb-notes/methodology-a-rerun-tests-the-original-merge.md)).
+
+## S814 SkyTurnstone (2026-12-15): a style race on the hero, and a card that read a retired store
+
+- **Two equal-weight rules in two late style blocks race.** The funding page's hero cards fell to one column whenever
+  the block carrying the other rule loaded last; load order decided what specificity should. #4842 (`ac00ca54`) puts
+  `.masthead` on the hero rules; guard `tests/funding_hero_cards.test.js` (`p-equal-weight-rules-in-late-style-blocks-s814`).
+  The live check waits on Pages; Firefox and Safari engines are not in the container.
+- **A card that reads a retired store counts nothing the builder counts.** Sam: *"the 4th item we check is nc
+  attestation, which shows 0 colleges having completed but several have completed it, including Cabrillo"*. The
+  *Transition support reported* card read only the older `cpl_funding_nc_transition` store, while the builder counted
+  the p2 attestation, and only once confirmed. The same day he ruled *"yes it counts when submitted"*, replacing his
+  2026-12-12 confirmed-only rule. The fix (branch `claude/funding-p2-card-reads-attestation-s814`, unpushed at the
+  checkpoint): the builder's `nc_p2_attestation_counts` counts `self_attested` and `confirmed`, the card reads the p2
+  attestation, and Priority 2 loses its *awaiting confirmation* wording. When a measure moves stores, grep every reader
+  of the old one.

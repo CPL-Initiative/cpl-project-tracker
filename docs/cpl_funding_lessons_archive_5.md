@@ -1,7 +1,7 @@
 ---
 title: "CPL Implementation Funding tab — archived lessons, part 5 (2026-10-20 to 2026-10-24)"
 date: 2026-11-25
-updated: 2026-12-12
+updated: 2026-12-15
 tags: [lessons, archive, funding, implementation-funding, dashboard-tab]
 related:
   - "[[cpl_funding_lessons]]"
@@ -149,3 +149,7 @@ The S791 block from `lanes/implementation-funding.md`, verbatim:
 The #4618 paragraph, verbatim as it stood:
 
 **LIVE (#4618, merged 2026-12-12 00:20Z): Sam's S795 funding page rulings** ([mock](https://claude.ai/artifact/9icZMqEhTYx7vZZpbedMqz); the ruling as written: archive_5, *Moved from the lane (S796 checkpoint)*). The Noncredit Lead shows *on file / not yet on file* as the CPL Coordinator does; MAP gives only yes or no, so the line reads *listed in MAP* or *none listed in MAP*, or the name from an older accepted attestation. The noncredit attestation now also serves *Noncredit Priority 2 attestation* (Sam's commitment text, 3 examples, a description field). Migration `2026-12-11_s795_funding_nc_attestation_p2_kind` applied (run 48904960271); live: 49 rows, all kind `lead`; index `cna_college_fy_kind_uq`; anon reads `kind`, never `p2_description`; the public view 49 rows. The *Report transition support* form is off the public pages (stored rows kept). **DECIDED (Sam, S795): the Nudge stays as it is** (it lists Priority 2 as asked). The funding follow-up guide Version 6 is saved (CPLBrain #972) and republished ([guide](https://claude.ai/artifact/XqJpfTdCWPhAkGFLA3gsBq)). **NEXT:** rerun `capture.js` for the guide's menu screenshot, which still shows three Look up lists, and republish.
+
+## Moved from the lane (S814 checkpoint, 2026-12-15)
+
+**S801 (2026-12-12):** #4675 merged: the P2 fiscal-year set derives from one `NC_PERIOD` (2026-12-01 to 2028-06-30) per language, and tests 8j and 8k keep the SQL, JS and Python copies agreeing (`d-funding-period-one-source-per-language-s801`). **DECIDED** `d-funding-p2-tba-on-failed-read-kept-s801`: a failed attestation read still shows P2 as TBA for every college. `main` went red at 20:29Z when `funding_config_edit_apply_test` flagged the retired word *accrues* carried over from the live text; #4678 (`fixes-main`, merged 22:10Z) counts only the retired words a plan adds. #4682 (merged 23:09Z) closes each block's jsdom windows in `tests/cpl_funding_nc_attestation.test.js`, which had outgrown the 2 GB heap (857 MB peak now). COBIx's non-blocking follow-up is #4698 (S803, merged): a `runBlocks` rejection still prints the summary, and the `close()` note in `tests/lib/cpl_funding_harness.js` is corrected. **DECIDED (Sam, Open Asks Sheet 201 card 1, 2026-12-12: "leave"; `sam-sheet-201-funding-text-leave-2026-12-12`):** the live funding text colleges read stays as it is, retired words included (*"It accrues based on"* in `mc_nc`; *"baseline requirements"* in `x_lede` and `memo_lead`; `elig_intro`); no rewording plan is drafted.

@@ -13224,7 +13224,7 @@
      ],
      "title": "CPL Implementation Funding tab \u2014 workstream lessons",
      "type": null,
-     "updated": "2026-12-12"
+     "updated": "2026-12-15"
     },
     {
      "created": "2026-06-21",
@@ -15325,7 +15325,7 @@
      ],
      "title": "CPL Implementation Funding tab \u2014 archived lessons, part 5 (2026-10-20 to 2026-10-24)",
      "type": null,
-     "updated": "2026-12-12"
+     "updated": "2026-12-15"
     },
     {
      "created": "2026-06-11",
@@ -17339,7 +17339,7 @@
      ],
      "title": "Implementation Funding tab / the $35M model \u2014 lane state",
      "type": null,
-     "updated": "2026-12-13"
+     "updated": "2026-12-15"
     },
     {
      "created": "2026-10-23",
@@ -18234,8 +18234,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 762,
+   "count": 763,
    "docs": [
+    {
+     "created": "2026-12-15",
+     "governs": [],
+     "n": 815,
+     "path": "docs/session_815_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session-815"
+     ],
+     "title": "Session 815 handoff (from SkyTurnstone, S814, Dec 15, 2026)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "2026-12-15",
      "governs": [],
@@ -30625,5 +30639,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1693
+ "total": 1694
 }
