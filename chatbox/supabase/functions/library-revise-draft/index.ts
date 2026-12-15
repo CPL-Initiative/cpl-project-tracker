@@ -488,7 +488,7 @@ async function draftNew(r: any, g: any, brief: any, pasted: any[], linked: any[]
     (ref.block ? `\n${ref.block}` : "") +
     "\nAnswer with the JSON.";
   // Keep the document's quiz (Sam, 2026-12-15): only when the documents carry one; otherwise no quiz, and nothing said.
-  const flags = quizKeepFlags(requestFlags(body, g, brief.say, r.refresh_note), body, g, docs + (hand ? "\n" + readingText(hand) + (hand.indexOf('<h2 id="' + QUIZ_ID + '">') >= 0 ? '\n<h2 id="' + QUIZ_ID + '">' : "") : ""));
+  const flags = quizKeepFlags(requestFlags(body, g, brief.say, r.refresh_note), body, g, docs);
   const ctx = { starter, starterUrl, ask, pictures, ref, flags, basedOnId: basedOnPiece, draftInHand: hand ? baseDraft : null };
   const step = typeof body?.step === "string" ? body.step : "";
   if (step) return draftStep(step, body, ctx, r, g, brief, pasted, linked, google, by, cred);
