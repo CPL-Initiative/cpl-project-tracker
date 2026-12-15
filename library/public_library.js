@@ -8,9 +8,12 @@
 //
 // Sam, 2026-10-24: Sort opens on Most recent; a card shows one line of its occasion
 // and two of its summary, ending in an ellipsis (the whole text stays in the page for
-// search and for screen readers); and the photo in the hero cycles through every
-// .hero-slide the page lists, with Pause photos beside it. One photo, or a reader who
-// asks for reduced motion, and nothing moves. Nothing is remembered between visits.
+// search and for screen readers). Nothing is remembered between visits.
+//
+// The hero (S815, 2026-12-15, Sam: "I want all public cobi views that use a hero to use the
+// stories instead of static pics"): the My CPL Story students, read, framed and cycled by the
+// shared story_hero.js; this file only names the page's elements. With no stories the arc stays
+// empty and the hero is its wash and title.
 // Test: tests/public_library.test.js
 (function () {
   "use strict";
@@ -25,9 +28,8 @@
   // students or the public at large; its name is optional (a cohort, a program, a community group).
   var FOR_ORDER = ["colleges", "college", "district", "agency", "vendor", "co", "community", "other"];
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  var HERO_MS = 7000;
   var state = { rows: null, error: null, q: "", forName: "all", sort: "recent" };
-  var hero = { i: 0, timer: null, paused: false, live: false };
+  var hero = null;
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -108,35 +110,20 @@
   }
   function paint() { renderFor(); render(); }
 
-  // ── The hero photos ──────────────────────────────────────────────────────
-  function slides() { var h = document.getElementById("lib-hero"); return h ? h.querySelectorAll(".hero-slide") : []; }
-  function prime(img) { if (img && !img.getAttribute("src") && img.getAttribute("data-src")) img.setAttribute("src", img.getAttribute("data-src")); }
-  function heroShow(n) {
-    var s = slides();
-    if (s.length < 2) return;
-    var next = ((n % s.length) + s.length) % s.length;
-    prime(s[next]); prime(s[(next + 1) % s.length]);
-    Array.prototype.forEach.call(s, function (el, k) { el.classList.toggle("is-on", k === next); });
-    hero.i = next;
-  }
-  function heroStop() { if (hero.timer) window.clearInterval(hero.timer); hero.timer = null; }
-  function paintPause() { var b = document.getElementById("lib-hero-pause"); if (b) b.textContent = hero.paused ? "Play photos" : "Pause photos"; }
-  function heroPlay() { heroStop(); hero.paused = false; hero.timer = window.setInterval(function () { heroShow(hero.i + 1); }, HERO_MS); paintPause(); }
-  function heroPause() { heroStop(); hero.paused = true; paintPause(); }
+  // ── The hero: the My CPL Story students (library/story_hero.js) ─────────
   function heroInit() {
-    var s = slides(), b = document.getElementById("lib-hero-pause");
-    var still = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    if (s.length < 2 || still) { if (b) b.hidden = true; return; }
-    hero.live = true;
-    prime(s[1]);
-    if (b) {
-      b.hidden = false;
-      b.addEventListener("click", function () { if (hero.paused) heroPlay(); else heroPause(); });
-    }
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden) heroStop(); else if (!hero.paused) heroPlay();
+    var SH = window.CPL_STORY_HERO;
+    if (!SH || !document.getElementById("lib-hero")) return null;
+    return SH.mount({
+      dir: "my-cpl-story/", photo: "#lib-hero", slide: "hero-slide", on: "is-on", pause: "#lib-hero-pause",
+      name: "#lib-sig-name", cap: "#lib-sig-cap", head: "#lib-sig-head",
+      ready: function () {
+        var sec = document.querySelector("section.hero"), sig = document.getElementById("lib-sig"), mk = document.getElementById("lib-hero-mark");
+        if (sec) { sec.classList.add("has-stories"); sec.style.setProperty("--sigmask", "url(my-cpl-story/assets/sam_signature.png)"); }
+        if (sig) sig.hidden = false;
+        if (mk) mk.hidden = false;
+      }
     });
-    heroPlay();
   }
 
   function load() {
@@ -161,11 +148,11 @@
     if (ent) ent.addEventListener("change", function () { state.forName = ent.value; render(); });
     var sort = document.getElementById("lib-sort");
     if (sort) { sort.value = state.sort; sort.addEventListener("change", function () { state.sort = sort.value; render(); }); }
-    heroInit();
+    hero = heroInit();
     return load();
   }
   window.CPL_PUBLIC_LIBRARY = { init: init, load: load, render: render, paint: paint, _state: state, _matches: matches, _sorted: sorted,
-    _hero: { show: heroShow, play: heroPlay, pause: heroPause, state: hero } };
+    _hero: function () { return hero; } };
   if (typeof document !== "undefined" && document.readyState !== "loading") init();
   else if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded", init);
 })();

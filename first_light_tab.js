@@ -8,8 +8,9 @@
  *   #first-light/paintings  the daily paintings, read from the window's own manifest (window.CPL_FIRST_LIGHT,
  *                           first_light.js). Today's painting and the next seven days come from the window's
  *                           paintingForDay and localDayNumber, called here, never restated.
- *   #first-light/photos     the photos that cycle at the top of the CPL Library, the Credential Catalog and
- *                           CPL Pathways' statewide view: library/photos/hero_photos.json, the one list.
+ *   #first-light/photos     the photos that cycle at the top of CPL Pathways' statewide view:
+ *                           library/photos/hero_photos.json, the one list (the CPL Library and the Credential
+ *                           Catalog show the My CPL Story students since S815, library/story_hero.js).
  *   #first-light/sierra     Sierra shows no images for now (Sam, 2026-11-12); the works in
  *                           sierra/art/manifest.json are the set that would play if they return. No marks there.
  *
@@ -703,7 +704,7 @@
     var h = "";
     var d = state.hero;
     if (!d) {
-      return '<p class="flt-p">The photos that cycle at the top of the CPL Library, the Credential Catalog and CPL Pathways’ statewide view.</p>' +
+      return '<p class="flt-p">The photos that cycle at the top of CPL Pathways’ statewide view.</p>' +
         edit() + (state.heroErr ? '<p class="flt-err">The photo list could not be read (' + esc(state.heroErr) + ").</p>"
           : '<p class="flt-note" role="status">Reading the photo list…</p>');
     }

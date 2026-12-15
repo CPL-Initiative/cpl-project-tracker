@@ -19,10 +19,10 @@
      The same ask cut the eyebrow, the description, the kind and audience word filters and the
      section label, moved For beside the search, added Sort (Most recent first), shortened the
      cards, and opened the page in Light: dark only when the reader picks Dark, never from the
-     device setting. The photo cycles through every .hero-slide below; the first is the student
-     from Malone's page, then ten Career Education toolkit photos Sam supplied (Sheet 124
-     card 1), each cropped to 4:3 with its people near the middle, so one object-position
-     serves every slide. Test: tests/public_library.test.js -->
+     device setting. The hero's arc shows the My CPL Story students (S815, 2026-12-15: Sam, "I want
+     all public cobi views that use a hero to use the stories instead of static pics"), read by
+     story_hero.js from my-cpl-story/index.html, each with its name, caption and quote under the
+     search. Test: tests/public_library.test.js -->
 <script>(function(){function a(t){document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")}
 try{a(localStorage.getItem("cpl_theme"))}catch(e){a(null)}
 window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newValue)})})()</script>
@@ -38,6 +38,8 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
   --foot-bg: #082B61; --foot-fg: #DCE9F7;
   --ring: rgba(255, 255, 255, .62); --wash: rgba(255, 255, 255, .42); --wash-0: rgba(255, 255, 255, 0); --chip: rgba(255, 255, 255, .94);
   --shadow: rgba(8, 43, 97, .10);
+  /* The My CPL Story hero (S815): the script mark and its halo, and a photo's own edge color where it does not fill the arc. */
+  --sig-mark: #7A5A14; --sig-glow: rgba(255, 255, 255, .95); --photo-black: #000000; --photo-kevin: #D6C7AB;
   --serif: Georgia, "Times New Roman", serif;
   --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   /* One edge for the header, the title, the cards and the foot: 5.5% of the window, and
@@ -61,6 +63,7 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
   --foot-bg: #06111F; --foot-fg: #C9D7EA;
   --ring: rgba(141, 189, 245, .22); --wash: rgba(11, 22, 40, .30); --wash-0: rgba(11, 22, 40, 0); --chip: rgba(18, 35, 61, .94);
   --shadow: rgba(0, 0, 0, .35);
+  --sig-mark: #F2B527; --sig-glow: rgba(11, 22, 40, .95);
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -74,10 +77,14 @@ p { margin: 0; max-width: var(--cpl-measure, none); }
 a { color: var(--link); }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* The hero */
-.hero { display: grid; grid-template-columns: minmax(0, 58%) minmax(0, 42%); min-height: clamp(380px, 30vw, 520px); border-bottom: 1px solid var(--line);
+/* The hero: the title, gold rule and search on the left; a My CPL Story student in the arc on the right (S815,
+   2026-12-15: the stories replace the stock photos), the story's name, caption and quote under the search, tight
+   against the photo, and the My CPL Story mark on the photo's lower edge. ../library/story_hero.js reads the stories
+   and draws the slides; with none, the arc stays empty and the hero is its wash and title. */
+.hero { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 58%) minmax(0, 42%); grid-template-areas: 'text photo' 'sig photo'; grid-template-rows: 1fr auto;
+  min-height: clamp(380px, 30vw, 520px); border-bottom: 1px solid var(--line);
   background: radial-gradient(circle at 54% 55%, var(--glow), var(--glow-0) 32%), linear-gradient(90deg, var(--surface) 0%, var(--surface) 51%, var(--page) 72%, var(--hero-end) 100%); }
-.hero-content { min-width: 0; display: grid; align-content: center; padding-block: 36px 44px; padding-left: var(--gutter-l); padding-right: 20px; }
+.hero-content { grid-area: text; min-width: 0; display: grid; align-content: center; padding-block: 36px 44px; padding-left: var(--gutter-l); padding-right: 20px; }
 .hero h1 { color: var(--title); font-size: clamp(2.6rem, 1.6rem + 3.4vw, 4.1rem); line-height: .98; letter-spacing: -.035em; }
 .title-accent { width: 66px; height: 4px; margin: 18px 0 26px; background: var(--gold); }
 .filters { display: flex; flex-wrap: wrap; gap: 12px 14px; align-items: end; max-width: 680px; }
@@ -87,12 +94,22 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .field label, .sort label { color: var(--heading); font-size: .88rem; font-weight: 700; }
 .field input, .field select, .sort select { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--field); border-radius: 9px; background: var(--surface); color: var(--ink); font: inherit; }
 .field input::placeholder { color: var(--muted); opacity: 1; }
-.hero-visual { position: relative; min-width: 0; min-height: 260px; overflow: hidden; }
-.hero-visual::before { content: ""; position: absolute; inset: 0; background: var(--ring); clip-path: ellipse(calc(67% + 18px) calc(60% + 18px) at 75% 50%); }
+.hero-visual { grid-area: photo; position: relative; min-width: 0; min-height: 260px; }
+.hero.has-stories .hero-visual::before { content: ""; position: absolute; inset: 0; background: var(--ring); clip-path: ellipse(calc(67% + 18px) calc(60% + 18px) at 75% 50%); }
 .hero-slides { position: absolute; inset: 0; }
-.hero-slide { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 50%; clip-path: ellipse(67% 60% at 75% 50%); opacity: 0; transition: opacity 1.2s ease; }
+.hero-slide { position: absolute; inset: 0; overflow: hidden; clip-path: ellipse(67% 60% at 75% 50%); opacity: 0; transition: opacity 1.2s ease; }
 .hero-slide.is-on { opacity: 1; }
-.hero-visual::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, var(--wash) 0%, var(--wash-0) 38%); clip-path: ellipse(67% 60% at 75% 50%); }
+.hero-slide img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% var(--dy, 30%); transform: scale(var(--ds, 1)); transform-origin: var(--do, 50% 50%); }
+.hero-slide.contain img { object-fit: contain; object-position: 100% 0%; }
+.hero-slide.bg-black { background: var(--photo-black); }
+.hero-slide.bg-kevin { background: var(--photo-kevin); }
+.hero.has-stories .hero-visual::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, var(--wash) 0%, var(--wash-0) 38%); clip-path: ellipse(67% 60% at 75% 50%); }
+.hero-sig { grid-area: sig; position: relative; z-index: 2; align-self: end; justify-self: end; max-width: 34rem; margin-right: clamp(-44px, -3vw, -18px); padding: 0 0 40px var(--gutter-l); display: grid; gap: 4px; text-align: right; font-family: var(--serif); }
+.hero-sig .nm { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.3rem); font-weight: 700; line-height: 1.05; color: var(--title); }
+.hero-sig .cap { font-size: 1rem; color: var(--heading); }
+.hero-sig .hd { font-size: 1.1rem; font-style: italic; color: var(--heading); }
+.hero-markwrap { position: absolute; z-index: 3; left: 20%; bottom: -22px; pointer-events: none; filter: drop-shadow(0 0 2px var(--sig-glow)) drop-shadow(0 0 7px var(--sig-glow)) drop-shadow(0 0 14px var(--sig-glow)); }
+.hero-mark { display: block; width: clamp(200px, 19vw, 280px); aspect-ratio: 1600 / 484; background: var(--sig-mark); -webkit-mask: var(--sigmask) no-repeat center / contain; mask: var(--sigmask) no-repeat center / contain; transform: rotate(-2deg); }
 /* 25px, one past the 24px floor (S641): exactly 24 reads 23.9 at a 90% or 133% browser zoom. */
 .word { background: none; border: 0; padding: 0 2px; min-height: 25px; min-width: 25px; font: inherit; font-weight: 700; color: var(--link); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .hero-pause { position: absolute; z-index: 2; right: var(--gutter-r); bottom: 16px; padding: 3px 12px; min-height: 28px; border-radius: 999px; background: var(--chip); color: var(--heading); font-size: .86rem; }
@@ -127,9 +144,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @container lib-results (max-width: 539px) { html.sbar-open .grid { grid-template-columns: 1fr; } }
 
 @media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; }
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'text' 'photo' 'sig'; grid-template-rows: auto auto auto; }
   .hero-content { padding-right: var(--gutter-r); }
   .hero-visual { min-height: 240px; }
+  .hero-slide img { object-position: 50% var(--py, var(--dy, 30%)); transform: scale(var(--ps, var(--ds, 1))); }
+  .hero-sig { justify-self: stretch; text-align: left; margin: 0; max-width: none; padding: 26px var(--gutter-r) 24px var(--gutter-l); }
+  .hero-markwrap { left: var(--gutter-l); bottom: -18px; }
+  .hero-mark { width: 190px; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } .hero-visual { min-height: 200px; } .field-for { flex-basis: 100%; max-width: none; } }
@@ -250,22 +271,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
         <div class="field field-for" id="lib-for-wrap" hidden><label for="lib-ent">For</label><select id="lib-ent"><option value="all">Everyone</option></select></div>
       </div>
     </div>
-    <div class="hero-visual">
-      <div class="hero-slides" id="lib-hero" aria-hidden="true">
-        <img class="hero-slide is-on" src="photos/hero-student-1.jpg" alt="" width="598" height="448">
-        <img class="hero-slide" data-src="photos/hero-architecture.jpg" alt="" width="1001" height="750">
-        <img class="hero-slide" data-src="photos/hero-welding-2.jpg" alt="" width="1001" height="750">
-        <img class="hero-slide" data-src="photos/hero-biotech.jpg" alt="" width="1200" height="900">
-        <img class="hero-slide" data-src="photos/hero-construction.jpg" alt="" width="1001" height="750">
-        <img class="hero-slide" data-src="photos/hero-health.jpg" alt="" width="922" height="692">
-        <img class="hero-slide" data-src="photos/hero-fashion.jpg" alt="" width="1001" height="750">
-        <img class="hero-slide" data-src="photos/hero-transportation.jpg" alt="" width="1001" height="750">
-        <img class="hero-slide" data-src="photos/hero-manufacturing.jpg" alt="" width="1200" height="900">
-        <img class="hero-slide" data-src="photos/hero-ict.jpg" alt="" width="1001" height="750">
-        <img class="hero-slide" data-src="photos/hero-welding-1.jpg" alt="" width="1001" height="750">
-      </div>
+    <div class="hero-visual" id="lib-hero-photo">
+      <div class="hero-slides" id="lib-hero" aria-hidden="true"></div>
+      <span class="hero-markwrap" id="lib-hero-mark" aria-hidden="true" hidden><span class="hero-mark"></span></span>
       <button type="button" class="word hero-pause" id="lib-hero-pause" hidden>Pause photos</button>
     </div>
+    <div class="hero-sig" id="lib-sig" hidden><p class="nm" id="lib-sig-name"></p><p class="cap" id="lib-sig-cap"></p><p class="hd" id="lib-sig-head"></p></div>
   </section>
   <section id="pieces" class="results" aria-label="Library pieces">
     <div class="results-bar">
@@ -281,6 +292,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     <p>Licensed CC BY 4.0 unless a piece says otherwise.</p>
   </div>
 </footer>
+<script src="./story_hero.js"></script>
 <script src="./public_library.js"></script>
 <!-- Ask Sierra (Sam, 2026-10-24): a chip in the bottom-right corner opens Sierra in a side bar. -->
 <script src="../sierra/sidebar.js" defer></script>
