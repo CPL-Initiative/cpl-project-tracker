@@ -9989,6 +9989,14 @@ def export_unified_courses():
             # multiple non-series descriptors → curation, never auto-route
 
     _title_fixes = []  # mojibake repairs → kb/coci_title_corrections.json (the COCI queue)
+    # The local courses' descriptions COCI leaves blank, collected from outlines and catalogs we hold
+    # (kb/reference/local_course_descriptions.json, kb/_local_descriptions_load.py, S811): a public row with text
+    # fills a member's blank CatalogDescription. A not-public row (a weak title match) and a marker row never do.
+    _local_desc = {}
+    _ld_doc = _load(os.path.join("reference", "local_course_descriptions.json")) or {}
+    for _r in _ld_doc.get("rows") or []:
+        if _r.get("public") and (_r.get("description") or "").strip() and (_r.get("confidence") or 0) > 0:
+            _local_desc.setdefault(_nrm(_r.get("control_number")), _r["description"])
     if _have_raw:
         from openpyxl import load_workbook as _load_wb
         wb = _load_wb(raw_xlsx, read_only=True)
@@ -10034,7 +10042,7 @@ def export_unified_courses():
                 if tcode and ttitle.strip():
                     top_titles.setdefault(tcode, ttitle.strip())
             ent = {"c": _mc(str(college)), "n": code, "t": title or "",
-                   "d": str(desc) if (desc and str(desc).strip()) else "",
+                   "d": str(desc) if (desc and str(desc).strip()) else _local_desc.get(ctrl, ""),
                    "u": units if isinstance(units, (int, float)) else None,
                    "p": tcode, "cn": ctrl,
                    "cid": cidn, "ccn": ccnn}
@@ -11366,6 +11374,10 @@ def export_unified_courses():
     for mid, v in cat.items():
         if v.get("description"):
             base_desc[mid] = {"d": v["description"], "s": v.get("description_source") or ""}
+        elif v.get("description_note"):
+            # The legacy marker kb/_card_descriptions.py leaves when no member course has a description (S811):
+            # shown as a note with its own source, never as a description.
+            base_desc[mid] = {"d": v["description_note"], "s": "note: " + (v.get("description_flag") or "")}
     for uid, v in clusters.items():
         if v.get("synthesized_description"):
             base_desc[uid] = {"d": v["synthesized_description"], "s": "synthesized"}

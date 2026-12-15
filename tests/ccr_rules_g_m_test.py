@@ -183,7 +183,11 @@ for fix in (False, True):
     r = after["ARTS M1002"]
     check("(%s) ARTS M1002 is not decided by G and stays Art" % tag, r["rule"] != "G" and r["discipline"] == "Art")
     r = after["MATH M9037"]
-    check("(%s) ⭐ MATH M9037 stays waiting" % tag, r["band"] == "waiting" and r["rule"] == "" and r["discipline"] == "Mathematics")
+    # S811: the card now carries its members' COCI description, which agrees with Mathematics, so with the membership
+    # fix the base score accepts it on its own (no rule G or M). Either way G never decides it and it stays Mathematics.
+    check("(%s) ⭐ MATH M9037 stays waiting, or the base score accepts it as Mathematics on its description" % tag,
+          r["rule"] == "" and r["discipline"] == "Mathematics"
+          and (r["band"] == "waiting" or (r["base"] == "auto_accept" and r["band"] == "auto_accept")), r)
     for mid in ("MUSI M1085", "MUSI M1159"):
         r = after.get(mid, {})
         check("(%s) ⭐ M: %s moves to Commercial Music, marked M" % (tag, mid),
@@ -195,7 +199,8 @@ for fix in (False, True):
     check("(%s) ⭐ MUSI M1617 stays waiting as Music" % tag, r["band"] == "waiting" and r["discipline"] == "Music" and r["rule"] == "")
 
 inp, _b, after = runs["fix"]
-check("(fix) MATH M9037 is held back by the noncredit guard", after["MATH M9037"].get("g_left", "").startswith("noncredit"))
+check("(fix) MATH M9037 is held back by the noncredit guard, unless the base score already accepts it (S811)",
+      after["MATH M9037"].get("g_left", "").startswith("noncredit") or after["MATH M9037"]["base"] == "auto_accept")
 
 # ── self-recall ──
 tally = Counter()
