@@ -1,0 +1,369 @@
+{
+ "college": "Allan Hancock College",
+ "control_number": "05862",
+ "shape": "degree",
+ "title": "Welding Technology: General Welding",
+ "award": "A.S. Degree",
+ "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30920",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the catalog page, staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 25,
+   "codes": [
+    "AB300",
+    "AB350",
+    "ARCH350",
+    "AT300",
+    "AT350",
+    "CNET370",
+    "ET300",
+    "ET350",
+    "MT109",
+    "MT110",
+    "MT300",
+    "MT350",
+    "WLDT106",
+    "WLDT107",
+    "WLDT199",
+    "WLDT300",
+    "WLDT305",
+    "WLDT306",
+    "WLDT307",
+    "WLDT308",
+    "WLDT312",
+    "WLDT315",
+    "WLDT330",
+    "WLDT331",
+    "WLDT370"
+   ],
+   "flagged": [
+    "MT109",
+    "MT110",
+    "WLDT106",
+    "WLDT107",
+    "WLDT199",
+    "WLDT300",
+    "WLDT305",
+    "WLDT306",
+    "WLDT307",
+    "WLDT308",
+    "WLDT312",
+    "WLDT315",
+    "WLDT330",
+    "WLDT331",
+    "WLDT370"
+   ],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    31.0,
+    31.0
+   ],
+   "stated": [
+    31.0,
+    31.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 6,
+   "courses": 0,
+   "count": 6,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Welding Technology - Associate in Science",
+   "measure": "units",
+   "total_units": {
+    "min": 31,
+    "max": 31
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "AHC GE or Cal-GETC",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Pass at least one welder qualification test (3G-verticle or 4G-overhead) using at least one basic process.",
+    "Pass the GMAW and SMAW processes to the American Welding Societies D1.1 Structural Welding Code.",
+    "Have competency in blueprint reading.",
+    "Have a working knowledge of metallurgy.",
+    "Be able to do basic layout, fitting and cutting operation.",
+    "Have the ability to operate basic welding equipment in a safe manner."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required core courses (16 units):",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 16,
+     "max": 16
+    },
+    "courses": [
+     {
+      "code": "MT 109",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WLDT 106",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WLDT 107",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WLDT 306",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WLDT 300",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "AB 300",
+        "units": 3,
+        "catalog_addition": false
+       },
+       {
+        "code": "AT 300",
+        "units": 3,
+        "catalog_addition": false
+       },
+       {
+        "code": "ET 300",
+        "units": 3,
+        "catalog_addition": false
+       },
+       {
+        "code": "MT 300",
+        "units": 3,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Plus a minimum of 15 units selected from the following:",
+    "rule": "choose_units",
+    "minimum": 15,
+    "option_group": null,
+    "stated": {
+     "min": 15,
+     "max": 15
+    },
+    "courses": [
+     {
+      "code": "MT 110",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WLDT 307",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WLDT 308",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WLDT 312",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WLDT 315",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WLDT 330",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WLDT 331",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WLDT 370",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "AB 350",
+        "units": 3,
+        "catalog_addition": false
+       },
+       {
+        "code": "ARCH 350",
+        "units": 3,
+        "catalog_addition": false
+       },
+       {
+        "code": "AT 350",
+        "units": 3,
+        "catalog_addition": false
+       },
+       {
+        "code": "CNET 370",
+        "units": 3,
+        "catalog_addition": false
+       },
+       {
+        "code": "ET 350",
+        "units": 3,
+        "catalog_addition": false
+       },
+       {
+        "code": "MT 350",
+        "units": 3,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Recommended electives:",
+    "rule": "recommended",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 1.5,
+     "max": 1.5
+    },
+    "courses": [
+     {
+      "code": "WLDT 199",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WLDT 305",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": "20261214",
+ "catalog_year": "2026-2027",
+ "hand_filed": {
+  "batch": "hand_filed_20261214",
+  "confidence": 70,
+  "public": false,
+  "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30920",
+  "retrieved": "2026-12-14 14:38 PT",
+  "match_confidence": 70,
+  "match_why": "COCI \"Welding Technology: General Welding\" AS vs catalog \"Welding Technology\" AS (emphasis not named)",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "cobix/handoff-20261214",
+   "commit": "fae1860",
+   "folder": "handoffs/20261214/programs-incomplete/staged",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S811 (SkyPlover's worker)"
+  },
+  "staged_sha256": "95450fa6f89de13472e3f3ef0d631e015e5dd6d182cb224b712c9c50d587ff48"
+ }
+}

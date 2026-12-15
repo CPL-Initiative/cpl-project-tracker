@@ -637,11 +637,30 @@ def label_score(page: dict, program: dict) -> tuple[int, float]:
 # set aside before a heading is matched to a program's title: "science" in an A.S.
 # heading is the award, not the subject (S366).
 HEADING_AWARD = re.compile(
-    r"associate (?:in|of) (?:science|arts)(?: (?:for )?transfer(?: degree)?)?|"
+    # Barstow heads an ADT "Associate of Arts Degree for Transfer, Social Justice" (S811): "degree" before "for".
+    r"associate (?:in|of) (?:science|arts)(?: degree)?(?: (?:for )?transfer(?: degree)?)?|"
     r"certificate of (?:achievement|accomplishment|completion|competency)|transfer degree|"
     r"\ba\.?\s?[as]\.?(?:\s*-\s*t)?\b|\bdegree\b|\bcertificate\b", re.I)
 # Hartnell's PDF writes "Business Information Worker Level -1" (S411).
 LEVEL = re.compile(r"\blevel\s*-?\s*(\d+|[ivx]+)\b", re.I)
+# A level or part written in roman numerals or digits is one number (S811): Barstow's catalog prints "Warehousing
+# and Logistics, Level 1" where the state names "Warehousing & Logistics Level I", and "Level II" beside "Level 2".
+ROMAN_DIGITS = {"i": "1", "ii": "2", "iii": "3", "iv": "4", "v": "5", "vi": "6", "vii": "7", "viii": "8", "ix": "9",
+                "x": "10"}
+
+
+def level_number(s: str | None) -> str | None:
+    """A level's number as digits ("I", "1" and "01" are "1"), or None."""
+    w = (s or "").strip().lower()
+    if w.isdigit():
+        return w.lstrip("0") or "0"
+    return ROMAN_DIGITS.get(w)
+
+
+def level_of(text: str | None) -> str | None:
+    """The level a title or heading names ("Level I", "Level -1"), as digits, or None."""
+    m = LEVEL.search(text or "")
+    return level_number(m.group(1)) if m else None
 # A page title ends in the site's name after a "|" or, in CourseLeaf's
 # breadcrumb form, a "<" ("Aging Studies, Associate of Arts Degree < Coastline College").
 TITLE_SPLIT = re.compile(r"\s*\|\s*|\s+<\s+")
@@ -678,8 +697,8 @@ def heading_match(page: dict, program: dict) -> tuple[float, float]:
     Sciences). Two different levels ("Level 2", "Level 1") score (0, 0)."""
     head = page.get("h1") or TITLE_SPLIT.split(page.get("title") or "")[0]
     title = program.get("title") or ""
-    lt, lh = LEVEL.search(title), LEVEL.search(head)
-    if lt and lh and lt.group(1).lower() != lh.group(1).lower():
+    lt, lh = level_of(title), level_of(head)
+    if lt and lh and lt != lh:
         return 0.0, 0.0
     t = set(P.title_tokens(title))
     h = set(P.title_tokens(HEADING_AWARD.sub(" ", head)))
@@ -768,7 +787,11 @@ def ge_identity(text: str | None, heading: bool = False) -> tuple[frozenset, fro
     nums = frozenset(re.sub(r"\.0+$", "", m.group(1)) for m in GE_NUMBER.finditer(t))
     words, ident = ncl_words(GE_NUMBER.sub(" ", t))
     words = frozenset(w for w in words if not (heading and w in GE_HEAD_NOISE))
-    return words, frozenset(x for x in ident if not x.isdigit()), nums
+    # ncl_words writes a Roman numeral as its digits (S811); here a digit is a version (nums), so the numerals are
+    # read again from the text itself and kept as identity.
+    romans = frozenset("r" + level_number(w) for w in re.findall(r"[a-z]+", GE_NUMBER.sub(" ", t).lower())
+                       if ROMAN.match(w))
+    return words, frozenset(x for x in ident if not x.isdigit()) | romans, nums
 
 
 def ge_page_owner(pg: dict, programs: list[dict]) -> dict | None:
@@ -1191,15 +1214,29 @@ def section_tokens(title: str) -> list[str]:
     return P.title_tokens(re.sub(r"\([^)]*\)", " ", title or "")) or P.title_tokens(title or "")
 
 
+HEADING_DASH = re.compile(r"\s+[–—-]\s+")
+SUBTITLE_FIT = 0.9
+
+
 def heading_fit(line: str, tokens: list[str]) -> float:
     """The share of a heading's own words, the award's words and a list's "Degrees" set aside,
     that the title names: 1.0 when the heading is the program's, less when it names a longer
     title. A heading spelling the title as one word ("Cybersecurity" for Cyber Security) fits."""
     words = P.title_tokens(HEADING_AWARD.sub(" ", re.sub(r"\bdegrees\b", " ", line)))
+    # a level's number is no word of the heading's own (section_match compares levels): "Level II" adds none
+    words = [w for w in words if not level_number(w) or w in tokens]
     if words and "".join(words) == "".join(tokens):
         return 1.0
     own = set(words)
-    return round(len(own & set(tokens)) / len(own), 3) if own else 0.0
+    fit = round(len(own & set(tokens)) / len(own), 3) if own else 0.0
+    # A subtitle after a dash (Barstow's "Child Development Level I – Associate Teacher Permit", S811): the words
+    # before it fit, at SUBTITLE_FIT of their own fit, so a heading that is the program's alone still ranks first.
+    parts = HEADING_DASH.split(line, maxsplit=1)
+    if len(parts) == 2 and parts[0].strip():
+        before = set(P.title_tokens(HEADING_AWARD.sub(" ", parts[0])))
+        if before and set(tokens) <= before:
+            fit = max(fit, round(SUBTITLE_FIT * len(before & set(tokens)) / len(before), 3))
+    return fit
 
 
 def with_acronyms(line: str, tokens: list[str]) -> str:
@@ -1264,6 +1301,7 @@ def section_match(text: str, program: dict, title_share: float = 0.0) -> tuple[s
         return None, None, 0.0
     lines = [ln.strip() for ln in SEGMENT.split(text or "")]
     short = [x.lower() if x and len(x) <= SECTION_LINE else "" for x in lines]
+    level = level_of(program.get("title"))
 
     def heads_for(p):
         out = []
@@ -1276,7 +1314,8 @@ def section_match(text: str, program: dict, title_share: float = 0.0) -> tuple[s
             if nxt and (p.search(ln) or p.search(nxt) or p.search(ln + " " + nxt)):
                 out.append(ln + " " + nxt)
         out = [with_acronyms(h, tokens) for h in out]
-        return [h for h in out if names_title(h, tokens)]
+        # A heading naming another level is another program's (S811: "Level 1" and "Level 2" share every title word).
+        return [h for h in out if names_title(h, tokens) and not (level and level_of(h) and level_of(h) != level)]
 
     # "Associate in Arts in Anthropology for Transfer" is the A.A.-T's section, never the A.A.'s
     heads = [(h, heading_fit(h, tokens)) for h in heads_for(pat)
@@ -1571,7 +1610,7 @@ NCL_ADT = [re.compile(r"associate (?:in|of) (?:arts|science)(?: degree)? for tra
                       r"\btransfer degree\b", re.I),
            re.compile(r"\bA\.?\s?[AS]\.?\s?-\s?T\b|\bA[AS]T\b|\bA\.\s?[AS]\.\s?T\b\.?|\bADT\b")]
 NCL_KIND = [("bs", re.compile(r"\bbachelor", re.I)),
-            ("noncredit", re.compile(r"\bnon-?credit\b|certificate of (?:completion|competency)", re.I)),
+            ("noncredit", re.compile(r"\bnon-?credit\b|cert(?:ificate|\.)?\s+of\s+(?:completion|competency)", re.I)),
             ("noncredit", re.compile(r"\bCC\b(?=\s*$)")),     # Mission's "Beginning ESL CC", a certificate of completion
             ("coa", re.compile(r"certificate (?:of )?achievement|\bcert\.?\s*(?:of\s+)?achievement", re.I)),
             ("other", re.compile(r"certificate of (?:accomplishment|specialization|proficiency|career preparation)|"
@@ -1708,8 +1747,11 @@ def ncl_words(text: str | None) -> tuple[tuple, tuple]:
     toks = ["transfer" if x == "xfer" else x for x in re.findall(r"[a-z0-9]+", t.lower())]   # Grossmont's "Pathway to Xfer"
     words, ident = [], []
     for i, w in enumerate(toks):
-        if w.isdigit() or re.fullmatch(r"v\d+", w) or ROMAN.match(w):
-            ident.append(w.lstrip("0") or "0")
+        if w.isdigit() or ROMAN.match(w):
+            # a level in roman numerals or digits is one number (S811, level_number): "Level I" reads as "Level 1"
+            ident.append(level_number(w) or w)
+        elif re.fullmatch(r"v\d+", w):
+            ident.append(w)
         elif len(w) == 1:
             if w != "a" or i == len(toks) - 1 or (i and toks[i - 1] in OPTION_WORD):
                 ident.append(w)
@@ -2837,7 +2879,10 @@ def index_links(reader, start: str, cache: dict, failed: list | None = None) -> 
 CQ_CATALOG_ID = re.compile(r"/catalog/(?:_getnavigation\?id=|_getactivecatalogbyid/|_getpage\?catalogid=)(\d+)", re.I)
 CQ_SECTION = re.compile(r"degree|certificate|program|major|award", re.I)
 CQ_SECTION_FIRST = re.compile(r"degree|certificate", re.I)
+# Allan Hancock ends its noncredit titles "- Cert of Completion" and "- Cert of Competency" (S811, COBIx's Dec 14
+# read: its walk kept 16 of the 36 noncredit entries), so "Cert of" before an award kind is an award word too.
 CQ_AWARD = re.compile(r"\b(?:associate|certificate|degree|bachelor|noncredit|non-credit)\b"
+                      r"|\bcert\.?\s+of\s+(?:completion|competency|achievement|accomplishment|proficiency|specialization)\b"
                       r"|\b(?:a\.\s?[as]\.|a[as]-t)(?!\w)", re.I)
 # Navigation and section pages, before any program page. Santa Ana nests its programs under
 # department pages (Instructional Programs > department > entry): its walk stopped at 400 calls
@@ -6835,6 +6880,49 @@ def site_pins_lookup(account: dict | None, answers: dict[str, dict]) -> None:
         line["catalog_lookup"] = got
 
 
+# THE LOOKUP TAKES A PIN (S811; Sam, 2026-12-14, "unblock the programs Not complete yet wherever possible"; the next
+# PR S773n named, hunt-programs-i1read-pins-not-tried-s773n). A no-closed-list program's pin was passed over: the
+# title-and-award lookup read the program alone, and 314 still-to-pass programs carry a pin from Sam's item 1 sort, a
+# person's site_pages entry or a catalog-check round. A pin a person or Sam's sort named is settled: where its page is
+# among the pages read, it is the program's answer, whatever the lookup matched (the lookup's own answer is kept as
+# lookup_said). The found page still passes the reader's page checks in ncl_found_source (rules B, C and A) before it
+# is filed, so a pin to a course-descriptions page stays unfiled with its reason.
+PIN_BASIS = "pin"
+
+
+def ncl_take_pins(answers: dict[str, dict], programs: list[dict], pages: list[dict], pins: dict[str, dict]) -> int:
+    """Each no-closed-list program with a pin whose page was read takes it as its found answer, in place; returns
+    how many did. A program with a closed list, a pin whose page no read reached, or a program the lookup did not
+    answer is left as it is."""
+    read = {}
+    for pg in pages:
+        read.setdefault(_page_key(pg.get("url")), pg)
+    took = 0
+    by_cn = {p["control_number"]: p for p in programs}
+    for cn, pin in sorted((pins or {}).items()):
+        prog, ans = by_cn.get(cn), answers.get(cn)
+        if prog is None or prog.get("closed_list") or ans is None:
+            continue
+        pg = read.get(_page_key(pin.get("url")))
+        if pg is None:
+            ans["pin"] = {"url": pin.get("url"), "taken": False, "why": "the pinned page was not among the pages read"}
+            continue
+        if ans.get("result") == "found" and _page_key((ans.get("page") or {}).get("url")) == _page_key(pg.get("url")):
+            ans["pin"] = {"url": pin.get("url"), "taken": True, "agrees": True}
+            continue
+        said = {k: v for k, v in ans.items() if k != "pin"}
+        ans.clear()
+        ans.update({"result": "found", "basis": PIN_BASIS,
+                    "page": {"url": pg.get("url"), "title": pg.get("title"), "h1": pg.get("h1"),
+                             "awards": sorted(ncl_award_kinds(pg)), "award": "pinned", "title_share": None,
+                             "heading_share": None},
+                    "pin": {"url": pin.get("url"), "taken": True, "evidence": pin.get("evidence"),
+                            "round": pin.get("round")},
+                    "lookup_said": said})
+        took += 1
+    return took
+
+
 def capture(college: str, out_dir: str, limit: int = 0) -> int:
     t0 = time.time()
     programs = college_programs(college)
@@ -7147,6 +7235,11 @@ def capture(college: str, out_dir: str, limit: int = 0) -> int:
                                        ncl_named(recs), college, reg.get("catalog_year"),
                                        filed=ncl_filed_records(folder), yielded=ncl_filed_yields(folder),
                                        held_out=ncl_held_out(folder))
+            # A person's or Sam's pin is the program's answer where its page was read (ncl_take_pins, S811).
+            pins_taken = ncl_take_pins(answers, programs, pages, site_pins)
+            if pins_taken:
+                print("%s: %d no-closed-list program(s) take their pinned page as the lookup's answer"
+                      % (college, pins_taken), flush=True)
             # A page a no-closed-list program took back (ncl_yield, S668): its holder is read from no page now.
             site_pins_lookup(report.get("site_pins"), answers)
             took = {a["took_from"]: cn for cn, a in answers.items() if a.get("took_from")}
@@ -9307,6 +9400,15 @@ def read_short(out_dir: str, report: dict) -> str | None:
     return None
 
 
+def hand_filed_on_disk(path: str) -> bool:
+    """Whether the record file at path is a hand-read one (it carries a hand_filed block)."""
+    try:
+        with open(path) as fh:
+            return isinstance(json.load(fh).get("hand_filed"), dict)
+    except (OSError, ValueError, AttributeError):
+        return False
+
+
 def file_run(college: str, out_dir: str, run_id: str | None) -> int:
     """Copy the run's records and account into the repository. A run that
     extracted replaces the records, sources and summary together, so the three
@@ -9367,7 +9469,13 @@ def file_run(college: str, out_dir: str, run_id: str | None) -> int:
         print("capture only: filed capture_preview.json under %s" % os.path.relpath(dest, os.path.dirname(HERE)))
         return 0
     os.makedirs(os.path.join(dest, "records"), exist_ok=True)
+    # A hand-read record (kb/_program_requirements_hand_filed.py, S811) stays unless this run files its program
+    # again: it is what loaded, and no read of the run replaces it.
+    refiled = {os.path.basename(p) for p in glob.glob(os.path.join(out_dir, "records", "*.json"))}
     for old in glob.glob(os.path.join(dest, "records", "*.json")):
+        if os.path.basename(old) not in refiled and hand_filed_on_disk(old):
+            print("kept hand-filed record %s (this run did not file it)" % os.path.basename(old))
+            continue
         os.remove(old)
     preview = os.path.join(dest, "capture_preview.json")
     if os.path.exists(preview):
@@ -9605,6 +9713,10 @@ def load_rows(college: str, folder: str | None = None) -> tuple[list[dict], list
                        **({"confidence": score.get("confidence")} if score.get("gaps") or score.get("confidence")
                           else {}),
                        **({"confidence_notes": score["confidence_notes"]} if score.get("confidence_notes") else {}),
+                       # A hand-read record (kb/_program_requirements_hand_filed.py, S811): its batch, the reader's
+                       # 0-100 confidence and whether the display shows it, so one filter finds the batch.
+                       **({"hand_filed": {k: rec["hand_filed"].get(k) for k in ("batch", "confidence", "public")}}
+                          if isinstance(rec.get("hand_filed"), dict) else {}),
                        # One 0-100 bar and its public flags (kb/_program_confidence_bar.py names both fields).
                        **B.checks_fields(bar)},
             "extracted_run": run})

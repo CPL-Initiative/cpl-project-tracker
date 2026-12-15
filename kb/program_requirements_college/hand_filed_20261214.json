@@ -1,0 +1,979 @@
+{
+ "batch": "hand_filed_20261214",
+ "extracted_run": "20261214",
+ "public_at": 80,
+ "handoff": {
+  "branch": "cobix/handoff-20261214",
+  "commit": "fae1860",
+  "folder": "handoffs/20261214/programs-incomplete/staged",
+  "by": "COBIx's Programs bot (cobi-cto)",
+  "filed_by": "S811 (SkyPlover's worker)"
+ },
+ "records": 102,
+ "public": 84,
+ "not_public": 18,
+ "refused": [],
+ "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261214';",
+ "colleges": {
+  "allan_hancock": {
+   "college": "Allan Hancock College",
+   "records": [
+    {
+     "control_number": "05844",
+     "title": "Management",
+     "award": "A.S. Degree",
+     "confidence": 80,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31113",
+     "sha256": "636be8a4baef05864c59ab9c675e2db28d23fe60868ca77b3aa3d089bd69f9b1"
+    },
+    {
+     "control_number": "05845",
+     "title": "Marketing",
+     "award": "A.S. Degree",
+     "confidence": 80,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31112",
+     "sha256": "2770eacf4f4da33dff1291a1bd9aab4a516233de569eb5a42472a70b94101b52"
+    },
+    {
+     "control_number": "05849",
+     "title": "Computer Science",
+     "award": "A.A. Degree",
+     "confidence": 98,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31076",
+     "sha256": "8d0454fd84d43f9256899772c53bf97d293bc774bc53df4c9e50601a2e1f3bd0"
+    },
+    {
+     "control_number": "05850",
+     "title": "Computer Business Information Systems",
+     "award": "A.S. Degree",
+     "confidence": 98,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31100",
+     "sha256": "adcb2477687ff0b09f792acd8b24be765b4e262a164234c92d75d48cb5ebbfde"
+    },
+    {
+     "control_number": "05852",
+     "title": "Engineering Technology",
+     "award": "A.S. Degree",
+     "confidence": 98,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31036",
+     "sha256": "ff7837a7c89c2ea2f0c9e7720dea9ebeaf18487f0b0493022668758aed1bf833"
+    },
+    {
+     "control_number": "05856",
+     "title": "Auto Body Technology",
+     "award": "A.S. Degree",
+     "confidence": 98,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31131",
+     "sha256": "d61af88294f4cbeee1af724c1e8c60166b3119aec3bf52501988b66effc8be01"
+    },
+    {
+     "control_number": "05862",
+     "title": "Welding Technology: General Welding",
+     "award": "A.S. Degree",
+     "confidence": 70,
+     "public": false,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30920",
+     "sha256": "1da5e9d02fb4c6a365184601d2cccc68925c7206ace47af160303e55577a55c1"
+    },
+    {
+     "control_number": "05863",
+     "title": "Art",
+     "award": "A.A. Degree",
+     "confidence": 98,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31135",
+     "sha256": "3123ff3c23e72b46b7c50ec7321b1307f41fba8995936344243313954f56375f"
+    },
+    {
+     "control_number": "05877",
+     "title": "Early Childhood Studies: General",
+     "award": "A.S. Degree",
+     "confidence": 98,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31055",
+     "sha256": "dd48641c984b8a86cf2144598efa8ad9d84e2f9e43a08fb7cc7ef1a2e5a943fe"
+    },
+    {
+     "control_number": "05884",
+     "title": "Chemistry",
+     "award": "A.A. Degree",
+     "confidence": 98,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31108",
+     "sha256": "3e927aef744062ef2a0adb107477f82db11d22d1bb8ecf9effab84531dd6fca6"
+    },
+    {
+     "control_number": "05892",
+     "title": "Fire Technology",
+     "award": "A.S. Degree",
+     "confidence": 98,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31020",
+     "sha256": "1b3f50e675b8b7fd489c307a1ed48e457a4811cade0b335eddb5833e40222c1a"
+    },
+    {
+     "control_number": "05894",
+     "title": "Social Science",
+     "award": "A.A. Degree",
+     "confidence": 98,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30944",
+     "sha256": "703d21a9add99721aac36552b020fca32b9937b2061359fc5b3afdbe379311f4"
+    },
+    {
+     "control_number": "07174",
+     "title": "Computer Business Office Technology: Word/Info Processing",
+     "award": "A.S. Degree",
+     "confidence": 42,
+     "public": false,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31087",
+     "sha256": "b95f281959fb6b308db8bd894d306ec0064518a7b1067c2b609cd72817d3f0de"
+    },
+    {
+     "control_number": "07175",
+     "title": "Computer Business Office Tech: Legal Secretarial",
+     "award": "A.S. Degree",
+     "confidence": 92,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31090",
+     "sha256": "ad6961bfe5678a56b3b0083e906de25a320313977f41b310ac7e21cc36444aca"
+    },
+    {
+     "control_number": "07185",
+     "title": "Family & Consumer Sciences: General",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31028",
+     "sha256": "0b8060917f10644db219a81435857418366f1459d2990fe1c4bd485cca2fe0bc"
+    },
+    {
+     "control_number": "07192",
+     "title": "Civil Engineering Technology",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31033",
+     "sha256": "e4c70fc38c653954e2e84c3bbec6c418532f294b4f478ebe95870c01cff09ac5"
+    },
+    {
+     "control_number": "10153",
+     "title": "Early Childhood Studies: Special Education",
+     "award": "A.S. Degree",
+     "confidence": 98,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31050",
+     "sha256": "d527b15141aabcbff230da98b350b97e5de6020a1b911ab8880180e4a59c05e5"
+    },
+    {
+     "control_number": "13700",
+     "title": "Restaurant Management",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 90,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31068",
+     "sha256": "1c01b9b71236058d5515fe729f8719dc90d0a479e991eceb1d079053682ca8be"
+    },
+    {
+     "control_number": "17480",
+     "title": "Engineering Technology: Mechatronics",
+     "award": "A.S. Degree",
+     "confidence": 88,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31035",
+     "sha256": "7821a2ab820ede0163ff3ba5d798b12526fd2e7a2c8f68a15e51fc577c583a96"
+    },
+    {
+     "control_number": "17582",
+     "title": "Culinology¿",
+     "award": "A.A. Degree",
+     "confidence": 95,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31067",
+     "sha256": "23b77d638a5a986a7f90a368f53f76eda823f71c15fd68a600e5baf8f0532b2d"
+    },
+    {
+     "control_number": "19907",
+     "title": "Engineering Technology: Mechatronics",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 88,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31034",
+     "sha256": "5141f2dfea468ff982e3f4416dd8bb3234337727ba65cc12cb19f9d5e044a742"
+    },
+    {
+     "control_number": "19913",
+     "title": "Welding Technology: General Welding",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 92,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30919",
+     "sha256": "d4d71d5fe9d458620ac89675fb1129735a9ca178bb8cc21b7c1d0fecd9f4b32b"
+    },
+    {
+     "control_number": "19914",
+     "title": "Welding Technology: Metal Fabrication",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 92,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30918",
+     "sha256": "308939637bed71d9db27feed7f8c83f5bdb570820e7258ff11b676209ba59694"
+    },
+    {
+     "control_number": "19935",
+     "title": "Interior Design Merchandising",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 88,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31026",
+     "sha256": "9a2b7f3f6de966d1d59225cea47660bced7678a7427bd07276c96c13e3104c9b"
+    },
+    {
+     "control_number": "24217",
+     "title": "Gardening and Landscaping",
+     "award": null,
+     "confidence": 65,
+     "public": false,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31011",
+     "sha256": "be1f027eaa839663fe3974c2d064dc4e7367a8dbd1b5b2949c1fe4bf9a01e145"
+    },
+    {
+     "control_number": "43741",
+     "title": "Certified Registered Central Service Technician",
+     "award": "Noncredit program",
+     "confidence": 98,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31726",
+     "sha256": "8210700ff80c4aaa98aab0ed77ee22cd8dbcb105aa54202146f714a17b5c5baa"
+    },
+    {
+     "control_number": "43817",
+     "title": "Pathways to U.S. Citizenship",
+     "award": "Noncredit program",
+     "confidence": 98,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31415",
+     "sha256": "bd6810ba73a33d2501c488a1f88f144b014406259050b6ad076f61579cb4307b"
+    },
+    {
+     "control_number": "44658",
+     "title": "Spanish Literacy",
+     "award": "Noncredit program",
+     "confidence": 98,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31455",
+     "sha256": "fab68084450bca1efe40424d074cfdb5da1208dc623efaa92509aee51c9f8597"
+    },
+    {
+     "control_number": "44659",
+     "title": "Basic English Language Development",
+     "award": "Noncredit program",
+     "confidence": 50,
+     "public": false,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31411",
+     "sha256": "15fa30e959461e4b3af2334ba119838d2fbff12906f5bfae48d16e3b9ebae41a"
+    },
+    {
+     "control_number": "45282",
+     "title": "EDUN Instructional Aide",
+     "award": "Noncredit program",
+     "confidence": 95,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31393",
+     "sha256": "21cbbb935ccf06f713a07b7bdf223a658dc66a4f16f98b1c007c48b67e06791d"
+    },
+    {
+     "control_number": "45964",
+     "title": "Annual Firefighter In-Service Training",
+     "award": "Noncredit program",
+     "confidence": 98,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31513",
+     "sha256": "9d3cb4a1f98f49af2473978b0b2a9b666100de11812c52575e60cd1a85f1e60d"
+    },
+    {
+     "control_number": "45965",
+     "title": "Bulldog Bootcamp for Career Education",
+     "award": "Noncredit program",
+     "confidence": 98,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31523",
+     "sha256": "a78073355941e160721312f0572cb905b43282e7e562e17b0b0adddae6081674"
+    },
+    {
+     "control_number": "45966",
+     "title": "Microsoft Office Basics",
+     "award": "Noncredit program",
+     "confidence": 98,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31533",
+     "sha256": "9c252716920e3d8f89783dfbde381d2c64f1e074cd9a262606a12795046f4ac0"
+    },
+    {
+     "control_number": "45967",
+     "title": "Beginning Computer Skills",
+     "award": "Noncredit program",
+     "confidence": 98,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31543",
+     "sha256": "c87e14685d4967ce87859bf8078221f016ac66bc20cf94c94b8032da50391aac"
+    },
+    {
+     "control_number": "45968",
+     "title": "Intermediate Computer Skills",
+     "award": "Noncredit program",
+     "confidence": 49,
+     "public": false,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31553",
+     "sha256": "024779ebcc22c21f5b37960607cc4ebdb810e36a8aa557f4cf2f6b690cfc6edc"
+    },
+    {
+     "control_number": "45971",
+     "title": "Early Childhood Studies NC: Family Childcare License Preparation",
+     "award": "Noncredit program",
+     "confidence": 95,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31610",
+     "sha256": "490b51f8302f0902f51f68a89713308b1bfc23fe78b662b26f0fdf9507aab24d"
+    },
+    {
+     "control_number": "45972",
+     "title": "Early Childhood Studies NC: Family, Friend, & Neighbor Childcare",
+     "award": "Noncredit program",
+     "confidence": 95,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31639",
+     "sha256": "3d0fd3d333f04de9109d7307a752cd03a78644f7c386c8aea81ca397c2686ca4"
+    },
+    {
+     "control_number": "45973",
+     "title": "ELDV Family Childcare License Preparation",
+     "award": "Noncredit program",
+     "confidence": 98,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31628",
+     "sha256": "589d8d82add77a9d5406fc8ef49aad4275e41473496ff81e0789e329a784fb7a"
+    },
+    {
+     "control_number": "46126",
+     "title": "Foundations of Sewing",
+     "award": "Noncredit program",
+     "confidence": 98,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31585",
+     "sha256": "8d418c366f42171db9758b5d59e6e761c2610468e4ff4f5ecda81432fa542205"
+    },
+    {
+     "control_number": "46368",
+     "title": "Foundations of Machine Embroidery",
+     "award": "Noncredit program",
+     "confidence": 98,
+     "public": true,
+     "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31690",
+     "sha256": "8a5d3bf1938669fa3fe23b667a60818cc5e015d76d346c9fec990ffbed87a2ab"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Allan Hancock College\" -f only=05844,05845,05849,05850,05852,05856,05862,05863,05877,05884,05892,05894,07174,07175,07185,07192,10153,13700,17480,17582,19907,19913,19914,19935,24217,43741,43817,44658,44659,45282,45964,45965,45966,45967,45968,45971,45972,45973,46126,46368"
+  },
+  "american_river": {
+   "college": "American River College",
+   "records": [
+    {
+     "control_number": "39663",
+     "title": "Plumbers/Pipefitters Apprenticeship Level I",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "confidence": 90,
+     "public": true,
+     "source_url": "https://arc.losrios.edu/2026-2027-official-catalog/programs-of-study/list-of-programs/apprenticeship",
+     "sha256": "583702d269c99b23dcb27204af593f5270e67fa1cd38b7b2af6ea8d1056586ab"
+    },
+    {
+     "control_number": "39666",
+     "title": "Plumbers/Pipefitters Apprenticeship Level II",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 90,
+     "public": true,
+     "source_url": "https://arc.losrios.edu/2026-2027-official-catalog/programs-of-study/list-of-programs/apprenticeship",
+     "sha256": "7d6497ebbd661f35961cbb9cc05a11a3c858cfd76d1cb0cda047ca6d01c23dae"
+    },
+    {
+     "control_number": "39668",
+     "title": "Plumbers/Pipefitters Apprenticeship Level III",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 90,
+     "public": true,
+     "source_url": "https://arc.losrios.edu/2026-2027-official-catalog/programs-of-study/list-of-programs/apprenticeship",
+     "sha256": "4a4a6583435aad32a1af84d8328608fd47d233f3e811084f5adce813fc2ea217"
+    },
+    {
+     "control_number": "40545",
+     "title": "Electrical Apprenticeship Level III",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 90,
+     "public": true,
+     "source_url": "https://arc.losrios.edu/2026-2027-official-catalog/programs-of-study/list-of-programs/apprenticeship",
+     "sha256": "0776673162e9755399290990c3dd61b7c72d4d947d74eb5b4e1d2593c30ed3f8"
+    },
+    {
+     "control_number": "42153",
+     "title": "Sheet Metal Service Technician Apprenticeship Level III",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 90,
+     "public": true,
+     "source_url": "https://arc.losrios.edu/2026-2027-official-catalog/programs-of-study/list-of-programs/apprenticeship",
+     "sha256": "cc28712f2ddd403b51fd1a6c70b06c512df4de5866e8039fa3a57fc96e898c44"
+    },
+    {
+     "control_number": "42154",
+     "title": "Sheet Metal Service Technician Apprenticeship Level IV",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 90,
+     "public": true,
+     "source_url": "https://arc.losrios.edu/2026-2027-official-catalog/programs-of-study/list-of-programs/apprenticeship",
+     "sha256": "33af3785a9e1a13e918234c7127892c6ecf708d0238cf5c7ce88522db7ff75f3"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"American River College\" -f only=39663,39666,39668,40545,42153,42154"
+  },
+  "antelope_valley": {
+   "college": "Antelope Valley College",
+   "records": [
+    {
+     "control_number": "44807",
+     "title": "Community Modern Policing",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "source_url": "https://avc.elumenapp.com/catalog/2026-27/program/community-modern-policing-cert-noncredit-fall-2025",
+     "sha256": "dbf2848acc24ea2e1af8ad9f0417792af7c0a5327665d081ab9c54a8cd85c696"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Antelope Valley College\" -f only=44807"
+  },
+  "bakersfield": {
+   "college": "Bakersfield College",
+   "records": [
+    {
+     "control_number": "09248",
+     "title": "Industrial Technology (General)",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/industrial-technology-associate-of-science-summer-2019",
+     "sha256": "1634b51ff1d7ed5e4c32014e45e9af66214b03e4af0940652e34d7afe9590bd4"
+    },
+    {
+     "control_number": "30711",
+     "title": "Communication",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 36,
+     "public": false,
+     "source_url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/communication-certificate-of-achievement-summer-2019",
+     "sha256": "eae1002dfd1878206c3f5e64500d98a353ba07baf7bde3c8b1b4042f1287888c"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Bakersfield College\" -f only=09248,30711"
+  },
+  "barstow_community": {
+   "college": "Barstow Community College",
+   "records": [
+    {
+     "control_number": "35100",
+     "title": "Industrial Maintenance Mechanic Technology, Level 3",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 80,
+     "public": true,
+     "source_url": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-20260722.pdf#page=94",
+     "sha256": "5eb2ce8b9bfc2727ce4a9f6c4783793a3d0475ceaed242efa96d5a531e6cab19"
+    },
+    {
+     "control_number": "35770",
+     "title": "Child Development Level I",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 80,
+     "public": true,
+     "source_url": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-20260722.pdf#page=84",
+     "sha256": "2b087f3cd51714229e9403d0ad60bf9fb82f196cdf5f68013b5bd177c4f028fa"
+    },
+    {
+     "control_number": "39718",
+     "title": "Industrial Maintenance Electrical and Instrumentation",
+     "award": "A.S. Degree",
+     "confidence": 30,
+     "public": false,
+     "source_url": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-20260722.pdf#page=91",
+     "sha256": "2c549ba7b9270609d04b421768cc071db8a279d13009c963a0abe031abb07277"
+    },
+    {
+     "control_number": "40024",
+     "title": "Social Justice",
+     "award": "A.A- T Degree",
+     "confidence": 80,
+     "public": true,
+     "source_url": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-20260722.pdf#page=108",
+     "sha256": "8647f1906f4495b86a464d15cb680097705437fa01d49d71095dc4df1c54a2ab"
+    },
+    {
+     "control_number": "40066",
+     "title": "Warehousing & Logistics Level I",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "confidence": 80,
+     "public": true,
+     "source_url": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-20260722.pdf#page=74",
+     "sha256": "f89657efce43084ca9b0c7aea11c2dac95ae33fb49e4603986c7ede84280c4bf"
+    },
+    {
+     "control_number": "40067",
+     "title": "Industrial Maintenance Mechanic Technology, Level 2",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "confidence": 80,
+     "public": true,
+     "source_url": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-20260722.pdf#page=95",
+     "sha256": "5b8e3f3fd9e2f6d61ba808c8bd3e55c99de274a28d729de4871e0c52d8fa0543"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Barstow Community College\" -f only=35100,35770,39718,40024,40066,40067"
+  },
+  "ca_ada": {
+   "college": "Cañada College",
+   "records": [
+    {
+     "control_number": "05698",
+     "title": "Interior Design",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/interior-design-as.php",
+     "sha256": "ff188323fe702c29959fd38563e9bca3eed36abc2f6c38f84aa03b90398d6aab"
+    },
+    {
+     "control_number": "05699",
+     "title": "Biological Sciences",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/biological-sciences-as.php",
+     "sha256": "7d77b1155eeb18c855d186e3686c68ead93a55d52d6078675b4364e00ab40f11"
+    },
+    {
+     "control_number": "05701",
+     "title": "Accounting",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/accounting-as.php",
+     "sha256": "d45f8f0fbce6917085915705bee030af828cd18a4c0c2299bfc2fc708551c68b"
+    },
+    {
+     "control_number": "05703",
+     "title": "Administrative Support Assistant",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/administrative-support-assistant-as.php",
+     "sha256": "8359b47232173e3fff5ed4c16aafcad52609cd2517207853ecc5f3c268a3f8de"
+    },
+    {
+     "control_number": "05708",
+     "title": "Engineering",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/engineering-as.php",
+     "sha256": "c5e37f24ac1ecf937bbd5ff9762b676461d2864cf93ddc7e8ebed36068e6f75a"
+    },
+    {
+     "control_number": "05710",
+     "title": "Music",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/music-aa.php",
+     "sha256": "952918eb97277073c7f4764dedda13722061d9ad74e29074c35448b5830b97f8"
+    },
+    {
+     "control_number": "05716",
+     "title": "Radiologic Technology",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/radiologic-technology-as.php",
+     "sha256": "7dddf367a50bfb5c23a9e99e5c86a38e513c686661178226c424f379e8ab7dc8"
+    },
+    {
+     "control_number": "05718",
+     "title": "Paralegal",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/paralegal-as.php",
+     "sha256": "a70d312d5871ca2d4bc35d00f39d4d5d83550d94f6c51c6d4e02f7b0f7a1bf60"
+    },
+    {
+     "control_number": "05721",
+     "title": "Communication Studies",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/communication-studies-aa.php",
+     "sha256": "45bccd789710bb6ad30a19e0b67aae684ee1dbd318cf172ce98c931f0efd0e4b"
+    },
+    {
+     "control_number": "05726",
+     "title": "Chemistry",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/chemistry-as.php",
+     "sha256": "61be32e7b4ceba497ecf098638e35e9340f975e0abfb546857f301edc3525613"
+    },
+    {
+     "control_number": "05730",
+     "title": "Early Childhood Education/Child Development",
+     "award": "A.S. Degree",
+     "confidence": 70,
+     "public": false,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/early-childhood-education-as.php",
+     "sha256": "9b536c5b392069a3a2323c1eda15663d28e7505b3465e28c421cf276e67e26b9"
+    },
+    {
+     "control_number": "05731",
+     "title": "International Studies",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/international-studies-aa.php",
+     "sha256": "c8e2d733e60da37f408164c0c7ae3964c2a728b9d6e44571ed99b351fbbc9e20"
+    },
+    {
+     "control_number": "05736",
+     "title": "Political Science",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/political-science-aa.php",
+     "sha256": "f1b63bfe4cba87d8eed33055d93ac7a8fb3a672457218fb561d6060036f3ab40"
+    },
+    {
+     "control_number": "07252",
+     "title": "Allied Health",
+     "award": "A.S. Degree",
+     "confidence": 60,
+     "public": false,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/allied-health-as.php",
+     "sha256": "f373e75375970dff6bb0dc6642cbc3a43973ddf1918a535bf957da82d258e4f0"
+    },
+    {
+     "control_number": "07253",
+     "title": "Administrative Assistant",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/administrative-assistant-as.php",
+     "sha256": "55bc8b6f2280c2ad12d3b31682a2032410aac9e818076238f2d67e06663dc7e0"
+    },
+    {
+     "control_number": "15051",
+     "title": "Theater Costuming",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/theater-costuming-as.php",
+     "sha256": "dda6d80fb1174080806dce9a3d3a43a5ea71b3c010e0e16621be4d43facbf157"
+    },
+    {
+     "control_number": "15400",
+     "title": "Medical Coding Specialist",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/medical-coding-specialist-ca.php",
+     "sha256": "5178cfb204a9631413931314d507fe8e4b79bd9e39216eeccdc2b4900a5f21b4"
+    },
+    {
+     "control_number": "15479",
+     "title": "Medical Assisting",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/medical-assisting-as.php",
+     "sha256": "4bcff7a2a74f4941a26d3fdc96036805524e2ab7afe92125b3dbf7c86c0222c6"
+    },
+    {
+     "control_number": "15480",
+     "title": "Medical Administrative Assistant",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/medical-administrative-assistant-ca.php",
+     "sha256": "3a4037c16ac2516b194c767de685e2badb0c016cf0c972eaa6ba4d42bcee2f38"
+    },
+    {
+     "control_number": "15482",
+     "title": "Medical Billing Specialist",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/medical-billing-specialist-as.php",
+     "sha256": "2167a084088cc917c1b25d483a0273e4cf4d8af1117ebe3a46df3869a6951f92"
+    },
+    {
+     "control_number": "15652",
+     "title": "General Office",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/general-office-ca.php",
+     "sha256": "b991b314f90a38a7c9a11c74f8f2865c0491226f90bd5b897938b3b5c0db7380"
+    },
+    {
+     "control_number": "15657",
+     "title": "Entry Level Bookkeeper",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/entry-level-bookkeeper-ca.php",
+     "sha256": "12dc561082ea4f387b2999a1f6f0a2b921d72de18ea51ca5e4a80d756f4df0c8"
+    },
+    {
+     "control_number": "18648",
+     "title": "Interdisciplinary Studies: Social and Behavioral Sciences",
+     "award": "A.A. Degree",
+     "confidence": 60,
+     "public": false,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/interdisciplinary-studies-social-and-behavioral-sciences-aa.php",
+     "sha256": "2a1acb8e955ef5fbc639ff9e3c8ddf7ffd33d25eb2d96c7ee946ad000770b1ac"
+    },
+    {
+     "control_number": "18650",
+     "title": "Interdisciplinary Studies: Arts and Humanities",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/interdisciplinary-studies-arts-and-humanities-aa.php",
+     "sha256": "8e9af255759dad2695a42a028ac7575682815afde49960f6a973ff2d202d6252"
+    },
+    {
+     "control_number": "18652",
+     "title": "Interdisciplinary Studies: Natural Science and Mathematics",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/interdisciplinary-studies-natural-science-and-mathematics-aa.php",
+     "sha256": "d9ba44f9319646b01df68f5e4517b32457d52eba2ecdf624c973bfd6105d5266"
+    },
+    {
+     "control_number": "19142",
+     "title": "Latin American and Latino/a Studies",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 60,
+     "public": false,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/latin-american-and-latino-a-studies-ca.php",
+     "sha256": "20908ef86d0ef19664e896bd922e5c5cce17a6d6380b8e2f48f40c41a8ea51d7"
+    },
+    {
+     "control_number": "19143",
+     "title": "Latin American and Latino/a Studies",
+     "award": "A.A. Degree",
+     "confidence": 60,
+     "public": false,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/latin-american-and-latino-a-studies-aa.php",
+     "sha256": "de53ef9d0b78c371d661759bf65bccd2c68e2d9a9df70168a35542fd4b368e37"
+    },
+    {
+     "control_number": "19263",
+     "title": "Fashion Design Merchandising",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/fashion-design-merchandising-ca.php",
+     "sha256": "c568762cd94ae0064fa370399f10801856299838f4008cf48dfd50cea26e094f"
+    },
+    {
+     "control_number": "19264",
+     "title": "Fashion Design Merchandising",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/fashion-design-merchandising-as.php",
+     "sha256": "d4e705e4543966ed44d9ab2f8988b3044afade7b4df3112a5d440ef1d47ca566"
+    },
+    {
+     "control_number": "19708",
+     "title": "Preparation for Academic Scholarship and Success (PASS)",
+     "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/preparation-for-academic-scholarship-and-success-pass-ca.php",
+     "sha256": "77435e365c0e1607675f790b2c499c840c48660afa2802aa9523b76d9977e3f9"
+    },
+    {
+     "control_number": "20424",
+     "title": "Accounting",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/accounting-ca.php",
+     "sha256": "607af81de5b9c9f09630b4b11a9e3f81f84668ef5b87ddc387d6f16fe01d535c"
+    },
+    {
+     "control_number": "20428",
+     "title": "Administrative Assistant",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/administrative-assistant-ca.php",
+     "sha256": "19043101162c7f555c44f8773356334e2962e8bdfb6bc4e5659566195542f74b"
+    },
+    {
+     "control_number": "20429",
+     "title": "Administrative Support Assistant",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/administrative-support-assistant-ca.php",
+     "sha256": "d2a35dbdb75c00c2f4857d7e1e75fca8d25485751e98c68919f4b526e9cff15b"
+    },
+    {
+     "control_number": "20434",
+     "title": "Medical Assisting",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/medical-assisting-ca.php",
+     "sha256": "40933631f05ee130c5a2f4f0e688e925e88dc677adf43326b26c5eceae8a9d96"
+    },
+    {
+     "control_number": "20435",
+     "title": "Medical Billing Specialist",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/medical-billing-specialist-ca.php",
+     "sha256": "6ba6c89e5cc576419f302403d16815304eb7ee5566c03da185841211b6c538e1"
+    },
+    {
+     "control_number": "20437",
+     "title": "Interior Design",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/interior-design-ca.php",
+     "sha256": "fb3a5a4f9e49bc87a7b0a4629e9e7c7e55564538b151e935f5c4857fd8bd812f"
+    },
+    {
+     "control_number": "20439",
+     "title": "Theater Costuming",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/theater-costuming-ca.php",
+     "sha256": "022fb7610c8f14ff45094c90cddf003ed21e19f0fcd3f52826ab462efa752044"
+    },
+    {
+     "control_number": "20441",
+     "title": "Early Childhood Education/Child Development",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 70,
+     "public": false,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/early-childhood-education-ca.php",
+     "sha256": "d4312a0f5e48eb9e22f808df988703ed55420069b87979437c762a388620bf5d"
+    },
+    {
+     "control_number": "20442",
+     "title": "Paralegal",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/paralegal-ca.php",
+     "sha256": "a3c0b9edca3d9298a4589477e913c2f52ee79f48fdbb8b0998b56adcd254eb3e"
+    },
+    {
+     "control_number": "32833",
+     "title": "Political Science",
+     "award": "A.A- T Degree",
+     "confidence": 50,
+     "public": false,
+     "source_url": "https://catalog.canadacollege.edu/current/programs/political-science-aa-t.php",
+     "sha256": "83a079faffb30ab6decde135a77fa0094be396af7255503509151b4fb8e75493"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Cañada College\" -f only=05698,05699,05701,05703,05708,05710,05716,05718,05721,05726,05730,05731,05736,07252,07253,15051,15400,15479,15480,15482,15652,15657,18648,18650,18652,19142,19143,19263,19264,19708,20424,20428,20429,20434,20435,20437,20439,20441,20442,32833"
+  },
+  "skyline": {
+   "college": "Skyline College",
+   "records": [
+    {
+     "control_number": "10525",
+     "title": "Automotive Chassis Technology",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 60,
+     "public": false,
+     "source_url": "https://catalog.skylinecollege.edu/current/programs/automotive-chassis-alignment-and-brake-technology-ca.php",
+     "sha256": "e8a812b5b83264736f629c41ae436db21930e1aea5c312b75033194f205ed404"
+    },
+    {
+     "control_number": "18608",
+     "title": "Interdisciplinary Studies (Opt I): Arts & Humanities",
+     "award": "A.A. Degree",
+     "confidence": 80,
+     "public": true,
+     "source_url": "https://catalog.skylinecollege.edu/current/programs/interdisciplinary-studies-arts-and-humanities-aa.php",
+     "sha256": "251f5b754c7d0ce8d7fe9ccf664fcbeb3fcd887572768fd05cfe08bb3cb75fd6"
+    },
+    {
+     "control_number": "18609",
+     "title": "Interdisciplinary Studies (Opt I): Letters & Science",
+     "award": "A.A. Degree",
+     "confidence": 60,
+     "public": false,
+     "source_url": "https://catalog.skylinecollege.edu/current/programs/interdisciplinary-studies-letters-and-science-aa.php",
+     "sha256": "96f089bcd1d968c62d9e5d351f5d914120152662b5d8d58a1f0de7bdd379dfff"
+    },
+    {
+     "control_number": "18611",
+     "title": "Interdisciplinary Studies (Opt I): Social & Natural Sciences",
+     "award": "A.A. Degree",
+     "confidence": 80,
+     "public": true,
+     "source_url": "https://catalog.skylinecollege.edu/current/programs/interdisciplinary-studies-social-and-natural-sciences-aa.php",
+     "sha256": "45d9e763e375f4bbfb7c153ea253e7547c69e9df44000f03004bf59b7b4cb6be"
+    },
+    {
+     "control_number": "18612",
+     "title": "Interdisciplinary Studies (Opt II,III,IV): Arts & Humanities",
+     "award": "A.A. Degree",
+     "confidence": 70,
+     "public": false,
+     "source_url": "https://catalog.skylinecollege.edu/current/programs/interdisciplinary-studies-arts-and-humanities-aa.php",
+     "sha256": "b8a75caf9b6eed967885da4757e6b8e9a1fbbea780f108b3cb6f328debd329ee"
+    },
+    {
+     "control_number": "18613",
+     "title": "Interdisciplinary Studies (Opt II,III,IV): Letters & Science",
+     "award": "A.A. Degree",
+     "confidence": 60,
+     "public": false,
+     "source_url": "https://catalog.skylinecollege.edu/current/programs/interdisciplinary-studies-letters-and-science-aa.php",
+     "sha256": "387d5fdd81c0882c088eb8ec2289bb6cf5a05110c78a02ef39c7485053c86de3"
+    },
+    {
+     "control_number": "21491",
+     "title": "Office Assistant",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "source_url": "https://catalog.skylinecollege.edu/current/programs/office-assistant-ca.php",
+     "sha256": "a3ec23295d2fd827ac566c0b28ebaff38e05cf6865980de0fd3ae2b7951a306c"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Skyline College\" -f only=10525,18608,18609,18611,18612,18613,21491"
+  }
+ }
+}

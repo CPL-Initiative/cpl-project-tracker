@@ -1,0 +1,218 @@
+{
+ "college": "American River College",
+ "control_number": "42154",
+ "shape": "certificate",
+ "title": "Sheet Metal Service Technician Apprenticeship Level IV",
+ "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+ "source_url": "https://arc.losrios.edu/2026-2027-official-catalog/programs-of-study/list-of-programs/apprenticeship",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 web catalog page text, staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 3,
+   "listed": 9,
+   "share": 0.333,
+   "missing": [
+    "SMTEC100",
+    "SMTEC101",
+    "SMTEC110",
+    "SMTEC111",
+    "SMTEC120",
+    "SMTEC121"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    36.0,
+    36.0
+   ],
+   "stated": [
+    36.0,
+    36.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 5,
+   "courses": 0,
+   "count": 5,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Sheet Metal Service Technician Apprenticeship Level IV Certificate",
+   "measure": "units",
+   "total_units": {
+    "min": 36,
+    "max": 36
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "summarize the applications of a computerized building management system.",
+    "describe the various methods used in charging commercial refrigeration systems.",
+    "measure a digital signal with the proper measurement instrument.",
+    "explain the basic logic and function of a analog to digital and digital to analog converter.",
+    "demonstrate the setup and balancing of a variable-air volume system."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Certificate Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "SMTEC 130",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SMTEC 131",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "A minimum of 27 units from the following: Sheet Metal Service Technician Apprenticeship Level III Certificate",
+    "rule": "choose_units",
+    "minimum": 27,
+    "option_group": null,
+    "stated": {
+     "min": 27,
+     "max": 27
+    },
+    "courses": []
+   },
+   {
+    "name": "A minimum of 4 units from the following:",
+    "rule": "choose_units",
+    "minimum": 4,
+    "option_group": null,
+    "stated": {
+     "min": 4,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "SHME 298",
+      "units": 0.5,
+      "units_max": 6,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "SMTEC121",
+    "why": "on the state course list but not printed in this level section; the section requires a pool or a prior level certificate by name, and the state list is the union of courses for the whole apprenticeship"
+   },
+   {
+    "code": "SMTEC120",
+    "why": "on the state course list but not printed in this level section; the section requires a pool or a prior level certificate by name, and the state list is the union of courses for the whole apprenticeship"
+   },
+   {
+    "code": "SMTEC111",
+    "why": "on the state course list but not printed in this level section; the section requires a pool or a prior level certificate by name, and the state list is the union of courses for the whole apprenticeship"
+   },
+   {
+    "code": "SMTEC101",
+    "why": "on the state course list but not printed in this level section; the section requires a pool or a prior level certificate by name, and the state list is the union of courses for the whole apprenticeship"
+   },
+   {
+    "code": "SMTEC100",
+    "why": "on the state course list but not printed in this level section; the section requires a pool or a prior level certificate by name, and the state list is the union of courses for the whole apprenticeship"
+   },
+   {
+    "code": "SMTEC110",
+    "why": "on the state course list but not printed in this level section; the section requires a pool or a prior level certificate by name, and the state list is the union of courses for the whole apprenticeship"
+   }
+  ],
+  "notes": [
+   "2025-26 (archive PDF p.167) prints the same requirements and total 36",
+   "Printed in the 2026-27 web catalog page and in the compiled 2026-27 PDF (page 219); the earlier \"names-only\" reading was wrong: the catalog lists each level with its own requirements.",
+   "The department page https://arc.losrios.edu/academics/programs-majors/apprenticeship repeats the same catalog content."
+  ]
+ },
+ "extracted_run": "20261214",
+ "catalog_year": "2026-2027",
+ "hand_filed": {
+  "batch": "hand_filed_20261214",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://arc.losrios.edu/2026-2027-official-catalog/programs-of-study/list-of-programs/apprenticeship",
+  "retrieved": "2026-12-14 16:32 PT",
+  "match_confidence": 90,
+  "match_why": "catalog heading \"Sheet Metal Service Technician Apprenticeship Level IV Certificate\" matches the COCI title plus \"Certificate\"",
+  "machine_bar": 33,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "cobix/handoff-20261214",
+   "commit": "fae1860",
+   "folder": "handoffs/20261214/programs-incomplete/staged",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S811 (SkyPlover's worker)"
+  },
+  "staged_sha256": "1753c68c93517022061a9a6df1f10cf14e217bc120732d0e54109d23d3ce7a75"
+ }
+}
