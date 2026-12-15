@@ -121,3 +121,16 @@ keep three lists in step; the session chose one and recorded it as a decision Sa
   own release", consent date 2026-12-14, saved in the manager at 23:01:48Z Dec 14, status Published. The lane's ask on
   Chaffey's consent was answered by the save, not on a sheet; read the table before asking again
   (`f-valencia-consent-recorded-in-manager-2026-12-14`). The other 36 still read *Not recorded*.
+
+## S814 SkyTurnstone (2026-12-15): a story already public takes its saved words
+
+- **The status gate hid an edit.** Sam: *"I updated the mini story for Corey but it did not make it to the rotating
+  stories on the public funding page."* Corey's row held the new words and read *Needs a look*; the sync changed only
+  Published rows, so a public story's edit waited on a status nobody meant as a gate. #4845 (merged 14:52Z) carries a
+  saved edit to a story already on the pages whatever its status, unless Hidden or consent Declined or Withdrawn; a new
+  story still needs Published (`d-stories-sync-carries-edits-on-public-stories-s814`).
+- **COBIx's note became a small follow-up, not a hold:** #4847 keeps the page's words when a row not yet Published has
+  a blank headline or story.
+- **The state by 15:06Z:** all 37 rows read Published and all 37 are on the public pages; Sam published Corey at 14:25Z.
+  The manager's hint *"Publish and Hide reach the public pages when the Stories sync runs"* (`cpl_stories.js` near line
+  1502, pinned by `tests/cpl_stories_tab.test.js`) no longer says the whole truth.

@@ -1159,3 +1159,17 @@ part that could not exist (a 502 loop). Infer a document fact only from the docu
   `tests/library_new_piece_by_drafts.test.js` on a record shaped like Module 3.3's. The function's side is live only
   after its deploy, and the session's dispatch of `cpl-chat-deploy.yml` was denied by the permission check: owed to Sam.
 - **Mock 2** took Sam's four answers (version 1797342309-7c17); the port to the page waits on his reaction.
+
+### S814, full checkpoint (15:10Z): the deploy, and what a draft cannot hold
+
+- **The deploy went at Sam's word, never around the check.** The permission check refused the session's dispatch of
+  `cpl-chat-deploy.yml` twice; Sam said *"Deploy Revise function"* and run 49566235107 finished at 14:44Z. A live read
+  then showed Module 3.3 as status draft, no url, `based_on_draft` and two `earlier` drafts: new under the fixed rule.
+  His click on Revise is the last check.
+- **A draft cannot carry a control.** The pending request on Module 3.3 asks for an export button; a draft's `<main>`
+  passes `new_page.mjs` `ALLOWED_TAGS` (no `<button>`, `<script>` or form), so no redraft meets it. Export as PDF and
+  Word belong to the Library's own top row (mock 2, note 14), a follow-up beside the port.
+- **A mock with answers needs no second ask.** Sam asked whether mock 2 needed a decision; it did not (his four answers
+  are in it), and he said *"sounds good. will carry on next session."* A worker ports it to `library.js` as a draft PR
+  (`claude/library-sidebar-mock2-port-s814`) for Session 815 to review; the shared-drive chooser (note 16) needs a drive
+  connection and stays out.

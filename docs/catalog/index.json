@@ -72,7 +72,7 @@
   },
   {
    "blurb": "Distilled, durable, reusable knowledge \u2014 the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).",
-   "count": 626,
+   "count": 627,
    "docs": [
     {
      "created": "2026-08-14",
@@ -1200,6 +1200,25 @@
      "title": "A correct measurement can name the wrong place \u2014 re-check the attribution, not just the number",
      "type": "methodology",
      "updated": "2026-09-06"
+    },
+    {
+     "created": "2026-12-15",
+     "governs": [
+      "kb/_build_commons_status.py",
+      "kb/exhibit_audit/latest.json",
+      "kb/_audit_exhibits.py"
+     ],
+     "path": "docs/kb-notes/methodology-a-count-built-from-files-moves-only-when-a-file-does.md",
+     "status": "published",
+     "tags": [
+      "methodology",
+      "commons",
+      "exhibits",
+      "data-flow"
+     ],
+     "title": "A count built from committed files moves only when a file does",
+     "type": "methodology",
+     "updated": "2026-12-15"
     },
     {
      "created": "2026-12-02",
@@ -30653,5 +30672,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1695
+ "total": 1696
 }

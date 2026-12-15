@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 808,
-  "moniker": "SkyAvocet",
+  "session": 814,
+  "moniker": "SkyTurnstone",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_809_handoff.md",
+  "handoff": "docs/session_815_handoff.md",
   "calls": [
     {
       "title": "Correct seven triage titles?",
@@ -87,13 +87,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-14T18:29:39Z",
+  "written_at": "2026-12-15T15:09:24Z",
   "project": "exhibit",
   "next_step": {
-    "title": "Finish the held titles",
-    "text": "Load the 11 alias rows once COBIx answers on issue 4791, and mark pull request 4795 (fixes F1 to F6) ready. Then read the nightly no-subject count."
+    "title": "Load the kept titles and flag their spacing",
+    "text": "See pull request 4848 through its merge and apply, record the live check on its receipt, and count how many of the 374 kept titles MAP still lists. Then flag local titles whose MAP spelling has a tab or a stray space, so they can be corrected in MAP, and stop the auditor tagging a title for spacing alone."
   },
   "changes": [
+    {
+      "at": "2026-12-15T15:00:00Z",
+      "text": "Session 814 recorded the ruling to keep all 374 titles that MAP no longer lists in this exact spelling under their current reference titles, and opened pull request 4848 to load the 374 keep decisions. A scan found 420 local titles with a tab or a stray space; nine reference titles differ from MAP only by a trailing space."
+    },
     {
       "at": "2026-12-14T18:30:00Z",
       "text": "Session 808 loaded the rulings on all 103 held exhibit titles (pull request 4794, migrate run 49359269163); a live read shows 103 rows. Pull request 4795 fixes the path that held them: 40 of the 103 would now settle to his title and none to another."

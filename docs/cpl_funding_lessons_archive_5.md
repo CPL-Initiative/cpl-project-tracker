@@ -153,3 +153,13 @@ The #4618 paragraph, verbatim as it stood:
 ## Moved from the lane (S814 checkpoint, 2026-12-15)
 
 **S801 (2026-12-12):** #4675 merged: the P2 fiscal-year set derives from one `NC_PERIOD` (2026-12-01 to 2028-06-30) per language, and tests 8j and 8k keep the SQL, JS and Python copies agreeing (`d-funding-period-one-source-per-language-s801`). **DECIDED** `d-funding-p2-tba-on-failed-read-kept-s801`: a failed attestation read still shows P2 as TBA for every college. `main` went red at 20:29Z when `funding_config_edit_apply_test` flagged the retired word *accrues* carried over from the live text; #4678 (`fixes-main`, merged 22:10Z) counts only the retired words a plan adds. #4682 (merged 23:09Z) closes each block's jsdom windows in `tests/cpl_funding_nc_attestation.test.js`, which had outgrown the 2 GB heap (857 MB peak now). COBIx's non-blocking follow-up is #4698 (S803, merged): a `runBlocks` rejection still prints the summary, and the `close()` note in `tests/lib/cpl_funding_harness.js` is corrected. **DECIDED (Sam, Open Asks Sheet 201 card 1, 2026-12-12: "leave"; `sam-sheet-201-funding-text-leave-2026-12-12`):** the live funding text colleges read stays as it is, retired words included (*"It accrues based on"* in `mc_nc`; *"baseline requirements"* in `x_lede` and `memo_lead`; `elig_intro`); no rewording plan is drafted.
+
+## Moved from the lane (S814 full checkpoint)
+
+The S798 phone-view paragraph, verbatim as it stood in `docs/reference/lanes/implementation-funding.md`:
+
+**S798 (2026-12-12): the phone view.** A phone mock drawn from the live page with live data ([artifact](https://claude.ai/artifact/HKiWgzrJRP93qj5xv29zbz), Antelope Valley and Chaffey opened). **DECIDED (Sam):** *"fix font size on max and qual funds and let's roll with what we have so far"*: #4661 removed the phone rule that set `td.c, th.c` to .84rem, so the figures match the names and the drill-in band matches its PRIORITY OUTCOMES label (`tests/funding_phone_fonts.test.js`). Shown, not asked for, so left: the table scrolls in its own short box on a phone and cuts an opened college's priorities; condition boxes of uneven widths; Ask Sierra over the table's end. **NEXT:** older items still unverified: PR 4's wording, the pin `.apply`, #4513 PR 3 and PR 5.
+
+The S797-S798 four-part square paragraph, verbatim as it stood in the lane:
+
+**LIVE (S797-S798, 2026-12-12): the four-part square and the story hero, #4659 merged 16:05Z;** the saved *numbered square* wording applied (S798, #4662, #4663). **DECIDED (default, open to Sam):** a noncredit-only institution's square shows its own conditions by kind, outlines where one does not apply. The paragraph as it stood: [lessons](../../cpl_funding_lessons.md), *Moved from the lane (S800 checkpoint)*.

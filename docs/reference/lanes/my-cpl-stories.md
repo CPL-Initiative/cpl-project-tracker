@@ -19,9 +19,10 @@ most. Split out of the [Library lane](library.md) at S801. Lessons: [`my_cpl_sto
 
 ## Status
 
-🔨 **In progress (S813, 2026-12-15): 37 stories in the table (live read 13:20Z: 25 Published, 10 Needs a look, 2
-Draft); Valencia P. is Published again with her consent recorded; the sync runs hourly; the manager sets one story
-order (#4802); the closing panel shows Rocio, chosen in the manager (#4792, merged).**
+🔨 **In progress (S814, 2026-12-15): all 37 `cpl_stories` rows read Published and all 37 are on the public pages;**
+Sam published Corey at 14:25Z, and the hourly sync (cron `:23`) carries his new headline (a 15:29Z check-in of S814's
+verifies it). Valencia P. is Published with her consent recorded; the manager sets one story order (#4802); the
+closing panel shows Rocio, chosen in the manager (#4792).
 
 **S808 SkyAvocet (2026-12-14, Sam driving).**
 - **Hide is status Hidden (same save path).** A public page changes only when `stories-sync.yml` runs. Sam hid Valencia
@@ -114,7 +115,6 @@ with them. **"Keep Garet":** the MAP website spelling stands; the funding page's
   college line, `alt=""`. **NEXT:** the one `show_logo` row (Needs a look, live read 02:1xZ Dec 14) shows once it is
   Published and `stories-sync.yml` runs `mode=on`. SVG logos are not fetched (none filed; COBIx's note on #4753).
 - **NEXT (Sam):** record the other 36 permissions in the manager (each reads *Not recorded*).
-- **NEXT:** confirm the next `mode=on` sync carries Valencia P. back to the public pages.
 - **NEXT:** the closing panel's face is the manager's **Closing panel** checkbox (#4792, merged S810): confirm the next sync run carries Rocio as `cta` and the panel shows her.
 - **NEXT:** logos by hand in the tab for Cerritos (no landing-page settings) and San Bernardino Valley (its slot holds
   an award graphic).
@@ -127,4 +127,4 @@ with them. **"Keep Garet":** the MAP website spelling stands; the funding page's
 - The Pasadena City College example page is unread (pasadena.edu is off the allowlist).
 - Later, from the mock: *Bring in from the MAP website* and the *Shown in* toggles.
 
-**DECIDED (S814, 2026-12-15): a story already on the public pages takes its edited words on the next sync whatever its status reads, unless Hidden or consent Declined or Withdrawn; a story not yet on the pages still needs Published.** Sam: *"I updated the mini story for Corey but it did not make it to the rotating stories on the public funding page. make sure that's all wired up so when a change is made on the cpl story manager, it's shown on the pages that use it."* Measured: Corey's `cpl_stories` row holds the new headline and short_story (saved 2026-12-14T23:06Z) and reads *Needs a look*; the sync left any story not Published as it stood (25 Published, 10 Needs a look, 2 Draft). **IN FLIGHT:** branch `claude/stories-sync-carries-edits-s814` (worktree `/home/user/tracker-stories`) opens its own PR; high-risk (a database-secret workflow): green `test`, Ready line, COBIx. **NEXT:** land it, then read Corey's words on the public funding page.
+**DECIDED (S814, 2026-12-15; `d-stories-sync-carries-edits-on-public-stories-s814`): a story already on the public pages takes its edited words on the next sync whatever its status reads, unless Hidden or consent Declined or Withdrawn; a story not yet on the pages still needs Published.** Sam: *"I updated the mini story for Corey but it did not make it to the rotating stories on the public funding page. make sure that's all wired up so when a change is made on the cpl story manager, it's shown on the pages that use it."* Corey's row held the new headline and short_story (saved 2026-12-14T23:06Z) and read *Needs a look*; the sync had left any story not Published as it stood. **LIVE: #4845 merged 14:52Z** (`scripts/stories_sync.py`). **IN REVIEW: #4847** (COBIx's note on #4845; low-risk, head `595d8e7b`, waits on `test`): a blank headline or story on a row not yet Published keeps the page's words. **NEXT:** (1) the 15:29Z check: Corey's new headline on the public funding page's rotating stories; (2) `cpl_stories.js` near line 1502 still reads *"Publish and Hide reach the public pages when the Stories sync runs"*, now untrue for an edit to a public story; reword it, and `tests/cpl_stories_tab.test.js` line 517 that pins it, in one small PR.
