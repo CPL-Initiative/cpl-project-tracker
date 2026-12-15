@@ -154,18 +154,6 @@ jobs:
       # current tree. The fill's receipt goes to the runner's temp folder (kb/receipts/ is not in this checkout); the
       # undo is one filter on the flag (--undo FLAG). A changed file is staged here and rides the commit below; a
       # failure warns and keeps main's copy.
-      - name: Fill blank card descriptions when the tree is behind
-        run: |
-          set -uo pipefail
-          if ! python3 kb/_card_descriptions.py --check --quiet >/dev/null 2>&1; then
-            if python3 kb/_card_descriptions.py --apply --quiet --receipt "$RUNNER_TEMP/card_descriptions_receipt.json"; then
-              git add kb/coci_minted_courses.json
-            else
-              echo "::warning title=Card descriptions not filled::kb/_card_descriptions.py failed; kb/coci_minted_courses.json stays as main holds it."
-              git checkout -- kb/coci_minted_courses.json 2>/dev/null || true
-            fi
-          fi
-
       - name: Rebuild the Commons data from this tree and commit it when it changed
         env:
           GH_TOKEN: ${{ github.token }}
@@ -202,6 +190,16 @@ jobs:
           # Rebuild and stage the two paths, then the Priority List from the data just built. True when main's files
           # are already current (written_at, generated_at and head aside: the builders leave an unmoved file alone).
           rebuild() {
+            # Blank card descriptions (S811, #4816; COBIx's follow-up): fill them from the members' COCI text inside
+            # rebuild(), so a push retry that resets to main fills them again rather than dropping the staged file.
+            if ! python3 kb/_card_descriptions.py --check --quiet >/dev/null 2>&1; then
+              if python3 kb/_card_descriptions.py --apply --quiet --receipt "${RUNNER_TEMP:-/tmp}/card_descriptions_receipt.json"; then
+                git add kb/coci_minted_courses.json
+              else
+                echo "::warning title=Card descriptions not filled::kb/_card_descriptions.py failed; kb/coci_minted_courses.json stays as main holds it."
+                git checkout -- kb/coci_minted_courses.json 2>/dev/null || true
+              fi
+            fi
             # A job ruling ends itself (S778, #4309 section 2): before the build, each job ruling in
             # kb/reference/rulings_waiting.json whose #N merged, branch is gone or hunt row closed gets done_at and done_in,
             # and the line rides this rebuild's commit. It reads git log and ls-remote, never the API; a failure warns and
