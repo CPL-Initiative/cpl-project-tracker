@@ -220,23 +220,27 @@ const draftReads = (m) => m.calls.filter((c) => /cpl_library_drafts/.test(c.url)
     check("G: ⭐ before the migration, All Colleges is not offered (the table would refuse it)", seen.indexOf("All Colleges") < 0 && seen.length === 4, JSON.stringify(seen));
     check("I: before the migration, Template asks no use (the column is not there)", !m.doc.getElementById("le-tpluse"));
   }
-  // ── I: Start saves Made by and Group; its Seen by is labeled Seen by ──
+  // ── I: Made by, the Group and Seen by are set in the new piece's sidebar (Sam, 2026-12-15, the sidebar mock), and
+  //    Make the draft saves them on the record ──
   {
     const m = load("#library", { migrated: true });
     await m.M.activate(); await settle();
-    m.M._state.boxOpen = true; m.M.render();
+    m.M._state.rows.push({ id: "n34", slug: "module-3-4-coordinators", title: "Module 3.4 - Coordinators", kind: "visual", status: "requested",
+      seen_by: "team", home: "not_filed", url: null, brief: { say: "A training module on the coordinator's role.", requested_by: "Sam" }, sources: [], versions: [] });
+    m.M._state.bar = { id: "n34", mode: "view" }; m.M.render();
     const d = m.doc;
-    check("I: ⭐ Start's audience box reads Seen by, and offers All Colleges", /^Seen by$/.test(d.querySelector('label[for="ls-seen"]').textContent) &&
-      Array.prototype.some.call(d.querySelectorAll("#ls-seen option"), (o) => o.value === "all_colleges"));
-    d.getElementById("lc-instr").value = "A training module on the coordinator's role.";
-    d.getElementById("ls-title").value = "Module 3.4 - Coordinators";
-    d.getElementById("ls-madeby").value = "Kristen";
-    d.getElementById("ls-project").value = "CPL Training Modules";
-    d.getElementById("ls-seen").value = "all_colleges";
-    click(m.w, d.getElementById("lib-go")); await settle();
-    const post = m.calls.filter((c) => c.method === "POST" && /rest\/v1\/cpl_library$/.test(c.url)).pop();
-    check("I: ⭐ Start saves Made by, the Group and All Colleges", !!post && post.body.made_by === "Kristen" && post.body.project === "CPL Training Modules" && post.body.seen_by === "all_colleges",
-      JSON.stringify(post && post.body));
+    check("I: ⭐ the sidebar's audience box reads Seen by, and offers All Colleges", /^Seen by$/.test((d.querySelector('label[for="sb-seen"]') || {}).textContent || "") &&
+      Array.prototype.some.call(d.querySelectorAll("#sb-seen option"), (o) => o.value === "all_colleges"));
+    check("I: Start itself asks no Seen by, Made by or Group", !d.getElementById("ls-seen") && !d.getElementById("ls-madeby") && !d.getElementById("ls-project"));
+    d.getElementById("sb-madeby").value = "Kristen";
+    d.getElementById("sb-project").value = "CPL Training Modules";
+    d.getElementById("sb-seen").value = "all_colleges";
+    const yes = d.getElementById("dn-pubyes-n34"); if (yes) yes.checked = true;
+    const by = d.getElementById("dn-by-n34"); if (by) by.value = "Sam";
+    d.querySelector('[data-draftnowform="n34"]').dispatchEvent(new m.w.Event("submit", { bubbles: true, cancelable: true })); await settle();
+    const patch = m.calls.filter((c) => c.method === "PATCH" && /cpl_library\?id=eq\.n34/.test(c.url)).pop();
+    check("I: ⭐ Make the draft saves Made by, the Group and All Colleges", !!patch && patch.body.made_by === "Kristen" && patch.body.project === "CPL Training Modules" && patch.body.seen_by === "all_colleges",
+      JSON.stringify(patch && patch.body));
   }
 
   let fail = 0;
