@@ -685,7 +685,7 @@ block("(8)", function () {
   check("(8) the header names the last run and links its handoff",
     /Last run S342 SkyBeacon \(Sam's session\), Oct 7, 1:15 PM PT/.test(meta.textContent) &&
     !!meta.querySelector('a[href$="/blob/main/docs/session_343_handoff.md"]'), meta.textContent);
-  check("(8) the header says what waits on Sam, counted in calls", /1 call waiting on Sam/.test(meta.textContent) && !!meta.querySelector(".prh-pg-waiting"),
+  check("(8) the header says what waits on Sam, counted in calls", /1 call waiting on a ruling/.test(meta.textContent) && !!meta.querySelector(".prh-pg-waiting"),
     meta.textContent);
   check("(8) the routine's next run rolls forward past now",
     M.nextRun({ next_run: { at: "2026-10-08T15:07:00Z", every_hours: 24 } }, new Date("2026-10-10T16:00:00Z")).toISOString() === "2026-10-11T15:07:00.000Z" &&
@@ -693,7 +693,7 @@ block("(8)", function () {
   const side = root.querySelector(".prh-pg-side");
   check("(8) the side column carries the next step, the call and what changed",
     /A procedure for each pilot college/.test(side.textContent) && !!side.querySelector(".prh-pg-call") &&
-    /Needs Sam's call/.test(side.textContent) && /No reply: both stay unchecked\./.test(side.textContent) &&
+    /Waiting on a ruling/.test(side.textContent) && /No reply: both stay unchecked\./.test(side.textContent) &&
     side.querySelectorAll(".prh-pg-log li").length === 2 && !!side.querySelector("time[datetime]"), side.textContent);
 
   // Records loaded after the last display build wait for the next one, counted live.
@@ -1270,7 +1270,7 @@ block("(14)", function () {
   });
 });
 
-// ── (15) Sam's to-dos, Show the blocks, and side by side (Sam, 2026-10-09) ──
+// ── (15) To-dos, Show the blocks, and side by side (Sam, 2026-10-09) ──
 // "Put a button to my todo items on the front of Program Requirements so I can go right to
 // them." "Note the Show Blocks doesn't seem to do anything." "It would be nice if you could
 // show a split view like this on the Prog Rev tab so I don't have to do it manually." The
@@ -1301,7 +1301,7 @@ block("(15b)", function () {
   out.M._state.view = "catalogs"; out.M._render();
   const go = out.root.querySelector(".prh-mast #prh-todo-go");
   check("(15b) the to-do word sits under the tab's title on every view, a button that counts each record a call names",
-    !!go && go.tagName === "BUTTON" && go.textContent === "Sam's to-dos (2)" && /prh-todo-go \{[^}]*text-decoration:underline/.test(SRC),
+    !!go && go.tagName === "BUTTON" && go.textContent === "To-dos (2)" && /prh-todo-go \{[^}]*text-decoration:underline/.test(SRC),
     go && go.textContent);
   out.M._state.secs = { "*": false };
   go.click();
@@ -1321,13 +1321,13 @@ block("(15c)", function () {
     r.M._state.view = "progress"; r.M._render();
     const go = r.root.querySelector("#prh-todo-go");
     check("(15c) signed in, an answered record leaves the count (the checked Ironworkers), counted from the index",
-      go.textContent === "Sam's to-dos (1)", go.textContent);
+      go.textContent === "To-dos (1)", go.textContent);
     return r.M._idle().then(function () {
       r.root.querySelector('details[data-sec="progress:call:0"] .prh-callrec .prh-verdict button').click();
       return tick().then(tick);
     }).then(function () {
       check("(15c) a verdict on the card updates the count without a reload",
-        go.textContent === "Sam's to-dos: all answered" && /prh-todo-clear/.test(go.className), go.textContent);
+        go.textContent === "To-dos: all answered" && /prh-todo-clear/.test(go.className), go.textContent);
     });
   });
 });
@@ -1377,7 +1377,7 @@ block("(15e)", function () {
 // "it closes when I click on the program requirements side to scroll down and I have to click
 // show each time"; "it would be nice to have a check mark on the block showing needs changes
 // status"; "The side by side view should be the default view when I click in to start
-// confirming." The failures this guards: a finished call still reading "Needs Sam's call"; a
+// confirming." The failures this guards: a finished call still reading "Waiting on a ruling"; a
 // record click that only expands the card; a refusing host's catalog that COBI's own window
 // covers on the first click (the record must get a window of its own, on the right half); a
 // reading room that cannot move to the next record; and a tab that misses a verdict saved in
@@ -1396,8 +1396,8 @@ block("(16a)", function () {
   }).then(function () {
     let card = r.root.querySelector('details[data-sec="progress:call:0"]');
     const recs = card.querySelectorAll(".prh-callrec");
-    check("(16a) a call with a record still open reads Needs Sam's call; the answered record carries the mark",
-      /Needs Sam's call/.test(card.querySelector(".prh-sec-label").textContent) && /prh-pg-call/.test(card.className) &&
+    check("(16a) a call with a record still open reads Waiting on a ruling; the answered record carries the mark",
+      /Waiting on a ruling/.test(card.querySelector(".prh-sec-label").textContent) && /prh-pg-call/.test(card.className) &&
       !recs[0].classList.contains("prh-answered") && recs[1].classList.contains("prh-answered") &&
       recs[1].querySelector(".prh-done-mark").getAttribute("aria-hidden") === "true");
     recs[0].querySelector(".prh-verdict button").click();
@@ -1407,7 +1407,7 @@ block("(16a)", function () {
         card.querySelector(".prh-sec-label").textContent === "Answered" && !!card.querySelector(".prh-sec-label .prh-done-mark") &&
         /prh-pg-answered/.test(card.className) && !/prh-pg-call/.test(card.className) && recs[0].classList.contains("prh-answered"),
         card.className + " | " + card.querySelector(".prh-sec-label").textContent);
-      check("(16a) the run status stops counting it", r.root.querySelector("#prh-pg-waitcount").textContent === "Nothing waiting on Sam");
+      check("(16a) the run status stops counting it", r.root.querySelector("#prh-pg-waitcount").textContent === "Nothing waiting on a ruling");
       check("(16a) the verdict pings any other COBI window", /Irvine Valley College\|10265$/.test(r.w.localStorage.getItem("cplProgramRequirements.verdictPing.v1") || ""));
       check("(16a) the mark is drawn in CSS on a token, never a glyph", /\.prh-done-mark \{[^}]*border-right:2px solid var\(--seal-blue-text\)/.test(SRC));
     });
@@ -1672,7 +1672,7 @@ block("(18b)", function () {
         check("(18b) and the tab says the note saved and nothing else waits", !!status &&
           /^Saved your note on Apprenticeship: Field Ironworkers\. Nothing else waits on your reading\.$/.test(status.textContent),
           status && status.textContent);
-        check("(18b) the to-do word reads all answered", r.root.querySelector("#prh-todo-go").textContent === "Sam's to-dos: all answered");
+        check("(18b) the to-do word reads all answered", r.root.querySelector("#prh-todo-go").textContent === "To-dos: all answered");
         check("(18b) focus returns to the last record's line on the call",
           r.w.document.activeElement && r.w.document.activeElement.getAttribute("data-split") === "Cerritos College|42158");
       });
@@ -2413,13 +2413,13 @@ block("(27)", function () {
   const ask = { title: "The second reader waits", text: "Waits on a key.", link: "https://claude.ai/artifact/x" };
   out.M._state.progress.queue.calls = [ask];
   out.M._state.view = "progress"; out.M._render();
-  check("(27) a call with no answer and no records is one to-do", out.root.querySelector("#prh-todo-go").textContent === "Sam's to-dos (1)");
+  check("(27) a call with no answer and no records is one to-do", out.root.querySelector("#prh-todo-go").textContent === "To-dos (1)");
   out.M._state.progress.queue.calls = [Object.assign({}, ask, { answer: { by: "Sam", at: "2026-10-21", words: "Later: keep this on ice." } })];
   out.M._render();
   const go = out.root.querySelector("#prh-todo-go"), card = out.root.querySelector('details[data-sec="progress:call:0"]');
-  check("(27) answered on its sheet, it leaves the count", go.textContent === "Sam's to-dos: all answered", go.textContent);
-  check("(27) the card reads Answered and shows his words",
-    /Answered/.test(card.querySelector(".prh-sec-label").textContent) && /Sam, 2026-10-21: Later: keep this on ice\./.test(card.textContent), card.textContent);
+  check("(27) answered on its sheet, it leaves the count", go.textContent === "To-dos: all answered", go.textContent);
+  check("(27) the card reads Answered and shows the answer, naming no one",
+    /Answered/.test(card.querySelector(".prh-sec-label").textContent) && /Answered, 2026-10-21: Later: keep this on ice\./.test(card.textContent) && !/\bSam\b/.test(card.textContent), card.textContent);
 });
 
 // Sam, 2026-10-30 (S527): "When I complete a to do on the commons, it should alert the cpl queue
@@ -2460,7 +2460,7 @@ block("(28)", function () {
   return tick().then(tick).then(tick).then(function () {
     card = out.root.querySelector('details[data-sec="progress:call:0"]');
     check("(28) a refusal says Not saved and the to-do stays open",
-      /Not saved/.test(card.textContent) && out.root.querySelector("#prh-todo-go").textContent === "Sam's to-dos (1)", card.textContent);
+      /Not saved/.test(card.textContent) && out.root.querySelector("#prh-todo-go").textContent === "To-dos (1)", card.textContent);
     refuse = false;
     card.querySelector("textarea").value = "Asked the curriculum office for an export.";
     btn("Mark done").click();
@@ -2474,13 +2474,13 @@ block("(28)", function () {
     card = out.root.querySelector('details[data-sec="progress:call:0"]');
     check("(28) the card reads Answered and names who marked it, with the note",
       /Answered/.test(card.querySelector(".prh-sec-label").textContent) && /Marked done by you, .*Asked the curriculum office/.test(card.textContent), card.textContent);
-    check("(28) the to-do word reads all answered", out.root.querySelector("#prh-todo-go").textContent === "Sam's to-dos: all answered");
+    check("(28) the to-do word reads all answered", out.root.querySelector("#prh-todo-go").textContent === "To-dos: all answered");
     btn("Reopen").click();
     return tick().then(tick).then(tick);
   }).then(function () {
     const body = JSON.parse(posts[posts.length - 1].init.body);
     check("(28) Reopen adds a reopen row and the to-do counts again",
-      body.p_reopen === true && out.root.querySelector("#prh-todo-go").textContent === "Sam's to-dos (1)" &&
+      body.p_reopen === true && out.root.querySelector("#prh-todo-go").textContent === "To-dos (1)" &&
       !!out.root.querySelector('details[data-sec="progress:call:0"] textarea'));
   });
 });

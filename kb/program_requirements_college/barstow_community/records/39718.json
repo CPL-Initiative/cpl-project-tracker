@@ -1,0 +1,250 @@
+{
+ "college": "Barstow Community College",
+ "control_number": "39718",
+ "shape": "degree",
+ "title": "Industrial Maintenance Electrical and Instrumentation",
+ "award": "A.S. Degree",
+ "source_url": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-20260722.pdf#page=91",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the catalog PDF text, staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 13,
+   "listed": 13,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "unequal",
+   "computed": [
+    40.0,
+    40.0
+   ],
+   "stated": [
+    60.0,
+    60.0
+   ],
+   "against": "degree",
+   "ge": [
+    20.0,
+    20.0
+   ],
+   "why": [
+    "the blocks and general education sum to 40.0-40.0; the catalog prints 60.0-60.0 for the degree"
+   ],
+   "major": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     20.0,
+     20.0
+    ],
+    "stated": [
+     20.0,
+     20.0
+    ],
+    "against": "program",
+    "why": []
+   },
+   "note": "major matches; degree total short of 60, electives probably not listed"
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Associate of Science Degree, Industrial Maintenance Electrical and Instrumentation",
+   "measure": "units",
+   "total_units": {
+    "min": 20,
+    "max": 20
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "Cal-GETC",
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": 20,
+    "max": 20
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Apply the skills necessary to implement electrical circuits following the National Electrical Code (NEC) guidelines.",
+    "Recognize the required materials of the trade and have the ability to install them properly.",
+    "Have the skills to potentially receive industry-recognized certifications in a variety of crafts."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Core Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BCTT 54",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ELCT 70A",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ELCT 70B",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ELCT 70C",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ELCT 70D",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ELCT 70E",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "IMEI 80A",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "IMEI 80B",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "IMEI 80C",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "IMEI 80D",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "IMEI 80E",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "IMEI 80F",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "WELD 50A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": "20261214",
+ "catalog_year": "2026-2027",
+ "hand_filed": {
+  "batch": "hand_filed_20261214",
+  "confidence": 30,
+  "public": false,
+  "source_url": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-20260722.pdf#page=91",
+  "retrieved": "2026-12-14 14:36 PT",
+  "match_confidence": 90,
+  "match_why": "SET ASIDE (D) program that the catalog does print",
+  "machine_bar": 30,
+  "flags": [
+   "units_dont_add_up"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "cobix/handoff-20261214",
+   "commit": "fae1860",
+   "folder": "handoffs/20261214/programs-incomplete/staged",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S811 (SkyPlover's worker)"
+  },
+  "staged_sha256": "6a26c0006d73fcbf895235ce373f3e38c2cf7827bbb8932e42877e74fd310e23"
+ }
+}

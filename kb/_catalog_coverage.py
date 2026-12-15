@@ -132,13 +132,13 @@ def block(rows: list, connected: int | None = None, colleges: int | None = None,
                     "collected": sum(sw[k]["collected"] for k in ks) if known else None}
              for part, ks in SPLIT.items()}
     return {
-        "rule": "Four fields pooled, every item statewide (Sam, 2026-12-06): programs complete or with a gap noted, of "
-                "Active programs less those set aside, college to confirm (Sam, 2026-12-09: letters A and D of the "
-                "not-in-catalog rounds) and less the tail set aside (Sam, 2026-12-13: the programs the gap census "
+        "rule": "Four fields pooled, every item statewide (ruling, 2026-12-06): programs complete or with a gap noted, of "
+                "Active programs less those set aside, college to confirm (ruling, 2026-12-09: letters A and D of the "
+                "not-in-catalog rounds) and less the tail set aside (ruling, 2026-12-13: the programs the gap census "
                 "still lists, counted beside the target); program outcomes, of Active programs less those set aside, "
                 "college to confirm; course SLOs and course objectives, each of the "
                 "courses on Active programs. Each college's row is its own four fields and the rows sum to the "
-                "headline. The headline splits into catalog items and course outline items (Sam, 2026-12-09). "
+                "headline. The headline splits into catalog items and course outline items (ruling, 2026-12-09). "
                 "kb/_catalog_coverage.py.",
         "basis": "live" if known else None, "read_at": read_at, "census_at": census_at,
         "words": WORDS, "split_words": SPLIT_WORDS,

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-15T00:58:11Z",
+ "written_at": "2026-12-15T02:26:54Z",
  "rows": [
   {
    "key": "requirements",
@@ -91,8 +91,8 @@
    "pair": [
     {
      "n": 3359,
-     "of": 6258,
-     "words": "titles carry a review stamp, counting 63 titles MAP carries with no entry yet; 3,126 credentials, 2,778 of 3,532 records stamped",
+     "of": 6259,
+     "words": "titles carry a review stamp, counting 64 titles MAP carries with no entry yet; 3,126 credentials, 2,778 of 3,532 records stamped",
      "open": "#exhibits/list"
     }
    ],
@@ -112,7 +112,7 @@
     {
      "n": 8,
      "words": "credentials with no Common SUBJ (8 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
-     "owner": "Sam (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
+     "owner": "CPL curator (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
      "recheck_on": "2026-12-09",
      "carry": "routine",
      "open": "#exhibits/list/nosubj",
@@ -121,7 +121,7 @@
     {
      "n": 374,
      "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, or keep one a college may enter again",
-     "owner": "Sam (retire or keep each, as curator)",
+     "owner": "CPL curator (retire or keep each)",
      "recheck_on": "2026-12-09",
      "carry": "keep_call",
      "open": "#exhibits/list/left",
@@ -152,12 +152,12 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-14T19:13:54Z",
+    "at": "2026-12-15T02:02:49Z",
     "every_hours": 24
    },
    "facts": {
     "titles": 6195,
-    "backlog": 63,
+    "backlog": 64,
     "stamped": 3359,
     "person": 1568,
     "cohort": 1791,
@@ -166,9 +166,9 @@
     "records": 3532,
     "records_stamped": 2778,
     "saved_at": "2026-12-13T23:13:29Z",
-    "fold_at": "2026-12-14T19:13:54Z",
-    "map_titles": 5884,
-    "unclassified": 63,
+    "fold_at": "2026-12-15T02:02:49Z",
+    "map_titles": 5885,
+    "unclassified": 64,
     "left_map": 374,
     "below_80": 1071,
     "below_60": 217,
@@ -263,7 +263,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-14T19:19:15+00:00",
+    "at": "2026-12-15T02:10:22+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -355,7 +355,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-14T04:44:19Z",
+    "at": "2026-12-14T06:54:00Z",
     "every_hours": null
    },
    "facts": {
@@ -481,7 +481,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-14T19:13:51Z",
+    "at": "2026-12-15T02:02:43Z",
     "every_hours": 24
    },
    "facts": {
@@ -494,7 +494,7 @@
     "modal": 0,
     "shared": [],
     "missed_alignment": 0,
-    "scanned_at": "2026-12-14",
+    "scanned_at": "2026-12-15",
     "procedures_on": 6
    },
    "sources": [
@@ -785,7 +785,7 @@
       "title": "Common Exhibit Reference",
       "n": 374,
       "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, or keep one a college may enter again",
-      "owner": "Sam (retire or keep each, as curator)",
+      "owner": "CPL curator (retire or keep each)",
       "open": "#exhibits/list/left",
       "recheck_on": "2026-12-09"
      },
@@ -822,7 +822,7 @@
     "title": "Common Exhibit Reference",
     "n": 8,
     "words": "credentials with no Common SUBJ (8 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
-    "owner": "Sam (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
+    "owner": "CPL curator (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
     "open": "#exhibits/list/nosubj",
     "recheck_on": "2026-12-09"
    },
@@ -1095,7 +1095,7 @@
    "n": 374,
    "title": "Common Exhibit Reference",
    "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, or keep one a college may enter again",
-   "teaches": "Sam (retire or keep each, as curator)",
+   "teaches": "CPL curator (retire or keep each)",
    "open": "#exhibits/list/left",
    "reason": "keep_call"
   }
@@ -1138,7 +1138,7 @@
   "eleven": 40,
   "max": 32,
   "lines": 4228,
-  "at": "2026-12-14T19:15:08+00:00",
+  "at": "2026-12-15T02:04:23+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {

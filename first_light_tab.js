@@ -734,7 +734,7 @@
   }
 
   function sierraView() {
-    var h = '<p class="flt-p">Sierra shows no images for now (Sam, 2026-11-12). Her page has shown none since 2026-10-24, when it took the ' +
+    var h = '<p class="flt-p">Sierra shows no images for now (ruling, 2026-11-12). Her page has shown none since 2026-10-24, when it took the ' +
       "Library’s look: a white page with starter questions where the paintings were, and the CPL Initiative logo in the footer.</p>" +
       '<p class="flt-p">The works below are the set that would play if paintings return. Their images sit in the repo beside the list ' +
       "(sierra/art/), so the public page would load nothing from another site.</p>" +

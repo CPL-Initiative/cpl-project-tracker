@@ -54,6 +54,7 @@ function makeDom(rows) {
   w.fetch = function (url) {
     if (/item_updates/.test(url)) {
       dom._fetches++;
+      dom._lastUrl = url;
       return Promise.resolve({ ok: true, status: 200, json: function () { return Promise.resolve(dom._rows); } });
     }
     return Promise.resolve({ ok: false, status: 404, json: function () { return Promise.resolve([]); } });
@@ -83,7 +84,8 @@ const ROWS = [
   const xss = API.blockHtml({ body: "<img src=x onerror=alert(1)> & <b>bold</b>", author: "map@rccd.edu", created_at: "2026-06-26T12:00:00Z" });
   check("blockHtml escapes the body (no raw <img>)", xss.indexOf("<img") === -1 && xss.indexOf("&lt;img") !== -1);
   check("blockHtml carries a 'Latest Update' badge", /Latest Update<\/span>/.test(xss));
-  check("blockHtml shows the author in the meta line", /map@rccd\.edu/.test(xss));
+  check("blockHtml never shows the author's email", !/map@rccd\.edu/.test(xss) && xss.indexOf("@") === -1);
+  check("blockHtml's meta line still carries the date", /Jun 2[67], 2026|2026-06-2[67]/.test(xss));
 
   // (d) + (e) DOM application — let the mocked fetch resolve.
   await new Promise((r) => setTimeout(r, 30));
@@ -92,6 +94,8 @@ const ROWS = [
   const hook11 = doc.querySelector('.cpl-live-update[data-update-key="project:1.1"]');
   check("matched hook (1.1) is revealed", hook11 && hook11.style.display !== "none");
   check("matched hook (1.1) shows the newest body", hook11 && /Newest 1\.1 update/.test(hook11.innerHTML));
+  check("the card read never selects the author column", probe._lastUrl && !/[=,]author\b/.test(probe._lastUrl));
+  check("no filled hook shows the author's email", !/@rccd\.edu/.test(doc.body.innerHTML));
   check("matched hook (1.1) is marked filled", hook11 && hook11.getAttribute("data-filled") === "1");
   check("static line in the 1.1 card is hidden", (function () {
     const s = doc.querySelector(".activity-kpi-card .cpl-static-update");

@@ -1,0 +1,223 @@
+{
+ "college": "Bakersfield College",
+ "control_number": "30711",
+ "shape": "certificate",
+ "title": "Communication",
+ "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+ "source_url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/communication-certificate-of-achievement-summer-2019",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the catalog page, staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 5,
+   "listed": 14,
+   "share": 0.357,
+   "missing": [
+    "COMMB15",
+    "COMMB21",
+    "COMMB9",
+    "COMMC1000",
+    "COMMC1004",
+    "JRNLB1",
+    "JRNLB2",
+    "PSYCC1000",
+    "SOCIC1000"
+   ],
+   "unexplained": [
+    "COMMB15",
+    "COMMB21",
+    "COMMB9",
+    "COMMC1000",
+    "COMMC1004",
+    "JRNLB1",
+    "JRNLB2",
+    "PSYCC1000",
+    "SOCIC1000"
+   ],
+   "none_placed": false,
+   "pass": false
+  },
+  "invented": {
+   "count": 3,
+   "codes": [
+    "COMMB1",
+    "COMMB2",
+    "COMMB5"
+   ],
+   "flagged": [
+    "COMMB1",
+    "COMMB2",
+    "COMMB5"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    12.0,
+    12.0
+   ],
+   "stated": [
+    12.0,
+    12.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Communication Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 12,
+    "max": 12
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Construct, use, and interpret messages across multiple channels to inform, persuade, manage, negotiate, relate, and generally influence each other within and across varying cultural venues.",
+    "Identify and value disparate systems of social norms and values that influence the human communicative process.",
+    "Understand the various theoretical and pragmatic skills that enable them to navigate social interaction within multiple interpersonal, small group, public, and intercultural contexts.",
+    "Become familiar with both field-specific nomenclature as well as effective oral, listening, and critical thinking skills."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Select 12 Credits from the following:",
+    "rule": "choose_units",
+    "minimum": 12,
+    "option_group": null,
+    "stated": {
+     "min": 12,
+     "max": 12
+    },
+    "courses": [
+     {
+      "code": "COMMB1",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMMB2",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMMB4",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMMB5",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMMB6",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMMB7",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMMB8",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMMB10",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": "20261214",
+ "catalog_year": "2026-2027",
+ "hand_filed": {
+  "batch": "hand_filed_20261214",
+  "confidence": 36,
+  "public": false,
+  "source_url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/communication-certificate-of-achievement-summer-2019",
+  "retrieved": "2026-12-14 14:34 PT",
+  "match_confidence": 90,
+  "match_why": "Communication certificate: the page the capture marked page_claimed is this program's own page (exact title and award)",
+  "machine_bar": 36,
+  "flags": [
+   "list_incomplete"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "cobix/handoff-20261214",
+   "commit": "fae1860",
+   "folder": "handoffs/20261214/programs-incomplete/staged",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S811 (SkyPlover's worker)"
+  },
+  "staged_sha256": "6e17e719d3924c916fa8cebbb0db03bebc8678c090fe1d63c8332f9bf44003f9"
+ }
+}

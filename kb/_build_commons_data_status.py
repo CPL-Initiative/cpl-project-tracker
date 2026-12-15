@@ -193,6 +193,7 @@ FIELDS = {
     "read_at": "shareable", "read_kind": "internal", "slug": "internal", "causes": "internal", "programs_file": "internal", "outcomes_file": "internal", "outline_system": "internal",
     "census_causes": "internal", "census_levers": "internal", "census_basis": "internal",
     "census_programs": "shareable", "census_passing": "shareable", "census_gap": "shareable",
+    "census_collected": "shareable", "census_set_aside": "shareable",
     "objectives_printed": "shareable",
     "cost_usd": "internal", "passed_at_read": "internal", "slo_queue": "internal", "slo_next": "internal", "scout": "internal",
     "spot_check": "internal", "confidence": "shareable",
@@ -397,7 +398,15 @@ def read_live_census(root: str, path: str | None):
     held = set(progs)
     for key in ("collected_with_gaps", "discontinued", "set_aside", "tab_only"):
         held |= {e.get("college") for e in (d.get(key) or {}).get("members") or [] if isinstance(e, dict)}
-    return {"programs": progs, "lever": lever, "written_at": d.get("written_at"), "held": held}
+    # Per college, the programs collected with a gap and those set aside (S811; Sam, 2026-12-14): the Collect bar's
+    # "Not complete yet" splits into still to pass, collected with a gap and set aside.
+    counts = {}
+    for key in ("collected_with_gaps", "set_aside"):
+        n = counts.setdefault(key, {})
+        for e in (d.get(key) or {}).get("members") or []:
+            if isinstance(e, dict) and e.get("college"):
+                n[e["college"]] = n.get(e["college"], 0) + 1
+    return {"programs": progs, "lever": lever, "written_at": d.get("written_at"), "held": held, "counts": counts}
 
 
 def slo_next_of(root: str, colleges: list, live: dict) -> list:
@@ -1213,6 +1222,27 @@ def overall_block(live: dict) -> dict:
     return out
 
 
+def pending_fields(old: dict, built: dict) -> list:
+    """College-row fields the builder writes (FIELDS) that no row of the committed file carries yet (S811): a PR that
+    adds a field does not commit commons_data.json, which commons-data-main.yml rebuilds on main after the merge, so
+    --check sets the new field aside until then. A field the committed file carries is compared as before."""
+    have = {k for c in old.get("colleges") or [] if isinstance(c, dict) for k in c}
+    new = {k for c in built.get("colleges") or [] if isinstance(c, dict) for k in c}
+    return sorted(k for k in new - have if k in FIELDS) if old.get("colleges") else []
+
+
+def without_fields(built: dict, fields: list) -> dict:
+    """The built file less the named college-row fields."""
+    if not fields:
+        return built
+    out = dict(built)
+    if isinstance(built.get("fields"), dict):
+        out["fields"] = {k: v for k, v in built["fields"].items() if k not in fields}
+    out["colleges"] = [{k: v for k, v in c.items() if k not in fields} if isinstance(c, dict) else c
+                       for c in built.get("colleges") or []]
+    return out
+
+
 def build(root: str, live_path: str | None = None, previous: dict | None = None, accept_active_shift: bool = False,
           census_path: str | None = None) -> dict:
     cw_path = crosswalk_path(root)
@@ -1222,7 +1252,14 @@ def build(root: str, live_path: str | None = None, previous: dict | None = None,
     unmatched = []
 
     harvested, census = harvest(root)
-    merged, cbasis = merge_census(census, read_live_census(root, census_path), harvested, resolve)
+    live_census = read_live_census(root, census_path)
+    merged, cbasis = merge_census(census, live_census, harvested, resolve)
+    lc_counts = {}
+    for k, m in ((live_census or {}).get("counts") or {}).items():
+        by_id = lc_counts.setdefault(k, {})
+        for n, v in m.items():
+            cid = resolve(n)
+            by_id[cid] = by_id.get(cid, 0) + v   # two census names of one college add up (COBIx's note 2 on #4818)
     sidecars = cause_programs(root, {"programs": merged}, harvested, cbasis)
     ccount = {}
     for g in merged:
@@ -1334,6 +1371,10 @@ def build(root: str, live_path: str | None = None, previous: dict | None = None,
         c["census_programs"] = act if ok else None
         c["census_gap"] = cg if ok else None
         c["census_passing"] = act - cg if ok else None
+        # Not complete yet, split (S811): beside still to pass (census_gap), the collected with a gap and the set aside
+        # the same live census names for the college; null where the census row is not live.
+        c["census_collected"] = ((lc_counts.get("collected_with_gaps") or {}).get(c["id"], 0)) if ok else None
+        c["census_set_aside"] = ((lc_counts.get("set_aside") or {}).get(c["id"], 0)) if ok else None
     on = [c for c in colleges if c.get("census_programs") is not None]
     census_card = {"basis": "live" if on else None, "at": (on[0]["census_basis"] or {}).get("at") if on else None,
                    "colleges": len(on), "programs": sum(c["census_programs"] for c in on),
@@ -1431,11 +1472,15 @@ def main(argv=None) -> int:
     side = d["_sidecars"]
     if a.check:
         old = _maybe(out) or {}
-        same = {k: v for k, v in old.items() if k != "written_at"} == json.loads(dumps({k: v for k, v in d.items() if k != "written_at"}))
+        built = json.loads(dumps({k: v for k, v in d.items() if k != "written_at"}))
+        pending = pending_fields(old, built)
+        same = {k: v for k, v in old.items() if k != "written_at"} == without_fields(built, pending)
         have = sorted(f for f in os.listdir(pdir) if f.endswith(".json")) if os.path.isdir(pdir) else []
         stale = [f for f in have if f not in side] + [n for n, v in side.items()
                  if not os.path.exists(os.path.join(pdir, n))
                  or open(os.path.join(pdir, n), encoding="utf-8").read() != dumps_programs(v)]
+        if pending:
+            print("commons_data.json: new college fields main's rebuild adds after the merge: " + ", ".join(pending))
         print("commons_data.json " + ("current" if same else "STALE: rerun kb/_build_commons_data_status.py")
               + "; college sidecars " + ("current" if not stale else "STALE (%d): %s" % (len(stale), ", ".join(sorted(stale)[:5]))))
         return 0 if same and not stale else 1

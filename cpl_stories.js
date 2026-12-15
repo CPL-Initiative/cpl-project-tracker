@@ -54,7 +54,7 @@
   var WIDTH_KEY = "cplStoriesPanelW";
   var ROOT_ID = "cpl-stories-root";
   var TAB = "cpl-stories";
-  var HELD = "Held: student data is not stored here yet (Sam, 2026-12-12).";
+  var HELD = "Held: student data is not stored here yet (ruling, 2026-12-12).";
   // Never sent, whatever a control holds (r-story-permission-page-held-pii-team-library-sam-2026-12-12).
   var HELD_KEYS = ["legal", "email", "full_name", "release_file", "releaseFile", "legal_name", "phone"];
   var EMAIL_RE = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i;
@@ -1119,7 +1119,7 @@
     var c = rows ? counts(rows) : null;
     return '<a class="cst-skip" href="#cst-list">Skip to the stories</a>' +
       '<div class="cst-head"><div><h2>My CPL Stories</h2>' +
-      '<p class="cst-sub">Every student story in one place: edit the words once and see the story as a reader will. Owner: Sam. Used most by Kristen. Team only.</p></div>' +
+      '<p class="cst-sub">Every student story in one place: edit the words once and see the story as a reader will. Owner: CPL curator. Team only.</p></div>' +
       (c ? '<ul class="cst-counts"><li><b>' + c.total + "</b>stories</li><li><b>" + c.web + "</b>on the MAP website</li><li><b>" +
         c.look + "</b>need a look</li><li><b>" + c.draft + "</b>drafts</li></ul>" : "") + "</div>";
   }

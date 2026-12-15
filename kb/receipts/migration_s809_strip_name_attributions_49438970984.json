@@ -1,0 +1,37 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-14_s809_strip_name_attributions.sql",
+ "name": "s809_strip_name_attributions",
+ "version": "20261215013237",
+ "sha256": "301298bd8027eb206c3674723095027b1f9317052872a4e00ae66fd9dbeab1cc",
+ "run": "49438970984",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.cpl_library": 1,
+   "public.cpl_library_history": 1,
+   "public.item_updates": 2,
+   "public.kb_curation": 11,
+   "public.program_requirement_records": 3638,
+   "public.program_source_registry": 65,
+   "public.program_source_registry_history": 65
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.cpl_library": "public.cpl_library_backup_m20261215013237",
+   "public.cpl_library_history": "public.cpl_library_history_backup_m20261215013237",
+   "public.item_updates": "public.item_updates_backup_m20261215013237",
+   "public.kb_curation": "public.kb_curation_backup_m20261215013237",
+   "public.program_requirement_records": "public.program_requirement_records_backup_m20261215013237",
+   "public.program_source_registry": "public.program_source_registry_backup_m20261215013237",
+   "public.program_source_registry_history": "public.program_source_registry_history_backup_m20261215013237"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}

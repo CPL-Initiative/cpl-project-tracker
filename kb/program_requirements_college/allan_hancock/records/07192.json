@@ -1,0 +1,202 @@
+{
+ "college": "Allan Hancock College",
+ "control_number": "07192",
+ "shape": "degree",
+ "title": "Civil Engineering Technology",
+ "award": "A.S. Degree",
+ "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31033",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the catalog page, staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 6,
+   "codes": [
+    "ARCH131",
+    "ENGR152",
+    "GEOL100",
+    "MATHC2210",
+    "PHYS141",
+    "PHYS142"
+   ],
+   "flagged": [
+    "ARCH131",
+    "ENGR152",
+    "GEOL100",
+    "MATHC2210",
+    "PHYS141",
+    "PHYS142"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    22.0,
+    22.0
+   ],
+   "stated": [
+    22.0,
+    22.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 7,
+   "courses": 0,
+   "count": 7,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Engineering Technology: Civil Engineering - Associate in Science",
+   "measure": "units",
+   "total_units": {
+    "min": 22,
+    "max": 22
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "AHC GE or Cal-GETC",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Develop familiarity with the components, materials, types, and methods of building construction; terminology as applied to codes, foundations, concrete, light frame wood, heavy timber, soils, and the structural elements.",
+    "Develop graphic communication skills including orthographic projection; detail and assembly drawings; auxiliaries; sections; dimensioning; and surface development.",
+    "Become familiar with the origin, nature and application of the fundamental concepts and principles of physics and its application to the field of civil engineering technology.",
+    "Become familiar with the principles of physical geology including the identification of rocks and minerals.",
+    "Be able to interpret topographical and geological maps.",
+    "Become familiar with land forms and structures.",
+    "Become familiar with force systems and equilibrium condition and develop the ability to use these principles to solve engineering problems."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required core courses (22 units):",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 22,
+     "max": 22
+    },
+    "courses": [
+     {
+      "code": "ARCH 131",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGR 152",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL 100",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH C2210",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYS 141",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYS 142",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "extracted_run": "20261214",
+ "catalog_year": "2026-2027",
+ "hand_filed": {
+  "batch": "hand_filed_20261214",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31033",
+  "retrieved": "2026-12-14 14:38 PT",
+  "match_confidence": 85,
+  "match_why": "COCI \"Civil Engineering Technology\" AS vs catalog \"Engineering Technology: Civil Engineering\" AS",
+  "machine_bar": 100,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "cobix/handoff-20261214",
+   "commit": "fae1860",
+   "folder": "handoffs/20261214/programs-incomplete/staged",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S811 (SkyPlover's worker)"
+  },
+  "staged_sha256": "57a96ae3817d689685e50a5d875873de72e144ae2d45a919457ecf94d892ce48"
+ }
+}

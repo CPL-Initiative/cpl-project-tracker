@@ -82,7 +82,7 @@ async function view(mapped) {
     && /563 of 300 needed, 100 percent/.test(v.box.querySelector(".cmf-meter").getAttribute("aria-label")));
   check("(3) at 563 the trigger line says the trigger is met", /Ready to pull the trigger: the 300 trigger is met\./.test(v.text));
   check("(4) the bar is Sam's adopted bar, in words",
-    /at least 3 districts, covering at least 25% of its courses, the outlines agree with each other, and no hold applies\. Sam adopted this bar on Dec 8, 2026, 4:12 PM PT\./.test(v.text));
+    /at least 3 districts, covering at least 25% of its courses, the outlines agree with each other, and no hold applies\. This bar was adopted on Dec 8, 2026, 4:12 PM PT\./.test(v.text));
   check("(4) no bar P, 40%, 8-outline or proposed wording", !/40%|8 outlines|bar P|proposed|not yet adopted/i.test(v.text));
   check("(5) the held line, exactly", /819 held: 710 outlines disagree, 61 over-merged, 48 split into outline groups\./.test(v.text));
   check("(5) the two ruled splits are named while they wait", /COMP M1038 and DENT M1105 are counted as split: split ruled Dec 8, 5:25 PM PT, not yet run\./.test(v.text));
@@ -100,7 +100,7 @@ async function view(mapped) {
 
   const none = await view(null);
   check("(7) a missing file reads TBA and keeps the bar in words", none.box && txt(none.box.querySelector(".cmf-check-fig")) === "TBA"
-    && /Sam adopted this bar/.test(none.text));
+    && /This bar was adopted on Dec 8, 2026/.test(none.text));
   check("the file is on the Pages allowlist", /^publish\?? kb\/status\/mapped_remint_readiness\.json$/m.test(fs.readFileSync(".github/pages_allowlist.txt", "utf8")));
 
   const failed = results.filter((r) => !r[1]);

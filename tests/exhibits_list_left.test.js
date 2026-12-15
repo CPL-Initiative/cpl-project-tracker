@@ -366,7 +366,7 @@ const AUDIT = { title_cards: [
   // (b) A cert-based picked title whose pending rename lands on graded Paramedic: blocked, the words name Paramedic.
   const b8 = await combine8([ren("CompTIA Security+", "Paramedic")], "CompTIA Security+");
   check("(8b) ⭐ Combine into cert-based CompTIA Security+, whose pending rename lands on graded Paramedic, is blocked with nothing written",
-    b8.first.posts.length === 0 && /Blocked: Emergency Medical Technician is cert-based .* and the combination lands on Paramedic \(CompTIA Security\+ is saved to become Paramedic\), which is graded \(Credit By Exam or Portfolio Review\)\. Sam's rule/.test(b8.first.words), b8.first.words);
+    b8.first.posts.length === 0 && /Blocked: Emergency Medical Technician is cert-based .* and the combination lands on Paramedic \(CompTIA Security\+ is saved to become Paramedic\), which is graded \(Credit By Exam or Portfolio Review\)\. A ruling keeps these apart\./.test(b8.first.words), b8.first.words);
   const b8l = await accept8([ren("CompTIA Security+", "Paramedic")], "CompTIA Security+");
   check("(8b) the List's Accept of the same suggestion is blocked the same way", b8l.found && b8l.first.posts.length === 0 && /and the combination lands on Paramedic \(CompTIA Security\+ is saved to become Paramedic\), which is graded/.test(b8l.first.words), b8l.first.words);
   // (c) An untyped title in the middle of the chain: the guard reads past it to the typed end, and reads back from an

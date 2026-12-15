@@ -8,7 +8,7 @@
 },
 "curation":{
 "path":"kb/coci_curation.json",
-"sha256":"622decfaddf23d47e598288c47fc4b0deb430d573db903c1e316c56493060497"
+"sha256":"f1af10fd4ca6b974030a8cbf3e916777692eb018f73fe64f0cf55c3d7a266a4d"
 },
 "fall_2025":{
 "path":"kb/reference/cb_course_basic_fall2025.csv",

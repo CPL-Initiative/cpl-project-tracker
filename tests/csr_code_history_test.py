@@ -29,5 +29,19 @@ m.record_former(f, "X", "BBBB", "2026-11-24T10:00:00Z", "csr-s800@bot", None)
 check("(4) an email never lands in the history; a cohort keeps its @bot name", "@cccco" not in str(e) and f["formerly"][0]["by"] == "csr-s800@bot")
 m.record_former(e, "Uncrewed Aircraft System (UAS) Technology", "UAST", "2027-11-01T10:00:00Z", None, None)
 check("(5) a second change keeps both, oldest first", [h["code"] for h in e["formerly"]] == ["UASY", "DRON"])
+# (6) S809: a note the Commons renders names no person; the sync and the committed seed both hold to it.
+check("(6) neutral_note takes the curator's name out of a ruling's citation",
+      m.neutral_note("Recoded ECED -> CDEV (Sam, 2026-09-03 rulings, item 9).") == "Recoded ECED -> CDEV (2026-09-03 rulings, item 9)."
+      and m.neutral_note("CS4 divergence recorded (Sam, 2026-07-10): x") == "CS4 divergence recorded (ruling, 2026-07-10): x"
+      and m.neutral_note("AGAB: Sam, Open Asks Sheet 99 card 3; returned on his Open Asks Sheet 101.") == "AGAB: Open Asks Sheet 99 card 3; returned on Open Asks Sheet 101."
+      and m.neutral_note("Sam's 2026-11-28 ruling: every MQ") == "The 2026-11-28 ruling: every MQ"
+      and m.neutral_note(None) is None and m.neutral_note("") == "")
+import json as _json, re as _re
+_seed = _json.load(open(os.path.join(ROOT, "kb", "discipline_canonical_subj4.json")))
+_named = [d for d, v in _seed["disciplines"].items()
+          for t in [v.get("_notes"), v.get("basis_words"), v.get("_umbrella_note"), v.get("authority_note")]
+          + [h.get("note") for h in (v.get("formerly") or [])]
+          if isinstance(t, str) and _re.search(r"\b(Sam|Malone)\b", t)]
+check("(7) no note in the committed seed names a person", not _named, _named[:5])
 print(f"\n{len(fails)} FAILED" if fails else "\nall checks passed")
 sys.exit(1 if fails else 0)

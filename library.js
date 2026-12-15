@@ -227,6 +227,8 @@
     // The draft view (S801, Sam's items 1, 2 and 4, 2026-12-12): the draft shown in the bar, read once per visit by id
     // ({ html, slug, check, err }); its address is #library/piece/<id>/draft.
     draftView: {}, kwPick: true,
+    // Edit text (S811): { draft, rec, nonce, edits, saving } while the open draft takes typing; never stored.
+    editText: null,
     // The list and top (the Team Library mock, Sam, 2026-12-13): the organization chosen at the top (CPL until a person
     // picks another), the status chip pressed (a step of TRACK by index, or null for All), and the Guide open in the
     // sidebar. Each lasts the visit: nothing is stored (Sam, 2026-10-21), and a new visit starts at CPL and All.
@@ -1063,6 +1065,9 @@
       R + " .lib-dtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;padding:10px 16px;background:var(--lib-head-bg);}",
       R + " .lib-draftsec > p," + R + " .lib-draftsec > .lib-doc," + R + " .lib-draftsec > .lib-dnext{margin:12px 16px 0;}",
       R + " .lib-draftsec .lib-draftframe{width:calc(100% - 32px);height:70vh;}",
+      // Edit text (S811): its words sit under the draft's head, in the section's own margin; Save and Cancel wrap.
+      R + " .lib-draftsec > .lib-edittext{margin:12px 16px 0;}",
+      R + " .lib-edittext > .lib-line{margin:0 0 6px;max-width:var(--cpl-measure,none);}",
       R + " .lib-draftsec .lib-btn.primary," + R + " .lib-side .lib-btn.primary{min-height:40px;padding:8px 18px;border:1px solid var(--lib-primary-edge);border-radius:6px;background:var(--lib-primary);color:var(--lib-on-primary);font-weight:600;text-decoration:none;}",
       R + " .lib-draftsec .lib-btn.primary:hover," + R + " .lib-side .lib-btn.primary:hover{background:var(--lib-primary-hover);}",
       R + " .lib-flagboxes{display:grid;gap:2px;margin:0 0 10px;}",
@@ -2282,6 +2287,7 @@
   function openDraft(draftId, recId) {
     var r = byId(recId) || recordOfDraft(draftId);
     if (!r) { say("The draft's record is not in the Library now.", true); render(); return Promise.resolve(); }
+    if (state.editText && state.editText.draft !== draftId) stopEditText();
     openBar(r.id, "draft");
     state.bar.draft = draftId;
     writeHash(draftHash(r));
@@ -2293,15 +2299,17 @@
     return window.fetch(DRAFTS_URL + "?id=eq." + encodeURIComponent(draftId) + "&select=html,slug,library_id", { headers: headers() })
       .then(function (res) { if (!res.ok) throw new Error("The draft could not be read (" + res.status + ")."); return res.json(); })
       .then(function (rows) {
+        // The draft as stored stays beside the one shown with its pictures: Edit text works on the stored one.
+        if (rows && rows[0]) { rows[0].raw = String(rows[0].html || ""); rows[0].pics = []; }
         if (!rows || !rows[0] || !rows[0].library_id || !FIGURE_RE.test(rows[0].html || "")) { FIGURE_RE.lastIndex = 0; return rows; }
         FIGURE_RE.lastIndex = 0;
         return window.fetch(PICS_URL + "?library_id=eq." + encodeURIComponent(rows[0].library_id) + "&select=n,mime,data,left_out,width,height,shown_pct", { headers: headers() })
           .then(function (res) { return res.ok ? res.json() : []; }, function () { return []; })
-          .then(function (pics) { rows[0].html = draftWithPictures(rows[0].html, pics); return rows; });
+          .then(function (pics) { rows[0].pics = pics || []; rows[0].html = draftWithPictures(rows[0].html, pics); return rows; });
       })
       .then(function (rows) {
         if (!rows || !rows[0]) throw new Error("The draft is not there.");
-        var v = state.draftView[draftId] = { html: String(rows[0].html || ""), slug: rows[0].slug || "", check: null };
+        var v = state.draftView[draftId] = { html: String(rows[0].html || ""), raw: rows[0].raw, pics: rows[0].pics || [], slug: rows[0].slug || "", check: null };
         render();
         // The accessibility note at the foot of the draft (item 8) comes from this check, run on the draft as stored.
         var known = state.drafts[draftId] && state.drafts[draftId].check;
@@ -2373,13 +2381,315 @@
     var i = page.toLowerCase().lastIndexOf("</body>");
     return i >= 0 ? page.slice(0, i) + ANCHOR_SCRIPT + page.slice(i) : page + ANCHOR_SCRIPT;
   }
-  // Fill the draft frame after a paint; a frame whose page has not changed keeps it.
+  // Fill the draft frame after a paint; a frame whose page has not changed keeps it. While Edit text is on, the frame
+  // holds the marked draft with the words typed so far and the small edit script (editFrameDoc).
   function fillDraftFrame() {
     var f = document.getElementById("lib-draftframe"), r = state.bar && byId(state.bar.id), id = state.bar && state.bar.draft, v = id && state.draftView[id];
     if (!f || !r || !v || v.html == null) return;
     var rec = r;
-    var doc = draftDoc(previewDoc(v.check ? withCertLine(v.html, v.check) : v.html), (rec && pagesFolder(rec.url)) || v.slug);
+    var page = editingDraft(id) ? editFrameDoc(v) : previewDoc(v.check ? withCertLine(v.html, v.check) : v.html);
+    var doc = draftDoc(page, (rec && pagesFolder(rec.url)) || v.slug);
     if (f.srcdoc !== doc) f.srcdoc = doc;
+  }
+
+  // ── Edit text (Sam, 2026-12-15: "how hard would it be to allow user to edit right in the draft?", then "yes, build
+  // it as mocked and add Edit text") ─────────────────────────────────────────────────────────────────────────────────
+  // Corrections typed straight into the draft. The frame keeps its sandbox (no allow-same-origin), so this page never
+  // reaches into it: the draft as stored is marked here (data-cpl-edit="N" on each heading, paragraph, list item and
+  // quiz question or choice), a small script in the srcdoc turns those on for typing and posts their words out by
+  // postMessage, and editedPage puts the words back into the stored draft, sanitized. Save stores the result as a new
+  // draft row and points the record at it, the same two writes library-revise-draft makes under the team phrase
+  // (table:cpl_library_drafts in kb/governance_surface_map.json); Restore points the record back. The public copy is
+  // never touched: it stays until someone presses Replace the public copy. Restructuring stays with Ask for changes.
+  var EDIT_TAGS = "h1,h2,h3,h4,h5,h6,p,li,legend,label";
+  // An element holding any of these is left alone: typing there could drop a control, a picture or a nested block.
+  var EDIT_HOLDS = "input,button,select,textarea,iframe,img,picture,svg,video,audio,canvas,object,embed,script,style,form,table,ul,ol,details,fieldset,figure,h1,h2,h3,h4,h5,h6,p,li,div,section,nav";
+  var EDIT_SKIP = "script,style,template,noscript,nav,head,.cpl-check-line,[data-cpl-noedit],summary";
+  // Marks the editable elements of a parsed draft in document order. The same draft always marks the same way, so
+  // the number the frame sends names the same element in this page's own copy of the stored draft.
+  function markEditable(doc) {
+    var n = 0;
+    Array.prototype.forEach.call(doc.querySelectorAll(EDIT_TAGS), function (el) {
+      if (el.closest(EDIT_SKIP) || el.closest("[data-cpl-edit]")) return;
+      if (el.tagName === "LABEL") {
+        // A quiz choice: <label><input type="radio"> words</label>. Its words go in a span of their own, so the
+        // radio cannot be typed away; editedPage takes the span off again.
+        var kids = Array.prototype.slice.call(el.childNodes), inp = el.querySelector("input");
+        if (!inp || inp.parentNode !== el || el.querySelectorAll("*").length !== 1 ||
+            kids.slice(0, kids.indexOf(inp)).some(function (k) { return k.nodeType !== 3 || /\S/.test(k.nodeValue); })) return;
+        var rest = kids.slice(kids.indexOf(inp) + 1);
+        if (!rest.some(function (k) { return /\S/.test(k.textContent || ""); })) return;
+        var sp = doc.createElement("span");
+        sp.setAttribute("data-cpl-edit", String(n++)); sp.setAttribute("data-cpl-wrap", "");
+        rest.forEach(function (k) { sp.appendChild(k); });
+        el.appendChild(sp);
+        return;
+      }
+      if (el.querySelector(EDIT_HOLDS) || !/\S/.test(el.textContent || "")) return;
+      el.setAttribute("data-cpl-edit", String(n++));
+    });
+    return n;
+  }
+  function serializePage(doc, raw) {
+    return (/^\s*<!doctype/i.test(raw) ? "<!doctype html>\n" : "") + doc.documentElement.outerHTML;
+  }
+
+  // ── The frame-security logic, in one place (COBIx reviews it) ─────────────────────────────────────────────────
+  // takeEdits: a message counts only if it comes from the draft frame's own window (e.source), from the sandbox's
+  // opaque origin ("null"), carries this edit's one-time nonce, and holds an object of strings keyed by a number.
+  // cleanWords: an edited element's words are parsed in an inert document (no script runs, nothing loads), and only
+  // plain words come back: the tags the publish allowlist takes for words (a, b, br, em, i, span, strong) or a tag
+  // the element already had, and only an attribute the element already carried or an https:, mailto: or #heading link.
+  // So a <script>, an on* handler, srcdoc, a style and a javascript:, vbscript: or data: address never come back
+  // unless the stored draft already had that exact one there. The page's own scripts are outside the edited elements
+  // and stay byte for byte (editedPage splices the words into the stored draft).
+  var EDIT_INLINE = { A: 1, B: 1, BR: 1, EM: 1, I: 1, SPAN: 1, STRONG: 1 };
+  var EDIT_RUNS = { SCRIPT: 1, STYLE: 1, IFRAME: 1, FRAME: 1, FRAMESET: 1, OBJECT: 1, EMBED: 1, BASE: 1, LINK: 1, META: 1, FORM: 1, SVG: 1, MATH: 1, TEMPLATE: 1, NOSCRIPT: 1 };
+  function takeEdits(e, frameWin, nonce) {
+    var d = e && e.data;
+    if (!frameWin || e.source !== frameWin || e.origin !== "null" || !nonce) return null;
+    if (!d || typeof d !== "object" || d.type !== "cpl-edit-text" || d.nonce !== nonce || !d.edits || typeof d.edits !== "object") return null;
+    var out = {};
+    for (var k in d.edits) {
+      if (!Object.prototype.hasOwnProperty.call(d.edits, k)) continue;
+      if (!/^\d{1,5}$/.test(k) || typeof d.edits[k] !== "string" || d.edits[k].length > 20000) return null;
+      out[k] = d.edits[k];
+    }
+    return out;
+  }
+  function cleanWords(el, html) {
+    var known = {}, had = {};
+    Array.prototype.forEach.call(el.querySelectorAll("*"), function (x) {
+      had[x.tagName.toUpperCase()] = 1;
+      if (EDIT_RUNS[x.tagName.toUpperCase()]) known["<" + x.outerHTML] = 1;
+    });
+    [el].concat(Array.prototype.slice.call(el.querySelectorAll("*"))).forEach(function (x) {
+      Array.prototype.forEach.call(x.attributes, function (a) { if (!/^(data-cpl-edit|data-cpl-wrap|contenteditable)$/i.test(a.name)) known[a.name + "=" + a.value] = 1; });
+    });
+    var box = el.cloneNode(false);
+    box.innerHTML = html;
+    Array.prototype.slice.call(box.querySelectorAll("*")).forEach(function (x) {
+      var tag = x.tagName.toUpperCase();
+      if (EDIT_RUNS[tag]) { if (!known["<" + x.outerHTML] && x.parentNode) x.parentNode.removeChild(x); return; }
+      Array.prototype.slice.call(x.attributes).forEach(function (a) {
+        var bare = String(a.value).replace(/[\u0000- \u007f]+/g, "");
+        var link = tag === "A" && a.name === "href" && /^(https:|mailto:|#)/i.test(bare);
+        if (!known[a.name + "=" + a.value] && !link) x.removeAttribute(a.name);
+      });
+      // A tag the element never had, beyond plain words, goes; its words stay.
+      if (!EDIT_INLINE[tag] && !had[tag] && x.parentNode) { while (x.firstChild) x.parentNode.insertBefore(x.firstChild, x); x.parentNode.removeChild(x); }
+    });
+    return box.innerHTML;
+  }
+  // ── end of the frame-security logic ────────────────────────────────────────────────────────────────────────────
+
+  // Where each element's inner words sit in the stored draft's own text, so a save changes those bytes and no
+  // others (the publish run compares a draft's scripts and handlers with the page's byte for byte). The source's start
+  // tags are walked beside the parsed elements; a draft whose markup does not line up (a tag the parser had to close
+  // or move) gives null, and the save is refused rather than rewriting the page.
+  var RAW_TEXT = /^(script|style|textarea|title|iframe|noembed|noframes|xmp)$/i;
+  var VOID_TAG = /^(area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr|param|keygen)$/i;
+  function sourceRanges(raw, doc) {
+    var re = /<!--[\s\S]*?-->|<![^>]*>|<\/([a-zA-Z][\w:-]*)\s*>|<([a-zA-Z][\w:-]*)(?:\s(?:[^>"']|"[^"]*"|'[^']*')*)?\/?>/g;
+    var tags = [], stack = [], m;
+    while ((m = re.exec(raw))) {
+      if (m[2]) {
+        var t = { name: m[2].toLowerCase(), open: m.index + m[0].length, close: -1 };
+        if (/^(html|head|body)$/.test(t.name)) continue;
+        tags.push(t);
+        if (RAW_TEXT.test(t.name)) {
+          var end = raw.toLowerCase().indexOf("</" + t.name, re.lastIndex);
+          if (end < 0) return null;
+          t.close = end; re.lastIndex = end;
+        } else if (!VOID_TAG.test(t.name) && !/\/>$/.test(m[0])) stack.push(t);
+      } else if (m[1]) {
+        var nm = m[1].toLowerCase();
+        for (var j = stack.length - 1; j >= 0; j--) if (stack[j].name === nm) { stack[j].close = m.index; stack.length = j; break; }
+      }
+    }
+    var els = Array.prototype.filter.call(doc.querySelectorAll("*"), function (x) { return !/^(html|head|body)$/i.test(x.tagName); });
+    var map = new Map(), i = 0;
+    for (var k = 0; k < els.length; k++) {
+      var nm2 = els[k].tagName.toLowerCase();
+      if (els[k].hasAttribute("data-cpl-wrap")) continue;  // the edit's own span: not in the source
+      if (tags[i] && tags[i].name === nm2) { map.set(els[k], tags[i]); i++; }
+      else if (nm2 !== "tbody") return null;                  // a tbody the parser added is the one gap allowed
+    }
+    return i === tags.length ? map : null;
+  }
+  // The stored draft with the typed words in place. keepMarks keeps the marks for the frame (a display copy, never
+  // saved); otherwise the words are spliced into the stored text, and nothing outside the edited elements changes.
+  function editedPage(raw, edits, keepMarks) {
+    raw = String(raw || "");
+    var doc = new DOMParser().parseFromString(raw, "text/html"), changed = [], jobs = [];
+    markEditable(doc);
+    Object.keys(edits || {}).forEach(function (k) {
+      var el = doc.querySelector('[data-cpl-edit="' + k + '"]');
+      if (!el) return;
+      var now = cleanWords(el, edits[k]);
+      if (now === el.innerHTML) return;
+      var tmp = el.cloneNode(false); tmp.innerHTML = now;
+      changed.push({ was: el.textContent, now: tmp.textContent });
+      jobs.push({ el: el, html: now });
+    });
+    if (keepMarks || !jobs.length) {
+      jobs.forEach(function (j) { j.el.innerHTML = j.html; });
+      return { html: keepMarks ? serializePage(doc, raw) : raw, changed: changed };
+    }
+    var map = sourceRanges(raw, doc), cuts = [];
+    for (var n = 0; n < jobs.length && map; n++) {
+      var el = jobs[n].el, wrap = el.hasAttribute("data-cpl-wrap");
+      var at = map.get(wrap ? el.parentNode : el), inp = wrap ? map.get(el.parentNode.querySelector("input")) : null;
+      var from = wrap ? inp && inp.open : at && at.open, to = at ? at.close : -1;
+      if (from == null || to < from) { map = null; break; }
+      // The source's own words must parse to what the page shows, or the walk has lost its place.
+      var probe = el.cloneNode(false); probe.innerHTML = raw.slice(from, to);
+      if (probe.innerHTML !== el.innerHTML) { map = null; break; }
+      cuts.push({ from: from, to: to, html: jobs[n].html });
+    }
+    if (!map) return { html: null, changed: changed };
+    cuts.sort(function (a, b) { return b.from - a.from; }).forEach(function (c) { raw = raw.slice(0, c.from) + c.html + raw.slice(c.to); });
+    return { html: raw, changed: changed };
+  }
+
+  // The script the frame runs while Edit text is on: the marked elements take typing (Enter is refused, a paste comes
+  // in as plain words), and every change, and every ask from this page, posts all their words out to this page.
+  function editScript(nonce) {
+    return '<script data-cpl-edit-script>(function(){var K=' + JSON.stringify(nonce) + ',P=window.parent,t=0,' +
+      'els=document.querySelectorAll("[data-cpl-edit]");' +
+      'for(var i=0;i<els.length;i++){els[i].setAttribute("contenteditable","true");}' +
+      'var st=document.createElement("style");st.textContent="[data-cpl-edit]{outline:1px dashed currentColor;outline-offset:2px;cursor:text}' +
+      '[data-cpl-edit]:focus-visible{outline:3px solid currentColor;outline-offset:2px}";document.head.appendChild(st);' +
+      'function send(){var o={};for(var j=0;j<els.length;j++)o[els[j].getAttribute("data-cpl-edit")]=els[j].innerHTML;' +
+      'P.postMessage({type:"cpl-edit-text",nonce:K,edits:o},"*");}' +
+      'document.addEventListener("input",function(){clearTimeout(t);t=setTimeout(send,300);});' +
+      'document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.closest&&e.target.closest("[data-cpl-edit]"))e.preventDefault();});' +
+      'document.addEventListener("paste",function(e){if(!e.target.closest||!e.target.closest("[data-cpl-edit]"))return;e.preventDefault();' +
+      'var s=(e.clipboardData&&e.clipboardData.getData("text/plain"))||"";document.execCommand("insertText",false,s);});' +
+      'window.addEventListener("message",function(e){var d=e.data;if(e.source===P&&d&&d.type==="cpl-edit-collect"&&d.nonce===K)send();});' +
+      '})();<\/script>';
+  }
+  function editingDraft(id) { return !!(state.editText && id && state.editText.draft === id); }
+  // The frame's page while editing: the stored draft marked, with the words typed so far, its pictures, the preview's
+  // anchor script and the edit script. A repaint rebuilds it from here, so typed words survive one.
+  function editFrameDoc(v) {
+    var page = previewDoc(draftWithPictures(editedPage(v.raw, state.editText.edits, true).html, v.pics));
+    var i = page.toLowerCase().lastIndexOf("</body>"), s = editScript(state.editText.nonce);
+    return i >= 0 ? page.slice(0, i) + s + page.slice(i) : page + s;
+  }
+  function editNonce() {
+    var a = new Uint8Array(16);
+    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(a);
+    else for (var i = 0; i < a.length; i++) a[i] = Math.floor(Math.random() * 256);
+    return Array.prototype.map.call(a, function (b) { return (b < 16 ? "0" : "") + b.toString(16); }).join("");
+  }
+  // Edit text is offered on the newest draft of a piece while it is ready to review (never once Replace is pressed).
+  function canEditText(r) {
+    var id = state.bar && state.bar.draft, v = id && state.draftView[id], g = (r && r.regen) || {};
+    return !!(r && draftNextHere(r) && regenState(r) === "ready" && g.draft_id === id && v && v.raw != null);
+  }
+  function startEditText(r) {
+    if (!canEditText(r)) return;
+    state.editText = { draft: state.bar.draft, rec: r.id, nonce: editNonce(), edits: {}, saving: false };
+    sayOn(r.id, "");
+    render();
+    var f = document.getElementById("lib-draftframe");
+    if (f) { try { f.focus(); } catch (e) { /* a frame that cannot take focus */ } }
+  }
+  function stopEditText() { if (state.editText && state.editText.timer) clearTimeout(state.editText.timer); state.editText = null; }
+  // A message from the draft frame: the words typed so far. Anything that is not the frame's own, this edit's, is dropped.
+  function onEditMessage(e) {
+    var ed = state.editText, f = document.getElementById("lib-draftframe");
+    if (!ed) return;
+    var got = takeEdits(e, f && f.contentWindow, ed.nonce);
+    if (!got) return;
+    ed.edits = got;
+    if (ed.saving) { clearTimeout(ed.timer); saveEditText(); }
+  }
+  // Save asks the frame for its words first, so the last keystroke is in; the answer saves.
+  function askSaveEditText() {
+    var ed = state.editText, f = document.getElementById("lib-draftframe");
+    if (!ed || ed.saving || !f || !f.contentWindow) return;
+    ed.saving = true;
+    ed.timer = setTimeout(function () {
+      if (state.editText !== ed) return;
+      ed.saving = false; sayOn(ed.rec, "The draft did not answer, so nothing was saved. Press Save again.", true); render();
+    }, 5000);
+    f.contentWindow.postMessage({ type: "cpl-edit-collect", nonce: ed.nonce }, "*");
+  }
+  // Two writes, both the team's already: a new cpl_library_drafts row (rows are kept as made), then the record's regen
+  // pointed at it, guarded on the draft it was made from so a newer draft that landed meanwhile is never overwritten.
+  // The draft before the edit joins regen.earlier, as every earlier draft does, and regen.edit keeps what Restore needs.
+  function saveEditText() {
+    var ed = state.editText, r = ed && byId(ed.rec), v = ed && state.draftView[ed.draft];
+    if (!ed || !r || !v) return Promise.resolve();
+    var g = r.regen || {}, by = storedAuthor() || signedInName() || "the team";
+    var out = editedPage(v.raw, ed.edits, false);
+    if (!out.changed.length) { ed.saving = false; sayOn(r.id, "Nothing has changed yet, so there is nothing to save."); render(); return Promise.resolve(); }
+    if (out.html == null) { ed.saving = false; sayOn(r.id, "This draft's markup could not be matched to its words, so nothing was saved. Use Ask for changes to make this correction.", true); render(); return Promise.resolve(); }
+    var n = out.changed.length, newId = null, at = new Date().toISOString();
+    var row = { library_id: r.id, slug: v.slug || r.slug, html: out.html, based_on: "draft:" + ed.draft, made_by: by, model: null, edits: n,
+      summary: by + " edited the words of " + n + (n === 1 ? " part" : " parts") + " in the Library.",
+      request: { edit_text: true, from_draft: ed.draft, pairs: out.changed.slice(0, 40).map(function (x) { return { was: String(x.was).slice(0, 400), now: String(x.now).slice(0, 400) }; }) } };
+    return write(DRAFTS_URL, { method: "POST", body: row }).then(function (rows) {
+      newId = rows && rows[0] && rows[0].id;
+      if (!newId) throw new Error("The edited draft was not stored.");
+      var regen = {};
+      Object.keys(g).forEach(function (k) { regen[k] = g[k]; });
+      regen.earlier = (Array.isArray(g.earlier) ? g.earlier : []).slice(-9).concat([{ draft_id: ed.draft, draft_url: null, ready_at: g.ready_at || null,
+        requested_by: g.requested_by || null, note: null, documents: [] }]);
+      regen.edit = { from: ed.draft, by: by, at: at, parts: n, before: { ready_at: g.ready_at || null, drafted_by: g.drafted_by || null, drafted_with: g.drafted_with || null, edit: g.edit || null } };
+      regen.draft_id = newId; regen.draft_url = null; regen.ready_at = at; regen.drafted_by = by; regen.drafted_with = "edit-text";
+      return write(TABLE_URL + "?id=eq." + encodeURIComponent(r.id) + "&regen->>draft_id=eq." + encodeURIComponent(ed.draft), { method: "PATCH", body: { regen: regen, updated_by: by } });
+    }).then(function (rows) {
+      if (Array.isArray(rows) && !rows.length) throw new Error("A newer draft reached the record while you were editing, so your words were stored as a draft of their own and the record still names the newer one.");
+      stopEditText();
+      state.draftView[newId] = { raw: out.html, pics: v.pics, html: draftWithPictures(out.html, v.pics), slug: v.slug, check: null };
+      state.drafts[newId] = { summary: row.summary, request: row.request, check: null };
+      if (state.bar && state.bar.id === r.id) state.bar.draft = newId;
+      sayOn(r.id, "Saved as the newest draft. The public copy stays as it is until you replace it. Restore puts the draft before the edit back.");
+      return load().then(function () {
+        var nv = state.draftView[newId];
+        return checkDraft(nv.html).then(function (c) { nv.check = c || { error: "not checked" }; if (state.drafts[newId]) state.drafts[newId].check = nv.check; render(); });
+      });
+    }).catch(function (e) { state.busy = false; ed.saving = false; sayOn(r.id, e.message, true); render(); });
+  }
+  // Restore: the record names the draft before the edit again, and its earlier draft list is as it was. The edited
+  // draft's row stays in cpl_library_drafts (rows are kept as made), and regen.undone names it.
+  function restoreEditText(id) {
+    var r = byId(id), g = (r && r.regen) || {}, e = g.edit;
+    if (!r || !e || !e.from || regenState(r) !== "ready") return Promise.resolve();
+    var by = storedAuthor() || signedInName() || "the team", regen = {}, b = e.before || {};
+    Object.keys(g).forEach(function (k) { if (k !== "edit") regen[k] = g[k]; });
+    var earlier = Array.isArray(g.earlier) ? g.earlier.slice() : [];
+    if (earlier.length && earlier[earlier.length - 1] && earlier[earlier.length - 1].draft_id === e.from) earlier.pop();
+    regen.earlier = earlier;
+    regen.draft_id = e.from; regen.draft_url = null; regen.ready_at = b.ready_at || g.ready_at;
+    regen.drafted_by = b.drafted_by; regen.drafted_with = b.drafted_with;
+    if (b.edit) regen.edit = b.edit;
+    regen.undone = { draft_id: g.draft_id, by: by, at: new Date().toISOString() };
+    stopEditText();
+    return write(TABLE_URL + "?id=eq." + encodeURIComponent(id) + "&regen->>draft_id=eq." + encodeURIComponent(g.draft_id), { method: "PATCH", body: { regen: regen, updated_by: by } }).then(function (rows) {
+      if (Array.isArray(rows) && !rows.length) throw new Error("A newer draft reached the record, so nothing was restored.");
+      if (state.bar && state.bar.id === id && state.bar.mode === "draft") state.bar.draft = e.from;
+      sayOn(id, "Restored. The record names the draft before the edit again; the edited draft stays in the record's history.");
+      return load().then(function () { if (state.bar && state.bar.id === id && state.bar.mode === "draft") return openDraft(e.from, id); });
+    }).catch(function (x) { state.busy = false; sayOn(id, x.message, true); render(); });
+  }
+  // The words under the draft's head: Edit text, or while editing what to do and Save and Cancel; Restore after an edit.
+  function editTextHtml(r) {
+    var g = (r && r.regen) || {};
+    if (editingDraft(state.bar && state.bar.draft)) {
+      return '<div class="lib-edittext" role="group" aria-label="Edit the draft’s text">' +
+        '<p class="lib-line" id="lib-edithelp">Type into a heading, a paragraph, a list item or a quiz question or choice; each one you can change is outlined. ' +
+        "Save keeps your words as the newest draft and checks its accessibility again. The public copy stays until you replace it. To add, move or cut a section, use Ask for changes.</p>" +
+        '<div class="lib-bwords"><button type="button" class="lib-word" data-editsave="' + esc(r.id) + '" aria-describedby="lib-edithelp"' + (state.busy || state.editText.saving ? " disabled" : "") + ">Save</button>" +
+        barWord("data-editcancel", r.id, "Cancel", "editing the text") + "</div></div>";
+    }
+    var restore = draftNextHere(r) && regenState(r) === "ready" && g.edit && g.edit.from && g.draft_id === state.bar.draft
+      ? barWord("data-editundo", r.id, "Restore", "the draft before the edit of " + stamp(g.edit.at)) : "";
+    var edit = canEditText(r) ? barWord("data-edittext", r.id, "Edit text", "of the draft of " + r.title) : "";
+    return edit || restore ? '<div class="lib-bwords lib-edittext">' + edit + restore + "</div>" : "";
   }
   // Open brings the section into view (Sam, 2026-12-12, item 3: "open button on rows does not shrink the listview and
   // take user to bottom section so user doesn't know it's open way down on the bottom of the screen"): the List
@@ -3179,7 +3489,7 @@
     return '<div class="lib-changed" aria-labelledby="lib-wc-' + esc(r.id) + '">' + head +
       (d.summary ? "<p>" + esc(d.summary) + "</p>" : "") +
       shown + (pairs.length > 4 ? '<p class="why">And ' + (pairs.length - 4) + " more changes.</p>" : "") +
-      check + '<p class="why">Open the draft to read it. To alter it, ask for more changes; a draft is never edited by hand here.</p></div>';
+      check + '<p class="why">Open the draft to read it. Edit text there corrects its words; to add, move or cut a section, ask for more changes.</p></div>';
   }
   function loadDraftInfo(draftId) {
     if (state.drafts[draftId]) return;
@@ -5377,6 +5687,7 @@
   function closeBar() {
     var id = state.bar && state.bar.id;
     leaveDraftHash();
+    stopEditText();
     state.bar = null; state.full = false; state.pubDraft = null;
     if (state.edit === id) state.edit = null;
     if (state.cardBox && state.cardBox.id === id) state.cardBox = null;
@@ -5911,7 +6222,8 @@
     return '<section class="lib-draftsec" id="lib-draftsec" aria-labelledby="lib-draftsec-t">' +
       '<div class="lib-dtop"><h3 class="lib-bt" id="lib-draftsec-t" tabindex="-1">' + esc((isNewPiece(r) ? "Draft " + draftNumber(r) + " of " : "The draft of ") + r.title) + "</h3>" +
         '<div class="lib-bacts">' + copyCtl(r, "draft") + barWord("data-barmode", "view", "Close", "the draft of " + r.title) + "</div></div>" +
-      draftViewHtml(r) + (draftNextHere(r) ? '<div class="lib-dnext"><p class="lib-hint">Your next step</p>' + stateBlock(r) + "</div>" : "") + "</section>";
+      editTextHtml(r) + draftViewHtml(r) +
+      (draftNextHere(r) && !editingDraft(state.bar.draft) ? '<div class="lib-dnext"><p class="lib-hint">Your next step</p>' + stateBlock(r) + "</div>" : "") + "</section>";
   }
   // What the taller bar shows: the document itself, in a sandboxed frame (no access to this page or its storage), a
   // player for a video file, or an image; a site that will not show in a frame still opens on its own.
@@ -6140,6 +6452,10 @@
     "data-fullclose": "Closes the piece's full page and leaves its details open.",
     "data-barcopy": "Copies a link that opens this piece's details; teammates need the phrase to open it.",
     "data-barmode": "Closes this step without saving anything and goes back to the piece's details.",
+    "data-edittext": "Lets you type corrections straight into the draft's headings, paragraphs, list items and quiz; nothing is saved until you press Save.",
+    "data-editsave": "Saves your corrections as the newest draft and checks its accessibility again; the public copy stays until you replace it.",
+    "data-editcancel": "Stops editing and drops what you typed; the draft stays as it was.",
+    "data-editundo": "Puts the draft from before the text edit back as the newest draft; the edited one stays in the record's history.",
     "data-barpiece": "Opens this piece's details in a section under the list.",
     "data-kwdel": "Takes this tag off the piece; nothing changes until you save.",
     "data-detcancel": "Discards your changes and shows the record as it was.",
@@ -7045,7 +7361,11 @@
       else if ((v = b.getAttribute("data-detcancel"))) { state.kw = null; state.retireAsk = null; state.detReset = true; delete state.forPick.le; render(); focusBar(); }
       else if ((v = b.getAttribute("data-barpub"))) { openBar(v, "publish"); say(""); render(); showBar(); var bt = document.getElementById("lb-title"); if (bt) { try { bt.focus({ preventScroll: true }); } catch (e3) { bt.focus(); } } }
       else if ((v = b.getAttribute("data-barrep"))) { openBar(v, "replace"); say(""); render(); showBar(); }
-      else if ((v = b.getAttribute("data-barmode"))) { if (state.bar) { if (v !== "draft") leaveDraftHash(); state.bar.mode = v; } render(); focusBar(); }
+      else if ((v = b.getAttribute("data-barmode"))) { if (state.bar) { if (v !== "draft") { leaveDraftHash(); stopEditText(); } state.bar.mode = v; } render(); focusBar(); }
+      else if ((v = b.getAttribute("data-edittext"))) startEditText(byId(v));
+      else if (b.getAttribute("data-editsave")) askSaveEditText();
+      else if ((v = b.getAttribute("data-editcancel"))) { stopEditText(); sayOn(v, "Nothing was saved; the draft is as it was."); render(); var et = document.querySelector("[data-edittext]"); if (et) et.focus(); }
+      else if ((v = b.getAttribute("data-editundo"))) restoreEditText(v);
       else if ((v = b.getAttribute("data-barclose"))) { var gone = closeBar(); render(); var back = gone && root.querySelector('[data-baropen="' + gone + '"]'); if (back) back.focus(); }
       else if ((v = b.getAttribute("data-barpiece"))) {
         var pr = byId(v);
@@ -7172,6 +7492,7 @@
       else if ((v = b.getAttribute("data-view"))) setView(v, true);
     });
     window.addEventListener("resize", fitList);
+    window.addEventListener("message", onEditMessage);
     window.addEventListener("resize", placeBars);
     window.addEventListener("resize", paintSideW);
     // The open piece's sidebar resizes from its inner (left) edge, so a drag to the left widens it.
@@ -7340,6 +7661,7 @@
     _ensureSierraBar: ensureSierraBar,
     _newestDraft: newestDraft, _certLine: certLine, _withCertLine: withCertLine, _otherKeywords: otherKeywords, _kwBoxMax: function () { return KW_BOX_MAX; },
     _sideClamp: sideClamp, _previewDoc: previewDoc,
+    _editText: { mark: markEditable, take: takeEdits, clean: cleanWords, page: editedPage, script: editScript, state: function () { return state.editText; }, onMessage: onEditMessage },
     _pageLink: pageLink, _safeWords: SAFE_WORDS, _copyToast: COPY_TOAST, _teamNote: TEAM_NOTE, _shareNote: SHARE_NOTE,
     _replaceConfigUrl: REPLACE_CONFIG_URL, _currentVersion: currentVersion,
     _hero: { show: heroShow, stop: heroStop, state: hero, frame: HERO_FRAME, css: HERO_CSS, caption: storyCaption, parse: parseStories }, _tipFor: tipFor

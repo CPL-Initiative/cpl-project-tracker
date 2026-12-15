@@ -86,7 +86,7 @@
   }
   function loadedOn(M, c) { var n = outlineCounts(M, c); return n.slo > 0 || n.obj > 0; }
   /* A date-only "on" is read at noon UTC, so the Pacific day stays the day the note was written. */
-  function oldVerdict(q) { return "loaded; old verdict to review (" + [q.on ? day(/^\d{4}-\d\d-\d\d$/.test(q.on) ? q.on + "T12:00:00Z" : q.on) : "", q.by].filter(Boolean).join(", ") + ")"; }
+  function oldVerdict(q) { var bits = [q.on ? day(/^\d{4}-\d\d-\d\d$/.test(q.on) ? q.on + "T12:00:00Z" : q.on) : "", /^S\d+\w*$/.test(q.by || "") ? q.by : ""].filter(Boolean); return "loaded; old verdict to review" + (bits.length ? " (" + bits.join(", ") + ")" : ""); }   /* q.by shows only as a session id, never a person */
   function costPer(c) { return c.cost_usd != null && c.passed_at_read ? c.cost_usd / c.passed_at_read : null; }
   /* A stamp in Pacific time with its hour; a bare date (the SLO queue's "on") is a calendar day and is shown as one. */
   function when(v) {
@@ -1718,7 +1718,7 @@
       sec.appendChild(el("ul", { cls: "cdd-todo-list", "data-todo-answered": "" }, answered.map(function (c) {
         var kids = [el("strong", { text: c.college }), ".", el("ul", { cls: "cdd-todo-courses" }, c.answered.map(function (x) {
           return el("li", { "data-todo-course": x.control_number || null }, [x.course + ", " + x.title + ": " + (x.what || "answered")
-            + ([x.by, x.on].filter(Boolean).length ? " (" + [x.by, dayWords(x.on)].filter(Boolean).join(", ") + ")" : "") + "."]);
+            + (x.on ? " (" + dayWords(x.on) + ")" : "") + "."]);   /* x.by is never rendered: no person is named */
         }))];
         var hw = handoverWord(M, c.college, "Hand over more for it");
         if (hw) kids.push(el("p", { cls: "cdd-of cdd-dsword" }, [hw]));
@@ -2552,7 +2552,7 @@
     var D = Array.isArray((M.dictionary || {}).datasets) ? M.dictionary.datasets : [];
     function stage(name) { var x = D.filter(function (d) { return d.name === name; })[0]; return x && x.stage ? " Dictionary stage: " + x.stage + "." : ""; }
     var items = [
-      ["The College view", "Internal only: one college's page in plain words, drawn from the fields the builder flags shareable. It waits on Sam's review; it has no share link and nothing goes to a college."],
+      ["The College view", "Internal only: one college's page in plain words, drawn from the fields the builder flags shareable. It waits on a review; it has no share link and nothing goes to a college."],
       ["AI workers per college", "Waits on a committed record of each worker and the colleges it serves; the district bots wait on the district profiles."],
       /* Sam, Nov 13, 7:13 AM PT, on #3229: a long-term direction, recorded here and not built. */
       ["A signed-in Sierra where college staff may direct changes", "College staff could give directions for procedure and rule changes that improve the accuracy, completeness, connectivity and visibility of their college's collection. Waits on Sierra's sign-in and access controls; a long-term direction, not built in this slice."],

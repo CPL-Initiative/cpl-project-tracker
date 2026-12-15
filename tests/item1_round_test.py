@@ -126,7 +126,9 @@ if os.path.exists(I.OUT_B):
     # Less the Calbright catalog round's two D programs (S793), filed apart from bucket b.
     calbright = {(e["slug"], e["cn"]) for e in json.load(open(B.CALBRIGHT_ROUND, encoding="utf-8"))["programs"]}
     d = {k for k, v in nic.items() if v["recommendation"] == "D"} - calbright
-    mine = {(e["slug"], e["cn"]) for e in b["programs"]}
+    # Less the programs the current catalog prints (S811, kb/reference/programs/set_aside_catalog_prints_s811.json):
+    # they leave the set-aside, so the round's letter no longer reaches them.
+    mine = {(e["slug"], e["cn"]) for e in b["programs"]} - B.catalog_prints()
     check(d == mine - {k for k, v in nic.items() if v["recommendation"] != "D"},
           "the census reads every bucket b program as letter D (%d), an earlier round's letter kept" % len(d))
     check(all(not nic[k].get("college_can_correct") for k in d), "D asks nothing of the college")

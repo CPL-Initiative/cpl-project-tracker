@@ -3059,7 +3059,7 @@
           box.appendChild(el("p", { style: "margin:0 0 10px;color:#6b7280;" },
             [isLegacy
               ? "“" + (g.sig || "This course") + "” is a curated common course from the May 2026 draft"
-                + (g.reviewed_by ? " (reviewed by " + g.reviewed_by + (g.reviewed_at ? " on " + g.reviewed_at : "") + ")" : "")
+                + (g.reviewed_by ? " (human-verified" + (g.reviewed_at ? " on " + g.reviewed_at : "") + ")" : "")
                 + (legacyAnchorLocked ? ", a read-only anchor that carries no college courses of its own." : ", carried today as a catalog record.")
                 + " A catalog identity carries the same title in the same discipline"
                 + (legacyTwin && legacyTwin.n ? " with " + legacyTwin.n + " college course" + (legacyTwin.n === 1 ? "" : "s") : "") + "."
@@ -3309,7 +3309,7 @@
       Promise.all([loadDetails(), fetchDescription(r.id)]).then(function (res) {
         var base = (res[0] || {})[r.id] || null;
         var live = res[1];
-        if (live && live.value != null) renderDesc(live.value, "curated by " + (live.reviewer_email || "reviewer") + (live.reviewed_at ? " on " + live.reviewed_at.slice(0, 10) : ""));
+        if (live && live.value != null) renderDesc(live.value, "human-verified" + (live.reviewed_at ? " on " + live.reviewed_at.slice(0, 10) : ""));
         else if (base) renderDesc(base.d, base.s);
         else renderDesc("", "");
       });
@@ -3994,8 +3994,7 @@
       if (statusOf(r) === "Verified") {
         out.appendChild(el("span", {
           class: "uc-badge ok",
-          title: "human-verified" + (r.reviewed_by ? " by " + r.reviewed_by : "") +
-            (r.reviewed_at ? " on " + r.reviewed_at : "") + (r.locked ? " (curated anchor)" : "")
+          title: "human-verified" + (r.reviewed_at ? " on " + r.reviewed_at : "") + (r.locked ? " (curated anchor)" : "")
         }, ["Verified"]));
       } else {
         b(true, "Generated", "muted", "machine-generated — not yet human-verified");
@@ -4083,8 +4082,7 @@
         if (r.locked) {
           var prop = anchorProposals[r.id];
           if (prop && prop.value) {
-            var meta = (prop.reviewer_email ? " by " + prop.reviewer_email : "") +
-                       (prop.reviewed_at ? " on " + String(prop.reviewed_at).slice(0, 10) : "");
+            var meta = (prop.reviewed_at ? " on " + String(prop.reviewed_at).slice(0, 10) : "");
             td.appendChild(el("span", { style: "margin-left:6px;font-size:.74rem;color:#92400e;background:#fef3c7;border:1px solid #fde68a;border-radius:4px;padding:0 5px;",
               title: "Proposed correction" + meta + " — pending maintainer review; the firewalled anchor is unchanged." },
               ["✎ proposed: " + prop.value]));

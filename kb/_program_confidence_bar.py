@@ -165,6 +165,9 @@ ITEM1_ROUND_B = os.path.join(HERE, "reference", "item1_round_b_2026-12-02.json")
 # first, so its letter replaces the Nov 28 round's C, which rested on no catalog to check (kb/_calbright_catalog_s793.py).
 CALBRIGHT_ROUND = os.path.join(HERE, "reference", "programs", "calbright_catalog_round_2026-12-11.json")
 NOT_IN_CATALOG_ROUNDS = (CALBRIGHT_ROUND, NOT_IN_CATALOG_ROUND, CATALOG_CHECK_ROUND, ITEM1_ROUND_B)
+# A round's program the current catalog does print (S811, COBIx's Dec 14 read; ARC 40545 first): it leaves the rounds,
+# so it is neither set aside nor flagged not-in-catalog. Its COCI status is never changed.
+CATALOG_PRINTS = os.path.join(HERE, "reference", "programs", "set_aside_catalog_prints_s811.json")
 NOT_IN_CATALOG = {"A": ("likely_discontinued", 10), "B": ("not_in_current_catalog", 25),
                   "C": ("not_in_current_catalog_verify", 15), "D": ("coci_only_not_in_catalog", 20)}
 # SET ASIDE, COLLEGE TO CONFIRM (Sam, 2026-12-09, 5:31 PM PT, #4478; amends r-not-in-catalog-abc-sam-2026-11-28): the
@@ -210,16 +213,26 @@ def _read_json(path: str):
         return None
 
 
-def not_in_catalog_round(paths=NOT_IN_CATALOG_ROUNDS) -> dict:
+def catalog_prints(path: str = CATALOG_PRINTS) -> set:
+    """{(slug, control number)} of the round programs the current catalog prints (CATALOG_PRINTS)."""
+    return {(p["slug"], str(p["cn"]).strip()) for p in (_read_json(path) or {}).get("programs") or []
+            if p.get("slug") and p.get("cn")}
+
+
+def not_in_catalog_round(paths=NOT_IN_CATALOG_ROUNDS, prints: str | None = CATALOG_PRINTS) -> dict:
     """{(slug, control number): {"recommendation", "code", "bar", "college_can_correct"}} from the rounds' files; a
-    file that is absent adds nothing. The control number is read as the census reads it (stripped)."""
+    file that is absent adds nothing. The control number is read as the census reads it (stripped). A program the
+    current catalog prints (prints, CATALOG_PRINTS) is left out."""
     out = {}
+    printed = catalog_prints(prints) if prints else set()
     for path in ([paths] if isinstance(paths, str) else paths):
         for p in (_read_json(path) or {}).get("programs") or []:
             rec = str(p.get("recommendation") or "")
             if rec not in NOT_IN_CATALOG or not p.get("slug") or not p.get("cn"):
                 continue
             code, bar = NOT_IN_CATALOG[rec]
+            if (p["slug"], str(p["cn"]).strip()) in printed:
+                continue
             out.setdefault((p["slug"], str(p["cn"]).strip()), {"recommendation": rec, "code": code, "bar": bar,
                                                                "college_can_correct": rec == "A"})
     return out

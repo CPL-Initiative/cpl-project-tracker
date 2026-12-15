@@ -215,7 +215,7 @@
       heldWhy = Object.keys(why).sort(function (a, b) { return why[b] - why[a]; }).map(function (k) { return k + " " + fmtN(why[k]); }).join(", ");
     }
     var x = {
-      Q: Q, errors: errors, now: now, decider: (Q && Q.decider) || "Sam",
+      Q: Q, errors: errors, now: now, decider: "a ruling",
       facts: f, report: rep, queues: queuesIn ? true : null,
       titles: f && f.titles, stamped: f && f.stamped, person: f && f.person, cohort: f && f.cohort,
       credentials: api.credentials != null ? api.credentials : f && f.credentials,

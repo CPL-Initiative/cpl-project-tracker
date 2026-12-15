@@ -6,7 +6,7 @@
 // 231-credential worklist committed at 24fb2d888 (tests/fixtures/nosubj_2026-12-05/worklist.json), and the Exhibit
 // card's no-subject count set to its 231:
 //   (1) ⭐ on the committed files: n 231, X 56, Y 68, Z 107, N = X + Y + Z, and the metric reads the spec's sentence;
-//       the pasted prompt opens with "Sam acted on this". Red when a ruling drops n, or the file stops being read;
+//       the pasted prompt opens with "Acted on this". Red when a ruling drops n, or the file stops being read;
 //   (2) ⭐ the live overlay marks the 175 ruled worklist titles as loaded: n 56, X 56, Y 0, Z 0, metric "56 credentials:
 //       56 await your ruling; a loaded subject clears a row"; jobActs still lists all 332 rulings; the Exhibit card's
 //       line drops to 56 too. Red when a load does not leave the count, or a load erases the acts;
@@ -53,7 +53,7 @@ const LOADED_AT = "2026-12-06T14:47:52Z";   /* the 6:47 AM PT Dec 6 production l
   const doc = await B.build({ files: FILES, now: "2026-12-06T00:00:00Z", head: null });
   const item = doc.items.find((x) => x.id === "nosubj");
   check("(1) ⭐ the Priority List data carries the same metric and n", item && item.metric === SPEC && item.n === 231, item && [item.metric, item.n]);
-  check("(1) the pasted prompt opens with Sam's acts, not the whole filter", item && /^COBI, lightning round[^\n]*\nSam acted on this Dec 5, 2026: /.test(item.prompt) && !/Start with: The whole filter/.test(item.prompt), item && item.prompt.slice(0, 200));
+  check("(1) the pasted prompt opens with Sam's acts, not the whole filter", item && /^COBI, lightning round[^\n]*\nActed on this Dec 5, 2026: /.test(item.prompt) && !/Start with: The whole filter/.test(item.prompt), item && item.prompt.slice(0, 200));
   check("(1) sam_acted holds every ruling in the file", item && item.sam_acted.length === RULINGS.rulings.length && RULINGS.rulings.length === 332, item && item.sam_acted.length);
   check("(1) the count names the rulings file", j1 && /kb\/reference\/nosubj_subject_rulings\.json/.test(j1.counted), j1 && j1.counted);
 

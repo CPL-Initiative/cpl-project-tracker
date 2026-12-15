@@ -120,7 +120,7 @@ const posts = (x) => x.calls.filter((c) => c.method !== "GET");
   check("(3) ⭐ the panel says how to move a course before its tables, and the move box rests unpinned while nothing is checked",
     /check its box, choose the common subject code it belongs under from the list at the top of its group/.test(txt(x.d.getElementById("csb-move-how"))) && !x.d.getElementById("csb-move").classList.contains("csb-move-live"));
   const held = boxes.find((b) => b.getAttribute("data-move-number") === "30");
-  check("(3) ⭐ a course another person moved is held, and says so", held && held.disabled && /Moved to KINE Kinesiology by a person/.test(txt(held.closest("tr"))), held && (held.disabled + " " + txt(held.closest("tr"))));
+  check("(3) ⭐ a course another person moved is held, and says so", held && held.disabled && /Moved to KINE Kinesiology, November 22, 2026\. The M-ID moves at the next re-mint\./.test(txt(held.closest("tr"))) && !/ by /.test(txt(held.closest("tr"))), held && (held.disabled + " " + txt(held.closest("tr"))));
   x.d.querySelector("#csb-panel input.csb-move-all").checked = true;
   x.d.querySelector("#csb-panel input.csb-move-all").dispatchEvent(new x.w.Event("change", { bubbles: true }));
   check("(3) ⭐ once a course is checked the move box pins to the panel's foot (Sam, 2026-11-23: \"I don't see a way to fix them from here\")",

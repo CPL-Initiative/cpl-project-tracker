@@ -46,7 +46,7 @@
      details for this page's first-view cards, detailsRow for the Details rows), "collapsed" or "expanded"; a missing
      key reads collapsed. commons_front.js keeps the front page's under the same prefix. */
   var CARD_FOLD = "cplCommons.cardFold.v2.";
-  var DECIDER = "Sam";
+  var DECIDER = "a ruling";   /* neutral on every page: no person is named (the same words for every viewer) */
   var SESSION_STALE_HOURS = 7 * 24;   /* the run log is written at checkpoints; a week without one reads stale */
   var MACHINE_SLACK = 1.5;            /* a machine stamp older than 1.5 cadences reads stale */
   var TITLE = "CPL Commons";
@@ -252,7 +252,7 @@
       if (done.length) {
         kids.push(el("h5", { cls: "cmn-done-h", text: "Completed Decision Sheets" }));
         kids.push(el("ul", { cls: "cmn-done" }, done.map(function (c) {
-          var why = "Answered by " + (c.answer.by || DECIDER) + (c.answer.at ? ", " + c.answer.at : "") + ": " + c.answer.words;
+          var why = "Answered" + (c.answer.at ? ", " + c.answer.at : "") + ": " + c.answer.words;
           return el("li", null, [el("details", null, [
             el("summary", { title: (c.title || "") + ". " + why }, [el("span", { cls: "cmn-done-line", text: (c.title || "") + " · " + why })]),
             sheetLink(c, el("p", { cls: "cmn-done-body" }))])]);
@@ -424,7 +424,7 @@
     var bar = el("div", { cls: "cmn-bar", role: "group", "aria-label": "The controls for the list" }, [
       el("span", { cls: "cmn-note", text: data && data.written_at ? "Figures read " + stampOf(data.written_at) : "" }), reset
     ]);
-    var list = el("ol", { cls: "cmn-list", id: "cmn-refs", "aria-label": "The common references, in " + DECIDER + "'s order" },
+    var list = el("ol", { cls: "cmn-list", id: "cmn-refs", "aria-label": "The common references, in curation order" },
       rows.map(function (r) { return rowItem(r, S, now); }));
     host.appendChild(bar);
     host.appendChild(list);

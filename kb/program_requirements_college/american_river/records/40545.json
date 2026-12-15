@@ -1,0 +1,210 @@
+{
+ "college": "American River College",
+ "control_number": "40545",
+ "shape": "certificate",
+ "title": "Electrical Apprenticeship Level III",
+ "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+ "source_url": "https://arc.losrios.edu/2026-2027-official-catalog/programs-of-study/list-of-programs/apprenticeship",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 web catalog page text, staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 3,
+   "listed": 7,
+   "share": 0.429,
+   "missing": [
+    "ELECT110",
+    "ELECT111",
+    "ELECT120",
+    "ELECT121"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    32.0,
+    32.0
+   ],
+   "stated": [
+    32.0,
+    32.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Electrical Apprenticeship Level III Certificate",
+   "measure": "units",
+   "total_units": {
+    "min": 32,
+    "max": 32
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "describe and apply the requirements of Occupational Safety and Health Administration (OSHA) and National Fire Protection Association (NFPA) 70E work practices.",
+    "draw a basic 8-pin and 11-pin relay wiring layout and properly wire it in a simple motor control circuit.",
+    "demonstrate proper terminations of a three-phase transformer."
+   ],
+   "careers": [
+    "government",
+    "residential and commercial construction",
+    "utilities"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Certificate Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ELECT 130",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ELECT 131",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "A minimum of 22 units from the following: Electrical Apprenticeship Level II",
+    "rule": "choose_units",
+    "minimum": 22,
+    "option_group": null,
+    "stated": {
+     "min": 22,
+     "max": 22
+    },
+    "courses": []
+   },
+   {
+    "name": "A minimum of 4 units from the following:",
+    "rule": "choose_units",
+    "minimum": 4,
+    "option_group": null,
+    "stated": {
+     "min": 4,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "ELECT 298",
+      "units": 0.5,
+      "units_max": 6,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "ELECT110",
+    "why": "on the state course list but not printed in this level section; the section requires a pool or a prior level certificate by name, and the state list is the union of courses for the whole apprenticeship"
+   },
+   {
+    "code": "ELECT111",
+    "why": "on the state course list but not printed in this level section; the section requires a pool or a prior level certificate by name, and the state list is the union of courses for the whole apprenticeship"
+   },
+   {
+    "code": "ELECT120",
+    "why": "on the state course list but not printed in this level section; the section requires a pool or a prior level certificate by name, and the state list is the union of courses for the whole apprenticeship"
+   },
+   {
+    "code": "ELECT121",
+    "why": "on the state course list but not printed in this level section; the section requires a pool or a prior level certificate by name, and the state list is the union of courses for the whole apprenticeship"
+   }
+  ],
+  "notes": [
+   "2025-26 (archive PDF p.145) prints the same requirements and total 32",
+   "Printed in the 2026-27 web catalog page and in the compiled 2026-27 PDF (page 179); the earlier \"names-only\" reading was wrong: the catalog lists each level with its own requirements.",
+   "The department page https://arc.losrios.edu/academics/programs-majors/apprenticeship repeats the same catalog content."
+  ]
+ },
+ "extracted_run": "20261214",
+ "catalog_year": "2026-2027",
+ "hand_filed": {
+  "batch": "hand_filed_20261214",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://arc.losrios.edu/2026-2027-official-catalog/programs-of-study/list-of-programs/apprenticeship",
+  "retrieved": "2026-12-14 16:32 PT",
+  "match_confidence": 90,
+  "match_why": "catalog heading \"Electrical Apprenticeship Level III Certificate\" matches the COCI title plus \"Certificate\"",
+  "machine_bar": 43,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "cobix/handoff-20261214",
+   "commit": "fae1860",
+   "folder": "handoffs/20261214/programs-incomplete/staged",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S811 (SkyPlover's worker)"
+  },
+  "staged_sha256": "f0d9462bc10c954c3f5070dffac4736f6eee5e09e91772bee3ddd8595902a6fb"
+ }
+}

@@ -138,7 +138,7 @@ async function openCourses(t) {
     && mv[0].course_id === "CRS:college_of_the_desert|A|31" && val.common_code === "IDST" && val.from_mid === "IDST M1120" && mv[0].reviewer_email === "curator@rccd.edu",
     JSON.stringify(t.posts));
   const moved = side(t.d).querySelector("tr[data-course='CRS:college_of_the_desert|A|31']");
-  check("(3) the course then says who moved it and when", /Moved to IDST Interdisciplinary Studies by you, [A-Z][a-z]+ \d+, \d{4}\./.test(txt(moved)), txt(moved));
+  check("(3) the course then says it moved and when, naming no one (the same words for every viewer)", /Moved to IDST Interdisciplinary Studies by a person, [A-Z][a-z]+ \d+, \d{4}\./.test(txt(moved)), txt(moved));
   check("(3) the status line says what moved", /Moved A 31 to IDST/.test(txt(t.d.getElementById("csls-move-msg"))), txt(t.d.getElementById("csls-move-msg")));
   button(moved, "Take it back").click();
   await settle();

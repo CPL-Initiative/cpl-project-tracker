@@ -7,7 +7,7 @@
 // committed kb/reference/cid_pattern_folds.json:
 //   (1) ⭐ the committed (empty) file leaves n at 238, sam_acted empty, Start with at Santa Ana College ART 233, and
 //       live_overlay named. Red when an empty file moves the job, or LIVE_OVERLAY loses the entry;
-//   (2) ⭐ one fold on Santa Ana College ART 233: n 237, the tail "Sam acted on 1 more", Start with no longer leads with
+//   (2) ⭐ one fold on Santa Ana College ART 233: n 237, the tail "Acted on 1 more", Start with no longer leads with
 //       it, and the act "folded Santa Ana College ART 233 into ARTS 205". Red when a ruling does not leave the count;
 //   (3) a keep also drops n and reads "kept <college> <course> in <M-ID>";
 //   (4) ⭐ a ruling keyed only by the duplicated control number CCC000632414 applies to neither MUS 080C; naming the
@@ -43,18 +43,18 @@ const MUS = FLAG.filter((x) => x.control_number === "CCC000632414");
   const it1 = doc.items.find((x) => x.id === "foldlook");
   check("(1) ⭐ an empty rulings file leaves n at 238 and sam_acted empty", it1 && it1.n === 238 && it1.metric === "238 courses to fold or keep" && it1.sam_acted.length === 0, it1 && [it1.n, it1.metric]);
   check("(1) Start with still begins with Santa Ana College ART 233; the count names the rulings file", it1 && /\nStart with: Santa Ana College ART 233 Advanced Drawing to ARTS 205 \(level word differs/.test(it1.prompt)
-    && /kb\/reference\/foldlook_rulings\.json, less each course a person ruled on since \(read live\)\./.test(it1.prompt) && !/Sam acted on this/.test(it1.prompt), it1 && it1.prompt);
+    && /kb\/reference\/foldlook_rulings\.json, less each course a person ruled on since \(read live\)\./.test(it1.prompt) && !/Acted on this/.test(it1.prompt), it1 && it1.prompt);
   check("(1) live_overlay names the overlay; needsSam unchanged", it1 && it1.live_overlay === B.LIVE_OVERLAY.foldlook && /cid_pattern_fold_look/.test(it1.live_overlay) && it1.needs_sam.ruling === true);
 
   /* ── (2) one fold, through the committed-file path the builder reads ── */
   const doc2 = await B.build({ files: { "kb/reference/foldlook_rulings.json": { rulings: [row(ART, "fold", AT)] } }, now: "2026-12-06T00:00:00Z", head: null });
   const it2 = doc2.items.find((x) => x.id === "foldlook");
-  check("(2) ⭐ one fold on Santa Ana College ART 233: n 237 and the tail Sam acted on 1 more", it2 && it2.n === 237
-    && it2.metric === "237 courses to fold or keep; Sam acted on 1 more: Santa Ana College ART 233 Dec 6, 2026", it2 && it2.metric);
+  check("(2) ⭐ one fold on Santa Ana College ART 233: n 237 and the tail Acted on 1 more", it2 && it2.n === 237
+    && it2.metric === "237 courses to fold or keep; acted on 1 more: Santa Ana College ART 233 Dec 6, 2026", it2 && it2.metric);
   check("(2) ⭐ Start with no longer leads with it, and still names three real courses", it2 && /\nStart with: Butte College ART 18 Painting II to ARTS 210 /.test(it2.prompt)
     && !/Start with: Santa Ana College ART 233/.test(it2.prompt) && /; San Bernardino Valley College SOC 110H Social Problems - Honors to SOCI 115 \(Honors variant\); Fresno City College ART 27 /.test(it2.prompt), it2 && /\nStart with: [^\n]*/.exec(it2.prompt)[0]);
   check("(2) ⭐ the act reads folded Santa Ana College ART 233 into ARTS 205, and the prompt opens with it", it2 && it2.sam_acted.length === 1
-    && it2.sam_acted[0].what === "folded Santa Ana College ART 233 into ARTS 205" && /\nSam acted on this Dec 6, 2026: folded Santa Ana College ART 233 into ARTS 205\.\n/.test(it2.prompt), it2 && it2.sam_acted);
+    && it2.sam_acted[0].what === "folded Santa Ana College ART 233 into ARTS 205" && /\nActed on this Dec 6, 2026: folded Santa Ana College ART 233 into ARTS 205\.\n/.test(it2.prompt), it2 && it2.sam_acted);
 
   /* ── unit cases on one page ── */
   const page = await B.loadPage({});
@@ -99,7 +99,7 @@ const MUS = FLAG.filter((x) => x.control_number === "CCC000632414");
 
   use(FLAG.map((x) => row(x, "fold", AT)));
   const all = job();
-  check("(7) every flagged course ruled: the job stays at n 0 with the acts", all && all.n === 0 && /^0 courses to fold or keep; Sam acted on 238 more: /.test(all.metric)
+  check("(7) every flagged course ruled: the job stays at n 0 with the acts", all && all.n === 0 && /^0 courses to fold or keep; acted on 238 more: /.test(all.metric)
     && acts().length === 238 && /^No course left to rule on/.test(all.first), all && [all.n, all.first]);
 
   use([row(ART, "unsure", AT), row(BUT, "skip", AT)]);

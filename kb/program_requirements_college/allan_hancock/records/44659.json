@@ -1,0 +1,205 @@
+{
+ "college": "Allan Hancock College",
+ "control_number": "44659",
+ "shape": "certificate",
+ "title": "Basic English Language Development",
+ "award": "Noncredit program",
+ "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31411",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the catalog page, staged 2026-12-14; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 5,
+   "codes": [
+    "ELDN7420",
+    "ELDN7425",
+    "ELDN7430",
+    "ELDN7440",
+    "ELDN7450"
+   ],
+   "flagged": [
+    "ELDN7420",
+    "ELDN7425",
+    "ELDN7430",
+    "ELDN7440",
+    "ELDN7450"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "unequal",
+   "computed": [
+    112.0,
+    150.0
+   ],
+   "stated": [
+    120.0,
+    390.0
+   ],
+   "against": "program",
+   "why": [
+    "the blocks sum to 112.0-150.0; the catalog states 120.0-390.0"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 2,
+   "courses": 0,
+   "count": 2,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Basic English Language Development - Cert of Competency",
+   "measure": "hours",
+   "total_units": {
+    "min": 120,
+    "max": 390
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate language proficiency skills in reading, writing, listening to, and speaking English at the Basic English Language Development Certificate of Competency level.",
+    "Demonstrate conversational and pronunciation proficiency skills at the Basic English Language Development Certificate of Competency level."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required core courses:",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 112,
+     "max": 112
+    },
+    "courses": [
+     {
+      "code": "ELDN 7440",
+      "units": 84,
+      "units_max": 102,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELDN 7450",
+      "units": 28,
+      "units_max": 48,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Recommended electives (select one from the following):",
+    "rule": "recommended",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 8,
+     "max": 8
+    },
+    "courses": [
+     {
+      "code": "ELDN 7420",
+      "units": 84,
+      "units_max": 102,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELDN 7425",
+      "units": 8,
+      "units_max": 240,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELDN 7430",
+      "units": 84,
+      "units_max": 102,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Page prints: Students place into the required courses based on self-assessment and/or progress through the course sequence based on earning an SP (Satisfactory Progress) grade. SP Grade Requirements: Students are assessed according to the course Student Learning Outcomes (SLOs) in order to earn an SP grade. A grade of SP is required in order for this course to be eligible for the certificate of competency it belongs to. If students don’t earn an SP grade, they will be given no grade and will need to repeat the course. Students must earn a grade of 70% or higher for every course SLO to earn a grade of SP."
+  ]
+ },
+ "extracted_run": "20261214",
+ "catalog_year": "2026-2027",
+ "hand_filed": {
+  "batch": "hand_filed_20261214",
+  "confidence": 50,
+  "public": false,
+  "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28880/31411",
+  "retrieved": "2026-12-14 14:38 PT",
+  "match_confidence": 98,
+  "match_why": "exact title, noncredit section",
+  "machine_bar": 50,
+  "flags": [
+   "units_dont_add_up",
+   "no_state_course_list"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "cobix/handoff-20261214",
+   "commit": "fae1860",
+   "folder": "handoffs/20261214/programs-incomplete/staged",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S811 (SkyPlover's worker)"
+  },
+  "staged_sha256": "211d151b0b06d1b654cee4e598cca9d243c8d00e52892dbefc73f08ca0de10ef"
+ }
+}

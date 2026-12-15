@@ -33,6 +33,10 @@ OUT = "kb/status/commons.json"
 # Sam, 2026-12-02 (3:31 AM PT, relayed by COBIx to S764): nothing waits without a visible reason, owner and recheck date.
 # An issue that names no computed recheck takes this one; the queue and the stall list carry it beside the owner.
 RECHECK_DEFAULT = "2026-12-09"
+# The person's part of a waiting row names the role, never a person (2026-12-14: public pages carry no one's name in
+# an owner; the words are the same for every viewer). CURATOR_OWNER also reads an older run log's "Sam (...)" owner.
+CURATOR = "CPL curator"
+CURATOR_OWNER = re.compile(r"^(CPL curator|Sam)\b")
 
 
 def iso_now():
@@ -278,12 +282,12 @@ def row_exhibit(root):
                  " (%s exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait "
                  "on a person in the worklist" % fmt((nosubj["n"] or {}).get("left_exhibits")) if nosubj["n"] else ""),
              # Sam, 2026-12-02 (S764): an owner and a recheck date on every waiting row; the person's part is curation.
-             "owner": "Sam (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
+             "owner": CURATOR + " (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
              "recheck_on": RECHECK_DEFAULT,
              "carry": "routine", "open": tab + "/list/nosubj", "error": nosubj["error"]},
             {"n": left["n"], "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, "
                                       "or keep one a college may enter again",
-             "owner": "Sam (retire or keep each, as curator)", "recheck_on": RECHECK_DEFAULT,
+             "owner": CURATOR + " (retire or keep each)", "recheck_on": RECHECK_DEFAULT,
              "carry": "keep_call", "open": tab + "/list/left", "error": left["error"]},
             {"n": review_n,
              "words": "renamed titles on the Exhibits review list (%s brought back, %s dead ends, %s dead retires); "
@@ -391,7 +395,7 @@ def row_course(root):
             {"n": (dn.get("counts") or {}).get("description") if doubt["n"] else None,
              "words": "common courses (cards) whose catalog description reads as another discipline than the one they carry (%s)"
                       % (dn.get("discipline") or "the active discipline"),
-             "owner": "Sam (rule on each and say why; a reason marked for similar cards becomes a procedure)",
+             "owner": CURATOR + " (rule on each and say why; a reason marked for similar cards becomes a procedure)",
              "carry": "unsure", "open": "#coci-lookup/list/doubt", "error": doubt["error"]},
             {"n": tags.get("unit_anomaly"), "words": "common courses (cards) with a unit anomaly", "owner": "a curator (an identity keeps its unit range)", "carry": "no_procedure", "open": "#coci-lookup/list/units"},
             # TOP and discipline disagreements are no person's item (Sam, 2026-11-04: "I'm not generally worried about
@@ -1441,11 +1445,11 @@ def decision_batches(root):
 
 
 def job_batches(queue):
-    """The queue's items a person named Sam carries (the owner says so), each a job that opens filtered."""
+    """The queue's items the CPL curator carries (the owner says so), each a job that opens filtered."""
     out = []
     for g in (queue or {}).get("reasons") or []:
         for i in g.get("items") or []:
-            if not str(i.get("owner") or "").startswith("Sam") or i.get("error") or not i.get("n"):
+            if not CURATOR_OWNER.match(str(i.get("owner") or "")) or i.get("error") or not i.get("n"):
                 continue
             out.append({"kind": "job", "ref": i.get("ref"), "n": i.get("n"), "title": i.get("title"),
                         "words": i.get("words"), "teaches": i.get("owner"), "open": i.get("open"), "reason": g.get("key")})

@@ -147,10 +147,36 @@ GE_PATTERN_TITLE = re.compile(r"cal\s*-?\s*getc|\bigetc\b|\bcsu\s*-?\s*(?:ge\b|g
 # A high school equivalency program names "general education" too (Pasadena 33410 "GENERAL EDUCATION DIPLOMA",
 # 33411, Los Angeles Harbor 36919; second reader of #3496, F2): a diploma or GED is never a GE pattern certificate.
 NOT_GE_PATTERN_TITLE = re.compile(r"\bdiploma\b|\bGED\b|\bgeneral\s+education\s+development\b|\bhigh\s+school\b", re.I)
+# READ BY TITLE (S811; Sam, 2026-12-14: unblock the programs "Not complete yet" wherever possible). A program the
+# state's Program Course File lists no course for (no_closed_list, 1,189 on Dec 14's census) is read by its title and
+# award: the capture's catalog lookup (kb/_program_requirements_college.py ncl_lookup) finds its own page, files it as
+# its source, and the record it gives is collected with no_state_course_list (kb/_program_named_gaps.py). Its
+# sub-cause says where it stands on that road (ncl_sub): no_lookup (its capture ran before the lookup: a fresh free
+# capture reads it by title), lookup_not_matched (the lookup found no page: a reader change), lookup_found_unfiled
+# (the lookup found its own page by title and award, and the page checks left it unfiled on the document type).
+# The last is collected with the gap noted (NCL_PAGE_FOUND, no record, NO_RECORD_BAR's college_named bar), as a
+# written catalog gap is (conversion 6): the catalog prints the program, and the gap is that no list was read. A
+# page rule A refused (it does not print the title with its award) is no proof the page is the program's: it stays.
+NCL_PAGE_FOUND = "no_state_course_list_page_found"
+NCL_SUBS = ("no_lookup", "lookup_not_matched", "lookup_found_unfiled")
 NAMED_GAPS = {
     "ge_pattern_certificate": "General-education pattern certificate. It has no fixed course list by design.",
     "listed_twice": "The state lists this program twice. The other listing has the course list.",
+    NCL_PAGE_FOUND: "The state lists no course for this program. The catalog prints its own page, found by title and "
+                    "award; its courses are not read from that page yet.",
 }
+
+
+def ncl_sub(src: dict | None) -> str:
+    """Where a no-closed-list program stands on the read-by-title road (NCL_SUBS), from its sources.json entry."""
+    ans = (src or {}).get("catalog_lookup")
+    if not isinstance(ans, dict):
+        return "no_lookup"
+    if ans.get("result") != "found":
+        return "lookup_not_matched"
+    if str(ans.get("unfiled") or "").startswith("rule A"):
+        return "lookup_not_matched"
+    return "lookup_found_unfiled"
 
 
 def _title_key(t) -> str:
@@ -451,6 +477,7 @@ def assign(prog: dict, col: dict | None, live_rec: dict | None, live: bool, park
                 sub = failing_check(score) + ((":" + us) if us else "")
         elif method == "no_closed_list":
             cause = "no_closed_list"
+            sub = ncl_sub(((col or {}).get("sources") or {}).get(cn))
         elif method in FOUND_METHODS:
             cause = "found_not_extracted"
         else:
@@ -472,6 +499,12 @@ def lever_of(cause: str, sub: str | None, college: str, closed_now: bool | None)
     if cause == "no_closed_list":
         if closed_now is True:
             return "capture_rerun_closed_list_now_filed", college
+        # Read by title (S811): a capture that never ran the lookup reads it by title for free; a lookup that found
+        # no page waits on a reader change at the college.
+        if sub == "no_lookup":
+            return "capture_title_lookup", college
+        if sub == "lookup_not_matched":
+            return "reader_title_lookup", college
         if closed_now is False:
             return "program_course_file_refresh", "statewide"
         return "program_course_file_check", "statewide"
@@ -501,6 +534,10 @@ LEVER_WORDS = {
     "first_read": ("paid", "a first read of a college never read (capture free, extraction paid)"),
     "capture_and_read": ("paid", "a fresh capture lists the program, then its extraction"),
     "capture_rerun_closed_list_now_filed": ("paid", "the Program Course File now lists its courses: a fresh capture, then extraction"),
+    "capture_title_lookup": ("free", "a fresh capture reads it by its title and award: the state lists no course for "
+                                     "it, and the capture on file ran before the title lookup"),
+    "reader_title_lookup": ("free", "a reader change finds its page by title and award: the state lists no course "
+                                    "for it, and the title lookup found no page"),
     "program_course_file_refresh": ("free", "the Program Course File lists no course for it: program-course-fetch.yml, or none exists"),
     "program_course_file_check": ("free", "check the Program Course File for its courses (needs the live read)"),
     "reader_page_search": ("free", "a reader change finds the program's page (a free page read first)"),
@@ -576,6 +613,10 @@ def census(universe: list[dict], committed: dict, records: dict | None, registry
         if college in parked or prog["college"] in parked:
             row["parked"] = parked.get(college) or parked.get(prog["college"])   # a spend hold: no paid wave
         ng = named_gap(col, cn, cause, prog.get("title"))
+        if not ng and cause == "no_closed_list" and sub == "lookup_found_unfiled":
+            ng = (NCL_PAGE_FOUND, None)
+            row["found_page"] = ((((col or {}).get("sources") or {}).get(cn) or {}).get("catalog_lookup")
+                                 or {}).get("page", {}).get("url")
         if ng:
             row["named_gap"], row["other_listing"] = ng
         # A college's own named-gap file labels the program with its reason.
@@ -686,7 +727,7 @@ def census(universe: list[dict], committed: dict, records: dict | None, registry
         "tab_only": {"cause": TAB_ONLY[0], "what": TAB_ONLY[1], "programs": len(tab_only),
                      "members": sorted(tab_only, key=lambda x: (x["college"], x["control_number"]))},
         "collected_with_gaps": {"what": "collected with its gaps named (checks.gaps) or with a confidence bar and its "
-                                        "flags (Sam, 2026-11-28: no hard gates), counted as collected",
+                                        "flags (ruling, 2026-11-28: no hard gates), counted as collected",
                                 "programs": len(collected),
                                 "by_gap": dict(collections.Counter(g for c in collected for g in c["gaps"])),
                                 "by_flag": dict(sorted(collections.Counter(
@@ -744,7 +785,7 @@ def census(universe: list[dict], committed: dict, records: dict | None, registry
         named = [g for g in labeled_all if g.get("college_named")]
         out["college_named_gaps"] = {
             "what": "named as a gap in the college's own file (named_gaps_*.json), with no live row: collected with the "
-                    "gap noted (Sam, 2026-11-28: no hard gates), its cause kept; no further read is owed",
+                    "gap noted (ruling, 2026-11-28: no hard gates), its cause kept; no further read is owed",
             "programs": len(named),
             "by_reason": dict(sorted(collections.Counter(g["college_named"] for g in named).items())),
             "by_cause": dict(sorted(collections.Counter(g["cause"] for g in named).items())),
@@ -808,7 +849,7 @@ def render_md(r: dict, when: str) -> str:
         L += ["Collected with a named gap, out of the gap: %d (%s)." % (r["collected_with_gaps"]["programs"], ", ".join(
             "%s %d" % kv for kv in sorted(r["collected_with_gaps"]["by_gap"].items()))), ""]
         if r["collected_with_gaps"].get("by_flag"):
-            L += ["Their public flags (Sam, 2026-11-28: no hard gates; one record may carry several): %s." % ", ".join(
+            L += ["Their public flags (ruling, 2026-11-28: no hard gates; one record may carry several): %s." % ", ".join(
                 "%s %d" % kv for kv in sorted(r["collected_with_gaps"]["by_flag"].items())), ""]
     if r["outside_universe"]:
         L += ["Read by the harvest but outside the universe: " + ", ".join(

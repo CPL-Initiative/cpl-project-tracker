@@ -374,8 +374,8 @@ const STORED = { "storage/v1/object/commons-handover": () => ({ status: 200, bod
   check("(16) each answered course still opens its own panel at its address", x.w.CPL_COMMONS_FRONT.openCourse(pastedCourse.control_number) !== false);
   await settle();
   panel = x.d.querySelector("#cho-panel");
-  check("(16) ⭐ an answered course's panel says it is answered, by whom and when, and that its outcomes are still missing",
-    txt(panel.querySelector(".cho-eyebrow")) === "Answered by a person" && /Answered ?Catalog description and units or hours filed \(A Person, Nov 20, 2026\)\. It is off the to-do\./.test(txt(panel.querySelector("#cho-have-wrap")))
+  check("(16) ⭐ an answered course's panel says it is answered and when (never by whom), and that its outcomes are still missing",
+    txt(panel.querySelector(".cho-eyebrow")) === "Answered by a person" && /Answered ?Catalog description and units or hours filed \(Nov 20, 2026\)\. It is off the to-do\./.test(txt(panel.querySelector("#cho-have-wrap"))) && !/A Person/.test(txt(panel.querySelector("#cho-have-wrap")))
       && /Outcomes ?Still missing\..*An outline dropped here adds them\./.test(txt(panel.querySelector("#cho-have-wrap"))) && !/Nothing is needed from you/.test(txt(panel.querySelector("#cho-have-wrap"))),
     txt(panel.querySelector("#cho-have-wrap")));
   check("(16) the answered course's panel still takes a hand-over, and the panel steps through all 12 courses",
@@ -383,7 +383,7 @@ const STORED = { "storage/v1/object/commons-handover": () => ({ status: 200, bod
   x.w.CPL_COMMONS_FRONT.openCourse(aOhl.answered[0].control_number); await settle();
   panel = x.d.querySelector("#cho-panel");
   check("(16) a course answered with a note says no data is filed for it",
-    /Answered ?Noted as not in the 2026-2027 catalog \(A Person, Nov 20, 2026\)/.test(txt(panel.querySelector("#cho-have-wrap"))) && /Description and hours ?None is filed: the course was noted, with no data\./.test(txt(panel.querySelector("#cho-have-wrap"))),
+    /Answered ?Noted as not in the 2026-2027 catalog \(Nov 20, 2026\)/.test(txt(panel.querySelector("#cho-have-wrap"))) && /Description and hours ?None is filed: the course was noted, with no data\./.test(txt(panel.querySelector("#cho-have-wrap"))),
     txt(panel.querySelector("#cho-have-wrap")));
   // the committed block, whatever it holds today: only open courses are links, and the head counts the answered ones
   x = load("#commons", { hunt: LIVE_HUNT });
