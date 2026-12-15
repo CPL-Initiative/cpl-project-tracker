@@ -68,6 +68,9 @@ MEMBERS = {
     "receipt-slim.yml",
     # S774 (#4187): the repo-size Part 5 history rewrite pushes main, so it queues behind every other main writer.
     "history-rewrite.yml",
+    # S817 (d-cer-pair-apply-needs-runner-path-s807): the pair re-point's runner path rewrites the three credential
+    # files on main, so it queues behind the daily build like the rename apply beside it.
+    "cred-pairs-apply.yml",
 }
 
 results = []
@@ -778,6 +781,67 @@ rc, out = run_check("cred-rename-apply.yml", cr_step, {"ONLY_PLAN": "   "})
 check("cred-rename check: blank fails fast", rc == 1, out)
 rc, out = run_check("cred-rename-apply.yml", cr_step, {"ONLY_PLAN": "no-such-plan-2026-01-01"})
 check("cred-rename check: an unknown plan fails fast", rc == 1 and "no-such-plan" in str(out), out)
+
+# ── The pair re-point's runner path (S817): the same shape, and an apply bound to a reviewed digest ──
+doc = load("cred-pairs-apply.yml")
+jobs = doc.get("jobs") or {}
+chk, app = jobs.get("check") or {}, jobs.get("apply") or {}
+check("cred-pairs: dispatch is the only trigger", list(on_block(doc)) == ["workflow_dispatch"], on_block(doc))
+check("cred-pairs: no workflow-level concurrency", "concurrency" not in doc)
+check("cred-pairs: a check job exists outside the group", chk and "concurrency" not in chk)
+check("cred-pairs: the check job reads no secret", "secrets." not in yaml.safe_dump(chk))
+check("cred-pairs: the apply needs the check", "check" in needs(app))
+check("cred-pairs: the apply holds the group, cancel-in-progress false",
+      app.get("concurrency") == {"group": GROUP, "cancel-in-progress": False}, app.get("concurrency"))
+mode_in = (on_block(doc).get("workflow_dispatch") or {}).get("inputs", {}).get("mode") or {}
+check("cred-pairs: the mode defaults to dry-run", mode_in.get("default") == "dry-run"
+      and mode_in.get("options") == ["dry-run", "apply", "undo"], mode_in)
+names = [s.get("name") for s in app.get("steps") or []]
+dry_at = names.index("Dry run and plan digest") if "Dry run and plan digest" in names else -1
+app_at = names.index("Apply the reviewed pair rows") if "Apply the reviewed pair rows" in names else -1
+check("cred-pairs: the dry run comes before the apply step", 0 <= dry_at < app_at, names)
+ap_step = step(app, "Apply the reviewed pair rows") or {}
+check("cred-pairs: the apply step runs only in apply mode and passes the reviewed digest",
+      ap_step.get("if") == "inputs.mode == 'apply'" and '--expect-digest "$EXPECT_DIGEST"' in str(ap_step.get("run"))
+      and (ap_step.get("env") or {}).get("EXPECT_DIGEST") == "${{ inputs.expect_digest }}", ap_step)
+check("cred-pairs: no step interpolates an input into a script",
+      not any("${{ inputs." in str(s.get("run", "")) for s in app.get("steps") or []))
+for nm in ("Rebuild the files derived from the credential keys", "Commit + push"):
+    check("cred-pairs: %r runs only after a write" % nm,
+          (step(app, nm) or {}).get("if") == "steps.pairs.outputs.wrote == '1' || steps.undo.outputs.wrote == '1'")
+pushes = [s.get("name") for s in app.get("steps") or [] if "git push" in str(s.get("run", ""))]
+check("cred-pairs: one step pushes, and it is Commit + push", pushes == ["Commit + push"], pushes)
+cp_step = "Check the inputs fit the mode"
+
+
+def run_pairs_check(env):
+    s = step(chk, cp_step)
+    p = subprocess.run(["bash", "-c", s["run"]], cwd=REPO, env=dict(os.environ, **env), capture_output=True, text=True)
+    return p.returncode, p.stdout + p.stderr
+
+
+for label, env, want in (
+        ("a dry run passes with no other input", {"MODE": "dry-run", "EXPECT_DIGEST": "", "UNDO_FOLDER": ""}, 0),
+        ("an apply with a 16-hex digest passes", {"MODE": "apply", "EXPECT_DIGEST": "015194f7b30a4310", "UNDO_FOLDER": ""}, 0),
+        ("an apply with no digest fails fast", {"MODE": "apply", "EXPECT_DIGEST": "", "UNDO_FOLDER": ""}, 1),
+        ("an apply with a short digest fails fast", {"MODE": "apply", "EXPECT_DIGEST": "015194f7", "UNDO_FOLDER": ""}, 1),
+        ("an apply with a digest and a trailing command fails fast",
+         {"MODE": "apply", "EXPECT_DIGEST": "015194f7b30a4310; id", "UNDO_FOLDER": ""}, 1),
+        ("an undo with a receipt folder passes",
+         {"MODE": "undo", "EXPECT_DIGEST": "", "UNDO_FOLDER": "kb/cred_rename_out/2026-12-16-pairs-2"}, 0),
+        ("an undo with a trailing slash fails fast",
+         {"MODE": "undo", "EXPECT_DIGEST": "", "UNDO_FOLDER": "kb/cred_rename_out/2026-12-16-pairs/"}, 1),
+        ("an undo of a rename receipt fails fast",
+         {"MODE": "undo", "EXPECT_DIGEST": "", "UNDO_FOLDER": "kb/cred_rename_out/2026-12-07"}, 1),
+        ("an undo outside the receipts fails fast",
+         {"MODE": "undo", "EXPECT_DIGEST": "", "UNDO_FOLDER": "../kb/cred_rename_out/2026-12-16-pairs"}, 1),
+        ("an apply whose digest carries a second line fails fast",
+         {"MODE": "apply", "EXPECT_DIGEST": "015194f7b30a4310\nid", "UNDO_FOLDER": ""}, 1),
+        ("an undo whose folder carries a second line fails fast",
+         {"MODE": "undo", "EXPECT_DIGEST": "", "UNDO_FOLDER": "kb/cred_rename_out/2026-12-16-pairs\nx"}, 1),
+        ("an unknown mode fails fast", {"MODE": "force", "EXPECT_DIGEST": "", "UNDO_FOLDER": ""}, 1)):
+    rc, out = run_pairs_check(env)
+    check("cred-pairs check: " + label, rc == want, out)
 
 # ── Lesson 1, this test, and the crosswalk, in the lints job ──────────────────
 lint_steps = ((load("js-tests.yml").get("jobs") or {}).get("lints") or {}).get("steps") or []

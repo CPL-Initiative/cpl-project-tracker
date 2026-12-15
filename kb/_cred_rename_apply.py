@@ -63,6 +63,10 @@ articulations change, the source canonical stays, a missing target key is create
 kb/cred_rename_out/<date>-pairs/pair_undo.json and `--undo-pairs <folder>` reverses it. A list that records the
 hashes of the files it was built from (`inputs`, as kb/exhibit_blocker_rules_list.json does) is refused when any of
 them has changed since: rebuild it first (COBIx on #3515). A dry run reports the stale files and still runs.
+Every run prints a plan digest, a fingerprint of the rows it applies (`pairs_digest`). `--expect-digest <digest>`
+makes an apply refuse, before any write, when its rows are not the rows of the dry run a reviewer read; the runner
+path (.github/workflows/cred-pairs-apply.yml, S817) always passes it. A pair apply moves no kb_curation row: the
+source canonical keeps its key and its rows, and a created canonical starts with none.
 
 Run from repo root:  python3 kb/_cred_rename_apply.py
 """
@@ -621,6 +625,23 @@ def stale_list_inputs(doc, root=None):
     return out
 
 
+def pairs_digest(applied):
+    """The fingerprint of a pair apply's rows: sha256, first 16 hex digits, over each applied row's exhibit id, local
+    title, action, grain, source and target, in sorted order. Two runs print the same digest only when they apply the
+    same rows to the same targets, so a reviewer's yes to a dry run binds to those rows and no others."""
+    import hashlib
+    rows = sorted(json.dumps([a.get("exhibit_id"), a.get("local_title"), a.get("action"), a.get("grain") or "",
+                              a.get("from"), a.get("to")], ensure_ascii=False) for a in applied)
+    return hashlib.sha256("\n".join(rows).encode("utf-8")).hexdigest()[:16]
+
+
+def created_without_a_course(undo):
+    """The canonical titles the apply creates that take no articulation with them, sorted. Such a title has no
+    credited course to read a Common SUBJ from, so the nightly subject fill lists it for a person."""
+    carried = {c["after"]["unified_title"] for c in undo.get("articulations") or []}
+    return sorted(k for k in (undo.get("credentials_created") or {}) if k not in carried)
+
+
 def _pairs_out_dir():
     """kb/cred_rename_out/<date>-pairs/, or -pairs-2, -3 … so a second apply the same day keeps the first receipt."""
     base = os.path.join(OUT_ROOT, TODAY + "-pairs")
@@ -641,7 +662,12 @@ def _pairs_receipt_md(report, list_path, dry_run):
              f"{c['articulations_reissued']} articulations re-issued across {c['articulation_pairs_reissued']} pairs; "
              f"{c['articulations_untouched']} articulations untouched.", "",
              "Applied by batch: `%s`. By grain: `%s`." % (json.dumps(c["by_batch_applied"]), json.dumps(c["by_grain"])),
-             "", "## Held", ""]
+             "", "Plan digest: `%s`." % report.get("plan_digest", ""), ""]
+    bare = report.get("created_without_a_course") or []
+    if bare:
+        lines += ["%d created canonical title(s) carry no credited course, so the nightly subject fill lists each for "
+                  "a person: %s." % (len(bare), "; ".join("`%s`" % b for b in bare)), ""]
+    lines += ["## Held", ""]
     why = Counter(h["why"].split(":")[0] for h in report["held"])
     lines += ["- %s: %d" % (w, n) for w, n in why.most_common()] or ["_None._"]
     lines += ["", "## Rollback", "",
@@ -664,6 +690,8 @@ def pairs_main(argv):
     ap.add_argument("--with-exhibit-grain", action="store_true")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--report", default=None, help="dry run: write the report JSON here")
+    ap.add_argument("--expect-digest", default=None,
+                    help="apply: refuse unless the rows' plan digest equals this one (the reviewed dry run's)")
     a = ap.parse_args(argv)
     ut = _load_optional(UNIFIED_TITLES)
     creds = _load_optional(CREDENTIALS)
@@ -710,6 +738,15 @@ def pairs_main(argv):
           f"{c['titles_changed']} titles, {c['credentials_created']} new keys, "
           f"{c['articulations_reissued']} articulations re-issued")
     print(f"  by batch: {c['by_batch_applied']}  by grain: {c['by_grain']}")
+    report["plan_digest"] = pairs_digest(report["applied"])
+    report["created_without_a_course"] = created_without_a_course(undo)
+    print(f"  plan digest: {report['plan_digest']}")
+    if report["created_without_a_course"]:
+        print(f"  {len(report['created_without_a_course'])} created title(s) carry no credited course: "
+              f"{report['created_without_a_course']}")
+    if a.expect_digest is not None and not a.dry_run and a.expect_digest.strip() != report["plan_digest"]:
+        sys.exit(f"Refused: the plan digest is {report['plan_digest']}, not the reviewed {a.expect_digest.strip()!r}. "
+                 f"The rows changed since that dry run. Dry-run again and review the new rows. Nothing written.")
     if a.dry_run:
         if a.report:
             _atomic_write_json(a.report, report)
@@ -724,6 +761,7 @@ def pairs_main(argv):
     out_dir = _pairs_out_dir()
     undo["_applied_at"] = NOW_ISO
     undo["_list"] = os.path.relpath(a.pairs, os.path.dirname(HERE))
+    undo["_plan_digest"] = report["plan_digest"]
     _atomic_write_json(os.path.join(out_dir, "pair_undo.json"), undo)
     _atomic_write_json(os.path.join(out_dir, "pair_report.json"), report)
     with open(os.path.join(out_dir, "validation.md"), "w", encoding="utf-8") as f:
