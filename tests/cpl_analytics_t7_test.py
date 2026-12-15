@@ -276,6 +276,126 @@ check("ex: no key, no read", gen.fetch_student_credit_rows() is None)
 if _k:
     os.environ["SUPABASE_SERVICE_KEY"] = _k
 
+# ── The discipline card's two rows that are not disciplines (Sam, 2026-12-15) ──
+# Exam credit that counts toward a general education area names no course, so MAP
+# holds no TOP code for it. It sat in "Not Mapped" (92.5% of all credit
+# recommendations) and read as a tagging backlog. It has its own row; Not Mapped
+# keeps a course with no TOP code and a TOP code the lookup does not list.
+import json      # noqa: E402
+import tempfile  # noqa: E402
+
+for c in ("Cal-GETC Area 5A", "Cal-GETC 1A or 3B", "CalGETC Area 2", "IGETC Area 3B", "CSU GE Area C", "CSUGE B4",
+          "Local GE Area 3", "Local GE 3B", "Local GE L4", "LACCD GE 5", "GE 3 Area 3", "CPL Units", "CSU Units",
+          "Degree Units", "Elective Units", "CPL 1", "AP Credit SLA", "CLEP ALGEB", "IB IBMAA"):
+    check(f"ge: {c!r} names a general education area, units or an exam", gen._is_ge_area_course(c))
+for c in ("HIS 5", "POL 2", "CSCI 7", "BIOTECH 002", "ES 003", "GEOG 1", "GEOL 10", "GERM 1", "ENGL 1A", "IB 10",
+          "AGE 12", "CPL", "UNITS 5", "", None):
+    check(f"ge: {c!r} is a course, or nothing, and stays out", not gen._is_ge_area_course(c))
+
+_lk = gen._load_top_code_lookup()
+_code = {}
+for _c, _e in _lk.items():
+    _code.setdefault(_e["discipline"], _c)
+BIO, MATH = _code.get("Biological Sciences"), _code.get("Mathematics")
+check("ge: the lookup still names the two disciplines the fixture uses", bool(BIO) and bool(MATH))
+check("ge: a TOP code's discipline wins over a general education Course",
+      gen._row_discipline(_lk, BIO, "Cal-GETC Area 5B") == "Biological Sciences")
+check("ge: no TOP code and a general education Course is General Education Areas",
+      gen._row_discipline(_lk, "", "Cal-GETC Area 5B") == gen.DISC_GE_AREA)
+check("ge: no TOP code and a real course is Not Mapped", gen._row_discipline(_lk, "", "HIS 5") == gen.DISC_NOT_MAPPED)
+check("ge: a TOP code the lookup does not list is Not Mapped",
+      gen._row_discipline(_lk, "99999", "WELD 10") == gen.DISC_NOT_MAPPED)
+check("ge: an exhibit keeps a real discipline over General Education Areas over Not Mapped",
+      gen._disc_rank("Biological Sciences") > gen._disc_rank(gen.DISC_GE_AREA) > gen._disc_rank(gen.DISC_NOT_MAPPED))
+
+GE_COLS = ["College", "ExhibitID", "Exhibit Title", "Version Number", "Articulation College",
+           "Course", "Credit Recommendation", "Collaborative Type", "TOP Code", "CID Number",
+           "x", "CPL Mode of Learning", "y", "CPL Type Description"]
+
+
+def ge_row(eid, title, artic, course, top, cpl="Standardized Assessment", collab=""):
+    return ["Source College", eid, title, "1", artic, course, "3 units", collab, top, "", "",
+            "Self-study, exam preparation, other (S)", "", cpl]
+
+
+GE_ROWS = (
+    # AP Biology: two general education rows at College A, and a real course at College B.
+    [ge_row("AP1", "AP Biology", "College A", "Cal-GETC Area 5B", ""),
+     ge_row("AP1", "AP Biology", "College A", "Local GE Area 3", ""),
+     ge_row("AP1", "AP Biology", "College B", "BIOL 1", BIO)]
+    # IB Chemistry: general education only, at two colleges.
+    + [ge_row("IB1", "IB Chemistry HL", "College A", "Cal-GETC Area 5A", ""),
+       ge_row("IB1", "IB Chemistry HL", "College B", "Cal-GETC Area 5A", "")]
+    # Units in place of a course: one exam, one industry certification.
+    + [ge_row("CL1", "CLEP College Algebra", "College B", "CPL Units", ""),
+       ge_row("IN1", "Forklift Card", "College B", "Elective Units", "", cpl="Industry Certification")]
+    # Not Mapped: a real course with no TOP code, and a TOP code the lookup does not list.
+    + [ge_row("NM1", "AP US History", "College A", "HIS 5", ""),
+       ge_row("NM2", "Welding Cert", "College A", "WELD 10", "99999", cpl="Industry Certification"),
+       ge_row("NM2", "Welding Cert", "College B", "WELD 10", "99999", cpl="Industry Certification")]
+    + [ge_row("MA1", "Calc Exam", "College A", "MATH 1", MATH, cpl="Credit By Exam", collab="CCC Collaborative")]
+)
+GE_CR = [dict(college_id=1, student_key=i, exhibit_id="IB1", cpl_status_plan="Applied to CPL Plan",
+              applied_credits=3, transcribed_credits=3) for i in range(14)]
+GE_CR += [dict(college_id=1, student_key=100 + i, exhibit_id="AP1", cpl_status_plan="Applied to CPL Plan",
+               applied_credits=4, transcribed_credits=0) for i in range(11)]
+with tempfile.TemporaryDirectory() as tmp:
+    fx = os.path.join(tmp, "CustomReport_fixture.json")
+    with open(fx, "w", encoding="utf-8") as f:
+        json.dump([{"viewName": "View_ArticulatedMAPExhibits_APIDataset",
+                    "columnName": GE_COLS, "columnValue": GE_ROWS}], f)
+    cr = os.path.join(tmp, "credit.json")
+    with open(cr, "w", encoding="utf-8") as f:
+        json.dump(GE_CR, f)
+    saved = gen.EXHIBIT_FILE
+    gen.EXHIBIT_FILE = fx
+    os.environ["STUDENT_CREDIT_FILE"] = cr
+    try:
+        GT = gen.build_exhibit_analysis_tables({"generated_at": "2026-12-15"})
+    finally:
+        gen.EXHIBIT_FILE = saved
+        del os.environ["STUDENT_CREDIT_FILE"]
+recs = {r["discipline"]: r["credit_recs"] for r in GT["by_discipline"]}
+check("ge table: General Education Areas holds the six rows that name no course", recs.get(gen.DISC_GE_AREA) == 6)
+check("ge table: Not Mapped holds the three real gaps", recs.get(gen.DISC_NOT_MAPPED) == 3)
+check("ge table: the disciplines keep their own rows",
+      recs.get("Biological Sciences") == 1 and recs.get("Mathematics") == 1)
+check("ge table: the rows add to the statewide total", sum(recs.values()) == GT["total_credit_recs"] == len(GE_ROWS))
+o = GT["discipline_other_rows"]
+check("ge table: the other rows are counted for the card's notes",
+      o == {"ge_area_recs": 6, "ge_area_exam_recs": 5, "not_mapped_recs": 3, "not_mapped_no_top": 1,
+            "not_mapped_unlisted_top": 2, "not_mapped_unlisted_codes": 1})
+coll = {r["college"]: r["disciplines"] for r in GT["by_college"]}
+check("ge table: a college's discipline count leaves the two other rows out",
+      coll == {"College A": 1, "College B": 1})
+cat = {r["category"]: r["disciplines"] for r in GT["collaborative_analysis"]}
+check("ge table: so does a collaborative type's", cat == {"Local": 1, "CCC Collaborative": 1})
+tops = {r["title"]: r["discipline"] for r in GT["top_exhibits"]}
+check("ge table: an exhibit with a real course keeps that discipline",
+      tops["AP Biology"] == "Biological Sciences")
+check("ge table: an exhibit with only general education rows reads General Education Areas",
+      tops["IB Chemistry HL"] == gen.DISC_GE_AREA and tops["Welding Cert"] == gen.DISC_NOT_MAPPED)
+sd = GT["exhibit_students"]["by_discipline"]
+check("ge table: students with general education units sit in that row (14)",
+      sd[gen.DISC_GE_AREA]["students"] == 14 and sd["Biological Sciences"]["students"] == 11)
+html = gen.render_exhibit_analysis_html(GT, xlsx_export_dir=None)
+gd = card("exhibit-by-discipline")
+check("ge card: the subtitle counts disciplines only", ">2 discipline areas<" in gd)
+check("ge card: the row is named and carries its students",
+      re.search(r"General Education Areas</td><td[^>]*>14</td>", gd))
+check("ge card: the note says what the row holds, in counts",
+      "General Education Areas holds credit recommendations that count toward a general education area" in gd
+      and "5 of the 6 are standardized exams such as AP, IB and CLEP." in gd)
+check("ge card: Not Mapped's note counts its two parts",
+      "Not Mapped holds 3 credit recommendations: 1 on a course with no TOP code in MAP and 2 with a TOP "
+      "code the lookup does not list yet." in gd)
+_src = open(gen.__file__, encoding="utf-8").read()
+check("ge: no card calls Not Mapped a tagging backlog any more",
+      "tagging backlog" not in html and "tagging backlog" not in _src.split("DISC_NOT_MAPPED = ")[1]
+      and "tagging backlog" not in gen.ALGO_DESCRIPTIONS["exhibit-by-discipline"]["caveats"])
+check("ge: a card with neither row carries neither note",
+      "General Education Areas holds" not in gen.render_exhibit_analysis_html(tables_for(S), xlsx_export_dir=None))
+
 fails = [n for n, ok in results if not ok]
 for n, ok in results:
     print(("PASS  " if ok else "FAIL  ") + n)
