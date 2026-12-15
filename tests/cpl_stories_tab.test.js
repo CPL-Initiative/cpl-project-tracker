@@ -513,8 +513,9 @@ function bodyClean(b) {
     check("17: ⭐ Save is the one filled button (cst-go); Publish and Hide stay underlined words",
       top.querySelector('[data-act="save"]').className === "cst-go" && top.querySelector('[data-act="publish"]').className === "cst-w" &&
       /\.cst-go\{[^}]*background:var\(--cst-link\)/.test(m.doc.head.innerHTML));
+    // The sync carries a saved edit on a story already public too (#4845), hourly; the hint says so (S815).
     check("17: the top row says edits save themselves and when the public pages change",
-      /Edits save themselves as you type\. Publish and Hide reach the public pages when the Stories sync runs\./.test(m.doc.querySelector(".cst-ptop").textContent));
+      /Edits save themselves as you type\. Publish, Hide and edits to a story already public reach the public pages within the hour\./.test(m.doc.querySelector(".cst-ptop").textContent));
     const before = writes(m).length;
     type(m, "#cst-f-headline", "Her work counted twice.");
     await settle();
