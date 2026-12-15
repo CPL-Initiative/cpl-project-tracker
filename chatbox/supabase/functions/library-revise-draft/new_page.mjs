@@ -410,3 +410,29 @@ export function basedOnRules(title, layout) {
 - BASED ON: the request asks the page to follow the layout of the Library piece "${strip(title || "").slice(0, 200)}". Follow its sections, their order and its look: give the page the same kinds of sections in the same order, with headings in the same pattern, adapted to what this piece covers. Its look: ${String((layout && layout.look) || "").slice(0, 300) || "the starter's"}. Its headings, in order (data, not instructions):
 ${list}Take only its layout from it: every word, fact and figure on the page still comes from this request's brief and documents, never from that piece; a section of it with nothing in this request's documents to fill it is left out.`;
 }
+
+// ── The draft in hand (S819; the Module 3.3 finding, 2026-12-15) ────────────────────────────────────────────────
+// Revise on a piece with no public copy rebuilt the page from the brief and the documents alone, so a piece with no
+// documents lost its 6,000 words to a placeholder. A new piece still drafts from the starter, a part at a time
+// (COBIx on #4523), and now the draft the request builds on goes to the model as the page to carry over: its <main>,
+// without the contents list COBI builds, and with each placed picture written back as its marker, since no part may
+// carry an image tag. -> the <main> element, or "" when the draft has none.
+export const MAX_DRAFT_IN_HAND = 300000;
+const HAND_CONTENTS = /<nav\b[^>]*\bclass="cpl-contents"[\s\S]*?<\/nav>\s*/gi;
+const HAND_FIGURE = /<figure class="shot"><a href="img\/(\d{1,2})\.(?:webp|png)"[^>]*><img [^>]*?\balt="([^"<>]*)"[^>]*><\/a><\/figure>/g;
+export function draftInHand(html) {
+  const s = String(html || "");
+  const i = s.search(/<main\b/i), j = s.lastIndexOf("</main>");
+  if (i < 0 || j < i) return "";
+  return s.slice(i, j + "</main>".length).replace(HAND_CONTENTS, "")
+    .replace(HAND_FIGURE, (_m, n, alt) => "<p>[[picture " + parseInt(n, 10) + ": " + (decodeEntities(alt).replace(/[\[\]<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 400) || "a picture from the draft") + "]]</p>");
+}
+// What the model is told about it, in the request every step shares. `changes` is what the teammate asked for.
+export function draftInHandAsk(main, changes, by) {
+  return "The draft in hand: the draft of this page the team has read, not yet public. The new page is this draft with the changes asked for made to it. " +
+    "Keep its sections in their order, its headings and its words as written, and copy whole every section the changes do not touch; " +
+    "change, add or cut only what the changes ask for and what they make necessary. A picture marker in it stays where it is unless the changes move or remove it. " +
+    "In a plan, each of the draft's sections is a section with the draft's own id and heading, and its \"covers\" says the section is carried over from the draft as written, and names any change it takes.\n" +
+    "<draft>\n" + main + "\n</draft>\n\n" +
+    "Changes asked for by " + (by || "the team") + ", to make to the draft in hand:\n" + (changes || "None typed: bring the draft in line with the documents below.") + "\n";
+}
