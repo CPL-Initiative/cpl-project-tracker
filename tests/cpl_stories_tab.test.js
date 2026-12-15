@@ -117,7 +117,7 @@ function bodyClean(b) {
     click(m, '[data-act="add"]'); click(m, '[data-act="new"]');
     const held = ["#cst-held-legal", "#cst-held-email", "#cst-held-release"].map((s) => m.doc.querySelector(s));
     check("1: ⭐ the legal name, email and release-form controls render disabled", held.every((x) => x && x.disabled), held.map((x) => x && x.disabled).join());
-    check("1: each held control says why", held.every((x) => x && /Held: student data is not stored here yet \(Sam, 2026-12-12\)\./.test(m.doc.getElementById(x.id + "-held").textContent)));
+    check("1: each held control says why", held.every((x) => x && /Held: student data is not stored here yet \(ruling, 2026-12-12\)\./.test(m.doc.getElementById(x.id + "-held").textContent)));
     check("1: no held control is bound to a field", held.every((x) => x && !x.hasAttribute("data-f")));
     check("1: the name field carries the plain hint", /First name and last initial, as published \(Matthew M\.\)\./.test(m.doc.getElementById("cst-panel").textContent));
     // A person types into every held control anyway, then fills the story and saves.

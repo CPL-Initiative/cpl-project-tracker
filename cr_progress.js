@@ -181,7 +181,7 @@
       what: function (x) {
         return plural(x.heldByScreen, "group is", "groups are") + " held: a screen holds a merge when the wordings disagree on level, honors, lab, sport or gender.";
       },
-      foot: function () { return "Units never hold a merge (Sam, 2026-09-27)."; },
+      foot: function () { return "Units never hold a merge (ruling, 2026-09-27)."; },
       open: function (x) { return x.heldByScreen ? ["Open the " + fmtN(x.heldByScreen) + " held", TO.held] : null; } },
     { id: "units", title: "Names and units", needs: ["facts"],
       status: function () { return "live"; },
@@ -230,7 +230,7 @@
     /* A Commons file from before S437 carries no wording figures: a failed read, never a zero. */
     if (f && (f.wordings == null || !f.head)) { errors.facts = "the CR row carries no wording figures yet"; f = null; }
     var x = {
-      Q: Q, errors: errors, now: now, decider: (Q && Q.decider) || "Sam", facts: f,
+      Q: Q, errors: errors, now: now, decider: "a ruling", facts: f,
       wordings: f && f.wordings, settled: f && f.settled, rows: f && f.rows, groups: f && f.groups,
       settledRows: f && f.settled_rows, ruleWordings: f && f.rule_wordings, ruleGroups: f && f.rule_groups,
       foldGroups: f && f.by_rule, curatorWordings: f && f.curator_wordings, curatorOnly: f && f.curator_only,
@@ -295,7 +295,7 @@
     if (x.heldByScreen != null) items.push({ n: x.heldByScreen, words: x.heldByScreen === 1
       ? "group held by a safety screen." : "groups held by a safety screen.", action: { words: "Open them", go: go("held") } });
     open.forEach(function (c) {
-      items.push({ n: 1, words: "decision for " + decider + ": " + (c.title || "an open call") + ".",
+      items.push({ n: 1, words: "decision waiting on " + decider + ": " + (c.title || "an open call") + ".",
         action: c.link && /^https:\/\//.test(c.link) ? { words: "Open the decision sheet", href: c.link } : null });
     });
     var proc = (row.procedures || []).filter(function (p) { return p.n != null; })[0];

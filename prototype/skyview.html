@@ -11474,7 +11474,7 @@ function olConfWord(n, total, taught){
     t:"This course is taught at "+taught+" colleges, but only one publishes a catalog description, so nothing can corroborate the skill."};
   if(n>=Math.max(3, total*0.5)) return {w:"most colleges", c:"ok", t:n+" of the "+total+" catalog descriptions name it."};
   if(n>=2) return {w:"some colleges", c:"cid", t:n+" of the "+total+" catalog descriptions name it."};
-  return {w:"one college", c:"mut", t:"Named in 1 of the "+total+" catalog descriptions. Kept rather than dropped (Sam's ruling, 2026-09-05: thin skills stay, with a confidence chip)."};
+  return {w:"one college", c:"mut", t:"Named in 1 of the "+total+" catalog descriptions. Kept rather than dropped (ruling, 2026-09-05: thin skills stay, with a confidence chip)."};
 }
 
 /* The thirteen slots a Course Outline of Record carries that no feed we hold
@@ -11779,7 +11779,7 @@ function olHtml(nd, isl){
       var sl=olSkillLevel(x.p), cf=olConfWord(x.n, descs.length, total);
       return '<li><span class="ol-sk">'+esc(x.p)+'</span>'+
         '<span class="chip '+(sl?"cid":"mut")+'" title="'+
-          (sl?'Read off this skill’s own words.':'This skill names no level of its own. It does NOT inherit the course’s level — they are separate axes (Sam’s ruling, 2026-09-05).')+
+          (sl?'Read off this skill’s own words.':'This skill names no level of its own. It does NOT inherit the course’s level — they are separate axes (ruling, 2026-09-05).')+
         '">'+esc(sl||"level not stated")+'</span>'+
         '<span class="chip '+cf.c+'" title="'+esc(cf.t)+'">'+esc(cf.w)+'</span>'+dropBtn(x)+'</li>';
     }
@@ -11806,7 +11806,7 @@ function olHtml(nd, isl){
                      : 'No catalog description to impute from.')+'</p>')+
       (thin.length?'<details class="ol-thin"><summary>Named by a single college ('+thin.length+')</summary>'+
         '<p class="ol-src">Kept rather than dropped, and chipped so the thinness is visible '+
-        '(Sam’s ruling, 2026-09-05). One catalog is evidence; it is just not agreement.</p>'+
+        '(ruling, 2026-09-05). One catalog is evidence; it is just not agreement.</p>'+
         '<ul class="ol-skills">'+thin.map(skillRow).join("")+'</ul></details>':"")+
       (goneNames.length?'<details class="ol-thin"><summary>Removed by a reviewer ('+goneNames.length+')</summary>'+
         '<p class="ol-src">Struck out on this page, and named here rather than simply absent — a skill '+
@@ -11823,7 +11823,7 @@ function olHtml(nd, isl){
   h+=olLayer("skills","Skills a learner would carry out of this course",
     'Imputed from the words the colleges wrote, not supplied by an agency. '+
     'Faculty write outcomes; industry writes skills — this layer translates, so no faculty member has to rewrite a course '+
-    '(Sam, 2026-09-05). <strong>We hold no agency skill statements at all</strong>: 57 published welding credit '+
+    '(ruling, 2026-09-05). <strong>We hold no agency skill statements at all</strong>: 57 published welding credit '+
     'recommendations carry agency, title and hours, and not one skill statement. '+
     'A reviewer may add one the catalogs miss, or take one out; both stage here and nothing is written.',
     sbody, {tag:"imputed", tagClass:"gen", empty:!addedRows.length && !strong.length && !thin.length});
@@ -11866,7 +11866,7 @@ function olHtml(nd, isl){
    * eyes of the person clicking it, whatever the page says about writing. The
    * outline itself stays open; this panel is the part that needed the rung. */
   if(canStage()) h+=olLayer("review","What a reviewer may change",
-    'Sam’s ruling, 2026-09-05: reviewers edit titles and re-subject; a re-mint waits until the '+
+    'The ruling of 2026-09-05: reviewers edit titles and re-subject; a re-mint waits until the '+
     'change is <strong>verified</strong> and <strong>admin-released</strong>. The controls below stage a '+
     'proposal in this browser, as do <strong>Add a skill</strong> and <strong>Remove</strong> in the skills '+
     'layer above. Nothing is written from this page.',

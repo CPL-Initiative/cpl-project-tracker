@@ -2,12 +2,12 @@
 // (Sam, 2026-12-03, 7:52 AM PT; his Dec 2 3:20 PM PT ruling: the latest action shows with the item collapsed).
 // Booted over the REAL committed files, then with live rows ruling every card on kb/ccr_doubt.json, the state of
 // Dec 3 once Sam ruled the last 14 doubt cards (commons_acted_durable.test.js never boots it). No HELD_FIX.
-//   (S1) ⭐ with every card ruled live, the doubt row reads 0 cards to rule on with Sam acted on this Dec 3, 2026 (S770: it
+//   (S1) ⭐ with every card ruled live, the doubt row reads 0 cards to rule on with Acted on this Dec 3, 2026 (S770: it
 //        stays until main's rebuild empties kb/ccr_doubt.json, as the doubt page reads "0 wait, 14 ruled"); since the
 //        drop-when-ruled PR (2026-12-07) it stays under "COBI is working on", off Sam's numbered list;
-//   (S2) ⭐ the titles row shows "Sam acted on this Dec 1, 2026" from its Subjects card, 30 earlier in Earlier actions;
+//   (S2) ⭐ the titles row shows "Acted on this Dec 1, 2026" from its Subjects card, 30 earlier in Earlier actions;
 //   (S3) ⭐ every row whose card holds acts renders the marker, and every row whose card holds none renders none;
-//   (S4) the Courses card shows "Sam acted on this Dec 3, 2026";
+//   (S4) the Courses card shows "Acted on this Dec 3, 2026";
 //   (S5) Prompt Bot sits on the title row, after Detailed View;
 //   (S6) ⭐ the sb opens collapsed: details hidden (never removed), the acted lead visible, Earlier actions closed;
 //   (S7) ⭐ Collapse all after expanding two rows collapses every row and closes the prompt; it then reads Expand all;
@@ -103,9 +103,9 @@ const cardActed = (x, k) => { const c = card(x, k); return c && c.querySelector(
   const dRow = x.d.querySelector('#cmf-cobi-list > li[data-job="doubt"]'), dj = x.w.CPL_COMMONS_FRONT.droplist.JOBS.cobi.find((it) => it.key === "doubt");
   const dLead = dRow ? dRow.querySelector(".cmf-cobi-row").textContent : "";
   check("(S1) ⭐ with every doubt card ruled live, the doubt row reads 0 cards to rule on, under COBI is working on", DOUBT.cards.length > 0 && !!dRow && !job(x, "doubt") && dj
-    && dj.metric.indexOf("0 cards to rule on; Sam acted on " + DOUBT.cards.length + " more:") === 0 && dj.metric.indexOf("as of the list") < 0,
+    && dj.metric.indexOf("0 cards to rule on; acted on " + DOUBT.cards.length + " more:") === 0 && dj.metric.indexOf("as of the list") < 0,
     (dj && dj.metric) || rows().map((li) => li.getAttribute("data-job")).join());
-  check("(S1) ⭐ …with Sam acted on this Dec 3, 2026 on its row", /Sam acted on this Dec 3, 2026\.$/.test(dLead), dLead);
+  check("(S1) ⭐ …with Acted on this Dec 3, 2026 on its row", /Acted on this Dec 3, 2026\.$/.test(dLead), dLead);
   check("(S1) the Courses card's in-doubt figure reads 0 at once", x.w.CPL_COMMONS_FRONT && (function () { const c = card(x, "courses"); return c && !/\b14 in doubt\b/.test(txt(c)); })(), txt(card(x, "courses")).slice(0, 300));
 
   // (S2)
@@ -113,8 +113,8 @@ const cardActed = (x, k) => { const c = card(x, k); return c && c.querySelector(
   const W = RULINGS.rulings.filter((e) => e.field !== "job_ruling"), wDates = W.map((e) => e.date).sort();
   const ta = job(x, "titles") && job(x, "titles").querySelector(".cmf-job-acted");
   const tl = ta ? Array.from(ta.querySelectorAll("details.cmf-acted-more li")) : [];
-  check("(S2) ⭐ the titles row renders Sam acted on this Dec 1, 2026 from its Subjects card",
-    !!job(x, "titles") && lead(ta).indexOf("Sam acted on this " + actDay(wDates[wDates.length - 1]) + ":") === 0 && actDay(wDates[wDates.length - 1]) === "Dec 1, 2026",
+  check("(S2) ⭐ the titles row renders Acted on this Dec 1, 2026 from its Subjects card",
+    !!job(x, "titles") && lead(ta).indexOf("Acted on this " + actDay(wDates[wDates.length - 1]) + ":") === 0 && actDay(wDates[wDates.length - 1]) === "Dec 1, 2026",
     job(x, "titles") ? lead(ta) || "no marker on the titles row" : "no titles row");
   const tm = ta && ta.querySelector("details.cmf-acted-more");
   check("(S2) ⭐ the other " + (W.length - 1) + " Subjects card actions sit in the collapsed Earlier actions", W.length === 31 && tm && !tm.open && tl.length === 30, tl.length);
@@ -128,7 +128,7 @@ const cardActed = (x, k) => { const c = card(x, k); return c && c.querySelector(
     const n = F.cardActs(c).length;
     if (n && !has) bad.push(k + " (card " + c + ", " + n + " acts) has no marker");
     if (!n && has) bad.push(k + " (card " + c + ", no acts) has a marker");
-    if (n && has && lead(li.querySelector(".cmf-job-acted")).indexOf("Sam acted on this " + actDay(F.cardActs(c)[0].date) + ":") !== 0) bad.push(k + " shows the wrong date");
+    if (n && has && lead(li.querySelector(".cmf-job-acted")).indexOf("Acted on this " + actDay(F.cardActs(c)[0].date) + ":") !== 0) bad.push(k + " shows the wrong date");
   });
   check("(S3) ⭐ every row whose card holds acts renders the marker, and every row whose card holds none renders none", !bad.length && rows().length > 2, bad.join(" | "));
   const ownOnly = rows().filter((li) => !cardOf(li.getAttribute("data-job")));
@@ -136,7 +136,7 @@ const cardActed = (x, k) => { const c = card(x, k); return c && c.querySelector(
     ownOnly.map((li) => li.getAttribute("data-job")).join());
 
   // (S4)
-  check("(S4) the Courses card shows Sam acted on this Dec 3, 2026", lead(cardActed(x, "courses")).indexOf("Sam acted on this Dec 3, 2026:") === 0, lead(cardActed(x, "courses")));
+  check("(S4) the Courses card shows Acted on this Dec 3, 2026", lead(cardActed(x, "courses")).indexOf("Acted on this Dec 3, 2026:") === 0, lead(cardActed(x, "courses")));
 
   // (S5)
   const first = rows()[0];

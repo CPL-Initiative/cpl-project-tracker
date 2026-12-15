@@ -166,7 +166,7 @@ function fmt(n) { return Number(n).toLocaleString("en-US"); }
   const doneH = lib.querySelector(".exh-dsl-h"), doneLi = lib.querySelectorAll(".exh-done li");
   check("answered sheets sit under Completed Decision Sheets, one line each that opens", txt(doneH) === "Completed Decision Sheets" && doneLi.length === 2
     && doneLi[0].querySelector("details > summary .exh-done-line")
-    && txt(doneLi[0].querySelector("summary")) === "Merge EACR into the CER as one Exhibits tab · Answered by Sam, 2026-10-31: merge");
+    && txt(doneLi[0].querySelector("summary")) === "Merge EACR into the CER as one Exhibits tab · Answered, 2026-10-31: merge");
   check("an opened sheet gives its note and its link in a new tab", /Answered on Open Asks Sheet 147 card 1\./.test(txt(doneLi[0].querySelector(".exh-done-body")))
     && doneLi[1].querySelector('details a[href="https://claude.ai/artifact/3MJJ8ftqz7BABwnQAsjfFL"][target="_blank"][rel="noopener"]'));
   const run = tile(t.d, "Last run");

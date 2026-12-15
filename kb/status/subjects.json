@@ -2,13 +2,13 @@
   "schema": 1,
   "session": 795,
   "moniker": "SkyFinch",
-  "run": "Sam's session",
+  "run": "a session",
   "decider": "Sam",
   "handoff": "docs/session_796_handoff.md",
   "calls": [
     {
       "title": "The noncredit subject title list",
-      "text": "The list holds 129 headings from the four large noncredit programs as 114 titles. Sam settles which headings join one title, and whether Citizenship, Health and Safety, substantial disabilities and Workforce Preparation take a common code or none.",
+      "text": "The list holds 129 headings from the four large noncredit programs as 114 titles. A ruling settles which headings join one title, and whether Citizenship, Health and Safety, substantial disabilities and Workforce Preparation take a common code or none.",
       "if_no_reply": "The noncredit hold stands and the list stays a draft.",
       "link": "https://github.com/CPL-Initiative/cpl-project-tracker/issues/3655#issuecomment-7071038844",
       "link_text": "The ask on issue 3655",
@@ -24,7 +24,7 @@
     },
     {
       "title": "Aligning 192 Cerritos courses whose M-ID sits under another Common SUBJ",
-      "text": "Sam's saved subject decisions put 192 Cerritos courses under a Common SUBJ other than the one their M-ID was minted under; ATH's 84 sit under ATHL against his KINE, and on ordinary titles the decided code and the M-ID agree for 253 of 440. Aligning them is a re-mint under the re-mint playbook, with its dry run and alias map.",
+      "text": "The saved subject decisions put 192 Cerritos courses under a Common SUBJ other than the one their M-ID was minted under; ATH's 84 sit under ATHL against his KINE, and on ordinary titles the decided code and the M-ID agree for 253 of 440. Aligning them is a re-mint under the re-mint playbook, with its dry run and alias map.",
       "if_no_reply": "Nothing is re-minted; the courses keep their M-IDs and the page shows the decided code beside them.",
       "link": "https://github.com/CPL-Initiative/cpl-project-tracker/issues/3655",
       "link_text": "The Subjects brief on issue 3655",
@@ -71,15 +71,15 @@
   "changes": [
     {
       "at": "2026-12-11T19:20:00Z",
-      "text": "Sam's session 795 applied the MUSC unfold (24 courses; 0 pointers left on the three MUSI ids) and re-keyed 9 pairs onto the new ids, touching no person's row."
+      "text": "Session 795 applied the MUSC unfold (24 courses; 0 pointers left on the three MUSI ids) and re-keyed 9 pairs onto the new ids, touching no person's row."
     },
     {
       "at": "2026-12-11T16:45:00Z",
-      "text": "Sam's session 794: The 16 MUSC decisions are live (read back 16 rows) and VNRS's decisions merged (pull request 4579, not yet applied); 4594 carries the full 567-id top 500 list and the VNRS and ACCT dry runs."
+      "text": "Session 794: The 16 MUSC decisions are live (read back 16 rows) and VNRS's decisions merged (pull request 4579, not yet applied); 4594 carries the full 567-id top 500 list and the VNRS and ACCT dry runs."
     },
     {
       "at": "2026-12-11T05:35:00Z",
-      "text": "Sam confirmed the statewide MUSC, VNRS and ACCT moves and the unfold rule in session. Pull request 4572 filed the 16 MUSC college decisions and the unfold dry run; the MUSC apply (4578), the MUSC unfold apply (4581, 24 courses) and VNRS (4579, 25 decisions; 80 unfold, 24 exempt, 21 held) are open. ACCT comes last."
+      "text": "A ruling confirmed the statewide MUSC, VNRS and ACCT moves and the unfold rule in session. Pull request 4572 filed the 16 MUSC college decisions and the unfold dry run; the MUSC apply (4578), the MUSC unfold apply (4581, 24 courses) and VNRS (4579, 25 decisions; 80 unfold, 24 exempt, 21 held) are open. ACCT comes last."
     },
     {
       "at": "2026-12-09T08:05:00Z",
@@ -111,19 +111,19 @@
     },
     {
       "at": "2026-12-07T14:27:35Z",
-      "text": "Sam's Citrus batch of Dec 7 is in (4296): SOC to SOCI, CS to COMP, MTRK to DIES, UAS to UASY, with ACCT, VNRS, LIBT, EOPS and MUSC, and the GAME and ART title fixes. STEM stays WEXP and NC stays unmapped. Three shells are held until a title convention exists. A report-only check found 601 standing filings that differ from printed titles, for Sam's sheet."
+      "text": "The Citrus batch of Dec 7 is in (4296): SOC to SOCI, CS to COMP, MTRK to DIES, UAS to UASY, with ACCT, VNRS, LIBT, EOPS and MUSC, and the GAME and ART title fixes. STEM stays WEXP and NC stays unmapped. Three shells are held until a title convention exists. A report-only check found 601 standing filings that differ from printed titles, for the sheet."
     },
     {
       "at": "2026-12-05T01:30:00Z",
-      "text": "Bakersfield's catalog index entry Art - ART now files ART as Art, so Bakersfield reads 90 of 90 codes named (4202). The Marin hunt row leaves because the reader has used the 2026-27 eLumen catalog since Nov 25, and Sam's saves title the rest."
+      "text": "Bakersfield's catalog index entry Art - ART now files ART as Art, so Bakersfield reads 90 of 90 codes named (4202). The Marin hunt row leaves because the reader has used the 2026-27 eLumen catalog since Nov 25, and the saves title the rest."
     },
     {
       "at": "2026-12-04T17:30:00Z",
-      "text": "Sam's ruling of Dec 4 is live (4183, run 47385210954): Allan Hancock's eight Human Services HUMA M-IDs, M1001, M10AD, M10AG, M10AM, M10BH, M10BI, M10BJ and M10BK, carry the Counseling discipline under one cohort that a single delete undoes. Eleven members of the range are true Humanities and stay; college local subject codes are unchanged."
+      "text": "The ruling of Dec 4 is live (4183, run 47385210954): Allan Hancock's eight Human Services HUMA M-IDs, M1001, M10AD, M10AG, M10AM, M10BH, M10BI, M10BJ and M10BK, carry the Counseling discipline under one cohort that a single delete undoes. Eleven members of the range are true Humanities and stay; college local subject codes are unchanged."
     },
     {
       "at": "2026-12-04T01:45:00Z",
-      "text": "Sam's three held subject codes are live (4150, run 47244845103): Glendale AD ST to COUN, and LATTC DEISLTK and DIESEL to DIES, three saves under one cohort that a single delete undoes."
+      "text": "The three held subject codes are live (4150, run 47244845103): Glendale AD ST to COUN, and LATTC DEISLTK and DIESEL to DIES, three saves under one cohort that a single delete undoes."
     }
   ]
 }

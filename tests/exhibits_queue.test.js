@@ -81,8 +81,8 @@ const entry = (t, re) => Array.from(t.d.querySelectorAll(".exh-qs .exh-qe")).fin
   await t.M.boot(); await settle();
   check("the address opens the Queue view", t.M._state.view === "queue");
   const words = Array.from(lensNav(t).children).map(txt);
-  check("six lenses in the ruled order", words.join("|") === "Needs Sam|Ready to check|All|Connections|Later|History");
-  check("the open lens is marked and is not a control", lensNav(t).querySelector('[aria-current="true"]') && txt(lensNav(t).querySelector('[aria-current="true"]')) === "Needs Sam");
+  check("six lenses in the ruled order", words.join("|") === "Waiting on a ruling|Ready to check|All|Connections|Later|History");
+  check("the open lens is marked and is not a control", lensNav(t).querySelector('[aria-current="true"]') && txt(lensNav(t).querySelector('[aria-current="true"]')) === "Waiting on a ruling");
   check("the view reports its address with its lens", t.w.__addr && t.w.__addr() === "exhibits/queue/needs-sam");
   check("Queue leads the views and Review is still there", (function () {
     const v = Array.from(t.d.querySelectorAll('nav[aria-label="Views"] > *')).map(txt);

@@ -210,7 +210,7 @@ def status(root: str, colleges: list, live: dict, groups: list | None = None) ->
         if rec:
             rec["name"] = c.get("name")
             out[slug] = rec
-    return {"about": "Why a college's course outlines are not loaded, and which reads cover only part (Sam, 2026-12-10). "
+    return {"about": "Why a college's course outlines are not loaded, and which reads cover only part (ruling, 2026-12-10). "
                      "Computed by kb/_outline_read_state.py from the reads on main, the load receipts, " + BRANCHES
                      + " and " + PARTIAL + ".",
             "sources": {"reads": READ_GLOB, "receipts": RECEIPTS + "/course_outcomes_*.json", "branches": BRANCHES,

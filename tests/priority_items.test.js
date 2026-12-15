@@ -84,7 +84,7 @@ const BOTS = J("kb/reference/cobi_area_bots.json");
     typeof swc === "string" && /sweep: on CPL Commons \(\w+\), under COBI is working on: /.test(swc) && !/job \S+ of/.test(swc), swc);
   check("(I3) needsSam reads awaiting from the page's split", B.needsSam({ key: "cor", pillar: "Collect", owner: "COBI", rule: "r", cobi: true }).awaiting === false
     && B.needsSam({ key: "cor", pillar: "Collect", owner: "COBI", rule: "r" }).awaiting === true);
-  check("(I3) a decision waiting needs Sam's ruling", B.needsSam({ key: "decision-0", pillar: "Curate", owner: "Sam (curator)", rule: "The decision itself." }).ruling === true);
+  check("(I3) a decision waiting needs Sam's ruling", B.needsSam({ key: "decision-0", pillar: "Curate", owner: "CPL curator", rule: "The decision itself." }).ruling === true);
 
   /* ── (I4) the state hash ── */
   const it0 = items[0], h0 = B.stateHash(it0);

@@ -62,10 +62,10 @@ async function settle() { for (let i = 0; i < 40; i++) await tick(); }
   const by = Object.fromEntries(items.map((it) => [it.key, it]));
   const R = by.foldretire, L = by.foldlook;
   check("(2) ⭐ the emptied M-IDs are one Curate job to retire, Sam's, rechecked 2026-12-09, on the Courses card",
-    R && R.pillar === "Curate" && R.n === FO.emptied.length && R.owner === "Sam (curator)" && R.recheck === "2026-12-09"
+    R && R.pillar === "Curate" && R.n === FO.emptied.length && R.owner === "CPL curator" && R.recheck === "2026-12-09"
       && F.JOB_CARD.foldretire === "courses" && /to retire/.test(R.metric) && /Nothing is deleted/.test(R.holds), R);
   check("(2) ⭐ the 238 flagged rows are one Curate job for a person's look, Sam's, rechecked 2026-12-09, on the Courses card",
-    L && L.pillar === "Curate" && L.n === 238 && L.owner === "Sam (curator)" && L.recheck === "2026-12-09" && F.JOB_CARD.foldlook === "courses", L);
+    L && L.pillar === "Curate" && L.n === 238 && L.owner === "CPL curator" && L.recheck === "2026-12-09" && F.JOB_CARD.foldlook === "courses", L);
   check("(2) the flagged job's first line names Santa Ana College ART 233 Advanced Drawing to ARTS 205 and its flag",
     L && /^Santa Ana College ART 233 Advanced Drawing to ARTS 205 \(level word differs/.test(L.first), L && L.first);
   check("(2) the emptied job's first line names a real M-ID", R && R.first.indexOf(FOLDS.emptied_mids[0].mid) === 0, R && R.first);
@@ -86,7 +86,7 @@ async function settle() { for (let i = 0; i < 40; i++) await tick(); }
   await x.M.boot(); await settle();
   const li = (k) => x.d.querySelector('#cmf-jobs-list > li[data-job="' + k + '"]');
   check("(3) ⭐ the Priority List draws both rows from the committed files with owner and recheck",
-    ["foldretire", "foldlook"].every((k) => li(k) && /^Owner: Sam \(curator\) · recheck 2026-12-09$/.test(txt(li(k).querySelector(".cmf-job-o")))),
+    ["foldretire", "foldlook"].every((k) => li(k) && /^Owner: CPL curator · recheck 2026-12-09$/.test(txt(li(k).querySelector(".cmf-job-o")))),
     ["foldretire", "foldlook"].map((k) => li(k) && txt(li(k).querySelector(".cmf-job-o"))));
 
   const READY = JSON.parse(fs.readFileSync("kb/status/mid_readiness.json", "utf8")).folds_not_applied;

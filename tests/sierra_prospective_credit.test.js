@@ -732,9 +732,9 @@ block("11. quick list, precedent lines, flyer, the college on every course line,
 
   // The flyer.
   const fl = G.buildRelatedPrograms(["1230.30"], rel, teachers, T, null, orangePt, geo11, ["1230.20", "1230.30"]);
-  check("(11) ⭐ the flyer names the team's list with attribution, skips the programs the block renders, and calls every line a request",
-    /OTHER PROGRAMS A CERTIFIED NURSE ASSISTANT \(CNA\) COMMONLY COUNTS TOWARD — the CPL team's counselor list \(Sam Lee, 2026-09-18\), checked against the catalog data/.test(fl)
-    && !/Vocational Nursing \(LVN\)/.test(fl) && /never a determination/.test(fl) && /Offer them briefly at the END of the answer/.test(fl), fl);
+  check("(11) ⭐ the flyer names the team's list with no person's name, skips the programs the block renders, and calls every line a request",
+    /OTHER PROGRAMS A CERTIFIED NURSE ASSISTANT \(CNA\) COMMONLY COUNTS TOWARD — the CPL team's counselor list, checked against the catalog data/.test(fl)
+    && !/\bSam\b|\(Sam|Lee,/.test(fl) && !/Vocational Nursing \(LVN\)/.test(fl) && /never a determination/.test(fl) && /Offer them briefly at the END of the answer/.test(fl), fl);
   check("(11) ⭐ a program taught in the visitor's county names the in-county colleges nearest first, two named and the rest counted, with its typical first courses",
     fl.includes("  - Medical Assisting — 57 college(s) teach it statewide; in Orange County: 3 (Santa Ana College, Golden West College, …); typical first courses: Medical Assisting Practicum, Medical Terminology."), fl);
   check("(11) ⭐ a program with no college in the county says what the catalog data lists and names the nearest with a distance",

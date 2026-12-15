@@ -30,7 +30,7 @@ const rows = [
     disc: "Business", subj: ["ACCT"], units: 3, credit: "Credit", members: 27, adopted: [], potential: [], flags: {} },
   { kind: "Course", id: "BUSI M11TR", title: "Computerized Accounting", id_system: "M-ID",
     disc: "Business", subj: ["ACCT"], units: 3, credit: "Credit", members: 1, locked: true,
-    reviewed_by: "samueltlee", reviewed_at: "2026-05-20", adopted: [], potential: [], flags: { reviewed: true } },
+    reviewed_by: "human-verified", reviewed_at: "2026-05-20", adopted: [], potential: [], flags: { reviewed: true } },
   { kind: "Course", id: "ARTS M11CC", title: "Beginning Drawing", id_system: "M-ID",
     disc: "Art", subj: ["ART"], units: 3, credit: "Credit", members: 1, locked: true, adopted: [], potential: [], flags: { reviewed: true } },
   { kind: "Course", id: "FLSP M2001", title: "Conversational Spanish", id_system: "M-ID",
@@ -39,7 +39,7 @@ const rows = [
 const sug = {
   legacy_groups: [
     { sig: "Computerized Accounting", n: 2, score: 1.0, anchor: "BUSI M11TR",
-      origin: "curated common-course anchor (2026-05)", reviewed_by: "samueltlee", reviewed_at: "2026-05-20",
+      origin: "curated common-course anchor (2026-05)", reviewed_by: "human-verified", reviewed_at: "2026-05-20",
       note: "Accounting is an area within MQ discipline 'Business'.", n_src: 1,
       members: [
         { id: "BUSI M1027", t: "Computerized Accounting", s: "ACCT", u: 3, k: "M-ID", d: "Business", n: 27 },
@@ -104,8 +104,8 @@ function skipBtn() { return Array.from(dock().querySelectorAll("button")).find(f
   check("the curated-anchor lane renders FIRST (its badge is on screen before any other lane)",
     /Curated common course · same title and discipline as a catalog course/.test(body1));
   check("the badge carries no emoji glyph", !/[☀-➿\u{1F300}-\u{1FAFF}]\s*Curated common course/u.test(body1));
-  check("the copy names the May 2026 draft and the anchor's reviewer and date",
-    /May 2026 draft/.test(body1) && /reviewed by samueltlee on 2026-05-20/.test(body1));
+  check("the copy names the May 2026 draft and the anchor's review and date, never the reviewer's login",
+    /May 2026 draft/.test(body1) && /\(human-verified on 2026-05-20\)/.test(body1) && !/reviewed by \w/.test(body1));
   check("the copy says the anchor folds into the ★ catalog course and names its size (27 college courses)",
     /folds the anchor into the ★ catalog course/.test(body1) && /with 27 college courses/.test(body1));
   check("the copy surfaces the anchor's curation note", /Curation note on the anchor: Accounting is an area/.test(body1));

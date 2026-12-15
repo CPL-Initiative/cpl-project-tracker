@@ -870,7 +870,7 @@
       var dates = Q.map(function (q) { return q.recheck_on || ""; }).filter(Boolean).sort();
       kids.push(el("p", { "class": "cplcoci-meta ccl-doubt-similar", "data-similar-open": String(Q.length) }, [
         fmt(Q.length) + (Q.length === 1 ? " ruling is" : " rulings are") + " marked for similar cards and " + (Q.length === 1 ? "waits" : "wait") + " to be written as rules (" +
-        Q.map(function (q) { return q.mid; }).join(", ") + "). Owner: " + String(Q[0].owner || "COBI").replace(/\s*\(.*$/, "") + "; recheck " + (dates[0] || "not recorded") + "."]));
+        Q.map(function (q) { return q.mid; }).join(", ") + "). Owner: " + (/^Sam\b/.test(String(Q[0].owner || "")) ? "CPL curator" : String(Q[0].owner || "COBI").replace(/\s*\(.*$/, "")) + "; recheck " + (dates[0] || "not recorded") + "."]));
     }
     /* A card the model stopped doubting stays until a person rules (kb/_ccr_seed_recheck_dryrun.py, S766); say which. */
     var carried = waiting.filter(function (id) { return (D.map.get(id) || {}).carried; });
@@ -1721,7 +1721,7 @@
   var SBS_URL = "kb/side_by_side.json";
   var SBS_SIGNALS = [["own_subject", "Its own subject code"], ["college_subjects", "Its colleges' subject codes"],
     ["top", "Its colleges' TOP codes (a last-in-line signal)"]];
-  var SBS_BANDS = { auto_accept: "the machine accepts it", for_sam: "it goes to Sam", waiting: "it waits for a person",
+  var SBS_BANDS = { auto_accept: "the machine accepts it", for_sam: "it goes to a curator", waiting: "it waits for a person",
     ruled: "a person ruled on it", merged_away: "it is folded into another card", not_openable: "the List does not carry it" };
   function sbsLoad() {
     if (SBS.data || SBS.loading) return;
@@ -2450,7 +2450,7 @@
    * denominator is the auditor's cards. The three questions fit a course: what it is called, where it sits, and whether
    * its courses agree. Each row is the cards free of one auditor tag (a card carries a tag once). A count the reads
    * could not supply says "Could not be read", never a zero. */
-  var COMMONS_URL = "kb/status/commons.json", COMMONS_KEY = "course", DECIDER = "Sam";
+  var COMMONS_URL = "kb/status/commons.json", COMMONS_KEY = "course", DECIDER = "a ruling";   /* never a person's name, the same words for every viewer */
   var pg = { loading: false, done: false, row: null, at: null, Q: null, error: null, pageFailed: false };
   function readStatus(url) {
     return fetch(url, { cache: "no-store" }).then(function (r) {
@@ -2512,7 +2512,7 @@
     if (typeof F.needs_repair === "number" && F.needs_repair > 0)
       items.unshift({ n: F.needs_repair, words: "cards the auditor marks needs repair, scoring 0.40 to 0.64.", action: { words: "Open SkyView", href: sky } });
     open.forEach(function (c) {
-      items.push({ n: 1, words: "decision for " + DECIDER + ": " + (c.title || "an open call") + ".",
+      items.push({ n: 1, words: "decision waiting on a ruling: " + (c.title || "an open call") + ".",
         action: c.link && /^https:\/\//.test(c.link) ? { words: "Open the decision sheet", href: c.link } : null });
     });
     var r = function (label, n) { return { label: label, n: n, href: sky }; };
@@ -2528,8 +2528,8 @@
         words: "common-course cards the auditor scores 0.85 or better",
         confirmed: { n: typeof F.confirmed === "number" ? F.confirmed : null, done: F.confirmed_ready, doneWords: "ready" },
         recently: [recently, procs && procs.n != null ? fmt(procs.n) + " " + procs.words + "." : ""].filter(Boolean).join(" "),
-        calls: Q ? (open.length ? (open.length === 1 ? "One decision waits on " : fmt(open.length) + " decisions wait on ") + DECIDER + "."
-          : "No decisions wait on " + DECIDER + ".") : "",
+        calls: Q ? (open.length ? (open.length === 1 ? "One decision waits on a ruling." : fmt(open.length) + " decisions wait on a ruling.")
+          : "No decisions wait on a ruling.") : "",
         error: pg.error },
       attention: { items: items, empty: "Nothing in the reference waits on a person.",
         next: Q && Q.next_step && Q.next_step.title ? Q.next_step.title + (Q.next_step.text ? ". " + Q.next_step.text : "") : "" },

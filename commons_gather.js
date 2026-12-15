@@ -546,7 +546,7 @@
           (q.cs ? ", common subject " + q.cs : "") + (q.ls ? ", local subjects " + q.ls : "") + (q.to ? ", into " + q.to : "") + ".";
         return el("li", { cls: on ? "cg-fon" : null }, [
           on ? el("span", { cls: "cg-t", text: r.name + " (open)" }) : word(r.name, function () { openFilter(r); }, { "aria-label": "Open the saved filter " + r.name }),
-          el("span", { cls: "cg-d", text: what + (r.note ? " " + r.note : "") + " Saved by " + r.saved_by + ", " + String(r.changed_at || r.saved_at || "").slice(0, 10) + "." }),
+          el("span", { cls: "cg-d", text: what + (r.note ? " " + r.note : "") + " Saved " + String(r.changed_at || r.saved_at || "").slice(0, 10) + "." }),
           el("span", { cls: "cg-acts" }, [word("Copy its address", function () { copyAddress(r); }, { "aria-label": "Copy the address of " + r.name }),
             String(r.saved_by || "").toLowerCase() === me ? word("Retire", function () { retireFilter(r); }, { "aria-label": "Retire " + r.name, disabled: S.fbusy ? true : null }) : null])]);
       })));

@@ -2,7 +2,7 @@
   "schema": 1,
   "session": 687,
   "moniker": "SkyPipit",
-  "run": "Sam's session",
+  "run": "a session",
   "decider": "Sam",
   "handoff": "docs/session_688_handoff.md",
   "calls": [
@@ -34,7 +34,7 @@
   "changes": [
     {
       "at": "2026-11-19T21:00:00Z",
-      "text": "Sam said yes to the college wording rule: the colleges' wording stays for the 36 groups whose official number shares no word with it, and each course-number link is flagged for a check. The 36 are recorded."
+      "text": "A ruling said yes to the college wording rule: the colleges' wording stays for the 36 groups whose official number shares no word with it, and each course-number link is flagged for a check. The 36 are recorded."
     },
     {
       "at": "2026-11-18T23:44:00Z",
