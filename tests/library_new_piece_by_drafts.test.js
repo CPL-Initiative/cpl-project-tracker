@@ -160,8 +160,8 @@ const CASES = [
     if (ask) {
       click(m.w, ask); await settle();
       const box = m.root.querySelector('form[data-cboxform="' + ID + '"]');
-      check("D: ⭐ the box says Claude drafts the changes on top of the draft, and names no session",
-        !!box && /Claude drafts the changes on top of the draft in about a minute/.test(box.textContent) && !SESSION.test(box.textContent), box ? box.textContent.slice(0, 400) : "no box");
+      check("D: ⭐ the box says Claude makes the next draft from the brief and does not edit the draft in hand (S819), and names no session",
+        !!box && /Claude makes the next draft from the brief, the documents and what you ask; it does not edit the draft in hand\. It takes about a minute/.test(box.textContent) && !/on top of the draft/.test(box.textContent) && !SESSION.test(box.textContent), box ? box.textContent.slice(0, 400) : "no box");
       const ta = m.doc.getElementById("cb-instr-" + ID);
       if (ta) ta.value = "add export as pdf or word button";
       if (box) box.dispatchEvent(new m.w.Event("submit", { bubbles: true, cancelable: true }));
